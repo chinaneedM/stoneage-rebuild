@@ -1,0 +1,38 @@
+{
+  "schema": "stoneage.repository_dependency_lock.r1",
+  "status": "BOOTSTRAP_VERIFIED_NOT_CUTOVER",
+  "governance": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "main_base": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+    "architecture_previous_candidate": "486b34b1bb582d55e47f9fdbd72ecd9656b806d5"
+  },
+  "pet": {
+    "repository": "chinaneedM/stoneage-pet",
+    "commit": "c512f2509d785937ec4a3597beb8b2e439026514",
+    "tree": "2962f867ede6bf75e79e6a148f62cdbf18b827fd",
+    "manifest": "import-manifest.json",
+    "verified_imported_files": 12,
+    "source_repository": "chinaneedM/stoneage-rebuild",
+    "source_commit": "b0fd0f185a701f0d25240f8063f3413052549fe9",
+    "source_pr": 767,
+    "source_status": "UNMERGED_CANDIDATE",
+    "write_authority": "ORIGINAL_PET_CANDIDATE_UNTIL_EXPLICIT_CUTOVER"
+  },
+  "assets": {
+    "repository": "chinaneedM/stoneage-assets",
+    "commit": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382",
+    "tree": "f1dec4748cc6986189c09a623ac21f5c8457ecb0",
+    "manifest": "resource-index.json",
+    "verified_synthetic_bytes": 256,
+    "synthetic_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+    "actual_original_resources_migrated": 0,
+    "large_binary_transport_verified": false
+  },
+  "work_reuse": {
+    "ledger": "research/recovered/STONEAGE-WORK-REUSE-LEDGER-R1.json",
+    "records": 4,
+    "coverage": "BOUNDED_SEED_ONLY"
+  },
+  "pet_active": true,
+  "npc_locked": true
+}

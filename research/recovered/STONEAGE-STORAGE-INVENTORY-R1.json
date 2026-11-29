@@ -76,26 +76,32 @@
     {
       "name": "chinaneedM/stoneage-pet",
       "visibility": "public",
-      "state": "PENDING_OWNER_CREATION",
-      "role": "PET_CODE_QUALIFIED_METADATA"
+      "state": "BOOTSTRAPPED_VERIFIED_MIRROR",
+      "role": "PET_CODE_QUALIFIED_METADATA",
+      "commit": "c512f2509d785937ec4a3597beb8b2e439026514"
     },
     {
       "name": "chinaneedM/stoneage-assets",
-      "visibility": "private",
-      "state": "PENDING_OWNER_CREATION",
-      "role": "AUTHORIZED_RESTRICTED_CUSTODY_MANIFEST"
+      "visibility": "public",
+      "state": "BOOTSTRAPPED_VERIFIED_SYNTHETIC",
+      "role": "PUBLIC_RESOURCE_INDEX_AND_AUTHORIZED_OBJECTS",
+      "commit": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382"
     }
   ],
   "migration": {
-    "objects_verified_at_destination": 0,
+    "objects_verified_at_destination": 13,
+    "public_derived_files_verified": 12,
+    "synthetic_test_objects_verified": 1,
+    "original_resources_verified": 0,
     "source_files_deleted": 0,
     "private_assets_published": false,
     "billing_authorized": false,
-    "transport_verified": false
+    "small_binary_transport_verified": true,
+    "large_binary_transport_verified": false
   },
   "pet": "ACTIVE",
   "npc": "LOCKED",
-  "next": "OWNER_GRANT_APP_ACCESS_THEN_VERIFIED_PILOT",
+  "next": "BATCH_SAFE_IMPORT_AND_OWNER_CONTROLLED_AUTHORIZED_RESOURCE_CUSTODY",
   "repository_access_update": {
     "date": "2026-11-29",
     "owner_confirmed_public": true,
@@ -118,6 +124,13 @@
       }
     ],
     "migration_verified": false,
-    "owner_action": "ADD_BOTH_TO_EXISTING_GITHUB_APP_INSTALLATION"
+    "owner_action": "ADD_BOTH_TO_EXISTING_GITHUB_APP_INSTALLATION",
+    "followup": {
+      "owner_granted": true,
+      "actual_pet_write_readback": "PASS",
+      "actual_assets_write_readback": "PASS",
+      "pet_head": "c512f2509d785937ec4a3597beb8b2e439026514",
+      "assets_head": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382"
+    }
   }
 }
