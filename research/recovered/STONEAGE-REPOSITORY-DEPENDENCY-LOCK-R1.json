@@ -10,11 +10,11 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "46643c158c699b7bf7bdc4bb6c39b42d4342d053",
-    "tree": "8c4a23cff80629ae66ccfe9e0dba77ddbf141ad3",
-    "verified_source_files": 81,
-    "supporting_readme_manifest_files": 6,
-    "verified_source_bytes": 562501,
+    "commit": "a06d3a2d90e2f7f62027efae35403d06092a5a77",
+    "tree": "4227bc3bca8a178dddfb8ac962e763c43fd5f49a",
+    "verified_source_files": 91,
+    "supporting_readme_manifest_files": 7,
+    "verified_source_bytes": 629463,
     "imports": [
       {
         "source_repository": "chinaneedM/stoneage-rebuild",
@@ -37,9 +37,62 @@
         "files": 13,
         "full_zip_snapshots_mirrored": false,
         "acceptance": "recipes/fixtures/receipts only; browser false; official closures 0"
+      },
+      {
+        "source_repository": "chinaneedM/stoneage-rebuild",
+        "source_commit": "6b99a99b1384e822f97e7cc5e565d06393e891d0",
+        "source_tree": "053bef1242bcd0f0fe2344aedcbe8cc5debadf4f",
+        "files": 10,
+        "bytes": 66962,
+        "receipt": "imports/accepted-main-delta-20261129.json",
+        "receipt_blob": "320fbbbd3666cd72a16be185dc411266c16ca436",
+        "acceptance": "Exact Git path/blob/size match verified; prior destination files preserved; accepted main research evidence only, no module acceptance."
       }
     ],
-    "write_authority": "stoneage-rebuild main remains canonical for PET research; stoneage-pet is a verified public mirror; no cutover"
+    "write_authority": "stoneage-rebuild main remains canonical for PET research; stoneage-pet is a verified public mirror; no cutover",
+    "migration_scope_audit": {
+      "source_commit": "6b99a99b1384e822f97e7cc5e565d06393e891d0",
+      "source_tree": "053bef1242bcd0f0fe2344aedcbe8cc5debadf4f",
+      "method": "Six disjoint path-prefix families, not complete dependency closure, not permission to bulk copy",
+      "candidate_paths": 1641,
+      "candidate_bytes": 76687042,
+      "same_path_identical": 10,
+      "same_path_conflicting": 0,
+      "other_candidate_paths": 1631,
+      "groups": [
+        {
+          "prefix": "research/pets/",
+          "paths": 348,
+          "same_path_identical": 4
+        },
+        {
+          "prefix": "docs/pets/",
+          "paths": 341,
+          "same_path_identical": 0
+        },
+        {
+          "prefix": "docs/continuity/STONEAGE-PET",
+          "paths": 372,
+          "same_path_identical": 5
+        },
+        {
+          "prefix": "tools/stoneage_pet",
+          "paths": 219,
+          "same_path_identical": 1
+        },
+        {
+          "prefix": "tests/test_stoneage_pet",
+          "paths": 212,
+          "same_path_identical": 0
+        },
+        {
+          "prefix": ".github/workflows/pet",
+          "paths": 149,
+          "same_path_identical": 0
+        }
+      ],
+      "note": "Candidate mirror history outside main is not in these counts. Do not blindly copy all 1631; classify active dependencies, historic archive, shared tools and restricted bytes; keep historical read-only references."
+    }
   },
   "assets": {
     "repository": "chinaneedM/stoneage-assets",
@@ -51,7 +104,10 @@
     "verified_synthetic_bytes": 256,
     "actual_original_or_derived_resource_bytes_migrated": 0,
     "large_binary_transport_verified": false,
-    "owner_controlled_private_custody_verified": false
+    "owner_controlled_private_custody_verified": false,
+    "external_package_references": 3,
+    "external_package_bytes": 389833268,
+    "external_package_note": "Three additional indexed R121/R123/R124 package references, not independent content size; overlaps possible; not migrated."
   },
   "work_reuse": {
     "ledger": "research/recovered/STONEAGE-WORK-REUSE-LEDGER-R1.json",
@@ -60,5 +116,49 @@
   },
   "pet_active": true,
   "npc_locked": true,
-  "library_cleanup_performed": false
+  "library_cleanup_performed": false,
+  "active_blockers": [
+    {
+      "id": "MIGRATION-AUTHORITY",
+      "priority": "P0_MIGRATION",
+      "state": "OPEN",
+      "root_cause": "Selected mirrors and original governance CI depend on main, full active dependency closure/cutover not verified.",
+      "blocks": [
+        "migration_completion",
+        "write_authority_cutover",
+        "deletion"
+      ],
+      "next": "Identify active PET dependency closure and rights-safe content; move only required unique files; test against pinned inputs; single-writer cutover and rollback check. No blind history duplication."
+    },
+    {
+      "id": "ASSET-CUSTODY",
+      "priority": "P0_STORAGE",
+      "state": "OWNER_DESTINATION_REQUIRED",
+      "root_cause": "Public repo index does not provide independent private custody; no selected authorized owner-controlled storage target for restricted game assets.",
+      "blocks": [
+        "asset_migration_completion",
+        "library_cleanup"
+      ],
+      "next": "Owner selects a private local or private cloud destination. Check transfer on one exact existing package, verify access/permissions and SHA256 readback, then batch by unique hash; no public proprietary payload, paid services or deletion."
+    },
+    {
+      "id": "BROWSER-DELIVERY",
+      "priority": "DEFERRED_DELIVERY",
+      "state": "KNOWN_ENVIRONMENT_RESTRICTION",
+      "root_cause": "Managed browser URL policy; optional viewer not restoration prerequisite under section 35.",
+      "blocks": [
+        "final_actual_runtime_acceptance"
+      ],
+      "next": "Authorized actual runtime at consolidated Windows delivery; no identical browser retries."
+    }
+  ],
+  "workflow_policy": {
+    "revision": "owner-efficiency-r1-20261129",
+    "priority": "Resolve critical engineering blockers at discovery; no accumulation of silent debt.",
+    "unit": "One bounded material outcome per work unit, with reusable evidence and exact acceptance.",
+    "reuse": "Check existing receipts, registry, hash inventory and work ledger before retrieval/extraction; do not rerun unchanged verified or blocked work.",
+    "documentation": "One structured receipt per substantive result; brief protocol pointer; no separate progress-only artifacts or duplicate packages.",
+    "exceptions": "External missing evidence remains explicit unknown; fixed retry/stop condition, resume only on new evidence; do not confuse evidence gap with engineering defect.",
+    "migration": "Prioritize migration completion; do not initiate unrelated pet work until active migration closure or explicit owner destination dependency is isolated. No destructive moves or authority changes without verification."
+  }
 }
