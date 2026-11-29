@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.repository_dependency_lock.r1",
-  "status": "PUBLIC_SAFE_MIRROR_VERIFIED_NOT_CUTOVER",
+  "status": "OPERATIONAL_PET_WRITER_ACTIVE_PENDING_PLATFORM_ENFORCEMENT_AND_PRIVATE_CUSTODY",
   "governance": {
     "repository": "chinaneedM/stoneage-rebuild",
     "main_commit": "def74cf76f612c430378b9372c2a51c868e8e809",
@@ -10,8 +10,8 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "96036a63f6fbed61f848449a7d02aab08f34ae75",
-    "tree": "e7d45571632acfac46619a276e23aef58f95ba8b",
+    "commit": "121f5cfa4830d727a5c994082410cd305c84d9a0",
+    "tree": "c25a70c6387d29784ec3dc019ff55412dc5b495a",
     "verified_source_files": 91,
     "supporting_readme_manifest_files": 7,
     "verified_source_bytes": 629463,
@@ -49,7 +49,7 @@
         "acceptance": "Exact Git path/blob/size match verified; prior destination files preserved; accepted main research evidence only, no module acceptance."
       }
     ],
-    "write_authority": "stoneage-rebuild main remains canonical for PET research; stoneage-pet is a verified public mirror; no cutover",
+    "write_authority": "stoneage-pet main is the single operational writer for new PET-owned research/code/evidence; stoneage-rebuild main is governance/shared-tool writer and immutable PET historical archive. No parallel PET evidence writes.",
     "migration_scope_audit": {
       "source_commit": "6b99a99b1384e822f97e7cc5e565d06393e891d0",
       "source_tree": "053bef1242bcd0f0fe2344aedcbe8cc5debadf4f",
@@ -363,22 +363,32 @@
       "write_authority_cutover": false
     },
     "authority_transition": {
-      "state": "PREPARED_NOT_ACTIVE",
-      "current_writer": "chinaneedM/stoneage-rebuild",
+      "state": "ACTIVE",
+      "current_writer": "chinaneedM/stoneage-pet",
       "proposed_writer": "chinaneedM/stoneage-pet",
       "rollback_anchor": {
         "governance_commit": "1b1f36c3b29b4d8b4f3c3266c0ce8790b3460286",
         "pet_commit": "e54df8167b7d65373eb9d2742e5062055a8b3854"
       },
       "guard": "tools/stoneage_pet_write_authority_guard.py",
-      "guard_mode": "Prepared guard verified PR782 11/11; actual writer still governance; PET native contextual pilot verified. No server-required check access.",
+      "guard_mode": "Operational PET path freeze based on accepted base lock; CI guard verified; GitHub required check/branch protection not verified.",
       "branch_protection_access": "403_NOT_VERIFIED",
       "frozen_candidate_prs": [
         767,
         768
       ],
       "obsolete_candidate_pr": 777,
-      "shared_tools_remain_governance": true
+      "shared_tools_remain_governance": true,
+      "activation": {
+        "governance_base": "9f5ff935f1a12553b938b6368161a92e2d84ac57",
+        "pet_commit": "121f5cfa4830d727a5c994082410cd305c84d9a0",
+        "pet_tree": "c25a70c6387d29784ec3dc019ff55412dc5b495a",
+        "actual_intake_pr": 8,
+        "scope": "PET-owned new research, evidence, and module-specific code. Existing immutable archive dependencies and historical candidate branches preserved; shared tools and governance remain in main.",
+        "rollback": "Separate governance-only PR changing state to ROLLBACK and current_writer to stoneage-rebuild, pin current PET HEAD and accepted evidence index; require reconciliation of all PET deltas since activation before resuming any main PET writes. No reset, deletion or overwrite of accepted evidence. Freeze new PET writes during rollback reconciliation.",
+        "rollback_test": "Guard synthetic rollback passed in PR782; no actual rollback executed.",
+        "server_enforcement_verified": false
+      }
     },
     "native_evidence_pilot": {
       "pr": 7,
@@ -402,6 +412,33 @@
       "new_historical_source_ingested": false,
       "source_scope_adapters_other_than_R25": false,
       "permanent_source_duplicates": 0
+    },
+    "native_evidence_actual_intake": {
+      "pr": 8,
+      "merge": "121f5cfa4830d727a5c994082410cd305c84d9a0",
+      "pr_head": "827f5b12a72d85615b65476ae68dbbb404d49fd7",
+      "run_id": 46249206717,
+      "job_id": 141303309436,
+      "conclusion": "success",
+      "index_path": "evidence/index-r1.json",
+      "index_blob": "c369ed68c2e49f091ab0f5c1b00290a36f959bf7",
+      "source_path": "evidence/sources/CN-20040117-17173-387688.json",
+      "source_blob": "56715b22f1ac728bd370a645fc6c91910382580a",
+      "source_url": "https://news.17173.com/z/stoneage/content/2004-1-17/n471_387688.html",
+      "source_date": "2004-01-17",
+      "source_grade": "DIRECT_CONTEMPORARY_PLAYER_CONTEXT_NOT_OPERATOR_MASTER",
+      "template_id": 335,
+      "actual_appended_entries": 1,
+      "context_positions": 25,
+      "gap_snapshot_positions": 14,
+      "total_positions": 39,
+      "source_scoped_template_keys": 14,
+      "strict_acquisition_gaps_remaining": 14,
+      "official_closures": 0,
+      "tests": "4/4 PASS",
+      "duplicate_archive_payloads": 0,
+      "source_registry_search": "bounded registry and eleven relevant receipts; not exhaustive",
+      "new_source_payload_is_derived_summary_only": true
     }
   },
   "assets": {
@@ -431,14 +468,13 @@
     {
       "id": "MIGRATION-AUTHORITY",
       "priority": "P0_MIGRATION",
-      "state": "OPEN",
-      "root_cause": "All prior active read and maintenance replays and prepared governance guard passed; PET-native contextual R25 pilot query and append-only checks passed with actual accepted source receipts. New historical source intake has not been exercised beyond synthetic append; broader source scope and actual writer activation/rollback remain open. Branch protection read 403.",
+      "state": "OPERATIONAL_SWITCH_CANDIDATE_PLATFORM_ENFORCEMENT_UNVERIFIED",
+      "root_cause": "Actual PET-native source append passed. This lock activates the single operational writer on merge; no verified platform-required branch protection (403). Actual rollback not executed; non-R25 adapters require bounded validation as needed.",
       "blocks": [
-        "migration_completion",
-        "write_authority_cutover",
-        "deletion"
+        "claim_of_platform_enforced_freeze",
+        "destructive_cleanup"
       ],
-      "next": "Resume bounded genuine new source evidence for active PET residual scope, use existing verified native context lane where applicable and add only necessary source-scope adapter. Verify real new public-safe source delta (not re-indexing old evidence), then controlled governance-only activation with rollback and clear enforced-settings boundary. No repeat of old verified scopes."
+      "next": "After this governance-only PR merges, verify accepted main lock and guard behavior on actual base; continue new PET research in stoneage-pet only. Owner may verify branch protection/required check settings separately. New source scope requires minimal qualified adapter; do not reopen already verified migration or copy old archive. Rollback only through explicit reconciled governance transition; never delete accepted evidence."
     },
     {
       "id": "ASSET-CUSTODY",
