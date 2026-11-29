@@ -283,5 +283,20 @@
     "result_ref": "docs/continuity/STONEAGE-PET-R25-RESIDUAL-SOURCE-DELTA2-20261129.md",
     "remaining_scope": "Six contextual rows, 14 strict gaps remain; two snake element conflicts and one catalogue panel conflict; no official closures",
     "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION; NEW_FIELD_SCOPE"
+  },
+  {
+    "work_key": "4906b3423683a300669484d88b488820331f71d3ade131a846b3418a21e4a5be",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R25-V3-overlay",
+      "source_sha256": "9985c4818d00bc31dc7a369cdabc72a0d06f0ae159a0f134e5a7d18caa720354",
+      "operation": "residual_acquisition_documentary_review",
+      "scope": "R25-V3:116,130,147,822;Nox_catalogue_panel_and_fourteen_row_consolidation",
+      "method_revision": "r25-source-delta-3-20261129"
+    },
+    "status": "PARTIAL",
+    "result_ref": "docs/continuity/STONEAGE-PET-R25-RESIDUAL-SOURCE-DELTA3-20261129.md",
+    "remaining_scope": "All 14 strict acquisition gaps remain. One additional catalogue panel and element witness, three no new qualified context; consolidate prior passes and stop repetitive name queries.",
+    "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION; NEW_FIELD_SCOPE"
   }
 ]
