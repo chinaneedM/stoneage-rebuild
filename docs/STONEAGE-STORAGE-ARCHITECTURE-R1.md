@@ -33,3 +33,10 @@ Actually retrieved R121/R123/R124 overlay. SHA-256 and ZIP CRC passed for all th
 
 ## 5. Continuity
 Main remains authority. PR767 R124 and PR768 retained unmerged, main R23. Architecture PR is separate; no pet acceptance implied. Pin a new dependency lock only after new repos actually exist. Current archive blob c89e0e33537990aa2132b47c40fef49a985a935c (2709173 bytes) immutable. Stage A 7 PARTIAL+2 OPEN, Stage B/wiki GATED, R79 paused, overall UNKNOWN. NEXT owner repository creation and access check; no migration completed.
+
+
+## 6. Public repository supersession and access gate (owner confirmation)
+
+Both new repositories actually exist and are public. The earlier proposed private visibility of stoneage-assets is superseded. It holds only public-safe manifests, independently authored tools and redistribution-authorized objects. Restricted originals must be held outside public Git, with lawful custody, exact hash references and independent backup; owner-assisted local storage is an option but not yet verified. No public repository receives prohibited assets or secrets. Do not silently publish encrypted proprietary archives. No paid service assumed.
+
+PET main initial HEAD 719945d17fa523ea1094a66dffed0b9b9bab35d7; assets main initial HEAD e57d88e5bbd0cb94776884c4dcfc06fffdc8fe58. Both contain README.md only. Account metadata says push/admin; actual PET tree write failed 403 from integration, so new repo installation access is not confirmed. Owner needs to add both repos to existing GitHub App authorization. No successful new-repo commit, no transfer, no deletion. First migration is previously public safe PET metadata and audit code mirrored at pinned R124 candidate SHA, followed by exact readback and tests. Preserve source branch until verified cutover, then designate a single write authority, not parallel divergent copies. For resource dedup and work dedup follow STONEAGE-MODULE-RESTORATION-WORKFLOW-R1.md. 

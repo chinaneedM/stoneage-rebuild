@@ -95,5 +95,29 @@
   },
   "pet": "ACTIVE",
   "npc": "LOCKED",
-  "next": "OWNER_CREATE_TWO_REPOS_AND_CONNECT_ACCESS"
+  "next": "OWNER_GRANT_APP_ACCESS_THEN_VERIFIED_PILOT",
+  "repository_access_update": {
+    "date": "2026-11-29",
+    "owner_confirmed_public": true,
+    "repositories": [
+      {
+        "name": "chinaneedM/stoneage-pet",
+        "id": "1476341031",
+        "visibility": "public",
+        "head": "719945d17fa523ea1094a66dffed0b9b9bab35d7",
+        "state": "README_ONLY",
+        "actual_write": "403_INTEGRATION_ACCESS_DENIED"
+      },
+      {
+        "name": "chinaneedM/stoneage-assets",
+        "id": "1476341326",
+        "visibility": "public",
+        "head": "e57d88e5bbd0cb94776884c4dcfc06fffdc8fe58",
+        "state": "README_ONLY",
+        "actual_write": "NOT_TESTED"
+      }
+    ],
+    "migration_verified": false,
+    "owner_action": "ADD_BOTH_TO_EXISTING_GITHUB_APP_INSTALLATION"
+  }
 }
