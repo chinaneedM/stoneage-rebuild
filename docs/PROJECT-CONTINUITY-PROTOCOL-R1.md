@@ -428,3 +428,8 @@ The owner explicitly directs that repeated personal browser tests are unnecessar
 ## 38. R25 fourteen-row consolidation and source-search stop condition — 2026-11-29
 
 [Source consolidation](continuity/STONEAGE-PET-R25-RESIDUAL-SOURCE-DELTA3-20261129.md). PR773 12/12 success merged bf740a7e45aedbff6c0aba04c4445d055fc8c6fe. Last four R25 strict gaps reviewed: Nox catalogue panel 54/9/9/6 all marginal compatible, capacity 5, elements supported by dated compilations; actual acquisition remains unknown. Other three lack new qualified context. All fourteen rows consolidated, no official closures or source-master acquisition; ledger 20. Do not repeat this bounded name search without genuinely new evidence. NEXT R124 high-version source-first residual queue and new original master sources; maintain R25 gaps and growth contradictions for targeted reopening. PET ACTIVE NPC LOCKED; CURRENT unchanged, browser deferred.
+
+
+## 39. R124 cross-region graphic ambiguity checkpoint — 2026-11-29
+
+[Crosscheck](continuity/STONEAGE-PET-R124-GRAPHIC-CROSSCHECK-20261129.md). PR774 12/12 merged edf94955d1a64990eb5f764cc49f44525a6b13f6. Verified private derived overlay hash/CRC; actual read-only replay 215 positions/60 groups: 7 CN-only, 1 equal candidate set, 52 overlapping but nonidentical sets; 149/155 TW carrier positions contain CN anchor, 6 sb.exe do not; 7 cross-group TW candidate graphic collisions. Preserve lane/program/ordinal, no automatic identity or field transfer, no official closures. Later indexed event/item leads unqualified and direct 403, private-server mirrors excluded. Ledger 22, no browser or repackaging. NEXT genuinely new source evidence across remaining R124 groups, maintain all unresolved official gaps. PET ACTIVE NPC LOCKED. CURRENT unchanged.
