@@ -1,0 +1,41 @@
+{
+  "schema": "stoneage.repository_dependency_lock.r1",
+  "status": "BOOTSTRAP_VERIFIED_NOT_CUTOVER",
+  "governance": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "main_base": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+    "architecture_previous_candidate": "486b34b1bb582d55e47f9fdbd72ecd9656b806d5"
+  },
+  "pet": {
+    "repository": "chinaneedM/stoneage-pet",
+    "commit": "955437c898b74d61ea6dc528507fd0a6266e0983",
+    "tree": "284fd04e1236794c707bf189f6012f25c48b2a14",
+    "manifest": "import-manifest.json",
+    "verified_imported_files": 62,
+    "source_repository": "chinaneedM/stoneage-rebuild",
+    "source_commit": "b0fd0f185a701f0d25240f8063f3413052549fe9",
+    "source_pr": 767,
+    "source_status": "UNMERGED_CANDIDATE",
+    "write_authority": "ORIGINAL_PET_CANDIDATE_UNTIL_EXPLICIT_CUTOVER",
+    "verified_imported_bytes": 382020,
+    "import_scope": "R94-R124 selected 61 derived continuity/evidence receipts plus R122 audit code",
+    "selected_batch_complete": true
+  },
+  "assets": {
+    "repository": "chinaneedM/stoneage-assets",
+    "commit": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382",
+    "tree": "f1dec4748cc6986189c09a623ac21f5c8457ecb0",
+    "manifest": "resource-index.json",
+    "verified_synthetic_bytes": 256,
+    "synthetic_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+    "actual_original_resources_migrated": 0,
+    "large_binary_transport_verified": false
+  },
+  "work_reuse": {
+    "ledger": "research/recovered/STONEAGE-WORK-REUSE-LEDGER-R1.json",
+    "records": 4,
+    "coverage": "BOUNDED_SEED_ONLY"
+  },
+  "pet_active": true,
+  "npc_locked": true
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "stoneage.storage_inventory.r1",
+  "date": "2026-11-29",
+  "status": "INVENTORY_AND_MEMBER_DEDUP_PILOT_ONLY",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "existing_pet_candidate": "b0fd0f185a701f0d25240f8063f3413052549fe9",
+  "library": {
+    "path_label": "StoneAge project folder",
+    "listing_complete": true,
+    "pages": 9,
+    "files": 1769,
+    "bytes": 18636711341,
+    "unknown_sizes": 0,
+    "zip_files": 602,
+    "zip_bytes": 18275836475,
+    "files_at_least_100000000_bytes": 76,
+    "filename_path_heuristic": {
+      "pet": {
+        "files": 417,
+        "bytes": 15288502084
+      },
+      "world": {
+        "files": 180,
+        "bytes": 658734581
+      },
+      "npc": {
+        "files": 41,
+        "bytes": 41566719
+      },
+      "other_uncertain": {
+        "files": 1131,
+        "bytes": 2647907957
+      }
+    },
+    "restricted_pem_count": 2,
+    "restricted_pem_contents_read": false
+  },
+  "pilot": {
+    "archives": [
+      {
+        "id": "R121",
+        "bytes": 194297784,
+        "sha256": "4d7add47f0bf7d9384823ab5d767d36fb51b15661449e10444aa65c39260a5ed",
+        "members": 49411,
+        "crc_pass": true
+      },
+      {
+        "id": "R123",
+        "bytes": 194908192,
+        "sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+        "members": 49414,
+        "crc_pass": true
+      },
+      {
+        "id": "R124_overlay",
+        "bytes": 627292,
+        "sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+        "members": 4,
+        "crc_pass": true
+      }
+    ],
+    "r121_r123_identical_member_sha256": 49411,
+    "r121_r123_identical_uncompressed_bytes": 497707065,
+    "r121_identical_compressed_member_bytes": 186564194,
+    "r123_added_members": 3,
+    "r124_overlay_conflicts": 0,
+    "full_library_dedup_savings": null
+  },
+  "repositories": [
+    {
+      "name": "chinaneedM/stoneage-rebuild",
+      "visibility": "public",
+      "state": "EXISTS",
+      "role": "GOVERNANCE"
+    },
+    {
+      "name": "chinaneedM/stoneage-pet",
+      "visibility": "public",
+      "state": "SELECTED_R94_R124_PUBLIC_BATCH_VERIFIED",
+      "role": "PET_CODE_QUALIFIED_METADATA",
+      "commit": "955437c898b74d61ea6dc528507fd0a6266e0983"
+    },
+    {
+      "name": "chinaneedM/stoneage-assets",
+      "visibility": "public",
+      "state": "BOOTSTRAPPED_VERIFIED_SYNTHETIC",
+      "role": "PUBLIC_RESOURCE_INDEX_AND_AUTHORIZED_OBJECTS",
+      "commit": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382"
+    }
+  ],
+  "migration": {
+    "objects_verified_at_destination": 63,
+    "public_derived_files_verified": 62,
+    "synthetic_test_objects_verified": 1,
+    "original_resources_verified": 0,
+    "source_files_deleted": 0,
+    "private_assets_published": false,
+    "billing_authorized": false,
+    "small_binary_transport_verified": true,
+    "large_binary_transport_verified": false,
+    "public_derived_bytes_verified": 382020
+  },
+  "pet": "ACTIVE",
+  "npc": "LOCKED",
+  "next": "REVIEW_REMAINING_SAFE_PUBLIC_PET_DEPENDENCIES_AND_RESTRICTED_RESOURCE_CUSTODY",
+  "repository_access_update": {
+    "date": "2026-11-29",
+    "owner_confirmed_public": true,
+    "repositories": [
+      {
+        "name": "chinaneedM/stoneage-pet",
+        "id": "1476341031",
+        "visibility": "public",
+        "head": "719945d17fa523ea1094a66dffed0b9b9bab35d7",
+        "state": "README_ONLY",
+        "actual_write": "403_INTEGRATION_ACCESS_DENIED"
+      },
+      {
+        "name": "chinaneedM/stoneage-assets",
+        "id": "1476341326",
+        "visibility": "public",
+        "head": "e57d88e5bbd0cb94776884c4dcfc06fffdc8fe58",
+        "state": "README_ONLY",
+        "actual_write": "NOT_TESTED"
+      }
+    ],
+    "migration_verified": false,
+    "owner_action": "ADD_BOTH_TO_EXISTING_GITHUB_APP_INSTALLATION",
+    "followup": {
+      "owner_granted": true,
+      "actual_pet_write_readback": "PASS",
+      "actual_assets_write_readback": "PASS",
+      "pet_head": "955437c898b74d61ea6dc528507fd0a6266e0983",
+      "assets_head": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "work_key": "751049bcab82e544b3acfda85b26c13bfe411443270a45a328593a97d0240907",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R121",
+      "source_sha256": "4d7add47f0bf7d9384823ab5d767d36fb51b15661449e10444aa65c39260a5ed",
+      "operation": "static_package_integrity",
+      "scope": "R122:3616_detail_targets;2583_bidirectional_edges;3603_hub_images;TW10_70236_frame_paths",
+      "method_revision": "r122"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-rebuild@e0b43164422f59873952614832dde8d47ce2b16c:docs/continuity/STONEAGE-PET-ATLAS-R122-PACKAGE-INTEGRITY-20261129.md",
+    "remaining_scope": "actual browser and user inspection are separate",
+    "reopen_trigger": "new input, integrity failure or independent acceptance"
+  },
+  {
+    "work_key": "e0eaecf5e54e5f042692d3007a796e67e374ae56c61b3081c5c666f9876fc11e",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R121",
+      "source_sha256": "4d7add47f0bf7d9384823ab5d767d36fb51b15661449e10444aa65c39260a5ed",
+      "operation": "real_browser_navigation_playback",
+      "scope": "R122:direct_file_and_loopback_navigation",
+      "method_revision": "chromium-144.0.7559.96-r122"
+    },
+    "status": "BLOCKED",
+    "result_ref": "chinaneedM/stoneage-rebuild@e0b43164422f59873952614832dde8d47ce2b16c:docs/continuity/STONEAGE-PET-ATLAS-R122-PACKAGE-INTEGRITY-20261129.md",
+    "remaining_scope": "real browser navigation and playback",
+    "reopen_trigger": "supported authorized browser environment or owner local test"
+  },
+  {
+    "work_key": "185b1ba4cc9a949e36eae6ed84b73ceced4e7892ad9b524910f935eb37d89e39",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R123",
+      "source_sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+      "operation": "residual_graphic_overlap_audit",
+      "scope": "R124:215_outside_documentary_union_vs_467_TW75_templates",
+      "method_revision": "r124"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-rebuild@b0fd0f185a701f0d25240f8063f3413052549fe9:research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+    "remaining_scope": "209 no overlap, six conflicts; original master and qualified fields still missing",
+    "reopen_trigger": "new qualified master or identity evidence"
+  },
+  {
+    "work_key": "cd948e176bb1cff9ff8cd0af0c6f9ec7c0dbc3d66422c1fa203af05c88b462ad",
+    "task": {
+      "module": "SHARED",
+      "source_identity": "atlas:R121",
+      "source_sha256": "4d7add47f0bf7d9384823ab5d767d36fb51b15661449e10444aa65c39260a5ed",
+      "operation": "member_sha256_comparison",
+      "scope": "R123:0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5;49411_same_name_members",
+      "method_revision": "storage-r1"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-rebuild@57b46017f7bf054fdb0e48b6f0ab1c10da4a2231:research/recovered/STONEAGE-STORAGE-INVENTORY-R1.json",
+    "remaining_scope": "exact whole Library dedup and backup not complete",
+    "reopen_trigger": "changed package or integrity failure"
+  }
+]
