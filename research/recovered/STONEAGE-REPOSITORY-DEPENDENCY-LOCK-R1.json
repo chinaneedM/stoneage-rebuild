@@ -10,8 +10,8 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "bdeb0752a4809f52ed584eebe365da01a094cf00",
-    "tree": "2244345b3ebfff4b598642ff790ec6a98e6c2393",
+    "commit": "6f8b4c3c0b887f2320fd224d9a78609fb1df522e",
+    "tree": "75af60627b56e97681d3263c015885c0e70f66ab",
     "verified_source_files": 91,
     "supporting_readme_manifest_files": 7,
     "verified_source_bytes": 629463,
@@ -141,6 +141,52 @@
       "private_archive_reconstruction": false,
       "browser_verified": false,
       "official_closures": 0
+    },
+    "r24_isolated_plan": {
+      "pr": 3,
+      "merge": "811b6d78f1c2b38365acd18d6f7fc17fd4dbd30a",
+      "pr_head": "673f89b6c0f74b911953a0bba113c0d53a1ebabb",
+      "run_id": 46245803267,
+      "job_id": 141292554962,
+      "conclusion": "success",
+      "manifest": "candidates/R24-CN85-remaining-501/manifest.json",
+      "manifest_blob": "c20bea28d60dc8fd9c8526128fa997d745729e0e",
+      "archive_commit": "cf0979818ea34605531f243a0f37233e8e91ec3c",
+      "archive_tree": "699aa68a05e3184da5ab89a5cf531241e9775b56",
+      "verified_code_files": 48,
+      "verified_data_files": 4,
+      "verified_bytes": 3025278,
+      "selected_groups": 501,
+      "previous_disjoint_groups": 1003,
+      "batches": 10,
+      "selection_sha256": "f0b69eb6a5d3d9078cb7672bd744ba098fa0a2ab4ca2819017a13cdaf0c936dd",
+      "key_pairs_sha256": "e90411d58c8e231037d3e47f720908ba6d6e5a7b4a1cf22f8c90a9dd1c26b8c4",
+      "existing_synthetic_selftests": "PASS",
+      "source_extraction_performed": false,
+      "full_export_runtime_verified": false
+    },
+    "r25_deterministic_chain": {
+      "pr": 4,
+      "merge": "6f8b4c3c0b887f2320fd224d9a78609fb1df522e",
+      "pr_head": "979c9172d45e3482b552b2c2da2d7f0bd028a10a",
+      "run_id": 46246258277,
+      "conclusion": "success",
+      "manifest": "candidates/R25-overlay-chain/manifest.json",
+      "manifest_blob": "a549588669c4586e9e4058f8d2cf9cb89234da86",
+      "replay_script_blob": "9ff777186632c9d2bb6f246012b68593b13db1ed",
+      "local_actual_reference_sha_crc": "4/4 PASS",
+      "original_member_byte_equality": "6/6 PASS",
+      "base_only_full_zip_reconstruction": "3/3 exact original SHA256 and byte lengths",
+      "archive_timestamp_defect": "Historical timestamps pinned; original recipes preserved; no duplicate packages published.",
+      "base_sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+      "reproducible_snapshot_bytes": 13738453,
+      "python": "3.13.5",
+      "zlib": "1.3.1",
+      "node": "22.16.0",
+      "private_payloads_added_to_git": 0,
+      "independent_custody_transfer": false,
+      "browser_verified": false,
+      "official_closures": 0
     }
   },
   "assets": {
@@ -171,13 +217,13 @@
       "id": "MIGRATION-AUTHORITY",
       "priority": "P0_MIGRATION",
       "state": "OPEN",
-      "root_cause": "R23 metadata replay gate passed with exact immutable inputs; R24/R25 private integration and remaining active modes/dependencies and controlled single-writer switch not verified.",
+      "root_cause": "R23 metadata replay, R24 isolated plan and R25 private base-only exact reconstruction passed. Remaining active CLI modes and controlled single-writer switch not verified; historical full source-export execution not repeated.",
       "blocks": [
         "migration_completion",
         "write_authority_cutover",
         "deletion"
       ],
-      "next": "R23 replay and R25 exact-byte/fixture migration gate passed. Next check material R24 integration and R25 private base reconstruction dependencies, remaining active CLI modes, then controlled single-writer switch. No repeat of R23 or R25 fixture replay absent changed inputs; private custody separate."
+      "next": "Classify active read/query and maintenance CLI modes versus frozen historical acquisition/export commands. Verify only material active modes and current dependency pins, then controlled single-writer cutover with rollback. R24 plan and R25 exact chain do not reopen absent changed input/integrity failure. No repeated original extraction. Private custody remains separate."
     },
     {
       "id": "ASSET-CUSTODY",
