@@ -10,8 +10,8 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "e7a9c5885a8987a0d8a46ca21a3ac85d3ea8b0ec",
-    "tree": "0c06ea14ef2c7c0f17dfc72bb6f461a2d995d31e",
+    "commit": "bdeb0752a4809f52ed584eebe365da01a094cf00",
+    "tree": "2244345b3ebfff4b598642ff790ec6a98e6c2393",
     "verified_source_files": 91,
     "supporting_readme_manifest_files": 7,
     "verified_source_bytes": 629463,
@@ -122,6 +122,25 @@
       "profile_supersessions_verified": 4,
       "permanent_archive_duplicates": 0,
       "full_authority_cutover": false
+    },
+    "r25_byte_correction": {
+      "previous_commit": "e7a9c5885a8987a0d8a46ca21a3ac85d3ea8b0ec",
+      "pr": 2,
+      "pr_head": "fb895d0bf5656f91f241e83fa13737d21b7512b2",
+      "run_id": 46245389293,
+      "job_id": 141291256626,
+      "conclusion": "success",
+      "manifest": "candidates/R25-overlay-chain/manifest.json",
+      "manifest_blob": "f74e748f426a93e8a3955de4bcc72607e8d860f9",
+      "raw_originals_reaccessed": 6,
+      "bytes_restored": 6,
+      "root_cause": "One final LF lost in each six imported text files; six raw originals independently materialized, full raw Git blob SHA matched reconstructed base64 blob, minus-LF hash matched previous target.",
+      "all_13_target_hash_and_size_gate": "PASS",
+      "other_seven_raw_reaccessed_this_turn": false,
+      "fixture_replay": "PASS; existing Node DOM doubles only",
+      "private_archive_reconstruction": false,
+      "browser_verified": false,
+      "official_closures": 0
     }
   },
   "assets": {
@@ -158,7 +177,7 @@
         "write_authority_cutover",
         "deletion"
       ],
-      "next": "Extend the existing dependency manifest only for material active R24/R25 and remaining CLI inputs; reuse immutable archive references and verified mirrors. Test relevant modes with qualified data; separate private custody dependency. Only then switch write authority with rollback. Do not repeat R23 replay absent changed inputs."
+      "next": "R23 replay and R25 exact-byte/fixture migration gate passed. Next check material R24 integration and R25 private base reconstruction dependencies, remaining active CLI modes, then controlled single-writer switch. No repeat of R23 or R25 fixture replay absent changed inputs; private custody separate."
     },
     {
       "id": "ASSET-CUSTODY",
