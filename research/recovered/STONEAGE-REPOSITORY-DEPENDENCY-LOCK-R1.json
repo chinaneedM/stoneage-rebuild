@@ -10,8 +10,8 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "e6ba852516fcd3e0cc8f044fc3a43ca07d15dd4c",
-    "tree": "006bc0bdea721ccb087570c38aad1cd5ec2e05a0",
+    "commit": "e54df8167b7d65373eb9d2742e5062055a8b3854",
+    "tree": "f5dc0876155ce40c63b604c1300fade04235286a",
     "verified_source_files": 91,
     "supporting_readme_manifest_files": 7,
     "verified_source_bytes": 629463,
@@ -211,8 +211,174 @@
       "representative_queries_passed": 7,
       "official_species_count": null,
       "official_closures": 0,
-      "maintenance_modes_verified": false,
+      "maintenance_modes_verified": true,
       "write_authority_cutover": false
+    },
+    "active_maintenance_replay": {
+      "pr": 6,
+      "merge": "e54df8167b7d65373eb9d2742e5062055a8b3854",
+      "pr_head": "8b8ec4f2e7130e632b7fe384b9a270fb1e562fa7",
+      "run_id": 46248197280,
+      "job_id": 141300068802,
+      "cli_regression_run_id": 46248197272,
+      "conclusion": "success",
+      "manifest": "imports/active-maintenance-dependencies-r1.json",
+      "manifest_blob": "ee01c839e953871eca307244643ae92223d21f6f",
+      "archive_commit": "1b1f36c3b29b4d8b4f3c3266c0ce8790b3460286",
+      "archive_tree": "23deb7a09802e842050b86cbda81e2d9801c44ac",
+      "additional_archive_files": 17,
+      "archive_files": 314,
+      "archive_bytes": 28049162,
+      "additional_active_code_files": 4,
+      "additional_active_code_bytes": 49958,
+      "active_code_files": 11,
+      "historical_helpers": [
+        {
+          "bytes": 3704,
+          "git_blob_sha": "a297d5126d04a1aa218ebbc53b90e64e3874b325",
+          "path": "tools/stoneage_cn50_spr_metadata.py"
+        },
+        {
+          "bytes": 8670,
+          "git_blob_sha": "2078c7a10496e16451fba2c8d366e16a9211dc3c",
+          "path": "tools/stoneage_cross_version_file_inventory.py"
+        },
+        {
+          "bytes": 13767,
+          "git_blob_sha": "ab0ba22857a2afb58e1aa656403b02021dfd66bd",
+          "path": "tools/stoneage_netpower_remote_iso_scan.py"
+        },
+        {
+          "bytes": 10283,
+          "git_blob_sha": "8bf79ef25b3c7af3da53b432233e0e1449c956b9",
+          "path": "tools/stoneage_original_observation_lab.py"
+        },
+        {
+          "bytes": 9480,
+          "git_blob_sha": "68025a57d9c707a0cad0c7362c3fe326974dc38e",
+          "path": "tools/stoneage_pet126k_cn50_original_exe_probe.py"
+        },
+        {
+          "bytes": 13275,
+          "git_blob_sha": "9a8f1bb72b868e76042084594506a52d9fa85bce",
+          "path": "tools/stoneage_pet126l_cn50_table_graphic_probe.py"
+        },
+        {
+          "bytes": 7233,
+          "git_blob_sha": "e2aa155a11b722e3e4ce7746886b7dcc095f59a0",
+          "path": "tools/stoneage_pet_high_first_cn50_catalog.py"
+        },
+        {
+          "bytes": 14748,
+          "git_blob_sha": "9cc0d3af8a9667a601fcf71d1ffb9d0ce81756ba",
+          "path": "tools/stoneage_pet_high_first_tw85_material.py"
+        },
+        {
+          "bytes": 14320,
+          "git_blob_sha": "265ada3515b586461c4ce58c1c1a5281a1f9b1ae",
+          "path": "tools/stoneage_pet_high_first_tw85_pixels.py"
+        },
+        {
+          "bytes": 9416,
+          "git_blob_sha": "ac985b0f7c50000d10f6021f627c3b8a91d288a6",
+          "path": "tools/stoneage_pet_high_first_tw85_residual.py"
+        },
+        {
+          "bytes": 4187,
+          "git_blob_sha": "b59307a81b24feb4f669217680e70907804f8c4c",
+          "path": "tools/stoneage_rd_codec.py"
+        },
+        {
+          "bytes": 12297,
+          "git_blob_sha": "7acf5f49446157ceecec5795b16b92a64bf3d689",
+          "path": "tools/stoneage_resource_probe.py"
+        },
+        {
+          "bytes": 4866,
+          "git_blob_sha": "e8157edb55e0c3e3267efd13f773f8c3b1b243c8",
+          "path": "tools/stoneage_scene07_independent_pixels.py"
+        },
+        {
+          "bytes": 12817,
+          "git_blob_sha": "d7fdcfa621aec429629f39dff5c578c294ae3e1e",
+          "path": "tools/stoneage_spr_probe.py"
+        },
+        {
+          "bytes": 4495,
+          "git_blob_sha": "e3561438d99f2c2c7c247e4dbd4cc04a0637ed1f",
+          "path": "tools/stoneage_tw10_preserved25_file_intersection.py"
+        },
+        {
+          "bytes": 15617,
+          "git_blob_sha": "b5db43d8009933d4136a1839a13677b0be22f0fe",
+          "path": "tools/stoneage_tw10_resource_metadata.py"
+        },
+        {
+          "bytes": 17204,
+          "git_blob_sha": "752ef7fb3738aed2ecb5034d9ffe2547443b6da4",
+          "path": "tools/stoneage_tw10_technical_probe.py"
+        },
+        {
+          "bytes": 12631,
+          "git_blob_sha": "a113d9c5b1b2a66b3bcf8cf7b5aa494c4f67a427",
+          "path": "tools/stoneage_tw2000_clean_client_acceptance.py"
+        },
+        {
+          "bytes": 14821,
+          "git_blob_sha": "7f549bf255779879b549131a05bbebed386f3a2a",
+          "path": "tools/stoneage_tw85_frame_bitmap_r29.py"
+        },
+        {
+          "bytes": 16734,
+          "git_blob_sha": "602cc2412938b56d8b21441f6102fb4257400b2c",
+          "path": "tools/stoneage_tw85_r30_preview.py"
+        },
+        {
+          "bytes": 7924,
+          "git_blob_sha": "81f050b2b0d28a747e444aab20895fc22d3da48a",
+          "path": "tools/stoneage_tw85_spr137_material_r28.py"
+        },
+        {
+          "bytes": 6611,
+          "git_blob_sha": "483495cb9ba8750f7d63ad11c33ea3ac65b1b579",
+          "path": "tools/stoneage_wayi85_installshield_payload.py"
+        },
+        {
+          "bytes": 10529,
+          "git_blob_sha": "a036aa38751dad9c3090b78e45b9089613048edf",
+          "path": "tools/stoneage_wayi85_sixpart_acquisition.py"
+        }
+      ],
+      "legacy_queue": 3015,
+      "current_queue": 3563,
+      "lookup_occurrences": 5924,
+      "matrix_bytes": 65087,
+      "matrix_git_blob": "8a3694119db2c0b83dbe6b0c54fc7d912a8493c6",
+      "matrix_exact": true,
+      "replay_elapsed_seconds": 4.7,
+      "old_run_id": 46247540742,
+      "old_run_stop_verified": false,
+      "performance_correction": "Avoid whole-tree ls-tree -l size queries in sparse checkout, verify staged sizes and blobs, stage logs, 90s subprocess and 8m CI timeouts. New gate success; old runner root cause not independently confirmed.",
+      "official_closures": 0,
+      "write_authority_cutover": false
+    },
+    "authority_transition": {
+      "state": "PREPARED_NOT_ACTIVE",
+      "current_writer": "chinaneedM/stoneage-rebuild",
+      "proposed_writer": "chinaneedM/stoneage-pet",
+      "rollback_anchor": {
+        "governance_commit": "1b1f36c3b29b4d8b4f3c3266c0ce8790b3460286",
+        "pet_commit": "e54df8167b7d65373eb9d2742e5062055a8b3854"
+      },
+      "guard": "tools/stoneage_pet_write_authority_guard.py",
+      "guard_mode": "test candidate policy only; governance remains writer until explicit lock switch",
+      "branch_protection_access": "403_NOT_VERIFIED",
+      "frozen_candidate_prs": [
+        767,
+        768
+      ],
+      "obsolete_candidate_pr": 777,
+      "shared_tools_remain_governance": true
     }
   },
   "assets": {
@@ -243,13 +409,13 @@
       "id": "MIGRATION-AUTHORITY",
       "priority": "P0_MIGRATION",
       "state": "OPEN",
-      "root_cause": "R23 metadata, R24 isolated plan, R25 private base-only reconstruction and all active source lookup read modes passed. Maintenance gap queue/final review matrix and controlled single-writer switch with rollback remain unverified; historical source exports not repeated.",
+      "root_cause": "Active PET metadata/query/maintenance, R24 plan and R25 deterministic private reconstruction verified. Single-writer cutover and rollback not executed. PET mutable new evidence and manifest evolution need explicit destination flow; branch protection read denied by connector 403.",
       "blocks": [
         "migration_completion",
         "write_authority_cutover",
         "deletion"
       ],
-      "next": "Migrate and verify material maintenance gap queue, whole-module review and final review matrix dependency closure (reuse active CLI pins). Exact original matrix regeneration required; then controlled single-writer cutover and rollback. Do not repeat unchanged R23/R24/R25 or read-mode checks. Keep restricted custody separate."
+      "next": "Validate prepared governance PET path freeze gate and rollback/authorization protocol; create PET-native append-only evidence/manifest update contract and verify a real new evidence delta without rewriting archived inputs before final cutover. Freeze only module-owned paths, preserve shared/governance writes and immutable old candidate PRs. No claim of server-required checks unless owner verifies settings."
     },
     {
       "id": "ASSET-CUSTODY",
