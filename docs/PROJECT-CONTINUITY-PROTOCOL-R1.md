@@ -387,7 +387,7 @@ PET main 955437c898b74d61ea6dc528507fd0a6266e0983/tree 284fd04e1236794c707bf189f
 
 ## 33. Storage architecture merge and R24/R25 safe migration — 2026-11-29
 
-PR #769 was merged to main as def74cf76f612c430378b9372c2a51c868e8e809. The targeted work-reuse ledger CI and all observed PR checks passed. The 2.7 MB CURRENT-STATE.md archive remains byte-identical at the pinned original blob c89e0e33537990aa2134b47c40fef49a985a935c (actual SHA c89e0e33537990aa2134b47c40fef49a985a935c); no rewrite or replacement.
+PR #769 was merged to main as def74cf76f612c430378b9372c2a51c868e8e809. The targeted work-reuse ledger CI and all observed PR checks passed. The 2.7 MB CURRENT-STATE.md archive remains byte-identical at the pinned original blob c89e0e33537990aa2132b47c40fef49a985a935c (actual SHA c89e0e33537990aa2132b47c40fef49a985a935c); no rewrite or replacement.
 
 Owner-approved public PET and ASSETS repositories have verified write/readback. PET main 46643c158c699b7bf7bdc4bb6c39b42d4342d053 contains 81 source payload files / 562501 bytes: 62 selected R94–R124 reports/receipts and R122 audit code, six R24 candidate report/tool/receipts, and thirteen R25 scripts/tests/fixtures/receipts. All 19 R24/R25 Library items were read back and compared byte-for-byte; the R24 report/tool also match the exact source Git blob SHAs. Supporting README/manifests are six additional files. No full R24/R25 ZIP snapshot or game asset bytes were uploaded. PET remains a mirror; governance main is still canonical, no authority cutover.
 

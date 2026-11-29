@@ -54,7 +54,7 @@ PET main 955437c898b74d61ea6dc528507fd0a6266e0983 contains all 61 selected R94�
 
 ## 8. Verified R1 storage rollout — 2026-11-29
 
-PR769 merged at def74cf76f612c430378b9372c2a51c868e8e809; targeted work-reuse CI passed. Current immutable archive remains blob c89e0e33537990aa2134b47c40fef49a985a935c (2709173 bytes).
+PR769 merged at def74cf76f612c430378b9372c2a51c868e8e809; targeted work-reuse CI passed. Current immutable archive remains blob c89e0e33537990aa2132b47c40fef49a985a935c (2709173 bytes).
 
 PET main 46643c158c699b7bf7bdc4bb6c39b42d4342d053 has 81 source payload files (562501 bytes) and six support README/manifests. These comprise the verified R94–R124 batch (62), R24 report/tool/receipts (6) and R25 recipes/fixtures/receipts (13). All R24/R25 Library source items were re-read and compared exactly with destination. No full ZIP or proprietary game asset bytes were published. Governance main remains the canonical PET write authority; PET is a verified mirror only.
 
