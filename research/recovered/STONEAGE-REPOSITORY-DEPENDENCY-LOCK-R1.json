@@ -10,8 +10,8 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "e54df8167b7d65373eb9d2742e5062055a8b3854",
-    "tree": "f5dc0876155ce40c63b604c1300fade04235286a",
+    "commit": "96036a63f6fbed61f848449a7d02aab08f34ae75",
+    "tree": "e7d45571632acfac46619a276e23aef58f95ba8b",
     "verified_source_files": 91,
     "supporting_readme_manifest_files": 7,
     "verified_source_bytes": 629463,
@@ -371,7 +371,7 @@
         "pet_commit": "e54df8167b7d65373eb9d2742e5062055a8b3854"
       },
       "guard": "tools/stoneage_pet_write_authority_guard.py",
-      "guard_mode": "test candidate policy only; governance remains writer until explicit lock switch",
+      "guard_mode": "Prepared guard verified PR782 11/11; actual writer still governance; PET native contextual pilot verified. No server-required check access.",
       "branch_protection_access": "403_NOT_VERIFIED",
       "frozen_candidate_prs": [
         767,
@@ -379,6 +379,29 @@
       ],
       "obsolete_candidate_pr": 777,
       "shared_tools_remain_governance": true
+    },
+    "native_evidence_pilot": {
+      "pr": 7,
+      "merge": "96036a63f6fbed61f848449a7d02aab08f34ae75",
+      "pr_head": "bf44422e691c63b0e8d0f4f6f8182cf9da43af83",
+      "run_id": 46248742836,
+      "job_id": 141301824113,
+      "conclusion": "success",
+      "index_path": "evidence/index-r1.json",
+      "index_blob": "3138916adbd425a754cb6cd23923948d9ca5328d",
+      "scope": "R25_TW75_CLAIMED_TEMPLATE_ACQUISITION",
+      "existing_source_receipts": 3,
+      "source_array_entries": 4,
+      "context_positions": 24,
+      "gap_snapshot_positions": 14,
+      "source_scoped_template_keys": 14,
+      "official_acquisition_closures": 0,
+      "actual_query_template": 115,
+      "append_only_bootstrap": "PASS",
+      "negative_and_synthetic_append_tests": "4/4 PASS",
+      "new_historical_source_ingested": false,
+      "source_scope_adapters_other_than_R25": false,
+      "permanent_source_duplicates": 0
     }
   },
   "assets": {
@@ -409,13 +432,13 @@
       "id": "MIGRATION-AUTHORITY",
       "priority": "P0_MIGRATION",
       "state": "OPEN",
-      "root_cause": "Active PET metadata/query/maintenance, R24 plan and R25 deterministic private reconstruction verified. Single-writer cutover and rollback not executed. PET mutable new evidence and manifest evolution need explicit destination flow; branch protection read denied by connector 403.",
+      "root_cause": "All prior active read and maintenance replays and prepared governance guard passed; PET-native contextual R25 pilot query and append-only checks passed with actual accepted source receipts. New historical source intake has not been exercised beyond synthetic append; broader source scope and actual writer activation/rollback remain open. Branch protection read 403.",
       "blocks": [
         "migration_completion",
         "write_authority_cutover",
         "deletion"
       ],
-      "next": "Validate prepared governance PET path freeze gate and rollback/authorization protocol; create PET-native append-only evidence/manifest update contract and verify a real new evidence delta without rewriting archived inputs before final cutover. Freeze only module-owned paths, preserve shared/governance writes and immutable old candidate PRs. No claim of server-required checks unless owner verifies settings."
+      "next": "Resume bounded genuine new source evidence for active PET residual scope, use existing verified native context lane where applicable and add only necessary source-scope adapter. Verify real new public-safe source delta (not re-indexing old evidence), then controlled governance-only activation with rollback and clear enforced-settings boundary. No repeat of old verified scopes."
     },
     {
       "id": "ASSET-CUSTODY",
