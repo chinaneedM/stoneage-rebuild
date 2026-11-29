@@ -1,0 +1,30 @@
+name: StoneAge work reuse ledger R1
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_work_reuse_gate.py'
+      - 'research/recovered/STONEAGE-WORK-REUSE-LEDGER-R1.json'
+      - 'tests/test_stoneage_work_reuse_ledger.py'
+      - '.github/workflows/work-reuse-ledger-r1.yml'
+  push:
+    branches: [storage-architecture-r1-20261129]
+    paths:
+      - 'tools/stoneage_work_reuse_gate.py'
+      - 'research/recovered/STONEAGE-WORK-REUSE-LEDGER-R1.json'
+      - 'tests/test_stoneage_work_reuse_ledger.py'
+      - '.github/workflows/work-reuse-ledger-r1.yml'
+permissions:
+  contents: read
+jobs:
+  deterministic-ledger-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify ledger decisions
+        run: python -m unittest discover -s tests -p 'test_stoneage_work_reuse_ledger.py' -v
+      - name: Verify deterministic gate self-test
+        run: python tools/stoneage_work_reuse_gate.py --selftest
