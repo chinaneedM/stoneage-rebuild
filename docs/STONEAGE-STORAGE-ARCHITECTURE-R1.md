@@ -1,0 +1,35 @@
+# StoneAge durable multi-repository architecture R1
+
+**2026-11-29 — User approved architecture; implementation and data migration NOT COMPLETE.** This infrastructure supersedes the repeated full-atlas Library snapshot practice. It does not change historical scope, evidence levels, module closure or copyright controls.
+
+## 1. Repository topology
+- `chinaneedM/stoneage-rebuild` (existing public): project constitution, continuity, historical chronology, common ID schemas, source registry, cross-module references, immutable dependency lock and integration validation. Existing history remains intact.
+- `chinaneedM/stoneage-pet` (proposed public): PET module schema, qualified redistributable metadata, code, tests, atlas generator and source-qualified field indices. First pilot only. No historical proprietary images or source clients.
+- `chinaneedM/stoneage-assets` (proposed **private**): resource manifest, access policy, immutable content-addressed objects only where lawful custody/hosting is established, package recipes and validation receipts. Restricted originals must not be public or copied to Git without rights review. Secrets/keys are managed outside Git; encrypted bytes do not become public-safe merely by encryption. If a resource cannot lawfully or technically reside in GitHub, retain it in an authorized private local/off-Git object store with a verified manifest and independent backup.
+- Future repositories stoneage-npc, stoneage-equipment, stoneage-world, stoneage-quest, stoneage-gameplay and application repositories are deferred until needed and explicitly allowed under the existing module gate. No premature creation of all modules.
+- Cross-repository dependency keys: repository full name, immutable commit SHA, manifest version, stable research ID, source version key, object SHA-256 and size. No branch-tip-only production dependency. Distinguish source identities and official entities.
+
+## 2. Storage constraints and policy
+GitHub ordinary Git rejects files >100 MiB; push limit 2 GiB. GitHub recommends small repositories (ideally <1 GB, strongly recommends <5 GB); Git LFS Free account has 10 GiB storage and 10 GiB monthly bandwidth, shared across repositories. Splitting repositories is modularity, not quota evasion; no paid plan or bulk LFS adoption assumed. Official documentation:
+- https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+- https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits
+- https://docs.github.com/en/billing/concepts/product-billing/git-lfs
+
+Use exact SHA-256 content identity for deduplication, retain original container digest and member metadata. Do not confuse same member content with exact same ZIP container: reassembled ZIP bytes may differ from original; preserve original containers if required for provenance/custody. For additive derived archives, retain independently reconstructable recipes and prior version manifests; do not store each full snapshot again. No bulk copying 18 GB of duplicate data. Preserve original acquisition receipts, encryption/decoder dependencies and license/permission. Never commit keys, access tokens, credentials, private keys or personal saved-state data. Do not use public Actions artifacts as private object storage. Private hosting does not itself confer rights. No user data deletion or billing changes.
+
+## 3. Initial inventory and validated pilot
+See machine-readable aggregate `research/recovered/STONEAGE-STORAGE-INVENTORY-R1.json`. Full recursive Library listing /石器时代: 1,769 files across 9 pages, 18,636,711,341 bytes. 602 ZIPs / 18,275,836,475 bytes; 76 files >=100,000,000 bytes. PET-labelled names/paths 417 files /15,288,502,084 bytes. Filename categories are provisional, not content/rights classification. Two PEM files flagged for special custody, contents not accessed. No deletion, upload of private assets to Git, or full exact deduplication yet.
+
+Actually retrieved R121/R123/R124 overlay. SHA-256 and ZIP CRC passed for all three. All 49,411 R121 members SHA-256 equal to R123 same-name members (497,707,065 uncompressed bytes; 186,564,194 compressed member bytes in R121). R123 adds three members, R124 overlay four with zero path conflicts. This supports baseline + additive overlays at member-content level only; original containers' hashes are separate; savings across all Library unmeasured. No new pet data. 
+
+## 4. Migration gates
+1. Owner creates first two repositories and grants connector access. Verify actual visibility, permissions, default HEAD and absence of conflicting contents. Current tool can edit existing repos but exposes no create-repository operation or verified large binary transport; do not pretend creation/transport succeeded.
+2. Build private inventory by exact content hash and source provenance, classify every object as ORIGINAL_RETAIN, DERIVED_REBUILDABLE, REDUNDANT_CONFIRMED, RESTRICTED_SECRET_EXTERNAL, or UNCLASSIFIED_HOLD. Unknown -> hold. Private manifest includes all filenames/locators; public only safe aggregate/derived receipts. Keep object ids stable.
+3. Test harmless synthetic data end to end, including retrieval from destination using independent method, digest/size check, access denial from public context, no secret exposure, no billing. If transfer not supported, owner-assisted local workflow (official Git/Git LFS within checked quotas or authorized external store).
+4. Pilot migrate PET safe code/data into new public module; retain main source paths and commit history; compare exact source blob and run same tests from pinned refs. Separate authorized restricted originals from rebuildable atlas; create baseline and overlay chain. No source deletion yet.
+5. Migrate batch by batch. Validate each object by independent download SHA256, size, dependency graph and replay of relevant derived views. Mark verified only for actual retrieved bytes. Reconcile unique/duplicate counts, maintain independent backup. Any source unavailable or rights unclear stays HOLD. 
+6. Cleanup only after verified migration and restoration, retention review and separate explicit approval for destructive operation. Keep at least independent backup of irreplaceable original bytes. No automatic deletion.
+7. Finish storage infrastructure, then return to PET R124 residual field/asset/browser gates; NPC locked. 
+
+## 5. Continuity
+Main remains authority. PR767 R124 and PR768 retained unmerged, main R23. Architecture PR is separate; no pet acceptance implied. Pin a new dependency lock only after new repos actually exist. Current archive blob c89e0e33537990aa2132b47c40fef49a985a935c (2709173 bytes) immutable. Stage A 7 PARTIAL+2 OPEN, Stage B/wiki GATED, R79 paused, overall UNKNOWN. NEXT owner repository creation and access check; no migration completed.

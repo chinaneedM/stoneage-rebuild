@@ -1,0 +1,99 @@
+{
+  "schema": "stoneage.storage_inventory.r1",
+  "date": "2026-11-29",
+  "status": "INVENTORY_AND_MEMBER_DEDUP_PILOT_ONLY",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "existing_pet_candidate": "b0fd0f185a701f0d25240f8063f3413052549fe9",
+  "library": {
+    "path_label": "StoneAge project folder",
+    "listing_complete": true,
+    "pages": 9,
+    "files": 1769,
+    "bytes": 18636711341,
+    "unknown_sizes": 0,
+    "zip_files": 602,
+    "zip_bytes": 18275836475,
+    "files_at_least_100000000_bytes": 76,
+    "filename_path_heuristic": {
+      "pet": {
+        "files": 417,
+        "bytes": 15288502084
+      },
+      "world": {
+        "files": 180,
+        "bytes": 658734581
+      },
+      "npc": {
+        "files": 41,
+        "bytes": 41566719
+      },
+      "other_uncertain": {
+        "files": 1131,
+        "bytes": 2647907957
+      }
+    },
+    "restricted_pem_count": 2,
+    "restricted_pem_contents_read": false
+  },
+  "pilot": {
+    "archives": [
+      {
+        "id": "R121",
+        "bytes": 194297784,
+        "sha256": "4d7add47f0bf7d9384823ab5d767d36fb51b15661449e10444aa65c39260a5ed",
+        "members": 49411,
+        "crc_pass": true
+      },
+      {
+        "id": "R123",
+        "bytes": 194908192,
+        "sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+        "members": 49414,
+        "crc_pass": true
+      },
+      {
+        "id": "R124_overlay",
+        "bytes": 627292,
+        "sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+        "members": 4,
+        "crc_pass": true
+      }
+    ],
+    "r121_r123_identical_member_sha256": 49411,
+    "r121_r123_identical_uncompressed_bytes": 497707065,
+    "r121_identical_compressed_member_bytes": 186564194,
+    "r123_added_members": 3,
+    "r124_overlay_conflicts": 0,
+    "full_library_dedup_savings": null
+  },
+  "repositories": [
+    {
+      "name": "chinaneedM/stoneage-rebuild",
+      "visibility": "public",
+      "state": "EXISTS",
+      "role": "GOVERNANCE"
+    },
+    {
+      "name": "chinaneedM/stoneage-pet",
+      "visibility": "public",
+      "state": "PENDING_OWNER_CREATION",
+      "role": "PET_CODE_QUALIFIED_METADATA"
+    },
+    {
+      "name": "chinaneedM/stoneage-assets",
+      "visibility": "private",
+      "state": "PENDING_OWNER_CREATION",
+      "role": "AUTHORIZED_RESTRICTED_CUSTODY_MANIFEST"
+    }
+  ],
+  "migration": {
+    "objects_verified_at_destination": 0,
+    "source_files_deleted": 0,
+    "private_assets_published": false,
+    "billing_authorized": false,
+    "transport_verified": false
+  },
+  "pet": "ACTIVE",
+  "npc": "LOCKED",
+  "next": "OWNER_CREATE_TWO_REPOS_AND_CONNECT_ACCESS"
+}
