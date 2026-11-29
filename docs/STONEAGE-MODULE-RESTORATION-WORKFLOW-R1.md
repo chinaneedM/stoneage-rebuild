@@ -30,3 +30,14 @@ Future modules apply the same sequence with module-specific field contracts: NPC
 
 ## 4. Current rollout
 Storage PR769, prior exact candidate 57b46017f7bf054fdb0e48b6f0ab1c10da4a2231 ten Actions success. Actual PET write denied 403; both repositories await connector access. Gate synthetic test is not retrospective indexing or evidence that repetition is eliminated. No data transfer/deletion, no main merge yet. NEXT after owner grant: test write/readback, import already-public R124 receipt/code, seed ledger from actual verified prior work and test cross-repo pins, then migrate lawful resources via dedup and backup.
+
+
+## 5. R24/R25 pilot lessons to carry into every later module
+
+- R24 extraction is a bounded source operation: 501 exact physical groups were disjoint from the prior 1003. Keep physical group identity, normalized names, named positions, and compatible routes as separate counts. Fourteen asset paths were reused only after hash verification; do not re-extract them. Preserve 64 ambiguous bitmap numbers for manual selection, two invalid-geometry rejects, and unresolved/sentinel grades. A static link check, Node VM/DOM-double logic test, real browser navigation/playback, and owner inspection are four distinct acceptance gates. Passing one never implies another.
+- R25 separates three field domains: saved configured skill-slot definitions are not innate birth skills; growth endpoint samples are not an official formula until arithmetic and source conflicts are resolved; acquisition leads/temporary task roles/egg-hatch mappings are not verified official acquisition. Preserve each grade and unresolved count; do not promote a candidate into an official field.
+- R25-V1/V2/V3 full ZIPs are successive full index snapshots, not independent original archives. Store exact base hash, small build recipe, fixtures and receipts; keep one verified base and reconstruct bounded deltas. Put full snapshot hashes in the resource index, not duplicate binaries in public Git.
+- Public PET migration must be a verified mirror, not a second competing write authority. Each import records source commit/file SHA or private source filename/size, destination Git blob SHA, exact readback, rights/custody class and acceptance state. The R94–R124, R24 and R25 batches must not be repeated merely because a new chat or version label appears.
+- Restricted original/original-derived game assets stay off public Git. Hash indexing is not a custody transfer. Before Library cleanup require lawful owner-controlled independent backup, exact SHA/size readback, dependency reconstruction, retention review and explicit approval. No deletion is automatic.
+
+These lessons are PET pilot evidence, not proof the PET module is complete.

@@ -58,5 +58,170 @@
     "result_ref": "chinaneedM/stoneage-rebuild@57b46017f7bf054fdb0e48b6f0ab1c10da4a2231:research/recovered/STONEAGE-STORAGE-INVENTORY-R1.json",
     "remaining_scope": "exact whole Library dedup and backup not complete",
     "reopen_trigger": "changed package or integrity failure"
+  },
+  {
+    "work_key": "72882a6aa43038b836cf156c1caeef86b6b1611e765aa9c239d2636577cb7b1b",
+    "task": {
+      "module": "PET",
+      "source_identity": "R23-CN85-residual-selection",
+      "source_sha256": "f0b69eb6a5d3d9078cb7672bd744ba098fa0a2ab4ca2819017a13cdaf0c936dd",
+      "operation": "authenticated_cn85_group_extraction",
+      "scope": "R24:501_disjoint_physical_groups;548_named_positions;1358_compatible_routes",
+      "method_revision": "r24"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R24-CN85-remaining-501/research/R24-atlas-build-audit.json",
+    "remaining_scope": "browser acceptance and official identity/field closure are separate; no new groups without changed source bytes",
+    "reopen_trigger": "NEW_SOURCE_BYTES; DECODER_FIX; CONTRADICTION"
+  },
+  {
+    "work_key": "8438ee0a6e94e4363f8e7408aee2c223ac796dfa4790ea4ce9aaa5c4ceff39e4",
+    "task": {
+      "module": "PET",
+      "source_identity": "R23-CN85-residual-selection",
+      "source_sha256": "f0b69eb6a5d3d9078cb7672bd744ba098fa0a2ab4ca2819017a13cdaf0c936dd",
+      "operation": "private_atlas_integration",
+      "scope": "R24:10_asset_packages;110579_new_png;14_reused_paths;163897_frames",
+      "method_revision": "r24-integrate"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R24-CN85-remaining-501/research/R24-integration-receipt.json",
+    "remaining_scope": "real browser navigation/playback and user inspection remain separate; private binaries remain off-Git",
+    "reopen_trigger": "NEW_SOURCE_BYTES; ARTIFACT_INTEGRITY_FAILURE; REQUIRED_INDEPENDENT_ACCEPTANCE"
+  },
+  {
+    "work_key": "e235013f84fd482eb8dbc65f9a5eb237a5e7ce6c58521b161791626804056279",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R24-integrated-index",
+      "source_sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+      "operation": "node_vm_motion_logic_test",
+      "scope": "R24:11_deterministic_dom_timer_cases",
+      "method_revision": "r24-motion-r1"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R24-CN85-remaining-501/research/R24-motion-logic-test.json",
+    "remaining_scope": "DOM doubles do not verify real browser navigation or playback",
+    "reopen_trigger": "DECODER_FIX; CONTRADICTION; REQUIRED_INDEPENDENT_ACCEPTANCE"
+  },
+  {
+    "work_key": "d674f904f7027a3c126af97b1ee76bba79d00b4ef826255df6551e9ffb4c8c05",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R24-integrated-index",
+      "source_sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+      "operation": "real_browser_navigation_playback",
+      "scope": "R24:actual_browser_navigation_and_motion_playback",
+      "method_revision": "chromium-browser-acceptance-r1"
+    },
+    "status": "BLOCKED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R24-CN85-remaining-501/research/R24-motion-logic-test.json",
+    "remaining_scope": "authorized Chromium environment with private image packages and genuine file/loopback navigation",
+    "reopen_trigger": "REQUIRED_INDEPENDENT_ACCEPTANCE"
+  },
+  {
+    "work_key": "4382cfabf43623bb6158498d09fca5d0986e470e328f31aa79f16e80c6083368",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R24-integrated-index",
+      "source_sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+      "operation": "skill_variant_definition_comparison",
+      "scope": "R25-V1:9_template_pairs;8_saved_slot_definitions;1_comparison_only;3_reward_links",
+      "method_revision": "r25-v1"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R25-overlay-chain/R25-V1-skill-variant-receipt.json",
+    "remaining_scope": "saved configured-slot definitions do not prove innate birth skills, official acquisition or official identity",
+    "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION"
+  },
+  {
+    "work_key": "d96c2978f66f8650cad22962c4037ece0947475888f768d93a31749248e53a9f",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R25-V1",
+      "source_sha256": "2fa02a1879fe40e871f1bff8119607cba898f63349696ce2636d7f76ba9c24bd",
+      "operation": "growth_endpoint_replay",
+      "scope": "R25-V2:29_samples;53_paths;26_both;1_claimed_only;2_neither;2_arithmetic_conflicts",
+      "method_revision": "r25-v2"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R25-overlay-chain/R25-V2-growth-receipt.json",
+    "remaining_scope": "two arithmetic conflicts and official growth-formula applicability remain unresolved",
+    "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION"
+  },
+  {
+    "work_key": "59e13fb7831d17b817c33f231a7c3aa9698296d731617eb95a77d2742ebc056b",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R25-V2",
+      "source_sha256": "d112663f0fac7b1b87a0d59c40a0029cae58ab79ee9d779c48047b596e38e8ae",
+      "operation": "acquisition_skill_role_audit",
+      "scope": "R25-V3:36_acquisition_positions;7_skill_roles;14_require_new_source",
+      "method_revision": "r25-v3"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R25-overlay-chain/R25-V3-acquisition-receipt.json",
+    "remaining_scope": "14 positions need new source; 2 named locations lack positive route; 4 trainer-script literals; 5 temporary-task candidates; 3 egg/hatch mappings unresolved; no official closures",
+    "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION"
+  },
+  {
+    "work_key": "01393694207955fd71cb4570e50b9d6bfd3285bb2ae8dedf96299ef33895595f",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R25-V3-overlay",
+      "source_sha256": "9985c4818d00bc31dc7a369cdabc72a0d06f0ae159a0f134e5a7d18caa720354",
+      "operation": "real_browser_navigation_playback",
+      "scope": "R25-V1-V3:actual_browser_navigation_and_playback",
+      "method_revision": "chromium-browser-acceptance-r1"
+    },
+    "status": "PARTIAL",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R25-overlay-chain/R25-V3-acquisition-receipt.json",
+    "remaining_scope": "R25 receipts report browser_verified=false; no actual browser navigation or playback acceptance recorded",
+    "reopen_trigger": "REQUIRED_INDEPENDENT_ACCEPTANCE"
+  },
+  {
+    "work_key": "74e7ef582c3adc8e998a48284cce45d73a30cc50f1509a92ff9c228ddcfa1d55",
+    "task": {
+      "module": "PET",
+      "source_identity": "candidate:PR768-R24",
+      "source_sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+      "operation": "public_safe_metadata_mirror",
+      "scope": "R24:2_candidate_files;4_receipts;exact_readback",
+      "method_revision": "pet-mirror-r1"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R24-CN85-remaining-501/manifest.json",
+    "remaining_scope": "private full asset packages remain off-Git; no module acceptance or write-authority cutover",
+    "reopen_trigger": "ARTIFACT_INTEGRITY_FAILURE; NEW_SOURCE_BYTES"
+  },
+  {
+    "work_key": "b20adc8643853fc64f41665921d99d6c1a91f1f9f1663b37e718b00467a8c292",
+    "task": {
+      "module": "PET",
+      "source_identity": "private-library:R25-overlay-chain",
+      "source_sha256": "9985c4818d00bc31dc7a369cdabc72a0d06f0ae159a0f134e5a7d18caa720354",
+      "operation": "public_safe_metadata_mirror",
+      "scope": "R25:13_recipes_fixtures_receipts;full_zip_snapshots_excluded;exact_readback",
+      "method_revision": "pet-mirror-r1"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-pet@46643c158c699b7bf7bdc4bb6c39b42d4342d053:candidates/R25-overlay-chain/manifest.json",
+    "remaining_scope": "three full index ZIP snapshots remain off-Git and are indexed by hash only",
+    "reopen_trigger": "ARTIFACT_INTEGRITY_FAILURE; NEW_SOURCE_BYTES"
+  },
+  {
+    "work_key": "e1a7d4a68fc800a86121c81c5b8832c9e9eb1bacb8c693202c2a892551c17c7f",
+    "task": {
+      "module": "SHARED",
+      "source_identity": "private-library:R24-R25-off-git-resource-chain",
+      "source_sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+      "operation": "content_addressed_resource_index",
+      "scope": "R24:11_packages;R25:3_snapshots;347912162_bytes;hash_only_public_manifest",
+      "method_revision": "assets-index-r1"
+    },
+    "status": "VERIFIED",
+    "result_ref": "chinaneedM/stoneage-assets@cbb188d30df2d02563f24d37d50376be21d9954e:resource-index.json",
+    "remaining_scope": "actual independent owner-controlled private backup and custody transfer not verified; no asset bytes uploaded",
+    "reopen_trigger": "NEW_SOURCE_BYTES; ARTIFACT_INTEGRITY_FAILURE"
   }
 ]
