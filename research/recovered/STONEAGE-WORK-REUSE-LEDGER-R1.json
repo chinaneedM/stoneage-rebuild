@@ -223,5 +223,35 @@
     "result_ref": "chinaneedM/stoneage-assets@cbb188d30df2d02563f24d37d50376be21d9954e:resource-index.json",
     "remaining_scope": "actual independent owner-controlled private backup and custody transfer not verified; no asset bytes uploaded",
     "reopen_trigger": "NEW_SOURCE_BYTES; ARTIFACT_INTEGRITY_FAILURE"
+  },
+  {
+    "work_key": "9091581a7491be3e4bc75a30fd31727b54b6f9f725ac1f5a5be71cd36feb54cf",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R124-overlay-on-R123",
+      "source_sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+      "operation": "real_browser_navigation_playback",
+      "scope": "R124:direct_file_navigation;Chromium_admin_policy",
+      "method_revision": "chromium-144.0.7559.96-r124"
+    },
+    "status": "BLOCKED",
+    "result_ref": "docs/continuity/STONEAGE-PET-R124-BROWSER-AND-SOURCE-DELTA-20261129.md",
+    "remaining_scope": "R124 actual navigation, images, playback, owner inspection; R24/R25 separate",
+    "reopen_trigger": "REQUIRED_INDEPENDENT_ACCEPTANCE with supported authorized environment or owner local test"
+  },
+  {
+    "work_key": "a7760dc752c5c5807536ac6bb89656c66b4852e646fbc69949ba7c4a8308bd58",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R124-overlay-on-R123",
+      "source_sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+      "operation": "residual_documentary_source_review",
+      "scope": "R124:g4,g6,g23-g26,g46;2006_egg_role_and_2016_skill_leads",
+      "method_revision": "r124-source-delta-20261129"
+    },
+    "status": "PARTIAL",
+    "result_ref": "docs/continuity/STONEAGE-PET-R124-BROWSER-AND-SOURCE-DELTA-20261129.md",
+    "remaining_scope": "period egg role document and later indexed skill leads; exact carrier/deployment and official fields unverified",
+    "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION; NEW_FIELD_SCOPE"
   }
 ]
