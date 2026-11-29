@@ -1,0 +1,23 @@
+name: PET governance write authority
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/stoneage_pet_write_authority_guard.py --selftest
+      - name: Check accepted base authority against PR merge tree
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python tools/stoneage_pet_write_authority_guard.py --base "$BASE" --head HEAD
