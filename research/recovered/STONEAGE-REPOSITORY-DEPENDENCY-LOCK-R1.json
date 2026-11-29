@@ -10,8 +10,8 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "6f8b4c3c0b887f2320fd224d9a78609fb1df522e",
-    "tree": "75af60627b56e97681d3263c015885c0e70f66ab",
+    "commit": "e6ba852516fcd3e0cc8f044fc3a43ca07d15dd4c",
+    "tree": "006bc0bdea721ccb087570c38aad1cd5ec2e05a0",
     "verified_source_files": 91,
     "supporting_readme_manifest_files": 7,
     "verified_source_bytes": 629463,
@@ -187,6 +187,32 @@
       "independent_custody_transfer": false,
       "browser_verified": false,
       "official_closures": 0
+    },
+    "active_cli_replay": {
+      "pr": 5,
+      "merge": "e6ba852516fcd3e0cc8f044fc3a43ca07d15dd4c",
+      "pr_head": "f1208e268aef7306be8ea6e3d15712bec58d105f",
+      "run_id": 46246860221,
+      "job_id": 141295864680,
+      "conclusion": "success",
+      "manifest": "imports/active-cli-dependencies-r1.json",
+      "manifest_blob": "f8a88ac4933e8826d003335b764822b0930b98ff",
+      "archive_commit": "848f3ee3516e7acbfa78629a0e772018721c1504",
+      "archive_tree": "f590b9ef0dd976410c1b6e4101197e10c2e70132",
+      "base_archive_files": 226,
+      "additional_archive_files": 71,
+      "pinned_archive_files": 297,
+      "pinned_archive_bytes": 25976450,
+      "additional_active_code_files": 5,
+      "additional_active_code_bytes": 60378,
+      "exact_destination_code_readback": true,
+      "permanent_archive_duplicates": 0,
+      "verify_modes_passed": 6,
+      "representative_queries_passed": 7,
+      "official_species_count": null,
+      "official_closures": 0,
+      "maintenance_modes_verified": false,
+      "write_authority_cutover": false
     }
   },
   "assets": {
@@ -217,13 +243,13 @@
       "id": "MIGRATION-AUTHORITY",
       "priority": "P0_MIGRATION",
       "state": "OPEN",
-      "root_cause": "R23 metadata replay, R24 isolated plan and R25 private base-only exact reconstruction passed. Remaining active CLI modes and controlled single-writer switch not verified; historical full source-export execution not repeated.",
+      "root_cause": "R23 metadata, R24 isolated plan, R25 private base-only reconstruction and all active source lookup read modes passed. Maintenance gap queue/final review matrix and controlled single-writer switch with rollback remain unverified; historical source exports not repeated.",
       "blocks": [
         "migration_completion",
         "write_authority_cutover",
         "deletion"
       ],
-      "next": "Classify active read/query and maintenance CLI modes versus frozen historical acquisition/export commands. Verify only material active modes and current dependency pins, then controlled single-writer cutover with rollback. R24 plan and R25 exact chain do not reopen absent changed input/integrity failure. No repeated original extraction. Private custody remains separate."
+      "next": "Migrate and verify material maintenance gap queue, whole-module review and final review matrix dependency closure (reuse active CLI pins). Exact original matrix regeneration required; then controlled single-writer cutover and rollback. Do not repeat unchanged R23/R24/R25 or read-mode checks. Keep restricted custody separate."
     },
     {
       "id": "ASSET-CUSTODY",
