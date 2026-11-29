@@ -45,3 +45,8 @@ PET main initial HEAD 719945d17fa523ea1094a66dffed0b9b9bab35d7; assets main init
 ## 7. Actual bootstrapped repositories
 
 Owner granted access. PET c512f2509d785937ec4a3597beb8b2e439026514 (12 safe public historical files verified by Git blob equality) and ASSETS ccda7ebbaf7a643729fde7fdf96581d71f0b1382 (one synthetic 256-byte object verified by exact base64 readback). See immutable dependency lock and protocol §32. Do not confuse the successful small object test with large-file transport, original asset migration, or private resource custody. The assets manifest references three external package hashes only. General binary fetch rejects non-UTF8; base64 file read works for fixture. Current public-only topology remains; no source data deletion. The prior sections record historical plans and blockers, not current access state. 
+
+
+### Verified selected public import extension
+
+PET main 955437c898b74d61ea6dc528507fd0a6266e0983 contains all 61 selected R94–R124 report/receipt paths plus R122 audit program, total 62 source files / 382020 bytes, independently verified exact Git blobs against pinned R124 candidate. This supersedes the initial twelve-file mirror count, not its authority boundary. Remaining public dependencies and older research history are not yet migrated as a complete standalone module. No actual commercial resource bytes migrated. See dependency lock. Do not repeat these 62 imports absent a changed pinned source or integrity issue.
