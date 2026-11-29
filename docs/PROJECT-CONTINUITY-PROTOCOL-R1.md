@@ -418,3 +418,8 @@ The owner explicitly directs that repeated personal browser tests are unnecessar
 ## 36. R25 acquisition evidence increment — 2026-11-29
 
 [Source delta and continuity](continuity/STONEAGE-PET-R25-RESIDUAL-ACQUISITION-SOURCE-DELTA-20261129.md). §35 merged at 2346153a12403bb7513fda6810b50042c6c89d4e. No browser retest or viewer packaging. R25 V3 14 original residual template rows preserved with source-qualified context. New 2003 contemporary press indexed report of Waei's 貝沃特 promotion, directly read 17173 legacy catalogue mentions both jellyfish, 2005 indexed learnability leads. No same-deployment or official-field closure; 14 strict gaps and two growth arithmetic contradictions retained. Work ledger 18 records. NEXT new original master and dated deployment-specific sources, R124 residual queue. No cleanup; PET ACTIVE NPC LOCKED.
+
+
+## 37. R25 second source increment — 2026-11-29
+
+[Source delta](continuity/STONEAGE-PET-R25-RESIDUAL-SOURCE-DELTA2-20261129.md). PR772 12/12 success merged defda85920e62cdbd4fef897d4ec09aae89496a4. Six templates reviewed: dated 2012 CN 胖達多 honor exchange, undated 雷帝斯洛 card redemption, two snake element conflicts, two catalog panel witnesses (one marginal compatible, one HP/ATK/AGI conflict). All original row hashes and 14 strict gaps retained, official closures zero. Work ledger 19. No browser or asset retest. NEXT other genuinely new qualified original sources and residual positions; PET ACTIVE NPC LOCKED, CURRENT unchanged.
