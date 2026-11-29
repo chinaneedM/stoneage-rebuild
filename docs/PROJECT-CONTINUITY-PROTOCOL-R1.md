@@ -423,3 +423,8 @@ The owner explicitly directs that repeated personal browser tests are unnecessar
 ## 37. R25 second source increment — 2026-11-29
 
 [Source delta](continuity/STONEAGE-PET-R25-RESIDUAL-SOURCE-DELTA2-20261129.md). PR772 12/12 success merged defda85920e62cdbd4fef897d4ec09aae89496a4. Six templates reviewed: dated 2012 CN 胖達多 honor exchange, undated 雷帝斯洛 card redemption, two snake element conflicts, two catalog panel witnesses (one marginal compatible, one HP/ATK/AGI conflict). All original row hashes and 14 strict gaps retained, official closures zero. Work ledger 19. No browser or asset retest. NEXT other genuinely new qualified original sources and residual positions; PET ACTIVE NPC LOCKED, CURRENT unchanged.
+
+
+## 38. R25 fourteen-row consolidation and source-search stop condition — 2026-11-29
+
+[Source consolidation](continuity/STONEAGE-PET-R25-RESIDUAL-SOURCE-DELTA3-20261129.md). PR773 12/12 success merged bf740a7e45aedbff6c0aba04c4445d055fc8c6fe. Last four R25 strict gaps reviewed: Nox catalogue panel 54/9/9/6 all marginal compatible, capacity 5, elements supported by dated compilations; actual acquisition remains unknown. Other three lack new qualified context. All fourteen rows consolidated, no official closures or source-master acquisition; ledger 20. Do not repeat this bounded name search without genuinely new evidence. NEXT R124 high-version source-first residual queue and new original master sources; maintain R25 gaps and growth contradictions for targeted reopening. PET ACTIVE NPC LOCKED; CURRENT unchanged, browser deferred.
