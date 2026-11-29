@@ -1,41 +1,64 @@
 {
   "schema": "stoneage.repository_dependency_lock.r1",
-  "status": "BOOTSTRAP_VERIFIED_NOT_CUTOVER",
+  "status": "PUBLIC_SAFE_MIRROR_VERIFIED_NOT_CUTOVER",
   "governance": {
     "repository": "chinaneedM/stoneage-rebuild",
-    "main_base": "6d1323d8560e60953657fa963cf6bc663fec82d9",
-    "architecture_previous_candidate": "486b34b1bb582d55e47f9fdbd72ecd9656b806d5"
+    "main_commit": "def74cf76f612c430378b9372c2a51c868e8e809",
+    "storage_architecture_pr": 769,
+    "storage_architecture_merge": "def74cf76f612c430378b9372c2a51c868e8e809",
+    "current_archive_blob": "c89e0e33537990aa2132b47c40fef49a985a935c"
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "955437c898b74d61ea6dc528507fd0a6266e0983",
-    "tree": "284fd04e1236794c707bf189f6012f25c48b2a14",
-    "manifest": "import-manifest.json",
-    "verified_imported_files": 62,
-    "source_repository": "chinaneedM/stoneage-rebuild",
-    "source_commit": "b0fd0f185a701f0d25240f8063f3413052549fe9",
-    "source_pr": 767,
-    "source_status": "UNMERGED_CANDIDATE",
-    "write_authority": "ORIGINAL_PET_CANDIDATE_UNTIL_EXPLICIT_CUTOVER",
-    "verified_imported_bytes": 382020,
-    "import_scope": "R94-R124 selected 61 derived continuity/evidence receipts plus R122 audit code",
-    "selected_batch_complete": true
+    "commit": "46643c158c699b7bf7bdc4bb6c39b42d4342d053",
+    "tree": "8c4a23cff80629ae66ccfe9e0dba77ddbf141ad3",
+    "verified_source_files": 81,
+    "supporting_readme_manifest_files": 6,
+    "verified_source_bytes": 562501,
+    "imports": [
+      {
+        "source_repository": "chinaneedM/stoneage-rebuild",
+        "source_commit": "b0fd0f185a701f0d25240f8063f3413052549fe9",
+        "source_pr": 767,
+        "files": 62,
+        "bytes": 382020,
+        "acceptance": "candidate only; no module acceptance"
+      },
+      {
+        "source_repository": "chinaneedM/stoneage-rebuild",
+        "source_commit": "cf0979818ea34605531f243a0f37233e8e91ec3c",
+        "source_pr": 768,
+        "files": 6,
+        "acceptance": "extraction and integration reported; real browser false"
+      },
+      {
+        "source_kind": "private research workspace",
+        "version_chain": "R25-V1→R25-V2→R25-V3",
+        "files": 13,
+        "full_zip_snapshots_mirrored": false,
+        "acceptance": "recipes/fixtures/receipts only; browser false; official closures 0"
+      }
+    ],
+    "write_authority": "stoneage-rebuild main remains canonical for PET research; stoneage-pet is a verified public mirror; no cutover"
   },
   "assets": {
     "repository": "chinaneedM/stoneage-assets",
-    "commit": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382",
-    "tree": "f1dec4748cc6986189c09a623ac21f5c8457ecb0",
+    "commit": "cbb188d30df2d02563f24d37d50376be21d9954e",
+    "tree": "396a95f6b31fe5170f93e79d4190a9fafd0dd06d",
     "manifest": "resource-index.json",
+    "off_git_objects_indexed": 14,
+    "off_git_bytes_indexed": 347912162,
     "verified_synthetic_bytes": 256,
-    "synthetic_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
-    "actual_original_resources_migrated": 0,
-    "large_binary_transport_verified": false
+    "actual_original_or_derived_resource_bytes_migrated": 0,
+    "large_binary_transport_verified": false,
+    "owner_controlled_private_custody_verified": false
   },
   "work_reuse": {
     "ledger": "research/recovered/STONEAGE-WORK-REUSE-LEDGER-R1.json",
-    "records": 4,
-    "coverage": "BOUNDED_SEED_ONLY"
+    "records": 15,
+    "coverage": "R122_R124_R24_R25_AND_STORAGE_PILOT; NOT_FULL_RETROSPECTIVE_INDEX"
   },
   "pet_active": true,
-  "npc_locked": true
+  "npc_locked": true,
+  "library_cleanup_performed": false
 }

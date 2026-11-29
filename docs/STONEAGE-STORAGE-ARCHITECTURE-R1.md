@@ -50,3 +50,14 @@ Owner granted access. PET c512f2509d785937ec4a3597beb8b2e439026514 (12 safe publ
 ### Verified selected public import extension
 
 PET main 955437c898b74d61ea6dc528507fd0a6266e0983 contains all 61 selected R94–R124 report/receipt paths plus R122 audit program, total 62 source files / 382020 bytes, independently verified exact Git blobs against pinned R124 candidate. This supersedes the initial twelve-file mirror count, not its authority boundary. Remaining public dependencies and older research history are not yet migrated as a complete standalone module. No actual commercial resource bytes migrated. See dependency lock. Do not repeat these 62 imports absent a changed pinned source or integrity issue.
+
+
+## 8. Verified R1 storage rollout — 2026-11-29
+
+PR769 merged at def74cf76f612c430378b9372c2a51c868e8e809; targeted work-reuse CI passed. Current immutable archive remains blob c89e0e33537990aa2132b47c40fef49a985a935c (2709173 bytes).
+
+PET main 46643c158c699b7bf7bdc4bb6c39b42d4342d053 has 81 source payload files (562501 bytes) and six support README/manifests. These comprise the verified R94–R124 batch (62), R24 report/tool/receipts (6) and R25 recipes/fixtures/receipts (13). All R24/R25 Library source items were re-read and compared exactly with destination. No full ZIP or proprietary game asset bytes were published. Governance main remains the canonical PET write authority; PET is a verified mirror only.
+
+ASSETS main cbb188d30df2d02563f24d37d50376be21d9954e indexes 14 off-Git objects totaling 347912162 bytes: R24 index + ten asset packages, plus R25-V1/V2/V3 full index snapshots. Exact SHA/size and dependency chain are recorded; R24 historical SHA/CRC readback passed. The binaries themselves were not moved. Small synthetic 256-byte Git transport works; large binary transport and independent owner-controlled custody remain unverified. No paid storage or cleanup.
+
+R24 extraction/integration is complete as a candidate; Node VM 11/11, real browser false. R25 overlay scripts/fixtures/receipts are mirrored without the redundant full ZIPs; two R25-V2 arithmetic conflicts and fourteen R25-V3 source gaps remain. No official closures. PR767/768 remain unmerged; PET acceptance and write-authority cutover remain locked. No deletion.

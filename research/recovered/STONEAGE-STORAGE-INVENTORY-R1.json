@@ -1,8 +1,8 @@
 {
   "schema": "stoneage.storage_inventory.r1",
   "date": "2026-11-29",
-  "status": "INVENTORY_AND_MEMBER_DEDUP_PILOT_ONLY",
-  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "status": "PUBLIC_SAFE_METADATA_MIGRATION_VERIFIED_RESTRICTED_CUSTODY_PENDING",
+  "base_main": "def74cf76f612c430378b9372c2a51c868e8e809",
   "existing_pet_candidate": "b0fd0f185a701f0d25240f8063f3413052549fe9",
   "library": {
     "path_label": "StoneAge project folder",
@@ -70,68 +70,54 @@
     {
       "name": "chinaneedM/stoneage-rebuild",
       "visibility": "public",
-      "state": "EXISTS",
-      "role": "GOVERNANCE"
+      "state": "STORAGE_ARCHITECTURE_R1_MERGED",
+      "role": "GOVERNANCE",
+      "commit": "def74cf76f612c430378b9372c2a51c868e8e809"
     },
     {
       "name": "chinaneedM/stoneage-pet",
       "visibility": "public",
-      "state": "SELECTED_R94_R124_PUBLIC_BATCH_VERIFIED",
-      "role": "PET_CODE_QUALIFIED_METADATA",
-      "commit": "955437c898b74d61ea6dc528507fd0a6266e0983"
+      "state": "R94_R124_R24_R25_SAFE_MIRROR_VERIFIED_NOT_CUTOVER",
+      "role": "PET_CODE_METADATA_AND_CANDIDATE_RECEIPTS",
+      "commit": "46643c158c699b7bf7bdc4bb6c39b42d4342d053"
     },
     {
       "name": "chinaneedM/stoneage-assets",
       "visibility": "public",
-      "state": "BOOTSTRAPPED_VERIFIED_SYNTHETIC",
-      "role": "PUBLIC_RESOURCE_INDEX_AND_AUTHORIZED_OBJECTS",
-      "commit": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382"
+      "state": "14_OFF_GIT_RESOURCE_OBJECTS_HASH_INDEXED",
+      "role": "PUBLIC_RESOURCE_INDEX",
+      "commit": "cbb188d30df2d02563f24d37d50376be21d9954e"
     }
   ],
   "migration": {
-    "objects_verified_at_destination": 63,
-    "public_derived_files_verified": 62,
+    "objects_verified_at_destination": 82,
+    "public_derived_files_verified": 81,
+    "supporting_readme_manifest_files": 6,
+    "public_safe_bytes_verified": 562501,
+    "off_git_resource_objects_indexed": 14,
+    "off_git_resource_bytes_indexed": 347912162,
     "synthetic_test_objects_verified": 1,
-    "original_resources_verified": 0,
+    "synthetic_test_bytes": 256,
+    "private_original_or_derived_asset_bytes_uploaded": 0,
+    "full_snapshot_zip_bytes_uploaded": 0,
     "source_files_deleted": 0,
     "private_assets_published": false,
     "billing_authorized": false,
     "small_binary_transport_verified": true,
     "large_binary_transport_verified": false,
-    "public_derived_bytes_verified": 382020
+    "owner_controlled_private_custody_verified": false,
+    "library_cleanup_authorized": false
   },
   "pet": "ACTIVE",
   "npc": "LOCKED",
-  "next": "REVIEW_REMAINING_SAFE_PUBLIC_PET_DEPENDENCIES_AND_RESTRICTED_RESOURCE_CUSTODY",
+  "next": "R24_R25_REAL_BROWSER_ACCEPTANCE_AND_UNRESOLVED_FIELD_EVIDENCE; THEN R124_60_NAME_GROUP_RESIDUALS",
   "repository_access_update": {
     "date": "2026-11-29",
     "owner_confirmed_public": true,
-    "repositories": [
-      {
-        "name": "chinaneedM/stoneage-pet",
-        "id": "1476341031",
-        "visibility": "public",
-        "head": "719945d17fa523ea1094a66dffed0b9b9bab35d7",
-        "state": "README_ONLY",
-        "actual_write": "403_INTEGRATION_ACCESS_DENIED"
-      },
-      {
-        "name": "chinaneedM/stoneage-assets",
-        "id": "1476341326",
-        "visibility": "public",
-        "head": "e57d88e5bbd0cb94776884c4dcfc06fffdc8fe58",
-        "state": "README_ONLY",
-        "actual_write": "NOT_TESTED"
-      }
-    ],
-    "migration_verified": false,
-    "owner_action": "ADD_BOTH_TO_EXISTING_GITHUB_APP_INSTALLATION",
-    "followup": {
-      "owner_granted": true,
-      "actual_pet_write_readback": "PASS",
-      "actual_assets_write_readback": "PASS",
-      "pet_head": "955437c898b74d61ea6dc528507fd0a6266e0983",
-      "assets_head": "ccda7ebbaf7a643729fde7fdf96581d71f0b1382"
-    }
+    "actual_pet_write_readback": "PASS",
+    "actual_assets_write_readback": "PASS",
+    "pet_head": "46643c158c699b7bf7bdc4bb6c39b42d4342d053",
+    "assets_head": "cbb188d30df2d02563f24d37d50376be21d9954e",
+    "migration_verified": "81_SOURCE_FILES_AND_14_OFF_GIT_HASH_REFERENCES; NO_PRIVATE_PAYLOAD_TRANSFER"
   }
 }
