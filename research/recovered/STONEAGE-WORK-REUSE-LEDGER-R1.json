@@ -298,5 +298,35 @@
     "result_ref": "docs/continuity/STONEAGE-PET-R25-RESIDUAL-SOURCE-DELTA3-20261129.md",
     "remaining_scope": "All 14 strict acquisition gaps remain. One additional catalogue panel and element witness, three no new qualified context; consolidate prior passes and stop repetitive name queries.",
     "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION; NEW_FIELD_SCOPE"
+  },
+  {
+    "work_key": "60ccbab78f30b8717f5379488375d5ad75f2c0fa93ce80e3aa85f2d2f7aee1e1",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R124-overlay-on-R123",
+      "source_sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+      "operation": "residual_graphic_ambiguity_audit",
+      "scope": "R124:60_groups;215_positions;cross_region_graphic_candidate_collisions",
+      "method_revision": "r124-graphic-crosscheck-r1"
+    },
+    "status": "VERIFIED",
+    "result_ref": "research/pets/PET-R124-GRAPHIC-CROSSCHECK-R1.json",
+    "remaining_scope": "Derived candidate graph only; no exact identity closure or original pixels/master claim.",
+    "reopen_trigger": "NEW_SOURCE_BYTES; DECODER_FIX; CONTRADICTION"
+  },
+  {
+    "work_key": "4594bb6449d4099d01a25d9833810bbb0d7e9db458ad3d2f13ede9846d982ddf",
+    "task": {
+      "module": "PET",
+      "source_identity": "atlas:R124-overlay-on-R123",
+      "source_sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+      "operation": "residual_documentary_source_review",
+      "scope": "R124:later_activity_index_and_unauthorized_mirror_screen",
+      "method_revision": "r124-source-screen-20261129"
+    },
+    "status": "PARTIAL",
+    "result_ref": "docs/continuity/STONEAGE-PET-R124-GRAPHIC-CROSSCHECK-20261129.md",
+    "remaining_scope": "Later indexed source leads unqualified; no same-deployment evidence, avoid repeat queries.",
+    "reopen_trigger": "NEW_SOURCE_BYTES; CONTRADICTION; NEW_FIELD_SCOPE"
   }
 ]
