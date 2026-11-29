@@ -10,8 +10,8 @@
   },
   "pet": {
     "repository": "chinaneedM/stoneage-pet",
-    "commit": "a06d3a2d90e2f7f62027efae35403d06092a5a77",
-    "tree": "4227bc3bca8a178dddfb8ac962e763c43fd5f49a",
+    "commit": "e7a9c5885a8987a0d8a46ca21a3ac85d3ea8b0ec",
+    "tree": "0c06ea14ef2c7c0f17dfc72bb6f461a2d995d31e",
     "verified_source_files": 91,
     "supporting_readme_manifest_files": 7,
     "verified_source_bytes": 629463,
@@ -92,6 +92,36 @@
         }
       ],
       "note": "Candidate mirror history outside main is not in these counts. Do not blindly copy all 1631; classify active dependencies, historic archive, shared tools and restricted bytes; keep historical read-only references."
+    },
+    "previous_import_commit": "a06d3a2d90e2f7f62027efae35403d06092a5a77",
+    "previous_import_tree": "4227bc3bca8a178dddfb8ac962e763c43fd5f49a",
+    "active_atlas_replay": {
+      "scope": "R23 metadata atlas only; no R24/R25 assets, full CLI or browser acceptance",
+      "pr": 1,
+      "pr_head": "26de6029ff02a8ad1a1e964b2aa6eab9abdaafa7",
+      "run_id": 46244525466,
+      "job_id": 141288541119,
+      "conclusion": "success",
+      "manifest": "imports/active-atlas-dependencies-r1.json",
+      "manifest_blob": "6d259318216034684d22267b94ebf5ee2be53e4b",
+      "archive_commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "archive_tree": "8555efe6aec6890438efab85cd6358233f0bd050",
+      "pinned_archive_files": 226,
+      "archive_bytes": 19721248,
+      "active_code_files": 3,
+      "active_code_bytes": 147971,
+      "roles": {
+        "lookup_sources": 98,
+        "lookup_manifest": 1,
+        "tw10_profiles": 124,
+        "shared_models": 3
+      },
+      "source_positions": 5924,
+      "official_species_count": null,
+      "independent_tree_path_blob_size_mismatches": 0,
+      "profile_supersessions_verified": 4,
+      "permanent_archive_duplicates": 0,
+      "full_authority_cutover": false
     }
   },
   "assets": {
@@ -122,13 +152,13 @@
       "id": "MIGRATION-AUTHORITY",
       "priority": "P0_MIGRATION",
       "state": "OPEN",
-      "root_cause": "Selected mirrors and original governance CI depend on main, full active dependency closure/cutover not verified.",
+      "root_cause": "R23 metadata replay gate passed with exact immutable inputs; R24/R25 private integration and remaining active modes/dependencies and controlled single-writer switch not verified.",
       "blocks": [
         "migration_completion",
         "write_authority_cutover",
         "deletion"
       ],
-      "next": "Identify active PET dependency closure and rights-safe content; move only required unique files; test against pinned inputs; single-writer cutover and rollback check. No blind history duplication."
+      "next": "Extend the existing dependency manifest only for material active R24/R25 and remaining CLI inputs; reuse immutable archive references and verified mirrors. Test relevant modes with qualified data; separate private custody dependency. Only then switch write authority with rollback. Do not repeat R23 replay absent changed inputs."
     },
     {
       "id": "ASSET-CUSTODY",
