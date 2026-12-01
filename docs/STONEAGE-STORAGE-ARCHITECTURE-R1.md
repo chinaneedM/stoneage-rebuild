@@ -61,3 +61,16 @@ PET main 46643c158c699b7bf7bdc4bb6c39b42d4342d053 has 81 source payload files (5
 ASSETS main cbb188d30df2d02563f24d37d50376be21d9954e indexes 14 off-Git objects totaling 347912162 bytes: R24 index + ten asset packages, plus R25-V1/V2/V3 full index snapshots. Exact SHA/size and dependency chain are recorded; R24 historical SHA/CRC readback passed. The binaries themselves were not moved. Small synthetic 256-byte Git transport works; large binary transport and independent owner-controlled custody remain unverified. No paid storage or cleanup.
 
 R24 extraction/integration is complete as a candidate; Node VM 11/11, real browser false. R25 overlay scripts/fixtures/receipts are mirrored without the redundant full ZIPs; two R25-V2 arithmetic conflicts and fourteen R25-V3 source gaps remain. No official closures. PR767/768 remain unmerged; PET acceptance and write-authority cutover remain locked. No deletion.
+
+## 9. Byte-exact PET atlas recovery — 2026-12-01
+
+The R94–R121 derived atlas snapshots comprise 28 original ZIP containers totaling 5,211,695,532 bytes. The two verified recovery bundles below total 10,404,316 bytes. Each ZIP was restored from the owner-controlled archive and matched the original byte count and SHA-256; all ZIP members passed CRC. Every recovered original SHA-256 also matches a tracked receipt in the pinned PET project tree at `cd4979dd8594f99838e97d1c7c201abdc64eeb38`. Historical reports retain their original ZIP names and provenance.
+
+| Bundle | Versions | Bytes | SHA-256 |
+|---|---|---:|---|
+| `StoneAge-PET-R94-R114-Exact-Recovery-20261201.zip` | R94–R114 | 8,860,894 | `13d3ce445d9ca434a46d4bc03052f6cdc55faee5a072db8f58ed1064b67e0b39` |
+| `StoneAge-PET-R115-R121-Exact-Recovery-20261201.zip` | R115–R121 | 1,543,422 | `ae6dc7b9c78e8af052b0b83a12f8f428f852bfd48d5e98cbc6ba699f090bf89b` |
+
+Recovery uses the full `StoneAge-PET-R123-WAYI-Events.zip` as a common base. Its 194,908,192 bytes have SHA-256 `0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5`. The base is available in the working collection and as two validated segments in the owner's private StoneAge archive. Each small bundle is available in both locations under the exact name above. The existing `R123-Recovery.txt` covers joining the segments. Each bundle includes `INDEX.json` with every original filename, size and SHA-256, and `RESTORE.txt` with the Zstandard `--patch-from` command. The R124 overlay remains a separate dependency for the R124 candidate.
+
+Read back both the base and the required bundle before reusing a historical snapshot. Use its original filename and verify the resulting ZIP against `INDEX.json` and the existing PET receipt. Protect the base and both recovery bundles during cleanup. For new derived atlas deliveries, record the exact base and delta rather than retaining a new long-lived full snapshot for every revision. Unique acquisition originals remain under the custody rules above. This entry records storage and replay only.
