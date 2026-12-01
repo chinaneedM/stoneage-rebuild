@@ -74,3 +74,23 @@ The R94–R121 derived atlas snapshots comprise 28 original ZIP containers total
 Recovery uses the full `StoneAge-PET-R123-WAYI-Events.zip` as a common base. Its 194,908,192 bytes have SHA-256 `0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5`. The base is available in the working collection and as two validated segments in the owner's private StoneAge archive. Each small bundle is available in both locations under the exact name above. The existing `R123-Recovery.txt` covers joining the segments. Each bundle includes `INDEX.json` with every original filename, size and SHA-256, and `RESTORE.txt` with the Zstandard `--patch-from` command. The R124 overlay remains a separate dependency for the R124 candidate.
 
 Read back both the base and the required bundle before reusing a historical snapshot. Use its original filename and verify the resulting ZIP against `INDEX.json` and the existing PET receipt. Protect the base and both recovery bundles during cleanup. For new derived atlas deliveries, record the exact base and delta rather than retaining a new long-lived full snapshot for every revision. Unique acquisition originals remain under the custody rules above. This entry records storage and replay only.
+
+## 10. Shared asset storage for subsequent modules — 2026-12-02
+
+Every authorized module uses the same shared asset inventory and authorized private custody. Module repositories or module directories version code, qualified structured data, source and asset references, extraction recipes, and tests. Git may carry independently authored or explicitly redistribution-authorized assets of appropriate size. Public `stoneage-assets` records shareable hashes, sizes and recipes. Custody locators, source clients, original commercial pixels, animations, map resources and audio belong in the owner-controlled archive when custody is authorized.
+
+| Module information | How it relates to stored assets |
+|---|---|
+| Pets, NPCs and player characters | Keep their own identities, version and source bindings. Reuse verified sprite, action, palette or sound assets through the shared inventory. |
+| Maps | Keep versioned area and placement records and reference shared tiles, objects and audio. Preserve unique source map or carrier bytes where required for evidence. |
+| Quests, skills and equipment | Version release-qualified rules, prerequisites, effects and rewards. Reference existing NPC, map, item, icon, animation and sound records where the source supports the association. |
+
+For each asset batch, inventory the source carrier and member, preserve source identity, and compare exact SHA-256 and size with the shared inventory before exporting or archiving another copy. Reuse the unique bytes across modules. Keep distinct regional, version, rights and entity records even when bytes agree. Retain genuinely distinct originals and the dependencies needed to re-read them. The private inventory can organize paths by module or source archive while retaining shared objects by content identity.
+
+Run large extraction jobs and inspection builds in temporary storage. Keep the original carrier or a verified base and versioned deltas, together with the tool revision, input hashes, manifest and reconstruction instructions. Full derived viewers, test builds and release exports can be rebuilt when needed. The ChatGPT file collection is for handoff or selected backup, with durable project state and asset recovery available independently of a conversation.
+
+On the first asset batch of an authorized module, establish the expected unique-byte growth and confirm the proposed custody and recovery of a representative asset before scaling up. On later batches, verify changed inputs and actual new assets rather than repeating unchanged checks. Record unique bytes added, bytes reused by references, and remaining archive or access gaps. A verified backup must be read back against the expected hash and opened or replayed as appropriate. If recovery or custody is unresolved, retain the affected source and record the gap. The PET archive experiment in §9 demonstrates savings on repeated builds. Capacity for distinct future modules depends on their actual source bytes.
+
+At offline runtime, load the assets required for the current area, entity or scene. Bound decoded-image, map and audio caches as the relevant systems are implemented. Runtime memory and archive storage are measured independently.
+
+This policy applies within the existing module order and acceptance gates. The common storage method is available before each authorized module starts.
