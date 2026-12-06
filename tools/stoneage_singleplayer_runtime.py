@@ -618,9 +618,15 @@ class SinglePlayerHistoricalRuntime:
             target_id=target_id_by_slot.get(int(event.resolved_target_slot))
             if target_id is None:
                 raise ValueError("successful capture target slot has no participant")
-            successful.append((target_id,resolution))
+            # Capture preserves the target HP at the moment of the action,
+            # not the battle-entry snapshot (which can predate damage).
+            if (event.target_hp_before is None
+                or int(event.target_hp_before) <= 0
+                or event.target_hp_after != event.target_hp_before):
+                raise ValueError("successful capture lacks unchanged live target HP")
+            successful.append((target_id,resolution,int(event.target_hp_before)))
 
-        expected_ids={target_id for target_id,_ in successful}
+        expected_ids={target_id for target_id,_,_ in successful}
         supplied_ids=set(supplied)
         if supplied_ids != expected_ids:
             missing=sorted(expected_ids-supplied_ids)
@@ -630,13 +636,13 @@ class SinglePlayerHistoricalRuntime:
             )
 
         staged=dict(self.domain.persistent.pets)
-        for target_id,resolution in successful:
+        for target_id,resolution,live_hp in successful:
             if target_id not in participants:
                 raise ValueError(f"captured target {target_id} lacks source participant")
             if resolution.assigned_pet_slot is None:
                 raise ValueError("successful capture lacks assigned pet slot")
             slot,pet=self._validated_captured_pet(
-                target=participants[target_id],
+                target=replace(participants[target_id],hp=live_hp),
                 assigned_slot=resolution.assigned_pet_slot,
                 captured_pet=supplied[target_id],
                 staged_pets=staged,

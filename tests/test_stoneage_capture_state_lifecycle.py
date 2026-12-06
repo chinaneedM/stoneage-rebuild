@@ -137,6 +137,34 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual((grown_pet.state['mp'], grown_pet.state['max_mp']), (17, 31))
         self.assertEqual(grown_pet.skills, pet.skills)
 
+    def test_capture_after_prior_damage_retains_live_hp_on_disk(self):
+        # Explicit persistent HP after earlier combat: session entry HP stays 10.
+        state = self.context.persistent_battle_state
+        enemy_id = self.enemy.participant_id
+        self.context = replace(self.context, persistent_battle_state=replace(
+            state, hp_by_participant_id=MappingProxyType({
+                **state.hp_by_participant_id, enemy_id: 7})))
+        self.assertEqual(self.context.persistent_battle_state.session.enemies[0].hp, 10)
+        pet = replace(self.pet, state={**self.pet.state, 'hp': 7})
+        captured, result = self.capture(pet)
+        event, = [e for e in result.round.events if e.capture_resolution is not None]
+        self.assertTrue(event.capture_resolution.success)
+        self.assertEqual((event.target_hp_before, event.target_hp_after), (7, 7))
+        settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        self.coordinator.save_game('capture-after-damage', settled)
+        restored = self.coordinator.continue_game('capture-after-damage')
+        self.assertEqual(restored.player_state.pets[PetSlot(0)].state['hp'], 7)
+        self.assert_atomic()
+
+    def test_capture_rejects_stale_battle_entry_hp_atomically(self):
+        state = self.context.persistent_battle_state
+        self.context = replace(self.context, persistent_battle_state=replace(
+            state, hp_by_participant_id=MappingProxyType({
+                **state.hp_by_participant_id, self.enemy.participant_id: 7})))
+        with self.assertRaisesRegex(ValueError, 'copied hp drift'):
+            self.capture(self.pet)
+        self.assert_atomic()
+
     def test_six_caller_owned_capture_fields_are_mandatory_and_atomic(self):
         # Source gaps are genuinely unknown. Do not create fabricated MP,
         # EXP, rename or free-name values at the persistent owner boundary.
