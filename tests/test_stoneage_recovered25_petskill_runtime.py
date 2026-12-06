@@ -75,6 +75,27 @@ class Recovered25PetSkillRuntimeTests(unittest.TestCase):
             self.assertFalse(hasattr(continuation, "name"))
             self.assertFalse(hasattr(continuation, "comment"))
 
+    def test_capture_skill_views_preserve_order_and_do_not_invent_display_text(self):
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            (data / "petskill.txt").write_text(
+                row(10, "PETSKILL_NormalAttack", "", field=1, target=3)
+                + "\n" + row(20, "PETSKILL_ContinuationAttack", "3", cost=7)
+                + "\n", encoding="ascii")
+            runtime = load_recovered25_petskill_runtime(data_dir=data)
+            views = runtime.capture_skill_views((20, 10, 20))
+            self.assertEqual(tuple(x.template_id for x in views), (20, 10, 20))
+            self.assertEqual(views[0].view["cost"], 7)
+            self.assertEqual(views[1].view["target_class"], 3)
+            self.assertEqual(views[0].view["source_version"], "recovered25")
+            self.assertFalse(set(views[0].view) & {"name", "comment", "option_bytes"})
+            self.assertEqual(runtime.capture_skill_views(()), ())
+            with self.assertRaisesRegex(KeyError, "unresolved recovered25 capture skill"):
+                runtime.capture_skill_views((10, 999))
+            for bad in (0, -1, "10", True):
+                with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "positive integer"):
+                    runtime.capture_skill_views((bad,))
+
     def test_non_ascii_option_is_preserved_raw_and_ascii_decode_fails_closed(self):
         with tempfile.TemporaryDirectory() as td:
             data = Path(td)

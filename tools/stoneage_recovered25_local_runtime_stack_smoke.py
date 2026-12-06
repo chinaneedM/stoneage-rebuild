@@ -581,6 +581,20 @@ def run(
         data_dir=server_data_dir, setup=setup)
     capability_pressure = verify_complete_pressure(stack, identity=capability_identity)
     print("BATTLEMODEL_STACK_CAPABILITY_PRESSURE|" + "|".join(f"{key}={value}" for key, value in capability_pressure.items()))
+    # Check the capture/save mechanical projection against the same actual
+    # loaded skill data. Do not publish skill IDs or raw display/option text.
+    skill_views = stack.petskill_runtime.capture_skill_views(
+        tuple(sorted(i for i in stack.petskill_runtime.skills if i > 0)))
+    if not skill_views:
+        raise ValueError("no recovered25 positive skill IDs for capture projection")
+    for skill in skill_views:
+        entry = stack.petskill_runtime.skills[skill.template_id]
+        if dict(skill.view) != {
+            "skill_id": entry.skill_id, "field_context": entry.field,
+            "target_class": entry.target, "cost": entry.cost,
+            "illegal": entry.illegal, "source_version": "recovered25",
+        }:
+            raise AssertionError("recovered25 capture mechanical skill projection drift")
     if stack.attack_magic_runtime is None:
         raise ValueError("runtime stack lacks AttackMagic runtime index")
     if len(stack.attack_magic_runtime.entries) != 25:

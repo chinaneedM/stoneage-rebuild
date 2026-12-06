@@ -19,6 +19,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
+from tools.stoneage_singleplayer_domain import PetSkill
 from tools.stoneage_singleplayer_world import LATER_RECOVERED
 
 
@@ -161,6 +162,30 @@ class Recovered25PetSkillRuntime:
                 )
         object.__setattr__(self, "source_file", source_file)
         object.__setattr__(self, "skills", MappingProxyType(normalized))
+
+    def capture_skill_views(self, skill_ids) -> tuple[PetSkill, ...]:
+        """Resolve ordered positive inherited IDs into mechanical save views.
+
+        These are not complete v1 S:W display records. Names/comments and
+        raw option bytes remain absent; execution resolves the ID against
+        this same versioned runtime. No synthetic skill text is introduced.
+        """
+        result = []
+        for skill_id in skill_ids:
+            if type(skill_id) is not int or skill_id <= 0:
+                raise ValueError("capture skill ID must be a positive integer")
+            entry = self.skills.get(skill_id)
+            if entry is None:
+                raise KeyError(f"unresolved recovered25 capture skill ID {skill_id}")
+            result.append(PetSkill(skill_id, MappingProxyType({
+                "skill_id": entry.skill_id,
+                "field_context": entry.field,
+                "target_class": entry.target,
+                "cost": entry.cost,
+                "illegal": entry.illegal,
+                "source_version": self.source_version,
+            })))
+        return tuple(result)
 
     def unresolved_skill_ids(self, skill_ids) -> tuple[int, ...]:
         return tuple(
