@@ -4,7 +4,7 @@ from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
 
 from tools.stoneage_recovered25_enemybase_runtime import (
-    NAME_ENCODING_STATUS,
+    NAME_ENCODING_STATUS, consensus_enemybase_name,
     load_recovered25_enemybase_runtime,
 )
 from tools.stoneage_tw10_25_encounter_bridge import (
@@ -33,7 +33,7 @@ def _enemybase_row(tempno: int) -> str:
 
 class Recovered25EnemybaseRuntimeTests(unittest.TestCase):
 
-    def test_loader_keeps_name_unresolved_and_numeric_template_usable(self):
+    def test_loader_resolves_consensus_name_and_keeps_numeric_template_usable(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             data = root / "data"
@@ -53,11 +53,49 @@ class Recovered25EnemybaseRuntimeTests(unittest.TestCase):
             )
             self.assertEqual(set(runtime.templates), {88})
             template = runtime.templates[88]
-            self.assertIsNone(template.name)
+            self.assertEqual(template.name, "UnresolvedName")
+            self.assertEqual(runtime.consensus_name_template_ids, (88,))
             self.assertEqual(template.tempno, 88)
             self.assertEqual(template.level_up_point, 5)
             self.assertEqual(template.rare, 2)
             self.assertEqual(template.size_class, 0)
+            self.assertEqual(runtime.name_encoding_status, NAME_ENCODING_STATUS)
+
+    def test_consensus_name_resolution_keeps_conflicts_and_invalid_bytes_unknown(self):
+        shared = "烏力".encode("cp950")
+        self.assertEqual(consensus_enemybase_name(shared), "烏力")
+        self.assertIsNone(consensus_enemybase_name(b""))
+        self.assertIsNone(consensus_enemybase_name(b"\x81"))
+        # Discover a real codec divergence rather than hand-pick a mapping.
+        conflict = None
+        for a in range(0x81, 0xff):
+            for b in range(0x40, 0xff):
+                raw = bytes((a, b))
+                try:
+                    cp = raw.decode("cp950")
+                    big = raw.decode("big5")
+                except UnicodeDecodeError:
+                    continue
+                if cp != big:
+                    conflict = raw
+                    break
+            if conflict is not None:
+                break
+        self.assertIsNotNone(conflict)
+        self.assertIsNone(consensus_enemybase_name(conflict))
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            def row(name, tempno):
+                return name + b"," + _enemybase_row(tempno).encode("ascii").split(b",", 1)[1] + b"\n"
+            (data / "enemybase.txt").write_bytes(
+                row(shared, 88) + row(conflict, 89) + row(b"\x81", 90))
+            runtime = load_recovered25_enemybase_runtime(data_dir=data)
+            self.assertEqual(runtime.consensus_name_template_ids, (88,))
+            self.assertEqual(runtime.templates[88].name, "烏力")
+            self.assertIsNone(runtime.templates[89].name)
+            self.assertIsNone(runtime.templates[90].name)
+            self.assertEqual(set(runtime.templates), {88, 89, 90})
+            self.assertEqual(runtime.templates[89].level_up_point, 5)
             self.assertEqual(runtime.name_encoding_status, NAME_ENCODING_STATUS)
 
     def test_stable_encounter_template_coverage_is_explicit(self):
