@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 from types import MappingProxyType
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from tools.stoneage_enemy_spawn_model import (
     EnemyBirthRolls,
@@ -271,6 +271,7 @@ from tools.stoneage_local_runtime_save import (
 )
 from tools.stoneage_singleplayer_battle import (
     BattleOutcome,
+    BattleParticipant,
     BattleSession,
     apply_battle_outcome,
     begin_group_battle,
@@ -4864,7 +4865,8 @@ class LocalRuntimeSessionCoordinator:
         attack_rolls: Mapping[str, OrdinaryAttackRolls],
         capture_context: OrdinaryCaptureContext,
         capture_rolls: OrdinaryCaptureRolls,
-        captured_pets_by_target_id: Mapping[str, PetActor],
+        captured_pets_by_target_id: Mapping[str, PetActor] | None = None,
+        captured_pet_factory: Callable[[BattleParticipant, int], PetActor] | None = None,
         defense_profile: str,
         no_risk: bool = False,
         field_attr: str = "none",
@@ -4926,8 +4928,12 @@ class LocalRuntimeSessionCoordinator:
         caller_owned = ("mp", "max_mp", "rename_flag", "free_name")
         if not bound_exp:
             caller_owned += ("exp", "max_exp")
-        normalized_captured_pets = {}
-        for target_id, pet in captured_pets_by_target_id.items():
+        if captured_pet_factory is not None and captured_pets_by_target_id is not None:
+            raise ValueError("capture factory and explicit mapping are mutually exclusive")
+        if captured_pet_factory is not None and not callable(captured_pet_factory):
+            raise TypeError("capture factory must be callable")
+
+        def normalize_capture(target_id, pet):
             if not isinstance(pet, PetActor):
                 raise TypeError(f"captured pet {target_id} must be PetActor")
             missing = tuple(
@@ -4967,7 +4973,17 @@ class LocalRuntimeSessionCoordinator:
                 if supplied_exp is not None and (type(supplied_exp) is not int or supplied_exp != 0):
                     raise ValueError(f"captured pet {target_id} initial EXP must be zero")
                 pet = replace(pet, state={**pet.state, "exp": 0, "max_exp": threshold})
-            normalized_captured_pets[str(target_id)] = pet
+            return pet
+
+        normalized_captured_pets = (
+            None if captured_pets_by_target_id is None else
+            {str(target_id): normalize_capture(target_id, pet)
+             for target_id, pet in captured_pets_by_target_id.items()}
+        )
+
+        def materialize_success(target, slot):
+            return normalize_capture(
+                target.participant_id, captured_pet_factory(target, slot))
 
         encounter_runtime = getattr(self.stack, "encounter_runtime", None)
         if encounter_runtime is None:
@@ -5001,6 +5017,7 @@ class LocalRuntimeSessionCoordinator:
             capture_contexts={player_id: capture_context},
             capture_rolls={player_id: capture_rolls},
             captured_pets_by_target_id=normalized_captured_pets,
+            captured_pet_factory=(None if captured_pet_factory is None else materialize_success),
             defense_profile=str(defense_profile),
             no_risk=bool(no_risk),
             field_attr=str(field_attr),

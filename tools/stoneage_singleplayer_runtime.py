@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from tools.stoneage_default_pet_exit_model import DefaultPetExitAuthority
 from types import MappingProxyType
-from typing import Mapping, Sequence
+from typing import Callable, Mapping, Sequence
 
 from tools.stoneage_encounter_frequency_model import (
     EncounterFrequencyDecision,
@@ -558,6 +558,7 @@ class SinglePlayerHistoricalRuntime:
         escape_rolls: Mapping[str,OrdinaryEscapeRolls] | None = None,
         no_risk: bool = False,
         captured_pets_by_target_id: Mapping[str,PetActor] | None = None,
+        captured_pet_factory: Callable[[BattleParticipant,int],PetActor] | None = None,
         drop_rolls_by_enemy_id: Mapping[
             str,Sequence[DropAllocationRoll]
         ] | None = None,
@@ -566,6 +567,10 @@ class SinglePlayerHistoricalRuntime:
         tie_break_order: Sequence[str] | None = None,
     ) -> PersistentRoundResult:
         """Advance one deterministic round and persist successful captures atomically."""
+        if captured_pet_factory is not None and captured_pets_by_target_id is not None:
+            raise ValueError("capture factory and explicit mapping are mutually exclusive")
+        if captured_pet_factory is not None and not callable(captured_pet_factory):
+            raise TypeError("capture factory must be callable")
         contexts=dict(capture_contexts or {})
         occupied=tuple(sorted(slot.value for slot in self.domain.persistent.pets))
         for participant_id,context in contexts.items():
@@ -628,7 +633,7 @@ class SinglePlayerHistoricalRuntime:
 
         expected_ids={target_id for target_id,_,_ in successful}
         supplied_ids=set(supplied)
-        if supplied_ids != expected_ids:
+        if captured_pet_factory is None and supplied_ids != expected_ids:
             missing=sorted(expected_ids-supplied_ids)
             extra=sorted(supplied_ids-expected_ids)
             raise ValueError(
@@ -641,10 +646,15 @@ class SinglePlayerHistoricalRuntime:
                 raise ValueError(f"captured target {target_id} lacks source participant")
             if resolution.assigned_pet_slot is None:
                 raise ValueError("successful capture lacks assigned pet slot")
+            target = replace(participants[target_id], hp=live_hp)
+            candidate = (supplied[target_id] if captured_pet_factory is None
+                         else captured_pet_factory(target, int(resolution.assigned_pet_slot)))
+            if not isinstance(candidate, PetActor):
+                raise TypeError("capture factory must return PetActor")
             slot,pet=self._validated_captured_pet(
-                target=replace(participants[target_id],hp=live_hp),
+                target=target,
                 assigned_slot=resolution.assigned_pet_slot,
-                captured_pet=supplied[target_id],
+                captured_pet=candidate,
                 staged_pets=staged,
             )
             staged[slot]=pet

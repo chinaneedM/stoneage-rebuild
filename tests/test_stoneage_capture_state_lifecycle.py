@@ -71,7 +71,7 @@ class CaptureStateLifecycleTests(unittest.TestCase):
                            birth.internal_vital, birth.internal_strength,
                            birth.internal_toughness, birth.internal_dexterity, 0))
 
-    def capture(self, pet):
+    def capture(self, pet=None, *, factory=None, roll=1):
         enemy_id = self.enemy.participant_id
         profile = BattleCombatProfile(100, 7, 0, 0, 0, 0)
         return self.coordinator.resolve_persistent_capture_round(
@@ -81,8 +81,9 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             initiative_random_subtracts={'player': 0, enemy_id: 0},
             profiles={'player': profile, enemy_id: profile}, attack_rolls={},
             capture_context=OrdinaryCaptureContext(attacker_charm=100, occupied_pet_slots=()),
-            capture_rolls=OrdinaryCaptureRolls(1),
-            captured_pets_by_target_id={enemy_id: pet}, defense_profile='newpower_70pct')
+            capture_rolls=OrdinaryCaptureRolls(roll),
+            captured_pets_by_target_id=(None if pet is None else {enemy_id: pet}),
+            captured_pet_factory=factory, defense_profile='newpower_70pct')
 
     def assert_atomic(self):
         self.assertEqual(self.session.player_state.pets, {})
@@ -224,6 +225,38 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(restored.player_state.pets[PetSlot(0)].state["exp"], 0)
         self.assertNotIn("max_exp", candidate.state)
         self.assertNotIn("exp", candidate.state)
+        self.assert_atomic()
+
+    def test_capture_materialization_occurs_only_after_success(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        self.stack.exp_runtime = Recovered25ExpRuntime(
+            (0,) + (500,) * (self.pet.state["level"] + 1), "synthetic-test")
+        calls = []
+
+        def factory(target, slot):
+            calls.append((target.participant_id, target.hp, slot))
+            fields = {**self.pet.state, "hp": target.hp}
+            del fields["exp"]
+            del fields["max_exp"]
+            return replace(self.pet, slot=PetSlot(slot), state=fields)
+
+        failed, _ = self.capture(factory=factory, roll=100)
+        self.assertEqual(calls, [])
+        self.assert_atomic()
+        with self.assertRaisesRegex(ValueError, "mutually exclusive"):
+            self.capture(self.pet, factory=factory)
+        self.assertEqual(calls, [])
+        captured, _ = self.capture(factory=factory)
+        self.assertEqual(calls, [(self.enemy.participant_id, self.enemy.hp, 0)])
+        settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        pet = settled.player_state.pets[PetSlot(0)]
+        self.assertEqual(pet.state["exp"], 0)
+        self.assertEqual(pet.state["max_exp"], 500)
+        self.assertEqual(pet.growth, self.pet.growth)
+        with self.assertRaisesRegex(ValueError, "individual growth identity drift"):
+            self.capture(factory=lambda target, slot: replace(
+                factory(target, slot), growth=replace(
+                    self.pet.growth, alloc_point=self.pet.growth.alloc_point ^ 1)))
         self.assert_atomic()
 
     def test_bound_capture_rejects_different_individual_growth_identity(self):
