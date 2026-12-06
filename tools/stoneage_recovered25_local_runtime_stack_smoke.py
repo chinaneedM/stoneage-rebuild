@@ -448,13 +448,11 @@ def _run_ordinary_capture_witness(profile, stack):
                 spawn = context.spawned_enemies[0]
                 target = spawn.participant
                 if (spawn.variant.enemy_id != variant_id or not target.capturable
-                        or not target.name or not 0 < target.hp <= 120):
+                        or not target.name or target.hp <= 0):
                     continue
-                # Select one source battle that can demonstrate exactly one level
-                # without seeding the pet's EXP or changing the enemy's reward.
-                reward = target.reward_exp
-                if (reward is None or reward * 8 < stack.exp_runtime.threshold(target.level)
-                        or reward > stack.exp_runtime.threshold(target.level + 1)):
+                # Use a literal positive reward. The configured -1 sentinel
+                # delegates to a separate enemy EXP calculation.
+                if target.reward_exp is None or target.reward_exp <= 0:
                     continue
                 chosen = (session, request, context, spawn, selection)
                 break
@@ -466,6 +464,7 @@ def _run_ordinary_capture_witness(profile, stack):
         raise ValueError("no ordinary recovered25 capture and training witness found")
     session, request, context, spawn, selection = chosen
     target = spawn.participant
+    reward = target.reward_exp
     pid = target.participant_id
     context = coordinator.begin_persistent_group_battle(
         context, slots={"player":0,pid:15})
@@ -534,6 +533,12 @@ def _run_ordinary_capture_witness(profile, stack):
         critical_roll_1_10000=10000, dodge_roll_1_10000=10000,
         damage_roll=0, minimum_damage_roll_0_1=1)
     battle_count = (pet.state["max_exp"] + reward - 1) // reward
+    expected_level = target.level
+    expected_exp = battle_count * reward
+    while expected_exp >= stack.exp_runtime.threshold(expected_level):
+        expected_exp -= stack.exp_runtime.threshold(expected_level)
+        expected_level += 1
+    growth_rolls_by_slot = {0: (growth_roll,) * (expected_level - target.level)}
     for battle_number in range(1, battle_count + 1):
         battle = coordinator.begin_persistent_group_battle(
             reentry, slots={"player": 0, pet_id: 5, pid: 15})
@@ -552,9 +557,9 @@ def _run_ordinary_capture_witness(profile, stack):
                 or result.after.pending_exp_by_participant_id[pet_id] != reward
                 or result.after.pending_exp_by_participant_id["player"] != 0):
             raise AssertionError("captured pet did not earn the configured defeat reward")
-        growth_rolls = {0: (growth_roll,)} if battle_number == battle_count else {}
         trained = coordinator.settle_persistent_group_battle_with_recovered25_exp(
-            battle, pet_level_growth_rolls_by_slot=growth_rolls)
+            battle, pet_level_growth_rolls_by_slot=(
+                growth_rolls_by_slot if battle_number == battle_count else None))
         if battle_number < battle_count:
             current = trained.player_state.pets[PetSlot(0)]
             if current.state["level"] != target.level or current.state["exp"] != battle_number * reward:
@@ -564,9 +569,9 @@ def _run_ordinary_capture_witness(profile, stack):
                 birth_rolls=(rolls,), allied_pet_slots=(0,))
 
     updated = trained.player_state.pets[PetSlot(0)]
-    if (updated.state["level"] != target.level + 1
-            or updated.state["exp"] != battle_count * reward - pet.state["max_exp"]
-            or updated.state["max_exp"] != stack.exp_runtime.threshold(target.level + 1)
+    if (updated.state["level"] != expected_level
+            or updated.state["exp"] != expected_exp
+            or updated.state["max_exp"] != stack.exp_runtime.threshold(expected_level)
             or updated.growth.internal_vital <= pet.growth.internal_vital
             or updated.growth.alloc_point != pet.growth.alloc_point
             or updated.growth.pet_rank != pet.growth.pet_rank
