@@ -180,6 +180,41 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(pet.state['exp'], 0)
         self.assertEqual(pet.state['level'], level)
 
+    def test_loaded_exp_capture_derives_threshold_and_rejects_conflict(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        level = self.pet.state["level"]
+        values = [0] + [900] * (level + 2)
+        values[level] = 500
+        self.stack.exp_runtime = Recovered25ExpRuntime(tuple(values), "synthetic-test")
+        for wrong in (499, "500", True):
+            with self.subTest(wrong=wrong):
+                invalid = replace(self.pet, state={**self.pet.state, "max_exp": wrong})
+                with self.assertRaisesRegex(ValueError, "EXP threshold differs"):
+                    self.capture(invalid)
+                self.assert_atomic()
+        fields = dict(self.pet.state)
+        del fields["max_exp"]
+        candidate = replace(self.pet, state=fields)
+        captured, _ = self.capture(candidate)
+        settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        self.coordinator.save_game("configured-capture", settled)
+        restored = self.coordinator.continue_game("configured-capture")
+        self.assertEqual(restored.player_state.pets[PetSlot(0)].state["max_exp"], 500)
+        self.assertNotIn("max_exp", candidate.state)
+        self.assert_atomic()
+
+    def test_loaded_exp_capture_does_not_invent_remaining_fields(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        self.stack.exp_runtime = Recovered25ExpRuntime(
+            (0,) + (500,) * (self.pet.state["level"] + 1), "synthetic-test")
+        for field in ("mp", "max_mp", "exp", "rename_flag", "free_name"):
+            with self.subTest(field=field):
+                fields = dict(self.pet.state)
+                del fields[field]
+                with self.assertRaisesRegex(ValueError, field):
+                    self.capture(replace(self.pet, state=fields))
+                self.assert_atomic()
+
     def test_capture_after_prior_damage_retains_live_hp_on_disk(self):
         # Execute an actual attack round through the shared coordinator, not
         # a manually edited HP map. All fixture inputs remain synthetic.

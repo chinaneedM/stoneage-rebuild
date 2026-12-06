@@ -4910,11 +4910,22 @@ class LocalRuntimeSessionCoordinator:
         if not isinstance(capture_rolls, OrdinaryCaptureRolls):
             raise TypeError("capture_rolls must be OrdinaryCaptureRolls")
 
-        # PET-STATE-01: captured ownership is persistent, not a transient
-        # battle projection. The recovered capture transition does not supply
-        # these six fields. Require the actual caller to supply them instead
-        # of silently inventing MP, EXP or naming/rename state.
-        caller_owned = ("mp", "max_mp", "exp", "max_exp", "rename_flag", "free_name")
+        # PET-STATE-01: preserve the explicit caller-owned capture fields,
+        # except for the level threshold when the version-bound EXP table
+        # is loaded. This is an offline integration rule, not evidence that
+        # an original capture initialized the other persistent fields.
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+
+        exp = getattr(self.stack, "exp_runtime", None)
+        bound_exp = isinstance(exp, Recovered25ExpRuntime)
+        if bound_exp and (context.contract_id != self.profile.contract_id
+                          or context.world_profile != self.profile.runtime_world_profile
+                          or context.world_profile != "recovered25"):
+            raise ValueError("recovered25 EXP capture world-profile mismatch")
+        caller_owned = ("mp", "max_mp", "exp", "rename_flag", "free_name")
+        if not bound_exp:
+            caller_owned += ("max_exp",)
+        normalized_captured_pets = {}
         for target_id, pet in captured_pets_by_target_id.items():
             if not isinstance(pet, PetActor):
                 raise TypeError(f"captured pet {target_id} must be PetActor")
@@ -4927,6 +4938,13 @@ class LocalRuntimeSessionCoordinator:
                     f"captured pet {target_id} missing explicit caller state: "
                     + ", ".join(missing)
                 )
+            if bound_exp:
+                threshold = exp.threshold(pet.state["level"])
+                supplied = pet.state.get("max_exp")
+                if supplied is not None and (type(supplied) is not int or supplied != threshold):
+                    raise ValueError(f"captured pet {target_id} EXP threshold differs from recovered25 table")
+                pet = replace(pet, state={**pet.state, "max_exp": threshold})
+            normalized_captured_pets[str(target_id)] = pet
 
         encounter_runtime = getattr(self.stack, "encounter_runtime", None)
         if encounter_runtime is None:
@@ -4959,10 +4977,7 @@ class LocalRuntimeSessionCoordinator:
             attack_rolls=attack_rolls,
             capture_contexts={player_id: capture_context},
             capture_rolls={player_id: capture_rolls},
-            captured_pets_by_target_id={
-                str(key): value
-                for key, value in captured_pets_by_target_id.items()
-            },
+            captured_pets_by_target_id=normalized_captured_pets,
             defense_profile=str(defense_profile),
             no_risk=bool(no_risk),
             field_attr=str(field_attr),
