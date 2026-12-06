@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from types import MappingProxyType
 
-from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.stoneage_enemy_spawn_model import EnemyBirthRolls, build_ordinary_spawn_capture
 from tools.stoneage_recovered25_battlemodel_runtime_probe import (
     verify_files as verify_battlemodel_files, verify_ai_files, run_recovered_ai_goldens, run_runtime_golden, run_identity_pressure,
     verify_complete_pressure, verify_placement_population,
@@ -28,7 +28,10 @@ from tools.stoneage_attack_magic_state_model import (
 )
 from tools.stoneage_battle_round_model import (
     BATTLE_COM_S_ATTACK_MAGIC,
+    BATTLE_COM_CAPTURE,
     BATTLE_COM_WAIT,
+    OrdinaryCaptureContext,
+    OrdinaryCaptureRolls,
     BattleCombatProfile,
     BattleCommand,
 )
@@ -80,6 +83,7 @@ from tools.stoneage_singleplayer_domain import (
     InventorySlot,
     ItemTemplateId,
     MapPosition,
+    PetSlot,
     PersistentPlayerState,
     PlayerState,
 )
@@ -379,6 +383,137 @@ def _run_attack_magic_enemy_ai_witness(profile,stack):
         "skill_slot":int(skill_slot),
         "round_turn":int(result.after.turn),
     }
+
+
+def _run_ordinary_capture_witness(profile, stack):
+    """Actual recovered encounter/birth/skill/EXP inputs; controlled battle fixture.
+
+    Not a historical drop/required-item/MP/rename proof or original executable.
+    No private names, coordinates, IDs or source payloads are printed.
+    """
+    adapter = stack.encounter_runtime
+    defects = set(adapter.specimen_defect_area_indices)
+    rolls = EnemyBirthRolls(0, (0,0,0,0), (0,1,2,3,0,1,2,3,0,1))
+    coordinator = LocalRuntimeSessionCoordinator(
+        stack=stack, persistence=InMemoryLocalPersistenceStore())
+    player_state = _battle_ready_player_state()
+    fields = dict(player_state.character.fields)
+    fields["max_exp"] = stack.exp_runtime.threshold(fields["level"])
+    player_state = PersistentPlayerState(
+        character=PlayerState(MappingProxyType(fields)))
+    chosen = None
+    for area in adapter.encounter_areas:
+        if area.index in defects:
+            continue
+        try:
+            groups = tuple((group, int(weight)) for group, weight in
+                area.resolved_group_choices(adapter.groups, ()) if int(weight)>0)
+        except (KeyError, ValueError):
+            continue
+        session = LocalRuntimeSessionState(
+            contract_id=profile.contract_id, world_profile=profile.runtime_world_profile,
+            hometown_ordinal=1, player_position=MapPosition(
+                int(area.floor), int(area.min_x), int(area.min_y)),
+            player_state=player_state)
+        for group, _ in groups:
+            group_roll = _first_weighted_roll(groups, lambda value: value.group_id == group.group_id)
+            slots = tuple((int(i), int(w)) for i,w in group.enemy_slots
+                          if int(i) in adapter.enemies and int(w)>0)
+            for variant_id, _ in slots:
+                variant = adapter.enemies[variant_id]
+                template = stack.enemybase_runtime.templates.get(int(variant.tempno))
+                if (not variant.capturable or template is None
+                        or template.capture_default is None or not template.name
+                        or not template.skill_ids
+                        or stack.petskill_runtime.unresolved_skill_ids(template.skill_ids)):
+                    continue
+                if not 1 <= variant.choose_level(0) <= int(fields["level"])+5:
+                    continue
+                selection = _first_weighted_roll(slots, lambda value: value == variant_id)
+                try:
+                    request = stack.request_encounter_group(session, group_roll=group_roll)
+                    if request is None or request.group_id != group.group_id:
+                        continue
+                    context = coordinator.start_group_battle(
+                        session, request, entry_count_roll=1,
+                        selection_rolls=(selection,)*100, birth_rolls=(rolls,))
+                except (KeyError, ValueError):
+                    continue
+                if len(context.spawned_enemies) != 1:
+                    continue
+                spawn = context.spawned_enemies[0]
+                target = spawn.participant
+                if (spawn.variant.enemy_id != variant_id or not target.capturable
+                        or not target.name or target.hp <= 0):
+                    continue
+                chosen = (session, request, context, spawn, selection)
+                break
+            if chosen is not None:
+                break
+        if chosen is not None:
+            break
+    if chosen is None:
+        raise ValueError("no ordinary capturable recovered25 spawn with resolved skills")
+    session, request, context, spawn, selection = chosen
+    target = spawn.participant
+    pid = target.participant_id
+    context = coordinator.begin_persistent_group_battle(
+        context, slots={"player":0,pid:15})
+    profiles = {
+        "player": BattleCombatProfile(100,0,0,0,0,0),
+        pid: BattleCombatProfile(max(0,target.quick-20),0,
+            spawn.birth.earth,spawn.birth.water,spawn.birth.fire,spawn.birth.wind),
+    }
+    skill_views = stack.petskill_runtime.capture_skill_views(spawn.birth.skill_ids)
+    calls = []
+    def materialize(current, slot):
+        calls.append((current.participant_id, current.hp, slot))
+        # These unresolved carriers are deliberate synthetic fixture values,
+        # not assertions about the original captured animal's MP/UI fields.
+        return build_ordinary_spawn_capture(
+            spawn,current,slot,unchanged_birth_state=True,
+            mp=0,max_mp=0,rename_flag=0,free_name="",skills=skill_views,
+            status_counters=dict.fromkeys(
+                ("poison","paralysis","sleep","stone","drunk","confusion"),0))
+    def attempt(roll):
+        return coordinator.resolve_persistent_capture_round(
+            context,commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=15),
+                              pid:BattleCommand(BATTLE_COM_WAIT)},
+            initiative_random_subtracts={"player":0,pid:0},profiles=profiles,
+            attack_rolls={},defense_profile="newpower_70pct",
+            capture_context=OrdinaryCaptureContext(
+                attacker_charm=100,temporary_capture_modifier=2*target.hp+10000,
+                required_items_present_by_participant_id={pid:True},occupied_pet_slots=()),
+            capture_rolls=OrdinaryCaptureRolls(roll),
+            captured_pet_factory=materialize)
+    # Explicit test-only modifier and item gate allow a deterministic witness;
+    # the source PETFLG, level, GET and HP still enter the actual capture core.
+    failed, _ = attempt(100)
+    if calls or failed.working_persistent_state_payload != context.working_persistent_state_payload:
+        # The coordinator may encode an unchanged working state after a round.
+        from tools.stoneage_singleplayer_persistence import decode_persistent_state
+        payload = failed.working_persistent_state_payload or failed.persistent_state_payload
+        if calls or decode_persistent_state(payload).pets:
+            raise AssertionError("failed capture materialized a pet")
+    captured, result = attempt(1)
+    if calls != [(pid,target.hp,0)] or result.after.pending_exp_by_participant_id["player"] != 0:
+        raise AssertionError("ordinary capture success/EXP boundary drift")
+    settled = coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+    coordinator.save_game("ordinary-source-capture",settled)
+    restored = coordinator.continue_game("ordinary-source-capture")
+    pet = restored.player_state.pets[PetSlot(0)]
+    if (pet.state["hp"] != target.hp or pet.state["exp"] != 0
+            or pet.state["max_exp"] != stack.exp_runtime.threshold(target.level)
+            or pet.skills != skill_views or pet.growth.alloc_point != spawn.birth.alloc_point
+            or pet.growth.pet_rank != spawn.birth.pet_rank):
+        raise AssertionError("source capture save/reload identity drift")
+    reentry = coordinator.start_group_battle(
+        restored,request,entry_count_roll=1,
+        selection_rolls=(selection,)*100,birth_rolls=(rolls,),allied_pet_slots=(0,))
+    if (len(reentry.battle.allied_pets) != 1
+            or reentry.battle.allied_pets[0].source_template_id != target.source_template_id):
+        raise AssertionError("captured pet battle reentry drift")
+    print("ORDINARY_SOURCE_CAPTURE_WITNESS|capture=1|failed_no_pet=1|skill_inheritance=1|save_reload=1|reentry=1|controlled_fixture=1")
 
 
 def _session(profile, seed) -> LocalRuntimeSessionState:
@@ -732,6 +867,7 @@ def run(
         raise ValueError("no legal recovered25 encounter runtime witness found")
     if spawn_witness is None:
         raise ValueError("no legal recovered25 spawn/birth runtime witness found")
+    _run_ordinary_capture_witness(profile, stack)
 
     if stack.client_collision_provider is None or stack.collision_router is None:
         raise ValueError("runtime stack lacks full collision composition")
