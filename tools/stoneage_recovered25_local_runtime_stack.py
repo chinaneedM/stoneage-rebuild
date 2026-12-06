@@ -12,7 +12,8 @@ transport or account services.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from types import MappingProxyType
 from pathlib import Path
 from typing import Callable, Sequence
 
@@ -380,10 +381,32 @@ class Recovered25LocalRuntimeStack:
         )
 
     def create_fresh_start(self, hometown_ordinal: int) -> FreshStartSeed:
-        return self.fresh_start_factory.create_fresh_start(
+        seed = self.fresh_start_factory.create_fresh_start(
             self.profile,
             int(hometown_ordinal),
         )
+        if self.exp_runtime is None:
+            return seed
+        # Only initialize a new seed, never migrate an existing save or infer
+        # rebirth/level caps. The recovered table is shared with settlement.
+        if (seed.contract_id != self.profile.contract_id
+                or seed.world_profile != self.profile.runtime_world_profile
+                or seed.world_profile != "recovered25"):
+            raise ValueError("recovered25 EXP fresh-start world-profile mismatch")
+        state = seed.player_state
+        if state.character is None:
+            raise ValueError("fresh-start EXP requires a player character")
+        fields = dict(state.character.fields)
+        threshold = self.exp_runtime.threshold(fields["level"])
+        current = fields.get("exp")
+        if type(current) is not int or not 0 <= current < threshold:
+            raise ValueError("fresh-start current EXP is outside configured threshold")
+        supplied = fields.get("max_exp")
+        if supplied is not None and (type(supplied) is not int or supplied != threshold):
+            raise ValueError("fresh-start EXP threshold differs from recovered25 table")
+        fields["max_exp"] = threshold
+        return replace(seed, player_state=replace(
+            state, character=replace(state.character, fields=MappingProxyType(fields))))
 
     def materialize_region(
         self,
