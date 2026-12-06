@@ -4910,10 +4910,11 @@ class LocalRuntimeSessionCoordinator:
         if not isinstance(capture_rolls, OrdinaryCaptureRolls):
             raise TypeError("capture_rolls must be OrdinaryCaptureRolls")
 
-        # PET-STATE-01: preserve the explicit caller-owned capture fields,
-        # except for the level threshold when the version-bound EXP table
-        # is loaded. This is an offline integration rule, not evidence that
-        # an original capture initialized the other persistent fields.
+        # PET-STATE-01: WORLD36 mixed25 capture replay (receipt blob
+        # 57188e87663adc8c26791adc38840fe51f2f60f7) shows new pet key
+        # 58 = 0 and a max-EXP helper call at the captured level in all
+        # three successful fixtures. Apply only with the version-bound
+        # table; the other caller-owned fields remain explicit.
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
 
         exp = getattr(self.stack, "exp_runtime", None)
@@ -4922,9 +4923,9 @@ class LocalRuntimeSessionCoordinator:
                           or context.world_profile != self.profile.runtime_world_profile
                           or context.world_profile != "recovered25"):
             raise ValueError("recovered25 EXP capture world-profile mismatch")
-        caller_owned = ("mp", "max_mp", "exp", "rename_flag", "free_name")
+        caller_owned = ("mp", "max_mp", "rename_flag", "free_name")
         if not bound_exp:
-            caller_owned += ("max_exp",)
+            caller_owned += ("exp", "max_exp")
         normalized_captured_pets = {}
         for target_id, pet in captured_pets_by_target_id.items():
             if not isinstance(pet, PetActor):
@@ -4943,7 +4944,10 @@ class LocalRuntimeSessionCoordinator:
                 supplied = pet.state.get("max_exp")
                 if supplied is not None and (type(supplied) is not int or supplied != threshold):
                     raise ValueError(f"captured pet {target_id} EXP threshold differs from recovered25 table")
-                pet = replace(pet, state={**pet.state, "max_exp": threshold})
+                supplied_exp = pet.state.get("exp")
+                if supplied_exp is not None and (type(supplied_exp) is not int or supplied_exp != 0):
+                    raise ValueError(f"captured pet {target_id} initial EXP must be zero")
+                pet = replace(pet, state={**pet.state, "exp": 0, "max_exp": threshold})
             normalized_captured_pets[str(target_id)] = pet
 
         encounter_runtime = getattr(self.stack, "encounter_runtime", None)
