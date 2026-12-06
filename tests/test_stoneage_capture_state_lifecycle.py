@@ -157,6 +157,29 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual((grown_pet.state['mp'], grown_pet.state['max_mp']), (17, 31))
         self.assertEqual(grown_pet.skills, pet.skills)
 
+        # Same earned terminal battle, but select a synthetic per-level table
+        # through the new configuration-bound API, never the legacy profile.
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        level = pet.state['level']
+        values = [0] + [900] * (level + 2)
+        values[level] = 99
+        coordinator.stack.exp_runtime = Recovered25ExpRuntime(tuple(values), 'synthetic-test')
+        rolls = {0: (PetLevelGrowthRolls((0,1,2,3,0,1,2,3,0,1), rank_roll),)}
+        with self.assertRaisesRegex(ValueError, 'saved EXP threshold differs'):
+            coordinator.settle_persistent_group_battle_with_recovered25_exp(
+                battle, pet_level_growth_rolls_by_slot=rolls)
+        values[level] = 100
+        coordinator.stack.exp_runtime = Recovered25ExpRuntime(tuple(values), 'synthetic-test')
+        configured = coordinator.settle_persistent_group_battle_with_recovered25_exp(
+            battle, pet_level_growth_rolls_by_slot=rolls)
+        configured_pet = configured.player_state.pets[PetSlot(0)]
+        self.assertEqual(configured_pet.state['level'], level + 1)
+        self.assertEqual(configured_pet.state['exp'], 0)
+        self.assertEqual(configured_pet.state['max_exp'], 900)
+        self.assertEqual(configured_pet.growth, grown_pet.growth)
+        self.assertEqual(pet.state['exp'], 0)
+        self.assertEqual(pet.state['level'], level)
+
     def test_capture_after_prior_damage_retains_live_hp_on_disk(self):
         # Execute an actual attack round through the shared coordinator, not
         # a manually edited HP map. All fixture inputs remain synthetic.
