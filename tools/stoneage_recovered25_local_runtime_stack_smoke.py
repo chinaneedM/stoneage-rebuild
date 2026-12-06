@@ -28,13 +28,16 @@ from tools.stoneage_attack_magic_state_model import (
 )
 from tools.stoneage_battle_round_model import (
     BATTLE_COM_S_ATTACK_MAGIC,
+    BATTLE_COM_ATTACK,
     BATTLE_COM_CAPTURE,
     BATTLE_COM_WAIT,
+    OrdinaryAttackRolls,
     OrdinaryCaptureContext,
     OrdinaryCaptureRolls,
     BattleCombatProfile,
     BattleCommand,
 )
+from tools.stoneage_pet_growth_model import PetLevelGrowthRolls, RANK_ROLL_RANGES
 from tools.stoneage_enemy_ai_model import (
     SKILL as ENEMY_AI_SKILL,
     EnemyAiTarget,
@@ -388,7 +391,8 @@ def _run_attack_magic_enemy_ai_witness(profile,stack):
 def _run_ordinary_capture_witness(profile, stack):
     """Actual recovered encounter/birth/skill/EXP inputs; controlled battle fixture.
 
-    Not a historical drop/required-item/MP/rename proof or original executable.
+    Capture and training use explicit commands and random rolls. The fixture
+    does not establish historical drop, required-item, MP or rename behavior.
     No private names, coordinates, IDs or source payloads are printed.
     """
     adapter = stack.encounter_runtime
@@ -444,7 +448,13 @@ def _run_ordinary_capture_witness(profile, stack):
                 spawn = context.spawned_enemies[0]
                 target = spawn.participant
                 if (spawn.variant.enemy_id != variant_id or not target.capturable
-                        or not target.name or target.hp <= 0):
+                        or not target.name or not 0 < target.hp <= 120):
+                    continue
+                # Select one source battle that can demonstrate exactly one level
+                # without seeding the pet's EXP or changing the enemy's reward.
+                reward = target.reward_exp
+                if (reward is None or reward * 8 < stack.exp_runtime.threshold(target.level)
+                        or reward > stack.exp_runtime.threshold(target.level + 1)):
                     continue
                 chosen = (session, request, context, spawn, selection)
                 break
@@ -453,7 +463,7 @@ def _run_ordinary_capture_witness(profile, stack):
         if chosen is not None:
             break
     if chosen is None:
-        raise ValueError("no ordinary capturable recovered25 spawn with resolved skills")
+        raise ValueError("no ordinary recovered25 capture and training witness found")
     session, request, context, spawn, selection = chosen
     target = spawn.participant
     pid = target.participant_id
@@ -481,6 +491,7 @@ def _run_ordinary_capture_witness(profile, stack):
                               pid:BattleCommand(BATTLE_COM_WAIT)},
             initiative_random_subtracts={"player":0,pid:0},profiles=profiles,
             attack_rolls={},defense_profile="newpower_70pct",
+            tie_break_order=("player", pid),
             capture_context=OrdinaryCaptureContext(
                 attacker_charm=100,temporary_capture_modifier=2*target.hp+10000,
                 required_items_present_by_participant_id={pid:True},occupied_pet_slots=()),
@@ -514,6 +525,57 @@ def _run_ordinary_capture_witness(profile, stack):
             or reentry.battle.allied_pets[0].source_template_id != target.source_template_id):
         raise AssertionError("captured pet battle reentry drift")
     print("ORDINARY_SOURCE_CAPTURE_WITNESS|capture=1|failed_no_pet=1|skill_inheritance=1|save_reload=1|reentry=1|controlled_fixture=1")
+
+    pet_id = reentry.battle.allied_pets[0].participant_id
+    growth_roll = PetLevelGrowthRolls(
+        (0, 1, 2, 3, 0, 1, 2, 3, 0, 1), RANK_ROLL_RANGES[pet.growth.pet_rank][0])
+    battle_profiles = {**profiles, pet_id: profiles[pid]}
+    attack = OrdinaryAttackRolls(
+        critical_roll_1_10000=10000, dodge_roll_1_10000=10000,
+        damage_roll=0, minimum_damage_roll_0_1=1)
+    battle_count = (pet.state["max_exp"] + reward - 1) // reward
+    for battle_number in range(1, battle_count + 1):
+        battle = coordinator.begin_persistent_group_battle(
+            reentry, slots={"player": 0, pet_id: 5, pid: 15})
+        for _ in range(target.hp):
+            battle, result = coordinator.resolve_persistent_attack_wait_round(
+                battle,
+                commands={"player": BattleCommand(BATTLE_COM_WAIT),
+                          pet_id: BattleCommand(BATTLE_COM_ATTACK, command2=15),
+                          pid: BattleCommand(BATTLE_COM_WAIT)},
+                initiative_random_subtracts=dict.fromkeys(battle_profiles, 0),
+                profiles=battle_profiles, attack_rolls={pet_id: attack},
+                defense_profile="newpower_70pct", tie_break_order=("player", pet_id, pid))
+            if result.after.phase == "finished":
+                break
+        if (result.after.result != "victory" or result.after.hp_by_participant_id[pid] != 0
+                or result.after.pending_exp_by_participant_id[pet_id] != reward
+                or result.after.pending_exp_by_participant_id["player"] != 0):
+            raise AssertionError("captured pet did not earn the configured defeat reward")
+        growth_rolls = {0: (growth_roll,)} if battle_number == battle_count else {}
+        trained = coordinator.settle_persistent_group_battle_with_recovered25_exp(
+            battle, pet_level_growth_rolls_by_slot=growth_rolls)
+        if battle_number < battle_count:
+            current = trained.player_state.pets[PetSlot(0)]
+            if current.state["level"] != target.level or current.state["exp"] != battle_number * reward:
+                raise AssertionError("pet EXP did not accumulate across victories")
+            reentry = coordinator.start_group_battle(
+                trained, request, entry_count_roll=1, selection_rolls=(selection,) * 100,
+                birth_rolls=(rolls,), allied_pet_slots=(0,))
+
+    updated = trained.player_state.pets[PetSlot(0)]
+    if (updated.state["level"] != target.level + 1
+            or updated.state["exp"] != battle_count * reward - pet.state["max_exp"]
+            or updated.state["max_exp"] != stack.exp_runtime.threshold(target.level + 1)
+            or updated.growth.internal_vital <= pet.growth.internal_vital
+            or updated.growth.alloc_point != pet.growth.alloc_point
+            or updated.growth.pet_rank != pet.growth.pet_rank
+            or updated.skills != pet.skills):
+        raise AssertionError("source EXP level-up or captured growth identity drift")
+    coordinator.save_game("ordinary-source-growth", trained)
+    if coordinator.continue_game("ordinary-source-growth").player_state.pets[PetSlot(0)] != updated:
+        raise AssertionError("earned pet level-up did not survive save/reload")
+    print("ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1|save_reload=1|controlled_fixture=1")
 
 
 def _session(profile, seed) -> LocalRuntimeSessionState:
