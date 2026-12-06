@@ -10,7 +10,7 @@ from tools.stoneage_battle_round_model import (
     BATTLE_COM_ATTACK, BATTLE_COM_CAPTURE, BATTLE_COM_WAIT, BattleCommand,
     BattleCombatProfile, OrdinaryAttackRolls, OrdinaryCaptureContext, OrdinaryCaptureRolls,
 )
-from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.stoneage_enemy_spawn_model import EnemyBirthRolls, build_ordinary_spawn_capture
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_runtime_bootstrap_file
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
@@ -225,6 +225,52 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(restored.player_state.pets[PetSlot(0)].state["exp"], 0)
         self.assertNotIn("max_exp", candidate.state)
         self.assertNotIn("exp", candidate.state)
+        self.assert_atomic()
+
+    def test_ordinary_spawn_builder_and_capture_reuse_same_individual(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        spawn = self.context.spawned_enemies[0]
+        target = replace(spawn.participant, hp=1, capturable=True, capture_default=99,
+                         name=spawn.participant.name or "Invented Wild Pet")
+        options = dict(unchanged_birth_state=True, mp=17, max_mp=31,
+                       rename_flag=0, free_name="",
+                       skills=tuple(PetSkill(i, MappingProxyType({"name": "Invented"}))
+                                    for i in spawn.birth.skill_ids),
+                       status_counters=dict.fromkeys(
+                           ("poison", "paralysis", "sleep", "stone", "drunk", "confusion"), 0))
+        pet = build_ordinary_spawn_capture(spawn, target, 0, **options)
+        self.assertEqual(pet.state["hp"], 1)
+        self.assertEqual(pet.growth, self.pet.growth)
+        self.assertEqual(pet.state["graphic_id"], spawn.birth.graphic_id)
+        self.assertEqual(tuple(s.template_id for s in pet.skills), spawn.birth.skill_ids)
+        self.assertNotIn("exp", pet.state)
+        for changed, message in (
+            ({"unchanged_birth_state": False}, "unchanged birth state"),
+            ({"mp": 32}, "valid MP"),
+            ({"status_counters": {}}, "six live status"),
+            ({"skills": (PetSkill(-1, {}),)}, "skill identity"),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, message):
+                build_ordinary_spawn_capture(spawn, target, 0, **{**options, **changed})
+        with self.assertRaisesRegex(ValueError, "birth projection drift"):
+            build_ordinary_spawn_capture(spawn, replace(target, attack=target.attack + 1),
+                                         0, **options)
+
+        self.enemy = target
+        self.context = self.coordinator.begin_persistent_group_battle(
+            replace(self.context, persistent_battle_state=None,
+                    battle=replace(self.context.battle, enemies=(target,))),
+            slots={"player": 0, target.participant_id: 10})
+        self.stack.exp_runtime = Recovered25ExpRuntime(
+            (0,) + (500,) * (target.level + 1), "synthetic-test")
+        captured, _ = self.capture(factory=lambda current, slot:
+            build_ordinary_spawn_capture(spawn, current, slot, **options))
+        settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        self.coordinator.save_game("ordinary-spawn", settled)
+        restored = self.coordinator.continue_game("ordinary-spawn").player_state.pets[PetSlot(0)]
+        self.assertEqual(dict(restored.state), {**pet.state, "exp": 0, "max_exp": 500})
+        self.assertEqual(restored.growth, pet.growth)
+        self.assertEqual(restored.skills, pet.skills)
         self.assert_atomic()
 
     def test_capture_materialization_occurs_only_after_success(self):

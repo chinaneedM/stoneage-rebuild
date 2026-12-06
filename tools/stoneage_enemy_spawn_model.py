@@ -10,11 +10,15 @@ enforced by this core generation path.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import Mapping, Sequence
 
 from tools.stoneage_singleplayer_battle import (
     BattleParticipant,
     enemy_participant_from_spawn_state,
+)
+from tools.stoneage_singleplayer_domain import (
+    EnemyVariantId, PetActor, PetGrowthState, PetSkill, PetSlot, PetTemplateId,
 )
 from tools.stoneage_tw10_25_bridge_model import (
     PetBirthBridgeState,
@@ -75,6 +79,78 @@ class SpawnedEnemy:
     template: PetTemplateBridge
     birth: PetBirthBridgeState
     participant: BattleParticipant
+
+
+def build_ordinary_spawn_capture(
+    spawn: SpawnedEnemy,
+    target: BattleParticipant,
+    slot: int,
+    *,
+    unchanged_birth_state: bool,
+    mp: int,
+    max_mp: int,
+    rename_flag: int,
+    free_name: str,
+    skills: Sequence[PetSkill],
+    status_counters: Mapping[str, int],
+) -> PetActor:
+    """Build an ordinary captured pet without rolling birth a second time.
+
+    Call only after a successful capture, with the resolved live target.
+    The caller must establish unchanged raw/template/skill state, including
+    absence of relevant transformations; matching visible powers alone is
+    not proof of this. MP, rename/name UI inputs and live status counters
+    remain explicit. Version-bound EXP is assigned by the coordinator.
+    """
+    if unchanged_birth_state is not True:
+        raise ValueError("ordinary capture requires verified unchanged birth state")
+    birth = spawn.birth
+    if (target.participant_id != spawn.participant.participant_id
+            or target.kind != "enemy" or target.side != "enemy"
+            or target.source_variant_id != spawn.variant.enemy_id
+            or target.source_template_id != spawn.template.tempno
+            or spawn.variant.tempno != spawn.template.tempno
+            or birth.template_ref != spawn.template.template_ref):
+        raise ValueError("ordinary capture spawned identity drift")
+    projection = birth.combat_projection()
+    for key in ("level", "max_hp", "attack", "defense", "quick"):
+        if getattr(target, key) != projection[key]:
+            raise ValueError(f"ordinary capture birth projection drift: {key}")
+    if type(target.hp) is not int or not 0 < target.hp <= target.max_hp:
+        raise ValueError("ordinary capture requires valid live HP")
+    if not isinstance(target.name, str) or not target.name.strip():
+        raise ValueError("ordinary capture requires a resolved target name")
+    if spawn.participant.name is not None and target.name != spawn.participant.name:
+        raise ValueError("ordinary capture target name drift")
+    if (type(mp) is not int or type(max_mp) is not int or not 0 <= mp <= max_mp
+            or type(rename_flag) is not int or not isinstance(free_name, str)):
+        raise ValueError("ordinary capture requires explicit valid MP and rename fields")
+    counters = ("poison", "paralysis", "sleep", "stone", "drunk", "confusion")
+    if set(status_counters) != set(counters) or any(
+        type(status_counters[key]) is not int or status_counters[key] < 0
+        for key in counters
+    ):
+        raise ValueError("ordinary capture requires all six live status counters")
+    skills = tuple(skills)
+    if (any(not isinstance(skill, PetSkill) for skill in skills)
+            or tuple(skill.template_id for skill in skills) != birth.skill_ids):
+        raise ValueError("ordinary capture skill identity/order drift")
+    fields = {
+        **projection, "hp": target.hp, "update_mask": 1,
+        "mp": mp, "max_mp": max_mp, "rename_flag": rename_flag,
+        "name": target.name, "free_name": free_name,
+        **dict(status_counters),
+    }
+    if spawn.template.rare is not None:
+        fields["rare"] = spawn.template.rare
+    return PetActor(
+        PetSlot(slot), EnemyVariantId(spawn.variant.enemy_id),
+        PetTemplateId(spawn.template.tempno), None, MappingProxyType(fields),
+        skills, PetGrowthState(
+            birth.pet_rank, birth.alloc_point, birth.internal_vital,
+            birth.internal_strength, birth.internal_toughness,
+            birth.internal_dexterity, 0),
+    )
 
 
 def _resolved_group_slots(
