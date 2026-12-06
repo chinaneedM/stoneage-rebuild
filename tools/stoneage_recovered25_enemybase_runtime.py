@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Recovered25 enemybase numeric runtime bridge.
+"""Recovered25 enemybase runtime bridge.
 
-Display-name decoding is deliberately excluded while the active enemybase
-CP950-vs-Big5 ambiguity remains open. Numeric/template mechanics are still
-loaded with explicit recovered25 provenance.
+Resolve each name only when strict CP950 and Big5 decoding agree. The
+carrier-wide encoding ambiguity remains open; conflicting or undecodable
+rows stay unnamed. Numeric mechanics retain recovered25 provenance.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ class Recovered25EnemybaseRuntime:
     source_version: str = SOURCE_VERSION
     evidence_role: str = LATER_RECOVERED
     name_encoding_status: str = NAME_ENCODING_STATUS
+    consensus_name_template_ids: tuple[int, ...] = ()
 
     def __post_init__(self) -> None:
         templates = {int(key): value for key, value in self.templates.items()}
@@ -43,10 +44,12 @@ class Recovered25EnemybaseRuntime:
                 raise ValueError(
                     f"enemybase template key {key} != TEMPNO {template.tempno}"
                 )
-            if template.name is not None:
-                raise ValueError(
-                    "R1 recovered25 enemybase runtime must not guess decoded names"
-                )
+        consensus_ids = tuple(sorted(int(key) for key in self.consensus_name_template_ids))
+        named_ids = tuple(sorted(key for key, template in templates.items()
+                                 if template.name is not None))
+        if consensus_ids != named_ids:
+            raise ValueError("enemybase names require explicit per-row consensus provenance")
+        object.__setattr__(self, "consensus_name_template_ids", consensus_ids)
         object.__setattr__(self, "templates", MappingProxyType(templates))
 
     def referenced_template_ids(
@@ -105,12 +108,24 @@ def _active_enemybase_path(data_dir: Path, setup: Path | None) -> Path:
     return path
 
 
+def consensus_enemybase_name(raw: bytes) -> str | None:
+    """Return exact common text, never choose a conflicting encoding."""
+    if not raw.strip():
+        return None
+    try:
+        cp950 = raw.decode("cp950", "strict")
+        big5 = raw.decode("big5", "strict")
+    except UnicodeDecodeError:
+        return None
+    return cp950 if cp950 == big5 else None
+
+
 def load_recovered25_enemybase_runtime(
     *,
     data_dir: Path,
     setup: Path | None = None,
 ) -> Recovered25EnemybaseRuntime:
-    """Load numeric/template semantics without decoding display names."""
+    """Load numeric semantics and independently consensual source names."""
 
     data_dir = Path(data_dir)
     if not data_dir.is_dir():
@@ -126,11 +141,11 @@ def load_recovered25_enemybase_runtime(
         )
 
     templates: dict[int, PetTemplateBridge] = {}
-    for row in rows:
+    for row, raw in zip(rows, raw_rows):
         source = dict(row)
-        # NAME is intentionally unresolved. The separate encoding audit proves
-        # two active rows have CP950/Big5 mapping ambiguity.
-        source["NAME"] = None
+        # parse_file guarantees one numeric row per raw row above. Keep the
+        # original name bytes and template identity paired in loader order.
+        source["NAME"] = consensus_enemybase_name(raw[0])
         template = PetTemplateBridge.from_enemybase(source)
         if template.tempno in templates:
             raise ValueError(
@@ -138,4 +153,8 @@ def load_recovered25_enemybase_runtime(
             )
         templates[template.tempno] = template
 
-    return Recovered25EnemybaseRuntime(templates=templates)
+    return Recovered25EnemybaseRuntime(
+        templates=templates,
+        consensus_name_template_ids=tuple(key for key, template in templates.items()
+                                          if template.name is not None),
+    )
