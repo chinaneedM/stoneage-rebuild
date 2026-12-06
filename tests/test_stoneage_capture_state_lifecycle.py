@@ -89,8 +89,16 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertIsNone(self.context.working_persistent_state_payload)
 
     def test_full_capture_disk_reload_reentry_and_earned_growth(self):
-        # Explicit invented level threshold, not a historical EXP table.
-        supplied = replace(self.pet, state={**self.pet.state, 'max_exp': 100})
+        # Synthetic version-bound table; no original EXP values reproduced.
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        level = self.pet.state['level']
+        values = [0] + [900] * (level + 2)
+        values[level] = 100
+        self.stack.exp_runtime = Recovered25ExpRuntime(tuple(values), 'synthetic-test')
+        fields = dict(self.pet.state)
+        del fields['exp']
+        del fields['max_exp']
+        supplied = replace(self.pet, state=fields)
         captured, result = self.capture(supplied)
         self.assertEqual(result.after.pending_exp_by_participant_id['player'], 0)
         self.assertEqual(result.round.exited_participant_ids, (self.enemy.participant_id,))
@@ -101,7 +109,9 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             fixtures._FakeStack(self.profile), LocalFilesystemPersistenceStore(Path(self.tmp.name)))
         restored = coordinator.continue_game('capture')
         pet = restored.player_state.pets[PetSlot(0)]
-        self.assertEqual(dict(pet.state), dict(supplied.state))
+        self.assertEqual(dict(pet.state), {**supplied.state, 'exp': 0, 'max_exp': 100})
+        self.assertNotIn('exp', supplied.state)
+        self.assertNotIn('max_exp', supplied.state)
         self.assertEqual(pet.skills, self.pet.skills)
         self.assertEqual(pet.growth, self.pet.growth)
         self.assertIsNone(restored.player_state.default_pet_slot)
@@ -177,6 +187,10 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(configured_pet.state['exp'], 0)
         self.assertEqual(configured_pet.state['max_exp'], 900)
         self.assertEqual(configured_pet.growth, grown_pet.growth)
+        coordinator.save_game('configured-grown', configured)
+        reloaded = coordinator.continue_game('configured-grown').player_state.pets[PetSlot(0)]
+        self.assertEqual(dict(reloaded.state), dict(configured_pet.state))
+        self.assertEqual(reloaded.growth, configured_pet.growth)
         self.assertEqual(pet.state['exp'], 0)
         self.assertEqual(pet.state['level'], level)
 
@@ -192,22 +206,31 @@ class CaptureStateLifecycleTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "EXP threshold differs"):
                     self.capture(invalid)
                 self.assert_atomic()
+        for wrong in (1, -1, "0", False):
+            with self.subTest(initial_exp=wrong):
+                invalid = replace(self.pet, state={**self.pet.state, "exp": wrong})
+                with self.assertRaisesRegex(ValueError, "initial EXP must be zero"):
+                    self.capture(invalid)
+                self.assert_atomic()
         fields = dict(self.pet.state)
         del fields["max_exp"]
+        del fields["exp"]
         candidate = replace(self.pet, state=fields)
         captured, _ = self.capture(candidate)
         settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
         self.coordinator.save_game("configured-capture", settled)
         restored = self.coordinator.continue_game("configured-capture")
         self.assertEqual(restored.player_state.pets[PetSlot(0)].state["max_exp"], 500)
+        self.assertEqual(restored.player_state.pets[PetSlot(0)].state["exp"], 0)
         self.assertNotIn("max_exp", candidate.state)
+        self.assertNotIn("exp", candidate.state)
         self.assert_atomic()
 
     def test_loaded_exp_capture_does_not_invent_remaining_fields(self):
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
         self.stack.exp_runtime = Recovered25ExpRuntime(
             (0,) + (500,) * (self.pet.state["level"] + 1), "synthetic-test")
-        for field in ("mp", "max_mp", "exp", "rename_flag", "free_name"):
+        for field in ("mp", "max_mp", "rename_flag", "free_name"):
             with self.subTest(field=field):
                 fields = dict(self.pet.state)
                 del fields[field]
