@@ -1,10 +1,12 @@
 import unittest
+from dataclasses import replace
 
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from pathlib import Path
 from types import MappingProxyType
 
 from tools.stoneage_local_runtime_core import (
+    FreshStartSeed,
     LocalRuntimeSessionState,
     MaterializedWorldRegion,
     ResolvedTransitionBinding,
@@ -61,13 +63,13 @@ class _Factory:
         self.profile = profile
 
     def create_fresh_start(self, profile, ordinal):
-        return type("Seed", (), {
-            "contract_id": profile.contract_id,
-            "world_profile": profile.runtime_world_profile,
-            "hometown_ordinal": ordinal,
-            "position": MapPosition(1006, 1, 1),
-            "player_state": _state(),
-        })()
+        return FreshStartSeed(
+            contract_id=profile.contract_id,
+            world_profile=profile.runtime_world_profile,
+            hometown_ordinal=ordinal,
+            position=MapPosition(1006, 1, 1),
+            player_state=_state(),
+        )
 
 
 class _Resolver:
@@ -135,6 +137,41 @@ class Recovered25LocalRuntimeStackTests(unittest.TestCase):
         )
         region = self.stack.materialize_region(request)
         self.assertEqual(region.payload["kind"], "fake")
+
+    def test_fresh_start_binds_configured_exp_without_mutating_factory_seed(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+
+        class Factory:
+            def create_fresh_start(self, profile, ordinal):
+                return seed
+
+        state = PersistentPlayerState(character=PlayerState(
+            MappingProxyType({"name": "invented", "level": 1, "exp": 0})))
+        seed = replace(self.stack.create_fresh_start(1), player_state=state)
+        stack = replace(self.stack, fresh_start_factory=Factory(),
+                        exp_runtime=Recovered25ExpRuntime((0, 50, 100), "synthetic-test"))
+        bound = stack.create_fresh_start(1)
+        self.assertEqual(bound.player_state.character.fields["max_exp"], 50)
+        self.assertEqual(bound.player_state.character.fields["exp"], 0)
+        self.assertNotIn("max_exp", state.character.fields)
+        self.assertIsNot(bound.player_state, state)
+        for change, message in (
+            ({"max_exp": 49}, "threshold differs"),
+            ({"max_exp": "50"}, "threshold differs"),
+            ({"exp": 50}, "outside configured threshold"),
+            ({"exp": None}, "outside configured threshold"),
+            ({"level": 3}, "outside available source rows"),
+        ):
+            with self.subTest(change=change):
+                state.character = PlayerState(MappingProxyType(
+                    {"name": "invented", "level": 1, "exp": 0, **change}))
+                before = dict(state.character.fields)
+                with self.assertRaisesRegex(ValueError, message):
+                    stack.create_fresh_start(1)
+                self.assertEqual(dict(state.character.fields), before)
+        state.character = PlayerState(MappingProxyType(
+            {"name": "invented", "level": 1, "exp": 0, "max_exp": 50}))
+        self.assertEqual(stack.create_fresh_start(1).player_state.character.fields["max_exp"], 50)
 
     def test_player_position_materializes_through_region_provider(self):
         session = LocalRuntimeSessionState(

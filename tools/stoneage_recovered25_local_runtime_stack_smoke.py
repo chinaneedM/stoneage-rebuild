@@ -421,6 +421,13 @@ def run(
 
     start_regions = {}
     for ordinal, seed in seeds.items():
+        # Actual pinned source table, but an explicit reconstructed creation
+        # seed: this is not an original game executable or official server.
+        fields = seed.player_state.character.fields
+        if fields["level"] != 1 or fields["exp"] != 0:
+            raise AssertionError("unexpected fresh-start progression state")
+        if fields["max_exp"] != stack.exp_runtime.threshold(1):
+            raise AssertionError("fresh-start EXP configuration was not bound")
         region = stack.materialize_player_position(_session(profile, seed))
         if not isinstance(region.payload, EngineNeutralMapRegion):
             raise TypeError("runtime stack did not return a concrete map region")
