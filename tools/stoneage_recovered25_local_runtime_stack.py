@@ -77,6 +77,9 @@ from tools.stoneage_singleplayer_domain import (
     PersistentPlayerState,
     SinglePlayerHistoricalDomain,
 )
+from tools.stoneage_recovered25_exp_runtime import (
+    Recovered25ExpRuntime, load_recovered25_exp_runtime,
+)
 from tools.stoneage_versioned_encounter_runtime import (
     VersionedEncounterRuntimeAdapter,
 )
@@ -98,6 +101,7 @@ class Recovered25LocalRuntimeStack:
     enemybase_runtime: Recovered25EnemybaseRuntime | None = None
     petskill_runtime: Recovered25PetSkillRuntime | None = None
     attack_magic_runtime: Recovered25AttackMagicRuntime | None = None
+    exp_runtime: Recovered25ExpRuntime | None = None
 
     @classmethod
     def from_verified_bundle(
@@ -195,6 +199,8 @@ class Recovered25LocalRuntimeStack:
                 setup=setup,
             )
         )
+        exp_runtime = (None if server_data_dir is None else
+                       load_recovered25_exp_runtime(data_dir=server_data_dir, setup=setup))
         stack = cls(
             profile=profile,
             world_adapter=adapter,
@@ -210,6 +216,7 @@ class Recovered25LocalRuntimeStack:
             enemybase_runtime=enemybase_runtime,
             petskill_runtime=petskill_runtime,
             attack_magic_runtime=attack_magic_runtime,
+            exp_runtime=exp_runtime,
         )
         stack._validate()
         return stack
