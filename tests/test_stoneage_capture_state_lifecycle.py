@@ -226,6 +226,34 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertNotIn("exp", candidate.state)
         self.assert_atomic()
 
+    def test_bound_capture_rejects_different_individual_growth_identity(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        self.stack.exp_runtime = Recovered25ExpRuntime(
+            (0,) + (500,) * (self.pet.state["level"] + 1), "synthetic-test")
+        for growth in (
+            replace(self.pet.growth, pet_rank=(self.pet.growth.pet_rank + 1) % 6),
+            replace(self.pet.growth, alloc_point=self.pet.growth.alloc_point ^ 1),
+        ):
+            with self.subTest(growth=growth):
+                with self.assertRaisesRegex(ValueError, "individual growth identity drift"):
+                    self.capture(replace(self.pet, growth=growth))
+                self.assert_atomic()
+        original = self.context
+        for spawns in ((), original.spawned_enemies * 2):
+            with self.subTest(count=len(spawns)):
+                self.context = replace(original, spawned_enemies=spawns)
+                with self.assertRaisesRegex(ValueError, "unique spawned identity"):
+                    self.capture(self.pet)
+                self.assert_atomic()
+        self.context = original
+        captured, _ = self.capture(self.pet)
+        settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        self.assertEqual(settled.player_state.pets[PetSlot(0)].growth, self.pet.growth)
+        # Missing live growth remains unknown, not synthesized from birth.
+        captured, _ = self.capture(replace(self.pet, growth=None))
+        settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        self.assertIsNone(settled.player_state.pets[PetSlot(0)].growth)
+
     def test_loaded_exp_capture_does_not_invent_remaining_fields(self):
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
         self.stack.exp_runtime = Recovered25ExpRuntime(

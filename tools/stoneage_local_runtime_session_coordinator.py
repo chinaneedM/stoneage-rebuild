@@ -4940,6 +4940,25 @@ class LocalRuntimeSessionCoordinator:
                     + ", ".join(missing)
                 )
             if bound_exp:
+                # The capture core copies PETRANK and ALLOCPOINT; the
+                # already-materialized individual birth is their identity
+                # carrier. Do not accept a different individual's growth.
+                # Live internal stats can be affected by other mechanics;
+                # do not reconstruct them from the birth snapshot here.
+                matches = tuple(spawn for spawn in context.spawned_enemies
+                                if spawn.participant.participant_id == str(target_id))
+                if len(matches) != 1:
+                    raise ValueError("captured pet requires a unique spawned identity")
+                spawn = matches[0]
+                if (pet.variant_id.value != spawn.variant.enemy_id
+                        or pet.template_id.value != spawn.template.tempno):
+                    raise ValueError("captured pet spawned variant/template identity drift")
+                if pet.growth is not None:
+                    if (type(pet.growth.pet_rank) is not int
+                            or pet.growth.pet_rank != spawn.birth.pet_rank
+                            or type(pet.growth.alloc_point) is not int
+                            or pet.growth.alloc_point != spawn.birth.alloc_point):
+                        raise ValueError("captured pet individual growth identity drift")
                 threshold = exp.threshold(pet.state["level"])
                 supplied = pet.state.get("max_exp")
                 if supplied is not None and (type(supplied) is not int or supplied != threshold):
