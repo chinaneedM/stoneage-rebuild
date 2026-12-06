@@ -5167,6 +5167,66 @@ class LocalRuntimeSessionCoordinator:
         )
         return self._validate_session(updated)
 
+    def settle_persistent_group_battle_with_recovered25_exp(
+        self,
+        context: LocalRuntimeBattleContext,
+        *,
+        pet_level_growth_rolls_by_slot: Mapping[int, Sequence[Any]] | None = None,
+    ) -> LocalRuntimeSessionState:
+        """Bind the loaded later-recovered EXP table to ordinary settlement.
+
+        The explicit legacy/profile API remains unchanged. Reject a recipient
+        whose saved threshold does not match this table; no save migration,
+        level-cap inference, rebirth semantics or implicit growth RNG.
+        """
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+
+        if (context.contract_id != self.profile.contract_id
+            or context.world_profile != self.profile.runtime_world_profile
+            or context.world_profile != "recovered25"):
+            raise ValueError("recovered25 EXP settlement world-profile mismatch")
+        exp = getattr(self.stack, "exp_runtime", None)
+        if not isinstance(exp, Recovered25ExpRuntime):
+            raise ValueError("recovered25 EXP configuration is not loaded")
+        state = context.persistent_battle_state
+        if state is None:
+            raise ValueError("battle context has no persistent battle state")
+        working = decode_persistent_state(self._battle_working_persistent_payload(context))
+        if working.character is None:
+            raise ValueError("persistent player state is required for EXP settlement")
+        player_id = state.session.player.participant_id
+        by_slot = {int(slot.value): pet for slot, pet in working.pets.items()}
+
+        def check_threshold(fields, label):
+            if int(fields["max_exp"]) != exp.threshold(int(fields["level"])):
+                raise ValueError(f"{label} saved EXP threshold differs from recovered25 table")
+
+        if int(state.hp_by_participant_id[player_id]) > 0:
+            if int(state.pending_exp_by_participant_id[player_id]) > 0:
+                check_threshold(working.character.fields, "player")
+            for participant in state.session.allied_pets:
+                pid = participant.participant_id
+                if (int(state.hp_by_participant_id[pid]) > 0
+                    and int(state.pending_exp_by_participant_id[pid]) > 0):
+                    slot = int(participant.source_pet_slot)
+                    check_threshold(by_slot[slot].state, f"pet slot {slot}")
+            ride = state.session.ride_pet
+            if ride is not None:
+                slot = int(ride.source_pet_slot)
+                if (int(by_slot[slot].state["hp"]) > 0
+                    and int(state.pending_exp_by_participant_id[ride.participant_id]) > 0):
+                    check_threshold(by_slot[slot].state, f"ride pet slot {slot}")
+
+        thresholds = exp.thresholds()
+        return self.settle_persistent_group_battle_with_progression(
+            context,
+            player_exp_profile=exp.profile,
+            next_player_max_exp_by_level=thresholds,
+            pet_exp_profile=exp.profile,
+            next_pet_max_exp_by_slot={slot: thresholds for slot in by_slot},
+            pet_level_growth_rolls_by_slot=pet_level_growth_rolls_by_slot,
+        )
+
     def settle_persistent_group_battle_with_progression(
         self,
         context: LocalRuntimeBattleContext,
