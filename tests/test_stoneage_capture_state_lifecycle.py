@@ -88,8 +88,10 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(self.session.player_state.pets, {})
         self.assertIsNone(self.context.working_persistent_state_payload)
 
-    def test_full_capture_disk_reload_reentry_and_controlled_growth(self):
-        captured, result = self.capture(self.pet)
+    def test_full_capture_disk_reload_reentry_and_earned_growth(self):
+        # Explicit invented level threshold, not a historical EXP table.
+        supplied = replace(self.pet, state={**self.pet.state, 'max_exp': 100})
+        captured, result = self.capture(supplied)
         self.assertEqual(result.after.pending_exp_by_participant_id['player'], 0)
         self.assertEqual(result.round.exited_participant_ids, (self.enemy.participant_id,))
         settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
@@ -99,7 +101,7 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             fixtures._FakeStack(self.profile), LocalFilesystemPersistenceStore(Path(self.tmp.name)))
         restored = coordinator.continue_game('capture')
         pet = restored.player_state.pets[PetSlot(0)]
-        self.assertEqual(dict(pet.state), dict(self.pet.state))
+        self.assertEqual(dict(pet.state), dict(supplied.state))
         self.assertEqual(pet.skills, self.pet.skills)
         self.assertEqual(pet.growth, self.pet.growth)
         self.assertIsNone(restored.player_state.default_pet_slot)
@@ -109,20 +111,35 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             restored, request, entry_count_roll=1, selection_rolls=(0,),
             birth_rolls=(self.rolls,), allied_pet_slots=(0,))
         self.assertEqual(battle.battle.allied_pets[0].hp, 10)
+        # The next enemy uses the existing fixture's reward EXP=100.
+        # A low-HP opponent makes one deterministic nonlethal-to-pet attack
+        # enough to test the real kill/profit pipeline.
+        enemy = replace(battle.battle.enemies[0], hp=1, max_hp=1, defense=0, quick=1)
+        enemy_id = enemy.participant_id
         battle = coordinator.begin_persistent_group_battle(
-            battle, slots={'player': 0, 'pet:0': 1, battle.battle.enemies[0].participant_id: 10})
-        state = battle.persistent_battle_state
-        enemy_id = state.session.enemies[0].participant_id
-        # Controlled terminal award isolates the already sourced growth seam.
-        # This is not a claim about natural kill allocation or a historical EXP table.
-        terminal = replace(state, phase='finished', result='victory', winning_side=0,
-            hp_by_participant_id=MappingProxyType({'player': state.session.player.hp,
-                                                  'pet:0': 10, enemy_id: 0}),
-            pending_exp_by_participant_id=MappingProxyType({'player': 0, 'pet:0': 500}),
-            pending_pet_variable_ai_by_participant_id=MappingProxyType({'pet:0': 0}))
+            replace(battle, battle=replace(battle.battle, enemies=(enemy,))),
+            slots={'player': 0, 'pet:0': 1, enemy_id: 10})
+        battle, reward = coordinator.resolve_persistent_attack_wait_round(
+            battle,
+            commands={'player': BattleCommand(BATTLE_COM_WAIT),
+                      'pet:0': BattleCommand(BATTLE_COM_ATTACK, command2=10),
+                      enemy_id: BattleCommand(BATTLE_COM_WAIT)},
+            initiative_random_subtracts={'player': 0, 'pet:0': 0, enemy_id: 0},
+            profiles={'player': BattleCombatProfile(100, 0, 0, 0, 0, 0),
+                      'pet:0': BattleCombatProfile(20, 0, 0, 0, 0, 0),
+                      enemy_id: BattleCombatProfile(1, 0, 0, 0, 0, 0)},
+            attack_rolls={'pet:0': OrdinaryAttackRolls(
+                critical_roll_1_10000=10000, damage_roll=0,
+                dodge_roll_1_10000=10000, minimum_damage_roll_0_1=1)},
+            defense_profile='newpower_70pct')
+        terminal = reward.after
+        self.assertEqual((terminal.phase, terminal.result), ('finished', 'victory'))
+        self.assertEqual(terminal.pending_exp_by_participant_id['pet:0'], 100)
+        self.assertEqual(terminal.pending_exp_by_participant_id['player'], 0)
+        self.assertEqual(terminal.pending_pet_variable_ai_by_participant_id['pet:0'], 1)
         rank_roll = (450, 470, 490, 510, 530, 550)[pet.growth.pet_rank]
         grown = coordinator.settle_persistent_group_battle_with_progression(
-            replace(battle, persistent_battle_state=terminal),
+            battle,
             player_exp_profile=LEGACY_CUMULATIVE_EXP, next_player_max_exp_by_level={},
             pet_exp_profile=LEGACY_CUMULATIVE_EXP,
             next_pet_max_exp_by_slot={0: {pet.state['level'] + 1: 900}},
@@ -131,7 +148,10 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         grown_pet = coordinator.continue_game('grown').player_state.pets[PetSlot(0)]
         self.assertEqual(grown_pet.growth.pet_rank, pet.growth.pet_rank)
         self.assertEqual(grown_pet.growth.alloc_point, pet.growth.alloc_point)
-        self.assertEqual(grown_pet.growth.variable_ai, 500)
+        self.assertEqual(grown_pet.growth.variable_ai, 501)
+        self.assertEqual(grown_pet.state['exp'], 100)
+        self.assertEqual(grown_pet.state['max_exp'], 900)
+        self.assertNotEqual(grown_pet.growth, pet.growth)
         self.assertEqual(grown_pet.state['level'], pet.state['level'] + 1)
         self.assertEqual(grown_pet.state['hp'], 10)  # no automatic healing
         self.assertEqual((grown_pet.state['mp'], grown_pet.state['max_mp']), (17, 31))
