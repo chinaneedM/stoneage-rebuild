@@ -7,8 +7,8 @@ from types import MappingProxyType
 import tests.test_stoneage_local_runtime_session_coordinator as fixtures
 from tools.stoneage_battle_core_model import BattleCaptureInputs
 from tools.stoneage_battle_round_model import (
-    BATTLE_COM_CAPTURE, BATTLE_COM_WAIT, BattleCommand, BattleCombatProfile,
-    OrdinaryCaptureContext, OrdinaryCaptureRolls,
+    BATTLE_COM_ATTACK, BATTLE_COM_CAPTURE, BATTLE_COM_WAIT, BattleCommand,
+    BattleCombatProfile, OrdinaryAttackRolls, OrdinaryCaptureContext, OrdinaryCaptureRolls,
 )
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
@@ -138,23 +138,52 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(grown_pet.skills, pet.skills)
 
     def test_capture_after_prior_damage_retains_live_hp_on_disk(self):
-        # Explicit persistent HP after earlier combat: session entry HP stays 10.
-        state = self.context.persistent_battle_state
-        enemy_id = self.enemy.participant_id
-        self.context = replace(self.context, persistent_battle_state=replace(
-            state, hp_by_participant_id=MappingProxyType({
-                **state.hp_by_participant_id, enemy_id: 7})))
-        self.assertEqual(self.context.persistent_battle_state.session.enemies[0].hp, 10)
-        pet = replace(self.pet, state={**self.pet.state, 'hp': 7})
+        # Execute an actual attack round through the shared coordinator, not
+        # a manually edited HP map. All fixture inputs remain synthetic.
+        enemy = replace(self.enemy, hp=200, max_hp=1000, defense=0, quick=10)
+        enemy_id = enemy.participant_id
+        self.enemy = enemy
+        initial = self.coordinator.begin_persistent_group_battle(
+            replace(self.context, persistent_battle_state=None,
+                    battle=replace(self.context.battle, enemies=(enemy,))),
+            slots={'player': 0, enemy_id: 10})
+        profiles = {
+            'player': BattleCombatProfile(100, 0, 0, 0, 0, 0),
+            enemy_id: BattleCombatProfile(10, 0, 0, 0, 0, 0),
+        }
+        self.context, attack = self.coordinator.resolve_persistent_attack_wait_round(
+            initial,
+            commands={'player': BattleCommand(BATTLE_COM_ATTACK, command2=10),
+                      enemy_id: BattleCommand(BATTLE_COM_WAIT)},
+            initiative_random_subtracts={'player': 0, enemy_id: 0},
+            profiles=profiles,
+            attack_rolls={'player': OrdinaryAttackRolls(
+                critical_roll_1_10000=10000, damage_roll=0,
+                dodge_roll_1_10000=10000, minimum_damage_roll_0_1=1)},
+            defense_profile='newpower_70pct')
+        hp = attack.after.hp_by_participant_id[enemy_id]
+        self.assertGreater(hp, 0)
+        self.assertLess(hp, 200)
+        self.assertEqual(attack.after.turn, 1)
+        self.assertEqual(initial.persistent_battle_state.hp_by_participant_id[enemy_id], 200)
+        self.assertEqual(self.context.persistent_battle_state.session.enemies[0].hp, 200)
+        pet = replace(self.pet, state={**self.pet.state, 'hp': hp,
+                                      'max_hp': 1000, 'defense': 0, 'quick': 10})
         captured, result = self.capture(pet)
         event, = [e for e in result.round.events if e.capture_resolution is not None]
         self.assertTrue(event.capture_resolution.success)
-        self.assertEqual((event.target_hp_before, event.target_hp_after), (7, 7))
+        self.assertEqual((event.target_hp_before, event.target_hp_after), (hp, hp))
+        self.assertEqual(result.round.exited_participant_ids, (enemy_id,))
+        self.assertEqual(result.after.pending_exp_by_participant_id['player'], 0)
         settled = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
         self.coordinator.save_game('capture-after-damage', settled)
         restored = self.coordinator.continue_game('capture-after-damage')
-        self.assertEqual(restored.player_state.pets[PetSlot(0)].state['hp'], 7)
-        self.assert_atomic()
+        owned = restored.player_state.pets[PetSlot(0)]
+        self.assertEqual(owned.state['hp'], hp)
+        self.assertEqual(owned.state['max_hp'], 1000)
+        self.assertEqual(owned.growth, pet.growth)
+        self.assertEqual(owned.skills, pet.skills)
+        self.assertEqual(self.session.player_state.pets, {})
 
     def test_capture_rejects_stale_battle_entry_hp_atomically(self):
         state = self.context.persistent_battle_state
