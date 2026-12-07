@@ -6,6 +6,8 @@ on:
       - tools/stoneage_recovered25_enemy_exp_binary_preflight.py
       - tests/test_stoneage_recovered25_enemy_exp_binary_preflight.py
       - tools/stoneage_recovered25_enemy_exp_runtime.py
+      - tools/stoneage_recovered25_capture_items.py
+      - tools/stoneage_local_runtime_session_coordinator.py
       - tools/stoneage_recovered25_local_runtime_stack.py
       - tools/stoneage_recovered25_local_runtime_stack_smoke.py
       - tools/stoneage_tw10_25_bridge_model.py
@@ -94,6 +96,16 @@ jobs:
             --exe "${files[0]}" --reference-header /tmp/enemyexptbl.h --replay \
             | tee /tmp/derived/enemy-exp-preflight.json
           grep -F '"compiled_reward_branch_cases": 1449' /tmp/derived/enemy-exp-preflight.json
+      - name: Trace the enemy creation and capture key
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x46beb0 --stop-address=0x46c921 "${files[0]}" > /tmp/create-disassembly.txt
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x46beb0 --stop-address=0x46bfcd "${files[0]}"
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x46c3b8 --stop-address=0x46c410 "${files[0]}"
+          grep -E -B12 -A8 '\[ebp-0x23f0\]|\[ebp-0x2598\]' /tmp/create-disassembly.txt
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x537d30 --stop-address=0x537d66 "${files[0]}"
       - name: Verify natural group EXP, pet growth and persistence
         run: |
           set -euo pipefail
@@ -112,6 +124,7 @@ jobs:
           grep -F 'ORDINARY_ENEMY_EXP_CONFIG|variants=2087|implicit=1401|' /tmp/derived/local-runtime-stack.txt
           grep -Fx 'ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1|save_reload=1|reward=implicit_same_bundle|placement=source_group' /tmp/derived/local-runtime-stack.txt
           grep -Fx 'ORDINARY_WALK_ENCOUNTER_WITNESS|source_collision=1|miss_then_hit=1|capture=1|victory=1|pet_growth=1|return_cell=1|save_reload=1|walk_resume=1' /tmp/derived/local-runtime-stack.txt
+          grep -Fx 'RECOVERED25_CAPTURE_ITEMS_WITNESS|missing_before_rng=1|miss_preserves_inventory=1|success_removes_all_matching_slots=1|unrelated_preserved=1|save_reload=1|placement=controlled' /tmp/derived/local-runtime-stack.txt
       - uses: actions/upload-artifact@v4
         with:
           name: recovered25-enemy-exp-preflight
