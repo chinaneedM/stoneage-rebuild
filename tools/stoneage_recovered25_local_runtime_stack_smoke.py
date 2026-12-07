@@ -14,6 +14,7 @@ from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
 
+from tools.stoneage_encounter_frequency_model import ROLL_MODULUS
 from tools.stoneage_enemy_spawn_model import (
     EnemyBirthRolls, EnemySpawnPlan, build_ordinary_spawn_capture, materialize_spawn_plan,
 )
@@ -85,6 +86,7 @@ from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import (
     _configured_maxlevel,
 )
 from tools.stoneage_singleplayer_domain import (
+    EncounterRolls,
     InventoryItem,
     InventorySlot,
     ItemTemplateId,
@@ -93,6 +95,8 @@ from tools.stoneage_singleplayer_domain import (
     PersistentPlayerState,
     PlayerState,
 )
+
+from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
 
 
 OUTPUT_RESOLUTION = "RESOLUTION|RECOVERED25_LOCAL_RUNTIME_STACK_CLOSED"
@@ -391,6 +395,60 @@ def _run_attack_magic_enemy_ai_witness(profile,stack):
     }
 
 
+def _find_ordinary_walk_route(coordinator, session, area, areas):
+    """Find a reversible three-cell path inside one active source encounter area."""
+    if not 0 <= area.probability_min < ROLL_MODULUS or area.probability_max <= 0:
+        return None
+    # One bounded gameplay witness suffices. Search near the area's corner.
+    for y in range(area.min_y, min(area.max_y + 1, area.min_y + 12)):
+        for x in range(area.min_x, min(area.max_x + 1, area.min_x + 12)):
+            for dx, dy in ((1, 0), (0, 1)):
+                route = tuple(MapPosition(area.floor, x + i * dx, y + i * dy)
+                              for i in range(3))
+                if not all(
+                    coordinator.topology.is_valid_position(position)
+                    and active_encounter_area(areas, floor=position.floor_id,
+                                             x=position.x, y=position.y) == area
+                    for position in route
+                ):
+                    continue
+                edges = tuple(zip(route, route[1:])) + tuple(zip(route[:0:-1], route[-2::-1]))
+                for origin, destination in edges:
+                    walk = coordinator.walk_one_cell_with_runtime_collision(
+                        replace(session, player_position=origin), destination=destination)
+                    if (not walk.resolution.moved or walk.resolution.encounter_suppressed
+                            or walk.session.player_position != destination):
+                        break
+                else:
+                    return route
+    return None
+
+
+def _walk_to_ordinary_encounter(coordinator, session, route, rolls, area, group_id, variant_id, level):
+    if session.player_position != route[0]:
+        raise AssertionError("ordinary encounter walk did not start on its route")
+    miss = coordinator.walk_one_cell_with_runtime_collision_and_encounter_frequency(
+        session, destination=route[1], frequency_roll=ROLL_MODULUS - 1, encounter_rolls=rolls)
+    frequency = miss.frequency
+    if (not miss.walk.resolution.moved or miss.walk.session.player_position != route[1]
+            or frequency is None or frequency.roll_hit or miss.group_encounter is not None
+            or miss.encounter is not None
+            or frequency.after.current != min(frequency.clamped_current + 1, area.probability_max)):
+        raise AssertionError("ordinary encounter miss did not advance source frequency")
+    hit = coordinator.walk_one_cell_with_runtime_collision_and_encounter_frequency(
+        miss.walk.session, destination=route[2], frequency_roll=0, encounter_rolls=rolls)
+    frequency = hit.frequency
+    request, encounter = hit.group_encounter, hit.encounter
+    if (not hit.walk.resolution.moved or hit.walk.session.player_position != route[2]
+            or frequency is None or frequency.before != miss.frequency.after
+            or not frequency.encounter_triggered or frequency.after.current != area.probability_min
+            or request is None or request.area_index != area.index or request.group_id != group_id
+            or request.position != route[2] or encounter is None
+            or encounter.enemy_variant_id.value != variant_id or encounter.level != level):
+        raise AssertionError("ordinary encounter hit did not select the source group at the walked-to cell")
+    return hit.walk.session, request
+
+
 def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     """Actual recovered encounter/birth/skill/EXP inputs; controlled battle fixture.
 
@@ -422,6 +480,7 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
             hometown_ordinal=1, player_position=MapPosition(
                 int(area.floor), int(area.min_x), int(area.min_y)),
             player_state=player_state)
+        route = None
         for group, _ in groups:
             group_roll = _first_weighted_roll(groups, lambda value: value.group_id == group.group_id)
             slots = tuple((int(i), int(w)) for i,w in group.enemy_slots
@@ -440,6 +499,15 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
                     continue
                 selection = _first_weighted_roll(slots, lambda value: value == variant_id)
                 try:
+                    if use_implicit_exp:
+                        # The ordinary single request and spawn plan must both resolve this group.
+                        enemy_choices = group.resolved_enemy_choices(adapter.enemies)
+                        if route is None:
+                            route = _find_ordinary_walk_route(
+                                coordinator, session, area, adapter.encounter_areas)
+                        if route is None:
+                            break
+                        session = replace(session, player_position=route[-1])
                     request = stack.request_encounter_group(session, group_roll=group_roll)
                     if request is None or request.group_id != group.group_id:
                         continue
@@ -464,6 +532,21 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     if chosen is None:
         raise ValueError("no ordinary capturable recovered25 spawn with resolved skills")
     session, request, context, spawn, selection = chosen
+    if use_implicit_exp:
+        expected_group = request.group_id
+        expected_variant = spawn.variant.enemy_id
+        source_level = spawn.participant.level
+        walk_rolls = EncounterRolls(
+            group_roll, _first_weighted_roll(enemy_choices, lambda v: v.enemy_id == expected_variant), 0)
+        session = replace(session, player_position=route[0], world_flags=frozenset({"ordinary-walk-witness"}))
+        session, request = _walk_to_ordinary_encounter(
+            coordinator, session, route, walk_rolls, area, expected_group, expected_variant, source_level)
+        context = coordinator.start_group_battle(
+            session, request, entry_count_roll=1,
+            selection_rolls=(selection,) * 100, birth_rolls=(rolls,))
+        spawn, = context.spawned_enemies
+        if (spawn.variant.enemy_id != expected_variant or spawn.participant.level != source_level):
+            raise AssertionError("walking into battle changed the selected enemy")
     target = spawn.participant
     pid = target.participant_id
     context = coordinator.begin_persistent_group_battle(
@@ -511,12 +594,18 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     settled = coordinator.settle_persistent_group_battle_without_level_crossing(captured)
     coordinator.save_game("ordinary-source-capture",settled)
     restored = coordinator.continue_game("ordinary-source-capture")
+    if restored.player_position != session.player_position or restored.world_flags != session.world_flags:
+        raise AssertionError("capture settlement and readback changed the world position or flags")
     pet = restored.player_state.pets[PetSlot(0)]
     if (pet.state["hp"] != target.hp or pet.state["exp"] != 0
             or pet.state["max_exp"] != stack.exp_runtime.threshold(target.level)
             or pet.skills != skill_views or pet.growth.alloc_point != spawn.birth.alloc_point
             or pet.growth.pet_rank != spawn.birth.pet_rank):
         raise AssertionError("source capture save/reload identity drift")
+    if use_implicit_exp:
+        route = route[::-1]
+        restored, request = _walk_to_ordinary_encounter(
+            coordinator, restored, route, walk_rolls, area, expected_group, expected_variant, source_level)
     reentry = coordinator.start_group_battle(
         restored,request,entry_count_roll=1,
         selection_rolls=(selection,)*100,birth_rolls=(rolls,),allied_pet_slots=(0,))
@@ -592,10 +681,16 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
         trained = coordinator.settle_persistent_group_battle_with_recovered25_exp(
             battle, pet_level_growth_rolls_by_slot=(
                 growth_rolls_by_slot if battle_number == battle_count else None))
+        if (trained.player_position != request.position or trained.world_flags != session.world_flags):
+            raise AssertionError("victory did not return to the battle's map cell with its world flags")
         if battle_number < battle_count:
             current = trained.player_state.pets[PetSlot(0)]
             if current.state["level"] != target.level or current.state["exp"] != battle_number * reward:
                 raise AssertionError("pet EXP did not accumulate across victories")
+            if use_implicit_exp:
+                route = route[::-1]
+                trained, request = _walk_to_ordinary_encounter(
+                    coordinator, trained, route, walk_rolls, area, expected_group, expected_variant, source_level)
             reentry = coordinator.start_group_battle(
                 trained, request, entry_count_roll=1, selection_rolls=(selection,) * 100,
                 birth_rolls=(rolls,), allied_pet_slots=(0,))
@@ -610,8 +705,21 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
             or updated.skills != pet.skills):
         raise AssertionError("source EXP level-up or captured growth identity drift")
     coordinator.save_game("ordinary-source-growth", trained)
-    if coordinator.continue_game("ordinary-source-growth").player_state.pets[PetSlot(0)] != updated:
-        raise AssertionError("earned pet level-up did not survive save/reload")
+    returned = coordinator.continue_game("ordinary-source-growth")
+    if (returned.player_state.pets[PetSlot(0)] != updated
+            or returned.player_position != trained.player_position
+            or returned.world_flags != trained.world_flags):
+        raise AssertionError("earned pet level-up or world position did not survive save/reload")
+    if use_implicit_exp:
+        resumed = coordinator.walk_one_cell_with_runtime_collision_and_encounter_frequency(
+            returned, destination=route[1], frequency_roll=ROLL_MODULUS - 1,
+            encounter_rolls=walk_rolls)
+        if (not resumed.walk.resolution.moved or resumed.walk.session.player_position != route[1]
+                or resumed.group_encounter is not None or resumed.encounter is not None
+                or resumed.walk.session.player_state.pets[PetSlot(0)] != updated):
+            raise AssertionError("map walking did not resume with the settled pet")
+        print("ORDINARY_WALK_ENCOUNTER_WITNESS|source_collision=1|miss_then_hit=1"
+              "|capture=1|victory=1|pet_growth=1|return_cell=1|save_reload=1|walk_resume=1")
     reward_source = "implicit_same_bundle" if use_implicit_exp else "configured_override"
     placement = "source_group" if use_implicit_exp else "controlled"
     print("ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1"
