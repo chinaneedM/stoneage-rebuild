@@ -333,8 +333,78 @@ class Recovered25LocalRuntimeStackTests(unittest.TestCase):
 
 
     def test_self_capture_up_item_interrupted_before_execution(self):
-        # Reuse the existing coordinator defeat fixture. Synthetic inventory
-        # and combat rolls verify transaction boundaries, not historical rates.
+        self._assert_capture_up_turn_boundaries()
+
+    def test_conditional_source_pepper_purchase_to_battle(self):
+        # Join exact same-archive shop and item identities; the default price
+        # rule is descendant evidence, not a native recovered25 execution.
+        import json
+        from tools.stoneage_rules01_shop_gate_reference import (
+            BoundedOrdinaryShopOffer, apply_normal_single_item_purchase,
+        )
+        from tools.stoneage_item_shop_model import buy_unit_price
+
+        def report(name):
+            return json.loads((ROOT / "research/recovered" / name).read_bytes())
+
+        world35 = report("STONEAGE-STAGE-A-WORLD35-CAPTURE-ITEM-SOURCE-R1.json")
+        shop = report("STONEAGE-ITEM-EQUIPMENT-SHOP-MODULE-01-224-SOURCE-ITEMLISTS-191-CREATE-REFERENCES-R1.json")
+        cave = report("STONEAGE-INTEGRATION89-DINO-CAVE-GATES-SHOPS-ORIGINAL-2D-R1.json")
+        self.assertEqual(world35["archive_sha256"],
+                         shop["source_original_mixed25_community_RAR_SHA256"])
+        ids = {row["id"] for row in world35["item_rows"] if row["target"] == 0}
+        self.assertEqual(len(ids), 25)
+        self.assertEqual(len(shop["shop_argument_rows"]), 224)
+        hits = [(row, ids.intersection(row["expanded_candidate_IDs_not_proven_runtime"]))
+                for row in shop["shop_argument_rows"]]
+        (arg, matched), = [(row, matches) for row, matches in hits if matches]
+        self.assertEqual(matched, {12856})
+        self.assertEqual(arg["expanded_candidate_IDs_not_proven_runtime"], [12856])
+        self.assertEqual(arg["range_expressions_literal"], [])
+        self.assertEqual(arg["explicit_numeric_item_ID_count"], 1)
+        self.assertEqual(arg["later_table_only_IDs"], [])
+        self.assertIsNone(arg["source_buy_rate_text"])
+        create, = [row for row in shop["npcgen_shop_creation_rows"]
+                   if row["argument_path"] == arg["path"]]
+        entry, = [row for row in cave["original_35_source_CREATE_rows"]
+                  if row["original_CREATE_block_sha256"] ==
+                     "05c13dfd1195c49ffe45fd36586bb65ad9ec579023cd09ccc740df007a21839a"]
+        literal, = [row for row in cave["four_original_shop_and_meat_purchase_arg_literals"]
+                    if row["original_arg"] == arg["path"]]
+        self.assertEqual(entry["source_npc_function"], "npcgen_shop")
+        self.assertEqual(create["argument_sha256"], arg["source_sha256"])
+        self.assertEqual(literal["original_arg_SHA256"], arg["source_sha256"])
+        self.assertEqual(create["source_floorid_raw"], 20901)
+        self.assertEqual(literal["source_xy"], [8, 19])
+        self.assertEqual(literal["literal_ItemList"], "12856")
+        self.assertEqual(literal["literal_LimitItemNo"], "12856")
+        self.assertEqual(literal["literal_sell_rate"], "0.6")
+        self.assertEqual(literal["literal_special_rate"], "0.6")
+        item, = [row for row in world35["item_rows"] if row["id"] == 12856]
+        source_item, = [row for row in
+            cave["three_existing_original_itemset_full_row_SHA_and_different_carrier_icon_candidates"]
+            if row["original_ID"] == 12856]
+        self.assertEqual(source_item["source_a_original_94_field_row_sha256"],
+                         item["row_without_line_ending_sha256"])
+        self.assertEqual(source_item["source_b_original_94_field_row_sha256"],
+                         item["row_without_line_ending_sha256"])
+        self.assertEqual(item["base_option"], 5)
+        cost = int(source_item["original_B_cost_literal"])
+        self.assertEqual(cost, 10)
+        self.assertEqual(buy_unit_price(cost), 10)
+
+        offer = BoundedOrdinaryShopOffer(
+            source_profile="recovered25", evidence_role="LATER_RECOVERED",
+            source_receipt="INTEGRATION89/ITEM01/WORLD35; descendant default rate; controlled placement",
+            offered_item_id=item["id"], selected_item_id=item["id"],
+            item_view={}, base_cost=cost, buy_rate=1.0, usable_slot_count=2)
+        self._assert_capture_up_turn_boundaries(
+            item_id=item["id"], base_power=item["base_option"], offer=offer)
+
+    def _assert_capture_up_turn_boundaries(self, *, item_id=999001, base_power=10, offer=None):
+        # Controlled combat fixture. In the source-item variant, buy first
+        # through the existing ordinary-shop adapter; relocation to the test
+        # arena is explicit and is not an assertion of a walkable cave route.
         from tests import test_stoneage_local_runtime_session_coordinator as fixture
         from tools.stoneage_recovered25_capture_up import Recovered25SelfCaptureUpItems
         from tools.stoneage_singleplayer_persistence import decode_persistent_state
@@ -342,14 +412,47 @@ class Recovered25LocalRuntimeStackTests(unittest.TestCase):
         stack = fixture._FakeStack(self.profile)
         coordinator = fixture.LocalRuntimeSessionCoordinator(
             stack=stack, persistence=fixture.InMemoryLocalPersistenceStore())
-        item_id = 999001
-        stack.self_capture_up_items = Recovered25SelfCaptureUpItems({item_id: 10})
+        stack.self_capture_up_items = Recovered25SelfCaptureUpItems({item_id: base_power})
         player_state = fixture._battle_player_state()
         slot = fixture.InventorySlot(0)
         unrelated = fixture.InventorySlot(1)
-        for key, value in ((slot, item_id), (unrelated, 999002)):
-            player_state.inventory[key] = fixture.InventoryItem(
-                key, fixture.ItemTemplateId(value), {})
+        player_state.inventory[unrelated] = fixture.InventoryItem(
+            unrelated, fixture.ItemTemplateId(999002), {})
+        if offer is None:
+            player_state.inventory[slot] = fixture.InventoryItem(
+                slot, fixture.ItemTemplateId(item_id), {})
+        else:
+            from tools.stoneage_rules01_shop_gate_reference import apply_normal_single_item_purchase
+            shop_session = LocalRuntimeSessionState(
+                contract_id=self.profile.contract_id,
+                world_profile=self.profile.runtime_world_profile,
+                hometown_ordinal=1, player_position=MapPosition(20901, 8, 19),
+                player_state=player_state)
+            before_gold = player_state.character.fields["gold"]
+            purchase = apply_normal_single_item_purchase(shop_session, offer)
+            self.assertTrue(purchase.purchased)
+            self.assertEqual(purchase.inventory_slot, 0)
+            self.assertEqual(purchase.session.player_state.character.fields["gold"],
+                             before_gold - offer.base_cost)
+            self.assertNotIn(slot, player_state.inventory)
+            self.assertEqual(purchase.session.player_state.inventory[slot].template_id.value,
+                             item_id)
+            self.assertEqual(purchase.session.player_state.inventory[unrelated],
+                             player_state.inventory[unrelated])
+            player_state = purchase.session.player_state
+            full = apply_normal_single_item_purchase(purchase.session, offer)
+            self.assertFalse(full.purchased)
+            self.assertEqual(full.session.player_state.inventory, player_state.inventory)
+            poor_state = fixture._battle_player_state()
+            poor_fields = dict(poor_state.character.fields)
+            poor_fields["gold"] = offer.base_cost - 1
+            poor_state.character = fixture.PlayerState(MappingProxyType(poor_fields))
+            poor = apply_normal_single_item_purchase(
+                replace(shop_session, player_state=poor_state), offer)
+            self.assertFalse(poor.purchased)
+            self.assertFalse(poor.session.player_state.inventory)
+            self.assertEqual(poor.session.player_state.character.fields["gold"],
+                             offer.base_cost - 1)
         session = LocalRuntimeSessionState(
             contract_id=self.profile.contract_id,
             world_profile=self.profile.runtime_world_profile,
@@ -402,11 +505,11 @@ class Recovered25LocalRuntimeStackTests(unittest.TestCase):
         # Same untouched starting snapshot, but the enemy waits: exactly one
         # item is consumed and one modifier added; the other slot is preserved.
         executed, positive = coordinator.resolve_persistent_self_capture_up_round(
-            context, rolled_power=10,
+            context, rolled_power=base_power,
             commands={pid: fixture.BattleCommand(fixture.BATTLE_COM_WAIT)},
             attack_rolls={}, **options)
         self.assertEqual(sum(e.result == "self_capture_up_item" for e in positive.round.events), 1)
-        self.assertEqual(executed.self_capture_modifier, 17)
+        self.assertEqual(executed.self_capture_modifier, 7 + base_power)
         inventory = decode_persistent_state(
             coordinator._battle_working_persistent_payload(executed)).inventory
         self.assertNotIn(slot, inventory)
