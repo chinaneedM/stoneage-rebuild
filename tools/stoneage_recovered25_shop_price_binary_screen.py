@@ -76,6 +76,62 @@ def reference_windows(functions, literals, radius=18):
     return result
 
 
+def trace_price_functions(functions, literals):
+    """Preserve two exact function traces for branch/dataflow review.
+
+    Restrict output to the two previously identified symbols, prove the
+    expected key call/test/branch shape, retain both successors, and list
+    floating-point arithmetic and call sites for the next replay. No
+    function-level semantics are inferred from mnemonic counts alone.
+    """
+    expected = {
+        "_NPC_GetItemList": (0x49bfd0, 0x49c01d, 0x49c022, 0x49c024,
+                             0x49c02a, 0x49c290),
+        "_NPC_SetNewItem": (0x49c7c0, 0x49c94d, 0x49c952, 0x49c954,
+                            0x49c95a, 0x49cb7e),
+    }
+    key_vas = {hit["va"] for hit in literals["buy_rate"]}
+    if key_vas != {0x59d0d1}:
+        raise ValueError("original buy_rate literal identity drift")
+    traces = []
+    for symbol, addresses in expected.items():
+        entry, call, test, branch, missing, present = addresses
+        candidates = [f for f in functions if f["symbol"] == symbol]
+        if len(candidates) != 1:
+            raise ValueError("missing or ambiguous price function: " + symbol)
+        f = candidates[0]
+        ins = f["instructions"]
+        by_va = dict(ins)
+        if f["va"] != entry or len(ins) != len(by_va):
+            raise ValueError("price function entry/instruction identity drift")
+        if not all(a in by_va for a in (call, test, branch, missing, present)):
+            raise ValueError("price branch target absent: " + symbol)
+        if (not by_va[call].startswith("call") or "_NPC_Util_GetStrFromStrWithDelim" not in by_va[call]
+                or not re.fullmatch(r"test\s+eax,eax", by_va[test])
+                or not re.match(r"jne\s+" + format(present,"x") + r"(?:\s|$)", by_va[branch])):
+            raise ValueError("price key branch instruction shape drift")
+        ordered = [a for a,_ in ins]
+        idx = ordered.index(call)
+        if ordered[idx:idx+4] != [call,test,branch,missing]:
+            raise ValueError("price key branch fallthrough drift")
+        if not any("0x59d0d1" in text for _,text in ins[max(0,idx-12):idx]):
+            raise ValueError("buy_rate operand not in call setup")
+        def mnemonic(text):
+            return text.split()[0] if text.split() else ""
+        traces.append({
+            "symbol": symbol, "entry_va": entry, "instruction_count": len(ins),
+            "decoded_trace_sha256": hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest(),
+            "key_call_va": call, "key_test_va": test, "key_branch_va": branch,
+            "missing_key_successor_va": missing, "present_key_successor_va": present,
+            "floating_point_instruction_vas": [a for a,t in ins if mnemonic(t).startswith("f")],
+            "call_sites": [[a,t] for a,t in ins if mnemonic(t)=="call"],
+            "instructions": ins,
+            "native_default_value_proven": False,
+            "native_charge_execution_proven": False,
+        })
+    return traces
+
+
 def screen(data, disassembly):
     if hashlib.sha256(data).hexdigest() != EXE_EXPECTED_SHA:
         raise ValueError("recovered25 executable fingerprint mismatch")
@@ -90,6 +146,7 @@ def screen(data, disassembly):
                               "instruction_count": len(f["instructions"])}
                              for f in functions if SHOP.search(f["symbol"])][:100],
             "references": reference_windows(functions, literals),
+            "price_function_traces": trace_price_functions(functions, literals),
             "native_buy_rate_default_proven": False,
             "native_price_execution_proven": False,
             "historical_official_deployment_verified": False}
