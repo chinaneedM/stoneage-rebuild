@@ -1,6 +1,6 @@
 import unittest
 from tools.stoneage_recovered25_shop_price_binary_screen import (
-    locate_literals, parse_disassembly, reference_windows, screen,
+    locate_literals, parse_disassembly, reference_windows, screen, trace_price_functions,
 )
 
 
@@ -26,3 +26,9 @@ class ShopPriceBinaryScreen(unittest.TestCase):
     def test_rejects_unpinned_executable(self):
         with self.assertRaisesRegex(ValueError, "fingerprint"):
             screen(b"not the source", "")
+
+    def test_trace_rejects_wrong_literal_or_missing_function(self):
+        with self.assertRaisesRegex(ValueError, "literal identity drift"):
+            trace_price_functions([], {"buy_rate": [{"va": 1}]})
+        with self.assertRaisesRegex(ValueError, "missing or ambiguous"):
+            trace_price_functions([], {"buy_rate": [{"va": 0x59d0d1}]})
