@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - tools/stoneage_recovered25_shop_price_binary_screen.py
+      - tests/test_stoneage_recovered25_shop_price_binary_screen.py
       - tools/stoneage_recovered25_enemy_exp_binary_preflight.py
       - tests/test_stoneage_recovered25_enemy_exp_binary_preflight.py
       - tools/stoneage_recovered25_enemy_exp_runtime.py
@@ -28,6 +30,7 @@ jobs:
       - name: Test source screen
         run: |
           python3 -m unittest \
+            tests.test_stoneage_recovered25_shop_price_binary_screen \
             tests.test_stoneage_recovered25_enemy_exp_binary_preflight \
             tests.test_stoneage_recovered25_local_runtime_stack \
             tests.test_stoneage_singleplayer_battle \
@@ -86,6 +89,23 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - name: Locate original shop buy-rate and price references
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          mkdir -p /tmp/derived
+          python3 -m tools.stoneage_recovered25_shop_price_binary_screen \
+            --exe "${files[0]}" > /tmp/derived/shop-price-binary-screen.json
+          python3 - <<'PY'
+          import json
+          with open('/tmp/derived/shop-price-binary-screen.json') as f:
+              report=json.load(f)
+          print(report['qualification'])
+          for key, value in report['references'].items():
+              print(key, value['count'], value['shop_count'])
+          print('shop_symbols', len(report['shop_symbols']))
+          PY
       - name: Compare the table and replay the compiled EXP branch
         run: |
           set -euo pipefail
