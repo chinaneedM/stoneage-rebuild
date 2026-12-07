@@ -1,0 +1,28 @@
+import unittest
+from tools.stoneage_recovered25_shop_price_binary_screen import (
+    locate_literals, parse_disassembly, reference_windows, screen,
+)
+
+
+class ShopPriceBinaryScreen(unittest.TestCase):
+    def test_full_string_and_exact_operand_only(self):
+        raw = b"\0buy_rate\0xbuy_rate\0ItemList\0"
+        rows = [(".rdata", 0x1000, len(raw), 0, 0)]
+        literals = locate_literals(raw, 0x400000, rows)
+        self.assertEqual([x["va"] for x in literals["buy_rate"]], [0x401001])
+        functions = parse_disassembly(
+            "00402000 <_NPC_ItemShopInit>:\n"
+            "  402000: push 0x401001\n"
+            "  402005: push 0x4010010\n"
+            "  40200a: call 403000 <_getArg>\n"
+            "00403000 <_getArg>:\n"
+            "  403000: ret\n")
+        refs = reference_windows(functions, literals)
+        self.assertEqual(refs["buy_rate"]["count"], 1)
+        self.assertEqual(refs["buy_rate"]["shop_count"], 1)
+        self.assertEqual(refs["buy_rate"]["windows"][0]["reference_va"], 0x402000)
+        self.assertEqual(refs["ItemList"]["count"], 0)
+
+    def test_rejects_unpinned_executable(self):
+        with self.assertRaisesRegex(ValueError, "fingerprint"):
+            screen(b"not the source", "")

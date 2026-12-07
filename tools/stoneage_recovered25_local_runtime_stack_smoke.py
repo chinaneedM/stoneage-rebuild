@@ -540,18 +540,24 @@ def _enter_pepper_cave_from_source_gate(profile, stack, npc_dir, session):
         Recovered25TransitionGateEvaluator,
     )
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _field
+    from tools.stoneage_transport_usage_probe import merge_file
 
-    raw = (npc_dir / "genout/wpm_200_337_653").read_bytes()
+    arg_path = npc_dir / "genout/wpm_200_337_653"
+    raw = arg_path.read_bytes()
     if sha(raw) != "48b353b0559c4dccfd6d555f112498b3c900447ca6b8d9b9fbb2862e292b15c6":
         raise AssertionError("cave gate source fingerprint drift")
+    argument = merge_file(arg_path)
     edges, _, _, _ = _collect_dialogue_warps(npc_dir)
-    edge, = [e for e in edges if e.kind == WARPMAN and e.source_floor == 200
+    candidates = [e for e in edges if e.kind == WARPMAN and e.source_floor == 200
              and e.source_rect == (337,653,337,653)
              and (e.destination_floor,e.destination_x,e.destination_y) == (20901,0,8)
-             and e.argument_data == raw]
+             and e.argument_data == argument]
+    if len(candidates) != 1:
+        raise AssertionError(f"expected unique merged cave gate argument, found {len(candidates)}")
+    edge = candidates[0]
     clauses = _normalized_free_clauses(edge)
     if (clauses != (({"key":LEVEL,"operator":">","operand":4},),)
-            or _field(raw,b"MONEY") != b"-1"):
+            or _field(argument,b"MONEY") != b"-1"):
         raise AssertionError("cave source gate condition drift")
     key = "bounded_pepper_cave_ingress"
     contract = StateGatedTransitionContract(
