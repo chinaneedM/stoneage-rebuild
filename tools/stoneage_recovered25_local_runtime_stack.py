@@ -78,6 +78,9 @@ from tools.stoneage_singleplayer_domain import (
     PersistentPlayerState,
     SinglePlayerHistoricalDomain,
 )
+from tools.stoneage_recovered25_enemy_exp_runtime import (
+    Recovered25EnemyExpRuntime, load_recovered25_enemy_exp_runtime,
+)
 from tools.stoneage_recovered25_exp_runtime import (
     Recovered25ExpRuntime, load_recovered25_exp_runtime,
 )
@@ -103,6 +106,7 @@ class Recovered25LocalRuntimeStack:
     petskill_runtime: Recovered25PetSkillRuntime | None = None
     attack_magic_runtime: Recovered25AttackMagicRuntime | None = None
     exp_runtime: Recovered25ExpRuntime | None = None
+    enemy_exp_runtime: Recovered25EnemyExpRuntime | None = None
 
     @classmethod
     def from_verified_bundle(
@@ -117,6 +121,7 @@ class Recovered25LocalRuntimeStack:
         mapset_path: Path,
         server_data_dir: Path | None = None,
         client_adrn_path: Path | None = None,
+        server_exe: Path | None = None,
     ) -> "Recovered25LocalRuntimeStack":
         adapter = Recovered25WorldProfileAdapter.from_repository(profile)
         region_provider = Recovered25RegionPayloadSource(
@@ -202,6 +207,14 @@ class Recovered25LocalRuntimeStack:
         )
         exp_runtime = (None if server_data_dir is None else
                        load_recovered25_exp_runtime(data_dir=server_data_dir, setup=setup))
+        if server_exe is None and server_data_dir is not None:
+            sibling = Path(setup).with_name("gmsv.exe")
+            if sibling.is_file():
+                server_exe = sibling
+        enemy_exp_runtime = (
+            None if server_exe is None
+            else load_recovered25_enemy_exp_runtime(server_exe)
+        )
         stack = cls(
             profile=profile,
             world_adapter=adapter,
@@ -218,6 +231,7 @@ class Recovered25LocalRuntimeStack:
             petskill_runtime=petskill_runtime,
             attack_magic_runtime=attack_magic_runtime,
             exp_runtime=exp_runtime,
+            enemy_exp_runtime=enemy_exp_runtime,
         )
         stack._validate()
         return stack
@@ -578,8 +592,17 @@ class Recovered25LocalRuntimeStack:
         )
         if plan.actual_count > int(encounter.max_enemy_count):
             raise ValueError("spawn plan exceeds GroupEncounterRequest boundary")
-        return materialize_spawn_plan(
+        spawned = materialize_spawn_plan(
             plan,
             self.enemybase_runtime.templates,
             birth_rolls=tuple(birth_rolls),
+        )
+        if self.enemy_exp_runtime is None:
+            return spawned
+        return tuple(
+            replace(spawn, participant=replace(
+                spawn.participant, reward_exp=self.enemy_exp_runtime.spawn_reward(spawn)
+            )) if spawn.variant.exp_override == -1 and spawn.variant.duel_point <= 0
+            else spawn
+            for spawn in spawned
         )

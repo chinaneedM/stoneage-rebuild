@@ -1,6 +1,7 @@
 import struct
 import unittest
 
+from tools.stoneage_recovered25_enemy_exp_runtime import Recovered25EnemyExpRuntime
 from tools.stoneage_recovered25_enemy_exp_binary_preflight import (
     read_table, scan, sections,
 )
@@ -48,3 +49,13 @@ class BinaryPreflightTests(unittest.TestCase):
         struct.pack_into("<H", data, 0x84, 0x8664)
         with self.assertRaises(ValueError):
             sections(data)
+
+    def test_calculation_uses_level_index_rank_and_float32_modifier(self):
+        runtime = Recovered25EnemyExpRuntime(tuple(range(100, 300)))
+        self.assertEqual(runtime.calculate(1, 0, 23, 1), 103)
+        self.assertEqual(runtime.calculate(1, -1, 23, 1), 103)
+        self.assertEqual(runtime.calculate(200, 5, 0, 0), 299)
+        self.assertEqual(runtime.calculate(100, 5, -7, 0), 191)
+        self.assertEqual(runtime.calculate(100, 5, 0, -100), 1)
+        self.assertEqual(runtime.calculate(0, 0, 0, 0), 0)
+        self.assertEqual(runtime.calculate(201, 0, 0, 0), 0)

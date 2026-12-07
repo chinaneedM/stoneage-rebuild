@@ -67,6 +67,7 @@ class PetTemplateBridge:
     size_class: int | None = None
     capture_default: int | None = None
     rare: int | None = None
+    exp_modifier_sum: int | None = None
 
     @classmethod
     def from_enemybase(cls, row: Mapping[str, Any]) -> "PetTemplateBridge":
@@ -84,6 +85,10 @@ class PetTemplateBridge:
             raise ValueError("enemybase pet-skill bridge supports at most seven IDs")
         if slot_count < 0 or slot_count > 7:
             raise ValueError("enemybase SLOT outside v1 seven-slot client maximum")
+        exp_modifiers = (
+            "GET", "POISON", "PARALYSIS", "SLEEP", "STONE",
+            "DRUNK", "CONFUSION", "CRITICAL", "COUNTER",
+        )
         return cls(
             tempno=int(_required(row, "TEMPNO")),
             graphic_id=int(_required(row, "IMGNUMBER")),
@@ -110,6 +115,11 @@ class PetTemplateBridge:
             ),
             rare=(
                 c_atoi(row["RARE"]) if row.get("RARE") is not None else None
+            ),
+            exp_modifier_sum=(
+                sum(c_atoi(row[key]) for key in exp_modifiers)
+                if all(row.get(key) is not None for key in exp_modifiers)
+                else None
             ),
         )
 
