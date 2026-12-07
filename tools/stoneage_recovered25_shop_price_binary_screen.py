@@ -132,6 +132,37 @@ def trace_price_functions(functions, literals):
     return traces
 
 
+def trace_charge_helpers(functions):
+    """Follow the verified rate arguments into the actual price helpers.
+
+    The two entry addresses are observed direct call targets from the
+    accepted GetItemList/SetNewItem traces. Publish bounded decoded
+    evidence, not the executable. Call-site labels are not enough to
+    establish arithmetic or settlement semantics.
+    """
+    expected = {"_NPC_ItemStrStr": 0x49bed0, "_NPC_AddItemBuy": 0x49c600}
+    traces = []
+    for symbol, entry in expected.items():
+        candidates = [f for f in functions if f["symbol"] == symbol]
+        if len(candidates) != 1 or candidates[0]["va"] != entry:
+            raise ValueError("charge helper identity drift: " + symbol)
+        ins = candidates[0]["instructions"]
+        if not ins or ins[0][0] != entry or len(ins) > 512:
+            raise ValueError("charge helper instruction scope drift: " + symbol)
+        if len({a for a,_ in ins}) != len(ins):
+            raise ValueError("duplicate charge helper instruction address")
+        traces.append({
+            "symbol":symbol, "entry_va":entry, "instruction_count":len(ins),
+            "decoded_trace_sha256":hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest(),
+            "instructions":ins,
+            "floating_point_instruction_vas":[a for a,t in ins if t.split()[0].startswith("f")],
+            "call_sites":[[a,t] for a,t in ins if t.split()[0]=="call"],
+            "arithmetic_verified":False,
+            "native_charge_execution_proven":False,
+        })
+    return traces
+
+
 def screen(data, disassembly):
     if hashlib.sha256(data).hexdigest() != EXE_EXPECTED_SHA:
         raise ValueError("recovered25 executable fingerprint mismatch")
@@ -147,6 +178,7 @@ def screen(data, disassembly):
                              for f in functions if SHOP.search(f["symbol"])][:100],
             "references": reference_windows(functions, literals),
             "price_function_traces": trace_price_functions(functions, literals),
+            "charge_helper_traces": trace_charge_helpers(functions),
             "native_buy_rate_default_proven": False,
             "native_price_execution_proven": False,
             "historical_official_deployment_verified": False}

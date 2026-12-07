@@ -1,6 +1,6 @@
 import unittest
 from tools.stoneage_recovered25_shop_price_binary_screen import (
-    locate_literals, parse_disassembly, reference_windows, screen, trace_price_functions,
+    locate_literals, parse_disassembly, reference_windows, screen, trace_price_functions, trace_charge_helpers,
 )
 
 
@@ -32,3 +32,17 @@ class ShopPriceBinaryScreen(unittest.TestCase):
             trace_price_functions([], {"buy_rate": [{"va": 1}]})
         with self.assertRaisesRegex(ValueError, "missing or ambiguous"):
             trace_price_functions([], {"buy_rate": [{"va": 0x59d0d1}]})
+
+    def test_charge_helper_requires_exact_symbols_and_entries(self):
+        with self.assertRaisesRegex(ValueError, "identity drift"):
+            trace_charge_helpers([])
+        with self.assertRaisesRegex(ValueError, "identity drift"):
+            trace_charge_helpers([{"symbol":"_NPC_ItemStrStr","va":0x49bed1,"instructions":[]}])
+        functions = [
+            {"symbol":"_NPC_ItemStrStr","va":0x49bed0,"instructions":[(0x49bed0,"fld1"),(0x49bed2,"ret")]},
+            {"symbol":"_NPC_AddItemBuy","va":0x49c600,"instructions":[(0x49c600,"ret")]},
+        ]
+        traces = trace_charge_helpers(functions)
+        self.assertEqual([t["entry_va"] for t in traces],[0x49bed0,0x49c600])
+        self.assertEqual(traces[0]["floating_point_instruction_vas"],[0x49bed0])
+        self.assertFalse(traces[1]["native_charge_execution_proven"])
