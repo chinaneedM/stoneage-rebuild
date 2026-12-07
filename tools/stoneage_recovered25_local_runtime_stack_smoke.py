@@ -524,6 +524,178 @@ def _run_self_capture_up_witness(coordinator, context, target, profiles, capture
           "|score_changes=1|attempt_clears=1|save_reload=1")
 
 
+
+def _run_pepper_cave_witness(profile, stack, npc_dir):
+    """Source collision and inventory continuity on one cave floor.
+
+    Start at the configured arrival cell (not a replay of the external gate).
+    Purchase uses the descendant default rate. Level, zero charm, Stone,
+    combat profile and RNG are explicit boundary-test inputs, not a claim
+    about a historical character. No synthetic capture-score bonus is used.
+    """
+    from collections import deque
+    from tools.stoneage_rules01_shop_gate_reference import (
+        BoundedOrdinaryShopOffer, apply_normal_single_item_purchase,
+    )
+
+    if sha((npc_dir / "genout/bait_01.create").read_bytes()) != (
+        "d98e0863def90f5c99240308312c8475aba05ceb329e7efae93f42ca7e49d570"
+    ) or sha((npc_dir / "genout/ss_20901_8_19").read_bytes()) != (
+        "4b79755678dd6a0bc70c11c5123b56105cbf9c6e2c9e8943c6678e2725fcc089"
+    ) or sha((npc_dir / "genout/wpm_200_337_653").read_bytes()) != (
+        "48b353b0559c4dccfd6d555f112498b3c900447ca6b8d9b9fbb2862e292b15c6"
+    ):
+        raise AssertionError("cave shop or ingress source fingerprint drift")
+    item_id = 12856
+    base = stack.self_capture_up_items.base_power_by_item_id[item_id]
+    if base != 5:
+        raise AssertionError("source pepper power drift")
+    floor, ingress, shop = 20901, MapPosition(20901, 0, 8), MapPosition(20901, 8, 19)
+    coordinator = LocalRuntimeSessionCoordinator(
+        stack=stack, persistence=InMemoryLocalPersistenceStore())
+    fields = dict(_battle_ready_player_state().character.fields)
+    fields.update(level=5, max_exp=stack.exp_runtime.threshold(5), charm=0, gold=100)
+    session = LocalRuntimeSessionState(
+        contract_id=profile.contract_id, world_profile=profile.runtime_world_profile,
+        hometown_ordinal=1, player_position=ingress,
+        player_state=PersistentPlayerState(character=PlayerState(MappingProxyType(fields))))
+    areas = stack.encounter_runtime.encounter_areas
+    area = active_encounter_area(areas, floor=floor, x=ingress.x, y=ingress.y)
+    if area is None or area.index != 399 or (area.min_x, area.min_y, area.max_x, area.max_y) != (0, 0, 69, 69):
+        raise AssertionError("cave source encounter area drift")
+    if not coordinator.topology.is_valid_position(ingress):
+        raise AssertionError("configured cave arrival is not materializable")
+    # Use actual collision/occupancy and reject warp transitions. Never enter
+    # the shop's occupied cell, even if a source occupancy adapter omits it.
+    parent = {ingress: None}
+    frontier = deque([ingress])
+    adjacent = None
+    while frontier:
+        origin = frontier.popleft()
+        if abs(origin.x-shop.x) + abs(origin.y-shop.y) == 1:
+            adjacent = origin
+            break
+        for dx, dy in ((1,0), (0,1), (-1,0), (0,-1)):
+            dest = MapPosition(floor, origin.x+dx, origin.y+dy)
+            if dest == shop or dest in parent or not coordinator.topology.is_valid_position(dest):
+                continue
+            walk = coordinator.walk_one_cell_with_runtime_collision(
+                replace(session, player_position=origin), destination=dest)
+            if (walk.resolution.moved and not walk.resolution.encounter_suppressed
+                    and walk.session.player_position == dest):
+                parent[dest] = origin
+                frontier.append(dest)
+    if adjacent is None:
+        raise AssertionError("no verified cave walk to a cardinal shop neighbor")
+    route = [adjacent]
+    while parent[route[-1]] is not None:
+        route.append(parent[route[-1]])
+    route.reverse()
+    if len(route) < 2:
+        raise AssertionError("cave route did not require walking")
+
+    adapter = stack.encounter_runtime
+    groups = area.resolved_group_choices(adapter.groups, ())
+    selected = None
+    for group, weight in groups:
+        if group.group_id not in (551, 552) or weight <= 0:
+            continue
+        choices = tuple((v, w) for v, w in group.resolved_enemy_choices(adapter.enemies) if w > 0)
+        if len(choices) != 1:
+            continue
+        variant, _ = choices[0]
+        template = stack.enemybase_runtime.templates.get(variant.tempno)
+        if (not variant.capturable or variant.choose_level(0) > 10
+                or template is None or template.capture_default is None
+                or stack.petskill_runtime.unresolved_skill_ids(template.skill_ids)
+                or variant.tempno in stack.capture_items.required_by_template_id):
+            continue
+        selected = (group, variant)
+        break
+    if selected is None:
+        raise AssertionError("no eligible single cave spawn with supported capture")
+    group, variant = selected
+    group_roll = _first_weighted_roll(groups, lambda g: g.group_id == group.group_id)
+    rolls = EncounterRolls(group_roll, 0, 0)
+    for destination in route[1:]:
+        step = coordinator.walk_one_cell_with_runtime_collision_and_encounter_frequency(
+            session, destination=destination, frequency_roll=ROLL_MODULUS-1, encounter_rolls=rolls)
+        if (step.walk.session.player_position != destination
+                or not step.walk.resolution.moved or step.group_encounter is not None):
+            raise AssertionError("cave ingress walk did not replay without encounters")
+        session = step.walk.session
+    offer = BoundedOrdinaryShopOffer(
+        source_profile="recovered25", evidence_role="LATER_RECOVERED",
+        source_receipt="INTEGRATION89/ITEM01/WORLD35; descendant default rate",
+        offered_item_id=item_id, selected_item_id=item_id, item_view={},
+        base_cost=10, buy_rate=1.0, usable_slot_count=15)
+    purchase = apply_normal_single_item_purchase(session, offer)
+    if (not purchase.purchased or purchase.session.player_position != adjacent
+            or purchase.session.player_state.character.fields["gold"] != 90):
+        raise AssertionError("conditional source shop purchase failed")
+    session = purchase.session
+    # Backtrack one verified edge. Both endpoints remain in the same area.
+    destination = route[-2]
+    hit = coordinator.walk_one_cell_with_runtime_collision_and_encounter_frequency(
+        session, destination=destination, frequency_roll=0, encounter_rolls=rolls)
+    if (not hit.walk.resolution.moved or hit.walk.session.player_position != destination
+            or hit.group_encounter is None or hit.group_encounter.group_id != group.group_id
+            or hit.encounter is None or hit.encounter.enemy_variant_id.value != variant.enemy_id):
+        raise AssertionError("post-purchase cave walk did not trigger the selected source encounter")
+    context = coordinator.start_group_battle(
+        hit.walk.session, hit.group_encounter, entry_count_roll=1,
+        selection_rolls=(0,)*100, birth_rolls=(EnemyBirthRolls(
+            0,(0,0,0,0),(0,1,2,3,0,1,2,3,0,1)),))
+    spawn, = context.spawned_enemies
+    target = spawn.participant
+    if spawn.variant.enemy_id != variant.enemy_id or not target.capturable:
+        raise AssertionError("cave spawned animal differs from the selected source")
+    pid = target.participant_id
+    context = coordinator.begin_persistent_group_battle(context, slots={"player":0,pid:15})
+    profiles = {"player":BattleCombatProfile(100,0,0,0,0,0),
+                pid:BattleCombatProfile(max(0,target.quick-20),0,spawn.birth.earth,
+                    spawn.birth.water,spawn.birth.fire,spawn.birth.wind)}
+    wait = {pid:BattleCommand(BATTLE_COM_WAIT)}
+    options = dict(initiative_random_subtracts={"player":0,pid:0}, profiles=profiles,
+                   attack_rolls={}, defense_profile="newpower_70pct",
+                   tie_break_order=("player",pid))
+    boosted, _ = coordinator.resolve_persistent_self_capture_up_round(
+        context, item_slot=InventorySlot(purchase.inventory_slot), rolled_power=base,
+        commands=wait, **options)
+    if boosted.self_capture_modifier != base or decode_persistent_state(
+            boosted.working_persistent_state_payload).inventory:
+        raise AssertionError("purchased pepper not consumed in cave combat")
+    def materialize(current, slot):
+        return build_ordinary_spawn_capture(
+            spawn,current,slot,unchanged_birth_state=True,
+            mp=0,max_mp=0,rename_flag=0,free_name="",
+            skills=stack.petskill_runtime.capture_skill_views(spawn.birth.skill_ids),
+            status_counters=dict.fromkeys(("poison","paralysis","sleep","stone","drunk","confusion"),0))
+    def attempt(current, roll):
+        resolved, result = coordinator.resolve_persistent_capture_round(
+            current, commands={**wait,"player":BattleCommand(BATTLE_COM_CAPTURE,command2=15)},
+            capture_context=OrdinaryCaptureContext(attacker_charm=0,temporary_capture_modifier=0),
+            capture_rolls=OrdinaryCaptureRolls(roll), captured_pet_factory=materialize, **options)
+        resolution, = (e.capture_resolution for e in result.round.events if e.capture_resolution is not None)
+        return resolved, resolution
+    _, untreated = attempt(context,1)
+    failed, rejection = attempt(boosted,100)
+    won, success = attempt(boosted,1)
+    if (untreated.success or rejection.success or failed.self_capture_modifier != 0
+            or not success.success or won.self_capture_modifier != 0):
+        raise AssertionError("cave pepper capture boundary drift")
+    settled = coordinator.settle_persistent_group_battle_without_level_crossing(won)
+    coordinator.save_game("pepper-cave", settled)
+    loaded = coordinator.continue_game("pepper-cave")
+    pet = loaded.player_state.pets[PetSlot(0)]
+    if (loaded.player_position != destination or loaded.player_state.inventory
+            or loaded.player_state.character.fields["gold"] != 90
+            or pet.template_id.value != variant.tempno or pet.growth.alloc_point != spawn.birth.alloc_point
+            or loaded.player_state.pets != settled.player_state.pets):
+        raise AssertionError("cave capture settlement/save identity drift")
+    print("RECOVERED25_PEPPER_CAVE_WITNESS|source_shop=1|ingress_walk=1|conditional_purchase=1|walk_encounter=1|item_turn=1|capture=1|return_cell=1|save_reload=1")
+
+
 def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     """Actual recovered encounter/birth/skill/EXP inputs; controlled battle fixture.
 
@@ -1284,6 +1456,8 @@ def run(
         print(f"ORDINARY_ENEMY_EXP_CONFIG|variants={len(adapter.enemies)}"
               f"|implicit={len(implicit)}|ordinary={len(ordinary)}|template_inputs={resolved}")
         _run_ordinary_capture_witness(profile, stack, use_implicit_exp=True)
+        if stack.self_capture_up_items is not None:
+            _run_pepper_cave_witness(profile, stack, npc_dir)
     if stack.capture_items is not None:
         _run_required_capture_items_witness(profile, stack, encounter_witness[0], server_data_dir)
 
