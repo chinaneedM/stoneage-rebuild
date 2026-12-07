@@ -3,6 +3,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - tools/stoneage_recovered25_shop_charge_binary_replay.py
       - tools/stoneage_recovered25_shop_price_binary_screen.py
       - tests/test_stoneage_recovered25_shop_price_binary_screen.py
       - tools/stoneage_recovered25_enemy_exp_binary_preflight.py
@@ -115,6 +116,9 @@ jobs:
           mkdir -p /tmp/derived
           python3 -m venv "$RUNNER_TEMP/enemy-exp"
           "$RUNNER_TEMP/enemy-exp/bin/pip" install unicorn==2.1.4
+          "$RUNNER_TEMP/enemy-exp/bin/python" -m tools.stoneage_recovered25_shop_charge_binary_replay \
+            --exe "${files[0]}" | tee /tmp/derived/shop-charge-binary-replay.json
+          grep -F '"compiled_display_cases": 35' /tmp/derived/shop-charge-binary-replay.json
           "$RUNNER_TEMP/enemy-exp/bin/python" -m tools.stoneage_recovered25_enemy_exp_binary_preflight \
             --exe "${files[0]}" --reference-header /tmp/enemyexptbl.h --replay \
             | tee /tmp/derived/enemy-exp-preflight.json
