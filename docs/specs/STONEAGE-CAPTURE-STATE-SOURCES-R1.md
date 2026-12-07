@@ -83,3 +83,14 @@ PET-STATE-01本轮交付：字段来源表、两项正面证据支持的最小�
 [原包验收](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/47803433399/job/146575090778) 的代码 HEAD 为 `51fd3dd00727223ac3d59418571d862c5c9b1fbe`。ZIP 工件 `16053101142` 的 SHA-256 为 `c0774a12fb90b5864217595f4367c3e300f56341cbbc19d8c9117a0868ea37be`。独立核对整包 SHA、两成员 CRC 与内容。经验规则 JSON 与原验收字节相同。[运行报告](../../research/recovered/STONEAGE-25-LOCAL-RUNTIME-STACK-R1.txt) SHA-256 为 `2553d366446cdbf1f18194220a1e7632d048b27e61b5b56006e3b70cdebaba6d`，Git blob `66655462aa595657f36d54b369c1d598cf47e955`，只新增 `ORDINARY_WALK_ENCOUNTER_WITNESS` 一行。全区域回归运行 `47803426774`。
 
 接续优先项是复用 [WORLD35 的同包捕获道具与分值证据](../../research/recovered/STONEAGE-STAGE-A-WORLD35-CAPTURE-ITEM-SOURCE-R1.json) 和 [WORLD37-R2B 的编译条件表](../continuity/STONEAGE-STAGE-A-WORLD37-R2B-CAPTURE-REQUIRED-ITEM-CROSSWALK-20261106.md)，把代表性普通捕获的外部输入接回真实背包和战斗状态。先验证条件键怎样进入战斗，以及缺物时能否在投掷前拒绝。成功扣物与无条件目标用不同样本验证，减少路线验收对人为捕获条件的依赖。宠物模块继续推进。
+
+
+## 2026-12-07 · recovered25 捕获条件与离线背包
+
+本轮把同包的捕获必需物品查表接到普通捕获回合。仅从 SHA-256 合格的原可执行文件读取编译条件，沿已生成野怪的模板键取得所需道具。编译查表用角色整数键 53，保持与 [WORLD37-R2B 条件表](../continuity/STONEAGE-STAGE-A-WORLD37-R2B-CAPTURE-REQUIRED-ITEM-CROSSWALK-20261106.md)及 [WORLD37-R2C 原指令回放](../continuity/STONEAGE-STAGE-A-WORLD37-R2C-COMPILED-CAPTURE-REPLAY-20261107.md) 的条件与扣物行为一致。无条件行允许普通捕获。有条件行必须在当前背包每种各有至少一份，缺件在评分掷值前拒绝。捕获失败保持道具与宠物栏，成功入栏后从同一工作快照移除匹配的所有道具槽，包括同编号的额外副本。结算、保存和读档同步保留扣物和宠物归属。无同包条件表的调用仍使用其调用方提供的上下文。
+
+编译表含 11 个有效条件键。验收使用同包配置所指的物品主表与一条有多种必需道具的野怪变体，验证缺一项、物品齐全但评分失败、成功且存在同编号额外副本及无关道具三种情况，并继续验证无条件的走图捕获。摆放、评分加成和掷值由测试控制。编译表中三种仅见备存物品表的道具维持其来源边界，没有用试验背包证明它们可在当前配置取得。
+
+[原包验收](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/47807082338/job/146587684792) 的代码 HEAD 为 `067f94cfe367db781e87d9f1939a53559f0b1489`。ZIP 工件 `16054236418` 的 SHA-256 为 `3d558736241517b1a37843f382566cd1689d60e3ec17d8abae3b119473361c96`。独立核对 ZIP SHA、两个成员 CRC 与内容，经验规则 JSON 与上轮相同。[运行报告](../../research/recovered/STONEAGE-25-LOCAL-RUNTIME-STACK-R1.txt) 的 SHA-256 为 `d36ad15c19e1906d6ca50437e31d38f0275f11591087e707cc3ce88ddbab8768`，Git blob `61ceeec74d54d18db414c7a55c5e204fd553e8c9`，较旧报告仅新增 `RECOVERED25_CAPTURE_ITEMS_WITNESS` 一行。全区域回归运行 `47807076136`。
+
+接续优先项是把 [WORLD35 同包捕获增益证据](../../research/recovered/STONEAGE-STAGE-A-WORLD35-CAPTURE-ITEM-SOURCE-R1.json) 接到同一战斗快照。优先验证一次由真实道具和当前 HP 供应的临时加成，并核实捕获尝试后的清除边界。已验收的条件扣物和步行闭环可复用。

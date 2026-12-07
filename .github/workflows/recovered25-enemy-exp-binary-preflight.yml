@@ -102,6 +102,8 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           objdump -d -Mintel --no-show-raw-insn --start-address=0x46beb0 --stop-address=0x46c921 "${files[0]}" > /tmp/create-disassembly.txt
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x46beb0 --stop-address=0x46bfcd "${files[0]}"
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x46c3b8 --stop-address=0x46c410 "${files[0]}"
           grep -E -B12 -A8 '\[ebp-0x23f0\]|\[ebp-0x2598\]' /tmp/create-disassembly.txt
           objdump -d -Mintel --no-show-raw-insn --start-address=0x537d30 --stop-address=0x537d66 "${files[0]}"
       - name: Verify natural group EXP, pet growth and persistence
