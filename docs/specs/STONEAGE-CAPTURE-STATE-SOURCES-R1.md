@@ -69,4 +69,6 @@ PET-STATE-01本轮交付：字段来源表、两项正面证据支持的最小�
 
 [原包验收](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/47800515856/job/146565074397) 的代码 HEAD 为 `242cee10de5f6f8e488bf2960dcca1a27e792a2f`，ZIP 工件 `16051286063` 的 SHA-256 为 `d3199bfccd1792d38e9deab6354bd07f8a0ed7ac73fb94973d6c495ebf5abf88`。独立检查整包 SHA、两成员 CRC 与字段，规则记录 SHA-256 为 `893c4ca27e50a3008c4d9076a5bf19c3edc140bc5cf0d58d60ae26133dfdec50`，Git blob `9d7c31978269cd6f0c9a3690cfe3bcd878e1a0e4`。运行报告 SHA-256 为 `455590db829abdaaa803bae0982ffa5d803e6c52abafffcf2797450d1b998387`，Git blob `9baf87cf900ff772f0f2cc877b49ebde3ac1d8f7`。与原报告相比只新增普通经验配置覆盖与捕获宠实战经验两行。初次纯表预检保留于运行 `47666948637`，ZIP `15994917624` 经独立校验，内容只支持表匹配结论。
 
+全区域源码回归也通过，包含同包运行栈、碰撞与 BattleModel 原有验收。该运行自动更新的 [运行报告](../../research/recovered/STONEAGE-25-LOCAL-RUNTIME-STACK-R1.txt) 与独立取回的派生工件字节相同。[全区域回归](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/47800508981/job/146565051596)
+
 接续优先项是从同包地图上一段实际可行走的路线出发，复用步行碰撞与遇敌频率入口，把步行触发、源遇敌组、战斗经验和回地图接成一条 PET 参考验收。先选一个可重放样本并明确随机输入。宠物模块继续推进，NPC 暂缓启动。
