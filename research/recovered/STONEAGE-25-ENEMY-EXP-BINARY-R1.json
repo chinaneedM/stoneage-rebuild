@@ -1,0 +1,58 @@
+{
+  "schema": "stoneage.recovered25.enemy_exp_binary_preflight.r1",
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "reference_header_sha256": "c6a6e71dc61ac252d539c77fbf2016ad761a33033df1b7d5cc6f471cacc0c3a4",
+  "reference_table_le32_sha256": "5628cf2f28d4349fde3b59e85f71945b536457a0e604c8dc4098066884e19b0c",
+  "matches": {
+    "200": [
+      {
+        "section": ".data",
+        "file_offset": 1520992,
+        "va": 5720928,
+        "section_executable": false,
+        "decoded_absolute_operand_candidates": [
+          {
+            "instruction_va": 4638933,
+            "mnemonic": "fild"
+          }
+        ],
+        "decoded_candidate_count": 1
+      }
+    ],
+    "32": [
+      {
+        "section": ".data",
+        "file_offset": 1520992,
+        "va": 5720928,
+        "section_executable": false,
+        "decoded_absolute_operand_candidates": [
+          {
+            "instruction_va": 4638933,
+            "mnemonic": "fild"
+          }
+        ],
+        "decoded_candidate_count": 1
+      }
+    ],
+    "12": [
+      {
+        "section": ".data",
+        "file_offset": 1520992,
+        "va": 5720928,
+        "section_executable": false,
+        "decoded_absolute_operand_candidates": [
+          {
+            "instruction_va": 4638933,
+            "mnemonic": "fild"
+          }
+        ],
+        "decoded_candidate_count": 1
+      }
+    ]
+  },
+  "compiled_reward_branch_cases": 1449,
+  "compiled_branch_start": "0x46c7c1",
+  "compiled_branch_result_join": "0x46c3b8",
+  "rule_confirmed": true,
+  "official_deployment_confirmed": false
+}

@@ -1,0 +1,119 @@
+name: Recovered25 enemy EXP binary preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - tools/stoneage_recovered25_enemy_exp_binary_preflight.py
+      - tests/test_stoneage_recovered25_enemy_exp_binary_preflight.py
+      - tools/stoneage_recovered25_enemy_exp_runtime.py
+      - tools/stoneage_recovered25_local_runtime_stack.py
+      - tools/stoneage_recovered25_local_runtime_stack_smoke.py
+      - tools/stoneage_tw10_25_bridge_model.py
+      - tests/test_stoneage_recovered25_local_runtime_stack.py
+      - .github/workflows/recovered25-enemy-exp-binary-preflight.yml
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test source screen
+        run: |
+          python3 -m unittest \
+            tests.test_stoneage_recovered25_enemy_exp_binary_preflight \
+            tests.test_stoneage_recovered25_local_runtime_stack \
+            tests.test_stoneage_singleplayer_battle
+      - name: Install archive extractor
+        run: sudo apt-get update && sudo apt-get install -y unar binutils
+      - name: Recover verified preservation bundle
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sa25
+          python3 - <<'PY'
+          import hashlib,html,json,re,http.cookiejar,urllib.parse,urllib.request
+          from pathlib import Path
+          ua='Mozilla/5.0'
+          expected={
+            'ev7l29fw77891go':'7cb7acdecd56617132e6f284c468158917c91d542cad5b2e7b3c7774fb5630d5',
+            'ytaa168o5jih0lx':'567e1ec0aeff9ea6a9ada791a339aa8f8bb8ffba83cf762e4b445fc0f1cb16bb',
+          }
+          op=urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+          )
+          def get(key,suffix):
+            data=urllib.parse.urlencode({'quick_key':key,'response_format':'json'}).encode()
+            req=urllib.request.Request(
+              'https://www.mediafire.com/api/1.5/file/get_info.php',
+              data=data,headers={'User-Agent':ua}
+            )
+            with op.open(req,timeout=60) as r:
+              info=json.load(r)['response']['file_info']
+            if str(info.get('hash','')).lower()!=expected[key]:
+              raise SystemExit('metadata hash changed')
+            with op.open(
+              urllib.request.Request(info['links']['normal_download'],headers={'User-Agent':ua}),
+              timeout=60
+            ) as r:
+              page=r.read().decode('utf-8','replace'); ref=r.geturl()
+            m=re.search(r'id="downloadButton"[^>]*href="([^"]+)"',page,re.I|re.S) or re.search(r'(https://download\d+\.mediafire\.com/[^"\'<> ]+)',page,re.I)
+            if not m:
+              raise SystemExit('no direct link')
+            path=Path('/tmp/sa25')/('part.'+suffix); h=hashlib.sha256()
+            request=urllib.request.Request(
+              html.unescape(m.group(1)),headers={'User-Agent':ua,'Referer':ref}
+            )
+            with op.open(request,timeout=300) as r,path.open('wb') as out:
+              while True:
+                block=r.read(1048576)
+                if not block: break
+                out.write(block); h.update(block)
+            if h.hexdigest()!=expected[key]:
+              raise SystemExit('hash mismatch')
+          get('ev7l29fw77891go','001')
+          get('ytaa168o5jih0lx','002')
+          PY
+          cat /tmp/sa25/part.001 /tmp/sa25/part.002 >/tmp/sa25/bundle.rar
+          test "$(sha256sum /tmp/sa25/bundle.rar|awk '{print $1}')" = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+          mkdir -p /tmp/sa25/out
+          ulimit -c 0
+          unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - name: Compare the table and replay the compiled EXP branch
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 60 'https://raw.githubusercontent.com/gavinlinasd/StoneAge/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/include/enemyexptbl.h' -o /tmp/enemyexptbl.h
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          mkdir -p /tmp/derived
+          python3 -m venv "$RUNNER_TEMP/enemy-exp"
+          "$RUNNER_TEMP/enemy-exp/bin/pip" install unicorn==2.1.4
+          "$RUNNER_TEMP/enemy-exp/bin/python" -m tools.stoneage_recovered25_enemy_exp_binary_preflight \
+            --exe "${files[0]}" --reference-header /tmp/enemyexptbl.h --replay \
+            | tee /tmp/derived/enemy-exp-preflight.json
+          grep -F '"compiled_reward_branch_cases": 1449' /tmp/derived/enemy-exp-preflight.json
+      - name: Verify natural group EXP, pet growth and persistence
+        run: |
+          set -euo pipefail
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          G="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
+          M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
+          A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
+          E="$(find /tmp/sa25/out -type f -iname gmsv.exe -print -quit)"
+          python3 -m tools.stoneage_recovered25_local_runtime_stack_smoke \
+            --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" \
+            --server-map-root "$S" --mapset "$M" --client-adrn "$A" --server-exe "$E" \
+            > /tmp/derived/local-runtime-stack.txt
+          grep -F 'ORDINARY_ENEMY_EXP_CONFIG|variants=2087|implicit=1401|' /tmp/derived/local-runtime-stack.txt
+          grep -Fx 'ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1|save_reload=1|reward=implicit_same_bundle|placement=source_group' /tmp/derived/local-runtime-stack.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered25-enemy-exp-preflight
+          path: /tmp/derived/
+          if-no-files-found: error
+          retention-days: 14

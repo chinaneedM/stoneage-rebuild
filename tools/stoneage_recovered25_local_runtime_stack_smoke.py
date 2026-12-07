@@ -391,7 +391,7 @@ def _run_attack_magic_enemy_ai_witness(profile,stack):
     }
 
 
-def _run_ordinary_capture_witness(profile, stack):
+def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     """Actual recovered encounter/birth/skill/EXP inputs; controlled battle fixture.
 
     Capture and training use explicit commands and random rolls. The fixture
@@ -433,6 +433,8 @@ def _run_ordinary_capture_witness(profile, stack):
                         or template.capture_default is None or not template.name
                         or not template.skill_ids
                         or stack.petskill_runtime.unresolved_skill_ids(template.skill_ids)):
+                    continue
+                if use_implicit_exp and (variant.exp_override != -1 or variant.duel_point > 0):
                     continue
                 if not 1 <= variant.choose_level(0) <= int(fields["level"])+5:
                     continue
@@ -521,26 +523,30 @@ def _run_ordinary_capture_witness(profile, stack):
     if (len(reentry.battle.allied_pets) != 1
             or reentry.battle.allied_pets[0].source_template_id != target.source_template_id):
         raise AssertionError("captured pet battle reentry drift")
-    print("ORDINARY_SOURCE_CAPTURE_WITNESS|capture=1|failed_no_pet=1|skill_inheritance=1|save_reload=1|reentry=1|controlled_fixture=1")
-
-    # Capture and training need not use the same variant. Select a source-backed
-    # literal positive reward separately from the encounter fixture. EXP=-1
-    # needs the original enemy reward calculator, which this witness does not supply.
-    templates = stack.enemybase_runtime.templates
-    training_variant = min(
-        (variant for variant in adapter.enemies.values()
-         if variant.exp_override > 0 and variant.level_min > 0
-         and variant.tempno in templates and templates[variant.tempno].size_class in (0, 1)),
-        key=lambda variant: (variant.exp_override, variant.level_min, variant.enemy_id))
-    training_plan = EnemySpawnPlan(
-        group_id=0, initial_target_count=1, final_target_count=1,
-        variants=(training_variant,), selection_attempts=0, loop_limit_reached=False)
-    training_spawn, = materialize_spawn_plan(training_plan, templates, birth_rolls=(rolls,))
+    if use_implicit_exp:
+        # A second animal from the same real encounter table becomes the training opponent.
+        training_spawn, = reentry.spawned_enemies
+        if training_spawn.variant.exp_override != -1 or training_spawn.variant.duel_point > 0:
+            raise AssertionError("training encounter left the ordinary implicit EXP path")
+    else:
+        print("ORDINARY_SOURCE_CAPTURE_WITNESS|capture=1|failed_no_pet=1|skill_inheritance=1|save_reload=1|reentry=1|controlled_fixture=1")
+        templates = stack.enemybase_runtime.templates
+        training_variant = min(
+            (variant for variant in adapter.enemies.values()
+             if variant.exp_override > 0 and variant.level_min > 0
+             and variant.tempno in templates and templates[variant.tempno].size_class in (0, 1)),
+            key=lambda variant: (variant.exp_override, variant.level_min, variant.enemy_id))
+        training_plan = EnemySpawnPlan(
+            group_id=0, initial_target_count=1, final_target_count=1,
+            variants=(training_variant,), selection_attempts=0, loop_limit_reached=False)
+        training_spawn, = materialize_spawn_plan(training_plan, templates, birth_rolls=(rolls,))
     training_enemy = training_spawn.participant
     if training_enemy.hp <= 0:
         raise ValueError("recovered25 training fixture requires a live enemy")
     enemy_id = training_enemy.participant_id
     reward = training_enemy.reward_exp
+    if reward is None or reward <= 0:
+        raise AssertionError("training opponent has no positive resolved base EXP")
     pet_id = reentry.battle.allied_pets[0].participant_id
     growth_roll = PetLevelGrowthRolls(
         (0, 1, 2, 3, 0, 1, 2, 3, 0, 1), RANK_ROLL_RANGES[pet.growth.pet_rank][0])
@@ -561,9 +567,11 @@ def _run_ordinary_capture_witness(profile, stack):
         expected_level += 1
     growth_rolls_by_slot = {0: (growth_roll,) * (expected_level - target.level)}
     for battle_number in range(1, battle_count + 1):
-        training_context = replace(
-            reentry, battle=replace(reentry.battle, enemies=(training_enemy,)),
-            spawned_enemies=(training_spawn,))
+        training_context = reentry
+        if not use_implicit_exp:
+            training_context = replace(
+                reentry, battle=replace(reentry.battle, enemies=(training_enemy,)),
+                spawned_enemies=(training_spawn,))
         battle = coordinator.begin_persistent_group_battle(
             training_context, slots={"player": 0, pet_id: 5, enemy_id: 15})
         for _ in range(training_enemy.hp):
@@ -580,7 +588,7 @@ def _run_ordinary_capture_witness(profile, stack):
         if (result.after.result != "victory" or result.after.hp_by_participant_id[enemy_id] != 0
                 or result.after.pending_exp_by_participant_id[pet_id] != reward
                 or result.after.pending_exp_by_participant_id["player"] != 0):
-            raise AssertionError("captured pet did not earn the configured defeat reward")
+            raise AssertionError("captured pet did not earn the resolved defeat reward")
         trained = coordinator.settle_persistent_group_battle_with_recovered25_exp(
             battle, pet_level_growth_rolls_by_slot=(
                 growth_rolls_by_slot if battle_number == battle_count else None))
@@ -604,7 +612,10 @@ def _run_ordinary_capture_witness(profile, stack):
     coordinator.save_game("ordinary-source-growth", trained)
     if coordinator.continue_game("ordinary-source-growth").player_state.pets[PetSlot(0)] != updated:
         raise AssertionError("earned pet level-up did not survive save/reload")
-    print("ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1|save_reload=1|reward=configured_override|placement=controlled")
+    reward_source = "implicit_same_bundle" if use_implicit_exp else "configured_override"
+    placement = "source_group" if use_implicit_exp else "controlled"
+    print("ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1"
+          f"|save_reload=1|reward={reward_source}|placement={placement}")
 
 
 def _session(profile, seed) -> LocalRuntimeSessionState:
@@ -626,6 +637,7 @@ def run(
     server_map_root: Path,
     mapset_path: Path,
     client_adrn_path: Path,
+    server_exe: Path | None = None,
 ):
     root = Path(__file__).resolve().parents[1]
     profile = load_runtime_bootstrap_file(
@@ -641,6 +653,7 @@ def run(
         server_map_root=server_map_root,
         mapset_path=mapset_path,
         client_adrn_path=client_adrn_path,
+        server_exe=server_exe,
     )
 
     seeds = {ordinal: stack.create_fresh_start(ordinal) for ordinal in range(1, 5)}
@@ -959,6 +972,21 @@ def run(
     if spawn_witness is None:
         raise ValueError("no legal recovered25 spawn/birth runtime witness found")
     _run_ordinary_capture_witness(profile, stack)
+    if stack.enemy_exp_runtime is not None:
+        adapter = stack.encounter_runtime
+        implicit = tuple(variant for variant in adapter.enemies.values()
+                         if variant.exp_override == -1)
+        templates = stack.enemybase_runtime.templates
+        ordinary = tuple(variant for variant in implicit if variant.duel_point <= 0)
+        resolved = sum(
+            row.tempno in templates
+            and templates[row.tempno].exp_modifier_sum is not None
+            and templates[row.tempno].rare is not None
+            for row in ordinary
+        )
+        print(f"ORDINARY_ENEMY_EXP_CONFIG|variants={len(adapter.enemies)}"
+              f"|implicit={len(implicit)}|ordinary={len(ordinary)}|template_inputs={resolved}")
+        _run_ordinary_capture_witness(profile, stack, use_implicit_exp=True)
 
     if stack.client_collision_provider is None or stack.collision_router is None:
         raise ValueError("runtime stack lacks full collision composition")
@@ -1024,6 +1052,7 @@ def main() -> None:
     ap.add_argument("--server-map-root", type=Path, required=True)
     ap.add_argument("--mapset", type=Path, required=True)
     ap.add_argument("--client-adrn", type=Path, required=True)
+    ap.add_argument("--server-exe", type=Path)
     a = ap.parse_args()
     (
         profile,
@@ -1047,6 +1076,7 @@ def main() -> None:
         server_map_root=a.server_map_root,
         mapset_path=a.mapset,
         client_adrn_path=a.client_adrn,
+        server_exe=a.server_exe,
     )
     print("StoneAge recovered25 concrete local runtime stack — R1")
     print(f"BATTLEMODEL_STACK_GOLDEN|cases={battlemodel_goldens}|templates=2|charsets=2|source_profiles=3")
