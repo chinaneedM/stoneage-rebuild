@@ -25,6 +25,7 @@ on:
       - tools/stoneage_recovered25_local_runtime_stack.py
       - tools/stoneage_recovered25_exp_runtime.py
       - tools/stoneage_recovered25_capture_items.py
+      - tools/stoneage_recovered25_capture_up.py
       - tests/test_stoneage_exp_probe.py
       - tools/stoneage_recovered25_local_runtime_stack_smoke.py
       - tools/stoneage_recovered25_attack_magic_runtime.py
@@ -274,6 +275,7 @@ jobs:
           grep -Fx 'ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1|save_reload=1|reward=configured_override|placement=controlled' "$R"
           grep -Fx 'ORDINARY_WALK_ENCOUNTER_WITNESS|source_collision=1|miss_then_hit=1|capture=1|victory=1|pet_growth=1|return_cell=1|save_reload=1|walk_resume=1' "$R"
           grep -Fx 'RECOVERED25_CAPTURE_ITEMS_WITNESS|missing_before_rng=1|miss_preserves_inventory=1|success_removes_all_matching_slots=1|unrelated_preserved=1|save_reload=1|placement=controlled' "$R"
+          grep -Fx 'RECOVERED25_CAPTURE_UP_WITNESS|source_item=1|item_turn=1|stacking=1|current_hp=1|score_changes=1|attempt_clears=1|save_reload=1' "$R"
           grep -F 'BATTLEMODEL_STACK_GOLDEN|cases=60|templates=2|charsets=2|source_profiles=3' "$R"
           grep -F 'BATTLEMODEL_STACK_SELECTED_AI_CONTROL|cases=60|controlled_tactics_option=1' "$R"
           grep -F 'COUNT|battlemodel_recovered_normal_ai_goldens=0' "$R"

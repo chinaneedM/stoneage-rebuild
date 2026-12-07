@@ -332,5 +332,88 @@ class Recovered25LocalRuntimeStackTests(unittest.TestCase):
             self.stack.resolve_transition("not-declared")
 
 
+    def test_self_capture_up_item_interrupted_before_execution(self):
+        # Reuse the existing coordinator defeat fixture. Synthetic inventory
+        # and combat rolls verify transaction boundaries, not historical rates.
+        from tests import test_stoneage_local_runtime_session_coordinator as fixture
+        from tools.stoneage_recovered25_capture_up import Recovered25SelfCaptureUpItems
+        from tools.stoneage_singleplayer_persistence import decode_persistent_state
+
+        stack = fixture._FakeStack(self.profile)
+        coordinator = fixture.LocalRuntimeSessionCoordinator(
+            stack=stack, persistence=fixture.InMemoryLocalPersistenceStore())
+        item_id = 999001
+        stack.self_capture_up_items = Recovered25SelfCaptureUpItems({item_id: 10})
+        player_state = fixture._battle_player_state()
+        slot = fixture.InventorySlot(0)
+        unrelated = fixture.InventorySlot(1)
+        for key, value in ((slot, item_id), (unrelated, 999002)):
+            player_state.inventory[key] = fixture.InventoryItem(
+                key, fixture.ItemTemplateId(value), {})
+        session = LocalRuntimeSessionState(
+            contract_id=self.profile.contract_id,
+            world_profile=self.profile.runtime_world_profile,
+            hometown_ordinal=1,
+            player_position=MapPosition(1, 0, 0),
+            player_state=player_state,
+            world_flags=frozenset({"capture-up-interrupted"}),
+        )
+        group = stack.request_encounter_group(session, group_roll=0)
+        context = coordinator.start_group_battle(
+            session, group, entry_count_roll=1, selection_rolls=(0,),
+            birth_rolls=(EnemyBirthRolls(
+                level_roll=1, birth_offsets=(0, 0, 0, 0),
+                spawn_allocation_rolls=(0, 1, 2, 3, 0, 1, 2, 3, 0, 1),
+            ),),
+        )
+        player = replace(context.battle.player, hp=100, max_hp=100,
+                         defense=0, quick=10)
+        enemy = replace(context.battle.enemies[0], attack=60, quick=200)
+        pid = enemy.participant_id
+        context = replace(context, battle=replace(
+            context.battle, player=player, enemies=(enemy,)),
+            self_capture_modifier=7)
+        context = coordinator.begin_persistent_group_battle(
+            context, slots={"player": 0, pid: 10})
+        profiles = {
+            actor: fixture.BattleCombatProfile(
+                fixed_dex=dex, fixed_luck=0, earth=0, water=0, fire=0, wind=0)
+            for actor, dex in (("player", 10), (pid, 200))
+        }
+        options = dict(item_slot=slot,
+                       initiative_random_subtracts={"player": 0, pid: 0},
+                       profiles=profiles, defense_profile="newpower_70pct")
+        # Earlier lethal attack: no executed ITEM, no roll needed, no mutation.
+        interrupted, result = coordinator.resolve_persistent_self_capture_up_round(
+            context, rolled_power=None,
+            commands={pid: fixture.BattleCommand(fixture.BATTLE_COM_ATTACK, command2=0)},
+            attack_rolls={pid: fixture.OrdinaryAttackRolls(
+                dodge_roll_1_10000=10000, critical_roll_1_10000=10000,
+                damage_roll=0, minimum_damage_roll_0_1=1)},
+            **options)
+        self.assertEqual(result.after.result, "defeat")
+        self.assertEqual(result.after.hp_by_participant_id["player"], 0)
+        self.assertFalse(any(e.result == "self_capture_up_item" for e in result.round.events))
+        self.assertEqual(interrupted.self_capture_modifier, 7)
+        self.assertEqual(coordinator._battle_working_persistent_payload(interrupted),
+                         coordinator._battle_working_persistent_payload(context))
+        settled = coordinator.settle_persistent_defeat(interrupted)
+        self.assertEqual(settled.player_state.inventory, player_state.inventory)
+        # Same untouched starting snapshot, but the enemy waits: exactly one
+        # item is consumed and one modifier added; the other slot is preserved.
+        executed, positive = coordinator.resolve_persistent_self_capture_up_round(
+            context, rolled_power=10,
+            commands={pid: fixture.BattleCommand(fixture.BATTLE_COM_WAIT)},
+            attack_rolls={}, **options)
+        self.assertEqual(sum(e.result == "self_capture_up_item" for e in positive.round.events), 1)
+        self.assertEqual(executed.self_capture_modifier, 17)
+        inventory = decode_persistent_state(
+            coordinator._battle_working_persistent_payload(executed)).inventory
+        self.assertNotIn(slot, inventory)
+        self.assertEqual(inventory[unrelated], player_state.inventory[unrelated])
+        self.assertIn(slot, player_state.inventory)
+
+
+
 if __name__ == "__main__":
     unittest.main()

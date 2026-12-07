@@ -197,6 +197,7 @@ from tools.stoneage_battle_round_model import (
     BATTLE_COM_CAPTURE,
     BATTLE_COM_ESCAPE,
     BATTLE_COM_GUARD,
+    BATTLE_COM_ITEM,
     BATTLE_COM_S_CHARGE,
     BATTLE_COM_S_EARTHROUND0,
     BATTLE_COM_S_RENZOKU,
@@ -280,6 +281,7 @@ from tools.stoneage_singleplayer_domain import (
     EncounterRequest,
     EncounterRolls,
     GroupEncounterRequest,
+    InventorySlot,
     MapPosition,
     PetActor,
     SinglePlayerHistoricalDomain,
@@ -348,8 +350,14 @@ class LocalRuntimeBattleContext:
     persistent_battle_state: PersistentBattleState | None = None
     working_persistent_state_payload: str | None = None
     attack_magic_overlay: AttackMagicRoundOverlay | None = None
+    # None leaves the existing explicit capture modifier seam available.
+    self_capture_modifier: int | None = None
 
     def __post_init__(self) -> None:
+        if self.self_capture_modifier is not None and (
+            type(self.self_capture_modifier) is not int or self.self_capture_modifier < 0
+        ):
+            raise ValueError("invalid battle capture modifier")
         if not str(self.contract_id).strip():
             raise ValueError("battle context contract_id must be non-empty")
         if not str(self.world_profile).strip():
@@ -4855,6 +4863,69 @@ class LocalRuntimeSessionCoordinator:
             result,
         )
 
+    def resolve_persistent_self_capture_up_round(
+        self,
+        context: LocalRuntimeBattleContext,
+        *,
+        item_slot: InventorySlot,
+        rolled_power: int | None,
+        commands: Mapping[str, BattleCommand],
+        initiative_random_subtracts: Mapping[str, int],
+        profiles: Mapping[str, BattleCombatProfile],
+        attack_rolls: Mapping[str, OrdinaryAttackRolls],
+        defense_profile: str,
+        tie_break_order: Sequence[str] | None = None,
+    ) -> tuple[LocalRuntimeBattleContext, PersistentRoundResult]:
+        """Spend the player's turn and a source self capture-up item if the action executes."""
+        from tools.stoneage_item_effect_model import capture_up_transition
+        from tools.stoneage_recovered25_capture_up import Recovered25SelfCaptureUpItems
+
+        items = getattr(self.stack, "self_capture_up_items", None)
+        if not isinstance(items, Recovered25SelfCaptureUpItems) or (
+            context.contract_id != self.profile.contract_id
+            or context.world_profile != self.profile.runtime_world_profile
+            or context.world_profile != "recovered25"
+        ):
+            raise ValueError("self capture-up needs the recovered25 source item runtime")
+        state = context.persistent_battle_state
+        if state is None:
+            raise ValueError("battle context has no persistent battle state")
+        player_id = state.session.player.participant_id
+        if player_id in commands or any(
+            not isinstance(command, BattleCommand)
+            or command.command1 not in {BATTLE_COM_ATTACK, BATTLE_COM_GUARD, BATTLE_COM_WAIT}
+            for command in commands.values()
+        ):
+            raise ValueError("self capture-up takes other combatants' ATTACK/GUARD/WAIT commands")
+        working = decode_persistent_state(self._battle_working_persistent_payload(context))
+        item = working.inventory.get(item_slot)
+        if item is None or item.template_id.value not in items.base_power_by_item_id:
+            raise ValueError("inventory slot has no supported source self capture-up item")
+        result = resolve_persistent_ordinary_round(
+            state,
+            commands={**commands, player_id: BattleCommand(BATTLE_COM_ITEM, command2=state.slots[player_id])},
+            initiative_random_subtracts=initiative_random_subtracts,
+            profiles=profiles,
+            attack_rolls=attack_rolls,
+            defense_profile=defense_profile,
+            tie_break_order=tie_break_order,
+            self_capture_up_actor_id=player_id,
+        )
+        updated = replace(context, persistent_battle_state=result.after)
+        if any(event.result == "self_capture_up_item" for event in result.round.events):
+            power = items.validate_roll(item.template_id.value, rolled_power)
+            transition = capture_up_transition(
+                is_player=True, is_dead=False,
+                current_capture_modifier=context.self_capture_modifier or 0,
+                rolled_power=power,
+            )
+            del working.inventory[item_slot]
+            updated = replace(
+                updated, self_capture_modifier=transition["capture_modifier"],
+                working_persistent_state_payload=encode_persistent_state(working),
+            )
+        return updated, result
+
     def resolve_persistent_capture_round(
         self,
         context: LocalRuntimeBattleContext,
@@ -4990,6 +5061,10 @@ class LocalRuntimeSessionCoordinator:
             return normalize_capture(
                 target.participant_id, captured_pet_factory(target, slot))
 
+        modifier = context.self_capture_modifier
+        if modifier is not None:
+            capture_context = replace(capture_context, temporary_capture_modifier=modifier)
+
         encounter_runtime = getattr(self.stack, "encounter_runtime", None)
         if encounter_runtime is None:
             raise ValueError("runtime stack has no encounter runtime")
@@ -5062,10 +5137,15 @@ class LocalRuntimeSessionCoordinator:
                         raise ValueError("capture succeeded without its required items")
                     for slot in slots:
                         del working_state.inventory[slot]
+        if modifier is not None:
+            for event in result.round.events:
+                if event.capture_resolution is not None:
+                    modifier = event.capture_resolution.capture_modifier_after
         return (
             replace(
                 context,
                 persistent_battle_state=result.after,
+                self_capture_modifier=modifier,
                 working_persistent_state_payload=encode_persistent_state(
                     domain.persistent
                 ),
