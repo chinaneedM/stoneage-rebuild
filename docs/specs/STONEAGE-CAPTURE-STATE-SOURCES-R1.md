@@ -82,4 +82,4 @@ PET-STATE-01本轮交付：字段来源表、两项正面证据支持的最小�
 
 [原包验收](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/47803433399/job/146575090778) 的代码 HEAD 为 `51fd3dd00727223ac3d59418571d862c5c9b1fbe`。ZIP 工件 `16053101142` 的 SHA-256 为 `c0774a12fb90b5864217595f4367c3e300f56341cbbc19d8c9117a0868ea37be`。独立核对整包 SHA、两成员 CRC 与内容。经验规则 JSON 与原验收字节相同。[运行报告](../../research/recovered/STONEAGE-25-LOCAL-RUNTIME-STACK-R1.txt) SHA-256 为 `2553d366446cdbf1f18194220a1e7632d048b27e61b5b56006e3b70cdebaba6d`，Git blob `66655462aa595657f36d54b369c1d598cf47e955`，只新增 `ORDINARY_WALK_ENCOUNTER_WITNESS` 一行。全区域回归运行 `47803426774`。
 
-接续优先项是复用 WORLD35 同包捕获道具与分值证据，以及 WORLD36 的捕获条件表，把代表性普通捕获的外部输入接回真实背包和战斗状态。先查清普通野怪的道具门槛和加成来源，再让已有路线验收少依赖人为注入的捕获条件。宠物模块继续推进。
+接续优先项是复用 [WORLD35 的同包捕获道具与分值证据](../../research/recovered/STONEAGE-STAGE-A-WORLD35-CAPTURE-ITEM-SOURCE-R1.json) 和 [WORLD37-R2B 的编译条件表](../continuity/STONEAGE-STAGE-A-WORLD37-R2B-CAPTURE-REQUIRED-ITEM-CROSSWALK-20261106.md)，把代表性普通捕获的外部输入接回真实背包和战斗状态。先验证条件键怎样进入战斗，以及缺物时能否在投掷前拒绝。成功扣物与无条件目标用不同样本验证，减少路线验收对人为捕获条件的依赖。宠物模块继续推进。
