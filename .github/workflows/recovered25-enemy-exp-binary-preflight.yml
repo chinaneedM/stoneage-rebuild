@@ -80,6 +80,12 @@ jobs:
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
           python3 tools/stoneage_recovered25_enemy_exp_binary_preflight.py --exe "${files[0]}" --reference-header /tmp/enemyexptbl.h | tee /tmp/derived/enemy-exp-preflight.json
+      - name: Inspect the bounded enemy EXP table consumer
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x46c750 --stop-address=0x46c9a0 "${files[0]}"
       - uses: actions/upload-artifact@v4
         with:
           name: recovered25-enemy-exp-preflight
