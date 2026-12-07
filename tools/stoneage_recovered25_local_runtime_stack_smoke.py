@@ -525,10 +525,88 @@ def _run_self_capture_up_witness(coordinator, context, target, profiles, capture
 
 
 
+def _enter_pepper_cave_from_source_gate(profile, stack, npc_dir, session):
+    """Bounded admission of one source edge into the existing dispatcher.
+
+    The augmented contract is local to this witness. Do not expand the
+    released bootstrap transition population or claim an approach walk
+    on the external map. Position at the recovered interaction rectangle
+    is controlled; entry itself must use the ordinary transition executor.
+    """
+    from tools.stoneage_local_runtime_core import StateGatedTransitionContract
+    from tools.stoneage_recovered25_world_profile_adapter import (
+        _collect_dialogue_warps, _dialogue_binding, _normalized_free_clauses,
+        WARPMAN, Recovered25TransitionBindingResolver,
+        Recovered25TransitionGateEvaluator,
+    )
+    from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _field
+    from tools.stoneage_transport_usage_probe import merge_file
+
+    arg_path = npc_dir / "genout/wpm_200_337_653"
+    raw = arg_path.read_bytes()
+    if sha(raw) != "48b353b0559c4dccfd6d555f112498b3c900447ca6b8d9b9fbb2862e292b15c6":
+        raise AssertionError("cave gate source fingerprint drift")
+    argument = merge_file(arg_path)
+    edges, _, _, _ = _collect_dialogue_warps(npc_dir)
+    candidates = [e for e in edges if e.kind == WARPMAN and e.source_floor == 200
+             and e.source_rect == (337,653,337,653)
+             and (e.destination_floor,e.destination_x,e.destination_y) == (20901,0,8)
+             and e.argument_data == argument]
+    if len(candidates) != 1:
+        raise AssertionError(f"expected unique merged cave gate argument, found {len(candidates)}")
+    edge = candidates[0]
+    clauses = _normalized_free_clauses(edge)
+    if (clauses != (({"key":LEVEL,"operator":">","operand":4},),)
+            or _field(argument,b"MONEY") != b"-1"):
+        raise AssertionError("cave source gate condition drift")
+    key = "bounded_pepper_cave_ingress"
+    contract = StateGatedTransitionContract(
+        transition_id=key,kind="WARPMAN",unconditional=False,
+        source_profile="recovered25",
+        raw={"gate":"DERIVED_RECOVERED25_FREE_PREDICATES",
+             "money_gate":"DISABLED_NEGATIVE","scope":"BOUNDED_SOURCE_WITNESS"})
+    binding = _dialogue_binding(
+        transition_id=key,edge=edge,
+        predicate_payload={"gate_kind":"FREE_CLAUSES","free_clauses":clauses},
+        binding_kind="BOUNDED_PEPPER_CAVE_WARPMAN")
+    extended = replace(profile,transitions={**profile.transitions,key:contract})
+    gate_stack = replace(stack,profile=extended,
+        transition_resolver=Recovered25TransitionBindingResolver(
+            profile=extended,adapter=stack.world_adapter,
+            bindings={**stack.transition_resolver.bindings,key:binding}),
+        transition_evaluator=Recovered25TransitionGateEvaluator(extended))
+    coordinator = LocalRuntimeSessionCoordinator(
+        stack=gate_stack,persistence=InMemoryLocalPersistenceStore())
+    eligible = replace(session,player_position=binding.source)
+    low_fields = dict(session.player_state.character.fields)
+    low_fields.update(level=4,max_exp=stack.exp_runtime.threshold(4))
+    low = replace(eligible,player_state=PersistentPlayerState(
+        character=PlayerState(MappingProxyType(low_fields))))
+    views = coordinator.discover_state_gated_interactions(low)
+    gate_view, = [view for view in views if view.transition_id == key]
+    denied = coordinator.dispatch_state_gated_interaction(low,key)
+    if gate_view.allowed or denied.decision.allowed or denied.session != low:
+        raise AssertionError("level four crossed the cave gate")
+    outside = coordinator.dispatch_state_gated_interaction(session,key)
+    if outside.decision.allowed or outside.session != session:
+        raise AssertionError("cave gate accepted an off-source interaction")
+    views = coordinator.discover_state_gated_interactions(eligible)
+    gate_view, = [view for view in views if view.transition_id == key]
+    entered = coordinator.dispatch_state_gated_interaction(eligible,key)
+    if (not gate_view.allowed or not entered.decision.allowed
+            or entered.decision.consumed_state
+            or entered.session.player_position != binding.destination
+            or entered.session.player_state != eligible.player_state
+            or entered.session.world_flags != eligible.world_flags):
+        raise AssertionError("level five cave entry failed or changed owned state")
+    print("RECOVERED25_PEPPER_CAVE_GATE|source_binding=1|lv4_denied=1|off_source_denied=1|lv5_entered=1|state_preserved=1|scope=bounded")
+    return entered.session
+
+
 def _run_pepper_cave_witness(profile, stack, npc_dir):
     """Source collision and inventory continuity on one cave floor.
 
-    Start at the configured arrival cell (not a replay of the external gate).
+    Replay the source level gate through a bounded runtime contract, then walk.
     Purchase uses the descendant default rate. Level, zero charm, Stone,
     combat profile and RNG are explicit boundary-test inputs, not a claim
     about a historical character. No synthetic capture-score bonus is used.
@@ -559,6 +637,7 @@ def _run_pepper_cave_witness(profile, stack, npc_dir):
         contract_id=profile.contract_id, world_profile=profile.runtime_world_profile,
         hometown_ordinal=1, player_position=ingress,
         player_state=PersistentPlayerState(character=PlayerState(MappingProxyType(fields))))
+    session = _enter_pepper_cave_from_source_gate(profile, stack, npc_dir, session)
     areas = stack.encounter_runtime.encounter_areas
     area = active_encounter_area(areas, floor=floor, x=ingress.x, y=ingress.y)
     if area is None or area.index != 399 or (area.min_x, area.min_y, area.max_x, area.max_y) != (0, 0, 69, 69):

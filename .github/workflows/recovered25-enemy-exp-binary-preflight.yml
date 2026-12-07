@@ -149,6 +149,7 @@ jobs:
           grep -Fx 'ORDINARY_WALK_ENCOUNTER_WITNESS|source_collision=1|miss_then_hit=1|capture=1|victory=1|pet_growth=1|return_cell=1|save_reload=1|walk_resume=1' /tmp/derived/local-runtime-stack.txt
           grep -Fx 'RECOVERED25_CAPTURE_ITEMS_WITNESS|missing_before_rng=1|miss_preserves_inventory=1|success_removes_all_matching_slots=1|unrelated_preserved=1|save_reload=1|placement=controlled' /tmp/derived/local-runtime-stack.txt
           grep -Fx 'RECOVERED25_CAPTURE_UP_WITNESS|source_item=1|item_turn=1|stacking=1|current_hp=1|score_changes=1|attempt_clears=1|save_reload=1' /tmp/derived/local-runtime-stack.txt
+          grep -Fx 'RECOVERED25_PEPPER_CAVE_GATE|source_binding=1|lv4_denied=1|off_source_denied=1|lv5_entered=1|state_preserved=1|scope=bounded' /tmp/derived/local-runtime-stack.txt
           grep -Fx 'RECOVERED25_PEPPER_CAVE_WITNESS|source_shop=1|ingress_walk=1|conditional_purchase=1|walk_encounter=1|item_turn=1|capture=1|return_cell=1|save_reload=1' /tmp/derived/local-runtime-stack.txt
       - uses: actions/upload-artifact@v4
         with:
