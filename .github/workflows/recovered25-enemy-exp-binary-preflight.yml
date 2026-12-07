@@ -94,6 +94,13 @@ jobs:
             --exe "${files[0]}" --reference-header /tmp/enemyexptbl.h --replay \
             | tee /tmp/derived/enemy-exp-preflight.json
           grep -F '"compiled_reward_branch_cases": 1449' /tmp/derived/enemy-exp-preflight.json
+      - name: Trace the enemy creation capture key
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          objdump -d -Mintel --no-show-raw-insn --start-address=0x46beb0 --stop-address=0x46c921 "${files[0]}" > /tmp/create-disassembly.txt
+          grep -E -B12 -A8 '\[ebp-0x23f0\]|\[ebp-0x23dc\]' /tmp/create-disassembly.txt
       - name: Verify natural group EXP, pet growth and persistence
         run: |
           set -euo pipefail
