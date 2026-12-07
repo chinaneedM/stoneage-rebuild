@@ -96,7 +96,9 @@ from tools.stoneage_singleplayer_domain import (
     PlayerState,
 )
 
+from tools.stoneage_singleplayer_persistence import decode_persistent_state
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
+from tools.stoneage_world37_capture_required_table import MASTER_SHA, read_items, sha
 
 
 OUTPUT_RESOLUTION = "RESOLUTION|RECOVERED25_LOCAL_RUNTIME_STACK_CLOSED"
@@ -493,6 +495,9 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
                         or not template.skill_ids
                         or stack.petskill_runtime.unresolved_skill_ids(template.skill_ids)):
                     continue
+                if (stack.capture_items is not None
+                        and variant.tempno in stack.capture_items.required_by_template_id):
+                    continue
                 if use_implicit_exp and (variant.exp_override != -1 or variant.duel_point > 0):
                     continue
                 if not 1 <= variant.choose_level(0) <= int(fields["level"])+5:
@@ -576,7 +581,7 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
             tie_break_order=("player", pid),
             capture_context=OrdinaryCaptureContext(
                 attacker_charm=100,temporary_capture_modifier=2*target.hp+10000,
-                required_items_present_by_participant_id={pid:True},occupied_pet_slots=()),
+                occupied_pet_slots=()),
             capture_rolls=OrdinaryCaptureRolls(roll),
             captured_pet_factory=materialize)
     # Explicit test-only modifier and item gate allow a deterministic witness;
@@ -584,7 +589,6 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     failed, _ = attempt(100)
     if calls or failed.working_persistent_state_payload != context.working_persistent_state_payload:
         # The coordinator may encode an unchanged working state after a round.
-        from tools.stoneage_singleplayer_persistence import decode_persistent_state
         payload = failed.working_persistent_state_payload or failed.persistent_state_payload
         if calls or decode_persistent_state(payload).pets:
             raise AssertionError("failed capture materialized a pet")
@@ -724,6 +728,109 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     placement = "source_group" if use_implicit_exp else "controlled"
     print("ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1"
           f"|save_reload=1|reward={reward_source}|placement={placement}")
+
+
+def _run_required_capture_items_witness(profile, stack, group_request, data_dir):
+    """Use recovered template, variant and item definitions in a controlled battle."""
+    item_master = (data_dir / "itemset.txt").read_bytes()
+    if sha(item_master) != MASTER_SHA["itemset.txt"]:
+        raise ValueError("required capture witness item master fingerprint mismatch")
+    item_ids = read_items(item_master).keys()
+    requirements = stack.capture_items.required_by_template_id
+    templates = stack.enemybase_runtime.templates
+    candidates = (
+        variant for variant in stack.encounter_runtime.enemies.values()
+        if variant.tempno in requirements and len(requirements[variant.tempno]) > 1
+        and set(requirements[variant.tempno]) <= item_ids
+        and variant.capturable and variant.duel_point <= 0
+        and variant.tempno in templates and templates[variant.tempno].size_class in (0, 1)
+        and templates[variant.tempno].capture_default is not None
+        and 1 <= variant.choose_level(0) < len(stack.exp_runtime.values)
+    )
+    variant = min(candidates, key=lambda row: (row.level_min, row.enemy_id), default=None)
+    if variant is None:
+        raise ValueError("no source variant with multiple obtainable capture requirements")
+    required = requirements[variant.tempno]
+    unrelated = min(item_id for item_id in item_ids if item_id > 0 and item_id not in required)
+    rolls = EnemyBirthRolls(0, (0, 0, 0, 0), (0, 1, 2, 3, 0, 1, 2, 3, 0, 1))
+    spawn, = materialize_spawn_plan(
+        EnemySpawnPlan(group_id=group_request.group_id, initial_target_count=1,
+                       final_target_count=1, variants=(variant,), selection_attempts=0,
+                       loop_limit_reached=False),
+        templates, birth_rolls=(rolls,))
+    target = spawn.participant
+    pid = target.participant_id
+    coordinator = LocalRuntimeSessionCoordinator(stack=stack, persistence=InMemoryLocalPersistenceStore())
+    views = stack.petskill_runtime.capture_skill_views(spawn.birth.skill_ids)
+    profiles = {
+        "player": BattleCombatProfile(100, 0, 0, 0, 0, 0),
+        pid: BattleCombatProfile(max(0, target.quick - 20), 0, spawn.birth.earth,
+                                 spawn.birth.water, spawn.birth.fire, spawn.birth.wind),
+    }
+
+    def capture_pet(current, slot):
+        return build_ordinary_spawn_capture(
+            spawn, current, slot, unchanged_birth_state=True, mp=0, max_mp=0,
+            rename_flag=0, free_name="", skills=views,
+            status_counters=dict.fromkeys(("poison", "paralysis", "sleep", "stone", "drunk", "confusion"), 0))
+
+    complete_items = (*required, required[0], unrelated)
+
+    def attempt(items, roll):
+        fields = dict(_battle_ready_player_state().character.fields)
+        fields.update(level=target.level, max_exp=stack.exp_runtime.threshold(target.level))
+        inventory = {InventorySlot(n): InventoryItem(InventorySlot(n), ItemTemplateId(item), {})
+                     for n, item in enumerate(items)}
+        session = LocalRuntimeSessionState(
+            contract_id=profile.contract_id, world_profile=profile.runtime_world_profile,
+            hometown_ordinal=1, player_position=group_request.position,
+            player_state=PersistentPlayerState(character=PlayerState(fields), inventory=inventory))
+        context = coordinator.start_group_battle(
+            session, group_request, entry_count_roll=1, selection_rolls=(0,) * 100,
+            birth_rolls=(rolls,))
+        context = replace(context, spawned_enemies=(spawn,),
+                          battle=replace(context.battle, enemies=(target,)))
+        context = coordinator.begin_persistent_group_battle(context, slots={"player": 0, pid: 15})
+        updated, result = coordinator.resolve_persistent_capture_round(
+            context, commands={"player": BattleCommand(BATTLE_COM_CAPTURE, command2=15),
+                               pid: BattleCommand(BATTLE_COM_WAIT)},
+            initiative_random_subtracts={"player": 0, pid: 0}, profiles=profiles,
+            attack_rolls={}, defense_profile="newpower_70pct", tie_break_order=("player", pid),
+            capture_context=OrdinaryCaptureContext(
+                attacker_charm=100, temporary_capture_modifier=2 * target.hp + 10000,
+                # Supply deliberately wrong legacy booleans in both directions.
+                required_items_present_by_participant_id={pid: roll is None}),
+            capture_rolls=OrdinaryCaptureRolls(roll), captured_pet_factory=capture_pet)
+        capture, = (event.capture_resolution for event in result.round.events
+                    if event.capture_resolution is not None)
+        working = decode_persistent_state(updated.working_persistent_state_payload)
+        original = decode_persistent_state(context.persistent_state_payload)
+        if original.inventory != session.player_state.inventory or session.player_state.pets:
+            raise AssertionError("capture round mutated the input session")
+        if not capture.success and (working.inventory != original.inventory or working.pets):
+            raise AssertionError("failed capture changed inventory or roster")
+        return updated, result, capture
+
+    _, _, missing = attempt(complete_items[:len(required) - 1] + complete_items[len(required):], None)
+    if missing.failure_reason != "missing_required_items" or missing.rng_consumed:
+        raise AssertionError("missing capture item reached the scoring roll")
+    _, _, failed = attempt(complete_items, 100)
+    if failed.success or not failed.rng_consumed:
+        raise AssertionError("complete inventory did not reach the failed scoring roll")
+    captured, result, success = attempt(complete_items, 1)
+    if not success.success or result.after.pending_exp_by_participant_id["player"] != 0:
+        raise AssertionError("capture with complete inventory failed or awarded kill EXP")
+    settled = coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+    coordinator.save_game("required-capture-inventory", settled)
+    restored = coordinator.continue_game("required-capture-inventory")
+    if (restored.player_state.inventory != {InventorySlot(len(complete_items) - 1):
+            InventoryItem(InventorySlot(len(complete_items) - 1), ItemTemplateId(unrelated), {})}
+            or restored.player_state.pets != settled.player_state.pets
+            or len(restored.player_state.pets) != 1
+            or restored.player_state.pets[PetSlot(0)].template_id.value != variant.tempno):
+        raise AssertionError("required items, duplicate copies or captured pet did not settle atomically")
+    print("RECOVERED25_CAPTURE_ITEMS_WITNESS|missing_before_rng=1|miss_preserves_inventory=1"
+          "|success_removes_all_matching_slots=1|unrelated_preserved=1|save_reload=1|placement=controlled")
 
 
 def _session(profile, seed) -> LocalRuntimeSessionState:
@@ -1095,6 +1202,8 @@ def run(
         print(f"ORDINARY_ENEMY_EXP_CONFIG|variants={len(adapter.enemies)}"
               f"|implicit={len(implicit)}|ordinary={len(ordinary)}|template_inputs={resolved}")
         _run_ordinary_capture_witness(profile, stack, use_implicit_exp=True)
+    if stack.capture_items is not None:
+        _run_required_capture_items_witness(profile, stack, encounter_witness[0], server_data_dir)
 
     if stack.client_collision_provider is None or stack.collision_router is None:
         raise ValueError("runtime stack lacks full collision composition")

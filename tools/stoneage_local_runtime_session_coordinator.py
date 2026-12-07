@@ -4917,14 +4917,19 @@ class LocalRuntimeSessionCoordinator:
         # 58 = 0 and a max-EXP helper call at the captured level in all
         # three successful fixtures. Apply only with the version-bound
         # table; the other caller-owned fields remain explicit.
+        from tools.stoneage_recovered25_capture_items import Recovered25CaptureItems
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
 
+        capture_items = getattr(self.stack, "capture_items", None)
+        bound_items = isinstance(capture_items, Recovered25CaptureItems)
         exp = getattr(self.stack, "exp_runtime", None)
         bound_exp = isinstance(exp, Recovered25ExpRuntime)
-        if bound_exp and (context.contract_id != self.profile.contract_id
-                          or context.world_profile != self.profile.runtime_world_profile
-                          or context.world_profile != "recovered25"):
-            raise ValueError("recovered25 EXP capture world-profile mismatch")
+        if (bound_exp or bound_items) and (
+            context.contract_id != self.profile.contract_id
+            or context.world_profile != self.profile.runtime_world_profile
+            or context.world_profile != "recovered25"
+        ):
+            raise ValueError("recovered25 capture world-profile mismatch")
         caller_owned = ("mp", "max_mp", "rename_flag", "free_name")
         if not bound_exp:
             caller_owned += ("exp", "max_exp")
@@ -4992,6 +4997,23 @@ class LocalRuntimeSessionCoordinator:
         working_state = decode_persistent_state(
             self._battle_working_persistent_payload(context)
         )
+        item_slots = {}
+        if bound_items:
+            spawns = {spawn.participant.participant_id: spawn for spawn in context.spawned_enemies}
+            if len(spawns) != len(context.spawned_enemies):
+                raise ValueError("capture item requirements need unique spawned identities")
+            for target in state.session.enemies:
+                target_id = target.participant_id
+                spawn = spawns.get(target_id)
+                if (spawn is None or target.source_variant_id != spawn.variant.enemy_id
+                        or target.source_template_id != spawn.template.tempno):
+                    raise ValueError("capture item requirements need matching spawned identity")
+                item_slots[target_id] = capture_items.slots_for_capture(
+                    spawn.template.tempno, working_state.inventory)
+            capture_context = replace(capture_context, required_items_present_by_participant_id={
+                target_id: slots is not None for target_id, slots in item_slots.items()
+            })
+
         domain = SinglePlayerHistoricalDomain(
             static=encounter_runtime.static_data,
             persistent=working_state,
@@ -5028,6 +5050,18 @@ class LocalRuntimeSessionCoordinator:
                 else tuple(str(x) for x in tie_break_order)
             ),
         )
+        if bound_items:
+            participants_by_slot = {slot: participant_id for participant_id, slot in state.slots.items()}
+            for event in result.round.events:
+                capture = event.capture_resolution
+                if capture is not None and capture.success:
+                    # Inventory comes from the same working snapshot as pet ownership.
+                    target_id = participants_by_slot[event.resolved_target_slot]
+                    slots = item_slots[target_id]
+                    if slots is None:
+                        raise ValueError("capture succeeded without its required items")
+                    for slot in slots:
+                        del working_state.inventory[slot]
         return (
             replace(
                 context,
