@@ -72,3 +72,14 @@ PET-STATE-01本轮交付：字段来源表、两项正面证据支持的最小�
 全区域源码回归也通过，包含同包运行栈、碰撞与 BattleModel 原有验收。该运行自动更新的 [运行报告](../../research/recovered/STONEAGE-25-LOCAL-RUNTIME-STACK-R1.txt) 与独立取回的派生工件字节相同。[全区域回归](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/47800508981/job/146565051596)
 
 接续优先项是从同包地图上一段实际可行走的路线出发，复用步行碰撞与遇敌频率入口，把步行触发、源遇敌组、战斗经验和回地图接成一条 PET 参考验收。先选一个可重放样本并明确随机输入。宠物模块继续推进，NPC 暂缓启动。
+
+
+## 2026-12-07 · 从走图遇敌到宠物成长后回地图
+
+在同一处有效遇敌区内，用 recovered25 同包地图碰撞和初始占位选出一段三格可双向通行的短路线。走第一格时给出一次可重放的未触发掷值，遇敌计数加 1，达到上限时封顶。下一步用命中掷值，验收计数回到下限，并由抵达位置按源区域权重选出实际遇敌组。用这次步行产生的组请求进入捕获战，读档后沿反向路线再次步行触发练级战。
+
+宠物击杀后使用同包计算型经验结算。返回位置必须等于当次触发战斗的格子，测试标记保留。保存、重读并继续走一格，复核宠物等级、剩余经验、技能与成长身份。起点、掷值、捕获加成、回合指令和成长掷值由测试控制。本次是 recovered25 离线参考的一条代表性短路线，复用现有步行、遇敌、捕获和结算入口。未测跨遇敌区边界、完整原程序运行或历史捕获概率。
+
+[原包验收](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/47803433399/job/146575090778) 的代码 HEAD 为 `51fd3dd00727223ac3d59418571d862c5c9b1fbe`。ZIP 工件 `16053101142` 的 SHA-256 为 `c0774a12fb90b5864217595f4367c3e300f56341cbbc19d8c9117a0868ea37be`。独立核对整包 SHA、两成员 CRC 与内容。经验规则 JSON 与原验收字节相同。[运行报告](../../research/recovered/STONEAGE-25-LOCAL-RUNTIME-STACK-R1.txt) SHA-256 为 `2553d366446cdbf1f18194220a1e7632d048b27e61b5b56006e3b70cdebaba6d`，Git blob `66655462aa595657f36d54b369c1d598cf47e955`，只新增 `ORDINARY_WALK_ENCOUNTER_WITNESS` 一行。全区域回归运行 `47803426774`。
+
+接续优先项是复用 [WORLD35 的同包捕获道具与分值证据](../../research/recovered/STONEAGE-STAGE-A-WORLD35-CAPTURE-ITEM-SOURCE-R1.json) 和 [WORLD37-R2B 的编译条件表](../continuity/STONEAGE-STAGE-A-WORLD37-R2B-CAPTURE-REQUIRED-ITEM-CROSSWALK-20261106.md)，把代表性普通捕获的外部输入接回真实背包和战斗状态。先验证条件键怎样进入战斗，以及缺物时能否在投掷前拒绝。成功扣物与无条件目标用不同样本验证，减少路线验收对人为捕获条件的依赖。宠物模块继续推进。

@@ -111,6 +111,7 @@ jobs:
             > /tmp/derived/local-runtime-stack.txt
           grep -F 'ORDINARY_ENEMY_EXP_CONFIG|variants=2087|implicit=1401|' /tmp/derived/local-runtime-stack.txt
           grep -Fx 'ORDINARY_SOURCE_PET_GROWTH_WITNESS|earned_exp=1|level_up=1|growth_identity=1|save_reload=1|reward=implicit_same_bundle|placement=source_group' /tmp/derived/local-runtime-stack.txt
+          grep -Fx 'ORDINARY_WALK_ENCOUNTER_WITNESS|source_collision=1|miss_then_hit=1|capture=1|victory=1|pet_growth=1|return_cell=1|save_reload=1|walk_resume=1' /tmp/derived/local-runtime-stack.txt
       - uses: actions/upload-artifact@v4
         with:
           name: recovered25-enemy-exp-preflight
