@@ -9,6 +9,7 @@ arguments and dialogue are not emitted.
 from __future__ import annotations
 
 import argparse
+from math import ceil
 import re
 from dataclasses import replace
 from pathlib import Path
@@ -30,6 +31,7 @@ from tools.stoneage_attack_magic_state_model import (
     AttackMagicResistanceRuntime,
     AttackMagicRoundOverlay,
 )
+from tools.stoneage_battle_core_model import BattleCaptureInputs, battle_capture_probability
 from tools.stoneage_battle_round_model import (
     BATTLE_COM_S_ATTACK_MAGIC,
     BATTLE_COM_ATTACK,
@@ -96,7 +98,7 @@ from tools.stoneage_singleplayer_domain import (
     PlayerState,
 )
 
-from tools.stoneage_singleplayer_persistence import decode_persistent_state
+from tools.stoneage_singleplayer_persistence import decode_persistent_state, encode_persistent_state
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
 from tools.stoneage_world37_capture_required_table import MASTER_SHA, read_items, sha
 
@@ -451,6 +453,77 @@ def _walk_to_ordinary_encounter(coordinator, session, route, rolls, area, group_
     return hit.walk.session, request
 
 
+def _run_self_capture_up_witness(coordinator, context, target, profiles, capture_pet):
+    """Compare identical captured-animal HP and rolls with and without source item use."""
+    items = coordinator.stack.self_capture_up_items.base_power_by_item_id
+    item_id, base = max(items.items(), key=lambda entry: (entry[1], -entry[0]))
+    slots = (InventorySlot(0), InventorySlot(1))
+    working = decode_persistent_state(context.persistent_state_payload)
+    for slot in slots:
+        working.inventory[slot] = InventoryItem(slot, ItemTemplateId(item_id), {})
+    context = replace(context, persistent_state_payload=encode_persistent_state(working))
+
+    pid = target.participant_id
+    wait = {pid: BattleCommand(BATTLE_COM_WAIT)}
+    initiatives = {"player": 0, pid: 0}
+    options = dict(initiative_random_subtracts=initiatives, profiles=profiles, attack_rolls={},
+                   defense_profile="newpower_70pct", tie_break_order=("player", pid))
+    boosted = context
+    for count, slot in enumerate(slots, 1):
+        turn_before = boosted.persistent_battle_state.turn
+        boosted, item_round = coordinator.resolve_persistent_self_capture_up_round(
+            boosted, item_slot=slot, rolled_power=base, commands=wait, **options)
+        inventory = decode_persistent_state(boosted.working_persistent_state_payload).inventory
+        if (boosted.self_capture_modifier != count * base or slot in inventory
+                or item_round.after.turn != turn_before + 1
+                or len(inventory) != len(slots) - count
+                or not any(e.result == "self_capture_up_item" for e in item_round.round.events)):
+            raise AssertionError("source capture-up item did not apply and consume one slot")
+    boosted, _ = coordinator.resolve_persistent_attack_wait_round(
+        boosted, commands={**wait, "player": BattleCommand(BATTLE_COM_WAIT)}, **options)
+    if boosted.self_capture_modifier != 2 * base:
+        raise AssertionError("ordinary wait cleared capture-up before an attempt")
+
+    live_hp = boosted.persistent_battle_state.hp_by_participant_id[pid]
+    if live_hp != context.persistent_battle_state.hp_by_participant_id[pid]:
+        raise AssertionError("capture-up comparison changed the wild pet's live HP")
+    charm = working.character.fields["charm"]
+    base_score = battle_capture_probability(BattleCaptureInputs(
+        attacker_level=context.battle.player.level, attacker_charm=charm,
+        attacker_fixed_dex=profiles["player"].fixed_dex, attacker_fixed_luck=profiles["player"].fixed_luck,
+        target_level=target.level, target_hp=live_hp, target_max_hp=target.max_hp,
+        target_fixed_dex=profiles[pid].fixed_dex, target_capture_default=target.capture_default,
+    ))
+    decisive_roll = max(1, ceil(base_score))
+    if not base_score <= decisive_roll < min(99, base_score + 2 * base):
+        raise AssertionError("cannot distinguish the source item bonus at the live target HP")
+
+    def attempt(current, roll):
+        resolved, result = coordinator.resolve_persistent_capture_round(
+            current, commands={**wait, "player": BattleCommand(BATTLE_COM_CAPTURE, command2=15)},
+            capture_context=OrdinaryCaptureContext(
+                attacker_charm=charm,
+                temporary_capture_modifier=0 if current.self_capture_modifier is None else 10000),
+            capture_rolls=OrdinaryCaptureRolls(roll), captured_pet_factory=capture_pet, **options)
+        capture, = (e.capture_resolution for e in result.round.events if e.capture_resolution is not None)
+        return resolved, capture
+
+    _, untreated = attempt(context, decisive_roll)
+    failed_context, failed = attempt(boosted, 100)
+    _, after_failed = attempt(failed_context, decisive_roll)
+    won, success = attempt(boosted, decisive_roll)
+    if (untreated.success or failed.success or after_failed.success or not success.success
+            or failed_context.self_capture_modifier != 0 or won.self_capture_modifier != 0):
+        raise AssertionError("capture-up failed the scoring or per-attempt reset controls")
+    settled = coordinator.settle_persistent_group_battle_without_level_crossing(won)
+    coordinator.save_game("source-capture-up", settled)
+    loaded = coordinator.continue_game("source-capture-up")
+    if loaded.player_state.inventory or loaded.player_state.pets != settled.player_state.pets:
+        raise AssertionError("capture-up item consumption or captured pet did not survive save/reload")
+    print("RECOVERED25_CAPTURE_UP_WITNESS|source_item=1|item_turn=1|stacking=1|current_hp=1"
+          "|score_changes=1|attempt_clears=1|save_reload=1")
+
+
 def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     """Actual recovered encounter/birth/skill/EXP inputs; controlled battle fixture.
 
@@ -563,8 +636,7 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
     }
     skill_views = stack.petskill_runtime.capture_skill_views(spawn.birth.skill_ids)
     calls = []
-    def materialize(current, slot):
-        calls.append((current.participant_id, current.hp, slot))
+    def materialize_pet(current, slot):
         # These unresolved carriers are deliberate synthetic fixture values,
         # not assertions about the original captured animal's MP/UI fields.
         return build_ordinary_spawn_capture(
@@ -572,6 +644,16 @@ def _run_ordinary_capture_witness(profile, stack, *, use_implicit_exp=False):
             mp=0,max_mp=0,rename_flag=0,free_name="",skills=skill_views,
             status_counters=dict.fromkeys(
                 ("poison","paralysis","sleep","stone","drunk","confusion"),0))
+
+    if use_implicit_exp and stack.self_capture_up_items is not None:
+        boost_coordinator = LocalRuntimeSessionCoordinator(
+            stack=stack, persistence=InMemoryLocalPersistenceStore())
+        _run_self_capture_up_witness(boost_coordinator, context, target, profiles, materialize_pet)
+
+    def materialize(current, slot):
+        calls.append((current.participant_id, current.hp, slot))
+        return materialize_pet(current, slot)
+
     def attempt(roll):
         return coordinator.resolve_persistent_capture_round(
             context,commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=15),

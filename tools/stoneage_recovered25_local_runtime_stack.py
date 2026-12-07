@@ -78,6 +78,9 @@ from tools.stoneage_singleplayer_domain import (
     PersistentPlayerState,
     SinglePlayerHistoricalDomain,
 )
+from tools.stoneage_recovered25_capture_up import (
+    Recovered25SelfCaptureUpItems, load_recovered25_self_capture_up_items,
+)
 from tools.stoneage_recovered25_capture_items import (
     Recovered25CaptureItems, load_recovered25_capture_items,
 )
@@ -111,6 +114,7 @@ class Recovered25LocalRuntimeStack:
     exp_runtime: Recovered25ExpRuntime | None = None
     enemy_exp_runtime: Recovered25EnemyExpRuntime | None = None
     capture_items: Recovered25CaptureItems | None = None
+    self_capture_up_items: Recovered25SelfCaptureUpItems | None = None
 
     @classmethod
     def from_verified_bundle(
@@ -238,6 +242,10 @@ class Recovered25LocalRuntimeStack:
             enemy_exp_runtime=enemy_exp_runtime,
             capture_items=(
                 None if server_exe is None else load_recovered25_capture_items(server_exe)
+            ),
+            self_capture_up_items=(
+                None if server_exe is None or server_data_dir is None
+                else load_recovered25_self_capture_up_items(server_data_dir, setup)
             ),
         )
         stack._validate()

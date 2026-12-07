@@ -3744,6 +3744,7 @@ def resolve_ordinary_round(
     defense_profile: str,
     capture_contexts: Mapping[str, OrdinaryCaptureContext] | None = None,
     capture_rolls: Mapping[str, OrdinaryCaptureRolls] | None = None,
+    self_capture_up_actor_id: str | None = None,
     abduct_contexts: Mapping[str, OrdinaryAbductContext] | None = None,
     abduct_rolls: Mapping[str, OrdinaryAbductRolls] | None = None,
     steal_rolls: Mapping[str, OrdinaryStealRolls] | None = None,
@@ -3930,6 +3931,12 @@ def resolve_ordinary_round(
     requiring the guard actor's own execution turn to occur first.
     """
     for entry in prepared.ordered_entries:
+        if entry.command.command1 == BATTLE_COM_ITEM:
+            if (entry.participant.participant_id != self_capture_up_actor_id
+                    or entry.participant.kind != "player"
+                    or entry.command.command2 != slots[entry.participant.participant_id]):
+                raise ValueError("ordinary ITEM requires a bound self capture-up action")
+            continue
         if entry.command.command1 not in ORDINARY_RESOLUTION_COMMANDS:
             raise ValueError(
                 "ordinary resolver accepts reconstructed base commands plus "
@@ -6732,6 +6739,13 @@ def resolve_ordinary_round(
                     "status_no_action",
                 )
             )
+            continue
+
+        if command.command1 == BATTLE_COM_ITEM:
+            events.append(OrdinaryRoundEvent(
+                participant_id, slot, BATTLE_COM_ITEM, entry.action_value,
+                "self_capture_up_item", original_target_slot=slot, resolved_target_slot=slot,
+            ))
             continue
 
         if command.command1 == BATTLE_COM_WAIT:

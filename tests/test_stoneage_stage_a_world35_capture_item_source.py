@@ -7,6 +7,7 @@ import unittest
 
 from tools.stoneage_capture_item_source import CODE, DATA, REPORT, WORLD19, WORLD34
 from tools.stoneage_recovery_source import RNG_HIGH
+from tools.stoneage_recovered25_capture_up import Recovered25SelfCaptureUpItems
 
 
 class CaptureItemSourceTest(unittest.TestCase):
@@ -41,6 +42,9 @@ class CaptureItemSourceTest(unittest.TestCase):
         self.assertEqual(len(cases), 52)
         self.assertEqual({(case['id'], case['random']) for case in cases},
                          {(item, rand) for item in self.items for rand in (0, RNG_HIGH)})
+        runtime = Recovered25SelfCaptureUpItems({
+            item: row['base_option'] for item, row in self.items.items() if row['target'] == 0
+        })
         for case in cases:
             item, rand, trace = case['id'], case['random'], case['trace']
             with self.subTest(item=item, rand=rand):
@@ -54,6 +58,10 @@ class CaptureItemSourceTest(unittest.TestCase):
                 self.assertEqual(trace['selected_slots'], [slot])
                 self.assertEqual(trace['item_rand'], [rand])
                 self.assertEqual(trace['item_work_writes'], [[recipient, 32, 0, bonus]])
+                if recipient == 8:
+                    self.assertEqual(runtime.validate_roll(item, bonus), bonus)
+                    with self.assertRaises(ValueError):
+                        runtime.validate_roll(item, bonus + (-1 if rand == 0 else 1))
                 self.assertEqual(trace['delete_args'], [[8, 7, 1, 0]])
                 self.assertEqual((trace['slot_after'], trace['item_live_after'],
                                   trace['active_item_count_after']), (-1, 0, 0))
