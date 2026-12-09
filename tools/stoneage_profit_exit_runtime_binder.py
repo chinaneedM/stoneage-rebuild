@@ -279,6 +279,24 @@ def _bind_snapshot(
     participants=_participants(session)
     ids=set(participants)
     authority=_canonical_authority(session,boundary)
+    # The ordinary scheduler contains only living actors. A pet whose
+    # normal death was processed in a previous round can therefore be
+    # absent from the round's slot map while still occupying its original
+    # battle entry. Rebind only explicit retained owned-pet authority.
+    occupied=dict(boundary.occupied_participant_id_by_slot)
+    hp=dict(boundary.hp_by_slot)
+    for pid in boundary.prior_processed_death_ids:
+        if pid in occupied.values() or pid not in authority.occupied_pet_slots:
+            continue
+        slot=int(authority.occupied_pet_slots[pid])
+        if persistent_hp_by_participant_id.get(pid)!=0 or slot in occupied:
+            raise ValueError("retained processed pet occupancy or HP drift")
+        occupied[slot]=pid
+        hp[slot]=0
+    if occupied!=dict(boundary.occupied_participant_id_by_slot):
+        boundary=replace(boundary,
+            occupied_participant_id_by_slot=MappingProxyType(occupied),
+            hp_by_slot=MappingProxyType(hp))
     _canonical_layout(session,boundary,authority,participants)
     actual_occupied_by_id={
         str(pid):int(slot)
