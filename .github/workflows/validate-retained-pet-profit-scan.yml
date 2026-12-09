@@ -1,0 +1,24 @@
+name: Shared retained pet profit scan regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_profit_exit_runtime_binder.py'
+      - 'tests/test_stoneage_battle_state_model.py'
+      - '.github/workflows/validate-retained-pet-profit-scan.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Shared battle and whole-scan regression
+        run: |
+          python -m unittest discover -s tests -p test_stoneage_battle_state_model.py -v
+          python -m unittest discover -s tests -p test_stoneage_profit_exit_scan_model.py -v
+          python -m unittest discover -s tests -p test_stoneage_local_runtime_session_coordinator.py -v

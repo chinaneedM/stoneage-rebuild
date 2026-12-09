@@ -1982,6 +1982,45 @@ class PersistentBattleStateTests(unittest.TestCase):
             -100,
         )
 
+    def test_canonical_retained_pet_ko_then_owner_ko_keeps_processed_death_once(self):
+        player=participant("player","player","player",
+            hp=20,defense=0,quick=20,level=11)
+        pet=participant("pet:0","player","pet",
+            hp=20,defense=0,quick=10,level=20,source_pet_slot=0)
+        enemy=participant("enemy","enemy","enemy",
+            hp=100,attack=20,quick=100,level=20)
+        state=begin_persistent_battle(
+            session(player,(enemy,),pets=(pet,)),
+            slots={"player":0,"pet:0":5,"enemy":10},
+        )
+        def strike(before,target_slot,actors):
+            commands={pid:BattleCommand(BATTLE_COM_WAIT) for pid in actors}
+            commands["enemy"]=BattleCommand(BATTLE_COM_ATTACK,command2=target_slot)
+            return resolve_persistent_ordinary_round(
+                before,commands=commands,
+                initiative_random_subtracts=dict.fromkeys(actors,0),
+                profiles={pid:profile() for pid in actors},
+                attack_rolls={"enemy":OrdinaryAttackRolls(
+                    dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
+                    damage_roll=0)},
+                defense_profile="newpower_70pct",
+            )
+        first=strike(state,5,("player","pet:0","enemy"))
+        self.assertEqual(first.after.hp_by_participant_id["pet:0"],0)
+        self.assertEqual(first.after.profit_processed_death_ids,("pet:0",))
+        self.assertEqual(first.after.pending_player_dead_pet_count_delta,1)
+        self.assertIsNotNone(first.profit_scan_settlement)
+        second=strike(first.after,0,("player","enemy"))
+        self.assertEqual(second.after.result,ENEMY_WIN)
+        self.assertIsNotNone(second.profit_scan_settlement)
+        self.assertEqual(second.profit_scan_settlement.final_processed_death_ids,
+            ("pet:0","player"))
+        self.assertEqual(second.after.profit_processed_death_ids,("pet:0","player"))
+        self.assertEqual(second.after.pending_player_dead_pet_count_delta,1)
+        self.assertEqual(second.after.pending_player_charm_delta,-2)
+        self.assertEqual(second.after.pending_pet_variable_ai_by_participant_id["pet:0"],
+            first.after.pending_pet_variable_ai_by_participant_id["pet:0"])
+
     def test_noncanonical_pet_slot_stays_explicitly_on_legacy_profit_path(self):
         player=participant(
             "player","player","player",
