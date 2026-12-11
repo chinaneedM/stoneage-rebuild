@@ -110,7 +110,7 @@ class LoggingContractTests(unittest.TestCase):
         r1_raw=(ROOT / 'research/recovered/STONEAGE-LOGGING-MODEL-BINDING-R1.json').read_bytes()
         r2=json.loads((ROOT / 'research/recovered/STONEAGE-LOGGING-MODEL-BINDING-R2.json').read_bytes())
         def git_blob(raw):
-            return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()
+            return hashlib.sha1(b'blob '+str(len(raw)).encode()+bytes([0])+raw).hexdigest()
         self.assertEqual(git_blob(r1_raw),r2['historical_receipt_git_blob'])
         for pin in binding['source_pins']:
             body=(ROOT / pin['path']).read_bytes()
