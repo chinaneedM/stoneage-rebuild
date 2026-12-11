@@ -859,6 +859,58 @@ class PersistentBattleStateTests(unittest.TestCase):
             attack.death_ultimate_resolution.critical_roll_consumed
         )
 
+    def test_native_ordinary_pet_preclamp_overkill_and_thresholds(self):
+        # PET PR 713 native full Attack controls and PR 714 actual persistent
+        # discrepancy audit. The target has 500 max HP except direct boundary.
+        cases=(
+            ("survive",248,500,0,1,0,0,0),
+            ("exact",247,500,0,0,0,0,0),
+            ("overkill",100,500,0,0,147,147,0),
+            ("accum_below",100,500,472,0,147,619,0),
+            ("accum_threshold",100,500,473,0,147,0,1),
+            ("direct_below",100,190,0,0,147,147,0),
+            ("direct_threshold",100,189,0,0,147,0,2),
+        )
+        for key,hp,max_hp,accum,hp_after,overkill,accum_after,kind in cases:
+            with self.subTest(key=key):
+                p=participant("player","player","player",hp=500,quick=20,level=20)
+                pet=participant("pet:0","player","pet",hp=500,attack=200,
+                                defense=100,quick=100,level=20,source_pet_slot=0)
+                enemy=participant("enemy","enemy","enemy",hp=hp,max_hp=max_hp,
+                                  defense=100,quick=30,level=20,reward_exp=0)
+                other=participant("other","enemy","enemy",hp=500,defense=100,
+                                  quick=10,level=20,reward_exp=0)
+                state=begin_persistent_battle(session(p,(enemy,other),pets=(pet,)),
+                    slots={"player":0,"pet:0":1,"enemy":10,"other":11},
+                    default_pet_slot=0)
+                prior=dict(state.ultimate_overkill_by_participant_id)
+                prior["enemy"]=accum
+                state=replace(state,ultimate_overkill_by_participant_id=prior)
+                result=resolve_persistent_ordinary_round(state,commands={
+                    "player":BattleCommand(BATTLE_COM_WAIT),
+                    "pet:0":BattleCommand(BATTLE_COM_ATTACK,command2=10),
+                    "enemy":BattleCommand(BATTLE_COM_WAIT),
+                    "other":BattleCommand(BATTLE_COM_WAIT)},
+                    initiative_random_subtracts={k:0 for k in prior},
+                    profiles={k:profile() for k in prior},
+                    attack_rolls={"pet:0":OrdinaryAttackRolls(
+                        dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
+                        damage_roll=0)},defense_profile="newpower_70pct")
+                events=[v for v in result.round.events
+                        if v.participant_id=="pet:0" and v.command1==BATTLE_COM_ATTACK]
+                self.assertEqual(len(events),1)
+                v=events[0]
+                self.assertEqual((v.damage,v.target_hp_before,v.target_hp_after),
+                                 (247,hp,hp_after))
+                self.assertIsNotNone(v.ultimate_damage_resolution)
+                self.assertEqual(v.ultimate_damage_resolution.overkill_damage,overkill)
+                self.assertEqual(v.ultimate_damage_resolution.accumulated_overkill_after,accum_after)
+                self.assertEqual(result.after.ultimate_overkill_by_participant_id["enemy"],accum_after)
+                self.assertEqual(v.ultimate_kind,kind)
+                self.assertEqual("enemy" in result.after.ultimate_exited_participant_ids,
+                                 kind!=0)
+                self.assertEqual(result.after.phase,ACTIVE)
+
     def test_enemy_ultimate_exit_preserves_kill_profit_before_entry_exit(self):
         player=participant(
             "player","player","player",

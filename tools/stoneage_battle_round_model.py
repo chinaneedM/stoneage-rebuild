@@ -10191,6 +10191,27 @@ def resolve_ordinary_round(
         ultimate_kind=0
         if int(damage) > 0:
             hp_damage_applied=max(0,int(before)-int(after))
+            # Recovered25 native ordinary Attack -> DamageSub (PET PR 713/714):
+            # WORKULTIMATE uses damage before HP is clamped, not HP actually
+            # lost. Keep unqualified ride/reaction/special and continuation
+            # callers on their existing path until independently audited.
+            if (
+                attack_command_code == BATTLE_COM_ATTACK
+                and ride_runtime is None
+                and not guardian_redirected
+                and not rehp_fallback_active
+                and not base_damage_react_active(reaction_resolution.state_before)
+                and not base_damage_react_active(damage_react_state[str(participant_id)])
+                and reaction_resolution.damage_target == "defender"
+                and all(submission is None for submission in (
+                    lighttakeed_submission, two_battletimid_submission,
+                    battletimid_submission, damage_to_hp_submission,
+                    fall_ground_submission, mp_damage_submission,
+                    guard_break2_submission, battle_tear_submission,
+                    modifyattack_submission, mdfyattack_submission,
+                ))
+            ):
+                hp_damage_applied=int(damage)
             ultimate_damage_resolution=resolve_battle_ultimate_damage(
                 BattleUltimateDamageInputs(
                     damage_for_threshold=int(damage),
