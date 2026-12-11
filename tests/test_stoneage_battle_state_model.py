@@ -1766,6 +1766,49 @@ class PersistentBattleStateTests(unittest.TestCase):
 
 
 
+    def test_two_ordinary_kills_keep_revivable_history_and_overflow_once(self):
+        # First normal death leaves a revivable record, but an ordinary second
+        # round has only living actors. The dead record must not invalidate it.
+        for attacker in ("player","pet:0"):
+            for replace_full in (False,True):
+                with self.subTest(attacker=attacker,replace_full=replace_full):
+                    old=tuple(BattleDropItem(str(v),v) for v in (201,202,203))
+                    new=tuple(BattleDropItem(str(v),v) for v in (101,102))
+                    player=participant("player","player","player",hp=500,attack=200,defense=100,quick=100 if attacker=="player" else 20,level=20)
+                    pet=participant("pet:0","player","pet",hp=500,attack=200,defense=100,quick=100 if attacker=="pet:0" else 20,level=20,source_pet_slot=0)
+                    first=participant("first","enemy","enemy",hp=247,max_hp=500,defense=100,quick=10,level=20,reward_exp=0,reward_items=old)
+                    second=participant("second","enemy","enemy",hp=247,max_hp=500,defense=100,quick=1,level=20,reward_exp=100,reward_items=new)
+                    state=begin_persistent_battle(session(player,(first,second),pets=(pet,)),
+                        slots={"player":0,"pet:0":5,"first":10,"second":11},default_pet_slot=0)
+                    def execute(st,target,rolls):
+                        live=tuple(k for k,v in st.hp_by_participant_id.items() if v>0)
+                        result=resolve_persistent_ordinary_round(st,
+                            commands={k:BattleCommand(BATTLE_COM_ATTACK,command2=st.slots[target]) if k==attacker else BattleCommand(BATTLE_COM_WAIT) for k in live},
+                            initiative_random_subtracts={k:0 for k in live},profiles={k:profile() for k in live},
+                            attack_rolls={attacker:OrdinaryAttackRolls(dodge_roll_1_10000=10000,critical_roll_1_10000=10000,damage_roll=0)},
+                            defense_profile="newpower_70pct",no_risk=True,drop_rolls_by_enemy_id={target:rolls})
+                        deaths=[e for e in result.round.events if e.target_hp_after==0 and e.target_hp_before and e.target_hp_before>0]
+                        self.assertEqual(len(deaths),1)
+                        self.assertFalse(deaths[0].ultimate_kind)
+                        return result.after
+                    one=execute(state,"first",tuple(DropAllocationRoll(0) for _ in old))
+                    self.assertEqual(one.phase,ACTIVE)
+                    self.assertEqual(one.revivable_dead_participant_ids,("first",))
+                    self.assertEqual(one.profit_processed_death_ids,("first",))
+                    self.assertEqual(one.pending_drop_items_by_player_entry_id["player"],old)
+                    self.assertEqual(one.destroyed_drop_items,())
+                    roll=DropAllocationRoll(0,replace_full,2 if replace_full else None)
+                    two=execute(one,"second",(roll,roll))
+                    self.assertEqual(two.phase,FINISHED)
+                    self.assertEqual(set(two.revivable_dead_participant_ids),{"first","second"})
+                    self.assertEqual(set(two.profit_processed_death_ids),{"first","second"})
+                    self.assertEqual(two.pending_drop_items_by_player_entry_id["player"],
+                        (old[0],old[1],new[1]) if replace_full else old)
+                    self.assertEqual(two.destroyed_drop_items,(old[2],new[0]) if replace_full else new)
+                    self.assertEqual(dict(two.pending_exp_by_participant_id),
+                        {"player":100 if attacker=="player" else 0,"pet:0":100 if attacker=="pet:0" else 0})
+                    self.assertEqual(two.pending_pet_variable_ai_by_participant_id["pet:0"],0)
+
     def test_successful_capture_exits_enemy_without_kill_profit(self):
         player=participant("player","player","player",level=10)
         enemy=participant(
