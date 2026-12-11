@@ -2464,46 +2464,43 @@ class PersistentBattleStateTests(unittest.TestCase):
 
 
 
-    def test_no_risk_does_not_erase_ordinary_pet_kill_loyalty(self):
-        player=participant("player","player","player",quick=20,level=20)
-        pet=participant(
-            "pet:0","player","pet",
-            attack=200,quick=100,level=20,source_pet_slot=0,
-        )
-        enemy=participant(
-            "enemy","enemy","enemy",
-            hp=20,defense=0,quick=10,level=10,reward_exp=100,
-        )
-        state=begin_persistent_battle(
-            session(player,(enemy,),pets=(pet,)),
-            slots={"player":0,"pet:0":1,"enemy":10},
-        )
-        result=resolve_persistent_ordinary_round(
-            state,
-            commands={
-                "player":BattleCommand(BATTLE_COM_WAIT),
-                "pet:0":BattleCommand(BATTLE_COM_ATTACK,command2=10),
-                "enemy":BattleCommand(BATTLE_COM_WAIT),
-            },
-            initiative_random_subtracts={"player":0,"pet:0":0,"enemy":0},
-            profiles={"player":profile(),"pet:0":profile(),"enemy":profile()},
-            attack_rolls={
-                "pet:0":OrdinaryAttackRolls(
-                    dodge_roll_1_10000=10000,
-                    critical_roll_1_10000=10000,
-                    damage_roll=0,
-                )
-            },
-            defense_profile="newpower_70pct",
-            no_risk=True,
-        )
-        self.assertEqual(
-            result.after.pending_pet_variable_ai_by_participant_id["pet:0"],
-            1,
-        )
-        self.assertEqual(result.after.pending_player_charm_delta,0)
-        self.assertEqual(result.after.pending_player_dead_pet_count_delta,0)
-
+    def test_ordinary_pet_kill_loyalty_obeys_native_risk_gate(self):
+        # Recovered25 AddExpItem R3 and R4: no-risk skips variable-AI
+        # adjustment, while risk-on direct pet kills grant +20 or +1.
+        # The exact same EXP and kill outcome must remain in both modes.
+        for pet_slot in (1,5):
+            for enemy_level,delta in ((19,1),(20,1),(21,20)):
+                for no_risk in (False,True):
+                    with self.subTest(pet_slot=pet_slot,enemy_level=enemy_level,no_risk=no_risk):
+                        player=participant("player","player","player",quick=20,level=20)
+                        pet=participant("pet:0","player","pet",attack=200,quick=100,
+                                        level=20,source_pet_slot=0)
+                        enemy=participant("enemy","enemy","enemy",hp=20,
+                                          defense=0,quick=10,level=enemy_level,reward_exp=100)
+                        state=begin_persistent_battle(
+                            session(player,(enemy,),pets=(pet,)),
+                            slots={"player":0,"pet:0":pet_slot,"enemy":10},
+                        )
+                        result=resolve_persistent_ordinary_round(
+                            state,
+                            commands={"player":BattleCommand(BATTLE_COM_WAIT),
+                                      "pet:0":BattleCommand(BATTLE_COM_ATTACK,command2=10),
+                                      "enemy":BattleCommand(BATTLE_COM_WAIT)},
+                            initiative_random_subtracts={"player":0,"pet:0":0,"enemy":0},
+                            profiles={"player":profile(),"pet:0":profile(),"enemy":profile()},
+                            attack_rolls={"pet:0":OrdinaryAttackRolls(
+                                dodge_roll_1_10000=10000,critical_roll_1_10000=10000,damage_roll=0,
+                            )},
+                            defense_profile="newpower_70pct",
+                            no_risk=no_risk,
+                        )
+                        self.assertEqual(result.after.pending_exp_by_participant_id["pet:0"],100)
+                        self.assertEqual(result.after.pending_pet_variable_ai_by_participant_id["pet:0"],
+                                         0 if no_risk else delta)
+                        self.assertEqual(result.after.pending_player_charm_delta,0)
+                        self.assertEqual(result.after.pending_player_dead_pet_count_delta,0)
+                        # Admission of pet-recipient whole scan remains closed.
+                        self.assertIsNone(result.profit_scan_settlement)
 
 
 if __name__ == "__main__":

@@ -1573,6 +1573,7 @@ def _pending_profit_after_ordinary_round(
             int(target.reward_exp),
             int(target.level),
             tuple(profit_recipients),
+            norisk=bool(no_risk),
         )
         for participant_id,award in profit.direct_exp_by_participant_id.items():
             pending_exp[participant_id]+=int(award)
