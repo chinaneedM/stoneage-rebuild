@@ -2517,8 +2517,12 @@ def resolve_persistent_ordinary_round(
         enemy_relife_retarget_rolls_by_participant_id=(
             enemy_relife_retarget_rolls_by_participant_id
         ),
-        revivable_dead_participant_ids=(
-            state.revivable_dead_participant_ids
+        # Only pass revivable identities represented by this round's entries.
+        # Ordinary dead enemies remain in persistent state for future ReLife;
+        # absent passive entries must not be sent to the round resolver.
+        revivable_dead_participant_ids=tuple(
+            pid for pid in state.revivable_dead_participant_ids
+            if pid in round_entry_ids
         ),
         profit_processed_death_ids=(
             state.profit_processed_death_ids
