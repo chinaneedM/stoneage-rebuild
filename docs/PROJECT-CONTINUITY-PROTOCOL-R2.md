@@ -56,3 +56,15 @@
    - Screen for new evidence, known defects or material changes in available model/tool/method capabilities at restart. Perform scoped reviews at meaningful module, integration and release milestones; periodically select prior high-risk, disputed, limited or repeatedly reworked results during ordinary quality audits. A model upgrade is a reason to consider review, not evidence that a new interpretation is correct; no promise of automatic upgrade detection or out-of-chat execution. Prioritize actual material improvement; avoid blanket rework, repeated low-value review and disruption of the active module.
    - Review original-source provenance, data/mechanism consistency, algorithms, implementation, playable behavior, text/visual design, UI and process. Record previous version/evidence, trigger, actual reviewed scope, material differences, counterevidence and validation, and separate retained, corrected, supplemented, candidate/blocked and unchanged results. Reuse existing receipts/issues, preserve original data/assets, history and failed checks, and verify affected dependencies with representative and exceptional cases and existing acceptance gates. No silent replacement, no claim of progress from aesthetic changes alone, no competing authority or inflated unit count.
    - The assistant leads coherent visual/UI/documentation design and reproducible graphics when needed, with clear labels and source/rights/accuracy checks; retain source assets separately from redraws, and keep native historical presentation distinct from reconstructed or future redesign. Academic manuscript/paper rules are not adopted for this game project. Restore a playable original reference first; future design choices remain subject to the existing owner transition and discussion. Preserve PET sole operational writer, NPC lock, original evidence/custody, governance PR gates, module acceptance, dependency pins, frozen archive and current substantive NEXT. This is policy only, not PET progress or a change of scope.
+
+
+## 2026-12-11｜长轮次执行复现实验与跨项目推广（用户要求）
+
+用户观察《大六壬》上一轮超过30分钟；远端相邻提交066dab3→8d0c615间隔39分25秒，后段工具墙钟记录847139ms（14分07秒）。前段未完整采时，平台调度、预算、终止机制不可见；这不是单轮纯思考时长证明，也不证明已突破平台限制。只推广已知可执行的工作组织方式，不宣称原因已确定。
+
+- 在各项目下一合法工作边界，先采真实UTC t0，再恢复精确HEAD、范围、质量门禁及独立任务队列。按依赖顺序完成一组实质成果，及时留下可恢复的证据和NEXT；在当前轮仍可有效推进时，从已核准的队列继续下一组，发现有实质影响的缺陷优先纠错及验证；不以单元数或一个提交完成为主动结束条件，也不以凑够30分钟为目标。互不冲突的取数并行、独立验证、阶段性保存、适量上下文输出；禁止人为延时、无效轮询、扩大授权范围、绕过门禁或后台承诺。
+- 记录首工具t0、恢复结束、实质检查点、研究封存及远端读回时间；注明缺测、跨环境时钟限制、网络/等待/重试，用户端观察与提交间隔单列，不能冒充纯推理时间。记录真实独立单元、验收/待验收/受阻、证据和返工。近期至少3个同类批次比较，只有质量稳定且有效产出改善才采用扩量；对比时不把各项目单位或复杂度强行等同。若无法延长、遇限制或材料不足，保存成果、如实汇报原因置信度；未知仍记未知。不保证每轮30分钟。
+- 保持各仓库、研究/工程边界和既有质量、隐私、来源、零付费及验收门禁；不修改实质NEXT，不计政策文字为研究或功能成果。此次是可回退的复现实验，不是已验证的运行时长解决方案。
+
+
+StoneAge adaptation: governance-only candidate; effective after existing PR integration checks. Preserve PET sole writer in stoneage-pet, NPC lock, current authoritative PET NEXT, dependency pins, original PC evidence, custody and runnable acceptance. Do not change active module artifacts or claim new restoration work. No in-flight work interruption.
