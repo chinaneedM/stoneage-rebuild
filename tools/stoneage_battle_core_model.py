@@ -957,8 +957,14 @@ def settle_player_battle_drops(
     *,
     player_alive=True,
     inventory_slot_count=20,
+    first_carried_slot=0,
 ):
-    """Settle pending drops to first empty bag slots; destroy non-fitting items."""
+    """Settle to first empty carried slot in an explicitly selected layout.
+
+    Occupied equipment positions are valid record positions but never candidates
+    when first_carried_slot is positive. Default preserves the older normalized
+    reference layout; source-specific callers must select their proven range.
+    """
     items=tuple(
         item if isinstance(item,BattleDropItem) else BattleDropItem(*item)
         for item in pending_items
@@ -968,6 +974,9 @@ def settle_player_battle_drops(
     inventory_slot_count=int(inventory_slot_count)
     if inventory_slot_count <= 0:
         raise ValueError('inventory_slot_count must be positive')
+    first_carried_slot=int(first_carried_slot)
+    if not 0 <= first_carried_slot < inventory_slot_count:
+        raise ValueError('first carried slot outside inventory range')
     occupied={int(slot) for slot in occupied_inventory_slots}
     if any(slot < 0 or slot >= inventory_slot_count for slot in occupied):
         raise ValueError('occupied inventory slot outside bag range')
@@ -981,7 +990,7 @@ def settle_player_battle_drops(
     destroyed=[]
     for item in items:
         empty=next(
-            (slot for slot in range(inventory_slot_count) if slot not in occupied),
+            (slot for slot in range(first_carried_slot,inventory_slot_count) if slot not in occupied),
             None,
         )
         if empty is None:

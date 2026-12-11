@@ -128,6 +128,9 @@ class SinglePlayerHistoricalRuntime:
     encounter_frequency: EncounterFrequencyState = field(
         default_factory=EncounterFrequencyState
     )
+    # Raw Recovered25 record: equipment 0..4, carried inventory 5..19.
+    # The older normalized reference remains the default for standalone calls.
+    first_carried_slot: int = 0
 
     def walk_step(
         self,
@@ -731,6 +734,7 @@ class SinglePlayerHistoricalRuntime:
                 and not self._player_ultimate_exited(state)
             ),
             inventory_slot_count=20,
+            first_carried_slot=self.first_carried_slot,
         )
         staged=dict(self.domain.persistent.inventory)
         for raw_slot,item in settlement.inventory_additions_by_slot.items():

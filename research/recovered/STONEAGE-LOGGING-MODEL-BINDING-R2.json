@@ -1,0 +1,28 @@
+{
+  "schema": "stoneage.logging.model_binding.r2",
+  "historical_receipt_git_blob": "18ce1d638d63892a74b8b4cb656b09226172aba0",
+  "historical_core_pin": {
+    "path": "tools/stoneage_battle_core_model.py",
+    "bytes": 53972,
+    "sha256": "aa3277294b6aed36ed13bcd90da6b4ea235304ab9a4ce0e48823002c406c2f9a",
+    "git_blob": "747494952b257edebdce956370697186c6d8efb5"
+  },
+  "historical_core_commit": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+  "comparison_candidate": "82e7f2ba32c7b63790c48bf5f7fbe1b4bf369832",
+  "comparison_candidate_core_blob": "7d8ec33f3ffccd6403bfc24486bb04defbf0669b",
+  "live_allocation_scope": {
+    "path": "tools/stoneage_battle_core_model.py",
+    "start_anchor": "BATTLE_PENDING_DROP_MAX=",
+    "end_anchor_exclusive": "def settle_player_battle_drops(",
+    "bytes": 6075,
+    "git_blob": "0ac7f64769800815d09ecb900f4f98a0b72c5c6a",
+    "exact_old_new_source_equal": true
+  },
+  "prior_failed_run": {
+    "id": 48788797258,
+    "job": 149996035556,
+    "reason": "Historical whole-file length pin rejected unrelated version-scoped settlement additions (54434 != 53972); old allocation source span exactly unchanged."
+  },
+  "logging_dispatch_bound": false,
+  "scope": "Historical R1 receipt retained byte-for-byte, current ordinary allocation span pinned without freezing the separate terminal payout function. Existing executable pet-to-owner loot assertion remains. No logging/NPC admission."
+}

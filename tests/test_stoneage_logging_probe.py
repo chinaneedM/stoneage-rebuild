@@ -104,10 +104,30 @@ class LoggingContractTests(unittest.TestCase):
     def test_quest_pet_last_hit_restriction_does_not_rewrite_ordinary_loot(self):
         from tools.stoneage_battle_core_model import BattleDropItem, DropRecipientTicket, DropAllocationRoll, allocate_battle_drop_items
         binding = json.loads((ROOT / 'research/recovered/STONEAGE-LOGGING-MODEL-BINDING-R1.json').read_text())
+        # R1 is a historical whole-file receipt, not a permanent freeze of
+        # unrelated settlement code. R2 retains that receipt and pins the
+        # exact unchanged allocation scope extracted from its original blob.
+        r1_raw=(ROOT / 'research/recovered/STONEAGE-LOGGING-MODEL-BINDING-R1.json').read_bytes()
+        r2=json.loads((ROOT / 'research/recovered/STONEAGE-LOGGING-MODEL-BINDING-R2.json').read_bytes())
+        def git_blob(raw):
+            return hashlib.sha1(b'blob '+str(len(raw)).encode()+bytes([0])+raw).hexdigest()
+        self.assertEqual(git_blob(r1_raw),r2['historical_receipt_git_blob'])
         for pin in binding['source_pins']:
-            body = (ROOT / pin['path']).read_bytes()
-            self.assertEqual(len(body), pin['bytes'])
-            self.assertEqual(hashlib.sha256(body).hexdigest(), pin['sha256'])
+            body=(ROOT / pin['path']).read_bytes()
+            if pin['path']!=r2['live_allocation_scope']['path']:
+                self.assertEqual(len(body),pin['bytes'])
+                self.assertEqual(hashlib.sha256(body).hexdigest(),pin['sha256'])
+                continue
+            self.assertEqual(pin,r2['historical_core_pin'])
+            scope=r2['live_allocation_scope']
+            start=scope['start_anchor'].encode();end=scope['end_anchor_exclusive'].encode()
+            self.assertEqual(body.count(start),1)
+            self.assertEqual(body.count(end),1)
+            lo=body.index(start);hi=body.index(end,lo)
+            self.assertGreater(hi,lo)
+            self.assertEqual(len(body[lo:hi]),scope['bytes'])
+            self.assertEqual(git_blob(body[lo:hi]),scope['git_blob'])
+        self.assertFalse(r2['logging_dispatch_bound'])
         self.assertFalse(self.data()['observations']['profiles']['compilation']['pet_last_hit_gets_wood'])
         item = BattleDropItem('synthetic:ordinary', 1)
         result = allocate_battle_drop_items((item,), (DropRecipientTicket('pet:ally', 'player:owner'),), (DropAllocationRoll(0),))
