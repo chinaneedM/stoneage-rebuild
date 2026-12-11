@@ -1924,6 +1924,63 @@ class LocalRuntimeSessionCoordinatorTests(unittest.TestCase):
                 defense_profile="newpower_70pct",
             )
 
+    def test_recovered25_kill_drop_finish_and_save_preserve_equipment_slots(self):
+        from tools.stoneage_battle_core_model import BattleDropItem,DropAllocationRoll
+        from tools.stoneage_singleplayer_persistence import encode_persistent_state
+        for holes in ((0,4),(0,4,8,19),tuple(range(20))):
+            with self.subTest(holes=holes):
+                original=_battle_player_state()
+                occupied=tuple(i for i in range(20) if i not in holes)
+                for i in occupied:
+                    slot=InventorySlot(i)
+                    original.inventory[slot]=InventoryItem(slot=slot,
+                        template_id=ItemTemplateId(200+i),
+                        view=MappingProxyType({"name":"existing-"+str(i)}))
+                original_payload=encode_persistent_state(original)
+                session=LocalRuntimeSessionState(
+                    contract_id=self.profile.contract_id,
+                    world_profile=self.profile.runtime_world_profile,
+                    hometown_ordinal=1,player_position=MapPosition(1,0,0),
+                    player_state=original,world_flags=frozenset({"payout"}))
+                group=self.stack.request_encounter_group(session,group_roll=0)
+                context=self.coordinator.start_group_battle(session,group,
+                    entry_count_roll=1,selection_rolls=(0,),
+                    birth_rolls=(EnemyBirthRolls(level_roll=1,birth_offsets=(0,0,0,0),
+                        spawn_allocation_rolls=(0,1,2,3,0,1,2,3,0,1)),))
+                drops=tuple(BattleDropItem("drop-"+str(i),101+i,{"name":"drop-"+str(i)}) for i in range(3))
+                enemy=replace(context.battle.enemies[0],hp=247,max_hp=500,defense=100,
+                              quick=10,level=5,reward_exp=100,reward_items=drops)
+                eid=enemy.participant_id
+                context=replace(context,battle=replace(context.battle,
+                    player=replace(context.battle.player,attack=200,quick=100),enemies=(enemy,)))
+                context=self.coordinator.begin_persistent_group_battle(context,slots={"player":0,eid:10})
+                profiles={pid:BattleCombatProfile(fixed_dex=100,fixed_luck=0,earth=0,water=0,fire=0,wind=0)
+                          for pid in ("player",eid)}
+                context,result=self.coordinator.resolve_persistent_attack_wait_round(
+                    context,commands={"player":BattleCommand(BATTLE_COM_ATTACK,command2=10),
+                                      eid:BattleCommand(BATTLE_COM_WAIT)},
+                    initiative_random_subtracts={"player":0,eid:0},profiles=profiles,
+                    attack_rolls={"player":OrdinaryAttackRolls(dodge_roll_1_10000=10000,
+                        critical_roll_1_10000=10000,damage_roll=0)},
+                    defense_profile="newpower_70pct",no_risk=True,
+                    drop_rolls_by_enemy_id={eid:tuple(DropAllocationRoll(0) for _ in drops)})
+                self.assertEqual(result.after.phase,"finished")
+                self.assertEqual(result.after.result,"victory")
+                self.assertEqual(result.after.pending_drop_items_by_player_entry_id["player"],drops)
+                expected={i:200+i for i in occupied}
+                for slot,item in zip((i for i in holes if i>=5),drops):
+                    expected[slot]=item.template_id
+                settled=self.coordinator.settle_persistent_group_battle_without_level_crossing(context)
+                self.assertEqual({s.value:v.template_id.value for s,v in settled.player_state.inventory.items()},expected)
+                self.assertEqual(encode_persistent_state(original),original_payload)
+                self.assertEqual(settled.player_state.character.fields["exp"],100)
+                self.coordinator.save_game("payout",settled)
+                restored=self.coordinator.continue_game("payout")
+                self.assertEqual(encode_persistent_state(restored.player_state),
+                                 encode_persistent_state(settled.player_state))
+                self.assertEqual(restored.world_flags,session.world_flags)
+
+
     def test_recovered_enemy_ai_builds_attack_and_guard_from_spawn_variant(self):
         session = LocalRuntimeSessionState(
             contract_id=self.profile.contract_id,

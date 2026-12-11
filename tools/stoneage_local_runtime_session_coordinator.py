@@ -286,6 +286,7 @@ from tools.stoneage_singleplayer_domain import (
     PetActor,
     SinglePlayerHistoricalDomain,
 )
+from tools.stoneage_battle_core_model import DropAllocationRoll
 from tools.stoneage_singleplayer_runtime import (
     SinglePlayerHistoricalRuntime,
 )
@@ -4765,6 +4766,7 @@ class LocalRuntimeSessionCoordinator:
         tie_break_order: Sequence[str] | None = None,
         battlemodel_actions_by_participant_id: Mapping[str,BattleModelRoundAction] | None = None,
         base_status_rolls_by_participant_id: Mapping[str,BaseStatusTurnRolls] | None = None,
+        drop_rolls_by_enemy_id: Mapping[str, Sequence[DropAllocationRoll]] | None = None,
     ) -> tuple[LocalRuntimeBattleContext, PersistentRoundResult]:
         """Advance an explicit base round with a bounded typed BattleModel seam.
 
@@ -4846,6 +4848,7 @@ class LocalRuntimeSessionCoordinator:
             guardian_registrations_by_defender_slot=guardians,
             battlemodel_actions_by_participant_id=battlemodel_actions,
             base_status_rolls_by_participant_id=base_status_rolls_by_participant_id,
+            drop_rolls_by_enemy_id=drop_rolls_by_enemy_id,
             no_risk=bool(no_risk),
             field_attr=str(field_attr),
             field_power=int(field_power),
@@ -5322,6 +5325,7 @@ class LocalRuntimeSessionCoordinator:
         runtime = SinglePlayerHistoricalRuntime(
             domain=domain,
             topology=self.topology,
+            first_carried_slot=5 if context.world_profile == "recovered25" else 0,
         )
         returned = runtime.finish_persistent_battle_without_level_crossing(
             state
@@ -5436,6 +5440,7 @@ class LocalRuntimeSessionCoordinator:
         runtime = SinglePlayerHistoricalRuntime(
             domain=domain,
             topology=self.topology,
+            first_carried_slot=5 if context.world_profile == "recovered25" else 0,
         )
         returned = runtime.finish_persistent_battle_with_progression(
             state,

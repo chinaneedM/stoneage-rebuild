@@ -517,6 +517,26 @@ class BattleCoreModelTests(unittest.TestCase):
         self.assertEqual(dead.destroyed_items,items)
 
 
+    def test_recovered25_raw_bag_range_excludes_equipment_positions(self):
+        items=tuple(BattleDropItem(str(v),v) for v in (101,102,103))
+        for occupied,expected,destroyed in (
+            ((),{5:items[0],6:items[1],7:items[2]},()),
+            (tuple(range(5,20)),{},items),
+            (tuple(i for i in range(5,20) if i not in (8,19)),{8:items[0],19:items[1]},(items[2],)),
+            (tuple(i for i in range(20) if i not in (0,4,7,14)),{7:items[0],14:items[1]},(items[2],)),
+        ):
+            with self.subTest(occupied=occupied):
+                result=settle_player_battle_drops(items,occupied,first_carried_slot=5)
+                self.assertEqual(dict(result.inventory_additions_by_slot),expected)
+                self.assertEqual(result.destroyed_items,destroyed)
+        for bad in (-1,20):
+            with self.assertRaises(ValueError):
+                settle_player_battle_drops(items,(),first_carried_slot=bad)
+        dead=settle_player_battle_drops(items,(),player_alive=False,first_carried_slot=5)
+        self.assertEqual(dict(dead.inventory_additions_by_slot),{})
+        self.assertEqual(dead.destroyed_items,items)
+
+
     def test_capture_probability_matches_stable_formula_and_sleep_bonus(self):
         base=BattleCaptureInputs(
             attacker_level=10,attacker_charm=50,attacker_fixed_dex=30,
