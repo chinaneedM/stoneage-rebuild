@@ -258,16 +258,16 @@ from tools.stoneage_local_runtime_core import (
     LocalRuntimeSessionState,
     MaterializedWorldRegion,
     TransitionGateDecision,
-    decode_local_runtime_session,
+    load_local_runtime_session,
 )
 from tools.stoneage_local_runtime_save import (
     LOCAL_RUNTIME_SAVE_SCHEMA,
     LocalRuntimeSaveSnapshot,
     build_initial_occupancy_registry,
     build_local_runtime_occupancy_delta,
-    decode_local_runtime_save,
+    load_local_runtime_save,
     encode_local_runtime_save,
-    local_runtime_payload_schema,
+    parse_local_runtime_payload,
     restore_local_runtime_occupancy_registry,
 )
 from tools.stoneage_singleplayer_battle import (
@@ -1630,10 +1630,10 @@ class LocalRuntimeSessionCoordinator:
         if payload is None:
             raise KeyError(f"local save does not exist: {key}")
 
-        schema = local_runtime_payload_schema(payload)
+        schema, document = parse_local_runtime_payload(payload)
         if schema == LOCAL_RUNTIME_SAVE_SCHEMA:
-            snapshot = decode_local_runtime_save(
-                payload,
+            snapshot = load_local_runtime_save(
+                document,
                 expected_contract_id=self.profile.contract_id,
                 expected_world_profile=self.profile.runtime_world_profile,
             )
@@ -1647,8 +1647,8 @@ class LocalRuntimeSessionCoordinator:
             return session
 
         if schema == LOCAL_SESSION_SCHEMA:
-            session = decode_local_runtime_session(
-                payload,
+            session = load_local_runtime_session(
+                document,
                 expected_contract_id=self.profile.contract_id,
                 expected_world_profile=self.profile.runtime_world_profile,
             )

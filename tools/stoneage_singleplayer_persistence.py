@@ -10,6 +10,7 @@ network/account-server concepts are intentionally excluded.
 from __future__ import annotations
 
 import json
+import math
 from types import MappingProxyType
 from typing import Any, Mapping
 
@@ -39,10 +40,35 @@ _R4_KEYS = _LEGACY_TOP_LEVEL_KEYS | {"default_pet_slot"}
 _TOP_LEVEL_KEYS = _R4_KEYS | {"dead_pet_count"}
 
 
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    fields = {}
+    for name, value in pairs:
+        if name in fields:
+            raise ValueError(f"duplicate JSON field in save: {name!r}")
+        fields[name] = value
+    return fields
+
+
+def _finite_number(token: str) -> float:
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("non-finite number in save")
+    return value
+
+
+def parse_save_json(data: str) -> Any:
+    """Use the same lossless field checks at every save envelope boundary."""
+    # parse_constant alone misses valid-looking exponents that overflow float.
+    return json.loads(
+        str(data), object_pairs_hook=_unique_fields,
+        parse_constant=_finite_number, parse_float=_finite_number,
+    )
+
+
 def _plain_mapping(value: Mapping[str, Any], *, label: str) -> dict[str, Any]:
     out = dict(value)
     try:
-        json.dumps(out, ensure_ascii=False)
+        json.dumps(out, ensure_ascii=False, allow_nan=False)
     except (TypeError, ValueError) as exc:
         raise ValueError(f"{label} contains non-JSON state") from exc
     return out
@@ -198,7 +224,7 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
     if character is not None:
         if not isinstance(character, Mapping):
             raise ValueError("character payload must be an object or null")
-        state.character = PlayerState(MappingProxyType(dict(character)))
+        state.character = PlayerState(MappingProxyType(_plain_mapping(character, label="character")))
 
     seen_inventory: set[int] = set()
     inventory = payload["inventory"]
@@ -218,7 +244,7 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
         item = InventoryItem(
             slot=slot,
             template_id=ItemTemplateId(_json_integer(row["template_id"], label="item template ID")),
-            view=MappingProxyType(dict(row["view"])),
+            view=MappingProxyType(_plain_mapping(row["view"], label="inventory item")),
         )
         state.inventory[slot] = item
 
@@ -260,7 +286,7 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
             skills.append(
                 PetSkill(
                     template_id=_json_integer(skill_row["template_id"], label="pet skill template ID"),
-                    view=MappingProxyType(dict(skill_row["view"])),
+                    view=MappingProxyType(_plain_mapping(skill_row["view"], label="pet skill")),
                 )
             )
 
@@ -300,7 +326,7 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
             variant_id=EnemyVariantId(_json_integer(row["variant_id"], label="pet variant ID")),
             template_id=PetTemplateId(_json_integer(row["template_id"], label="pet template ID")),
             runtime_object_id=None,
-            state=MappingProxyType(dict(row["state"])),
+            state=MappingProxyType(_plain_mapping(row["state"], label="pet state")),
             skills=tuple(skills),
             growth=growth,
         )
@@ -317,6 +343,7 @@ def encode_persistent_state(state: PersistentPlayerState) -> str:
     return json.dumps(
         dump_persistent_state(state),
         ensure_ascii=False,
+        allow_nan=False,
         sort_keys=True,
         separators=(",", ":"),
     )
@@ -324,7 +351,7 @@ def encode_persistent_state(state: PersistentPlayerState) -> str:
 
 def decode_persistent_state(data: str) -> PersistentPlayerState:
     try:
-        payload = json.loads(str(data))
+        payload = parse_save_json(data)
     except json.JSONDecodeError as exc:
         raise ValueError("invalid persistence JSON") from exc
     if not isinstance(payload, Mapping):
