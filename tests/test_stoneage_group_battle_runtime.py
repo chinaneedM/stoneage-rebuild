@@ -1661,6 +1661,12 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
         self.assertEqual(pet.state["exp"],10)
         self.assertEqual(pet.growth.variable_ai,-600)
         self.assertEqual(self.domain.persistent.dead_pet_count,1)
+        from tools.stoneage_singleplayer_persistence import (
+            decode_persistent_state, encode_persistent_state,
+        )
+        restored=decode_persistent_state(encode_persistent_state(self.domain.persistent))
+        self.assertEqual(restored.dead_pet_count,1)
+        self.assertEqual(restored.pets[PetSlot(2)].growth.variable_ai,-600)
 
     def test_plain_finish_also_flushes_immediate_death_side_effects(self):
         self.domain.persistent.character=PlayerState(

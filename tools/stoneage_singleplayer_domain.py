@@ -71,10 +71,10 @@ class InventorySlot:
     value: int
 
     def __post_init__(self) -> None:
-        value = int(self.value)
-        if not 0 <= value < 20:
+        if type(self.value) is not int:
+            raise ValueError("inventory slot must be a JSON integer")
+        if not 0 <= self.value < 20:
             raise ValueError("inventory slot must be in 0..19")
-        object.__setattr__(self, "value", value)
 
 
 @dataclass(frozen=True, order=True)
@@ -82,10 +82,10 @@ class PetSlot:
     value: int
 
     def __post_init__(self) -> None:
-        value = int(self.value)
-        if not 0 <= value < 5:
+        if type(self.value) is not int:
+            raise ValueError("pet slot must be a JSON integer")
+        if not 0 <= self.value < 5:
             raise ValueError("pet slot must be in 0..4")
-        object.__setattr__(self, "value", value)
 
 
 @dataclass(frozen=True, order=True)
@@ -259,13 +259,14 @@ class PersistentPlayerState:
     default_pet_slot: PetSlot | None = None
 
     def __post_init__(self) -> None:
-        self.dead_pet_count=int(self.dead_pet_count)
+        if type(self.dead_pet_count) is not int:
+            raise ValueError("dead_pet_count must be a JSON integer")
         if self.dead_pet_count < 0:
             raise ValueError("dead_pet_count cannot be negative")
         if self.default_pet_slot is not None and not isinstance(
             self.default_pet_slot,PetSlot
         ):
-            self.default_pet_slot=PetSlot(int(self.default_pet_slot))
+            self.default_pet_slot=PetSlot(self.default_pet_slot)
 
 
 @dataclass
