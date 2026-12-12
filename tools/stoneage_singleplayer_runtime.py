@@ -27,7 +27,6 @@ from tools.stoneage_map_collision_model import (
 )
 from tools.stoneage_battle_core_model import (
     BattleCaptureInputs,
-    BattleDropSettlement,
     DropAllocationRoll,
     settle_player_battle_drops,
 )
@@ -719,10 +718,10 @@ class SinglePlayerHistoricalRuntime:
             str(pid) for pid in state.ultimate_exited_participant_ids
         }
 
-    def _settle_persistent_battle_drops(
+    def _stage_persistent_battle_inventory(
         self,
         state: PersistentBattleState,
-    ) -> BattleDropSettlement:
+    ) -> dict[InventorySlot, InventoryItem]:
         player_id=str(state.session.player.participant_id)
         if player_id not in state.pending_drop_items_by_player_entry_id:
             raise ValueError("terminal battle state is missing player drop buffer")
@@ -746,9 +745,7 @@ class SinglePlayerHistoricalRuntime:
                 template_id=ItemTemplateId(int(item.template_id)),
                 view=MappingProxyType(dict(item.view or {})),
             )
-        self.domain.persistent.inventory.clear()
-        self.domain.persistent.inventory.update(staged)
-        return settlement
+        return staged
 
     def _battle_exit_projection(
         self,
@@ -881,14 +878,27 @@ class SinglePlayerHistoricalRuntime:
         self,
         state: PersistentBattleState,
         outcome: BattleOutcome,
+        *,
+        settle_drops: bool = True,
     ) -> BattleReturn:
-        next_default_pet_slot=self._validated_default_pet_selection(state)
-        result=apply_battle_outcome(self.domain,state.session,outcome)
-        self.domain.persistent.default_pet_slot=next_default_pet_slot
-        self._settle_persistent_battle_drops(state)
-        self.domain.persistent.dead_pet_count+=int(
-            state.pending_player_dead_pet_count_delta
-        )
+        """Commit once, after validating all parts of this synchronous exit."""
+        guard = state.session._settlement
+        if guard.committed:
+            raise ValueError("persistent battle already settled")
+        player = self.domain.persistent
+        selection = self._validated_default_pet_selection(state)
+        deaths = player.dead_pet_count + int(state.pending_player_dead_pet_count_delta)
+        inventory = self._stage_persistent_battle_inventory(state) if settle_drops else None
+
+        # apply_battle_outcome stages player and pet changes before writing.
+        # Do not run fallible drop/layout validation after that write.
+        result = apply_battle_outcome(self.domain, state.session, outcome)
+        player.default_pet_slot = selection
+        if inventory is not None:
+            player.inventory.clear()
+            player.inventory.update(inventory)
+        player.dead_pet_count = deaths
+        guard.committed = True
         return result
 
     def finish_persistent_escape(
@@ -905,22 +915,16 @@ class SinglePlayerHistoricalRuntime:
         player_updates,pet_updates,pet_growth_updates=(
             self._battle_exit_projection(state)
         )
-        next_default_pet_slot=self._validated_default_pet_selection(state)
-        result=apply_battle_outcome(
-            self.domain,
-            state.session,
+        return self._apply_persistent_battle_outcome(
+            state,
             BattleOutcome(
                 result=PLAYER_ESCAPE,
                 player_updates=player_updates,
                 pet_updates=pet_updates,
                 pet_growth_updates=pet_growth_updates,
             ),
+            settle_drops=False,
         )
-        self.domain.persistent.default_pet_slot=next_default_pet_slot
-        self.domain.persistent.dead_pet_count+=int(
-            state.pending_player_dead_pet_count_delta
-        )
-        return result
 
     def finish_persistent_player_ultimate_exit(
         self,
@@ -958,20 +962,15 @@ class SinglePlayerHistoricalRuntime:
         player_updates,pet_updates,pet_growth_updates=(
             self._battle_exit_projection(state)
         )
-        next_default_pet_slot=self._validated_default_pet_selection(state)
-        result=apply_battle_outcome(
-            self.domain,
-            state.session,
+        result = self._apply_persistent_battle_outcome(
+            state,
             BattleOutcome(
                 result=state.result,
                 player_updates=player_updates,
                 pet_updates=pet_updates,
                 pet_growth_updates=pet_growth_updates,
             ),
-        )
-        self.domain.persistent.default_pet_slot=next_default_pet_slot
-        self.domain.persistent.dead_pet_count+=int(
-            state.pending_player_dead_pet_count_delta
+            settle_drops=False,
         )
 
         if elder_return_position is not None:

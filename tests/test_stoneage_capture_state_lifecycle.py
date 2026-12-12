@@ -210,7 +210,19 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(configured_pet.state['max_exp'], 900)
         self.assertEqual(configured_pet.growth, grown_pet.growth)
         coordinator.save_game('configured-grown', configured)
-        reloaded = coordinator.continue_game('configured-grown').player_state.pets[PetSlot(0)]
+        # A snapshot may be independently replayed. It must never add the
+        # previous payout to the reloaded player or write back automatically.
+        disk = coordinator.persistence.load('configured-grown')
+        fresh = LocalRuntimeSessionCoordinator(
+            fixtures._FakeStack(self.profile), LocalFilesystemPersistenceStore(Path(self.tmp.name)))
+        fresh.stack.exp_runtime = coordinator.stack.exp_runtime
+        restored_session = fresh.continue_game('configured-grown')
+        reloaded = restored_session.player_state.pets[PetSlot(0)]
+        replayed = fresh.settle_persistent_group_battle_with_recovered25_exp(
+            battle, pet_level_growth_rolls_by_slot=rolls)
+        self.assertIsNot(replayed.player_state, restored_session.player_state)
+        self.assertEqual(replayed.player_state, restored_session.player_state)
+        self.assertEqual(fresh.persistence.load('configured-grown'), disk)
         self.assertEqual(dict(reloaded.state), dict(configured_pet.state))
         self.assertEqual(reloaded.growth, configured_pet.growth)
         self.assertEqual(pet.state['exp'], 0)

@@ -9,7 +9,7 @@ are independently closed.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from typing import Any, Mapping, Sequence
 
@@ -67,6 +67,13 @@ class BattleParticipant:
         return early_action_value(self.quick, int(random_subtract))
 
 
+@dataclass
+class _PersistentSettlement:
+    """One in-process commit per live encounter. Never part of save data."""
+
+    committed: bool = False
+
+
 @dataclass(frozen=True)
 class BattleSession:
     origin_position: MapPosition
@@ -76,6 +83,14 @@ class BattleSession:
     enemies: tuple[BattleParticipant, ...]
     evidence_profile: str = "DESCENDANT_BATTLE_CORE_R1"
     ride_pet: BattleParticipant | None = None
+    # Ordinary round/capture replacements retain the same commit guard.
+    _settlement: _PersistentSettlement = field(
+        default_factory=_PersistentSettlement, compare=False, repr=False
+    )
+
+    def for_snapshot_replay(self) -> BattleSession:
+        """Isolate a projection onto a fresh copy of the pre-settlement player."""
+        return replace(self, _settlement=_PersistentSettlement())
 
 
 @dataclass(frozen=True)
