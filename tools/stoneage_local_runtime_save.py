@@ -26,6 +26,7 @@ from tools.stoneage_runtime_occupancy_registry import (
     RuntimeDynamicOccupancyRegistry,
 )
 from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_singleplayer_persistence import parse_save_json
 
 
 LOCAL_RUNTIME_SAVE_SCHEMA = "stoneage.local-runtime-save.r1"
@@ -238,6 +239,7 @@ def encode_local_runtime_save(snapshot: LocalRuntimeSaveSnapshot) -> str:
     return json.dumps(
         dump_local_runtime_save(snapshot),
         ensure_ascii=False,
+        allow_nan=False,
         sort_keys=True,
         separators=(",", ":"),
     )
@@ -306,7 +308,7 @@ def decode_local_runtime_save(
     expected_world_profile: str | None = None,
 ) -> LocalRuntimeSaveSnapshot:
     try:
-        payload = json.loads(str(data))
+        payload = parse_save_json(data)
     except json.JSONDecodeError as exc:
         raise ValueError("invalid local runtime save JSON") from exc
     if not isinstance(payload, Mapping):
@@ -318,11 +320,17 @@ def decode_local_runtime_save(
     )
 
 
-def local_runtime_payload_schema(data: str) -> str:
+def parse_local_runtime_payload(data: str) -> tuple[str, Mapping[str, Any]]:
+    """Parse once for schema dispatch and restoration of the very same object."""
     try:
-        payload = json.loads(str(data))
+        payload = parse_save_json(data)
     except json.JSONDecodeError as exc:
         raise ValueError("invalid local persistence JSON") from exc
     if not isinstance(payload, Mapping):
         raise ValueError("local persistence root must be an object")
-    return _nonempty(payload.get("schema", ""), "local persistence schema")
+    schema = _nonempty(payload.get("schema", ""), "local persistence schema")
+    return schema, payload
+
+
+def local_runtime_payload_schema(data: str) -> str:
+    return parse_local_runtime_payload(data)[0]

@@ -45,6 +45,9 @@ from tools.stoneage_singleplayer_domain import (
     PlayerState,
     SinglePlayerHistoricalDomain,
 )
+from tools.stoneage_singleplayer_persistence import (
+    decode_persistent_state, encode_persistent_state,
+)
 from tools.stoneage_singleplayer_runtime import SinglePlayerHistoricalRuntime
 from tools.stoneage_singleplayer_world import (
     HistoricalMapDefinition,
@@ -1032,7 +1035,7 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
         self.assertEqual(request.level, 4)
 
 
-    def test_persistent_drop_buffer_settles_into_first_empty_inventory_slot(self):
+    def _earned_drop_terminal(self):
         request=self.domain.request_encounter_group(group_roll=0)
         spawned=self.runtime.spawn_group_enemies(
             request,
@@ -1097,12 +1100,66 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
             result.after.pending_drop_items_by_player_entry_id["player"],
             (drop,),
         )
-        self.runtime.finish_persistent_battle_without_level_crossing(result.after)
+        return result.after
+
+    def test_persistent_drop_buffer_settles_into_first_empty_inventory_slot(self):
+        self.runtime.finish_persistent_battle_without_level_crossing(self._earned_drop_terminal())
         stored=self.domain.persistent.inventory[InventorySlot(0)]
         self.assertEqual(stored.template_id.value,501)
         self.assertEqual(stored.view["name"],"Recovered Drop")
 
 
+
+    def test_failed_drop_validation_is_atomic_and_retry_pays_once(self):
+        terminal = self._earned_drop_terminal()
+        before = encode_persistent_state(self.domain.persistent)
+        self.runtime.first_carried_slot = 20
+        with self.assertRaisesRegex(ValueError, "first carried slot"):
+            self.runtime.finish_persistent_battle_without_level_crossing(terminal)
+        self.assertEqual(encode_persistent_state(self.domain.persistent), before)
+        self.runtime.first_carried_slot = 5
+        self.runtime.finish_persistent_battle_without_level_crossing(terminal)
+        self.assertEqual(self.domain.persistent.character.fields["exp"], 100)
+        self.assertEqual(list(self.domain.persistent.inventory), [InventorySlot(5)])
+
+    def test_position_failure_does_not_commit_staged_drop_or_consume_battle(self):
+        terminal = self._earned_drop_terminal()
+        before = encode_persistent_state(self.domain.persistent)
+        self.domain.move_player(floor_id=2000, x=11, y=11)
+        with self.assertRaisesRegex(ValueError, "world position changed"):
+            self.runtime.finish_persistent_battle_without_level_crossing(terminal)
+        self.assertEqual(encode_persistent_state(self.domain.persistent), before)
+        self.domain.move_player(floor_id=2000, x=10, y=11)
+        self.runtime.finish_persistent_battle_without_level_crossing(terminal)
+        self.assertEqual(len(self.domain.persistent.inventory), 1)
+
+    def test_earned_drop_and_exp_are_once_per_battle_across_finish_paths(self):
+        first = self._earned_drop_terminal()
+        copied = replace(first, session=replace(first.session))
+        self.runtime.finish_persistent_battle_without_level_crossing(first)
+        after = encode_persistent_state(self.domain.persistent)
+        other = SinglePlayerHistoricalRuntime(self.domain, self.runtime.topology)
+        for finish in (other.finish_persistent_battle_without_level_crossing,
+                       other.finish_persistent_battle,
+                       lambda state: other.finish_persistent_battle_with_progression(
+                           state, player_exp_profile=LEGACY_CUMULATIVE_EXP,
+                           next_player_max_exp_by_level={})):
+            with self.assertRaisesRegex(ValueError, "already settled"):
+                finish(copied)
+            self.assertEqual(encode_persistent_state(self.domain.persistent), after)
+        # Another actual encounter with the same rolls and reward is payable.
+        second = self._earned_drop_terminal()
+        self.runtime.finish_persistent_battle_without_level_crossing(second)
+        self.assertEqual(self.domain.persistent.character.fields["exp"], 200)
+        self.assertEqual([i.template_id.value for i in self.domain.persistent.inventory.values()],
+                         [501, 501])
+        restored = decode_persistent_state(encode_persistent_state(self.domain.persistent))
+        fresh = SinglePlayerHistoricalDomain(static=self.domain.static, persistent=restored)
+        fresh.move_player(floor_id=2000, x=10, y=11)
+        before = encode_persistent_state(restored)
+        with self.assertRaisesRegex(ValueError, "already settled"):
+            SinglePlayerHistoricalRuntime(fresh, self.runtime.topology).finish_persistent_battle(first)
+        self.assertEqual(encode_persistent_state(restored), before)
 
     def test_runtime_capture_installs_complete_pet_and_does_not_award_kill_profit(self):
         request=self.domain.request_encounter_group(group_roll=0)
@@ -1477,6 +1534,8 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
         )
         returned=self.runtime.finish_persistent_escape(escaped.after)
         self.assertEqual(returned.result,PLAYER_ESCAPE)
+        with self.assertRaisesRegex(ValueError, "already settled"):
+            self.runtime.finish_persistent_escape(escaped.after)
         self.assertEqual(self.domain.persistent.character.fields["hp"],73)
         self.assertEqual(self.domain.persistent.character.fields["exp"],0)
         self.assertEqual(self.domain.persistent.inventory,{})
@@ -1545,6 +1604,8 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(returned.result,ENEMY_WIN)
         self.assertEqual(returned.world_position,elder)
+        with self.assertRaisesRegex(ValueError, "already settled"):
+            self.runtime.finish_persistent_player_ultimate_exit(terminal, elder_return_position=None)
         self.assertEqual(self.domain.world.player_position,elder)
         self.assertEqual(self.domain.persistent.character.fields["hp"],1)
         self.assertEqual(self.domain.persistent.character.fields["exp"],0)
@@ -1649,9 +1710,17 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
             pending_player_dead_pet_count_delta=1,
             phase=FINISHED,result="defeat",winning_side=1,
         )
+        before = encode_persistent_state(self.domain.persistent)
+        self.runtime.first_carried_slot = 20
+        with self.assertRaisesRegex(ValueError, "first carried slot"):
+            self.runtime.finish_persistent_battle_without_level_crossing(terminal)
+        self.assertEqual(encode_persistent_state(self.domain.persistent), before)
+        self.runtime.first_carried_slot = 0
         returned=self.runtime.finish_persistent_battle_without_level_crossing(
             terminal
         )
+        with self.assertRaisesRegex(ValueError, "already settled"):
+            self.runtime.finish_persistent_battle(terminal)
         self.assertEqual(returned.result,"defeat")
         self.assertEqual(self.domain.persistent.character.fields["hp"],1)
         self.assertEqual(self.domain.persistent.character.fields["exp"],0)
@@ -1661,9 +1730,6 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
         self.assertEqual(pet.state["exp"],10)
         self.assertEqual(pet.growth.variable_ai,-600)
         self.assertEqual(self.domain.persistent.dead_pet_count,1)
-        from tools.stoneage_singleplayer_persistence import (
-            decode_persistent_state, encode_persistent_state,
-        )
         restored=decode_persistent_state(encode_persistent_state(self.domain.persistent))
         self.assertEqual(restored.dead_pet_count,1)
         self.assertEqual(restored.pets[PetSlot(2)].growth.variable_ai,-600)

@@ -90,3 +90,12 @@ R1 closes the save-state contract. Durable filesystem storage is a separate engi
 - 计数为 0 时写出原 R4 格式，保持既有金样字节。非零时写 R5，保留 R4 的所有字段，另需一个非负整数 `dead_pet_count`。R5 需要新版读取器。R5 中如果显式写了 0，下次保存会使用 R4。旧读取器不能打开 R5。
 - 物品和宠物栏位、模板与变体编号、技能编号、成长整数、死亡次数的类型检查覆盖写入路径。无效候选在调用文件存储前失败。旧文件中的未知成长状态仍可保持为空。
 - 年代、地区、原服务器存储方式或自动保存频率均不由这一修复确定。回归见 [持久化](../tests/test_stoneage_singleplayer_persistence.py)、[战斗结算](../tests/test_stoneage_group_battle_runtime.py) 和 [捕获后磁盘往返](../tests/test_stoneage_capture_state_lifecycle.py)。
+
+## 9. 异常存档与重试复验（2026-12-13）
+
+在 [6ba50b7](https://github.com/chinaneedM/stoneage-rebuild/commit/6ba50b70c45cc329eba85378cb45ffa9a466cc16) 上，给临时测试宠物写入非有限生命值，可以覆盖正常存档。重读时仍能拿到宠物，下一场出战却在转换生命值时失败。人为重复写入死亡计数 3 和 0，原解析器会静默取 0。没有使用个人存档。
+
+- 写入前拒绝非有限数字。直接导入的玩家、物品、宠物和技能数据按同一规则检查。文本读取拒绝同一对象内的重复字段、非有限常量和转成无穷大的指数值。不同记录可以各自使用同名字段，正常有限小数不变。
+- 版本分派和实际恢复使用同一份解析结果。读取失败不重置现场对象与遇敌状态。失败写入保留原文件，重启后可带原宠参战。对已损坏内容不擅自选值或清零。
+- 在原 R4 和 R5 编码器上生成 420 组有效输入。组合包含 0 至 5 只宠物、每种有效默认选择和无选择、5 档背包占用、4 种死亡计数。新编码及读回重写均与原字节相同。对照摘要保存在[持久化回归](../tests/test_stoneage_singleplayer_persistence.py)中。
+- [战斗结算与失败重试](LOCAL-RUNTIME-SESSION-COORDINATOR-R1.md)和[磁盘回归](../tests/test_stoneage_capture_state_lifecycle.py)分别覆盖运行状态和文件。文件替换仍使用原来的本地存储接口。未新增自动存档、备份或账号体系。

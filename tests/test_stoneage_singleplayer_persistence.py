@@ -129,6 +129,77 @@ class SinglePlayerPersistenceTests(unittest.TestCase):
         self.assertEqual(restored.character.fields["hp"], 100)
         self.assertEqual(restored.pets[PetSlot(2)].state["name"], "Stone Wolf")
 
+    def test_valid_r4_r5_roster_inventory_and_selection_bytes_stay_compatible(self):
+        # Digest generated with the accepted pre-review encoder at 6ba50b7.
+        import hashlib
+        digest = hashlib.sha256()
+        count = 0
+        for num_pets in range(6):
+            for items in (0, 1, 5, 19, 20):
+                for deaths in (0, 1, 3, 2**40):
+                    for default in [None, *range(num_pets)]:
+                        player = make_state()
+                        player.dead_pet_count = deaths
+                        pet = player.pets[PetSlot(2)]
+                        item = player.inventory[InventorySlot(3)]
+                        player.pets = {
+                            PetSlot(k): replace(
+                                pet, slot=PetSlot(k), skills=pet.skills * (k + 1),
+                                state={**pet.state, "name": "普通宠🐾" + str(k),
+                                       "debug": {"a": [0.125, 4, None, True, "石器"]}},
+                            ) for k in range(num_pets)
+                        }
+                        player.inventory = {
+                            InventorySlot(k): replace(item, slot=InventorySlot(k))
+                            for k in range(items)
+                        }
+                        player.default_pet_slot = None if default is None else PetSlot(default)
+                        data = encode_persistent_state(player)
+                        self.assertEqual(encode_persistent_state(decode_persistent_state(data)), data)
+                        digest.update(data.encode("utf-8"))
+                        count += 1
+        self.assertEqual(count, 420)
+        self.assertEqual(digest.hexdigest(),
+                         "89001e81d66ceb8fb011eb01e7ed974113066e345f2175985c5a817bf4000ae9")
+
+    def test_text_rejects_duplicate_names_and_nonfinite_tokens_at_any_depth(self):
+        state = make_state()
+        state.dead_pet_count = 3
+        data = encode_persistent_state(state)
+        self.assertIn('"dead_pet_count":3', data)
+        self.assertIn('"hp":60', data)
+        for corrupt in (
+            data.replace('"dead_pet_count":3', '"dead_pet_count":3,"dead_pet_count":0'),
+            data.replace('"hp":60', r'"hp":60,"h\u0070":0'),
+            data.replace('"hp":60', '"hp":NaN'),
+            data.replace('"hp":60', '"hp":Infinity'),
+            data.replace('"hp":60', '"hp":-Infinity'),
+            data.replace('"hp":60', '"hp":1e9999'),
+        ):
+            with self.subTest(corrupt=corrupt[-100:]), self.assertRaises(ValueError):
+                decode_persistent_state(corrupt)
+        # Names in separate records may repeat, and finite decimal metadata is valid.
+        finite = data.replace('"hp":60', '"hp":60,"ratio":1.25e-1')
+        self.assertEqual(decode_persistent_state(finite).pets[PetSlot(2)].state["ratio"], 0.125)
+
+    def test_direct_import_checks_nested_numbers_before_replacing_player(self):
+        domain = SinglePlayerHistoricalDomain(persistent=make_state())
+        initial = domain.persistent
+        before = encode_persistent_state(initial)
+        for field in ("character", "inventory", "pet", "skill"):
+            payload = dump_persistent_state(initial)
+            record = {
+                "character": payload["character"],
+                "inventory": payload["inventory"][0]["view"],
+                "pet": payload["pets"][0]["state"],
+                "skill": payload["pets"][0]["skills"][0]["view"],
+            }[field]
+            record["metadata"] = [{"score": float("inf")}]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                restore_domain_persistent_state(domain, payload)
+            self.assertIs(domain.persistent, initial)
+            self.assertEqual(encode_persistent_state(domain.persistent), before)
+
     def test_restore_replaces_only_persistent_partition(self):
         domain = SinglePlayerHistoricalDomain()
         domain.world.player_position = None

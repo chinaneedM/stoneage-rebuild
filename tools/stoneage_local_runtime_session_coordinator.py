@@ -258,16 +258,16 @@ from tools.stoneage_local_runtime_core import (
     LocalRuntimeSessionState,
     MaterializedWorldRegion,
     TransitionGateDecision,
-    decode_local_runtime_session,
+    load_local_runtime_session,
 )
 from tools.stoneage_local_runtime_save import (
     LOCAL_RUNTIME_SAVE_SCHEMA,
     LocalRuntimeSaveSnapshot,
     build_initial_occupancy_registry,
     build_local_runtime_occupancy_delta,
-    decode_local_runtime_save,
+    load_local_runtime_save,
     encode_local_runtime_save,
-    local_runtime_payload_schema,
+    parse_local_runtime_payload,
     restore_local_runtime_occupancy_registry,
 )
 from tools.stoneage_singleplayer_battle import (
@@ -1630,10 +1630,10 @@ class LocalRuntimeSessionCoordinator:
         if payload is None:
             raise KeyError(f"local save does not exist: {key}")
 
-        schema = local_runtime_payload_schema(payload)
+        schema, document = parse_local_runtime_payload(payload)
         if schema == LOCAL_RUNTIME_SAVE_SCHEMA:
-            snapshot = decode_local_runtime_save(
-                payload,
+            snapshot = load_local_runtime_save(
+                document,
                 expected_contract_id=self.profile.contract_id,
                 expected_world_profile=self.profile.runtime_world_profile,
             )
@@ -1647,8 +1647,8 @@ class LocalRuntimeSessionCoordinator:
             return session
 
         if schema == LOCAL_SESSION_SCHEMA:
-            session = decode_local_runtime_session(
-                payload,
+            session = load_local_runtime_session(
+                document,
                 expected_contract_id=self.profile.contract_id,
                 expected_world_profile=self.profile.runtime_world_profile,
             )
@@ -5240,6 +5240,14 @@ class LocalRuntimeSessionCoordinator:
             result,
         )
 
+    @staticmethod
+    def _settlement_snapshot(context: LocalRuntimeBattleContext) -> PersistentBattleState:
+        """Each projection starts from its own decoded player, never live progress."""
+        state = context.persistent_battle_state
+        if state is None:
+            raise ValueError("battle context has no persistent battle state")
+        return replace(state, session=state.session.for_snapshot_replay())
+
     def settle_persistent_defeat(
         self,
         context: LocalRuntimeBattleContext,
@@ -5261,9 +5269,7 @@ class LocalRuntimeSessionCoordinator:
     ) -> LocalRuntimeSessionState:
         """Settle terminal player escape without normal battle profit."""
 
-        state = context.persistent_battle_state
-        if state is None:
-            raise ValueError("battle context has no persistent battle state")
+        state = self._settlement_snapshot(context)
 
         encounter_runtime = getattr(self.stack, "encounter_runtime", None)
         if encounter_runtime is None:
@@ -5302,9 +5308,7 @@ class LocalRuntimeSessionCoordinator:
     ) -> LocalRuntimeSessionState:
         """Settle a terminal persistent battle into a new authoritative session."""
 
-        state = context.persistent_battle_state
-        if state is None:
-            raise ValueError("battle context has no persistent battle state")
+        state = self._settlement_snapshot(context)
 
         encounter_runtime = getattr(self.stack, "encounter_runtime", None)
         if encounter_runtime is None:
@@ -5417,9 +5421,7 @@ class LocalRuntimeSessionCoordinator:
         caller inputs so unresolved launch-era progression cannot be invented here.
         """
 
-        state = context.persistent_battle_state
-        if state is None:
-            raise ValueError("battle context has no persistent battle state")
+        state = self._settlement_snapshot(context)
 
         encounter_runtime = getattr(self.stack, "encounter_runtime", None)
         if encounter_runtime is None:

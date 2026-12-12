@@ -110,6 +110,59 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(restored.player_state.dead_pet_count, 3)
         self.assertEqual(restored.player_state.pets[slot].growth, pet.growth)
 
+    def test_nonfinite_pet_hp_does_not_replace_a_playable_disk_save(self):
+        captured, _ = self.capture(self.pet)
+        valid = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        self.coordinator.save_game("safe", valid)
+        original = self.coordinator.persistence.load("safe")
+        slot = PetSlot(0)
+        pet = valid.player_state.pets[slot]
+        for value in (float("nan"), float("inf"), float("-inf")):
+            invalid = replace(pet, state={**pet.state, "hp": value})
+            bad = replace(valid, player_state=replace(valid.player_state, pets={slot: invalid}))
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.coordinator.save_game("safe", bad)
+            self.assertEqual(self.coordinator.persistence.load("safe"), original)
+        fresh = LocalRuntimeSessionCoordinator(
+            fixtures._FakeStack(self.profile), LocalFilesystemPersistenceStore(Path(self.tmp.name)))
+        restored = fresh.continue_game("safe")
+        battle = fresh.start_group_battle(
+            restored, fresh.stack.request_encounter_group(restored, group_roll=0),
+            entry_count_roll=1, selection_rolls=(0,), birth_rolls=(self.rolls,),
+            allied_pet_slots=(0,))
+        self.assertEqual(battle.battle.allied_pets[0].hp, pet.state["hp"])
+
+    def test_ambiguous_or_nonfinite_save_rejected_before_session_restore(self):
+        from tools.stoneage_local_runtime_core import (
+            decode_local_runtime_session, encode_local_runtime_session,
+        )
+        from tools.stoneage_local_runtime_save import decode_local_runtime_save, local_runtime_payload_schema
+
+        self.session.player_state.dead_pet_count = 3
+        self.coordinator.save_game("good", self.session)
+        current = self.coordinator.persistence.load("good")
+        legacy = encode_local_runtime_session(self.session)
+        registry = self.coordinator.occupancy_registry
+        frequency = self.coordinator.encounter_frequency
+        for valid, decode in ((current, decode_local_runtime_save), (legacy, decode_local_runtime_session)):
+            self.assertIn('"dead_pet_count":3', valid)
+            hp = '"hp":' + str(self.session.player_state.character.fields["hp"])
+            self.assertIn(hp, valid)
+            for fields, raw in (
+                ("duplicate", valid.replace(
+                    '"dead_pet_count":3', r'"dead_pet_count":3,"dead_pet_cou\u006et":0')),
+                ("infinity", valid.replace(hp, '"hp":-Infinity', 1)),
+                ("overflow", valid.replace(hp, '"hp":1e999', 1)),
+            ):
+                self.coordinator.persistence.save("broken", raw)
+                for read in (decode, local_runtime_payload_schema,
+                             lambda _: self.coordinator.continue_game("broken")):
+                    with self.subTest(decoder=read, fields=fields), self.assertRaises(ValueError):
+                        read(raw)
+                self.assertIs(self.coordinator.occupancy_registry, registry)
+                self.assertIs(self.coordinator.encounter_frequency, frequency)
+        self.assertEqual(self.coordinator.continue_game("good").player_state.dead_pet_count, 3)
+
     def test_full_capture_disk_reload_reentry_and_earned_growth(self):
         # Synthetic version-bound table; no original EXP values reproduced.
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
@@ -210,7 +263,19 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(configured_pet.state['max_exp'], 900)
         self.assertEqual(configured_pet.growth, grown_pet.growth)
         coordinator.save_game('configured-grown', configured)
-        reloaded = coordinator.continue_game('configured-grown').player_state.pets[PetSlot(0)]
+        # A snapshot may be independently replayed. It must never add the
+        # previous payout to the reloaded player or write back automatically.
+        disk = coordinator.persistence.load('configured-grown')
+        fresh = LocalRuntimeSessionCoordinator(
+            fixtures._FakeStack(self.profile), LocalFilesystemPersistenceStore(Path(self.tmp.name)))
+        fresh.stack.exp_runtime = coordinator.stack.exp_runtime
+        restored_session = fresh.continue_game('configured-grown')
+        reloaded = restored_session.player_state.pets[PetSlot(0)]
+        replayed = fresh.settle_persistent_group_battle_with_recovered25_exp(
+            battle, pet_level_growth_rolls_by_slot=rolls)
+        self.assertIsNot(replayed.player_state, restored_session.player_state)
+        self.assertEqual(replayed.player_state, restored_session.player_state)
+        self.assertEqual(fresh.persistence.load('configured-grown'), disk)
         self.assertEqual(dict(reloaded.state), dict(configured_pet.state))
         self.assertEqual(reloaded.growth, configured_pet.growth)
         self.assertEqual(pet.state['exp'], 0)

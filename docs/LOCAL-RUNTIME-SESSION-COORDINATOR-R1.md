@@ -404,3 +404,14 @@ The coordinator does not change provenance classification.
 - recovered25 evidence role: `LATER_RECOVERED`.
 
 No recovered25 content is relabelled as Taiwan-v1 historical membership.
+
+## 7. 同一场战斗的结算和重试（2026-12-13，单机程序设计）
+
+复审基线 [6ba50b7](https://github.com/chinaneedM/stoneage-rebuild/commit/6ba50b70c45cc329eba85378cb45ffa9a466cc16)。下列结论来自本地受控样本，仅说明共用程序的写入行为。历史服务器结算调用的取证仍由 [PET 当前记录](https://github.com/chinaneedM/stoneage-pet/blob/main/README.md) 跟踪。
+
+- 直接操作同一份玩家数据时，原程序重复提交一次胜利，经验从 100 变成 200，模板 501 的物品由一件变成两件。重复提交战败会再次扣除魅力、调整宠物数值并重复累计死亡次数。修正后，同一场战斗的多回合结算入口共用一次提交标记。普通回合、捕获或替换会话字段保留标记。另一场战斗即使奖励和投骰完全相同，也能独立结算。
+- 把背包起始位置设为越界值 20 时，原来的拒绝发生在发放经验或扣罚之后。现在先暂存背包变化、校验默认宠物与玩家和宠物更新，再一次写入。失败保留原玩家数据和重试机会。逃跑和特殊退场仍跳过掉落。
+- 会话协调器从战前快照及战中变化构建独立副本。相同输入可用于不同成长配置的对照。重复计算不会自行写盘或叠加到读档后的玩家身上。调用方仍须选择有效的返回会话，不能拿过期快照覆盖后来的游戏进度。
+- 标记只随当前进程内的一场战斗存在。存档不保留战中对象、逐场领取记录或新字段。此处覆盖同步调用，不提供跨进程交易、断电续战或并发写档保证，也不改变通用字段更新函数和保存频率。
+
+复验见 [结算与重试](../tests/test_stoneage_group_battle_runtime.py) 和 [捕获、成长、磁盘重读和独立重算](../tests/test_stoneage_capture_state_lifecycle.py)。后续接入操作界面时，验收过期回调不会替换新进度，另测异常中断和恢复。原始战后结算、实测角色初值、可操作产品与版本认证仍需分开验收。

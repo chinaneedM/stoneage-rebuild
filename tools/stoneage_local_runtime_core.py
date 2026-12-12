@@ -28,6 +28,7 @@ from tools.stoneage_singleplayer_domain import (
 from tools.stoneage_singleplayer_persistence import (
     dump_persistent_state,
     load_persistent_state,
+    parse_save_json,
 )
 
 
@@ -367,6 +368,7 @@ def encode_local_runtime_session(state:LocalRuntimeSessionState)->str:
     return json.dumps(
         dump_local_runtime_session(state),
         ensure_ascii=False,
+        allow_nan=False,
         sort_keys=True,
         separators=(",",":"),
     )
@@ -423,7 +425,7 @@ def decode_local_runtime_session(
     expected_world_profile:str|None=None,
 )->LocalRuntimeSessionState:
     try:
-        payload=json.loads(str(data))
+        payload=parse_save_json(data)
     except json.JSONDecodeError as exc:
         raise ValueError("invalid local runtime session JSON") from exc
     if not isinstance(payload,Mapping):
