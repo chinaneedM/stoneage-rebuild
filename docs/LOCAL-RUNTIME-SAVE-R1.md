@@ -81,3 +81,12 @@ The save contract serializes mutable runtime state, not historical claims.
 This schema is independent of the persistence transport. `LocalPersistenceStore` stores opaque UTF-8 payload text; schema dispatch remains the coordinator's responsibility.
 
 R1 closes the save-state contract. Durable filesystem storage is a separate engine-neutral seam.
+
+## 8. 宠物数据读写兼容性复审（2026-12-12）
+
+[主仓 #826](https://github.com/chinaneedM/stoneage-rebuild/pull/826) 修正本地持久化丢失已结算宠物死亡次数的问题。外层存档与会话仍为 R1。以下版本号只属于内层 `stoneage.singleplayer.persistence`，属于离线参考程序的存储设计。
+
+- 读取 R1 至 R4 延续原有行为，旧文件中没有 `dead_pet_count`，从 0 继续。无法凭此找回此前遗漏的次数。
+- 计数为 0 时写出原 R4 格式，保持既有金样字节。非零时写 R5，保留 R4 的所有字段，另需一个非负整数 `dead_pet_count`。R5 需要新版读取器。R5 中如果显式写了 0，下次保存会使用 R4。旧读取器不能打开 R5。
+- 物品和宠物栏位、模板与变体编号、技能编号、成长整数、死亡次数的类型检查覆盖写入路径。无效候选在调用文件存储前失败。旧文件中的未知成长状态仍可保持为空。
+- 年代、地区、原服务器存储方式或自动保存频率均不由这一修复确定。回归见 [持久化](../tests/test_stoneage_singleplayer_persistence.py)、[战斗结算](../tests/test_stoneage_group_battle_runtime.py) 和 [捕获后磁盘往返](../tests/test_stoneage_capture_state_lifecycle.py)。
