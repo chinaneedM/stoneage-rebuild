@@ -71,4 +71,4 @@ StoneAge adaptation: governance-only candidate; effective after existing PR inte
 
 ## 2026-12-12｜日常推进和深度复审的配合
 
-[本次复审、验收实例与两种工作方式](continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md)。日常继续时直接按最新已验收的 PET 收据推进，可以只看该文末的短指引。用户提出复审时，优先检查跨步骤状态丢失、反例、来源误归、实际可操作范围与重复开销。先复现，再按影响修复并对照原结果。复审文本供参考，不另建进度账本。模型由用户选择，沿用同一套证据和验收要求。最新 PET 收据、现有授权与模块顺序保持优先。
+[本次复审、验收实例与两种工作方式](https://github.com/chinaneedM/stoneage-pet/blob/main/docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md)。日常继续时直接按最新已验收的 PET 收据推进，可以只看该文末的短指引。用户提出复审时，优先检查跨步骤状态丢失、反例、来源误归、实际可操作范围与重复开销。先复现，再按影响修复并对照原结果。复审文本供参考，不另建进度账本。模型由用户选择，沿用同一套证据和验收要求。最新 PET 收据、现有授权与模块顺序保持优先。
