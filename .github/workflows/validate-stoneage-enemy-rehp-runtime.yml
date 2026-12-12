@@ -1,7 +1,7 @@
 name: Validate StoneAge enemy ReHP runtime
 
 concurrency:
-  group: stoneage-enemy-rehp-runtime
+  group: stoneage-enemy-rehp-runtime-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 on:
