@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 from types import MappingProxyType
 
 from tools.stoneage_singleplayer_domain import (
@@ -198,6 +199,62 @@ class SinglePlayerPersistenceTests(unittest.TestCase):
             500,
         )
         self.assertIsNone(restored.default_pet_slot)
+
+    def test_r4_selection_and_growth_survive_upgrade_without_a_death_counter(self):
+        payload = dump_persistent_state(make_state())
+        self.assertEqual(payload["schema"], "stoneage.singleplayer.persistence.r4")
+        state = load_persistent_state(payload)
+        self.assertEqual(state.dead_pet_count, 0)
+        self.assertEqual(state.default_pet_slot, PetSlot(2))
+        self.assertEqual(state.pets[PetSlot(2)].growth.variable_ai, 500)
+        state.dead_pet_count = 3
+        upgraded = dump_persistent_state(state)
+        self.assertEqual(upgraded["schema"], "stoneage.singleplayer.persistence.r5")
+        self.assertEqual(load_persistent_state(upgraded).dead_pet_count, 3)
+        with self.assertRaisesRegex(ValueError, "unknown keys"):
+            load_persistent_state({**payload, "dead_pet_count": 3})
+        del upgraded["dead_pet_count"]
+        with self.assertRaisesRegex(ValueError, "missing keys"):
+            load_persistent_state(upgraded)
+
+    def test_death_counter_rejects_negative_and_noninteger_values_on_both_paths(self):
+        for bad in (True, 1.1, "2", -1, None):
+            with self.subTest(value=bad):
+                state = make_state()
+                payload = dump_persistent_state(state)
+                payload["schema"] = "stoneage.singleplayer.persistence.r5"
+                state.dead_pet_count = payload["dead_pet_count"] = bad
+                for fn, value in ((load_persistent_state, payload), (encode_persistent_state, state)):
+                    with self.assertRaisesRegex(ValueError, "dead_pet_count"):
+                        fn(value)
+
+    def test_invalid_owned_values_cannot_be_silently_normalized_before_saving(self):
+        for bad in (True, "2", 2.75):
+            for key in ("inventory", "variant", "template", "skill", "pet_rank",
+                        "alloc_point", "internal_vital", "internal_strength",
+                        "internal_toughness", "internal_dexterity", "variable_ai"):
+                with self.subTest(key=key, value=bad):
+                    state = make_state()
+                    pet = state.pets[PetSlot(2)]
+                    if key == "inventory":
+                        item = state.inventory[InventorySlot(3)]
+                        state.inventory[item.slot] = replace(item, template_id=ItemTemplateId(bad))
+                    elif key == "variant":
+                        pet = replace(pet, variant_id=EnemyVariantId(bad))
+                    elif key == "template":
+                        pet = replace(pet, template_id=PetTemplateId(bad))
+                    elif key == "skill":
+                        pet = replace(pet, skills=(replace(pet.skills[0], template_id=bad),))
+                    else:
+                        pet = replace(pet, growth=replace(pet.growth, **{key: bad}))
+                    state.pets[pet.slot] = pet
+                    with self.assertRaisesRegex(ValueError, "must be a JSON integer"):
+                        encode_persistent_state(state)
+            for cls in (InventorySlot, PetSlot):
+                with self.subTest(slot=cls, value=bad), self.assertRaises(ValueError):
+                    cls(bad)
+            with self.assertRaises(ValueError):
+                PersistentPlayerState(default_pet_slot=bad)
 
     def test_default_pet_slot_must_be_valid_or_null(self):
         payload = dump_persistent_state(make_state())

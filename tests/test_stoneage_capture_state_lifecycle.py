@@ -89,6 +89,27 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(self.session.player_state.pets, {})
         self.assertIsNone(self.context.working_persistent_state_payload)
 
+    def test_malformed_live_capture_cannot_replace_a_good_disk_save(self):
+        captured, _ = self.capture(self.pet)
+        valid = self.coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+        valid.player_state.dead_pet_count = 3
+        self.coordinator.save_game("capture", valid)
+        store = LocalFilesystemPersistenceStore(Path(self.tmp.name))
+        original = store.load("capture")
+        slot = PetSlot(0)
+        pet = valid.player_state.pets[slot]
+        for bad_pet in (replace(pet, variant_id=EnemyVariantId(700.9)),
+                        replace(pet, skills=(replace(pet.skills[0], template_id=True),)),
+                        replace(pet, growth=replace(pet.growth, internal_vital="2"))):
+            bad = replace(valid, player_state=replace(valid.player_state, pets={slot: bad_pet}))
+            with self.assertRaisesRegex(ValueError, "must be a JSON integer"):
+                self.coordinator.save_game("capture", bad)
+            self.assertEqual(store.load("capture"), original)
+        restored = LocalRuntimeSessionCoordinator(
+            fixtures._FakeStack(self.profile), store).continue_game("capture")
+        self.assertEqual(restored.player_state.dead_pet_count, 3)
+        self.assertEqual(restored.player_state.pets[slot].growth, pet.growth)
+
     def test_full_capture_disk_reload_reentry_and_earned_growth(self):
         # Synthetic version-bound table; no original EXP values reproduced.
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime

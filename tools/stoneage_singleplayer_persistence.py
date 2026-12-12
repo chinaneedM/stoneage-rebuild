@@ -33,10 +33,10 @@ LEGACY_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r1"
 PET_GROWTH_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r2"
 VARIABLE_AI_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r3"
 PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r4"
+DEATH_COUNT_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r5"
 _LEGACY_TOP_LEVEL_KEYS = {"schema", "character", "inventory", "pets"}
-_TOP_LEVEL_KEYS = {
-    "schema", "character", "inventory", "pets", "default_pet_slot"
-}
+_R4_KEYS = _LEGACY_TOP_LEVEL_KEYS | {"default_pet_slot"}
+_TOP_LEVEL_KEYS = _R4_KEYS | {"dead_pet_count"}
 
 
 def _plain_mapping(value: Mapping[str, Any], *, label: str) -> dict[str, Any]:
@@ -52,6 +52,13 @@ def _json_integer(value: Any, *, label: str) -> int:
     """Reject silent truncation/coercion of persisted numeric pet/item state."""
     if type(value) is not int:  # bool, float and string are not JSON integers.
         raise ValueError(f"{label} must be a JSON integer")
+    return value
+
+
+def _death_count(value: Any) -> int:
+    value = _json_integer(value, label="dead_pet_count")
+    if value < 0:
+        raise ValueError("dead_pet_count cannot be negative")
     return value
 
 
@@ -73,7 +80,7 @@ def dump_persistent_state(
         inventory.append(
             {
                 "slot": slot.value,
-                "template_id": item.template_id.value,
+                "template_id": _json_integer(item.template_id.value, label="item template ID"),
                 "view": _plain_mapping(item.view, label=f"inventory slot {slot.value}"),
             }
         )
@@ -85,25 +92,39 @@ def dump_persistent_state(
         pets.append(
             {
                 "slot": slot.value,
-                "variant_id": pet.variant_id.value,
-                "template_id": pet.template_id.value,
+                "variant_id": _json_integer(pet.variant_id.value, label="pet variant ID"),
+                "template_id": _json_integer(pet.template_id.value, label="pet template ID"),
                 "state": _plain_mapping(pet.state, label=f"pet slot {slot.value}"),
                 "growth": (
                     None
                     if pet.growth is None
                     else {
-                        "pet_rank": int(pet.growth.pet_rank),
-                        "alloc_point": int(pet.growth.alloc_point),
-                        "internal_vital": int(pet.growth.internal_vital),
-                        "internal_strength": int(pet.growth.internal_strength),
-                        "internal_toughness": int(pet.growth.internal_toughness),
-                        "internal_dexterity": int(pet.growth.internal_dexterity),
-                        "variable_ai": int(pet.growth.variable_ai),
+                        "pet_rank": _json_integer(
+                            pet.growth.pet_rank, label="pet rank"
+                        ),
+                        "alloc_point": _json_integer(
+                            pet.growth.alloc_point, label="pet alloc point"
+                        ),
+                        "internal_vital": _json_integer(
+                            pet.growth.internal_vital, label="pet internal_vital"
+                        ),
+                        "internal_strength": _json_integer(
+                            pet.growth.internal_strength, label="pet internal_strength"
+                        ),
+                        "internal_toughness": _json_integer(
+                            pet.growth.internal_toughness, label="pet internal_toughness"
+                        ),
+                        "internal_dexterity": _json_integer(
+                            pet.growth.internal_dexterity, label="pet internal_dexterity"
+                        ),
+                        "variable_ai": _json_integer(
+                            pet.growth.variable_ai, label="pet variable AI"
+                        ),
                     }
                 ),
                 "skills": [
                     {
-                        "template_id": int(skill.template_id),
+                        "template_id": _json_integer(skill.template_id, label="pet skill template ID"),
                         "view": _plain_mapping(
                             skill.view,
                             label=f"pet slot {slot.value} skill {skill.template_id}",
@@ -114,15 +135,19 @@ def dump_persistent_state(
             }
         )
 
+    # Keep the established R4 byte contract for the zero baseline.
+    # Only the extra counter requires an R5 reader.
+    deaths = _death_count(state.dead_pet_count)
     return {
-        "schema": PERSISTENCE_SCHEMA,
+        "schema": DEATH_COUNT_PERSISTENCE_SCHEMA if deaths else PERSISTENCE_SCHEMA,
         "character": character,
+        **({"dead_pet_count": deaths} if deaths else {}),
         "inventory": inventory,
         "pets": pets,
         "default_pet_slot": (
             None
             if state.default_pet_slot is None
-            else int(state.default_pet_slot.value)
+            else _json_integer(state.default_pet_slot.value, label="default pet slot")
         ),
     }
 
@@ -132,11 +157,11 @@ def _require_exact_top_level(
     *,
     schema: str,
 ) -> None:
-    expected = (
-        _TOP_LEVEL_KEYS
-        if schema == PERSISTENCE_SCHEMA
-        else _LEGACY_TOP_LEVEL_KEYS
-    )
+    expected = _LEGACY_TOP_LEVEL_KEYS
+    if schema == PERSISTENCE_SCHEMA:
+        expected = _R4_KEYS
+    elif schema == DEATH_COUNT_PERSISTENCE_SCHEMA:
+        expected = _TOP_LEVEL_KEYS
     keys = set(payload)
     missing = expected - keys
     extra = keys - expected
@@ -153,16 +178,21 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
         PET_GROWTH_PERSISTENCE_SCHEMA,
         VARIABLE_AI_PERSISTENCE_SCHEMA,
         PERSISTENCE_SCHEMA,
+        DEATH_COUNT_PERSISTENCE_SCHEMA,
     }:
         raise ValueError(f"unsupported persistence schema: {schema}")
     _require_exact_top_level(payload, schema=str(schema))
 
     default_pet_slot = (
         None
-        if schema != PERSISTENCE_SCHEMA or payload["default_pet_slot"] is None
+        if payload.get("default_pet_slot") is None
         else PetSlot(_json_integer(payload["default_pet_slot"], label="default pet slot"))
     )
-    state = PersistentPlayerState(default_pet_slot=default_pet_slot)
+    # R1–R4 did not carry this counter. Preserve their old zero baseline.
+    state = PersistentPlayerState(
+        default_pet_slot=default_pet_slot,
+        dead_pet_count=_death_count(payload.get("dead_pet_count", 0)),
+    )
 
     character = payload["character"]
     if character is not None:
@@ -247,10 +277,7 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
                 "internal_toughness",
                 "internal_dexterity",
             }
-            if schema in {
-                VARIABLE_AI_PERSISTENCE_SCHEMA,
-                PERSISTENCE_SCHEMA,
-            }:
+            if schema not in {LEGACY_PERSISTENCE_SCHEMA, PET_GROWTH_PERSISTENCE_SCHEMA}:
                 expected_growth_keys.add("variable_ai")
             if set(growth_row) != expected_growth_keys:
                 raise ValueError("pet growth entry has unexpected shape")
@@ -263,10 +290,7 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
                 internal_dexterity=_json_integer(growth_row["internal_dexterity"], label="pet internal_dexterity"),
                 variable_ai=(
                     _json_integer(growth_row["variable_ai"], label="pet variable AI")
-                    if schema in {
-                        VARIABLE_AI_PERSISTENCE_SCHEMA,
-                        PERSISTENCE_SCHEMA,
-                    }
+                    if schema not in {LEGACY_PERSISTENCE_SCHEMA, PET_GROWTH_PERSISTENCE_SCHEMA}
                     else 0
                 ),
             )
