@@ -1,7 +1,7 @@
 name: Validate StoneAge AttackMagic footprint
 
 concurrency:
-  group: stoneage-attack-magic-footprint
+  group: stoneage-attack-magic-footprint-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 on:

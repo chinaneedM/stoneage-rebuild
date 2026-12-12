@@ -1,6 +1,6 @@
 name: Validate StoneAge AttackMagic boundary
 concurrency:
-  group: stoneage-attack-magic-boundary
+  group: stoneage-attack-magic-boundary-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 on:
   workflow_dispatch:

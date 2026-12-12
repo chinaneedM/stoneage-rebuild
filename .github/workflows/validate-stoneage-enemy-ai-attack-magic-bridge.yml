@@ -1,7 +1,7 @@
 name: Validate StoneAge enemy AttackMagic bridge
 
 concurrency:
-  group: stoneage-enemy-ai-attack-magic-bridge
+  group: stoneage-enemy-ai-attack-magic-bridge-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 on:
