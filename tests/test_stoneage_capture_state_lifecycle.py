@@ -1,6 +1,8 @@
 """Invented full-state capture/save/reentry fixtures; no original game executes."""
+import multiprocessing
 import tempfile
 import unittest
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
@@ -23,6 +25,39 @@ from tools.stoneage_pet_growth_model import PetLevelGrowthRolls
 from tools.stoneage_player_growth_model import LEGACY_CUMULATIVE_EXP
 
 
+def _restart_coordinator(root):
+    profile = load_runtime_bootstrap_file(
+        fixtures.ROOT / "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    return LocalRuntimeSessionCoordinator(
+        fixtures._FakeStack(profile), LocalFilesystemPersistenceStore(Path(root)))
+
+
+def _select_and_save_grown_pet(root):
+    coordinator = _restart_coordinator(root)
+    loaded = coordinator.continue_game("configured-grown")
+    # Exercise R4 -> R5 with a controlled prior count and an explicit selection.
+    player = replace(loaded.player_state, default_pet_slot=PetSlot(0), dead_pet_count=3)
+    coordinator.save_game("selected", replace(loaded, player_state=player))
+
+
+def _resume_selected_pet(root):
+    coordinator = _restart_coordinator(root)
+    loaded = coordinator.continue_game("selected")
+    slot = loaded.player_state.default_pet_slot
+    request = coordinator.stack.request_encounter_group(loaded, group_roll=0)
+    battle = coordinator.start_group_battle(
+        loaded, request, entry_count_roll=1, selection_rolls=(0,),
+        birth_rolls=(_fixture_birth_rolls(),), allied_pet_slots=(slot.value,))
+    (active,) = battle.battle.allied_pets
+    coordinator.save_game("reopened", loaded)
+    return (active.source_pet_slot, active.source_template_id, active.source_variant_id,
+            active.name, active.level, active.hp, active.fixed_ai)
+
+
+def _fixture_birth_rolls():
+    return EnemyBirthRolls(1, (0, 0, 0, 0), (0, 1, 2, 3, 0, 1, 2, 3, 0, 1))
+
+
 class CaptureStateLifecycleTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -38,7 +73,7 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             hometown_ordinal=1, player_position=MapPosition(1, 0, 0),
             player_state=fixtures._battle_player_state(),
             world_flags=frozenset({'invented-capture-test'}))
-        self.rolls = EnemyBirthRolls(1, (0, 0, 0, 0), (0, 1, 2, 3, 0, 1, 2, 3, 0, 1))
+        self.rolls = _fixture_birth_rolls()
         request = self.stack.request_encounter_group(self.session, group_roll=0)
         context = self.coordinator.start_group_battle(
             self.session, request, entry_count_roll=1,
@@ -280,6 +315,27 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(reloaded.growth, configured_pet.growth)
         self.assertEqual(pet.state['exp'], 0)
         self.assertEqual(pet.state['level'], level)
+
+        self._assert_saved_pet_restart(configured, disk)
+
+    def _assert_saved_pet_restart(self, configured, disk):
+        # The children receive only the temporary directory. The writer
+        # exits before the reader starts, even on platforms supporting fork.
+        fresh = _restart_coordinator(self.tmp.name)
+        pet = configured.player_state.pets[PetSlot(0)]
+        ctx = multiprocessing.get_context("spawn")
+        with ProcessPoolExecutor(max_workers=1, mp_context=ctx) as writer:
+            writer.submit(_select_and_save_grown_pet, self.tmp.name).result(timeout=30)
+        selected_bytes = fresh.persistence.load("selected")
+        with ProcessPoolExecutor(max_workers=1, mp_context=ctx) as reader:
+            active = reader.submit(_resume_selected_pet, self.tmp.name).result(timeout=30)
+        self.assertEqual(active, (
+            0, self.pet.template_id.value, self.pet.variant_id.value, self.pet.state["name"],
+            self.pet.state["level"] + 1, 10, pet.state["ai"]))
+        self.assertEqual(fresh.persistence.load("reopened"), selected_bytes)
+        self.assertEqual(fresh.persistence.load("configured-grown"), disk)
+        self.assertEqual(fresh.continue_game("reopened").player_state, replace(
+            configured.player_state, default_pet_slot=PetSlot(0), dead_pet_count=3))
 
     def test_loaded_exp_capture_derives_threshold_and_rejects_conflict(self):
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
