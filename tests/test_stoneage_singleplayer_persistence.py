@@ -200,6 +200,89 @@ class SinglePlayerPersistenceTests(unittest.TestCase):
             self.assertIs(domain.persistent, initial)
             self.assertEqual(encode_persistent_state(domain.persistent), before)
 
+    def test_import_export_and_live_records_own_separate_nested_values(self):
+        def fields(payload):
+            return (
+                payload["character"],
+                payload["inventory"][0]["view"],
+                payload["pets"][0]["state"],
+                payload["pets"][0]["skills"][0]["view"],
+            )
+
+        source = dump_persistent_state(make_state())
+        for record in fields(source):
+            record["metadata"] = [{"selection": 0, "history": [None, -1]}]
+        player = load_persistent_state(source)
+        clean = encode_persistent_state(player)
+        snapshot = dump_persistent_state(player)
+        for record in fields(source):
+            record["metadata"][0]["selection"] = 4
+        self.assertEqual(encode_persistent_state(player), clean)
+        for record in fields(snapshot):
+            record["metadata"][0]["history"].append(3)
+        self.assertEqual(encode_persistent_state(player), clean)
+        other = dump_persistent_state(player)
+        player.character.fields["metadata"][0]["history"].append(2)
+        self.assertEqual(other["character"]["metadata"][0]["history"], [None, -1])
+        self.assertEqual(encode_persistent_state(load_persistent_state(other)), clean)
+
+    def test_non_string_keys_cannot_change_identity_during_save_or_restore(self):
+        domain = SinglePlayerHistoricalDomain(persistent=make_state())
+        initial = domain.persistent
+        before = encode_persistent_state(initial)
+        for wrong in ({87: 0}, {True: 0}, {None: 1}, {0.5: 0}, {87: -1, "87": 4}):
+            with self.subTest(keys=list(wrong)):
+                payload = dump_persistent_state(initial)
+                payload["character"]["nested"] = [wrong]
+                with self.assertRaises(ValueError):
+                    restore_domain_persistent_state(domain, payload)
+                self.assertIs(domain.persistent, initial)
+                self.assertEqual(encode_persistent_state(initial), before)
+                raw = make_state()
+                raw.character = PlayerState({"nested": (wrong,)})
+                with self.assertRaises(ValueError):
+                    encode_persistent_state(raw)
+        payload = dump_persistent_state(initial)
+        payload.update({1: 0, "unknown": 0})
+        with self.assertRaises(ValueError):
+            restore_domain_persistent_state(domain, payload)
+        self.assertIs(domain.persistent, initial)
+        cycle = []
+        cycle.append(cycle)
+        with self.assertRaises(ValueError):
+            encode_persistent_state(PersistentPlayerState(character=PlayerState({"cycle": cycle})))
+
+    def test_optional_metadata_is_independent_of_default_pet_on_disk(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+
+        # A synthetic extension key has no assigned meaning in any historic build.
+        cases = [{}] + [{"opaque": value} for value in (None, -1, 0, 1, 2, 3, 4)]
+        with TemporaryDirectory() as root:
+            store = LocalFilesystemPersistenceStore(Path(root))
+            for deaths in (0, 1):
+                for selected in (None, 0, 1, 2, 3, 4):
+                    for extension in cases:
+                        with self.subTest(deaths=deaths, selected=selected, fields=extension):
+                            state = make_state()
+                            pet = state.pets.pop(PetSlot(2))
+                            state.default_pet_slot = None
+                            if selected is not None:
+                                slot = PetSlot(selected)
+                                state.pets[slot] = replace(pet, slot=slot)
+                                state.default_pet_slot = slot
+                            state.character = PlayerState(extension)
+                            state.dead_pet_count = deaths
+                            encoded = encode_persistent_state(state)
+                            store.save("one-slot", encoded)
+                            stored = LocalFilesystemPersistenceStore(Path(root)).load("one-slot")
+                            restored = decode_persistent_state(stored)
+                            self.assertEqual(dict(restored.character.fields), extension)
+                            self.assertEqual(restored.default_pet_slot, state.default_pet_slot)
+                            self.assertEqual(restored.dead_pet_count, deaths)
+                            self.assertEqual(encode_persistent_state(restored), encoded)
+
     def test_restore_replaces_only_persistent_partition(self):
         domain = SinglePlayerHistoricalDomain()
         domain.world.player_position = None

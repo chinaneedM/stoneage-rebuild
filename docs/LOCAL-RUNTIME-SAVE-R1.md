@@ -99,3 +99,11 @@ R1 closes the save-state contract. Durable filesystem storage is a separate engi
 - 版本分派和实际恢复使用同一份解析结果。读取失败不重置现场对象与遇敌状态。失败写入保留原文件，重启后可带原宠参战。对已损坏内容不擅自选值或清零。
 - 在原 R4 和 R5 编码器上生成 420 组有效输入。组合包含 0 至 5 只宠物、每种有效默认选择和无选择、5 档背包占用、4 种死亡计数。新编码及读回重写均与原字节相同。对照摘要保存在[持久化回归](../tests/test_stoneage_singleplayer_persistence.py)中。
 - [战斗结算与失败重试](LOCAL-RUNTIME-SESSION-COORDINATOR-R1.md)和[磁盘回归](../tests/test_stoneage_capture_state_lifecycle.py)分别覆盖运行状态和文件。文件替换仍使用原来的本地存储接口。未新增自动存档、备份或账号体系。
+
+## 2026-12-13 嵌套数据隔离与可选字段
+
+在 [d10d33f](https://github.com/chinaneedM/stoneage-rebuild/commit/d10d33f6a1a2ec376bcd5286f9e16ea710be02fe) 上复现了两个读写问题。导入后改动原始字典、导出后改动快照，都会改变当前角色的嵌套数据。直接导入的数字键也可能在写成 JSON 时被转为字符串，重读后无法按原键取值。
+
+- 角色、背包物品、宠物和技能在导入及导出时分别复制嵌套容器。直接传入的对象键必须是字符串。数字字段值仍然可以是数字。无效输入在替换当前角色之前被拒绝。
+- [存档回归测试](../tests/test_stoneage_singleplayer_persistence.py)用相同临时存档位轮换写入 96 组输入，覆盖 R4、R5 两种格式，默认无选择及五个已拥有的栏位，以及扩展字段缺失、空值、-1 和 0 至 4。每次重新打开文件并检查重写字节，原 420 组兼容性摘要保持不变。
+- 这里的扩展字段仅用于测试。没有把[宠物模块记录中的第 87 项](https://github.com/chinaneedM/stoneage-pet/blob/df538158c6fe5037f4d359698937e8d69786234f/evidence/source-screen/recovered25-payout-provenance-r3-receipt.json)映射到默认宠物栏，也没有修改原有存档格式。若后续确认历史字段含义，仍需单独验证历史数据与当前存档之间的转换。
