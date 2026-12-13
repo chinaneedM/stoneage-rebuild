@@ -65,13 +65,28 @@ def parse_save_json(data: str) -> Any:
     )
 
 
+def _copy_save_value(value: Any) -> Any:
+    """Detach validated JSON containers in both directions without changing field names."""
+    if isinstance(value, dict):
+        # json.dumps silently converts numeric, boolean and null keys to strings.
+        if any(not isinstance(key, str) for key in value):
+            raise ValueError("save object keys must be strings")
+        return {key: _copy_save_value(child) for key, child in value.items()}
+    if isinstance(value, list):
+        return [_copy_save_value(child) for child in value]
+    if isinstance(value, tuple):
+        return tuple(_copy_save_value(child) for child in value)
+    return value
+
+
 def _plain_mapping(value: Mapping[str, Any], *, label: str) -> dict[str, Any]:
     out = dict(value)
     try:
+        # Validate cycles, finite numbers and supported types before descending.
         json.dumps(out, ensure_ascii=False, allow_nan=False)
-    except (TypeError, ValueError) as exc:
+        return _copy_save_value(out)
+    except (TypeError, ValueError, RecursionError) as exc:
         raise ValueError(f"{label} contains non-JSON state") from exc
-    return out
 
 
 def _json_integer(value: Any, *, label: str) -> int:
@@ -189,6 +204,8 @@ def _require_exact_top_level(
     elif schema == DEATH_COUNT_PERSISTENCE_SCHEMA:
         expected = _TOP_LEVEL_KEYS
     keys = set(payload)
+    if any(not isinstance(key, str) for key in keys):
+        raise ValueError("persistent payload keys must be strings")
     missing = expected - keys
     extra = keys - expected
     if missing:
