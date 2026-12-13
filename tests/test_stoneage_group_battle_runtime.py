@@ -591,6 +591,15 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
             result=PLAYER_WIN,
             winning_side=0,
         )
+        # The new occupant even has the same template and the same current HP.
+        slot = PetSlot(2)
+        original = self.domain.persistent.pets[slot]
+        self.domain.persistent.pets[slot] = replace(original)
+        before = encode_persistent_state(self.domain.persistent)
+        with self.assertRaisesRegex(ValueError, "changed since battle entry"):
+            self.runtime.finish_persistent_battle(terminal)
+        self.assertEqual(encode_persistent_state(self.domain.persistent), before)
+        self.domain.persistent.pets[slot] = original
         self.runtime.finish_persistent_battle(terminal)
         self.assertEqual(
             self.domain.persistent.pets[PetSlot(2)].state["hp"],

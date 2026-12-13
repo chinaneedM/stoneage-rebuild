@@ -288,6 +288,55 @@ class SinglePlayerBattleLifecycleTests(unittest.TestCase):
             result="victory", player_updates={"hp": 70}, pet_updates={2: {"hp": 59}}))
         self.assertEqual(domain.persistent.pets[PetSlot(2)].state["hp"], 59)
 
+    def test_reassigned_slot_cannot_receive_an_old_outcome(self):
+        slot = PetSlot(2)
+        for selection in ({"allied_pet_slots": (2,)}, {"ride_pet_slot": 2}):
+            domain = domain_for_battle()
+            request = encounter()
+            battle = begin_battle(domain, request, enemies=(enemy_spawn(request),), **selection)
+            player = domain.persistent.character
+            pets = domain.persistent.pets
+            original = pets.pop(slot)
+            outcome = BattleOutcome("victory", {"hp": 70}, {2: {"hp": 9}})
+            with self.assertRaises(KeyError):
+                apply_battle_outcome(domain, battle, outcome)
+            for substitute in (
+                replace(original, template_id=PetTemplateId(12)),
+                replace(original, state={**original.state, "name": "another pet"}),
+                replace(original),
+            ):
+                pets[slot] = substitute
+                with self.subTest(selection=selection, pet=substitute), self.assertRaisesRegex(
+                    ValueError, "changed since battle entry"
+                ):
+                    apply_battle_outcome(domain, battle, outcome)
+                self.assertIs(domain.persistent.character, player)
+                self.assertIs(pets[slot], substitute)
+            pets[slot] = original
+            apply_battle_outcome(domain, battle, outcome)
+            self.assertEqual(pets[slot].state["hp"], 9)
+
+    def test_snapshot_replay_requires_matching_data_and_leaves_live_pet_alone(self):
+        domain = domain_for_battle()
+        request = encounter()
+        slot = PetSlot(2)
+        battle = begin_battle(domain, request, enemies=(enemy_spawn(request),),
+                              allied_pet_slots=(2,))
+        original = domain.persistent.pets[slot]
+        other = domain_for_battle()
+        copied = other.persistent.pets[slot]
+        self.assertIsNot(copied, original)
+        outcome = BattleOutcome("victory", {}, {2: {"hp": 9}})
+        projection = battle.for_snapshot_replay()
+        other.persistent.pets[slot] = replace(copied, state={**copied.state, "hp": 2})
+        with self.assertRaisesRegex(ValueError, "changed since battle entry"):
+            apply_battle_outcome(other, projection, outcome)
+        other.persistent.pets[slot] = copied
+        apply_battle_outcome(other, projection, outcome)
+        self.assertEqual(other.persistent.pets[slot].state["hp"], 9)
+        self.assertIs(domain.persistent.pets[slot], original)
+        self.assertEqual(original.state["hp"], 60)
+
     def test_enemy_count_and_identity_cannot_exceed_encounter_boundary(self):
         domain = domain_for_battle()
         request = encounter()
