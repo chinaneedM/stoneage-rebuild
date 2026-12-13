@@ -499,7 +499,7 @@ class SinglePlayerHistoricalRuntime:
             raise ValueError("successful capture lacks captured target snapshot")
         slot,pet=self._validated_captured_pet(
             target=result.captured_target,
-            assigned_slot=int(result.resolution.assigned_pet_slot),
+            assigned_slot=result.resolution.assigned_pet_slot,
             captured_pet=captured_pet,
             staged_pets=self.domain.persistent.pets,
         )
@@ -514,7 +514,7 @@ class SinglePlayerHistoricalRuntime:
         captured_pet: PetActor,
         staged_pets: Mapping[PetSlot,PetActor],
     ) -> tuple[PetSlot,PetActor]:
-        slot=PetSlot(int(assigned_slot))
+        slot=PetSlot(assigned_slot)
         if captured_pet.slot != slot:
             raise ValueError("captured pet slot does not match source first-empty slot")
         if slot in staged_pets:
@@ -648,14 +648,15 @@ class SinglePlayerHistoricalRuntime:
                 raise ValueError(f"captured target {target_id} lacks source participant")
             if resolution.assigned_pet_slot is None:
                 raise ValueError("successful capture lacks assigned pet slot")
+            assigned = PetSlot(resolution.assigned_pet_slot)
             target = replace(participants[target_id], hp=live_hp)
             candidate = (supplied[target_id] if captured_pet_factory is None
-                         else captured_pet_factory(target, int(resolution.assigned_pet_slot)))
+                         else captured_pet_factory(target, assigned.value))
             if not isinstance(candidate, PetActor):
                 raise TypeError("capture factory must return PetActor")
             slot,pet=self._validated_captured_pet(
                 target=target,
-                assigned_slot=resolution.assigned_pet_slot,
+                assigned_slot=assigned.value,
                 captured_pet=candidate,
                 staged_pets=staged,
             )
@@ -867,7 +868,7 @@ class SinglePlayerHistoricalRuntime:
     ) -> PetSlot | None:
         if state.default_pet_slot is None:
             return None
-        slot=PetSlot(int(state.default_pet_slot))
+        slot=PetSlot(state.default_pet_slot)
         if slot not in self.domain.persistent.pets:
             raise ValueError(
                 "terminal default-pet selection references an unowned pet slot"
@@ -1214,11 +1215,11 @@ class SinglePlayerHistoricalRuntime:
                     )
 
         pet_thresholds={
-            int(slot): thresholds
+            PetSlot(slot).value: thresholds
             for slot,thresholds in (next_pet_max_exp_by_slot or {}).items()
         }
         pet_rolls={
-            int(slot): tuple(rolls)
+            PetSlot(slot).value: tuple(rolls)
             for slot,rolls in (pet_level_growth_rolls_by_slot or {}).items()
         }
 

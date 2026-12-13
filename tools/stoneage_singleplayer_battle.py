@@ -63,6 +63,10 @@ class BattleParticipant:
     capturable: bool | None = None
     capture_default: int | None = None
 
+    def __post_init__(self) -> None:
+        if self.source_pet_slot is not None:
+            PetSlot(self.source_pet_slot)
+
     def initiative(self, random_subtract: int) -> int:
         return early_action_value(self.quick, int(random_subtract))
 
@@ -243,6 +247,17 @@ def enemy_participant_from_birth(
     )
 
 
+def _owned_participant(
+    domain: SinglePlayerHistoricalDomain, slot: PetSlot, role: str
+) -> BattleParticipant:
+    pet = domain.persistent.pets.get(slot)
+    if pet is None:
+        raise KeyError(f"{role} pet slot {slot.value} is not populated")
+    if pet.slot != slot:
+        raise ValueError(f"{role} pet does not match roster slot {slot.value}")
+    return allied_pet_participant(pet)
+
+
 def _allied_battle_participants(
     domain: SinglePlayerHistoricalDomain,
     allied_pet_slots: Sequence[int],
@@ -250,13 +265,11 @@ def _allied_battle_participants(
     allies = []
     seen_slots: set[int] = set()
     for raw_slot in allied_pet_slots:
-        slot = PetSlot(int(raw_slot))
+        slot = PetSlot(raw_slot)
         if slot.value in seen_slots:
             raise ValueError(f"duplicate allied pet slot {slot.value}")
         seen_slots.add(slot.value)
-        if slot not in domain.persistent.pets:
-            raise KeyError(f"allied pet slot {slot.value} is not populated")
-        allies.append(allied_pet_participant(domain.persistent.pets[slot]))
+        allies.append(_owned_participant(domain, slot, "allied"))
     return tuple(allies)
 
 
@@ -272,10 +285,7 @@ def _ride_pet_reward_recipient(
     """
     if ride_pet_slot is None:
         return None
-    slot=PetSlot(int(ride_pet_slot))
-    if slot not in domain.persistent.pets:
-        raise KeyError(f"ride pet slot {slot.value} is not populated")
-    return allied_pet_participant(domain.persistent.pets[slot])
+    return _owned_participant(domain, PetSlot(ride_pet_slot), "ride")
 
 
 def begin_group_battle(
@@ -431,28 +441,30 @@ def apply_battle_outcome(
         )
     )
 
+    # Validate before combining the maps. Coercion can collapse two keys.
     pet_state_updates = {
-        int(raw_slot): updates
+        PetSlot(raw_slot): updates
         for raw_slot, updates in outcome.pet_updates.items()
     }
     pet_growth_updates = {
-        int(raw_slot): growth
+        PetSlot(raw_slot): growth
         for raw_slot, growth in (outcome.pet_growth_updates or {}).items()
     }
     staged_pets = dict(domain.persistent.pets)
-    for raw_slot in sorted(set(pet_state_updates) | set(pet_growth_updates)):
-        slot = PetSlot(raw_slot)
+    for slot in sorted(set(pet_state_updates) | set(pet_growth_updates)):
         if slot not in staged_pets:
             raise KeyError(f"battle outcome references missing pet slot {slot.value}")
         pet = staged_pets[slot]
+        if pet.slot != slot:
+            raise ValueError(f"battle outcome pet does not match roster slot {slot.value}")
         next_state = pet.state
-        if raw_slot in pet_state_updates:
+        if slot in pet_state_updates:
             next_state = _updated_existing_fields(
                 pet.state,
-                pet_state_updates[raw_slot],
+                pet_state_updates[slot],
                 subject=f"pet slot {slot.value}",
             )
-        next_growth = pet_growth_updates.get(raw_slot, pet.growth)
+        next_growth = pet_growth_updates.get(slot, pet.growth)
         if next_growth is not None and not isinstance(next_growth, PetGrowthState):
             raise TypeError("pet growth update must be PetGrowthState or null")
         staged_pets[slot] = replace(
