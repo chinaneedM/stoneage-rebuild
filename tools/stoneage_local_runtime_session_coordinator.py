@@ -2045,10 +2045,8 @@ class LocalRuntimeSessionCoordinator:
             domain,
             encounter,
             enemies=tuple(row.participant for row in spawned),
-            allied_pet_slots=tuple(int(x) for x in allied_pet_slots),
-            ride_pet_slot=(
-                None if ride_pet_slot is None else int(ride_pet_slot)
-            ),
+            allied_pet_slots=allied_pet_slots,
+            ride_pet_slot=ride_pet_slot,
         )
         return LocalRuntimeBattleContext(
             contract_id=session.contract_id,

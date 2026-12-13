@@ -4701,9 +4701,7 @@ class LocalRuntimeSessionCoordinatorTests(unittest.TestCase):
             world_flags=frozenset({"ride-pet-progression"}),
         )
         group = self.stack.request_encounter_group(session, group_roll=0)
-        context = self.coordinator.start_group_battle(
-            session,
-            group,
+        options = dict(
             entry_count_roll=1,
             selection_rolls=(0,),
             birth_rolls=(
@@ -4715,8 +4713,12 @@ class LocalRuntimeSessionCoordinatorTests(unittest.TestCase):
                     ),
                 ),
             ),
-            ride_pet_slot=0,
         )
+        for bad in (False, 0.0, 0.9, "0"):
+            for selection in ({"ride_pet_slot": bad}, {"allied_pet_slots": (bad,)}):
+                with self.subTest(selection=selection), self.assertRaises(ValueError):
+                    self.coordinator.start_group_battle(session, group, **options, **selection)
+        context = self.coordinator.start_group_battle(session, group, **options, ride_pet_slot=0)
         enemy = replace(
             context.battle.enemies[0],
             hp=1,

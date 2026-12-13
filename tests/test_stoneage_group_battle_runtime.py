@@ -528,6 +528,38 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
         self.assertEqual(pet.state["hp"],60)
         self.assertEqual(pet.growth.variable_ai,0)
 
+    def test_invalid_pet_selection_and_growth_keys_fail_before_settlement(self):
+        self.domain.persistent.pets[PetSlot(2)] = allied_pet()
+        request = self.domain.request_encounter_group(group_roll=0)
+        spawned = self.runtime.spawn_group_enemies(
+            request, templates=self.templates, entry_count_roll=1,
+            selection_rolls=(0,), birth_rolls=(self.birth_rolls()[0],))
+        battle = self.runtime.start_group_battle(
+            request, spawned_enemies=spawned, allied_pet_slots=(2,))
+        enemy = battle.enemies[0].participant_id
+        state = self.runtime.start_persistent_battle_state(
+            battle, slots={"player": 0, "pet:2": 1, enemy: 10})
+        terminal = replace(state, phase=FINISHED, result=PLAYER_WIN, winning_side=0,
+                           default_pet_slot=2, hp_by_participant_id=MappingProxyType(
+                               {"player": 73, "pet:2": 21, enemy: 0}))
+        before = encode_persistent_state(self.domain.persistent)
+        for bad in ("2", 2.0, 2.9):
+            with self.subTest(default=bad), self.assertRaises(ValueError):
+                replace(state, default_pet_slot=bad)
+            for target in ("next_pet_max_exp_by_slot", "pet_level_growth_rolls_by_slot"):
+                with self.subTest(target=target, key=bad), self.assertRaises(ValueError):
+                    self.runtime.finish_persistent_battle_with_progression(
+                        terminal, player_exp_profile=LEGACY_CUMULATIVE_EXP,
+                        next_player_max_exp_by_level={}, pet_exp_profile=LEGACY_CUMULATIVE_EXP,
+                        **{target: {bad: {}}})
+                self.assertEqual(encode_persistent_state(self.domain.persistent), before)
+        self.runtime.finish_persistent_battle_with_progression(
+            terminal, player_exp_profile=LEGACY_CUMULATIVE_EXP,
+            next_player_max_exp_by_level={}, pet_exp_profile=LEGACY_CUMULATIVE_EXP,
+            next_pet_max_exp_by_slot={2: {}}, pet_level_growth_rolls_by_slot={2: ()})
+        self.assertEqual(self.domain.persistent.default_pet_slot, PetSlot(2))
+        self.assertEqual(self.domain.persistent.pets[PetSlot(2)].state["hp"], 21)
+
     def test_terminal_ride_pet_hp_settles_from_nonentry_runtime(self):
         self.domain.persistent.pets[PetSlot(2)] = allied_pet()
         request = self.domain.request_encounter_group(group_roll=0)
@@ -1206,6 +1238,12 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
             skills=(),
             growth=None,
         )
+        for invalid in (False, 0.0, 0.9, "0"):
+            with self.subTest(assigned=invalid), self.assertRaises(ValueError):
+                self.runtime._validated_captured_pet(
+                    target=enemy_actor, assigned_slot=invalid,
+                    captured_pet=captured, staged_pets=self.domain.persistent.pets)
+            self.assertEqual(self.domain.persistent.pets, {})
         result=self.runtime.resolve_persistent_capture(
             state,
             attacker_id="player",

@@ -147,6 +147,7 @@ from tools.stoneage_battle_status_model import (
     BaseStatusTurnRolls,
 )
 from tools.stoneage_singleplayer_battle import BattleParticipant, BattleSession
+from tools.stoneage_singleplayer_domain import PetSlot
 
 
 ACTIVE = "active"
@@ -242,9 +243,7 @@ class PersistentBattleState:
         if self.default_pet_slot is None:
             normalized_default_pet_slot=None
         else:
-            normalized_default_pet_slot=int(self.default_pet_slot)
-            if not 0 <= normalized_default_pet_slot < 5:
-                raise ValueError("default pet roster slot must be in 0..4")
+            normalized_default_pet_slot = PetSlot(self.default_pet_slot).value
             matches=[
                 str(pet.participant_id)
                 for pet in self.session.allied_pets

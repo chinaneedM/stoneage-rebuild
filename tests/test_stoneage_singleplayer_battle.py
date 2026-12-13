@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 from types import MappingProxyType
 
 from tools.stoneage_singleplayer_battle import (
@@ -248,6 +249,44 @@ class SinglePlayerBattleLifecycleTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             begin_battle(domain, request, enemies=())
+
+    def test_pet_selection_rejects_coercion_and_inconsistent_owner_records(self):
+        domain = domain_for_battle()
+        request = encounter()
+        enemies = (enemy_spawn(request),)
+        for raw in (True, False, 2.0, 2.9, "2", -1, 5):
+            for selection in ({"allied_pet_slots": (raw,)}, {"ride_pet_slot": raw}):
+                with self.subTest(selection=selection), self.assertRaises(ValueError):
+                    begin_battle(domain, request, enemies=enemies, **selection)
+        slot = PetSlot(2)
+        domain.persistent.pets[slot] = replace(domain.persistent.pets[slot], slot=PetSlot(1))
+        for selection in ({"allied_pet_slots": (2,)}, {"ride_pet_slot": 2}):
+            with self.subTest(selection=selection), self.assertRaises(ValueError):
+                begin_battle(domain, request, enemies=enemies, **selection)
+
+    def test_invalid_slot_cannot_redirect_a_pet_update_or_commit_player_changes(self):
+        domain = domain_for_battle()
+        request = encounter()
+        battle = begin_battle(domain, request, enemies=(enemy_spawn(request),),
+                              allied_pet_slots=(2,))
+        player, pet = domain.persistent.character, domain.persistent.pets[PetSlot(2)]
+        cases = [({2: {"hp": 59}, "2": {"hp": 1}}, {})]
+        for raw in ("2", 2.9, 2.0, True, False):
+            cases.append(({raw: {"hp": 1}}, {}))
+            cases.append(({}, {raw: pet.growth}))
+        for updates, growth in cases:
+            outcome = BattleOutcome(result="victory", player_updates={"hp": 1},
+                                    pet_updates=updates, pet_growth_updates=growth)
+            with self.subTest(keys=list(updates), growth=list(growth)), self.assertRaises(ValueError):
+                apply_battle_outcome(domain, battle, outcome)
+            self.assertIs(domain.persistent.character, player)
+            self.assertIs(domain.persistent.pets[PetSlot(2)], pet)
+        for bad in ("2", 2.9, False):
+            with self.subTest(source=bad), self.assertRaises(ValueError):
+                replace(battle.allied_pets[0], source_pet_slot=bad)
+        apply_battle_outcome(domain, battle, BattleOutcome(
+            result="victory", player_updates={"hp": 70}, pet_updates={2: {"hp": 59}}))
+        self.assertEqual(domain.persistent.pets[PetSlot(2)].state["hp"], 59)
 
     def test_enemy_count_and_identity_cannot_exceed_encounter_boundary(self):
         domain = domain_for_battle()
