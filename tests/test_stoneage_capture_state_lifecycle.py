@@ -434,6 +434,56 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             states = reader.submit(_read_saved_players, self.tmp.name, tuple(reopens)).result(timeout=30)
         self.assertEqual(states, reopens)
 
+    def test_identical_thresholds_do_not_authorize_a_different_saved_exp_profile(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        from tools.stoneage_player_growth_model import PER_LEVEL_EXP
+        from tools.stoneage_singleplayer_battle import LOCAL_EXP_PROFILE
+
+        app, start = self._capture_and_reload()
+        old_bytes = app.persistence.load("capture")
+        slot = PetSlot(0)
+        level = start.player_state.pets[slot].state["level"]
+        values = [0] + [900] * (level + 2)
+        values[level] = 100
+        table = Recovered25ExpRuntime(tuple(values), "synthetic-test")
+        battle, rank = self._earn(app, start, award=100)
+        rolls = {0: (PetLevelGrowthRolls((0,1,2,3,0,1,2,3,0,1), rank),)}
+
+        def settle(coordinator, context, profile, growth):
+            if profile == PER_LEVEL_EXP:
+                coordinator.stack.exp_runtime = table
+                return coordinator.settle_persistent_group_battle_with_recovered25_exp(
+                    context, pet_level_growth_rolls_by_slot=growth)
+            return coordinator.settle_persistent_group_battle_with_progression(
+                context, player_exp_profile=LEGACY_CUMULATIVE_EXP, next_player_max_exp_by_level={},
+                pet_exp_profile=LEGACY_CUMULATIVE_EXP,
+                next_pet_max_exp_by_slot={0: {level + 1: 900}}, pet_level_growth_rolls_by_slot=growth)
+
+        for profile, other, initial in ((LEGACY_CUMULATIVE_EXP, PER_LEVEL_EXP, 100),
+                                        (PER_LEVEL_EXP, LEGACY_CUMULATIVE_EXP, 0)):
+            with self.subTest(profile=profile):
+                first = settle(app, battle, profile, rolls)
+                app.save_game(profile, first)
+                saved = app.persistence.load(profile)
+                fresh = _restart_coordinator(self.tmp.name)
+                loaded = fresh.continue_game(profile)
+                current = loaded.player_state.pets[slot].state
+                self.assertEqual((current["level"], current["exp"], current["max_exp"]),
+                                 (level + 1, initial, 900))
+                self.assertEqual(current[LOCAL_EXP_PROFILE], profile)
+                self.assertNotIn(LOCAL_EXP_PROFILE, loaded.player_state.character.fields)
+                second, _ = self._earn(fresh, loaded, award=1)
+                with self.assertRaisesRegex(ValueError, "pet slot 0.*EXP profile"):
+                    settle(fresh, second, other, {})
+                self.assertEqual(fresh.persistence.load(profile), saved)
+                self.assertEqual(loaded.player_state, first.player_state)
+                retried = settle(fresh, second, profile, {})
+                self.assertEqual(retried.player_state.pets[slot].state["exp"], initial + 1)
+                self.assertEqual(retried.player_state.character, first.player_state.character)
+        # Original unlabelled data remains readable and untouched after both projections.
+        self.assertEqual(app.persistence.load("capture"), old_bytes)
+        self.assertEqual(app.continue_game("capture").player_state, start.player_state)
+
     def test_recovered_exp_refuses_lossy_fields_from_reopened_pet(self):
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
 

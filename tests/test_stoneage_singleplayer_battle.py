@@ -337,6 +337,46 @@ class SinglePlayerBattleLifecycleTests(unittest.TestCase):
         self.assertIs(domain.persistent.pets[slot], original)
         self.assertEqual(original.state["hp"], 60)
 
+    def test_player_and_pet_exp_profiles_are_independent_and_applied_atomically(self):
+        from tools.stoneage_singleplayer_battle import LOCAL_EXP_PROFILE
+        from tools.stoneage_player_growth_model import LEGACY_CUMULATIVE_EXP, PER_LEVEL_EXP
+        from tools.stoneage_singleplayer_persistence import encode_persistent_state
+
+        domain = domain_for_battle()
+        request = encounter()
+        slot = PetSlot(2)
+        battle = begin_battle(domain, request, enemies=(enemy_spawn(request),),
+                              allied_pet_slots=(2,))
+        outcome = BattleOutcome(
+            "victory", {"exp": 10}, {2: {"exp": 5}},
+            player_exp_profile=LEGACY_CUMULATIVE_EXP, pet_exp_profile=PER_LEVEL_EXP)
+        self.assertNotIn(LOCAL_EXP_PROFILE, domain.persistent.character.fields)
+        self.assertNotIn(LOCAL_EXP_PROFILE, domain.persistent.pets[slot].state)
+        applied = apply_battle_outcome(domain, battle, outcome)
+        self.assertEqual(applied.player.fields[LOCAL_EXP_PROFILE], LEGACY_CUMULATIVE_EXP)
+        self.assertEqual(applied.pets[slot].state[LOCAL_EXP_PROFILE], PER_LEVEL_EXP)
+        before = encode_persistent_state(domain.persistent)
+        retry = replace(outcome, player_updates={"exp": 20}, pet_updates={2: {"exp": 10}})
+        for invalid in (
+            replace(retry, player_exp_profile=PER_LEVEL_EXP),
+            replace(retry, pet_exp_profile=LEGACY_CUMULATIVE_EXP),
+            replace(retry, pet_exp_profile="unknown"),
+            replace(retry, player_updates={LOCAL_EXP_PROFILE: PER_LEVEL_EXP}),
+            replace(retry, pet_updates={2: {LOCAL_EXP_PROFILE: LEGACY_CUMULATIVE_EXP}}),
+        ):
+            with self.assertRaisesRegex(ValueError, "EXP profile"):
+                apply_battle_outcome(domain, battle, invalid)
+            self.assertEqual(encode_persistent_state(domain.persistent), before)
+        updated = apply_battle_outcome(domain, battle, retry)
+        self.assertEqual(updated.player.fields["exp"], 20)
+        self.assertEqual(updated.pets[slot].state["exp"], 10)
+        # Unrelated updates do not reinterpret either recipient's previous award.
+        hp_only = replace(outcome, player_updates={"hp": 75}, pet_updates={2: {"hp": 20}},
+                          player_exp_profile=PER_LEVEL_EXP, pet_exp_profile=LEGACY_CUMULATIVE_EXP)
+        after = apply_battle_outcome(domain, battle, hp_only)
+        self.assertEqual(after.player.fields[LOCAL_EXP_PROFILE], LEGACY_CUMULATIVE_EXP)
+        self.assertEqual(after.pets[slot].state[LOCAL_EXP_PROFILE], PER_LEVEL_EXP)
+
     def test_enemy_count_and_identity_cannot_exceed_encounter_boundary(self):
         domain = domain_for_battle()
         request = encounter()

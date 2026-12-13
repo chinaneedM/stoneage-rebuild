@@ -1418,6 +1418,8 @@ class SinglePlayerHistoricalRuntime:
                 player_updates=player_updates,
                 pet_updates=pet_updates,
                 pet_growth_updates=pet_growth_updates,
+                player_exp_profile=player_exp_profile,
+                pet_exp_profile=pet_exp_profile,
             ),
         )
 
