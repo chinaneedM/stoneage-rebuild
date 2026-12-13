@@ -5373,7 +5373,12 @@ class LocalRuntimeSessionCoordinator:
         by_slot = {int(slot.value): pet for slot, pet in working.pets.items()}
 
         def check_threshold(fields, label):
-            if int(fields["max_exp"]) != exp.threshold(int(fields["level"])):
+            # Coercion here could silently move a recipient across the saved
+            # level boundary. Only check recipients of this table-based award.
+            for field in ("level", "exp", "max_exp"):
+                if type(fields.get(field)) is not int:
+                    raise ValueError(f"{label} saved {field} must be an integer")
+            if fields["max_exp"] != exp.threshold(fields["level"]):
                 raise ValueError(f"{label} saved EXP threshold differs from recovered25 table")
 
         if int(state.hp_by_participant_id[player_id]) > 0:

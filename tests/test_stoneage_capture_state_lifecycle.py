@@ -7,7 +7,7 @@ from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
 import tests.test_stoneage_local_runtime_session_coordinator as fixtures
-from tools.stoneage_battle_core_model import BattleCaptureInputs
+from tools.stoneage_battle_core_model import BattleCaptureInputs, BattleDropItem, DropAllocationRoll
 from tools.stoneage_battle_round_model import (
     BATTLE_COM_ATTACK, BATTLE_COM_CAPTURE, BATTLE_COM_WAIT, BattleCommand,
     BattleCombatProfile, OrdinaryAttackRolls, OrdinaryCaptureContext, OrdinaryCaptureRolls,
@@ -17,7 +17,7 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_runtime_bootstrap_file
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
 from tools.stoneage_singleplayer_domain import (
-    EnemyVariantId, MapPosition, PetActor, PetGrowthState, PetSkill,
+    EnemyVariantId, InventoryItem, InventorySlot, ItemTemplateId, MapPosition, PetActor, PetGrowthState, PetSkill,
     PetSlot, PetTemplateId, SinglePlayerHistoricalDomain,
 )
 from tools.stoneage_singleplayer_runtime import SinglePlayerHistoricalRuntime
@@ -30,6 +30,13 @@ def _restart_coordinator(root):
         fixtures.ROOT / "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     return LocalRuntimeSessionCoordinator(
         fixtures._FakeStack(profile), LocalFilesystemPersistenceStore(Path(root)))
+
+
+def _read_saved_players(root, keys):
+    from tools.stoneage_singleplayer_persistence import encode_persistent_state
+
+    coordinator = _restart_coordinator(root)
+    return {key: encode_persistent_state(coordinator.continue_game(key).player_state) for key in keys}
 
 
 def _select_and_save_grown_pet(root):
@@ -198,7 +205,7 @@ class CaptureStateLifecycleTests(unittest.TestCase):
                 self.assertIs(self.coordinator.encounter_frequency, frequency)
         self.assertEqual(self.coordinator.continue_game("good").player_state.dead_pet_count, 3)
 
-    def test_full_capture_disk_reload_reentry_and_earned_growth(self):
+    def _capture_and_reload(self):
         # Synthetic version-bound table; no original EXP values reproduced.
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
         level = self.pet.state['level']
@@ -226,15 +233,21 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(pet.growth, self.pet.growth)
         self.assertIsNone(restored.player_state.default_pet_slot)
         self.assert_atomic()
+        return coordinator, restored
+
+    def _earn(self, coordinator, restored, *, award=None, drops=()):
+        pet = restored.player_state.pets[PetSlot(0)]
         request = coordinator.stack.request_encounter_group(restored, group_roll=0)
         battle = coordinator.start_group_battle(
             restored, request, entry_count_roll=1, selection_rolls=(0,),
             birth_rolls=(self.rolls,), allied_pet_slots=(0,))
         self.assertEqual(battle.battle.allied_pets[0].hp, 10)
-        # The next enemy uses the existing fixture's reward EXP=100.
+        # The original test uses the fixture's default 100 EXP without overrides.
         # A low-HP opponent makes one deterministic nonlethal-to-pet attack
         # enough to test the real kill/profit pipeline.
         enemy = replace(battle.battle.enemies[0], hp=1, max_hp=1, defense=0, quick=1)
+        if award is not None:
+            enemy = replace(enemy, reward_exp=award, reward_items=drops)
         enemy_id = enemy.participant_id
         battle = coordinator.begin_persistent_group_battle(
             replace(battle, battle=replace(battle.battle, enemies=(enemy,))),
@@ -251,13 +264,21 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             attack_rolls={'pet:0': OrdinaryAttackRolls(
                 critical_roll_1_10000=10000, damage_roll=0,
                 dodge_roll_1_10000=10000, minimum_damage_roll_0_1=1)},
+            drop_rolls_by_enemy_id=({enemy_id: tuple(DropAllocationRoll(0) for _ in drops)}
+                                    if drops else None),
             defense_profile='newpower_70pct')
         terminal = reward.after
         self.assertEqual((terminal.phase, terminal.result), ('finished', 'victory'))
-        self.assertEqual(terminal.pending_exp_by_participant_id['pet:0'], 100)
+        self.assertEqual(terminal.pending_exp_by_participant_id['pet:0'], 100 if award is None else award)
         self.assertEqual(terminal.pending_exp_by_participant_id['player'], 0)
         self.assertEqual(terminal.pending_pet_variable_ai_by_participant_id['pet:0'], 1)
         rank_roll = (450, 470, 490, 510, 530, 550)[pet.growth.pet_rank]
+        return battle, rank_roll
+
+    def test_full_capture_disk_reload_reentry_and_earned_growth(self):
+        coordinator, restored = self._capture_and_reload()
+        battle, rank_roll = self._earn(coordinator, restored)
+        pet = restored.player_state.pets[PetSlot(0)]
         grown = coordinator.settle_persistent_group_battle_with_progression(
             battle,
             player_exp_profile=LEGACY_CUMULATIVE_EXP, next_player_max_exp_by_level={},
@@ -317,6 +338,127 @@ class CaptureStateLifecycleTests(unittest.TestCase):
         self.assertEqual(pet.state['level'], level)
 
         self._assert_saved_pet_restart(configured, disk)
+
+    def test_pet_experience_and_inventory_survive_failed_write_and_retry(self):
+        from unittest.mock import patch
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        from tools.stoneage_singleplayer_persistence import encode_persistent_state
+
+        reopens = {}
+        for award in (99, 100, 101):
+            with self.subTest(award=award):
+                carried = {InventorySlot(k): InventoryItem(InventorySlot(k), ItemTemplateId(200 + k),
+                                                           {"name": f"held-{k}"}) for k in (5, 7)}
+                item = BattleDropItem("fixture", 501, {"name": "test drop"})
+                app, captured = self._capture_and_reload()
+                original = replace(captured.player_state, inventory=carried)
+                baseline = replace(captured, player_state=original)
+                battle, rank = self._earn(app, baseline, award=award, drops=(item,))
+                pet = original.pets[PetSlot(0)]
+                level = pet.state["level"]
+                key = f"same-slot-{award}"
+                app.save_game(key, baseline)
+                clean = app.persistence.load(key)
+                old_player = encode_persistent_state(original)
+                pending = battle.persistent_battle_state
+                self.assertEqual(pending.pending_drop_items_by_player_entry_id["player"], (item,))
+                self.assertEqual(original.character.fields["gold"], 101)
+                self.assertEqual(original.character.fields["exp"], 0)
+                self.assertEqual(pet.state["exp"], 0)
+                self.assertEqual(set(original.inventory), {InventorySlot(5), InventorySlot(7)})
+
+                rolls = {0: (PetLevelGrowthRolls((0,1,2,3,0,1,2,3,0,1), rank),)} if award >= 100 else {}
+                legacy = app.settle_persistent_group_battle_with_progression(
+                    battle, player_exp_profile=LEGACY_CUMULATIVE_EXP,
+                    next_player_max_exp_by_level={}, pet_exp_profile=LEGACY_CUMULATIVE_EXP,
+                    next_pet_max_exp_by_slot={0: {level + 1: 900}},
+                    pet_level_growth_rolls_by_slot=rolls)
+                self.assertEqual(legacy.player_state.pets[PetSlot(0)].state["exp"], award)
+
+                def settle(threshold):
+                    values = [0] + [900] * (level + 2)
+                    values[level] = threshold
+                    app.stack.exp_runtime = Recovered25ExpRuntime(tuple(values), "synthetic-test")
+                    return app.settle_persistent_group_battle_with_recovered25_exp(
+                        battle, pet_level_growth_rolls_by_slot=rolls)
+
+                with self.assertRaisesRegex(ValueError, "saved EXP threshold differs"):
+                    settle(99)
+                self.assertEqual(app.persistence.load(key), clean)
+                self.assertEqual(encode_persistent_state(original), old_player)
+                earned = settle(100)
+                result = earned.player_state
+                self.assertEqual(result.character.fields["gold"], 101)
+                self.assertEqual(result.character.fields["exp"], 0)
+                self.assertEqual(set(result.inventory), {InventorySlot(k) for k in (5, 6, 7)})
+                for slot in carried:
+                    self.assertEqual(result.inventory[slot], carried[slot])
+                self.assertEqual(result.inventory[InventorySlot(6)].template_id.value, 501)
+                current = result.pets[PetSlot(0)]
+                self.assertEqual((current.state["level"], current.state["exp"], current.state["max_exp"]),
+                                 (level, 99, 100) if award == 99 else (level + 1, award - 100, 900))
+                self.assertEqual(current.skills, pet.skills)
+                self.assertEqual(current.growth, legacy.player_state.pets[PetSlot(0)].growth)
+                self.assertEqual((current.variant_id, current.template_id), (pet.variant_id, pet.template_id))
+                self.assertEqual((current.state["hp"], current.state["mp"]), (10, 17))
+                self.assertEqual(current.growth.variable_ai, 1 if award == 99 else 501)
+                self.assertEqual(encode_persistent_state(original), old_player)
+
+                # Fail after the temporary file was flushed, before replacing the previous save.
+                files = set(Path(self.tmp.name).iterdir())
+                with patch("tools.stoneage_local_filesystem_persistence.os.replace",
+                           side_effect=OSError("fixture interruption")):
+                    with self.assertRaisesRegex(OSError, "fixture interruption"):
+                        app.save_game(key, earned)
+                self.assertEqual(set(Path(self.tmp.name).iterdir()), files)
+                self.assertEqual(app.persistence.load(key), clean)
+                self.assertEqual(_restart_coordinator(self.tmp.name).continue_game(key).player_state, original)
+                self.assertEqual(pending.pending_drop_items_by_player_entry_id["player"], (item,))
+                replay = settle(100)
+                self.assertEqual(replay.player_state, result)
+                app.save_game(key, replay)
+                fresh = _restart_coordinator(self.tmp.name)
+                restored = fresh.continue_game(key)
+                self.assertEqual(restored.player_state, result)
+                reopens[key] = encode_persistent_state(result)
+                self.assertEqual(encode_persistent_state(restored.player_state), reopens[key])
+                request = fresh.stack.request_encounter_group(restored, group_roll=0)
+                again = fresh.start_group_battle(restored, request, entry_count_roll=1, selection_rolls=(0,),
+                                                 birth_rolls=(self.rolls,), allied_pet_slots=(0,))
+                active, = again.battle.allied_pets
+                self.assertEqual((active.source_pet_slot, active.source_variant_id, active.level, active.hp),
+                                 (0, current.variant_id.value, current.state["level"], 10))
+
+        # One new process sees only a directory and the slot names.
+        with ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context("spawn")) as reader:
+            states = reader.submit(_read_saved_players, self.tmp.name, tuple(reopens)).result(timeout=30)
+        self.assertEqual(states, reopens)
+
+    def test_recovered_exp_refuses_lossy_fields_from_reopened_pet(self):
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+
+        app, session = self._capture_and_reload()
+        original = session.player_state.pets[PetSlot(0)]
+        level = original.state["level"]
+        thresholds = [0] + [900] * (level + 2)
+        thresholds[level] = 100
+        app.stack.exp_runtime = Recovered25ExpRuntime(tuple(thresholds), "synthetic-test")
+        for field, value in (("max_exp", 100.9), ("max_exp", "100"), ("level", level + 0.9),
+                             ("level", str(level)), ("exp", 0.9), ("exp", False)):
+            with self.subTest(field=field, value=value):
+                changed = replace(original, state={**original.state, field: value})
+                player = replace(session.player_state, pets={PetSlot(0): changed})
+                app.save_game("bad-number", replace(session, player_state=player))
+                disk = app.persistence.load("bad-number")
+                reopened = app.continue_game("bad-number")
+                battle, rank = self._earn(app, reopened, award=100)
+                rolls = {0: (PetLevelGrowthRolls((0,1,2,3,0,1,2,3,0,1), rank),)}
+                with self.assertRaisesRegex(ValueError, f"pet slot 0.*{field}.*integer"):
+                    app.settle_persistent_group_battle_with_recovered25_exp(
+                        battle, pet_level_growth_rolls_by_slot=rolls)
+                self.assertEqual(app.persistence.load("bad-number"), disk)
+                self.assertEqual(reopened.player_state, player)
+        self.assertEqual(app.continue_game("capture").player_state, session.player_state)
 
     def _assert_saved_pet_restart(self, configured, disk):
         # The children receive only the temporary directory. The writer
