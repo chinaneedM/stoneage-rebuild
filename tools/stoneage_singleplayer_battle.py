@@ -20,6 +20,7 @@ from tools.stoneage_battle_core_model import (
     effective_defense_preserved_old,
     physical_base_damage,
 )
+from tools.stoneage_player_growth_model import EXP_PROFILES
 from tools.stoneage_singleplayer_domain import (
     EncounterRequest,
     GroupEncounterRequest,
@@ -39,6 +40,9 @@ from tools.stoneage_tw10_25_encounter_bridge import EnemyVariantBridge
 
 PLAYER_SIDE = "player"
 ENEMY_SIDE = "enemy"
+# Optional local provenance in the existing extensible state dictionaries.
+# Never infer it from a threshold, slot number or historical field.
+LOCAL_EXP_PROFILE = "_local_exp_profile"
 
 
 @dataclass(frozen=True)
@@ -129,6 +133,8 @@ class BattleOutcome:
     player_updates: Mapping[str, Any]
     pet_updates: Mapping[int, Mapping[str, Any]]
     pet_growth_updates: Mapping[int, PetGrowthState] | None = None
+    player_exp_profile: str | None = None
+    pet_exp_profile: str | None = None
 
 
 @dataclass(frozen=True)
@@ -436,12 +442,21 @@ def _updated_existing_fields(
     updates: Mapping[str, Any],
     *,
     subject: str,
+    exp_profile: str | None = None,
 ) -> Mapping[str, Any]:
     merged = dict(current)
     for key, value in updates.items():
+        if key == LOCAL_EXP_PROFILE:
+            raise ValueError(f"{subject} EXP profile cannot be patched directly")
         if key not in merged:
             raise ValueError(f"{subject} update introduces unknown field {key}")
         merged[key] = value
+    if "exp" in updates and exp_profile is not None:
+        if type(exp_profile) is not str or exp_profile not in EXP_PROFILES:
+            raise ValueError(f"{subject} unknown EXP profile")
+        if LOCAL_EXP_PROFILE in current and current[LOCAL_EXP_PROFILE] != exp_profile:
+            raise ValueError(f"{subject} saved EXP profile differs from the requested profile")
+        merged[LOCAL_EXP_PROFILE] = exp_profile
     return MappingProxyType(merged)
 
 
@@ -466,6 +481,7 @@ def apply_battle_outcome(
             domain.persistent.character.fields,
             outcome.player_updates,
             subject="player",
+            exp_profile=outcome.player_exp_profile,
         )
     )
 
@@ -496,6 +512,7 @@ def apply_battle_outcome(
                 pet.state,
                 pet_state_updates[slot],
                 subject=f"pet slot {slot.value}",
+                exp_profile=outcome.pet_exp_profile,
             )
         next_growth = pet_growth_updates.get(slot, pet.growth)
         if next_growth is not None and not isinstance(next_growth, PetGrowthState):
