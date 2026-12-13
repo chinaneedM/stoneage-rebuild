@@ -76,6 +76,30 @@ class _PersistentSettlement:
     """One in-process commit per live encounter. Never part of save data."""
 
     committed: bool = False
+    # Strong references distinguish even equal pets without a persistent ID.
+    # Bare calculation fixtures can construct a session without an owning world.
+    roster: dict[PetSlot, PetActor] | None = field(default=None, repr=False)
+    replay: bool = False
+
+    def verify_occupants(
+        self, current: Mapping[PetSlot, PetActor], selected: set[PetSlot],
+        updated: set[PetSlot],
+    ) -> None:
+        if self.roster is None:
+            return
+        # End-of-battle HP normalization visits newly captured pets too.
+        # Empty slots had no former occupant whose updates could be misdirected.
+        for slot in selected | updated.intersection(self.roster):
+            if slot not in current:
+                raise KeyError(f"battle outcome references missing pet slot {slot.value}")
+            original = self.roster.get(slot)
+            actual = current[slot]
+            if actual is original:
+                continue
+            # The coordinator decodes a separate copy for each snapshot projection.
+            if self.replay and original is not None and actual == original:
+                continue
+            raise ValueError(f"pet in slot {slot.value} changed since battle entry")
 
 
 @dataclass(frozen=True)
@@ -94,7 +118,9 @@ class BattleSession:
 
     def for_snapshot_replay(self) -> BattleSession:
         """Isolate a projection onto a fresh copy of the pre-settlement player."""
-        return replace(self, _settlement=_PersistentSettlement())
+        roster = self._settlement.roster
+        return replace(self, _settlement=_PersistentSettlement(
+            roster=None if roster is None else dict(roster), replay=True))
 
 
 @dataclass(frozen=True)
@@ -327,6 +353,7 @@ def begin_group_battle(
         allied_pets=_allied_battle_participants(domain, allied_pet_slots),
         enemies=enemy_tuple,
         ride_pet=_ride_pet_reward_recipient(domain, ride_pet_slot),
+        _settlement=_PersistentSettlement(roster=dict(domain.persistent.pets)),
     )
 
 
@@ -368,6 +395,7 @@ def begin_battle(
         allied_pets=_allied_battle_participants(domain, allied_pet_slots),
         enemies=enemy_tuple,
         ride_pet=_ride_pet_reward_recipient(domain, ride_pet_slot),
+        _settlement=_PersistentSettlement(roster=dict(domain.persistent.pets)),
     )
 
 
@@ -451,7 +479,12 @@ def apply_battle_outcome(
         for raw_slot, growth in (outcome.pet_growth_updates or {}).items()
     }
     staged_pets = dict(domain.persistent.pets)
-    for slot in sorted(set(pet_state_updates) | set(pet_growth_updates)):
+    updated = set(pet_state_updates) | set(pet_growth_updates)
+    participants = (*session.allied_pets, session.ride_pet)
+    selected = {PetSlot(p.source_pet_slot) for p in participants
+                if p is not None and p.source_pet_slot is not None}
+    session._settlement.verify_occupants(staged_pets, selected, updated)
+    for slot in sorted(updated):
         if slot not in staged_pets:
             raise KeyError(f"battle outcome references missing pet slot {slot.value}")
         pet = staged_pets[slot]
@@ -476,6 +509,11 @@ def apply_battle_outcome(
     domain.persistent.character = player
     domain.persistent.pets.clear()
     domain.persistent.pets.update(staged_pets)
+    # Direct outcome patches may legitimately update the same pet in stages.
+    # Follow only our own replacements, never unrelated roster changes.
+    if session._settlement.roster is not None:
+        for slot in updated:
+            session._settlement.roster[slot] = staged_pets[slot]
 
     return BattleReturn(
         result=str(outcome.result),
