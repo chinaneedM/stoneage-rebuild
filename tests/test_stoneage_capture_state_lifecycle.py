@@ -434,6 +434,113 @@ class CaptureStateLifecycleTests(unittest.TestCase):
             states = reader.submit(_read_saved_players, self.tmp.name, tuple(reopens)).result(timeout=30)
         self.assertEqual(states, reopens)
 
+    def test_gold_loss_drop_and_pet_exp_share_working_snapshot_and_disk_retry(self):
+        """Synthetic inputs; exercise real Steal and ordinary kill/settlement seams."""
+        import json
+        from unittest.mock import patch
+        from tools.stoneage_battle_round_model import OrdinaryStealRolls
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+
+        app, captured = self._capture_and_reload()
+        fields = dict(captured.player_state.character.fields)
+        fields["gold"] = 1000
+        inventory = {InventorySlot(k): InventoryItem(InventorySlot(k), ItemTemplateId(200 + k),
+                                                       {"name": f"held-{k}"}) for k in (5, 7)}
+        original = replace(captured.player_state, character=replace(
+            captured.player_state.character, fields=fields), inventory=inventory)
+        baseline = replace(captured, player_state=original)
+        app.save_game("combined", baseline)
+        clean = app.persistence.load("combined")
+        request = app.stack.request_encounter_group(baseline, group_roll=0)
+        context = app.start_group_battle(
+            baseline, request, entry_count_roll=2, selection_rolls=(0, 0),
+            birth_rolls=(self.rolls, self.rolls), allied_pet_slots=(0,))
+        thief, victim = context.battle.enemies
+        thief_id, victim_id = thief.participant_id, victim.participant_id
+        first, second = context.spawned_enemies
+        item = BattleDropItem("fixture", 501, {"name": "test drop"})
+        context = replace(context, battle=replace(
+            context.battle, player=replace(context.battle.player, quick=10),
+            enemies=(replace(thief, quick=200),
+                     replace(victim, hp=1, max_hp=1, defense=0, quick=1,
+                             reward_exp=100, reward_items=(item,)))),
+            spawned_enemies=(
+                replace(first, template=replace(first.template,
+                    skill_ids=(130,20,30,40,50,60,70),
+                    skill_slot_ids=(130,20,30,40,50,60,70)),
+                    variant=replace(first.variant,
+                        tactics_option="at:0;1;1|gu:0|es:0|wa:1;0;0;0;0;0;0")),
+                replace(second, variant=replace(second.variant,
+                        tactics_option="at:0;1;1|gu:1|es:0|wa:0;0;0;0;0;0;0"))))
+        context = app.begin_persistent_group_battle(
+            context, slots={"player": 0, "pet:0": 1, thief_id: 10, victim_id: 11})
+        profiles = {"player": BattleCombatProfile(10,0,0,0,0,0),
+                    "pet:0": BattleCombatProfile(20,0,0,0,0,0),
+                    thief_id: BattleCombatProfile(100,0,0,0,0,0),
+                    victim_id: BattleCombatProfile(1,0,0,0,0,0)}
+        context, first_round = app.resolve_persistent_attack_guard_escape_wait_round_with_enemy_ai(
+            context, player_side_commands={"player": BattleCommand(BATTLE_COM_WAIT),
+                                           "pet:0": BattleCommand(BATTLE_COM_WAIT)},
+            enemy_mode_rolls={thief_id: 0, victim_id: 0},
+            enemy_target_rolls={thief_id: 0},
+            enemy_escape_rolls={}, opponent_abio_by_participant_id={},
+            initiative_random_subtracts={key: 0 for key in profiles},
+            profiles=profiles, attack_rolls={},
+            steal_rolls_by_attack_id={thief_id: OrdinaryStealRolls(
+                success_roll_1_100=1, mode_roll_1_100=1, gold_percent_roll_8_12=10)},
+            defense_profile="newpower_70pct")
+        event = next(e for e in first_round.round.events if e.participant_id == thief_id)
+        self.assertEqual(event.result, "steal_success_gold")
+        self.assertEqual(event.steal_resolution.defender_gold_loss, 100)
+        self.assertEqual(first_round.after.phase, "active")
+        self.assertEqual(json.loads(context.working_persistent_state_payload)["character"]["gold"], 900)
+        self.assertEqual(original.character.fields["gold"], 1000)
+        self.assertEqual(app.persistence.load("combined"), clean)
+
+        remaining = {k: v for k, v in profiles.items() if k != thief_id}
+        context, reward = app.resolve_persistent_attack_wait_round(
+            context, commands={"player": BattleCommand(BATTLE_COM_WAIT),
+                               "pet:0": BattleCommand(BATTLE_COM_ATTACK, command2=11),
+                               victim_id: BattleCommand(BATTLE_COM_WAIT)},
+            initiative_random_subtracts={key: 0 for key in remaining},
+            profiles=remaining, attack_rolls={"pet:0": OrdinaryAttackRolls(
+                critical_roll_1_10000=10000, damage_roll=0,
+                dodge_roll_1_10000=10000, minimum_damage_roll_0_1=1)},
+            drop_rolls_by_enemy_id={victim_id: (DropAllocationRoll(0),)},
+            defense_profile="newpower_70pct")
+        self.assertEqual((reward.after.phase, reward.after.result), ("finished", "victory"))
+        self.assertEqual(reward.after.pending_exp_by_participant_id["pet:0"], 100)
+        self.assertEqual(reward.after.pending_drop_items_by_player_entry_id["player"], (item,))
+        pet = original.pets[PetSlot(0)]
+        level = pet.state["level"]
+        values = [0] + [900] * (level + 2)
+        values[level] = 100
+        app.stack.exp_runtime = Recovered25ExpRuntime(tuple(values), "synthetic-test")
+        rank = (450,470,490,510,530,550)[pet.growth.pet_rank]
+        rolls = {0: (PetLevelGrowthRolls((0,1,2,3,0,1,2,3,0,1), rank),)}
+        def settle():
+            return app.settle_persistent_group_battle_with_recovered25_exp(
+                context, pet_level_growth_rolls_by_slot=rolls)
+        earned = settle()
+        self.assertEqual(earned.player_state.character.fields["gold"], 900)
+        self.assertEqual(earned.player_state.inventory[InventorySlot(6)].template_id.value, 501)
+        for slot, held in inventory.items():
+            self.assertEqual(earned.player_state.inventory[slot], held)
+        grown = earned.player_state.pets[PetSlot(0)]
+        self.assertEqual((grown.state["level"], grown.state["exp"], grown.state["max_exp"]),
+                         (level + 1, 0, 900))
+        with patch("tools.stoneage_local_filesystem_persistence.os.replace",
+                   side_effect=OSError("fixture interruption")):
+            with self.assertRaisesRegex(OSError, "fixture interruption"):
+                app.save_game("combined", earned)
+        self.assertEqual(app.persistence.load("combined"), clean)
+        self.assertEqual(_restart_coordinator(self.tmp.name).continue_game("combined").player_state, original)
+        retried = settle()
+        self.assertEqual(retried.player_state, earned.player_state)
+        app.save_game("combined", retried)
+        self.assertEqual(_restart_coordinator(self.tmp.name).continue_game("combined").player_state,
+                         earned.player_state)
+
     def test_identical_thresholds_do_not_authorize_a_different_saved_exp_profile(self):
         from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
         from tools.stoneage_player_growth_model import PER_LEVEL_EXP
