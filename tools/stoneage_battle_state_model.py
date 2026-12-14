@@ -894,7 +894,17 @@ def begin_persistent_battle(
     becomefox_overlay: BecomeFoxRuntimeOverlay | None = None,
 ) -> PersistentBattleState:
     participants = _participant_map(session)
-    normalized_slots = {str(pid): int(slot) for pid, slot in slots.items()}
+    # Validate the original identities and positions before constructing the
+    # snapshot. Conversion can silently collapse two keys or move a participant.
+    if not isinstance(slots, Mapping):
+        raise ValueError("battle slots must be a participant mapping")
+    normalized_slots = {}
+    for pid, slot in slots.items():
+        if type(pid) is not str:
+            raise ValueError("battle participant IDs must be strings")
+        if type(slot) is not int:
+            raise ValueError("battle slots must be integers")
+        normalized_slots[pid] = slot
     if set(normalized_slots) != set(participants):
         missing = sorted(set(participants) - set(normalized_slots))
         extra = sorted(set(normalized_slots) - set(participants))
