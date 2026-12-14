@@ -867,7 +867,15 @@ class SinglePlayerHistoricalRuntime:
         state: PersistentBattleState,
     ) -> PetSlot | None:
         if state.default_pet_slot is None:
-            return None
+            retained = state.session.retained_inactive_default_pet_slot
+            if retained is None:
+                return None
+            slot = PetSlot(retained)
+            player = self.domain.persistent
+            if player.default_pet_slot != slot:
+                raise ValueError("retained inactive default selection changed since entry")
+            state.session._settlement.verify_occupants(player.pets, {slot}, set())
+            return slot
         slot=PetSlot(state.default_pet_slot)
         if slot not in self.domain.persistent.pets:
             raise ValueError(
