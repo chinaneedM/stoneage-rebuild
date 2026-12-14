@@ -31,6 +31,57 @@ def commit(root):
 
 
 class Recovery(unittest.TestCase):
+    def test_exact_entry_boundaries(self):
+        policy = "专项 暂缓 PET NPC 精确 历史 回退\r\n" + r.ENTRY_END + "\r\n"
+        self.assertEqual(r.active_entry((policy + "历史档案" * 30000).encode()), policy)
+        for text in (policy + policy, policy.replace("暂缓", ""), policy.replace("NPC", ""),
+                     policy.replace(r.ENTRY_END, "正文内 " + r.ENTRY_END),
+                     "𠮷" * 1025 + policy, policy.replace(r.ENTRY_END, "")):
+            with self.assertRaises(ValueError):
+                r.active_entry(text.encode())
+        with self.assertRaises(UnicodeDecodeError):
+            r.active_entry(b"\xff")
+
+    def test_distinct_pet_pin_and_live_commit(self):
+        with tempfile.TemporaryDirectory() as d:
+            main, pet = Path(d) / "main", Path(d) / "module"
+            for path in (main, pet):
+                path.mkdir()
+                git(path, "init", "-q")
+                git(path, "config", "user.name", "Test")
+                git(path, "config", "user.email", "test@example.invalid")
+            write(pet, "item", "old\n")
+            old = commit(pet)
+            old_tree = git(pet, "rev-parse", old + "^{tree}")
+            write(pet, "item", "current\n")
+            current = commit(pet)
+            git(pet, "remote", "add", "origin", "https://github.com/" + r.PET + ".git")
+            write(main, r.ARCHIVE, "archive\n")
+            write(main, r.R1, "immutable\n")
+            write(main, r.R2, "专项 暂缓 PET NPC 精确 历史 回退\n" + r.ENTRY_END + "\nold\n")
+            archive = git(main, "hash-object", r.ARCHIVE)
+            lock = {"schema": "stoneage.repository_dependency_lock.r1",
+                    "governance": {"repository": r.MAIN, "current_archive_blob": archive},
+                    "pet": {"repository": r.PET, "commit": old, "tree": old_tree,
+                            "authority_transition": {"state": "ACTIVE", "current_writer": r.PET}},
+                    "assets": {"repository": r.ASSETS, "commit": "3"*40, "tree": "4"*40},
+                    "pet_active": True, "npc_locked": True}
+            write(main, r.LOCK, json.dumps(lock))
+            h = commit(main)
+            with patch.object(r, "ARCHIVE_BLOB", archive), patch.object(r, "ARCHIVE_SIZE", 8):
+                # A changed worktree must not change the receipt for a committed tree.
+                write(main, r.R2, "uncommitted\n")
+                result = json.loads(r.receipt(main, h, pet, current, startup=True))
+                self.assertNotIn("old", result["entry"])
+                verified = result["verification"]
+                self.assertEqual(verified, json.loads(r.receipt(main, h, pet, current)))
+                self.assertEqual(verified["pet_historical_pin"]["commit"], old)
+                self.assertEqual(verified["pet_live"]["head"], current)
+                self.assertEqual(verified["pet_live"]["remote_ref_and_ci"], "EXTERNAL_VERIFICATION_REQUIRED")
+                git(pet, "remote", "set-url", "origin", "https://github.com/" + r.ASSETS)
+                with self.assertRaisesRegex(ValueError, "identity mismatch"):
+                    r.receipt(main, h, pet, current, startup=True)
+
     def test_controls(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

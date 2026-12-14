@@ -17,6 +17,7 @@ PET = "chinaneedM/stoneage-pet"
 ASSETS = "chinaneedM/stoneage-assets"
 ARCHIVE_SIZE = 2709173
 ARCHIVE_BLOB = "c89e0e33537990aa2132b47c40fef49a985a935c"
+ENTRY_END = "<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->"
 
 
 def require(ok, msg):
@@ -60,7 +61,20 @@ def pin(row, expected_repo):
             "tree": sha(row["tree"]), "scope": "HISTORICAL_LOCK_NOT_LIVE_HEAD"}
 
 
-def receipt(root, head, pet_root=None, pet_head=None):
+def active_entry(raw):
+    """Preserve the frozen R1 prefix and display exactly the marked current R2 section."""
+    lines = raw.decode("utf-8").splitlines(keepends=True)
+    ends = [i for i, line in enumerate(lines) if line.rstrip("\r\n") == ENTRY_END]
+    require(len(ends) == 1, "missing or ambiguous active entry")
+    section = "".join(lines[:ends[0] + 1])
+    require(len(section.encode("utf-8")) <= 4096, "review active entry growth")
+    require(all(term in section for term in ("专项", "暂缓", "PET", "NPC",
+                                             "精确", "历史", "回退")),
+            "review governance gates")
+    return section
+
+
+def receipt(root, head, pet_root=None, pet_head=None, *, startup=False):
     t = tree(root, head)
     bindings = {p: blob(root, head, p) for p in (LOCK, ARCHIVE, R1, R2)}
     lock = json.loads(git(root, "cat-file", "blob", bindings[LOCK]))
@@ -96,8 +110,11 @@ def receipt(root, head, pet_root=None, pet_head=None):
                               "head": pet_head, "tree": pt,
                               "historical_pin_ancestor": True,
                               "remote_ref_and_ci": "EXTERNAL_VERIFICATION_REQUIRED"}
+    if startup:
+        result = {"schema": "STONEAGE-R3-STARTUP-V1", "verification": result,
+                  "entry": active_entry(git(root, "cat-file", "blob", bindings[R2]))}
     raw = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
-    require(len(raw.encode("utf-8")) <= 4096, "receipt too large")
+    require(len(raw) + 1 <= 3000 and len(raw.encode("utf-8")) + 1 <= 4096, "receipt too large")
     return raw
 
 
@@ -107,5 +124,9 @@ if __name__ == "__main__":
     p.add_argument("--head", required=True)
     p.add_argument("--pet-root")
     p.add_argument("--pet-head")
+    p.add_argument("--startup", action="store_true", help="include the exact bounded R2 entry")
     a = p.parse_args()
-    print(receipt(a.root, a.head, a.pet_root, a.pet_head))
+    try:
+        print(receipt(a.root, a.head, a.pet_root, a.pet_head, startup=a.startup))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        p.exit(1, "RECOVERY_UNVERIFIED " + type(exc).__name__ + "\n")

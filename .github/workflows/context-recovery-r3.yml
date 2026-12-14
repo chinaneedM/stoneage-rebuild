@@ -19,3 +19,5 @@ jobs:
         run: python3 tests/test_stoneage_context_recovery_r3.py
       - name: Exact-head governance receipt
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA"
+      - name: Validate the bounded current entry without replaying the archive
+        run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup > "$RUNNER_TEMP/stone-startup.json"
