@@ -68,6 +68,10 @@ class BattleParticipant:
     capture_default: int | None = None
 
     def __post_init__(self) -> None:
+        # Identity must remain exact through battle placement and settlement.
+        # Do not allow a numeric or string-like object to alias an actor ID.
+        if type(self.participant_id) is not str:
+            raise ValueError("battle participant IDs must be strings")
         if self.source_pet_slot is not None:
             PetSlot(self.source_pet_slot)
 
