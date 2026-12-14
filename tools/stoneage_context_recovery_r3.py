@@ -18,6 +18,8 @@ ASSETS = "chinaneedM/stoneage-assets"
 ARCHIVE_SIZE = 2709173
 ARCHIVE_BLOB = "c89e0e33537990aa2132b47c40fef49a985a935c"
 ENTRY_END = "<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->"
+MODE_PREFIX = "<!-- STONEAGE-WORK-MODE:"
+MODE_LINE = MODE_PREFIX + " GOVERNANCE_ONLY -->"
 
 
 def require(ok, msg):
@@ -74,7 +76,22 @@ def active_entry(raw):
     return section
 
 
-def receipt(root, head, pet_root=None, pet_head=None, *, startup=False):
+def work_gate(entry, requested=None):
+    """Current owner directive; absence/ambiguity fails closed.
+
+    The current implementation intentionally has no automatic resume branch.
+    A later explicit owner decision requires an independently reviewed change.
+    """
+    modes = [line for line in entry.splitlines() if MODE_PREFIX in line]
+    require(modes == [MODE_LINE], "missing, ambiguous or unsupported work mode")
+    require(requested in (None, "governance", "restoration"), "unknown requested work scope")
+    require(requested != "restoration", "restoration paused by owner directive")
+    return {"mode": "GOVERNANCE_ONLY", "restoration_allowed": False,
+            "requested_scope": requested, "resume_requires_explicit_owner_decision": True}
+
+
+def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_scope=None):
+    require(work_scope is None or startup, "work scope requires startup receipt")
     t = tree(root, head)
     bindings = {p: blob(root, head, p) for p in (LOCK, ARCHIVE, R1, R2)}
     lock = json.loads(git(root, "cat-file", "blob", bindings[LOCK]))
@@ -111,8 +128,9 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False):
                               "historical_pin_ancestor": True,
                               "remote_ref_and_ci": "EXTERNAL_VERIFICATION_REQUIRED"}
     if startup:
+        entry = active_entry(git(root, "cat-file", "blob", bindings[R2]))
         result = {"schema": "STONEAGE-R3-STARTUP-V1", "verification": result,
-                  "entry": active_entry(git(root, "cat-file", "blob", bindings[R2]))}
+                  "work_gate": work_gate(entry, work_scope), "entry": entry}
     raw = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
     require(len(raw) + 1 <= 3000 and len(raw.encode("utf-8")) + 1 <= 4096, "receipt too large")
     return raw
@@ -125,8 +143,10 @@ if __name__ == "__main__":
     p.add_argument("--pet-root")
     p.add_argument("--pet-head")
     p.add_argument("--startup", action="store_true", help="include the exact bounded R2 entry")
+    p.add_argument("--work-scope", choices=("governance", "restoration"))
     a = p.parse_args()
     try:
-        print(receipt(a.root, a.head, a.pet_root, a.pet_head, startup=a.startup))
+        print(receipt(a.root, a.head, a.pet_root, a.pet_head, startup=a.startup,
+                      work_scope=a.work_scope))
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         p.exit(1, "RECOVERY_UNVERIFIED " + type(exc).__name__ + "\n")

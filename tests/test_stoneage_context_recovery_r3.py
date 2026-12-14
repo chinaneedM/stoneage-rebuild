@@ -42,6 +42,19 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(UnicodeDecodeError):
             r.active_entry(b"\xff")
 
+    def test_work_mode_fail_closed(self):
+        self.assertEqual(r.work_gate(r.MODE_LINE, "governance")["mode"], "GOVERNANCE_ONLY")
+        for bad in ("", r.MODE_LINE + "\n" + r.MODE_LINE,
+                    r.MODE_LINE.replace("GOVERNANCE_ONLY", "RESTORATION_ALLOWED"),
+                    "not standalone " + r.MODE_LINE,
+                    r.MODE_LINE + "\n" + r.MODE_PREFIX + " OTHER -->"):
+            with self.assertRaisesRegex(ValueError, "work mode"):
+                r.work_gate(bad)
+        with self.assertRaisesRegex(ValueError, "restoration paused"):
+            r.work_gate(r.MODE_LINE, "restoration")
+        with self.assertRaisesRegex(ValueError, "unknown"):
+            r.work_gate(r.MODE_LINE, "unspecified")
+
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:
             main, pet = Path(d) / "main", Path(d) / "module"
@@ -58,7 +71,7 @@ class Recovery(unittest.TestCase):
             git(pet, "remote", "add", "origin", "https://github.com/" + r.PET + ".git")
             write(main, r.ARCHIVE, "archive\n")
             write(main, r.R1, "immutable\n")
-            write(main, r.R2, "专项 暂缓 PET NPC 精确 历史 回退\n" + r.ENTRY_END + "\nold\n")
+            write(main, r.R2, "专项 暂缓 PET NPC 精确 历史 回退\n" + r.MODE_LINE + "\n" + r.ENTRY_END + "\nold\n")
             archive = git(main, "hash-object", r.ARCHIVE)
             lock = {"schema": "stoneage.repository_dependency_lock.r1",
                     "governance": {"repository": r.MAIN, "current_archive_blob": archive},
@@ -73,6 +86,13 @@ class Recovery(unittest.TestCase):
                 write(main, r.R2, "uncommitted\n")
                 result = json.loads(r.receipt(main, h, pet, current, startup=True))
                 self.assertNotIn("old", result["entry"])
+                self.assertFalse(result["work_gate"]["restoration_allowed"])
+                self.assertEqual(json.loads(r.receipt(main, h, pet, current, startup=True,
+                    work_scope="governance"))["work_gate"]["requested_scope"], "governance")
+                with self.assertRaisesRegex(ValueError, "restoration paused"):
+                    r.receipt(main, h, pet, current, startup=True, work_scope="restoration")
+                with self.assertRaisesRegex(ValueError, "requires startup"):
+                    r.receipt(main, h, work_scope="governance")
                 verified = result["verification"]
                 self.assertEqual(verified, json.loads(r.receipt(main, h, pet, current)))
                 self.assertEqual(verified["pet_historical_pin"]["commit"], old)
