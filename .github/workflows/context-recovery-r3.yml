@@ -21,10 +21,7 @@ jobs:
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA"
       - name: Validate the bounded current entry without replaying the archive
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope governance > "$RUNNER_TEMP/stone-startup.json"
-      - name: Refuse paused restoration scope at current exact HEAD
+      - name: Verify explicitly resumed PET restoration scope at exact HEAD
         run: |
-          if python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope restoration; then
-            echo "paused restoration scope unexpectedly accepted"
-            exit 1
-          fi
-          python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; assert g["mode"]=="GOVERNANCE_ONLY" and g["restoration_allowed"] is False and g["requested_scope"]=="governance"' "$RUNNER_TEMP/stone-startup.json"
+          python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope restoration > "$RUNNER_TEMP/stone-restoration.json"
+          python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; r=json.load(open(sys.argv[2])); assert g["mode"]=="RESTORATION_ALLOWED" and g["restoration_allowed"] is True and g["requested_scope"]=="governance"; assert r["work_gate"]["restoration_allowed"] is True and r["work_gate"]["requested_scope"]=="restoration" and r["verification"]["npc_locked"] is True and r["verification"]["pet_writer"]=="chinaneedM/stoneage-pet"' "$RUNNER_TEMP/stone-startup.json" "$RUNNER_TEMP/stone-restoration.json"
