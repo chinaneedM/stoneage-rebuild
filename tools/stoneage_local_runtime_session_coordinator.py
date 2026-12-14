@@ -2129,7 +2129,7 @@ class LocalRuntimeSessionCoordinator:
         )
         state = begin_persistent_battle(
             context.battle,
-            slots={str(key): int(value) for key, value in slots.items()},
+            slots=slots,
             default_pet_slot=default_pet_slot,
             pet_noreturn_by_participant_id=pet_noreturn_by_participant_id,
             nocast_overlay=nocast_overlay,

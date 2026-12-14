@@ -1203,6 +1203,65 @@ class LocalRuntimeSessionCoordinatorTests(unittest.TestCase):
             EncounterFrequencyState(),
         )
 
+    def test_formation_rejects_coercion_before_snapshot_and_allows_clean_retry(self):
+        from tools.stoneage_battle_state_model import begin_persistent_battle
+
+        player = _battle_player_state()
+        player.pets[PetSlot(4)] = PetActor(
+            slot=PetSlot(4), variant_id=EnemyVariantId(700), template_id=PetTemplateId(88),
+            runtime_object_id=None, state=MappingProxyType({
+                "name": "formation-test", "level": 5, "hp": 60, "max_hp": 60,
+                "attack": 20, "defense": 20, "quick": 20, "exp": 0, "max_exp": 1000,
+            }), skills=(),
+        )
+        session = LocalRuntimeSessionState(
+            self.profile.contract_id, self.profile.runtime_world_profile,
+            1, MapPosition(1, 0, 0), player,
+        )
+        group = self.stack.request_encounter_group(session, group_roll=0)
+        ctx = self.coordinator.start_group_battle(
+            session, group, entry_count_roll=1, selection_rolls=(0,),
+            birth_rolls=(EnemyBirthRolls(
+                level_roll=1, birth_offsets=(0, 0, 0, 0),
+                spawn_allocation_rolls=(0, 1, 2, 3, 0, 1, 2, 3, 0, 1),
+            ),), allied_pet_slots=(4,),
+        )
+        enemy = ctx.battle.enemies[0].participant_id
+        valid = {"player": 0, "pet:4": 1, enemy: 10}
+
+        class Alias:
+            def __str__(self):
+                return "pet:4"
+
+        def through_coordinator(placement):
+            return self.coordinator.begin_persistent_group_battle(
+                ctx, slots=placement
+            ).persistent_battle_state
+
+        def directly(placement):
+            return begin_persistent_battle(ctx.battle, slots=placement)
+
+        for begin in (through_coordinator, directly):
+            for pid, bad in (("player", False), ("pet:4", True), ("pet:4", 1.0),
+                             ("pet:4", 1.9), ("pet:4", "1"), (enemy, 10.5),
+                             (enemy, "10"), ("pet:4", None)):
+                with self.subTest(entry=begin.__name__, actor=pid, bad=bad):
+                    with self.assertRaisesRegex(ValueError, "slots must be integers"):
+                        begin({**valid, pid: bad})
+            with self.assertRaisesRegex(ValueError, "IDs must be strings"):
+                begin({**valid, Alias(): 2})
+            for bad in (-1, 0, 10, 20):
+                with self.subTest(entry=begin.__name__, illegal=bad):
+                    with self.assertRaises(ValueError):
+                        begin({**valid, "pet:4": bad})
+            positions = {**valid, "pet:4": 9, enemy: 19}
+            accepted = begin(positions)
+            positions["pet:4"] = 1
+            self.assertEqual(dict(accepted.slots), {**valid, "pet:4": 9, enemy: 19})
+            self.assertEqual(accepted.session.allied_pets[0].source_pet_slot, 4)
+            self.assertIsNone(ctx.persistent_battle_state)
+            self.assertEqual(player.pets[PetSlot(4)].state["hp"], 60)
+
     def test_group_battle_context_clones_state_and_settlement_returns_new_session(self):
         session = LocalRuntimeSessionState(
             contract_id=self.profile.contract_id,
