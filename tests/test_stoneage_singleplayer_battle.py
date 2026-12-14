@@ -156,6 +156,21 @@ def domain_for_battle():
 
 
 class SinglePlayerBattleLifecycleTests(unittest.TestCase):
+    def test_actor_identity_rejects_string_coercion_at_construction(self):
+        actor = enemy_spawn()
+
+        class Alias:
+            def __str__(self):
+                return actor.participant_id
+
+        for invalid in (False, True, 1, 1.0, None, Alias()):
+            with self.subTest(invalid=invalid):
+                with self.assertRaisesRegex(ValueError, "IDs must be strings"):
+                    replace(actor, participant_id=invalid)
+        self.assertEqual(replace(actor, participant_id="enemy:distinct").participant_id,
+                         "enemy:distinct")
+        self.assertIs(type(actor.participant_id), str)
+
     def test_encounter_identity_and_birth_state_form_enemy_participant(self):
         request = encounter()
         enemy = enemy_spawn(request)
