@@ -9,6 +9,10 @@ on:
       - "docs/STONEAGE-GLOBAL-TWO-AXIS-RESTORATION-CONSTITUTION-R1.md"
       - "research/recovered/STONEAGE-RESTORATION-TWO-AXIS-GOVERNANCE-R1.json"
       - "tests/test_stoneage_project_two_axis_governance.py"
+      - "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json"
+      - "research/recovered/STONEAGE-STAGE-A-JOINT-REVIEW-DECISION-R2.json"
+      - "tools/stoneage_stage_a_review_packet.py"
+      - "tools/stoneage_stage_a_joint_review_decision.py"
       - ".github/workflows/verify-stoneage-project-two-axis-governance.yml"
   pull_request:
     paths:
@@ -19,6 +23,10 @@ on:
       - "docs/STONEAGE-GLOBAL-TWO-AXIS-RESTORATION-CONSTITUTION-R1.md"
       - "research/recovered/STONEAGE-RESTORATION-TWO-AXIS-GOVERNANCE-R1.json"
       - "tests/test_stoneage_project_two_axis_governance.py"
+      - "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json"
+      - "research/recovered/STONEAGE-STAGE-A-JOINT-REVIEW-DECISION-R2.json"
+      - "tools/stoneage_stage_a_review_packet.py"
+      - "tools/stoneage_stage_a_joint_review_decision.py"
       - ".github/workflows/verify-stoneage-project-two-axis-governance.yml"
 permissions:
   contents: read

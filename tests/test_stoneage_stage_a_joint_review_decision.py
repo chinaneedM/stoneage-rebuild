@@ -31,12 +31,22 @@ class JointReviewDecisionTests(unittest.TestCase):
   with self.assertRaises(ValueError):validate(x)
  def test_detail29_nested_source_refresh_preserves_historical_pin(self):
   prior=self.packet["source_pin_refresh_detail29"]["previous_current_consolidated_review_pin"]
-  current=self.packet["source_pins"]["review"]
+  current=self.packet["source_pin_refresh_detail29"]["new_current_consolidated_review_pin"]
   self.assertEqual(prior["git_blob"],"72f3bbee8de2728db7955001f2c9567ad165a3fc")
   self.assertEqual(current["git_blob"],"29b062e2616afc4efbd69a3ae4fca873f0da7bc3")
   self.assertNotEqual(prior["git_blob"],current["git_blob"])
   self.assertFalse(self.packet["source_pin_refresh_detail29"]["stage_a_accepted"])
   self.assertFalse(self.packet["source_pin_refresh_detail29"]["stage_b_started"])
+  self.assertEqual(validate(self.packet)["status"],"PASS")
+ def test_dec14_refresh_chains_to_historical_detail29_and_live_review(self):
+  old=self.packet["source_pin_refresh_detail29"]["new_current_consolidated_review_pin"]
+  refresh=self.packet["source_pin_refresh_20261214"]
+  self.assertEqual(refresh["previous_review_pin"],old)
+  self.assertEqual(refresh["new_review_pin"],self.packet["source_pins"]["review"])
+  self.assertEqual(old["git_blob"],"29b062e2616afc4efbd69a3ae4fca873f0da7bc3")
+  self.assertNotEqual(refresh["new_review_pin"]["git_blob"],old["git_blob"])
+  self.assertFalse(refresh["stage_a_accepted"])
+  self.assertFalse(refresh["stage_b_started"])
   self.assertEqual(validate(self.packet)["status"],"PASS")
  def test_pins_prevent_unnoticed_source_replacement(self):
   x=copy.deepcopy(self.packet);x["source_pins"]["review"]["git_blob"]="0"*40

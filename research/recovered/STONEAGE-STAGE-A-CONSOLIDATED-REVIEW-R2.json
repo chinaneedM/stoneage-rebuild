@@ -70,9 +70,9 @@
     },
     "capture_spec": {
       "path": "docs/specs/STONEAGE-CAPTURE-STATE-SOURCES-R1.md",
-      "bytes": 5190,
-      "sha256": "189403b4c9db644d5927b2c45117c9349c7bba15299486e2381012fc2d12d099",
-      "git_blob": "854b863ffe31babc64cb64e72c7eba1a967e2a43"
+      "bytes": 14968,
+      "sha256": "48731937caa86a16938ae63f70fe100e6cefe0ae84684f33f14abc56d2f161be",
+      "git_blob": "a6b808137a823b61c3a05e0fa8a3b3922685306b"
     },
     "battle": {
       "path": "research/mechanics/STONEAGE-ORDINARY-BATTLE-ROUND-R1.md",
@@ -172,9 +172,9 @@
     },
     "tests.test_stoneage_capture_state_lifecycle": {
       "path": "tests/test_stoneage_capture_state_lifecycle.py",
-      "bytes": 12608,
-      "sha256": "91f674a736f9f61d097542302ffd69435ce28f2f3c891e915c56efbb5446e97f",
-      "git_blob": "e1ee04dcfafa9e379f2026de338e1f9a4151f8a3"
+      "bytes": 55332,
+      "sha256": "51fd03f13bf5e4873b372d5f3c2668c8bb393c05eb2d2064c54a47599a32dfd0",
+      "git_blob": "3d9d7ee1fb16f12d420e5ab79ea9b43cad73c316"
     },
     "tests.test_stoneage_pet_capture_model": {
       "path": "tests/test_stoneage_pet_capture_model.py",
@@ -310,9 +310,9 @@
     },
     "current_coordinator": {
       "path": "tools/stoneage_local_runtime_session_coordinator.py",
-      "bytes": 228902,
-      "sha256": "dda689ff09d393172528605f6248aef1566eb1337a7c7216b8edc7fe40dc3922",
-      "git_blob": "868193edbe85fbc50ab5f620915b3a881488a2a4"
+      "bytes": 242461,
+      "sha256": "ff00dd758a03ba31947ae86dd16de201ce55f232fa0f60913ce5fb3b9d1049b5",
+      "git_blob": "b5ba282338c79921fd54590596c1b2463af447d4"
     },
     "tests.test_stoneage_petskill_core_model": {
       "path": "tests/test_stoneage_petskill_core_model.py",
@@ -951,5 +951,55 @@
     "original_current_state_blob_unchanged": "c89e0e33537990aa2132b47c40fef49a985a935c",
     "early_official_source_upgrade": false,
     "stage_a_accepted": false
+  },
+  "source_pin_refresh_20261214": {
+    "date": "2026-12-14",
+    "kind": "CURRENT_PIN_REFRESH_NOT_HISTORICAL_ACCEPTANCE",
+    "base_head": "fb16b834628dbc461ce632b8d9c0f1e05eafbb9e",
+    "failed_run": 49254562332,
+    "previous_pins": {
+      "capture_spec": {
+        "path": "docs/specs/STONEAGE-CAPTURE-STATE-SOURCES-R1.md",
+        "bytes": 5190,
+        "sha256": "189403b4c9db644d5927b2c45117c9349c7bba15299486e2381012fc2d12d099",
+        "git_blob": "854b863ffe31babc64cb64e72c7eba1a967e2a43"
+      },
+      "tests.test_stoneage_capture_state_lifecycle": {
+        "path": "tests/test_stoneage_capture_state_lifecycle.py",
+        "bytes": 12608,
+        "sha256": "91f674a736f9f61d097542302ffd69435ce28f2f3c891e915c56efbb5446e97f",
+        "git_blob": "e1ee04dcfafa9e379f2026de338e1f9a4151f8a3"
+      },
+      "current_coordinator": {
+        "path": "tools/stoneage_local_runtime_session_coordinator.py",
+        "bytes": 228902,
+        "sha256": "dda689ff09d393172528605f6248aef1566eb1337a7c7216b8edc7fe40dc3922",
+        "git_blob": "868193edbe85fbc50ab5f620915b3a881488a2a4"
+      }
+    },
+    "current_pins": {
+      "capture_spec": {
+        "path": "docs/specs/STONEAGE-CAPTURE-STATE-SOURCES-R1.md",
+        "bytes": 14968,
+        "sha256": "48731937caa86a16938ae63f70fe100e6cefe0ae84684f33f14abc56d2f161be",
+        "git_blob": "a6b808137a823b61c3a05e0fa8a3b3922685306b"
+      },
+      "tests.test_stoneage_capture_state_lifecycle": {
+        "path": "tests/test_stoneage_capture_state_lifecycle.py",
+        "bytes": 55332,
+        "sha256": "51fd03f13bf5e4873b372d5f3c2668c8bb393c05eb2d2064c54a47599a32dfd0",
+        "git_blob": "3d9d7ee1fb16f12d420e5ab79ea9b43cad73c316"
+      },
+      "current_coordinator": {
+        "path": "tools/stoneage_local_runtime_session_coordinator.py",
+        "bytes": 242461,
+        "sha256": "ff00dd758a03ba31947ae86dd16de201ce55f232fa0f60913ce5fb3b9d1049b5",
+        "git_blob": "b5ba282338c79921fd54590596c1b2463af447d4"
+      }
+    },
+    "reason": "Accepted capture source/runtime and shared coordinator changes superseded three live-source pins. Preserve all earlier exact digests and existing historical prefixes; keep current content verification strict. No historical source promotion, Stage A acceptance or Stage B entry.",
+    "stage_a_accepted": false,
+    "stage_b_started": false,
+    "original_current_state_blob_unchanged": "c89e0e33537990aa2132b47c40fef49a985a935c"
   }
 }
