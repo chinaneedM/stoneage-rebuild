@@ -45,7 +45,9 @@ class Recovery(unittest.TestCase):
     def test_work_mode_fail_closed(self):
         self.assertEqual(r.work_gate(r.MODE_LINE, "governance")["mode"], "GOVERNANCE_ONLY")
         for bad in ("", r.MODE_LINE + "\n" + r.MODE_LINE,
-                    r.MODE_LINE.replace("GOVERNANCE_ONLY", "RESTORATION_ALLOWED"),
+                    r.MODE_LINE.replace("GOVERNANCE_ONLY", "UNKNOWN"),
+                    r.MODE_LINE + "\n" + r.RESUME_LINE,
+                    r.RESUME_LINE + "\n" + r.RESUME_LINE,
                     "not standalone " + r.MODE_LINE,
                     r.MODE_LINE + "\n" + r.MODE_PREFIX + " OTHER -->"):
             with self.assertRaisesRegex(ValueError, "work mode"):
@@ -54,6 +56,16 @@ class Recovery(unittest.TestCase):
             r.work_gate(r.MODE_LINE, "restoration")
         with self.assertRaisesRegex(ValueError, "unknown"):
             r.work_gate(r.MODE_LINE, "unspecified")
+
+    def test_owner_resume_scope(self):
+        for scope in ("governance", "restoration", None):
+            gate = r.work_gate(r.RESUME_LINE, scope)
+            self.assertEqual(gate["mode"], "RESTORATION_ALLOWED")
+            self.assertTrue(gate["restoration_allowed"])
+            self.assertEqual(gate["requested_scope"], scope)
+            self.assertFalse(gate["resume_requires_explicit_owner_decision"])
+        with self.assertRaisesRegex(ValueError, "unknown"):
+            r.work_gate(r.RESUME_LINE, "npc")
 
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:

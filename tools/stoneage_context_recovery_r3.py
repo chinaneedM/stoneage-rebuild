@@ -20,6 +20,7 @@ ARCHIVE_BLOB = "c89e0e33537990aa2132b47c40fef49a985a935c"
 ENTRY_END = "<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->"
 MODE_PREFIX = "<!-- STONEAGE-WORK-MODE:"
 MODE_LINE = MODE_PREFIX + " GOVERNANCE_ONLY -->"
+RESUME_LINE = MODE_PREFIX + " RESTORATION_ALLOWED -->"
 
 
 def require(ok, msg):
@@ -77,17 +78,15 @@ def active_entry(raw):
 
 
 def work_gate(entry, requested=None):
-    """Current owner directive; absence/ambiguity fails closed.
-
-    The current implementation intentionally has no automatic resume branch.
-    A later explicit owner decision requires an independently reviewed change.
-    """
+    """Current committed owner directive; absence/ambiguity fails closed."""
     modes = [line for line in entry.splitlines() if MODE_PREFIX in line]
-    require(modes == [MODE_LINE], "missing, ambiguous or unsupported work mode")
+    require(modes in ([MODE_LINE], [RESUME_LINE]), "missing, ambiguous or unsupported work mode")
     require(requested in (None, "governance", "restoration"), "unknown requested work scope")
-    require(requested != "restoration", "restoration paused by owner directive")
-    return {"mode": "GOVERNANCE_ONLY", "restoration_allowed": False,
-            "requested_scope": requested, "resume_requires_explicit_owner_decision": True}
+    allowed = modes == [RESUME_LINE]
+    require(allowed or requested != "restoration", "restoration paused by owner directive")
+    return {"mode": "RESTORATION_ALLOWED" if allowed else "GOVERNANCE_ONLY",
+            "restoration_allowed": allowed, "requested_scope": requested,
+            "resume_requires_explicit_owner_decision": not allowed}
 
 
 def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_scope=None):
