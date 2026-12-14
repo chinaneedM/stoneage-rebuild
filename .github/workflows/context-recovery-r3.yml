@@ -1,0 +1,21 @@
+name: Verify StoneAge bounded governance recovery
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Synthetic positive and negative controls
+        run: python3 tests/test_stoneage_context_recovery_r3.py
+      - name: Exact-head governance receipt
+        run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA"

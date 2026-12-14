@@ -1,0 +1,111 @@
+"""Read-only, bounded governance recovery receipt for StoneAge's multi-repo layout.
+
+A historical module pin is not a live module HEAD or CI receipt. No network or
+checkout mutations. The caller must independently resolve live refs and CI.
+"""
+import argparse
+import json
+import re
+import subprocess
+
+LOCK = "research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json"
+ARCHIVE = "docs/CURRENT-STATE.md"
+R1 = "docs/PROJECT-CONTINUITY-PROTOCOL-R1.md"
+R2 = "docs/PROJECT-CONTINUITY-PROTOCOL-R2.md"
+MAIN = "chinaneedM/stoneage-rebuild"
+PET = "chinaneedM/stoneage-pet"
+ASSETS = "chinaneedM/stoneage-assets"
+ARCHIVE_SIZE = 2709173
+ARCHIVE_BLOB = "c89e0e33537990aa2132b47c40fef49a985a935c"
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def git(root, *args):
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "-C", str(root), *args],
+        stderr=subprocess.PIPE,
+    )
+
+
+def sha(value):
+    require(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value),
+            "full SHA required")
+    return value
+
+
+def tree(root, head):
+    sha(head)
+    require(git(root, "rev-parse", head + "^{commit}").decode().strip() == head,
+            "exact commit required")
+    return sha(git(root, "rev-parse", head + "^{tree}").decode().strip())
+
+
+def blob(root, head, path):
+    row = git(root, "ls-tree", "-z", head, "--", path)
+    require(row.count(b"\0") == 1, "required unique blob missing: " + path)
+    meta, name = row[:-1].split(b"\t", 1)
+    mode, kind, oid = meta.decode().split()
+    require(name.decode() == path and kind == "blob" and mode in ("100644", "100755"),
+            "invalid regular blob: " + path)
+    return sha(oid)
+
+
+def pin(row, expected_repo):
+    require(row.get("repository") == expected_repo, "repository identity mismatch")
+    return {"repository": expected_repo, "commit": sha(row["commit"]),
+            "tree": sha(row["tree"]), "scope": "HISTORICAL_LOCK_NOT_LIVE_HEAD"}
+
+
+def receipt(root, head, pet_root=None, pet_head=None):
+    t = tree(root, head)
+    bindings = {p: blob(root, head, p) for p in (LOCK, ARCHIVE, R1, R2)}
+    lock = json.loads(git(root, "cat-file", "blob", bindings[LOCK]))
+    require(lock["schema"] == "stoneage.repository_dependency_lock.r1", "lock schema")
+    require(lock["governance"]["repository"] == MAIN, "governance identity")
+    archive_size = int(git(root, "cat-file", "-s", bindings[ARCHIVE]))
+    require(bindings[ARCHIVE] == lock["governance"]["current_archive_blob"] ==
+            ARCHIVE_BLOB and archive_size == ARCHIVE_SIZE, "historical archive mismatch")
+    pp = pin(lock["pet"], PET)
+    ap = pin(lock["assets"], ASSETS)
+    transition = lock["pet"]["authority_transition"]
+    require(lock["pet_active"] is True and lock["npc_locked"] is True and
+            transition["state"] == "ACTIVE" and transition["current_writer"] == PET,
+            "authority or module gate differs: reconcile before resume")
+    result = {"schema": "STONEAGE-R3-GOVERNANCE-RECOVERY-V1",
+              "head": head, "tree": t, "bindings": bindings,
+              "archive_bytes": archive_size, "archive_identity": "PASS",
+              "pet_writer": PET, "npc_locked": True,
+              "pet_historical_pin": pp, "assets_historical_pin": ap,
+              "pet_live": {"status": "NOT_VERIFIED"},
+              "ci": "NOT_VERIFIED_BY_LOCAL_RECEIPT",
+              "scope": "GOVERNANCE_ARCHIVE_AND_AUTHORITY_ONLY", "result": "PASS"}
+    require((pet_root is None) == (pet_head is None), "both PET arguments required")
+    if pet_root is not None:
+        pt = tree(pet_root, pet_head)
+        origin = git(pet_root, "config", "--get", "remote.origin.url").decode().strip()
+        require(origin.removesuffix(".git") in (
+            "https://github.com/" + PET, "git@github.com:" + PET,
+            "ssh://git@github.com/" + PET), "PET checkout identity mismatch")
+        require(tree(pet_root, pp["commit"]) == pp["tree"], "PET historical pin tree mismatch")
+        git(pet_root, "merge-base", "--is-ancestor", pp["commit"], pet_head)
+        result["pet_live"] = {"status": "EXPLICIT_CHECKOUT_ONLY",
+                              "head": pet_head, "tree": pt,
+                              "historical_pin_ancestor": True,
+                              "remote_ref_and_ci": "EXTERNAL_VERIFICATION_REQUIRED"}
+    raw = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+    require(len(raw.encode("utf-8")) <= 4096, "receipt too large")
+    return raw
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", default=".")
+    p.add_argument("--head", required=True)
+    p.add_argument("--pet-root")
+    p.add_argument("--pet-head")
+    a = p.parse_args()
+    print(receipt(a.root, a.head, a.pet_root, a.pet_head))

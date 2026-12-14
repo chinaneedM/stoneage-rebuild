@@ -486,3 +486,7 @@ Governance PR783 11/11 CI passed, merged 9f5ff935f1a12553b938b6368161a92e2d84ac5
 ## 48. Compact continuation entry for the live repositories — 2026-12-01
 
 Start with [the compact continuation entry](PROJECT-CONTINUITY-PROTOCOL-R2.md) for default startup reads. It supplements the retrieval and reuse procedure in §28. The original restart wording, frozen protocol prefix, governing rules and operational writer in §47 still apply.
+
+## 2026-12-14｜两项专项最高优先（用户明确指令）
+
+当前实质复原与功能开发暂缓，保留全部断点与门禁，用户明确决定后恢复。每次启动首先读[现行R2专项入口](PROJECT-CONTINUITY-PROTOCOL-R2.md)至独立标记 STONEAGE-ACTIVE-GOVERNANCE-END；原R1历史前缀及全部约束不变。先完成上下文治理及长期持续优化机制，石器主仓与PET子仓独立定位和验收。
