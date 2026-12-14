@@ -696,6 +696,71 @@ class GroupEncounterBattleRuntimeTests(unittest.TestCase):
         self.assertEqual(self.domain.persistent.pets[PetSlot(2)].state["hp"], 21)
         self.assertEqual(self.domain.persistent.pets[PetSlot(2)].state["exp"], 10)
 
+    def _retained_inactive_default_fixture(self, *, active=False):
+        self.domain.persistent.pets[PetSlot(2)] = allied_pet()
+        self.domain.persistent.default_pet_slot = PetSlot(2)
+        request = self.domain.request_encounter_group(group_roll=0)
+        spawned = self.runtime.spawn_group_enemies(
+            request, templates=self.templates, entry_count_roll=1,
+            selection_rolls=(0,), birth_rolls=(self.birth_rolls()[0],),
+        )
+        battle = self.runtime.start_group_battle(
+            request, spawned_enemies=spawned,
+            allied_pet_slots=(2,) if active else (),
+        )
+        return battle
+
+    def test_explicit_retained_inactive_default_survives_battle_settlement(self):
+        battle = replace(self._retained_inactive_default_fixture(),
+                         retained_inactive_default_pet_slot=2)
+        enemy_id = battle.enemies[0].participant_id
+        state = self.runtime.start_persistent_battle_state(
+            battle, slots={"player":0,enemy_id:10},
+        )
+        self.assertIsNone(state.default_pet_slot)
+        self.assertEqual(state.session.allied_pets, ())
+        terminal = replace(
+            state, hp_by_participant_id=MappingProxyType({"player":73,enemy_id:0}),
+            phase=FINISHED,result=PLAYER_WIN,winning_side=0,
+        )
+        before = self.domain.persistent.pets[PetSlot(2)]
+        self.runtime.finish_persistent_battle(terminal)
+        self.assertEqual(self.domain.persistent.default_pet_slot, PetSlot(2))
+        self.assertEqual(self.domain.persistent.pets[PetSlot(2)], before)
+        self.assertEqual(self.domain.persistent.character.fields["hp"],73)
+
+    def test_retained_inactive_default_rejects_stale_selection_or_actor_atomically(self):
+        battle = replace(self._retained_inactive_default_fixture(),
+                         retained_inactive_default_pet_slot=2)
+        enemy_id = battle.enemies[0].participant_id
+        state = self.runtime.start_persistent_battle_state(
+            battle, slots={"player":0,enemy_id:10},
+        )
+        terminal = replace(
+            state,hp_by_participant_id=MappingProxyType({"player":73,enemy_id:0}),
+            phase=FINISHED,result=PLAYER_WIN,winning_side=0,
+        )
+        self.domain.persistent.default_pet_slot = None
+        with self.assertRaisesRegex(ValueError,"selection changed"):
+            self.runtime.finish_persistent_battle(terminal)
+        self.assertEqual(self.domain.persistent.character.fields["hp"],100)
+        self.domain.persistent.default_pet_slot = PetSlot(2)
+        self.domain.persistent.pets[PetSlot(2)] = replace(
+            self.domain.persistent.pets[PetSlot(2)])
+        with self.assertRaisesRegex(ValueError,"changed since battle entry"):
+            self.runtime.finish_persistent_battle(terminal)
+        self.assertEqual(self.domain.persistent.character.fields["hp"],100)
+        self.assertEqual(self.domain.persistent.default_pet_slot,PetSlot(2))
+
+    def test_inactive_selection_requires_owned_slot_and_excludes_active_ally(self):
+        battle = self._retained_inactive_default_fixture()
+        for value in (True, 2.0, 1, 5):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                replace(battle, retained_inactive_default_pet_slot=value)
+        active = self._retained_inactive_default_fixture(active=True)
+        with self.assertRaisesRegex(ValueError,"cannot be an active ally"):
+            replace(active,retained_inactive_default_pet_slot=2)
+
     def test_nonlevel_exp_settlement_applies_only_below_current_thresholds(self):
         self.domain.persistent.pets[PetSlot(2)] = allied_pet()
         request = self.domain.request_encounter_group(group_roll=0)

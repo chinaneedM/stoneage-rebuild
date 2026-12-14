@@ -243,6 +243,8 @@ class PersistentBattleState:
         if self.default_pet_slot is None:
             normalized_default_pet_slot=None
         else:
+            if self.session.retained_inactive_default_pet_slot is not None:
+                raise ValueError("active and retained inactive default selections conflict")
             normalized_default_pet_slot = PetSlot(self.default_pet_slot).value
             matches=[
                 str(pet.participant_id)

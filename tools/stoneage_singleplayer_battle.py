@@ -124,6 +124,21 @@ class BattleSession:
         default_factory=_PersistentSettlement, compare=False, repr=False
     )
 
+    # A roster selection can survive an entry rejection without becoming
+    # an active battle default. Only explicit entry authorities may set this.
+    retained_inactive_default_pet_slot: int | None = None
+
+    def __post_init__(self) -> None:
+        retained = self.retained_inactive_default_pet_slot
+        if retained is None:
+            return
+        slot = PetSlot(retained)
+        if any(p.source_pet_slot == slot.value for p in self.allied_pets):
+            raise ValueError("retained inactive default cannot be an active ally")
+        roster = self._settlement.roster
+        if roster is None or slot not in roster or roster[slot].slot != slot:
+            raise ValueError("retained inactive default requires exact owned roster snapshot")
+
     def for_snapshot_replay(self) -> BattleSession:
         """Isolate a projection onto a fresh copy of the pre-settlement player."""
         roster = self._settlement.roster
