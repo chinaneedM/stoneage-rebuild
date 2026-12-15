@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import collections
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from tools.stoneage_ordered_runtime_world_reachability_probe import (
@@ -201,6 +202,20 @@ def _collect_dialogue_warps(
     return tuple(out),dict(counts),malformed,missing
 
 
+def _navigation(catalog, mapset):
+    """Share immutable floor inputs only within one audit of one bundle."""
+    @cache
+    def select(floor):
+        return _select_from_catalog(catalog, mapset, floor).static_map
+
+    @cache
+    def components(floor, blocked):
+        static_map = select(floor)
+        return None if static_map is None else FloorComponents(static_map, blocked)
+
+    return components
+
+
 def _search(
     *,
     spawn:tuple[int,int,int],
@@ -209,29 +224,20 @@ def _search(
     classic_by_floor:dict[int,tuple],
     dialogue_by_floor:dict[int,tuple[DialogueWarp,...]],
     allowed_dialogue:frozenset[str],
-    catalog,
-    mapset,
+    navigation,
     blockers:dict[int,frozenset[tuple[int,int]]],
 )->SearchResult:
     start_floor,start_x,start_y=map(int,spawn)
-    navs={}
-    admitted={start_floor:frozenset({(start_x,start_y)})}
+    origin = (start_x, start_y)
 
     def nav(floor:int):
         floor=int(floor)
-        if floor in navs:
-            return navs[floor]
-        selected=_select_from_catalog(catalog,mapset,floor)
-        if selected.static_map is None:
-            navs[floor]=None
-            return None
-        row=FloorComponents(
-            selected.static_map,
-            blockers.get(floor,frozenset()),
-            admitted_origins=admitted.get(floor,frozenset()),
-        )
-        navs[floor]=row
-        return row
+        blocked = blockers.get(floor, frozenset())
+        # A spawn exception belongs only to this starting floor. The effective
+        # blocked cells distinguish it from searches arriving from elsewhere.
+        if floor == start_floor and origin in blocked:
+            blocked = blocked.difference((origin,))
+        return navigation(floor, blocked)
 
     start_nav=nav(start_floor)
     start_component=(
@@ -353,10 +359,11 @@ def analyze(
 
     catalog=_server_catalog(server_map_root)
     mapset=parse_mapset_collision_profile(mapset_path.read_bytes())
-    award_selection=_select_from_catalog(catalog,mapset,award_floor)
-    if award_selection.static_map is None:
+    navigation = _navigation(catalog, mapset)
+    award_nav = navigation(award_floor, frozenset())
+    if award_nav is None:
         raise ValueError("award floor static map unavailable")
-    award_goals=_interaction_cells(award_selection.static_map,awards)
+    award_goals=_interaction_cells(award_nav.map,awards)
     if not award_goals:
         raise ValueError("award interaction cells missing")
 
@@ -401,8 +408,7 @@ def analyze(
                 classic_by_floor=classic_by_floor,
                 dialogue_by_floor=dialogue_by_floor,
                 allowed_dialogue=allowed,
-                catalog=catalog,
-                mapset=mapset,
+                navigation=navigation,
                 blockers=blockers,
             )
             static[name]=_search(
@@ -412,8 +418,7 @@ def analyze(
                 classic_by_floor=classic_by_floor,
                 dialogue_by_floor=dialogue_by_floor,
                 allowed_dialogue=allowed,
-                catalog=catalog,
-                mapset=mapset,
+                navigation=navigation,
                 blockers={},
             )
         rows.append(BridgePair(
