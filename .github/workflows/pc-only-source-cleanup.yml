@@ -13,6 +13,10 @@ on:
       - 'tests/test_stoneage_pet106_*'
       - 'tests/test_stoneage_pet114_*'
       - 'tests/test_stoneage_pet119_*'
+      - 'research/recovered/STONEAGE-PET121-*'
+      - 'research/recovered/STONEAGE-PET122-*'
+      - 'tests/test_stoneage_pet121_*'
+      - 'tests/test_stoneage_pet122_*'
       - '.github/workflows/pc-only-source-cleanup.yml'
 permissions:
   contents: read
@@ -26,6 +30,6 @@ jobs:
           python-version: '3.11'
       - name: Verify retained original PC source records
         run: |
-          for n in 91 92 106 114 119; do
+          for n in 91 92 106 114 119 121 122; do
             python -m unittest discover -s tests -p "test_stoneage_pet${n}_*.py" || exit 1
           done
