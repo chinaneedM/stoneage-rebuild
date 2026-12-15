@@ -1,0 +1,3 @@
+# PC-only early disc archive cleanup — 2026-12-15
+
+Base fa84b1a5d7cb5b6dc54eabc564f82994bd8d0b0a. Original page metadata remains historical; retain actual 2020-12-18 collector article text and five unchanged failed article photo URL probes. Remove three recommendation snippets, navigation and eight unrelated successful page-image hashes. Correct image hash count 8→0 and exact image reuse result to unknown (no article image bytes acquired), rather than falsely reporting an article-level negative match. Retire unfiltered live publisher; offline focused tests retained. PET58 existing claim of failed original image URLs remains true; no new disc bytes, no new PET identity. Historical 2001/2004 uses of 新石器 in original PC sources not removed solely by keyword.
