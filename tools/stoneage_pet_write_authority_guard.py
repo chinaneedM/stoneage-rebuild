@@ -41,7 +41,7 @@ def decision(lock, paths):
     raise ValueError("inconsistent PET authority state")
 
 
-# These frozen dependency indexes also require an exact, accepted BASE manifest.
+# Frozen dependency repairs also require an exact, accepted BASE manifest.
 # A path alone never authorizes a new transition.
 EXACT_DEPENDENCY_REPINS = {
     "research/pets/PET-DETAIL-EVIDENCE03-CN2003-GM-ROLE-BRIDGE-R1.json": (
@@ -50,6 +50,16 @@ EXACT_DEPENDENCY_REPINS = {
         "7d669bb3bde0e3860a8f52b22dae0f0054a0a87a", "b621dada9e41fa87535ae5f11cea7c49f118a1db"),
     "research/pets/PET-FINAL-REVIEW-MATRIX-R1.json": (
         "8a3694119db2c0b83dbe6b0c54fc7d912a8493c6", "9dce4db89929d87b3b248289f07f0a6f54725577"),
+    "tools/stoneage_pet_annual_names.py": (
+        "daa588c186de27b58b7da19502ab8c1a2b322e57", "640e836d9ba233b3776edd738f3556d800b24bea"),
+    "tools/stoneage_pet_final_review_matrix.py": (
+        "1a2a309c72154ba7198dec8cff25864c49b167fe", "4ba6c953e1b973b0e3b2e35646fde8a2fc10a7c0"),
+    "tools/stoneage_pet_high_first_64_coverage.py": (
+        "bd820d02704666c2010dd85c970555524b14e109", "87abba59ba7448d7d7e1d713e9179f310df66a8c"),
+    "tools/stoneage_pet_history_access.py": (
+        "ce3b40234c6a09397228048bcd79a37cdcabae75", "2ead2e0c80ec1cc0580ca158257b854ca6db6490"),
+    "tools/stoneage_pet_module_delivery_review.py": (
+        "0b64fbbac6c933810489c7200dadb119d52eb3b1", "727a6670c91284c56971e7353408f382eb0ac498"),
 }
 
 def authorized_cleanup(manifest, blocked, blob_at):
