@@ -1,0 +1,36 @@
+import hashlib
+import struct
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from unittest.mock import patch
+from tools.stoneage_map_world_server_visual import ServerVillageViewportSource
+from tools.stoneage_recovered25_region_payload import (
+    EngineNeutralMapRegion, SERVER_LS2MAP_TWO_PLANE, EVENT_PLANE_SEPARATE,
+)
+
+class ServerVisualTest(unittest.TestCase):
+    def test_exact_server_planes_and_fail_closed(self):
+        header=bytearray(44)
+        header[:6]=b"LS2MAP"
+        struct.pack_into(">H",header,6,1000)
+        struct.pack_into(">HH",header,40,3,2)
+        raw=bytes(header)+struct.pack(">12H",101,102,103,104,105,106,0,201,0,0,202,0)
+        digest=hashlib.sha256(raw).hexdigest()
+        p=EngineNeutralMapRegion(1000,3,2,1,0,2,1,(102,103,105,106),(201,0,202,0),None,
+                                 SERVER_LS2MAP_TWO_PLANE,EVENT_PLANE_SEPARATE,digest)
+        with tempfile.TemporaryDirectory() as directory, patch(
+                "tools.stoneage_map_world_server_visual.PINS",{1000:("nested/map",(3,2),digest)}):
+            root=Path(directory)
+            (root/"Nested").mkdir()
+            (root/"Nested"/"Map").write_bytes(raw)
+            source=ServerVillageViewportSource(root)
+            self.assertTrue(source.verify_region(p))
+            for bad in (replace(p,tile_ids=(102,103,105,999)),replace(p,object_ids=(201,0,0,0)),
+                        replace(p,payload_sha256="0"*64),replace(p,floor_id=2000)):
+                with self.assertRaises(ValueError):source.verify_region(bad)
+            (root/"Nested"/"Map").write_bytes(raw[:-1]+b"\xff")
+            with self.assertRaises(ValueError):ServerVillageViewportSource(root).verify_region(p)
+
+if __name__=="__main__":unittest.main()
