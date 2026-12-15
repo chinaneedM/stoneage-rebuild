@@ -96,7 +96,7 @@ def module_authority(lock):
             tr["current_writer"] == PET, "authority or module gate differs: reconcile before resume")
     stage = lock.get("active_module_transition")
     if stage is None:
-        require(lock["pet_active"] is True and lock["npc_locked"] is True, "missing active module transition")
+        require(lock["pet_active"] is True and lock["npc_locked"] is True, "module gate: missing active module transition")
         return "PET", PET, None
     require(stage["schema"] == "stoneage.module_stage_transition.r1" and
             lock["pet_active"] is False and stage["active_module"] in ("MAP_WORLD","CHARACTER_NPC") and
