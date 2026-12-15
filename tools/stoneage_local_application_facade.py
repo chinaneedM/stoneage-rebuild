@@ -68,6 +68,11 @@ class LocalApplicationFacade:
     ) -> MaterializedWorldRegion:
         return self.coordinator.materialize_current_region(session)
 
+    def read_viewport(
+        self, session: LocalRuntimeSessionState, *, radius: int = 8
+    ) -> MaterializedWorldRegion:
+        return self.coordinator.materialize_viewport(session, radius=radius)
+
     def discover_interactions(
         self,
         session: LocalRuntimeSessionState,

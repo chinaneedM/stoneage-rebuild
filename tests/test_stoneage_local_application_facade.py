@@ -95,6 +95,10 @@ class _Stack:
             provenance={"profile": "test"},
         )
 
+    def materialize_region(self, request):
+        return MaterializedWorldRegion(request=request,payload={"rectangle":(
+            request.x1,request.y1,request.x2,request.y2)},provenance={"profile":"test"})
+
     def resolve_transition(self, transition_id):
         return self.bindings[str(transition_id)]
 
@@ -155,6 +159,15 @@ class LocalApplicationFacadeTests(unittest.TestCase):
         self.facade.save_game("slot", flagged)
         restored = self.facade.continue_game("slot")
         self.assertEqual(restored.world_flags, frozenset({"facade-save"}))
+
+    def test_viewport_clamps_edges_and_follows_authoritative_position(self):
+        session=self.facade.new_game(1)
+        self.assertEqual(self.facade.read_viewport(session,radius=1).payload["rectangle"],(0,0,1,1))
+        result=self.facade.move_one_cell(session,destination=MapPosition(1,1,0))
+        self.assertEqual(self.facade.read_viewport(result.session,radius=1).payload["rectangle"],(0,0,2,1))
+        self.assertEqual(self.facade.read_viewport(result.session,radius=0).payload["rectangle"],(1,0,1,0))
+        for bad in (-1,17,True,1.5):
+            with self.assertRaises(ValueError):self.facade.read_viewport(session,radius=bad)
 
     def test_one_cell_move_uses_unified_runtime_collision_entrypoint(self):
         session = self.facade.new_game(1)

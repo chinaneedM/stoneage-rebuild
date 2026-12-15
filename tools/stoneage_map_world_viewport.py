@@ -1,0 +1,80 @@
+"""Bounded viewport for the original-PC reference; not a native renderer.
+
+The canonical runtime determines position, map bytes and collision. Rendering
+admits only exact mixed25 client DATs with existing MAP09/TW1 image evidence.
+No server-only floor substitution, invented tiles or proprietary public exports.
+"""
+from __future__ import annotations
+from pathlib import Path
+import json
+from PIL import Image, ImageDraw
+from tools.stoneage_recovered25_region_payload import (
+    EngineNeutralMapRegion, CLIENT_DAT_THREE_PLANE,
+)
+from tools.stoneage_map06_two_original_scenes import META, source_images
+from tools.stoneage_map08_private_dat_batch import pinned
+from tools.stoneage_map09_batch_scenes import ready_names
+from tools.stoneage_scene21_town1000 import render
+
+
+def placements(region):
+    if not isinstance(region,EngineNeutralMapRegion):
+        raise TypeError("expected engine-neutral map region")
+    w=region.x2-region.x1+1
+    order=sorted(((x,y) for y in range(region.y1,region.y2+1)
+                  for x in range(region.x1,region.x2+1)),key=lambda p:(p[0]-p[1],-p[0]))
+    rows=[]
+    for layer,plane in (("tile",region.tile_ids),("parts",region.object_ids)):
+        for x,y in order:
+            key=plane[(y-region.y1)*w+x-region.x1]
+            if key>99:
+                rows.append(dict(layer=layer,xy=[x,y],image_key=key,
+                                 anchor=[(x+y)*32,(y-x)*24]))
+    return rows
+
+
+class SourceMapViewport:
+    """Reuse the pinned private pixel reader; cache admitted images in memory."""
+    def __init__(self, tiles: Path):
+        self.tiles=Path(tiles)
+        self.pins=pinned()
+        self.ready=ready_names(json.loads(META.read_bytes()))
+        self.images={}
+        self.records={}
+
+    def frame(self, region, position, *, size=(960,640)):
+        p=region.payload
+        if not isinstance(p,EngineNeutralMapRegion) or p.source_kind!=CLIENT_DAT_THREE_PLANE:
+            raise ValueError("no admitted client DAT visual source for this floor")
+        name=f"{p.floor_id}.dat"
+        if name not in self.ready or name not in self.pins or p.payload_sha256!=self.pins[name][1]:
+            raise ValueError("floor lacks exact admitted DAT and TW1 image crosswalk")
+        if region.provenance.get("payload_sha256")!=p.payload_sha256:
+            raise ValueError("region provenance mismatch")
+        request=region.request
+        if (request.floor_id,request.x1,request.y1,request.x2,request.y2)!=(p.floor_id,p.x1,p.y1,p.x2,p.y2):
+            raise ValueError("region rectangle mismatch")
+        if position.floor_id!=p.floor_id or not(p.x1<=position.x<=p.x2 and p.y1<=position.y<=p.y2):
+            raise ValueError("position outside viewport")
+        if len(size)!=2 or any(type(v) is not int or not 1<=v<=2048 for v in size):
+            raise ValueError("bounded viewport canvas required")
+        rows=placements(p)
+        wanted={r["image_key"] for r in rows}
+        missing=wanted-self.images.keys()
+        if missing:
+            images,records,_=source_images(self.tiles,missing)
+            if set(images)!=missing or set(records)!=missing:
+                raise ValueError("incomplete admitted image set")
+            self.images.update(images)
+            self.records.update(records)
+        cx,cy=size[0]//2,size[1]//2
+        origin=[cx-(position.x+position.y)*32,cy-(position.y-position.x)*24]
+        frame=render(self.images,self.records,rows,False,True,False,origin,size)
+        # Explicit UI marker, not a player sprite or native occlusion claim.
+        d=ImageDraw.Draw(frame)
+        d.polygon([(cx,cy-7),(cx+7,cy),(cx,cy+7),(cx-7,cy)],fill="white",outline="black")
+        return frame,dict(floor=p.floor_id,rectangle=(p.x1,p.y1,p.x2,p.y2),
+                          payload_sha256=p.payload_sha256,drawn_positions=len(rows),
+                          low_nonzero_not_drawn=sum(0<v<=99 for v in p.tile_ids+p.object_ids),
+                          player_marker_only=True,original_renderer_verified=False,
+                          official_same_deployment_verified=False)
