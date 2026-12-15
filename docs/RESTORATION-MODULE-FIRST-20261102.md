@@ -205,7 +205,7 @@ MAP/SCENE维持**SOURCE_BOUNDED_PARTIAL**，历史 CURRENT blob `c89e0e33537990a
 
 ## 2026-11-15 新最高执行顺序：全球宠物按年份／国家／版本由远及近恢复
 
-用户要求**从最早年份及版本起，按年代推进至近期，避免跳查造成遗漏**。本约定优先于旧PET16、PET25、PET26尾段NEXT，且继续仅恢复 PET 模块。读取[协议第21节](PROJECT-CONTINUITY-PROTOCOL-R1.md)和[宠物历史年份工作令](STONEAGE-PET-CHRONOLOGICAL-RESTORATION-ORDER-R1.md)。**一个总年份、多个地区/运营商独立版本分支**；同年台服2.0与大陆2.0不能偷换上线日期、各国官方版和后续授权手游不能跨服混编。按2000前最早官服来源调查起，2000、2001、2002……至今；跨年前先做年份/地区/版本以及各宠物维度的有界核验，缺件保留 OPEN、允许新证据后向旧年增量补记。旧PET25+26 28条**发行文档事件**已在[PET27逐年来源游标](../research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json)按来源日期分类，**非全球独立物种数或28年完成**。
+用户要求**从最早年份及版本起，按年代推进至近期，避免跳查造成遗漏**。本约定优先于旧PET16、PET25、PET26尾段NEXT，且继续仅恢复 PET 模块。读取[协议第21节](PROJECT-CONTINUITY-PROTOCOL-R1.md)和[宠物历史年份工作令](STONEAGE-PET-CHRONOLOGICAL-RESTORATION-ORDER-R1.md)。**一个总年份、多个地区/运营商独立版本分支**；同年台服2.0与大陆2.0不能偷换上线日期、不同地区官方PC版不能跨服混编。按2000前最早官服来源调查起，2000、2001、2002……至今；跨年前先做年份/地区/版本以及各宠物维度的有界核验，缺件保留 OPEN、允许新证据后向旧年增量补记。现行PC PET25+26 9条**发行文档事件**已在[PET27逐年来源游标](../research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json)按来源日期分类，**非全球独立物种数或年度完成**。
 
 **最新NEXT：`PET-OFFICIAL-CHRONOLOGY-01 1999-PROVISIONAL THROUGH 2000 EARLIEST OFFICIAL VERSION CENSUS`**；1999只是待证历史搜寻起点，绝非最早官方发行年的既定事实。先获取最早期正式JP/KR/TW/CN运营版别与实际宠物身份并核完整；若缺原件则记录证据止点，再按年份前进。不因为已知2008日服229种或2026活动素材而跳跃，亦不删已完成的后期研究。旧CURRENT原blob不修改，Stage A7 PARTIAL+2 OPEN、Stage B/wiki GATED、R79暂停、完成率未知。
 
@@ -214,7 +214,7 @@ MAP/SCENE维持**SOURCE_BOUNDED_PARTIAL**，历史 CURRENT blob `c89e0e33537990a
 
 用户确认这一方法应贯穿**以后所有模块而非仅PET**。现行依据[项目连续性协议§22](PROJECT-CONTINUITY-PROTOCOL-R1.md)、[跨模块双轴宪章](STONEAGE-GLOBAL-TWO-AXIS-RESTORATION-CONSTITUTION-R1.md)、[设计决议DD-033](DESIGN-DECISIONS.md)：**工作模块只有一个ACTIVE**，当前 PET；**世界官方历史共用一根最早→最近年份主轴**，各地区/运营商/作品/服务版别独立。PET经有界复原复核、用户明确认可后再换NPC；下一个NPC模块从最早可证年份重新逐年查**NPC自身内容**，同时复用已核实历史版本背景，不接着PET末尾年份继续，也不复制另一套来源真相。依此恢复地图、装备、任务、玩法，最后做跨模块同版史料核对。
 
-**时间轴还必须分两种历史**：现实中的官方发行/版本升级/商业活动 vs 原游戏世界内部的地理、人物、文明、传说和剧情故事；宣传意图、实际原版本规则、未来新游戏创作均保留独立状态。能够核对的跨模块关系才连接；无证据不造统一背景故事或重置老任务成果。最新PET高优先级仍是 `PET-OFFICIAL-CHRONOLOGY-01`（1999年前后待证起点至2000年初期来源），不因这一政策产生新阶段、开放其他模块、把PET25+26 28条发行文档当全球物种数。大CURRENT全文和原商业素材版权边界保持不变。
+**时间轴还必须分两种历史**：现实中的官方发行/版本升级/商业活动 vs 原游戏世界内部的地理、人物、文明、传说和剧情故事；宣传意图、实际原版本规则、未来新游戏创作均保留独立状态。能够核对的跨模块关系才连接；无证据不造统一背景故事或重置老任务成果。最新PET高优先级仍是 `PET-OFFICIAL-CHRONOLOGY-01`（1999年前后待证起点至2000年初期来源），不因这一政策产生新阶段、开放其他模块、把PET25+26 9条PC发行文档当全球物种数。大CURRENT全文和原商业素材版权边界保持不变。
 
 
 ## 2026-11-15 PET客户端优先的取证序列（以最新用户指令覆盖此前“先查报道”NEXT）
@@ -238,32 +238,32 @@ PET仍独占活动模块，2001年份继续OPEN。优先真实**能合法免费�
 
 ## 2026-11-18｜PET113 2017 六地区官方原版 PC 宠物有界年审 → 2018
 
-[PET113六地区2017年审](continuity/STONEAGE-PET113-YEAR2017-SIX-REGION-ORIGINAL-PC-BOUNDED-AUDIT-20261118.md)已保留 TW PET111/112 同期玩家转引及两次蓝虎活动与服务器原生缺口，CN 2016经典PC停服与后出2016–18 **IP著作许可**（非2017上线）、HK/MO授权地区与真实2017部署分离、KR/JP旧PC停运与2017其他IP衍生隔离。新认证原2017PC客户端/补丁/原PET ID/SPR/技能/实际发宠全0，历史总/首发宠物种数null。2017仅**SOURCE_BOUNDED_REVIEWED**，不是官服宠物历史完整；六地可独立重开。PET依旧唯一活动模块，**NEXT PET114 2018各地区/运营/版本客户端优先考据**。原历史CURRENT `c89e0e33537990aa2132b47c40fef49a985a935c`（2,709,173B）不写，Stage A7PARTIAL+2OPEN、B/wiki GATED、R79 PAUSED_NON_BLOCKING、总完成率UNKNOWN。
+[PET113六地区2017年审](continuity/STONEAGE-PET113-YEAR2017-SIX-REGION-ORIGINAL-PC-BOUNDED-AUDIT-20261118.md)已保留 TW PET111/112 同期玩家转引及两次蓝虎活动与服务器原生缺口，CN 2016经典PC停服与后出2016–18 **IP著作许可**（非2017上线）、HK/MO授权地区与真实2017部署分离、KR/JP旧PC停运证据独立。新认证原2017PC客户端/补丁/原PET ID/SPR/技能/实际发宠全0，历史总/首发宠物种数null。2017仅**SOURCE_BOUNDED_REVIEWED**，不是官服宠物历史完整；六地可独立重开。PET依旧唯一活动模块，**NEXT PET114 2018各地区/运营/版本客户端优先考据**。原历史CURRENT `c89e0e33537990aa2132b47c40fef49a985a935c`（2,709,173B）不写，Stage A7PARTIAL+2OPEN、B/wiki GATED、R79 PAUSED_NON_BLOCKING、总完成率UNKNOWN。
 
 
-## 2026-11-18｜PET114 2018 台湾原 PC 双规则、暑期任务与手游独立
+## 2026-11-18｜PET114 2018 台湾原 PC 双规则、暑期任务
 
-[PET114报告](continuity/STONEAGE-PET114-TW2018-TWO-REALM-SUMMER-PET-AND-MOBILE-BOUNDARY-20261118.md)将2018同期台湾玩家2011/2017双设置、暑期红虎/贝洛宝利/乎拔拔/绿龟/凯比特/姆伊任务获宠文字保留为玩家证词；强化血清与胖胖龙徽章不算活宠；陶朱12/3官口法律公告为转录而非官方已核服务器；2018/7《石器时代M》移动版独立。新2018 original PC安装文件／PET ID／SPR／技能／发奖日志0，种数未知。**2018 NOT_YEAR_AUDITED、NEXT PET115**，继续PET客户端优先各区考据，不切NPC，CURRENT原blob `c89e0e33537990aa2132b47c40fef49a985a935c` 2,709,173B保持不变，Stage A7 PARTIAL+2 OPEN，B/wiki GATED，R79暂停。
+[PET114报告](continuity/STONEAGE-PET114-TW2018-TWO-REALM-SUMMER-PET-AND-MOBILE-BOUNDARY-20261118.md)将2018同期台湾玩家2011/2017双设置、暑期红虎/贝洛宝利/乎拔拔/绿龟/凯比特/姆伊任务获宠文字保留为玩家证词；强化血清与胖胖龙徽章不算活宠；陶朱12/3官口法律公告为转录而非官方已核服务器。新2018 original PC安装文件／PET ID／SPR／技能／发奖日志0，种数未知。**2018 NOT_YEAR_AUDITED、NEXT PET115**，继续PET客户端优先各区考据，不切NPC，CURRENT原blob `c89e0e33537990aa2132b47c40fef49a985a935c` 2,709,173B保持不变，Stage A7 PARTIAL+2 OPEN，B/wiki GATED，R79暂停。
 
 
 ## 2026-11-18｜PET115 2018 六地区 PC 宠物有限年审，时间轴进入2019
 
-[PET115来源限定年度报告](continuity/STONEAGE-PET115-YEAR2018-SIX-REGION-CLASSIC-PC-PET-BOUNDED-AUDIT-20261118.md)复核 CN/TW/HK_MO/KR/JP/OTHER 2018 经典原版 PC 运营与宠物，保留 PET114 台湾同期玩家抓宠/双运营设置，不以旧版停服或版权授权推断零物种；《石器时代M》2018/07/18手机正式发布的3星卡米鲁活动与手游“300多宠”宣传完全隔离，7/17日媒异文不被推作PC时点。2018仍无新增可认证原 PC 原包、宠物ID/SPR/技能与真实发放数据；六地均有独立重开门。`2018=SOURCE_BOUNDED_REVIEWED`只是来源有界，不是物种完整，**NEXT PET116 2019六地官方原版 PC 宠物/客户端优先考据**。PET唯一、`docs/CURRENT-STATE.md`原blob `c89e0e33537990aa2132b47c40fef49a985a935c` (2,709,173B)不写、Stage A7PARTIAL+2OPEN、B/wiki GATED、R79暂停、总进度UNKNOWN。
+[PET115来源限定年度报告](continuity/STONEAGE-PET115-YEAR2018-SIX-REGION-CLASSIC-PC-PET-BOUNDED-AUDIT-20261118.md)复核 CN/TW/HK_MO/KR/JP/OTHER 2018 经典原版 PC 运营与宠物，保留 PET114 台湾同期玩家抓宠/双运营设置，不以旧版停服或版权授权推断零物种。2018仍无新增可认证原 PC 原包、宠物ID/SPR/技能与真实发放数据；六地均有独立重开门。`2018=SOURCE_BOUNDED_REVIEWED`只是来源有界，不是物种完整，**NEXT PET116 2019六地官方原版 PC 宠物/客户端优先考据**。PET唯一、`docs/CURRENT-STATE.md`原blob `c89e0e33537990aa2132b47c40fef49a985a935c` (2,709,173B)不写、Stage A7PARTIAL+2OPEN、B/wiki GATED、R79暂停、总进度UNKNOWN。
 
 
 ## 2026-11-18｜PET116–117：2019 宠物史料入库，年度仍 OPEN
 
-本轮[PET116](continuity/STONEAGE-PET116-TW2019-SUMMER-MIDAUTUMN-PLAYER-EVIDENCE-20261118.md)与[PET117](continuity/STONEAGE-PET117-YEAR2019-SIX-REGION-ORIGINAL-PC-FIRST-PASS-20261118.md)只在当前唯一的 PET 模块新增：台湾2019暑假/中秋同期玩家宠物、2019/01/29台湾春节运营口吻玩家转录的「乌力王／黑乌力王／猪年」奖袋及当年玩家练级领宠证词；CN/TW/HK_MO/KR/JP/OTHER六地原版PC缺同部署客户端/技能/发奖原证分级；2019年Netmarble手机《石器时代M》明确分离。玩家转录不等原官文，奖品物品≠活宠，年内有奖≠全球首次推出。PET27机读年游标仍2019 `NOT_YEAR_AUDITED`，最高 **NEXT PET118 完成2019年源有界正式年审**，不得无审跳2020，也不得换NPC。旧大CURRENT blob `c89e0e33537990aa2132b47c40fef49a985a935c` 完整不写，Stage A7PARTIAL+2OPEN、B/wiki GATED、R79暂停、总体百分比UNKNOWN，版权/无收费卖盘边界不变。
+本轮[PET116](continuity/STONEAGE-PET116-TW2019-SUMMER-MIDAUTUMN-PLAYER-EVIDENCE-20261118.md)与[PET117](continuity/STONEAGE-PET117-YEAR2019-SIX-REGION-ORIGINAL-PC-FIRST-PASS-20261118.md)只在当前唯一的 PET 模块新增：台湾2019暑假/中秋同期玩家宠物、2019/01/29台湾春节运营口吻玩家转录的「乌力王／黑乌力王／猪年」奖袋及当年玩家练级领宠证词；CN/TW/HK_MO/KR/JP/OTHER六地原版PC缺同部署客户端/技能/发奖原证分级。玩家转录不等原官文，奖品物品≠活宠，年内有奖≠全球首次推出。PET27机读年游标仍2019 `NOT_YEAR_AUDITED`，最高 **NEXT PET118 完成2019年源有界正式年审**，不得无审跳2020，也不得换NPC。旧大CURRENT blob `c89e0e33537990aa2132b47c40fef49a985a935c` 完整不写，Stage A7PARTIAL+2OPEN、B/wiki GATED、R79暂停、总体百分比UNKNOWN，版权/无收费卖盘边界不变。
 
 
 ## 2026-11-19｜PET118：2019六地区经典PC来源有界年审完成，继续2020 PET119
 
-按照[PET118年审](continuity/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-SOURCE-BOUNDED-AUDIT-20261119.md)及[机器来源矩阵](../research/recovered/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json)，台湾2019春节乌力王／黑乌力王／猪年奖励转引、夏季海龙肥龙任务及中秋虎人玩家资料已按同源/道具/变体/真实原服限制保留。大陆、港澳、韩国、日本、其他各区2019仍缺同版正式 PC 原安装包/补丁及原始发宠资料，分区可前向重开；Netmarble 2019手游《石器時代M》另建产品线。**2019仅SOURCE_BOUNDED_REVIEWED，不是物种完整，年游标进入2020，最高NEXT PET119继续2020年度PC原客户端优先与独立手游区别。**PET仍是唯一活动模块；原CURRENT Git blob `c89e0e33537990aa2132b47c40fef49a985a935c`完全不变；Stage A7PARTIAL+2OPEN、B/wiki GATED、R79 PAUSED_NON_BLOCKING、总体百分比UNKNOWN；不购买/研究卖盘，不公布原商业客户端和原图。
+按照[PET118年审](continuity/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-SOURCE-BOUNDED-AUDIT-20261119.md)及[机器来源矩阵](../research/recovered/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json)，台湾2019春节乌力王／黑乌力王／猪年奖励转引、夏季海龙肥龙任务及中秋虎人玩家资料已按同源/道具/变体/真实原服限制保留。大陆、港澳、韩国、日本、其他各区2019仍缺同版正式 PC 原安装包/补丁及原始发宠资料，分区可前向重开。**2019仅SOURCE_BOUNDED_REVIEWED，不是物种完整，年游标进入2020，最高NEXT PET119继续2020年度PC原客户端优先。**PET仍是唯一活动模块；原CURRENT Git blob `c89e0e33537990aa2132b47c40fef49a985a935c`完全不变；Stage A7PARTIAL+2OPEN、B/wiki GATED、R79 PAUSED_NON_BLOCKING、总体百分比UNKNOWN；不购买/研究卖盘，不公布原商业客户端和原图。
 
 
-## 2026-11-19｜PET119：2020台服鼠年任务及独立韩国手游官源；2020年度继续OPEN
+## 2026-11-19｜PET119：2020台服鼠年任务；2020年度继续OPEN
 
-PET118 2019来源有界年审已合并，当前最早未审年份2020。新增[PET119可核证据](continuity/STONEAGE-PET119-TW2020-RAT-FESTIVAL-KR-WORLD-MOBILE-SOURCE-20261119.md)：台湾2020鼠年春节玩家转录及1/26任务玩家见证区分「鼠年、卡芙娜、卡蘿麗」奖宠候选、四村年兽、勾玉/宝箱/项圈/血清/兑换券物件；1/28坐标与2/3运营口吻改版须同服原件才能证明实际机制。韩国Netmarble一手2020年6/18手游《StoneAge World》上线、7/31新宠「푸곤／칼로」和8/12 Giiroo系/机械款亦单列授权手游来源，不给旧原版PC增加2019/2020新宠。**PET唯一活动模块，2020仍NOT_YEAR_AUDITED、NEXT PET120继续2020六地区原2D PC年度审核**；所有原生同版PET/SPR/技能及真实发放缺件 OPEN；原CURRENT `c89e0e33537990aa2132b47c40fef49a985a935c`不改，Stage A7PARTIAL+2OPEN、B/wiki GATED、R79暂停、整体UNKNOWN，不查收费盘/卖家或公开原商业资产。
+PET118 2019来源有界年审已合并，当前最早未审年份2020。新增[PET119可核证据](continuity/STONEAGE-PET119-TW2020-RAT-FESTIVAL-KR-WORLD-MOBILE-SOURCE-20261119.md)：台湾2020鼠年春节玩家转录及1/26任务玩家见证区分「鼠年、卡芙娜、卡蘿麗」奖宠候选、四村年兽、勾玉/宝箱/项圈/血清/兑换券物件；1/28坐标与2/3运营口吻改版须同服原件才能证明实际机制。**PET唯一活动模块，2020仍NOT_YEAR_AUDITED、NEXT PET120继续2020六地区原2D PC年度审核**；所有原生同版PET/SPR/技能及真实发放缺件 OPEN；原CURRENT `c89e0e33537990aa2132b47c40fef49a985a935c`不改，Stage A7PARTIAL+2OPEN、B/wiki GATED、R79暂停、整体UNKNOWN，不查收费盘/卖家或公开原商业资产。
 
 **2026-11-19 最高用户范围修订（协议§26）：只研究有资格的官方经典 2D PC《石器时代》。任何手游、手机服务的PC登录端及双端独立新作，不纳入当前宠物图鉴、发行统计或后续各模块恢复；旧有跨产品历史语句均属已被覆盖的历史工作口径。**
 
