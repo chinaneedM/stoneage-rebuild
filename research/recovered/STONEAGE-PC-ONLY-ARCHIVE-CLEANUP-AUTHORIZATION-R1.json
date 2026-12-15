@@ -1,33 +1,18 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Ninth exact archive cleanup: remove two non-PC source records in PET75 and PET86 and related report content in PET75/86/87; retain original PC evidence and annual gates. No writer transfer.",
-  "source_candidate": "f10942d31eccc766842fd90bd8f4b54af1bade8d",
+  "purpose": "Tenth exact archive cleanup: remove one non-PC source record and related descriptions in PET68; retain nine original PC evidence entries, award and regional reopening gates. No writer transfer.",
+  "source_candidate": "1d9a750cf0dbf83bb27511c06240d10c2b2758e8",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET75-YEAR2006-FIVE-REGION-BOUNDED-AUDIT-20261118.md",
-      "before": "48528cc9dec54e896fc0861011f65790230dfa4c",
-      "after": "70af73ffd7526f4b9dc0415f69774689940837e7"
+      "path": "docs/continuity/STONEAGE-PET68-YEAR2003-SOURCE-BOUNDED-PET-AUDIT-20261116.md",
+      "before": "a7346da38841855dace2e12a750842ccfaaf2bc4",
+      "after": "16dab3f5c93aa05fc4cecb07f29c36f24b379422"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET86-YEAR2011-CN-PET-FAMILIES-TW-HKMO-KR-JP-BOUNDED-SOURCES-20261118.md",
-      "before": "4cc2878378b141a529df866dfb9d2316e14214eb",
-      "after": "81bf35ea6334e85b7b37a823a0048ac9205cda4d"
-    },
-    {
-      "path": "docs/continuity/STONEAGE-PET87-YEAR2011-CN-TW-HKMO-JP-KR-OTHER-SOURCE-BOUNDED-ANNUAL-AUDIT-20261118.md",
-      "before": "ad4cd49e19049470073a24d3c8da120062d08335",
-      "after": "12848ae9f5e925579dc900f26ae6f0495ad1767d"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET75-YEAR2006-FIVE-REGION-BOUNDED-AUDIT-R1.json",
-      "before": "f822e63a02fe8dcfa3830eaab349e4f3d611e425",
-      "after": "196ded062adfc4ef9ef3cf738b71870de607eb92"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET86-YEAR2011-CN-NAMED-PETS-TW-HK-KR-JP-SOURCE-BOUNDARIES-R1.json",
-      "before": "63a2e9355befac9747c48e7733643307e51a614a",
-      "after": "c5a3fb534bf63fb1409bbe83fa4573925f0424f2"
+      "path": "research/recovered/STONEAGE-PET68-YEAR2003-SOURCE-BOUNDED-AUDIT-R1.json",
+      "before": "f462366e91c607aa940c54799634bc90c7da4d90",
+      "after": "d069ab35aa3ea97832903ca3bf2e2db20aeb3dd9"
     }
   ],
   "allow_other_paths": false,
