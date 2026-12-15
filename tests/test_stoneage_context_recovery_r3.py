@@ -67,6 +67,25 @@ class Recovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown"):
             r.work_gate(r.RESUME_LINE, "npc")
 
+    def test_map_transition_preserves_pet_freeze(self):
+        lock = {"pet": {"authority_transition": {"state": "ACTIVE", "current_writer": r.PET}},
+                "npc_locked": True, "pet_active": False}
+        stage = dict(schema="stoneage.module_stage_transition.r1", active_module="MAP_WORLD",
+                     active_writer=r.MAIN, npc_locked=True, private_pet_runtime_verified=False,
+                     pet_complete=False, pet_checkpoint=dict(repository=r.PET,commit="a"*40,
+                     tree="b"*40,status="FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED"))
+        with self.assertRaises(ValueError):
+            r.module_authority(lock)
+        lock["active_module_transition"] = stage
+        module,writer,checkpoint = r.module_authority(lock)
+        self.assertEqual((module,writer,checkpoint["commit"]),("MAP_WORLD",r.MAIN,"a"*40))
+        for field, bad in (("active_module","NPC"),("active_writer",r.PET),
+                           ("private_pet_runtime_verified",True),("pet_complete",True),("npc_locked",False)):
+            with self.assertRaises(ValueError):
+                r.module_authority(dict(lock,active_module_transition=dict(stage,**{field:bad})))
+        with self.assertRaises(ValueError):
+            r.module_authority(dict(lock,pet_active=True))
+
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:
             main, pet = Path(d) / "main", Path(d) / "module"

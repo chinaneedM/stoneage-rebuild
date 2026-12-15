@@ -89,6 +89,26 @@ def work_gate(entry, requested=None):
             "resume_requires_explicit_owner_decision": not allowed}
 
 
+def module_authority(lock):
+    # Ownership of the frozen PET archive is distinct from active development.
+    tr = lock["pet"]["authority_transition"]
+    require(lock["npc_locked"] is True and tr["state"] == "ACTIVE" and
+            tr["current_writer"] == PET, "authority or module gate differs: reconcile before resume")
+    stage = lock.get("active_module_transition")
+    if stage is None:
+        require(lock["pet_active"] is True, "missing active module transition")
+        return "PET", PET, None
+    require(stage["schema"] == "stoneage.module_stage_transition.r1" and
+            lock["pet_active"] is False and stage["active_module"] == "MAP_WORLD" and
+            stage["active_writer"] == MAIN and stage["npc_locked"] is True and
+            stage["private_pet_runtime_verified"] is False and stage["pet_complete"] is False,
+            "inconsistent active module transition")
+    checkpoint = stage["pet_checkpoint"]
+    require(checkpoint["status"] == "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED",
+            "invalid PET stage checkpoint")
+    return "MAP_WORLD", MAIN, pin(checkpoint, PET)
+
+
 def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_scope=None):
     require(work_scope is None or startup, "work scope requires startup receipt")
     t = tree(root, head)
@@ -101,14 +121,12 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
             ARCHIVE_BLOB and archive_size == ARCHIVE_SIZE, "historical archive mismatch")
     pp = pin(lock["pet"], PET)
     ap = pin(lock["assets"], ASSETS)
-    transition = lock["pet"]["authority_transition"]
-    require(lock["pet_active"] is True and lock["npc_locked"] is True and
-            transition["state"] == "ACTIVE" and transition["current_writer"] == PET,
-            "authority or module gate differs: reconcile before resume")
+    module, writer, frozen_pet = module_authority(lock)
     result = {"schema": "STONEAGE-R3-GOVERNANCE-RECOVERY-V1",
               "head": head, "tree": t, "bindings": bindings,
               "archive_bytes": archive_size, "archive_identity": "PASS",
               "pet_writer": PET, "npc_locked": True,
+              "active_module": module, "active_writer": writer,
               "pet_historical_pin": pp, "assets_historical_pin": ap,
               "pet_live": {"status": "NOT_VERIFIED"},
               "ci": "NOT_VERIFIED_BY_LOCAL_RECEIPT",
@@ -122,6 +140,9 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
             "ssh://git@github.com/" + PET), "PET checkout identity mismatch")
         require(tree(pet_root, pp["commit"]) == pp["tree"], "PET historical pin tree mismatch")
         git(pet_root, "merge-base", "--is-ancestor", pp["commit"], pet_head)
+        if frozen_pet is not None:
+            require(pet_head == frozen_pet["commit"] and pt == frozen_pet["tree"],
+                    "frozen PET checkpoint changed; reconcile before resume")
         result["pet_live"] = {"status": "EXPLICIT_CHECKOUT_ONLY",
                               "head": pet_head, "tree": pt,
                               "historical_pin_ancestor": True,
