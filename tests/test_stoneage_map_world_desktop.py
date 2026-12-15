@@ -122,7 +122,7 @@ class DesktopTest(unittest.TestCase):
 
     def test_source_menu_skin_preserves_existing_gates_and_callbacks(self):
         # Synthetic images test wiring only; actual private pixels remain owner-local.
-        sizes={n:(92 if n<9261 else 88,24) for n in range(9249,9263)}
+        sizes={9200:(248,240),**{n:(92 if n<9261 else 88,24) for n in range(9249,9263)}}
         art={n:Image.new("RGB",size,(n%256,30,50)) for n,size in sizes.items()}
         with patch("tools.stoneage_map_world_desktop.load_classic_ui",return_value=art):
             a=MapWorldDesktop(self.root,self.facade,self.viewport,radius=1,
@@ -132,15 +132,45 @@ class DesktopTest(unittest.TestCase):
         a.new()
         self.assertTrue(a.ready)
         self.assertEqual(str(a.map_button.cget("image")),str(a.classic_art[9249]))
+        a.save()
+        raw=self.store.load(SAVE_KEY)
         a.map_button.invoke()
-        self.assertTrue(a.map_open)
+        self.assertTrue(a.map_open and a.map_art)
+        source=a.map_grid.find_withtag("source_map_frame")
+        self.assertEqual(len(source),1)
+        self.assertEqual(a.map_grid.itemcget(source[0],"image"),str(a.classic_art[9200]))
+        self.assertEqual(a.map_grid.coords(source[0]),[0.0,0.0])
+        self.assertEqual(len(a.map_grid.find_withtag("reference_grid")),6)
+        self.assertEqual(len(a.map_grid.find_withtag("player")),1)
+        self.assertEqual(len(a.map_grid.coords(a.map_grid.find_withtag("player")[0])),8)
+        first=a.map_grid.coords(a.map_grid.find_withtag("player")[0])
+        a.move("e")
+        self.assertNotEqual(a.map_grid.coords(a.map_grid.find_withtag("player")[0]),first)
+        a.move("e")
+        self.assertIn("地图 2  (1, 1)",a.map_info.get())
+        self.assertEqual(len(a.map_grid.find_withtag("source_map_frame")),1)
+        self.assertEqual(len(a.map_grid.find_withtag("reference_grid")),8)
+        self.assertEqual(self.store.load(SAVE_KEY),raw)
         a.details_button.invoke()
         self.assertFalse(a.map_open)
+        self.assertEqual(a.map_grid.find_all(),())
         self.assertTrue(a.details.get())
+        a.map_button.invoke()
+        self.assertEqual(a.details.get(),"")
         self.viewport.fail=True
         a.move("e")
         self.assertFalse(a.ready)
+        self.assertFalse(a.map_open)
+        self.assertEqual(a.map_grid.find_all(),())
         self.assertEqual(str(a.map_button.cget("image")),str(a.classic_art[9250]))
+        self.viewport.fail=False
+        a.retry_button.invoke()
+        a.map_button.invoke()
+        self.assertTrue(a.map_open)
+        self.assertEqual(len(a.map_grid.find_withtag("source_map_frame")),1)
+        a._close_classic_menu()
+        self.assertEqual(a.map_grid.find_all(),())
+        self.assertEqual(self.store.load(SAVE_KEY),raw)
 
     def test_classic_pack_hash_members_and_dimensions(self):
         from hashlib import sha256

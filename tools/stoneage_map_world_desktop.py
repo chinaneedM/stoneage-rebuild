@@ -171,11 +171,21 @@ class MapWorldDesktop:
         ttk.Label(self.panel,textvariable=self.details,justify="left",wraplength=360).pack(anchor="w")
         self.map_open=False
         self.map_info=tk.StringVar(value="")
-        self.map_panel=ttk.Frame(self.canvas,padding=4,relief="solid",borderwidth=1)
-        ttk.Label(self.map_panel,text="局部地图 · 坐标参考").pack()
-        self.map_grid=tk.Canvas(self.map_panel,width=100,height=76,bg="#27382e",highlightthickness=0)
-        self.map_grid.pack()
-        ttk.Label(self.map_panel,textvariable=self.map_info,justify="left").pack()
+        # 9200 is an actual Taiwan 1.0 MAP bitmap. Its inner drawing region
+        # and dynamic overlay are a bounded reference, not a recovered native
+        # minimap algorithm. Small canvases and old packages retain the fallback.
+        self.map_art=9200 in self.classic_art and size[0]>=260 and size[1]>=252
+        if self.map_art:
+            self.map_panel=ttk.Frame(self.canvas,padding=0,borderwidth=0)
+            self.map_grid=tk.Canvas(self.map_panel,width=248,height=240,
+                                    highlightthickness=0,borderwidth=0)
+            self.map_grid.pack()
+        else:
+            self.map_panel=ttk.Frame(self.canvas,padding=4,relief="solid",borderwidth=1)
+            ttk.Label(self.map_panel,text="局部地图 · 坐标参考").pack()
+            self.map_grid=tk.Canvas(self.map_panel,width=100,height=76,bg="#27382e",highlightthickness=0)
+            self.map_grid.pack()
+            ttk.Label(self.map_panel,textvariable=self.map_info,justify="left").pack()
         root.bind("<Escape>",lambda _event:self._close_classic_menu())
         root.protocol("WM_DELETE_WINDOW",self.close)
 
@@ -238,19 +248,43 @@ class MapWorldDesktop:
         p=self.session.player_position
         x1,y1,x2,y2=self.frame_receipt["local_reference_rectangle"]
         w,h=x2-x1+1,y2-y1+1
-        scale=min(94/w,70/h)
-        ox,oy=(100-w*scale)/2,(76-h*scale)/2
         self.map_grid.delete("all")
-        for i in range(w+1):
-            x=ox+i*scale
-            self.map_grid.create_line(x,oy,x,oy+h*scale,fill="#637868")
-        for j in range(h+1):
-            y=oy+j*scale
-            self.map_grid.create_line(ox,y,ox+w*scale,y,fill="#637868")
-        x=ox+(p.x-x1)*scale
-        y=oy+(p.y-y1)*scale
-        self.map_grid.create_rectangle(x,y,x+scale,y+scale,fill="#f3d477",outline="",tags=("player",))
-        self.map_info.set(f"地图 {p.floor_id}  ({p.x}, {p.y})\n局部 {w} × {h} 格")
+        heading=f"地图 {p.floor_id}  ({p.x}, {p.y})"
+        extent=f"局部 {w} × {h} 格"
+        self.map_info.set(heading+"\n"+extent)
+        if self.map_art:
+            self.map_grid.create_image(0,0,anchor="nw",image=self.classic_art[9200],
+                                       tags=("source_map_frame",))
+            # Fit the accepted rectangular region into the visible stone
+            # diamond. Use the world's screen orientation, but do not claim
+            # historical scale, collision, unexplored cells or whole-floor art.
+            def project(u,v):
+                return 124+90*(u+v-1),117+42*(v-u)
+            for i in range(w+1):
+                self.map_grid.create_line(*project(i/w,0),*project(i/w,1),
+                                          fill="#40463f",tags=("reference_grid",))
+            for j in range(h+1):
+                self.map_grid.create_line(*project(0,j/h),*project(1,j/h),
+                                          fill="#40463f",tags=("reference_grid",))
+            u,v=(p.x-x1)/w,(p.y-y1)/h
+            corners=(project(u,v),project(u+1/w,v),project(u+1/w,v+1/h),project(u,v+1/h))
+            self.map_grid.create_polygon(*(value for point in corners for value in point),
+                                         fill="#f3d477",outline="#342716",tags=("player",))
+            self.map_grid.create_text(124,35,text=heading,fill="white",tags=("map_caption",))
+            self.map_grid.create_text(124,221,text=extent+" · 坐标参考",fill="white",
+                                      tags=("map_caption",))
+        else:
+            scale=min(94/w,70/h)
+            ox,oy=(100-w*scale)/2,(76-h*scale)/2
+            for i in range(w+1):
+                x=ox+i*scale
+                self.map_grid.create_line(x,oy,x,oy+h*scale,fill="#637868")
+            for j in range(h+1):
+                y=oy+j*scale
+                self.map_grid.create_line(ox,y,ox+w*scale,y,fill="#637868")
+            x=ox+(p.x-x1)*scale
+            y=oy+(p.y-y1)*scale
+            self.map_grid.create_rectangle(x,y,x+scale,y+scale,fill="#f3d477",outline="",tags=("player",))
 
     def keypress(self,key):
         # Never let typing in a control trigger game movement.
