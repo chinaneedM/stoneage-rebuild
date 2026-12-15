@@ -1,9 +1,11 @@
 """Tk input/presentation adapter over one canonical local game session."""
 from __future__ import annotations
+from dataclasses import dataclass
 import tkinter as tk
 from tkinter import ttk, messagebox
 from PIL import ImageTk
 from tools.stoneage_local_application_facade import LocalApplicationFacade
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition
 
 # Screen directions for the existing (x+y)*32, (y-x)*24 projection.
@@ -16,14 +18,56 @@ LEGACY_SAVE_KEY = "map-world-reference-r1"
 SAVE_KEY = "world-reference-r2"
 
 
+def _name(fields):
+    value = fields.get("name")
+    if not isinstance(value, str):
+        return "未命名"
+    return " ".join(value.split())[:18] or "未命名"
+
+
 def session_summary(session):
     """Only the current world snapshot supplies roster and inventory counts."""
     state = session.player_state
     fields = state.character.fields if state.character is not None else {}
-    name = " ".join(str(fields.get("name") or "").split())[:14] or "未命名"
+    name = _name(fields)[:14]
     slot = state.default_pet_slot
     selected = "" if slot is None else f"（默认第 {slot.value + 1} 栏）"
     return f"{name}  |  持有宠物 {len(state.pets)}{selected}  |  物品 {len(state.inventory)} 格"
+
+
+def session_details(session):
+    """Read a single accepted world snapshot without looking up external IDs."""
+    def number(fields, key):
+        value = fields.get(key)
+        return str(value) if type(value) is int else "未记录"
+
+    player = session.player_state
+    fields = player.character.fields if player.character is not None else {}
+    pos = session.player_position
+    lines = [
+        f"{_name(fields)}    等级 {number(fields, 'level')}    经验 {number(fields, 'exp')}",
+        f"MP {number(fields, 'mp')} / {number(fields, 'max_mp')}",
+        f"出生地 {session.hometown_ordinal}    地图 {pos.floor_id}    ({pos.x}, {pos.y})",
+        f"随身物品占用 {len(player.inventory)} 格",
+        "",
+        "本局持有宠物",
+    ]
+    if not player.pets:
+        lines.append("当前角色尚未持有宠物")
+    for slot, pet in sorted(player.pets.items()):
+        selected = "（默认）" if slot == player.default_pet_slot else ""
+        lines.append(f"第 {slot.value + 1} 栏{selected}    {_name(pet.state)}")
+        lines.append(f"    等级 {number(pet.state, 'level')}    已记录技能 {len(pet.skills)} 项")
+    return "\n".join(lines)
+
+
+@dataclass(frozen=True)
+class _PendingMove:
+    """One position-only walk whose destination has not yet been displayed."""
+    previous: LocalRuntimeSessionState
+    previous_pose: tuple[str, int]
+    was_dirty: bool
+    destination_pose: tuple[str, int]
 
 
 class MapWorldDesktop:
@@ -43,6 +87,7 @@ class MapWorldDesktop:
         self.dirty=False
         self.ready=False
         self.revision=None
+        self._pending_move=None
         self.summary=tk.StringVar(value="")
         self.root.title("石器时代 · 原版参考世界 R2")
         toolbar=ttk.Frame(root)
@@ -61,6 +106,12 @@ class MapWorldDesktop:
         ttk.Label(root,text="方向键按画面方向移动；Q E Z C 斜向移动｜人物为原图候选预览（未认证原生动作）；未载入素材则显示位置标记").pack(fill="x",padx=8)
         self.canvas=tk.Canvas(root,width=size[0],height=size[1],bg="#11232a",highlightthickness=0)
         self.canvas.pack(padx=8,pady=4)
+        self.recovery=ttk.Frame(self.canvas)
+        self.retry_button=ttk.Button(self.recovery,text="重试画面",command=self._recover)
+        self.back_button=ttk.Button(self.recovery,text="退回上一步",
+                                    command=lambda: self._recover(back=True))
+        self.retry_button.pack(side="left",padx=3)
+        self.back_button.pack(side="left",padx=3)
         self.status=tk.StringVar(value="请选择新游戏或继续游戏")
         ttk.Label(root,textvariable=self.status,wraplength=size[0]).pack(fill="x",padx=8,pady=4)
         self.controls=ttk.Frame(root)
@@ -71,7 +122,30 @@ class MapWorldDesktop:
             button.pack(side="left",padx=2)
             self.move_buttons.append(button)
             root.bind("<KeyPress-"+key+">",lambda event,k=key:self.keypress(k))
+        self.details=tk.StringVar(value="")
+        self.details_button=ttk.Button(self.controls,text="角色与队伍",
+                                       command=self.toggle_details,state="disabled")
+        self.details_button.pack(side="left",padx=8)
+        self.panel=ttk.Frame(self.canvas,padding=12,relief="solid",borderwidth=1)
+        ttk.Label(self.panel,textvariable=self.details,justify="left",wraplength=360).pack(anchor="w")
+        root.bind("<Escape>",lambda _event:self._hide_details())
         root.protocol("WM_DELETE_WINDOW",self.close)
+
+    def _hide_details(self):
+        self.panel.place_forget()
+        self.details.set("")
+        self.details_button.configure(text="角色与队伍")
+
+    def toggle_details(self):
+        if not self.ready or self.session is None:
+            return
+        if self.details.get():
+            self._hide_details()
+        else:
+            self.details.set(session_details(self.session))
+            self.panel.place(relx=1, x=-12, y=12, anchor="ne")
+            self.details_button.configure(text="收起队伍")
+        self.canvas.focus_set()
 
     def keypress(self,key):
         # Never let typing in a control trigger game movement.
@@ -82,7 +156,7 @@ class MapWorldDesktop:
 
     def _controls(self,enabled):
         self.ready=bool(enabled)
-        for b in (self.save_button,*self.move_buttons):
+        for b in (self.save_button,self.details_button,*self.move_buttons):
             b.configure(state="normal" if enabled else "disabled")
 
     def _confirm_discard(self):
@@ -90,6 +164,7 @@ class MapWorldDesktop:
 
     def _clear(self):
         self.canvas.delete("all")
+        self._hide_details()
         self.summary.set("")
         self.photo=None
         self.frame_receipt=None
@@ -115,6 +190,7 @@ class MapWorldDesktop:
 
     def _display(self, session, frame, notice):
         photo, receipt, summary, suffix = frame
+        details = session_details(session) if self.details.get() else ""
         # Create first. A rejected image must not clear the current canvas.
         previous = self.canvas.find_all()
         self.canvas.create_image(0, 0, anchor="nw", image=photo)
@@ -123,24 +199,46 @@ class MapWorldDesktop:
         self.session = session
         self.photo, self.frame_receipt = photo, receipt
         self.summary.set(summary)
+        self.details.set(details)
         self._controls(True)
+        self._pending_move = None
         self.status.set(self._position_label()+" | "+notice+suffix)
 
-    def render(self, notice=""):
+    def render(self, notice="", *, back=False):
         if self.session is None:
             return False
+        session, dirty = self.session, self.dirty
+        pending = self._pending_move
+        if back:
+            if self.ready or pending is None:
+                return False
+            session, dirty = pending.previous, pending.was_dirty
         try:
-            self._display(self.session, self._prepare_frame(self.session), notice)
-            return True
+            if pending is not None:
+                self._pose(*(pending.previous_pose if back else pending.destination_pose))
+            frame = self._prepare_frame(session)
+            self._display(session, frame, notice)
         except Exception as exc:
-            # A completed walk already changed the canonical position.
+            # Do not switch positions if a retry or the old view also fails.
             self._unavailable(exc)
             return False
+        self.dirty = dirty
+        self.canvas.focus_set()
+        return True
+
+    def _recover(self, *, back=False):
+        if self.ready or self.session is None:
+            return
+        # Neither option issues a second walk, triggers a warp or reloads a
+        # disk save. Both run the full viewport admission path again.
+        self.render("已恢复到上一步，存档未变" if back else "已重新显示当前位置", back=back)
 
     def _unavailable(self, exc):
         self._clear()
-        self.canvas.create_text(self.size[0]//2, self.size[1]//2,
-                                text="当前地图来源未通过画面准入", fill="white")
+        cx, cy = self.size[0]//2, self.size[1]//2
+        self.back_button.configure(state="normal" if self._pending_move else "disabled")
+        self.canvas.create_text(cx, cy-28, text="暂时无法显示目的地", fill="white")
+        self.canvas.create_window(cx, cy+15, window=self.recovery)
         self.status.set(self._position_label()+" | 画面不可用，移动及存档暂停。"+str(exc))
 
     def new(self):
@@ -206,22 +304,20 @@ class MapWorldDesktop:
 
     def move(self,key):
         if not self.ready or self.session is None or key not in DIRECTIONS:return
-        p=self.session.player_position
+        previous=self.session
+        p=previous.player_position
         dx,dy=DIRECTIONS[key]
         try:
             result=self.facade.move_one_cell(self.session,destination=MapPosition(p.floor_id,p.x+dx,p.y+dy))
             # Adopt the coordinator's final position even if a warp changes floors.
             self.session=result.session
             if result.resolution.moved:
-                self.dirty=True
                 # Presentation only; blocked moves never advance the pose.
                 # Step-driven preview, not native time-based animation.
                 index=0 if result.resolution.warp_triggered else ((self.pose_index+1)%4 if key==self.pose_key else 0)
-                try:
-                    self._pose(key,index)
-                except Exception as exc:
-                    self._unavailable(exc)
-                    return
+                self._pending_move = _PendingMove(
+                    previous, (self.pose_key, self.pose_index), self.dirty, (key, index))
+                self.dirty=True
                 self.render("地图传送" if result.resolution.warp_triggered else "移动")
             else:
                 self.status.set(self._position_label()+" | 无法移动："+str(result.resolution.blocked_reason))
