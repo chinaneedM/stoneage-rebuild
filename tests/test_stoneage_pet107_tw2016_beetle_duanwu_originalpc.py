@@ -35,7 +35,8 @@ class TestPet107Year2016SourceBoundaries(unittest.TestCase):
     def test_dated_spring_and_duanwu_are_distinct_graded_layers(self):
         a = self.a
         sources = {s["id"]: s for s in a["sources"]}
-        self.assertEqual(len(sources), 5)
+        self.assertEqual(len(sources), 4)
+        self.assertTrue(all(s.startswith("TW2016-") for s in sources))
         o = sources["TW2016-0202-BEETLE-OPERATOR-VOICE-MIRROR"]
         self.assertEqual(o["publication_date"], "2016-02-02")
         self.assertFalse(o["authentic_original_operator_domain"])
@@ -66,7 +67,7 @@ class TestPet107Year2016SourceBoundaries(unittest.TestCase):
             self.assertEqual(attempt["file_bytes_obtained"], 0)
             self.assertFalse(attempt["source_build_authenticated"])
         self.assertTrue(all(a["negative_controls"].values()))
-        self.assertTrue(all(x["not_classic_pc"] for x in a["separate_product_lines"]))
+        self.assertNotIn("separate_product_lines", a)
 
     def test_zero_new_native_pc_and_unmodified_historical_state(self):
         a, q = self.a, self.q
