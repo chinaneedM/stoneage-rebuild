@@ -24,7 +24,9 @@ from __future__ import annotations
 import argparse
 import collections
 import hashlib
+from array import array
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from tools.stoneage_client_server_map_probe import collect_server_maps
@@ -41,7 +43,6 @@ from tools.stoneage_shadowed_branch_coordinate_access_probe import (
     _conservative_npc_birth_blockers,
     _interaction_cells,
     _matching_award_placements,
-    _neighbors,
 )
 from tools.stoneage_shadowed_branch_item_shop_acquisition_probe import (
     _locate_key_item,
@@ -119,13 +120,16 @@ def _select_from_catalog(
     if missing:
         return MapSelection(None,"MISSING_METADATA",len(missing))
 
-    walkable=tuple(
-        static_point_walkable(
+    # The rule depends on the image pair and this particular mapset. Drop
+    # the lookup table at the end of this floor, even on a subsequent reload.
+    @cache
+    def allows(tile_id, obj_id):
+        return static_point_walkable(
             tile=mapset.images[tile_id],
             object_part=mapset.images[obj_id],
         ).allowed
-        for tile_id,obj_id in zip(parsed.tile_ids,parsed.object_ids)
-    )
+
+    walkable=tuple(map(allows, parsed.tile_ids, parsed.object_ids))
     return MapSelection(
         SelectedStaticMap(
             floor_id=parsed.floor_id,
@@ -157,7 +161,13 @@ def _warp_edges(runtime)->tuple[WarpEdge,...]:
 
 
 class FloorComponents:
-    """Lazy static+conservative-NPC connected-component classifier."""
+    """Connected components only. Never use this flood fill for walk distances.
+
+    The reference _neighbors permits a diagonal only if both orthogonal
+    intermediates are open. Every such edge therefore has a two-step cardinal
+    path, so four-way traversal gives exactly the same partition. Actual
+    movement, direction and shortest-path rules keep their original edges.
+    """
 
     def __init__(
         self,
@@ -170,30 +180,43 @@ class FloorComponents:
         self.blocked=frozenset(
             point for point in blocked if point not in admitted_origins
         )
-        self.labels:dict[tuple[int,int],int]={}
+        # A blocked border prevents wrapping across the ends of rows.
+        # -1 = blocked, 0 = open and unvisited, positive = component number.
+        width, height = self.map.width, self.map.height
+        if len(self.map.walkable) != width * height:
+            raise ValueError("floor mask dimensions disagree")
+        self._stride = stride = width + 2
+        labels = array("i", [-1]) * ((height + 2) * stride)
+        for y in range(height):
+            offset = (y + 1) * stride + 1
+            row = self.map.walkable[y * width:(y + 1) * width]
+            labels[offset:offset + width] = array("i", (0 if ok else -1 for ok in row))
+        for x, y in self.blocked:
+            if 0 <= x < width and 0 <= y < height:
+                labels[(y + 1) * stride + x + 1] = -1
+        self._labels = labels
         self._next=1
 
     def component(self,point:tuple[int,int])->int|None:
-        point=(int(point[0]),int(point[1]))
-        x,y=point
-        if not self.map.allowed(x,y) or point in self.blocked:
+        x,y=int(point[0]),int(point[1])
+        if not (0 <= x < self.map.width and 0 <= y < self.map.height):
             return None
-        if point in self.labels:
-            return self.labels[point]
+        labels, stride = self._labels, self._stride
+        start = (y + 1) * stride + x + 1
+        known = labels[start]
+        if known:
+            return known if known > 0 else None
 
         label=self._next
         self._next+=1
-        queue=collections.deque([point])
-        self.labels[point]=label
+        queue=collections.deque([start])
+        labels[start]=label
         while queue:
-            cx,cy=queue.popleft()
-            for nxt in _neighbors(
-                self.map,cx,cy,self.blocked
-            ):
-                if nxt in self.labels:
-                    continue
-                self.labels[nxt]=label
-                queue.append(nxt)
+            i=queue.popleft()
+            for nxt in (i - 1, i + 1, i - stride, i + stride):
+                if labels[nxt] == 0:
+                    labels[nxt]=label
+                    queue.append(nxt)
         return label
 
 
