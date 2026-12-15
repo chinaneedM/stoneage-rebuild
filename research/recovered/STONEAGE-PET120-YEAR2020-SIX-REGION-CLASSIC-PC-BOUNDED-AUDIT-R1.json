@@ -54,7 +54,7 @@
       "pet_population": null,
       "first_release_species_count": null,
       "native_pet_id_rows_verified": 0,
-      "source_boundary": "OLD_2015_PC_END_SEPARATE_FROM_2020_NETMARBLE_WORLD_MOBILE",
+      "source_boundary": "OLD_2015_PC_END_NO_2020_PC_RESTART_CERTIFIED",
       "reopen_trigger": "KR2020_AUTHORIZED_CLASSIC_PC_RESTART_AND_SAMEBUILD_PET_MASTER"
     },
     "JP": {
@@ -142,30 +142,6 @@
       "url": "https://www.4gamer.net/games/013/G001377/20091126051/",
       "grade": "PRIOR_PC_SERVICE_END_NOTICE_NOT_2020_REOPEN",
       "claim": "no proof of zero in other 2020 region"
-    },
-    {
-      "id": "KR2020-WORLD-MOBILE-ONLY",
-      "region": "KR_GLOBAL_MOBILE",
-      "source_date": "2020-06-18",
-      "url": "https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&post_seq=1485",
-      "grade": "FIRSTPARTY_MOBILE_LAUNCH_PRIOR_PET119",
-      "claim": "separate StoneAge World mobile product line"
-    },
-    {
-      "id": "KR2020-WORLD-MOBILE-PETS",
-      "region": "KR_GLOBAL_MOBILE",
-      "source_date": "2020-07-31",
-      "url": "https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&post_seq=1545",
-      "grade": "FIRSTPARTY_MOBILE_PET_ANNOUNCEMENT_PRIOR_PET119",
-      "claim": "푸곤,칼로 not classic PC"
-    },
-    {
-      "id": "KR2020-WORLD-MOBILE-GIIRO",
-      "region": "KR_GLOBAL_MOBILE",
-      "source_date": "2020-08-12",
-      "url": "https://ch.netmarble.com/Newsroom/Detail?bbs_code=1013&post_seq=1567",
-      "grade": "FIRSTPARTY_MOBILE_PET_ANNOUNCEMENT_PRIOR_PET119",
-      "claim": "기로 family six advertised and 메카기로 not classic PC"
     }
   ],
   "new_original_pc_client_bytes": 0,
@@ -182,8 +158,7 @@
     "original_operator_html": "LINKED_NO_READABLE_BYTES",
     "editable_2020_aug_listing": "MID_AUTUMN_ADDED_LATER_EDIT_DATE_UNVERIFIED",
     "internal_conflict": "那提拉 2020_MIDAUTUMN_VS 未開放",
-    "older_same_name": "2017_BAHAMUT_PTT_MART_NAMES_NOT_2020_FIRST_RELEASE",
-    "product_line": "KR_NETMARBLE_WORLD_MOBILE_NOT_CLASSIC_PC"
+    "older_same_name": "2017_BAHAMUT_PTT_MART_NAMES_NOT_2020_FIRST_RELEASE"
   },
   "negative_controls": {
     "no_source_index_as_original_client": true,

@@ -58,7 +58,7 @@ class Pet120Year2020SourceBounded(unittest.TestCase):
             self.assertEqual(a[k],0)
         self.assertTrue(all(a["negative_controls"].values()))
 
-    def test_no_mutable_list_as_original_operator_or_mobile_as_pc(self):
+    def test_no_mutable_list_as_original_operator_pc_only(self):
         a=self.a
         sources={x["id"]:x for x in a["sources"]}
         self.assertEqual(len(sources),len(a["sources"]))
@@ -68,7 +68,8 @@ class Pet120Year2020SourceBounded(unittest.TestCase):
         self.assertIn("未開放",sources["TW2020-AUG29-EDITABLE-LIST"]["claim"])
         self.assertIn("2017",sources["TW2017-OLDER-MART"]["id"])
         self.assertIn("NOT_2020_FIRST",a["source_boundaries"]["older_same_name"])
-        self.assertIn("MOBILE",sources["KR2020-WORLD-MOBILE-ONLY"]["grade"])
+        self.assertEqual(len(sources),8)
+        self.assertFalse(any(x["region"].endswith("_MOBILE") for x in sources.values()))
         self.assertIn("2020",REPORT.read_text(encoding="utf-8"))
         self.assertIn("PET120",(ROOT/"docs/STONEAGE-PET-CHRONOLOGICAL-RESTORATION-ORDER-R1.md").read_text(encoding="utf-8"))
 
