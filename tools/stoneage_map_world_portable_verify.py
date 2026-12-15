@@ -78,8 +78,10 @@ def main():
         a=find("/SA2.5主程式/stoneage2.5/data/adrn_15.bin")
         proc=subprocess.run([str(exe),"--public-runtime-smoke","--client-dat-dir",str(d),"--npc-dir",str(n),
                              "--setup",str(c),"--server-map-root",str(s),"--mapset",str(m),"--client-adrn",str(a)],
-                             cwd=work,check=True,capture_output=True,text=True,encoding="utf-8",timeout=900)
-        print(proc.stdout)
+                             cwd=work,check=False,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=900)
+        print(proc.stdout,flush=True)
+        if proc.stderr:print(proc.stderr,file=sys.stderr,flush=True)
+        proc.check_returncode()
         r=json.loads(proc.stdout.strip().splitlines()[-1])
         assert r["actual_recovered25_input"] is True and r["canonical_warps"]==r["destination_moves"]==r["destination_disk_reopens"]==4
         assert r["independent_server_views"]==12 and r["private_pixels_loaded"] is False

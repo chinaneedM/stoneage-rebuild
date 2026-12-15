@@ -193,25 +193,25 @@ def compute_ordered_runtime_reachability(
 def load_ordered_runtime_reachability(
 ) -> OrderedRuntimeReachabilityAudit:
     stable_maps = parse_stable_later_map_manifest(
-        Path(LINEAGE_REPORT_REF).read_text(encoding="utf-8")
+        (Path(__file__).resolve().parents[1] / LINEAGE_REPORT_REF).read_text(encoding="utf-8")
     )
     stable_world = build_versioned_world_manifest(
         maps=stable_maps,
-        coverage_text=Path(COVERAGE_REPORT_REF).read_text(encoding="utf-8"),
+        coverage_text=(Path(__file__).resolve().parents[1] / COVERAGE_REPORT_REF).read_text(encoding="utf-8"),
     )
     extension = parse_supplemental_world_audit(
         stable_world=stable_world,
-        text=Path(SUPPLEMENTAL_AUDIT_REPORT_REF).read_text(
+        text=(Path(__file__).resolve().parents[1] / SUPPLEMENTAL_AUDIT_REPORT_REF).read_text(
             encoding="utf-8"
         ),
     )
     base = build_materializable_runtime_topology(
         extension=extension,
-        geometry_text=Path(GEOMETRY_REPORT_REF).read_text(encoding="utf-8"),
+        geometry_text=(Path(__file__).resolve().parents[1] / GEOMETRY_REPORT_REF).read_text(encoding="utf-8"),
     )
     ordered = apply_create_order_arbitration(
         runtime=base,
-        create_order_text=Path(CREATE_ORDER_REPORT_REF).read_text(
+        create_order_text=(Path(__file__).resolve().parents[1] / CREATE_ORDER_REPORT_REF).read_text(
             encoding="utf-8"
         ),
     )

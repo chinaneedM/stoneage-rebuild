@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 pyinstaller==6.16.0
+      - name: Verify runtime metadata from unrelated working directory
+        run: python -m unittest tests.test_stoneage_map_world_runtime_metadata_root
       - name: Build exact code-only portable map application
         run: python -m tools.stoneage_map_world_portable_build
       - name: Actual frozen Windows Tk, Pillow, metadata and layout selftest
