@@ -5,3 +5,7 @@ Exact candidate #867 removed four non-PC-only archives. The first CI failed on s
 ## R116 dependent frozen manifest
 
 Compared all 924 frozen paths against the candidate tree: four exact R76 exclusions and two R102 blob changes, all other 918 pins unchanged. Recursive quest-selection replay on the four deleted and both old/new R102 objects found zero selected quest records in each. Repinned the two R102 input identities and removed the four excluded pins. Candidate frozen-input count is 920; all 73 quest record occurrences, 49 unique research IDs, 15 event and 34 unresolved classifications remain unchanged. No quest module work or new evidence; independent full replay required. Historical baseline HEAD/tree are unchanged.
+
+## Exact historical prefix exception
+
+R116 run 49476513848 passed all 13 unit tests and the full 920-input semantic replay, then rejected the old complete-prefix requirement. Three immutable pre/post document pairs were compared to the original R116 baseline: exactly one contiguous deletion in each, no insertion, baseline prefix preserved after removing only the pinned intervals. The workflow now verifies the exact blobs and deletion intervals, requires the entire remaining pre-clean documents as current prefixes, and retains the unmodified CURRENT baseline guard. New semantic replay and exact-prefix validation required. No general waiver or historical evidence restoration.

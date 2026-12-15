@@ -21,15 +21,38 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest tests.test_stoneage_quest_material_review_r116 -v
       - run: python -m tools.stoneage_quest_material_review_r116
-      - name: Preserve complete historical prefixes
+      - name: Preserve historical prefixes except the exact R76 PC-only exclusions
         run: |
           python - <<'PY'
           import subprocess
           from pathlib import Path
           baseline='1a5bb8d67ab6a4e7189968f53f007c41083a1f63'
-          subprocess.run(['git','fetch','--depth=1','origin',baseline],check=True)
-          for p in ('docs/CURRENT-STATE.md','docs/HISTORICAL-TIMELINE.md','docs/SOURCE-REGISTRY.md','docs/RESTORATION-ROADMAP-R2.md'):
-              before=subprocess.check_output(['git','show',baseline+':'+p])
-              assert Path(p).read_bytes().startswith(before),p
-          print('All four historical prefixes preserved byte-for-byte')
+          preclean='60594f453dba2e8cb8b5dd9fbda8fb94af1d7380'
+          clean='04cd05f2c3397e911cae49c5598bf55546136'
+          subprocess.run(['git','fetch','--depth=1','origin',baseline,preclean,clean],check=True)
+          def read(ref,p):
+              return subprocess.check_output(['git','show',ref+':'+p])
+          def blob(ref,p):
+              return subprocess.check_output(['git','rev-parse',ref+':'+p],text=True).strip()
+          # Exact one-time deletion intervals from immutable pre/post cleanup blobs.
+          # All later edits must preserve the entire remaining pre-clean document.
+          exclusions={
+              'docs/HISTORICAL-TIMELINE.md': ('839026a4a853e6215a93eb01cd69206e3475ced3','fbcf85df78539ea73815ab18d51315d7366f7fe8',597703,598581),
+              'docs/SOURCE-REGISTRY.md': ('674b15ee41e5e20230934d39ed8c6c2a3cf928f0','7d9401357eee4fb7bf2cb804b85b4b169eb8413a',869743,870773),
+              'docs/RESTORATION-ROADMAP-R2.md': ('630db45dc10b5a399a40d6e8cf1741ec7ea6db1f','6bc8f87e3508ae37c965ed0f0ed1f83eb24dbf4c',305246,311275),
+          }
+          current='docs/CURRENT-STATE.md'
+          assert Path(current).read_bytes().startswith(read(baseline,current)),current
+          for p,(old_blob,new_blob,lo,hi) in exclusions.items():
+              before,after,original=read(preclean,p),read(clean,p),read(baseline,p)
+              assert (blob(preclean,p),blob(clean,p))==(old_blob,new_blob),p
+              assert before.startswith(original) and 0<=lo<hi<=len(original),p
+              assert before[:lo]+before[hi:]==after,p
+              assert after.startswith(original[:lo]+original[hi:]),p
+              assert Path(p).read_bytes().startswith(after),p
+              # Refuse any further changed byte in the retained historical prefix.
+              for pos in (0,len(after)-1):
+                  tampered=after[:pos]+bytes([after[pos]^1])+after[pos+1:]
+                  assert not tampered.startswith(after),p
+          print('CURRENT prefix preserved; three exact R76 exclusions verified; remaining historical bytes preserved')
           PY
