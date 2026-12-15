@@ -1,28 +1,38 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Second exact PC-only cleanup batch, remove six out-of-scope mobile source rows and matching report content; preserve 17 other source rows with their existing qualifications. No operational authority transfer.",
-  "source_candidate": "b03911c1f4d376ab1121fdba48305a87160d5573",
+  "purpose": "Third exact PC-only cleanup batch: remove five mobile source rows and related report content; retain 22 other source rows including a non-independent mobile web mirror of a PC forum. No writer transfer.",
+  "source_candidate": "bda6bbb932937aa61e2e09f7a6144454c06ae763",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET121-YEAR2021-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-20261119.md",
-      "before": "8e7c97edda24160f9cea55104d92e2e373692e99",
-      "after": "6e1f2c494f4a3610cd776cc6580007dd36136be7"
+      "path": "docs/continuity/STONEAGE-PET117-YEAR2019-SIX-REGION-ORIGINAL-PC-FIRST-PASS-20261118.md",
+      "before": "9a27051ca7fb742f7d84848802011df01934a22e",
+      "after": "ebe1eb843bdc62bb2a0836f0676972e6b0a61e7f"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET122-YEAR2022-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-20261119.md",
-      "before": "5c13f95ff68221a5a8ce927303ce45b3ad20f41f",
-      "after": "733cdd8eccbcfa72c32f0312a650981ccd65e753"
+      "path": "docs/continuity/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-SOURCE-BOUNDED-AUDIT-20261119.md",
+      "before": "3285f283b94ff5738870054beb1056dee42e4290",
+      "after": "9994afb19f25d7092f7917984f2214981666ffa7"
     },
     {
-      "path": "research/recovered/STONEAGE-PET121-YEAR2021-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
-      "before": "cbd9ea801ebbad8db3cfe4b35b2847b97b550ac1",
-      "after": "00786470698490fb721e75a09845caaf5c25562b"
+      "path": "docs/continuity/STONEAGE-PET120-YEAR2020-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-20261119.md",
+      "before": "e63280ec04b4a149c42829b06c139b06bc7a3774",
+      "after": "15ecd8ba28d890128cfe47af8f4f23e1c56e8af4"
     },
     {
-      "path": "research/recovered/STONEAGE-PET122-YEAR2022-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
-      "before": "d027d270061e34f82f879da8d72345ee01245ffc",
-      "after": "83acbb653c7326759585503f6a65c5f1c5324eb0"
+      "path": "research/recovered/STONEAGE-PET117-YEAR2019-SIX-REGION-PC-INITIAL-PET-SOURCE-REVIEW-R1.json",
+      "before": "d88d6231a4453a60582fae93626d5e4e8c7d8c42",
+      "after": "a6ca05743fb412fedaedfa0d4da50683d5d58b1c"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "2dc730d3becc4e1ef42f8d8d8b67a2a8c6ef7638",
+      "after": "d56c6bf4c56df9d8b42ddb6f0a9c017cffef7ee2"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET120-YEAR2020-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "6705c9c6ad5cdd8f6074582034a50f928cbdd192",
+      "after": "60dc70e62ee5151f3bc3debc933027b7b69fad9e"
     }
   ],
   "allow_other_paths": false,
