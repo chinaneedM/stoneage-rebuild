@@ -1,5 +1,13 @@
-name: MAP World Windows portable code and actual frozen runtime
+name: MAP World Windows portable
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/map-world-portable-windows.yml'
+      - 'tools/stoneage_map_world_portable_*.py'
+      - 'tools/stoneage_map_world_desktop.py'
+      - 'tools/stoneage_map_world_start.py'
+      - 'tools/stoneage_map_world_bundle.py'
   push:
     branches: [agent/map-world-portable-windows-20261215]
     paths:
@@ -9,6 +17,7 @@ permissions:
   contents: read
 jobs:
   portable:
+    name: ${{ github.event_name == 'pull_request' && 'Frozen application selftest (code only)' || 'Frozen application and recovered25 replay' }}
     runs-on: windows-latest
     timeout-minutes: 35
     env:
@@ -30,15 +39,21 @@ jobs:
         shell: pwsh
         run: |
           $receipt=Join-Path $env:RUNNER_TEMP "map-frozen-receipt.json"
-          $process=Start-Process -FilePath "dist/StoneAgeMap/StoneAgeMap.exe" -ArgumentList "--portable-selftest", $receipt -PassThru -Wait
+          $exe=(Resolve-Path "dist/StoneAgeMap/StoneAgeMap.exe").Path
+          $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--portable-selftest", ('"'+$receipt+'"') -PassThru -Wait
           if ($process.ExitCode -ne 0) { exit $process.ExitCode }
           Get-Content $receipt
-          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,actual_tk=True,pillow=True,public_map_pins=955,public_source_ready_floors=691,bundle_layout_verified=True,private_pixels_loaded=False,original_client_executed=False)" $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,actual_tk=True,background_metadata_verified=True,pillow=True,public_map_pins=955,public_source_ready_floors=691,bundle_layout_verified=True,private_pixels_loaded=False,original_client_executed=False)" $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Output (Get-FileHash -Algorithm SHA256 $exe).Hash
           Copy-Item $receipt "dist/StoneAgeMap/frozen-receipt.json"
+      # The existing release push retains its full replay before any upload.
+      # PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay
+        if: github.event_name == 'push'
         run: python -m tools.stoneage_map_world_portable_verify
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
         with:
           name: map-world-portable-windows-code
           path: dist/StoneAgeMap/
