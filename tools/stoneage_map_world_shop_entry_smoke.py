@@ -15,6 +15,9 @@ from tools.stoneage_recovered25_region_payload import CLIENT_DAT_THREE_PLANE, SE
 
 STEPS=((1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1))
 SHOP=MapPosition(1001,17,13)
+# Exact source creation dir=6; fixed descendant CHAR_getDXDY: west=(-1,0).
+SHOP_DIR=6
+DIRECTION=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))
 ENTRY={MapPosition(1000,63,98):MapPosition(1001,10,15),
        MapPosition(1000,63,99):MapPosition(1001,10,15),
        MapPosition(1000,63,100):MapPosition(1001,10,16)}
@@ -56,6 +59,7 @@ def load_first_shop_stock(npc_dir, client_dat_dir):
                 "shop source member identity: "+name)
         members[name]=raw
     source=derive(members)
+    require(source["npc"]["direction"]==SHOP_DIR,"shop source direction mismatch")
     require(source["listed_item_ids"]==IDS and source["listed_defined_count"]==17,
             "original stock order")
     rows,total=parse_items(members["itemset.txt"])
@@ -72,6 +76,23 @@ def load_first_shop_stock(npc_dir, client_dat_dir):
 
 def distance(p,q):
     return max(abs(p.x-q.x),abs(p.y-q.y))
+
+
+def shop_talk_position(p, npc=SHOP, npc_direction=SHOP_DIR):
+    """Position witness only; two-cell talk also requires player facing NPC.
+
+    Gavin/iriselia ordinary mutually-facing path; Bismarck also has a
+    conditional relaxed branch. Do not confuse window radius 3 with opening.
+    """
+    if p.floor_id!=npc.floor_id or type(npc_direction) is not int or not 0<=npc_direction<8:
+        return None
+    d=distance(p,npc)
+    if d==1:
+        return "ADJACENT"
+    dx,dy=DIRECTION[npc_direction]
+    if d==2 and (p.x,p.y)==(npc.x+2*dx,npc.y+2*dy):
+        return "TWO_CELL_FACE_TO_FACE_POSITION"
+    return None
 
 
 def route(facade, start, *, near=None, warps=None, limit=12000):
@@ -93,7 +114,7 @@ def route(facade, start, *, near=None, warps=None, limit=12000):
                     "shop Warp source contract drift")
     def h(p):
         d=min(distance(p,q) for q in goals)
-        return max(0,d-1) if near is not None else d
+        return max(0,d-2) if near is not None else d
     serial=count()
     heap=[(h(origin),h(origin),next(serial),0,start,())]
     best={origin:0}
@@ -104,7 +125,7 @@ def route(facade, start, *, near=None, warps=None, limit=12000):
         if cost!=best.get(p):
             continue
         expanded+=1
-        if near is not None and distance(p,near)==1:
+        if near is not None and shop_talk_position(p,near) is not None:
             return session,path,expanded
         for dx,dy in STEPS:
             q=MapPosition(p.floor_id,p.x+dx,p.y+dy)
@@ -129,7 +150,9 @@ def route(facade, start, *, near=None, warps=None, limit=12000):
                 continue
             best[q]=cost+1
             heappush(heap,(cost+1+h(q),h(q),next(serial),cost+1,walk.session,path+(q,)))
-    raise ValueError("shop route not found within bounded search: "+str(expanded))
+    closest=min(distance(q,near) for q in best) if near is not None else None
+    raise ValueError("shop route not found within bounded search: "+str(expanded)+
+                     "; closest="+str(closest))
 
 
 def replay(facade,start,path,expected,*,warps=None):
@@ -185,7 +208,8 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
     entered_kind=inspect(entered)
     near,b,n2=route(facade,entered,near=SHOP)
     near=replay(facade,entered,b,near)
-    require(distance(near.player_position,SHOP)==1,"shop approach distance")
+    interaction=shop_talk_position(near.player_position)
+    require(interaction is not None,"shop approach position contract")
     inspect(near)
     key="shop-entry-smoke"
     facade.save_game(key,near)
@@ -202,6 +226,10 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
     return dict(entry_path=[cell(q) for q in a],approach_path=[cell(q) for q in b],
                 return_path=[cell(q) for q in c],expanded=[n1,n2,n3],
                 shop_approach=cell(near.player_position),returned=cell(returned.player_position),
+                approach_distance=distance(near.player_position,SHOP),
+                approach_position_rule=interaction,shop_npc_direction=SHOP_DIR,
+                required_player_direction=2 if interaction=="TWO_CELL_FACE_TO_FACE_POSITION" else None,
+                player_facing_applied=False,original_talk_executed=False,
                 room_payload_kind=entered_kind,return_payload_kind=returned_kind,
                 stock_ids=[row.item_id for row in stock],stock_count=len(stock),
                 actual_original_stock_read=True,independent_disk_reopen=True,
