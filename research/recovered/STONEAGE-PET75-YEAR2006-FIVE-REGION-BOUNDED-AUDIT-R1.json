@@ -66,16 +66,6 @@
       "native_pet_species_count_eligible": false
     },
     {
-      "id": "TW-2006-0106-CHONGDAN-MOBILE-SEPARATE",
-      "region": "TW",
-      "period_date": "2006-01-06",
-      "source_url": "https://gnn.gamer.com.tw/detail.php?sn=22407",
-      "source_grade": "CONTEMPORANEOUS_MEDIA_INDEX_DIRECT_HTML_403",
-      "evidence_type": "OFFICIAL_MOBILE_DERIVATIVE_LINE_SEPARATE_FROM_PC",
-      "interpretation": "GNN索引称《寵蛋時代》手机游戏当日上市；不能并入PC8.5宠物总表，且不能据此否定早期2005的手机项目记录",
-      "native_pet_species_count_eligible": false
-    },
-    {
       "id": "JP-2006-0314-GAIAX-KOEN-UPDATE-SCHEDULE",
       "region": "JP",
       "period_date": "2006-03-14",
@@ -137,10 +127,9 @@
       "review_status": "SOURCE_BOUNDED_REVIEWED"
     },
     "TW": {
-      "operator": "TAIWAN_WAEI_8_5_PLUS_SEPARATE_MOBILE",
+      "operator": "TAIWAN_WAEI_8_5",
       "qualified_period_source_ids": [
-        "TW-2006-0621-WAEI-85-ANNOUNCEMENT",
-        "TW-2006-0106-CHONGDAN-MOBILE-SEPARATE"
+        "TW-2006-0621-WAEI-85-ANNOUNCEMENT"
       ],
       "retrospective_only_dog_names": [
         "布魯多基",
@@ -149,7 +138,7 @@
         "普格多基"
       ],
       "dog_pack_date_2005_later_chronology_only": true,
-      "verification_boundary": "2005 pack listing not period official text; dog names 2011 recollection not source-native; mobile pet raising separate from PC; v8.5 stage plans still not applied native proof",
+      "verification_boundary": "2005 pack listing not period official text; dog names 2011 recollection not source-native; v8.5 stage plans still not applied native proof",
       "pet_population": null,
       "authentic_2006_complete_original_client_missing": true,
       "native_pet_id_rows_verified": 0,
