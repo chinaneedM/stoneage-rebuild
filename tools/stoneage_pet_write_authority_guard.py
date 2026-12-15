@@ -1,4 +1,4 @@
-"""Guard the PET ownership boundary; no source deletion, no automatic authority switch."""
+"""Guard PET ownership; permit only separately accepted exact archive cleanup transitions."""
 import argparse
 import json
 from pathlib import Path, PurePosixPath
@@ -8,6 +8,7 @@ import subprocess
 LOCK = "research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json"
 GOVERNANCE = "chinaneedM/stoneage-rebuild"
 PET = "chinaneedM/stoneage-pet"
+CLEANUP = "research/recovered/STONEAGE-PC-ONLY-ARCHIVE-CLEANUP-AUTHORIZATION-R1.json"
 
 # Shared tools and cross-module governance remain writable in the main repo.
 # Historical PET-named files are frozen only after an explicit authority switch.
@@ -39,6 +40,30 @@ def decision(lock, paths):
         return []
     raise ValueError("inconsistent PET authority state")
 
+def authorized_cleanup(manifest, blocked, blob_at):
+    """An accepted base manifest cannot authorize arbitrary edits or future writes."""
+    if manifest.get("schema") != "stoneage.pc-only-archive-cleanup-authorization.r1":
+        raise ValueError("unknown archive cleanup schema")
+    if any(manifest.get(k) is not False for k in
+           ("allow_other_paths","allow_new_pet_records","allow_history_rewrite")):
+        raise ValueError("unsafe archive cleanup authority")
+    rows=manifest["allowed_changes"]
+    by_path={r["path"]:r for r in rows}
+    if len(by_path)!=len(rows):
+        raise ValueError("duplicate archive cleanup path")
+    for p,r in by_path.items():
+        if not (p.startswith("docs/continuity/STONEAGE-PET") or
+                p.startswith("research/recovered/STONEAGE-PET")) or not owned(p):
+            raise ValueError("unexpected archive cleanup path")
+        if not all(isinstance(r[k],str) and re.fullmatch("[0-9a-f]{40}",r[k]) for k in ("before","after")) or r["before"]==r["after"]:
+            raise ValueError("invalid archive cleanup identity")
+    if set(blocked)!=set(by_path):
+        return blocked
+    if any((blob_at("base",p),blob_at("head",p))!=(r["before"],r["after"]) for p,r in by_path.items()):
+        return blocked
+    return []
+
+
 def selftest():
     prepared = {"pet": {"authority_transition": {"state": "PREPARED_NOT_ACTIVE", "current_writer": GOVERNANCE}}}
     active = {"pet": {"authority_transition": {"state": "ACTIVE", "current_writer": PET}}}
@@ -62,6 +87,15 @@ def selftest():
         raise AssertionError("inconsistent authority accepted")
     assert owned("research/recovered/STONEAGE-PET27-QUEUE.json")
     assert not owned("research/recovered/STONEAGE-PETITION-OTHER.json")
+    p="research/recovered/STONEAGE-PET91-TEST.json"
+    manifest=dict(schema="stoneage.pc-only-archive-cleanup-authorization.r1",
+                  allow_other_paths=False,allow_new_pet_records=False,allow_history_rewrite=False,
+                  allowed_changes=[dict(path=p,before="a"*40,after="b"*40)])
+    blobs=lambda side,path: ("a" if side=="base" else "b")*40
+    assert authorized_cleanup(manifest,[p],blobs)==[]
+    assert authorized_cleanup(manifest,[p,"research/pets/other.json"],blobs)
+    assert authorized_cleanup(manifest,[p],lambda side,path:"c"*40)
+    assert authorized_cleanup(manifest,[p],lambda side,path:"b"*40)
     print("PET_AUTHORITY_GUARD_SELFTEST_PASS prepared/active/rollback; shared and governance allowed")
 
 def git(*args):
@@ -82,6 +116,17 @@ def main():
     lock = json.loads(git("show", a.base + ":" + LOCK))
     changed = git("diff", "--no-renames", "--name-only", "-z", a.base, a.head).decode("utf-8").split("\0")
     blocked = decision(lock, [p for p in changed if p])
+    if blocked:
+        # Read only the already accepted base manifest, never one proposed by the cleanup PR.
+        try:
+            raw=subprocess.check_output(["git","show",a.base+":"+CLEANUP],stderr=subprocess.DEVNULL)
+        except subprocess.CalledProcessError:
+            raw=None
+        if raw is not None:
+            manifest=json.loads(raw)
+            def blob_at(side,path):
+                return git("rev-parse",(a.base if side=="base" else a.head)+":"+path).decode().strip()
+            blocked=authorized_cleanup(manifest,blocked,blob_at)
     if blocked:
         raise SystemExit("PET_AUTHORITY_BLOCKED: write in stoneage-pet, not archive:\n" + "\n".join(blocked))
     print("PET_AUTHORITY_GUARD_PASS; accepted base authority respected")
