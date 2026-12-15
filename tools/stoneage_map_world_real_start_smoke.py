@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--village-exit-preview",type=Path)
     parser.add_argument("--village1000-preview",type=Path)
     parser.add_argument("--village3000-preview",type=Path)
+    parser.add_argument("--village-all-preview",type=Path)
     a=parser.parse_args()
     require(a.village_exit_preview is None or a.map09 is not None,
             "village supplement requires MAP09")
@@ -45,9 +46,9 @@ def main():
     report=json.loads(raw)
     maps=report["maps"]
     public_keys={int(v) for v in report["qualified_image_aliases"]}
-    require(a.map09 is not None or (a.village1000_preview is None and a.village3000_preview is None),"village supplements require MAP09")
+    require(a.map09 is not None or (a.village1000_preview is None and a.village3000_preview is None and a.village_all_preview is None),"village supplements require MAP09")
     server_visual=ServerVillageViewportSource(a.server_map_root)
-    viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,server_map_root=a.server_map_root) if a.map09 else None
+    viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
                 canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0,
                 destination_payload_views=0,destination_LS2MAP_views=0,destination_moves=0,destination_disk_reopens=0,

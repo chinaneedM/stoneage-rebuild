@@ -3,13 +3,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from tools.stoneage_map_world_bundle import (
-    resolve_bundle,default_bundle,REQUIRED_DIRS,REQUIRED_FILES,OPTIONAL_FILES,
+    resolve_bundle,default_bundle,REQUIRED_DIRS,REQUIRED_FILES,LEGACY_FILES,COMBINED_FILES,OPTIONAL_FILES,
 )
 
 class BundleLayoutTest(unittest.TestCase):
-    def populate(self,root):
+    def populate(self,root,*,combined=False):
         for name in REQUIRED_DIRS.values():(root/name).mkdir(parents=True)
-        for name in REQUIRED_FILES.values():
+        for name in (REQUIRED_FILES | (COMBINED_FILES if combined else LEGACY_FILES)).values():
             p=root/name
             p.parent.mkdir(parents=True,exist_ok=True)
             p.write_bytes(b"fixture; identity verified later by runtime")
@@ -18,10 +18,19 @@ class BundleLayoutTest(unittest.TestCase):
             root=Path(directory).resolve()
             self.populate(root)
             got=resolve_bundle(root)
-            self.assertEqual(set(got),set(REQUIRED_DIRS)|set(REQUIRED_FILES)|set(OPTIONAL_FILES))
+            self.assertEqual(set(got),set(REQUIRED_DIRS)|set(REQUIRED_FILES)|set(LEGACY_FILES)|set(COMBINED_FILES)|set(OPTIONAL_FILES))
             self.assertIsNone(got["actor_preview"])
             (root/"assets/actor.zip").write_bytes(b"fixture")
             self.assertEqual(resolve_bundle(root)["actor_preview"],root/"assets/actor.zip")
+    def test_single_combined_village_pack_needs_no_legacy_packs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory).resolve()
+            self.populate(root,combined=True)
+            got=resolve_bundle(root)
+            self.assertEqual(got["village_all_preview"],root/"assets/villages.zip")
+            self.assertTrue(all(got[key] is None for key in LEGACY_FILES))
+            self.assertFalse((root/"assets/village-exit.zip").exists())
+
     def test_missing_file_is_not_silently_ignored(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory).resolve()
