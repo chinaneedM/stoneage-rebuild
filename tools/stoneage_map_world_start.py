@@ -23,6 +23,7 @@ from tools.stoneage_singleplayer_domain import PlayerState,PersistentPlayerState
 from tools.stoneage_player_creation_model import build_creation_state
 from tools.stoneage_map_world_viewport import SourceMapViewport
 from tools.stoneage_map_world_desktop import MapWorldDesktop
+from tools.stoneage_village_npc_reference import load_village_npc_references
 from tools.stoneage_map_world_bundle import default_bundle,resolve_bundle,REQUIRED_DIRS,REQUIRED_FILES,LEGACY_FILES,COMBINED_FILES,OPTIONAL_FILES
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -127,7 +128,8 @@ def main():
         facade=load_with_status(root, lambda: make_facade(a))
         if facade is None:
             return 0
-        app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui)
+        npc_references=load_village_npc_references(a.npc_dir)
+        app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,npc_references=npc_references)
         root.deiconify()
         root.mainloop()
         return 0
