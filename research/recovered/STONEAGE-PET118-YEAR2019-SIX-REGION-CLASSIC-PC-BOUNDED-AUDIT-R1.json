@@ -82,7 +82,7 @@
       "url": null,
       "source_date": "2015_PERIOD_PRIOR_RECEIPT",
       "grade": "PRIOR_PERIOD_SECONDARY_ORIGINAL_PC_CLOSURE_NOT_2019_REOPEN",
-      "claim": "Legacy PC terminated, distinct from mobile",
+      "claim": "Legacy PC terminated",
       "prior_receipt": "PET110"
     },
     {
@@ -100,22 +100,10 @@
       "source_date": "2010-02-24",
       "grade": "JP_GAMELIST_DIRECTORY_PRIOR_PC_END_NOT_NATIVE_2019",
       "claim": "JPN 2010-02-24 17h ending recorded"
-    },
-    {
-      "id": "NETMARBLE2019-STONEAGE-M-NOT-PC",
-      "region": "TW_HK_MO_MOBILE",
-      "url": "https://market.ltn.com.tw/article/5543",
-      "source_date": "2019-01-23",
-      "grade": "FIRSTPARTY_NETMARBLE_PRESS_CONTENT_REPRINT_DIRECT_READ_MOBILE_ONLY",
-      "claim": "StoneAge M mobile 2019 rhino rex/turtle and four-star pig activities separate from classic 2D PC",
-      "not_original_pc": true
     }
   ],
   "product_line_separation": {
-    "mobile_namespace": "STONEAGE_M_NETMARBLE_TWHKMO_2019",
-    "mobile_official_pets_not_pc_roster": true,
-    "operator_voice_mobile_not_verified_native_rewards": true,
-    "kr_2020_stoneage_world_independent_mobile_pending_pet119": true
+    "non_original_pc_sources_excluded": true
   },
   "region_reviews": {
     "CN": {
@@ -132,14 +120,14 @@
     },
     "HK_MO": {
       "lane": "2011_LICENSE_REGION_2019_SERVICE_UNVERIFIED",
-      "source_grade": "PRIOR_REGIONAL_LICENSE_SEPARATE_FROM_2019_MOBILE",
-      "source_boundary": "2011 license and 2019 mobile marketing do not prove independent/shared PC realm",
+      "source_grade": "PRIOR_REGIONAL_LICENSE_NOT_2019_PC_DEPLOYMENT",
+      "source_boundary": "2011 license does not prove 2019 independent/shared PC realm",
       "reopen_trigger": "HKMO2019_LICENSED_PC_REALM_OR_VERIFIED_TW_SHARED_REALM_PET_DATA"
     },
     "KR": {
-      "lane": "2015_CLASSIC_PC_STOP_VS_STONEAGE_BEGINS_MOBILE",
+      "lane": "2015_CLASSIC_PC_STOP_2019_RESTART_UNVERIFIED",
       "source_grade": "2015_OLD_PC_END_NOT_2019_ORIGINAL_PET_ISSUANCE",
-      "source_boundary": "No qualified 2019 Korean old PC restart source, independent mobile no original-PC transfer",
+      "source_boundary": "No qualified 2019 Korean old PC restart source",
       "reopen_trigger": "KR2019_AUTHORIZED_CLASSIC_PC_RESTART_SAMEBUILD_PET_MASTER_GRANTS"
     },
     "JP": {
@@ -184,7 +172,7 @@
     "original_current_blob_unchanged": true
   },
   "report": "docs/continuity/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-SOURCE-BOUNDED-AUDIT-20261119.md",
-  "next": "PET119_2020_SIX_REGION_ORIGINAL_PC_SOURCE_FIRST_AND_DISTINCT_KOREAN_WORLD_MOBILE",
+  "next": "PET119_2020_SIX_REGION_ORIGINAL_PC_SOURCE_FIRST",
   "stage_A": "7_PARTIAL_2_OPEN",
   "stage_B_wiki": "GATED",
   "r79": "PAUSED_NON_BLOCKING",

@@ -44,18 +44,18 @@ class Pet118Year2019Annual(unittest.TestCase):
    self.assertIsNone(saved["official_2019_first_release_species_count"])
    self.assertEqual(saved["native_pet_id_rows_verified"],0)
    self.assertEqual(saved["reopen_trigger"],v["reopen_trigger"])
- def test_source_classes_no_duplicate_official_relay_or_mobile_backdating(self):
+ def test_source_classes_no_duplicate_official_relay_pc_only(self):
   a,q=self.a,self.q
   ids=[s["id"] for s in a["sources"]]
   self.assertEqual(len(ids),len(set(ids)))
   primary=next(x for x in a["sources"] if x["id"]=="TW2019-SPRING-PLAYER-OPERATOR-RELAY-PET117")
   repeat=next(x for x in a["sources"] if x["id"]=="TW2019-SPRING-G2-SAME-COPY-NOT-INDEPENDENT")
-  mobile=next(x for x in a["sources"] if x["id"]=="NETMARBLE2019-STONEAGE-M-NOT-PC")
   self.assertEqual(primary["region"],"TW")
   self.assertIn("PLAYER",primary["grade"])
   self.assertIn("NOT_INDEPENDENT",repeat["grade"])
-  self.assertTrue(mobile["not_original_pc"])
-  self.assertTrue(a["product_line_separation"]["mobile_official_pets_not_pc_roster"])
+  self.assertEqual(len(ids),9)
+  self.assertFalse(any(s['region'].endswith('_MOBILE') for s in a['sources']))
+  self.assertTrue(a['product_line_separation']['non_original_pc_sources_excluded'])
   self.assertTrue(all(a["negative_controls"].values()))
   y=next(x for x in q["yearly_work_queue"] if x["year"]==2019)
   self.assertEqual([x["id"] for x in y["partial_source_review_receipts"]][-3:],[*a["prior_partial_receipts"],a["id"]])
