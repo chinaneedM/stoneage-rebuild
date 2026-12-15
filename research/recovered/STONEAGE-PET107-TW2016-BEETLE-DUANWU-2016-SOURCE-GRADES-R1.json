@@ -66,16 +66,6 @@
       "content_access": "SEARCH_INDEX_EXCERPT_ONLY_DIRECT_PAGE_403",
       "player_reported": "199-labelled original installer link, launch updater, player text currently latest 205 version; actual original 2016 client/patch bytes not independently retrieved",
       "qualified_level": "VERSION205_PLAYER_STATEMENT_ONLY_NOT_AUTHENTICATED_BUILD"
-    },
-    {
-      "id": "CN2016-7K7K-SEPARATE-WEB-GAME-OPERATOR-NOTICE",
-      "url": "https://web.7k7k.com/games/sqsd/notice/55722.html",
-      "source_date": "2016-04-22",
-      "source_kind": "FIRST_PARTY_WEB_GAME_NOTICE",
-      "content_access": "PUBLIC_DIRECT_HTML_READ",
-      "game_identification": "WEB_REMAKE_NOT_ORIGINAL_CLASSIC_PC",
-      "shutdown_date": "2016-05-29",
-      "qualified_level": "NEGATIVE_PRODUCT_LINE_GUARD_NOT_CLASSIC_PC_PET_COUNT"
     }
   ],
   "source_attempts": [
@@ -150,17 +140,6 @@
     "operator_2016_version_bytes": null,
     "authenticated_client_version_build": false
   },
-  "separate_product_lines": [
-    {
-      "product": "7K7K_STONEAGE_BROWSER_WEB_REMAKE",
-      "not_classic_pc": true
-    },
-    {
-      "product": "STONEAGE_ORIGINS_MOBILE",
-      "not_classic_pc": true,
-      "prior_receipt": "PET106-YEAR2016-CLASSIC-PC-MOBILE-BOUNDARY-20261118"
-    }
-  ],
   "negative_controls": {
     "relay_site_disclaimer_not_operator_original": true,
     "player_edited_page_not_stable_original_source_bytes": true,
@@ -182,5 +161,6 @@
   "overall_game_completion_percent": null,
   "current_state_unchanged": true,
   "report_path": "docs/continuity/STONEAGE-PET107-TW2016-BEETLE-DUANWU-PLAYER-CLIENT-BOUNDARY-20261118.md",
-  "next": "PET108: continue 2016 PC pet source-first, prioritize locating original Taozhu February beetle reward page and exact client patch bytes/native pet rewards; five other region gates remain open, no advancement to 2017"
+  "next": "PET108: continue 2016 PC pet source-first, prioritize locating original Taozhu February beetle reward page and exact client patch bytes/native pet rewards; five other region gates remain open, no advancement to 2017",
+  "pc_only_scope_review": "2026-12-15: retained four source-qualified PC rows, removed non-PC game material; source grades unchanged."
 }
