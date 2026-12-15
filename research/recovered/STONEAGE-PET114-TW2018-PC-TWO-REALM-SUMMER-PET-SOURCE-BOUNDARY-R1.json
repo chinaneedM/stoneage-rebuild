@@ -10,10 +10,9 @@
   "year_closed": false,
   "historically_complete": false,
   "region_scope": [
-    "TW",
-    "HK_MO"
+    "TW"
   ],
-  "product_scope": "TAOZHU_ORIGINAL_PC_VS_NETMARBLE_STONEAGE_M_MOBILE",
+  "product_scope": "TAOZHU_ORIGINAL_PC",
   "baseline": {
     "main_head": "5ddcb5f5724fd844d1bf5632531871951e97320b",
     "main_tree": "587625ae164529fc1ac25068c9ce643d58c3ce3b",
@@ -66,15 +65,6 @@
       "proves": "Third-party index purports original PC StoneAge installer 170423 with MD5 and size",
       "not_proved": "Downloaded content, authenticated original build or 2018 native pet IDs",
       "download_file_bytes_new": 0
-    },
-    {
-      "id": "TW_HK_MO2018-NETMARBLE-MOBILE-LAUNCH-GAMEBIZ",
-      "url": "https://gamebiz.jp/news/216017",
-      "date": "2018-07-23",
-      "claimed_release_date": "2018-07-17",
-      "grade": "CONTEMPORANEOUS_2018_JAPANESE_GAME_INDUSTRY_PRESS_MOBILE_NOT_CLASSIC_PC",
-      "proves": "Netmarble StoneAge M separate mobile RPG launched TW/HK/MO around 2018-07-17",
-      "not_proved": "Any official 2018 original 2D PC pet roster"
     }
   ],
   "realm_version_policy": {
@@ -144,16 +134,6 @@
       "class": "QUEST_ITEM_NOT_LIVE_PET"
     }
   ],
-  "mobile_boundary": {
-    "product": "Netmarble 石器時代M",
-    "launch_date_reported": "2018-07-17",
-    "regions": [
-      "TW",
-      "HK_MO"
-    ],
-    "is_distinct_product": true,
-    "classic_pc_pet_backfill_permitted": false
-  },
   "negative_controls": {
     "year_not_advanced_from_2018": true,
     "active_module_pet_only": true,
@@ -165,12 +145,12 @@
     "no_training_quest_as_2018_species_first_issue": true,
     "no_potion_or_badge_counted_as_live_pet": true,
     "no_red_tiger_renaming_as_native_new_species": true,
-    "no_2018_mobile_pet_backfilled_to_pc": true,
     "no_litigation_claim_as_original_build_proof": true,
     "no_client_download_repeated_after_pet108_404": true,
     "no_paid_client_marketplace": true,
     "no_original_proprietary_art_published": true,
-    "no_switch_to_other_modules": true
+    "no_switch_to_other_modules": true,
+    "pc_only_no_non_pc_game_sources": true
   },
   "new_original_2018_pc_client_bytes": 0,
   "new_original_2018_pc_patch_bytes": 0,
@@ -185,5 +165,6 @@
   "r79": "PAUSED_NON_BLOCKING",
   "overall_percent": null,
   "report": "docs/continuity/STONEAGE-PET114-TW2018-TWO-REALM-SUMMER-PET-AND-MOBILE-BOUNDARY-20261118.md",
-  "next": "PET115: continue 2018 CN/HK_MO/KR/JP/OTHER authorized classic-PC client-first official pet source review and TW native gaps, then bounded annual six-region audit; 2018 stays NOT_YEAR_AUDITED"
+  "next": "PET115: continue 2018 CN/HK_MO/KR/JP/OTHER authorized classic-PC client-first official pet source review and TW native gaps, then bounded annual six-region audit; 2018 stays NOT_YEAR_AUDITED",
+  "pc_only_scope_review": "2026-12-15: original PC sources retained; non-PC game evidence removed from this current file; historical identifier retained for references."
 }

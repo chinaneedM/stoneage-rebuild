@@ -27,18 +27,17 @@ class Pet114Tw2018PetSources(unittest.TestCase):
 
  def test_period_source_grades_and_pets_not_items(self):
   a=self.a
-  self.assertEqual(len(a["sources"]),6)
-  self.assertEqual(len({x["id"] for x in a["sources"]}),6)
+  self.assertEqual(len(a["sources"]),5)
+  self.assertEqual(len({x["id"] for x in a["sources"]}),5)
   self.assertTrue(all(x.get("url") for x in a["sources"]))
   self.assertTrue(any("PLAYER" in x["grade"] for x in a["sources"]))
-  self.assertTrue(any("MOBILE_NOT_CLASSIC_PC" in x["grade"] for x in a["sources"]))
+  self.assertTrue(all("MOBILE" not in x["grade"] for x in a["sources"]))
   self.assertEqual(len(a["player_summer_task_candidate_pet_mentions"]),6)
   self.assertTrue(all(x["first_2018_release_proved"] is False for x in a["player_summer_task_candidate_pet_mentions"]))
   self.assertEqual(len(a["player_summer_item_mentions_not_native_pets"]),3)
   self.assertEqual(a["player_summer_task_candidate_pet_mentions"][2]["canonical_native_pet_id"],None)
   self.assertTrue(all(a["negative_controls"].values()))
-  self.assertFalse(a["mobile_boundary"]["classic_pc_pet_backfill_permitted"])
-  self.assertEqual(a["mobile_boundary"]["launch_date_reported"],"2018-07-17")
+  self.assertNotIn("mobile_boundary",a)
 
  def test_2018_no_native_recovery_and_immutable_history(self):
   a,q=self.a,self.q

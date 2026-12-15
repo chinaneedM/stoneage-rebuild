@@ -37,17 +37,12 @@ class Pet119Year2020Sources(unittest.TestCase):
   self.assertEqual(len(a["candidate_village_rat_labels"]),4)
   self.assertEqual(len(a["candidate_pc_reward_labels"]),3)
   self.assertTrue(all(a["negative_controls"].values()))
- def test_first_party_mobile_titles_not_2020_classic_pc(self):
+ def test_only_original_pc_sources_retained(self):
   a=self.a
-  s={x["id"]:x for x in a["sources"]}
-  l=s["NETMARBLE2020-JUNE18-WORLD_LIVE"]
-  n=s["NETMARBLE2020-JULY31-WORLD_TWO_PETS"]
-  self.assertEqual(l["product"],"STONEAGE_WORLD_MOBILE")
-  self.assertEqual(n["grade"],"FIRSTPARTY_OPERATOR_MOBILE_UPDATE_ANNOUNCED_ADDED_PETS")
-  self.assertEqual(n["named_pet_labels"],["푸곤","칼로"])
-  self.assertEqual(a["mobile_confirmed_announcement_named_labels"][:2],n["named_pet_labels"])
-  self.assertEqual(a["mobile_advertised_unnamed_giro_variants"],6)
-  self.assertTrue(a["product_lines"]["KR_GLOBAL_STONEAGE_WORLD_2020_MOBILE"]["firstparty_mobile_launch_confirmed"])
+  self.assertEqual(len(a["sources"]),5)
+  self.assertTrue(all(x["product"].startswith("CLASSIC") and "_PC" in x["product"] for x in a["sources"]))
+  self.assertEqual(set(a["product_lines"]),{"TW_2020_CLASSIC_PC"})
+  self.assertFalse(any(k.startswith("mobile_") for k in a))
   self.assertIsNone(a["product_lines"]["TW_2020_CLASSIC_PC"]["actual_native_released_pet_population"])
  def test_original_pc_additions_zero_and_historical_blob_invariant(self):
   a,q=self.a,self.q
