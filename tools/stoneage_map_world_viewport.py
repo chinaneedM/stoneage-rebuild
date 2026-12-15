@@ -38,7 +38,7 @@ def placements(region):
 
 class SourceMapViewport:
     """Reuse the pinned private pixel reader; cache admitted images in memory."""
-    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, server_map_root: Path | None = None):
+    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, server_map_root: Path | None = None):
         if (tiles is None) == (map09 is None):
             raise ValueError("select exactly one qualified pixel source")
         if village_exit is not None and map09 is None:
@@ -49,10 +49,10 @@ class SourceMapViewport:
         self.images={}
         self.records={}
         self.actor=ActorPreview(actor_preview) if actor_preview is not None else None
-        if (village1000 is not None or village3000 is not None or server_map_root is not None) and map09 is None:
+        if (village1000 is not None or village3000 is not None or village_all is not None or server_map_root is not None) and map09 is None:
             raise ValueError("server visual bridge requires MAP09")
         self.server_visual=ServerVillageViewportSource(server_map_root) if server_map_root is not None else None
-        self.map09=Map09RuntimeSource(map09,village_exit=village_exit,village1000=village1000,village3000=village3000) if map09 is not None else None
+        self.map09=Map09RuntimeSource(map09,village_exit=village_exit,village1000=village1000,village3000=village3000,village_all=village_all) if map09 is not None else None
 
     def set_actor_pose(self,key,index):
         if self.actor is not None:self.actor.pose(key,index)
@@ -120,6 +120,7 @@ class SourceMapViewport:
                           exact_runtime_DAT_planes_verified=source is not None and not server,
                           exact_runtime_LS2MAP_planes_verified=server,
                           server_layout_reference=server,
+                          full_server_floor_image_inventory_qualified=bool(server and source.has_full_server_image_inventory(p.floor_id,p.payload_sha256)),
                           historical_client_DAT_equivalence_verified=False,
                           partial_floor_viewport_only=partial,
                           player_marker_only=actor is None,original_renderer_verified=False,

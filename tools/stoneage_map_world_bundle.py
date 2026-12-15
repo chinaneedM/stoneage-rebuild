@@ -16,10 +16,13 @@ REQUIRED_FILES={
     "mapset":"runtime/mapset.txt",
     "client_adrn":"runtime/adrn_15.bin",
     "map09":"assets/map09.zip",
+}
+LEGACY_FILES={
     "village_exit_preview":"assets/village-exit.zip",
     "village1000_preview":"assets/village1000.zip",
     "village3000_preview":"assets/village3000.zip",
 }
+COMBINED_FILES={"village_all_preview":"assets/villages.zip"}
 OPTIONAL_FILES={"actor_preview":"assets/actor.zip"}
 
 def default_bundle():
@@ -42,7 +45,10 @@ def resolve_bundle(root):
         result[key]=p
     for key,name in REQUIRED_DIRS.items():add(key,name,"dir")
     for key,name in REQUIRED_FILES.items():add(key,name,"file")
+    # One combined supplement for new bundles; old bundles stay usable.
+    selected=COMBINED_FILES if (root/"assets/villages.zip").exists() else LEGACY_FILES
+    for key,name in selected.items():add(key,name,"file")
     for key,name in OPTIONAL_FILES.items():add(key,name,"file",True)
     if missing:raise ValueError("地图运行包缺少资源："+", ".join(missing))
-    result.setdefault("actor_preview",None)
+    for key in (*LEGACY_FILES,*COMBINED_FILES,*OPTIONAL_FILES):result.setdefault(key,None)
     return result

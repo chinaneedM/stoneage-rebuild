@@ -19,6 +19,14 @@ VILLAGE1000 = (311692, "9a3f64d5ace0dd6ec14128d2497f242c201249b3de3c3f4d4cc95e7f
 VILLAGE3000 = (533228, "468432d4273a3b1db513bac81537c1666732620090420fefe3dc0a7f3946f980")
 VILLAGE3000_RECEIPT = "4458aee03bc6c2719115aa2473d299d800a6013e7534a4da7f6b09a2ab4f0beb"
 VILLAGE1000_RECEIPT = "da3390521f74ceacb21a27862999dda41b7dbcd7f19c15ba445b984343c88db0"
+VILLAGE_ALL = (7596102, "b0082942b61e49c9daba7f0f992c420c3670b8b50342d0e495f98ad4e280a047")
+VILLAGE_ALL_RECEIPT = "721d9c9a91b935f772323791b1e62942b7a67cb7b702835db388fba0d431436e"
+VILLAGE_ALL_FLOORS = {
+    "1000": ("ae6f98ca63de56431d63f5ce6471a0504171434dfe4e7c77e4f9ae98a305a789", [160,160],730,47),
+    "2000": ("2dc49464ae468b0ef337024855314726bb6de46245d73cb78cdba7b32f72f4a4", [150,150],588,98),
+    "3000": ("552334627965251e54e6fafa9802dbe4fc8da3d0f311a298c204f63da6f50c5f", [150,150],999,275),
+    "4000": ("2982d3a725a535e83070f43fe6faeb2523a514652e5d10d87d839a1419e70929", [150,150],413,41),
+}
 VILLAGE_PINS = {
     "2000": {"geometry":[150,150],"sha256":"d75231434c69118a518a8d5dd34f266264b8551fe4f2d55a20cdfa11b46584b3"},
     "4000": {"geometry":[150,150],"sha256":"9d327505c74ccb27b62bcce7259be246c9c4a0477c6ee0fceb78f921e7a0dfa5"},
@@ -35,15 +43,19 @@ def identity(raw):
 
 
 class Map09RuntimeSource:
-    def __init__(self, path: Path, *, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None):
+    def __init__(self, path: Path, *, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None):
         self._file = Path(path).open("rb")
-        self._zip = self._dat = self._village = self._village1000 = self._village3000 = None
+        self._zip = self._dat = self._village = self._village1000 = self._village3000 = self._village_all = None
         self.partial_maps = {}
         self.village_records = {}
         self.village1000_records = {}
         self.village3000_records = {}
+        self.village_all_records = {}
+        self.full_server_image_inventory = {}
         self._last = None
         try:
+            require(village_all is None or all(v is None for v in (village_exit,village1000,village3000)),
+                    "choose combined village image supplement or legacy supplements")
             require((self._file.seek(0, 2), self._hash_file()) == ARCHIVE, "MAP09 archive identity")
             self._file.seek(0)
             self._zip = zipfile.ZipFile(self._file)
@@ -69,6 +81,8 @@ class Map09RuntimeSource:
             if village3000 is not None:
                 require(village1000 is not None,"village3000 requires earlier supplements")
                 self._open_village3000(village3000)
+            if village_all is not None:
+                self._open_village_all(village_all)
         except BaseException:
             self.close()
             raise
@@ -138,10 +152,57 @@ class Map09RuntimeSource:
                 {"receipt.json",*(f"tiles/{k}.png" for k in records)},"village3000 archive members")
         self.village3000_records=records
 
+    def _open_village_all(self,path):
+        with Path(path).open("rb") as f:
+            raw=f.read(VILLAGE_ALL[0]+1)
+        require(identity(raw)==VILLAGE_ALL,"combined village archive identity")
+        self._village_all=zipfile.ZipFile(BytesIO(raw))
+        receipt=self._village_all.read("receipt.json")
+        require(sha256(receipt).hexdigest()==VILLAGE_ALL_RECEIPT,"combined village receipt identity")
+        r=json.loads(receipt)
+        require(r["schema"]=="stoneage.map-world.four-village-complete-image-inventory.r1" and
+                r["prior_archive_sha256"]=={"map09":ARCHIVE[1],"village-exit":VILLAGE_EXIT[1],
+                    "village1000":VILLAGE1000[1],"village3000":VILLAGE3000[1]} and
+                r["canonical_server_full_image_inventory_complete"] is True and
+                r["native_renderer_verified"] is False and r["actual_full_floor_walk_verified"] is False and
+                r["actual_runtime_joint_verified"] is False,"combined village evidence scope")
+        records=r["bitmap_records"]
+        require(len(records)==599==r["combined_alias_count"] and
+                r["prior_supplement_alias_count"]==165 and r["new_alias_count"]==434 and
+                not set(records)&self.records.keys(),"combined village alias inventory")
+        require(len(self._village_all.namelist())==600 and set(self._village_all.namelist())==
+                {"receipt.json",*(f"tiles/{k}.png" for k in records)},"combined village archive inventory")
+        qualified={int(k) for k in self.records.keys()|records.keys()}
+        require(len(qualified)==4095 and set(r["floors"])==set(VILLAGE_ALL_FLOORS),
+                "combined village floor inventory")
+        all_new=set()
+        for floor,(digest,geometry,count,new_count) in VILLAGE_ALL_FLOORS.items():
+            row=r["floors"][floor]
+            keys=row["all_image_keys"];new=row["new_aliases"]
+            require(row["server_sha256"]==digest and row["geometry"]==geometry and
+                    row["distinct_image_keys"]==count==len(keys)==len(set(keys)) and
+                    len(new)==new_count==len(set(new)) and set(new)<=set(keys) and
+                    row["prior_qualified_count"]==count-new_count and
+                    all(type(k) is int and k>99 for k in keys) and set(keys)<=qualified,
+                    "combined village image coverage mismatch")
+            all_new.update(new)
+            self.full_server_image_inventory[int(floor)]=(digest,frozenset(keys))
+        require(len(all_new)==434 and all_new<={int(k) for k in records},"combined village new alias union")
+        self.village_all_records=records
+        self.partial_maps={k:dict(source_bytes=8+6*v["geometry"][0]*v["geometry"][1],
+                                  source_sha256=v["sha256"],geometry=v["geometry"])
+                           for k,v in VILLAGE_PINS.items()}
+        require(not set(self.partial_maps)&self.maps.keys(),"partial floor cannot replace full source")
+
+    def has_full_server_image_inventory(self,floor,digest):
+        row=getattr(self,"full_server_image_inventory",{}).get(floor)
+        return row is not None and row[0]==digest
+
     def qualified_image_keys(self):
         return {int(k) for k in (self.records.keys()|getattr(self,"village_records",{}).keys()|
                                 getattr(self,"village1000_records",{}).keys()|
-                                getattr(self,"village3000_records",{}).keys())}
+                                getattr(self,"village3000_records",{}).keys()|
+                                getattr(self,"village_all_records",{}).keys())}
 
     def supports_partial_floor(self,floor_id):
         return type(floor_id) is int and str(floor_id) in getattr(self,"partial_maps",{})
@@ -151,7 +212,7 @@ class Map09RuntimeSource:
         return file_digest(self._file, "sha256").hexdigest()
 
     def close(self):
-        for handle in (getattr(self,"_village3000",None),getattr(self,"_village1000",None),getattr(self,"_village",None),self._dat, self._zip, self._file):
+        for handle in (getattr(self,"_village_all",None),getattr(self,"_village3000",None),getattr(self,"_village1000",None),getattr(self,"_village",None),self._dat, self._zip, self._file):
             if handle is not None:
                 handle.close()
         self._last = None
@@ -198,7 +259,8 @@ class Map09RuntimeSource:
             extra=getattr(self,"village_records",{})
             extra1000=getattr(self,"village1000_records",{})
             extra3000=getattr(self,"village3000_records",{})
-            require(str(key) in self.records or str(key) in extra or str(key) in extra1000 or str(key) in extra3000,"MAP09 image not admitted")
+            all_extra=getattr(self,"village_all_records",{})
+            require(str(key) in self.records or str(key) in extra or str(key) in extra1000 or str(key) in extra3000 or str(key) in all_extra,"MAP09 image not admitted")
             row=self.records.get(str(key))
             archive=self._zip
             if row is None and str(key) in extra:
@@ -207,9 +269,12 @@ class Map09RuntimeSource:
             if row is None and str(key) in extra1000:
                 row=extra1000[str(key)]
                 archive=self._village1000
-            if row is None:
+            if row is None and str(key) in extra3000:
                 row=extra3000[str(key)]
                 archive=self._village3000
+            if row is None:
+                row=all_extra[str(key)]
+                archive=self._village_all
             raw = archive.read(f"tiles/{key}.png")
             require(sha256(raw).hexdigest() == row["candidate_PNG_sha256"], "MAP09 PNG identity")
             with Image.open(BytesIO(raw)) as image:

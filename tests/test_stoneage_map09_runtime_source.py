@@ -38,6 +38,16 @@ class SourceTests(unittest.TestCase):
             path=Path(d)/"bad.zip";path.write_bytes(b"not an admitted archive")
             with self.assertRaisesRegex(ValueError,"archive identity"):Map09RuntimeSource(path)
 
+    def test_combined_pack_rejects_wrong_identity_and_legacy_mixture(self):
+        src=self.fixture()
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"bad.zip";path.write_bytes(b"not the combined village pack")
+            with self.assertRaisesRegex(ValueError,"combined village archive identity"):
+                src._open_village_all(path)
+            with self.assertRaisesRegex(ValueError,"choose combined village image supplement"):
+                Map09RuntimeSource(path,village_exit=path,village_all=path)
+        self.assertFalse(src.has_full_server_image_inventory(1000,"a"*64))
+
     def test_exact_planes_and_png(self):
         src=self.fixture();w,h,digest,planes=src.floor(1)
         args=dict(floor_id=1,map_width=w,map_height=h,payload_sha256=digest,
