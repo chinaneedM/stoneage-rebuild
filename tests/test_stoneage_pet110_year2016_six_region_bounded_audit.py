@@ -74,10 +74,10 @@ class TestPet110Year2016SourceBoundedReview(unittest.TestCase):
         self.assertEqual(q["current_frontier"]["latest_2016_partial_source_receipt"], a["prior_partial_receipts"][-1])
         self.assertEqual(y["source_bounded_partial_review_notes_forward_only"][-1].split(":")[0], "PET110")
         self.assertEqual(len(a["sources"]), len({z["id"] for z in a["sources"]}))
-        self.assertEqual(len(a["sources"]), 12)
+        self.assertEqual(len(a["sources"]), 11)
         self.assertTrue(a["sources"][0]["grade"].startswith("CONTEMPORANEOUS_THIRD_PARTY"))
         self.assertTrue(any(s["grade"].startswith("RETROSPECTIVELY_EDITED") for s in a["sources"]))
-        self.assertTrue(any(s["grade"].startswith("2016_FIRST_PARTY_OPERATOR_MOBILE") for s in a["sources"]))
+        self.assertFalse(any(s["grade"].startswith("2016_FIRST_PARTY_OPERATOR_MOBILE") for s in a["sources"]))
         self.assertTrue(all(a["negative_controls"].values()))
 
     def test_stoneage_classic_pet_count_and_rights_safety(self):

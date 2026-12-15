@@ -1,4 +1,4 @@
-"""PET115 2018 six-region classic-PC source-bounded review, mobile independent product."""
+"""PET115 2018 six-region classic-PC source-bounded review, PC-only source scope."""
 import json,hashlib,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -48,13 +48,11 @@ class Pet115Year2018Annual(unittest.TestCase):
   self.assertEqual(y["partial_source_review_receipts"][-1]["id"],a["id"])
   self.assertIn(a["id"],[r["id"] for r in q["root_source_census_receipts"]])
   self.assertEqual(len(a["sources"]),len(set(s["id"] for s in a["sources"])))
-  self.assertEqual(set(x["region"] for x in a["sources"])|{"OTHER"},REGIONS|{"TW_HK_MO_MOBILE"})
+  self.assertEqual(set(x["region"] for x in a["sources"])|{"OTHER"},REGIONS)
   self.assertTrue(all(a["negative_controls"].values()))
-  self.assertEqual(a["product_line_boundary"]["mobile_announced_release"],"2018-07-18")
-  self.assertEqual(a["product_line_boundary"]["mobile_japanese_later_press_date"],"2018-07-17")
-  self.assertEqual(a["product_line_boundary"]["operator_press_mobile_reward_pet_label"],"3星卡米魯")
-  self.assertFalse(a["product_line_boundary"]["original_appstore_first_listed_datetime_verified"])
-  self.assertTrue(a["product_line_boundary"]["mobile_marketing_population_not_2018_classic_pc_population"])
+  self.assertEqual(len(a['sources']),10)
+  self.assertFalse(any(s['region'].endswith('_MOBILE') for s in a['sources']))
+  self.assertTrue(a['negative_controls']['non_pc_source_rows_excluded'])
  def test_zero_new_native_unchanged_big_blob_and_stage(self):
   a,q=self.a,self.q
   for k in ("new_2018_original_pc_client_bytes","new_2018_original_pc_patch_bytes","new_2018_native_pet_ids","new_2018_original_spr_frames","new_2018_native_skill_functions","new_2018_server_pet_grants"):
