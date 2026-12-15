@@ -20,6 +20,7 @@ from tools.stoneage_singleplayer_domain import PlayerState,PersistentPlayerState
 from tools.stoneage_player_creation_model import build_creation_state
 from tools.stoneage_map_world_viewport import SourceMapViewport
 from tools.stoneage_map_world_desktop import MapWorldDesktop
+from tools.stoneage_map_world_bundle import default_bundle,resolve_bundle,REQUIRED_DIRS,REQUIRED_FILES,OPTIONAL_FILES
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -44,8 +45,9 @@ def make_facade(a):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--bundle",type=Path,help="complete owner-local runtime bundle; no manual paths")
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn","map09"):
-        p.add_argument("--"+option,type=Path,required=True)
+        p.add_argument("--"+option,type=Path)
     p.add_argument("--actor-preview",type=Path,help="qualified private TW1 actor preview ZIP")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
@@ -55,6 +57,15 @@ def main():
     root=tk.Tk();root.withdraw()
     viewport=None
     try:
+        bundle=a.bundle or default_bundle()
+        if bundle is not None:
+            if any(getattr(a,k) is not None for k in (*REQUIRED_DIRS,*REQUIRED_FILES,*OPTIONAL_FILES)):
+                raise ValueError("运行包模式不能同时指定独立资源路径")
+            for k,v in resolve_bundle(bundle).items():setattr(a,k,v)
+        else:
+            mandatory=("client_dat_dir","npc_dir","setup","server_map_root","mapset","client_adrn","map09")
+            if any(getattr(a,k) is None for k in mandatory):
+                raise ValueError("请指定完整运行包 --bundle 或全部必要资源路径")
         viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,server_map_root=a.server_map_root)
         facade=make_facade(a)
         app=MapWorldDesktop(root,facade,viewport)
