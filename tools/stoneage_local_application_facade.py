@@ -8,7 +8,10 @@ behind LocalRuntimeSessionCoordinator.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
+from hashlib import sha256
+from typing import Iterator
 
 from tools.stoneage_local_runtime_core import (
     LocalRuntimeSessionState,
@@ -54,6 +57,27 @@ class LocalApplicationFacade:
 
     def continue_game(self, save_key: str) -> LocalRuntimeSessionState:
         return self.coordinator.continue_game(str(save_key))
+
+    def save_revision(self, save_key: str) -> str | None:
+        """Identify an existing save without switching the live session."""
+        text = self.coordinator.persistence.load(str(save_key))
+        return None if text is None else sha256(text.encode("utf-8")).hexdigest()
+
+    @contextmanager
+    def switching_game(self) -> Iterator[None]:
+        """Roll back a new/load if the presentation cannot accept its first frame.
+
+        Both lifecycle commands replace these two objects. Keep the originals
+        until the caller accepts the candidate. No stack copy or disk write.
+        This boundary is for new/load only, never for in-place world commands.
+        """
+        coordinator = self.coordinator
+        previous = coordinator.occupancy_registry, coordinator.encounter_frequency
+        try:
+            yield
+        except Exception:
+            coordinator.occupancy_registry, coordinator.encounter_frequency = previous
+            raise
 
     def save_game(
         self,

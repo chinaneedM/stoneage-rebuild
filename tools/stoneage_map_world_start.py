@@ -6,11 +6,14 @@ Run from the repository with python -m tools.stoneage_map_world_start --help.
 """
 from __future__ import annotations
 import argparse
+from concurrent.futures import Future
 import os
 from pathlib import Path
+from threading import Thread
+from time import monotonic
 from types import MappingProxyType
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, ttk
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
 from tools.stoneage_local_application_facade import LocalApplicationFacade
@@ -43,6 +46,58 @@ def make_facade(a):
     return LocalApplicationFacade(LocalRuntimeSessionCoordinator(
         stack=stack,persistence=LocalFilesystemPersistenceStore(a.saves)))
 
+
+def load_with_status(root, build):
+    """Keep the one Tk window live while checking the local runtime inputs."""
+    result = Future()
+    finished = tk.BooleanVar(master=root, value=False)
+    panel = ttk.Frame(root, padding=24)
+    panel.pack()
+    root.title("石器时代 · 正在启动")
+    ttk.Label(panel, text="正在核验本地地图与通行数据，可能需要几分钟。").pack()
+    clock = ttk.Label(panel, text="已用时 0 秒")
+    clock.pack(pady=10)
+    bar = ttk.Progressbar(panel, mode="indeterminate", length=300)
+    bar.pack()
+    bar.start(30)
+    cancelled = False
+
+    def cancel():
+        nonlocal cancelled
+        cancelled = True
+        finished.set(True)
+
+    def run():
+        # Never access Tk, display assets or write progress from this thread.
+        try:
+            result.set_result(build())
+        except BaseException as exc:
+            result.set_exception(exc)
+
+    def poll():
+        nonlocal timer
+        if result.done():
+            finished.set(True)
+        else:
+            clock.configure(text=f"已用时 {int(monotonic() - start)} 秒")
+            timer = root.after(200, poll)
+
+    ttk.Button(panel, text="退出启动", command=cancel).pack(pady=(12,0))
+    root.protocol("WM_DELETE_WINDOW", cancel)
+    root.deiconify()
+    start = monotonic()
+    timer = root.after(0, poll)
+    try:
+        Thread(target=run, name="world-input-check", daemon=True).start()
+        root.wait_variable(finished)
+    finally:
+        root.after_cancel(timer)
+        bar.stop()
+        panel.destroy()
+        root.protocol("WM_DELETE_WINDOW", "")
+    return None if cancelled else result.result()
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bundle",type=Path,help="complete owner-local runtime bundle; no manual paths")
@@ -68,7 +123,9 @@ def main():
             if any(getattr(a,k) is None for k in mandatory):
                 raise ValueError("请指定完整运行包 --bundle 或全部必要资源路径")
         viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root)
-        facade=make_facade(a)
+        facade=load_with_status(root, lambda: make_facade(a))
+        if facade is None:
+            return 0
         app=MapWorldDesktop(root,facade,viewport)
         root.deiconify()
         root.mainloop()
