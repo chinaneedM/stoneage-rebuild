@@ -449,7 +449,7 @@ class DesktopTest(unittest.TestCase):
         raw = self.store.load(SAVE_KEY)
         before = a.session
         for name, button in a.classic_buttons.items():
-            if name != "状况":
+            if name not in ("地图", "状况"):
                 self.assertEqual(str(button.cget("state")), "disabled")
                 button.invoke()
         a.details_button.invoke()
@@ -462,6 +462,43 @@ class DesktopTest(unittest.TestCase):
         self.assertIs(a.session, before)
         self.assertFalse(a.dirty)
         self.assertEqual(self.store.load(SAVE_KEY), raw)
+
+    def test_map_panel_tracks_admitted_region_warp_and_failure_without_writes(self):
+        a=self.app
+        self.root.deiconify()
+        a.new();a.save()
+        raw=self.store.load(SAVE_KEY)
+        a._show_classic_menu()
+        with patch.object(self.facade,"read_viewport",side_effect=AssertionError("map panel re-read world")):
+            a.map_button.invoke()
+            self.assertTrue(a.map_open)
+            self.assertIn("地图 1  (0, 0)",a.map_info.get())
+            self.assertIn("2 × 2",a.map_info.get())
+            self.assertEqual(len(a.map_grid.find_withtag("player")),1)
+            a.details_button.invoke()
+            self.assertFalse(a.map_open)
+            a.map_button.invoke()
+            self.assertEqual(a.details.get(),"")
+            self.assertFalse(a.dirty)
+        a.move("e")
+        self.assertIn("地图 1  (1, 0)",a.map_info.get())
+        self.assertIn("3 × 2",a.map_info.get())
+        a.move("e")
+        self.assertIn("地图 2  (1, 1)",a.map_info.get())
+        self.assertIn("3 × 3",a.map_info.get())
+        self.viewport.fail=True
+        a.move("e")
+        self.assertFalse(a.map_open)
+        self.assertEqual(a.map_info.get(),"")
+        self.assertEqual(a.map_grid.find_all(),())
+        self.assertEqual(str(a.map_button.cget("state")),"disabled")
+        self.viewport.fail=False
+        a.retry_button.invoke()
+        a.map_button.invoke()
+        self.assertIn("地图 2",a.map_info.get())
+        a._close_classic_menu()
+        self.assertFalse(a.map_open)
+        self.assertEqual(self.store.load(SAVE_KEY),raw)
 
     def test_full_roster_panel_and_recovery_buttons_fit_real_canvas(self):
         a = self.app

@@ -127,7 +127,7 @@ class MapWorldDesktop:
             self.move_buttons.append(button)
             root.bind("<KeyPress-"+key+">",lambda event,k=key:self.keypress(k))
         # A source-bounded classic menu scaffold. Native skins/geometry and
-        # module actions other than the current status view remain unresolved.
+        # module actions other than the current status and map views remain unresolved.
         self.details=tk.StringVar(value="")
         self.menu_area=ttk.Frame(root)
         self.menu_area.pack(fill="x",padx=8,pady=(0,4))
@@ -137,10 +137,13 @@ class MapWorldDesktop:
             options={"text":label,"state":"disabled","width":7}
             if label=="状况":
                 options["command"]=self.toggle_details
+            elif label=="地图":
+                options["command"]=self.toggle_map
             button=ttk.Button(self.classic_menu,**options)
             button.pack(side="left",padx=2)
             self.classic_buttons[label]=button
         self.details_button=self.classic_buttons["状况"]
+        self.map_button=self.classic_buttons["地图"]
         self.menu_reveal=ttk.Button(self.menu_area,text="底部菜单 · 原版操作参考",command=self._show_classic_menu)
         self.menu_reveal.bind("<Enter>",lambda _event:self._show_classic_menu())
         # Reserve the same height when collapsed to avoid shifting the world.
@@ -151,6 +154,13 @@ class MapWorldDesktop:
         self._hide_classic_menu()
         self.panel=ttk.Frame(self.canvas,padding=12,relief="solid",borderwidth=1)
         ttk.Label(self.panel,textvariable=self.details,justify="left",wraplength=360).pack(anchor="w")
+        self.map_open=False
+        self.map_info=tk.StringVar(value="")
+        self.map_panel=ttk.Frame(self.canvas,padding=4,relief="solid",borderwidth=1)
+        ttk.Label(self.map_panel,text="局部地图 · 坐标参考").pack()
+        self.map_grid=tk.Canvas(self.map_panel,width=100,height=76,bg="#27382e",highlightthickness=0)
+        self.map_grid.pack()
+        ttk.Label(self.map_panel,textvariable=self.map_info,justify="left").pack()
         root.bind("<Escape>",lambda _event:self._close_classic_menu())
         root.protocol("WM_DELETE_WINDOW",self.close)
 
@@ -163,6 +173,7 @@ class MapWorldDesktop:
         self.menu_reveal.pack(fill="x")
 
     def _close_classic_menu(self):
+        self._hide_map()
         self._hide_details()
         self._hide_classic_menu()
         self.canvas.focus_set()
@@ -178,10 +189,53 @@ class MapWorldDesktop:
         if self.details.get():
             self._hide_details()
         else:
+            self._hide_map()
             self.details.set(session_details(self.session))
             self.panel.place(relx=1, x=-12, y=12, anchor="ne")
             self.details_button.configure(text="收起状况")
         self.canvas.focus_set()
+
+    def _hide_map(self):
+        self.map_panel.place_forget()
+        self.map_open=False
+        self.map_info.set("")
+        self.map_grid.delete("all")
+        self.map_button.configure(text="地图")
+
+    def toggle_map(self):
+        if not self.ready or self.session is None:
+            return
+        if self.map_open:
+            self._hide_map()
+        else:
+            self._hide_details()
+            self.map_open=True
+            self._refresh_map()
+            self.map_panel.place(relx=1,x=-6,y=6,anchor="ne")
+            self.map_button.configure(text="收起地图")
+        self.canvas.focus_set()
+
+    def _refresh_map(self):
+        if not self.map_open:
+            return
+        # Draw only the already admitted request rectangle. No second map
+        # read, full-floor coverage, passability, or original minimap claim.
+        p=self.session.player_position
+        x1,y1,x2,y2=self.frame_receipt["local_reference_rectangle"]
+        w,h=x2-x1+1,y2-y1+1
+        scale=min(94/w,70/h)
+        ox,oy=(100-w*scale)/2,(76-h*scale)/2
+        self.map_grid.delete("all")
+        for i in range(w+1):
+            x=ox+i*scale
+            self.map_grid.create_line(x,oy,x,oy+h*scale,fill="#637868")
+        for j in range(h+1):
+            y=oy+j*scale
+            self.map_grid.create_line(ox,y,ox+w*scale,y,fill="#637868")
+        x=ox+(p.x-x1)*scale
+        y=oy+(p.y-y1)*scale
+        self.map_grid.create_rectangle(x,y,x+scale,y+scale,fill="#f3d477",outline="",tags=("player",))
+        self.map_info.set(f"地图 {p.floor_id}  ({p.x}, {p.y})\n局部 {w} × {h} 格")
 
     def keypress(self,key):
         # Never let typing in a control trigger game movement.
@@ -192,7 +246,7 @@ class MapWorldDesktop:
 
     def _controls(self,enabled):
         self.ready=bool(enabled)
-        for b in (self.save_button,self.details_button,*self.move_buttons):
+        for b in (self.save_button,self.details_button,self.map_button,*self.move_buttons):
             b.configure(state="normal" if enabled else "disabled")
 
     def _confirm_discard(self):
@@ -200,6 +254,7 @@ class MapWorldDesktop:
 
     def _clear(self):
         self.canvas.delete("all")
+        self._hide_map()
         self._hide_details()
         self.summary.set("")
         self.photo=None
@@ -220,6 +275,11 @@ class MapWorldDesktop:
         image, receipt = self.viewport.frame(region, session.player_position, size=self.size)
         if image.size != self.size:
             raise ValueError("viewport canvas mismatch")
+        request=region.request
+        p=session.player_position
+        if request.floor_id!=p.floor_id or not (request.x1<=p.x<=request.x2 and request.y1<=p.y<=request.y2):
+            raise ValueError("reference map rectangle does not contain current position")
+        receipt={**receipt,"local_reference_rectangle":(request.x1,request.y1,request.x2,request.y2)}
         photo = ImageTk.PhotoImage(image, master=self.root)
         suffix = " | 服务器布局参考画面（非原客户端同一性认证）" if receipt.get("server_layout_reference") else ""
         return photo, receipt, session_summary(session), suffix
@@ -236,6 +296,7 @@ class MapWorldDesktop:
         self.photo, self.frame_receipt = photo, receipt
         self.summary.set(summary)
         self.details.set(details)
+        self._refresh_map()
         self._controls(True)
         self._pending_move = None
         self.status.set(self._position_label()+" | "+notice+suffix)
