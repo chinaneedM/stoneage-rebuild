@@ -20,7 +20,7 @@ from tools.stoneage_singleplayer_domain import (
     PetGrowthState, InventorySlot, InventoryItem, ItemTemplateId,
 )
 from tools.stoneage_singleplayer_world import HistoricalMapDefinition,HistoricalWorldTopology,LegacyWarpEdge
-from tools.stoneage_map_world_desktop import MapWorldDesktop, SAVE_KEY, LEGACY_SAVE_KEY
+from tools.stoneage_map_world_desktop import MapWorldDesktop, SAVE_KEY, LEGACY_SAVE_KEY, status_reference_fields
 from tools.stoneage_map_world_start import load_with_status
 
 
@@ -190,6 +190,67 @@ class DesktopTest(unittest.TestCase):
             self.assertEqual({n:im.size for n,im in load_classic_ui(p).items()},DIMENSIONS)
         with ZipFile(p,"a") as z:
             z.writestr("unexpected.txt","not admitted")
+        with patch("tools.stoneage_map_world_classic_ui.PACK_SHA256",
+                   sha256(p.read_bytes()).hexdigest()):
+            with self.assertRaisesRegex(ValueError,"目录"):
+                load_classic_ui(p)
+
+    def test_source_status_art_uses_same_session_and_keeps_unknowns_blank(self):
+        from tools.stoneage_player_creation_model import build_creation_state
+        from tools.stoneage_singleplayer_domain import PlayerState
+        from types import MappingProxyType
+        sizes={9192:(272,360),9200:(248,240),
+               **{n:(92 if n<9261 else 88,24) for n in range(9249,9263)}}
+        art={n:Image.new("RGB",size,"black") for n,size in sizes.items()}
+        with patch("tools.stoneage_map_world_desktop.load_classic_ui",return_value=art):
+            a=MapWorldDesktop(self.root,self.facade,self.viewport,radius=1,
+                              size=(960,640),classic_ui=Path("synthetic.zip"))
+        a.new()
+        fields=build_creation_state(1,2,3,14,6,4,0,0)
+        fields.update(name="fixture",exp=17)
+        a.session.player_state.character=PlayerState(MappingProxyType(fields))
+        a.save()
+        raw=self.store.load(SAVE_KEY)
+        a.details_button.invoke()
+        self.assertTrue(a.status_art)
+        self.assertEqual(len(a.details_grid.find_withtag("source_status_frame")),1)
+        expected={"name":"fixture","level":"1","exp":"17","mp":"100/100",
+                  "charm":"60","vital":"1","strength":"2","toughness":"3",
+                  "dexterity":"14","earth":"6","water":"4","fire":"0","wind":"0"}
+        self.assertEqual(status_reference_fields(a.session),expected)
+        for key,value in expected.items():
+            items=a.details_grid.find_withtag("status_"+key)
+            self.assertEqual(len(items),1)
+            self.assertEqual(a.details_grid.itemcget(items[0],"text"),value)
+        for key in ("hp","max_hp","attack","defense","next_exp","free_stat_points"):
+            self.assertEqual(a.details_grid.find_withtag("status_"+key),())
+        a.move("e")
+        self.assertEqual(len(a.details_grid.find_withtag("source_status_frame")),1)
+        a.map_button.invoke()
+        self.assertEqual(a.details_grid.find_all(),())
+        a.details_button.invoke()
+        self.assertEqual(len(a.details_grid.find_withtag("status_exp")),1)
+        self.viewport.fail=True
+        a.move("e")
+        self.assertEqual(a.details_grid.find_all(),())
+        self.assertFalse(a.ready)
+        self.assertEqual(self.store.load(SAVE_KEY),raw)
+
+    def test_status_art_pack_r2_adds_exact_member_and_keeps_r1(self):
+        from hashlib import sha256
+        from io import BytesIO
+        from zipfile import ZipFile
+        from tools.stoneage_map_world_classic_ui import load_classic_ui,DIMENSIONS
+        p=Path(self.temp.name)/"classic-ui-r2.zip"
+        sizes={**DIMENSIONS,9192:(272,360)}
+        with ZipFile(p,"w") as z:
+            for n,size in sizes.items():
+                buf=BytesIO()
+                Image.new("RGB",size,"black").save(buf,format="PNG")
+                z.writestr(f"{n}.png",buf.getvalue())
+        with patch("tools.stoneage_map_world_classic_ui.PACK_R2_SHA256",
+                   sha256(p.read_bytes()).hexdigest()):
+            self.assertEqual({n:im.size for n,im in load_classic_ui(p).items()},sizes)
         with patch("tools.stoneage_map_world_classic_ui.PACK_SHA256",
                    sha256(p.read_bytes()).hexdigest()):
             with self.assertRaisesRegex(ValueError,"目录"):

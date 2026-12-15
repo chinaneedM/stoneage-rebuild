@@ -8,6 +8,7 @@ from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_map_world_classic_ui import load_classic_ui
+from tools.stoneage_player_creation_model import INTERNAL_PER_DISPLAY_STAT, INTERNAL_PER_ELEMENT_POINT
 
 # Screen directions for the existing (x+y)*32, (y-x)*24 projection.
 DIRECTIONS = {
@@ -64,6 +65,29 @@ def session_details(session):
         lines.append(f"第 {slot.value + 1} 栏{selected}    {_name(pet.state)}")
         lines.append(f"    等级 {number(pet.state, 'level')}    已记录技能 {len(pet.skills)} 项")
     return "\n".join(lines)
+
+
+def status_reference_fields(session):
+    """Read-only values from the existing character state; never derive missing stats.
+
+    Scale known creation-model fields only. Fractional or absent values stay
+    blank rather than guessing the original client's rounding/display policy.
+    """
+    character=session.player_state.character
+    fields=character.fields if character is not None else {}
+    def known(key,scale=1):
+        value=fields.get(key)
+        return str(value//scale) if type(value) is int and value>=0 and value%scale==0 else ""
+    mp,max_mp=known("mp"),known("max_mp")
+    values={"name":_name(fields)[:9] if isinstance(fields.get("name"),str) else "",
+            "level":known("level"),"exp":known("exp"),
+            "mp":mp+"/"+max_mp if mp and max_mp else mp,
+            "charm":known("charm")}
+    for key in ("vital","strength","toughness","dexterity"):
+        values[key]=known(key,INTERNAL_PER_DISPLAY_STAT)
+    for key in ("earth","water","fire","wind"):
+        values[key]=known(key,INTERNAL_PER_ELEMENT_POINT)
+    return values
 
 
 @dataclass(frozen=True)
@@ -167,8 +191,20 @@ class MapWorldDesktop:
         self.menu_area.configure(height=max(self.classic_menu.winfo_reqheight(),self.menu_reveal.winfo_reqheight()))
         self.menu_area.pack_propagate(False)
         self._hide_classic_menu()
-        self.panel=ttk.Frame(self.canvas,padding=12,relief="solid",borderwidth=1)
-        ttk.Label(self.panel,textvariable=self.details,justify="left",wraplength=360).pack(anchor="w")
+        self.status_art=9192 in self.classic_art and size[0]>=700 and size[1]>=390
+        self.panel=ttk.Frame(self.canvas,padding=4 if self.status_art else 12,
+                             relief="solid",borderwidth=1)
+        self.details_grid=None
+        if self.status_art:
+            self.details_grid=tk.Canvas(self.panel,width=272,height=360,
+                                        highlightthickness=0,borderwidth=0)
+            self.details_grid.pack(side="left")
+            side=ttk.Frame(self.panel,padding=8)
+            side.pack(side="left",anchor="n")
+            ttk.Label(side,text="单机会话参考 · 未知属性留空").pack(anchor="w")
+            ttk.Label(side,textvariable=self.details,justify="left",wraplength=360).pack(anchor="w")
+        else:
+            ttk.Label(self.panel,textvariable=self.details,justify="left",wraplength=360).pack(anchor="w")
         self.map_open=False
         self.map_info=tk.StringVar(value="")
         # 9200 is an actual Taiwan 1.0 MAP bitmap. Its inner drawing region
@@ -206,7 +242,36 @@ class MapWorldDesktop:
     def _hide_details(self):
         self.panel.place_forget()
         self.details.set("")
+        if self.details_grid is not None:
+            self.details_grid.delete("all")
         self.details_button.configure(text="状况")
+
+    def _refresh_details_art(self):
+        if self.details_grid is None or not self.details.get() or self.session is None:
+            return
+        grid=self.details_grid
+        grid.delete("all")
+        grid.create_image(0,0,anchor="nw",image=self.classic_art[9192],
+                          tags=("source_status_frame",))
+        # Coordinates follow visible blank fields in the source bitmap;
+        # exact native text renderer, placement, and rounding remain open.
+        positions={"name":(70,56),"level":(82,79),"exp":(105,101),
+                   "mp":(105,163),"charm":(80,247),
+                   "vital":(99,297),"strength":(220,297),
+                   "toughness":(99,318),"dexterity":(220,318),
+                   "earth":(217,184),"water":(217,205),
+                   "fire":(217,225),"wind":(217,246)}
+        for key,value in status_reference_fields(self.session).items():
+            if value:
+                x,y=positions[key]
+                # Native field widths are narrow. Keep exact long values in
+                # the existing session text for level/experience/MP; do not
+                # write outside source fields or silently round.
+                if len(value)>12:
+                    continue
+                grid.create_text(x,y,text=value,fill="#fff6c9",
+                                 font=("TkDefaultFont",-11),
+                                 tags=("reference_value","status_"+key))
 
     def toggle_details(self):
         if not self.ready or self.session is None:
@@ -216,6 +281,7 @@ class MapWorldDesktop:
         else:
             self._hide_map()
             self.details.set(session_details(self.session))
+            self._refresh_details_art()
             self.panel.place(relx=1, x=-12, y=12, anchor="ne")
             self.details_button.configure(text="收起状况")
         self.canvas.focus_set()
@@ -350,6 +416,7 @@ class MapWorldDesktop:
         self.photo, self.frame_receipt = photo, receipt
         self.summary.set(summary)
         self.details.set(details)
+        self._refresh_details_art()
         self._refresh_map()
         self._controls(True)
         self._pending_move = None
