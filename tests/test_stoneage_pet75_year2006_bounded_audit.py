@@ -51,8 +51,8 @@ class PET75Annual(unittest.TestCase):
   self.assertIsNone(a["global_official_2006_unique_species_count"])
  def test_source_inventory_and_bytes(self):
   a=self.a
-  self.assertEqual(len(a["new_evidence_and_prior_reinspection"]),9)
-  self.assertEqual(len({s["id"] for s in a["new_evidence_and_prior_reinspection"]}),9)
+  self.assertEqual(len(a["new_evidence_and_prior_reinspection"]),8)
+  self.assertEqual(len({s["id"] for s in a["new_evidence_and_prior_reinspection"]}),8)
   self.assertTrue(all(not s["native_pet_species_count_eligible"] for s in a["new_evidence_and_prior_reinspection"]))
   self.assertEqual((a["new_2006_original_client_bytes"],a["new_native_2006_pet_ids"],a["new_native_reward_grant_logs"]),(0,0,0))
   self.assertEqual(a["official_free_client_check"]["original_binary_bytes_read"],0)
