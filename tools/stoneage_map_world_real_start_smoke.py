@@ -10,12 +10,15 @@ from heapq import heappop, heappush
 from itertools import count
 from hashlib import sha256
 import json
+import struct
 from pathlib import Path
 import tempfile
 from time import monotonic
 from tools.stoneage_map_world_start import make_facade,ROOT
 from tools.stoneage_map_world_viewport import SourceMapViewport
-from tools.stoneage_recovered25_region_payload import CLIENT_DAT_THREE_PLANE
+from tools.stoneage_recovered25_region_payload import (
+    CLIENT_DAT_THREE_PLANE, SERVER_LS2MAP_TWO_PLANE, EVENT_PLANE_PRESENT, EVENT_PLANE_SEPARATE,
+)
 from tools.stoneage_singleplayer_domain import MapPosition
 
 REPORT=ROOT/"research/recovered/STONEAGE-MAP09-691-SOURCE-READY-SCENES-R1.json"
@@ -42,7 +45,7 @@ def main():
     viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
                 canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0,
-                destination_DAT_views=0,destination_moves=0,destination_disk_reopens=0,
+                destination_payload_views=0,destination_LS2MAP_views=0,destination_moves=0,destination_disk_reopens=0,
                 private_destination_move_views=0)
     warp_witnesses=[]
     def check_view(facade,session):
@@ -62,25 +65,50 @@ def main():
             require(receipt["exact_runtime_DAT_planes_verified"] and image.size==(960,640),
                     "private viewport verification")
             counts["private_pixel_views"]+=1
-    def destination_DAT(facade,session):
-        # Runtime authenticates complete DAT bytes against stable-world pins.
-        # This gate is separate from the optional visual-asset inventory.
+    def destination_payload(facade,session):
+        # Canonical villages use exact supplemental server LS2MAP bytes, not
+        # stable client DAT. Never synthesize an event plane or substitute DAT.
         p0=session.player_position
         region=facade.read_viewport(session)
         p=region.payload
         definition=facade.coordinator.topology.maps[p0.floor_id]
         provenance=definition.provenance
-        require(p.source_kind==CLIENT_DAT_THREE_PLANE and p.event_ids is not None and
+        require(((p.source_kind==CLIENT_DAT_THREE_PLANE and p.event_ids is not None and
+                  p.event_plane_status==EVENT_PLANE_PRESENT) or
+                 (p.source_kind==SERVER_LS2MAP_TWO_PLANE and p.event_ids is None and
+                  p.event_plane_status==EVENT_PLANE_SEPARATE)) and
                 p.floor_id==p0.floor_id and
                 (p.map_width,p.map_height)==(definition.width,definition.height) and
                 provenance is not None and p.payload_sha256==provenance.payload_sha256 and
                 region.provenance.get("payload_sha256")==p.payload_sha256 and
                 p.x1<=p0.x<=p.x2 and p.y1<=p0.y<=p.y2,
-                "destination canonical DAT/provenance drift")
+                "destination canonical payload/provenance drift")
         keys={v for plane in (p.tile_ids,p.object_ids) for v in plane if v>99}
+        # Compare against the actual client DAT from the same verified carrier.
+        # This is diagnostic only; never replace the canonical server planes.
+        candidates=sorted(x for x in a.client_dat_dir.rglob("*")
+                          if x.is_file() and x.name.lower()==f"{p.floor_id}.dat")
+        comparison={"status":"CLIENT_DAT_NOT_UNIQUE","candidate_count":len(candidates)}
+        if len(candidates)==1:
+            data=candidates[0].read_bytes()
+            require(len(data)>=8,"client comparison DAT truncated")
+            w,h=struct.unpack_from("<II",data)
+            require(w>0 and h>0 and len(data)==8+6*w*h,"client comparison DAT dimensions")
+            comparison=dict(status="DIMENSIONS_DIFFER",DAT_sha256=sha256(data).hexdigest(),
+                            geometry=[w,h])
+            if (w,h)==(p.map_width,p.map_height):
+                planes=[struct.unpack_from(f"<{w*h}H",data,8+2*w*h*i) for i in range(2)]
+                diffs=[]
+                for full,canonical in zip(planes,(p.tile_ids,p.object_ids)):
+                    visible=tuple(full[y*w+x] for y in range(p.y1,p.y2+1) for x in range(p.x1,p.x2+1))
+                    require(len(visible)==len(canonical),"comparison rectangle length")
+                    diffs.append(sum(x!=y for x,y in zip(visible,canonical)))
+                comparison.update(status="MATCH" if not any(diffs) else "DIFFER",
+                                  tile_differences=diffs[0],object_differences=diffs[1])
         return dict(floor=p.floor_id,geometry=[p.map_width,p.map_height],
-                    DAT_sha256=p.payload_sha256,distinct_image_keys=len(keys),
-                    absent_from_base_MAP09=sorted(keys-public_keys))
+                    payload_sha256=p.payload_sha256,source_kind=p.source_kind,
+                    event_plane_status=p.event_plane_status,distinct_image_keys=len(keys),
+                    absent_from_base_MAP09=sorted(keys-public_keys),client_DAT_comparison=comparison)
     def attempts(facade,session):
         p=session.player_position
         for dx,dy in STEPS:
@@ -169,11 +197,14 @@ def main():
                                     "canonical warp witness differs from topology")
                             require(target.floor_id==ordinal*1000,"birth warp did not reach expected village")
                             counts["canonical_warps"]+=1
-                            arrival_DAT=destination_DAT(reopened,result.session)
-                            counts["destination_DAT_views"]+=1
+                            arrival_DAT=destination_payload(reopened,result.session)
+                            counts["destination_payload_views"]+=1
                             arrival_session=result.session
                             admission="NOT_SOURCE_READY"
-                            if str(target.floor_id) in maps:
+                            if arrival_DAT["source_kind"]==SERVER_LS2MAP_TWO_PLANE:
+                                counts["destination_LS2MAP_views"]+=1
+                                admission="SERVER_VIEW_BRIDGE_PENDING"
+                            elif str(target.floor_id) in maps:
                                 check_view(reopened,result.session)
                                 admission="PRIVATE_FULL_VIEW" if viewport is not None else "PUBLIC_FULL_CROSSWALK"
                             elif viewport is not None and viewport.map09.supports_partial_floor(target.floor_id):
@@ -200,7 +231,7 @@ def main():
                                     next_session=step.session
                                     break
                             require(next_session is not None,"no adjacent ordinary village movement")
-                            moved_DAT=destination_DAT(reopened,next_session)
+                            moved_DAT=destination_payload(reopened,next_session)
                             counts["destination_moves"]+=1
                             if admission.startswith("PRIVATE"):
                                 check_view(reopened,next_session)
@@ -210,7 +241,7 @@ def main():
                             # Read the new slot through the distinct first coordinator.
                             village_restored=facade.continue_game(village_key)
                             require(village_restored==next_session and
-                                    destination_DAT(facade,village_restored)==moved_DAT,
+                                    destination_payload(facade,village_restored)==moved_DAT,
                                     "post-warp village disk restart drift")
                             counts["destination_disk_reopens"]+=1
                             np=next_session.player_position
@@ -224,10 +255,10 @@ def main():
                 warp_witnesses.append(dict(origin_ordinal=ordinal,active_source_count=len(sources),
                                            expanded=expanded,witness=witness))
                 stage("bounded_warp_search_complete",ordinal)
-            require(counts["canonical_warps"]==counts["destination_DAT_views"]==
+            require(counts["canonical_warps"]==counts["destination_payload_views"]==
                     counts["destination_moves"]==counts["destination_disk_reopens"]==4,
                     "four-village canonical arrival/move/reopen incomplete")
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r3",**counts,
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r4",**counts,
               warp_witnesses=warp_witnesses,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=False,original_renderer_verified=False,
