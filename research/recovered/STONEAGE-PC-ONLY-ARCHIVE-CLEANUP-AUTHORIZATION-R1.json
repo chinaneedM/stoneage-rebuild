@@ -1,33 +1,33 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Eighth exact archive cleanup: remove one non-PC source record in PET90 and residual derivative descriptions in PET90–93; retain original PC evidence, qualifications and annual reopening gates. No writer transfer.",
-  "source_candidate": "f2eb49b2a1853600ea7a6c7193f8419d419e0827",
+  "purpose": "Ninth exact archive cleanup: remove two non-PC source records in PET75 and PET86 and related report content in PET75/86/87; retain original PC evidence and annual gates. No writer transfer.",
+  "source_candidate": "f10942d31eccc766842fd90bd8f4b54af1bade8d",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET90-YEAR2012-SIX-REGION-OFFICIAL-PC-SOURCE-BOUNDED-AUDIT-20261118.md",
-      "before": "157e6e7e041764abb9a66cf3f9136787d1d35e9d",
-      "after": "f36aaff14bf41eeae80691f4660bc7b340996117"
+      "path": "docs/continuity/STONEAGE-PET75-YEAR2006-FIVE-REGION-BOUNDED-AUDIT-20261118.md",
+      "before": "48528cc9dec54e896fc0861011f65790230dfa4c",
+      "after": "70af73ffd7526f4b9dc0415f69774689940837e7"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET93-2013-CN-SNAKE-TW-CLIENT-KR-PC-SOURCE-20261118.md",
-      "before": "c09c17c90e8a6d104e0366cc16827e621436e91f",
-      "after": "5294765c6e1604116f1acc2fb79393bca5757dc5"
+      "path": "docs/continuity/STONEAGE-PET86-YEAR2011-CN-PET-FAMILIES-TW-HKMO-KR-JP-BOUNDED-SOURCES-20261118.md",
+      "before": "4cc2878378b141a529df866dfb9d2316e14214eb",
+      "after": "81bf35ea6334e85b7b37a823a0048ac9205cda4d"
     },
     {
-      "path": "research/recovered/STONEAGE-PET90-YEAR2012-CN-TW-HKMO-KR-JP-OTHER-BOUNDED-ANNUAL-AUDIT-R1.json",
-      "before": "2a0a61d0060c50d0fceb7ba30cf2a976710b49a4",
-      "after": "88fc5ce58db7beb70290978cd22627b1f68f87a1"
+      "path": "docs/continuity/STONEAGE-PET87-YEAR2011-CN-TW-HKMO-JP-KR-OTHER-SOURCE-BOUNDED-ANNUAL-AUDIT-20261118.md",
+      "before": "ad4cd49e19049470073a24d3c8da120062d08335",
+      "after": "12848ae9f5e925579dc900f26ae6f0495ad1767d"
     },
     {
-      "path": "research/recovered/STONEAGE-PET91-YEAR2013-CN-PET-OPERATOR-KR-MOBILE-SCOPE-FIRST-PASS-R1.json",
-      "before": "2d5ed74fcaf8b72a5bb27c3cf6acc77699bcaa56",
-      "after": "53f66314e4598372579d9428e4f6a1b5b0c23a9b"
+      "path": "research/recovered/STONEAGE-PET75-YEAR2006-FIVE-REGION-BOUNDED-AUDIT-R1.json",
+      "before": "f822e63a02fe8dcfa3830eaab349e4f3d611e425",
+      "after": "196ded062adfc4ef9ef3cf738b71870de607eb92"
     },
     {
-      "path": "research/recovered/STONEAGE-PET92-YEAR2013-TW-ORIGINAL-PC-CN-TW-JP-MOBILE-SOURCE-GATES-R1.json",
-      "before": "2e95b3ccf2e031a3bf649310401f497e67f42cce",
-      "after": "85b17456a743b453b8b7c9f08864f6f933299fd5"
+      "path": "research/recovered/STONEAGE-PET86-YEAR2011-CN-NAMED-PETS-TW-HK-KR-JP-SOURCE-BOUNDARIES-R1.json",
+      "before": "63a2e9355befac9747c48e7733643307e51a614a",
+      "after": "c5a3fb534bf63fb1409bbe83fa4573925f0424f2"
     }
   ],
   "allow_other_paths": false,
