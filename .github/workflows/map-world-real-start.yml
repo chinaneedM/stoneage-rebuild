@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/stoneage_map_world_real_start_smoke.py'
       - 'tools/stoneage_map_world_npc_joint_smoke.py'
+      - 'tools/stoneage_map_world_shop_entry_smoke.py'
       - 'tools/stoneage_village_npc_reference.py'
       - 'tools/stoneage_local_application_facade.py'
       - 'tools/stoneage_map_world_start.py'
@@ -25,7 +26,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
       - name: Test server viewport exact source and fail-closed behavior
-        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source
+        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry
       - name: Export exact public code-only replay capsule
         run: |
           set -euo pipefail
@@ -114,4 +115,4 @@ jobs:
           M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
-          python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A"
+          python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --shop-entry
