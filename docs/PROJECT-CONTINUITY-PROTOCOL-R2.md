@@ -6,6 +6,8 @@
 
 专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/适用CI，冻结CURRENT仅验身份；WORK按R3启动，CHAT核远端。区分真实素材、源码、Windows冻结与用户实机验收；回执不代替业务验收。统一入口方向见[整合记录](continuity/STONEAGE-UNIFIED-GAME-INTEGRATION-DIRECTION-R1.md)。
 
+用户确认四村仅为功能验证起点，授权弹性调整：基础模块互通后优先批量扩展全部有据地图与传送，再批量填充NPC、宠物、商店、任务；全世界地图复原不可省略，细节后补。
+
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
 

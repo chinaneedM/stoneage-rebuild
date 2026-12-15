@@ -6,6 +6,8 @@ collision registry. No original names/dialogue or images are stored in Git.
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+from io import BytesIO
+from PIL import Image
 import re
 from tools.stoneage_singleplayer_domain import MapPosition
 
@@ -66,3 +68,24 @@ def load_village_npc_references(npc_dir):
         out.append(VillageNpcReference(MapPosition(1000,x,y),16207,
                                        matches[0]["name"],text,ref))
     return tuple(out)
+
+# Same original TW1 ADRN map_number=16207 -> bitmapno=5927.
+# This is a cross-version image reference, not proof of early NPC membership.
+NPC_PREVIEW_BYTES=3810
+NPC_PREVIEW_SHA="1ed1360f859b50c8ea9efd9a03269e5e2684ff59e9d8b232e60f1cc6b382889c"
+NPC_PREVIEW_RGBA_SHA="aab73423e956a1f6cb1bb217e00657f2bc95d5ee6a5e6e062e4968fbcf3f24ef"
+NPC_PREVIEW_GRAPHIC=16207
+NPC_PREVIEW_OFFSET=(-23,-84)
+
+def load_npc_preview(path):
+    with Path(path).open("rb") as f:
+        raw=f.read(NPC_PREVIEW_BYTES+1)
+    if (len(raw),sha256(raw).hexdigest())!=(NPC_PREVIEW_BYTES,NPC_PREVIEW_SHA):
+        raise ValueError("NPC preview archive identity")
+    with Image.open(BytesIO(raw)) as im:
+        if im.format!="PNG" or im.mode!="RGBA" or im.size!=(44,94):
+            raise ValueError("NPC preview format or dimensions")
+        image=im.copy()
+    if sha256(image.tobytes()).hexdigest()!=NPC_PREVIEW_RGBA_SHA:
+        raise ValueError("NPC preview pixel identity")
+    return image

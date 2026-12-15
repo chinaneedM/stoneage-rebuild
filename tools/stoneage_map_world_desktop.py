@@ -8,6 +8,7 @@ from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_map_world_classic_ui import load_classic_ui
+from tools.stoneage_village_npc_reference import load_npc_preview, NPC_PREVIEW_GRAPHIC, NPC_PREVIEW_OFFSET
 from tools.stoneage_player_creation_model import INTERNAL_PER_DISPLAY_STAT, INTERNAL_PER_ELEMENT_POINT
 
 # Screen directions for the existing (x+y)*32, (y-x)*24 projection.
@@ -100,13 +101,15 @@ class _PendingMove:
 
 
 class MapWorldDesktop:
-    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=()):
+    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=(), npc_preview=None):
         if not isinstance(facade,LocalApplicationFacade):
             raise TypeError("canonical application facade required")
         self.root=root
         self.facade=facade
         self.viewport=viewport
         self.npc_references=tuple(npc_references)
+        self.npc_photo=(ImageTk.PhotoImage(load_npc_preview(npc_preview),master=root)
+                        if npc_preview is not None else None)
         self.radius=radius
         self.size=size
         self.session=None
@@ -405,9 +408,16 @@ class MapWorldDesktop:
             if not (24<=x<=self.size[0]-24 and 24<=y<=self.size[1]-24):
                 continue
             tag=f"npc_reference_{i}"
-            self.canvas.create_oval(x-9,y-18,x+9,y,fill="#e6ca85",
-                                    outline="#392918",tags=("npc_reference",tag))
-            self.canvas.create_text(x,y-28,text="NPC "+npc.name,fill="white",
+            if self.npc_photo is not None and npc.graphic_id==NPC_PREVIEW_GRAPHIC:
+                ox,oy=NPC_PREVIEW_OFFSET
+                self.canvas.create_image(x+ox,y+oy,anchor="nw",image=self.npc_photo,
+                                         tags=("npc_reference",tag,"npc_source_art"))
+                label_y=y+oy-10
+            else:
+                self.canvas.create_oval(x-9,y-18,x+9,y,fill="#e6ca85",
+                                        outline="#392918",tags=("npc_reference",tag))
+                label_y=y-28
+            self.canvas.create_text(x,label_y,text="NPC "+npc.name,fill="white",
                                     tags=("npc_reference",tag))
             self.canvas.tag_bind(tag,"<Button-1>",lambda event,n=npc:self._talk_npc(n))
 

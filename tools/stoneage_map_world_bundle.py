@@ -23,7 +23,8 @@ LEGACY_FILES={
     "village3000_preview":"assets/village3000.zip",
 }
 COMBINED_FILES={"village_all_preview":"assets/villages.zip"}
-OPTIONAL_FILES={"actor_preview":"assets/actor.zip","classic_ui":"assets/classic-ui.zip"}
+OPTIONAL_FILES={"actor_preview":"assets/actor.zip","classic_ui":"assets/classic-ui.zip",
+                "npc_preview":"assets/npc-16207.png"}
 
 def default_bundle():
     """A frozen executable lives alongside runtime/ and assets/."""
