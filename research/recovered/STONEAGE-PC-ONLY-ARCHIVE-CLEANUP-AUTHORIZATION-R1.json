@@ -1,13 +1,38 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Fifth exact archive cleanup: remove duplicated substantive mobile claims from the global annual queue, without changing year frontier, status, source receipt identifiers or writer authority.",
-  "source_candidate": "4ea50dbd07b8d4a7d6d0f88e2c01a774894d63e1",
+  "purpose": "Sixth exact archive cleanup: remove three mobile-game source rows and associated report claims in PET94/95/100; preserve 14 other source rows and their qualifications. No writer transfer.",
+  "source_candidate": "4e970511786bc9630e1f176d1396c109a8a1de75",
   "allowed_changes": [
     {
-      "path": "research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json",
-      "before": "74cd977b39b8043b9c16ca57322b35542921ffc5",
-      "after": "80c38d9b6bee712b409ac583751ef0b4ebe5c2b1"
+      "path": "docs/continuity/STONEAGE-PET100-YEAR2015-CN-TW-KR-ORIGINAL-PC-SOURCE-FIRST-PASS-20261118.md",
+      "before": "8b9de45ddca611714f33a8096f62925efe02dae9",
+      "after": "6dbf64bdc4515628e0e120d080e63fc304a800f9"
+    },
+    {
+      "path": "docs/continuity/STONEAGE-PET94-YEAR2013-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-20261118.md",
+      "before": "1fd85fa3ce694de7442fd56f986c0c17451ebcae",
+      "after": "f34ffa07dc6e58e515370eb7fbee330d5bdb4cda"
+    },
+    {
+      "path": "docs/continuity/STONEAGE-PET95-YEAR2014-CN-TW-ORIGINAL-PC-SOURCE-FIRST-PASS-20261118.md",
+      "before": "17fd6f367933f82ef1d4003b61956f979fe6dbf6",
+      "after": "6038a210865ec78930f76f8a136cfbb0078281ca"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET100-YEAR2015-CN-TW-KR-ORIGINAL-PC-PET-SOURCE-FIRST-PASS-R1.json",
+      "before": "e1b0f4c518eb0ba80eb3e5e2296591a8dbba735c",
+      "after": "a6abaf091b75d2024f63ac4402b12a4b26b13638"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET94-YEAR2013-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+      "before": "315fa9078616dcb8bdd85d88015b2d9ac41e4f47",
+      "after": "a3a76b3b73e985c9488e096c76d5c49e07a38c14"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET95-YEAR2014-CN-TW-ORIGINAL-PC-SOURCE-FIRST-PASS-R1.json",
+      "before": "ad86cd6fbf89fdc3d9b5e20e1f565c212d88d2ee",
+      "after": "2888be7c349ef810c14b5b8e310480f0e4e2287e"
     }
   ],
   "allow_other_paths": false,
