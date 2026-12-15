@@ -52,6 +52,31 @@ class SourceTests(unittest.TestCase):
         src.records["101"]["candidate_RGBA_sha256"]="0"*64
         with self.assertRaisesRegex(ValueError,"pixel identity"):src.load({101})
 
+    def test_partial_floor_never_claims_full_admission_and_rejects_unqualified_images(self):
+        src=self.fixture()
+        src.partial_maps=src.maps
+        src.maps={}
+        src.village_records={}
+        w,h,digest,planes=src.floor(1)
+        self.assertTrue(src.supports_partial_floor(1))
+        self.assertEqual(src.maps,{})
+        p=EngineNeutralMapRegion(floor_id=1,map_width=w,map_height=h,x1=0,y1=0,x2=1,y2=1,
+            tile_ids=planes[0],object_ids=planes[1],event_ids=planes[2],
+            source_kind=CLIENT_DAT_THREE_PLANE,event_plane_status=EVENT_PLANE_PRESENT,payload_sha256=digest)
+        region=MaterializedWorldRegion(WorldRegionRequest(1,0,0,1,1,"test"),p,{"payload_sha256":digest})
+        v=SourceMapViewport.__new__(SourceMapViewport)
+        v.map09=src;v.images={};v.records={}
+        v.pins={"1.dat":(32,digest)};v.ready={}
+        _,receipt=v.frame(region,MapPosition(1,0,0),size=(160,120))
+        self.assertTrue(receipt["partial_floor_viewport_only"])
+        src.records={}
+        # Even a previously cached bitmap must not bypass the partial gate.
+        with self.assertRaisesRegex(ValueError,"unqualified image"):
+            v.frame(region,MapPosition(1,0,0),size=(160,120))
+        from dataclasses import replace
+        with self.assertRaisesRegex(ValueError,"plane differs"):
+            src.verify_region(replace(p,event_ids=(0,0,0,0)))
+
     def test_viewport_checks_all_planes_before_draw(self):
         src=self.fixture();w,h,digest,planes=src.floor(1)
         v=SourceMapViewport.__new__(SourceMapViewport)

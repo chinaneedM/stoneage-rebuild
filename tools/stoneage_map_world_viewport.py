@@ -37,16 +37,18 @@ def placements(region):
 
 class SourceMapViewport:
     """Reuse the pinned private pixel reader; cache admitted images in memory."""
-    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None):
+    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None, village_exit: Path | None = None):
         if (tiles is None) == (map09 is None):
             raise ValueError("select exactly one qualified pixel source")
+        if village_exit is not None and map09 is None:
+            raise ValueError("village exit supplement requires MAP09")
         self.tiles=Path(tiles) if tiles is not None else None
         self.pins=pinned()
         self.ready=ready_names(json.loads(META.read_bytes()))
         self.images={}
         self.records={}
         self.actor=ActorPreview(actor_preview) if actor_preview is not None else None
-        self.map09=Map09RuntimeSource(map09) if map09 is not None else None
+        self.map09=Map09RuntimeSource(map09,village_exit=village_exit) if map09 is not None else None
 
     def set_actor_pose(self,key,index):
         if self.actor is not None:self.actor.pose(key,index)
@@ -62,7 +64,9 @@ class SourceMapViewport:
         if not isinstance(p,EngineNeutralMapRegion) or p.source_kind!=CLIENT_DAT_THREE_PLANE:
             raise ValueError("no admitted client DAT visual source for this floor")
         name=f"{p.floor_id}.dat"
-        if name not in self.ready or name not in self.pins or p.payload_sha256!=self.pins[name][1]:
+        source=getattr(self,"map09",None)
+        partial=source is not None and source.supports_partial_floor(p.floor_id)
+        if (name not in self.ready and not partial) or name not in self.pins or p.payload_sha256!=self.pins[name][1]:
             raise ValueError("floor lacks exact admitted DAT and TW1 image crosswalk")
         if region.provenance.get("payload_sha256")!=p.payload_sha256:
             raise ValueError("region provenance mismatch")
@@ -73,7 +77,6 @@ class SourceMapViewport:
             raise ValueError("position outside viewport")
         if len(size)!=2 or any(type(v) is not int or not 1<=v<=2048 for v in size):
             raise ValueError("bounded viewport canvas required")
-        source=getattr(self,"map09",None)
         if source is not None:
             source.verify_region(p)
         rows=placements(p)
@@ -100,5 +103,6 @@ class SourceMapViewport:
                           payload_sha256=p.payload_sha256,drawn_positions=len(rows),
                           low_nonzero_not_drawn=sum(0<v<=99 for v in p.tile_ids+p.object_ids),
                           exact_runtime_DAT_planes_verified=source is not None,
+                          partial_floor_viewport_only=partial,
                           player_marker_only=actor is None,original_renderer_verified=False,
                           official_same_deployment_verified=False,**actor_receipt)
