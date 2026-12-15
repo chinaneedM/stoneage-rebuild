@@ -1,0 +1,91 @@
+"""Actual frozen Windows R5 smoke using only pinned preserved source on runner.
+
+The preservation data never enters dist or an uploaded artifact.
+"""
+import hashlib,json,subprocess,sys,shutil,tempfile
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+def acquire(folder):
+    # Exact preserved carrier metadata and byte verification reused from real-start CI.
+    import hashlib,html,json,re,http.cookiejar,urllib.parse,urllib.request,sys
+    from pathlib import Path
+    ua='Mozilla/5.0'
+    expected={
+      'ev7l29fw77891go':'7cb7acdecd56617132e6f284c468158917c91d542cad5b2e7b3c7774fb5630d5',
+      'ytaa168o5jih0lx':'567e1ec0aeff9ea6a9ada791a339aa8f8bb8ffba83cf762e4b445fc0f1cb16bb',
+    }
+    op=urllib.request.build_opener(
+      urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+    )
+    def get(key,suffix):
+      data=urllib.parse.urlencode({'quick_key':key,'response_format':'json'}).encode()
+      req=urllib.request.Request(
+        'https://www.mediafire.com/api/1.5/file/get_info.php',
+        data=data,headers={'User-Agent':ua}
+      )
+      with op.open(req,timeout=60) as r:
+        info=json.load(r)['response']['file_info']
+      if str(info.get('hash','')).lower()!=expected[key]:
+        raise SystemExit('metadata hash changed')
+      with op.open(
+        urllib.request.Request(info['links']['normal_download'],headers={'User-Agent':ua}),
+        timeout=60
+      ) as r:
+        page=r.read().decode('utf-8','replace'); ref=r.geturl()
+      m=re.search(r'id="downloadButton"[^>]*href="([^"]+)"',page,re.I|re.S) or re.search(r'(https://download\d+\.mediafire\.com/[^"\'<> ]+)',page,re.I)
+      if not m:
+        raise SystemExit('no direct link')
+      path=folder/('part.'+suffix); h=hashlib.sha256()
+      request=urllib.request.Request(
+        html.unescape(m.group(1)),headers={'User-Agent':ua,'Referer':ref}
+      )
+      with op.open(request,timeout=300) as r,path.open('wb') as out:
+        while True:
+          block=r.read(1048576)
+          if not block: break
+          out.write(block); h.update(block)
+      if h.hexdigest()!=expected[key]:
+        raise SystemExit('hash mismatch')
+    get('ev7l29fw77891go','001')
+    get('ytaa168o5jih0lx','002')
+    carrier=folder/"bundle.rar"
+    with carrier.open("wb") as f:
+        for part in ("001","002"):
+            with (folder/("part."+part)).open("rb") as src:shutil.copyfileobj(src,f)
+    with carrier.open("rb") as f:assert hashlib.file_digest(f,"sha256").hexdigest()=="d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+    return carrier
+
+def main():
+    if sys.platform!="win32":raise ValueError("Windows verification host required")
+    out=ROOT/"dist/StoneAgeMap";exe=out/"StoneAgeMap.exe"
+    with tempfile.TemporaryDirectory(prefix="stoneage-map-windows-") as tmp:
+        work=Path(tmp)
+        carrier=acquire(work);source=work/"out";source.mkdir()
+        seven=shutil.which("7z") or r"C:\Program Files\7-Zip\7z.exe"
+        subprocess.run([seven,"x","-y","-o"+str(source),str(carrier)],check=True,
+                       stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=300)
+        def find(suffix,dir=False):
+            hits=[p for p in source.rglob("*") if (p.is_dir() if dir else p.is_file())
+                  and p.as_posix().endswith(suffix)]
+            assert len(hits)==1,"source path ambiguity: "+suffix
+            return hits[0]
+        d=find("/SA2.5主程式/stoneage2.5/map",True)
+        n=find("/SA2.5服務端/gmsv/data/npc",True)
+        c=find("/SA2.5服務端/gmsv/setup.cf")
+        s=find("/SA2.5服務端/gmsv/data/map",True)
+        m=find("/SA2.5服務端/gmsv/data/map/mapset.txt")
+        a=find("/SA2.5主程式/stoneage2.5/data/adrn_15.bin")
+        proc=subprocess.run([str(exe),"--public-runtime-smoke","--client-dat-dir",str(d),"--npc-dir",str(n),
+                             "--setup",str(c),"--server-map-root",str(s),"--mapset",str(m),"--client-adrn",str(a)],
+                             cwd=work,check=True,capture_output=True,text=True,encoding="utf-8",timeout=900)
+        print(proc.stdout)
+        r=json.loads(proc.stdout.strip().splitlines()[-1])
+        assert r["actual_recovered25_input"] is True and r["canonical_warps"]==r["destination_moves"]==r["destination_disk_reopens"]==4
+        assert r["independent_server_views"]==12 and r["private_pixels_loaded"] is False
+        assert r["original_executable_executed"] is False and r["actual_tk_window_verified"] is False
+        r["actual_frozen_windows_runtime"]=True
+        (out/"frozen-runtime-receipt.json").write_text(json.dumps(r,sort_keys=True),encoding="utf-8")
+    assert not (out/"assets").exists() and not (out/"runtime").exists()
+
+if __name__=="__main__":main()
