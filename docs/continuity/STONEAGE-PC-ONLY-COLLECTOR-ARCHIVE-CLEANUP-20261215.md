@@ -1,0 +1,3 @@
+# PC-only collector archive cleanup — 2026-12-15
+
+Base 3d9a3b5daa9de14ed91d8f680a75c67c420c57eb. Preserve the two article bodies, original raw-page SHA-256 values, five optical-disc and eleven package photo URLs, and all fourteen within-article BETWEEN rows byte-for-byte. Retain source ordinals. Remove twelve unrelated page images, their broad contexts, off-article adjacency rows, and recommendation text. Historical page counts labelled original. Retire the legacy live auto-publisher to offline read-only validation. No new original disc bytes or pet identities. The PET58 reference remains valid within its existing historical evidence limit.
