@@ -1,4 +1,4 @@
-"""Frozen repository-material audit; no original source acquisition or public export."""
+"""Frozen repository-material audit with exact R76 non-PC exclusion; no source acquisition or export."""
 from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
@@ -12,7 +12,7 @@ PREFIX = 'research/recovered/'
 MANIFEST = PREFIX + 'STONEAGE-MATERIAL-REVIEW-INPUTS-R102.json'
 REVIEW = PREFIX + 'STONEAGE-MATERIAL-PORTFOLIO-REVIEW-R102.json'
 REPORT = PREFIX + 'STONEAGE-MATERIAL-RECORD-AUDIT-R102.json'
-MANIFEST_SHA = '8f236ee26c119121469d45c8bb5b2e793d14d74da380c1357bd7c04f6d8998fa'
+MANIFEST_SHA = 'ddc88707f5746cbab3ed1c6c4b7202e4ef64ab168bd1b7b0ef656469b25a7a14'
 REVIEW_SHA = 'e555451cf5f214547a44413ac66645cfd1130913d70e3df7c11755eb481017fe'
 FIELDS = frozenset(('record_id', 'entity_type', 'version_profile', 'source_refs',
                     'verification_status', 'rights_status', 'record_revision'))
@@ -140,7 +140,7 @@ def audit(root=ROOT):
     require(hashlib.sha256(raw).hexdigest() == MANIFEST_SHA, 'Frozen manifest changed')
     manifest = json.loads(raw)
     paths = [p['path'] for p in manifest['files']]
-    require(paths == sorted(set(paths)) and len(paths) == 880, 'Frozen scope changed')
+    require(paths == sorted(set(paths)) and len(paths) == 876, 'Frozen scope changed')
     objects, payload = {}, None
     for pin in manifest['files']:
         path = pin['path']
