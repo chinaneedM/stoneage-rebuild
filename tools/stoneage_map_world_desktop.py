@@ -400,7 +400,7 @@ class MapWorldDesktop:
         p=self.session.player_position
         rectangle=self.frame_receipt["local_reference_rectangle"]
         for i,npc in enumerate(self.npc_references):
-            if not npc.visible(p,rectangle):
+            if not npc.visible(p,rectangle) or not self.facade.reference_present(npc.object_id,npc.position):
                 continue
             dx,dy=npc.position.x-p.x,npc.position.y-p.y
             x=self.size[0]//2+(dx+dy)*32
@@ -425,7 +425,8 @@ class MapWorldDesktop:
         if not self.ready or self.session is None or self.frame_receipt is None:
             return
         p=self.session.player_position
-        if not npc.visible(p,self.frame_receipt["local_reference_rectangle"]):
+        if (not npc.visible(p,self.frame_receipt["local_reference_rectangle"]) or
+                not self.facade.reference_present(npc.object_id,npc.position)):
             return
         if not npc.near(p):
             self.status.set(self._position_label()+" | 请走到 NPC 邻格（参考交互距离）")

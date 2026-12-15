@@ -24,6 +24,7 @@ from tools.stoneage_local_runtime_session_coordinator import (
     LocalRuntimeWalkResult,
 )
 from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
 
 
 LOCAL_APPLICATION_FACADE_PROFILE = "STONEAGE_LOCAL_APPLICATION_FACADE_R1"
@@ -43,6 +44,7 @@ class LocalApplicationFacade:
     """Minimal command/read facade over one authoritative local coordinator."""
 
     coordinator: LocalRuntimeSessionCoordinator
+    initial_reference_objects: tuple[LiveRuntimeObject, ...] = ()
 
     profile_id = LOCAL_APPLICATION_FACADE_PROFILE
 
@@ -52,11 +54,46 @@ class LocalApplicationFacade:
                 "local application facade requires LocalRuntimeSessionCoordinator"
             )
 
+    def _admit_reference_objects(self):
+        """Add source-qualified static references to the existing live registry.
+
+        Keep the historical initial-occupancy profile intact. New objects are
+        ordinary additive save deltas; an older save without them may load.
+        Validate every reference before writing any, and never overwrite a
+        conflicting saved object or a frozen baseline object.
+        """
+        rows=tuple(self.initial_reference_objects)
+        if any(not isinstance(row,LiveRuntimeObject) for row in rows):
+            raise TypeError("reference occupancy requires live objects")
+        if len({row.object_id for row in rows})!=len(rows):
+            raise ValueError("duplicate reference occupancy id")
+        registry=self.coordinator.occupancy_registry
+        live=registry.objects
+        for row in rows:
+            if not self.coordinator.topology.is_valid_position(row.position):
+                raise ValueError("reference occupancy outside topology")
+            if row.object_id in live and live[row.object_id]!=row:
+                raise ValueError("reference occupancy conflicts with live object")
+        for row in rows:
+            if row.object_id not in live:
+                registry.upsert(row)
+
+    def reference_present(self, object_id: str, position: MapPosition) -> bool:
+        """A source reference must still occupy its declared live cell."""
+        return any(row.object_id==object_id
+                   for row in self.coordinator.occupancy_registry.query(position).objects)
+
     def new_game(self, hometown_ordinal: int) -> LocalRuntimeSessionState:
-        return self.coordinator.new_game(int(hometown_ordinal))
+        with self.switching_game():
+            session=self.coordinator.new_game(int(hometown_ordinal))
+            self._admit_reference_objects()
+            return session
 
     def continue_game(self, save_key: str) -> LocalRuntimeSessionState:
-        return self.coordinator.continue_game(str(save_key))
+        with self.switching_game():
+            session=self.coordinator.continue_game(str(save_key))
+            self._admit_reference_objects()
+            return session
 
     def save_revision(self, save_key: str) -> str | None:
         """Identify an existing save without switching the live session."""

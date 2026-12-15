@@ -13,3 +13,9 @@
 实际从 P3H 原盘 ZIP SHA 3a4854adaebef056332cdbd7b1dc1c130c571b11704e3f199f53d03aa31cba24 回读ADR N/REAL/PAL初始资源，验证全部既有源SHA。原 map_number 16207 在80B ADRN的76偏移唯一命中 bitmap 5927，原尺寸44×94、偏移(-23,-84)、RD 2719B，原记录SHA 3e3246d47e7379191e86875cd23d70e19e35914ed9e9d388aec75c9c5678c6ff，RD SHA 9166e839f6137eff9137b6303a334ef51324c8be61844e4fb70c3e6a48cd89ba，与R99一致；独立双解码严格一致，索引SHA 56c6e6c40b02a31797aa20f68291ad3cc2a465b325600496d60823bfa85bd669。按已证初始色表候选、行翻转与索引0透明生成RGBA，RGBA SHA aab73423e956a1f6cb1bb217e00657f2bc95d5ee6a5e6e062e4968fbcf3f24ef，PNG 3810B SHA 1ed1360f859b50c8ea9efd9a03269e5e2684ff59e9d8b232e60f1cc6b382889c，已私人Library保存并重新回读同SHA。实际目视为持长柄武器的人物；未证明原场景配色、遮挡、动作及同一官方部署。后期2.5两个创建块的名称、静态图号、方向、位置和对白关联在原文件中再次核实。仅跨版本同号静态图像引用，不宣称原早期警卫身份。
 
 候选代码在统一入口可选读取精确PNG，assets/npc-16207.png（最终合并同一安装包，不增加独立应用），按原偏移显示且仍可点击原对白。旧包缺图保留明确位置标记，错误图拒绝。不修改存档、碰撞、NPC位置或动态注册；原生遮挡和碰撞目录扩展另行实证，不能由hit_flag推定NPC走格规则。合成回归覆盖锚点、点击、传送移除、存档和像素哈希。最新私人整包实际运行仍待，CI待验。
+
+## 2026-12-15 #907 验收与现有动态占用接入候选
+
+#907 exact head e3925658e6ccc07cce10970d7a22a9861835cf06 八项检查通过，合入 ef1cfab89bdab24a1a321820f61778037d2cb0a9 / tree 05e67ee6491a75f3ae4152c0aa5609665348b409。实际回读既有私人 runtime/npc/genout/1000npc_m.create (4413B, 原已认证 SHA) 两个固定格各1人、time=0、dir=6；同一ZIP genout/npcgen.template 4950B SHA256 0c5a58d5e31cafd3b58ccc1fa88fee7d1f95d12c0b87b04db9f06fea3b2a4df3，严格CP950，唯一 npcgen_man → TownPeople。既有 STONEAGE-25-NPC-OVERABILITY-LINEAGE-R1.txt 的 TownPeople 373条为 INHERITED_DEFAULT_OVERABLE，三后代默认 CHAR_ISOVERED=1，非原混合2.5二进制精确证明。不能从NPC持武器形状或原图hit_flag推定阻挡；静态地图通行仍独立。
+
+候选将两个 source-bound 固定 NPC 作为独立稳定ID的 CHARACTER / overable=True 追加至同一 live occupancy registry；不更改历史初始基线 profile 或原存档结构。新/读档在既有切换事务内验证拓扑、冲突、重复ID，旧档缺项仅在内存增量，明确存档才写普通 upsert；冲突拒绝且回退原会话。画面及交谈以同一占用对象仍存在为前提，邻格约束仍是现代参考规则；不实现巡逻/动态生成/重叠遮挡，不冒称原版通行。合成回归覆盖动态参与、静态仍优先、旧档无写、保存/读取、冲突及错误源拒绝。当前两条增量作为有界验证，未来批量全世界NPC时需独立版本化初始基线迁移，避免成千上万静态记录重复入档；本轮不扩大至全部地图。真实私人整包行走及交谈未实测，CI待验。

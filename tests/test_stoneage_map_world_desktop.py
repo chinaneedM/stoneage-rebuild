@@ -175,6 +175,10 @@ class DesktopTest(unittest.TestCase):
     def test_npc_reference_readonly_near_floor_and_save_boundary(self):
         from tools.stoneage_village_npc_reference import VillageNpcReference
         npc=VillageNpcReference(MapPosition(1,1,1),16207,"Fixture","Synthetic text","fixture")
+        from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
+        from tools.stoneage_map_collision_model import CHARACTER
+        self.facade.initial_reference_objects=(LiveRuntimeObject(
+            npc.object_id,CHARACTER,npc.position,True,"fixture"),)
         a=MapWorldDesktop(self.root,self.facade,self.viewport,radius=2,size=(960,640),
                           npc_references=(npc,))
         a.new();a.save()
@@ -201,6 +205,10 @@ class DesktopTest(unittest.TestCase):
     def test_npc_source_art_anchor_dialogue_and_warp(self):
         from tools.stoneage_village_npc_reference import VillageNpcReference
         npc=VillageNpcReference(MapPosition(1,1,1),16207,"Fixture","Synthetic text","fixture")
+        from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
+        from tools.stoneage_map_collision_model import CHARACTER
+        self.facade.initial_reference_objects=(LiveRuntimeObject(
+            npc.object_id,CHARACTER,npc.position,True,"fixture"),)
         with patch("tools.stoneage_map_world_desktop.load_npc_preview",
                    return_value=Image.new("RGBA",(44,94),"white")):
             a=MapWorldDesktop(self.root,self.facade,self.viewport,radius=2,size=(960,640),
@@ -221,6 +229,30 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual(a.session.player_position.floor_id,2)
         self.assertFalse(a.canvas.find_withtag("npc_source_art"))
         self.assertEqual(self.store.load(SAVE_KEY),before)
+
+    def test_village_occupancy_requires_exact_template_and_existing_rule(self):
+        from hashlib import sha256
+        from tools.stoneage_village_npc_reference import (
+            VillageNpcReference,load_village_npc_occupancy)
+        root=Path(self.temp.name)/"npc"
+        (root/"genout").mkdir(parents=True)
+        raw=b"{\ntemplatename=npcgen_man\nfunctionset=TownPeople\n}\n"
+        path=root/"genout/npcgen.template";path.write_bytes(raw)
+        refs=tuple(VillageNpcReference(MapPosition(1000,x,y),16207,"Fixture","Fixture",
+                    f"genout/msg_1000_{x}_{y}") for x,y in ((97,43),(97,46)))
+        rule=SimpleNamespace(classification="INHERITED_DEFAULT_OVERABLE",initial_overable=True)
+        profile=SimpleNamespace(source_version="recovered25",rule_for_functionset=lambda k:rule)
+        with patch("tools.stoneage_village_npc_reference.TEMPLATE_SHA",sha256(raw).hexdigest()):
+            objects=load_village_npc_occupancy(root,refs,profile)
+            self.assertEqual([x.object_id for x in objects],[x.object_id for x in refs])
+            self.assertTrue(all(x.overable for x in objects))
+            rule.initial_overable=False
+            with self.assertRaisesRegex(ValueError,"source rule mismatch"):
+                load_village_npc_occupancy(root,refs,profile)
+            rule.initial_overable=True
+            path.write_bytes(b"modified")
+            with self.assertRaisesRegex(ValueError,"digest mismatch"):
+                load_village_npc_occupancy(root,refs,profile)
 
     def test_npc_preview_hash_dimensions_and_pixels(self):
         from hashlib import sha256

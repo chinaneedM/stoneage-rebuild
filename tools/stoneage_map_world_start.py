@@ -23,7 +23,7 @@ from tools.stoneage_singleplayer_domain import PlayerState,PersistentPlayerState
 from tools.stoneage_player_creation_model import build_creation_state
 from tools.stoneage_map_world_viewport import SourceMapViewport
 from tools.stoneage_map_world_desktop import MapWorldDesktop
-from tools.stoneage_village_npc_reference import load_village_npc_references
+from tools.stoneage_village_npc_reference import load_village_npc_references, load_village_npc_occupancy
 from tools.stoneage_map_world_bundle import default_bundle,resolve_bundle,REQUIRED_DIRS,REQUIRED_FILES,LEGACY_FILES,COMBINED_FILES,OPTIONAL_FILES
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -44,8 +44,11 @@ def make_facade(a):
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
     if stack.collision_router is None:
         raise ValueError("qualified collision route required")
+    refs=load_village_npc_references(a.npc_dir)
+    objects=load_village_npc_occupancy(a.npc_dir,refs,stack.npc_initial_occupancy.overability_profile)
     return LocalApplicationFacade(LocalRuntimeSessionCoordinator(
-        stack=stack,persistence=LocalFilesystemPersistenceStore(a.saves)))
+        stack=stack,persistence=LocalFilesystemPersistenceStore(a.saves)),
+        initial_reference_objects=objects)
 
 
 def load_with_status(root, build):
