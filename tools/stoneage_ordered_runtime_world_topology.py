@@ -409,7 +409,7 @@ def load_ordered_materializable_runtime_topology(
 ) -> OrderedMaterializableRuntimeTopology:
     return apply_create_order_arbitration(
         runtime=load_materializable_runtime_topology(),
-        create_order_text=Path(CREATE_ORDER_REPORT_REF).read_text(
+        create_order_text=(Path(__file__).resolve().parents[1] / CREATE_ORDER_REPORT_REF).read_text(
             encoding="utf-8"
         ),
     )

@@ -345,13 +345,13 @@ def build_materializable_runtime_topology(
 
 def load_materializable_runtime_topology() -> MaterializableRuntimeTopology:
     extension = _load_extension(
-        lineage_text=Path(LINEAGE_REPORT_REF).read_text(encoding="utf-8"),
-        coverage_text=Path(COVERAGE_REPORT_REF).read_text(encoding="utf-8"),
-        supplemental_text=Path(SUPPLEMENTAL_AUDIT_REPORT_REF).read_text(
+        lineage_text=(Path(__file__).resolve().parents[1] / LINEAGE_REPORT_REF).read_text(encoding="utf-8"),
+        coverage_text=(Path(__file__).resolve().parents[1] / COVERAGE_REPORT_REF).read_text(encoding="utf-8"),
+        supplemental_text=(Path(__file__).resolve().parents[1] / SUPPLEMENTAL_AUDIT_REPORT_REF).read_text(
             encoding="utf-8"
         ),
     )
     return build_materializable_runtime_topology(
         extension=extension,
-        geometry_text=Path(GEOMETRY_REPORT_REF).read_text(encoding="utf-8"),
+        geometry_text=(Path(__file__).resolve().parents[1] / GEOMETRY_REPORT_REF).read_text(encoding="utf-8"),
     )

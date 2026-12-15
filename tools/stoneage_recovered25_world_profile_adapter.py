@@ -317,7 +317,7 @@ def derive_recovered25_transition_bindings(
     setup:Path,
     server_map_root:Path,
     mapset_path:Path,
-    progression_report:Path=Path(PROGRESSION_REPORT_REF),
+    progression_report:Path=(Path(__file__).resolve().parents[1] / PROGRESSION_REPORT_REF),
 )->Mapping[str,ResolvedTransitionBinding]:
     """Derive raw recovered25 bindings transiently from a verified bundle."""
 
