@@ -1,0 +1,46 @@
+name: MAP World Windows portable code and actual frozen runtime
+on:
+  push:
+    branches: [agent/map-world-portable-windows-20261215]
+    paths:
+      - '.github/workflows/map-world-portable-windows.yml'
+      - 'tools/stoneage_map_world_portable_*.py'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 pyinstaller==6.16.0
+      - name: Verify runtime metadata from unrelated working directory
+        run: python -m unittest tests.test_stoneage_map_world_runtime_metadata_root
+      - name: Build exact code-only portable map application
+        run: python -m tools.stoneage_map_world_portable_build
+      - name: Actual frozen Windows Tk, Pillow, metadata and layout selftest
+        shell: pwsh
+        run: |
+          $receipt=Join-Path $env:RUNNER_TEMP "map-frozen-receipt.json"
+          $process=Start-Process -FilePath "dist/StoneAgeMap/StoneAgeMap.exe" -ArgumentList "--portable-selftest", $receipt -PassThru -Wait
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+          Get-Content $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,actual_tk=True,pillow=True,public_map_pins=955,public_source_ready_floors=691,bundle_layout_verified=True,private_pixels_loaded=False,original_client_executed=False)" $receipt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item $receipt "dist/StoneAgeMap/frozen-receipt.json"
+      - name: Actual frozen recovered25 map runtime replay
+        run: python -m tools.stoneage_map_world_portable_verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-world-portable-windows-code
+          path: dist/StoneAgeMap/
+          if-no-files-found: error
+          retention-days: 3

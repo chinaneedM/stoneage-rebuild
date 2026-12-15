@@ -1,0 +1,49 @@
+"""Build the code-only Windows portable executable with exact traced metadata.
+
+No proprietary map, image, original executable, account or save files included.
+"""
+from pathlib import Path
+import hashlib,json,subprocess,sys
+import PyInstaller.__main__
+
+ROOT=Path(__file__).resolve().parents[1]
+DATA=[
+    "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json",
+    "game/STONEAGE-RUNTIME-GOLDEN-CONTRACT-R1.json",
+    "game/STONEAGE-BATTLEMODEL-RUNTIME-GOLDEN-R1.json",
+    "research/recovered/STONEAGE-25-AMBIGUOUS-WARP-CREATE-ORDER-R1.txt",
+    "research/recovered/STONEAGE-25-MATERIALIZABLE-WORLD-WARP-GEOMETRY-R1.txt",
+    "research/recovered/STONEAGE-25-NPC-OVERABILITY-LINEAGE-R1.txt",
+    "research/recovered/STONEAGE-25-SHADOWED-BRANCH-PROGRESSION-R1.txt",
+    "research/recovered/STONEAGE-25-STABLE-NPC-TEMPLATE-BINDINGS-R1.txt",
+    "research/recovered/STONEAGE-25-STABLE-NPC-TEMPLATE-PROFILES-R1.txt",
+    "research/recovered/STONEAGE-25-STABLE-WORLD-CONTENT-COVERAGE-R1.txt",
+    "research/recovered/STONEAGE-25-STABLE-WORLD-GEOMETRY-R1.txt",
+    "research/recovered/STONEAGE-25-SUPPLEMENTAL-WORLD-AUDIT-R1.txt",
+    "research/recovered/STONEAGE-MAP-SCENE-MODULE-04-955-ORIGINAL-DAT-4166-RD-PIXEL-INDEX-R1.json",
+    "research/recovered/STONEAGE-MAP09-691-SOURCE-READY-SCENES-R1.json",
+    "research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt"
+]
+
+def main():
+    if sys.platform!="win32":raise ValueError("Windows build host required")
+    metadata={}
+    args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
+    for name in DATA:
+        p=ROOT/name
+        raw=p.read_bytes()
+        blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)
+        assert raw==blob,"Windows checkout byte drift: "+name
+        metadata[name]={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+        args.extend(["--add-data",name+":"+Path(name).parent.as_posix()])
+    args.append("tools/stoneage_map_world_portable_entry.py")
+    PyInstaller.__main__.run(args)
+    out=ROOT/"dist/StoneAgeMap"
+    for name,row in metadata.items():
+        raw=(out/"_internal"/name).read_bytes()
+        assert len(raw)==row["bytes"] and hashlib.sha256(raw).hexdigest()==row["sha256"]
+    (out/"public-metadata-manifest.json").write_text(json.dumps(metadata,sort_keys=True),encoding="utf-8")
+    assert (out/"StoneAgeMap.exe").is_file()
+    assert not (out/"assets").exists() and not (out/"runtime").exists()
+
+if __name__=="__main__":main()
