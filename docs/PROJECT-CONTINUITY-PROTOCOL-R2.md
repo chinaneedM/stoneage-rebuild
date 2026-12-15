@@ -1,3 +1,14 @@
+# 2026-12-15 当前生效｜地图可运行首版
+
+用户授权按最优思路推进；明确采用阶段验收与最终整体验收分离。MAP_WORLD唯一活跃，stoneage-rebuild唯一地图写者；PET冻结在ccbd19b6，stoneage-pet保留历史所有权而非活跃写者；NPC及其余锁定。PET已通过公开冻结程序及试养等检查，私人原图联合验收未通过实测，登记至整体验收，不阻塞地图。不得宣称PET完整恢复。详见docs/continuity/STONEAGE-MAP-WORLD-STAGE-TRANSITION-20261215.md。
+
+先复用现有本地运行栈、地图图层/碰撞/传送证据，做可进入、可行走、可传送、可存读档的PC原版参考世界；NPC等后续逐模块切换。原版参考与未来新作分离。PC唯一，手游和未证平台不入库、不展示；版权、版本、证据、存档门禁不变。A/B治理日常观察，专项暂缓已解除；精确核对双仓HEAD/tree/适用CI，历史pin非游标，冻结CURRENT仅验身份，保留历史及回退路径。WORK按R3启动，CHAT核远端；回执不代替业务验收。
+
+<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+
+## 2026-12-15 前一活动入口（历史，已由上文取代）
+
 # 2026-12-15 当前生效｜先跑通原版参考，再逐步精修
 
 用户已解除专项暂缓。PET仍唯一活跃，stoneage-pet唯一写者，地图、NPC等未解锁。A/B治理日常观察，三次可比样本未验收。精确核对双仓HEAD/tree/适用CI；冻结CURRENT仅验身份。历史pin、旧NEXT不是现行游标；保留历史及回退路径。
@@ -9,7 +20,7 @@ PC唯一：手游、移动改编、衍生资料全部排除并删除实质内容
 WORK按原R3 --startup --work-scope restoration 双仓精确身份恢复；CHAT核远端。回执不代替业务验收。暂停须明确更新模式，缺失、重复、未知拒绝。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
-<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+<!-- HISTORICAL-ENTRY-END -->
 
 ## 2026-12-15｜完整现行指令与前一活动入口（上述简明入口优先）
 

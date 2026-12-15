@@ -30,20 +30,27 @@ class TwoAxisGovernance(unittest.TestCase):
         d=self.d; modules=d["modules_in_order"]
         self.assertEqual(len(modules),7)
         self.assertEqual([x["module"] for x in modules],
-                ["PET","CHARACTER_NPC","MAP_WORLD","ITEM_EQUIPMENT_SHOP","QUEST_STORY","GAMEPLAY_SYSTEM","CROSS_MODULE_REVIEW"])
+                ["PET","MAP_WORLD","CHARACTER_NPC","ITEM_EQUIPMENT_SHOP","QUEST_STORY","GAMEPLAY_SYSTEM","CROSS_MODULE_REVIEW"])
         self.assertEqual([x["status"] for x in modules].count("ACTIVE"),1)
-        self.assertEqual(modules[0]["status"],"ACTIVE")
-        self.assertTrue(all(x["status"]=="LOCKED_NOT_ACTIVE" for x in modules[1:]))
-        self.assertEqual(d["architecture"]["current_active_module"],"PET")
-        self.assertEqual(d["architecture"]["next_frontier"],"PET_INTEGRATED_PER_PET_COMPLETE_PROFILE_AND_OFFLINE_ATLAS")
+        self.assertEqual(modules[0]["status"],"FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE")
+        self.assertEqual(modules[1]["status"],"ACTIVE")
+        self.assertTrue(all(x["status"]=="LOCKED_NOT_ACTIVE" for x in modules[2:]))
+        self.assertEqual(d["architecture"]["current_active_module"],"MAP_WORLD")
+        self.assertEqual(d["architecture"]["next_frontier"],"MAP_ORIGINAL_PC_RUNNABLE_WORLD_ENTRY_MOVEMENT_COLLISION_WARP_SAVE")
+        lock=json.loads((ROOT/"research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["map_stage_transition_20261215"],lock["active_module_transition"])
+        self.assertFalse(lock["pet_active"])
+        self.assertFalse(lock["active_module_transition"]["private_pet_runtime_verified"])
+        self.assertFalse(lock["active_module_transition"]["pet_complete"])
+        self.assertTrue(lock["npc_locked"])
         self.assertIn("单一",self.module)
 
     def test_actual_restoration_gate_not_bounded_review(self):
         d=self.d
         gate=d["pet_actual_restoration_gate_20261126"]
         self.assertIn("## 29. Actual complete pet restoration",self.protocol)
-        self.assertEqual(d["architecture"]["work_axis"],"ONE_ACTIVE_CONTENT_MODULE_UNTIL_ACTUAL_COMPLETE_CONTENT_RESTORATION_AND_EXPLICIT_USER_UNLOCK")
-        self.assertEqual(d["module_switch_gate"],"ACTUAL_COMPLETE_PET_ROSTER_FIELDS_ASSETS_OFFLINE_ATLAS_AND_EXPLICIT_USER_ACCEPTANCE")
+        self.assertEqual(d["architecture"]["work_axis"],"ONE_ACTIVE_CONTENT_MODULE_WITH_EXPLICIT_OWNER_STAGE_TRANSITION_AND_DEFERRED_FINAL_ACCEPTANCE")
+        self.assertEqual(d["module_switch_gate"],"OWNER_AUTHORIZED_STAGE_TRANSITION_WITH_EXPLICIT_DEFERRED_GAPS_AND_FINAL_INTEGRATED_ACCEPTANCE")
         for key in ("source_bounded_review_is_not_completion","prior_closure_request_withdrawn","missing_fields_are_not_complete","explicit_user_acceptance_and_switch_required","source_bounded_delivery_receipts_retained"):
             self.assertIs(gate[key],True,key)
         self.assertIs(gate["npc_unlocked"],False)

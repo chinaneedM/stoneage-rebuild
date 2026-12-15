@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.repository_dependency_lock.r1",
-  "status": "OPERATIONAL_PET_WRITER_ACTIVE_PENDING_PLATFORM_ENFORCEMENT_AND_PRIVATE_CUSTODY",
+  "status": "OPERATIONAL_MAP_WORLD_ACTIVE_PET_STAGE_FROZEN_PENDING_PRIVATE_CUSTODY",
   "governance": {
     "repository": "chinaneedM/stoneage-rebuild",
     "main_commit": "def74cf76f612c430378b9372c2a51c868e8e809",
@@ -461,7 +461,7 @@
     "records": 22,
     "coverage": "R122_R124_R24_R25_AND_STORAGE_PILOT; NOT_FULL_RETROSPECTIVE_INDEX"
   },
-  "pet_active": true,
+  "pet_active": false,
   "npc_locked": true,
   "library_cleanup_performed": false,
   "active_blockers": [
@@ -506,5 +506,21 @@
     "documentation": "One structured receipt per substantive result; brief protocol pointer; no separate progress-only artifacts or duplicate packages.",
     "exceptions": "External missing evidence remains explicit unknown; fixed retry/stop condition, resume only on new evidence; do not confuse evidence gap with engineering defect.",
     "migration": "Prioritize migration completion; do not initiate unrelated pet work until active migration closure or explicit owner destination dependency is isolated. No destructive moves or authority changes without verification."
+  },
+  "active_module_transition": {
+    "schema": "stoneage.module_stage_transition.r1",
+    "active_module": "MAP_WORLD",
+    "active_writer": "chinaneedM/stoneage-rebuild",
+    "pet_checkpoint": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "ccbd19b689853c7dbc06610f518d127c1ce936cc",
+      "tree": "e09bf4cd136b5ff5fc29cf4d5906debd25905025",
+      "status": "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED"
+    },
+    "npc_locked": true,
+    "private_pet_runtime_verified": false,
+    "pet_complete": false,
+    "owner_authorization": "2026-12-15 按照你认为的最优思路来就行",
+    "receipt": "docs/continuity/STONEAGE-MAP-WORLD-STAGE-TRANSITION-20261215.md"
   }
 }
