@@ -42,11 +42,25 @@ class JointReviewDecisionTests(unittest.TestCase):
   old=self.packet["source_pin_refresh_detail29"]["new_current_consolidated_review_pin"]
   refresh=self.packet["source_pin_refresh_20261214"]
   self.assertEqual(refresh["previous_review_pin"],old)
-  self.assertEqual(refresh["new_review_pin"],self.packet["source_pins"]["review"])
+  self.assertEqual(refresh["new_review_pin"],self.packet["source_pin_refresh_20261215"]["previous_review_pin"])
   self.assertEqual(old["git_blob"],"29b062e2616afc4efbd69a3ae4fca873f0da7bc3")
   self.assertNotEqual(refresh["new_review_pin"]["git_blob"],old["git_blob"])
   self.assertFalse(refresh["stage_a_accepted"])
   self.assertFalse(refresh["stage_b_started"])
+  self.assertEqual(validate(self.packet)["status"],"PASS")
+ def test_dec15_coordinator_refresh_preserves_prior_review_chain(self):
+  from tools.stoneage_stage_a_review_packet import DEFAULT as REVIEW
+  refresh=self.packet["source_pin_refresh_20261215"]
+  self.assertEqual(refresh["previous_review_pin"],self.packet["source_pin_refresh_20261214"]["new_review_pin"])
+  self.assertEqual(refresh["new_review_pin"],self.packet["source_pins"]["review"])
+  self.assertFalse(refresh["stage_a_accepted"])
+  self.assertFalse(refresh["stage_b_started"])
+  review=json.loads(REVIEW.read_text(encoding="utf-8"))
+  source=review["source_pin_refresh_20261215"]
+  self.assertEqual(source["previous_pins"],{"current_coordinator":review["source_pin_refresh_20261214"]["current_pins"]["current_coordinator"]})
+  self.assertEqual(source["current_pins"],{"current_coordinator":review["source_pins"]["current_coordinator"]})
+  self.assertFalse(source["stage_a_accepted"])
+  self.assertFalse(source["stage_b_started"])
   self.assertEqual(validate(self.packet)["status"],"PASS")
  def test_pins_prevent_unnoticed_source_replacement(self):
   x=copy.deepcopy(self.packet);x["source_pins"]["review"]["git_blob"]="0"*40
