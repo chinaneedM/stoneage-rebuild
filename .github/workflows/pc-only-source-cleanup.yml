@@ -3,36 +3,11 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'research/recovered/STONEAGE-PET91-*'
-      - 'research/recovered/STONEAGE-PET92-*'
-      - 'research/recovered/STONEAGE-PET106-*'
-      - 'research/recovered/STONEAGE-PET114-*'
-      - 'research/recovered/STONEAGE-PET119-*'
-      - 'tests/test_stoneage_pet91_*'
-      - 'tests/test_stoneage_pet92_*'
-      - 'tests/test_stoneage_pet106_*'
-      - 'tests/test_stoneage_pet114_*'
-      - 'tests/test_stoneage_pet119_*'
-      - 'research/recovered/STONEAGE-PET121-*'
-      - 'research/recovered/STONEAGE-PET122-*'
-      - 'tests/test_stoneage_pet121_*'
-      - 'tests/test_stoneage_pet122_*'
-      - 'research/recovered/STONEAGE-PET117-*'
-      - 'research/recovered/STONEAGE-PET118-*'
-      - 'research/recovered/STONEAGE-PET120-*'
-      - 'tests/test_stoneage_pet117_*'
-      - 'tests/test_stoneage_pet118_*'
-      - 'tests/test_stoneage_pet120_*'
-      - 'research/recovered/STONEAGE-PET110-*'
-      - 'research/recovered/STONEAGE-PET115-*'
-      - 'tests/test_stoneage_pet110_*'
-      - 'tests/test_stoneage_pet115_*'
-      - 'research/recovered/STONEAGE-PET94-*'
-      - 'research/recovered/STONEAGE-PET95-*'
-      - 'research/recovered/STONEAGE-PET100-*'
-      - 'tests/test_stoneage_pet94_*'
-      - 'tests/test_stoneage_pet95_*'
-      - 'tests/test_stoneage_pet100_*'
+      - 'research/recovered/STONEAGE-PET[0-9]*-*.json'
+      - 'research/pets/PET-ANNUAL-SUBORDINATE-NAMES-R1.json'
+      - 'research/pets/PET-FINAL-REVIEW-MATRIX-R1.json'
+      - 'tests/test_stoneage_pc_only_scope_20261119.py'
+      - 'tests/test_stoneage_pet[0-9]*_*.py'
       - '.github/workflows/pc-only-source-cleanup.yml'
 permissions:
   contents: read
@@ -46,6 +21,7 @@ jobs:
           python-version: '3.11'
       - name: Verify retained original PC source records
         run: |
+          python -m unittest discover -s tests -p test_stoneage_pc_only_scope_20261119.py
           for n in 91 92 94 95 100 106 110 114 115 117 118 119 120 121 122; do
             python -m unittest discover -s tests -p "test_stoneage_pet${n}_*.py" || exit 1
           done

@@ -56,7 +56,7 @@
       "pet_population": null,
       "official_2023_first_release_species_count": null,
       "native_pet_id_rows_verified": 0,
-      "source_boundary": "PRIOR_OLDPC_END_AND_NEW_MOBILE_PRODUCTS_DO_NOT_PROVE_2023_CLASSIC_REOPEN",
+      "source_boundary": "2015_ORIGINAL_PC_END_REPORTED_2023_RESTART_UNVERIFIED",
       "reopen_trigger": "KR2023_AUTHORIZED_CLASSIC_2D_PC_REOPEN_BUILD_NATIVE_PET_AND_REAL_GRANT"
     },
     "JP": {
@@ -210,10 +210,7 @@
   "pc_only_scope_supersession": {
     "date": "2026-11-19",
     "protocol_section": 26,
-    "mobile_source_records_removed": [
-      "CN2023-JUN28-NEW_STONEAGE-MOBILE-OFFICIAL",
-      "CN2023-OCT26-AWAKENING-DUAL-END-OFFICIAL"
-    ],
-    "eligible_original_pc_source_count": 6
+    "eligible_original_pc_source_count": 6,
+    "excluded_source_count": 2
   }
 }

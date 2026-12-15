@@ -59,6 +59,44 @@ class PCOnlyProjectScope(unittest.TestCase):
         self.assertEqual(self.audit24["year_frontier_after"], 2025)
         self.assertNotIn("separate_product_line_evidence", self.audit24)
 
+    def test_active_history_receipts_and_regional_summaries(self):
+        # Check the actual cross-file links, including the regional copies in PET27.
+        # Source IDs, archive paths and mobile views of PC forums are not product claims.
+        def read_pinned(row, key):
+            path = ROOT / row[key]
+            raw = path.read_bytes()
+            digest = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            self.assertEqual(digest, row["git_blob"], row[key])
+            doc = json.loads(raw)
+            self.assertEqual(doc["year"], row["year"])
+            return doc
+
+        base = ROOT / "research/pets"
+        matrix = json.loads((base / "PET-FINAL-REVIEW-MATRIX-R1.json").read_bytes())
+        annual = matrix["year_receipts"]
+        self.assertEqual([r["year"] for r in annual], list(range(1999, 2027)))
+        queue = self.q["yearly_work_queue"]
+        self.assertEqual([r["year"] for r in queue], [r["year"] for r in annual])
+        region_count = 0
+        for row, work in zip(annual, queue):
+            doc = read_pinned(row, "receipt")
+            if work["year"] < 2026:
+                self.assertEqual(row["receipt"], work["source_bounded_review_receipt"])
+            regions = doc.get("region_reviews") or doc["region_source_reviews"]
+            region_count += len(regions)
+            for group in (regions, work.get("region_source_reviews", {}),
+                          work.get("additional_region_reviews", {})):
+                for region, fields in group.items():
+                    for key in ("operator", "version_lane", "source_boundary", "known",
+                                "known_bounded_source_grade", "source_grade", "lane"):
+                        self.assertNotRegex(str(fields.get(key, "")), r"(?i)mobile|手[游遊]|모바일",
+                                            (work["year"], region, key))
+        self.assertEqual(region_count, 156)
+        sub = json.loads((base / "PET-ANNUAL-SUBORDINATE-NAMES-R1.json").read_bytes())
+        self.assertEqual(set(sub["pins"]), {"88", "89", "114", "116", "117", "119"})
+        for row in sub["pins"].values():
+            read_pinned(row, "path")
+
     def test_original_current_blob_and_scope_document(self):
         raw = (ROOT / "docs/CURRENT-STATE.md").read_bytes()
         self.assertEqual(len(raw), 2709173)
