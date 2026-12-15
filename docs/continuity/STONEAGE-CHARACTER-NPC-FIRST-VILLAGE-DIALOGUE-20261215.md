@@ -19,3 +19,7 @@
 #907 exact head e3925658e6ccc07cce10970d7a22a9861835cf06 八项检查通过，合入 ef1cfab89bdab24a1a321820f61778037d2cb0a9 / tree 05e67ee6491a75f3ae4152c0aa5609665348b409。实际回读既有私人 runtime/npc/genout/1000npc_m.create (4413B, 原已认证 SHA) 两个固定格各1人、time=0、dir=6；同一ZIP genout/npcgen.template 4950B SHA256 0c5a58d5e31cafd3b58ccc1fa88fee7d1f95d12c0b87b04db9f06fea3b2a4df3，严格CP950，唯一 npcgen_man → TownPeople。既有 STONEAGE-25-NPC-OVERABILITY-LINEAGE-R1.txt 的 TownPeople 373条为 INHERITED_DEFAULT_OVERABLE，三后代默认 CHAR_ISOVERED=1，非原混合2.5二进制精确证明。不能从NPC持武器形状或原图hit_flag推定阻挡；静态地图通行仍独立。
 
 候选将两个 source-bound 固定 NPC 作为独立稳定ID的 CHARACTER / overable=True 追加至同一 live occupancy registry；不更改历史初始基线 profile 或原存档结构。新/读档在既有切换事务内验证拓扑、冲突、重复ID，旧档缺项仅在内存增量，明确存档才写普通 upsert；冲突拒绝且回退原会话。画面及交谈以同一占用对象仍存在为前提，邻格约束仍是现代参考规则；不实现巡逻/动态生成/重叠遮挡，不冒称原版通行。合成回归覆盖动态参与、静态仍优先、旧档无写、保存/读取、冲突及错误源拒绝。当前两条增量作为有界验证，未来批量全世界NPC时需独立版本化初始基线迁移，避免成千上万静态记录重复入档；本轮不扩大至全部地图。真实私人整包行走及交谈未实测，CI待验。
+
+## 2026-12-15 #908 验收及实际村庄NPC回放候选
+
+#908 exact head 74641adfa4a4f7e48e31f5ca67d41062844d34da 11/11成功，合入 7896b1efe14fe479a36359bb434e3073df7ac177/tree c68ce9a6983e628e3e1640f57bab68b69c84dd6d。主线3项后验成功，PET远端冻结HEAD/tree不变，CURRENT历史blob身份保持。既有真实数据CI只覆盖四出生及村庄到达，不能代替首批NPC实际接近。新增R6真实源回放，在第一村庄已认证到达的同一会话中用有界、规范逐格指令分别走到两NPC邻格，验证目标占用确实参与实际通行、静态拒绝优先、保存及独立协调器重开。私有地图图像/人物图像选项齐备时可运行真实Tk世界画面和点击事件；为避免自动化阻塞，仅拦截modal调用并精确核对原对白内容，不冒称原版对话窗实测。输出只含数值坐标/路径/布尔验收，原文/名称/图像/存档不外发。当前容器 GitHub DNS不可达，历史Windows包不能执行最新Linux源码，故从CI另外导出仅公开追踪的Python代码及既有15项公开元数据，1天保留，供私人本地联合验证；无游戏资源或新用户安装包上传。候选实测尚未运行；若路线阻塞须如实修正，不绕过静态碰撞。下一重点是基础NPC验收后转道具/商店等模块及全世界扩展，而非精修两警卫。
