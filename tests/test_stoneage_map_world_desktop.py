@@ -196,9 +196,15 @@ class DesktopTest(unittest.TestCase):
         self.assertIn("持有宠物 1", a.summary.get())
         self.assertIn("默认第 3 栏", a.summary.get())
         self.assertIn("物品 1 格", a.summary.get())
+        a.details_button.invoke()
+        self.assertIn("第 3 栏（默认）", a.details.get())
+        self.assertIn("fixture", a.details.get())
+        self.assertIn("等级 未记录", a.details.get())
+        self.assertIn("已记录技能 1 项", a.details.get())
         self.assertIsNone(self.store.load(SAVE_KEY))
         a.move("e")
         a.move("e")
+        self.assertIn("地图 2    (1, 1)", a.details.get())
         a.save_button.invoke()
         self.assertFalse(a.dirty)
         self.assertEqual(self.store.load(LEGACY_SAVE_KEY), source)
@@ -208,10 +214,13 @@ class DesktopTest(unittest.TestCase):
         reopened.resume()
         self.assertEqual(reopened.session, replace(original, player_position=MapPosition(2,1,1)))
         self.assertEqual(reopened.summary.get(), a.summary.get())
+        reopened.details_button.invoke()
+        self.assertEqual(reopened.details.get(), a.details.get())
         self.assertIn("fixture", other.coordinator.occupancy_registry.objects)
         newer = self.store.load(SAVE_KEY)
         reopened.legacy_button.invoke()
         self.assertEqual(reopened.session, original)
+        self.assertIn("地图 1    (0, 0)", reopened.details.get())
         with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=False):
             reopened.save()
         self.assertEqual(self.store.load(SAVE_KEY), newer)
@@ -322,6 +331,135 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual(a.summary.get(), "")
         a.save()
         self.assertIsNone(self.store.load(SAVE_KEY))
+        a.retry_button.invoke()
+        self.assertTrue(a.ready)
+        self.assertEqual(self.viewport.poses[-1], ("e", 0))
+
+    def test_rejected_warp_retry_never_replays_walk_or_writes_disk(self):
+        a = self.app
+        a.new()
+        a.move("e")
+        a.save()
+        before = self.store.load(SAVE_KEY)
+        a.details_button.invoke()
+        with patch.object(self.facade, "move_one_cell", wraps=self.facade.move_one_cell) as walk:
+            self.viewport.fail = True
+            a.move("e")
+            self.assertEqual(a.session.player_position, MapPosition(2,1,1))
+            a.details_button.invoke()
+            self.assertEqual(a.details.get(), "")
+            a.retry_button.invoke()
+            a.back_button.invoke()
+            self.assertFalse(a.ready)
+            self.assertIsNone(a.photo)
+            self.assertEqual(a.session.player_position, MapPosition(2,1,1))
+            a.move("q")
+            a.save()
+            self.viewport.fail = False
+            a.retry_button.invoke()
+            self.assertTrue(a.ready and a.dirty)
+            self.assertEqual(self.viewport.positions[-1], MapPosition(2,1,1))
+            self.assertEqual(a.session.player_position, MapPosition(2,1,1))
+            self.assertEqual(self.viewport.poses[-1], ("e",0))
+            self.assertEqual(walk.call_count, 1)
+        self.assertEqual(self.store.load(SAVE_KEY), before)
+        a.back_button.invoke()
+        self.assertEqual(a.session.player_position, MapPosition(2,1,1))
+
+    def test_unavailable_warp_can_restore_unsaved_position_then_save(self):
+        a = self.app
+        a.new()
+        a.save()
+        before = self.store.load(SAVE_KEY)
+        a.move("e")
+        previous = a.session
+        self.viewport.fail = True
+        a.move("e")
+        self.assertFalse(a.ready)
+        self.viewport.fail = False
+        a.back_button.invoke()
+        self.assertTrue(a.ready and a.dirty)
+        self.assertIs(a.session, previous)
+        self.assertEqual(self.viewport.positions[-1], previous.player_position)
+        self.assertEqual(self.store.load(SAVE_KEY), before)
+        a.save()
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.facade.continue_game(SAVE_KEY), previous)
+
+    def test_return_to_saved_step_is_clean_and_new_session_forgets_failed_move(self):
+        a = self.app
+        a.new()
+        a.save()
+        self.viewport.fail = True
+        a.move("e")
+        self.viewport.fail = False
+        a.back_button.invoke()
+        self.assertTrue(a.ready)
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.viewport.poses[-1], ("Down",0))
+        a.move("e")
+        self.viewport.fail = True
+        a.move("e")
+        self.viewport.fail = False
+        a.hometown.set("3")
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True):
+            a.new()
+        a.back_button.invoke()
+        a.retry_button.invoke()
+        self.assertEqual(a.session.hometown_ordinal, 3)
+        self.assertEqual(a.session.player_position, MapPosition(1,0,0))
+        self.assertIsNone(a._pending_move)
+
+    def test_details_only_read_this_session_and_follow_real_widget_commands(self):
+        a = self.app
+        a.details_button.invoke()
+        self.assertEqual(a.details.get(), "")
+        a.new()
+        a.save()
+        raw = self.store.load(SAVE_KEY)
+        self.store.save("other", "standalone pet fixture")
+        with patch.object(LocalFilesystemPersistenceStore, "load",
+                          side_effect=AssertionError("display read another file")):
+            a.details_button.invoke()
+            self.assertIn("尚未持有宠物", a.details.get())
+            self.assertIn("等级 1", a.details.get())
+            self.assertIn("经验 未记录", a.details.get())
+            self.assertFalse(a.dirty)
+            a.move("e")
+            self.assertIn("地图 1    (1, 0)", a.details.get())
+            a.details_button.invoke()
+            self.assertEqual(a.details.get(), "")
+        self.assertEqual(self.store.load(SAVE_KEY), raw)
+
+    def test_full_roster_panel_and_recovery_buttons_fit_real_canvas(self):
+        a = self.app
+        a.size = (960,640)
+        a.canvas.configure(width=960,height=640)
+        self.root.deiconify()
+        a.new()
+        for i in range(5):
+            slot = PetSlot(i)
+            a.session.player_state.pets[slot] = PetActor(
+                slot, EnemyVariantId(i+1), PetTemplateId(i+1), None,
+                {"name":"甲乙丙丁"*5, "level":i+1}, ())
+        a.session.player_state.default_pet_slot = PetSlot(4)
+        self.assertTrue(a.render())
+        a.details_button.invoke()
+        self.root.update()
+        self.assertIn("第 5 栏（默认）", a.details.get())
+        self.assertTrue(a.panel.winfo_ismapped())
+        self.assertGreaterEqual(a.panel.winfo_x(), 0)
+        self.assertLessEqual(a.panel.winfo_y() + a.panel.winfo_height(), a.canvas.winfo_height())
+        self.viewport.fail = True
+        a.move("e")
+        self.root.update()
+        self.assertFalse(a.panel.winfo_ismapped())
+        self.assertTrue(a.retry_button.winfo_ismapped() and a.back_button.winfo_ismapped())
+        self.viewport.fail = False
+        a.back_button.invoke()
+        self.root.update()
+        self.assertFalse(a.recovery.winfo_ismapped())
+        self.assertEqual(a.session.player_state.default_pet_slot, PetSlot(4))
 
 
 if __name__=="__main__":unittest.main()
