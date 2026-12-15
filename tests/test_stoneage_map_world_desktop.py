@@ -120,6 +120,51 @@ class DesktopTest(unittest.TestCase):
         self.app=MapWorldDesktop(self.root,self.facade,self.viewport,radius=1,size=(240,160))
         self.root.update()
 
+    def test_source_menu_skin_preserves_existing_gates_and_callbacks(self):
+        # Synthetic images test wiring only; actual private pixels remain owner-local.
+        sizes={n:(92 if n<9261 else 88,24) for n in range(9249,9263)}
+        art={n:Image.new("RGB",size,(n%256,30,50)) for n,size in sizes.items()}
+        with patch("tools.stoneage_map_world_desktop.load_classic_ui",return_value=art):
+            a=MapWorldDesktop(self.root,self.facade,self.viewport,radius=1,
+                              size=(960,640),classic_ui=Path("synthetic.zip"))
+        self.assertEqual(str(a.map_button.cget("image")),str(a.classic_art[9250]))
+        self.assertEqual(a.classic_buttons["宠物"].cget("state"),"disabled")
+        a.new()
+        self.assertTrue(a.ready)
+        self.assertEqual(str(a.map_button.cget("image")),str(a.classic_art[9249]))
+        a.map_button.invoke()
+        self.assertTrue(a.map_open)
+        a.details_button.invoke()
+        self.assertFalse(a.map_open)
+        self.assertTrue(a.details.get())
+        self.viewport.fail=True
+        a.move("e")
+        self.assertFalse(a.ready)
+        self.assertEqual(str(a.map_button.cget("image")),str(a.classic_art[9250]))
+
+    def test_classic_pack_hash_members_and_dimensions(self):
+        from hashlib import sha256
+        from io import BytesIO
+        from zipfile import ZipFile
+        from tools.stoneage_map_world_classic_ui import load_classic_ui,DIMENSIONS
+        p=Path(self.temp.name)/"classic-ui.zip"
+        with ZipFile(p,"w") as z:
+            for n,size in DIMENSIONS.items():
+                buf=BytesIO()
+                Image.new("RGB",size,"red").save(buf,format="PNG")
+                z.writestr(f"{n}.png",buf.getvalue())
+        with self.assertRaisesRegex(ValueError,"校验"):
+            load_classic_ui(p)
+        with patch("tools.stoneage_map_world_classic_ui.PACK_SHA256",
+                   sha256(p.read_bytes()).hexdigest()):
+            self.assertEqual({n:im.size for n,im in load_classic_ui(p).items()},DIMENSIONS)
+        with ZipFile(p,"a") as z:
+            z.writestr("unexpected.txt","not admitted")
+        with patch("tools.stoneage_map_world_classic_ui.PACK_SHA256",
+                   sha256(p.read_bytes()).hexdigest()):
+            with self.assertRaisesRegex(ValueError,"目录"):
+                load_classic_ui(p)
+
     def test_actual_buttons_collision_warp_disk_restart(self):
         a=self.app
         a.new();self.root.update()

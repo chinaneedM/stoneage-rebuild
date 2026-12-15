@@ -104,6 +104,7 @@ def main():
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn","map09"):
         p.add_argument("--"+option,type=Path)
     p.add_argument("--actor-preview",type=Path,help="qualified private TW1 actor preview ZIP")
+    p.add_argument("--classic-ui",type=Path,help="qualified private TW1 classic UI ZIP")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
@@ -126,7 +127,7 @@ def main():
         facade=load_with_status(root, lambda: make_facade(a))
         if facade is None:
             return 0
-        app=MapWorldDesktop(root,facade,viewport)
+        app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui)
         root.deiconify()
         root.mainloop()
         return 0
