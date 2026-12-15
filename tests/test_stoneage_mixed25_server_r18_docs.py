@@ -22,7 +22,10 @@ class R18Docs(unittest.TestCase):
         # Preserve the full historical blob while allowing additive checkpoints.
         c=c[:2680510]
         self.assertEqual(blob(c),'031c76a5a8e431f646853909bb2f2e11e6328cd2')
-        self.assertEqual(blob(ROADMAP.read_bytes()[:482245]),'c11eff237a8aaa1cc34488a6c3c7fcdd596f9ce2')
+        # #867 removed only [305246, 311275) from the original 482245-byte
+        # prefix c11eff237a8aaa1cc34488a6c3c7fcdd596f9ce2. R116 proves the
+        # exact deletion. Pin every remaining byte, including both seam edges.
+        self.assertEqual(blob(ROADMAP.read_bytes()[:476216]),'5a3f5f876ff9de779c381847fede89169d0803ae')
     def test_doc_source_origin_boundaries(self):
         spec=SPEC.read_text()
         for item in ('2245','2227','18','731424','10465523','2121','53','124',

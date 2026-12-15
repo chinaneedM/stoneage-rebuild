@@ -6,6 +6,11 @@ on:
       - 'research/recovered/STONEAGE-PET[0-9]*-*.json'
       - 'research/pets/PET-ANNUAL-SUBORDINATE-NAMES-R1.json'
       - 'research/pets/PET-FINAL-REVIEW-MATRIX-R1.json'
+      - 'tools/stoneage_pet_annual_names.py'
+      - 'tools/stoneage_pet_history_access.py'
+      - 'tools/stoneage_pet_high_first_64_coverage.py'
+      - 'tools/stoneage_pet_final_review_matrix.py'
+      - 'tools/stoneage_pet_module_delivery_review.py'
       - 'tests/test_stoneage_pc_only_scope_20261119.py'
       - 'tests/test_stoneage_pet[0-9]*_*.py'
       - '.github/workflows/pc-only-source-cleanup.yml'
@@ -25,3 +30,8 @@ jobs:
           for n in 91 92 94 95 100 106 110 114 115 117 118 119 120 121 122; do
             python -m unittest discover -s tests -p "test_stoneage_pet${n}_*.py" || exit 1
           done
+      - name: Verify original receipt and rebuild the current PC matrix
+        run: |
+          python tools/stoneage_pet_module_delivery_review.py
+          PYTHONPATH=. python tools/stoneage_pet_final_review_matrix.py
+          cmp pet-final-review-matrix.json research/pets/PET-FINAL-REVIEW-MATRIX-R1.json

@@ -82,7 +82,7 @@ def verify(rows,spec,counts):
     assert not filtered(rows,2025,"TW","雷爾的意念",True) and len(filtered(rows,2025,"TW","雷爾的意念",True,True))==1
     assert not filtered(rows,2016,"TW","卡恩格登",True) and len(filtered(rows,2016,"TW","卡恩格登",True,True))==1
     assert len(filtered(rows,2023,"TW","里拉拉",True))==1 and len(filtered(rows,2023,"TW","里拉拉",True,True))==2
-    assert not filtered(rows,q="메카크로톤",exact=True,context=True) and not filtered(rows,q="사루아치",exact=True,context=True)
+    assert {r["year"] for r in rows if r["region"] == "KR"} == {2004, 2005, 2008, 2009, 2011, 2012}
     assert not filtered(rows,q="精準(玩家所述技能)",exact=True,context=True)
     assert not filtered(rows,2026) and len(filtered(rows,2026,context=True))==1
     matched={r["label"] for r in pet if r["candidate_refs"][r["label"]]}
@@ -120,7 +120,7 @@ def subordinate_rows(annual):
     assert len(filtered(rows,2018,"TW","貝洛寶利",True))==1
     assert not filtered(rows,2020,"TW","米尼樂",True) and len(filtered(rows,2020,"TW","米尼樂",True,True))==1
     assert not filtered(rows,q="血清",exact=True) and len(filtered(rows,q="血清",exact=True,context=True))==1
-    assert all(not filtered(rows,q=n,exact=True,context=True) for n in ("푸곤","칼로","메카기로","巧克洛兒"))
+    assert {(r["year"], r["region"]) for r in rows} == {(v["year"], v["region"]) for v in spec["pins"].values()}
     matched={r["label"] for r in pet if r["candidate_refs"][r["label"]]}
     return rows,dict(source_reports=6,source_positions=len(rows),pet_label_positions=len(pet),context_positions=len(ctx),distinct_literal_pet_labels=len(names),labels_with_exact_candidate=len(matched),labels_without_exact_candidate=sorted(names-matched),positions_with_same_year_region_annual_label=sum(bool(r["annual_literal_refs"]) for r in rows),new_official_release_certifications=0,official_species_count=None,limitations=spec["limitations"])
 
