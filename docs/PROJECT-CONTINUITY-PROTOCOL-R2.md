@@ -4,6 +4,8 @@
 
 先复用现有本地运行栈、地图图层/碰撞/传送证据，做可进入、可行走、可传送、可存读档的PC原版参考世界；NPC等后续逐模块切换。原版参考与未来新作分离。PC唯一，手游和未证平台不入库、不展示；版权、版本、证据、存档门禁不变。A/B治理日常观察，专项暂缓已解除；精确核对双仓HEAD/tree/适用CI，历史pin非游标，冻结CURRENT仅验身份，保留历史及回退路径。WORK按R3启动，CHAT核远端；回执不代替业务验收。
 
+统一入口按[一体化方向与最新实测](continuity/STONEAGE-UNIFIED-GAME-INTEGRATION-DIRECTION-R1.md)续接。MAP_WORLD 共用一个会话和现有存档格式，旧地图 R1 只读，R2 另存。独立 PET 试养档不导入。区分源码、Windows 打包和用户电脑实测。后续可见功能在同一入口追加，沿用阶段切换门禁。
+
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
 
