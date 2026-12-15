@@ -103,6 +103,42 @@ class Recovery(unittest.TestCase):
             r.module_authority(dict(lock,prepared_next_module_transition=dict(review,
                 pet_checkpoint=dict(repository=r.PET,commit="e"*40,tree="b"*40))))
 
+    def test_npc_transition_requires_separate_activation_and_frozen_map(self):
+        checkpoint=dict(repository=r.PET,commit="a"*40,tree="b"*40,
+                        status="FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED")
+        map_pin=dict(repository=r.MAIN,commit="c"*40,tree="d"*40,
+                     status="STAGE_REFERENCE_CANDIDATE_NOT_FINAL_ACCEPTANCE")
+        prepared=dict(schema="stoneage.module_stage_review.r1",status="PREPARED_NOT_ACTIVE",
+                      current_module="MAP_WORLD",proposed_next="CHARACTER_NPC",
+                      proposed_writer=r.MAIN,owner_explicit_next_module_approval_recorded=False,
+                      map_complete=False,current_private_windows_joint_verified=False,
+                      user_local_latest_launch_verified=False,map_checkpoint=map_pin,
+                      pet_checkpoint=checkpoint)
+        stage=dict(schema="stoneage.module_stage_transition.r1",active_module="CHARACTER_NPC",
+                   active_writer=r.MAIN,npc_locked=False,private_pet_runtime_verified=False,
+                   pet_complete=False,pet_checkpoint=checkpoint,
+                   map_checkpoint=dict(map_pin,status="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"),
+                   owner_authorization_kind="CONTEXTUAL_CONTINUE_AFTER_STAGE_PROPOSAL",
+                   owner_authorization="contextual approval",prepared_review_commit="e"*40,
+                   prepared_review_tree="f"*40,map_complete=False,
+                   current_private_windows_joint_verified=False,user_local_latest_launch_verified=False)
+        lock=dict(pet={"authority_transition":{"state":"ACTIVE","current_writer":r.PET}},
+                  npc_locked=False,pet_active=False,active_module_transition=stage,
+                  prepared_next_module_transition=prepared)
+        self.assertEqual(r.module_authority(lock),("CHARACTER_NPC",r.MAIN,r.pin(checkpoint,r.PET)))
+        for field,bad in (("active_module","QUEST_STORY"),("npc_locked",True),
+                          ("map_complete",True),("current_private_windows_joint_verified",True),
+                          ("owner_authorization_kind",""),("prepared_review_commit","short")):
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                r.module_authority(dict(lock,active_module_transition=dict(stage,**{field:bad})))
+        with self.assertRaises(ValueError):
+            r.module_authority(dict(lock,prepared_next_module_transition=None))
+        with self.assertRaises(ValueError):
+            r.module_authority(dict(lock,active_module_transition=dict(stage,map_checkpoint=dict(
+                stage["map_checkpoint"],commit="0"*40))))
+        with self.assertRaises(ValueError):
+            r.module_authority(dict(lock,npc_locked=True))
+
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:
             main, pet = Path(d) / "main", Path(d) / "module"
