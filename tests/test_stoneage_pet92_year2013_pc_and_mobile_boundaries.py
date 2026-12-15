@@ -37,12 +37,12 @@ class PET92(unittest.TestCase):
 
     def test_source_counts_and_2012_chronology_negative_control(self):
         r=self.r
-        self.assertEqual(r["source_count"],9)
+        self.assertEqual(r["source_count"],4)
         self.assertEqual(r["source_count"],len(r["sources"]))
-        self.assertEqual(r["contemporary_2013_count"],8)
+        self.assertEqual(r["contemporary_2013_count"],3)
         self.assertEqual(r["prior_2012_reopen_control_count"],1)
-        self.assertEqual(len({x["id"] for x in r["sources"]}),9)
-        self.assertEqual(len({x["url"] for x in r["sources"]}),9)
+        self.assertEqual(len({x["id"] for x in r["sources"]}),4)
+        self.assertEqual(len({x["url"] for x in r["sources"]}),4)
         self.assertTrue(all(r["negative_controls"].values()))
         older=[x for x in r["sources"] if x["year"]==2012]
         self.assertEqual(older[0]["id"],"CN-2012-07-04-GOLD-TIGER-EARLIER-PUBLISHED")
@@ -59,22 +59,10 @@ class PET92(unittest.TestCase):
         self.assertEqual(r["native_custody"]["official_taozhu_download_page_attempt_result"],"TIMEOUT_NO_BINARY")
         self.assertEqual(r["native_custody"]["verified_new_2013_original_pc_installer_bytes"],0)
 
-    def test_mobile_4_colors_bear_wolf_and_japan_release_planned_not_pc(self):
-        s={x["id"]:x for x in self.r["sources"]}
-        taiwan=s["TW-2013-07-09-JOYBOMB-ACTION-ONLINE-MOBILE-UPDATE"]
-        self.assertEqual(len(taiwan["pet_name_attestations"]),4)
-        self.assertFalse(taiwan["pc_original_species_eligible"])
-        self.assertIn("MOBILE",taiwan["lane"])
-        cn=s["CN-2013-09-03-STONEAGE-OL-MOBILE-TWO-PETS"]
-        self.assertEqual(cn["pet_name_attestations"],["熊先生","人狼"])
-        self.assertFalse(cn["original_pc_eligible"])
-        reward=s["CN-2013-09-11-STONEAGE-OL-MOBILE-BEAR-REWARD"]
-        self.assertFalse(reward["actual_reward_verified"])
-        self.assertFalse(reward["original_pc_eligible"])
-        jp=s["JP-2013-08-22-CJ-STONEAGE-MOBILE-PUBLISHING-LICENSE"]
-        self.assertEqual(jp["release_date_kind"],"PLANNED_AUTUMN_2013")
-        self.assertFalse(jp["actual_release_verified"])
-        self.assertFalse(jp["original_jp_pc_eligible"])
+    def test_only_original_pc_sources_retained(self):
+        self.assertTrue(all("ORIGINAL_PC" in x["lane"] for x in self.r["sources"]))
+        self.assertTrue(all("MOBILE" not in x["lane"] for x in self.r["sources"]))
+        self.assertNotIn("product_line_mobile_pet_names_not_imported_into_original_pc", self.r["year_boundaries"])
 
     def test_previous_history_immutable_and_rights(self):
         r,q=self.r,self.q

@@ -39,20 +39,12 @@ class TestPet106Year2016ProductLines(unittest.TestCase):
         a = self.a
         ids = {s["source_id"] for s in a["source_records"]}
         self.assertEqual(len(ids), len(a["source_records"]))
-        self.assertEqual(len(ids), 7)
+        self.assertEqual(len(ids), 3)
         self.assertEqual(set(a["region_reviews"]), {"CN", "TW", "HK_MO", "KR", "JP", "OTHER"})
         cn = next(s for s in a["source_records"] if s["source_id"].startswith("CN2016"))
         self.assertEqual(cn["source_grade"], "CONTEMPORANEOUS_THIRD_PARTY_VERBATIM_OPERATOR_RELAY_NOT_ORIGINAL_OPERATOR_HTML")
         self.assertFalse(cn["first_party_original_html_retrieved"])
-        mobile = [s for s in a["source_records"] if s["product_line"] == "STONEAGE_ORIGINS_MOBILE_SEPARATE_PRODUCT"]
-        self.assertEqual(len(mobile), 4)
-        self.assertTrue(all(s["source_grade"].startswith("FIRST_PARTY_") for s in mobile))
-        updates = [s for s in mobile if s["source_grade"] == "FIRST_PARTY_OPERATOR_UPDATED_MOBILE"]
-        self.assertEqual(len(updates), 2)
-        self.assertEqual({s["source_date"] for s in updates}, {"2016-10-19", "2016-10-28"})
-        self.assertEqual([x["label"] for x in updates[0]["form_labels"]], ["魯泰帕", "卡泰帕", "拉泰帕"])
-        self.assertEqual(updates[1]["elemental_forms"], 4)
-        self.assertTrue(all(not s["original_pc_issuance_confirmed"] for s in updates))
+        self.assertTrue(all(s["product_line"].startswith("STONEAGE_ORIGINAL_PC") for s in a["source_records"]))
         self.assertTrue(all(a["negative_controls"].values()))
 
     def test_no_new_pc_original_or_2016_population_and_history_blob_preserved(self):

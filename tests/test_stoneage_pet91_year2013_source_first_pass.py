@@ -37,9 +37,9 @@ class Pet91Year2013(unittest.TestCase):
     def test_distinct_sources_and_names_not_species_count(self):
         a = self.a
         self.assertEqual(a["source_count"], len(a["sources"]))
-        self.assertEqual(a["source_count"], 7)
-        self.assertEqual(len({x["id"] for x in a["sources"]}), 7)
-        self.assertEqual(len({x["url"] for x in a["sources"]}), 7)
+        self.assertEqual(a["source_count"], 6)
+        self.assertEqual(len({x["id"] for x in a["sources"]}), 6)
+        self.assertEqual(len({x["url"] for x in a["sources"]}), 6)
         self.assertEqual([x["date_published"] for x in a["sources"]],
                          sorted(x["date_published"] for x in a["sources"]))
         self.assertEqual(a["named_pc_pet_labels_not_species"], 7)
@@ -62,8 +62,7 @@ class Pet91Year2013(unittest.TestCase):
 
     def test_korean_mobile_and_non_pet_contamination(self):
         src = {x["id"]: x for x in self.a["sources"]}
-        self.assertTrue(src["KR2013-10-08-NETMARBLE-MOBILE-DISTINCT"]["excluded_from_original_pc_roster"])
-        self.assertEqual(src["KR2013-10-08-NETMARBLE-MOBILE-DISTINCT"]["pet_name_attestations"], [])
+        self.assertTrue(all(x["product_line"] == "ORIGINAL_PC" for x in src.values()))
         self.assertEqual(src["CN2013-01-18-DEEP-RED-CAVE-ITEM-NOT-PET"]["pet_name_attestations"], [])
         self.assertIn("NOT_OWNED_PET", src["CN2013-01-18-DEEP-RED-CAVE-ITEM-NOT-PET"]["negative_control"]["entity"])
         self.assertEqual(self.a["native_2013_source"]["original_pet_ids"], 0)

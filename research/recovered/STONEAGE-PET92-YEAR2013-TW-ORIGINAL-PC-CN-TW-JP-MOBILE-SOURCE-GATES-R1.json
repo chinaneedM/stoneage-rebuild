@@ -18,8 +18,8 @@
     "current_blob": "c89e0e33537990aa2132b47c40fef49a985a935c",
     "current_bytes": 2709173
   },
-  "source_count": 9,
-  "contemporary_2013_count": 8,
+  "source_count": 4,
+  "contemporary_2013_count": 3,
   "prior_2012_reopen_control_count": 1,
   "sources": [
     {
@@ -56,41 +56,6 @@
       "pet_name_attestations": []
     },
     {
-      "id": "TW-2013-07-09-JOYBOMB-ACTION-ONLINE-MOBILE-UPDATE",
-      "year": 2013,
-      "publication_date": "2013-07-07",
-      "operator_claimed_update_date": "2013-07-09",
-      "region": "TW",
-      "lane": "TAIWAN_MOBILE_STONEAGE_ACTIONONLINE_NOT_TAOZHU_PC",
-      "url": "https://www.ptt.cc/bbs/StoneAge/M.1373190244.A.A63.html",
-      "operator_url": "http://san.joybomb.com.tw/notice/notice_content?N=11&K=1633",
-      "source_grade": "CONTEMPORANEOUS_PLAYER_QUOTE_OPERATOR_MOBILE_PATCH_SEARCH_INDEX_ONLY",
-      "read_status": "SEARCH_EXCERPT_ONLY_FULL_PAGE_403",
-      "record": "Mobile 《石器時代 行動Online》 operator notice quoted: four Tyrannosaur color forms (green/blue/red/gold) talent reset to 疾速 and new riding skill/certificate series 霍爾克, 奇寶, 羅嚴塔. These are skill and mount certificate claims, not four newly released original PC species.",
-      "pet_name_attestations": [
-        "綠暴龍",
-        "藍暴龍",
-        "紅暴龍",
-        "金暴龍"
-      ],
-      "game_release_verified": false,
-      "exact_mobile_ids_verified": false,
-      "pc_original_species_eligible": false
-    },
-    {
-      "id": "TW-2013-02-07-GILUMIA-MOBILE-ANNOUNCEMENT",
-      "year": 2013,
-      "publication_date": "2013-02-07",
-      "region": "TW",
-      "lane": "TAIWAN_STONEAGE_GILUMIA_MOBILE_NOT_TAOZHU_PC_PRODUCT_IDENTITY_TO_JOYBOMB_UNRESOLVED",
-      "url": "https://gnn.gamer.com.tw/detail.php?sn=76569",
-      "source_grade": "CONTEMPORANEOUS_GAME_MEDIA_INDEX_ONLY",
-      "read_status": "SEARCH_SNIPPET_ONLY_PAGE_403",
-      "record": "2013 newspaper title announces 《石器時代：吉魯米亞大陸》 mobile version, not evidence for original Taozhu PC pet roster. Whether this is another label of ActionOnline remains unresolved.",
-      "pet_name_attestations": [],
-      "pc_original_species_eligible": false
-    },
-    {
       "id": "CN-2013-01-09-GOLD-TIGER-RECAP",
       "year": 2013,
       "publication_date": "2013-01-09",
@@ -121,55 +86,6 @@
       ],
       "first_release_2013_verified": false,
       "prior_year_forward_only_reference": true
-    },
-    {
-      "id": "CN-2013-09-03-STONEAGE-OL-MOBILE-TWO-PETS",
-      "year": 2013,
-      "publication_date": "2013-09-03",
-      "region": "CN",
-      "lane": "STONEAGE_OL_MOBILE_SEPARATE_FROM_CINS_PC25_PC85",
-      "url": "https://games.sina.com.cn/o/n/2013-09-03/1556730887.shtml",
-      "source_grade": "CONTEMPORANEOUS_OPERATOR_ORIGIN_MEDIA_MOBILE_ADVERTISEMENT",
-      "read_status": "FULL_TEXT_READABLE",
-      "record": "《石器时代OL》 mobile game announcement names 熊先生 riding pet and 人狼 changing visual appearance in/out of battle; footer identifies 《石器时代移动版》. Not native original PC pet IDs, not verified actual live capture.",
-      "pet_name_attestations": [
-        "熊先生",
-        "人狼"
-      ],
-      "advertised_live_obtainable": true,
-      "original_pc_eligible": false,
-      "actual_mobile_pet_id_verified": false
-    },
-    {
-      "id": "CN-2013-09-11-STONEAGE-OL-MOBILE-BEAR-REWARD",
-      "year": 2013,
-      "publication_date": "2013-09-11",
-      "region": "CN",
-      "lane": "STONEAGE_OL_MOBILE_SEPARATE_FROM_CINS_PC25_PC85",
-      "url": "https://games.sina.com.cn/o/n/2013-09-11/1244732574.shtml",
-      "source_grade": "CONTEMPORANEOUS_OPERATOR_ORIGIN_MEDIA_MOBILE_REWARD_SEARCH_SNIPPET_ONLY",
-      "read_status": "SEARCH_EXCERPT_ONLY_PAGE_UNICODE_ERROR",
-      "record": "Same branded mobile game's media story says 5 campaign tokens could exchange a gift pack with a chance of 熊先生 pet or 熊先生 riding certificate package. Campaign item/lottery is not guaranteed pet and not old PC evidence.",
-      "pet_name_attestations": [
-        "熊先生"
-      ],
-      "actual_reward_verified": false,
-      "original_pc_eligible": false
-    },
-    {
-      "id": "JP-2013-08-22-CJ-STONEAGE-MOBILE-PUBLISHING-LICENSE",
-      "year": 2013,
-      "publication_date": "2013-08-22",
-      "region": "JP",
-      "lane": "CJ_INTERNET_JAPAN_STONEAGE_MOBILE_SEPARATE_FROM_ORIGINAL_JP_PC",
-      "url": "https://www.gamer.ne.jp/news/201308220046/",
-      "source_grade": "CONTEMPORANEOUS_MEDIA_REPORT_OPERATOR_MOBILE_LICENSING_ANNOUNCEMENT",
-      "read_status": "FULL_TEXT_READABLE",
-      "record": "CJ Internet Japan announced Japan publishing agreement with CJ E&M Netmarble for iOS/Android StoneAge Mobile, scheduled autumn 2013. Announcement does not by itself prove actual autumn release or a named original PC pet.",
-      "pet_name_attestations": [],
-      "release_date_kind": "PLANNED_AUTUMN_2013",
-      "actual_release_verified": false,
-      "original_jp_pc_eligible": false
     }
   ],
   "native_custody": {
@@ -187,26 +103,16 @@
     "first_introduced_official_pc_pet_species_count_2013": null,
     "original_pc_cn_2013_added_named_pet_species_verified": 0,
     "original_pc_tw_2013_named_pet_release_verified": 0,
-    "product_line_mobile_pet_names_not_imported_into_original_pc": [
-      "熊先生",
-      "人狼",
-      "綠暴龍",
-      "藍暴龍",
-      "紅暴龍",
-      "金暴龍"
-    ],
     "year2013_remains_unreviewed": true
   },
   "negative_controls": {
     "crc_error_user_report_does_not_prove_original_game_content_corrupt": true,
     "path_real192_only_not_authenticated_source_bytes": true,
-    "taiwan_mobile_dinosaur_four_color_skill_change_not_pc_original_four_new_pets": true,
     "taiwan_gilumia_vs_actiononline_identity_not_forced": true,
     "gold_tiger_2013_media_not_first_release": true,
-    "cn_ol_mobile_bear_wolf_not_cn_cins_original_pc": true,
-    "jp_mobile_2013_autumn_planned_not_released_pc": true,
     "player_operator_fb_relay_not_original_pet_issuance": true,
-    "borrowed_2012_control_does_not_change_2012_year_close_status": true
+    "borrowed_2012_control_does_not_change_2012_year_close_status": true,
+    "pc_only_no_non_pc_game_sources": true
   },
   "region_remaining": {
     "CN": "2013 original PC 2.5/8.5 authenticated freely readable installer/patch and native pet IDs still missing; editorial 2013 old pet not first release; separate OL mobile only documented in own namespace",
@@ -224,5 +130,6 @@
     "JP2013_PC1_OPERATOR_RELAUNCH_OR_NATIVE_PET",
     "OTHER2013_LICENSED_PC1_OPERATOR_EVENT"
   ],
-  "next": "PET93: continue 2013 original-PC CN/TW/HKMO/KR/JP/OTHER source-bounded audit; genuine accessible client bytes or operator live pet release before annual closure; preserve separate mobile 2013 product lines"
+  "next": "PET93: continue 2013 original-PC CN/TW/HKMO/KR/JP/OTHER source-bounded audit; genuine accessible client bytes or operator live pet release before annual closure",
+  "pc_only_scope_review": "2026-12-15: original PC sources retained; non-PC game evidence removed from this current file; historical identifier retained for references."
 }
