@@ -15,6 +15,7 @@ from tools.stoneage_map06_two_original_scenes import META, source_images
 from tools.stoneage_map08_private_dat_batch import pinned
 from tools.stoneage_map09_batch_scenes import ready_names
 from tools.stoneage_scene21_town1000 import render
+from tools.stoneage_map09_runtime_source import Map09RuntimeSource
 
 
 def placements(region):
@@ -35,12 +36,21 @@ def placements(region):
 
 class SourceMapViewport:
     """Reuse the pinned private pixel reader; cache admitted images in memory."""
-    def __init__(self, tiles: Path):
-        self.tiles=Path(tiles)
+    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None):
+        if (tiles is None) == (map09 is None):
+            raise ValueError("select exactly one qualified pixel source")
+        self.tiles=Path(tiles) if tiles is not None else None
         self.pins=pinned()
         self.ready=ready_names(json.loads(META.read_bytes()))
         self.images={}
         self.records={}
+        self.map09=Map09RuntimeSource(map09) if map09 is not None else None
+
+    def close(self):
+        if getattr(self,"map09",None) is not None:
+            self.map09.close()
+        self.images.clear()
+        self.records.clear()
 
     def frame(self, region, position, *, size=(960,640)):
         p=region.payload
@@ -58,11 +68,14 @@ class SourceMapViewport:
             raise ValueError("position outside viewport")
         if len(size)!=2 or any(type(v) is not int or not 1<=v<=2048 for v in size):
             raise ValueError("bounded viewport canvas required")
+        source=getattr(self,"map09",None)
+        if source is not None:
+            source.verify_region(p)
         rows=placements(p)
         wanted={r["image_key"] for r in rows}
         missing=wanted-self.images.keys()
         if missing:
-            images,records,_=source_images(self.tiles,missing)
+            images,records,_=(source.load(missing) if source is not None else source_images(self.tiles,missing))
             if set(images)!=missing or set(records)!=missing:
                 raise ValueError("incomplete admitted image set")
             self.images.update(images)
@@ -76,5 +89,6 @@ class SourceMapViewport:
         return frame,dict(floor=p.floor_id,rectangle=(p.x1,p.y1,p.x2,p.y2),
                           payload_sha256=p.payload_sha256,drawn_positions=len(rows),
                           low_nonzero_not_drawn=sum(0<v<=99 for v in p.tile_ids+p.object_ids),
+                          exact_runtime_DAT_planes_verified=source is not None,
                           player_marker_only=True,original_renderer_verified=False,
                           official_same_deployment_verified=False)
