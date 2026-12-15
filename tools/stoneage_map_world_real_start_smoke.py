@@ -36,10 +36,14 @@ def main():
             "village supplement requires MAP09")
     raw=REPORT.read_bytes()
     require(sha256(raw).hexdigest()==REPORT_SHA,"public MAP09 receipt identity")
-    maps=json.loads(raw)["maps"]
+    report=json.loads(raw)
+    maps=report["maps"]
+    public_keys={int(v) for v in report["qualified_image_aliases"]}
     viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
-                canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0)
+                canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0,
+                destination_DAT_views=0,destination_moves=0,destination_disk_reopens=0,
+                private_destination_move_views=0)
     warp_witnesses=[]
     def check_view(facade,session):
         region=facade.read_viewport(session)
@@ -58,6 +62,25 @@ def main():
             require(receipt["exact_runtime_DAT_planes_verified"] and image.size==(960,640),
                     "private viewport verification")
             counts["private_pixel_views"]+=1
+    def destination_DAT(facade,session):
+        # Runtime authenticates complete DAT bytes against stable-world pins.
+        # This gate is separate from the optional visual-asset inventory.
+        p0=session.player_position
+        region=facade.read_viewport(session)
+        p=region.payload
+        definition=facade.coordinator.topology.maps[p0.floor_id]
+        provenance=definition.provenance
+        require(p.source_kind==CLIENT_DAT_THREE_PLANE and p.event_ids is not None and
+                p.floor_id==p0.floor_id and
+                (p.map_width,p.map_height)==(definition.width,definition.height) and
+                provenance is not None and p.payload_sha256==provenance.payload_sha256 and
+                region.provenance.get("payload_sha256")==p.payload_sha256 and
+                p.x1<=p0.x<=p.x2 and p.y1<=p0.y<=p.y2,
+                "destination canonical DAT/provenance drift")
+        keys={v for plane in (p.tile_ids,p.object_ids) for v in plane if v>99}
+        return dict(floor=p.floor_id,geometry=[p.map_width,p.map_height],
+                    DAT_sha256=p.payload_sha256,distinct_image_keys=len(keys),
+                    absent_from_base_MAP09=sorted(keys-public_keys))
     def attempts(facade,session):
         p=session.player_position
         for dx,dy in STEPS:
@@ -144,7 +167,11 @@ def main():
                             require(edge is not None and edge.destination==target and
                                     res.final_position==target and res.encounter_suppressed,
                                     "canonical warp witness differs from topology")
+                            require(target.floor_id==ordinal*1000,"birth warp did not reach expected village")
                             counts["canonical_warps"]+=1
+                            arrival_DAT=destination_DAT(reopened,result.session)
+                            counts["destination_DAT_views"]+=1
+                            arrival_session=result.session
                             admission="NOT_SOURCE_READY"
                             if str(target.floor_id) in maps:
                                 check_view(reopened,result.session)
@@ -162,15 +189,45 @@ def main():
                                 counts["admitted_warps"]+=1
                                 if admission.startswith("PRIVATE"):
                                     counts["private_warp_views"]+=1
+                            next_session=None
+                            for step in attempts(reopened,arrival_session):
+                                if not step.resolution.moved:
+                                    require(step.session.player_position==target,"village collision drift")
+                                    counts["blocked_moves"]+=1
+                                elif not step.resolution.warp_triggered:
+                                    require(step.session.player_position.floor_id==target.floor_id,
+                                            "ordinary village movement changed floor")
+                                    next_session=step.session
+                                    break
+                            require(next_session is not None,"no adjacent ordinary village movement")
+                            moved_DAT=destination_DAT(reopened,next_session)
+                            counts["destination_moves"]+=1
+                            if admission.startswith("PRIVATE"):
+                                check_view(reopened,next_session)
+                                counts["private_destination_move_views"]+=1
+                            village_key=f"map-world-village-{ordinal}"
+                            reopened.save_game(village_key,next_session)
+                            # Read the new slot through the distinct first coordinator.
+                            village_restored=facade.continue_game(village_key)
+                            require(village_restored==next_session and
+                                    destination_DAT(facade,village_restored)==moved_DAT,
+                                    "post-warp village disk restart drift")
+                            counts["destination_disk_reopens"]+=1
+                            np=next_session.player_position
                             witness=dict(source=[res.entered_position.floor_id,res.entered_position.x,res.entered_position.y],
-                                         destination=[target.floor_id,target.x,target.y],visual_admission=admission)
+                                         destination=[target.floor_id,target.x,target.y],visual_admission=admission,
+                                         arrival_DAT=arrival_DAT,ordinary_village_position=[np.floor_id,np.x,np.y],
+                                         moved_DAT=moved_DAT,post_warp_disk_reopen=True)
                             break
                         if target not in seen:
                             seen.add(target);enqueue(result.session)
                 warp_witnesses.append(dict(origin_ordinal=ordinal,active_source_count=len(sources),
                                            expanded=expanded,witness=witness))
                 stage("bounded_warp_search_complete",ordinal)
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r2",**counts,
+            require(counts["canonical_warps"]==counts["destination_DAT_views"]==
+                    counts["destination_moves"]==counts["destination_disk_reopens"]==4,
+                    "four-village canonical arrival/move/reopen incomplete")
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r3",**counts,
               warp_witnesses=warp_witnesses,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=False,original_renderer_verified=False,

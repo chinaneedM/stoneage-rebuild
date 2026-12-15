@@ -1,0 +1,7 @@
+# MAP_WORLD — four-village destination runtime acceptance candidate (2026-12-15)
+
+Accepted #888 main 87f9b693: actual run 49526861683/job 152480575769 observed four canonical birth-house warps, 4 birth/ordinary moves/disk reopens, 18 collision refusals. No private pixels or graphical warps in public CI. Four exact destinations are 1000(98,45), 2000(57,48), 3000(90,60), 4000(80,91). #887's private 2000/4000 supplement separately qualified.
+
+This candidate extends the same actual smoke to require exact canonical destination DAT provenance, one ordinary move in each village, and post-warp disk reopen through the original independent coordinator. It records the distinct viewport image keys missing from base MAP09 (not raw planes or pixels), enabling targeted private source completion. 1000/3000 are absent from MAP09's nested 955 DAT subset, not necessarily absent from the authenticated mixed25 runtime carrier. Earlier MAP02 report separately proves 1000.DAT at SHA 94b19cb59d72b7b48da70d2741ba68516caad970297fd48ed11ef720fa3ea97e and 740/752 qualified image keys; do not infer whole-floor admission. No claimed new real destination execution before CI. The recovered25 source is a version-scoped PC reference, not an official server certification. PET stays frozen; no new game redesign.
+
+NEXT: inspect exact R3 run, qualify private missing viewport assets for 1000/3000 from retained or authenticated sources, then joint real assets + runtime + desktop acceptance and single-package delivery.
