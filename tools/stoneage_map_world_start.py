@@ -1,0 +1,68 @@
+"""Owner-local launcher: verified recovered25 inputs, private MAP09, no network.
+
+Map-stage preview, not full gameplay: uses the existing creation-state model
+and a provisional name, does not enable battle/quests or original player sprites.
+Run from the repository with python -m tools.stoneage_map_world_start --help.
+"""
+from __future__ import annotations
+import argparse
+import os
+from pathlib import Path
+from types import MappingProxyType
+import tkinter as tk
+from tkinter import messagebox
+from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
+from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
+from tools.stoneage_local_application_facade import LocalApplicationFacade
+from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+from tools.stoneage_singleplayer_domain import PlayerState,PersistentPlayerState
+from tools.stoneage_player_creation_model import build_creation_state
+from tools.stoneage_map_world_viewport import SourceMapViewport
+from tools.stoneage_map_world_desktop import MapWorldDesktop
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def player_state(_ordinal):
+    fields=build_creation_state(5,5,5,5,5,5,0,0)
+    fields["name"]="地图运行参考"
+    return PersistentPlayerState(character=PlayerState(MappingProxyType(fields)))
+
+def default_saves():
+    return Path(os.environ.get("LOCALAPPDATA") or Path.home())/"StoneAgeWorld"/"map-reference-r1"
+
+def make_facade(a):
+    profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    stack=Recovered25LocalRuntimeStack.from_verified_bundle(
+        profile=profile,player_state_factory=player_state,client_dat_dir=a.client_dat_dir,
+        npc_dir=a.npc_dir,setup=a.setup,server_map_root=a.server_map_root,
+        mapset_path=a.mapset,client_adrn_path=a.client_adrn)
+    if stack.collision_router is None:
+        raise ValueError("qualified collision route required")
+    return LocalApplicationFacade(LocalRuntimeSessionCoordinator(
+        stack=stack,persistence=LocalFilesystemPersistenceStore(a.saves)))
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn","map09"):
+        p.add_argument("--"+option,type=Path,required=True)
+    p.add_argument("--saves",type=Path,default=default_saves())
+    a=p.parse_args()
+    root=tk.Tk();root.withdraw()
+    viewport=None
+    try:
+        viewport=SourceMapViewport(map09=a.map09)
+        facade=make_facade(a)
+        app=MapWorldDesktop(root,facade,viewport)
+        root.deiconify()
+        root.mainloop()
+        return 0
+    except Exception as exc:
+        messagebox.showerror("石器时代 · 地图启动失败",str(exc),parent=root)
+        return 2
+    finally:
+        if viewport is not None:viewport.close()
+        try:root.destroy()
+        except tk.TclError:pass
+
+if __name__=="__main__":raise SystemExit(main())
