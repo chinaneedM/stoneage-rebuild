@@ -22,6 +22,7 @@ from tools.stoneage_recovered25_region_payload import (
 )
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_map_world_npc_joint_smoke import verify_village_npcs
+from tools.stoneage_map_world_shop_entry_smoke import verify_shop_entry
 
 REPORT=ROOT/"research/recovered/STONEAGE-MAP09-691-SOURCE-READY-SCENES-R1.json"
 REPORT_SHA="bff796baed613c0308162602038b4f3a23db55f689ac97b9d8f62547550ea193"
@@ -42,6 +43,7 @@ def main():
     parser.add_argument("--village1000-preview",type=Path)
     parser.add_argument("--village3000-preview",type=Path)
     parser.add_argument("--village-all-preview",type=Path)
+    parser.add_argument("--shop-entry",action="store_true",help="actual first-shop round trip and private source stock")
     a=parser.parse_args()
     require(a.village_exit_preview is None or a.map09 is not None,
             "village supplement requires MAP09")
@@ -60,6 +62,7 @@ def main():
                 private_destination_move_views=0,independent_server_views=0)
     warp_witnesses=[]
     npc_witnesses=[]
+    shop_witness=None
     def check_view(facade,session):
         region=facade.read_viewport(session)
         p=region.payload
@@ -224,6 +227,8 @@ def main():
                             if ordinal==1:
                                 npc_witnesses=verify_village_npcs(reopened,facade,arrival_session,a.npc_dir,
                                     viewport=viewport,npc_preview=a.npc_preview,classic_ui=a.classic_ui)
+                                if a.shop_entry:
+                                    reopened.save_game("shop-village-arrival-smoke",arrival_session)
                             admission="NOT_SOURCE_READY"
                             if arrival_DAT["source_kind"]==SERVER_LS2MAP_TWO_PLANE:
                                 counts["destination_LS2MAP_views"]+=1
@@ -290,8 +295,14 @@ def main():
             require(counts["independent_server_views"]==12,"four village arrival/move/reopen independent server rectangles incomplete")
             if viewport is not None:
                 require(counts["private_warp_views"]==counts["private_destination_move_views"]==4,"four private village views incomplete")
+            if a.shop_entry:
+                stage("shop_entry_round_trip")
+                arrival=reopened.continue_game("shop-village-arrival-smoke")
+                shop_witness=verify_shop_entry(reopened,facade,arrival,a.npc_dir,a.client_dat_dir,
+                    maps,server_visual,viewport=viewport)
+                stage("shop_entry_round_trip_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r6",**counts,
-              warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,
+              warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
               original_executable_executed=False),sort_keys=True))
