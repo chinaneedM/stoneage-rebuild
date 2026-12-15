@@ -244,5 +244,29 @@
     "pet_complete": false,
     "owner_authorization": "2026-12-15 按照你认为的最优思路来就行",
     "receipt": "docs/continuity/STONEAGE-MAP-WORLD-STAGE-TRANSITION-20261215.md"
+  },
+  "map_to_npc_stage_review_20261215": {
+    "schema": "stoneage.module_stage_review.r1",
+    "status": "PREPARED_NOT_ACTIVE",
+    "map_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "15cd0d70a78b0f029c8291dc03868a89eaa518cd",
+      "tree": "7550e1ed8d5cf45c93b2824388e07f42fe49cade",
+      "status": "STAGE_REFERENCE_CANDIDATE_NOT_FINAL_ACCEPTANCE"
+    },
+    "pet_checkpoint": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "ccbd19b689853c7dbc06610f518d127c1ce936cc",
+      "tree": "e09bf4cd136b5ff5fc29cf4d5906debd25905025"
+    },
+    "current_module": "MAP_WORLD",
+    "proposed_next": "CHARACTER_NPC",
+    "proposed_writer": "chinaneedM/stoneage-rebuild",
+    "prior_actual_map_stage_verified": true,
+    "current_private_windows_joint_verified": false,
+    "user_local_latest_launch_verified": false,
+    "map_complete": false,
+    "owner_explicit_next_module_approval_recorded": false,
+    "receipt": "docs/continuity/STONEAGE-MAP-WORLD-STAGE-REVIEW-NPC-ENTRY-20261215.md"
   }
 }

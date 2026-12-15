@@ -12,6 +12,9 @@ on:
       - "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json"
       - "research/recovered/STONEAGE-STAGE-A-JOINT-REVIEW-DECISION-R2.json"
       - "tools/stoneage_stage_a_review_packet.py"
+      - "tools/stoneage_local_runtime_session_coordinator.py"
+      - "tests/test_stoneage_stage_a_review_packet.py"
+      - "tests/test_stoneage_stage_a_joint_review_decision.py"
       - "tools/stoneage_stage_a_joint_review_decision.py"
       - ".github/workflows/verify-stoneage-project-two-axis-governance.yml"
   pull_request:
@@ -26,6 +29,9 @@ on:
       - "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json"
       - "research/recovered/STONEAGE-STAGE-A-JOINT-REVIEW-DECISION-R2.json"
       - "tools/stoneage_stage_a_review_packet.py"
+      - "tools/stoneage_local_runtime_session_coordinator.py"
+      - "tests/test_stoneage_stage_a_review_packet.py"
+      - "tests/test_stoneage_stage_a_joint_review_decision.py"
       - "tools/stoneage_stage_a_joint_review_decision.py"
       - ".github/workflows/verify-stoneage-project-two-axis-governance.yml"
 permissions:

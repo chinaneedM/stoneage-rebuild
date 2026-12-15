@@ -8,6 +8,9 @@
 
 原版端游可见界面与操作优先还原，现代美术/UI/玩法改造留待新作设计；单机启动及存档仅必要适配。按统一入口方向记录中的 2026-12-15 用户补充执行，保留版本归属和原生像素/行为未证边界。
 
+
+地图阶段审查已准备 NPC 接续，详见 [阶段验收与接入准备](continuity/STONEAGE-MAP-WORLD-STAGE-REVIEW-NPC-ENTRY-20261215.md)。现有真实场景首版通过，最新整包/原版完全复原仍未认证；在明确阶段切换获准且独立治理变更验收之前 MAP_WORLD 保持唯一活跃，NPC 未解锁。优先统一入口 NPC 真实可见与只读对白，不再扩张临时 UI；未启动其他模块。
+
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
 

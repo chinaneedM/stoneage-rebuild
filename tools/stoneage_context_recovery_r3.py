@@ -103,6 +103,23 @@ def module_authority(lock):
             stage["active_writer"] == MAIN and stage["npc_locked"] is True and
             stage["private_pet_runtime_verified"] is False and stage["pet_complete"] is False,
             "inconsistent active module transition")
+    prepared = lock.get("prepared_next_module_transition")
+    if prepared is not None:
+        # A stage review is not permission to change writers. A separate
+        # accepted transition is needed; do not infer activation from a plan.
+        require(prepared["schema"] == "stoneage.module_stage_review.r1" and
+                prepared["status"] == "PREPARED_NOT_ACTIVE" and
+                prepared["current_module"] == "MAP_WORLD" and
+                prepared["proposed_next"] == "CHARACTER_NPC" and
+                prepared["proposed_writer"] == MAIN and
+                prepared["owner_explicit_next_module_approval_recorded"] is False and
+                prepared["map_complete"] is False and
+                prepared["current_private_windows_joint_verified"] is False and
+                prepared["user_local_latest_launch_verified"] is False,
+                "prepared module review cannot unlock NPC or promote final acceptance")
+        pin(prepared["map_checkpoint"], MAIN)
+        require(pin(prepared["pet_checkpoint"], PET) == pin(stage["pet_checkpoint"], PET),
+                "prepared stage PET checkpoint differs")
     checkpoint = stage["pet_checkpoint"]
     require(checkpoint["status"] == "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED",
             "invalid PET stage checkpoint")
