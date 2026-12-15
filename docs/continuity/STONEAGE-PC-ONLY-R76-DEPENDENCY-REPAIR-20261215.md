@@ -1,3 +1,7 @@
 ## R76 cleanup dependency repair (candidate)
 
 Exact candidate #867 removed four non-PC-only archives. The first CI failed on stale PET68 blob pin and R102's frozen 880-file input list. Rechecked candidate tree: all other 876 original input paths and Git blobs match; removed three identical-body record occurrences of one non-PC character, plus one custody archive without full records. Git code search found exactly the three record occurrences; the new counts are a derived candidate subject to independent complete replay. Baseline commit/tree remain historical, current scope explicitly excludes R76. PET68 old/new first-party award object is identical; only its exact authorized new blob is repinned. No test disabled, no source restored, no new history or species promoted. Merge only after all applicable checks succeed; no claim of whole-repository PC-only completion.
+
+## R116 dependent frozen manifest
+
+Compared all 924 frozen paths against the candidate tree: four exact R76 exclusions and two R102 blob changes, all other 918 pins unchanged. Recursive quest-selection replay on the four deleted and both old/new R102 objects found zero selected quest records in each. Repinned the two R102 input identities and removed the four excluded pins. Candidate frozen-input count is 920; all 73 quest record occurrences, 49 unique research IDs, 15 event and 34 unresolved classifications remain unchanged. No quest module work or new evidence; independent full replay required. Historical baseline HEAD/tree are unchanged.

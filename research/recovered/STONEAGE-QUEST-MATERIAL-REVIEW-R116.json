@@ -3,7 +3,7 @@
   "date": "2026-10-24",
   "baseline_head": "1a5bb8d67ab6a4e7189968f53f007c41083a1f63",
   "baseline_tree": "a9becaebf199329327f7bd1bb985de5e61fe787f",
-  "input_manifest_sha256": "326a25a9cb43b1bba0feb04d0bc4c5e1e9bc9e03152f6cf469525b06a0701827",
+  "input_manifest_sha256": "4b0408fb03f00fb7b86f64ddd18a761294c96578c3cdd6a7245a263e1230fe3b",
   "evidence_class": "DERIVED_ARCHIVE_ROUTING_NO_NEW_HISTORICAL_SOURCE",
   "selection_rule": "record_id_AND_entity_type_AND_collection=quests_OR_exact_entity_type=quest",
   "scope_exclusions": [
@@ -12,7 +12,7 @@
     "NOT_NATIVE_QUEST_ENTITY_COUNT"
   ],
   "counts": {
-    "frozen_json_files": 924,
+    "frozen_json_files": 920,
     "selected_record_occurrences": 73,
     "files_with_selected_records": 48,
     "unique_research_record_ids": 49,
