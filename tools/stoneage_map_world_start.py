@@ -106,6 +106,7 @@ def main():
         p.add_argument("--"+option,type=Path)
     p.add_argument("--actor-preview",type=Path,help="qualified private TW1 actor preview ZIP")
     p.add_argument("--classic-ui",type=Path,help="qualified private TW1 classic UI ZIP")
+    p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
@@ -129,7 +130,7 @@ def main():
         if facade is None:
             return 0
         npc_references=load_village_npc_references(a.npc_dir)
-        app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,npc_references=npc_references)
+        app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,npc_references=npc_references,npc_preview=a.npc_preview)
         root.deiconify()
         root.mainloop()
         return 0

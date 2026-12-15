@@ -198,6 +198,44 @@ class DesktopTest(unittest.TestCase):
         self.assertFalse(npc.near(MapPosition(1,3,3)))
         self.assertFalse(npc.near(MapPosition(2,1,1)))
 
+    def test_npc_source_art_anchor_dialogue_and_warp(self):
+        from tools.stoneage_village_npc_reference import VillageNpcReference
+        npc=VillageNpcReference(MapPosition(1,1,1),16207,"Fixture","Synthetic text","fixture")
+        with patch("tools.stoneage_map_world_desktop.load_npc_preview",
+                   return_value=Image.new("RGBA",(44,94),"white")):
+            a=MapWorldDesktop(self.root,self.facade,self.viewport,radius=2,size=(960,640),
+                              npc_references=(npc,),npc_preview=Path("synthetic.png"))
+        a.new()
+        pos=a.session.player_position
+        art=a.canvas.find_withtag("npc_source_art")
+        self.assertEqual(len(art),1)
+        self.assertEqual(a.canvas.coords(art[0]),
+                         [480+(2-pos.x-pos.y)*32-23,320+(pos.x-pos.y)*24-84])
+        self.assertEqual(a.canvas.itemcget(art[0],"image"),str(a.npc_photo))
+        a.save()
+        before=self.store.load(SAVE_KEY)
+        with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as msg:
+            a._talk_npc(npc)
+            msg.assert_called_once()
+        a.move("e");a.move("e")
+        self.assertEqual(a.session.player_position.floor_id,2)
+        self.assertFalse(a.canvas.find_withtag("npc_source_art"))
+        self.assertEqual(self.store.load(SAVE_KEY),before)
+
+    def test_npc_preview_hash_dimensions_and_pixels(self):
+        from hashlib import sha256
+        from tools.stoneage_village_npc_reference import load_npc_preview
+        p=Path(self.temp.name)/"npc.png"
+        im=Image.new("RGBA",(44,94),"white")
+        im.save(p)
+        with patch("tools.stoneage_village_npc_reference.NPC_PREVIEW_BYTES",p.stat().st_size), \
+             patch("tools.stoneage_village_npc_reference.NPC_PREVIEW_SHA",sha256(p.read_bytes()).hexdigest()), \
+             patch("tools.stoneage_village_npc_reference.NPC_PREVIEW_RGBA_SHA",sha256(im.tobytes()).hexdigest()):
+            self.assertEqual(load_npc_preview(p).tobytes(),im.tobytes())
+            p.write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError,"identity"):
+                load_npc_preview(p)
+
     def test_npc_source_exact_digest_and_two_distinct_placements(self):
         from hashlib import sha256
         from tools.stoneage_village_npc_reference import load_village_npc_references
