@@ -127,16 +127,6 @@
       "kind": "WAEI_OPERATOR_LOTTERY_NOTICE_REPRINT",
       "evidence": "Mentions previous all-element-beast claim window ending 11/10 and next drawing to 11/18, not actual delivered pet",
       "actual_winner_pet_proven": false
-    },
-    {
-      "id": "CN2003_WAEI_0822_MOBILE_PLAN",
-      "date": "2003-08-22",
-      "url": "https://finance.sina.com.cn/roll/20030822/0138415951.shtml",
-      "kind": "CONTEMPORANEOUS_NEWSPAPER_REPORT_OF_PRODUCT_INTENT",
-      "evidence": "石器随身宠 mobile product announced as planned with possible transfer to StoneAge PC, but no shipped product or actual PC pet transfer proven",
-      "product_namespace": "FUTURE_MOBILE_COMPANION_NOT_MAIN_PC",
-      "actual_mobile_build_recovered": false,
-      "actual_PC_import_verified": false
     }
   ],
   "first_party_reported_live_pet_prize": {
@@ -167,8 +157,7 @@
     "official_operator_promotion_only": "ADVERTISED_REWARD_CANDIDATE_NOT_CONFIRMED_DELIVERY",
     "first_person_player_capture": "PLAYER_REPORTED_NOT_OFFICIAL_OPERATOR_NATIVE_SERVER_PROOF",
     "original_TW1_pet_sprite": "EARLIER_TW_CLIENT_ASSET_NOT_2003_CN_DEPLOYMENT",
-    "operating_client_release_notice": "VERSION_EXISTENCE_NOT_PET_POPULATION",
-    "historical_other_product_intent": "NOT_RELEASED_PC_STONEAGE_SPECIES"
+    "operating_client_release_notice": "VERSION_EXISTENCE_NOT_PET_POPULATION"
   },
   "region_source_reviews": {
     "CN": {
@@ -264,7 +253,7 @@
       "operators": [],
       "source_receipts": [],
       "version_tracks": [],
-      "evidence": "No separately provenance-qualified original PC StoneAge official operator/version and pet roster for other regions from bounded 2003 source corpus; separate proposed mobile companion is not a launched 2003 PC server",
+      "evidence": "No separately provenance-qualified original PC StoneAge official operator/version and pet roster for other regions from bounded 2003 source corpus",
       "all_other_regions_absent_proven": false,
       "operator_reported_named_reward_labels": [],
       "official_operator_reported_actual_named_reward_count_lower_bound": 0,
@@ -281,7 +270,6 @@
     "china_182_retro_server_not_same_deployment_as_CN5": true,
     "CN_2003_official_5_0_three_card_categories_not_species_count": true,
     "physical_magic_card_two_pet_cards_not_2_native_pets": true,
-    "CN2003_mobile_companion_announced_not_shipped_proven": true,
     "JP2004_formal_release_not_2003_beta_pet_delivery": true,
     "KR_inium_to_netmarble_source_roster_identity_unproven": true
   },
