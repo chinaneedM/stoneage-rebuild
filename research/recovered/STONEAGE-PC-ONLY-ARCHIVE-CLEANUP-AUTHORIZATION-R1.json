@@ -1,13 +1,18 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Eleventh exact archive cleanup dependency repair: repin one frozen PET68 award bridge after authorized source exclusion; no new PET records or writer transfer.",
-  "source_candidate": "778758d8009917e5ddfd994558ec47f50c24c491",
+  "purpose": "Twelfth exact archive cleanup: align two frozen PC release reports to already-cleaned PET25/PET26 machine rosters; remove non-PC descriptions, preserve PC sources and evidence grades.",
+  "source_candidate": "112551f2af0865ad2dc257826c5dae25b4bfafa2",
   "allowed_changes": [
     {
-      "path": "research/pets/PET-DETAIL-EVIDENCE03-CN2003-GM-ROLE-BRIDGE-R1.json",
-      "before": "61669bd4f2fd64d5c33852ccc88e18d959a82ac0",
-      "after": "7fe9b7308f3e6fd6c5d457a6273b18e7d329c8af"
+      "path": "docs/continuity/STONEAGE-PET25-GLOBAL-OPERATOR-RELEASE-CENSUS-20261115.md",
+      "before": "24372f5e90933b75e2b779e154f89c7654d58625",
+      "after": "75fe6a6431781b318221557cf9579ae0b68faa88"
+    },
+    {
+      "path": "docs/continuity/STONEAGE-PET26-JAPAN-TAIWAN-PC-RELEASE-CENSUS-20261115.md",
+      "before": "90940cbbe4020f61acff9637ef9d46036f1238a4",
+      "after": "8397bddee2a7bc796a32294da7063c4a6b05e987"
     }
   ],
   "allow_other_paths": false,
