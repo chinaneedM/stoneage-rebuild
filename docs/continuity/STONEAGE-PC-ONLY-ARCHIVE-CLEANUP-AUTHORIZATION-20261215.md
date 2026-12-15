@@ -1,3 +1,6 @@
 # PC-only historical archive cleanup authorization · 2026-12-15
 
 User explicitly requires all mobile game material removed; PC evidence retained. PR #846's content cleanup tests passed, but the existing archive freeze correctly rejected the 10 PET historical report/data edits. This governance-only PR authorizes exactly the 10 before/after Git blob transitions in the separate manifest, read from the accepted BASE only. No authority transfer, no new PET research in archive, no wildcard, no permission for unrelated edits. All ten frozen edits must match exactly; once applied, the old before blobs no longer match and the permission is inert. A separate cleanup PR must replay and pass the ordinary gate. This is current-tree cleanup, not erasure of Git objects or prior history; additional material needs separate review. NPC locked.
+## 第二批精确授权（待独立验收）
+
+候选 `b03911c1f4d376ab1121fdba48305a87160d5573`：PET121/122 两份资料 JSON 和两份报告精确前后 blob 见现行授权清单；另两份既有测试按保留记录数及来源排除条件修订。删除 6 条非PC实质记录，保留 17 条其它来源记录（不提升证据资格）。前批授权及合并结果保留于 Git 历史 `211c635530cb74251d440964f06dce67f53a7267`；此批不改业务写入归属，不清除 Git 历史，不声称全库清理完成。剩余已实读 PET117/118/120 共 5 条同类记录待后续处理，PC论坛移动版镜像不按手游误删。

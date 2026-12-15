@@ -1,58 +1,28 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "User explicitly requires removing all mobile-game material, including historical comparison-only records. One exact before/after batch; no PET operational write authority transfer.",
-  "source_candidate": "68814408e322343745fffe6aebe74a46d218a328",
+  "purpose": "Second exact PC-only cleanup batch, remove six out-of-scope mobile source rows and matching report content; preserve 17 other source rows with their existing qualifications. No operational authority transfer.",
+  "source_candidate": "b03911c1f4d376ab1121fdba48305a87160d5573",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET106-YEAR2016-CLASSIC-PC-AND-ORIGINS-MOBILE-PRODUCT-BOUNDARY-20261118.md",
-      "before": "0ebd5377a28aac52aedab67b250b145d19ee9193",
-      "after": "01942437e76de4ee40dda32310cb5960898faf70"
+      "path": "docs/continuity/STONEAGE-PET121-YEAR2021-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-20261119.md",
+      "before": "8e7c97edda24160f9cea55104d92e2e373692e99",
+      "after": "6e1f2c494f4a3610cd776cc6580007dd36136be7"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET114-TW2018-TWO-REALM-SUMMER-PET-AND-MOBILE-BOUNDARY-20261118.md",
-      "before": "5298bdd049f05d3dd034002f5e4954d1b91009ec",
-      "after": "65544d8d27d1ac00ca3e1c5f174054ffe2a799a6"
+      "path": "docs/continuity/STONEAGE-PET122-YEAR2022-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-20261119.md",
+      "before": "5c13f95ff68221a5a8ce927303ce45b3ad20f41f",
+      "after": "733cdd8eccbcfa72c32f0312a650981ccd65e753"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET119-TW2020-RAT-FESTIVAL-KR-WORLD-MOBILE-SOURCE-20261119.md",
-      "before": "2442aa37e8fba389f97e85a958c03d8bc7aceef3",
-      "after": "6162742eaa2370ad434b63e2156411e402ccdbb1"
+      "path": "research/recovered/STONEAGE-PET121-YEAR2021-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "cbd9ea801ebbad8db3cfe4b35b2847b97b550ac1",
+      "after": "00786470698490fb721e75a09845caaf5c25562b"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET91-2013-CN-OPERATOR-PET-SOURCE-FIRST-PASS-20261118.md",
-      "before": "efc7e3151dbc8a8964d28051e7dcc5e92567f2f1",
-      "after": "5b7694d4368b5ef9b72af8561c737c0a6988cba2"
-    },
-    {
-      "path": "docs/continuity/STONEAGE-PET92-YEAR2013-TW-PC-CLIENT-CUSTODY-AND-MOBILE-PRODUCT-SEPARATION-20261118.md",
-      "before": "e1e7b86bbf5ed3e873b3858cfcafbfbef43fe4b6",
-      "after": "f1ff781d8c82982d989bc2e79e97d60d7b4b38b0"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET106-YEAR2016-CLASSIC-PC-VS-ORIGINS-MOBILE-FIRST-PASS-R1.json",
-      "before": "ad13a21a902ff8d5be104fd844b18ae5820d3be2",
-      "after": "4cccb918a5d7fb4c1748b9822925b7f774878f9b"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET114-TW2018-PC-TWO-REALM-SUMMER-PET-SOURCE-BOUNDARY-R1.json",
-      "before": "eebe6bb9d485c9353825a49ec48e1fddcb5f6764",
-      "after": "3772923b7f2a76b4bd02a8a29e77915214afb990"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET119-TW2020-RAT-AND-KR-STONEAGE-WORLD-MOBILE-SOURCE-GRADES-R1.json",
-      "before": "bc69190b6d648ebf8e80e568f1060b7480424e28",
-      "after": "df5e36fe4b50fd1a2c37bfbc3f249cb571c962d1"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET91-YEAR2013-CN-PET-OPERATOR-KR-MOBILE-SCOPE-FIRST-PASS-R1.json",
-      "before": "330946afe49fcc3ce08a3d7f6461c9ee50550027",
-      "after": "2d5ed74fcaf8b72a5bb27c3cf6acc77699bcaa56"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET92-YEAR2013-TW-ORIGINAL-PC-CN-TW-JP-MOBILE-SOURCE-GATES-R1.json",
-      "before": "076f867d609a886ce71a143b2e37b8d96beac4b1",
-      "after": "2e95b3ccf2e031a3bf649310401f497e67f42cce"
+      "path": "research/recovered/STONEAGE-PET122-YEAR2022-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "d027d270061e34f82f879da8d72345ee01245ffc",
+      "after": "83acbb653c7326759585503f6a65c5f1c5324eb0"
     }
   ],
   "allow_other_paths": false,
