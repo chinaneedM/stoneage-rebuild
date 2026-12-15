@@ -55,20 +55,17 @@ class Pet94Year2013(unittest.TestCase):
             self.assertEqual(row["reopen_trigger"],info["trigger"])
     def test_new_corroboration_not_original_official_issue(self):
         a=self.a
-        self.assertEqual(a["source_count"],6)
-        self.assertEqual(len(a["source_audit"]),6)
-        self.assertEqual(len({x["url"] for x in a["source_audit"]}),6)
+        self.assertEqual(a["source_count"],5)
+        self.assertEqual(len(a["source_audit"]),5)
+        self.assertEqual(len({x["url"] for x in a["source_audit"]}),5)
         tw=[x for x in a["source_audit"] if x["region"]=="TW"]
         self.assertEqual(len(tw),5)
         self.assertEqual(len(tw[0]["labels"]),13)
         self.assertFalse(tw[0]["official_new_pet_verified"])
         self.assertTrue(tw[3]["crowd_data_loss_acknowledged"])
         self.assertFalse(tw[3]["official_live_issue_verified"])
-        jp=[x for x in a["source_audit"] if x["region"]=="JP"][0]
-        self.assertTrue(jp["first_party"])
-        self.assertEqual(jp["product_line"],"STONEAGE_MOBILE")
-        self.assertFalse(jp["original_pc_relaunch_verified"])
-        self.assertFalse(jp["actual_mobile_launch_verified"])
+        self.assertFalse(any(x['region']=='JP' for x in a['source_audit']))
+        self.assertTrue(a['source_negative_controls']['non_pc_source_rows_excluded'])
         self.assertTrue(all(a["source_negative_controls"].values()))
     def test_no_original_binary_or_runtime_added(self):
         a=self.a

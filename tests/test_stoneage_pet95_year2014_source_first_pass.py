@@ -32,11 +32,10 @@ class PET95(unittest.TestCase):
         a=self.a
         self.assertEqual(set(a["regions"]),{"CN","TW","HK_MO","KR","JP","OTHER"})
         self.assertEqual(set(a["region_reviews"]),set(a["regions"]))
-        self.assertEqual(len(a["sources"]),5)
-        self.assertEqual(len({s["url"] for s in a["sources"]}),5)
+        self.assertEqual(len(a["sources"]),4)
+        self.assertEqual(len({s["url"] for s in a["sources"]}),4)
         cn=next(s for s in a["sources"] if s["id"].startswith("CN2014"))
         tw=next(s for s in a["sources"] if s["id"].startswith("TW2014-APR08"))
-        kr=next(s for s in a["sources"] if s["id"].startswith("KR2014"))
         self.assertEqual(cn["version_lanes"],["2.5","8.5","9.0"])
         self.assertFalse(cn["original_client_verified"])
         self.assertEqual(cn["claimed_original_dates"],["2014-07-17","2014-07-23"])
@@ -44,7 +43,7 @@ class PET95(unittest.TestCase):
         self.assertEqual(tw["planned_effective_date"],"2014-04-09")
         self.assertEqual(tw["original_operator_page_access"],"TIMEOUT_NOT_READ")
         self.assertFalse(tw["merge_executed_verified"])
-        self.assertEqual(kr["product_line"],"STONEAGE_MOBILE_DISTINCT_FROM_ORIGINAL_PC")
+        self.assertFalse(any(s["id"].startswith("KR2014") for s in a["sources"]))
         self.assertTrue(all(a["negative_controls"].values()))
     def test_missing_native_and_regional_reopen(self):
         a=self.a
