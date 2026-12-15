@@ -17,6 +17,10 @@ DIRECTIONS = {
 LEGACY_SAVE_KEY = "map-world-reference-r1"
 SAVE_KEY = "world-reference-r2"
 
+# CN 2.0 official operation guide, archived 2001-12-04. The guide
+# establishes menu names in prose, not TW1.0 pixel geometry.
+CLASSIC_MENU_LABELS = ("地图", "状况", "宠物", "道具", "邮件", "相簿", "系统")
+
 
 def _name(fields):
     value = fields.get("name")
@@ -92,7 +96,7 @@ class MapWorldDesktop:
         self.root.title("石器时代 · 原版参考世界 R2")
         toolbar=ttk.Frame(root)
         toolbar.pack(fill="x",padx=8,pady=6)
-        ttk.Label(toolbar,text="出生地编号").pack(side="left")
+        ttk.Label(toolbar,text="单机参考控制 · 出生地编号").pack(side="left")
         self.hometown=ttk.Combobox(toolbar,values=("1","2","3","4"),width=4,state="readonly")
         self.hometown.set("1")
         self.hometown.pack(side="left",padx=4)
@@ -122,19 +126,51 @@ class MapWorldDesktop:
             button.pack(side="left",padx=2)
             self.move_buttons.append(button)
             root.bind("<KeyPress-"+key+">",lambda event,k=key:self.keypress(k))
+        # A source-bounded classic menu scaffold. Native skins/geometry and
+        # module actions other than the current status view remain unresolved.
         self.details=tk.StringVar(value="")
-        self.details_button=ttk.Button(self.controls,text="角色与队伍",
-                                       command=self.toggle_details,state="disabled")
-        self.details_button.pack(side="left",padx=8)
+        self.menu_area=ttk.Frame(root)
+        self.menu_area.pack(fill="x",padx=8,pady=(0,4))
+        self.classic_menu=ttk.Frame(self.menu_area)
+        self.classic_buttons={}
+        for label in CLASSIC_MENU_LABELS:
+            options={"text":label,"state":"disabled","width":7}
+            if label=="状况":
+                options["command"]=self.toggle_details
+            button=ttk.Button(self.classic_menu,**options)
+            button.pack(side="left",padx=2)
+            self.classic_buttons[label]=button
+        self.details_button=self.classic_buttons["状况"]
+        self.menu_reveal=ttk.Button(self.menu_area,text="底部菜单 · 原版操作参考",command=self._show_classic_menu)
+        self.menu_reveal.bind("<Enter>",lambda _event:self._show_classic_menu())
+        # Reserve the same height when collapsed to avoid shifting the world.
+        self.classic_menu.pack(anchor="center")
+        self.menu_area.update_idletasks()
+        self.menu_area.configure(height=max(self.classic_menu.winfo_reqheight(),self.menu_reveal.winfo_reqheight()))
+        self.menu_area.pack_propagate(False)
+        self._hide_classic_menu()
         self.panel=ttk.Frame(self.canvas,padding=12,relief="solid",borderwidth=1)
         ttk.Label(self.panel,textvariable=self.details,justify="left",wraplength=360).pack(anchor="w")
-        root.bind("<Escape>",lambda _event:self._hide_details())
+        root.bind("<Escape>",lambda _event:self._close_classic_menu())
         root.protocol("WM_DELETE_WINDOW",self.close)
+
+    def _show_classic_menu(self):
+        self.menu_reveal.pack_forget()
+        self.classic_menu.pack(anchor="center")
+
+    def _hide_classic_menu(self):
+        self.classic_menu.pack_forget()
+        self.menu_reveal.pack(fill="x")
+
+    def _close_classic_menu(self):
+        self._hide_details()
+        self._hide_classic_menu()
+        self.canvas.focus_set()
 
     def _hide_details(self):
         self.panel.place_forget()
         self.details.set("")
-        self.details_button.configure(text="角色与队伍")
+        self.details_button.configure(text="状况")
 
     def toggle_details(self):
         if not self.ready or self.session is None:
@@ -144,7 +180,7 @@ class MapWorldDesktop:
         else:
             self.details.set(session_details(self.session))
             self.panel.place(relx=1, x=-12, y=12, anchor="ne")
-            self.details_button.configure(text="收起队伍")
+            self.details_button.configure(text="收起状况")
         self.canvas.focus_set()
 
     def keypress(self,key):

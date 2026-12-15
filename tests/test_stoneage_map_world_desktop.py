@@ -431,6 +431,38 @@ class DesktopTest(unittest.TestCase):
             self.assertEqual(a.details.get(), "")
         self.assertEqual(self.store.load(SAVE_KEY), raw)
 
+    def test_source_bounded_classic_menu_is_read_only_and_keeps_locked_actions_disabled(self):
+        a = self.app
+        self.root.deiconify()
+        self.root.update()
+        a._hide_classic_menu()
+        self.root.update_idletasks()
+        self.assertEqual(tuple(a.classic_buttons), ("地图", "状况", "宠物", "道具", "邮件", "相簿", "系统"))
+        self.assertTrue(a.menu_reveal.winfo_ismapped())
+        self.assertFalse(a.classic_menu.winfo_ismapped())
+        a.menu_reveal.event_generate("<Enter>")
+        self.root.update()
+        self.assertTrue(a.classic_menu.winfo_ismapped())
+        self.assertTrue(all(str(b.cget("state"))=="disabled" for b in a.classic_buttons.values()))
+        a.new()
+        a.save()
+        raw = self.store.load(SAVE_KEY)
+        before = a.session
+        for name, button in a.classic_buttons.items():
+            if name != "状况":
+                self.assertEqual(str(button.cget("state")), "disabled")
+                button.invoke()
+        a.details_button.invoke()
+        self.assertIn("尚未持有宠物", a.details.get())
+        a._close_classic_menu()
+        self.root.update_idletasks()
+        self.assertFalse(a.classic_menu.winfo_ismapped())
+        self.assertTrue(a.menu_reveal.winfo_ismapped())
+        self.assertEqual(a.details.get(), "")
+        self.assertIs(a.session, before)
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.store.load(SAVE_KEY), raw)
+
     def test_full_roster_panel_and_recovery_buttons_fit_real_canvas(self):
         a = self.app
         a.size = (960,640)

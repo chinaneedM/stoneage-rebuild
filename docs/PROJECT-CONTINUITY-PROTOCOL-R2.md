@@ -6,6 +6,8 @@
 
 统一入口按[一体化方向与最新实测](continuity/STONEAGE-UNIFIED-GAME-INTEGRATION-DIRECTION-R1.md)续接。MAP_WORLD 共用一个会话和现有存档格式，旧地图 R1 只读，R2 另存。独立 PET 试养档不导入。区分源码、Windows 打包和用户电脑实测。后续可见功能在同一入口追加，沿用阶段切换门禁。
 
+原版端游可见界面与操作优先还原，现代美术/UI/玩法改造留待新作设计；单机启动及存档仅必要适配。按统一入口方向记录中的 2026-12-15 用户补充执行，保留版本归属和原生像素/行为未证边界。
+
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
 
