@@ -49,12 +49,13 @@ def main():
     p.add_argument("--actor-preview",type=Path,help="qualified private TW1 actor preview ZIP")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
+    p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
     p.add_argument("--saves",type=Path,default=default_saves())
     a=p.parse_args()
     root=tk.Tk();root.withdraw()
     viewport=None
     try:
-        viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,server_map_root=a.server_map_root)
+        viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,server_map_root=a.server_map_root)
         facade=make_facade(a)
         app=MapWorldDesktop(root,facade,viewport)
         root.deiconify()

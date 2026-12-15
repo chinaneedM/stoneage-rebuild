@@ -16,6 +16,7 @@ import tempfile
 from time import monotonic
 from tools.stoneage_map_world_start import make_facade,ROOT
 from tools.stoneage_map_world_viewport import SourceMapViewport
+from tools.stoneage_map_world_server_visual import ServerVillageViewportSource
 from tools.stoneage_recovered25_region_payload import (
     CLIENT_DAT_THREE_PLANE, SERVER_LS2MAP_TWO_PLANE, EVENT_PLANE_PRESENT, EVENT_PLANE_SEPARATE,
 )
@@ -34,6 +35,8 @@ def main():
         parser.add_argument("--"+option,type=Path,required=True)
     parser.add_argument("--map09",type=Path)
     parser.add_argument("--village-exit-preview",type=Path)
+    parser.add_argument("--village1000-preview",type=Path)
+    parser.add_argument("--village3000-preview",type=Path)
     a=parser.parse_args()
     require(a.village_exit_preview is None or a.map09 is not None,
             "village supplement requires MAP09")
@@ -42,16 +45,24 @@ def main():
     report=json.loads(raw)
     maps=report["maps"]
     public_keys={int(v) for v in report["qualified_image_aliases"]}
-    viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview) if a.map09 else None
+    require(a.map09 is not None or (a.village1000_preview is None and a.village3000_preview is None),"village supplements require MAP09")
+    server_visual=ServerVillageViewportSource(a.server_map_root)
+    viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,server_map_root=a.server_map_root) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
                 canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0,
                 destination_payload_views=0,destination_LS2MAP_views=0,destination_moves=0,destination_disk_reopens=0,
-                private_destination_move_views=0)
+                private_destination_move_views=0,independent_server_views=0)
     warp_witnesses=[]
     def check_view(facade,session):
         region=facade.read_viewport(session)
         p=region.payload
         row=maps.get(str(p.floor_id))
+        if p.source_kind==SERVER_LS2MAP_TWO_PLANE:
+            require(viewport is not None,"private server viewport requires image source")
+            image,receipt=viewport.frame(region,session.player_position)
+            require(receipt["exact_runtime_LS2MAP_planes_verified"] and image.size==(960,640),"private server viewport verification")
+            counts["private_pixel_views"]+=1
+            return
         require(p.source_kind==CLIENT_DAT_THREE_PLANE,"actual runtime viewport lacks client DAT")
         partial=viewport is not None and viewport.map09.supports_partial_floor(p.floor_id)
         if row is not None:
@@ -83,6 +94,9 @@ def main():
                 region.provenance.get("payload_sha256")==p.payload_sha256 and
                 p.x1<=p0.x<=p.x2 and p.y1<=p0.y<=p.y2,
                 "destination canonical payload/provenance drift")
+        if p.source_kind==SERVER_LS2MAP_TWO_PLANE:
+            require(server_visual.verify_region(p),"independent server rectangle verification failed")
+            counts["independent_server_views"]+=1
         keys={v for plane in (p.tile_ids,p.object_ids) for v in plane if v>99}
         # Compare against the actual client DAT from the same verified carrier.
         # This is diagnostic only; never replace the canonical server planes.
@@ -203,7 +217,10 @@ def main():
                             admission="NOT_SOURCE_READY"
                             if arrival_DAT["source_kind"]==SERVER_LS2MAP_TWO_PLANE:
                                 counts["destination_LS2MAP_views"]+=1
-                                admission="SERVER_VIEW_BRIDGE_PENDING"
+                                admission="PUBLIC_SERVER_PLANE_VERIFIED"
+                                if viewport is not None:
+                                    check_view(reopened,result.session)
+                                    admission="PRIVATE_SERVER_VIEW"
                             elif str(target.floor_id) in maps:
                                 check_view(reopened,result.session)
                                 admission="PRIVATE_FULL_VIEW" if viewport is not None else "PUBLIC_FULL_CROSSWALK"
@@ -216,7 +233,7 @@ def main():
                                     admission="PARTIAL_VIEW_MISSING_IMAGE"
                                 else:
                                     admission="PRIVATE_PARTIAL_VIEW"
-                            if admission in ("PUBLIC_FULL_CROSSWALK","PRIVATE_FULL_VIEW","PRIVATE_PARTIAL_VIEW"):
+                            if admission in ("PUBLIC_FULL_CROSSWALK","PRIVATE_FULL_VIEW","PRIVATE_PARTIAL_VIEW","PRIVATE_SERVER_VIEW"):
                                 counts["admitted_warps"]+=1
                                 if admission.startswith("PRIVATE"):
                                     counts["private_warp_views"]+=1
@@ -258,7 +275,10 @@ def main():
             require(counts["canonical_warps"]==counts["destination_payload_views"]==
                     counts["destination_moves"]==counts["destination_disk_reopens"]==4,
                     "four-village canonical arrival/move/reopen incomplete")
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r4",**counts,
+            require(counts["independent_server_views"]==12,"four village arrival/move/reopen independent server rectangles incomplete")
+            if viewport is not None:
+                require(counts["private_warp_views"]==counts["private_destination_move_views"]==4,"four private village views incomplete")
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r5",**counts,
               warp_witnesses=warp_witnesses,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=False,original_renderer_verified=False,
