@@ -42,19 +42,18 @@ class Pet117Year2019SourceInitial(unittest.TestCase):
    self.assertEqual(v["native_pet_ids_verified"],0)
    self.assertEqual(v["reopen_trigger"],a["reopen_triggers"][list(a["region_reviews"]).index(k)])
 
- def test_spring_pig_original_relay_not_native_and_mobile_separate(self):
+ def test_spring_pig_original_relay_not_native_pc_only(self):
   a=self.a
   ids=[s["id"] for s in a["sources"]]
   self.assertEqual(len(ids),len(set(ids)))
   relay=next(s for s in a["sources"] if s["id"]=="TW-2019-0129-SPRING-OPERATOR-VOICE-RELAY")
   player=next(s for s in a["sources"] if s["id"]=="TW-2019-0131-FEB15-MAR11-PLAYER-QUEST-REPLIES")
-  mobile=next(s for s in a["sources"] if s["id"]=="NETMARBLE-STONEAGE-M-2019-0123")
   self.assertTrue(relay["not_official_original_html"])
   self.assertEqual(relay["region"],"TW")
   self.assertIn("PLAYER",player["grade"])
   self.assertEqual(player["url"],relay["url"])
-  self.assertEqual(mobile["region"],"TW_HK_MO_MOBILE")
-  self.assertTrue(mobile["not_original_classic_pc"])
+  self.assertEqual(len(ids),5)
+  self.assertFalse(any(s['region'].endswith('_MOBILE') for s in a['sources']))
   self.assertTrue(any("豬年寵物袋" in c for c in relay["claims"]))
   self.assertTrue(any("烏力王 already quest-recorded" in s.get("claim","") for s in a["sources"]))
   self.assertTrue(all(a["negative_controls"].values()))
