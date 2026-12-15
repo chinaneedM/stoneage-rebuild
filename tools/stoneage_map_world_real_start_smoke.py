@@ -6,7 +6,8 @@ identity to the public MAP09 receipt, not private pixels. Optional owner-local
 """
 from __future__ import annotations
 import argparse
-from collections import deque
+from heapq import heappop, heappush
+from itertools import count
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -29,21 +30,29 @@ def main():
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn"):
         parser.add_argument("--"+option,type=Path,required=True)
     parser.add_argument("--map09",type=Path)
+    parser.add_argument("--village-exit-preview",type=Path)
     a=parser.parse_args()
+    require(a.village_exit_preview is None or a.map09 is not None,
+            "village supplement requires MAP09")
     raw=REPORT.read_bytes()
     require(sha256(raw).hexdigest()==REPORT_SHA,"public MAP09 receipt identity")
     maps=json.loads(raw)["maps"]
-    viewport=SourceMapViewport(map09=a.map09) if a.map09 else None
+    viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
-                admitted_warps=0,private_pixel_views=0)
+                canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0)
+    warp_witnesses=[]
     def check_view(facade,session):
         region=facade.read_viewport(session)
         p=region.payload
         row=maps.get(str(p.floor_id))
-        require(p.source_kind==CLIENT_DAT_THREE_PLANE and row is not None and
-                row["source_sha256"]==p.payload_sha256 and
-                row["geometry"]==[p.map_width,p.map_height],
-                "actual runtime viewport lacks exact MAP09 crosswalk")
+        require(p.source_kind==CLIENT_DAT_THREE_PLANE,"actual runtime viewport lacks client DAT")
+        partial=viewport is not None and viewport.map09.supports_partial_floor(p.floor_id)
+        if row is not None:
+            require(row["source_sha256"]==p.payload_sha256 and
+                    row["geometry"]==[p.map_width,p.map_height],
+                    "actual runtime viewport lacks exact MAP09 crosswalk")
+        else:
+            require(partial,"actual runtime viewport lacks exact MAP09 crosswalk")
         if viewport is not None:
             image,receipt=viewport.frame(region,session.player_position)
             require(receipt["exact_runtime_DAT_planes_verified"] and image.size==(960,640),
@@ -102,34 +111,67 @@ def main():
             for ordinal,(key,_moved) in saved.items():
                 restored=reopened.continue_game(key)
                 stage("bounded_warp_search",ordinal)
-                # Search actual canonical reachable positions, never teleport.
-                # Bound per-origin exploration; missing warp remains explicit.
-                if not counts["admitted_warps"]:
-                    queue=deque([restored]);seen={restored.player_position}
-                    for _ in range(96):
-                        if not queue or counts["admitted_warps"]:break
-                        current=queue.popleft()
-                        for result in attempts(reopened,current):
-                            if not result.resolution.moved:
-                                require(result.session.player_position==current.player_position,
-                                        "blocked position drift")
-                                counts["blocked_moves"]+=1
-                                continue
-                            target=result.session.player_position
-                            if result.resolution.warp_triggered:
-                                if str(target.floor_id) in maps:
-                                    try:
-                                        check_view(reopened,result.session)
-                                    except (ValueError,KeyError):
-                                        continue
-                                    counts["admitted_warps"]+=1
-                                    break
-                                continue
-                            if target not in seen:
-                                seen.add(target);queue.append(result.session)
+                # Prioritize known active source cells, but reach them only by actual
+                # one-cell commands. A bounded search is not a completeness proof.
+                topology=reopened.coordinator.topology
+                sources=tuple(edge.source for edge in topology.legacy_warps
+                              if edge.active and edge.time_token is None and
+                              edge.source.floor_id==restored.player_position.floor_id)
+                serial=count()
+                queue=[]
+                seen={restored.player_position}
+                def enqueue(session):
+                    p=session.player_position
+                    if sources:
+                        distance=min(max(abs(p.x-q.x),abs(p.y-q.y)) for q in sources)
+                        heappush(queue,(distance,next(serial),session))
+                enqueue(restored)
+                expanded=0
+                witness=None
+                while queue and expanded<256 and witness is None:
+                    _,_,current=heappop(queue)
+                    expanded+=1
+                    for result in attempts(reopened,current):
+                        res=result.resolution
+                        if not res.moved:
+                            require(result.session.player_position==current.player_position,
+                                    "blocked position drift")
+                            counts["blocked_moves"]+=1
+                            continue
+                        target=result.session.player_position
+                        if res.warp_triggered:
+                            edge=topology.active_warp_at(res.entered_position)
+                            require(edge is not None and edge.destination==target and
+                                    res.final_position==target and res.encounter_suppressed,
+                                    "canonical warp witness differs from topology")
+                            counts["canonical_warps"]+=1
+                            admission="NOT_SOURCE_READY"
+                            if str(target.floor_id) in maps:
+                                check_view(reopened,result.session)
+                                admission="PRIVATE_FULL_VIEW" if viewport is not None else "PUBLIC_FULL_CROSSWALK"
+                            elif viewport is not None and viewport.map09.supports_partial_floor(target.floor_id):
+                                try:
+                                    check_view(reopened,result.session)
+                                except ValueError as exc:
+                                    if str(exc)!="village exit viewport has an unqualified image":
+                                        raise
+                                    admission="PARTIAL_VIEW_MISSING_IMAGE"
+                                else:
+                                    admission="PRIVATE_PARTIAL_VIEW"
+                            if admission in ("PUBLIC_FULL_CROSSWALK","PRIVATE_FULL_VIEW","PRIVATE_PARTIAL_VIEW"):
+                                counts["admitted_warps"]+=1
+                                if admission.startswith("PRIVATE"):
+                                    counts["private_warp_views"]+=1
+                            witness=dict(source=[res.entered_position.floor_id,res.entered_position.x,res.entered_position.y],
+                                         destination=[target.floor_id,target.x,target.y],visual_admission=admission)
+                            break
+                        if target not in seen:
+                            seen.add(target);enqueue(result.session)
+                warp_witnesses.append(dict(origin_ordinal=ordinal,active_source_count=len(sources),
+                                           expanded=expanded,witness=witness))
                 stage("bounded_warp_search_complete",ordinal)
-                if counts["admitted_warps"]:break
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r1",**counts,
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r2",**counts,
+              warp_witnesses=warp_witnesses,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=False,original_renderer_verified=False,
               original_executable_executed=False),sort_keys=True))
