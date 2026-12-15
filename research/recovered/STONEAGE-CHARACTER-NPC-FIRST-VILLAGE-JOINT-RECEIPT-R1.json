@@ -1,0 +1,128 @@
+{
+  "schema": "stoneage.character-npc.first-village-joint-receipt.r1",
+  "date": "2026-12-15",
+  "basis": "ACTUAL_OWNER_LOCAL_PRIVATE_INPUT_LINUX_TK_XVFB_NOT_NATIVE_RENDERER",
+  "code": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "merged_commit": "6a7fa87c6946e0ac93420a88c1a2f16a8583dfd9",
+    "tree": "c8b3a0586229566970f37ae6530c5d6d82599289",
+    "pr": 909,
+    "pr_head": "6d638fdcac58a6f3bd9c8788fd8c195bec9d2b04",
+    "ci_merge_checkout": "f0cf1ae207aa3cbacc352592db88f640e2f2dc67",
+    "checks_passed": 5,
+    "checks_total": 5,
+    "main_recovery": "success",
+    "code_capsule_artifact_id": 16892909778,
+    "code_capsule_bytes": 6340495,
+    "code_capsule_sha256": "211fb967bfda9ee6bb1fb2114cf675a99edc1cbb96b8ffa805240e1e261ab044",
+    "verified_public_files": 1674
+  },
+  "sources": {
+    "prior_private_bundle": {
+      "bytes": 92701392,
+      "sha256": "e937303a058bbb1568387488085080feba8d2cfdc3054aa7e5719ffdf219d07e",
+      "members": 5998,
+      "crc_errors": 0
+    },
+    "map09": {
+      "bytes": 46844444,
+      "sha256": "d84d0800dd600798769dfb7251a1d7816588ac061ccc27812ac64a37922d4a8a"
+    },
+    "villages": {
+      "bytes": 7596102,
+      "sha256": "b0082942b61e49c9daba7f0f992c420c3670b8b50342d0e495f98ad4e280a047"
+    },
+    "actor": {
+      "bytes": 80308,
+      "sha256": "6a13803254ce5df14aafe10ce14f9aa76e2b968807872e17cbbd3f8333e3b4f1"
+    },
+    "npc_png": {
+      "bytes": 3810,
+      "sha256": "1ed1360f859b50c8ea9efd9a03269e5e2684ff59e9d8b232e60f1cc6b382889c"
+    },
+    "classic_ui": {
+      "bytes": 69329,
+      "sha256": "e91de7e44a524262eb83369c89232939c3be2045fffa9626445864a71a331108"
+    }
+  },
+  "execution": {
+    "exit_code": 0,
+    "elapsed_s": 12.78,
+    "stdout_bytes": 9696,
+    "stdout_sha256": "8f3e1105dedaabf79ba54f0f8716d936fa5cff892bba7d28ec9518dcd55ea727",
+    "birth_views": 4,
+    "ordinary_moves": 4,
+    "blocked_moves": 20,
+    "canonical_warps": 4,
+    "destination_moves": 4,
+    "destination_disk_reopens": 4,
+    "disk_reopens": 4,
+    "independent_server_views": 12,
+    "private_pixel_views": 20,
+    "private_warp_views": 4,
+    "private_destination_move_views": 4,
+    "actual_tk_window_verified": true,
+    "npc_witnesses": [
+      {
+        "cell": [
+          97,
+          43
+        ],
+        "approach": [
+          97,
+          44
+        ],
+        "route": [
+          [
+            97,
+            44
+          ]
+        ],
+        "expanded": 5,
+        "static_allowed": true,
+        "dynamic_allowed": true,
+        "occupancy_consulted": true,
+        "save_reopened": true,
+        "actual_private_tk_click": true
+      },
+      {
+        "cell": [
+          97,
+          46
+        ],
+        "approach": [
+          98,
+          45
+        ],
+        "route": [],
+        "expanded": 1,
+        "static_allowed": true,
+        "dynamic_allowed": true,
+        "occupancy_consulted": true,
+        "save_reopened": true,
+        "actual_private_tk_click": true
+      }
+    ]
+  },
+  "limits": {
+    "modal_payload_intercepted": true,
+    "native_dialogue_window_verified": false,
+    "original_renderer_verified": false,
+    "original_executable_executed": false,
+    "original_same_deployment_verified": false,
+    "latest_windows_private_joint_verified": false,
+    "user_local_launch_verified": false,
+    "npc_complete": false,
+    "map_complete": false,
+    "pet_complete": false,
+    "stage_a_accepted": false,
+    "stage_b_started": false
+  },
+  "stage_review": {
+    "status": "NPC_BOUNDED_REFERENCE_PASS_NEXT_ITEM_STAGE_PROPOSED_NOT_ACTIVE",
+    "current_active_module": "CHARACTER_NPC",
+    "proposed_next": "ITEM_EQUIPMENT_SHOP",
+    "owner_explicit_stage_approval_recorded": false,
+    "receipt": "docs/continuity/STONEAGE-CHARACTER-NPC-STAGE-REVIEW-ITEM-ENTRY-20261215.md"
+  }
+}
