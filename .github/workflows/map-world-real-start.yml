@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_real_start_smoke.py'
+      - 'tools/stoneage_map_world_npc_joint_smoke.py'
+      - 'tools/stoneage_village_npc_reference.py'
+      - 'tools/stoneage_local_application_facade.py'
       - 'tools/stoneage_map_world_start.py'
       - '.github/workflows/map-world-real-start.yml'
   workflow_dispatch:
@@ -23,6 +26,30 @@ jobs:
       - run: python -m pip install Pillow==12.3.0
       - name: Test server viewport exact source and fail-closed behavior
         run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source
+      - name: Export exact public code-only replay capsule
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import ast,hashlib,json,subprocess,zipfile
+          from pathlib import Path
+          tree=ast.parse(Path('tools/stoneage_map_world_portable_build.py').read_text(encoding='utf-8'))
+          data=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='DATA' for t in n.targets))
+          paths=[p for p in subprocess.check_output(['git','ls-files','-z','tools']).decode().split('\0') if p.endswith('.py')]+data
+          subprocess.check_call(['git','diff','--exit-code','HEAD','--','tools',*data])
+          meta={'head':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}']).decode().strip(),'files':{}}
+          with zipfile.ZipFile('/tmp/stoneage-npc-public-replay.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+              for name in sorted(set(paths)):
+                  raw=Path(name).read_bytes()
+                  meta['files'][name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+                  z.writestr(name,raw)
+              z.writestr('replay-source-manifest.json',json.dumps(meta,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npc-public-replay-source
+          path: /tmp/stoneage-npc-public-replay.zip
+          if-no-files-found: error
+          retention-days: 1
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar
       - name: Recover verified preservation bundle

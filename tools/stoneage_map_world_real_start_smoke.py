@@ -21,6 +21,7 @@ from tools.stoneage_recovered25_region_payload import (
     CLIENT_DAT_THREE_PLANE, SERVER_LS2MAP_TWO_PLANE, EVENT_PLANE_PRESENT, EVENT_PLANE_SEPARATE,
 )
 from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_map_world_npc_joint_smoke import verify_village_npcs
 
 REPORT=ROOT/"research/recovered/STONEAGE-MAP09-691-SOURCE-READY-SCENES-R1.json"
 REPORT_SHA="bff796baed613c0308162602038b4f3a23db55f689ac97b9d8f62547550ea193"
@@ -34,6 +35,9 @@ def main():
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn"):
         parser.add_argument("--"+option,type=Path,required=True)
     parser.add_argument("--map09",type=Path)
+    parser.add_argument("--actor-preview",type=Path)
+    parser.add_argument("--npc-preview",type=Path)
+    parser.add_argument("--classic-ui",type=Path)
     parser.add_argument("--village-exit-preview",type=Path)
     parser.add_argument("--village1000-preview",type=Path)
     parser.add_argument("--village3000-preview",type=Path)
@@ -41,6 +45,7 @@ def main():
     a=parser.parse_args()
     require(a.village_exit_preview is None or a.map09 is not None,
             "village supplement requires MAP09")
+    require(a.npc_preview is None or a.map09 is not None,"private NPC Tk requires MAP09")
     raw=REPORT.read_bytes()
     require(sha256(raw).hexdigest()==REPORT_SHA,"public MAP09 receipt identity")
     report=json.loads(raw)
@@ -48,12 +53,13 @@ def main():
     public_keys={int(v) for v in report["qualified_image_aliases"]}
     require(a.map09 is not None or (a.village1000_preview is None and a.village3000_preview is None and a.village_all_preview is None),"village supplements require MAP09")
     server_visual=ServerVillageViewportSource(a.server_map_root)
-    viewport=SourceMapViewport(map09=a.map09,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root) if a.map09 else None
+    viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
                 canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0,
                 destination_payload_views=0,destination_LS2MAP_views=0,destination_moves=0,destination_disk_reopens=0,
                 private_destination_move_views=0,independent_server_views=0)
     warp_witnesses=[]
+    npc_witnesses=[]
     def check_view(facade,session):
         region=facade.read_viewport(session)
         p=region.payload
@@ -215,6 +221,9 @@ def main():
                             arrival_DAT=destination_payload(reopened,result.session)
                             counts["destination_payload_views"]+=1
                             arrival_session=result.session
+                            if ordinal==1:
+                                npc_witnesses=verify_village_npcs(reopened,facade,arrival_session,a.npc_dir,
+                                    viewport=viewport,npc_preview=a.npc_preview,classic_ui=a.classic_ui)
                             admission="NOT_SOURCE_READY"
                             if arrival_DAT["source_kind"]==SERVER_LS2MAP_TWO_PLANE:
                                 counts["destination_LS2MAP_views"]+=1
@@ -276,13 +285,15 @@ def main():
             require(counts["canonical_warps"]==counts["destination_payload_views"]==
                     counts["destination_moves"]==counts["destination_disk_reopens"]==4,
                     "four-village canonical arrival/move/reopen incomplete")
+            require(len(npc_witnesses)==2 and all(row["occupancy_consulted"] and row["save_reopened"] for row in npc_witnesses),
+                    "real village NPC witnesses incomplete")
             require(counts["independent_server_views"]==12,"four village arrival/move/reopen independent server rectangles incomplete")
             if viewport is not None:
                 require(counts["private_warp_views"]==counts["private_destination_move_views"]==4,"four private village views incomplete")
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r5",**counts,
-              warp_witnesses=warp_witnesses,
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r6",**counts,
+              warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
-              actual_tk_window_verified=False,original_renderer_verified=False,
+              actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
               original_executable_executed=False),sort_keys=True))
     finally:
         if viewport is not None:viewport.close()
