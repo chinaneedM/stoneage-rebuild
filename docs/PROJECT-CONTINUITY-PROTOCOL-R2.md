@@ -1,3 +1,16 @@
+# 2026-12-15 当前生效｜人物/NPC 可运行首版
+
+依据用户先整体运行、后细节及阶段冻结提议后的两次“继续”，激活 CHARACTER_NPC（仅本治理候选通过并合入后）。主仓唯一活动写者。PET冻结 ccbd19b6；地图阶段冻结 15cd0d70/tree 7550e1ed，仍供同一游戏运行。原始资料、后续整体联测缺口和回退路径保留；不宣称PET/地图完整。装备、任务、玩法等锁定。详见 [阶段切换](continuity/STONEAGE-CHARACTER-NPC-STAGE-TRANSITION-20261215.md)。
+
+优先在四个可达村庄之一，以来源合格的PC原配置、位置、原文本及图像，接入可见、可接近、可只读交谈的NPC；不造人物或对白，不启用任务奖励/交易。后期社区载体不得冒称早期官方同服。共享世界与存档不另建，旧地图R1只读/R2另存，PET试养档不导入。原版UI优先，未来新作分离。历史各版本由最早年份重新索引，优先复用已有原证据。PC唯一，手游和未证平台不入库、不展示；版权、版本、存档门禁不变。
+
+专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/适用CI，冻结CURRENT仅验身份；WORK按R3启动，CHAT核远端。区分真实素材、源码、Windows冻结与用户实机验收；回执不代替业务验收。统一入口方向见[整合记录](continuity/STONEAGE-UNIFIED-GAME-INTEGRATION-DIRECTION-R1.md)。
+
+<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+
+## 2026-12-15 前一地图活动入口（历史，已被上文取代）
+
 # 2026-12-15 当前生效｜地图可运行首版
 
 用户授权按最优思路推进；明确采用阶段验收与最终整体验收分离。MAP_WORLD唯一活跃，stoneage-rebuild唯一地图写者；PET冻结在ccbd19b6，stoneage-pet保留历史所有权而非活跃写者；NPC及其余锁定。PET已通过公开冻结程序及试养等检查，私人原图联合验收未通过实测，登记至整体验收，不阻塞地图。不得宣称PET完整恢复。详见docs/continuity/STONEAGE-MAP-WORLD-STAGE-TRANSITION-20261215.md。
@@ -12,7 +25,8 @@
 地图阶段审查已准备 NPC 接续，详见 [阶段验收与接入准备](continuity/STONEAGE-MAP-WORLD-STAGE-REVIEW-NPC-ENTRY-20261215.md)。现有真实场景首版通过，最新整包/原版完全复原仍未认证；在明确阶段切换获准且独立治理变更验收之前 MAP_WORLD 保持唯一活跃，NPC 未解锁。优先统一入口 NPC 真实可见与只读对白，不再扩张临时 UI；未启动其他模块。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
-<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+<!-- HISTORICAL-ENTRY-END -->
+
 
 ## 2026-12-15 前一活动入口（历史，已由上文取代）
 

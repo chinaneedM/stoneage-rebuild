@@ -92,17 +92,20 @@ def work_gate(entry, requested=None):
 def module_authority(lock):
     # Ownership of the frozen PET archive is distinct from active development.
     tr = lock["pet"]["authority_transition"]
-    require(lock["npc_locked"] is True and tr["state"] == "ACTIVE" and
+    require(tr["state"] == "ACTIVE" and
             tr["current_writer"] == PET, "authority or module gate differs: reconcile before resume")
     stage = lock.get("active_module_transition")
     if stage is None:
-        require(lock["pet_active"] is True, "missing active module transition")
+        require(lock["pet_active"] is True and lock["npc_locked"] is True, "module gate: missing active module transition")
         return "PET", PET, None
     require(stage["schema"] == "stoneage.module_stage_transition.r1" and
-            lock["pet_active"] is False and stage["active_module"] == "MAP_WORLD" and
-            stage["active_writer"] == MAIN and stage["npc_locked"] is True and
+            lock["pet_active"] is False and stage["active_module"] in ("MAP_WORLD","CHARACTER_NPC") and
+            stage["active_writer"] == MAIN and
             stage["private_pet_runtime_verified"] is False and stage["pet_complete"] is False,
             "inconsistent active module transition")
+    module = stage["active_module"]
+    require(lock["npc_locked"] is (module == "MAP_WORLD") and
+            stage["npc_locked"] is lock["npc_locked"], "NPC lock differs from active module")
     prepared = lock.get("prepared_next_module_transition")
     if prepared is not None:
         # A stage review is not permission to change writers. A separate
@@ -120,10 +123,22 @@ def module_authority(lock):
         pin(prepared["map_checkpoint"], MAIN)
         require(pin(prepared["pet_checkpoint"], PET) == pin(stage["pet_checkpoint"], PET),
                 "prepared stage PET checkpoint differs")
+    if module == "CHARACTER_NPC":
+        require(prepared is not None and
+                stage["owner_authorization_kind"] == "CONTEXTUAL_CONTINUE_AFTER_STAGE_PROPOSAL" and
+                bool(stage["owner_authorization"]) and
+                stage["map_checkpoint"]["status"] == "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE" and
+                pin(stage["map_checkpoint"], MAIN) == pin(prepared["map_checkpoint"], MAIN) and
+                stage["map_complete"] is False and
+                stage["current_private_windows_joint_verified"] is False and
+                stage["user_local_latest_launch_verified"] is False,
+                "NPC activation lacks accepted stage review or promotes final acceptance")
+        sha(stage["prepared_review_commit"])
+        sha(stage["prepared_review_tree"])
     checkpoint = stage["pet_checkpoint"]
     require(checkpoint["status"] == "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED",
             "invalid PET stage checkpoint")
-    return "MAP_WORLD", MAIN, pin(checkpoint, PET)
+    return module, MAIN, pin(checkpoint, PET)
 
 
 def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_scope=None):
@@ -142,7 +157,7 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
     result = {"schema": "STONEAGE-R3-GOVERNANCE-RECOVERY-V1",
               "head": head, "tree": t, "bindings": bindings,
               "archive_bytes": archive_size, "archive_identity": "PASS",
-              "pet_writer": PET, "npc_locked": True,
+              "pet_writer": PET, "npc_locked": lock["npc_locked"],
               "active_module": module, "active_writer": writer,
               "pet_historical_pin": pp, "assets_historical_pin": ap,
               "pet_live": {"status": "NOT_VERIFIED"},
