@@ -60,7 +60,7 @@ class Pet121Year2021BoundedAudit(unittest.TestCase):
             self.assertEqual(a[key], 0)
         self.assertTrue(all(a["negative_controls"].values()))
 
-    def test_player_quest_enemies_temporary_wolves_and_mobile_line(self):
+    def test_player_quest_enemies_temporary_wolves_pc_only(self):
         a = self.a
         s = {x["id"]: x for x in a["sources"]}
         self.assertEqual(len(s), len(a["sources"]))
@@ -72,10 +72,8 @@ class Pet121Year2021BoundedAudit(unittest.TestCase):
         self.assertEqual(autumn["reward_kind"], "REWARD_OBJECT_KIND_UNVERIFIED")
         self.assertIn("牛人布偶", autumn["candidate_reward_labels"])
         self.assertIn("UNVERIFIED", a["source_boundaries"]["tw_legal_authorisation"])
-        self.assertIn("FIRSTPARTY_MOBILE", s["KR2021-MOBILE-MAR-LEVIATHAN"]["grade"])
-        self.assertIn("FIRSTPARTY_MOBILE", s["KR2021-MOBILE-JUN-AQUDON"]["grade"])
-        self.assertIn("FIRSTPARTY_MOBILE", s["KR2021-MOBILE-DEC-MECHA"]["grade"])
-        self.assertIn("29日", s["KR2021-MOBILE-SHUI-DATE-CONFLICT"]["body_date_expression"])
+        self.assertEqual(len(s), 8)
+        self.assertFalse(any(x.get('region') == 'KR_GLOBAL_MOBILE' for x in s.values()))
         self.assertIn("2021", REPORT.read_text(encoding="utf-8"))
         self.assertIn("PET121", (ROOT / "README.md").read_text(encoding="utf-8"))
 
