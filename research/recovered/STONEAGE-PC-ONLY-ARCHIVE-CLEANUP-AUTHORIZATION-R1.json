@@ -1,38 +1,33 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Seventh exact archive cleanup: remove two non-PC derivative source rows and associated mobile/derivative claims in PET105/107/113; preserve original-PC evidence qualifications, year gates and reopen triggers. No writer transfer.",
-  "source_candidate": "5a58d7dd51fb02b54d47e0b2db8b6c258478b8d7",
+  "purpose": "Eighth exact archive cleanup: remove one non-PC source record in PET90 and residual derivative descriptions in PET90–93; retain original PC evidence, qualifications and annual reopening gates. No writer transfer.",
+  "source_candidate": "f2eb49b2a1853600ea7a6c7193f8419d419e0827",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET105-YEAR2015-SIX-REGION-ORIGINAL-PC-PET-SOURCE-BOUNDED-AUDIT-20261118.md",
-      "before": "3e3d98513c834e227bd9ded61e184185a8999b5c",
-      "after": "604369d80e02009318d826ab78ea5070dfaad7fa"
+      "path": "docs/continuity/STONEAGE-PET90-YEAR2012-SIX-REGION-OFFICIAL-PC-SOURCE-BOUNDED-AUDIT-20261118.md",
+      "before": "157e6e7e041764abb9a66cf3f9136787d1d35e9d",
+      "after": "f36aaff14bf41eeae80691f4660bc7b340996117"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET107-TW2016-BEETLE-DUANWU-PLAYER-CLIENT-BOUNDARY-20261118.md",
-      "before": "70c07d9c797d3b25855bfb10681244dca0500154",
-      "after": "1bc67d1a58a830e1a72e61d1ffb098de7b78ecdb"
+      "path": "docs/continuity/STONEAGE-PET93-2013-CN-SNAKE-TW-CLIENT-KR-PC-SOURCE-20261118.md",
+      "before": "c09c17c90e8a6d104e0366cc16827e621436e91f",
+      "after": "5294765c6e1604116f1acc2fb79393bca5757dc5"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET113-YEAR2017-SIX-REGION-ORIGINAL-PC-BOUNDED-AUDIT-20261118.md",
-      "before": "63345e352f4acd4c0378db6ad428aa7ca40b87e1",
-      "after": "77af4f87ae92214597ff315fbdae1bfbbf586dd9"
+      "path": "research/recovered/STONEAGE-PET90-YEAR2012-CN-TW-HKMO-KR-JP-OTHER-BOUNDED-ANNUAL-AUDIT-R1.json",
+      "before": "2a0a61d0060c50d0fceb7ba30cf2a976710b49a4",
+      "after": "88fc5ce58db7beb70290978cd22627b1f68f87a1"
     },
     {
-      "path": "research/recovered/STONEAGE-PET105-YEAR2015-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
-      "before": "e7eaa5aa458fcfc1fabf3aeb010ebfafe63a6478",
-      "after": "58f1c72a4c97894589c472145ba7f2cf2680ec01"
+      "path": "research/recovered/STONEAGE-PET91-YEAR2013-CN-PET-OPERATOR-KR-MOBILE-SCOPE-FIRST-PASS-R1.json",
+      "before": "2d5ed74fcaf8b72a5bb27c3cf6acc77699bcaa56",
+      "after": "53f66314e4598372579d9428e4f6a1b5b0c23a9b"
     },
     {
-      "path": "research/recovered/STONEAGE-PET107-TW2016-BEETLE-DUANWU-2016-SOURCE-GRADES-R1.json",
-      "before": "8fbd4a921b50ac566a6a553263eb9c4fea902f87",
-      "after": "e800be2e118bcfc39524f3d664ea0baa54f637f0"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET113-YEAR2017-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
-      "before": "33efefe4b205fdbe715e072671bce9d73c8a7d25",
-      "after": "9b7b5c8a8a0756a3aa1d8c260d50941e7620e11d"
+      "path": "research/recovered/STONEAGE-PET92-YEAR2013-TW-ORIGINAL-PC-CN-TW-JP-MOBILE-SOURCE-GATES-R1.json",
+      "before": "2e95b3ccf2e031a3bf649310401f497e67f42cce",
+      "after": "85b17456a743b453b8b7c9f08864f6f933299fd5"
     }
   ],
   "allow_other_paths": false,
