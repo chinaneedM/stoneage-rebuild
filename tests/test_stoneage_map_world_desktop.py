@@ -172,6 +172,55 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual(a.map_grid.find_all(),())
         self.assertEqual(self.store.load(SAVE_KEY),raw)
 
+    def test_npc_reference_readonly_near_floor_and_save_boundary(self):
+        from tools.stoneage_village_npc_reference import VillageNpcReference
+        npc=VillageNpcReference(MapPosition(1,1,1),16207,"Fixture","Synthetic text","fixture")
+        a=MapWorldDesktop(self.root,self.facade,self.viewport,radius=2,size=(960,640),
+                          npc_references=(npc,))
+        a.new();a.save()
+        before=self.store.load(SAVE_KEY)
+        self.assertEqual(len(a.canvas.find_withtag("npc_reference")),2)
+        with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as msg:
+            # Adjacent on the current floor. No state change or file write.
+            a._talk_npc(npc)
+            msg.assert_called_once()
+            self.assertEqual(msg.call_args.args[1],"Synthetic text")
+            self.assertEqual(self.store.load(SAVE_KEY),before)
+            self.assertFalse(a.dirty)
+            a.move("e")
+            a.move("e")
+            self.assertEqual(a.session.player_position.floor_id,2)
+            self.assertFalse(a.canvas.find_withtag("npc_reference"))
+            a._talk_npc(npc)
+            msg.assert_called_once()
+            self.assertEqual(self.store.load(SAVE_KEY),before)
+        self.assertFalse(npc.near(MapPosition(1,1,1)))
+        self.assertFalse(npc.near(MapPosition(1,3,3)))
+        self.assertFalse(npc.near(MapPosition(2,1,1)))
+
+    def test_npc_source_exact_digest_and_two_distinct_placements(self):
+        from hashlib import sha256
+        from tools.stoneage_village_npc_reference import load_village_npc_references
+        root=Path(self.temp.name)/"npc"
+        (root/"genout").mkdir(parents=True)
+        blocks=[]
+        for x,y in ((97,43),(97,46)):
+            ref=f"genout/msg_1000_{x}_{y}"
+            (root/ref).write_bytes(b"fixture\n")
+            blocks.append("{\nfloorid=1000\nborncorner="+f"{x},{y},{x},{y}"+
+                          "\ngraphicname=16207\nname=Fixture\ncreatenum=1\ntime=0\n"+
+                          "enemy=npcgen_man|file:"+ref+"\n}\n")
+        raw="".join(blocks).encode("ascii")
+        (root/"genout/1000npc_m.create").write_bytes(raw)
+        with patch("tools.stoneage_village_npc_reference.CREATE_SHA",sha256(raw).hexdigest()), \
+             patch("tools.stoneage_village_npc_reference.TEXT_SHA",sha256(b"fixture\n").hexdigest()):
+            refs=load_village_npc_references(root)
+            self.assertEqual([x.position for x in refs],[MapPosition(1000,97,43),MapPosition(1000,97,46)])
+            self.assertEqual([x.dialogue for x in refs],["fixture","fixture"])
+            (root/refs[0].source_ref).write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError,"digest mismatch"):
+                load_village_npc_references(root)
+
     def test_classic_pack_hash_members_and_dimensions(self):
         from hashlib import sha256
         from io import BytesIO

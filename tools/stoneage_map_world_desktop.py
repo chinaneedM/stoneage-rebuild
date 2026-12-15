@@ -100,12 +100,13 @@ class _PendingMove:
 
 
 class MapWorldDesktop:
-    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None):
+    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=()):
         if not isinstance(facade,LocalApplicationFacade):
             raise TypeError("canonical application facade required")
         self.root=root
         self.facade=facade
         self.viewport=viewport
+        self.npc_references=tuple(npc_references)
         self.radius=radius
         self.size=size
         self.session=None
@@ -390,6 +391,38 @@ class MapWorldDesktop:
         if setter is not None:setter(key,index)
         self.pose_key,self.pose_index=key,index
 
+    def _draw_npc_references(self):
+        # Use the accepted frame rectangle and the current authoritative
+        # player position. No separate world, collision or save state.
+        p=self.session.player_position
+        rectangle=self.frame_receipt["local_reference_rectangle"]
+        for i,npc in enumerate(self.npc_references):
+            if not npc.visible(p,rectangle):
+                continue
+            dx,dy=npc.position.x-p.x,npc.position.y-p.y
+            x=self.size[0]//2+(dx+dy)*32
+            y=self.size[1]//2+(dy-dx)*24
+            if not (24<=x<=self.size[0]-24 and 24<=y<=self.size[1]-24):
+                continue
+            tag=f"npc_reference_{i}"
+            self.canvas.create_oval(x-9,y-18,x+9,y,fill="#e6ca85",
+                                    outline="#392918",tags=("npc_reference",tag))
+            self.canvas.create_text(x,y-28,text="NPC "+npc.name,fill="white",
+                                    tags=("npc_reference",tag))
+            self.canvas.tag_bind(tag,"<Button-1>",lambda event,n=npc:self._talk_npc(n))
+
+    def _talk_npc(self,npc):
+        if not self.ready or self.session is None or self.frame_receipt is None:
+            return
+        p=self.session.player_position
+        if not npc.visible(p,self.frame_receipt["local_reference_rectangle"]):
+            return
+        if not npc.near(p):
+            self.status.set(self._position_label()+" | 请走到 NPC 邻格（参考交互距离）")
+            return
+        messagebox.showinfo(npc.name+" · 原文本参考",npc.dialogue,parent=self.root)
+        self.canvas.focus_set()
+
     def _prepare_frame(self, session):
         region = self.facade.read_viewport(session, radius=self.radius)
         image, receipt = self.viewport.frame(region, session.player_position, size=self.size)
@@ -414,6 +447,7 @@ class MapWorldDesktop:
             self.canvas.delete(item)
         self.session = session
         self.photo, self.frame_receipt = photo, receipt
+        self._draw_npc_references()
         self.summary.set(summary)
         self.details.set(details)
         self._refresh_details_art()
