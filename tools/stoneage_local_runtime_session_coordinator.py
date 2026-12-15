@@ -253,6 +253,7 @@ from tools.stoneage_runtime_occupancy_registry import (
     RuntimeDynamicOccupancyRegistry,
 )
 from tools.stoneage_local_runtime_core import (
+    WorldRegionRequest,
     LOCAL_SESSION_SCHEMA,
     LocalPersistenceStore,
     LocalRuntimeSessionState,
@@ -1788,6 +1789,26 @@ class LocalRuntimeSessionCoordinator:
     ) -> MaterializedWorldRegion:
         session = self._validate_session(session)
         return self.stack.materialize_player_position(session)
+
+    def materialize_viewport(
+        self, session: LocalRuntimeSessionState, *, radius: int = 8
+    ) -> MaterializedWorldRegion:
+        """Read a bounded rectangle around the authoritative current position."""
+        session = self._validate_session(session)
+        if type(radius) is not int or not 0 <= radius <= 16:
+            raise ValueError("viewport radius must be an integer 0..16")
+        p = session.player_position
+        definition = self.topology.maps[p.floor_id]
+        request = WorldRegionRequest(
+            floor_id=p.floor_id, x1=max(0,p.x-radius), y1=max(0,p.y-radius),
+            x2=min(definition.width-1,p.x+radius),
+            y2=min(definition.height-1,p.y+radius),
+            world_profile=session.world_profile,
+        )
+        result = self.stack.materialize_region(request)
+        if result.request != request:
+            raise ValueError("viewport provider returned a different rectangle")
+        return result
 
     def walk_one_cell(
         self,

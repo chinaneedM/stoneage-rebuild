@@ -1,0 +1,26 @@
+name: MAP World viewport R1
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_viewport.py'
+      - 'tools/stoneage_local_application_facade.py'
+      - 'tools/stoneage_local_runtime_session_coordinator.py'
+      - 'tests/test_stoneage_map_world_viewport.py'
+      - 'tests/test_stoneage_local_application_facade.py'
+      - '.github/workflows/map-world-viewport.yml'
+permissions:
+  contents: read
+jobs:
+  viewport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest tests.test_stoneage_map_world_viewport tests.test_stoneage_local_application_facade
