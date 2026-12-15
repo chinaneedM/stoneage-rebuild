@@ -1,28 +1,13 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Fourth exact PC-only cleanup batch: remove four mobile-game source rows and substantive derived report details; retain 21 other source rows without qualification upgrade. No writer transfer.",
-  "source_candidate": "abee6482596b7bdfeb1f3b2e5cb119a58f16e58c",
+  "purpose": "Fifth exact archive cleanup: remove duplicated substantive mobile claims from the global annual queue, without changing year frontier, status, source receipt identifiers or writer authority.",
+  "source_candidate": "4ea50dbd07b8d4a7d6d0f88e2c01a774894d63e1",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET110-YEAR2016-SIX-REGION-ORIGINAL-PC-SOURCE-BOUNDED-AUDIT-20261118.md",
-      "before": "e7ac803e00733cbbfb8aa1d00a093c9edd527d15",
-      "after": "514a0297f47d3b24dafd109847437699d747d24c"
-    },
-    {
-      "path": "docs/continuity/STONEAGE-PET115-YEAR2018-SIX-REGION-CLASSIC-PC-PET-BOUNDED-AUDIT-20261118.md",
-      "before": "f2c0e877a26efef8c90ebc11ad63d28d9c994ba7",
-      "after": "9b3d67f4291c44dde99bef0531298b23053c539b"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET110-YEAR2016-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
-      "before": "6f3e992093e467437f82ef0db62132b4892caae1",
-      "after": "97a3ae990b50317b36b146af36bfeaf0ac4d05cc"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET115-YEAR2018-SIX-REGION-ORIGINAL-PC-PET-SOURCE-AUDIT-R1.json",
-      "before": "a3cad63ab1ac2f9993bcfc9d6dee29a85d5c6b04",
-      "after": "4976f53fc4925ca914afbc55f65342e2457dc0c6"
+      "path": "research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json",
+      "before": "74cd977b39b8043b9c16ca57322b35542921ffc5",
+      "after": "80c38d9b6bee712b409ac583751ef0b4ebe5c2b1"
     }
   ],
   "allow_other_paths": false,
