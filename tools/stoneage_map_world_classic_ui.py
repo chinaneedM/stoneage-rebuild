@@ -11,18 +11,24 @@ from zipfile import ZipFile
 from PIL import Image
 
 PACK_SHA256="6c7971dfdec178993af6fce5ec8be8f4620ac09d2e36d53dfc13683d7490a77f"
+PACK_R2_SHA256="e91de7e44a524262eb83369c89232939c3be2045fffa9626445864a71a331108"
 MENU_IDS=tuple(range(9249,9263))
 DIMENSIONS={9200:(248,240),**{n:(92 if n<9261 else 88,24) for n in MENU_IDS}}
 
 def load_classic_ui(path):
     raw=Path(path).read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=PACK_SHA256:
+    digest=hashlib.sha256(raw).hexdigest()
+    if digest==PACK_SHA256:
+        dimensions=DIMENSIONS
+    elif digest==PACK_R2_SHA256:
+        dimensions={**DIMENSIONS,9192:(272,360)}
+    else:
         raise ValueError("原版界面素材包校验失败")
     result={}
     with ZipFile(BytesIO(raw)) as z:
-        if sorted(z.namelist())!=sorted(f"{n}.png" for n in DIMENSIONS):
+        if sorted(z.namelist())!=sorted(f"{n}.png" for n in dimensions):
             raise ValueError("原版界面素材包目录不符")
-        for n,size in DIMENSIONS.items():
+        for n,size in dimensions.items():
             with Image.open(BytesIO(z.read(f"{n}.png"))) as image:
                 if image.format!="PNG" or image.mode!="RGB" or image.size!=size:
                     raise ValueError("原版界面素材尺寸或格式不符")
