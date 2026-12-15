@@ -85,6 +85,23 @@ class Recovery(unittest.TestCase):
                 r.module_authority(dict(lock,active_module_transition=dict(stage,**{field:bad})))
         with self.assertRaises(ValueError):
             r.module_authority(dict(lock,pet_active=True))
+        review=dict(schema="stoneage.module_stage_review.r1",status="PREPARED_NOT_ACTIVE",
+                    current_module="MAP_WORLD",proposed_next="CHARACTER_NPC",
+                    proposed_writer=r.MAIN,owner_explicit_next_module_approval_recorded=False,
+                    map_complete=False,current_private_windows_joint_verified=False,
+                    user_local_latest_launch_verified=False,
+                    map_checkpoint=dict(repository=r.MAIN,commit="c"*40,tree="d"*40),
+                    pet_checkpoint=dict(repository=r.PET,commit="a"*40,tree="b"*40))
+        self.assertEqual(r.module_authority(dict(lock,prepared_next_module_transition=review)),
+                         (module,writer,checkpoint))
+        for key,bad in (("status","ACTIVE"),("proposed_next","GAMEPLAY_SYSTEM"),
+                        ("owner_explicit_next_module_approval_recorded",True),
+                        ("map_complete",True),("current_private_windows_joint_verified",True)):
+            with self.assertRaises(ValueError):
+                r.module_authority(dict(lock,prepared_next_module_transition=dict(review,**{key:bad})))
+        with self.assertRaises(ValueError):
+            r.module_authority(dict(lock,prepared_next_module_transition=dict(review,
+                pet_checkpoint=dict(repository=r.PET,commit="e"*40,tree="b"*40))))
 
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:

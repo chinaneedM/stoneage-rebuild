@@ -43,6 +43,15 @@ class TwoAxisGovernance(unittest.TestCase):
         self.assertFalse(lock["active_module_transition"]["private_pet_runtime_verified"])
         self.assertFalse(lock["active_module_transition"]["pet_complete"])
         self.assertTrue(lock["npc_locked"])
+        review=d["map_to_npc_stage_review_20261215"]
+        self.assertEqual(review,lock["prepared_next_module_transition"])
+        self.assertEqual(review["status"],"PREPARED_NOT_ACTIVE")
+        self.assertEqual(review["current_module"],"MAP_WORLD")
+        self.assertEqual(review["proposed_next"],"CHARACTER_NPC")
+        self.assertTrue(review["prior_actual_map_stage_verified"])
+        for key in ("current_private_windows_joint_verified","user_local_latest_launch_verified",
+                    "map_complete","owner_explicit_next_module_approval_recorded"):
+            self.assertIs(review[key],False)
         self.assertIn("单一",self.module)
 
     def test_actual_restoration_gate_not_bounded_review(self):
