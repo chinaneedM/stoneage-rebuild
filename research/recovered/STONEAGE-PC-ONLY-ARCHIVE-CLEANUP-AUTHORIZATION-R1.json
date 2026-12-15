@@ -1,21 +1,82 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Twelfth exact archive cleanup: align two frozen PC release reports to already-cleaned PET25/PET26 machine rosters; remove non-PC descriptions, preserve PC sources and evidence grades.",
-  "source_candidate": "112551f2af0865ad2dc257826c5dae25b4bfafa2",
+  "purpose": "Thirteenth exact cleanup. Remove stale product descriptions from seven PC annual records, four reports and PET27. Rebind only the 14 annual and three subordinate source blob fields in the two frozen dependency indexes.",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET25-GLOBAL-OPERATOR-RELEASE-CENSUS-20261115.md",
-      "before": "24372f5e90933b75e2b779e154f89c7654d58625",
-      "after": "75fe6a6431781b318221557cf9579ae0b68faa88"
+      "path": "docs/continuity/STONEAGE-PET122-YEAR2022-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-20261119.md",
+      "before": "733cdd8eccbcfa72c32f0312a650981ccd65e753",
+      "after": "df165a6e0346bba8ac8a3a0b24440c4a6a08e4b6"
     },
     {
-      "path": "docs/continuity/STONEAGE-PET26-JAPAN-TAIWAN-PC-RELEASE-CENSUS-20261115.md",
-      "before": "90940cbbe4020f61acff9637ef9d46036f1238a4",
-      "after": "8397bddee2a7bc796a32294da7063c4a6b05e987"
+      "path": "docs/continuity/STONEAGE-PET123-YEAR2023-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-20261119.md",
+      "before": "796b2c3e14a8e34fdb39d10d03745b6d143fbccc",
+      "after": "592c6157bf8c046464ce8009053a69446a65581c"
+    },
+    {
+      "path": "docs/continuity/STONEAGE-PET94-YEAR2013-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-20261118.md",
+      "before": "f34ffa07dc6e58e515370eb7fbee330d5bdb4cda",
+      "after": "42f397f5584ce78160a374102000c9a0714538eb"
+    },
+    {
+      "path": "docs/continuity/STONEAGE-PET99-YEAR2014-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-20261118.md",
+      "before": "794f0f2f2f279dac60dbfad4685d666a38845cf3",
+      "after": "ac57b8c5befb9575f48210a90b70a3b92aad5f3e"
+    },
+    {
+      "path": "research/pets/PET-ANNUAL-SUBORDINATE-NAMES-R1.json",
+      "before": "7d669bb3bde0e3860a8f52b22dae0f0054a0a87a",
+      "after": "b621dada9e41fa87535ae5f11cea7c49f118a1db"
+    },
+    {
+      "path": "research/pets/PET-FINAL-REVIEW-MATRIX-R1.json",
+      "before": "8a3694119db2c0b83dbe6b0c54fc7d912a8493c6",
+      "after": "9dce4db89929d87b3b248289f07f0a6f54725577"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET105-YEAR2015-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+      "before": "58f1c72a4c97894589c472145ba7f2cf2680ec01",
+      "after": "b094bcdf90c1e39e34d671ace3b078954e72f451"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET113-YEAR2017-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "9b7b5c8a8a0756a3aa1d8c260d50941e7620e11d",
+      "after": "144418de931b523196ca62aa571163a2dc0cc463"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET121-YEAR2021-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "00786470698490fb721e75a09845caaf5c25562b",
+      "after": "0c07561ca1ed4b3f5b26771739e904aea8e0d5c9"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET122-YEAR2022-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "83acbb653c7326759585503f6a65c5f1c5324eb0",
+      "after": "c12034667e39a20e7f895420ede1362c9713f265"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET123-YEAR2023-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "before": "8353f69e8b7cedea26f7b96b0107769b77372752",
+      "after": "23e7a519e08408e65f0b37831ad63746f180c54f"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json",
+      "before": "80c38d9b6bee712b409ac583751ef0b4ebe5c2b1",
+      "after": "0785849efcfa811ded0bece49c3eb39167749840"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET94-YEAR2013-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+      "before": "a3a76b3b73e985c9488e096c76d5c49e07a38c14",
+      "after": "7d54c599e10208db237e7ed72a6e81676e1d35cb"
+    },
+    {
+      "path": "research/recovered/STONEAGE-PET99-YEAR2014-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+      "before": "b37ebcc91628829d441e3f182fc4c9798e886719",
+      "after": "f96666566574b19f1b159f883d787b1cbc6bcd3b"
     }
   ],
   "allow_other_paths": false,
   "allow_new_pet_records": false,
-  "allow_history_rewrite": false
+  "allow_history_rewrite": false,
+  "source_base": "cc68d1b592148743b8b67a56e2991c8eef60b293",
+  "source_candidate_tree": "cc01ac7c7cdd02ffa4349177a4aa37fe98199184"
 }

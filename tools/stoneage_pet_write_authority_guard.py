@@ -40,6 +40,18 @@ def decision(lock, paths):
         return []
     raise ValueError("inconsistent PET authority state")
 
+
+# These frozen dependency indexes also require an exact, accepted BASE manifest.
+# A path alone never authorizes a new transition.
+EXACT_DEPENDENCY_REPINS = {
+    "research/pets/PET-DETAIL-EVIDENCE03-CN2003-GM-ROLE-BRIDGE-R1.json": (
+        "61669bd4f2fd64d5c33852ccc88e18d959a82ac0", "7fe9b7308f3e6fd6c5d457a6273b18e7d329c8af"),
+    "research/pets/PET-ANNUAL-SUBORDINATE-NAMES-R1.json": (
+        "7d669bb3bde0e3860a8f52b22dae0f0054a0a87a", "b621dada9e41fa87535ae5f11cea7c49f118a1db"),
+    "research/pets/PET-FINAL-REVIEW-MATRIX-R1.json": (
+        "8a3694119db2c0b83dbe6b0c54fc7d912a8493c6", "9dce4db89929d87b3b248289f07f0a6f54725577"),
+}
+
 def authorized_cleanup(manifest, blocked, blob_at):
     """An accepted base manifest cannot authorize arbitrary edits or future writes."""
     if manifest.get("schema") != "stoneage.pc-only-archive-cleanup-authorization.r1":
@@ -52,15 +64,9 @@ def authorized_cleanup(manifest, blocked, blob_at):
     if len(by_path)!=len(rows):
         raise ValueError("duplicate archive cleanup path")
     for p,r in by_path.items():
-        # The sole additional exception is an exact, one-time dependency repin
-        # of the frozen historical reward bridge, independently authorized in #868.
-        bridge_repin = (
-            p == "research/pets/PET-DETAIL-EVIDENCE03-CN2003-GM-ROLE-BRIDGE-R1.json"
-            and r.get("before") == "61669bd4f2fd64d5c33852ccc88e18d959a82ac0"
-            and r.get("after") == "7fe9b7308f3e6fd6c5d457a6273b18e7d329c8af"
-        )
+        exact_repin = EXACT_DEPENDENCY_REPINS.get(p) == (r.get("before"), r.get("after"))
         if not (p.startswith("docs/continuity/STONEAGE-PET") or
-                p.startswith("research/recovered/STONEAGE-PET") or bridge_repin) or not owned(p):
+                p.startswith("research/recovered/STONEAGE-PET") or exact_repin) or not owned(p):
             raise ValueError("unexpected archive cleanup path")
         if not all(isinstance(r[k],str) and re.fullmatch("[0-9a-f]{40}",r[k]) for k in ("before","after")) or r["before"]==r["after"]:
             raise ValueError("invalid archive cleanup identity")
@@ -103,25 +109,22 @@ def selftest():
     assert authorized_cleanup(manifest,[p,"research/pets/other.json"],blobs)
     assert authorized_cleanup(manifest,[p],lambda side,path:"c"*40)
     assert authorized_cleanup(manifest,[p],lambda side,path:"b"*40)
-    # Exact bridge repin still requires an independently accepted base manifest.
-    bridge = "research/pets/PET-DETAIL-EVIDENCE03-CN2003-GM-ROLE-BRIDGE-R1.json"
-    before = "61669bd4f2fd64d5c33852ccc88e18d959a82ac0"
-    after = "7fe9b7308f3e6fd6c5d457a6273b18e7d329c8af"
-    assert decision(active, [bridge]) == [bridge]
-    exact = dict(manifest, allowed_changes=[dict(path=bridge, before=before, after=after)])
-    exact_blobs = lambda side, path: before if side == "base" else after
-    assert authorized_cleanup(exact, [bridge], exact_blobs) == []
-    assert authorized_cleanup(exact, [bridge], lambda side, path: after)
-    assert authorized_cleanup(exact, [bridge, "research/pets/other.json"], exact_blobs)
-    for bad in (dict(path="research/pets/other.json", before=before, after=after),
-                dict(path=bridge, before=before, after="c"*40),
-                dict(path=bridge, before="c"*40, after=after)):
-        try:
-            authorized_cleanup(dict(exact, allowed_changes=[bad]), [bad["path"]], exact_blobs)
-        except ValueError as e:
-            assert str(e) == "unexpected archive cleanup path"
-        else:
-            raise AssertionError("unauthorized bridge change accepted")
+    for path, (old, new) in EXACT_DEPENDENCY_REPINS.items():
+        assert decision(active, [path]) == [path]
+        row = dict(path=path, before=old, after=new)
+        scoped = dict(manifest, allowed_changes=[row])
+        pair = lambda side, p: old if side == "base" else new
+        assert authorized_cleanup(scoped, [path], pair) == []
+        assert authorized_cleanup(scoped, [path], lambda side, p: new) == [path]
+        assert authorized_cleanup(scoped, [path, "research/pets/other.json"], pair)
+        for bad in (dict(row, path="research/pets/other.json"),
+                    dict(row, before="0"*40), dict(row, after="0"*40)):
+            try:
+                authorized_cleanup(dict(scoped, allowed_changes=[bad]), [bad["path"]], pair)
+            except ValueError as e:
+                assert str(e) == "unexpected archive cleanup path"
+            else:
+                raise AssertionError("unauthorized dependency change accepted")
     print("PET_AUTHORITY_GUARD_SELFTEST_PASS prepared/active/rollback; shared and governance allowed")
 
 def git(*args):
