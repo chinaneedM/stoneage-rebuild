@@ -8,6 +8,8 @@
 
 用户确认四村仅为功能验证起点，授权弹性调整：基础模块互通后优先批量扩展全部有据地图与传送，再批量填充NPC、宠物、商店、任务；全世界地图复原不可省略，细节后补。
 
+首批NPC已通过真实数据及私人素材Linux Tk联合回放（2/2点击与原对白传递、20视口、四村路线）。参见[验收与装备商店接续准备](continuity/STONEAGE-CHARACTER-NPC-STAGE-REVIEW-ITEM-ENTRY-20261215.md)。建议有界冻结并接续ITEM_EQUIPMENT_SHOP；当前仍CHARACTER_NPC唯一活跃，正式切换需独立门禁。最终全量/Windows/原生行为缺口保留。
+
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
 
