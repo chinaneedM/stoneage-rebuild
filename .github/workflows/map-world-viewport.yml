@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_viewport.py'
+      - 'tools/stoneage_map_actor_preview.py'
+      - 'tests/test_stoneage_map_actor_preview.py'
       - 'tools/stoneage_map09_runtime_source.py'
       - 'tests/test_stoneage_map09_runtime_source.py'
       - 'tools/stoneage_local_application_facade.py'
@@ -25,4 +27,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_viewport tests.test_stoneage_local_application_facade tests.test_stoneage_map09_runtime_source
+      - run: python -m unittest tests.test_stoneage_map_world_viewport tests.test_stoneage_local_application_facade tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_actor_preview

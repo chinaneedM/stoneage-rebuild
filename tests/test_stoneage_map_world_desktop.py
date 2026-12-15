@@ -20,7 +20,9 @@ from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY
 class FixtureViewport:
     def __init__(self):
         self.positions=[]
+        self.poses=[]
         self.fail=False
+    def set_actor_pose(self,key,index):self.poses.append((key,index))
     def frame(self,region,position,*,size):
         self.positions.append(position)
         if self.fail:raise ValueError("fixture missing visual source")
@@ -59,19 +61,34 @@ class DesktopTest(unittest.TestCase):
         self.assertTrue(a.ready)
         self.assertEqual(a.session.player_position,MapPosition(1,0,0))
         self.assertIsNotNone(a.photo)
+        self.assertEqual(self.viewport.poses,[("Down",0)])
         a.move_buttons[7].invoke()  # c: blocked (0,1)
         self.assertEqual(a.session.player_position,MapPosition(1,0,0))
+        self.assertEqual(self.viewport.poses,[("Down",0)])
         a.move_buttons[5].invoke()  # e: (1,0)
         self.assertEqual(a.session.player_position,MapPosition(1,1,0))
         a.move_buttons[5].invoke()  # e: classic overlap warp
         self.assertEqual(a.session.player_position,MapPosition(2,1,1))
         self.assertEqual(self.viewport.positions[-1],MapPosition(2,1,1))
+        self.assertEqual(self.viewport.poses,[("Down",0),("e",0),("e",0)])
         a.save_button.invoke()
         self.assertFalse(a.dirty)
         self.assertIsNotNone(self.store.load(SAVE_KEY))
         reopened=LocalApplicationFacade(LocalRuntimeSessionCoordinator(stack=self.stack,
             persistence=LocalFilesystemPersistenceStore(Path(self.temp.name))))
         self.assertEqual(reopened.continue_game(SAVE_KEY).player_position,MapPosition(2,1,1))
+
+    def test_same_direction_advances_only_after_authoritative_move(self):
+        a=self.app
+        a.new()
+        a.move("e")
+        a.move("c")
+        a.move("c")
+        self.assertEqual(a.session.player_position,MapPosition(1,1,2))
+        self.assertEqual(self.viewport.poses,[("Down",0),("e",0),("c",0),("c",1)])
+        a.save()
+        a.resume()
+        self.assertEqual(self.viewport.poses[-1],("Down",0))
 
     def test_missing_frame_clears_old_pixels_and_disables_commands(self):
         a=self.app
