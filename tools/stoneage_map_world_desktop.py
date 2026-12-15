@@ -98,7 +98,8 @@ class MapWorldDesktop:
             self.canvas.create_image(0,0,anchor="nw",image=self.photo)
             self.frame_receipt=receipt
             self._controls(True)
-            self.status.set(self._position_label()+" | "+notice)
+            suffix=" | 服务器布局参考画面（非原客户端同一性认证）" if receipt.get("server_layout_reference") else ""
+            self.status.set(self._position_label()+" | "+notice+suffix)
             return True
         except Exception as exc:
             self._clear()
