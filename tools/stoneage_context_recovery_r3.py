@@ -99,12 +99,12 @@ def module_authority(lock):
         require(lock["pet_active"] is True and lock["npc_locked"] is True, "module gate: missing active module transition")
         return "PET", PET, None
     require(stage["schema"] == "stoneage.module_stage_transition.r1" and
-            lock["pet_active"] is False and stage["active_module"] in ("MAP_WORLD","CHARACTER_NPC") and
+            lock["pet_active"] is False and stage["active_module"] in ("MAP_WORLD","CHARACTER_NPC","ITEM_EQUIPMENT_SHOP") and
             stage["active_writer"] == MAIN and
             stage["private_pet_runtime_verified"] is False and stage["pet_complete"] is False,
             "inconsistent active module transition")
     module = stage["active_module"]
-    require(lock["npc_locked"] is (module == "MAP_WORLD") and
+    require(lock["npc_locked"] is (module != "CHARACTER_NPC") and
             stage["npc_locked"] is lock["npc_locked"], "NPC lock differs from active module")
     prepared = lock.get("prepared_next_module_transition")
     if prepared is not None:
@@ -123,7 +123,7 @@ def module_authority(lock):
         pin(prepared["map_checkpoint"], MAIN)
         require(pin(prepared["pet_checkpoint"], PET) == pin(stage["pet_checkpoint"], PET),
                 "prepared stage PET checkpoint differs")
-    if module == "CHARACTER_NPC":
+    if module in ("CHARACTER_NPC", "ITEM_EQUIPMENT_SHOP"):
         require(prepared is not None and
                 stage["owner_authorization_kind"] == "CONTEXTUAL_CONTINUE_AFTER_STAGE_PROPOSAL" and
                 bool(stage["owner_authorization"]) and
@@ -135,6 +135,26 @@ def module_authority(lock):
                 "NPC activation lacks accepted stage review or promotes final acceptance")
         sha(stage["prepared_review_commit"])
         sha(stage["prepared_review_tree"])
+    item_review = lock.get("prepared_item_stage_transition")
+    if module == "ITEM_EQUIPMENT_SHOP":
+        require(item_review is not None and
+                item_review["schema"] == "stoneage.module_stage_review.r1" and
+                item_review["status"] == "PREPARED_NOT_ACTIVE" and
+                item_review["current_module"] == "CHARACTER_NPC" and
+                item_review["proposed_next"] == module and
+                item_review["proposed_writer"] == MAIN and
+                item_review["prior_actual_npc_stage_verified"] is True and
+                item_review["owner_explicit_next_module_approval_recorded"] is False and
+                item_review["npc_complete"] is False and stage["npc_complete"] is False and
+                item_review["current_private_windows_joint_verified"] is False and
+                item_review["user_local_latest_launch_verified"] is False and
+                stage["npc_checkpoint"]["status"] == "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE" and
+                pin(stage["npc_checkpoint"], MAIN) == pin(item_review["npc_checkpoint"], MAIN) and
+                pin(stage["map_checkpoint"], MAIN) == pin(item_review["map_checkpoint"], MAIN) and
+                pin(stage["pet_checkpoint"], PET) == pin(item_review["pet_checkpoint"], PET),
+                "item activation lacks accepted NPC stage review or promotes final acceptance")
+    else:
+        require(item_review is None, "item stage review cannot change active module")
     checkpoint = stage["pet_checkpoint"]
     require(checkpoint["status"] == "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED",
             "invalid PET stage checkpoint")
