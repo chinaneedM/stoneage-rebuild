@@ -1,0 +1,73 @@
+import unittest
+from hashlib import sha256
+from io import BytesIO
+from types import SimpleNamespace
+from unittest.mock import patch
+import struct
+import tempfile
+from pathlib import Path
+import zipfile
+from PIL import Image
+from tools.stoneage_map09_runtime_source import Map09RuntimeSource,identity
+from tools.stoneage_map_world_viewport import SourceMapViewport
+from tools.stoneage_recovered25_region_payload import EngineNeutralMapRegion, CLIENT_DAT_THREE_PLANE, EVENT_PLANE_PRESENT
+from tools.stoneage_local_runtime_core import WorldRegionRequest,MaterializedWorldRegion
+from tools.stoneage_singleplayer_domain import MapPosition
+
+
+class SourceTests(unittest.TestCase):
+    def fixture(self):
+        src=Map09RuntimeSource.__new__(Map09RuntimeSource)
+        src._file=None;src._last=None
+        self.addCleanup(src.close)
+        raw=struct.pack("<II12H",2,2,101,2,0,101,0,0,101,0,9,0,0,0)
+        src.maps={"1":dict(source_bytes=len(raw),source_sha256=identity(raw)[1],geometry=[2,2])}
+        dat=BytesIO()
+        with zipfile.ZipFile(dat,"w") as z:z.writestr("1.dat",raw)
+        src._dat=zipfile.ZipFile(dat)
+        image=Image.new("RGBA",(16,16),"red");png=BytesIO();image.save(png,format="PNG");rawpng=png.getvalue()
+        src.records={"101":dict(candidate_PNG_sha256=identity(rawpng)[1],
+            candidate_RGBA_sha256=sha256(image.tobytes()).hexdigest(),width=16,height=16,xoff=0,yoff=0)}
+        arc=BytesIO()
+        with zipfile.ZipFile(arc,"w") as z:z.writestr("tiles/101.png",rawpng)
+        src._zip=zipfile.ZipFile(arc)
+        return src
+
+    def test_wrong_archive_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"bad.zip";path.write_bytes(b"not an admitted archive")
+            with self.assertRaisesRegex(ValueError,"archive identity"):Map09RuntimeSource(path)
+
+    def test_exact_planes_and_png(self):
+        src=self.fixture();w,h,digest,planes=src.floor(1)
+        args=dict(floor_id=1,map_width=w,map_height=h,payload_sha256=digest,
+                  x1=0,y1=0,x2=1,y2=1,tile_ids=planes[0],object_ids=planes[1],event_ids=planes[2])
+        src.verify_region(SimpleNamespace(**args))
+        for bad in (dict(event_ids=(0,0,0,0)),dict(tile_ids=(0,0,0,0)),dict(object_ids=(0,0,0,0)),
+                    dict(payload_sha256="b"*64),dict(x2=2),dict(floor_id=2)):
+            with self.assertRaises(ValueError):src.verify_region(SimpleNamespace(**{**args,**bad}))
+        images,records,_=src.load({101})
+        self.assertEqual(images[101].getpixel((0,0)),(255,0,0,255))
+        with self.assertRaises(ValueError):src.load({102})
+        src.records["101"]["candidate_RGBA_sha256"]="0"*64
+        with self.assertRaisesRegex(ValueError,"pixel identity"):src.load({101})
+
+    def test_viewport_checks_all_planes_before_draw(self):
+        src=self.fixture();w,h,digest,planes=src.floor(1)
+        v=SourceMapViewport.__new__(SourceMapViewport)
+        v.map09=src;v.images={};v.records={}
+        v.pins={"1.dat":(32,digest)};v.ready={"1.dat":{}}
+        p=EngineNeutralMapRegion(floor_id=1,map_width=w,map_height=h,x1=0,y1=0,x2=1,y2=1,
+            tile_ids=planes[0],object_ids=planes[1],event_ids=planes[2],
+            source_kind=CLIENT_DAT_THREE_PLANE,event_plane_status=EVENT_PLANE_PRESENT,payload_sha256=digest)
+        r=MaterializedWorldRegion(WorldRegionRequest(1,0,0,1,1,"test"),p,{"payload_sha256":digest})
+        frame,receipt=v.frame(r,MapPosition(1,0,0),size=(160,120))
+        self.assertEqual(frame.size,(160,120))
+        self.assertTrue(receipt["exact_runtime_DAT_planes_verified"])
+        self.assertFalse(receipt["original_renderer_verified"])
+        from dataclasses import replace
+        bad=MaterializedWorldRegion(r.request,replace(p,event_ids=(0,0,0,0)),r.provenance)
+        with self.assertRaisesRegex(ValueError,"plane differs"):v.frame(bad,MapPosition(1,0,0))
+
+
+if __name__=="__main__":unittest.main()
