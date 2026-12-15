@@ -7,6 +7,7 @@ from PIL import ImageTk
 from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_map_world_classic_ui import load_classic_ui
 
 # Screen directions for the existing (x+y)*32, (y-x)*24 projection.
 DIRECTIONS = {
@@ -75,7 +76,7 @@ class _PendingMove:
 
 
 class MapWorldDesktop:
-    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640)):
+    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None):
         if not isinstance(facade,LocalApplicationFacade):
             raise TypeError("canonical application facade required")
         self.root=root
@@ -133,14 +134,28 @@ class MapWorldDesktop:
         self.menu_area.pack(fill="x",padx=8,pady=(0,4))
         self.classic_menu=ttk.Frame(self.menu_area)
         self.classic_buttons={}
-        for label in CLASSIC_MENU_LABELS:
+        # Hold PhotoImage references for the entire desktop lifetime.
+        self.classic_art={}
+        if classic_ui is not None:
+            self.classic_art={n:ImageTk.PhotoImage(image,master=root)
+                              for n,image in load_classic_ui(classic_ui).items()}
+        for i,label in enumerate(CLASSIC_MENU_LABELS):
             options={"text":label,"state":"disabled","width":7}
             if label=="状况":
                 options["command"]=self.toggle_details
             elif label=="地图":
                 options["command"]=self.toggle_map
-            button=ttk.Button(self.classic_menu,**options)
-            button.pack(side="left",padx=2)
+            if self.classic_art:
+                # Native-size contiguous strip: six 92px buttons plus one 88px.
+                # Only the current reference callbacks and gates are used.
+                options.pop("width")
+                button=tk.Button(self.classic_menu,**options,
+                    image=self.classic_art[9250+2*i],borderwidth=0,
+                    highlightthickness=0,padx=0,pady=0,relief="flat")
+                button.pack(side="left")
+            else:
+                button=ttk.Button(self.classic_menu,**options)
+                button.pack(side="left",padx=2)
             self.classic_buttons[label]=button
         self.details_button=self.classic_buttons["状况"]
         self.map_button=self.classic_buttons["地图"]
@@ -248,6 +263,11 @@ class MapWorldDesktop:
         self.ready=bool(enabled)
         for b in (self.save_button,self.details_button,self.map_button,*self.move_buttons):
             b.configure(state="normal" if enabled else "disabled")
+        if self.classic_art:
+            for i,label in enumerate(CLASSIC_MENU_LABELS):
+                available=enabled and label in ("地图","状况")
+                self.classic_buttons[label].configure(
+                    image=self.classic_art[9249+2*i+(0 if available else 1)])
 
     def _confirm_discard(self):
         return not self.dirty or messagebox.askyesno("未保存的进度","放弃未保存的进度？",default="no",parent=self.root)
