@@ -31,11 +31,11 @@ class Pet100Year2015FirstPass(unittest.TestCase):
         self.assertIn(a["id"],[r["id"] for r in q["yearly_work_queue"][16]["partial_source_review_receipts"]])
         self.assertIn("PET100",REPORT.read_text(encoding="utf-8"))
 
-    def test_six_sources_distinct_grades_and_operator_text_not_native(self):
+    def test_five_sources_distinct_grades_and_operator_text_not_native(self):
         a=self.a
         src=a["sources"]
-        self.assertEqual(len(src),6)
-        self.assertEqual(len(set(s["id"] for s in src)),6)
+        self.assertEqual(len(src),5)
+        self.assertEqual(len(set(s["id"] for s in src)),5)
         cn=next(s for s in src if s["id"].startswith("CN2015"))
         self.assertFalse(cn["original_2015_official_page_acquired"])
         self.assertTrue(cn["direct_html_read"])
@@ -53,19 +53,14 @@ class Pet100Year2015FirstPass(unittest.TestCase):
         later=next(s for s in src if s["id"]=="TW2016-RETRO-2015-QUEST-INDEX")
         self.assertFalse(later["first_release_2015_verified"])
 
-    def test_pc_termination_not_same_as_mobile_termination(self):
+    def test_pc_termination_source_only(self):
         a=self.a
         pc=next(s for s in a["sources"] if s["id"].startswith("KR2015-0821"))
-        mob=next(s for s in a["sources"] if s["id"].startswith("KR2015-0522"))
         self.assertEqual(pc["pc_original_operator"],"NETMARBLE")
         self.assertEqual(pc["pc_close_effective_date_reported"],"2015-08-21")
         self.assertFalse(pc["actual_pc_shutdown_log_verified"])
         self.assertFalse(pc["original_pet_names_or_new_pet_issuance_verified"])
-        self.assertEqual(mob["source_date"],"2015-05-22")
-        self.assertEqual(mob["product_line"],"STONEAGE_MOBILE_NOT_PC")
-        self.assertEqual(mob["planned_close_date"],pc["pc_close_effective_date_reported"])
-        self.assertTrue(mob["grade"].startswith("DIRECT_FIRST_PARTY"))
-        self.assertFalse(mob["pc_pet_evidence"])
+        self.assertFalse(any(s.get('product_line')=='STONEAGE_MOBILE_NOT_PC' for s in a['sources']))
         self.assertTrue(all(a["boundaries"].values()))
 
     def test_original_assets_not_inferred_and_history_preserved(self):

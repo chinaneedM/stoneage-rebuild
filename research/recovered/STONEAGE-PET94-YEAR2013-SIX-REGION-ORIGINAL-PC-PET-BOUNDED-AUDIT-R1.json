@@ -10,7 +10,7 @@
   "source_bounded_only": true,
   "year_source_bounded_closed": true,
   "year_reopenable": true,
-  "source_count": 6,
+  "source_count": 5,
   "source_audit": [
     {
       "id": "TW2013-MAR22-INDEX",
@@ -81,22 +81,6 @@
       "grade": "CONTEMPORANEOUS_FAN_QUEST_GUIDE",
       "finding": "Guide updates pig, antelope, cave, Reir and sixth reincarnation pages; not operator new pet announcement",
       "original_pet_ids_verified": 0
-    },
-    {
-      "id": "JP2013-AUG22-CJIJ-PRIMARY-MOBILE",
-      "url": "https://prtimes.jp/main/html/rd/p/000000021.000007736.html",
-      "date": "2013-08-22",
-      "region": "JP",
-      "grade": "CONTEMPORANEOUS_FIRST_PARTY_CJ_INTERNET_JAPAN_RELEASE",
-      "finding": "CJ Internet Japan licenses StoneAge Mobile sequel for iOS/Android and PLANS autumn 2013 service; NOT re-opening original PC",
-      "product_line": "STONEAGE_MOBILE",
-      "platforms": [
-        "iOS",
-        "Android"
-      ],
-      "first_party": true,
-      "original_pc_relaunch_verified": false,
-      "actual_mobile_launch_verified": false
     }
   ],
   "prior_receipts": [
@@ -157,7 +141,7 @@
     "KR": {
       "region": "KR",
       "version_lane": "NETMARBLE_CJ_ORIGINAL_PC_NOT_MOBILE",
-      "known": "PET93 later PC event chronology lists 2013 Korean Children Day pet bottles, Mammoth cash coupons, Chuseok names and transformation items; PET91 Korean mobile is separate",
+      "known": "PET93 later PC event chronology lists 2013 Korean Children Day pet bottles, Mammoth cash coupons, Chuseok names and transformation items",
       "gap": "No original 2013 Netmarble PC operator notice or original client PET ID and same deployment reward; later calendar not independent first-party",
       "trigger": "KR2013_NETMARBLE_FIRST_PARTY_PC_PET_AND_NATIVE_GRANT",
       "review_status": "SOURCE_BOUNDED_REVIEWED",
@@ -168,9 +152,9 @@
     },
     "JP": {
       "region": "JP",
-      "version_lane": "DIGIPARK_OLD_PC_CLOSED_2010_SEPARATE_CJIJ_MOBILE_2013",
-      "known": "PET90 prior Japanese PC service stopped 2010-02-24; PET94 new CJ Internet Japan 2013-08-22 first-party explicitly plans smartphone sequel",
-      "gap": "No evidence original Japanese PC reopened or issued pets in 2013; 2013 mobile license not original-PC pet evidence",
+      "version_lane": "DIGIPARK_OLD_PC_CLOSED_2010_2013_RESTART_UNVERIFIED",
+      "known": "PET90 prior Japanese PC service stopped 2010-02-24; no authenticated 2013 original PC reopening source.",
+      "gap": "No evidence original Japanese PC reopened or issued pets in 2013",
       "trigger": "JP2013_ORIGINAL_PC_RELAUNCH_AND_PET_OPERATOR_SOURCE_IF_ANY",
       "review_status": "SOURCE_BOUNDED_REVIEWED",
       "historically_complete": false,
@@ -207,14 +191,13 @@
     "six_snake_names_not_six_verified_species": true,
     "korean_cash_items_and_transforms_not_owned_pets": true,
     "honglong_2012_merger_later_claim_not_2013_proof": true,
-    "japanese_2013_firstparty_mobile_not_original_pc": true,
-    "jp_autumn_mobile_planned_not_actual": true,
     "other_region_missing_not_zero": true,
     "original_client_bytes_zero_not_entire_historical_roster_zero": true,
     "source_bounded_review_not_historical_completeness": true,
     "no_paid_carriers": true,
     "no_private_server_as_official": true,
-    "no_public_commercial_assets": true
+    "no_public_commercial_assets": true,
+    "non_pc_source_rows_excluded": true
   },
   "related_prior_source_controls": [
     {
