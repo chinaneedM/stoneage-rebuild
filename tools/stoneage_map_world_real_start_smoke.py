@@ -11,6 +11,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
+from time import monotonic
 from tools.stoneage_map_world_start import make_facade,ROOT
 from tools.stoneage_map_world_viewport import SourceMapViewport
 from tools.stoneage_recovered25_region_payload import CLIENT_DAT_THREE_PLANE
@@ -55,11 +56,18 @@ def main():
             if not facade.coordinator.topology.is_valid_position(q):
                 continue
             yield facade.move_one_cell(session,destination=q)
+    started=monotonic()
+    def stage(name,ordinal=None):
+        print(json.dumps(dict(stage=name,ordinal=ordinal,elapsed_s=round(monotonic()-started,2)),sort_keys=True),flush=True)
     try:
         with tempfile.TemporaryDirectory(prefix="stoneage-world-smoke-") as d:
             a.saves=Path(d)
+            stage("build_verified_stack")
             facade=make_facade(a)
+            stage("verified_stack_ready")
+            saved={}
             for ordinal in range(1,5):
+                stage("birth_start",ordinal)
                 start=facade.new_game(ordinal)
                 check_view(facade,start);counts["birth_views"]+=1
                 moved=None
@@ -74,11 +82,26 @@ def main():
                 check_view(facade,moved);counts["ordinary_moves"]+=1
                 key=f"map-world-smoke-{ordinal}"
                 facade.save_game(key,moved)
-                # New coordinator and on-disk store, not in-memory readback.
-                reopened=make_facade(a)
+                saved[ordinal]=(key,moved)
+                stage("birth_move_save_complete",ordinal)
+            # Rebuild the verified runtime once, independently of the first.
+            # Four saved sessions each reload from disk through a fresh coordinator.
+            stage("independent_verified_stack_rebuild")
+            reopened=make_facade(a)
+            stage("independent_verified_stack_ready")
+            for ordinal,(key,moved) in saved.items():
                 restored=reopened.continue_game(key)
                 require(restored==moved,"actual disk restart state drift")
                 check_view(reopened,restored);counts["disk_reopens"]+=1
+                stage("disk_reopen_complete",ordinal)
+            # Keep optional bounded warp discovery separate from required checks.
+            require(counts["birth_views"]==counts["ordinary_moves"]==counts["disk_reopens"]==4,
+                    "four-origin canonical smoke incomplete")
+            require(counts["blocked_moves"]>0,"no actual collision refusal witness")
+            stage("required_checks_passed")
+            for ordinal,(key,_moved) in saved.items():
+                restored=reopened.continue_game(key)
+                stage("bounded_warp_search",ordinal)
                 # Search actual canonical reachable positions, never teleport.
                 # Bound per-origin exploration; missing warp remains explicit.
                 if not counts["admitted_warps"]:
@@ -104,9 +127,8 @@ def main():
                                 continue
                             if target not in seen:
                                 seen.add(target);queue.append(result.session)
-            require(counts["birth_views"]==counts["ordinary_moves"]==counts["disk_reopens"]==4,
-                    "four-origin canonical smoke incomplete")
-            require(counts["blocked_moves"]>0,"no actual collision refusal witness")
+                stage("bounded_warp_search_complete",ordinal)
+                if counts["admitted_warps"]:break
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r1",**counts,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=False,original_renderer_verified=False,
