@@ -13,6 +13,14 @@ REPORT = (398220, "bff796baed613c0308162602038b4f3a23db55f689ac97b9d8f62547550ea
 DAT_ARCHIVE = (1988312, "c079a1c25bfa11902b69c1f2839058d4fb20f025ef15c93f649f636c7e5f833a")
 
 
+VILLAGE_EXIT = (387808, "a13f59ea61160db82013fedf146af2602168be4487deedfad27f790cf217a899")
+VILLAGE_RECEIPT = "0340ac4fb9501d3ddcfd2eb69bb4ad56deacc912aa9efae2265e9d08aefaf7ed"
+VILLAGE_PINS = {
+    "2000": {"geometry":[150,150],"sha256":"d75231434c69118a518a8d5dd34f266264b8551fe4f2d55a20cdfa11b46584b3"},
+    "4000": {"geometry":[150,150],"sha256":"9d327505c74ccb27b62bcce7259be246c9c4a0477c6ee0fceb78f921e7a0dfa5"},
+}
+
+
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
@@ -23,9 +31,11 @@ def identity(raw):
 
 
 class Map09RuntimeSource:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, village_exit: Path | None = None):
         self._file = Path(path).open("rb")
-        self._zip = self._dat = None
+        self._zip = self._dat = self._village = None
+        self.partial_maps = {}
+        self.village_records = {}
         self._last = None
         try:
             require((self._file.seek(0, 2), self._hash_file()) == ARCHIVE, "MAP09 archive identity")
@@ -45,16 +55,43 @@ class Map09RuntimeSource:
             require(identity(raw) == DAT_ARCHIVE, "MAP09 nested DAT archive identity")
             self._dat = zipfile.ZipFile(BytesIO(raw))
             require(len(self._dat.namelist()) == len(set(self._dat.namelist())) == 955, "MAP09 DAT inventory")
+            if village_exit is not None:
+                self._open_village(village_exit)
         except BaseException:
             self.close()
             raise
+
+    def _open_village(self,path):
+        with Path(path).open("rb") as f:
+            raw=f.read(VILLAGE_EXIT[0]+1)
+        require(identity(raw)==VILLAGE_EXIT,"village exit archive identity")
+        self._village=zipfile.ZipFile(BytesIO(raw))
+        receipt=self._village.read("receipt.json")
+        require(sha256(receipt).hexdigest()==VILLAGE_RECEIPT,"village exit receipt identity")
+        r=json.loads(receipt)
+        require(r["schema"]=="stoneage.map-world.village-exit-source-preflight.r1"
+                and r["map09_archive_sha256"]==ARCHIVE[1] and r["floor_pins"]==VILLAGE_PINS
+                and r["full_floor_admission"] is False and r["actual_warp_execution"] is False
+                and r["native_rendering_verified"] is False,"village exit scope")
+        records=r["new_bitmap_records"]
+        require(len(records)==27 and not set(records)&self.records.keys(),"village exit image inventory")
+        require(len(self._village.namelist())==28 and set(self._village.namelist())==
+                {"receipt.json",*(f"tiles/{k}.png" for k in records)},"village exit archive members")
+        self.partial_maps={k:dict(source_bytes=8+6*v["geometry"][0]*v["geometry"][1],
+                                  source_sha256=v["sha256"],geometry=v["geometry"])
+                           for k,v in VILLAGE_PINS.items()}
+        require(not set(self.partial_maps)&self.maps.keys(),"partial floor cannot replace full source")
+        self.village_records=records
+
+    def supports_partial_floor(self,floor_id):
+        return type(floor_id) is int and str(floor_id) in getattr(self,"partial_maps",{})
 
     def _hash_file(self):
         self._file.seek(0)
         return file_digest(self._file, "sha256").hexdigest()
 
     def close(self):
-        for handle in (self._dat, self._zip, self._file):
+        for handle in (getattr(self,"_village",None),self._dat, self._zip, self._file):
             if handle is not None:
                 handle.close()
         self._last = None
@@ -66,10 +103,12 @@ class Map09RuntimeSource:
         self.close()
 
     def floor(self, floor_id):
-        require(type(floor_id) is int and str(floor_id) in self.maps, "MAP09 floor not source-ready")
+        require(type(floor_id) is int and (str(floor_id) in self.maps or
+                self.supports_partial_floor(floor_id)), "MAP09 floor not source-ready")
         if self._last is not None and self._last[0] == floor_id:
             return self._last[1]
-        row = self.maps[str(floor_id)]
+        row = self.maps.get(str(floor_id))
+        if row is None:row=self.partial_maps[str(floor_id)]
         raw = self._dat.read(f"{floor_id}.dat")
         require(identity(raw) == (row["source_bytes"], row["source_sha256"]), "MAP09 DAT identity")
         w,h = struct.unpack_from("<II", raw)
@@ -86,13 +125,24 @@ class Map09RuntimeSource:
         for expected, actual in zip(planes,(p.tile_ids,p.object_ids,p.event_ids)):
             values=tuple(expected[y*w+x] for y in range(p.y1,p.y2+1) for x in range(p.x1,p.x2+1))
             require(actual == values, "MAP09 runtime plane differs from exact DAT")
+        if self.supports_partial_floor(p.floor_id):
+            # Per-viewport qualification, never full-floor admission.
+            admitted=self.records.keys() | self.village_records.keys()
+            require(all(str(k) in admitted for plane in (p.tile_ids,p.object_ids) for k in plane if k>99),
+                    "village exit viewport has an unqualified image")
 
     def load(self, wanted):
         images, records = {}, {}
         for key in sorted(wanted):
-            require(type(key) is int and str(key) in self.records, "MAP09 image not admitted")
-            row = self.records[str(key)]
-            raw = self._zip.read(f"tiles/{key}.png")
+            require(type(key) is int, "MAP09 image not admitted")
+            extra=getattr(self,"village_records",{})
+            require(str(key) in self.records or str(key) in extra,"MAP09 image not admitted")
+            row=self.records.get(str(key))
+            archive=self._zip
+            if row is None:
+                row=extra[str(key)]
+                archive=self._village
+            raw = archive.read(f"tiles/{key}.png")
             require(sha256(raw).hexdigest() == row["candidate_PNG_sha256"], "MAP09 PNG identity")
             with Image.open(BytesIO(raw)) as image:
                 rgba=image.convert("RGBA")
