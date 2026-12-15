@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.repository_dependency_lock.r1",
-  "status": "OPERATIONAL_CHARACTER_NPC_ACTIVE_PET_MAP_STAGE_FROZEN_PENDING_FINAL_ACCEPTANCE",
+  "status": "OPERATIONAL_ITEM_EQUIPMENT_SHOP_ACTIVE_PET_MAP_NPC_STAGE_FROZEN_PENDING_FINAL_ACCEPTANCE",
   "governance": {
     "repository": "chinaneedM/stoneage-rebuild",
     "main_commit": "def74cf76f612c430378b9372c2a51c868e8e809",
@@ -462,7 +462,7 @@
     "coverage": "R122_R124_R24_R25_AND_STORAGE_PILOT; NOT_FULL_RETROSPECTIVE_INDEX"
   },
   "pet_active": false,
-  "npc_locked": false,
+  "npc_locked": true,
   "library_cleanup_performed": false,
   "active_blockers": [
     {
@@ -509,7 +509,7 @@
   },
   "active_module_transition": {
     "schema": "stoneage.module_stage_transition.r1",
-    "active_module": "CHARACTER_NPC",
+    "active_module": "ITEM_EQUIPMENT_SHOP",
     "active_writer": "chinaneedM/stoneage-rebuild",
     "pet_checkpoint": {
       "repository": "chinaneedM/stoneage-pet",
@@ -523,17 +523,24 @@
       "tree": "7550e1ed8d5cf45c93b2824388e07f42fe49cade",
       "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
     },
-    "npc_locked": false,
+    "npc_locked": true,
     "private_pet_runtime_verified": false,
     "pet_complete": false,
     "map_complete": false,
     "current_private_windows_joint_verified": false,
     "user_local_latest_launch_verified": false,
     "owner_authorization_kind": "CONTEXTUAL_CONTINUE_AFTER_STAGE_PROPOSAL",
-    "owner_authorization": "2026-12-15 用户既有最优思路授权；阶段冻结提议后回复继续，在明确告知按同意处理后再次回复继续。",
-    "prepared_review_commit": "00ccbd395c997d0bf2d694ff82988006231ac6bb",
-    "prepared_review_tree": "c6346621531415897464e68ca1a6491fb548f8f0",
-    "receipt": "docs/continuity/STONEAGE-CHARACTER-NPC-STAGE-TRANSITION-20261215.md"
+    "owner_authorization": "2026-12-15 用户此前授权弹性按最优路线推进；上一轮明确列装备商店为下一施工阶段，本轮回复“继续”，按接续阶段的上下文授权处理，不作为最终验收签字。",
+    "prepared_review_commit": "3e026aea58b4b5e1c2827d87e765591dbadf3a5f",
+    "prepared_review_tree": "05a8d21312f83d8f5c9105e2d3f68319d91dc26a",
+    "receipt": "docs/continuity/STONEAGE-ITEM-EQUIPMENT-SHOP-STAGE-TRANSITION-20261215.md",
+    "npc_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "6a7fa87c6946e0ac93420a88c1a2f16a8583dfd9",
+      "tree": "c8b3a0586229566970f37ae6530c5d6d82599289",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "npc_complete": false
   },
   "prepared_next_module_transition": {
     "schema": "stoneage.module_stage_review.r1",
@@ -558,5 +565,35 @@
     "map_complete": false,
     "owner_explicit_next_module_approval_recorded": false,
     "receipt": "docs/continuity/STONEAGE-MAP-WORLD-STAGE-REVIEW-NPC-ENTRY-20261215.md"
+  },
+  "prepared_item_stage_transition": {
+    "schema": "stoneage.module_stage_review.r1",
+    "status": "PREPARED_NOT_ACTIVE",
+    "current_module": "CHARACTER_NPC",
+    "proposed_next": "ITEM_EQUIPMENT_SHOP",
+    "proposed_writer": "chinaneedM/stoneage-rebuild",
+    "npc_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "6a7fa87c6946e0ac93420a88c1a2f16a8583dfd9",
+      "tree": "c8b3a0586229566970f37ae6530c5d6d82599289",
+      "status": "STAGE_REFERENCE_CANDIDATE_NOT_FINAL_ACCEPTANCE"
+    },
+    "pet_checkpoint": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "ccbd19b689853c7dbc06610f518d127c1ce936cc",
+      "tree": "e09bf4cd136b5ff5fc29cf4d5906debd25905025"
+    },
+    "map_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "15cd0d70a78b0f029c8291dc03868a89eaa518cd",
+      "tree": "7550e1ed8d5cf45c93b2824388e07f42fe49cade",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "prior_actual_npc_stage_verified": true,
+    "npc_complete": false,
+    "current_private_windows_joint_verified": false,
+    "user_local_latest_launch_verified": false,
+    "owner_explicit_next_module_approval_recorded": false,
+    "receipt": "docs/continuity/STONEAGE-CHARACTER-NPC-STAGE-REVIEW-ITEM-ENTRY-20261215.md"
   }
 }

@@ -1,3 +1,16 @@
+# 2026-12-15 当前生效｜装备、道具及商店首版
+
+依据用户既有弹性推进授权及上轮明确下一阶段后的“继续”，本治理候选通过并合入后激活 ITEM_EQUIPMENT_SHOP。主仓唯一活动写者；PET冻结 ccbd19b6，地图冻结 15cd0d70，NPC首版冻结 6a7fa87c（两NPC真实Linux Tk点击/对白传递、四村路线、20视口已验；非全量或Windows最终验收）。保留原始材料、历史差异、缺口与回退；任务、玩法及最终整体验收仍锁定。见[阶段切换](continuity/STONEAGE-ITEM-EQUIPMENT-SHOP-STAGE-TRANSITION-20261215.md).
+
+优先同一游戏内从1000真实逐格往返1001，接近(17,13)武器店，复用已核17项原库存、原图与原文本的来源限定材料；只读库存/物品栏先行，购买复用RULES01正常单件模型，资金和可用格数必须有据，不虚发初始石币。不得将后期保存档称初代官服；不另建游戏或交易引擎，旧档只读/R2另存，原版UI优先。原版PC唯一，手游与未证平台不得入库展示，版权边界不变。
+
+专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/适用CI，冻结CURRENT仅验身份，WORK按R3启动，CHAT核远端。区分私人真实素材、源码、Windows冻结、用户实机和原生历史证明；收据不代替验收。全世界地图与传送批量扩展仍为必做目标，四村仅验证起点；先基础模块互通，再补全内容。阶段冻结不宣称模块完成。
+
+<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+
+## 前一NPC活动入口（历史，已被上文取代）
+
 # 2026-12-15 当前生效｜人物/NPC 可运行首版
 
 依据用户先整体运行、后细节及阶段冻结提议后的两次“继续”，激活 CHARACTER_NPC（仅本治理候选通过并合入后）。主仓唯一活动写者。PET冻结 ccbd19b6；地图阶段冻结 15cd0d70/tree 7550e1ed，仍供同一游戏运行。原始资料、后续整体联测缺口和回退路径保留；不宣称PET/地图完整。装备、任务、玩法等锁定。详见 [阶段切换](continuity/STONEAGE-CHARACTER-NPC-STAGE-TRANSITION-20261215.md)。
@@ -10,8 +23,8 @@
 
 首批NPC已通过真实数据及私人素材Linux Tk联合回放（2/2点击与原对白传递、20视口、四村路线）。参见[验收与装备商店接续准备](continuity/STONEAGE-CHARACTER-NPC-STAGE-REVIEW-ITEM-ENTRY-20261215.md)。建议有界冻结并接续ITEM_EQUIPMENT_SHOP；当前仍CHARACTER_NPC唯一活跃，正式切换需独立门禁。最终全量/Windows/原生行为缺口保留。
 
-<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
-<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+<!-- HISTORICAL-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- HISTORICAL-ENTRY-END -->
 
 ## 2026-12-15 前一地图活动入口（历史，已被上文取代）
 

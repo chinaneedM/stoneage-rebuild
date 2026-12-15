@@ -139,6 +139,39 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             r.module_authority(dict(lock,npc_locked=True))
 
+    def test_item_transition_preserves_all_three_stage_checkpoints(self):
+        from copy import deepcopy
+        root = Path(__file__).resolve().parents[1]
+        lock = json.loads((root / r.LOCK).read_text(encoding="utf-8"))
+        stage = lock["active_module_transition"]
+        self.assertEqual(r.module_authority(lock),
+                         ("ITEM_EQUIPMENT_SHOP", r.MAIN, r.pin(stage["pet_checkpoint"], r.PET)))
+        for key, value in (("npc_complete", True), ("pet_complete", True),
+                           ("map_complete", True), ("npc_locked", False),
+                           ("current_private_windows_joint_verified", True),
+                           ("user_local_latest_launch_verified", True),
+                           ("owner_authorization_kind", ""), ("prepared_review_commit", "short")):
+            bad = deepcopy(lock)
+            bad["active_module_transition"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                r.module_authority(bad)
+        for key, value in (("prior_actual_npc_stage_verified", False),
+                           ("status", "ACTIVE"), ("proposed_next", "QUEST_STORY"),
+                           ("npc_complete", True), ("owner_explicit_next_module_approval_recorded", True)):
+            bad = deepcopy(lock)
+            bad["prepared_item_stage_transition"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                r.module_authority(bad)
+        for key in ("npc_checkpoint", "map_checkpoint", "pet_checkpoint"):
+            bad = deepcopy(lock)
+            bad["prepared_item_stage_transition"][key]["commit"] = "0" * 40
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                r.module_authority(bad)
+        bad = deepcopy(lock)
+        del bad["prepared_item_stage_transition"]
+        with self.assertRaises(ValueError):
+            r.module_authority(bad)
+
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:
             main, pet = Path(d) / "main", Path(d) / "module"
