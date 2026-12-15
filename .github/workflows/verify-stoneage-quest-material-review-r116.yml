@@ -24,12 +24,15 @@ jobs:
       - name: Preserve historical prefixes except the exact R76 PC-only exclusions
         run: |
           python - <<'PY'
+          import hashlib
           import subprocess
           from pathlib import Path
           baseline='1a5bb8d67ab6a4e7189968f53f007c41083a1f63'
           preclean='60594f453dba2e8cb8b5dd9fbda8fb94af1d7380'
-          clean='04cd05f2c3397e911cae49c5598bf55546136'
-          subprocess.run(['git','fetch','--depth=1','origin',baseline,preclean,clean],check=True)
+          for ref in (baseline,preclean):
+              subprocess.run(['git','fetch','--depth=1','origin',ref],check=True)
+          def blob_id(raw):
+              return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
           def read(ref,p):
               return subprocess.check_output(['git','show',ref+':'+p])
           def blob(ref,p):
@@ -44,10 +47,11 @@ jobs:
           current='docs/CURRENT-STATE.md'
           assert Path(current).read_bytes().startswith(read(baseline,current)),current
           for p,(old_blob,new_blob,lo,hi) in exclusions.items():
-              before,after,original=read(preclean,p),read(clean,p),read(baseline,p)
-              assert (blob(preclean,p),blob(clean,p))==(old_blob,new_blob),p
+              before,original=read(preclean,p),read(baseline,p)
+              assert blob(preclean,p)==blob_id(before)==old_blob,p
               assert before.startswith(original) and 0<=lo<hi<=len(original),p
-              assert before[:lo]+before[hi:]==after,p
+              after=before[:lo]+before[hi:]
+              assert blob_id(after)==new_blob,p
               assert after.startswith(original[:lo]+original[hi:]),p
               assert Path(p).read_bytes().startswith(after),p
               # Refuse any further changed byte in the retained historical prefix.
