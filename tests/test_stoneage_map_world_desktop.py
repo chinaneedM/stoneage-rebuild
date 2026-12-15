@@ -1,8 +1,10 @@
 """Real Tk widgets, canonical coordinator and atomic disk saves; synthetic map fixture."""
+from dataclasses import replace
 import tempfile
 import tkinter as tk
 import unittest
 from pathlib import Path
+from threading import Event, get_ident
 from unittest.mock import patch
 from types import SimpleNamespace
 from PIL import Image
@@ -12,9 +14,72 @@ from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSession
 from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_map_collision_model import CollisionDecision
-from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_encounter_frequency_model import EncounterFrequencyState
+from tools.stoneage_singleplayer_domain import (
+    MapPosition, PetSlot, PetActor, PetTemplateId, EnemyVariantId, PetSkill,
+    PetGrowthState, InventorySlot, InventoryItem, ItemTemplateId,
+)
 from tools.stoneage_singleplayer_world import HistoricalMapDefinition,HistoricalWorldTopology,LegacyWarpEdge
-from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY
+from tools.stoneage_map_world_desktop import MapWorldDesktop, SAVE_KEY, LEGACY_SAVE_KEY
+from tools.stoneage_map_world_start import load_with_status
+
+
+class StartupTest(unittest.TestCase):
+    def setUp(self):
+        self.root = tk.Tk()
+        self.addCleanup(self.root.destroy)
+        self.root.withdraw()
+
+    def test_tk_pumps_events_before_worker_returns_and_cleans_up(self):
+        ui = get_ident()
+        release = Event()
+        observations = []
+
+        def ready():
+            observations.append((get_ident(), self.root.title(), len(self.root.winfo_children())))
+            release.set()
+
+        def build():
+            if not release.wait(5):
+                raise TimeoutError("Tk stalled during input verification")
+            return get_ident()
+
+        self.root.after(10, ready)
+        worker = load_with_status(self.root, build)
+        self.assertNotEqual(worker, ui)
+        self.assertEqual(observations, [(ui, "石器时代 · 正在启动", 1)])
+        self.assertEqual(self.root.winfo_children(), [])
+        self.assertFalse(self.root.tk.call("after", "info"))
+
+    def test_cancel_before_ready_does_not_open_game_or_block_ui(self):
+        release, stopped = Event(), Event()
+
+        def build():
+            try:
+                release.wait(5)
+                return object()
+            finally:
+                stopped.set()
+
+        def close():
+            self.root.tk.call(self.root.protocol("WM_DELETE_WINDOW"))
+
+        self.root.after(10, close)
+        try:
+            self.assertIsNone(load_with_status(self.root, build))
+        finally:
+            release.set()
+        self.assertTrue(stopped.wait(5))
+        self.assertEqual(self.root.winfo_children(), [])
+        self.assertFalse(self.root.tk.call("after", "info"))
+
+    def test_runtime_error_propagates_to_launcher(self):
+        def reject():
+            raise ValueError("fixture input rejected")
+
+        with self.assertRaisesRegex(ValueError, "fixture input rejected"):
+            load_with_status(self.root, reject)
+        self.assertEqual(self.root.winfo_children(), [])
 
 
 class FixtureViewport:
@@ -107,5 +172,156 @@ class DesktopTest(unittest.TestCase):
         with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):a.resume()
         self.assertTrue(a.ready)
         self.assertEqual(a.session.player_position,MapPosition(1,0,0))
+
+    def test_old_map_is_read_only_across_warp_and_fresh_reopen(self):
+        # Synthetic existing world. No standalone PET save or private files.
+        original = replace(self.facade.new_game(3), world_flags=frozenset({"test-flag"}))
+        state = original.player_state
+        pet = PetSlot(2)
+        item = InventorySlot(4)
+        state.pets[pet] = PetActor(pet, EnemyVariantId(32), PetTemplateId(9), None,
+                                   {"name":"fixture"}, (PetSkill(7, {}),),
+                                   PetGrowthState(2, 3, 4, 5, 6, 7))
+        state.default_pet_slot = pet
+        state.inventory[item] = InventoryItem(item, ItemTemplateId(88), {"count":2})
+        self.facade.coordinator.occupancy_registry.register_character(
+            object_id="fixture", position=MapPosition(2, 0, 0),
+            overable=False, provenance="fixture")
+        self.facade.save_game(LEGACY_SAVE_KEY, original)
+        source = self.store.load(LEGACY_SAVE_KEY)
+        a = self.app
+        a.resume()
+        self.assertEqual(a.session, original)
+        self.assertIn("facade-test", a.summary.get())
+        self.assertIn("持有宠物 1", a.summary.get())
+        self.assertIn("默认第 3 栏", a.summary.get())
+        self.assertIn("物品 1 格", a.summary.get())
+        self.assertIsNone(self.store.load(SAVE_KEY))
+        a.move("e")
+        a.move("e")
+        a.save_button.invoke()
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.store.load(LEGACY_SAVE_KEY), source)
+        other = LocalApplicationFacade(LocalRuntimeSessionCoordinator(
+            stack=self.stack, persistence=LocalFilesystemPersistenceStore(Path(self.temp.name))))
+        reopened = MapWorldDesktop(self.root, other, FixtureViewport(), radius=1, size=(240,160))
+        reopened.resume()
+        self.assertEqual(reopened.session, replace(original, player_position=MapPosition(2,1,1)))
+        self.assertEqual(reopened.summary.get(), a.summary.get())
+        self.assertIn("fixture", other.coordinator.occupancy_registry.objects)
+        newer = self.store.load(SAVE_KEY)
+        reopened.legacy_button.invoke()
+        self.assertEqual(reopened.session, original)
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=False):
+            reopened.save()
+        self.assertEqual(self.store.load(SAVE_KEY), newer)
+        self.assertEqual(self.store.load(LEGACY_SAVE_KEY), source)
+
+    def test_new_game_needs_explicit_replacement_and_rechecks_after_question(self):
+        a = self.app
+        a.new()
+        a.move("e")
+        a.save()
+        first = self.store.load(SAVE_KEY)
+        a.new()
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=False) as ask:
+            a.save()
+        self.assertEqual(ask.call_count, 1)
+        self.assertEqual(ask.call_args.kwargs["default"], "no")
+        self.assertTrue(a.dirty)
+        self.assertEqual(self.store.load(SAVE_KEY), first)
+
+        def external_change(*args, **kwargs):
+            self.store.save(SAVE_KEY, first + "\n")
+            return True
+
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", side_effect=external_change):
+            a.save()
+        self.assertTrue(a.dirty)
+        self.assertEqual(self.store.load(SAVE_KEY), first + "\n")
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True):
+            a.save()
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.facade.continue_game(SAVE_KEY).player_position, MapPosition(1,0,0))
+
+    def test_invalid_current_never_falls_back_or_destroys_live_session(self):
+        a = self.app
+        a.new()
+        self.facade.save_game(LEGACY_SAVE_KEY, a.session)
+        a.save()
+        a.move("e")
+        previous, frame = a.session, a.photo
+        for bad in ('{', '{"schema":"standalone-pet-fixture"}'):
+            self.store.save(SAVE_KEY, bad)
+            with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True):
+                a.resume()
+            self.assertIn("读档失败", a.status.get())
+            self.assertIs(a.session, previous)
+            self.assertIs(a.photo, frame)
+            self.assertTrue(a.dirty and a.ready)
+            a.save()
+            self.assertIn("别处更改", a.status.get())
+            self.assertEqual(self.store.load(SAVE_KEY), bad)
+
+    def test_rejected_first_frame_restores_occupancy_frequency_pose_and_progress(self):
+        a = self.app
+        a.new()
+        a.save()
+        a.move("e")
+        previous, frame, summary = a.session, a.photo, a.summary.get()
+        c = self.facade.coordinator
+        registry = c.occupancy_registry
+        registry.register_character(object_id="unsaved", position=MapPosition(2,0,0),
+                                    overable=False, provenance="fixture")
+        frequency = c.encounter_frequency = EncounterFrequencyState(7,1,9)
+        self.viewport.fail = True
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True):
+            for action in (a.resume, a.new):
+                action()
+                self.assertIs(c.occupancy_registry, registry)
+                self.assertIs(c.encounter_frequency, frequency)
+                self.assertIn("unsaved", registry.objects)
+                self.assertIs(a.session, previous)
+                self.assertIs(a.photo, frame)
+                self.assertEqual(self.viewport.poses[-1], ("e",0))
+                self.assertEqual(a.summary.get(), summary)
+                self.assertTrue(a.dirty and a.ready)
+        self.viewport.fail = False
+        a.move("e")
+        self.assertEqual(a.session.player_position, MapPosition(2,1,1))
+        a.save()
+        self.assertFalse(a.dirty)
+        self.facade.continue_game(SAVE_KEY)
+        self.assertIn("unsaved", c.occupancy_registry.objects)
+
+    def test_write_failure_keeps_progress_and_old_disk_bytes(self):
+        a = self.app
+        a.new()
+        a.save()
+        original = self.store.load(SAVE_KEY)
+        a.move("e")
+        with patch("tools.stoneage_local_filesystem_persistence.os.replace",
+                   side_effect=OSError("test write failed")):
+            a.save()
+        self.assertTrue(a.ready and a.dirty)
+        self.assertIn("存档失败", a.status.get())
+        self.assertEqual(self.store.load(SAVE_KEY), original)
+        self.assertFalse(list(self.store.root.glob("*.tmp")))
+        a.save()
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.facade.continue_game(SAVE_KEY), a.session)
+
+    def test_rejected_actor_pose_after_move_never_shows_stale_frame(self):
+        a = self.app
+        a.new()
+        with patch.object(self.viewport, "set_actor_pose", side_effect=ValueError("fixture pose")):
+            a.move("e")
+        self.assertEqual(a.session.player_position, MapPosition(1,1,0))
+        self.assertFalse(a.ready)
+        self.assertIsNone(a.photo)
+        self.assertEqual(a.summary.get(), "")
+        a.save()
+        self.assertIsNone(self.store.load(SAVE_KEY))
+
 
 if __name__=="__main__":unittest.main()
