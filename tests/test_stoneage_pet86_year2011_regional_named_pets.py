@@ -29,7 +29,8 @@ class PET86Review(unittest.TestCase):
 
     def test_vip_snow_penguin_and_enhanced_not_species_first(self):
         a = self.a
-        self.assertEqual(len(a["sources"]), 12)
+        self.assertEqual(len(a["sources"]), 11)
+        self.assertNotIn("KRPETIT", {s["id"] for s in a["sources"]})
         self.assertEqual(len(a["named_pet_attestations"]), 30)
         vip = [x["name"] for x in a["named_pet_attestations"] if x["source_id"] == "CNVIP"]
         self.assertEqual(vip, ["戈力多", "戈力拉", "古丁巴拉", "古丁亚拉", "古丁拉尔", "古丁格格"])
