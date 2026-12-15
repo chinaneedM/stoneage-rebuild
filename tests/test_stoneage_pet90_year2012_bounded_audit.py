@@ -66,7 +66,8 @@ class Pet90Year2012(unittest.TestCase):
     def test_taiwan_maintenance_forward_correction(self):
         a = self.a
         s = {x["id"]: x for x in a["source_audit"]}
-        self.assertEqual(len(s), 10)
+        self.assertEqual(len(s), 9)
+        self.assertNotIn("2012-OTHER-MOBILE-AND-SEPARATE-GAME-CONTAMINATION", s)
         tw = s["2012-TW-MAY22-CHANGE-OF-SCHEDULE-ERRATUM"]
         self.assertEqual(tw["old_planned_maintenance"], "2012-05-23")
         self.assertEqual(tw["announced_deferred_start"], "2012-05-24T22:00")
