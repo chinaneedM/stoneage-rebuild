@@ -1,18 +1,13 @@
 {
   "schema": "stoneage.pc-only-archive-cleanup-authorization.r1",
   "user_instruction_date": "2026-12-15",
-  "purpose": "Tenth exact archive cleanup: remove one non-PC source record and related descriptions in PET68; retain nine original PC evidence entries, award and regional reopening gates. No writer transfer.",
-  "source_candidate": "1d9a750cf0dbf83bb27511c06240d10c2b2758e8",
+  "purpose": "Eleventh exact archive cleanup dependency repair: repin one frozen PET68 award bridge after authorized source exclusion; no new PET records or writer transfer.",
+  "source_candidate": "778758d8009917e5ddfd994558ec47f50c24c491",
   "allowed_changes": [
     {
-      "path": "docs/continuity/STONEAGE-PET68-YEAR2003-SOURCE-BOUNDED-PET-AUDIT-20261116.md",
-      "before": "a7346da38841855dace2e12a750842ccfaaf2bc4",
-      "after": "16dab3f5c93aa05fc4cecb07f29c36f24b379422"
-    },
-    {
-      "path": "research/recovered/STONEAGE-PET68-YEAR2003-SOURCE-BOUNDED-AUDIT-R1.json",
-      "before": "f462366e91c607aa940c54799634bc90c7da4d90",
-      "after": "d069ab35aa3ea97832903ca3bf2e2db20aeb3dd9"
+      "path": "research/pets/PET-DETAIL-EVIDENCE03-CN2003-GM-ROLE-BRIDGE-R1.json",
+      "before": "61669bd4f2fd64d5c33852ccc88e18d959a82ac0",
+      "after": "7fe9b7308f3e6fd6c5d457a6273b18e7d329c8af"
     }
   ],
   "allow_other_paths": false,
