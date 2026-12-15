@@ -21,7 +21,7 @@
     "current_git_blob": "c89e0e33537990aa2132b47c40fef49a985a935c",
     "current_bytes": 2709173
   },
-  "source_count": 7,
+  "source_count": 6,
   "sources": [
     {
       "id": "CN2013-01-18-DEEP-RED-CAVE-ITEM-NOT-PET",
@@ -145,20 +145,6 @@
       "claim_only": "活动公布的奖励规则；原服兑换日志、具体PET/物种ID、概率与实际领取未证；两服同名不是一条同版客户端实物",
       "native_client_verified": false,
       "actual_server_reward_verified": false
-    },
-    {
-      "id": "KR2013-10-08-NETMARBLE-MOBILE-DISTINCT",
-      "date_published": "2013-10-08",
-      "region": "KR",
-      "operator": "CJ_E_AND_M_NETMARBLE",
-      "product_line": "STONEAGE_MOBILE_SEPARATE_FROM_ORIGINAL_PC",
-      "version": "MOBILE_PRE_REGISTRATION",
-      "url": "https://zdnet.co.kr/view/?no=20131008114001",
-      "grade": "CONTEMPORANEOUS_KOREAN_PRESS_RELAY_OPERATOR_ANNOUNCEMENT",
-      "pet_name_attestations": [],
-      "source_stated_reward": "预注册计划赠3枚随机宠物蛋，不具名，不可推作原PC1物种/实际发放",
-      "excluded_from_original_pc_roster": true,
-      "native_client_verified": false
     }
   ],
   "named_pc_pet_labels_not_species": 7,
@@ -184,8 +170,8 @@
     "april_reward_items_not_living_pets": true,
     "same_name_cross_version_not_same_build_identity": true,
     "jan18_phoenix_feather_not_pet": true,
-    "korean_2013_mobile_product_not_original_pc": true,
-    "activity_start_claim_not_observed_server_execution": true
+    "activity_start_claim_not_observed_server_execution": true,
+    "pc_only_no_non_pc_game_sources": true
   },
   "region_gaps": {
     "CN": "No authenticated 2013 CINS 2.5/8.5 same-build installer/patch or PET/SPR master; later 2013 months and regional original PC variants remain to review",
@@ -203,5 +189,6 @@
     "JP2013_ORIGINAL_PC1_OPERATOR_RELAUNCH_OR_PET_UPDATE",
     "OTHER2013_LICENSED_PC1_REGION_PET_RELEASE_SOURCE"
   ],
-  "next": "PET92 2013 original PC region/version follow-through; prioritize freely readable authentic client/patch bytes, contemporary first-party TW/HKMO/KR/JP originals and remaining months; year remains NOT_YEAR_AUDITED"
+  "next": "PET92 2013 original PC region/version follow-through; prioritize freely readable authentic client/patch bytes, contemporary first-party TW/HKMO/KR/JP originals and remaining months; year remains NOT_YEAR_AUDITED",
+  "pc_only_scope_review": "2026-12-15: original PC sources retained; non-PC game evidence removed from this current file; historical identifier retained for references."
 }
