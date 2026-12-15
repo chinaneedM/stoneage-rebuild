@@ -179,6 +179,57 @@ class LocalApplicationFacadeTests(unittest.TestCase):
         self.assertEqual(result.session.player_position, MapPosition(1, 1, 0))
         self.assertEqual(result.collision_provider_kind, "TEST_STATIC")
 
+    def test_reference_occupancy_is_additive_and_preserves_old_save(self):
+        from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
+        from tools.stoneage_map_collision_model import CHARACTER
+        from tools.stoneage_local_runtime_save import decode_local_runtime_save
+        old=self.facade.new_game(1)
+        self.facade.save_game("old",old)
+        raw=self.coordinator.persistence.load("old")
+        ref=LiveRuntimeObject("npc-reference:fixture",CHARACTER,MapPosition(1,1,0),True,"fixture")
+        self.facade.initial_reference_objects=(ref,)
+        session=self.facade.continue_game("old")
+        self.assertEqual(self.coordinator.persistence.load("old"),raw)
+        self.assertTrue(self.facade.reference_present(ref.object_id,ref.position))
+        walk=self.facade.move_one_cell(session,destination=ref.position)
+        self.assertTrue(walk.resolution.moved)
+        self.assertIn(ref.object_id,walk.live_occupancy_object_ids)
+        self.assertTrue(walk.dynamic_collision.allowed)
+        self.facade.save_game("new",walk.session)
+        saved=self.coordinator.persistence.load("new")
+        snapshot=decode_local_runtime_save(saved)
+        self.assertEqual(snapshot.occupancy.upserts,(ref,))
+        self.assertEqual(self.facade.continue_game("new").player_position,ref.position)
+        self.assertEqual(self.coordinator.occupancy_registry.objects[ref.object_id],ref)
+        self.assertEqual(self.coordinator.persistence.load("new"),saved)
+        # A later incompatible source must fail closed; restore live registry.
+        previous=self.coordinator.occupancy_registry
+        self.facade.initial_reference_objects=(LiveRuntimeObject(
+            ref.object_id,CHARACTER,ref.position,False,"fixture"),)
+        with self.assertRaisesRegex(ValueError,"conflicts"):
+            self.facade.continue_game("new")
+        self.assertIs(self.coordinator.occupancy_registry,previous)
+        self.assertEqual(self.coordinator.persistence.load("new"),saved)
+        self.facade.initial_reference_objects=(ref,ref)
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            self.facade.new_game(1)
+        self.assertIs(self.coordinator.occupancy_registry,previous)
+
+    def test_reference_occupancy_does_not_bypass_static_collision(self):
+        from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
+        from tools.stoneage_map_collision_model import CHARACTER
+        p=MapPosition(1,1,0)
+        self.facade.initial_reference_objects=(LiveRuntimeObject("fixture",CHARACTER,p,True,"fixture"),)
+        session=self.facade.new_game(1)
+        self.coordinator.stack.collision_router.routed_step_verdict=lambda **kw: SimpleNamespace(
+            decision=CollisionDecision(False,"fixture_static_block"),
+            route=SimpleNamespace(provider_kind="TEST",evidence_class="TEST",
+                                  semantic_profile="TEST",exact_recovered25_binary_proof=None))
+        walk=self.facade.move_one_cell(session,destination=p)
+        self.assertFalse(walk.resolution.moved)
+        self.assertIn("fixture",walk.live_occupancy_object_ids)
+        self.assertFalse(walk.static_collision.allowed)
+
     def test_wrong_coordinator_type_is_rejected(self):
         with self.assertRaisesRegex(
             TypeError,
