@@ -1,4 +1,4 @@
-"""Frozen quest-archive routing audit. No original game execution or public export."""
+"""Frozen quest-archive routing audit with exact R76 exclusion and R102 dependency repair. No original game execution or public export."""
 from __future__ import annotations
 import hashlib
 import json
@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'research/recovered/'
 MANIFEST = PREFIX + 'STONEAGE-QUEST-MATERIAL-INPUTS-R116.json'
 REPORT = PREFIX + 'STONEAGE-QUEST-MATERIAL-REVIEW-R116.json'
-MANIFEST_SHA = '326a25a9cb43b1bba0feb04d0bc4c5e1e9bc9e03152f6cf469525b06a0701827'
+MANIFEST_SHA = '4b0408fb03f00fb7b86f64ddd18a761294c96578c3cdd6a7245a263e1230fe3b'
 HEAD = '1a5bb8d67ab6a4e7189968f53f007c41083a1f63'
 TREE = 'a9becaebf199329327f7bd1bb985de5e61fe787f'
 OVERLAY = PREFIX + 'STONEAGE-QUEST-ORIGIN-SEPARATION-R1.json'

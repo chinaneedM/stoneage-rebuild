@@ -2,7 +2,7 @@
   "schema": "stoneage.material_review_inputs.r102",
   "baseline_commit": "3782b518b1e457024d33f05df11eea4b9d979549",
   "baseline_tree": "f086c47bb2c16f1e48f29deecc44747753c2feac",
-  "scope": "TOP_LEVEL_RECOVERED_JSON_ONLY_FROZEN_BEFORE_R102_NOT_WHOLE_REPOSITORY",
+  "scope": "TOP_LEVEL_RECOVERED_JSON_FROZEN_BEFORE_R102_EXACT_R76_EXCLUSION_NOT_WHOLE_REPOSITORY",
   "files": [
     {
       "path": "research/recovered/JSS-LOGIN-MANUAL-CREATION-CONTRACT-R1.json",
@@ -2787,30 +2787,6 @@
       "bytes": 7032,
       "sha256": "5c98e7f9287c297396d494b99a7fe658824eb2687d1654ce52faabd4de839033",
       "git_blob": "5d1a98763e41f33e627119eba13c7f2b25de5679"
-    },
-    {
-      "path": "research/recovered/STONEAGE-NETMARBLE-JA-WOODY-CI-CANDIDATE-R1.json",
-      "bytes": 6987,
-      "sha256": "fee0f3377b8fe76e258182d2dbbd34432acf2fe9371f78f258dc8947be7f0935",
-      "git_blob": "a154d4fe30c57bca50479a8f28ec1edf82fc5495"
-    },
-    {
-      "path": "research/recovered/STONEAGE-NETMARBLE-JA-WOODY-CI-MAIN-R1.json",
-      "bytes": 6987,
-      "sha256": "fee0f3377b8fe76e258182d2dbbd34432acf2fe9371f78f258dc8947be7f0935",
-      "git_blob": "a154d4fe30c57bca50479a8f28ec1edf82fc5495"
-    },
-    {
-      "path": "research/recovered/STONEAGE-NETMARBLE-JA-WOODY-CUSTODY-R1.json",
-      "bytes": 11730,
-      "sha256": "504c77849f7ac32068f80361f05f69bafa49137dd2fabafb78a9197ed53acb1a",
-      "git_blob": "a74fd4030ebd96e9e5c68fd8608235b7307b8f3a"
-    },
-    {
-      "path": "research/recovered/STONEAGE-NETMARBLE-JA-WOODY-SOURCE-R1.json",
-      "bytes": 8877,
-      "sha256": "c60ce8f0155f3c37f6e5414411b8860b746d45e0e3047ffe82b3df38503b0382",
-      "git_blob": "924c7c2696ce1ac8a40f996928ffbb2902148eaf"
     },
     {
       "path": "research/recovered/STONEAGE-OBJECT-OWNERSHIP-ACCEPTANCE-R1.json",
