@@ -46,12 +46,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn","map09"):
         p.add_argument("--"+option,type=Path,required=True)
+    p.add_argument("--actor-preview",type=Path,help="qualified private TW1 actor preview ZIP")
     p.add_argument("--saves",type=Path,default=default_saves())
     a=p.parse_args()
     root=tk.Tk();root.withdraw()
     viewport=None
     try:
-        viewport=SourceMapViewport(map09=a.map09)
+        viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview)
         facade=make_facade(a)
         app=MapWorldDesktop(root,facade,viewport)
         root.deiconify()

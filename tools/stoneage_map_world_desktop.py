@@ -24,6 +24,8 @@ class MapWorldDesktop:
         self.radius=radius
         self.size=size
         self.session=None
+        self.pose_key="Down"
+        self.pose_index=0
         self.photo=None
         self.frame_receipt=None
         self.dirty=False
@@ -39,7 +41,7 @@ class MapWorldDesktop:
         ttk.Button(toolbar,text="继续游戏",command=self.resume).pack(side="left",padx=3)
         self.save_button=ttk.Button(toolbar,text="存档",command=self.save,state="disabled")
         self.save_button.pack(side="left",padx=3)
-        ttk.Label(root,text="方向键按画面方向移动；Q E Z C 斜向移动｜位置标记为临时占位，非原人物模型").pack(fill="x",padx=8)
+        ttk.Label(root,text="方向键按画面方向移动；Q E Z C 斜向移动｜人物为原图候选预览（未认证原生动作）；未载入素材则显示位置标记").pack(fill="x",padx=8)
         self.canvas=tk.Canvas(root,width=size[0],height=size[1],bg="#11232a",highlightthickness=0)
         self.canvas.pack(padx=8,pady=4)
         self.status=tk.StringVar(value="请选择新游戏或继续游戏")
@@ -79,6 +81,11 @@ class MapWorldDesktop:
         p=self.session.player_position
         return f"地图 {p.floor_id} | 坐标 ({p.x}, {p.y})"
 
+    def _pose(self,key,index):
+        self.pose_key,self.pose_index=key,index
+        setter=getattr(self.viewport,"set_actor_pose",None)
+        if setter is not None:setter(key,index)
+
     def render(self,notice=""):
         self._clear()
         if self.session is None:return False
@@ -104,6 +111,7 @@ class MapWorldDesktop:
         try:
             self.session=self.facade.new_game(int(self.hometown.get()))
             self.dirty=True
+            self._pose("Down",0)
             self.render("新游戏（地图运行预览）")
             self.canvas.focus_set()
         except Exception as exc:
@@ -116,6 +124,7 @@ class MapWorldDesktop:
         try:
             self.session=self.facade.continue_game(SAVE_KEY)
             self.dirty=False
+            self._pose("Down",0)
             self.render("已读取存档")
             self.canvas.focus_set()
         except Exception as exc:
@@ -142,6 +151,10 @@ class MapWorldDesktop:
             self.session=result.session
             if result.resolution.moved:
                 self.dirty=True
+                # Presentation only; blocked moves never advance the pose.
+                # Step-driven preview, not native time-based animation.
+                index=0 if result.resolution.warp_triggered else ((self.pose_index+1)%4 if key==self.pose_key else 0)
+                self._pose(key,index)
                 self.render("地图传送" if result.resolution.warp_triggered else "移动")
             else:
                 self.status.set(self._position_label()+" | 无法移动："+str(result.resolution.blocked_reason))

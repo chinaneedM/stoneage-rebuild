@@ -16,6 +16,7 @@ from tools.stoneage_map08_private_dat_batch import pinned
 from tools.stoneage_map09_batch_scenes import ready_names
 from tools.stoneage_scene21_town1000 import render
 from tools.stoneage_map09_runtime_source import Map09RuntimeSource
+from tools.stoneage_map_actor_preview import ActorPreview
 
 
 def placements(region):
@@ -36,7 +37,7 @@ def placements(region):
 
 class SourceMapViewport:
     """Reuse the pinned private pixel reader; cache admitted images in memory."""
-    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None):
+    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None):
         if (tiles is None) == (map09 is None):
             raise ValueError("select exactly one qualified pixel source")
         self.tiles=Path(tiles) if tiles is not None else None
@@ -44,7 +45,11 @@ class SourceMapViewport:
         self.ready=ready_names(json.loads(META.read_bytes()))
         self.images={}
         self.records={}
+        self.actor=ActorPreview(actor_preview) if actor_preview is not None else None
         self.map09=Map09RuntimeSource(map09) if map09 is not None else None
+
+    def set_actor_pose(self,key,index):
+        if self.actor is not None:self.actor.pose(key,index)
 
     def close(self):
         if getattr(self,"map09",None) is not None:
@@ -83,12 +88,17 @@ class SourceMapViewport:
         cx,cy=size[0]//2,size[1]//2
         origin=[cx-(position.x+position.y)*32,cy-(position.y-position.x)*24]
         frame=render(self.images,self.records,rows,False,True,False,origin,size)
-        # Explicit UI marker, not a player sprite or native occlusion claim.
-        d=ImageDraw.Draw(frame)
-        d.polygon([(cx,cy-7),(cx+7,cy),(cx,cy+7),(cx-7,cy)],fill="white",outline="black")
+        actor=getattr(self,"actor",None)
+        actor_receipt={}
+        if actor is None:
+            # Explicit UI marker when no admitted private actor pack was selected.
+            d=ImageDraw.Draw(frame)
+            d.polygon([(cx,cy-7),(cx+7,cy),(cx,cy+7),(cx-7,cy)],fill="white",outline="black")
+        else:
+            actor_receipt=actor.draw(frame,(cx,cy))
         return frame,dict(floor=p.floor_id,rectangle=(p.x1,p.y1,p.x2,p.y2),
                           payload_sha256=p.payload_sha256,drawn_positions=len(rows),
                           low_nonzero_not_drawn=sum(0<v<=99 for v in p.tile_ids+p.object_ids),
                           exact_runtime_DAT_planes_verified=source is not None,
-                          player_marker_only=True,original_renderer_verified=False,
-                          official_same_deployment_verified=False)
+                          player_marker_only=actor is None,original_renderer_verified=False,
+                          official_same_deployment_verified=False,**actor_receipt)
