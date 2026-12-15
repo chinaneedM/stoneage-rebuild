@@ -63,11 +63,11 @@ class Pet122Year2022SourceBoundedAudit(unittest.TestCase):
             self.assertEqual(a[key], 0)
         self.assertTrue(all(a["negative_controls"].values()))
 
-    def test_taiwan_firsthand_vs_pool_and_2024_retrospective_and_korean_mobile(self):
+    def test_taiwan_firsthand_vs_pool_and_2024_retrospective_pc_only(self):
         a = self.a
         ss = {x["id"]: x for x in a["sources"]}
         self.assertEqual(len(ss), len(a["sources"]))
-        self.assertGreaterEqual(len(ss), 9)
+        self.assertEqual(len(ss), 9)
         tiger = ss["TW2022-JAN29-TIGER-PLAYER-FIRSTHAND"]
         self.assertEqual(tiger["firsthand_reward"]["pet_label"], "莫可")
         self.assertEqual(tiger["firsthand_reward"]["consumed_item"], "銀色虎牙")
@@ -86,10 +86,7 @@ class Pet122Year2022SourceBoundedAudit(unittest.TestCase):
         self.assertFalse(link["actual_file_downloaded"])
         self.assertFalse(link["official_distribution_proved"])
         self.assertIsNone(link["sha256"])
-        mobile = ss["KR2022-FEB07-WORLD-MOBILE-OPERATOR"]
-        self.assertEqual(mobile["product"], "NETMARBLE_STONEAGE_WORLD_MOBILE")
-        self.assertEqual(mobile["announced_new_pet_labels"], ["사루아치"])
-        self.assertEqual(len(mobile["six_star_upgraded_mecha_pets"]), 5)
+        self.assertFalse(any(x.get('region') == 'KR_GLOBAL_MOBILE' for x in ss.values()))
         self.assertIn("2022", REPORT.read_text(encoding="utf-8"))
         self.assertIn("PET122", (ROOT / "docs/STONEAGE-PET-CHRONOLOGICAL-RESTORATION-ORDER-R1.md").read_text(encoding="utf-8"))
         self.assertIn("PET122", (ROOT / "README.md").read_text(encoding="utf-8"))
