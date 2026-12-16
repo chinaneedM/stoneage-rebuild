@@ -71,6 +71,40 @@ class ShopTests(unittest.TestCase):
         self.assertFalse(self.session.player_state.inventory)
         self.assertEqual(self.facade.coordinator.persistence.rows, {})
 
+    def test_live_purchase_source_and_capacity_gate(self):
+        from tools.stoneage_singleplayer_domain import (
+            PlayerState, InventorySlot, InventoryItem, ItemTemplateId,
+        )
+        from tools.stoneage_local_runtime_core import encode_local_runtime_session
+        named=reference(names=True)
+        before=replace(self.session,player_state=replace(self.session.player_state,
+                       character=PlayerState({"gold":130})))
+        raw=encode_local_runtime_session(before)
+        out=named.purchase_at(self.facade,before,RECT,(1,0),0)
+        self.assertTrue(out.purchased)
+        self.assertEqual(out.inventory_slot,0)
+        self.assertEqual(out.session.player_state.character.fields["gold"],65)
+        self.assertEqual(out.session.player_state.inventory[InventorySlot(0)].template_id.value,0)
+        again=named.purchase_at(self.facade,out.session,RECT,(1,0),0)
+        self.assertEqual(again.inventory_slot,1)
+        self.assertEqual(again.session.player_state.character.fields["gold"],0)
+        denied=named.purchase_at(self.facade,again.session,RECT,(1,0),0)
+        self.assertFalse(denied.purchased)
+        self.assertIs(denied.session,again.session)
+        full={InventorySlot(i):InventoryItem(InventorySlot(i),ItemTemplateId(0),{}) for i in range(15)}
+        filled=replace(before,player_state=replace(before.player_state,inventory=full))
+        self.assertFalse(named.purchase_at(self.facade,filled,RECT,(1,0),0).purchased)
+        extra=InventorySlot(15)
+        invalid=replace(before,player_state=replace(before.player_state,
+                        inventory={extra:InventoryItem(extra,ItemTemplateId(0),{})}))
+        for ref,state,facing,item in ((self.ref,before,(1,0),0),
+                (named,self.session,(1,0),0),(named,before,(-1,0),0),
+                (named,before,(1,0),999999),(named,invalid,(1,0),0)):
+            with self.assertRaises(ValueError):
+                ref.purchase_at(self.facade,state,RECT,facing,item)
+        self.assertEqual(encode_local_runtime_session(before),raw)
+        self.assertEqual(self.facade.coordinator.persistence.rows,{})
+
     def test_all_displayed_prices_against_bounded_model_only(self):
         """17 verified rows; synthetic money and one test slot, no UI purchase."""
         from tools.stoneage_local_runtime_core import (

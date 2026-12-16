@@ -231,6 +231,35 @@ class DesktopTest(unittest.TestCase):
         self.assertIsNone(a.shop_table)
         self.assertEqual(self.store.load(SAVE_KEY), before)
 
+    def test_shop_single_buy_and_existing_r2_save(self):
+        from tools.stoneage_singleplayer_domain import PlayerState
+        a=self._shop_app(names=True)
+        p=a.session.player_state
+        fields=dict(p.character.fields)
+        fields["gold"]=130
+        a.session=replace(a.session,player_state=replace(p,character=PlayerState(fields)))
+        self.assertTrue(a.render())
+        a.save()
+        old=self.store.load(SAVE_KEY)
+        self._click_counter(a)
+        self.assertEqual(str(a.shop_buy_button.cget("state")),"normal")
+        a.shop_table.selection_set("0")
+        a.shop_buy_button.invoke()
+        self.assertTrue(a.dirty)
+        self.assertEqual(a.session.player_state.character.fields["gold"],65)
+        self.assertEqual(a.session.player_state.inventory[InventorySlot(0)].template_id.value,0)
+        self.assertIn("1/15",a.shop_balance.get())
+        self.assertEqual(self.store.load(SAVE_KEY),old)
+        a.shop_buy_button.invoke()
+        self.assertEqual(a.session.player_state.character.fields["gold"],0)
+        after=a.session
+        a.shop_buy_button.invoke()
+        self.assertIs(a.session,after)
+        self.assertIn("石币不足",a.status.get())
+        a.save()
+        self.assertEqual(self.facade.continue_game(SAVE_KEY),after)
+        self.assertFalse(a.dirty)
+
     def test_shop_detail_button_reads_selected_offer_without_mutation(self):
         from tools.stoneage_map_world_shop import COUNTER
         a = self._shop_app()
