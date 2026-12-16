@@ -9,6 +9,8 @@ on:
       - 'tools/stoneage_shadowed_branch_fresh_start_dialogue_warp_bridge_probe.py'
       - 'tools/stoneage_map_world_desktop.py'
       - 'tools/stoneage_map_world_start.py'
+      - 'tools/stoneage_map_world_shop.py'
+      - 'research/recovered/STONEAGE-INTEGRATION59-FOUR-VILLAGE-SHOP-120-ORIGINAL-NUMERIC-TW1-PIXEL-CROSSWALK-R1.json'
       - 'tools/stoneage_map_world_bundle.py'
   push:
     branches: ['agent/map-world-portable-windows-*']

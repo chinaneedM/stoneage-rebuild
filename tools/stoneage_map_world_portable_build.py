@@ -8,6 +8,7 @@ import PyInstaller.__main__
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
+    "research/recovered/STONEAGE-INTEGRATION59-FOUR-VILLAGE-SHOP-120-ORIGINAL-NUMERIC-TW1-PIXEL-CROSSWALK-R1.json",
     "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json",
     "game/STONEAGE-RUNTIME-GOLDEN-CONTRACT-R1.json",
     "game/STONEAGE-BATTLEMODEL-RUNTIME-GOLDEN-R1.json",

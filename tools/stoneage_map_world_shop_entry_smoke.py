@@ -3,21 +3,16 @@
 The source files stay owner-local. Report only numeric route and acceptance
 witnesses, never names, original text, map planes, or save contents.
 """
-from dataclasses import dataclass
-from hashlib import sha256
 from heapq import heappop, heappush
 from itertools import count
-from pathlib import Path
 from tools.stoneage_singleplayer_domain import MapPosition
-from tools.stoneage_scene14_room_shop import MEMBERS, IDS, derive
-from tools.stoneage_preserved_item_shop_r44 import INDEX, parse_items
+from tools.stoneage_map_world_shop import (
+    DIRECTION, SHOP, SHOP_DIR, distance, load_first_shop, shop_talk_position,
+)
+from tools.stoneage_scene14_room_shop import IDS
 from tools.stoneage_recovered25_region_payload import CLIENT_DAT_THREE_PLANE, SERVER_LS2MAP_TWO_PLANE
 
 STEPS=((1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1))
-SHOP=MapPosition(1001,17,13)
-# Exact source creation dir=6; fixed descendant CHAR_getDXDY: west=(-1,0).
-SHOP_DIR=6
-DIRECTION=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))
 ENTRY={MapPosition(1000,63,98):MapPosition(1001,10,15),
        MapPosition(1000,63,99):MapPosition(1001,10,15),
        MapPosition(1000,63,100):MapPosition(1001,10,16)}
@@ -30,69 +25,11 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-@dataclass(frozen=True)
-class SourceStockRow:
-    item_id:int
-    name:str
-    raw_cost:int
-    image_alias:int
-    source_row_sha256:str
-
-
 def load_first_shop_stock(npc_dir, client_dat_dir):
-    """Reuse exact SCENE14 source contract; return private in-memory rows."""
-    root=Path(npc_dir).resolve()
-    dat=Path(client_dat_dir).resolve()
-    matches=[p for p in dat.rglob("*") if p.is_file() and p.name.lower()=="1001.dat"]
-    require(len(matches)==1,"shop client DAT not unique")
-    paths={"npc/genout/shop_m.create":root/"genout/shop_m.create",
-           "npc/genout/npcgen.template":root/"genout/npcgen.template",
-           "npc/genout/ss_1001_17_13":root/"genout/ss_1001_17_13",
-           "itemset.txt":root.parent/"itemset.txt",
-           "client-map/1001.dat":matches[0]}
-    members={}
-    for name,path in paths.items():
-        size,digest=MEMBERS[name]
-        with path.open("rb") as f:
-            raw=f.read(size+1)
-        require((len(raw),sha256(raw).hexdigest())==(size,digest),
-                "shop source member identity: "+name)
-        members[name]=raw
-    source=derive(members)
-    require(source["npc"]["direction"]==SHOP_DIR,"shop source direction mismatch")
-    require(source["listed_item_ids"]==IDS and source["listed_defined_count"]==17,
-            "original stock order")
-    rows,total=parse_items(members["itemset.txt"])
-    require(total==13252,"original item table extent")
-    stock=[]
-    for item_id in IDS:
-        _,_,body,fields=rows[item_id]
-        name=fields[INDEX["name"]].decode("cp950",errors="strict")
-        require(bool(name),"original item name missing")
-        stock.append(SourceStockRow(item_id,name,int(fields[INDEX["cost"]]),
-                       int(fields[INDEX["imagenumber"]]),sha256(body).hexdigest()))
-    return tuple(stock)
-
-
-def distance(p,q):
-    return max(abs(p.x-q.x),abs(p.y-q.y))
-
-
-def shop_talk_position(p, npc=SHOP, npc_direction=SHOP_DIR):
-    """Position witness only; two-cell talk also requires player facing NPC.
-
-    Gavin/iriselia ordinary mutually-facing path; Bismarck also has a
-    conditional relaxed branch. Do not confuse window radius 3 with opening.
-    """
-    if p.floor_id!=npc.floor_id or type(npc_direction) is not int or not 0<=npc_direction<8:
-        return None
-    d=distance(p,npc)
-    if d==1:
-        return "ADJACENT"
-    dx,dy=DIRECTION[npc_direction]
-    if d==2 and (p.x,p.y)==(npc.x+2*dx,npc.y+2*dy):
-        return "TWO_CELL_FACE_TO_FACE_POSITION"
-    return None
+    """Retain the strict five-member reader contract for previous callers."""
+    shop = load_first_shop(npc_dir, client_dat_dir)
+    require(shop.source == "ITEMSET", "original shop table required")
+    return shop.stock
 
 
 def route(facade, start, *, near=None, warps=None, limit=12000):
@@ -175,10 +112,57 @@ def replay(facade,start,path,expected,*,warps=None):
     return session
 
 
+def verify_counter_click(facade, session, shop, viewport):
+    """Exercise the real desktop binding. CI has no private viewport pixels."""
+    import tkinter as tk
+    from PIL import Image
+    from tools.stoneage_map_world_desktop import DIRECTIONS, MapWorldDesktop
+
+    class NeutralSurface:
+        def frame(self, region, position, *, size):
+            return Image.new("RGB", size), {"synthetic_background": True}
+
+    root = tk.Tk()
+    try:
+        root.withdraw()
+        app = MapWorldDesktop(root, facade, viewport or NeutralSurface(), shop=shop)
+        app._display(session, app._prepare_frame(session), "商店检查")
+        root.deiconify()
+        root.update()
+        box = app.canvas.bbox("shop_label")
+        require(box is not None, "missing live counter label")
+        x, y = (box[0]+box[2])//2, (box[1]+box[3])//2
+        require(0 <= x < app.size[0] and 0 <= y < app.size[1], "counter outside canvas")
+        app.canvas.event_generate("<Motion>", x=x, y=y)
+        root.update()
+        app.canvas.event_generate("<Button-1>", x=x, y=y)
+        root.update()
+        require(app.ready and app.shop_table is not None and app.shop_table.winfo_ismapped(),
+                "actual Tk counter click failed")
+        require(app.session is session and not app.dirty, "shop click changed session")
+        if shop_talk_position(session.player_position) != "ADJACENT":
+            require(DIRECTIONS[app.pose_key] == (1, 0), "shop player facing")
+        table = app.shop_table
+        values = [tuple(str(table.set(key, c)) for c in ("id", "name", "price"))
+                  for key in table.get_children()]
+        # Independently compare at the exact 1.0 normal rate and no special item.
+        require(values == [(str(r.item_id), r.name or "名称未载入", str(r.raw_cost))
+                           for r in shop.stock], "counter rows, names or prices changed")
+        require(bool(app.canvas.find_withtag("shop_source_art")) == (shop.image is not None),
+                "counter image admission mismatch")
+        app._close_classic_menu()
+        require(app.shop_table is None and not table.winfo_exists(), "counter close failed")
+    finally:
+        root.destroy()
+
+
 def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
-                      maps, server_visual, *, viewport=None):
+                      maps, server_visual, *, viewport=None, private_pack=None,
+                      allow_index=False, check_tk=False):
     require(arrival.player_position.floor_id==1000,"shop route wrong origin")
-    stock=load_first_shop_stock(npc_dir,client_dat_dir)
+    shop = load_first_shop(npc_dir, client_dat_dir, private_pack=private_pack)
+    require(allow_index or shop.source != "INDEX_ONLY", "original shop table required")
+    stock = shop.stock
     require(tuple(row.item_id for row in stock)==tuple(IDS),"read-only stock identity")
     def inspect(session):
         region=facade.read_viewport(session)
@@ -214,9 +198,22 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
     key="shop-entry-smoke"
     facade.save_game(key,near)
     revision=facade.save_revision(key)
+    def inspect_counter(active, session):
+        region = active.read_viewport(session).request
+        rect = region.x1, region.y1, region.x2, region.y2
+        if interaction == "TWO_CELL_FACE_TO_FACE_POSITION":
+            require(not shop.rows_at(active, session, rect, (-1, 0)), "wrong facing admitted")
+        rows = shop.rows_at(active, session, rect, (1, 0))
+        require(rows == tuple((r.item_id, r.name, r.raw_cost) for r in stock),
+                "shop occupancy, names or reference prices")
+        return rows
+    before = inspect_counter(facade, near)
+    if check_tk:
+        verify_counter_click(facade, near, shop, viewport)
     restored=reopened.continue_game(key)
     require(restored==near and reopened.save_revision(key)==revision,
             "shop room disk reopen mismatch")
+    require(inspect_counter(reopened, restored) == before, "shop view changed after restart")
     returned,c,n3=route(facade,near,warps=EXIT)
     returned=replay(facade,near,c,returned,warps=EXIT)
     returned_kind=inspect(returned)
@@ -229,9 +226,14 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 approach_distance=distance(near.player_position,SHOP),
                 approach_position_rule=interaction,shop_npc_direction=SHOP_DIR,
                 required_player_direction=2 if interaction=="TWO_CELL_FACE_TO_FACE_POSITION" else None,
-                player_facing_applied=False,original_talk_executed=False,
+                player_facing_applied=check_tk and interaction=="TWO_CELL_FACE_TO_FACE_POSITION",
+                original_talk_executed=False,
                 room_payload_kind=entered_kind,return_payload_kind=returned_kind,
                 stock_ids=[row.item_id for row in stock],stock_count=len(stock),
-                actual_original_stock_read=True,independent_disk_reopen=True,
+                actual_original_stock_read=shop.source!="INDEX_ONLY",independent_disk_reopen=True,
+                stock_source=shop.source, names_verified=sum(bool(r.name) for r in stock),
+                numeric_index_verified=len(before), live_counter_reload=True,
+                private_counter_image_verified=shop.image is not None,
+                synthetic_background=check_tk and viewport is None,
                 private_viewports_verified=viewport is not None,
-                shop_window_verified=False,transaction_verified=False)
+                shop_window_verified=check_tk,transaction_verified=False)

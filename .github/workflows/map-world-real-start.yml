@@ -5,12 +5,17 @@ on:
     paths:
       - 'tools/stoneage_map_world_real_start_smoke.py'
       - 'tools/stoneage_map_world_npc_joint_smoke.py'
+      - 'tools/stoneage_map_world_desktop.py'
       - 'tools/stoneage_map_world_shop_entry_smoke.py'
       - 'tools/stoneage_village_npc_reference.py'
       - 'tools/stoneage_local_application_facade.py'
       - 'tools/stoneage_map_world_start.py'
+      - 'tools/stoneage_map_world_shop.py'
+      - 'research/recovered/STONEAGE-INTEGRATION59-FOUR-VILLAGE-SHOP-120-ORIGINAL-NUMERIC-TW1-PIXEL-CROSSWALK-R1.json'
       - 'tools/stoneage_map_world_initial_stone.py'
       - 'tests/test_stoneage_map_world_initial_stone.py'
+      - 'tests/test_stoneage_map_world_shop.py'
+      - 'tests/test_stoneage_map_world_shop_entry.py'
       - '.github/workflows/map-world-real-start.yml'
   workflow_dispatch:
 permissions:
@@ -28,7 +33,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
       - name: Test server viewport exact source and fail-closed behavior
-        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone
+        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop
       - name: Export exact public code-only replay capsule
         run: |
           set -euo pipefail
@@ -54,7 +59,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - name: Install extractor
-        run: sudo apt-get update && sudo apt-get install -y unar
+        run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth
       - name: Recover verified preservation bundle
         run: |
           set -euo pipefail
@@ -117,4 +122,4 @@ jobs:
           M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
-          python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --shop-entry
+          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --shop-entry --shop-tk
