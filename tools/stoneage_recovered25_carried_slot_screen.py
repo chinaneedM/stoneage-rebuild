@@ -1,0 +1,95 @@
+"""Hash-gated static carried-slot screen for preserved mixed25.
+Numeric operands are candidates, not proven capacity or official deployment.
+No original executable or full disassembly is emitted.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from tools.stoneage_recovered25_shop_price_binary_screen import parse_disassembly
+from tools.stoneage_world37_capture_required_table import EXE_EXPECTED_SHA
+
+EXE_BYTES = 1897867
+REQUIRED = {"_NPC_SetNewItem": 0x49c7c0,
+            "_CHAR_addItemSpecificItemIndex": 0x475d50}
+OPTIONAL = ("_CHAR_findEmptyItemBox", "_CHAR_findEmptyItemBoxFromChar",
+            "_CHAR_getItemIndex", "_CHAR_setItemIndex",
+            "_CheckCharMaxItem", "_CheckCharMaxItemChar")
+DIRECT = re.compile(r"^call\s+([0-9a-f]+)\s+<([^>]+)>$", re.I)
+BRANCH = re.compile(r"^j[a-z]+\s+([0-9a-f]+)(?:\s+<[^>]+>)?$", re.I)
+IMM = re.compile(r"(?:0x[0-9a-f]+|[0-9]+)$", re.I)
+
+
+def summarize(functions):
+    by_name = {}
+    for fn in functions:
+        by_name.setdefault(fn["symbol"], []).append(fn)
+    result = {}
+    for name in (*REQUIRED, *OPTIONAL):
+        candidates = by_name.get(name, [])
+        if len(candidates) != 1:
+            if name in REQUIRED or len(candidates) > 1:
+                raise ValueError("missing or ambiguous symbol: " + name)
+            result[name] = {"status": "SYMBOL_NOT_FOUND"}
+            continue
+        fn = candidates[0]
+        ins = fn["instructions"]
+        if (not ins or ins[0][0] != fn["va"]
+                or len({a for a, _ in ins}) != len(ins)
+                or (name in REQUIRED and fn["va"] != REQUIRED[name])):
+            raise ValueError("function entry/instruction identity drift: " + name)
+        prefix = ins[:100 if name == "_NPC_SetNewItem" else 96]
+        calls, branches, immediates = [], [], []
+        for addr, line in prefix:
+            direct = DIRECT.fullmatch(line)
+            if direct:
+                calls.append([hex(addr), hex(int(direct[1], 16)), direct[2]])
+            jump = BRANCH.fullmatch(line)
+            if jump:
+                target = int(jump[1], 16)
+                branches.append([hex(addr), line.split()[0], hex(target), target < addr])
+            op = line.split(None, 1)
+            if (len(op) == 2 and op[0] in ("cmp", "mov", "add", "sub", "test", "and")
+                    and "," in op[1]):
+                left, right = (v.strip() for v in op[1].rsplit(",", 1))
+                if IMM.fullmatch(right):
+                    number = int(right, 16 if right.lower().startswith("0x") else 10)
+                    if number <= 255 or number == 0xffffffff:
+                        immediates.append([hex(addr), op[0], left, number])
+        result[name] = {"status": "DECODED_CANDIDATES", "entry": hex(fn["va"]),
+                        "instruction_count": len(ins),
+                        "trace_sha256": hashlib.sha256(json.dumps(ins,separators=(",", ":")).encode()).hexdigest(),
+                        "prefix_instruction_count": len(prefix),
+                        "direct_calls": calls, "branches": branches,
+                        "small_immediate_operands": immediates}
+    return {"schema": "stoneage.recovered25.carried_slot_screen.r1",
+            "exe_sha256": EXE_EXPECTED_SHA, "functions": result,
+            "carried_capacity": None, "physical_first_slot": None,
+            "allocation_replayed": False, "shop_count_replayed": False,
+            "native_server_execution": False, "official_deployment_verified": False,
+            "qualification": "STATIC_CANDIDATES_REQUIRE_DATAFLOW_REVIEW"}
+
+
+def screen(path):
+    path = Path(path)
+    raw = path.read_bytes()
+    if (len(raw), hashlib.sha256(raw).hexdigest()) != (EXE_BYTES, EXE_EXPECTED_SHA):
+        raise ValueError("recovered25 executable identity mismatch")
+    decoded = subprocess.check_output(
+        ["objdump", "-d", "-Mintel", "--no-show-raw-insn", str(path)],
+        text=True, errors="replace", timeout=60)
+    return summarize(parse_disassembly(decoded))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--exe", type=Path, required=True)
+    args = p.parse_args()
+    print(json.dumps(screen(args.exe), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

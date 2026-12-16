@@ -1,0 +1,7 @@
+# 2026-12-16 | Same-carrier carried-slot static screen candidate
+
+Base bbb39df37a1486a4da37013607f5b12282f05e7b / tree 5534de23ed4017459381c3c077780caf1457fab2; #918 all eight candidate checks passed, merged; PET ccbd19b6 frozen. Prior same-carrier charge replay run 47826643001 at 51ef643ed2bb92b919468a5c5653e4beb7d349b8 succeeded, artifact 16062946766 API metadata (not reread) expires 2026-12-21. Its insertion callback is stubbed; no capacity conclusion.
+
+Reuse the existing MAP World actual recovered25 start job's verified archive extraction, not a second archive download. Add a whole-byte size/SHA-gated read-only objdump screen for the exact mixed25 server member, two pinned function entry identities and optional allocation/limit symbols. Retain trace digests, bounded direct-call/branch/immediate metadata only, no original binary or full disassembly. Negative controls use synthetic disassembly and wrong binary. CI has not yet run. Numeric operands do not prove count, offset or allocation; absent/ambiguous symbol is not proof of absence. No live purchase, equip, migration, original deployment or owner-device claim. Frozen CURRENT and PET unchanged.
+
+NEXT inspect actual report and prove the shop count and first insertion dataflow together, preferably using a bounded independent replay with explicit fixtures; if ambiguous, continue source-supported other item/equipment breadth. Do not promote this screen to capacity authorization.
