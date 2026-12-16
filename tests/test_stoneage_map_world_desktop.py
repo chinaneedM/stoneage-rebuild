@@ -231,6 +231,31 @@ class DesktopTest(unittest.TestCase):
         self.assertIsNone(a.shop_table)
         self.assertEqual(self.store.load(SAVE_KEY), before)
 
+    def test_shop_detail_button_reads_selected_offer_without_mutation(self):
+        from tools.stoneage_map_world_shop import COUNTER
+        a = self._shop_app()
+        original, before = a.session, self.store.load(SAVE_KEY)
+        self._click_counter(a)
+        with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as modal:
+            a.shop_detail_button.invoke()
+            modal.assert_not_called()
+            a.shop_table.selection_set("0")
+            a.shop_detail_button.invoke()
+            self.assertIn("编号 0", modal.call_args.args[1])
+            self.assertIn("攻击字段原值 9 / 9", modal.call_args.args[1])
+            a.shop_table.selection_set("620")
+            a.shop_detail_button.invoke()
+            self.assertIn("编号 620", modal.call_args.args[1])
+            self.assertIn("敏捷字段原值 1 / 1", modal.call_args.args[1])
+            self.facade.coordinator.occupancy_registry.remove(COUNTER.object_id)
+            a.shop_detail_button.invoke()
+            self.assertEqual(modal.call_count, 2)
+        self.assertIs(a.session, original)
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.store.load(SAVE_KEY), before)
+        a._hide_shop()
+        self.assertIsNone(a.shop_detail_button)
+
     def test_shop_reference_art_facing_failure_and_moved_occupant(self):
         from tools.stoneage_map_world_shop import COUNTER
         a = self._shop_app(image=Image.new("RGBA",(36,79),"green"),names=True)

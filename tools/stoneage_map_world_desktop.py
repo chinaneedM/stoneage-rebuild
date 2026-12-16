@@ -9,7 +9,7 @@ from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_map_world_classic_ui import load_classic_ui
 from tools.stoneage_map_world_shop import (
-    SHOP, OFFSET, SHOP_DIR, DIRECTION, shop_talk_position,
+    SHOP, OFFSET, SHOP_DIR, DIRECTION, shop_talk_position, stock_detail_text,
 )
 from tools.stoneage_village_npc_reference import load_npc_preview, NPC_PREVIEW_GRAPHIC, NPC_PREVIEW_OFFSET
 from tools.stoneage_player_creation_model import INTERNAL_PER_DISPLAY_STAT, INTERNAL_PER_ELEMENT_POINT
@@ -139,7 +139,7 @@ class MapWorldDesktop:
         self.shop = shop
         self.shop_photo = (ImageTk.PhotoImage(shop.image, master=root)
                            if shop is not None and shop.image is not None else None)
-        self.shop_panel = self.shop_table = None
+        self.shop_panel = self.shop_table = self.shop_detail_button = None
         self.radius=radius
         self.size=size
         self.session=None
@@ -496,7 +496,7 @@ class MapWorldDesktop:
     def _hide_shop(self):
         if self.shop_panel is not None:
             self.shop_panel.destroy()
-            self.shop_panel = self.shop_table = None
+            self.shop_panel = self.shop_table = self.shop_detail_button = None
 
     def _open_shop(self, _event=None):
         self._hide_shop()
@@ -550,13 +550,29 @@ class MapWorldDesktop:
         scroll.pack(side="right",fill="y")
         table.pack(fill="both", expand=True)
         for item_id, name, price in rows:
-            table.insert("", "end", values=(item_id, name or "名称未载入", price))
+            table.insert("", "end", iid=str(item_id), values=(item_id, name or "名称未载入", price))
+        self.shop_detail_button = ttk.Button(panel, text="道具资料", command=self._show_shop_item_details)
+        self.shop_detail_button.pack(anchor="w")
         ttk.Label(panel, text=f"石币 {stone_amount(self.session)}    共 {len(rows)} 项    仅供查看").pack(anchor="w")
         if self.shop.source == "INDEX_ONLY":
             ttk.Label(panel, text="本地未载入物品表，按已核编号显示参考价").pack(anchor="w")
         panel.place(x=10, y=10, width=min(366, self.size[0]-20),
-                    height=min(self.size[1]-20, 146+len(rows)*24))
+                    height=min(self.size[1]-20, 174+len(rows)*24))
         self.canvas.focus_set()
+
+    def _show_shop_item_details(self):
+        if (not self.ready or self.shop is None or self.session is None
+                or self.shop_table is None or self.frame_receipt is None):
+            return
+        selected = self.shop_table.selection()
+        if len(selected) != 1:
+            return
+        row = self.shop.detail_at(self.facade, self.session,
+            self.frame_receipt["local_reference_rectangle"], DIRECTIONS[self.pose_key],
+            int(selected[0]))
+        if row is not None:
+            messagebox.showinfo("道具 · 源表参考", stock_detail_text(row, self.shop.buy_rate), parent=self.root)
+            self.canvas.focus_set()
 
     def _talk_npc(self,npc):
         if not self.ready or self.session is None or self.frame_receipt is None:
