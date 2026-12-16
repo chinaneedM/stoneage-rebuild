@@ -21,6 +21,7 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
 from tools.stoneage_singleplayer_domain import PlayerState,PersistentPlayerState
 from tools.stoneage_player_creation_model import build_creation_state
+from tools.stoneage_map_world_initial_stone import load_initial_stone
 from tools.stoneage_map_world_viewport import SourceMapViewport
 from tools.stoneage_map_world_desktop import MapWorldDesktop
 from tools.stoneage_village_npc_reference import load_village_npc_references, load_village_npc_occupancy
@@ -28,9 +29,12 @@ from tools.stoneage_map_world_bundle import default_bundle,resolve_bundle,REQUIR
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def player_state(_ordinal):
+def player_state(_ordinal, *, initial_stone):
     fields=build_creation_state(5,5,5,5,5,5,0,0)
     fields["name"]="地图运行参考"
+    if type(initial_stone) is not int or initial_stone<=0:
+        raise ValueError("verified initial Stone required for new reference character")
+    fields["gold"]=initial_stone
     return PersistentPlayerState(character=PlayerState(MappingProxyType(fields)))
 
 def default_saves():
@@ -38,8 +42,10 @@ def default_saves():
 
 def make_facade(a):
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    initial_stone=load_initial_stone(a.setup)
     stack=Recovered25LocalRuntimeStack.from_verified_bundle(
-        profile=profile,player_state_factory=player_state,client_dat_dir=a.client_dat_dir,
+        profile=profile,player_state_factory=lambda ordinal: player_state(ordinal,initial_stone=initial_stone),
+        client_dat_dir=a.client_dat_dir,
         npc_dir=a.npc_dir,setup=a.setup,server_map_root=a.server_map_root,
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
     if stack.collision_router is None:

@@ -704,9 +704,15 @@ class DesktopTest(unittest.TestCase):
         raw = self.store.load(SAVE_KEY)
         before = a.session
         for name, button in a.classic_buttons.items():
-            if name not in ("地图", "状况"):
+            if name not in ("地图", "状况", "道具"):
                 self.assertEqual(str(button.cget("state")), "disabled")
                 button.invoke()
+        with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as modal:
+            self.assertEqual(str(a.inventory_button.cget("state")),"normal")
+            a.inventory_button.invoke()
+            self.assertIn("石币 未记录",modal.call_args.args[1])
+            self.assertIn("尚未持有道具",modal.call_args.args[1])
+            self.assertEqual(modal.call_count,1)
         a.details_button.invoke()
         self.assertIn("尚未持有宠物", a.details.get())
         a._close_classic_menu()
@@ -717,6 +723,29 @@ class DesktopTest(unittest.TestCase):
         self.assertIs(a.session, before)
         self.assertFalse(a.dirty)
         self.assertEqual(self.store.load(SAVE_KEY), raw)
+
+    def test_inventory_live_snapshot_with_source_id_zero_and_unknown_balance(self):
+        from dataclasses import replace
+        from types import MappingProxyType
+        from tools.stoneage_map_world_desktop import inventory_reference_text
+        from tools.stoneage_singleplayer_domain import PlayerState
+        a=self.app
+        a.new();a.save()
+        before=self.store.load(SAVE_KEY)
+        p=a.session.player_state
+        fields=dict(p.character.fields)
+        fields["gold"]=65
+        slot=InventorySlot(4)
+        owned=InventoryItem(slot,ItemTemplateId(0),{"name":"fixture"})
+        snapshot=replace(a.session,player_state=replace(p,
+            character=PlayerState(MappingProxyType(fields)),inventory={slot:owned}))
+        view=inventory_reference_text(snapshot)
+        self.assertIn("石币 65",view)
+        self.assertIn("第 5 格  fixture  ID 0",view)
+        self.assertIn("已占用物品栏 1 格",view)
+        self.assertEqual(self.store.load(SAVE_KEY),before)
+        self.assertFalse(a.dirty)
+        self.assertNotEqual(a.session,snapshot)
 
     def test_map_panel_tracks_admitted_region_warp_and_failure_without_writes(self):
         a=self.app

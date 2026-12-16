@@ -15,6 +15,10 @@ from pathlib import Path
 import tempfile
 from time import monotonic
 from tools.stoneage_map_world_start import make_facade,ROOT
+from tools.stoneage_map_world_initial_stone import load_initial_stone
+from dataclasses import replace
+from types import MappingProxyType
+from tools.stoneage_singleplayer_domain import PlayerState
 from tools.stoneage_map_world_viewport import SourceMapViewport
 from tools.stoneage_map_world_server_visual import ServerVillageViewportSource
 from tools.stoneage_recovered25_region_payload import (
@@ -150,9 +154,15 @@ def main():
             facade=make_facade(a)
             stage("verified_stack_ready")
             saved={}
+            initial_stone=load_initial_stone(a.setup)
+            gold_verified=0
+            old_unknown_preserved=False
             for ordinal in range(1,5):
                 stage("birth_start",ordinal)
                 start=facade.new_game(ordinal)
+                require(start.player_state.character.fields.get('gold')==initial_stone,
+                        'new reference character Stone source drift')
+                gold_verified+=1
                 check_view(facade,start);counts["birth_views"]+=1
                 moved=None
                 for result in attempts(facade,start):
@@ -182,6 +192,21 @@ def main():
             require(counts["birth_views"]==counts["ordinary_moves"]==counts["disk_reopens"]==4,
                     "four-origin canonical smoke incomplete")
             require(counts["blocked_moves"]>0,"no actual collision refusal witness")
+            # Controlled compatibility fixture: remove only gold from a copy;
+            # a legacy/unknown balance must remain unknown after independent load.
+            _,sample=saved[1]
+            old_fields=dict(sample.player_state.character.fields)
+            old_fields.pop("gold")
+            old=replace(sample,player_state=replace(sample.player_state,
+                character=PlayerState(MappingProxyType(old_fields))))
+            facade.save_game("unknown-gold-compatibility-fixture",old)
+            old_rev=facade.save_revision("unknown-gold-compatibility-fixture")
+            old_loaded=reopened.continue_game("unknown-gold-compatibility-fixture")
+            require(old_loaded==old and "gold" not in old_loaded.player_state.character.fields
+                    and reopened.save_revision("unknown-gold-compatibility-fixture")==old_rev,
+                    "old unknown Stone was changed during load")
+            old_unknown_preserved=True
+            require(gold_verified==4,"four new balances not verified")
             stage("required_checks_passed")
             for ordinal,(key,_moved) in saved.items():
                 restored=reopened.continue_game(key)
@@ -303,6 +328,7 @@ def main():
                 stage("shop_entry_round_trip_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r6",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
+              new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
               original_executable_executed=False),sort_keys=True))

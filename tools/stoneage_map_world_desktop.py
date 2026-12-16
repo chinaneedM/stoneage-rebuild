@@ -68,6 +68,25 @@ def session_details(session):
     return "\n".join(lines)
 
 
+def inventory_reference_text(session):
+    """Read only the accepted live snapshot, never assume missing fields or capacity."""
+    state=session.player_state
+    fields=state.character.fields if state.character is not None else {}
+    gold=fields.get("gold")
+    amount=str(gold) if type(gold) is int and gold>=0 else "未记录"
+    lines=[f"石币 {amount}",f"已占用物品栏 {len(state.inventory)} 格",""]
+    for slot,item in sorted(state.inventory.items(),key=lambda pair:pair[0].value):
+        name=item.view.get("name")
+        label=" ".join(name.split()) if isinstance(name,str) else ""
+        identity=f"ID {item.template_id.value}"
+        lines.append(f"第 {slot.value+1} 格  {label+'  ' if label else ''}{identity}")
+    if not state.inventory:
+        lines.append("当前角色尚未持有道具")
+    lines.append("")
+    lines.append("当前存档只读参考；容量、装备与使用规则尚未接入")
+    return "\n".join(lines)
+
+
 def status_reference_fields(session):
     """Read-only values from the existing character state; never derive missing stats.
 
@@ -173,6 +192,8 @@ class MapWorldDesktop:
                 options["command"]=self.toggle_details
             elif label=="地图":
                 options["command"]=self.toggle_map
+            elif label=="道具":
+                options["command"]=self.show_inventory
             if self.classic_art:
                 # Native-size contiguous strip: six 92px buttons plus one 88px.
                 # Only the current reference callbacks and gates are used.
@@ -187,6 +208,7 @@ class MapWorldDesktop:
             self.classic_buttons[label]=button
         self.details_button=self.classic_buttons["状况"]
         self.map_button=self.classic_buttons["地图"]
+        self.inventory_button=self.classic_buttons["道具"]
         self.menu_reveal=ttk.Button(self.menu_area,text="底部菜单 · 原版操作参考",command=self._show_classic_menu)
         self.menu_reveal.bind("<Enter>",lambda _event:self._show_classic_menu())
         # Reserve the same height when collapsed to avoid shifting the world.
@@ -228,6 +250,12 @@ class MapWorldDesktop:
             ttk.Label(self.map_panel,textvariable=self.map_info,justify="left").pack()
         root.bind("<Escape>",lambda _event:self._close_classic_menu())
         root.protocol("WM_DELETE_WINDOW",self.close)
+
+    def show_inventory(self):
+        if not self.ready or self.session is None:
+            return
+        messagebox.showinfo("道具 · 随身物品参考",inventory_reference_text(self.session),parent=self.root)
+        self.canvas.focus_set()
 
     def _show_classic_menu(self):
         self.menu_reveal.pack_forget()
@@ -365,11 +393,11 @@ class MapWorldDesktop:
 
     def _controls(self,enabled):
         self.ready=bool(enabled)
-        for b in (self.save_button,self.details_button,self.map_button,*self.move_buttons):
+        for b in (self.save_button,self.details_button,self.map_button,self.inventory_button,*self.move_buttons):
             b.configure(state="normal" if enabled else "disabled")
         if self.classic_art:
             for i,label in enumerate(CLASSIC_MENU_LABELS):
-                available=enabled and label in ("地图","状况")
+                available=enabled and label in ("地图","状况","道具")
                 self.classic_buttons[label].configure(
                     image=self.classic_art[9249+2*i+(0 if available else 1)])
 
