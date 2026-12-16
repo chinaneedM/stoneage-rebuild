@@ -78,9 +78,10 @@ class LocalApplicationFacade:
             if row.object_id not in live:
                 registry.upsert(row)
 
-    def reference_present(self, object_id: str, position: MapPosition) -> bool:
+    def reference_present(self, object_id: str, position: MapPosition, *,
+                          expected: LiveRuntimeObject | None = None) -> bool:
         """A source reference must still occupy its declared live cell."""
-        return any(row.object_id==object_id
+        return any(row.object_id==object_id and (expected is None or row == expected)
                    for row in self.coordinator.occupancy_registry.query(position).objects)
 
     def new_game(self, hometown_ordinal: int) -> LocalRuntimeSessionState:

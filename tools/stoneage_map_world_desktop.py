@@ -8,6 +8,9 @@ from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_map_world_classic_ui import load_classic_ui
+from tools.stoneage_map_world_shop import (
+    SHOP, OFFSET, SHOP_DIR, DIRECTION, shop_talk_position,
+)
 from tools.stoneage_village_npc_reference import load_npc_preview, NPC_PREVIEW_GRAPHIC, NPC_PREVIEW_OFFSET
 from tools.stoneage_player_creation_model import INTERNAL_PER_DISPLAY_STAT, INTERNAL_PER_ELEMENT_POINT
 
@@ -68,12 +71,16 @@ def session_details(session):
     return "\n".join(lines)
 
 
+def stone_amount(session):
+    character = session.player_state.character
+    gold = character.fields.get("gold") if character is not None else None
+    return str(gold) if type(gold) is int and gold >= 0 else "未记录"
+
+
 def inventory_reference_text(session):
     """Read only the accepted live snapshot, never assume missing fields or capacity."""
     state=session.player_state
-    fields=state.character.fields if state.character is not None else {}
-    gold=fields.get("gold")
-    amount=str(gold) if type(gold) is int and gold>=0 else "未记录"
+    amount=stone_amount(session)
     lines=[f"石币 {amount}",f"已占用物品栏 {len(state.inventory)} 格",""]
     for slot,item in sorted(state.inventory.items(),key=lambda pair:pair[0].value):
         name=item.view.get("name")
@@ -120,7 +127,7 @@ class _PendingMove:
 
 
 class MapWorldDesktop:
-    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=(), npc_preview=None):
+    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=(), npc_preview=None, shop=None):
         if not isinstance(facade,LocalApplicationFacade):
             raise TypeError("canonical application facade required")
         self.root=root
@@ -129,6 +136,10 @@ class MapWorldDesktop:
         self.npc_references=tuple(npc_references)
         self.npc_photo=(ImageTk.PhotoImage(load_npc_preview(npc_preview),master=root)
                         if npc_preview is not None else None)
+        self.shop = shop
+        self.shop_photo = (ImageTk.PhotoImage(shop.image, master=root)
+                           if shop is not None and shop.image is not None else None)
+        self.shop_panel = self.shop_table = None
         self.radius=radius
         self.size=size
         self.session=None
@@ -158,6 +169,12 @@ class MapWorldDesktop:
         ttk.Label(root,text="方向键按画面方向移动；Q E Z C 斜向移动｜人物为原图候选预览（未认证原生动作）；未载入素材则显示位置标记").pack(fill="x",padx=8)
         self.canvas=tk.Canvas(root,width=size[0],height=size[1],bg="#11232a",highlightthickness=0)
         self.canvas.pack(padx=8,pady=4)
+        # A tag binding belongs to the canvas, not a frame. Rebinding on each
+        # step leaks a Tcl command for every visible reference on every move.
+        self.canvas.tag_bind("shop_counter", "<Button-1>", self._open_shop)
+        for i, npc in enumerate(self.npc_references):
+            self.canvas.tag_bind(f"npc_reference_{i}", "<Button-1>",
+                                 lambda _event, n=npc: self._talk_npc(n))
         self.recovery=ttk.Frame(self.canvas)
         self.retry_button=ttk.Button(self.recovery,text="重试画面",command=self._recover)
         self.back_button=ttk.Button(self.recovery,text="退回上一步",
@@ -252,6 +269,7 @@ class MapWorldDesktop:
         root.protocol("WM_DELETE_WINDOW",self.close)
 
     def show_inventory(self):
+        self._hide_shop()
         if not self.ready or self.session is None:
             return
         messagebox.showinfo("道具 · 随身物品参考",inventory_reference_text(self.session),parent=self.root)
@@ -266,6 +284,7 @@ class MapWorldDesktop:
         self.menu_reveal.pack(fill="x")
 
     def _close_classic_menu(self):
+        self._hide_shop()
         self._hide_map()
         self._hide_details()
         self._hide_classic_menu()
@@ -306,6 +325,7 @@ class MapWorldDesktop:
                                  tags=("reference_value","status_"+key))
 
     def toggle_details(self):
+        self._hide_shop()
         if not self.ready or self.session is None:
             return
         if self.details.get():
@@ -326,6 +346,7 @@ class MapWorldDesktop:
         self.map_button.configure(text="地图")
 
     def toggle_map(self):
+        self._hide_shop()
         if not self.ready or self.session is None:
             return
         if self.map_open:
@@ -405,6 +426,7 @@ class MapWorldDesktop:
         return not self.dirty or messagebox.askyesno("未保存的进度","放弃未保存的进度？",default="no",parent=self.root)
 
     def _clear(self):
+        self._hide_shop()
         self.canvas.delete("all")
         self._hide_map()
         self._hide_details()
@@ -447,7 +469,94 @@ class MapWorldDesktop:
                 label_y=y-28
             self.canvas.create_text(x,label_y,text="NPC "+npc.name,fill="white",
                                     tags=("npc_reference",tag))
-            self.canvas.tag_bind(tag,"<Button-1>",lambda event,n=npc:self._talk_npc(n))
+
+    def _draw_shop(self):
+        if self.shop is None:
+            return
+        rectangle = self.frame_receipt["local_reference_rectangle"]
+        if not self.shop.visible(self.facade, self.session, rectangle):
+            return
+        p = self.session.player_position
+        dx, dy = SHOP.x - p.x, SHOP.y - p.y
+        x = self.size[0] // 2 + (dx + dy) * 32
+        y = self.size[1] // 2 + (dy - dx) * 24
+        if not (24 <= x <= self.size[0] - 24 and 24 <= y <= self.size[1] - 24):
+            return
+        if self.shop_photo is not None:
+            self.canvas.create_image(x + OFFSET[0], y + OFFSET[1], anchor="nw",
+                                     image=self.shop_photo, tags=("shop_counter", "shop_source_art"))
+            y += OFFSET[1]
+        else:
+            self.canvas.create_oval(x-10, y-20, x+10, y, fill="#e6ca85",
+                                    outline="#392918", tags="shop_counter")
+            y -= 20
+        self.canvas.create_text(x, max(12, y-11), text="商店 · " + self.shop.name,
+                                fill="white", tags=("shop_counter", "shop_label"))
+
+    def _hide_shop(self):
+        if self.shop_panel is not None:
+            self.shop_panel.destroy()
+            self.shop_panel = self.shop_table = None
+
+    def _open_shop(self, _event=None):
+        self._hide_shop()
+        if (not self.ready or self.shop is None or self.session is None
+                or self.frame_receipt is None or not self.canvas.find_withtag("shop_counter")):
+            return
+        rectangle = self.frame_receipt["local_reference_rectangle"]
+        if not self.shop.visible(self.facade, self.session, rectangle):
+            return
+        rule = shop_talk_position(self.session.player_position)
+        if rule is None:
+            self.status.set(self._position_label() + " | 请走到店员身旁或柜台正前方")
+            return
+        if rule == "TWO_CELL_FACE_TO_FACE_POSITION":
+            # Turn in place. The server grid vector and the actor preview's
+            # sprite index use different coordinate systems.
+            facing = DIRECTION[(SHOP_DIR + 4) % 8]
+            key = next(k for k, delta in DIRECTIONS.items() if delta == facing)
+            if self.pose_key != key:
+                previous = self.pose_key, self.pose_index
+                try:
+                    self._pose(key, 0)
+                    frame = self._prepare_frame(self.session)
+                except Exception:
+                    self._pose(*previous)
+                    self.status.set(self._position_label() + " | 转向画面未通过校验，商店未打开")
+                    return
+                self._display(self.session, frame, "已面向店员")
+                rectangle = self.frame_receipt["local_reference_rectangle"]
+        rows = self.shop.rows_at(self.facade, self.session, rectangle, DIRECTIONS[self.pose_key])
+        if not rows:
+            return
+        self._hide_details()
+        self._hide_map()
+        panel = self.shop_panel = ttk.Frame(self.canvas, padding=10, relief="solid", borderwidth=1)
+        heading = ttk.Frame(panel)
+        heading.pack(fill="x")
+        ttk.Label(heading, text=self.shop.name + " · " + self.shop.greeting).pack(side="left")
+        ttk.Button(heading, text="关闭", width=6, command=self._hide_shop).pack(side="right")
+        body = ttk.Frame(panel)
+        body.pack(fill="both", expand=True, pady=6)
+        table = self.shop_table = ttk.Treeview(body, columns=("id","name","price"),
+                                              show="headings", selectmode="browse",
+                                              height=min(len(rows), max(2, (self.size[1]-166)//24)))
+        for column, title, width, anchor in (("id","编号",58,"center"), ("name","道具",154,"w"),
+                                             ("price","参考单价",92,"e")):
+            table.column(column, width=width, anchor=anchor, stretch=column=="name")
+            table.heading(column, text=title, anchor=anchor)
+        scroll = ttk.Scrollbar(body, orient="vertical", command=table.yview)
+        table.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right",fill="y")
+        table.pack(fill="both", expand=True)
+        for item_id, name, price in rows:
+            table.insert("", "end", values=(item_id, name or "名称未载入", price))
+        ttk.Label(panel, text=f"石币 {stone_amount(self.session)}    共 {len(rows)} 项    仅供查看").pack(anchor="w")
+        if self.shop.source == "INDEX_ONLY":
+            ttk.Label(panel, text="本地未载入物品表，按已核编号显示参考价").pack(anchor="w")
+        panel.place(x=10, y=10, width=min(366, self.size[0]-20),
+                    height=min(self.size[1]-20, 146+len(rows)*24))
+        self.canvas.focus_set()
 
     def _talk_npc(self,npc):
         if not self.ready or self.session is None or self.frame_receipt is None:
@@ -486,7 +595,9 @@ class MapWorldDesktop:
             self.canvas.delete(item)
         self.session = session
         self.photo, self.frame_receipt = photo, receipt
+        self._hide_shop()
         self._draw_npc_references()
+        self._draw_shop()
         self.summary.set(summary)
         self.details.set(details)
         self._refresh_details_art()

@@ -24,7 +24,7 @@ LEGACY_FILES={
 }
 COMBINED_FILES={"village_all_preview":"assets/villages.zip"}
 OPTIONAL_FILES={"actor_preview":"assets/actor.zip","classic_ui":"assets/classic-ui.zip",
-                "npc_preview":"assets/npc-16207.png"}
+                "npc_preview":"assets/npc-16207.png","shop_preview":"assets/first-shop.zip"}
 
 def default_bundle():
     """A frozen executable lives alongside runtime/ and assets/."""
@@ -37,7 +37,7 @@ def resolve_bundle(root):
     missing=[]
     def add(key,name,kind,optional=False):
         p=root/name
-        if optional and not p.exists():return
+        if optional and not p.exists() and not p.is_symlink():return
         if not (p.is_dir() if kind=="dir" else p.is_file()):
             missing.append(name)
             return

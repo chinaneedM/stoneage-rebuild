@@ -172,6 +172,112 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual(a.map_grid.find_all(),())
         self.assertEqual(self.store.load(SAVE_KEY),raw)
 
+    def _shop_app(self, *, image=None, names=False):
+        from tests.test_stoneage_map_world_shop import reference, APPROACH
+        from tools.stoneage_map_world_shop import COUNTER
+        self.stack.world_adapter.topology = HistoricalWorldTopology(
+            maps={1001:HistoricalMapDefinition(1001,30,30),
+                  1000:HistoricalMapDefinition(1000,100,100)},
+            legacy_warps=(LegacyWarpEdge(MapPosition(1001,14,13),MapPosition(1000,12,14)),))
+        seed = self.stack.create_fresh_start(1)
+        seed.position = APPROACH
+        self.stack.create_fresh_start = lambda _ordinal: seed
+        self.facade.initial_reference_objects = (COUNTER,)
+        self.app = a = MapWorldDesktop(self.root, self.facade, self.viewport,
+                                        shop=reference(names=names, image=image))
+        a.new()
+        self.assertTrue(a.ready, a.status.get())
+        a.save()
+        self.root.deiconify()
+        self.root.update()
+        return a
+
+    def _click_counter(self, a):
+        box = a.canvas.bbox("shop_label")
+        self.assertIsNotNone(box)
+        x, y = (box[0]+box[2])//2, (box[1]+box[3])//2
+        a.canvas.event_generate("<Motion>", x=x, y=y)
+        self.root.update()
+        a.canvas.event_generate("<Button-1>", x=x, y=y)
+        self.root.update()
+        a.canvas.event_generate("<ButtonRelease-1>", x=x, y=y)
+        self.root.update()
+
+    def test_shop_turn_click_unchanged_save_and_no_stale_rows_on_warp(self):
+        a = self._shop_app()
+        original, before = a.session, self.store.load(SAVE_KEY)
+        self.assertNotIn("gold", original.player_state.character.fields)
+        self._click_counter(a)
+        self.assertIs(a.session, original)
+        self.assertEqual(self.viewport.poses[-1], ("e",0))
+        self.assertTrue(a.shop_table.winfo_ismapped())
+        self.assertEqual(len(a.shop_table.get_children()),17)
+        first = a.shop_table.get_children()[0]
+        self.assertEqual(a.shop_table.set(first, "name"), "名称未载入")
+        self.assertEqual(str(a.shop_table.set(first, "id")), "0")
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.store.load(SAVE_KEY), before)
+        table = a.shop_table
+        a.toggle_details()
+        self.assertFalse(table.winfo_exists())
+        a._close_classic_menu()
+        self._click_counter(a)
+        self.assertIsNotNone(a.shop_table)
+        a.move("z")
+        self.assertEqual(a.session.player_position.floor_id,1000)
+        self.assertIsNone(a.shop_panel)
+        self.assertFalse(a.canvas.find_withtag("shop_counter"))
+        a._open_shop()
+        self.assertIsNone(a.shop_table)
+        self.assertEqual(self.store.load(SAVE_KEY), before)
+
+    def test_shop_reference_art_facing_failure_and_moved_occupant(self):
+        from tools.stoneage_map_world_shop import COUNTER
+        a = self._shop_app(image=Image.new("RGBA",(36,79),"green"),names=True)
+        self.assertEqual(a.canvas.coords("shop_source_art"),[529.0,202.0])
+        original = a.session
+        self.viewport.fail = True
+        self._click_counter(a)
+        self.assertEqual((a.pose_key, a.pose_index), ("Down",0))
+        self.assertTrue(a.ready)
+        self.assertIsNone(a.shop_table)
+        self.viewport.fail = False
+        a.dirty = True
+        self._click_counter(a)
+        self.assertIs(a.session, original)
+        self.assertTrue(a.dirty)
+        self.assertEqual(a.shop_table.set(a.shop_table.get_children()[0],"name"),"fixture 0")
+        self.facade.coordinator.occupancy_registry.move(COUNTER.object_id, MapPosition(1001,17,15))
+        a._open_shop()
+        self.assertIsNone(a.shop_table)
+        a.render()
+        self.assertFalse(a.canvas.find_withtag("shop_counter"))
+
+    def test_repeated_frames_do_not_accumulate_npc_bindings(self):
+        from tools.stoneage_village_npc_reference import VillageNpcReference
+        from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
+        from tools.stoneage_map_collision_model import CHARACTER
+        npc = VillageNpcReference(MapPosition(1,1,1),16207,"Fixture","Synthetic text","fixture")
+        self.facade.initial_reference_objects = (LiveRuntimeObject(
+            npc.object_id,CHARACTER,npc.position,True,"fixture"),)
+        a = MapWorldDesktop(self.root,self.facade,self.viewport,radius=2)
+        a.new()
+        self.root.deiconify()
+        self.root.update()
+        original = a.canvas.tag_bind("npc_reference_0","<Button-1>")
+        self.assertTrue(original)
+        for _ in range(8):
+            self.assertTrue(a.render())
+            self.assertEqual(a.canvas.tag_bind("npc_reference_0","<Button-1>"),original)
+        label = next(i for i in a.canvas.find_withtag("npc_reference_0") if a.canvas.type(i)=="text")
+        x, y = map(int, a.canvas.coords(label))
+        with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as dialog:
+            a.canvas.event_generate("<Motion>",x=x,y=y)
+            self.root.update()
+            a.canvas.event_generate("<Button-1>",x=x,y=y)
+            self.root.update()
+            dialog.assert_called_once()
+
     def test_npc_reference_readonly_near_floor_and_save_boundary(self):
         from tools.stoneage_village_npc_reference import VillageNpcReference
         npc=VillageNpcReference(MapPosition(1,1,1),16207,"Fixture","Synthetic text","fixture")

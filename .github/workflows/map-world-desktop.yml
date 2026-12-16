@@ -11,8 +11,12 @@ on:
       - 'tools/stoneage_map_actor_preview.py'
       - 'tests/test_stoneage_map_actor_preview.py'
       - 'tools/stoneage_map_world_start.py'
+      - 'tools/stoneage_map_world_shop.py'
+      - 'research/recovered/STONEAGE-INTEGRATION59-FOUR-VILLAGE-SHOP-120-ORIGINAL-NUMERIC-TW1-PIXEL-CROSSWALK-R1.json'
       - 'tools/stoneage_map_world_initial_stone.py'
       - 'tests/test_stoneage_map_world_initial_stone.py'
+      - 'tests/test_stoneage_map_world_shop.py'
+      - 'tests/test_stoneage_map_world_shop_entry.py'
       - 'tools/stoneage_map_world_bundle.py'
       - 'tests/test_stoneage_map_world_bundle.py'
       - 'tests/test_stoneage_map_world_desktop.py'
@@ -27,6 +31,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     steps:
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -40,5 +45,5 @@ jobs:
         run: xvfb-run -a python -m unittest tests.test_stoneage_map_world_desktop tests.test_stoneage_map_actor_preview
       - if: runner.os == 'Windows'
         run: python -m unittest tests.test_stoneage_map_world_desktop tests.test_stoneage_map_actor_preview
-      - run: python -m unittest tests.test_stoneage_map_world_bundle tests.test_stoneage_local_application_facade tests.test_stoneage_local_filesystem_persistence tests.test_stoneage_map_world_initial_stone
+      - run: python -m unittest tests.test_stoneage_map_world_bundle tests.test_stoneage_local_application_facade tests.test_stoneage_local_filesystem_persistence tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_map_world_shop_entry
       - run: python -m tools.stoneage_map_world_start --help

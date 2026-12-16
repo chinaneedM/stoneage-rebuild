@@ -22,6 +22,7 @@ from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRunti
 from tools.stoneage_singleplayer_domain import PlayerState,PersistentPlayerState
 from tools.stoneage_player_creation_model import build_creation_state
 from tools.stoneage_map_world_initial_stone import load_initial_stone
+from tools.stoneage_map_world_shop import load_first_shop
 from tools.stoneage_map_world_viewport import SourceMapViewport
 from tools.stoneage_map_world_desktop import MapWorldDesktop
 from tools.stoneage_village_npc_reference import load_village_npc_references, load_village_npc_occupancy
@@ -55,6 +56,12 @@ def make_facade(a):
     return LocalApplicationFacade(LocalRuntimeSessionCoordinator(
         stack=stack,persistence=LocalFilesystemPersistenceStore(a.saves)),
         initial_reference_objects=objects)
+
+
+def desktop_sources(a):
+    """Check source data in the existing worker. Tk images stay on the UI thread."""
+    return (make_facade(a), load_village_npc_references(a.npc_dir),
+            load_first_shop(a.npc_dir, a.client_dat_dir, private_pack=a.shop_preview))
 
 
 def load_with_status(root, build):
@@ -115,6 +122,7 @@ def main():
         p.add_argument("--"+option,type=Path)
     p.add_argument("--actor-preview",type=Path,help="qualified private TW1 actor preview ZIP")
     p.add_argument("--classic-ui",type=Path,help="qualified private TW1 classic UI ZIP")
+    p.add_argument("--shop-preview",type=Path,help="optional owner-local SCENE14 shop archive")
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
@@ -135,11 +143,12 @@ def main():
             if any(getattr(a,k) is None for k in mandatory):
                 raise ValueError("请指定完整运行包 --bundle 或全部必要资源路径")
         viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root)
-        facade=load_with_status(root, lambda: make_facade(a))
-        if facade is None:
+        sources=load_with_status(root, lambda: desktop_sources(a))
+        if sources is None:
             return 0
-        npc_references=load_village_npc_references(a.npc_dir)
-        app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,npc_references=npc_references,npc_preview=a.npc_preview)
+        facade, npc_references, shop = sources
+        app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
+                            npc_references=npc_references,npc_preview=a.npc_preview,shop=shop)
         root.deiconify()
         root.mainloop()
         return 0

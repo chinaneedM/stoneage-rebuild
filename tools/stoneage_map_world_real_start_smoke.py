@@ -48,7 +48,12 @@ def main():
     parser.add_argument("--village3000-preview",type=Path)
     parser.add_argument("--village-all-preview",type=Path)
     parser.add_argument("--shop-entry",action="store_true",help="actual first-shop round trip and private source stock")
+    parser.add_argument("--shop-preview", type=Path, help="optional owner-local SCENE14 archive")
+    parser.add_argument("--shop-allow-index", action="store_true", help="allow old bundle numeric-only check")
+    parser.add_argument("--shop-tk", action="store_true", help="exercise a real Tk click on the counter")
     a=parser.parse_args()
+    require(a.shop_entry or not (a.shop_preview or a.shop_allow_index or a.shop_tk),
+            "shop verification flags require --shop-entry")
     require(a.village_exit_preview is None or a.map09 is not None,
             "village supplement requires MAP09")
     require(a.npc_preview is None or a.map09 is not None,"private NPC Tk requires MAP09")
@@ -324,7 +329,8 @@ def main():
                 stage("shop_entry_round_trip")
                 arrival=reopened.continue_game("shop-village-arrival-smoke")
                 shop_witness=verify_shop_entry(reopened,facade,arrival,a.npc_dir,a.client_dat_dir,
-                    maps,server_visual,viewport=viewport)
+                    maps,server_visual,viewport=viewport, private_pack=a.shop_preview,
+                    allow_index=a.shop_allow_index, check_tk=a.shop_tk)
                 stage("shop_entry_round_trip_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r6",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
