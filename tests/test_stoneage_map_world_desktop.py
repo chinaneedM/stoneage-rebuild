@@ -260,7 +260,7 @@ class DesktopTest(unittest.TestCase):
         npc = VillageNpcReference(MapPosition(1,1,1),16207,"Fixture","Synthetic text","fixture")
         self.facade.initial_reference_objects = (LiveRuntimeObject(
             npc.object_id,CHARACTER,npc.position,True,"fixture"),)
-        a = MapWorldDesktop(self.root,self.facade,self.viewport,radius=2)
+        a = MapWorldDesktop(self.root,self.facade,self.viewport,radius=2,npc_references=(npc,))
         a.new()
         self.root.deiconify()
         self.root.update()
