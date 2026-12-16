@@ -165,6 +165,64 @@ class Rules01OwnedItemGateSave(unittest.TestCase):
                 replace(self.session(), world_profile="taiwan-v1.0"), self.offer()
             )
 
+    def test_invalid_saved_money_cannot_turn_into_spendable_stone(self):
+        for bad in (True, False, "100", 100.9, 100.0, -1, None):
+            with self.subTest(bad=bad):
+                before = self.session(gold=bad)
+                snapshot = encode_local_runtime_session(before)
+                restored = decode_local_runtime_session(snapshot)
+                with self.assertRaisesRegex(ValueError, "Stone/gold"):
+                    apply_normal_single_item_purchase(restored, self.offer(price=1, rate=1))
+                self.assertEqual(encode_local_runtime_session(restored), snapshot)
+                self.assertFalse(restored.player_state.inventory)
+
+    def test_never_coerce_identity_money_capacity_or_receipt(self):
+        offer = self.offer()
+        for key, value in (("offered_item_id", FIXTURE_ITEM + 0.9),
+                           ("selected_item_id", str(FIXTURE_ITEM)),
+                           ("base_cost", -0.5), ("base_cost", True),
+                           ("override_cost", "0"), ("override_cost", 1.5),
+                           ("usable_slot_count", True), ("usable_slot_count", 2.0),
+                           ("usable_slot_count", "15"), ("buy_rate", False),
+                           ("buy_rate", "1.0"), ("buy_rate", 1e308),
+                           ("buy_rate", 10**400), ("source_receipt", None),
+                           ("source_receipt", False), ("item_view", {"attr": [{1: "bad"}]})):
+            with self.subTest(key=key, type=type(value)), self.assertRaises(ValueError):
+                replace(offer, **{key: value})
+        with self.assertRaises(ValueError):
+            self.offer(item_id=False, offered_id=0)
+
+    def test_valid_zero_template_and_exact_balance_survive_restart(self):
+        before = self.session(gold=65)
+        offer = self.offer(item_id=0, offered_id=0, price=65, rate=1)
+        result = apply_normal_single_item_purchase(before, offer)
+        self.assertTrue(result.purchased)
+        after = decode_local_runtime_session(encode_local_runtime_session(result.session))
+        self.assertEqual(after.player_state.character.fields["gold"], 0)
+        self.assertEqual(after.player_state.inventory[InventorySlot(0)].template_id.value, 0)
+        self.assertEqual(before.player_state.character.fields["gold"], 65)
+        self.assertFalse(before.player_state.inventory)
+
+    def test_nested_item_views_are_owned_by_each_purchase(self):
+        source = {"detail": [{"value": 4}]}
+        offer = replace(self.offer(), item_view=source)
+        source["detail"][0]["value"] = 42
+        before = self.session()
+        first = apply_normal_single_item_purchase(before, offer).session
+        second = apply_normal_single_item_purchase(before, offer).session
+        saved = encode_local_runtime_session(first)
+        owned = first.player_state.inventory[InventorySlot(0)].view
+        self.assertEqual(owned["detail"], [{"value": 4}])
+        offer.item_view["detail"][0]["value"] = 9
+        second.player_state.inventory[InventorySlot(0)].view["detail"].clear()
+        self.assertEqual(encode_local_runtime_session(first), saved)
+        self.assertFalse(before.player_state.inventory)
+        offer.item_view["detail"].append({False: "invalid key"})
+        with self.assertRaisesRegex(ValueError, "item view"):
+            apply_normal_single_item_purchase(before, offer)
+        self.assertFalse(before.player_state.inventory)
+        self.assertEqual(before.player_state.character.fields["gold"], 300)
+
     def test_price_rounding_and_item_gate_cannot_be_world_flag(self):
         original = self.session(gold=41)
         forged = replace(original, world_flags=frozenset({"ITEM:12345"}))

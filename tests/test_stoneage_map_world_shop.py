@@ -49,6 +49,52 @@ class ShopTests(unittest.TestCase):
         self.assertNotIn("synthetic", repr(reference(names=True)))
         self.assertNotIn("fixture", repr(reference(names=True)))
 
+    def test_all_displayed_prices_against_bounded_model_only(self):
+        """17 verified rows; synthetic money and one test slot, no UI purchase."""
+        from tools.stoneage_local_runtime_core import (
+            decode_local_runtime_session, encode_local_runtime_session,
+        )
+        from tools.stoneage_rules01_shop_gate_reference import (
+            BoundedOrdinaryShopOffer, apply_normal_single_item_purchase,
+        )
+        from tools.stoneage_singleplayer_domain import (
+            InventoryItem, InventorySlot, ItemTemplateId, PersistentPlayerState, PlayerState,
+        )
+
+        slot = InventorySlot(0)
+        occupied = InventoryItem(slot, ItemTemplateId(900001), {"fixture": True})
+        displayed = self.ref.rows_at(self.facade, self.session, RECT, (1, 0))
+        self.assertEqual(len(displayed), 17)
+        for row, (item_id, _, price) in zip(self.ref.stock, displayed, strict=True):
+            self.assertGreater(price, 0)
+            offer = BoundedOrdinaryShopOffer(
+                source_profile="recovered25", evidence_role="LATER_RECOVERED",
+                source_receipt="INTEGRATION59:" + row.source_row_sha256 + ":SYNTHETIC_BALANCE_AND_CAPACITY",
+                offered_item_id=row.item_id, selected_item_id=item_id,
+                item_view={"image_alias":row.image_alias}, base_cost=row.raw_cost,
+                buy_rate=self.ref.buy_rate, usable_slot_count=1,
+            )
+            for balance, full, reason in ((price, False, "normal_purchase_complete"),
+                                          (price-1, False, "not_enough_gold"),
+                                          (price, True, "no_capacity_or_invalid_quantity")):
+                with self.subTest(item_id=item_id, reason=reason):
+                    state = PersistentPlayerState(character=PlayerState({"gold": balance}),
+                                                  inventory={slot:occupied} if full else {})
+                    before = replace(self.session, player_state=state)
+                    raw = encode_local_runtime_session(before)
+                    out = apply_normal_single_item_purchase(before, offer)
+                    self.assertEqual(out.reason, reason)
+                    self.assertEqual(encode_local_runtime_session(before), raw)
+                    if reason == "normal_purchase_complete":
+                        self.assertTrue(out.purchased)
+                        reopened = decode_local_runtime_session(encode_local_runtime_session(out.session))
+                        self.assertEqual(reopened.player_state.character.fields["gold"], 0)
+                        self.assertEqual(reopened.player_state.inventory[slot].template_id.value, item_id)
+                        self.assertEqual(reopened.player_position, APPROACH)
+                    else:
+                        self.assertFalse(out.purchased)
+                        self.assertIs(out.session, before)
+
     def test_only_exact_live_baseline_and_visible_position(self):
         for p in (MapPosition(1000, 15, 13), MapPosition(1001, 14, 13),
                   MapPosition(1001, 15, 14), shop.SHOP):
