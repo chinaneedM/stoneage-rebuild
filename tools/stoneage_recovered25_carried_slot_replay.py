@@ -1,0 +1,143 @@
+"""Replay exact compiled slot selection with isolated synthetic memory.
+
+Only the known allocator functions execute in an x86 emulator. Character
+lookup, validity and downstream mutation are stubbed; no native game process.
+Physical indices and the full-inventory sentinel are source-scoped.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import struct
+import subprocess
+
+from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
+from tools.stoneage_recovered25_carried_slot_screen import EXE_BYTES
+from tools.stoneage_world37_capture_required_table import EXE_EXPECTED_SHA
+from tools.stoneage_recovered25_shop_price_binary_screen import parse_disassembly
+
+FIRST, STOP = 5, 20
+FIND, ADD, SET = 0x473bc0, 0x475d50, 0x4323e0
+CHECK_CHAR, CHECK_ITEM, GET_CHAR = 0x42d960, 0x4f71b0, 0x42e620
+ITEM_OFFSET = 0x4c0
+
+
+def fixtures():
+    # Equip-only empties must never count as carried space. A non--1
+    # synthetic stale value is occupied under this allocator's predicate.
+    for slot in range(FIRST, STOP):
+        values = [-1]*FIRST + [1000+i for i in range(FIRST, STOP)]
+        values[slot] = -1
+        yield values, slot
+    yield [-1]*STOP, FIRST
+    yield [-1]*FIRST + [1234]*(STOP-FIRST), None
+    yield [1234]*STOP, None
+    values = [1234]*STOP
+    values[FIRST] = -2
+    values[FIRST+1] = -1
+    yield values, FIRST+1
+    values = [1234]*STOP
+    values[12] = values[19] = -1
+    yield values, 12
+
+
+def replay(raw):
+    if (len(raw), hashlib.sha256(raw).hexdigest()) != (EXE_BYTES, EXE_EXPECTED_SHA):
+        raise ValueError("recovered25 executable identity mismatch")
+    from unicorn import UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_READ, Uc
+    from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_ESP, UC_X86_REG_EIP
+    base, rows = sections(raw)
+    end = max(rva+size for _,rva,size,_,_ in rows)
+    scratch = 0x20000000
+    character, stack, sentinel = scratch+0x1000, scratch+0x8000, scratch+0xa000
+    cases = 0
+    for values, expected in fixtures():
+        for entry in (FIND, ADD):
+            cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+            cpu.mem_map(base, (end+4095)&~4095)
+            for _,rva,size,ptr,_ in rows:
+                if size:
+                    cpu.mem_write(base+rva, raw[ptr:ptr+size])
+            cpu.mem_map(scratch, 0xb000)
+            cpu.mem_write(character+ITEM_OFFSET, struct.pack("<20i", *values))
+            cpu.mem_write(stack, struct.pack("<Iii", sentinel, 202, 4567))
+            cpu.reg_write(UC_X86_REG_ESP, stack)
+            reads, insertion = [], []
+            def read_i(addr):
+                return struct.unpack("<i", cpu.mem_read(addr,4))[0]
+            def hook_read(_cpu, access, addr, size, value, _):
+                if character+ITEM_OFFSET <= addr < character+ITEM_OFFSET+80:
+                    if size != 4 or (addr-character-ITEM_OFFSET)%4:
+                        raise AssertionError("unaligned slot access")
+                    reads.append((addr-character-ITEM_OFFSET)//4)
+            def hook(_cpu, addr, size, _):
+                if (entry == FIND and FIND <= addr < 0x473c40
+                        or entry == ADD and ADD <= addr < 0x475e90):
+                    return
+                sp = cpu.reg_read(UC_X86_REG_ESP)
+                if addr == SET and entry == ADD:
+                    # Stop at the native insertion call, before any mutation.
+                    # The last three operands are character, physical slot, item.
+                    insertion.append(tuple(read_i(sp+4+i*4) for i in (2,3,4)))
+                    cpu.emu_stop()
+                    return
+                if addr in (CHECK_CHAR, CHECK_ITEM):
+                    ret = 1
+                elif addr == GET_CHAR:
+                    ret = character
+                else:
+                    raise AssertionError(f"unmodeled call or execution {addr:#x}")
+                cpu.reg_write(UC_X86_REG_EAX, ret)
+                cpu.reg_write(UC_X86_REG_ESP, sp+4)
+                cpu.reg_write(UC_X86_REG_EIP, read_i(sp)&0xffffffff)
+            cpu.hook_add(UC_HOOK_CODE, hook)
+            cpu.hook_add(UC_HOOK_MEM_READ, hook_read)
+            cpu.emu_start(entry, sentinel, count=2000)
+            expected_reads = list(range(FIRST, STOP if expected is None else expected+1))
+            if reads != expected_reads:
+                raise AssertionError(f"slot scan mismatch: {entry:#x}, {reads}, {expected_reads}")
+            if entry == ADD and expected is not None:
+                if insertion != [(202, expected, 4567)]:
+                    raise AssertionError(f"native insertion operands mismatch: {insertion}")
+            else:
+                ret = cpu.reg_read(UC_X86_REG_EAX)
+                want = (0xffffffff if entry == FIND else STOP) if expected is None else expected
+                if insertion or cpu.reg_read(UC_X86_REG_EIP) != sentinel or ret != want:
+                    raise AssertionError(f"slot return mismatch: {entry:#x}, {ret}, {want}")
+            if bytes(cpu.mem_read(character+ITEM_OFFSET,80)) != struct.pack("<20i",*values):
+                raise AssertionError("selection replay changed fixture")
+            cases += 1
+    return {"schema":"stoneage.recovered25.carried_slot_allocator_replay.r1",
+            "exe_sha256":EXE_EXPECTED_SHA,"fixture_cases":cases,
+            "physical_carried_first":FIRST,"physical_carried_last":STOP-1,
+            "carried_slots":STOP-FIRST,"find_full_return":-1,"add_full_return":STOP,
+            "insertion_call_operands_verified":True,"downstream_insertion_stubbed":True,
+            "shop_count_replayed":False,"native_server_execution":False,
+            "official_deployment_verified":False}
+
+
+def shop_count_trace(path):
+    """Exact bounded loop trace for subsequent dataflow review, not execution."""
+    decoded = subprocess.check_output(["objdump","-d","-Mintel","--no-show-raw-insn",
+                                       str(path)], text=True, errors="replace",timeout=60)
+    fn = [f for f in parse_disassembly(decoded) if f["symbol"]=="_NPC_SetNewItem"]
+    if len(fn)!=1 or fn[0]["va"]!=0x49c7c0:
+        raise ValueError("shop function identity")
+    window=[(hex(a),s) for a,s in fn[0]["instructions"] if 0x49c895<=a<=0x49c8f7]
+    if not 1<=len(window)<=45 or window[0][0]!="0x49c895":
+        raise ValueError("shop loop trace extent")
+    return window
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--exe",type=Path,required=True)
+    args=p.parse_args()
+    raw=args.exe.read_bytes()
+    report=replay(raw)
+    report["shop_count_loop_trace"]=shop_count_trace(args.exe)
+    print(json.dumps(report,sort_keys=True))
+
+
+if __name__=="__main__":
+    main()

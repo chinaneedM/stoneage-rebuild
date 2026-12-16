@@ -16,6 +16,8 @@ on:
       - 'tests/test_stoneage_map_world_initial_stone.py'
       - 'tests/test_stoneage_map_world_shop.py'
       - 'tests/test_stoneage_map_world_shop_entry.py'
+      - 'tools/stoneage_recovered25_carried_slot_replay.py'
+      - 'tests/test_stoneage_recovered25_carried_slot_replay.py'
       - 'tools/stoneage_recovered25_carried_slot_screen.py'
       - 'tests/test_stoneage_recovered25_carried_slot_screen.py'
       - '.github/workflows/map-world-real-start.yml'
@@ -35,7 +37,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
       - name: Test server viewport exact source and fail-closed behavior
-        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen
+        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay
       - name: Export exact public code-only replay capsule
         run: |
           set -euo pipefail
@@ -136,5 +138,19 @@ jobs:
         with:
           name: recovered25-carried-slot-screen
           path: /tmp/carried-slot-screen.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Replay compiled first-empty scan and insertion operands
+        run: |
+          set -euo pipefail
+          python -m pip install unicorn==2.1.4
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/gmsv.exe' -print0)
+          test "${#files[@]}" = 1
+          python -m tools.stoneage_recovered25_carried_slot_replay --exe "${files[0]}" > /tmp/carried-slot-replay.json
+          python -m json.tool /tmp/carried-slot-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered25-carried-slot-replay
+          path: /tmp/carried-slot-replay.json
           if-no-files-found: error
           retention-days: 14
