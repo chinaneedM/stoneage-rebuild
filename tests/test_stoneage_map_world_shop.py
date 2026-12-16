@@ -49,6 +49,28 @@ class ShopTests(unittest.TestCase):
         self.assertNotIn("synthetic", repr(reference(names=True)))
         self.assertNotIn("fixture", repr(reference(names=True)))
 
+    def test_source_detail_all_rows_and_live_gate(self):
+        for item_id in shop.IDS:
+            row = self.ref.detail_at(self.facade, self.session, RECT, (1, 0), item_id)
+            self.assertIsNotNone(row)
+            self.assertIs(type(row.raw_type), int)
+            self.assertIs(type(row.raw_level), int)
+            self.assertEqual(len(row.raw_six), 6)
+            self.assertTrue(all(type(v) is int for v in row.raw_six))
+        first = self.ref.detail_at(self.facade, self.session, RECT, (1, 0), 0)
+        self.assertEqual((first.raw_type, first.raw_level, first.raw_six), (1, 0, (9,9,-3,-3,-3,-3)))
+        view = shop.stock_detail_text(first, self.ref.buy_rate)
+        self.assertIn("编号 0", view)
+        self.assertIn("防御字段原值 -3 / -3", view)
+        self.assertIn("名称未载入", view)
+        for item_id in (False, "0", 999999):
+            self.assertIsNone(self.ref.detail_at(self.facade, self.session, RECT, (1, 0), item_id))
+        self.assertIsNone(self.ref.detail_at(self.facade, self.session, RECT, (-1, 0), 0))
+        self.registry.remove(shop.COUNTER.object_id)
+        self.assertIsNone(self.ref.detail_at(self.facade, self.session, RECT, (1, 0), 0))
+        self.assertFalse(self.session.player_state.inventory)
+        self.assertEqual(self.facade.coordinator.persistence.rows, {})
+
     def test_all_displayed_prices_against_bounded_model_only(self):
         """17 verified rows; synthetic money and one test slot, no UI purchase."""
         from tools.stoneage_local_runtime_core import (
@@ -158,12 +180,19 @@ class ShopTests(unittest.TestCase):
         fields[shop.INDEX["name"]] = b"test"
         fields[shop.INDEX["cost"]] = str(row.raw_cost).encode()
         fields[shop.INDEX["imagenumber"]] = str(row.image_alias).encode()
+        fields[shop.INDEX["type"]] = str(row.raw_type).encode()
+        fields[shop.INDEX["level"]] = str(row.raw_level).encode()
+        fields[37:43] = [str(v).encode() for v in row.raw_six]
         row = replace(row, source_row_sha256=sha256(b"body").hexdigest())
         with patch.object(shop, "parse_items", return_value=({0: (1, 0, b"body", fields)}, 13252)):
             self.assertEqual(shop._with_names((row,), b"")[0].name, "test")
             for bad in (replace(row, raw_cost=99), replace(row, image_alias=44),
                         replace(row, source_row_sha256="bad")):
                 with self.assertRaisesRegex(ValueError, "row identity"):
+                    shop._with_names((bad,), b"")
+            for bad in (replace(row, raw_type=99), replace(row, raw_level=99),
+                        replace(row, raw_six=(0,)*6)):
+                with self.assertRaisesRegex(ValueError, "detail row identity"):
                     shop._with_names((bad,), b"")
 
 

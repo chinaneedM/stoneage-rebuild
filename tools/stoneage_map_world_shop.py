@@ -7,7 +7,7 @@ never downgraded to that mode.
 from __future__ import annotations
 
 from base64 import b64decode
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -72,6 +72,9 @@ class SourceStockRow:
     raw_cost: int
     image_alias: int
     source_row_sha256: str
+    raw_type: int | None = None
+    raw_level: int | None = None
+    raw_six: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -99,6 +102,27 @@ class ShopReference:
             return ()
         return tuple((r.item_id, r.name, buy_unit_price(r.raw_cost, self.buy_rate))
                      for r in self.stock)
+
+    def detail_at(self, facade, session, rectangle, facing, item_id):
+        """Only a currently reachable offer can be inspected; no mutation."""
+        if type(item_id) is not int or not any(
+                i == item_id for i, _, _ in self.rows_at(facade, session, rectangle, facing)):
+            return None
+        return next((r for r in self.stock if r.item_id == item_id), None)
+
+
+def stock_detail_text(row, buy_rate):
+    """Source fields only; not live stats, eligibility or purchase execution."""
+    def value(n):
+        return str(n) if type(n) is int else "未记录"
+    pairs = row.raw_six
+    def pair(i):
+        return f"{pairs[i]} / {pairs[i+1]}" if len(pairs) == 6 else "未记录"
+    return "\n".join((row.name or "名称未载入", f"编号 {row.item_id}",
+        f"参考单价 {buy_unit_price(row.raw_cost, buy_rate)}", f"源表类型 {value(row.raw_type)}",
+        f"源表等级字段 {value(row.raw_level)}", f"攻击字段原值 {pair(0)}",
+        f"防御字段原值 {pair(2)}", f"敏捷字段原值 {pair(4)}", "",
+        "保存版2.5源表参考；不代表实际装备后属性、穿戴条件或已开放购买。"))
 
 
 def _checked(raw, pin, label):
@@ -140,7 +164,9 @@ def _numeric_rows():
     by_id = {r["id"]: r for r in rows}
     require(len(rows) == len(by_id) and set(IDS) <= by_id.keys(), "shop index missing or duplicate")
     return tuple(SourceStockRow(i, None, int(by_id[i]["raw_cost"]), by_id[i]["original_image_alias"],
-                                by_id[i]["original_itemset_A_and_B_row_sha256"]) for i in IDS)
+                                by_id[i]["original_itemset_A_and_B_row_sha256"],
+                                int(by_id[i]["raw_type"]), int(by_id[i]["raw_level"]),
+                                tuple(by_id[i]["original_six_fields_col37_to42"])) for i in IDS)
 
 
 def _text(raw):
@@ -159,8 +185,12 @@ def _with_names(stock, table):
         require(sha256(body).hexdigest() == row.source_row_sha256 and
                 int(fields[INDEX["cost"]]) == row.raw_cost and
                 int(fields[INDEX["imagenumber"]]) == row.image_alias, "shop row identity")
-        result.append(SourceStockRow(row.item_id, _text(fields[INDEX["name"]]), row.raw_cost,
-                                     row.image_alias, row.source_row_sha256))
+        if row.raw_type is not None or row.raw_level is not None or row.raw_six:
+            require(int(fields[INDEX["type"]]) == row.raw_type and
+                    int(fields[INDEX["level"]]) == row.raw_level and
+                    tuple(int(v) for v in fields[37:43]) == row.raw_six,
+                    "shop detail row identity")
+        result.append(replace(row, name=_text(fields[INDEX["name"]])))
     return tuple(result)
 
 
