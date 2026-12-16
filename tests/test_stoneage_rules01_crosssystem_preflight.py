@@ -2,16 +2,55 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "research/recovered/STONEAGE-RULES01-CROSSSYSTEM-PREFLIGHT-R1.json"
 
 
+# The original report stores the commit ID twice, including in baseline_tree.
+# Preserve that receipt byte-for-byte and check the real Git tree separately.
+BASE = "381132466dbb43d26f866321ad77519187864b70"
+BASE_TREE = "b47cceeea06e05a6166da41ef49f4f00236b1cd7"
+REPORT_BLOB = "d5990b2b617f586403e8c881ed900b5c58fbf5be"
+# Exact current successors reviewed at 95899232. The first and last append
+# evidence; the growth document also corrects the old arithmetic description.
+REVIEWED = {
+    "capture_source": (14968, "a6b808137a823b61c3a05e0fa8a3b3922685306b"),
+    "pet": (10577, "568f461f31370a1b537d42791a1d333597672e77"),
+    "coordinator": (24253, "9d28fcfbe88e529185a550d65576b87b1a37668e"),
+}
+
+
+def blob_id(raw):
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+def pinned_report():
+    raw = DATA.read_bytes()
+    if blob_id(raw) != REPORT_BLOB:
+        raise ValueError("historical preflight receipt changed")
+    return json.loads(raw)
+
+
+def verify_archived_tree():
+    """CI fetches only the fixed historical tree. No network in offline tests."""
+    report = pinned_report()
+    paths = list(report["source_pins"].values())
+    refs = [BASE + "^{tree}", *(BASE + ":" + row["path"] for row in paths)]
+    actual = subprocess.check_output(
+        ["git", "--no-replace-objects", "rev-parse", *refs], cwd=ROOT, text=True
+    ).splitlines()
+    if actual != [BASE_TREE, *(row["blob"] for row in paths)]:
+        raise ValueError("RULES01 historical tree or source binding mismatch")
+    print(f"Verified RULES01 baseline tree and {len(paths)} original blobs")
+
+
 class Rules01Preflight(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = json.loads(DATA.read_text(encoding="utf-8"))
+        cls.report = pinned_report()
 
     def test_eight_unique_source_boundaries(self):
         d = self.report
@@ -25,11 +64,19 @@ class Rules01Preflight(unittest.TestCase):
             self.assertFalse(s["class"].startswith("V1_PROVEN_COMPLETE"))
 
     def test_exact_committed_evidence_blobs(self):
-        for key, o in self.report["source_pins"].items():
-            payload = (ROOT / o["path"]).read_bytes()
-            self.assertEqual(len(payload), o["bytes"], key)
-            digest = hashlib.sha1(b"blob " + str(len(payload)).encode() + bytes([0]) + payload).hexdigest()
-            self.assertEqual(digest, o["blob"], key)
+        self.assertEqual(self.report["baseline_main"], BASE)
+        pins = self.report["source_pins"]
+        self.assertEqual(len(pins), 11)
+        self.assertTrue(REVIEWED.keys() <= pins.keys())
+        for key, row in pins.items():
+            with self.subTest(key=key):
+                payload = (ROOT / row["path"]).read_bytes()
+                expected = REVIEWED.get(key, (row["bytes"], row["blob"]))
+                self.assertEqual((len(payload), blob_id(payload)), expected)
+                if key in ("capture_source", "coordinator"):
+                    self.assertEqual(blob_id(payload[:row["bytes"]]), row["blob"])
+                if key == "pet":
+                    self.assertIn(b"PET-DETAIL29 correction", payload)
 
     def test_two_exp_regimes_not_collapsed(self):
         text = (ROOT / self.report["source_pins"]["exp"]["path"]).read_text(encoding="utf-8")
