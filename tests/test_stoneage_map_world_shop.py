@@ -142,7 +142,7 @@ class ShopTests(unittest.TestCase):
         self.assertEqual(encode_local_runtime_session(owned),raw)
         for n in range(6):
             cap=1_000_000+1_800_000*n
-            for delta in (-14,-13,-12):
+            for delta in (-14,-13,-12,0,1,1_000_000):
                 state=replace(owned,player_state=replace(owned.player_state,
                               character=PlayerState({"gold":cap+delta,"transmigrations":n})))
                 self.assertEqual(wallet_cap(state),cap)

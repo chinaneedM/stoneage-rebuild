@@ -189,7 +189,11 @@ class ShopReference:
         require(cap is not None,"转生次数未记录或超出当前验证范围")
         state=session.player_state
         gold=state.character.fields.get("gold")
-        require(type(gold) is int and 0<=gold<cap,"随身石币状态不可用")
+        require(type(gold) is int and gold>=0,"随身石币状态不可用")
+        # A preserved setup or old save may already exceed the verified cap.
+        # Do not clamp or rewrite its balance; an ordinary sale must reject it.
+        if gold>=cap:
+            return session,"gold_cap"
         require(all(isinstance(s,InventorySlot) and s==v.slot and
                     0<=s.value<CARRIED_SLOTS for s,v in state.inventory.items()),
                 "背包状态超出验证范围")

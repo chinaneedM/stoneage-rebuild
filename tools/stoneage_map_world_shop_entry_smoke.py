@@ -154,7 +154,7 @@ def verify_counter_click(facade, session, shop, viewport):
         gold=session.player_state.character.fields.get("gold")
         row=next((r for r in shop.stock if type(gold) is int and r.raw_cost<=gold),None)
         purchased=False
-        sold=False
+        sold=cap_rejected=fixture_sold=False
         if shop.source!="INDEX_ONLY" and row is not None:
             from tools.stoneage_singleplayer_domain import InventorySlot
             require(not session.player_state.inventory,"fresh shop purchase fixture is not empty")
@@ -183,31 +183,63 @@ def verify_counter_click(facade, session, shop, viewport):
                 cap=wallet_cap(owned)
                 require(cap is not None,"actual source sale: wallet count unavailable")
                 balance=owned.player_state.character.fields.get("gold")
-                require(type(balance) is int and 0<=balance<cap,
-                        "actual source sale: balance outside verified wallet range")
-                require(balance+proceeds<cap,"actual source sale: projected cap rejection")
+                require(type(balance) is int and balance>=0,
+                        "actual source sale: invalid balance")
                 rect=app.frame_receipt["local_reference_rectangle"]
                 facing=DIRECTIONS[app.pose_key]
+                def click_sale():
+                    require("disabled" not in app.shop_sale_quote_button.state(),
+                            "sale: Tk button disabled")
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",
+                               return_value=slot+1) as prompt:
+                        app.shop_sale_quote_button.invoke()
+                    require(prompt.call_count==1,"sale: Tk prompt not invoked")
                 expected,reason=shop.sell_at(facade,owned,rect,facing,slot)
-                require(reason=="sold" and not expected.player_state.inventory and
-                        expected.player_state.character.fields["gold"]==gold-row.raw_cost+proceeds,
-                        "actual source sale: model result mismatch")
-                require("disabled" not in app.shop_sale_quote_button.state(),
-                        "actual source sale: Tk button disabled")
-                with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=slot+1) as prompt:
-                    app.shop_sale_quote_button.invoke()
-                require(prompt.call_count==1,"actual source sale: Tk prompt not invoked")
-                require(app.session==expected and app.session is not owned,
-                        "actual source sale: Tk callback differs from direct model")
+                click_sale()
+                if balance+proceeds>=cap:
+                    require(reason=="gold_cap" and expected is owned and app.session is owned,
+                            "actual source sale: cap rejection must preserve session")
+                    require("达到石币上限" in app.status.get(),
+                            "actual source sale: cap rejection not displayed")
+                    require(facade.continue_game("shop-purchase-smoke")==owned,
+                            "actual source sale: rejected sale changed saved purchase")
+                    cap_rejected=True
+                    # Exercise the same source row and Tk callback on a separately
+                    # labeled artificial wallet. Never replace the source save.
+                    from dataclasses import replace
+                    from tools.stoneage_singleplayer_domain import PlayerState
+                    fixture=replace(owned,player_state=replace(owned.player_state,
+                        character=PlayerState({**owned.player_state.character.fields,
+                                               "gold":cap-proceeds-1})))
+                    require(cap-proceeds-1>=0,"synthetic sale balance invalid")
+                    app.session=fixture
+                    expected,reason=shop.sell_at(facade,fixture,rect,facing,slot)
+                    click_sale()
+                    require(reason=="sold" and app.session==expected and not app.session.player_state.inventory
+                            and app.session.player_state.character.fields["gold"]==cap-1,
+                            "synthetic wallet/source-row sale mismatch")
+                    facade.save_game("shop-sale-synthetic-wallet-smoke",app.session)
+                    require(facade.continue_game("shop-sale-synthetic-wallet-smoke")==app.session,
+                            "synthetic wallet sale save reopen")
+                    require(facade.continue_game("shop-purchase-smoke")==owned,
+                            "synthetic sale altered actual purchase save")
+                    fixture_sold=True
+                else:
+                    require(reason=="sold" and app.session==expected and app.session is not owned
+                            and not app.session.player_state.inventory
+                            and app.session.player_state.character.fields["gold"]==balance+proceeds,
+                            "actual source sale: Tk callback differs from direct model")
+                    facade.save_game("shop-sale-smoke",app.session)
+                    require(facade.continue_game("shop-sale-smoke")==app.session,"actual sale save reopen")
+                    sold=True
                 require(len(owned.player_state.inventory)==1 and
                         owned.player_state.character.fields["gold"]==balance,
                         "actual source sale: input mutated")
-                facade.save_game("shop-sale-smoke",app.session)
-                require(facade.continue_game("shop-sale-smoke")==app.session,"actual sale save reopen")
-                sold=True
+            require(not quotes or sold or (cap_rejected and fixture_sold),
+                    "sale acceptance witness missing")
         app._close_classic_menu()
         require(app.shop_table is None and not table.winfo_exists(), "counter close failed")
-        return purchased,sold
+        return purchased,sold,cap_rejected,fixture_sold
     finally:
         root.destroy()
 
@@ -264,9 +296,9 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 "shop occupancy, names or reference prices")
         return rows
     before = inspect_counter(facade, near)
-    purchased = sold = False
+    purchased = sold = cap_rejected = fixture_sold = False
     if check_tk:
-        purchased,sold = verify_counter_click(facade, near, shop, viewport)
+        purchased,sold,cap_rejected,fixture_sold = verify_counter_click(facade, near, shop, viewport)
     restored=reopened.continue_game(key)
     require(restored==near and reopened.save_revision(key)==revision,
             "shop room disk reopen mismatch")
@@ -293,4 +325,6 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 private_counter_image_verified=shop.image is not None,
                 synthetic_background=check_tk and viewport is None,
                 private_viewports_verified=viewport is not None,
-                shop_window_verified=check_tk,transaction_verified=purchased,sale_verified=sold)
+                shop_window_verified=check_tk,transaction_verified=purchased,sale_verified=sold,
+                actual_wallet_cap_rejection_verified=cap_rejected,
+                synthetic_wallet_source_row_sale_verified=fixture_sold)
