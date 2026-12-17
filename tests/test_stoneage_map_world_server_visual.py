@@ -128,4 +128,21 @@ class OutboundDiagnosticTest(unittest.TestCase):
         self.assertEqual(got.player_position,dest_b)
         self.assertEqual(path,(exit_b,))
 
+class OutdoorTargetRankingTest(unittest.TestCase):
+    def test_ranking_deduplicates_and_excludes_unavailable_edges(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import rank_outdoor_targets
+        def e(f,x,y,t,active=True,token=None):
+            return N(source=P(f,x,y),destination=P(t,0,0),active=active,time_token=token)
+        topology=N(legacy_warps=(
+            e(100,1,0,11),e(100,9,0,11),e(100,3,0,12),e(100,0,0,13),
+            e(100,0,0,14,False),e(100,0,0,15,token="TIME"),e(100,0,0,100),
+            e(200,0,2,21),e(200,0,4,22)))
+        starts={"a":P(100,0,0),"b":P(100,10,0),"c":P(200,0,0)}
+        self.assertEqual(rank_outdoor_targets(topology,starts,{13},1),
+                         [(100,1,11,"a"),(200,2,21,"c")])
+        self.assertEqual(rank_outdoor_targets(topology,starts,{13},4),
+                         [(100,1,11,"a"),(100,3,12,"a"),(200,2,21,"c"),(200,4,22,"c")])
+
 if __name__=="__main__":unittest.main()
