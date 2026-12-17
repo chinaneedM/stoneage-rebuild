@@ -748,6 +748,20 @@ def main():
                     source_candidate_complete_floor_ids=duplicate_coverage["source_candidate_complete_floor_ids"],
                     remaining_floor_ids=duplicate_coverage["remaining_floor_ids"],
                     private_runtime_joint_verified=False,actual_full_floor_pixels_verified=False)
+                from tools.stoneage_map_world_gap_assets import LATE_REPORT,late_visual_records
+                late=late_visual_records(json.loads(LATE_REPORT.read_bytes()))
+                all_candidates=dict(records=[*combined["records"],*late.values()])
+                late_coverage=expanded_image_coverage(facade.coordinator.stack,coverage,all_candidates,
+                                                      {**old_pins,**supplement.pins})
+                require(duplicate_coverage["remaining_floor_ids"]==[100,200] and
+                        not late_coverage["remaining_floor_ids"] and
+                        len(late_coverage["source_candidate_complete_floor_ids"])==826,
+                        "late visual fallback coverage drift")
+                expanded_images["later_PC_visual_fallback"]=dict(
+                    fallback_aliases=sorted(late),source_candidate_complete_floor_ids=late_coverage["source_candidate_complete_floor_ids"],
+                    remaining_floor_ids=late_coverage["remaining_floor_ids"],
+                    cross_version_equivalence_verified=False,original_collision_changed=False,
+                    private_runtime_joint_verified=False,actual_full_floor_pixels_verified=False)
                 stage("expanded_image_coverage_complete")
             saved={}
             birth_floors=[]
