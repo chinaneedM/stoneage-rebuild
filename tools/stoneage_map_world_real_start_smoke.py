@@ -346,16 +346,25 @@ def rank_outdoor_targets(topology, starts, excluded, limit_per_floor=4):
     return ranked
 
 
-def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect_payload, report_stage):
+def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect_payload, report_stage, *, required_floors=(100,200), limit_per_floor=4, max_targets=None, search_limit=4096):
     starts={key:facade.continue_game(key) for key in source_keys}
-    require({s.player_position.floor_id for s in starts.values()}=={100,200},
-            "outdoor expansion must start from both actual outdoor floors")
+    if required_floors is not None:
+        require({s.player_position.floor_id for s in starts.values()}==set(required_floors),
+                "outdoor expansion must start from required actual floors")
     plan=rank_outdoor_targets(facade.coordinator.topology,
-          {k:s.player_position for k,s in starts.items()},excluded)
+          {k:s.player_position for k,s in starts.items()},excluded,limit_per_floor=limit_per_floor)
+    # Global nearest first in multi-hop mode. Preserve the original first-batch order.
+    if max_targets is not None:
+        plan=sorted(plan,key=lambda row:(row[1],row[0],row[2],row[3]))
     rows=[]
+    reached=set()
     for floor,distance,target,key in plan:
+        if max_targets is not None and len(rows)>=max_targets:
+            break
+        if target in reached:
+            continue
         report_stage("outdoor_expansion_search",target)
-        limit=4096
+        limit=search_limit
         got,path,expanded,status=search_outbound(facade,starts[key],target,limit=limit)
         row=dict(origin_floor=floor,origin_save=key,target_floor=target,
                  origin=position_row(starts[key].player_position),
@@ -375,10 +384,44 @@ def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect
         save_key=f"map-world-expanded-{floor}-{target}"
         facade.save_game(save_key,got)
         require(independent.continue_game(save_key)==got,"outdoor expansion disk reopen differs")
+        reached.add(target)
         row.update(destination=position_row(got.player_position),payload_verified=True,
                    destination_absent_base_image_count=len(payload["absent_from_base_MAP09"]),
                    independent_replay_verified=True,independent_disk_reopen_verified=True)
     return rows
+
+
+def verify_multihop_frontier(facade, independent, initial_rows, excluded, inspect_payload, report_stage,
+                             *, rounds=3, max_targets=24):
+    """Only disk-reopened successful destinations seed subsequent waves."""
+    known=set(excluded)
+    frontier=[]
+    for row in initial_rows:
+        if row["status"]=="REACHED":
+            require(row["independent_disk_reopen_verified"] and row["independent_replay_verified"],
+                    "frontier seed not independently verified")
+            known.add(row["target_floor"])
+            frontier.append(f"map-world-expanded-{row['origin_floor']}-{row['target_floor']}")
+    rows=[]
+    for wave in range(1,rounds+1):
+        if not frontier or len(rows)>=max_targets:
+            break
+        report_stage("multihop_frontier_wave",wave)
+        batch=verify_outdoor_expansion(facade,independent,frontier,known,
+                    inspect_payload,report_stage,required_floors=None,limit_per_floor=2,
+                    max_targets=max_targets-len(rows))
+        frontier=[]
+        for row in batch:
+            row["wave"]=wave
+            if row["status"]=="REACHED":
+                require(row["target_floor"] not in known,"frontier repeated verified target")
+                known.add(row["target_floor"])
+                frontier.append(f"map-world-expanded-{row['origin_floor']}-{row['target_floor']}")
+        rows.extend(batch)
+    return dict(attempts=rows,newly_verified_floor_ids=sorted(known-set(excluded)-
+                {r["target_floor"] for r in initial_rows if r["status"]=="REACHED"}),
+                max_rounds=rounds,max_targets=max_targets,remaining_frontier_keys=frontier,
+                complete_world_verified=False)
 
 
 def main():
@@ -756,11 +799,14 @@ def main():
             stage("outdoor_expansion")
             outdoor_expansion=verify_outdoor_expansion(reopened,facade,outdoor_keys,excluded,destination_payload,stage)
             stage("outdoor_expansion_complete")
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r10",**counts,
+            stage("multihop_frontier")
+            multihop=verify_multihop_frontier(reopened,facade,outdoor_expansion,excluded,destination_payload,stage)
+            stage("multihop_frontier_complete")
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r11",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
-              outdoor_expansion_witnesses=outdoor_expansion,
+              outdoor_expansion_witnesses=outdoor_expansion,multihop_frontier=multihop,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
