@@ -212,6 +212,72 @@ class ShopReference:
         return replace(session,player_state=copy),"sold"
 
 
+def stage_first_weapon_move(state, *, shop, bag_index, direction,
+                            eligibility_check, recompute):
+    """Detached transaction seam, deliberately NOT connected to the desktop.
+
+    Only exact first-counter item 0 in the weapon place; no other equipped
+    items, callbacks, or unsupported legacy slots. Eligibility and effective
+    parameter calculation are separately supplied by a validated caller.
+    Current callers are synthetic tests; no historical formula is inferred.
+    """
+    from tools.stoneage_singleplayer_domain import EquippedItem, EquipmentSlot, InventoryItem
+    require(type(bag_index) is int and 0<=bag_index<CARRIED_SLOTS,"invalid bag position")
+    require(direction in ("equip","unequip"),"invalid weapon direction")
+    require(state.character is not None,"missing character")
+    require(shop.source in ("ITEMSET","SCENE14") and shop.first_weapon_inputs,
+            "first weapon inputs unavailable")
+    requirements,modifiers,callbacks=shop.first_weapon_inputs
+    require(len(requirements)==5 and len(modifiers)==16 and len(callbacks)==4
+            and all(type(v) is int for v in modifiers) and not any(callbacks),
+            "first weapon effects outside staged scope")
+    row=next((r for r in shop.stock if r.item_id==0),None)
+    verified=next((r for r in _numeric_rows() if r.item_id==0),None)
+    require(row is not None and row.name and replace(row,name=None)==verified
+            and row.raw_type==1,"first weapon identity")
+    expected={"name":row.name,"image_alias":row.image_alias,
+              "source_row_sha256":row.source_row_sha256,"raw_type":row.raw_type,
+              "raw_level":row.raw_level,"raw_six":list(row.raw_six)}
+    def exact(item):
+        return item.template_id.value==0 and dict(item.view)==expected
+    require(all(isinstance(s,InventorySlot) and isinstance(v,InventoryItem)
+                and s==v.slot and 0<=s.value<CARRIED_SLOTS
+                for s,v in state.inventory.items()),"invalid carried state")
+    weapon=EquipmentSlot(2)
+    require(all(s==weapon and isinstance(v,EquippedItem) and s==v.slot and exact(v)
+                for s,v in state.equipment.items()),"unsupported equipment state")
+    slot=InventorySlot(bag_index)
+    incoming=state.inventory.get(slot)
+    outgoing=state.equipment.get(weapon)
+    if direction=="equip":
+        require(incoming is not None and exact(incoming),"unknown incoming weapon")
+    else:
+        require(outgoing is not None,"no equipped weapon")
+        require(incoming is None or exact(incoming),"unsupported bag replacement")
+    # Use a detached copy even for injected computations. A bad callback
+    # cannot modify the original persistent state or silently rewrite the copy.
+    staged=decode_persistent_state(encode_persistent_state(state))
+    before=encode_persistent_state(staged)
+    if incoming is not None:
+        admitted=eligibility_check(staged,requirements)
+        require(encode_persistent_state(staged)==before,"eligibility mutated state")
+        if admitted is not True:
+            return state,"ineligible"
+    old=staged.equipment.pop(weapon,None)
+    new=staged.inventory.pop(slot,None)
+    if new is not None:
+        staged.equipment[weapon]=EquippedItem(weapon,new.template_id,new.view)
+    if old is not None:
+        staged.inventory[slot]=InventoryItem(slot,old.template_id,old.view)
+    after_move=encode_persistent_state(staged)
+    changes=recompute(staged,modifiers)
+    require(encode_persistent_state(staged)==after_move,"recompute mutated state")
+    require(type(changes) is dict and set(changes)=={"attack","defence","quick"}
+            and all(type(v) is int for v in changes.values()),"invalid derived weapon fields")
+    staged.character=PlayerState({**staged.character.fields,**changes})
+    return staged,"equipped" if new is not None else "unequipped"
+
+
 def stock_detail_text(row, buy_rate):
     """Source fields only; not live stats, eligibility or purchase execution."""
     def value(n):
