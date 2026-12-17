@@ -49,4 +49,26 @@ class ServerVisualTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ServerVillageViewportSource(root).verify_region(p)
 
+class DirectedFloorCoverageTest(unittest.TestCase):
+    def test_direction_conditions_cycles_and_unreachable(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_map_world_real_start_smoke import directed_floor_coverage
+        def edge(a,b,active=True,token=None):
+            return N(source=N(floor_id=a),destination=N(floor_id=b),active=active,time_token=token)
+        topology=N(maps={i:None for i in range(1,7)},legacy_warps=(
+            edge(1,2),edge(1,2),edge(2,1),edge(2,3),edge(3,4,token=1),
+            edge(3,5,False),edge(6,1)))
+        graph=directed_floor_coverage(topology,[1,2])
+        self.assertEqual(graph["active_unconditional_edges"],5)
+        self.assertEqual(graph["unique_directed_floor_pairs"],4)
+        self.assertEqual(graph["reachable_counts_by_origin"],{"1":3,"2":3})
+        self.assertEqual(graph["reachable_floor_ids"],[1,2,3])
+        self.assertEqual(graph["unreachable_floor_ids"],[4,5,6])
+        self.assertFalse(graph["movement_verified"])
+        with self.assertRaises(ValueError):
+            directed_floor_coverage(topology,[7])
+        topology.legacy_warps+=(edge(1,7),)
+        with self.assertRaises(ValueError):
+            directed_floor_coverage(topology,[1])
+
 if __name__=="__main__":unittest.main()
