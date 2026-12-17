@@ -47,6 +47,8 @@ def main():
         raw=(out/"_internal"/name).read_bytes()
         assert len(raw)==row["bytes"] and hashlib.sha256(raw).hexdigest()==row["sha256"]
     (out/"public-metadata-manifest.json").write_text(json.dumps(metadata,sort_keys=True),encoding="utf-8")
+    # Owner-local verifier uses the same frozen application and private input.
+    (out/"VerifyMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --verify-maps\r\nset "RESULT=%ERRORLEVEL%"\r\necho Map acceptance exit code: %RESULT%\r\npause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
     assert not (out/"assets").exists() and not (out/"runtime").exists()
 
