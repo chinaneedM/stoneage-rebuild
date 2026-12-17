@@ -418,6 +418,15 @@ def derive_recovered25_transition_bindings(
         binding_kind="SHADOWED_BRANCH_PROGRESSION_WARPMAN",
     )
 
+    from tools.stoneage_map_world_priority_gate import derive_priority_edges
+    for tid,edge in derive_priority_edges(profile,npc_dir,setup).items():
+        if tid in bindings:
+            raise ValueError("priority binding overlaps historical binding")
+        bindings[tid]=_dialogue_binding(transition_id=tid,edge=edge,
+            predicate_payload={"gate_kind":"FREE_CLAUSES","free_clauses":_normalized_free_clauses(edge),
+                               "predicate_scope":"CURRENT_PLAYER_STATE","event_action_side_effect_fields":0},
+            binding_kind="MAP_WORLD_EXACT_PRIORITY_LEVEL_WARPMAN")
+
     expected=set(profile.transitions)
     if set(bindings)!=expected:
         raise ValueError(
