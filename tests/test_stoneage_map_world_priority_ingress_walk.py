@@ -65,4 +65,16 @@ class PriorityIngressWalkTest(unittest.TestCase):
         self.assertIsNone(path)
         self.assertEqual(status,"DIRECTED_FRONTIER_EXHAUSTED")
         self.assertTrue(all(not c["allowed"] for c in stats["goal_entry_checks"]))
+    def test_priority_profile_extension_preserves_historical_contract(self):
+        from pathlib import Path
+        from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
+        from tools.stoneage_map_world_priority_gate import extend_profile,IDS
+        old=load_runtime_bootstrap_file(Path("game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json"))
+        new=extend_profile(old)
+        self.assertEqual(new.contract_id,old.contract_id)
+        self.assertEqual(new.routes,old.routes)
+        self.assertEqual(set(new.transitions)-set(old.transitions),set(IDS.values()))
+        self.assertTrue(all(not new.transitions[i].unconditional for i in IDS.values()))
+        self.assertEqual(len(old.transitions),3)
+        with self.assertRaises(ValueError):extend_profile(new)
 if __name__=="__main__":unittest.main()
