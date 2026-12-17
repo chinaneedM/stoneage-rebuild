@@ -194,4 +194,44 @@ class OutdoorTargetRankingTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_multihop_frontier(None,None,initial,{100},None,lambda *args:None)
 
+    def test_persistent_frontier_retains_earlier_and_excludes_attempted_positions(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import rank_outdoor_targets,verify_persistent_frontier
+        edge=N(source=P(100,1,0),destination=P(11,0,0),active=True,time_token=None)
+        self.assertEqual(rank_outdoor_targets(N(legacy_warps=(edge,)),
+                         {"a":P(100,0,0),"b":P(100,4,0)},set(),
+                         excluded_attempts={(100,0,0,11)}),[(100,3,11,"b")])
+        initial=[dict(status="REACHED",origin_floor=100,target_floor=11,origin=[100,0,0],
+                      independent_disk_reopen_verified=True,independent_replay_verified=True)]
+        one=dict(status="REACHED",origin_floor=11,target_floor=21,origin=[11,0,0],
+                 independent_disk_reopen_verified=True,independent_replay_verified=True)
+        with patch("tools.stoneage_map_world_real_start_smoke.verify_outdoor_expansion",
+                   side_effect=[[one],[]]) as run:
+            report=verify_persistent_frontier(None,None,["a"],initial,{100},None,lambda *args:None)
+        self.assertEqual(run.call_args_list[0].args[2],["a","map-world-expanded-100-11"])
+        self.assertEqual(run.call_args_list[1].args[2],["a","map-world-expanded-100-11","map-world-expanded-11-21"])
+        self.assertIn((100,0,0,11),run.call_args_list[0].kwargs["excluded_attempts"])
+        self.assertIn((11,0,0,21),run.call_args_list[1].kwargs["excluded_attempts"])
+        self.assertEqual(report["newly_verified_floor_ids"],[21])
+
+class ExpandedCoverageTest(unittest.TestCase):
+    def test_exact_DAT_pin_and_remaining_alias_partition(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_map_world_real_start_smoke import expanded_image_coverage
+        from tools.stoneage_recovered25_region_payload import CLIENT_DAT_THREE_PLANE,EVENT_PLANE_PRESENT
+        ids={1:"a"*64,2:"b"*64,3:"c"*64}
+        topo=N(maps={f:N(width=1,height=1,provenance=N(payload_sha256=d)) for f,d in ids.items()})
+        provider=N(_full_payload=lambda f:(1,1,(101,),(0,),(0,),ids[f],CLIENT_DAT_THREE_PLANE,EVENT_PLANE_PRESENT))
+        stack=N(region_provider=provider,world_adapter=N(topology=topo))
+        gaps=[dict(floor_id=f,source_kind=CLIENT_DAT_THREE_PLANE,client_crosswalk_required=f!=3,
+                   missing_image_aliases=[] if f!=3 else [102]) for f in ids]
+        report=expanded_image_coverage(stack,dict(visual_gap_details=gaps,image_key_ready_floor_ids=[]),
+                                      dict(records=[dict(alias=102,status="ABSENT")]),
+                                      {"1.dat":(14,ids[1]),"2.dat":(14,"x"*64),"3.dat":(14,ids[3])})
+        self.assertEqual(report["source_candidate_complete_floor_ids"],[1])
+        self.assertEqual(report["remaining_floor_ids"],[2,3])
+        self.assertEqual(report["crosswalk_only_exact_matches"],1)
+        self.assertFalse(report["actual_full_floor_pixels_verified"])
+
 if __name__=="__main__":unittest.main()
