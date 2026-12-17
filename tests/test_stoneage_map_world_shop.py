@@ -89,6 +89,51 @@ class ShopTests(unittest.TestCase):
         self.assertFalse(shop.first_weapon_input_receipt(self.ref)["first_weapon_input_row_verified"])
         self.assertNotIn("synthetic_callback",repr(receipt))
 
+    def test_staged_first_weapon_move_roundtrip_and_rollback(self):
+        from tools.stoneage_singleplayer_domain import PlayerState, InventorySlot, EquipmentSlot
+        from tools.stoneage_singleplayer_persistence import encode_persistent_state, decode_persistent_state
+        named=replace(reference(names=True),first_weapon_inputs=((0,None,None,None,None),
+                      (9,9,-3,-3,-3,-3)+(0,)*10,(False,)*4))
+        before=replace(self.session,player_state=replace(self.session.player_state,
+                       character=PlayerState({"gold":130,"transmigrations":0})))
+        owned=named.purchase_at(self.facade,before,RECT,(1,0),0).session.player_state
+        raw=encode_persistent_state(owned)
+        def admit(state,requirements):
+            self.assertEqual(requirements,(0,None,None,None,None))
+            return True
+        def fixture_recompute(state,modifiers):
+            self.assertEqual(len(modifiers),16)
+            # Deliberately artificial test outputs, not historical stats.
+            return dict(attack=123 if state.equipment else 100,defence=50,quick=30)
+        def move(state,direction,index=0,**kwargs):
+            return shop.stage_first_weapon_move(state,shop=named,bag_index=index,direction=direction,
+                   eligibility_check=kwargs.get("eligibility_check",admit),
+                   recompute=kwargs.get("recompute",fixture_recompute))
+        equipped,reason=move(owned,"equip")
+        self.assertEqual(reason,"equipped")
+        self.assertFalse(equipped.inventory)
+        self.assertEqual(equipped.equipment[EquipmentSlot(2)].template_id.value,0)
+        self.assertEqual(equipped.character.fields["attack"],123)
+        self.assertEqual(equipped.character.fields["gold"],65)
+        self.assertEqual(decode_persistent_state(encode_persistent_state(equipped)),equipped)
+        restored,reason=move(equipped,"unequip",4)
+        self.assertEqual(reason,"unequipped")
+        self.assertFalse(restored.equipment)
+        self.assertEqual(restored.inventory[InventorySlot(4)].template_id.value,0)
+        self.assertEqual(restored.character.fields["attack"],100)
+        self.assertEqual(encode_persistent_state(owned),raw)
+        denied,reason=move(owned,"equip",eligibility_check=lambda *_:False)
+        self.assertIs(denied,owned)
+        self.assertEqual(reason,"ineligible")
+        def mutating(state,modifiers):
+            state.equipment.clear()
+            return dict(attack=0,defence=0,quick=0)
+        for callback in (mutating,lambda *_:{"gold":0},lambda *_:{"attack":True,"defence":0,"quick":0}):
+            with self.assertRaises(ValueError):
+                move(owned,"equip",recompute=callback)
+        self.assertEqual(encode_persistent_state(owned),raw)
+        self.assertEqual(self.facade.coordinator.persistence.rows,{})
+
     def test_live_purchase_source_and_capacity_gate(self):
         from tools.stoneage_singleplayer_domain import (
             PlayerState, InventorySlot, InventoryItem, ItemTemplateId,

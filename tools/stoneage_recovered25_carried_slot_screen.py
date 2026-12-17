@@ -163,6 +163,34 @@ def equipment_trace(functions):
             "eligibility_verified":False,"parameter_recompute_verified":False,
             "native_mutation_replayed":False}
 
+def equipment_parameter_trace(functions):
+    """Inspect item-effect calls without truncating them behind early base-stat calls."""
+    names=("CHAR_complianceParameter","CHAR_initcharWorkInt","ITEM_equipEffect",
+           "Other_DefcharWorkInt","ITEM_makeItemFromItemTableIndex")
+    result={}
+    for name in names:
+        found=[f for f in functions if f["symbol"].lstrip("_")==name]
+        if len(found)>1:
+            raise ValueError("ambiguous parameter function: "+name)
+        if not found:
+            result[name]={"status":"SYMBOL_NOT_FOUND"}
+            continue
+        fn=found[0]
+        ins=fn["instructions"]
+        if not ins or ins[0][0]!=fn["va"] or len(dict(ins))!=len(ins):
+            raise ValueError("parameter instruction identity drift")
+        windows=[]
+        for i,(addr,line) in enumerate(ins):
+            if DIRECT.fullmatch(line) and re.search(
+                    r"ITEM_|CHAR_getItemIndex|CHAR_initcharWorkInt|Other_DefcharWorkInt",line,re.I):
+                windows.append([[hex(a),s] for a,s in ins[max(0,i-8):i+5]])
+        result[name]={"status":"DECODED_CANDIDATES","entry":hex(fn["va"]),
+                      "instruction_count":len(ins),
+                      "trace_sha256":hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest(),
+                      "item_related_call_count":len(windows),"item_related_windows":windows[:48]}
+    return {"functions":result,"effective_stats_verified":False,
+            "empty_requirement_default_verified":False}
+
 def screen(path):
     path = Path(path)
     raw = path.read_bytes()
@@ -176,6 +204,7 @@ def screen(path):
     report["sale_cap_candidates"]=sale_cap_candidates(functions)
     report["sale_cap_trace"]=sale_cap_trace(functions)
     report["equipment_trace"]=equipment_trace(functions)
+    report["equipment_parameter_trace"]=equipment_parameter_trace(functions)
     return report
 
 

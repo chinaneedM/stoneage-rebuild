@@ -100,6 +100,16 @@ class ScreenTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             equipment_trace(functions+[functions[0]])
 
+    def test_parameter_trace_keeps_late_item_calls(self):
+        from tools.stoneage_recovered25_carried_slot_screen import equipment_parameter_trace
+        prefix="00470000 <_CHAR_complianceParameter>:\n"
+        body="\n".join(f"  {0x470000+i*5:x}: call 470f00 <__CHAR_setWorkInt>" for i in range(40))
+        tail="\n  4700c8: call 471000 <_ITEM_equipEffect>\n  4700cd: ret"
+        out=equipment_parameter_trace(parse_disassembly(prefix+body+tail))
+        self.assertEqual(out["functions"]["CHAR_complianceParameter"]["item_related_call_count"],1)
+        self.assertEqual(out["functions"]["ITEM_equipEffect"]["status"],"SYMBOL_NOT_FOUND")
+        self.assertFalse(out["effective_stats_verified"])
+
     def test_wrong_binary_never_disassembled(self):
         with TemporaryDirectory() as d:
             p = Path(d) / "wrong.exe"
