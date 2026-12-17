@@ -126,6 +126,70 @@ class ShopTests(unittest.TestCase):
         self.assertEqual(encode_local_runtime_session(out),raw)
         self.assertEqual(self.facade.coordinator.persistence.rows,{})
 
+    def test_normal_sale_and_strict_cap(self):
+        from tools.stoneage_singleplayer_domain import PlayerState, InventorySlot
+        from tools.stoneage_map_world_shop import wallet_cap
+        from tools.stoneage_local_runtime_core import encode_local_runtime_session
+        named=replace(reference(names=True),normal_sell_rate=0.2,sell_type="OFFENCE")
+        before=replace(self.session,player_state=replace(self.session.player_state,
+                       character=PlayerState({"gold":130,"transmigrations":0})))
+        owned=named.purchase_at(self.facade,before,RECT,(1,0),0).session
+        raw=encode_local_runtime_session(owned)
+        sold,reason=named.sell_at(self.facade,owned,RECT,(1,0),0)
+        self.assertEqual(reason,"sold")
+        self.assertEqual(sold.player_state.character.fields["gold"],78)
+        self.assertFalse(sold.player_state.inventory)
+        self.assertEqual(encode_local_runtime_session(owned),raw)
+        for n in range(6):
+            cap=1_000_000+1_800_000*n
+            for delta in (-14,-13,-12,0,1,1_000_000):
+                state=replace(owned,player_state=replace(owned.player_state,
+                              character=PlayerState({"gold":cap+delta,"transmigrations":n})))
+                self.assertEqual(wallet_cap(state),cap)
+                out,reason=named.sell_at(self.facade,state,RECT,(1,0),0)
+                self.assertEqual(reason,"sold" if delta==-14 else "gold_cap")
+                if delta!=-14:
+                    self.assertIs(out,state)
+        for fields in ({"gold":65},{"gold":65,"transmigrations":True},
+                       {"gold":65,"transmigrations":6}):
+            state=replace(owned,player_state=replace(owned.player_state,character=PlayerState(fields)))
+            with self.assertRaises(ValueError):
+                named.sell_at(self.facade,state,RECT,(1,0),0)
+        for index in (True,-1,15,1):
+            with self.assertRaises(ValueError):
+                named.sell_at(self.facade,owned,RECT,(1,0),index)
+        with self.assertRaises(ValueError):
+            named.sell_at(self.facade,owned,RECT,(-1,0),0)
+        self.assertEqual(self.facade.coordinator.persistence.rows,{})
+
+    def test_trade_preserves_independent_equipment_and_nested_views(self):
+        from tools.stoneage_singleplayer_domain import (
+            PlayerState, EquipmentSlot, EquippedItem, ItemTemplateId, InventorySlot,
+        )
+        from tools.stoneage_local_runtime_core import (
+            encode_local_runtime_session, decode_local_runtime_session,
+        )
+        named=replace(reference(names=True),normal_sell_rate=0.2,sell_type="OFFENCE")
+        slot=EquipmentSlot(0)
+        state=replace(self.session.player_state,character=PlayerState({"gold":130,"transmigrations":0}),
+                      equipment={slot:EquippedItem(slot,ItemTemplateId(0),{"nested":[1,2]})})
+        before=replace(self.session,player_state=state)
+        baseline=encode_local_runtime_session(before)
+        owned=named.purchase_at(self.facade,before,RECT,(1,0),0).session
+        self.assertIn(InventorySlot(0),owned.player_state.inventory)
+        self.assertEqual(owned.player_state.equipment,state.equipment)
+        self.assertIsNot(owned.player_state.equipment[slot].view["nested"],state.equipment[slot].view["nested"])
+        owned_bytes=encode_local_runtime_session(owned)
+        sold,reason=named.sell_at(self.facade,owned,RECT,(1,0),0)
+        self.assertEqual(reason,"sold")
+        self.assertFalse(sold.player_state.inventory)
+        self.assertEqual(sold.player_state.equipment,state.equipment)
+        self.assertEqual(decode_local_runtime_session(encode_local_runtime_session(sold)),sold)
+        sold.player_state.equipment[slot].view["nested"][0]=99
+        self.assertEqual(encode_local_runtime_session(owned),owned_bytes)
+        self.assertEqual(encode_local_runtime_session(before),baseline)
+        self.assertEqual(self.facade.coordinator.persistence.rows,{})
+
     def test_all_displayed_prices_against_bounded_model_only(self):
         """17 verified rows; synthetic money and one test slot, no UI purchase."""
         from tools.stoneage_local_runtime_core import (

@@ -2,14 +2,14 @@
 from __future__ import annotations
 from dataclasses import dataclass
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, simpledialog
 from PIL import ImageTk
 from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_map_world_classic_ui import load_classic_ui
 from tools.stoneage_map_world_shop import (
-    SHOP, OFFSET, SHOP_DIR, DIRECTION, shop_talk_position, stock_detail_text,
+    SHOP, OFFSET, SHOP_DIR, DIRECTION, shop_talk_position, stock_detail_text, wallet_cap,
 )
 from tools.stoneage_village_npc_reference import load_npc_preview, NPC_PREVIEW_GRAPHIC, NPC_PREVIEW_OFFSET
 from tools.stoneage_player_creation_model import INTERNAL_PER_DISPLAY_STAT, INTERNAL_PER_ELEMENT_POINT
@@ -608,7 +608,29 @@ class MapWorldDesktop:
             text="当前没有可核对收购价格的持有道具。"
         else:
             text="\n".join(f"第 {slot+1} 格  {name}  {price} 石币" for slot,_,name,price in rows)
-        messagebox.showinfo("出售估价 · 只读",text+"\n\n随身石币上限尚待验证，暂不执行出售。",parent=self.root)
+        if not rows or wallet_cap(self.session) is None:
+            messagebox.showinfo("出售估价 · 只读",text+"\n\n转生次数未记录或无可出售商品，暂不执行出售。",parent=self.root)
+            self.canvas.focus_set()
+            return
+        previous=self.session
+        slot=simpledialog.askinteger("出售一件",text+"\n\n输入背包格号（1–15），确认后出售一件。",
+                                      minvalue=1,maxvalue=15,parent=self.root)
+        if slot is None or self.session is not previous or self.shop_table is None or not self.ready:
+            return
+        try:
+            updated,reason=self.shop.sell_at(self.facade,self.session,
+                self.frame_receipt["local_reference_rectangle"],DIRECTIONS[self.pose_key],slot-1)
+        except (ValueError,TypeError) as exc:
+            self.status.set(self._position_label()+" | 出售未完成："+str(exc))
+            return
+        if reason!="sold":
+            self.status.set(self._position_label()+" | 出售未完成："+("达到石币上限" if reason=="gold_cap" else reason))
+            return
+        self.session=updated
+        self.dirty=True
+        self.summary.set(session_summary(self.session))
+        self.shop_balance.set(self._shop_balance_text())
+        self.status.set(self._position_label()+" | 已出售一件（尚未存档）")
         self.canvas.focus_set()
 
     def _show_shop_item_details(self):

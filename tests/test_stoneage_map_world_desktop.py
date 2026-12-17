@@ -281,6 +281,31 @@ class DesktopTest(unittest.TestCase):
         self.assertIs(a.session,original)
         self.assertEqual(self.store.load(SAVE_KEY),raw)
 
+    def test_sale_selected_slot_and_save_reopen(self):
+        from tools.stoneage_singleplayer_domain import PlayerState
+        a=self._shop_app(names=True)
+        a.shop=replace(a.shop,normal_sell_rate=0.2,sell_type="OFFENCE")
+        p=a.session.player_state
+        fields={**p.character.fields,"gold":130,"transmigrations":0}
+        a.session=replace(a.session,player_state=replace(p,character=PlayerState(fields)))
+        self.assertTrue(a.render())
+        a.save()
+        raw=self.store.load(SAVE_KEY)
+        self._click_counter(a)
+        a.shop_table.selection_set("0")
+        a.shop_buy_button.invoke()
+        owned=a.session
+        with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=None):
+            a.shop_sale_quote_button.invoke()
+        self.assertIs(a.session,owned)
+        with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1):
+            a.shop_sale_quote_button.invoke()
+        self.assertFalse(a.session.player_state.inventory)
+        self.assertEqual(a.session.player_state.character.fields["gold"],78)
+        self.assertEqual(self.store.load(SAVE_KEY),raw)
+        a.save()
+        self.assertEqual(self.facade.continue_game(SAVE_KEY),a.session)
+
     def test_shop_detail_button_reads_selected_offer_without_mutation(self):
         from tools.stoneage_map_world_shop import COUNTER
         a = self._shop_app()
