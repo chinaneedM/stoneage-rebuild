@@ -18,4 +18,27 @@ class TW85ResidualTest(unittest.TestCase):
             self.assertEqual(sum(r["exact_repair_native_match"] for r in result[-1]["candidates"]),1)
             with self.assertRaisesRegex(ValueError,"physical extent"):
                 scan(b"x",io.BytesIO(raw),len(raw),refs,[],record_count=5)
+    def test_private_candidate_archive_rejects_tampering(self):
+        import json,tempfile,zipfile
+        from pathlib import Path
+        from PIL import Image
+        from tools.stoneage_map_world_tw85_residual_pixels import verify_private_archive
+        buf=io.BytesIO()
+        Image.new("P",(1,1),1).save(buf,"PNG")
+        png=buf.getvalue()
+        report={"rows":[dict(alias=k,physical_match_count=1,candidates=[
+                dict(exact_repair_native_match=True,decode_status="strict",width=1,height=1,
+                     indices_sha256=sha256(b"\x01").hexdigest(),png_sha256=sha256(png).hexdigest())])
+                for k in WANTED],"admitted_new_aliases":0}
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"candidate.zip"
+            def write(tampered=False):
+                with zipfile.ZipFile(path,"w") as z:
+                    z.writestr("candidate-report.json",json.dumps(report))
+                    for k in WANTED:z.writestr(f"tiles/{k}.png",b"bad" if tampered and k==WANTED[0] else png)
+            write()
+            verify_private_archive(path,report)
+            write(True)
+            with self.assertRaisesRegex(ValueError,"PNG mismatch"):
+                verify_private_archive(path,report)
 if __name__=="__main__":unittest.main()
