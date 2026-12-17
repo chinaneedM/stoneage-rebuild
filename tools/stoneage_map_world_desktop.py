@@ -201,6 +201,7 @@ class MapWorldDesktop:
         ttk.Label(root,textvariable=self.status,wraplength=size[0]).pack(fill="x",padx=8,pady=4)
         self.controls=ttk.Frame(root)
         self.controls.pack(pady=4)
+        self.priority_button=ttk.Button(self.controls,text="传送对话 · 参考",command=self._priority_dialogue,state="disabled")
         self.move_buttons=[]
         for key,label in (("Left","←"),("Up","↑"),("Down","↓"),("Right","→"),("q","↖"),("e","↗"),("z","↙"),("c","↘")):
             button=ttk.Button(self.controls,text=label,width=4,command=lambda k=key:self.move(k),state="disabled")
@@ -462,6 +463,7 @@ class MapWorldDesktop:
 
     def _controls(self,enabled):
         self.ready=bool(enabled)
+        self._refresh_priority(enabled)
         for b in (self.save_button,self.details_button,self.map_button,self.inventory_button,*self.move_buttons):
             b.configure(state="normal" if enabled else "disabled")
         if self.classic_art:
@@ -469,6 +471,55 @@ class MapWorldDesktop:
                 available=enabled and label in ("地图","状况","道具")
                 self.classic_buttons[label].configure(
                     image=self.classic_art[9249+2*i+(0 if available else 1)])
+
+    def _priority_interactions(self):
+        from tools.stoneage_map_world_priority_gate import IDS
+        if self.session is None or not set(IDS.values())&set(self.facade.coordinator.profile.transitions):
+            return ()
+        return tuple(i for i in self.facade.discover_interactions(self.session)
+                     if i.transition_id in IDS.values())
+
+    def _refresh_priority(self,enabled):
+        rows=self._priority_interactions() if enabled else ()
+        if len(rows)==1:
+            self.priority_button.configure(state="normal")
+            if not self.priority_button.winfo_manager():
+                self.priority_button.pack(side="left",padx=4)
+        else:
+            self.priority_button.configure(state="disabled")
+            self.priority_button.pack_forget()
+
+    def _priority_dialogue(self):
+        if not self.ready or self.session is None or self.frame_receipt is None:return
+        rows=self._priority_interactions()
+        if len(rows)!=1:return
+        row=rows[0]
+        if not row.allowed or not row.execution_supported:
+            self.status.set(self._position_label()+" | 传送条件未满足")
+            return
+        previous=self.session
+        if not messagebox.askyesno("传送对话 · 原始条件参考","确认执行此处传送？",
+                                    default="no",parent=self.root):
+            return
+        # Recheck current session and eligibility after modal interaction.
+        if not self.ready or self.session is not previous:return
+        current=self._priority_interactions()
+        if len(current)!=1 or current[0].transition_id!=row.transition_id or not (
+                current[0].allowed and current[0].execution_supported):return
+        try:
+            result=self.facade.dispatch_interaction(previous,row.transition_id)
+            if not result.decision.allowed:
+                self.status.set(self._position_label()+" | 传送未完成")
+                return
+            if result.decision.consumed_state or result.session.player_state!=previous.player_state or (
+                    result.session.world_flags!=previous.world_flags):
+                raise ValueError("priority transition unexpected side effect")
+            self._pending_move=_PendingMove(previous,(self.pose_key,self.pose_index),self.dirty,(self.pose_key,0))
+            self.session=result.session
+            self.dirty=True
+            self.render("条件传送 · 参考")
+        except Exception as exc:
+            self.status.set(self._position_label()+" | 传送未完成："+str(exc))
 
     def _confirm_discard(self):
         return not self.dirty or messagebox.askyesno("未保存的进度","放弃未保存的进度？",default="no",parent=self.root)
