@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace as N
-from tools.stoneage_map_world_priority_ingress_walk import floor_route,search_approach,search_long_outbound
+from tools.stoneage_map_world_priority_ingress_walk import floor_route,search_approach,search_long_outbound,plan_directed_collision
 from tools.stoneage_singleplayer_domain import MapPosition
 class PriorityIngressWalkTest(unittest.TestCase):
     def test_graph_does_not_use_conditional_or_inactive(self):
@@ -46,4 +46,23 @@ class PriorityIngressWalkTest(unittest.TestCase):
         self.assertEqual(len(path),50)
         self.assertLessEqual(expanded,50)
         self.assertEqual(search_long_outbound(Facade(),N(player_position=MapPosition(1,0,0)),3,100)[3],"NO_ACTIVE_EDGE")
+    def test_directed_reverse_planning_never_reverses_entry_semantics(self):
+        origin=MapPosition(1,0,0);goal=MapPosition(1,5,0)
+        topology=N(is_valid_position=lambda p:p.floor_id==1 and 0<=p.x<=5 and p.y==0,
+                   active_warp_at=lambda p:None)
+        def east_only(p,q):
+            return N(allowed=q.x==p.x+1,reason=None if q.x==p.x+1 else "WEST_DENIED")
+        path,status,stats=plan_directed_collision(topology,origin,[goal],east_only,20)
+        self.assertEqual(status,"PLANNED")
+        self.assertEqual(path,tuple(MapPosition(1,x,0) for x in range(1,6)))
+        self.assertGreater(stats["reverse_expanded"],0)
+        self.assertEqual(plan_directed_collision(topology,goal,[origin],east_only,20)[1],"DIRECTED_FRONTIER_EXHAUSTED")
+    def test_goal_entry_denial_is_reported(self):
+        origin=MapPosition(1,0,0);goal=MapPosition(1,2,0)
+        topology=N(is_valid_position=lambda p:0<=p.x<=2 and p.y==0,active_warp_at=lambda p:None)
+        def gate(p,q):return N(allowed=q!=goal,reason="GOAL_DENIED" if q==goal else None)
+        path,status,stats=plan_directed_collision(topology,origin,[goal],gate,20)
+        self.assertIsNone(path)
+        self.assertEqual(status,"DIRECTED_FRONTIER_EXHAUSTED")
+        self.assertTrue(all(not c["allowed"] for c in stats["goal_entry_checks"]))
 if __name__=="__main__":unittest.main()
