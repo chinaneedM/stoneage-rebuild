@@ -662,6 +662,16 @@ def main():
                     checked=checked,source_candidate_complete_floor_ids=extended["source_candidate_complete_floor_ids"],
                     remaining_floor_ids=extended["remaining_floor_ids"],private_runtime_joint_verified=False,
                     actual_full_floor_pixels_verified=False)
+                from tools.stoneage_map_world_gap_assets import verify_equivalent
+                equivalent=verify_equivalent(a.client_adrn,a.client_real,a.client_palette)
+                combined=dict(records=[*gap_images["records"],*equivalent.values()])
+                duplicate_coverage=expanded_image_coverage(facade.coordinator.stack,coverage,combined,
+                                                            {**old_pins,**supplement.pins})
+                expanded_images["same_source_duplicate_equivalence"]=dict(
+                    admitted_source_candidate_aliases=sorted(equivalent),
+                    source_candidate_complete_floor_ids=duplicate_coverage["source_candidate_complete_floor_ids"],
+                    remaining_floor_ids=duplicate_coverage["remaining_floor_ids"],
+                    private_runtime_joint_verified=False,actual_full_floor_pixels_verified=False)
                 stage("expanded_image_coverage_complete")
             saved={}
             birth_floors=[]
