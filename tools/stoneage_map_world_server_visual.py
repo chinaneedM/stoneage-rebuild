@@ -1,4 +1,4 @@
-"""Independently verify canonical village LS2MAP planes before drawing.
+"""Independently verify canonical LS2MAP planes before drawing.
 
 This is a modern server-layout reference using source-qualified image aliases,
 not an assertion that the historical client DAT or native renderer is identical.
@@ -22,11 +22,27 @@ PINS={
 def require(ok, reason):
     if not ok:raise ValueError(reason)
 
+def canonical_server_pins():
+    """Reuse the accepted whole-world source identity, not a new map graph."""
+    from tools.stoneage_materializable_world_topology import load_materializable_runtime_topology
+    rows=load_materializable_runtime_topology().extension.resolved_by_floor
+    pins={}
+    for floor,row in rows.items():
+        paths=sorted(row.server_paths,key=str.lower)
+        require(bool(paths),"canonical server floor lacks path")
+        pins[floor]=(paths[0].replace("\\","/").lstrip("./"),
+                     (row.width,row.height),row.map_sha256)
+    for floor,old in PINS.items():
+        require(floor in pins and pins[floor][1:]==old[1:],
+                "historical village source identity drift")
+    return pins
+
 class ServerVillageViewportSource:
-    def __init__(self, root):
+    def __init__(self, root, *, pins=None):
         root=Path(root)
         require(root.is_dir(),"server map root missing")
-        wanted={v[0].casefold() for v in PINS.values()}
+        self.pins=dict(PINS if pins is None else pins)
+        wanted={v[0].casefold() for v in self.pins.values()}
         self.paths={}
         for path in root.rglob("*"):
             if path.is_file():
@@ -39,21 +55,21 @@ class ServerVillageViewportSource:
     def verify_region(self,p):
         require(p.source_kind==SERVER_LS2MAP_TWO_PLANE and p.event_ids is None and
                 p.event_plane_status==EVENT_PLANE_SEPARATE,"server event-plane boundary")
-        require(p.floor_id in PINS,"server visual floor not qualified")
-        rel,geometry,digest=PINS[p.floor_id]
+        require(p.floor_id in self.pins,"server visual floor not qualified")
+        rel,geometry,digest=self.pins[p.floor_id]
         require((p.map_width,p.map_height)==geometry and p.payload_sha256==digest,
-                "server village geometry or identity mismatch")
+                "server layout geometry or identity mismatch")
         require(0<=p.x1<=p.x2<p.map_width and 0<=p.y1<=p.y2<p.map_height,
-                "server village viewport rectangle outside source")
+                "server layout viewport rectangle outside source")
         if self._last is None or self._last.floor_id!=p.floor_id:
-            require(rel.casefold() in self.paths,"pinned server village map absent")
+            require(rel.casefold() in self.paths,"pinned server map absent")
             raw=self.paths[rel.casefold()].read_bytes()
-            require(sha256(raw).hexdigest()==digest,"server village source bytes drift")
+            require(sha256(raw).hexdigest()==digest,"server map source bytes drift")
             parsed=parse_ls2map(raw)
             require(parsed.floor_id==p.floor_id and (parsed.width,parsed.height)==geometry,
-                    "server village header drift")
+                    "server map header drift")
             self._last=parsed
         for full,actual in ((self._last.tile_ids,p.tile_ids),(self._last.object_ids,p.object_ids)):
             expected=tuple(full[y*p.map_width+x] for y in range(p.y1,p.y2+1) for x in range(p.x1,p.x2+1))
-            require(expected==actual,"server village viewport plane drift")
+            require(expected==actual,"server layout viewport plane drift")
         return True

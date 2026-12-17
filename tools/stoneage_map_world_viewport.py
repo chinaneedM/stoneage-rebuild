@@ -1,7 +1,7 @@
 """Bounded viewport for the original-PC reference; not a native renderer.
 
 The canonical runtime determines position, map bytes and collision. Rendering
-admits exact mixed25 client DATs and separately verified four-village LS2MAP
+admits exact mixed25 client DATs and source-qualified canonical LS2MAP
 layouts using existing MAP09/TW1 image evidence. No invented tiles or raw public exports.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from tools.stoneage_map09_batch_scenes import ready_names
 from tools.stoneage_scene21_town1000 import render
 from tools.stoneage_map09_runtime_source import Map09RuntimeSource
 from tools.stoneage_map_actor_preview import ActorPreview
-from tools.stoneage_map_world_server_visual import ServerVillageViewportSource
+from tools.stoneage_map_world_server_visual import ServerVillageViewportSource, canonical_server_pins
 
 
 def placements(region):
@@ -51,7 +51,7 @@ class SourceMapViewport:
         self.actor=ActorPreview(actor_preview) if actor_preview is not None else None
         if (village1000 is not None or village3000 is not None or village_all is not None or server_map_root is not None) and map09 is None:
             raise ValueError("server visual bridge requires MAP09")
-        self.server_visual=ServerVillageViewportSource(server_map_root) if server_map_root is not None else None
+        self.server_visual=ServerVillageViewportSource(server_map_root,pins=canonical_server_pins()) if server_map_root is not None else None
         self.map09=Map09RuntimeSource(map09,village_exit=village_exit,village1000=village1000,village3000=village3000,village_all=village_all) if map09 is not None else None
 
     def set_actor_pose(self,key,index):
@@ -95,7 +95,7 @@ class SourceMapViewport:
         rows=placements(p)
         wanted={r["image_key"] for r in rows}
         if server and not wanted<=source.qualified_image_keys():
-            raise ValueError("server village viewport has an unqualified image")
+            raise ValueError("server layout viewport has an unqualified image")
         missing=wanted-self.images.keys()
         if missing:
             images,records,_=(source.load(missing) if source is not None else source_images(self.tiles,missing))

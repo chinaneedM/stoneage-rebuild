@@ -20,7 +20,7 @@ from dataclasses import replace
 from types import MappingProxyType
 from tools.stoneage_singleplayer_domain import PlayerState
 from tools.stoneage_map_world_viewport import SourceMapViewport
-from tools.stoneage_map_world_server_visual import ServerVillageViewportSource
+from tools.stoneage_map_world_server_visual import ServerVillageViewportSource, canonical_server_pins
 from tools.stoneage_recovered25_region_payload import (
     CLIENT_DAT_THREE_PLANE, SERVER_LS2MAP_TWO_PLANE, EVENT_PLANE_PRESENT, EVENT_PLANE_SEPARATE,
 )
@@ -34,6 +34,58 @@ STEPS=((1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1))
 
 def require(ok,reason):
     if not ok:raise ValueError(reason)
+
+def audit_world_coverage(stack, maps, image_keys, server_pins):
+    """Read every canonical payload; assess full-floor image-key admission.
+
+    This does not walk each floor or decode private pixels, and does not
+    turn graph reachability into actual movement certification.
+    """
+    provider=stack.region_provider
+    router=stack.collision_router
+    topology=stack.world_adapter.topology
+    floors=set(topology.maps)
+    require(set(provider.plan.floor_ids)==floors,"coverage topology drift")
+    require(set(server_pins)==set(provider.plan.supplemental_ls2map_floor_ids),
+            "server visual source plan drift")
+    require(router is not None and set(router.floor_ids)==floors,
+            "coverage collision route drift")
+    counts={"client_dat":0,"server_ls2map":0,"full_client_crosswalk":0,
+            "full_server_image_keys":0,"server_missing_image_keys":0,
+            "client_missing_crosswalk":0}
+    ready=[];gaps=[]
+    for floor in sorted(floors):
+        w,h,tile,obj,event,digest,kind,event_status=provider._full_payload(floor)
+        definition=topology.maps[floor]
+        require((w,h)==(definition.width,definition.height) and
+                definition.provenance is not None and digest==definition.provenance.payload_sha256,
+                "coverage payload identity drift")
+        needed={v for plane in (tile,obj) for v in plane if v>99}
+        absent=needed-image_keys
+        if kind==CLIENT_DAT_THREE_PLANE:
+            counts["client_dat"]+=1
+            row=maps.get(str(floor))
+            admitted=(row is not None and row["source_sha256"]==digest
+                      and row["geometry"]==[w,h] and not absent)
+            counts["full_client_crosswalk" if admitted else "client_missing_crosswalk"]+=1
+        else:
+            require(kind==SERVER_LS2MAP_TWO_PLANE and event is None and
+                    event_status==EVENT_PLANE_SEPARATE,"coverage server plane boundary")
+            require(server_pins[floor][1:]==((w,h),digest),"coverage server pin drift")
+            counts["server_ls2map"]+=1
+            admitted=not absent
+            counts["full_server_image_keys" if admitted else "server_missing_image_keys"]+=1
+        if admitted:
+            ready.append(floor)
+        else:
+            gaps.append(floor)
+    require(len(ready)+len(gaps)==len(floors),"coverage partition")
+    return dict(canonical_floors=len(floors),**counts,
+                collision_server_routes=len(router.server_floor_ids),
+                collision_client_routes=len(router.client_floor_ids),
+                image_key_ready_floor_ids=ready,visual_gap_floor_ids=gaps,
+                all_floor_movement_verified=False,all_floor_private_pixels_verified=False,
+                original_same_deployment_verified=False)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -63,7 +115,7 @@ def main():
     maps=report["maps"]
     public_keys={int(v) for v in report["qualified_image_aliases"]}
     require(a.map09 is not None or (a.village1000_preview is None and a.village3000_preview is None and a.village_all_preview is None),"village supplements require MAP09")
-    server_visual=ServerVillageViewportSource(a.server_map_root)
+    server_visual=ServerVillageViewportSource(a.server_map_root,pins=canonical_server_pins())
     viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
                 canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0,
@@ -158,6 +210,11 @@ def main():
             stage("build_verified_stack")
             facade=make_facade(a)
             stage("verified_stack_ready")
+            coverage=audit_world_coverage(facade.coordinator.stack,maps,
+                viewport.map09.qualified_image_keys() if viewport is not None else public_keys,
+                server_visual.pins)
+            coverage["image_key_scope"]="OWNER_LOCAL_ADMITTED_PACKS" if viewport is not None else "PUBLIC_MAP09_INDEX_ONLY"
+            stage("whole_world_payload_coverage_complete")
             saved={}
             initial_stone=load_initial_stone(a.setup)
             gold_verified=0
@@ -334,6 +391,7 @@ def main():
                 stage("shop_entry_round_trip_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r6",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
+              whole_world_coverage=coverage,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
