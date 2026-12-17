@@ -189,7 +189,11 @@ def verify_missing_images(coverage, adrn_path, real_path, palette_path, emit_png
                 raw_assets_published=False)
 
 
-def search_outbound(facade, start, target_floor, limit=768):
+def position_row(p):
+    return [p.floor_id,p.x,p.y]
+
+
+def search_outbound(facade, start, target_floor, limit=768, *, exact_source=None, diagnostic=None):
     """Bounded same-floor search through actual one-cell commands only.
 
     No synthetic relocation, no NPC/conditional transition activation.
@@ -200,6 +204,13 @@ def search_outbound(facade, start, target_floor, limit=768):
     sources={e.source for e in topology.legacy_warps if
              e.active and e.time_token is None and e.source.floor_id==origin.floor_id
              and e.destination.floor_id==target_floor}
+    if exact_source is not None:
+        sources.intersection_update({exact_source})
+    if diagnostic is not None:
+        diagnostic.update(origin=position_row(origin),
+                          target_sources=sorted(position_row(q) for q in sources),
+                          skipped_unrelated_warp=0,blocked_reason_counts={},
+                          blocked_samples=[],expanded_positions=[])
     if not sources:
         return None,(),0,"NO_ACTIVE_EDGE"
     def distance(p):
@@ -212,6 +223,8 @@ def search_outbound(facade, start, target_floor, limit=768):
         _,_,current,path=heappop(queue)
         expanded+=1
         p=current.player_position
+        if diagnostic is not None and len(diagnostic["expanded_positions"])<48:
+            diagnostic["expanded_positions"].append(position_row(p))
         for dx,dy in STEPS:
             q=MapPosition(p.floor_id,p.x+dx,p.y+dy)
             if not topology.is_valid_position(q):
@@ -221,11 +234,29 @@ def search_outbound(facade, start, target_floor, limit=768):
                 continue
             edge=topology.active_warp_at(q)
             if edge is not None and q not in sources:
+                if diagnostic is not None:
+                    diagnostic["skipped_unrelated_warp"]+=1
                 continue
             result=facade.move_one_cell(current,destination=q)
             res=result.resolution
             if not res.moved:
                 require(result.session.player_position==p,"outbound blocked position drift")
+                if diagnostic is not None:
+                    static=result.static_collision
+                    dynamic=result.dynamic_collision
+                    reason=(static.reason if static is not None and not static.allowed else
+                            dynamic.reason if dynamic is not None and not dynamic.allowed else
+                            res.blocked_reason)
+                    reason=reason or "UNKNOWN_REJECTION"
+                    counts=diagnostic["blocked_reason_counts"]
+                    counts[reason]=counts.get(reason,0)+1
+                    if len(diagnostic["blocked_samples"])<48:
+                        diagnostic["blocked_samples"].append(dict(
+                            origin=position_row(p),destination=position_row(q),reason=reason,
+                            static_allowed=static.allowed if static is not None else None,
+                            dynamic_allowed=dynamic.allowed if dynamic is not None else None,
+                            occupancy_count=len(result.live_occupancy_object_ids),
+                            provider=result.collision_provider_kind))
                 continue
             end=result.session.player_position
             if res.warp_triggered:
@@ -237,6 +268,57 @@ def search_outbound(facade, start, target_floor, limit=768):
             seen.add(q)
             heappush(queue,(len(path)+1+distance(q),next(serial),result.session,path+(q,)))
     return None,(),expanded,"SEARCH_BOUND_REACHED" if queue else "SEARCH_EXHAUSTED"
+
+def fourth_village_exit_witnesses(facade, independent, birth_key):
+    """Try every active ordinary exit of the actual fourth birth room separately.
+
+    No artificial relocation or relaxation of static/dynamic collision. Even
+    alternate arrival points must be reached by exact commands from disk.
+    """
+    birth=facade.continue_game(birth_key)
+    topology=facade.coordinator.topology
+    sources=sorted({e.source for e in topology.legacy_warps
+                    if e.active and e.time_token is None and
+                    e.source.floor_id==birth.player_position.floor_id and
+                    e.destination.floor_id==4000},key=lambda p:(p.x,p.y))
+    rows=[]
+    def replay(start,path,expected):
+        for q in path:
+            step=independent.move_one_cell(start,destination=q)
+            require(step.resolution.moved,"fourth village independent replay blocked")
+            start=step.session
+        require(start==expected,"fourth village independent replay differs")
+    for i,source in enumerate(sources):
+        diagnostic={}
+        arrival,path,expanded,status=search_outbound(facade,birth,4000,limit=512,
+                                                       exact_source=source,diagnostic=diagnostic)
+        row=dict(birth_exit=position_row(source),status=status,expanded=expanded,
+                 actual_commands=len(path),diagnostic=diagnostic,routes=[])
+        rows.append(row)
+        if arrival is None:
+            continue
+        replay(independent.continue_game(birth_key),path,arrival)
+        key=f"map-world-fourth-arrival-{i}"
+        facade.save_game(key,arrival)
+        require(independent.continue_game(key)==arrival,"fourth village arrival disk mismatch")
+        row.update(arrival=position_row(arrival.player_position),independent_replay_verified=True,
+                   independent_disk_reopen_verified=True)
+        for target in (4002,200):
+            trace={}
+            reached,steps,expanded,status=search_outbound(facade,arrival,target,limit=4096,diagnostic=trace)
+            route=dict(target_floor=target,status=status,expanded=expanded,
+                       actual_commands=len(steps),diagnostic=trace)
+            row["routes"].append(route)
+            if reached is None:
+                continue
+            replay(independent.continue_game(key),steps,reached)
+            slot=f"map-world-fourth-arrival-{i}-to-{target}"
+            facade.save_game(slot,reached)
+            require(independent.continue_game(slot)==reached,"fourth village outbound disk mismatch")
+            route.update(destination=position_row(reached.player_position),
+                         independent_replay_verified=True,independent_disk_reopen_verified=True)
+    return rows
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -561,7 +643,9 @@ def main():
                     key=f"map-world-village-{ordinal}"
                     start=reopened.continue_game(key)
                     search_limit=4096 if ordinal==1 and target_floor==1002 else 768
-                    arrived,path,expanded,status=search_outbound(reopened,start,target_floor,limit=search_limit)
+                    trace={} if ordinal==4 else None
+                    arrived,path,expanded,status=search_outbound(reopened,start,target_floor,limit=search_limit,
+                                                                  diagnostic=trace)
                     row=dict(origin_ordinal=ordinal,target_floor=target_floor,
                              expanded=expanded,search_limit=search_limit,status=status,actual_commands=len(path),
                              private_destination_view_verified=False)
@@ -593,12 +677,17 @@ def main():
                                 row["private_visual_gap"]=True
                             else:
                                 row["private_destination_view_verified"]=True
+                    if trace is not None:
+                        row["collision_diagnostic"]=trace
                     outbound_witnesses.append(row)
                     stage("outbound_route_search_complete",ordinal)
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r8",**counts,
+            stage("fourth_village_all_birth_exits")
+            fourth_exits=fourth_village_exit_witnesses(reopened,facade,saved[4][0])
+            stage("fourth_village_all_birth_exits_complete")
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r9",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
-              gap_image_source_decode=gap_images,
+              gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,

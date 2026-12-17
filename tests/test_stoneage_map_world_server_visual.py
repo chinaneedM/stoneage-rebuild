@@ -90,4 +90,42 @@ class GapImageSourceTest(unittest.TestCase):
         self.assertIn("indices_sha256",rows[0])
         self.assertTrue(all("indices_sha256" not in r for r in rows[1:]))
 
+class OutboundDiagnosticTest(unittest.TestCase):
+    def test_exact_exit_selection_and_collision_reason(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_map_world_real_start_smoke import search_outbound
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        start=P(1,1,1)
+        exit_a=P(1,2,1)
+        exit_b=P(1,1,2)
+        dest_a=P(2,0,0)
+        dest_b=P(2,1,1)
+        edges={exit_a:N(source=exit_a,destination=dest_a,active=True,time_token=None),
+               exit_b:N(source=exit_b,destination=dest_b,active=True,time_token=None)}
+        topo=N(legacy_warps=tuple(edges.values()),active_warp_at=edges.get,
+               is_valid_position=lambda p:p in {start,exit_a,exit_b})
+        calls=[]
+        def move(session,*,destination):
+            calls.append(destination)
+            if destination==exit_a:
+                return N(session=session,resolution=N(moved=False,blocked_reason="entry_rejected"),
+                         static_collision=N(allowed=False,reason="object_walkable_mode_0"),
+                         dynamic_collision=None,live_occupancy_object_ids=(),
+                         collision_provider_kind="SYNTHETIC")
+            return N(session=N(player_position=dest_b),
+                     resolution=N(moved=True,warp_triggered=True,encounter_suppressed=True))
+        facade=N(coordinator=N(topology=topo),move_one_cell=move)
+        trace={}
+        got,path,expanded,status=search_outbound(facade,N(player_position=start),2,
+                                                exact_source=exit_a,diagnostic=trace)
+        self.assertIsNone(got)
+        self.assertEqual(status,"SEARCH_EXHAUSTED")
+        self.assertEqual(calls,[exit_a])
+        self.assertEqual(trace["blocked_reason_counts"],{"object_walkable_mode_0":1})
+        self.assertEqual(trace["skipped_unrelated_warp"],1)
+        got,path,expanded,status=search_outbound(facade,N(player_position=start),2,exact_source=exit_b)
+        self.assertEqual(status,"REACHED")
+        self.assertEqual(got.player_position,dest_b)
+        self.assertEqual(path,(exit_b,))
+
 if __name__=="__main__":unittest.main()
