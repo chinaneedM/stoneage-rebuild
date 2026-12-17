@@ -1,0 +1,13 @@
+# 2026-12-18｜实际私人补图资源与824/826抽样画面
+
+## 原件解压恢复
+
+原混合2.5 RAR 361255180B SHA256 d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5。#962临时工具PR，head a97ca88bb1bc4ccf453b945c116307bbe4619218，5/5检查通过，run50103405525/job154480741372/artifact17138851851，仅取官方7-Zip 26.06 Linux x64分发包，SHA256 2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e，来源 https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz；未上传任何游戏数据。实际本地静态解压取得763908374B real_15.bin SHA c7640643804d550bc07e33661103fb7b5f557ee01e68a5a5d92382c5305c2b0d；原adrn_15.bin 18765120B SHA92d0137590d35a7a1f4fb11af3ad13bbc585813a4b0e1e3f933c397007fbff74、Palet_1.sap 708B SHA32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0。三者原有ASSETS SHA/CRC门禁全部通过。此前libarchive INVALID_SYMBOL障碍解除。
+
+## 私人图像与实际地图抽样验收
+
+复用#956公开code-only replay capsule（manifest1693文件核验，SHA0cfd2c26a8fd9af373d1cfbed81216de777be9f2c8f2e07e1c1e3d80dad1551f）。真实本地调用现有export取得1528严格图像，记录与R8完全一致；因capsule未含外部历史大体积派生目录，额外四同源重复别名按已验receipt重新全ADRNs查找、逐8物理原记录比较整记录/非存储字段/RD/双解码索引及PNG完整SHA、同图PNG字节相等，4候选唯一等价组。并非重新扫描TW10/CN50外部目录，不修改历史receipt和正式源审计。最终标准GapAssets读取全部1532张通过，私人ZIP 6868498B SHA b1fc0a4269952222cefd960ca59307605eef439c29fbea49870d69975ddf8ee4。
+
+使用原有MAP09/村庄/actor私有包+新增1532图像，与同一canonical provider、SourceMapViewport及临时存档目录联合核验826 canonical floors。5028可加载图号、4603不同实际引用图号经过真实production loader验证；824/826全图号齐备且中心640x480实际渲染通过（761 DAT、63 LS2MAP），69新增通过，旧755中心画面SHA全部不变。其他错误0；剩地图100缺10651/10681/15404，地图200缺15402，确为此前已验TW85候选，尚无本地TW85完整原件、未合成1536包。全逐格画面、原生渲染器、全通行均未验证，不宣称全部可玩。未修改任何用户存档。逐地图派生报告236164B SHA d78a3c1886409494932b58547a82db136d08b71ef36ca19c26bcab1421ea91c2；报告与补图包只给所有者，公开仓仅摘要及哈希。
+
+NEXT: 取得符合#955来源身份的私人TW85原件，导出四图并合成1536私有包，复验100/200及全826，完成统一可运行交付；#961整合CI仍8/9，待真实通行结果。MAP_WORLD唯一活动，任务玩法锁定，旧CURRENT不改。
