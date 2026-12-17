@@ -39,4 +39,20 @@ class OwnerVisualAcceptanceTest(unittest.TestCase):
         self.assertFalse(result["full_world_rendered"])
         self.assertFalse(result["player_state_or_saves_modified"])
         self.assertTrue(sweep(provider,topology,viewport,"fixture",floors=[1])["passed_floor_count"]==1)
+    def test_portable_verify_dispatch_and_default_report_path(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from tools.stoneage_map_world_portable_entry import verify_maps
+        with tempfile.TemporaryDirectory() as d:
+            bundle=Path(d)
+            with patch("tools.stoneage_map_world_owner_visual_acceptance.run",return_value=2) as run:
+                self.assertEqual(verify_maps(["--bundle",d,"--floor","100"]),2)
+                root,output,floors=run.call_args.args
+                self.assertEqual(root,bundle.resolve())
+                self.assertEqual(output.parent,bundle.resolve()/"reports")
+                self.assertEqual(output.suffix,".json")
+                self.assertEqual(floors,[100])
+                self.assertTrue(output.parent.is_dir())
+                self.assertFalse(output.exists())
 if __name__=="__main__":unittest.main()
