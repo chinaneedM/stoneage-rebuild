@@ -35,6 +35,36 @@ STEPS=((1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1))
 def require(ok,reason):
     if not ok:raise ValueError(reason)
 
+def directed_floor_coverage(topology, origins):
+    """Directed unconditional floor graph only; not a walkability certificate."""
+    floors=set(topology.maps)
+    require(bool(origins) and set(origins)<=floors,"graph origin outside topology")
+    adjacency={floor:set() for floor in floors}
+    active_count=0
+    for edge in topology.legacy_warps:
+        if not edge.active or edge.time_token is not None:
+            continue
+        src,dst=edge.source.floor_id,edge.destination.floor_id
+        require(src in floors and dst in floors,"graph edge outside topology")
+        adjacency[src].add(dst)
+        active_count+=1
+    def reachable(start):
+        seen={start}
+        queue=[start]
+        while queue:
+            for dest in adjacency[queue.pop()]-seen:
+                seen.add(dest)
+                queue.append(dest)
+        return seen
+    by_origin={str(floor):reachable(floor) for floor in sorted(set(origins))}
+    union=set().union(*by_origin.values())
+    return dict(active_unconditional_edges=active_count,
+                unique_directed_floor_pairs=sum(map(len,adjacency.values())),
+                reachable_counts_by_origin={k:len(v) for k,v in by_origin.items()},
+                reachable_floor_ids=sorted(union),unreachable_floor_ids=sorted(floors-union),
+                movement_verified=False)
+
+
 def audit_world_coverage(stack, maps, image_keys, server_pins):
     """Read every canonical payload; assess full-floor image-key admission.
 
@@ -53,7 +83,7 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
     counts={"client_dat":0,"server_ls2map":0,"full_client_crosswalk":0,
             "full_server_image_keys":0,"server_missing_image_keys":0,
             "client_missing_crosswalk":0}
-    ready=[];gaps=[]
+    ready=[];gaps=[];gap_details=[]
     from collections import Counter
     missing_by_floor=Counter()
     missing_occurrences=Counter()
@@ -84,11 +114,15 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
             ready.append(floor)
         else:
             gaps.append(floor)
+            gap_details.append(dict(floor_id=floor,source_kind=kind,
+                                    missing_image_aliases=sorted(absent),
+                                    client_crosswalk_required=kind==CLIENT_DAT_THREE_PLANE and not absent))
     require(len(ready)+len(gaps)==len(floors),"coverage partition")
     return dict(canonical_floors=len(floors),**counts,
                 collision_server_routes=len(router.server_floor_ids),
                 collision_client_routes=len(router.client_floor_ids),
                 image_key_ready_floor_ids=ready,visual_gap_floor_ids=gaps,
+                visual_gap_details=gap_details,
                 missing_distinct_aliases=len(missing_by_floor),
                 most_widespread_missing_aliases=[
                     [key,n,missing_occurrences[key]] for key,n in
@@ -275,12 +309,14 @@ def main():
             coverage["image_key_scope"]="OWNER_LOCAL_ADMITTED_PACKS" if viewport is not None else "PUBLIC_MAP09_INDEX_ONLY"
             stage("whole_world_payload_coverage_complete")
             saved={}
+            birth_floors=[]
             initial_stone=load_initial_stone(a.setup)
             gold_verified=0
             old_unknown_preserved=False
             for ordinal in range(1,5):
                 stage("birth_start",ordinal)
                 start=facade.new_game(ordinal)
+                birth_floors.append(start.player_position.floor_id)
                 require(start.player_state.character.fields.get('gold')==initial_stone,
                         'new reference character Stone source drift')
                 gold_verified+=1
@@ -299,6 +335,7 @@ def main():
                 facade.save_game(key,moved)
                 saved[ordinal]=(key,moved)
                 stage("birth_move_save_complete",ordinal)
+            graph=directed_floor_coverage(facade.coordinator.topology,birth_floors)
             # Rebuild the verified runtime once, independently of the first.
             # Four saved sessions each reload from disk through a fresh coordinator.
             stage("independent_verified_stack_rebuild")
@@ -456,9 +493,10 @@ def main():
                     stage("outbound_route_search",ordinal)
                     key=f"map-world-village-{ordinal}"
                     start=reopened.continue_game(key)
-                    arrived,path,expanded,status=search_outbound(reopened,start,target_floor)
+                    search_limit=4096 if ordinal==1 and target_floor==1002 else 768
+                    arrived,path,expanded,status=search_outbound(reopened,start,target_floor,limit=search_limit)
                     row=dict(origin_ordinal=ordinal,target_floor=target_floor,
-                             expanded=expanded,status=status,actual_commands=len(path),
+                             expanded=expanded,search_limit=search_limit,status=status,actual_commands=len(path),
                              private_destination_view_verified=False)
                     if arrived is not None:
                         # Replay every selected command through independent coordinator.
@@ -490,9 +528,9 @@ def main():
                                 row["private_destination_view_verified"]=True
                     outbound_witnesses.append(row)
                     stage("outbound_route_search_complete",ordinal)
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r6",**counts,
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r7",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
-              whole_world_coverage=coverage,outbound_route_witnesses=outbound_witnesses,
+              whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
