@@ -253,6 +253,14 @@ class Map09RuntimeSource:
                                 getattr(self,"village3000_records",{}).keys()|
                                 getattr(self,"village_all_records",{}).keys())} | set(getattr(getattr(self,"_world_gap",None),"records",{}))
 
+    def later_visual_fallback_keys(self,wanted):
+        # Match load() precedence; an existing earlier image always wins.
+        gap=getattr(self,"_world_gap",None)
+        if gap is None:return []
+        earlier=set(self.records)|set(getattr(self,"village_records",{}))|set(getattr(self,"village1000_records",{}))|set(getattr(self,"village3000_records",{}))|set(getattr(self,"village_all_records",{}))
+        return sorted(k for k in wanted if str(k) not in earlier and
+                      gap.records.get(k,{}).get("source_kind")=="LATER_PC_TW85_VISUAL_FALLBACK_NOT_EARLY_EQUIVALENCE")
+
     def supplemental_dat_pin(self, floor_id):
         source = getattr(self, "_lineage_dat", None)
         name = f"{floor_id}.dat"
