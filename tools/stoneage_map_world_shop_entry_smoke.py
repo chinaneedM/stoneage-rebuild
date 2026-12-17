@@ -251,6 +251,10 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
     shop = load_first_shop(npc_dir, client_dat_dir, private_pack=private_pack)
     require(allow_index or shop.source != "INDEX_ONLY", "original shop table required")
     stock = shop.stock
+    from tools.stoneage_map_world_shop import first_weapon_input_receipt
+    weapon_receipt=first_weapon_input_receipt(shop)
+    require(shop.source=="INDEX_ONLY" or weapon_receipt["first_weapon_input_row_verified"],
+            "first weapon input provenance missing")
     require(tuple(row.item_id for row in stock)==tuple(IDS),"read-only stock identity")
     def inspect(session):
         region=facade.read_viewport(session)
@@ -327,4 +331,4 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 private_viewports_verified=viewport is not None,
                 shop_window_verified=check_tk,transaction_verified=purchased,sale_verified=sold,
                 actual_wallet_cap_rejection_verified=cap_rejected,
-                synthetic_wallet_source_row_sale_verified=fixture_sold)
+                synthetic_wallet_source_row_sale_verified=fixture_sold,**weapon_receipt)

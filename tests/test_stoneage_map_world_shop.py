@@ -71,6 +71,24 @@ class ShopTests(unittest.TestCase):
         self.assertFalse(self.session.player_state.inventory)
         self.assertEqual(self.facade.coordinator.persistence.rows, {})
 
+    def test_first_weapon_projection_keeps_unknowns_and_callback_presence(self):
+        fields=[b""]*94
+        fields[shop.INDEX["level"]]=b"0"
+        fields[shop.INDEX["nestr"]]=b"5"
+        fields[shop.INDEX["attack_raw_a"]]=b"9"
+        fields[shop.INDEX["defence_raw_a"]]=b"-3"
+        fields[shop.INDEX["attachfunc"]]=b"synthetic_callback"
+        inputs=shop.project_weapon_inputs(fields)
+        self.assertEqual(inputs[0],(0,5,None,None,None))
+        self.assertEqual(inputs[1][:4],(9,None,-3,None))
+        self.assertEqual(inputs[2],(False,True,False,False))
+        receipt=shop.first_weapon_input_receipt(replace(self.ref,first_weapon_inputs=inputs))
+        self.assertEqual(receipt["first_weapon_requirement_fields_present"],2)
+        self.assertEqual(receipt["first_weapon_modifier_fields_present"],2)
+        self.assertFalse(receipt["first_weapon_effective_stats_verified"])
+        self.assertFalse(shop.first_weapon_input_receipt(self.ref)["first_weapon_input_row_verified"])
+        self.assertNotIn("synthetic_callback",repr(receipt))
+
     def test_live_purchase_source_and_capacity_gate(self):
         from tools.stoneage_singleplayer_domain import (
             PlayerState, InventorySlot, InventoryItem, ItemTemplateId,

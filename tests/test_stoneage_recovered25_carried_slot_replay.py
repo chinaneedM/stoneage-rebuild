@@ -21,6 +21,14 @@ class ReplayTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"identity"):
             replay_equip_place(b"MZ")
 
+    def test_equip_comparison_fixture_and_hash_gate(self):
+        from tools.stoneage_recovered25_carried_slot_replay import (
+            EQUIP_COMPARE_WINDOWS,equip_compare_fixtures,replay_equip_comparisons)
+        self.assertEqual(len(EQUIP_COMPARE_WINDOWS),4)
+        self.assertEqual(len(list(equip_compare_fixtures())),9)
+        with self.assertRaisesRegex(ValueError,"identity"):
+            replay_equip_comparisons(b"MZ")
+
     def test_wrong_executable_rejected_before_import_or_emulation(self):
         with self.assertRaisesRegex(ValueError,"identity"):
             replay(b"MZ")
