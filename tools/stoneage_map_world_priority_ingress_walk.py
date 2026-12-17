@@ -33,34 +33,68 @@ def floor_route(topology,start,target):
                 seen.add(dest);queue.append((dest,path+(dest,)))
     return None
 
-def search_approach(facade,start,rect,limit):
-    """Find a same-floor cell inside the existing dialogue source rectangle."""
+def search_local(facade,start,limit,*,rect=None,target_floor=None,weight=4):
+    """Weighted best-first search over real movement, not a shortest-path proof.
+
+    Prioritize decreasing distance to overcome huge equal-f plateaus on
+    outdoor maps; retain best discovered path length and reopen improvements.
+    Candidate states are produced exclusively by canonical movement commands.
+    """
+    require((rect is None)!=(target_floor is None),"one search goal required")
+    require(type(weight) is int and 1<=weight<=8 and limit>0,"bounded search controls")
     topology=facade.coordinator.topology
-    x1,y1,x2,y2=rect
     origin=start.player_position
-    def distance(p):
-        return max(x1-p.x,p.x-x2,y1-p.y,p.y-y2,0)
-    serial=count();queue=[];seen={origin}
-    heappush(queue,(distance(origin),next(serial),start,()))
+    sources=set()
+    if target_floor is not None:
+        sources={e.source for e in topology.legacy_warps
+                 if e.active and e.time_token is None and e.source.floor_id==origin.floor_id
+                 and e.destination.floor_id==target_floor}
+        if not sources:return None,(),0,"NO_ACTIVE_EDGE"
+        def distance(p):
+            return min(max(abs(p.x-q.x),abs(p.y-q.y)) for q in sources)
+    else:
+        x1,y1,x2,y2=rect
+        def distance(p):
+            return max(x1-p.x,p.x-x2,y1-p.y,p.y-y2,0)
+    serial=count();queue=[];best={origin:0}
+    def enqueue(state,path):
+        d=distance(state.player_position)
+        heappush(queue,(len(path)+weight*d,d,next(serial),state,path))
+    enqueue(start,())
     expanded=0
     while queue and expanded<limit:
-        _,_,current,path=heappop(queue)
+        _,_,_,current,path=heappop(queue)
         p=current.player_position
+        if len(path)!=best[p]:continue
         expanded+=1
-        if distance(p)==0:return current,path,expanded,"REACHED_SOURCE_RECT"
+        if rect is not None and distance(p)==0:
+            return current,path,expanded,"REACHED_SOURCE_RECT"
         for dx,dy in STEPS:
             q=MapPosition(p.floor_id,p.x+dx,p.y+dy)
-            if q in seen or not topology.is_valid_position(q) or topology.active_warp_at(q) is not None:
-                continue
+            cost=len(path)+1
+            if cost>=best.get(q,float("inf")) or not topology.is_valid_position(q):continue
+            edge=topology.active_warp_at(q)
+            if edge is not None and q not in sources:continue
             step=facade.move_one_cell(current,destination=q)
             if not step.resolution.moved:
-                require(step.session.player_position==p,"blocked approach changed position")
+                require(step.session.player_position==p,"blocked search changed position")
                 continue
-            require(not step.resolution.warp_triggered and step.session.player_position==q,
-                    "approach unexpected movement")
-            seen.add(q)
-            heappush(queue,(len(path)+1+distance(q),next(serial),step.session,path+(q,)))
+            if step.resolution.warp_triggered:
+                require(q in sources and edge is not None and
+                        step.session.player_position==edge.destination and
+                        edge.destination.floor_id==target_floor and step.resolution.encounter_suppressed,
+                        "weighted search warp identity drift")
+                return step.session,path+(q,),expanded,"REACHED"
+            require(step.session.player_position==q,"weighted search unexpected movement")
+            best[q]=cost
+            enqueue(step.session,path+(q,))
     return None,(),expanded,"SEARCH_BOUND_REACHED" if queue else "SEARCH_EXHAUSTED"
+
+def search_approach(facade,start,rect,limit,*,weight=4):
+    return search_local(facade,start,limit,rect=rect,weight=weight)
+
+def search_long_outbound(facade,start,target_floor,limit,*,weight=4):
+    return search_local(facade,start,limit,target_floor=target_floor,weight=weight)
 
 def replay_save(facade,independent,key,commands,expected,next_key):
     session=independent.continue_game(key)
@@ -108,9 +142,11 @@ def run(a):
                 attempts.append(attempt)
                 for i,dest in enumerate(path):
                     state=facade.continue_game(key)
-                    reached,commands,expanded,status=search_outbound(facade,state,dest,limit=4096)
+                    long_range=state.player_position.floor_id in (100,200)
+                    search=search_long_outbound if long_range else search_outbound
+                    reached,commands,expanded,status=search(facade,state,dest,limit=4096)
                     hop=dict(origin=position_row(state.player_position),target_floor=dest,status=status,
-                             expanded=expanded,actual_commands=len(commands))
+                             expanded=expanded,actual_commands=len(commands),search_weight=4 if long_range else 1)
                     attempt["hops"].append(hop)
                     if reached is None:
                         attempt["status"]=status;break
@@ -124,7 +160,7 @@ def run(a):
                     require(state.player_position.floor_id==floor,"wrong ingress source floor")
                     reached,commands,expanded,status=search_approach(facade,state,candidate["source_rect"],4096)
                     attempt.update(status=status,source_floor_reached=True,approach_expanded=expanded,
-                                   approach_actual_commands=len(commands))
+                                   approach_actual_commands=len(commands),approach_search_weight=4)
                     if reached is not None:
                         next_key=f"priority-{target}-{ordinal}-approach"
                         replay_save(facade,independent,key,commands,reached,next_key)
@@ -135,7 +171,7 @@ def run(a):
             results.append(dict(source_floor=floor,target_floor=target,source_rect=candidate["source_rect"],
                                 level_one_source_predicate=candidate["level_one_predicate_only"],attempts=attempts,
                                 dialogue_dispatched=False))
-        return dict(schema="stoneage.map-world.priority-ingress-walk.r1",rows=results,
+        return dict(schema="stoneage.map-world.priority-ingress-walk.r2",rows=results,
                     raw_assets_published=False,new_active_edges=0,synthetic_relocation=False,
                     actual_recovered25_input=True,full_world_verified=False)
 
