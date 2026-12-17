@@ -7,7 +7,7 @@
   "source_pins": {
     "review": {
       "path": "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json",
-      "git_blob": "75c1f38a2c302adb83e066a9f9b81d5fcebc6594"
+      "git_blob": "204d1579644508b34668562256e274fcbc667a94"
     },
     "gap": {
       "path": "research/recovered/STONEAGE-STAGE-A-EARLY-SOURCE-GAP-TRIAGE-R1.json",
@@ -237,6 +237,20 @@
     "new_review_pin": {
       "path": "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json",
       "git_blob": "75c1f38a2c302adb83e066a9f9b81d5fcebc6594"
+    },
+    "stage_a_accepted": false,
+    "stage_b_started": false
+  },
+  "source_pin_refresh_20261217": {
+    "date": "2026-12-17",
+    "kind": "CROSS_PACKET_PIN_REFRESH_NOT_ACCEPTANCE",
+    "previous_review_pin": {
+      "path": "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json",
+      "git_blob": "75c1f38a2c302adb83e066a9f9b81d5fcebc6594"
+    },
+    "new_review_pin": {
+      "path": "research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json",
+      "git_blob": "204d1579644508b34668562256e274fcbc667a94"
     },
     "stage_a_accepted": false,
     "stage_b_started": false
