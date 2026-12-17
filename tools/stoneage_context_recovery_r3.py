@@ -153,6 +153,28 @@ def module_authority(lock):
                 pin(stage["map_checkpoint"], MAIN) == pin(item_review["map_checkpoint"], MAIN) and
                 pin(stage["pet_checkpoint"], PET) == pin(item_review["pet_checkpoint"], PET),
                 "item activation lacks accepted NPC stage review or promotes final acceptance")
+    elif module=="MAP_WORLD" and stage.get("map_expansion") is True:
+        prior=lock.get("prior_item_module_transition_20261215")
+        require(prior is not None and item_review is not None and
+                prior["active_module"]=="ITEM_EQUIPMENT_SHOP" and
+                stage["owner_authorization_kind"]=="EXPLICIT_OWNER_MAP_EXPANSION_BEFORE_QUEST" and
+                bool(stage["owner_authorization"]) and stage["quest_locked"] is True and
+                stage["map_complete"] is False and stage["npc_complete"] is False and
+                stage["item_complete"] is False and
+                stage["current_private_windows_joint_verified"] is False and
+                stage["user_local_latest_launch_verified"] is False and
+                stage["map_checkpoint"]["status"]=="HISTORICAL_FIRST_STAGE_CHECKPOINT_REOPENED" and
+                stage["item_checkpoint"]["status"]=="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE" and
+                pin(stage["map_checkpoint"],MAIN)==pin(prior["map_checkpoint"],MAIN) and
+                pin(stage["npc_checkpoint"],MAIN)==pin(prior["npc_checkpoint"],MAIN) and
+                pin(stage["pet_checkpoint"],PET)==pin(prior["pet_checkpoint"],PET),
+                "map expansion lacks owner authorization or promotes final acceptance")
+        pin(stage["item_checkpoint"],MAIN)
+        require(stage["item_checkpoint"]["commit"]==stage["prepared_review_commit"] and
+                stage["item_checkpoint"]["tree"]==stage["prepared_review_tree"],
+                "map expansion item checkpoint differs")
+        # Validate the historical transition using the original strict gate.
+        module_authority(dict(lock,active_module_transition=prior))
     else:
         require(item_review is None, "item stage review cannot change active module")
     checkpoint = stage["pet_checkpoint"]

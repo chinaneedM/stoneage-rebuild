@@ -1,3 +1,16 @@
+# 2026-12-17 当前生效｜全世界地图扩展（候选合入后生效）
+
+用户明确纠正：不是应该补全所有地图工作了嘛。先补全地图，再进入任务与剧情。MAP_WORLD 唯一活动模块，主仓唯一活动写者；宠物冻结 ccbd19b6、NPC首版冻结 6a7fa87c、装备商店首版冻结 e66dbcac（#929 8/8，真实素材武器位置参考与存读档通过，原始穿戴条件、有效属性、消耗品待补）。保留原四村地图检查点15cd0d70，地图重新激活，不是全量完成。任务、玩法、最终验收保持锁定。见[阶段切换](continuity/STONEAGE-MAP-WORLD-EXPANSION-REACTIVATION-20261217.md)。
+
+以同一游戏入口、同一R2会话及存档，批量接入全部来源合格的原端游地图与原传送关系，不能仅做观图目录。先盘点当前可运行拓扑、实际可走范围与地图来源分母，再批量扩展野外、洞窟、城镇、建筑和岛屿；无证连线不猜造，缺图/碰撞/传送逐项登记，不能以四村首版或751观察目录替代可玩验收。优先复用已有955 DAT、MAP09/10画面、服务器LS2MAP、MAPSET、传送配置与原版本来源证据，不重复下载或另建引擎。全地图阶段通过后再接任务与剧情。已有NPC、交易、装备参考功能仍可运行，不开启其新增专项。参考武器效果未证标记禁止将其当作已验战斗状态。
+
+专项A/B日常观察；精确核对双仓HEAD/tree/适用CI，冻结CURRENT仅验身份，WORK按R3启动，CHAT核远端；保留历史与回退，区分源码、私人素材、Windows与用户实机。原版PC唯一，手游和未证平台不得入库展示，原版UI优先，旧R1档只读/R2另存，版权及版本门禁不变。保存版混合2.5不是已认证早期官服。
+
+<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+
+## 前一装备商店活动入口（历史）
+
 # 2026-12-15 当前生效｜装备、道具及商店首版
 
 依据用户既有弹性推进授权及上轮明确下一阶段后的“继续”，本治理候选通过并合入后激活 ITEM_EQUIPMENT_SHOP。主仓唯一活动写者；PET冻结 ccbd19b6，地图冻结 15cd0d70，NPC首版冻结 6a7fa87c（两NPC真实Linux Tk点击/对白传递、四村路线、20视口已验；非全量或Windows最终验收）。保留原始材料、历史差异、缺口与回退；任务、玩法及最终整体验收仍锁定。见[阶段切换](continuity/STONEAGE-ITEM-EQUIPMENT-SHOP-STAGE-TRANSITION-20261215.md).
@@ -6,8 +19,8 @@
 
 专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/适用CI，冻结CURRENT仅验身份，WORK按R3启动，CHAT核远端。区分私人真实素材、源码、Windows冻结、用户实机和原生历史证明；收据不代替验收。全世界地图与传送批量扩展仍为必做目标，四村仅验证起点；先基础模块互通，再补全内容。阶段冻结不宣称模块完成。
 
-<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
-<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+<!-- HISTORICAL-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- HISTORICAL-ENTRY-END -->
 
 ## 前一NPC活动入口（历史，已被上文取代）
 

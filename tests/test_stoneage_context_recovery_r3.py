@@ -143,6 +143,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root = Path(__file__).resolve().parents[1]
         lock = json.loads((root / r.LOCK).read_text(encoding="utf-8"))
+        lock["active_module_transition"]=lock["prior_item_module_transition_20261215"]
         stage = lock["active_module_transition"]
         self.assertEqual(r.module_authority(lock),
                          ("ITEM_EQUIPMENT_SHOP", r.MAIN, r.pin(stage["pet_checkpoint"], r.PET)))
@@ -169,6 +170,25 @@ class Recovery(unittest.TestCase):
                 r.module_authority(bad)
         bad = deepcopy(lock)
         del bad["prepared_item_stage_transition"]
+        with self.assertRaises(ValueError):
+            r.module_authority(bad)
+
+    def test_map_expansion_reactivation_requires_owner_and_retains_checkpoints(self):
+        from copy import deepcopy
+        root=Path(__file__).resolve().parents[1]
+        lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        stage=lock["active_module_transition"]
+        self.assertEqual(r.module_authority(lock),("MAP_WORLD",r.MAIN,r.pin(stage["pet_checkpoint"],r.PET)))
+        for key,value in (("owner_authorization_kind",""),("quest_locked",False),
+                          ("item_complete",True),("map_complete",True),
+                          ("npc_complete",True),("current_private_windows_joint_verified",True),
+                          ("map_expansion",False),("prepared_review_commit","0"*40)):
+            bad=deepcopy(lock)
+            bad["active_module_transition"][key]=value
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                r.module_authority(bad)
+        bad=deepcopy(lock)
+        del bad["prior_item_module_transition_20261215"]
         with self.assertRaises(ValueError):
             r.module_authority(bad)
 
