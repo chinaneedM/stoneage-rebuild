@@ -346,7 +346,7 @@ def rank_outdoor_targets(topology, starts, excluded, limit_per_floor=4):
     return ranked
 
 
-def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect_payload):
+def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect_payload, report_stage):
     starts={key:facade.continue_game(key) for key in source_keys}
     require({s.player_position.floor_id for s in starts.values()}=={100,200},
             "outdoor expansion must start from both actual outdoor floors")
@@ -354,7 +354,7 @@ def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect
           {k:s.player_position for k,s in starts.items()},excluded)
     rows=[]
     for floor,distance,target,key in plan:
-        stage("outdoor_expansion_search",target)
+        report_stage("outdoor_expansion_search",target)
         limit=4096
         got,path,expanded,status=search_outbound(facade,starts[key],target,limit=limit)
         row=dict(origin_floor=floor,origin_save=key,target_floor=target,
@@ -754,7 +754,7 @@ def main():
                 r["target_floor"] for r in outbound_witnesses if r["status"]=="REACHED"}|{
                 r["target_floor"] for row in fourth_exits for r in row["routes"] if r["status"]=="REACHED"}
             stage("outdoor_expansion")
-            outdoor_expansion=verify_outdoor_expansion(reopened,facade,outdoor_keys,excluded,destination_payload)
+            outdoor_expansion=verify_outdoor_expansion(reopened,facade,outdoor_keys,excluded,destination_payload,stage)
             stage("outdoor_expansion_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r10",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
