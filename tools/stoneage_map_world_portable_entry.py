@@ -42,7 +42,33 @@ def frozen_selftest(receipt):
                 private_pixels_loaded=False,original_client_executed=False)
     Path(receipt).write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
 
+def verify_maps(argv):
+    import argparse
+    from datetime import datetime, timezone
+    from uuid import uuid4
+    from tools.stoneage_map_world_owner_visual_acceptance import run
+    parser=argparse.ArgumentParser(description="Owner-local map image inventory and sampled visual acceptance")
+    parser.add_argument("--bundle",type=Path,default=default_bundle())
+    parser.add_argument("--output",type=Path)
+    parser.add_argument("--floor",type=int,action="append")
+    a=parser.parse_args(argv)
+    if a.bundle is None:parser.error("specify --bundle when running from source")
+    bundle=a.bundle.resolve(strict=True)
+    if a.output is None:
+        reports=bundle/"reports"
+        reports.mkdir(exist_ok=True)
+        if not reports.resolve().is_relative_to(bundle):
+            raise ValueError("report directory escapes owner bundle")
+        stamp=datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        output=reports/f"map-visual-{stamp}-{uuid4().hex[:8]}.json"
+    else:
+        output=a.output
+    print("Map acceptance report:",output,flush=True)
+    return run(bundle,output,a.floor)
+
 def main():
+    if sys.argv[1:2]==["--verify-maps"]:
+        return verify_maps(sys.argv[2:])
     if sys.argv[1:2]==["--portable-selftest"]:
         if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
         frozen_selftest(sys.argv[2]);return 0
