@@ -4,7 +4,10 @@ One acquisition; complete physical alias inventory, exact repair/native record
 identity and independent indexed-pixel PNG decode. Never admit cross-version
 collision or claim early-build equivalence. No proprietary files published.
 """
+import argparse
+import io
 import json
+import zipfile
 import struct
 import tempfile
 from pathlib import Path
@@ -16,7 +19,7 @@ from tools.stoneage_tw10_palette import initial_rgb
 
 def digest(raw):return sha256(raw).hexdigest()
 
-def scan(adrn,real,real_size,refs,palette,*,record_count=416220):
+def scan(adrn,real,real_size,refs,palette,*,record_count=416220,emit_png=None):
     require(len(adrn)==80*record_count,"TW85 physical extent drift")
     matches=resolve_aliases(adrn,set(WANTED))
     out=[]
@@ -24,7 +27,7 @@ def scan(adrn,real,real_size,refs,palette,*,record_count=416220):
         ref=refs[alias]
         require(len(ref)==1,"repair candidate multiplicity drift")
         ref=ref[0]
-        rows=[]
+        rows=[];exact_png=None
         for index,record in matches.get(alias,()):
             bitmap,start,size,xoff,yoff,w,h=struct.unpack_from("<IIIiiii",record)
             row=dict(index=index,bitmapno=bitmap,width=w,height=h,xoff=xoff,yoff=yoff,
@@ -42,8 +45,12 @@ def scan(adrn,real,real_size,refs,palette,*,record_count=416220):
             row["decode_status"]=status
             if pixels is not None:
                 row.update(indices_sha256=digest(pixels),png_sha256=digest(png))
+            if row["exact_repair_native_match"] and status=="strict":exact_png=png
             if error:row["decode_error"]=error
         require(sum(r["exact_repair_native_match"] for r in rows)==1,"exact repair/native record not reproduced")
+        if emit_png is not None:
+            require(len(rows)==1 and exact_png is not None,"private candidate export requires unique strict original")
+            emit_png(alias,exact_png)
         out.append(dict(alias=alias,physical_match_count=len(rows),candidates=rows))
     return out
 
@@ -66,12 +73,82 @@ def map_context(root):
         result.append(dict(floor_id=floor,width=w,height=h,map_sha256=sha,planes=planes))
     return result
 
-def run():
+def pinned_refs():
     meta=inspect(verified_rows(ROOT/PATCH,PINS["patch"],FIELDS),
                  verified_rows(BASE/"PAIRS-R1.tsv.gz",PINS["pairs"],PAIR_FIELDS),
                  verified_rows(BASE/"NATIVE-R1.tsv.gz",PINS["native"],NATIVE_FIELDS))
     refs={r["alias"]:r["candidates"] for r in meta["rows"]}
     require(all(len(refs[k])==1 for k in WANTED),"repair source candidate drift")
+    return refs
+
+def file_identity(path):
+    h=sha256();size=0
+    with path.open("rb") as stream:
+        while chunk:=stream.read(1<<20):
+            h.update(chunk);size+=len(chunk)
+    return size,h.hexdigest()
+
+def verify_client(root,refs,*,emit_png=None):
+    root=Path(root)
+    data=root/"data"
+    required={
+        data/"adrn_158.bin":(33297600,"16ba4fa3825b2c4b6645bab8b4fe3152a262a4789c8bb89e3043a7d3f0d53681"),
+        data/"real_158.bin":(1607321502,"e0f9c0d20fd3d9daae0701d8a872c9842e27d3da1be4d449d558c9c76d1c5f5b"),
+        data/"pal/PALET_1.SAP":(708,"32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"),
+    }
+    for path,pin in required.items():
+        require(file_identity(path)==pin,"original file identity drift: "+path.name)
+    palette=(data/"pal/PALET_1.SAP").read_bytes()
+    with (data/"real_158.bin").open("rb") as real:
+        rows=scan((data/"adrn_158.bin").read_bytes(),real,1607321502,refs,initial_rgb(palette),emit_png=emit_png)
+    return dict(schema="stoneage.map-world.tw85-residual-pixels.r1",source_557_files_rehashed=False,
+                source_required_graphics_files_rehashed=True,full_ADRN_records=416220,
+                shared_palette_sha256=digest(palette),rows=rows,
+                later_same_path_map_context=map_context(root),early_map_geometry_replaced=False,
+                cross_version_equivalence_verified=False,native_selector_verified=False,
+                original_renderer_verified=False,admitted_new_aliases=0,raw_assets_published=False)
+
+def verify_private_archive(path,report):
+    from PIL import Image
+    rows={}
+    for r in report["rows"]:
+        require(r["physical_match_count"]==1 and len(r["candidates"])==1,"private candidate multiplicity")
+        row=r["candidates"][0]
+        require(row["exact_repair_native_match"] and row["decode_status"]=="strict","private candidate decode scope")
+        rows[r["alias"]]=row
+    require(set(rows)==set(WANTED),"private candidate alias scope")
+    with zipfile.ZipFile(path) as z:
+        names=z.namelist()
+        require(len(names)==len(set(names))==5 and set(names)=={"candidate-report.json",*(f"tiles/{k}.png" for k in WANTED)},
+                "private candidate archive inventory")
+        require(json.loads(z.read("candidate-report.json"))==json.loads(json.dumps(report,sort_keys=True)),"private candidate report mismatch")
+        for alias,row in rows.items():
+            raw=z.read(f"tiles/{alias}.png")
+            require(digest(raw)==row["png_sha256"],"private candidate PNG mismatch")
+            with Image.open(io.BytesIO(raw)) as im:
+                require(im.mode=="P" and im.size==(row["width"],row["height"]) and
+                        digest(im.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes())==row["indices_sha256"],
+                        "private candidate pixel mismatch")
+
+def export_private(root,output,refs):
+    """Separate candidate-only ZIP; not accepted by existing GapAssets."""
+    output=Path(output).resolve()
+    require(not output.exists() and output!=ROOT and ROOT not in output.parents,
+            "new private output outside repository required")
+    created=False
+    try:
+        with zipfile.ZipFile(output,"x",compression=zipfile.ZIP_DEFLATED) as z:
+            created=True
+            report=verify_client(root,refs,emit_png=lambda k,png:z.writestr(f"tiles/{k}.png",png))
+            z.writestr("candidate-report.json",json.dumps(report,sort_keys=True))
+        verify_private_archive(output,report)
+    except BaseException:
+        if created:output.unlink(missing_ok=True)
+        raise
+    return report
+
+def run():
+    refs=pinned_refs()
     expected=json.loads((ROOT/CARRIER).read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
     old={r["path"]:(r["size"],r["sha256"]) for r in expected}
     with tempfile.TemporaryDirectory(prefix="stoneage-tw85-residual-") as d:
@@ -80,20 +157,19 @@ def run():
         observed=json.loads(report.read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
         require(len(old)==len(observed)==557 and
                 {r["path"]:(r["size"],r["sha256"]) for r in observed}==old,"557 client file identities drift")
-        root=work/"msi-client/Program Files/WAYI/石器時代 魔域大冒險/data"
-        later_map_context=map_context(root.parent)
-        palette=(root/"pal/PALET_1.SAP").read_bytes()
-        require(len(palette)==708 and digest(palette)=="32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0",
-                "shared palette identity drift")
-        adrn=(root/"adrn_158.bin").read_bytes()
-        require(digest(adrn)=="16ba4fa3825b2c4b6645bab8b4fe3152a262a4789c8bb89e3043a7d3f0d53681","ADRN original drift")
-        real_path=root/"real_158.bin"
-        require(real_path.stat().st_size==1607321502,"REAL size drift")
-        with real_path.open("rb") as real:
-            rows=scan(adrn,real,1607321502,refs,initial_rgb(palette))
-    return dict(schema="stoneage.map-world.tw85-residual-pixels.r1",source_557_files_rehashed=True,
-                full_ADRN_records=416220,shared_palette_sha256=digest(palette),rows=rows,
-                later_same_path_map_context=later_map_context,early_map_geometry_replaced=False,
-                cross_version_equivalence_verified=False,native_selector_verified=False,
-                original_renderer_verified=False,admitted_new_aliases=0,raw_assets_published=False)
-if __name__=="__main__":print(json.dumps(run(),sort_keys=True))
+        root=work/"msi-client/Program Files/WAYI/石器時代 魔域大冒險"
+        result=verify_client(root,refs)
+        result["source_557_files_rehashed"]=True
+    return result
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--client-root",type=Path,help="existing owner-local extracted TW85 client directory")
+    parser.add_argument("--output",type=Path,help="new private candidate ZIP outside repository; local mode only")
+    a=parser.parse_args()
+    require(a.output is None or a.client_root is not None,"private export requires owner-local client")
+    result=(run() if a.client_root is None else
+            export_private(a.client_root,a.output,pinned_refs()) if a.output else
+            verify_client(a.client_root,pinned_refs()))
+    print(json.dumps(result,sort_keys=True))
+if __name__=="__main__":main()
