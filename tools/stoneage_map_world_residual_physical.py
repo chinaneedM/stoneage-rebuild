@@ -35,7 +35,7 @@ def match_reference(candidate, reference):
     return (candidate.get("rd_sha256")==reference["rd_block_sha256"] and
             all(candidate.get(k)==reference[k] for k in ("width","height","xoff","yoff")))
 
-def audit(adrn_path,real_path,palette_path):
+def audit(adrn_path,real_path,palette_path,emit_png=None):
     for path,name in ((adrn_path,"adrn_15.bin"),(real_path,"real_15.bin"),(palette_path,"Palet_1.sap")):
         source_pin(path,ASSETS[name])
     palette=initial_rgb(palette_path.read_bytes())
@@ -47,6 +47,7 @@ def audit(adrn_path,real_path,palette_path):
     with real_path.open("rb") as real:
         for alias in WANTED:
             candidates=[]
+            candidate_pngs=[]
             require(len(matches.get(alias,[]))==expected[alias],"residual alias multiplicity drift")
             for index,record in matches.get(alias,[]):
                 bitmap,start,size,xoff,yoff,width,height=struct.unpack_from("<IIIiiii",record)
@@ -63,10 +64,17 @@ def audit(adrn_path,real_path,palette_path):
                 row.update(status=status,rd_sha256=digest(raw))
                 if indices is not None and png is not None:
                     row.update(indices_sha256=digest(indices),candidate_png_sha256=digest(png))
+                    candidate_pngs.append(png)
                 row["exact_RD_geometry_reference_matches"]=[
                     v for v,records in refs.items()
                     if "adrn_record" in records[alias] and match_reference(row,records[alias]["adrn_record"])]
-            out.append(dict(alias=alias,relation=relation(candidates),candidates=candidates,
+            equivalence=relation(candidates)
+            if equivalence=="PIXELS_AND_NONSTORAGE_FIELDS_EQUIVALENT":
+                require(len(candidate_pngs)==len(candidates)==2 and candidate_pngs[0]==candidate_pngs[1],
+                        "equivalent PNG bytes differ")
+                require(len({r["rd_sha256"] for r in candidates})==1,"equivalent RD bytes differ")
+                if emit_png is not None:emit_png(alias,candidate_pngs[0])
+            out.append(dict(alias=alias,relation=equivalence,candidates=candidates,
                             cross_version_reference_status={v:rs[alias]["status"] for v,rs in refs.items()}))
     return dict(schema="stoneage.map-world.residual-physical-identity.r1",rows=out,
                 source_pins_verified=True,admitted_new_aliases=0,native_selector_verified=False,
