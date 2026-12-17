@@ -120,6 +120,49 @@ class DesktopTest(unittest.TestCase):
         self.app=MapWorldDesktop(self.root,self.facade,self.viewport,radius=1,size=(240,160))
         self.root.update()
 
+    def test_priority_dialogue_desktop_dispatch_and_failed_frame_recovery(self):
+        from tools.stoneage_map_world_priority_gate import extend_profile,IDS
+        from tools.stoneage_local_runtime_core import TransitionGateDecision
+        self.stack.profile=extend_profile(self.facade.coordinator.profile)
+        tid=IDS[(100,11101)]
+        a=self.app
+        allowed=SimpleNamespace(transition_id=tid,allowed=True,execution_supported=True)
+        def discover(session):
+            return (allowed,) if session.player_position==MapPosition(1,0,0) else ()
+        def dispatch(session,_tid):
+            self.assertEqual(_tid,tid)
+            return SimpleNamespace(decision=TransitionGateDecision(True,"fixture",{}),
+                                  session=replace(session,player_position=MapPosition(2,1,1)))
+        with patch.object(self.facade,"discover_interactions",side_effect=discover), \
+             patch.object(self.facade,"dispatch_interaction",side_effect=dispatch) as call:
+            a.new()
+            self.assertEqual(a.priority_button.winfo_manager(),"pack")
+            a.save();before=self.store.load(SAVE_KEY)
+            with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False):
+                a.priority_button.invoke()
+            call.assert_not_called()
+            self.viewport.fail=True
+            with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                a.priority_button.invoke()
+            self.assertEqual(call.call_count,1)
+            self.assertFalse(a.ready)
+            self.assertEqual(a.priority_button.winfo_manager(),"")
+            self.assertEqual(self.store.load(SAVE_KEY),before)
+            self.viewport.fail=False
+            a.back_button.invoke()
+            self.assertTrue(a.ready)
+            self.assertEqual(a.session.player_position,MapPosition(1,0,0))
+            self.assertFalse(a.dirty)
+            with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                a.priority_button.invoke()
+            self.assertTrue(a.ready)
+            self.assertTrue(a.dirty)
+            self.assertEqual(a.session.player_position,MapPosition(2,1,1))
+            self.assertEqual(a.priority_button.winfo_manager(),"")
+            self.assertEqual(self.store.load(SAVE_KEY),before)
+            a.save()
+            self.assertNotEqual(self.store.load(SAVE_KEY),before)
+
     def test_source_menu_skin_preserves_existing_gates_and_callbacks(self):
         # Synthetic images test wiring only; actual private pixels remain owner-local.
         sizes={9200:(248,240),**{n:(92 if n<9261 else 88,24) for n in range(9249,9263)}}
