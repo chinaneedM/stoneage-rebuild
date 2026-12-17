@@ -246,6 +246,28 @@ class DirectedFrontierTest(unittest.TestCase):
             verify_directed_frontier(facade,other,[{**old,"origin":[100,3,4]}],{100},None,
                                     lambda *a:None,planner=planner)
 
+    def test_directed_continuation_reopens_only_verified_arrivals(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_directed_frontier
+        a=N(player_position=P(11,0,0));b=N(player_position=P(12,0,0));q=P(11,1,0)
+        saved={"prior":a}
+        edge=N(source=q,destination=b.player_position,active=True,time_token=None)
+        f=N(continue_game=saved.__getitem__,save_game=lambda k,v:saved.__setitem__(k,v),
+            coordinator=N(topology=N(legacy_warps=[edge])))
+        other=N(continue_game=saved.__getitem__,move_one_cell=lambda state,**kw:N(resolution=N(moved=True),session=b))
+        row=dict(status="REACHED",origin=[100,0,0],target_floor=11,destination=[11,0,0],
+                 destination_save="prior",independent_replay_verified=True,
+                 independent_disk_reopen_verified=True,payload_verified=True)
+        kw=dict(max_retries=0,max_followups=1,planner=lambda *a,**k:(b,(q,),1,"REACHED",{}))
+        result=verify_directed_frontier(f,other,[],{100},lambda f,s:s.player_position,
+                    lambda *a:None,previous_directed=[row],**kw)
+        self.assertEqual(result["newly_verified_floor_ids"],[12])
+        self.assertEqual(result["attempts"][0]["origin_save"],"prior")
+        with self.assertRaisesRegex(ValueError,"continuation seed not verified"):
+            verify_directed_frontier(f,other,[],{100},None,lambda *a:None,
+                    previous_directed=[{**row,"payload_verified":False}],**kw)
+
 class ExpandedCoverageTest(unittest.TestCase):
     def test_exact_DAT_pin_and_remaining_alias_partition(self):
         from types import SimpleNamespace as N
