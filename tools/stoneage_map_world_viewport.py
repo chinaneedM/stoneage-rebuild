@@ -117,7 +117,9 @@ class SourceMapViewport:
             d.polygon([(cx,cy-7),(cx+7,cy),(cx,cy+7),(cx-7,cy)],fill="white",outline="black")
         else:
             actor_receipt=actor.draw(frame,(cx,cy))
+        late=getattr(source,"later_visual_fallback_keys",lambda keys:[])(wanted)
         return frame,dict(floor=p.floor_id,rectangle=(p.x1,p.y1,p.x2,p.y2),
+                          later_PC_visual_fallback_aliases=late,
                           payload_sha256=p.payload_sha256,drawn_positions=len(rows),
                           low_nonzero_not_drawn=sum(0<v<=99 for v in p.tile_ids+p.object_ids),
                           exact_runtime_DAT_planes_verified=source is not None and not server,
