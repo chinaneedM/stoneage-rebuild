@@ -58,6 +58,25 @@ class ScreenTest(unittest.TestCase):
         self.assertEqual(result["windows"][0]["operand"],100000)
         self.assertIsNone(result["verified_cap"])
 
+    def test_sale_trace_separates_max_gold_from_add_gold(self):
+        from tools.stoneage_recovered25_carried_slot_screen import sale_cap_trace
+        result=sale_cap_trace(parse_disassembly("""
+00490000 <_NPC_SellNewItem>:
+  490000: call 490100 <_CHAR_getMaxHaveGold>
+  490005: cmp ebx,eax
+  490007: jge 490020
+  490020: ret
+00490100 <_CHAR_getMaxHaveGold>:
+  490100: mov eax,0x186a0
+  490105: ret
+00490200 <__CHAR_AddGold>:
+  490200: cmp eax,0x2faf080
+  490205: ret
+"""))
+        self.assertEqual(result["matched_functions"],2)
+        self.assertEqual(result["functions"][1]["small_function_trace"][0][0],"0x490100")
+        self.assertIsNone(result["verified_cap"])
+
     def test_wrong_binary_never_disassembled(self):
         with TemporaryDirectory() as d:
             p = Path(d) / "wrong.exe"

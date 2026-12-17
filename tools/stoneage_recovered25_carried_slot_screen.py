@@ -97,6 +97,31 @@ def sale_cap_candidates(functions):
             "candidate_count":len(hits),"windows":hits[:24],"verified_cap":None}
 
 
+def sale_cap_trace(functions):
+    """Trace named sale/max-gold entry points; do not infer wallet from bank code."""
+    candidates=[]
+    for fn in functions:
+        name=fn["symbol"]
+        if not re.search(r"NPC_.*Sell|CHAR_.*Max.*Gold|CHAR_.*Gold.*Max",name,re.I):
+            continue
+        ins=fn["instructions"]
+        calls=[]
+        windows=[]
+        for i,(addr,line) in enumerate(ins):
+            if DIRECT.fullmatch(line):
+                calls.append([hex(addr),line])
+            if re.match(r"^(cmp|test|jge|jg|jl|jle|jae|ja|jb|jbe)\s",line):
+                if len(windows)<18:
+                    windows.append([[hex(a),v] for a,v in ins[max(0,i-4):i+4]])
+        candidates.append({"symbol":name,"entry":hex(fn["va"]),
+            "instruction_count":len(ins),"direct_calls":calls[:32],
+            "comparison_windows":windows,
+            "small_function_trace":[[hex(a),v] for a,v in ins] if len(ins)<=45 else []})
+    return {"status":"SOURCE_SCOPED_TRACE_NOT_CAP_AUTHORIZATION",
+            "matched_functions":len(candidates),"functions":candidates[:12],
+            "verified_cap":None}
+
+
 def screen(path):
     path = Path(path)
     raw = path.read_bytes()
@@ -108,6 +133,7 @@ def screen(path):
     functions=parse_disassembly(decoded)
     report=summarize(functions)
     report["sale_cap_candidates"]=sale_cap_candidates(functions)
+    report["sale_cap_trace"]=sale_cap_trace(functions)
     return report
 
 

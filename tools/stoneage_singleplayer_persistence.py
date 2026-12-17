@@ -16,6 +16,8 @@ from typing import Any, Mapping
 
 from tools.stoneage_singleplayer_domain import (
     EnemyVariantId,
+    EquipmentSlot,
+    EquippedItem,
     InventoryItem,
     InventorySlot,
     ItemTemplateId,
@@ -35,9 +37,11 @@ PET_GROWTH_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r2"
 VARIABLE_AI_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r3"
 PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r4"
 DEATH_COUNT_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r5"
+EQUIPMENT_PERSISTENCE_SCHEMA = "stoneage.singleplayer.persistence.r6"
 _LEGACY_TOP_LEVEL_KEYS = {"schema", "character", "inventory", "pets"}
 _R4_KEYS = _LEGACY_TOP_LEVEL_KEYS | {"default_pet_slot"}
 _TOP_LEVEL_KEYS = _R4_KEYS | {"dead_pet_count"}
+_R6_KEYS = _TOP_LEVEL_KEYS | {"equipment"}
 
 
 def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -126,6 +130,16 @@ def dump_persistent_state(
             }
         )
 
+    equipment = []
+    for slot, item in sorted(state.equipment.items()):
+        if not isinstance(slot, EquipmentSlot) or not isinstance(item, EquippedItem) or slot != item.slot:
+            raise ValueError("equipment dictionary key does not match equipment slot")
+        template_id = _json_integer(item.template_id.value, label="equipment template ID")
+        if template_id < 0:
+            raise ValueError("equipment template ID cannot be negative")
+        equipment.append({"slot":slot.value,"template_id":template_id,
+                          "view":_plain_mapping(item.view,label=f"equipment slot {slot.value}")})
+
     pets = []
     for slot, pet in sorted(state.pets.items()):
         if slot != pet.slot:
@@ -180,9 +194,11 @@ def dump_persistent_state(
     # Only the extra counter requires an R5 reader.
     deaths = _death_count(state.dead_pet_count)
     return {
-        "schema": DEATH_COUNT_PERSISTENCE_SCHEMA if deaths else PERSISTENCE_SCHEMA,
+        "schema": (EQUIPMENT_PERSISTENCE_SCHEMA if equipment else
+                   DEATH_COUNT_PERSISTENCE_SCHEMA if deaths else PERSISTENCE_SCHEMA),
         "character": character,
-        **({"dead_pet_count": deaths} if deaths else {}),
+        **({"dead_pet_count": deaths} if deaths or equipment else {}),
+        **({"equipment":equipment} if equipment else {}),
         "inventory": inventory,
         "pets": pets,
         "default_pet_slot": (
@@ -203,6 +219,8 @@ def _require_exact_top_level(
         expected = _R4_KEYS
     elif schema == DEATH_COUNT_PERSISTENCE_SCHEMA:
         expected = _TOP_LEVEL_KEYS
+    elif schema == EQUIPMENT_PERSISTENCE_SCHEMA:
+        expected = _R6_KEYS
     keys = set(payload)
     if any(not isinstance(key, str) for key in keys):
         raise ValueError("persistent payload keys must be strings")
@@ -222,6 +240,7 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
         VARIABLE_AI_PERSISTENCE_SCHEMA,
         PERSISTENCE_SCHEMA,
         DEATH_COUNT_PERSISTENCE_SCHEMA,
+        EQUIPMENT_PERSISTENCE_SCHEMA,
     }:
         raise ValueError(f"unsupported persistence schema: {schema}")
     _require_exact_top_level(payload, schema=str(schema))
@@ -264,6 +283,21 @@ def load_persistent_state(payload: Mapping[str, Any]) -> PersistentPlayerState:
             view=MappingProxyType(_plain_mapping(row["view"], label="inventory item")),
         )
         state.inventory[slot] = item
+
+    # Earlier schemas carry no equipment field. Never infer it from carried slots.
+    if schema == EQUIPMENT_PERSISTENCE_SCHEMA:
+        rows = payload["equipment"]
+        if not isinstance(rows,list) or not rows:
+            raise ValueError("R6 equipment must be a nonempty list")
+        for row in rows:
+            if not isinstance(row,Mapping) or set(row)!={"slot","template_id","view"}:
+                raise ValueError("equipment entry has unexpected shape")
+            slot=EquipmentSlot(_json_integer(row["slot"],label="equipment slot"))
+            template_id=_json_integer(row["template_id"],label="equipment template ID")
+            if slot in state.equipment or template_id<0 or not isinstance(row["view"],Mapping):
+                raise ValueError("invalid or duplicate equipment entry")
+            state.equipment[slot]=EquippedItem(slot,ItemTemplateId(template_id),
+                MappingProxyType(_plain_mapping(row["view"],label="equipment item")))
 
     seen_pets: set[int] = set()
     pets = payload["pets"]
