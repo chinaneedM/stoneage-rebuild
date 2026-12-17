@@ -1,0 +1,72 @@
+name: MAP World final four owner encrypted transfer
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/map-world-last-four-owner-transfer.yml'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 cryptography
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq msitools
+      - name: Verify original source and encrypt only four qualified PNGs for owner
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,tempfile
+          from pathlib import Path
+          from cryptography.hazmat.primitives import hashes,serialization
+          from cryptography.hazmat.primitives.asymmetric import padding
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from tools.stoneage_adrn129_real_pair import CARRIER,acquire_tw85
+          from tools.stoneage_map_world_tw85_residual_pixels import ROOT,pinned_refs,export_private
+          from tools.stoneage_map_world_gap_assets import LATE_REPORT,late_visual_records
+          
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA8QUutvV71hf7KdWghKSV\nnl6YfTqja+12+wGEfye5Fz7ZBYF93dE6tZ55UGKBeHJPqLPzVrGVfXMsuCL+q3w4\nHwltJXpkL6QwjSavdxRuzuswk8bcwk9LQHefyfa4vgkB9PoT+Q7+Mg5nUb+DETsj\nduQMRnV6HMqxT19bToOsKpQGCG1ZYoS1dO2EpqhVnuY18QZKvTJlHPuoL5C5OTBL\n1dGBKlRsacOlvRTu4pBwukVrhBDXPlE6Kf6TjpOPJq22lGFPWwjpqZBOYuBJMOnS\nhntehFAjVvN9stXFcpsyP4UZc1cp42eqaAE7lecemG62kyBRMbD+KvxVq4qBAJmi\nN2MsJ9uCcd2RsaaJ1kNi9tMQi3iujCCyLjfr1dxW9HYnB00tljOI7C5cY8vUiQIV\nkIz7hBolJ9284hNxIozQb890RWREu2WaZJZ1CX75i2zOTSV+x51teAHbuHlZTisB\ny7uxsrodrczAf01bFajWzex/5mUQ2CJr+cjd0N3HaYERAgMBAAE=\n-----END PUBLIC KEY-----\n".encode()
+          assert sha(pub)=="c651353a20574989d38b3298df2343ab3d130d9c7671959d74b4fb18a4e24982"
+          receipt=json.loads(LATE_REPORT.read_bytes())
+          assert len(late_visual_records(receipt))==4
+          out=Path("/tmp/stoneage-owner-ciphertext");out.mkdir(mode=0o700)
+          with tempfile.TemporaryDirectory(prefix="stoneage-private-four-") as d:
+              work=Path(d)
+              acq=work/"acquisition.json"
+              acquire_tw85(work,acq)
+              old=json.loads((ROOT/CARRIER).read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
+              new=json.loads(acq.read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
+              ident=lambda rows:{r["path"]:(r["size"],r["sha256"]) for r in rows}
+              assert len(old)==len(new)==557 and ident(old)==ident(new)
+              candidate=work/"candidate.zip"
+              report=export_private(work/"msi-client/Program Files/WAYI/石器時代 魔域大冒險",candidate,pinned_refs())
+              for field in ("rows","shared_palette_sha256","later_same_path_map_context"):
+                  assert report[field]==receipt["audit"][field] or json.loads(json.dumps(report[field]))==receipt["audit"][field],field
+              raw=candidate.read_bytes()
+              assert 0<len(raw)<10*1024*1024
+              key=AESGCM.generate_key(bit_length=256)
+              nonce=os.urandom(12)
+              aad=b"stoneage-owner-late-visual-four.r1"
+              ciphertext=AESGCM(key).encrypt(nonce,raw,aad)
+              assert AESGCM(key).decrypt(nonce,ciphertext,aad)==raw
+              encrypted_key=serialization.load_pem_public_key(pub).encrypt(key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
+              (out/"candidate.aesgcm").write_bytes(ciphertext)
+              (out/"key.rsa").write_bytes(encrypted_key)
+              (out/"nonce.bin").write_bytes(nonce)
+              manifest=dict(schema=aad.decode(),public_key_sha256=sha(pub),plaintext_sha256=sha(raw),plaintext_bytes=len(raw),ciphertext_sha256=sha(ciphertext),wrapped_key_sha256=sha(encrypted_key),nonce_sha256=sha(nonce),alias_count=4,raw_assets_published=False,github_sha=os.environ["GITHUB_SHA"],github_run_id=os.environ["GITHUB_RUN_ID"])
+              (out/"receipt.json").write_text(json.dumps(manifest,sort_keys=True))
+              print(json.dumps(manifest,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-encrypted-four-map-candidates
+          path: /tmp/stoneage-owner-ciphertext/
+          if-no-files-found: error
+          retention-days: 1
