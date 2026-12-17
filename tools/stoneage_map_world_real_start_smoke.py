@@ -130,6 +130,48 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
                 all_floor_movement_verified=False,all_floor_private_pixels_verified=False,
                 original_same_deployment_verified=False)
 
+def expanded_image_coverage(stack, base_coverage, gap_decode, dat_pins):
+    """Join actual canonical payload identities to all preserved DAT pins and strict pixels.
+
+    The MAP09 historical 691-scene catalogue is unchanged; this is a separate
+    source qualification, not full-map rendering or native palette verification.
+    """
+    provider=stack.region_provider
+    topology=stack.world_adapter.topology
+    strict={row["alias"] for row in gap_decode["records"] if row["status"]=="strict"}
+    gaps=base_coverage["visual_gap_details"]
+    ready=set(base_coverage["image_key_ready_floor_ids"])
+    rows=[]
+    for gap in gaps:
+        floor=gap["floor_id"]
+        w,h,tile,obj,event,digest,kind,event_status=provider._full_payload(floor)
+        definition=topology.maps[floor]
+        require(definition.provenance is not None and
+                (w,h,digest)==(definition.width,definition.height,definition.provenance.payload_sha256)
+                and kind==gap["source_kind"],"expanded coverage canonical identity drift")
+        remaining=sorted(set(gap["missing_image_aliases"])-strict)
+        dat_match=None
+        if kind==CLIENT_DAT_THREE_PLANE:
+            dat_match=dat_pins.get(f"{floor}.dat")== (8+6*w*h,digest)
+            require(event is not None and event_status==EVENT_PLANE_PRESENT,"expanded DAT event drift")
+        else:
+            require(kind==SERVER_LS2MAP_TWO_PLANE and event is None and
+                    event_status==EVENT_PLANE_SEPARATE,"expanded LS2MAP plane drift")
+        eligible=not remaining and dat_match is not False
+        if eligible:
+            ready.add(floor)
+        rows.append(dict(floor_id=floor,exact_full_DAT_pin_match=dat_match,
+                         canonical_payload_sha256=digest,geometry=[w,h],
+                         old_crosswalk_only=gap["client_crosswalk_required"],
+                         remaining_aliases=remaining,source_candidate_complete=eligible))
+    require(ready<=set(topology.maps),"expanded coverage escaped topology")
+    return dict(source_candidate_complete_floor_ids=sorted(ready),
+                remaining_floor_ids=sorted(set(topology.maps)-ready),
+                gap_rows=rows,strict_candidate_aliases=len(strict),
+                crosswalk_only_exact_matches=sum(r["old_crosswalk_only"] and r["exact_full_DAT_pin_match"] is True for r in rows),
+                actual_full_floor_pixels_verified=False,private_runtime_joint_verified=False)
+
+
 def decode_missing_rows(wanted, adrn, real, real_size, palette, emit_png=None):
     """Exact unique alias only; never choose a duplicate or invent a pixel."""
     from tools.stoneage_item06_mixed25_item_pixels import resolve_aliases, render_bitmap
@@ -320,7 +362,7 @@ def fourth_village_exit_witnesses(facade, independent, birth_key):
     return rows
 
 
-def rank_outdoor_targets(topology, starts, excluded, limit_per_floor=4):
+def rank_outdoor_targets(topology, starts, excluded, limit_per_floor=4, excluded_attempts=frozenset()):
     """One closest saved origin per destination, with deterministic ties.
     
     Distance is a search heuristic, never a proof of coordinate reachability.
@@ -335,7 +377,7 @@ def rank_outdoor_targets(topology, starts, excluded, limit_per_floor=4):
             if target==floor or target in excluded:
                 continue
             for key,p in starts.items():
-                if p.floor_id!=floor:
+                if p.floor_id!=floor or (p.floor_id,p.x,p.y,target) in excluded_attempts:
                     continue
                 distance=max(abs(p.x-e.source.x),abs(p.y-e.source.y))
                 candidate=(distance,target,key)
@@ -346,13 +388,14 @@ def rank_outdoor_targets(topology, starts, excluded, limit_per_floor=4):
     return ranked
 
 
-def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect_payload, report_stage, *, required_floors=(100,200), limit_per_floor=4, max_targets=None, search_limit=4096):
+def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect_payload, report_stage, *, required_floors=(100,200), limit_per_floor=4, max_targets=None, search_limit=4096, excluded_attempts=frozenset()):
     starts={key:facade.continue_game(key) for key in source_keys}
     if required_floors is not None:
         require({s.player_position.floor_id for s in starts.values()}==set(required_floors),
                 "outdoor expansion must start from required actual floors")
     plan=rank_outdoor_targets(facade.coordinator.topology,
-          {k:s.player_position for k,s in starts.items()},excluded,limit_per_floor=limit_per_floor)
+          {k:s.player_position for k,s in starts.items()},excluded,limit_per_floor=limit_per_floor,
+          excluded_attempts=excluded_attempts)
     # Global nearest first in multi-hop mode. Preserve the original first-batch order.
     if max_targets is not None:
         plan=sorted(plan,key=lambda row:(row[1],row[0],row[2],row[3]))
@@ -422,6 +465,41 @@ def verify_multihop_frontier(facade, independent, initial_rows, excluded, inspec
                 {r["target_floor"] for r in initial_rows if r["status"]=="REACHED"}),
                 max_rounds=rounds,max_targets=max_targets,remaining_frontier_keys=frontier,
                 complete_world_verified=False)
+
+
+def verify_persistent_frontier(facade, independent, origin_keys, prior_rows, excluded,
+                               inspect_payload, report_stage, *, rounds=3, max_targets=24):
+    """Keep all independently reopened origins; failed origin/target pairs are not retried."""
+    keys=set(origin_keys)
+    known=set(excluded)
+    attempted=set()
+    def consume(row):
+        attempted.add((*row["origin"],row["target_floor"]))
+        if row["status"]=="REACHED":
+            require(row["independent_disk_reopen_verified"] and row["independent_replay_verified"],
+                    "persistent frontier seed not verified")
+            keys.add(f"map-world-expanded-{row['origin_floor']}-{row['target_floor']}")
+            known.add(row["target_floor"])
+    for row in prior_rows:
+        consume(row)
+    initial=set(known)
+    rows=[]
+    for wave in range(1,rounds+1):
+        if not keys or len(rows)>=max_targets:
+            break
+        report_stage("persistent_frontier_wave",wave)
+        batch=verify_outdoor_expansion(facade,independent,sorted(keys),known,
+                    inspect_payload,report_stage,required_floors=None,limit_per_floor=4,
+                    max_targets=max_targets-len(rows),excluded_attempts=frozenset(attempted))
+        if not batch:
+            break
+        for row in batch:
+            row["wave"]=wave
+            consume(row)
+        rows.extend(batch)
+    return dict(attempts=rows,newly_verified_floor_ids=sorted(known-initial),
+                retained_origin_count=len(keys),unique_attempted_position_target_pairs=len(attempted),
+                max_rounds=rounds,max_targets=max_targets,complete_world_verified=False)
 
 
 def main():
@@ -557,10 +635,14 @@ def main():
             coverage["image_key_scope"]="OWNER_LOCAL_ADMITTED_PACKS" if viewport is not None else "PUBLIC_MAP09_INDEX_ONLY"
             stage("whole_world_payload_coverage_complete")
             gap_images=None
+            expanded_images=None
             if a.client_real is not None:
                 stage("gap_image_source_decode")
                 gap_images=verify_missing_images(coverage,a.client_adrn,a.client_real,a.client_palette)
                 stage("gap_image_source_decode_complete")
+                from tools.stoneage_map08_private_dat_batch import pinned
+                expanded_images=expanded_image_coverage(facade.coordinator.stack,coverage,gap_images,pinned())
+                stage("expanded_image_coverage_complete")
             saved={}
             birth_floors=[]
             initial_stone=load_initial_stone(a.setup)
@@ -802,11 +884,15 @@ def main():
             stage("multihop_frontier")
             multihop=verify_multihop_frontier(reopened,facade,outdoor_expansion,excluded,destination_payload,stage)
             stage("multihop_frontier_complete")
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r11",**counts,
+            persistent=verify_persistent_frontier(reopened,facade,outdoor_keys,
+                      outdoor_expansion+multihop["attempts"],excluded,destination_payload,stage)
+            stage("persistent_frontier_complete")
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r12",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
               outdoor_expansion_witnesses=outdoor_expansion,multihop_frontier=multihop,
+              persistent_frontier=persistent,expanded_image_coverage=expanded_images,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
