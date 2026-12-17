@@ -96,6 +96,106 @@ def search_approach(facade,start,rect,limit,*,weight=4):
 def search_long_outbound(facade,start,target_floor,limit,*,weight=4):
     return search_local(facade,start,limit,target_floor=target_floor,weight=weight)
 
+def plan_directed_collision(topology,origin,goals,verdict,limit):
+    """Coordinate-only directed planning; never construct or change a session.
+
+    Reverse expansion tests the original forward direction q -> p.
+    Warp cells may only be terminals (or the actual initial position).
+    A planned path is never counted as a movement witness.
+    """
+    goals=tuple(sorted(set(goals),key=lambda p:(p.x,p.y)))
+    stats=dict(forward_expanded=0,reverse_expanded=0,blocked_reason_counts={},
+               goal_entry_checks=[],planned_commands=0)
+    if not goals:return None,"NO_ACTIVE_EDGE",stats
+    goal_set=set(goals)
+    if origin in goal_set:return (),"PLANNED",stats
+    def dist(a,b):return max(abs(a.x-b.x),abs(a.y-b.y))
+    serial=count()
+    parents=[{origin:None},{p:None for p in goals}]
+    depths=[{origin:0},{p:0 for p in goals}]
+    queues=[[],[]]
+    def push(side,p):
+        h=min(dist(p,g) for g in goals) if side==0 else dist(p,origin)
+        heappush(queues[side],(depths[side][p]+4*h,h,next(serial),p))
+    push(0,origin)
+    for p in goals:push(1,p)
+    def allowed(a,b):
+        decision=verdict(a,b)
+        if not decision.allowed:
+            reason=decision.reason or "UNKNOWN_REJECTION"
+            counts=stats["blocked_reason_counts"];counts[reason]=counts.get(reason,0)+1
+        return decision.allowed
+    def path_at(meet):
+        first=[];p=meet
+        while parents[0][p] is not None:
+            first.append(p);p=parents[0][p]
+        first.reverse()
+        p=meet
+        while parents[1][p] is not None:
+            p=parents[1][p];first.append(p)
+        stats["planned_commands"]=len(first)
+        return tuple(first)
+    # Record all valid immediate entries into the actual destination(s).
+    for g in goals:
+        for dx,dy in STEPS:
+            q=MapPosition(g.floor_id,g.x+dx,g.y+dy)
+            if not topology.is_valid_position(q):continue
+            if q!=origin and topology.active_warp_at(q) is not None:continue
+            decision=verdict(q,g)
+            stats["goal_entry_checks"].append(dict(goal=position_row(g),from_position=position_row(q),
+                   allowed=bool(decision.allowed),reason=decision.reason))
+    side=0
+    while all(queues) and stats["forward_expanded"]+stats["reverse_expanded"]<limit:
+        _,_,_,p=heappop(queues[side])
+        stats["forward_expanded" if side==0 else "reverse_expanded"]+=1
+        for dx,dy in STEPS:
+            q=MapPosition(p.floor_id,p.x+dx,p.y+dy)
+            if q in parents[side] or not topology.is_valid_position(q):continue
+            if q!=origin and topology.active_warp_at(q) is not None:
+                if side==1 or q not in goal_set:continue
+            if not (allowed(p,q) if side==0 else allowed(q,p)):continue
+            parents[side][q]=p;depths[side][q]=depths[side][p]+1
+            if q in parents[1-side]:return path_at(q),"PLANNED",stats
+            push(side,q)
+        side=1-side
+    return None,("PLANNING_BOUND_REACHED" if all(queues) else "DIRECTED_FRONTIER_EXHAUSTED"),stats
+
+def planned_walk(facade,start,*,rect=None,target_floor=None,limit=32768):
+    from tools.stoneage_runtime_dynamic_occupancy import resolve_runtime_collision_with_occupancy
+    coordinator=facade.coordinator;topology=coordinator.topology;origin=start.player_position
+    require((rect is None)!=(target_floor is None),"one goal required")
+    if rect is not None:
+        x1,y1,x2,y2=rect
+        goals=[MapPosition(origin.floor_id,x,y) for x in range(x1,x2+1) for y in range(y1,y2+1)
+               if topology.is_valid_position(MapPosition(origin.floor_id,x,y))
+               and topology.active_warp_at(MapPosition(origin.floor_id,x,y)) is None]
+    else:
+        goals=[e.source for e in topology.legacy_warps if e.active and e.time_token is None and
+               e.source.floor_id==origin.floor_id and e.destination.floor_id==target_floor and e.source!=origin]
+    def verdict(p,q):
+        return resolve_runtime_collision_with_occupancy(router=coordinator.stack.collision_router,
+            origin=p,destination=q,destination_occupants=coordinator.occupancy_registry.query(q).occupants).decision
+    commands,status,stats=plan_directed_collision(topology,origin,goals,verdict,limit)
+    expanded=stats["forward_expanded"]+stats["reverse_expanded"]
+    if commands is None:return None,(),expanded,status,stats
+    current=start
+    for i,q in enumerate(commands):
+        step=facade.move_one_cell(current,destination=q)
+        if not step.resolution.moved:
+            stats["replay_refused_at"]=position_row(q)
+            return None,(),expanded,"CANONICAL_REPLAY_REFUSED",stats
+        current=step.session
+        if target_floor is not None and i==len(commands)-1:
+            edge=topology.active_warp_at(q)
+            require(edge is not None and step.resolution.warp_triggered and
+                    current.player_position==edge.destination and edge.destination.floor_id==target_floor
+                    and step.resolution.encounter_suppressed,"planned replay warp differs")
+        else:
+            require(not step.resolution.warp_triggered and current.player_position==q,"planned replay step differs")
+    require(current.player_position.floor_id==(target_floor if target_floor is not None else origin.floor_id),
+            "planned replay final floor differs")
+    return current,commands,expanded,"REACHED" if target_floor is not None else "REACHED_SOURCE_RECT",stats
+
 def replay_save(facade,independent,key,commands,expected,next_key):
     session=independent.continue_game(key)
     for q in commands:
@@ -143,10 +243,13 @@ def run(a):
                 for i,dest in enumerate(path):
                     state=facade.continue_game(key)
                     long_range=state.player_position.floor_id in (100,200)
-                    search=search_long_outbound if long_range else search_outbound
-                    reached,commands,expanded,status=search(facade,state,dest,limit=4096)
+                    planning=None
+                    if long_range:
+                        reached,commands,expanded,status,planning=planned_walk(facade,state,target_floor=dest)
+                    else:
+                        reached,commands,expanded,status=search_outbound(facade,state,dest,limit=4096)
                     hop=dict(origin=position_row(state.player_position),target_floor=dest,status=status,
-                             expanded=expanded,actual_commands=len(commands),search_weight=4 if long_range else 1)
+                             expanded=expanded,actual_commands=len(commands),collision_planning=planning)
                     attempt["hops"].append(hop)
                     if reached is None:
                         attempt["status"]=status;break
@@ -158,9 +261,9 @@ def run(a):
                 else:
                     state=facade.continue_game(key)
                     require(state.player_position.floor_id==floor,"wrong ingress source floor")
-                    reached,commands,expanded,status=search_approach(facade,state,candidate["source_rect"],4096)
+                    reached,commands,expanded,status,planning=planned_walk(facade,state,rect=candidate["source_rect"])
                     attempt.update(status=status,source_floor_reached=True,approach_expanded=expanded,
-                                   approach_actual_commands=len(commands),approach_search_weight=4)
+                                   approach_actual_commands=len(commands),approach_collision_planning=planning)
                     if reached is not None:
                         next_key=f"priority-{target}-{ordinal}-approach"
                         replay_save(facade,independent,key,commands,reached,next_key)
@@ -171,7 +274,7 @@ def run(a):
             results.append(dict(source_floor=floor,target_floor=target,source_rect=candidate["source_rect"],
                                 level_one_source_predicate=candidate["level_one_predicate_only"],attempts=attempts,
                                 dialogue_dispatched=False))
-        return dict(schema="stoneage.map-world.priority-ingress-walk.r2",rows=results,
+        return dict(schema="stoneage.map-world.priority-ingress-walk.r3",rows=results,
                     raw_assets_published=False,new_active_edges=0,synthetic_relocation=False,
                     actual_recovered25_input=True,full_world_verified=False)
 
