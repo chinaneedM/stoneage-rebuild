@@ -24,6 +24,14 @@ def require(ok,why):
 
 def digest(raw):return sha256(raw).hexdigest()
 
+def reference_checks(index,record,raw,reference):
+    """Catalogue attr_sha256 covers bytes 28:80, not the entire ADRN row."""
+    bitmap,start,size,xoff,yoff,width,height=struct.unpack_from("<IIIiiii",record)
+    observed=dict(index=index,bitmapno=bitmap,adder=start,size=size,xoff=xoff,yoff=yoff,
+                  width=width,height=height,attr_sha256=digest(record[28:]),
+                  rd_block_sha256=digest(raw))
+    return {k:observed[k]==reference[k] for k in observed}
+
 def inspect(adrn,real,real_size,refs):
     require(len(adrn)%80==0,"ADRN record extent")
     matches=resolve_aliases(adrn,set(WANTED))
@@ -41,10 +49,10 @@ def inspect(adrn,real,real_size,refs):
             real.seek(start);raw=real.read(size)
             require(len(raw)==size,"short original RD")
             row["rd_sha256"]=digest(raw)
-            row["saved_effective_reference_match"]=bool(reference and index==reference["index"] and
-                row["rd_sha256"]==reference["rd_block_sha256"] and row["record_sha256"]==reference["attr_sha256"] and
-                all(row[k]==reference[k] for k in ("bitmap","width","height","xoff","yoff") if k!="bitmap") and
-                bitmap==reference["bitmapno"])
+            checks=reference_checks(index,record,raw,reference) if reference else {}
+            row["saved_effective_reference_match"]=bool(checks and all(checks.values()))
+            if reference and index==reference["index"]:
+                row["effective_reference_field_checks"]=checks
             try:
                 header,pixels=decode_rd_block(raw)
                 w,h,other,_,strict=rd_indices(raw)
@@ -55,7 +63,8 @@ def inspect(adrn,real,real_size,refs):
             row.update(status="STRICT_INDEXED_PIXELS",indices_sha256=digest(pixels))
         if reference is not None:
             require(sum(c.get("saved_effective_reference_match",False) for c in candidates)==1,
-                    "saved effective record not verified against original")
+                    f"saved effective record not verified against original: alias {alias}; "
+                    f"checks {[c.get('effective_reference_field_checks') for c in candidates]}")
         out.append(dict(alias=alias,full_ADRN_match_count=len(candidates),candidates=candidates,
                         saved_effective_reference_status=refs[alias]["status"]))
     return out
