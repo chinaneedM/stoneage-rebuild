@@ -215,6 +215,37 @@ class OutdoorTargetRankingTest(unittest.TestCase):
         self.assertIn((11,0,0,21),run.call_args_list[1].kwargs["excluded_attempts"])
         self.assertEqual(report["newly_verified_floor_ids"],[21])
 
+class DirectedFrontierTest(unittest.TestCase):
+    def test_retry_only_verified_saved_origin_and_followup(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_directed_frontier
+        a=N(player_position=P(100,0,0));b=N(player_position=P(11,0,0));c=N(player_position=P(12,0,0))
+        q=P(100,1,0);r=P(11,1,0)
+        saved={"a":a}
+        edges=[N(source=q,destination=b.player_position,active=True,time_token=None),
+               N(source=r,destination=c.player_position,active=True,time_token=None)]
+        facade=N(continue_game=saved.__getitem__,save_game=lambda k,v:saved.__setitem__(k,v),
+                 coordinator=N(topology=N(legacy_warps=edges)))
+        other=N(continue_game=saved.__getitem__,move_one_cell=lambda state,**kw:
+                N(resolution=N(moved=True),session={q:b,r:c}[kw["destination"]]))
+        old=dict(status="SEARCH_BOUND_REACHED",origin_floor=100,origin=[100,0,0],
+                 origin_save="a",target_floor=11,heuristic_distance=1)
+        calls=[]
+        def planner(f,state,*,target_floor,limit):
+            calls.append((state.player_position.floor_id,target_floor,limit))
+            return (b,(q,),1,"REACHED",{}) if target_floor==11 else (c,(r,),1,"REACHED",{})
+        result=verify_directed_frontier(facade,other,[old,old],{100},lambda f,s:s.player_position,
+                     lambda *a:None,max_retries=2,max_followups=1,search_limit=10,planner=planner)
+        self.assertEqual(calls,[(100,11,10),(11,12,10)])
+        self.assertEqual(result["newly_verified_floor_ids"],[11,12])
+        self.assertEqual(result["retry_attempt_count"],1)
+        self.assertEqual(result["followup_attempt_count"],1)
+        self.assertTrue(all(r["independent_disk_reopen_verified"] for r in result["attempts"]))
+        with self.assertRaisesRegex(ValueError,"original save drift"):
+            verify_directed_frontier(facade,other,[{**old,"origin":[100,3,4]}],{100},None,
+                                    lambda *a:None,planner=planner)
+
 class ExpandedCoverageTest(unittest.TestCase):
     def test_exact_DAT_pin_and_remaining_alias_partition(self):
         from types import SimpleNamespace as N
