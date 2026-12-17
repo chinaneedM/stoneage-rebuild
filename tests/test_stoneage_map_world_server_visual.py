@@ -172,4 +172,26 @@ class OutdoorTargetRankingTest(unittest.TestCase):
         self.assertTrue(rows[0]["independent_disk_reopen_verified"])
         self.assertEqual(saved["map-world-expanded-100-101"],c)
 
+    def test_multihop_uses_only_verified_seeds_and_bounds_waves(self):
+        from tools.stoneage_map_world_real_start_smoke import verify_multihop_frontier
+        initial=[dict(status="REACHED",origin_floor=100,target_floor=11,
+                      independent_disk_reopen_verified=True,independent_replay_verified=True),
+                 dict(status="SEARCH_BOUND_REACHED",origin_floor=100,target_floor=12)]
+        a=dict(status="REACHED",origin_floor=11,target_floor=21)
+        b=dict(status="SEARCH_EXHAUSTED",origin_floor=11,target_floor=22)
+        c=dict(status="REACHED",origin_floor=21,target_floor=31)
+        with patch("tools.stoneage_map_world_real_start_smoke.verify_outdoor_expansion",
+                   side_effect=[[a,b],[c]]) as run:
+            report=verify_multihop_frontier(None,None,initial,{100},None,lambda *args:None,
+                                          rounds=2,max_targets=3)
+            self.assertEqual(run.call_args_list[0].args[2],["map-world-expanded-100-11"])
+            self.assertEqual(run.call_args_list[1].args[2],["map-world-expanded-11-21"])
+            self.assertEqual(run.call_args_list[1].kwargs["max_targets"],1)
+        self.assertEqual(report["newly_verified_floor_ids"],[21,31])
+        self.assertEqual([r["wave"] for r in report["attempts"]],[1,1,2])
+        self.assertFalse(report["complete_world_verified"])
+        initial[0]["independent_disk_reopen_verified"]=False
+        with self.assertRaises(ValueError):
+            verify_multihop_frontier(None,None,initial,{100},None,lambda *args:None)
+
 if __name__=="__main__":unittest.main()

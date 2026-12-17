@@ -1,0 +1,1360 @@
+{
+  "schema": "stoneage.map-world.conditional-ingress-candidates.r1",
+  "source_head": "a6279819c23a81dd514cc99e0b9dc7c5691f0fd7",
+  "source_blobs": {
+    "research/recovered/STONEAGE-MAP-WORLD-DIRECTED-COVERAGE-R7.json": "cbfa9bb0ab1ee34349dbcea2da0ec579b0a112b6",
+    "research/recovered/STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json": "006f47a7aed7a565a643d6bf0d1f477a584d63db"
+  },
+  "join": "exact script path + SHA; source in fresh birth unconditional floor graph; destination in its complement",
+  "candidate_rows": 70,
+  "distinct_floor_pairs": 45,
+  "distinct_targets": [
+    110,
+    122,
+    500,
+    812,
+    820,
+    1021,
+    1041,
+    1044,
+    1045,
+    1046,
+    1047,
+    2031,
+    2034,
+    2036,
+    2037,
+    2038,
+    3021,
+    3031,
+    3034,
+    3035,
+    3036,
+    3037,
+    4031,
+    4034,
+    4035,
+    4037,
+    4038,
+    10204,
+    10402,
+    10601,
+    10919,
+    10920,
+    11101,
+    11201,
+    20605,
+    20711,
+    20712,
+    20901,
+    21001,
+    21201,
+    21301
+  ],
+  "condition_keyword_counts": {
+    "LV+MANOR": 20,
+    "ITEM": 30,
+    "ENDEV+LV": 4,
+    "LV": 9,
+    "NONE_RECORDED": 2,
+    "ENDEV+ITEM+LV": 1,
+    "ENDEV+ITEM+LV+NOWEV": 2,
+    "ITEM+LV": 2
+  },
+  "rows": [
+    {
+      "source_floor": 1040,
+      "target_floor": 1041,
+      "target_xy": [
+        0,
+        10
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm1_1",
+      "script_sha256": "4a92461a71c43f5794d90f8416b24b8911bfeb8df9869d5e65c0fda966f71c54",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 4
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1041,
+      "target_xy": [
+        0,
+        10
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm1_1",
+      "script_sha256": "4a92461a71c43f5794d90f8416b24b8911bfeb8df9869d5e65c0fda966f71c54",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 4
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1046,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm1_2",
+      "script_sha256": "dca727ca34c0875d54af72b9ba2db5f0fd840091220a980ec7c2b8901f5f2a84",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1046,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm1_2",
+      "script_sha256": "dca727ca34c0875d54af72b9ba2db5f0fd840091220a980ec7c2b8901f5f2a84",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1046,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm1_2",
+      "script_sha256": "dca727ca34c0875d54af72b9ba2db5f0fd840091220a980ec7c2b8901f5f2a84",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1047,
+      "target_xy": [
+        0,
+        7
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm1_3",
+      "script_sha256": "7e4447b155694b01c254daaa3c08a924edca590d2597af36abfed7c06ab7654e",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 7
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1047,
+      "target_xy": [
+        0,
+        7
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm1_3",
+      "script_sha256": "7e4447b155694b01c254daaa3c08a924edca590d2597af36abfed7c06ab7654e",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 7
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1047,
+      "target_xy": [
+        0,
+        7
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm1_3",
+      "script_sha256": "7e4447b155694b01c254daaa3c08a924edca590d2597af36abfed7c06ab7654e",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 7
+    },
+    {
+      "source_floor": 1040,
+      "target_floor": 1045,
+      "target_xy": [
+        6,
+        11
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm1_4",
+      "script_sha256": "9e9827884cd85fb85a926ce12a7c33c14ac49f962c20f1db1e8c40d297b00257",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop1.create",
+      "create_sha256": "6a3bd9d94479ae103125e0fafa2ef2359a3166dbbac007dee8d5430ec4933d0b",
+      "create_ordinal": 8
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2037,
+      "target_xy": [
+        0,
+        6
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm2_1",
+      "script_sha256": "210375ef1573f99c5287dce0fcac54130f9dd12667e8ee4fb31e98ef4e28269f",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop2.create",
+      "create_sha256": "b910274298e8bd3168eb39ad4821d0e73127ab9de082fc4a79944a782d397287",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2037,
+      "target_xy": [
+        0,
+        6
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm2_1",
+      "script_sha256": "210375ef1573f99c5287dce0fcac54130f9dd12667e8ee4fb31e98ef4e28269f",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop2.create",
+      "create_sha256": "b910274298e8bd3168eb39ad4821d0e73127ab9de082fc4a79944a782d397287",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2037,
+      "target_xy": [
+        0,
+        6
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm2_1",
+      "script_sha256": "210375ef1573f99c5287dce0fcac54130f9dd12667e8ee4fb31e98ef4e28269f",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop2.create",
+      "create_sha256": "b910274298e8bd3168eb39ad4821d0e73127ab9de082fc4a79944a782d397287",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2038,
+      "target_xy": [
+        0,
+        7
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm2_2",
+      "script_sha256": "fc08a0d5832deb36c209bf9b08db967a8f99087f0cbe23d380ff71c50e51a02a",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop2.create",
+      "create_sha256": "b910274298e8bd3168eb39ad4821d0e73127ab9de082fc4a79944a782d397287",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2038,
+      "target_xy": [
+        0,
+        7
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm2_2",
+      "script_sha256": "fc08a0d5832deb36c209bf9b08db967a8f99087f0cbe23d380ff71c50e51a02a",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop2.create",
+      "create_sha256": "b910274298e8bd3168eb39ad4821d0e73127ab9de082fc4a79944a782d397287",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2038,
+      "target_xy": [
+        0,
+        7
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm2_2",
+      "script_sha256": "fc08a0d5832deb36c209bf9b08db967a8f99087f0cbe23d380ff71c50e51a02a",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop2.create",
+      "create_sha256": "b910274298e8bd3168eb39ad4821d0e73127ab9de082fc4a79944a782d397287",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2036,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm2_3",
+      "script_sha256": "44665bdf9acced45d116dc8062cb39faefb19e0c2914d76b5274797f531ad561",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop2.create",
+      "create_sha256": "b910274298e8bd3168eb39ad4821d0e73127ab9de082fc4a79944a782d397287",
+      "create_ordinal": 7
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3035,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm3_1",
+      "script_sha256": "c7c54cce7d8aed37face1fdce7e9b5774a4ba060e6dee84137579ba51569d4e7",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop3.create",
+      "create_sha256": "898f9f8162d8a69af165c2a41a43d598ae88254f463d3d4b5e2a3590d27a43bf",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3035,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm3_1",
+      "script_sha256": "c7c54cce7d8aed37face1fdce7e9b5774a4ba060e6dee84137579ba51569d4e7",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop3.create",
+      "create_sha256": "898f9f8162d8a69af165c2a41a43d598ae88254f463d3d4b5e2a3590d27a43bf",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3035,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm3_1",
+      "script_sha256": "c7c54cce7d8aed37face1fdce7e9b5774a4ba060e6dee84137579ba51569d4e7",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop3.create",
+      "create_sha256": "898f9f8162d8a69af165c2a41a43d598ae88254f463d3d4b5e2a3590d27a43bf",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3036,
+      "target_xy": [
+        4,
+        11
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm3_2",
+      "script_sha256": "77e58d124bef2114d59c8bf29883c3f7b0f5ee2bdee10f9d1459fa4b84b90a74",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop3.create",
+      "create_sha256": "898f9f8162d8a69af165c2a41a43d598ae88254f463d3d4b5e2a3590d27a43bf",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3036,
+      "target_xy": [
+        4,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm3_2",
+      "script_sha256": "77e58d124bef2114d59c8bf29883c3f7b0f5ee2bdee10f9d1459fa4b84b90a74",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop3.create",
+      "create_sha256": "898f9f8162d8a69af165c2a41a43d598ae88254f463d3d4b5e2a3590d27a43bf",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3036,
+      "target_xy": [
+        4,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm3_2",
+      "script_sha256": "77e58d124bef2114d59c8bf29883c3f7b0f5ee2bdee10f9d1459fa4b84b90a74",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop3.create",
+      "create_sha256": "898f9f8162d8a69af165c2a41a43d598ae88254f463d3d4b5e2a3590d27a43bf",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3037,
+      "target_xy": [
+        0,
+        7
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm3_3",
+      "script_sha256": "7e35043854a90e8bb67206322fc587f862bd2d82f7cc0be871769d47106f3b74",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop3.create",
+      "create_sha256": "898f9f8162d8a69af165c2a41a43d598ae88254f463d3d4b5e2a3590d27a43bf",
+      "create_ordinal": 7
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4038,
+      "target_xy": [
+        0,
+        6
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm4_1",
+      "script_sha256": "3741c9acf0e6188ff336b6c759bf0965ec1f7eedf127d09b2faa13572df0e9d5",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop4.create",
+      "create_sha256": "143437a78cf94100fc8988894d08d56108601826b5233aff1e31988f7ae94ad8",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4038,
+      "target_xy": [
+        0,
+        6
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm4_1",
+      "script_sha256": "3741c9acf0e6188ff336b6c759bf0965ec1f7eedf127d09b2faa13572df0e9d5",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop4.create",
+      "create_sha256": "143437a78cf94100fc8988894d08d56108601826b5233aff1e31988f7ae94ad8",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4038,
+      "target_xy": [
+        0,
+        6
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm4_1",
+      "script_sha256": "3741c9acf0e6188ff336b6c759bf0965ec1f7eedf127d09b2faa13572df0e9d5",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop4.create",
+      "create_sha256": "143437a78cf94100fc8988894d08d56108601826b5233aff1e31988f7ae94ad8",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4035,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm4_2",
+      "script_sha256": "3a6b9fdb4ce282de34c997ff6186fc843449052a7abf8d1eb2adaf544ccbc9ca",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop4.create",
+      "create_sha256": "143437a78cf94100fc8988894d08d56108601826b5233aff1e31988f7ae94ad8",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4035,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "family/npc/wpm4_2",
+      "script_sha256": "3a6b9fdb4ce282de34c997ff6186fc843449052a7abf8d1eb2adaf544ccbc9ca",
+      "segment_ordinal": 2,
+      "create_path": "family/npc/familyshop4.create",
+      "create_sha256": "143437a78cf94100fc8988894d08d56108601826b5233aff1e31988f7ae94ad8",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4035,
+      "target_xy": [
+        5,
+        11
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT3",
+      "script_path": "family/npc/wpm4_2",
+      "script_sha256": "3a6b9fdb4ce282de34c997ff6186fc843449052a7abf8d1eb2adaf544ccbc9ca",
+      "segment_ordinal": 3,
+      "create_path": "family/npc/familyshop4.create",
+      "create_sha256": "143437a78cf94100fc8988894d08d56108601826b5233aff1e31988f7ae94ad8",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4037,
+      "target_xy": [
+        0,
+        6
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "family/npc/wpm4_3",
+      "script_sha256": "9e7401a9b47595e5fbb4fd8bea1456c57fce418ea7ddfc4d9204db7facf425d1",
+      "segment_ordinal": 1,
+      "create_path": "family/npc/familyshop4.create",
+      "create_sha256": "143437a78cf94100fc8988894d08d56108601826b5233aff1e31988f7ae94ad8",
+      "create_ordinal": 7
+    },
+    {
+      "source_floor": 100,
+      "target_floor": 11201,
+      "target_xy": [
+        29,
+        79
+      ],
+      "condition_keywords": {
+        "ENDEV": 1,
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_100_278_325",
+      "script_sha256": "15f91458fd7a1eed5d3a2b9f98e036f29dfdef151527cd45a6c130a3919b17b7",
+      "segment_ordinal": 0,
+      "create_path": "genout/genou.create",
+      "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+      "create_ordinal": 54
+    },
+    {
+      "source_floor": 100,
+      "target_floor": 10601,
+      "target_xy": [
+        28,
+        49
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_100_412_339",
+      "script_sha256": "3c8d9b42403ce284b3b39bac097129e420ec8bfe11eac13096be3f45c7dd92ea",
+      "segment_ordinal": 0,
+      "create_path": "genout/nevent_03.create",
+      "create_sha256": "a949036b3b3080591378a67e08a7c82330158020c3be48d6188a84657c6c4c59",
+      "create_ordinal": 8
+    },
+    {
+      "source_floor": 100,
+      "target_floor": 11101,
+      "target_xy": [
+        33,
+        29
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_100_443_127",
+      "script_sha256": "36f1e52fada28a08b84df5fe4d50fab58179495a425754042b9d9bfa2ae96d62",
+      "segment_ordinal": 0,
+      "create_path": "genout/11100npc.create",
+      "create_sha256": "bf0b094b588a60be6f87fc79536fc795f5f589e5dd50beb85a35ee5426ad2f85",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 1012,
+      "target_floor": 110,
+      "target_xy": [
+        37,
+        21
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_1012_14_13",
+      "script_sha256": "31360c8f1e45e17f7903085c10b46dd92bea7f928d4c49cb5d94b5127b524ae1",
+      "segment_ordinal": 0,
+      "create_path": "genout/chatroom.create",
+      "create_sha256": "b22738c60c5b57513e23ae7abba4f20f7c5ecb41827aa72ba28b65aaa1c51bf0",
+      "create_ordinal": 0
+    },
+    {
+      "source_floor": 10202,
+      "target_floor": 10204,
+      "target_xy": [
+        2,
+        6
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_10202_31_13",
+      "script_sha256": "b940ac0290b837f1cfc4e3616ded0c9cd8b329b61f24935adee4abb8fb98c3fe",
+      "segment_ordinal": 0,
+      "create_path": "genout/event04n.create",
+      "create_sha256": "dd2409aa19ec12176cef8b81334c4baeb07aab6c773b2d16c4314d54a6a3da62",
+      "create_ordinal": 0
+    },
+    {
+      "source_floor": 1020,
+      "target_floor": 1021,
+      "target_xy": [
+        400,
+        130
+      ],
+      "condition_keywords": {},
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_1020_18_12",
+      "script_sha256": "3dcfe2a47b183b1a57187864950fff5580ed214607bc737fe957315782f37dc2",
+      "segment_ordinal": 0,
+      "create_path": "genout/shop_m.create",
+      "create_sha256": "d540e9a1354a0f82839cd30ab315a6dee4a3b0299744a0f63ae5ee461c5b587b",
+      "create_ordinal": 16
+    },
+    {
+      "source_floor": 1043,
+      "target_floor": 1044,
+      "target_xy": [
+        16,
+        30
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "genout/wpm_1043_4_3",
+      "script_sha256": "afc32abebe7a9624381196d21e758018f1a9671a43c93f476819800c87804b12",
+      "segment_ordinal": 1,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 0
+    },
+    {
+      "source_floor": 1043,
+      "target_floor": 1044,
+      "target_xy": [
+        16,
+        30
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "genout/wpm_1043_4_3",
+      "script_sha256": "afc32abebe7a9624381196d21e758018f1a9671a43c93f476819800c87804b12",
+      "segment_ordinal": 2,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 0
+    },
+    {
+      "source_floor": 10913,
+      "target_floor": 10920,
+      "target_xy": [
+        57,
+        79
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_10913_37_11",
+      "script_sha256": "f7a66fcad0bbe9ac92ff893012d2cd6f3db12bd8840bb6727ad3f28d6ad95e7b",
+      "segment_ordinal": 0,
+      "create_path": "genout/10900npc.create",
+      "create_sha256": "9a1213a1eeed372fd4d9d913f219b0f0a172588341b85aab06da7cc6651dc87b",
+      "create_ordinal": 4
+    },
+    {
+      "source_floor": 10918,
+      "target_floor": 10919,
+      "target_xy": [
+        17,
+        14
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_10918_10_23",
+      "script_sha256": "c9d12398735bad760bd227a6f584d378975ee2c3736687ef2a04b01145c5f593",
+      "segment_ordinal": 0,
+      "create_path": "genout/10900npc.create",
+      "create_sha256": "9a1213a1eeed372fd4d9d913f219b0f0a172588341b85aab06da7cc6651dc87b",
+      "create_ordinal": 14
+    },
+    {
+      "source_floor": 120,
+      "target_floor": 122,
+      "target_xy": [
+        6,
+        5
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_120_19_15",
+      "script_sha256": "03f96263b3cbc36d3cbe54f7002d5634c4dfcb52c1e57ddb33e7dec8a9c166e1",
+      "segment_ordinal": 0,
+      "create_path": "genout/meiro.create",
+      "create_sha256": "4aac9ba239351b9bdb932fb1f47d58854023afd17d371119718684103c241574",
+      "create_ordinal": 16
+    },
+    {
+      "source_floor": 1400,
+      "target_floor": 10402,
+      "target_xy": [
+        25,
+        19
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_1400_100_97",
+      "script_sha256": "609bdcb58817537497cbd931fa64aac26f28cc63791145a6dede5eedd99065a7",
+      "segment_ordinal": 0,
+      "create_path": "genout/1400npc_m.create",
+      "create_sha256": "c166b059a1d5d293f24ca950bc1cb3b9f88b68fef38211c5c0b1bce128f0ae15",
+      "create_ordinal": 12
+    },
+    {
+      "source_floor": 200,
+      "target_floor": 21301,
+      "target_xy": [
+        7,
+        3
+      ],
+      "condition_keywords": {
+        "ENDEV": 1,
+        "ITEM": 1,
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_200_316_711",
+      "script_sha256": "785c39d5b535eb1c5c076059f42c4739fea63fbc8487ff3768898ef82b941c5e",
+      "segment_ordinal": 0,
+      "create_path": "genout/dungeon01.create",
+      "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+      "create_ordinal": 254
+    },
+    {
+      "source_floor": 200,
+      "target_floor": 20901,
+      "target_xy": [
+        0,
+        8
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_200_337_653",
+      "script_sha256": "48b353b0559c4dccfd6d555f112498b3c900447ca6b8d9b9fbb2862e292b15c6",
+      "segment_ordinal": 0,
+      "create_path": "genout/bait_01.create",
+      "create_sha256": "d98e0863def90f5c99240308312c8475aba05ceb329e7efae93f42ca7e49d570",
+      "create_ordinal": 0
+    },
+    {
+      "source_floor": 200,
+      "target_floor": 21001,
+      "target_xy": [
+        4,
+        3
+      ],
+      "condition_keywords": {
+        "ENDEV": 1,
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_200_358_671",
+      "script_sha256": "ee3ad55ae6da677f37e357fda8a2f1189a2677c5815495e94d40a459f0b5c4ee",
+      "segment_ordinal": 0,
+      "create_path": "genout/genou.create",
+      "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+      "create_ordinal": 56
+    },
+    {
+      "source_floor": 200,
+      "target_floor": 21001,
+      "target_xy": [
+        4,
+        3
+      ],
+      "condition_keywords": {
+        "ENDEV": 1,
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_200_359_671",
+      "script_sha256": "ee3ad55ae6da677f37e357fda8a2f1189a2677c5815495e94d40a459f0b5c4ee",
+      "segment_ordinal": 0,
+      "create_path": "genout/genou.create",
+      "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+      "create_ordinal": 55
+    },
+    {
+      "source_floor": 200,
+      "target_floor": 21201,
+      "target_xy": [
+        61,
+        46
+      ],
+      "condition_keywords": {
+        "ENDEV": 1,
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_200_73_696",
+      "script_sha256": "486ef5eb5e5e5bc39cf78d51ee42a6371841db1a2c5e8cff903a6e947792af4c",
+      "segment_ordinal": 0,
+      "create_path": "genout/dungeon01.create",
+      "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+      "create_ordinal": 251
+    },
+    {
+      "source_floor": 2012,
+      "target_floor": 110,
+      "target_xy": [
+        37,
+        25
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_2012_14_13",
+      "script_sha256": "51fabd12f09d5ad37014d6c9e178048e32edfebde2b339b6abb38f9aa418db3b",
+      "segment_ordinal": 0,
+      "create_path": "genout/chatroom.create",
+      "create_sha256": "b22738c60c5b57513e23ae7abba4f20f7c5ecb41827aa72ba28b65aaa1c51bf0",
+      "create_ordinal": 1
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2031,
+      "target_xy": [
+        0,
+        10
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "genout/wpm_2030_56_27",
+      "script_sha256": "71654732bfdcfa2dd4e7c4336985f8b0f46998de3fe48954c2cdd682382bca2c",
+      "segment_ordinal": 1,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 2030,
+      "target_floor": 2031,
+      "target_xy": [
+        0,
+        10
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "genout/wpm_2030_56_27",
+      "script_sha256": "71654732bfdcfa2dd4e7c4336985f8b0f46998de3fe48954c2cdd682382bca2c",
+      "segment_ordinal": 2,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 5
+    },
+    {
+      "source_floor": 2033,
+      "target_floor": 2034,
+      "target_xy": [
+        10,
+        18
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "genout/wpm_2033_4_3",
+      "script_sha256": "de669fc047cdf97cd970fa48407f11400da8482f5aad3d6350445beec3060a93",
+      "segment_ordinal": 1,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 2033,
+      "target_floor": 2034,
+      "target_xy": [
+        10,
+        18
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "genout/wpm_2033_4_3",
+      "script_sha256": "de669fc047cdf97cd970fa48407f11400da8482f5aad3d6350445beec3060a93",
+      "segment_ordinal": 2,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 20604,
+      "target_floor": 20605,
+      "target_xy": [
+        4,
+        71
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_20604_11_53",
+      "script_sha256": "f2d88a4178515a26aa4d270cbd28f3f67554811d4043a2fde899aa318c3ec99b",
+      "segment_ordinal": 0,
+      "create_path": "genout/20600npc.create",
+      "create_sha256": "245ab7ab71d299710b7828edfe6ee10219e6350f598b9cf9d579426e495e20b7",
+      "create_ordinal": 3
+    },
+    {
+      "source_floor": 20704,
+      "target_floor": 20712,
+      "target_xy": [
+        4,
+        5
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_20704_14_14",
+      "script_sha256": "055664766d150e53260d2c9e9d84b1422f4851beabd6409921345ad7bc921263",
+      "segment_ordinal": 0,
+      "create_path": "genout/20700npc.create",
+      "create_sha256": "a7bfcfc57d866f887c512129f712f8382d113131d405da794fb5ed7ff73fd2ae",
+      "create_ordinal": 6
+    },
+    {
+      "source_floor": 20710,
+      "target_floor": 20711,
+      "target_xy": [
+        4,
+        3
+      ],
+      "condition_keywords": {
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_20710_6_3",
+      "script_sha256": "463561958e7f648c8e4055ffc4b4b49d8eb69436a0da976f9891807b945f749c",
+      "segment_ordinal": 0,
+      "create_path": "genout/20700npc.create",
+      "create_sha256": "a7bfcfc57d866f887c512129f712f8382d113131d405da794fb5ed7ff73fd2ae",
+      "create_ordinal": 12
+    },
+    {
+      "source_floor": 3012,
+      "target_floor": 110,
+      "target_xy": [
+        37,
+        29
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_3012_14_13",
+      "script_sha256": "5cb627b55dfaefe87e40e72ec520914f7bf2d425ccd2564bf02e05c15a152f8d",
+      "segment_ordinal": 0,
+      "create_path": "genout/chatroom.create",
+      "create_sha256": "b22738c60c5b57513e23ae7abba4f20f7c5ecb41827aa72ba28b65aaa1c51bf0",
+      "create_ordinal": 2
+    },
+    {
+      "source_floor": 3020,
+      "target_floor": 3021,
+      "target_xy": [
+        400,
+        130
+      ],
+      "condition_keywords": {},
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_3020_18_12",
+      "script_sha256": "6c3cdc67f222468779653941458aea7e78ecf4de8fcc08b50ce97cb1cc384413",
+      "segment_ordinal": 0,
+      "create_path": "genout/shop_m2.create",
+      "create_sha256": "ef0447f668939f9257f62467d1a6194d34955e22ab7e334aa232865127905651",
+      "create_ordinal": 22
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3031,
+      "target_xy": [
+        7,
+        18
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "genout/wpm_3030_56_22",
+      "script_sha256": "5965ff2842b573c2cb656785c6e21003c6a5f4094bcf1edc4319009eb6d1aa38",
+      "segment_ordinal": 1,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 11
+    },
+    {
+      "source_floor": 3030,
+      "target_floor": 3031,
+      "target_xy": [
+        7,
+        18
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "genout/wpm_3030_56_22",
+      "script_sha256": "5965ff2842b573c2cb656785c6e21003c6a5f4094bcf1edc4319009eb6d1aa38",
+      "segment_ordinal": 2,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 11
+    },
+    {
+      "source_floor": 3033,
+      "target_floor": 3034,
+      "target_xy": [
+        9,
+        17
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "genout/wpm_3033_4_2",
+      "script_sha256": "643c7425dc5f27c295243e9088d8de6ec072e4f39b01fd94419cc0820b522848",
+      "segment_ordinal": 1,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 12
+    },
+    {
+      "source_floor": 3033,
+      "target_floor": 3034,
+      "target_xy": [
+        9,
+        17
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "genout/wpm_3033_4_2",
+      "script_sha256": "643c7425dc5f27c295243e9088d8de6ec072e4f39b01fd94419cc0820b522848",
+      "segment_ordinal": 2,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 12
+    },
+    {
+      "source_floor": 4012,
+      "target_floor": 110,
+      "target_xy": [
+        37,
+        33
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_4012_14_13",
+      "script_sha256": "1954132d2687c51a34ceff3735210eed7092d8b6ab42a334a83c33f514b75dc1",
+      "segment_ordinal": 0,
+      "create_path": "genout/chatroom.create",
+      "create_sha256": "b22738c60c5b57513e23ae7abba4f20f7c5ecb41827aa72ba28b65aaa1c51bf0",
+      "create_ordinal": 3
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4031,
+      "target_xy": [
+        9,
+        19
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "genout/wpm_4030_20_35",
+      "script_sha256": "ffd7fdd4e54d69d068c007a93696153815fdff2f70f620f643cbe3eb0f81b115",
+      "segment_ordinal": 1,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 17
+    },
+    {
+      "source_floor": 4030,
+      "target_floor": 4031,
+      "target_xy": [
+        9,
+        19
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "genout/wpm_4030_20_35",
+      "script_sha256": "ffd7fdd4e54d69d068c007a93696153815fdff2f70f620f643cbe3eb0f81b115",
+      "segment_ordinal": 2,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 17
+    },
+    {
+      "source_floor": 4033,
+      "target_floor": 4034,
+      "target_xy": [
+        9,
+        16
+      ],
+      "condition_keywords": {
+        "LV": 1,
+        "MANOR": 1
+      },
+      "segment_kind": "TALKEVENT1",
+      "script_path": "genout/wpm_4033_4_3",
+      "script_sha256": "f2b32550fdffc6582129016873e8a939b3d1ca73374cc4e4f621cf455886d299",
+      "segment_ordinal": 1,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 18
+    },
+    {
+      "source_floor": 4033,
+      "target_floor": 4034,
+      "target_xy": [
+        9,
+        16
+      ],
+      "condition_keywords": {
+        "ITEM": 1
+      },
+      "segment_kind": "TALKEVENT2",
+      "script_path": "genout/wpm_4033_4_3",
+      "script_sha256": "f2b32550fdffc6582129016873e8a939b3d1ca73374cc4e4f621cf455886d299",
+      "segment_ordinal": 2,
+      "create_path": "genout/family.create",
+      "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+      "create_ordinal": 18
+    },
+    {
+      "source_floor": 810,
+      "target_floor": 812,
+      "target_xy": [
+        29,
+        20
+      ],
+      "condition_keywords": {
+        "ENDEV": 2,
+        "ITEM": 2,
+        "LV": 2,
+        "NOWEV": 2
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_810_28_13",
+      "script_sha256": "3f4d619f4193cc66e6fd90b76bded1d5da292eba53d77c9a4371abfbd6eb61b2",
+      "segment_ordinal": 0,
+      "create_path": "genout/quiz.create",
+      "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+      "create_ordinal": 16
+    },
+    {
+      "source_floor": 811,
+      "target_floor": 820,
+      "target_xy": [
+        14,
+        26
+      ],
+      "condition_keywords": {
+        "ITEM": 1,
+        "LV": 2
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_811_28_20",
+      "script_sha256": "52535980470856d009d9545677aa13fdc3eec8aa9c9f5d010dfa34a440abd778",
+      "segment_ordinal": 0,
+      "create_path": "genout/quiz.create",
+      "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+      "create_ordinal": 13
+    },
+    {
+      "source_floor": 850,
+      "target_floor": 812,
+      "target_xy": [
+        29,
+        20
+      ],
+      "condition_keywords": {
+        "ENDEV": 2,
+        "ITEM": 2,
+        "LV": 2,
+        "NOWEV": 2
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "genout/wpm_850_28_13",
+      "script_sha256": "3f4d619f4193cc66e6fd90b76bded1d5da292eba53d77c9a4371abfbd6eb61b2",
+      "segment_ordinal": 0,
+      "create_path": "genout/quiz.create",
+      "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+      "create_ordinal": 137
+    },
+    {
+      "source_floor": 1000,
+      "target_floor": 500,
+      "target_xy": [
+        274,
+        369
+      ],
+      "condition_keywords": {
+        "ITEM": 1,
+        "LV": 1
+      },
+      "segment_kind": "PLAIN",
+      "script_path": "poru/wpm_500_470_470",
+      "script_sha256": "0d68d8be4666a80073eadc9385e429c0e7a1e3aeaa29a1e71dd7f7be53acfa28",
+      "segment_ordinal": 0,
+      "create_path": "poru/samugiru_grandfather.create",
+      "create_sha256": "a94aae32b84f120655fb1bbb806886aad51583206c259dd531ff29ef690aaf91",
+      "create_ordinal": 1
+    }
+  ],
+  "active_edges_added": 0,
+  "coordinate_bounds_verified": false,
+  "source_predicates_evaluated": false,
+  "runtime_verified": false
+}
