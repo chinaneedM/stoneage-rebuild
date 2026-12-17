@@ -216,6 +216,7 @@ def run(a):
             "priority gate source qualification drift")
     with tempfile.TemporaryDirectory(prefix="stoneage-priority-walk-") as d:
         a.saves=Path(d)
+        a.priority_ingress=True
         facade=make_facade(a);independent=make_facade(a)
         topology=facade.coordinator.topology
         starts={}
@@ -233,12 +234,21 @@ def run(a):
                 path=floor_route(topology,origin,floor)
                 if path is not None:routes.append((len(path),ordinal,key,path))
             attempts=[]
+            dispatch_verified=False
             # Two shortest graph plans, each bounded; graph is not physical proof.
             for _,ordinal,key,path in sorted(routes)[:2]:
                 if len(path)>12:
                     attempts.append(dict(ordinal=ordinal,graph_plan=list(path),status="FLOOR_HOP_BOUND"))
                     continue
-                attempt=dict(ordinal=ordinal,graph_plan=list(path),hops=[],status="NOT_REACHED")
+                from tools.stoneage_map_world_priority_gate import IDS
+                tid=IDS[(floor,target)]
+                birth=facade.continue_game(key)
+                denied=facade.dispatch_interaction(birth,tid)
+                require(not denied.decision.allowed and denied.session==birth,"remote interaction not refused")
+                require(tid not in {i.transition_id for i in facade.discover_interactions(birth)},
+                        "remote interaction exposed")
+                attempt=dict(ordinal=ordinal,graph_plan=list(path),hops=[],status="NOT_REACHED",
+                             remote_dispatch_refused=True)
                 attempts.append(attempt)
                 for i,dest in enumerate(path):
                     state=facade.continue_game(key)
@@ -270,12 +280,35 @@ def run(a):
                         attempt.update(source_position=position_row(reached.player_position),
                                        approach_independent_replay_verified=True,
                                        approach_independent_disk_reopen_verified=True)
+                        require(reached.player_state.character.fields["level"]==1,"fresh level drift")
+                        visible=[i for i in facade.discover_interactions(reached) if i.transition_id==tid]
+                        require(len(visible)==1 and visible[0].allowed and visible[0].execution_supported,
+                                "qualified priority interaction not discoverable")
+                        dispatched=facade.dispatch_interaction(reached,tid)
+                        other=independent.dispatch_interaction(independent.continue_game(next_key),tid)
+                        require(dispatched.decision.allowed and not dispatched.decision.consumed_state and
+                                dispatched==other and position_row(dispatched.session.player_position)==candidate["target"],
+                                "priority dispatch differs")
+                        require(dispatched.session.player_state==reached.player_state and
+                                dispatched.session.world_flags==reached.world_flags,"priority gate mutated player or flags")
+                        arrived=dispatched.session
+                        require(facade.read_viewport(arrived,radius=1)==independent.read_viewport(other.session,radius=1),
+                                "priority arrival payload differs")
+                        arrival_key=f"priority-{target}-{ordinal}-arrival"
+                        facade.save_game(arrival_key,arrived)
+                        require(independent.continue_game(arrival_key)==arrived,"priority arrival disk reopen differs")
+                        attempt.update(dialogue_dispatched=True,arrival=position_row(arrived.player_position),
+                                       independent_dispatch_verified=True,arrival_payload_verified=True,
+                                       arrival_disk_reopen_verified=True,player_state_preserved=True)
+                        dispatch_verified=True
                         break
             results.append(dict(source_floor=floor,target_floor=target,source_rect=candidate["source_rect"],
                                 level_one_source_predicate=candidate["level_one_predicate_only"],attempts=attempts,
-                                dialogue_dispatched=False))
-        return dict(schema="stoneage.map-world.priority-ingress-walk.r3",rows=results,
-                    raw_assets_published=False,new_active_edges=0,synthetic_relocation=False,
+                                dialogue_dispatched=dispatch_verified))
+        return dict(schema="stoneage.map-world.priority-ingress-walk.r4",rows=results,
+                    raw_assets_published=False,new_active_edges=0,
+                    opt_in_dialogue_contracts=2,verified_dialogue_dispatches=sum(r["dialogue_dispatched"] for r in results),
+                    synthetic_relocation=False,
                     actual_recovered25_input=True,full_world_verified=False)
 
 def main():
