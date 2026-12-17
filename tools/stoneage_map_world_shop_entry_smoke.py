@@ -175,12 +175,33 @@ def verify_counter_click(facade, session, shop, viewport):
             quotes=shop.sale_quotes_at(facade,app.session,
                 app.frame_receipt["local_reference_rectangle"],DIRECTIONS[app.pose_key])
             if quotes:
+                from tools.stoneage_map_world_shop import wallet_cap
                 slot,_,_,proceeds=quotes[0]
-                with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=slot+1):
+                owned=app.session
+                # Diagnose the model and the Tk path separately; do not print
+                # the original balance, item names, or character save fields.
+                cap=wallet_cap(owned)
+                require(cap is not None,"actual source sale: wallet count unavailable")
+                balance=owned.player_state.character.fields.get("gold")
+                require(type(balance) is int and 0<=balance<cap,
+                        "actual source sale: balance outside verified wallet range")
+                require(balance+proceeds<cap,"actual source sale: projected cap rejection")
+                rect=app.frame_receipt["local_reference_rectangle"]
+                facing=DIRECTIONS[app.pose_key]
+                expected,reason=shop.sell_at(facade,owned,rect,facing,slot)
+                require(reason=="sold" and not expected.player_state.inventory and
+                        expected.player_state.character.fields["gold"]==gold-row.raw_cost+proceeds,
+                        "actual source sale: model result mismatch")
+                require("disabled" not in app.shop_sale_quote_button.state(),
+                        "actual source sale: Tk button disabled")
+                with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=slot+1) as prompt:
                     app.shop_sale_quote_button.invoke()
-                require(not app.session.player_state.inventory and
-                        app.session.player_state.character.fields["gold"]==gold-row.raw_cost+proceeds,
-                        "actual source sale mismatch")
+                require(prompt.call_count==1,"actual source sale: Tk prompt not invoked")
+                require(app.session==expected and app.session is not owned,
+                        "actual source sale: Tk callback differs from direct model")
+                require(len(owned.player_state.inventory)==1 and
+                        owned.player_state.character.fields["gold"]==balance,
+                        "actual source sale: input mutated")
                 facade.save_game("shop-sale-smoke",app.session)
                 require(facade.continue_game("shop-sale-smoke")==app.session,"actual sale save reopen")
                 sold=True

@@ -162,6 +162,34 @@ class ShopTests(unittest.TestCase):
             named.sell_at(self.facade,owned,RECT,(-1,0),0)
         self.assertEqual(self.facade.coordinator.persistence.rows,{})
 
+    def test_trade_preserves_independent_equipment_and_nested_views(self):
+        from tools.stoneage_singleplayer_domain import (
+            PlayerState, EquipmentSlot, EquippedItem, ItemTemplateId, InventorySlot,
+        )
+        from tools.stoneage_local_runtime_core import (
+            encode_local_runtime_session, decode_local_runtime_session,
+        )
+        named=replace(reference(names=True),normal_sell_rate=0.2,sell_type="OFFENCE")
+        slot=EquipmentSlot(0)
+        state=replace(self.session.player_state,character=PlayerState({"gold":130,"transmigrations":0}),
+                      equipment={slot:EquippedItem(slot,ItemTemplateId(0),{"nested":[1,2]})})
+        before=replace(self.session,player_state=state)
+        baseline=encode_local_runtime_session(before)
+        owned=named.purchase_at(self.facade,before,RECT,(1,0),0).session
+        self.assertIn(InventorySlot(0),owned.player_state.inventory)
+        self.assertEqual(owned.player_state.equipment,state.equipment)
+        self.assertIsNot(owned.player_state.equipment[slot].view["nested"],state.equipment[slot].view["nested"])
+        owned_bytes=encode_local_runtime_session(owned)
+        sold,reason=named.sell_at(self.facade,owned,RECT,(1,0),0)
+        self.assertEqual(reason,"sold")
+        self.assertFalse(sold.player_state.inventory)
+        self.assertEqual(sold.player_state.equipment,state.equipment)
+        self.assertEqual(decode_local_runtime_session(encode_local_runtime_session(sold)),sold)
+        sold.player_state.equipment[slot].view["nested"][0]=99
+        self.assertEqual(encode_local_runtime_session(owned),owned_bytes)
+        self.assertEqual(encode_local_runtime_session(before),baseline)
+        self.assertEqual(self.facade.coordinator.persistence.rows,{})
+
     def test_all_displayed_prices_against_bounded_model_only(self):
         """17 verified rows; synthetic money and one test slot, no UI purchase."""
         from tools.stoneage_local_runtime_core import (
