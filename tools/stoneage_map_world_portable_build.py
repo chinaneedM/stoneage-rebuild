@@ -26,6 +26,7 @@ DATA=[
     "research/recovered/STONEAGE-MAP-WORLD-CONDITIONAL-INGRESS-CANDIDATES-R1.json",
     "research/recovered/STONEAGE-MAP-WORLD-GAP-IMAGE-SOURCE-R8.json",
     "research/recovered/STONEAGE-MAP-WORLD-EQUIVALENT-DUPLICATE-IMAGE-SOURCE-R1.json",
+    "research/recovered/STONEAGE-MAP-WORLD-LATE-VISUAL-FALLBACK-R1.json",
     "research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt"
 ]
 
