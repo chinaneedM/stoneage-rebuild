@@ -1,4 +1,4 @@
-"""Read-only counter for the existing recovered25 session.
+"""Source-qualified counter and bounded single-item purchase for recovered25.
 
 Private inputs stay in memory. A verified four-member map bundle can show
 numeric evidence without the item table. A present but invalid source is
@@ -22,6 +22,7 @@ from tools.stoneage_preserved_item_shop_r44 import INDEX, arg_fields, inventory_
 from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
 from tools.stoneage_scene14_room_shop import IDS, MEMBERS, blocks
 from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_rules01_shop_gate_reference import BoundedOrdinaryShopOffer
 
 SHOP = MapPosition(1001, 17, 13)
 SHOP_DIR = 6
@@ -41,6 +42,9 @@ PACK_PIN = (351231, "7684267ab528d13ceecb23a25632543ae839225607cbda702a32736e4c4
 PNG_PIN = (3611, "b1ef1f5f0ba489197bc7c82518ff5e32cf8b5750207d283b3a7ecd618b6d3c0f")
 RGBA_SHA = "8561be3f9b72366cf6a1f3219a8cf098b82c0ca427b1bef4697e16f0bd565112"
 OFFSET = (-15, -70)
+# Exact preserved allocator replay #920: physical 5..19 -> local carried 0..14.
+CARRIED_SLOTS = 15
+CAPACITY_RECEIPT = "recovered25:49717077491:153151318246:40-allocator-fixtures"
 
 
 def require(ok, reason):
@@ -110,6 +114,25 @@ class ShopReference:
             return None
         return next((r for r in self.stock if r.item_id == item_id), None)
 
+    def purchase_at(self, facade, session, rectangle, facing, item_id):
+        """Single complete normal purchase, using only a named verified source row."""
+        row = self.detail_at(facade, session, rectangle, facing, item_id)
+        require(row is not None, "商店或选中商品已不可用")
+        require(self.source in ("ITEMSET", "SCENE14") and row.name, "需载入原物品表")
+        require(self.buy_rate == 1.0 and row.item_id in IDS, "不支持的商店报价")
+        expected = next(r for r in _numeric_rows() if r.item_id == row.item_id)
+        require(replace(row, name=None) == expected, "商品来源不一致")
+        offer = BoundedOrdinaryShopOffer(
+            source_profile="recovered25", evidence_role="LATER_RECOVERED",
+            source_receipt=CAPACITY_RECEIPT+":"+row.source_row_sha256,
+            offered_item_id=row.item_id, selected_item_id=item_id,
+            item_view={"name":row.name, "image_alias":row.image_alias,
+                       "source_row_sha256":row.source_row_sha256,
+                       "raw_type":row.raw_type,"raw_level":row.raw_level,
+                       "raw_six":list(row.raw_six)},
+            base_cost=row.raw_cost, buy_rate=self.buy_rate, usable_slot_count=CARRIED_SLOTS)
+        return facade.purchase_reference_offer(session, offer)
+
 
 def stock_detail_text(row, buy_rate):
     """Source fields only; not live stats, eligibility or purchase execution."""
@@ -122,7 +145,7 @@ def stock_detail_text(row, buy_rate):
         f"参考单价 {buy_unit_price(row.raw_cost, buy_rate)}", f"源表类型 {value(row.raw_type)}",
         f"源表等级字段 {value(row.raw_level)}", f"攻击字段原值 {pair(0)}",
         f"防御字段原值 {pair(2)}", f"敏捷字段原值 {pair(4)}", "",
-        "保存版2.5源表参考；不代表实际装备后属性、穿戴条件或已开放购买。"))
+        "保存版2.5源表参考；不代表实际装备后属性或穿戴条件。"))
 
 
 def _checked(raw, pin, label):

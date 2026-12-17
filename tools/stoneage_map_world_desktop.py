@@ -139,7 +139,7 @@ class MapWorldDesktop:
         self.shop = shop
         self.shop_photo = (ImageTk.PhotoImage(shop.image, master=root)
                            if shop is not None and shop.image is not None else None)
-        self.shop_panel = self.shop_table = self.shop_detail_button = None
+        self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = None
         self.radius=radius
         self.size=size
         self.session=None
@@ -496,7 +496,7 @@ class MapWorldDesktop:
     def _hide_shop(self):
         if self.shop_panel is not None:
             self.shop_panel.destroy()
-            self.shop_panel = self.shop_table = self.shop_detail_button = None
+            self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = None
 
     def _open_shop(self, _event=None):
         self._hide_shop()
@@ -551,13 +551,49 @@ class MapWorldDesktop:
         table.pack(fill="both", expand=True)
         for item_id, name, price in rows:
             table.insert("", "end", iid=str(item_id), values=(item_id, name or "名称未载入", price))
-        self.shop_detail_button = ttk.Button(panel, text="道具资料", command=self._show_shop_item_details)
-        self.shop_detail_button.pack(anchor="w")
-        ttk.Label(panel, text=f"石币 {stone_amount(self.session)}    共 {len(rows)} 项    仅供查看").pack(anchor="w")
+        actions = ttk.Frame(panel)
+        actions.pack(fill="x")
+        self.shop_detail_button = ttk.Button(actions, text="道具资料", command=self._show_shop_item_details)
+        self.shop_detail_button.pack(side="left")
+        self.shop_buy_button = ttk.Button(actions, text="购买一件", command=self._buy_shop_item,
+            state="normal" if self.shop.source in ("ITEMSET","SCENE14") and stone_amount(self.session)!="未记录" else "disabled")
+        self.shop_buy_button.pack(side="left",padx=6)
+        self.shop_balance = tk.StringVar(value=self._shop_balance_text())
+        ttk.Label(panel,textvariable=self.shop_balance).pack(anchor="w")
         if self.shop.source == "INDEX_ONLY":
             ttk.Label(panel, text="本地未载入物品表，按已核编号显示参考价").pack(anchor="w")
         panel.place(x=10, y=10, width=min(366, self.size[0]-20),
                     height=min(self.size[1]-20, 174+len(rows)*24))
+        self.canvas.focus_set()
+
+    def _shop_balance_text(self):
+        return f"石币 {stone_amount(self.session)}    背包 {len(self.session.player_state.inventory)}/15 格"
+
+    def _buy_shop_item(self):
+        if (not self.ready or self.shop is None or self.session is None
+                or self.shop_table is None or self.frame_receipt is None):
+            return
+        selected = self.shop_table.selection()
+        if len(selected) != 1:
+            return
+        try:
+            out = self.shop.purchase_at(self.facade,self.session,
+                self.frame_receipt["local_reference_rectangle"],DIRECTIONS[self.pose_key],
+                int(selected[0]))
+        except (ValueError,TypeError) as exc:
+            self.status.set(self._position_label()+" | 购买未完成："+str(exc))
+            return
+        if not out.purchased:
+            label={"not_enough_gold":"石币不足","no_capacity_or_invalid_quantity":"背包已满"}.get(out.reason,out.reason)
+            self.status.set(self._position_label()+" | "+label)
+            return
+        # Only the detached, complete result becomes the current game state.
+        # Use the existing R2 save action; no legacy overwrite or implicit disk write.
+        self.session=out.session
+        self.dirty=True
+        self.summary.set(session_summary(self.session))
+        self.shop_balance.set(self._shop_balance_text())
+        self.status.set(self._position_label()+f" | 已购买一件，背包第 {out.inventory_slot+1} 格（尚未存档）")
         self.canvas.focus_set()
 
     def _show_shop_item_details(self):

@@ -166,6 +166,11 @@ class LocalApplicationFacade:
             map_objmove_ok=bool(map_objmove_ok),
         )
 
+    def purchase_reference_offer(self, session, offer):
+        """Reuse the existing deterministic normal purchase adapter; no disk writes."""
+        from tools.stoneage_rules01_shop_gate_reference import apply_normal_single_item_purchase
+        return apply_normal_single_item_purchase(session, offer)
+
     def dispatch_interaction(
         self,
         session: LocalRuntimeSessionState,

@@ -116,6 +116,68 @@ def replay(raw):
             "official_deployment_verified":False}
 
 
+def replay_shop_count(raw):
+    """Replay count and clamp with explicit initial accumulator zero and 0/1 validity stubs."""
+    if (len(raw), hashlib.sha256(raw).hexdigest()) != (EXE_BYTES, EXE_EXPECTED_SHA):
+        raise ValueError("recovered25 executable identity mismatch")
+    from unicorn import UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, Uc
+    from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBP,
+        UC_X86_REG_ESI, UC_X86_REG_ESP, UC_X86_REG_EIP)
+    base, rows = sections(raw)
+    end = max(rva+size for _,rva,size,_,_ in rows)
+    scratch = 0x20000000
+    frame, stack = scratch+0x9000, scratch+0x11000
+    cases = 0
+    for values, _ in fixtures():
+        # -2 is the explicit invalid-but-not--1 fixture; validity is stubbed.
+        empty = sum(v < 0 for v in values[FIRST:STOP])
+        for requested in (1, 15, 16):
+            cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+            cpu.mem_map(base,(end+4095)&~4095)
+            for _,rva,size,ptr,_ in rows:
+                if size:
+                    cpu.mem_write(base+rva,raw[ptr:ptr+size])
+            cpu.mem_map(scratch,0x14000)
+            cpu.mem_write(frame+0xc,struct.pack("<i",202))
+            cpu.mem_write(frame-0x84a4,struct.pack("<i",requested))
+            cpu.reg_write(UC_X86_REG_EBP,frame)
+            cpu.reg_write(UC_X86_REG_ESP,stack)
+            cpu.reg_write(UC_X86_REG_ESI,0)
+            seen, checked = [], []
+            def read_i(addr):
+                return struct.unpack("<i",cpu.mem_read(addr,4))[0]
+            def hook(_cpu,addr,size,_):
+                if 0x49c895 <= addr < 0x49c8f3:
+                    return
+                sp=cpu.reg_read(UC_X86_REG_ESP)
+                if addr==0x42e2e0:
+                    if read_i(sp+12)!=202:
+                        raise AssertionError("shop count player operand")
+                    slot=read_i(sp+16)
+                    seen.append(slot)
+                    ret=values[slot]
+                elif addr==CHECK_ITEM:
+                    value=read_i(sp+12)
+                    checked.append(value)
+                    ret=int(value>=0)
+                else:
+                    raise AssertionError(f"unmodeled shop count call {addr:#x}")
+                cpu.reg_write(UC_X86_REG_EAX,ret&0xffffffff)
+                cpu.reg_write(UC_X86_REG_ESP,sp+4)
+                cpu.reg_write(UC_X86_REG_EIP,read_i(sp)&0xffffffff)
+            cpu.hook_add(UC_HOOK_CODE,hook)
+            cpu.emu_start(0x49c895,0x49c8f3,count=2000)
+            if (cpu.reg_read(UC_X86_REG_EIP)!=0x49c8f3
+                    or seen!=list(range(FIRST,STOP)) or checked!=values[FIRST:STOP]
+                    or cpu.reg_read(UC_X86_REG_ESI)!=empty
+                    or read_i(frame-0x84a4)!=min(requested,empty)):
+                raise AssertionError("compiled shop count/clamp mismatch")
+            cases+=1
+    return {"shop_count_replayed":True,"shop_count_fixture_cases":cases,
+            "shop_count_validity_stubbed":True,"shop_count_accumulator_initial_zero":True,
+            "stale_invalid_count_can_differ_from_minus_one_allocator":True}
+
+
 def shop_count_trace(path):
     """Exact bounded loop trace for subsequent dataflow review, not execution."""
     decoded = subprocess.check_output(["objdump","-d","-Mintel","--no-show-raw-insn",
@@ -135,6 +197,7 @@ def main():
     args=p.parse_args()
     raw=args.exe.read_bytes()
     report=replay(raw)
+    report.update(replay_shop_count(raw))
     report["shop_count_loop_trace"]=shop_count_trace(args.exe)
     print(json.dumps(report,sort_keys=True))
 
