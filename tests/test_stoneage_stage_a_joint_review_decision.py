@@ -52,7 +52,8 @@ class JointReviewDecisionTests(unittest.TestCase):
   from tools.stoneage_stage_a_review_packet import DEFAULT as REVIEW
   refresh=self.packet["source_pin_refresh_20261215"]
   self.assertEqual(refresh["previous_review_pin"],self.packet["source_pin_refresh_20261214"]["new_review_pin"])
-  self.assertEqual(refresh["new_review_pin"],self.packet["source_pins"]["review"])
+  self.assertEqual(refresh["new_review_pin"],self.packet["source_pin_refresh_20261217"]["previous_review_pin"])
+  self.assertEqual(self.packet["source_pin_refresh_20261217"]["new_review_pin"],self.packet["source_pins"]["review"])
   self.assertFalse(refresh["stage_a_accepted"])
   self.assertFalse(refresh["stage_b_started"])
   review=json.loads(REVIEW.read_text(encoding="utf-8"))

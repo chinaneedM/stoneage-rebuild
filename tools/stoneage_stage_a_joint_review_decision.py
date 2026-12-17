@@ -7,7 +7,7 @@ from tools.stoneage_stage_a_early_source_gap_triage import validate as validate_
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT=ROOT/"research/recovered/STONEAGE-STAGE-A-JOINT-REVIEW-DECISION-R2.json"
 SOURCE_PINS={
-"review":("research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json","75c1f38a2c302adb83e066a9f9b81d5fcebc6594"),
+"review":("research/recovered/STONEAGE-STAGE-A-CONSOLIDATED-REVIEW-R2.json","204d1579644508b34668562256e274fcbc667a94"),
 "gap":("research/recovered/STONEAGE-STAGE-A-EARLY-SOURCE-GAP-TRIAGE-R1.json","927293c09bc04097e013bb96ad1ead5d654ce82d"),
 "gap_acceptance":("research/recovered/STONEAGE-STAGE-A-EARLY-SOURCE-GAP-ACCEPTANCE-R1.json","ec25c68367f5135976c642287801d44cb958a5f5"),
 "roadmap":("docs/RESTORATION-ROADMAP-R2.md","b7f035623b450ed2b4eb516841978f2f1e7490d8"),
