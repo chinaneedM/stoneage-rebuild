@@ -73,6 +73,30 @@ def summarize(functions):
             "qualification": "STATIC_CANDIDATES_REQUIRE_DATAFLOW_REVIEW"}
 
 
+def sale_cap_candidates(functions):
+    """Bounded numeric comparison windows, not proof of currency limit."""
+    hits=[]
+    for f in functions:
+        if not re.search(r"NPC_.*Sell|CHAR_.*Gold|CHAR_.*Money",f["symbol"],re.I):
+            continue
+        ins=f["instructions"]
+        for i,(addr,line) in enumerate(ins):
+            op=line.split(None,1)
+            if len(op)!=2 or op[0] not in ("cmp","sub") or "," not in op[1]:
+                continue
+            rhs=op[1].rsplit(",",1)[1].strip()
+            if not IMM.fullmatch(rhs):
+                continue
+            n=int(rhs,16 if rhs.lower().startswith("0x") else 10)
+            if not 1000<=n<0x80000000:
+                continue
+            hits.append({"symbol":f["symbol"],"entry":hex(f["va"]),
+                "comparison":hex(addr),"operand":n,
+                "window":[[hex(a),s] for a,s in ins[max(0,i-7):i+6]]})
+    return {"status":"STATIC_NUMERIC_CANDIDATES_NOT_CAP_AUTHORIZATION",
+            "candidate_count":len(hits),"windows":hits[:24],"verified_cap":None}
+
+
 def screen(path):
     path = Path(path)
     raw = path.read_bytes()
@@ -81,7 +105,10 @@ def screen(path):
     decoded = subprocess.check_output(
         ["objdump", "-d", "-Mintel", "--no-show-raw-insn", str(path)],
         text=True, errors="replace", timeout=60)
-    return summarize(parse_disassembly(decoded))
+    functions=parse_disassembly(decoded)
+    report=summarize(functions)
+    report["sale_cap_candidates"]=sale_cap_candidates(functions)
+    return report
 
 
 def main():

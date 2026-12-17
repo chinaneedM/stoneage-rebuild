@@ -139,7 +139,7 @@ class MapWorldDesktop:
         self.shop = shop
         self.shop_photo = (ImageTk.PhotoImage(shop.image, master=root)
                            if shop is not None and shop.image is not None else None)
-        self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = None
+        self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = self.shop_sale_quote_button = None
         self.radius=radius
         self.size=size
         self.session=None
@@ -496,7 +496,7 @@ class MapWorldDesktop:
     def _hide_shop(self):
         if self.shop_panel is not None:
             self.shop_panel.destroy()
-            self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = None
+            self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = self.shop_sale_quote_button = None
 
     def _open_shop(self, _event=None):
         self._hide_shop()
@@ -558,6 +558,9 @@ class MapWorldDesktop:
         self.shop_buy_button = ttk.Button(actions, text="购买一件", command=self._buy_shop_item,
             state="normal" if self.shop.source in ("ITEMSET","SCENE14") and stone_amount(self.session)!="未记录" else "disabled")
         self.shop_buy_button.pack(side="left",padx=6)
+        self.shop_sale_quote_button = ttk.Button(actions,text="出售估价",command=self._show_sale_quotes,
+            state="normal" if self.shop.source!="INDEX_ONLY" and self.shop.normal_sell_rate==0.2 and self.shop.sell_type=="OFFENCE" else "disabled")
+        self.shop_sale_quote_button.pack(side="left")
         self.shop_balance = tk.StringVar(value=self._shop_balance_text())
         ttk.Label(panel,textvariable=self.shop_balance).pack(anchor="w")
         if self.shop.source == "INDEX_ONLY":
@@ -594,6 +597,18 @@ class MapWorldDesktop:
         self.summary.set(session_summary(self.session))
         self.shop_balance.set(self._shop_balance_text())
         self.status.set(self._position_label()+f" | 已购买一件，背包第 {out.inventory_slot+1} 格（尚未存档）")
+        self.canvas.focus_set()
+
+    def _show_sale_quotes(self):
+        if not self.ready or self.shop is None or self.session is None or self.frame_receipt is None or self.shop_table is None:
+            return
+        rows=self.shop.sale_quotes_at(self.facade,self.session,
+            self.frame_receipt["local_reference_rectangle"],DIRECTIONS[self.pose_key])
+        if not rows:
+            text="当前没有可核对收购价格的持有道具。"
+        else:
+            text="\n".join(f"第 {slot+1} 格  {name}  {price} 石币" for slot,_,name,price in rows)
+        messagebox.showinfo("出售估价 · 只读",text+"\n\n随身石币上限尚待验证，暂不执行出售。",parent=self.root)
         self.canvas.focus_set()
 
     def _show_shop_item_details(self):
