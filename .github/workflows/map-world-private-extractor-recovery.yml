@@ -1,0 +1,34 @@
+name: MAP World owner extractor recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/map-world-private-extractor-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extractor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Acquire official standalone Linux extractor only
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/extractor
+          curl --fail --location --retry 2 --max-time 90 \
+            https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz \
+            -o /tmp/extractor/7z2606-linux-x64.tar.xz
+          cd /tmp/extractor
+          sha256sum 7z2606-linux-x64.tar.xz | tee SHA256SUMS
+          tar -tf 7z2606-linux-x64.tar.xz
+          mkdir -p /tmp/7zip
+          tar -xf 7z2606-linux-x64.tar.xz -C /tmp/7zip
+          /tmp/7zip/7zz i | head -n 20
+          printf '%s\n' 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz' > SOURCE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-7zip-linux-x64-extractor-only
+          path: /tmp/extractor/
+          if-no-files-found: error
+          retention-days: 3
