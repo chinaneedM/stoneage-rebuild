@@ -182,6 +182,22 @@ class SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"duplicate equivalence drift"):
             equivalent_records(bad)
 
+    def test_late_visual_receipt_scope_and_exact_pixel_pin(self):
+        import copy,json
+        from tools.stoneage_map_world_gap_assets import LATE_REPORT,late_visual_records,LATE_IDS
+        receipt=json.loads(LATE_REPORT.read_bytes())
+        rows=late_visual_records(receipt)
+        self.assertEqual(set(rows),LATE_IDS)
+        self.assertTrue(all(r["source_kind"].startswith("LATER_PC") for r in rows.values()))
+        bad=copy.deepcopy(receipt)
+        bad["audit"]["rows"][0]["candidates"][0]["png_sha256"]="0"*64
+        with self.assertRaisesRegex(ValueError,"late visual source identity drift"):
+            late_visual_records(bad)
+        bad=copy.deepcopy(receipt)
+        bad["audit"]["cross_version_equivalence_verified"]=True
+        with self.assertRaisesRegex(ValueError,"late source receipt scope"):
+            late_visual_records(bad)
+
     def test_viewport_checks_all_planes_before_draw(self):
         src=self.fixture();w,h,digest,planes=src.floor(1)
         v=SourceMapViewport.__new__(SourceMapViewport)
