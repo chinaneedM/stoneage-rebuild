@@ -130,6 +130,63 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
                 all_floor_movement_verified=False,all_floor_private_pixels_verified=False,
                 original_same_deployment_verified=False)
 
+def decode_missing_rows(wanted, adrn, real, real_size, palette):
+    """Exact unique alias only; never choose a duplicate or invent a pixel."""
+    from tools.stoneage_item06_mixed25_item_pixels import resolve_aliases, render_bitmap
+    matches=resolve_aliases(adrn,wanted)
+    records=[]
+    for key in sorted(wanted):
+        rows=matches.get(key,[])
+        row=dict(alias=key,match_count=len(rows))
+        records.append(row)
+        if len(rows)!=1:
+            row["status"]="ABSENT" if not rows else "AMBIGUOUS"
+            continue
+        index,record=rows[0]
+        bitmap,start,size,xoff,yoff,width,height=struct.unpack_from("<IIIiiii",record)
+        row.update(index=index,bitmap=bitmap,xoff=xoff,yoff=yoff,width=width,height=height,
+                   record_sha256=sha256(record).hexdigest())
+        if not (16<=size<=1_000_000 and start+size<=real_size and
+                0<width<=1024 and 0<height<=1024):
+            row["status"]="OUTSIDE_BOUNDED_RD_EXTENT"
+            continue
+        real.seek(start)
+        block=real.read(size)
+        require(len(block)==size,"short exact REAL block")
+        row["rd_sha256"]=sha256(block).hexdigest()
+        status,error,indices,png=render_bitmap(block,width,height,palette)
+        row["status"]=status
+        if error is not None:
+            row["decode_error"]=error
+        if indices is not None and png is not None:
+            row.update(indices_sha256=sha256(indices).hexdigest(),candidate_png_sha256=sha256(png).hexdigest())
+    return records
+
+
+def verify_missing_images(coverage, adrn_path, real_path, palette_path):
+    """Actual original recovered25 resources; only derived receipts leave this run."""
+    from collections import Counter
+    from tools.stoneage_item06_mixed25_item_pixels import ASSETS, source_pin
+    from tools.stoneage_tw10_palette import initial_rgb
+    for path,name in ((adrn_path,"adrn_15.bin"),(real_path,"real_15.bin"),(palette_path,"Palet_1.sap")):
+        source_pin(path,ASSETS[name])
+    gaps=coverage["visual_gap_details"]
+    wanted={key for row in gaps for key in row["missing_image_aliases"]}
+    require(len(wanted)==coverage["missing_distinct_aliases"],"missing alias inventory drift")
+    with real_path.open("rb") as real:
+        rows=decode_missing_rows(wanted,adrn_path.read_bytes(),real,ASSETS["real_15.bin"][0],
+                                 initial_rgb(palette_path.read_bytes()))
+    decoded={r["alias"] for r in rows if "indices_sha256" in r and "candidate_png_sha256" in r}
+    fully_covered=[g["floor_id"] for g in gaps if not g["client_crosswalk_required"]
+                   and set(g["missing_image_aliases"])<=decoded]
+    return dict(source_pins=ASSETS,source_scope="EXACT_RECOVERED25_ADRN_REAL_AND_PINNED_PALETTE",
+                attempted=len(wanted),status_counts=dict(Counter(r["status"] for r in rows)),
+                decoded_alias_count=len(decoded),records=rows,
+                candidate_complete_gap_floor_ids=fully_covered,
+                native_palette_or_renderer_verified=False,private_runtime_admission_verified=False,
+                raw_assets_published=False)
+
+
 def search_outbound(facade, start, target_floor, limit=768):
     """Bounded same-floor search through actual one-cell commands only.
 
@@ -183,6 +240,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn"):
         parser.add_argument("--"+option,type=Path,required=True)
+    parser.add_argument("--client-real",type=Path)
+    parser.add_argument("--client-palette",type=Path)
     parser.add_argument("--map09",type=Path)
     parser.add_argument("--actor-preview",type=Path)
     parser.add_argument("--npc-preview",type=Path)
@@ -196,6 +255,7 @@ def main():
     parser.add_argument("--shop-allow-index", action="store_true", help="allow old bundle numeric-only check")
     parser.add_argument("--shop-tk", action="store_true", help="exercise a real Tk click on the counter")
     a=parser.parse_args()
+    require((a.client_real is None)==(a.client_palette is None),"REAL and palette must be paired")
     require(a.shop_entry or not (a.shop_preview or a.shop_allow_index or a.shop_tk),
             "shop verification flags require --shop-entry")
     require(a.village_exit_preview is None or a.map09 is not None,
@@ -308,6 +368,11 @@ def main():
                 server_visual.pins)
             coverage["image_key_scope"]="OWNER_LOCAL_ADMITTED_PACKS" if viewport is not None else "PUBLIC_MAP09_INDEX_ONLY"
             stage("whole_world_payload_coverage_complete")
+            gap_images=None
+            if a.client_real is not None:
+                stage("gap_image_source_decode")
+                gap_images=verify_missing_images(coverage,a.client_adrn,a.client_real,a.client_palette)
+                stage("gap_image_source_decode_complete")
             saved={}
             birth_floors=[]
             initial_stone=load_initial_stone(a.setup)
@@ -528,9 +593,10 @@ def main():
                                 row["private_destination_view_verified"]=True
                     outbound_witnesses.append(row)
                     stage("outbound_route_search_complete",ordinal)
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r7",**counts,
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r8",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
+              gap_image_source_decode=gap_images,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
