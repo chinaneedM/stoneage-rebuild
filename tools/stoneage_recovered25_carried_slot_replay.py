@@ -299,6 +299,68 @@ def replay_equip_place(raw):
             "equip_mutation_replayed":False,
             "equipment_parameter_recompute_verified":False}
 
+# The exact signed compare/branch pairs observed in bag->equip.
+# The caller and item/character accessors are deliberately not executed.
+EQUIP_COMPARE_WINDOWS = (
+    (0x473d48,0x473d4a,0x473c75,0x473d50,"player_ge_requirement"),
+    (0x473d8d,0x473d8f,0x473c75,0x473d95,"player_ge_requirement"),
+    (0x473dd2,0x473dd4,0x473c75,0x473dda,"player_ge_requirement"),
+    (0x473ebb,0x473ebd,0x473d0b,None,"requirement_le_player"),
+)
+
+def equip_compare_fixtures():
+    for player,requirement in ((0,0),(0,1),(1,0),(5,5),(5,6),(6,5),
+                               (0,-1),(-1,0),(500,501)):
+        yield player,requirement
+
+def replay_equip_comparisons(raw):
+    """Replay individual signed comparison edges, not the whole equip gate."""
+    if (len(raw),hashlib.sha256(raw).hexdigest())!=(EXE_BYTES,EXE_EXPECTED_SHA):
+        raise ValueError("recovered25 executable identity mismatch")
+    from unicorn import UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,Uc
+    from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_EIP
+    base,rows=sections(raw)
+    end=max(rva+size for _,rva,size,_,_ in rows)
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+    cpu.mem_map(base,(end+4095)&~4095)
+    for _,rva,size,ptr,_ in rows:
+        if size:
+            cpu.mem_write(base+rva,raw[ptr:ptr+size])
+    cases=0
+    for start,branch,target,fallthrough,kind in EQUIP_COMPARE_WINDOWS:
+        # cmp ebx,eax then a six-byte near conditional branch in this PE.
+        # Decode branch length from the actual bytes (short/near).
+        op=bytes(cpu.mem_read(branch,2))
+        if op[0] in (0x7c,0x7e):
+            next_va=branch+2
+        elif op in (b"\x0f\x8c",b"\x0f\x8e"):
+            next_va=branch+6
+        else:
+            raise AssertionError("equipment signed branch opcode drift")
+        if fallthrough is not None and next_va!=fallthrough:
+            raise AssertionError("equipment comparison fallthrough drift")
+        for player,requirement in equip_compare_fixtures():
+            left,right=(player,requirement) if kind=="player_ge_requirement" else (requirement,player)
+            cpu.reg_write(UC_X86_REG_EBX,left&0xffffffff)
+            cpu.reg_write(UC_X86_REG_EAX,right&0xffffffff)
+            seen=[]
+            def guard(_cpu,addr,size,_):
+                seen.append(addr)
+                if addr not in (start,branch):
+                    cpu.emu_stop()
+            hook=cpu.hook_add(UC_HOOK_CODE,guard)
+            cpu.emu_start(start,0,count=3)
+            cpu.hook_del(hook)
+            branch_taken=player<requirement if kind=="player_ge_requirement" else requirement<=player
+            want=target if branch_taken else next_va
+            if seen!=[start,branch,want] or cpu.reg_read(UC_X86_REG_EIP)!=want:
+                raise AssertionError("compiled equipment comparison edge mismatch")
+            cases+=1
+    return {"equip_comparison_fixture_cases":cases,
+            "equip_comparison_edges_verified":True,
+            "equip_full_eligibility_verified":False,
+            "equip_comparison_operands":"SYNTHETIC_SIGNED_VALUES_NO_ACCESSOR_REPLAY"}
+
 def shop_count_trace(path):
     """Exact bounded loop trace for subsequent dataflow review, not execution."""
     decoded = subprocess.check_output(["objdump","-d","-Mintel","--no-show-raw-insn",
@@ -321,6 +383,7 @@ def main():
     report.update(replay_shop_count(raw))
     report.update(replay_sale_cap(raw))
     report.update(replay_equip_place(raw))
+    report.update(replay_equip_comparisons(raw))
     report["shop_count_loop_trace"]=shop_count_trace(args.exe)
     print(json.dumps(report,sort_keys=True))
 

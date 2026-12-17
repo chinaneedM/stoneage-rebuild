@@ -104,6 +104,7 @@ class ShopReference:
     image: Image.Image | None = field(default=None, compare=False, repr=False)
     normal_sell_rate: float | None = None
     sell_type: str | None = None
+    first_weapon_inputs: tuple = field(default=(), repr=False)
 
     def visible(self, facade, session, rectangle):
         x1, y1, x2, y2 = rectangle
@@ -294,6 +295,48 @@ def _with_names(stock, table):
     return tuple(result)
 
 
+def first_weapon_source_inputs(stock, table):
+    """Private row projection only; blanks stay unknown, callbacks not executed."""
+    row=next((r for r in stock if r.item_id==0),None)
+    require(row is not None and row.raw_type==1,"first weapon type identity")
+    rows,total=parse_items(table)
+    require(total==13252,"first weapon table extent")
+    _,_,body,fields=rows[0]
+    require(sha256(body).hexdigest()==row.source_row_sha256,
+            "first weapon row identity")
+    return project_weapon_inputs(fields)
+
+def project_weapon_inputs(fields):
+    """Return raw numeric inputs and callback presence, not effective stats."""
+    def number(name):
+        raw=fields[INDEX[name]].strip()
+        if not raw:
+            return None
+        try:
+            return int(raw)
+        except ValueError:
+            return None
+    requirements=tuple(number(k) for k in ("level","nestr","nedex","netra","neprof"))
+    modifiers=tuple(number(k+"_raw_"+suffix)
+                    for k in ("attack","defence","quick","hp","mp","luck","charm","avoid")
+                    for suffix in ("a","b"))
+    callbacks=tuple(bool(fields[INDEX[k]].strip())
+                    for k in ("initfunc","attachfunc","detachfunc","usefunc"))
+    return requirements,modifiers,callbacks
+
+def first_weapon_input_receipt(shop):
+    """No source values or original callback strings leave the private reader."""
+    if not shop.first_weapon_inputs:
+        return {"first_weapon_input_row_verified":False,
+                "first_weapon_full_eligibility_verified":False}
+    requirements,modifiers,callbacks=shop.first_weapon_inputs
+    return {"first_weapon_input_row_verified":True,
+            "first_weapon_requirement_fields_present":sum(v is not None for v in requirements),
+            "first_weapon_modifier_fields_present":sum(v is not None for v in modifiers),
+            "first_weapon_callback_presence":list(callbacks),
+            "first_weapon_full_eligibility_verified":False,
+            "first_weapon_effective_stats_verified":False}
+
 def load_first_shop(npc_dir, client_dat_dir, *, private_pack=None):
     root = Path(npc_dir).resolve(strict=True)
     dat = Path(client_dat_dir).resolve(strict=True)
@@ -333,4 +376,5 @@ def load_first_shop(npc_dir, client_dat_dir, *, private_pack=None):
                          stock, float(fields["buy_rate"]), source, image,
                          normal_sell_rate=(0.2 if fields.get("sell_rate")==b"0.2" and
                             fields.get("special_item")==b"" and fields.get("limititemno")==b"" else None),
-                         sell_type=("OFFENCE" if fields.get("limititemtype")==b"OFFENCE" else None))
+                         sell_type=("OFFENCE" if fields.get("limititemtype")==b"OFFENCE" else None),
+                         first_weapon_inputs=first_weapon_source_inputs(stock,table) if table is not None else ())
