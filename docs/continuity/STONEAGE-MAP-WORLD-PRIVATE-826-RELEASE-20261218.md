@@ -1,0 +1,23 @@
+# MAP_WORLD：全826张地图实际私人代表性画面与R3统一运行包（2026-12-18）
+
+## 远端接续
+
+#961 9/9通过，run50102709274/job154478269304，完整826来源覆盖、15条新增合法到达和1625命令再次复现，合入fbd6530e2bd558cedb484a4675035bc60642cde2。#963 4/4通过，824张原画面/1532私人图像回读成果合入539555eaf01a2b172bd9309f853fe47e8786ff26。
+
+## 最后四张补图的私人交付
+
+#964 head1cdb5c1e9a1c65722cebc4686ea518b0ec5e6247，5/5通过，run50106178634/job154490601172/artifact17139088639。复取同#955身份的TW85 557文件、完整ADRN及共享palette，四唯一图号严格双解码、原候选receipt的rows/palette/map-context相等。临时AES256-GCM与RSA3072 OAEP SHA256一次性公钥（SHA c651353a20574989d38b3298df2343ab3d130d9c7671959d74b4fb18a4e24982）交付，仅密文/包封密钥/nonce/摘要工件，明文及私钥不入公开仓、不记录私钥内容。明文273996B SHA5aa250eeaca0ef2411bf75a5b22346882183fffcade3947f075c157ea8687589；密文SHA2d6a358a4b91fff695c6d099ce3399075092f9c6b96846b6d53577d91ece8abf。当地独立验收密文、RSA解封及GCM认证、明文完整SHA、四PNG的索引及几何；合成正式GapAssets 1536成员全部读回成功。私人补图ZIP 7140539B SHA0419859d78bad083541c246ab21c7cb801bffc9bf8cd69d06126cdab73d33706。临时PR不并main，不发布原始游戏数据。
+
+## 实际全地图私人联合
+
+#961 code-only capsule artifact17139722743，ZIP6700964B SHA98e478c3c8c20ae87226d69a40e0bc3a4fb862310afa5501cdc7baefc1daac16，内manifest head2f3fb88e97ab59f4d620e9d16967732a13a02a3c/tree e14f50f0323211c146bc97974bb93c4a022f1e78，1694文件逐字节长度和SHA全部通过。
+
+同一生产region provider、Map09RuntimeSource、SourceMapViewport和已合成1536私人包，运行已合入的owner visual acceptance：826/826全图号库存及实际代表性图像，761 DAT、65 LS2MAP，1655个640x480帧，5032个实际引用不同图号成功读取，失败0。原824个中心帧SHA全部与#963私人验收一致。100/200四后期别名所在实际坐标画面及来源标记核验（100(394,187)10681、(398,184)10651、(656,615)15404；200(279,574)15402）均通过；不替代早期地图或碰撞，不证明早期原图等价。全报告943432B SHA d75ffdd7b8a1398272278e05345b7ff7e40c6695f865087c46fd49d75740b7e5。
+
+实际desktop_sources加载通过，四真实出生位置均生产渲染、角色图像而非标记、独立存档重开通过；两个剩余楼层四别名的实际frame fallback标记复核通过。联合receipt2756B SHA19f3254c0468bec241f13d6d21736ca0eb1d51ec48c8d23802a0b4739dbaa871。全部测试使用临时存档目录，不修改用户存档。
+
+## 私人统一Windows R3交付
+
+#965 head3815515ce712acb62bb4eb0bb3f6ada2977c7436，5/5通过，run50106407391/job154491427364/artifact17138434300，实际Windows冻结Tk与--verify-maps入口自检通过，仅代码及20派生元数据（全部与#961实际capsule字节一致）工件23963481B SHA b65a5eadc006cd990730d9f08928d1cf61797ba7fd6f03c4d3f278b501aa1b0e，build head d086c4e78aec01390cbae492584bc07da5193c98/tree15c2789aac455ce3f84d0d29da460d48b7584764。私人本地合成runtime、MAP09、actor、villages及1536补图（不含用户存档、私钥或原始安装器），统一ZIP StoneAgeMap-R3-Windows-x64-826-Private.zip 99727488B SHA fda4343d6766fc6afbce1e704c5ba74f10dce00a23199018ff8eaaa40594904c，6009成员逐长度/SHA与ZIP完整性复核，内含使用说明、826报告、VerifyMaps.cmd；旧存档目录未更改，私下交付，公开仓不含该包。
+
+边界：Windows冻结程序单独实际自检与完整私人资源Python运行核心联合已通过，用户Windows完整私人联合仍未验证；826/826代表性显示≠逐格全地图渲染、所有地图真实通行、原版渲染器/完整玩法验收。NEXT：用户可直接体验新统一包，继续有据通行路线/条件入口补全，按阶段锁定规则确认实际可玩地图网络，任务玩法暂不提前开启。MAP_WORLD仍唯一活动，冻结历史CURRENT不改。
