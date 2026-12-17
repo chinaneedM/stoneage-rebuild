@@ -122,6 +122,47 @@ def sale_cap_trace(functions):
             "verified_cap":None}
 
 
+# Scope only existing item/equipment entry points, not a whole-server dump.
+EQUIP_SYMBOLS = ("ITEM_getEquipPlace", "CHAR_ItemUse", "CHAR_moveEquipItem",
+                 "CHAR_moveItemFromItemBoxToEquip", "CHAR_moveItemFromEquipToItemBox",
+                 "CHAR_sendItemAttachEvent", "CHAR_sendItemDetachEvent",
+                 "CHAR_complianceParameter")
+
+def equipment_trace(functions):
+    """Bounded static entry/call/branch evidence; no mutation authorization."""
+    result={}
+    for name in EQUIP_SYMBOLS:
+        candidates=[f for f in functions if f["symbol"].lstrip("_")==name]
+        if not candidates:
+            result[name]={"status":"SYMBOL_NOT_FOUND"}
+            continue
+        if len(candidates)!=1:
+            raise ValueError("ambiguous equipment symbol: "+name)
+        fn=candidates[0]
+        ins=fn["instructions"]
+        if not ins or ins[0][0]!=fn["va"] or len(dict(ins))!=len(ins):
+            raise ValueError("equipment instruction identity drift: "+name)
+        calls=[[hex(a),line] for a,line in ins if DIRECT.fullmatch(line)]
+        # Keep only selected call sites and bounded surrounding windows;
+        # count all direct calls independently of the retained sample.
+        focused=[]
+        for i,(a,line) in enumerate(ins):
+            if DIRECT.fullmatch(line) and re.search(
+                r"ITEM_get(?:Int|EquipPlace)|CHAR_(?:getInt|setItemIndex|getItemIndex|complianceParameter|moveItem|sendItem)",line,re.I):
+                focused.append([[hex(va),s] for va,s in ins[max(0,i-5):i+3]])
+        comparisons=[[hex(a),line] for a,line in ins if re.match(r"^(cmp|test|jge|jg|jl|jle|jae|ja|jb|jbe)\s",line)]
+        result[name]={"status":"DECODED_CANDIDATES","entry":hex(fn["va"]),
+            "instruction_count":len(ins),
+            "trace_sha256":hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest(),
+            "direct_call_count":len(calls),"direct_calls":calls[:32],
+            "focused_call_count":len(focused),"focused_call_windows":focused[:24],
+            "comparison_count":len(comparisons),"comparisons":comparisons[:32],
+            "small_function_trace":[[hex(a),line] for a,line in ins] if len(ins)<=100 else []}
+    return {"status":"SOURCE_SCOPED_EQUIPMENT_TRACE_NOT_ACTIVATION",
+            "functions":result,"equip_place_verified":False,
+            "eligibility_verified":False,"parameter_recompute_verified":False,
+            "native_mutation_replayed":False}
+
 def screen(path):
     path = Path(path)
     raw = path.read_bytes()
@@ -134,6 +175,7 @@ def screen(path):
     report=summarize(functions)
     report["sale_cap_candidates"]=sale_cap_candidates(functions)
     report["sale_cap_trace"]=sale_cap_trace(functions)
+    report["equipment_trace"]=equipment_trace(functions)
     return report
 
 

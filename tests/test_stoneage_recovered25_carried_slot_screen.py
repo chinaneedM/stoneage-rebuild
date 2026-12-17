@@ -77,6 +77,29 @@ class ScreenTest(unittest.TestCase):
         self.assertEqual(result["functions"][1]["small_function_trace"][0][0],"0x490100")
         self.assertIsNone(result["verified_cap"])
 
+    def test_equipment_trace_is_bounded_and_not_authorization(self):
+        from tools.stoneage_recovered25_carried_slot_screen import equipment_trace
+        functions=parse_disassembly("""
+00470000 <_ITEM_getEquipPlace>:
+  470000: call 470100 <__ITEM_getInt>
+  470005: cmp eax,0x4
+  470008: ret
+00470100 <_CHAR_moveEquipItem>:
+  470100: call 470200 <_CHAR_complianceParameter>
+  470105: ret
+00470200 <_CHAR_complianceParameter>:
+  470200: ret
+""")
+        out=equipment_trace(functions)
+        self.assertEqual(out["functions"]["ITEM_getEquipPlace"]["focused_call_count"],1)
+        self.assertEqual(out["functions"]["CHAR_moveEquipItem"]["direct_call_count"],1)
+        self.assertEqual(out["functions"]["CHAR_ItemUse"]["status"],"SYMBOL_NOT_FOUND")
+        for key in ("equip_place_verified","eligibility_verified",
+                    "parameter_recompute_verified","native_mutation_replayed"):
+            self.assertFalse(out[key])
+        with self.assertRaises(ValueError):
+            equipment_trace(functions+[functions[0]])
+
     def test_wrong_binary_never_disassembled(self):
         with TemporaryDirectory() as d:
             p = Path(d) / "wrong.exe"
