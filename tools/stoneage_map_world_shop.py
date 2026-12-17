@@ -221,6 +221,12 @@ def stage_first_weapon_move(state, *, shop, bag_index, direction,
     parameter calculation are separately supplied by a validated caller.
     Current callers are synthetic tests; no historical formula is inferred.
     """
+    require(callable(recompute),"validated recompute required")
+    return _stage_first_weapon_move(state,shop=shop,bag_index=bag_index,
+                                    direction=direction,eligibility_check=eligibility_check,recompute=recompute)
+
+def _stage_first_weapon_move(state, *, shop, bag_index, direction,
+                             eligibility_check, recompute):
     from tools.stoneage_singleplayer_domain import EquippedItem, EquipmentSlot, InventoryItem
     require(type(bag_index) is int and 0<=bag_index<CARRIED_SLOTS,"invalid bag position")
     require(direction in ("equip","unequip"),"invalid weapon direction")
@@ -269,6 +275,9 @@ def stage_first_weapon_move(state, *, shop, bag_index, direction,
         staged.equipment[weapon]=EquippedItem(weapon,new.template_id,new.view)
     if old is not None:
         staged.inventory[slot]=InventoryItem(slot,old.template_id,old.view)
+    if recompute is None:
+        # Only the explicitly marked map reference wrapper may omit effects.
+        return staged,"equipped" if new is not None else "unequipped"
     after_move=encode_persistent_state(staged)
     changes=recompute(staged,modifiers)
     require(encode_persistent_state(staged)==after_move,"recompute mutated state")
@@ -276,6 +285,43 @@ def stage_first_weapon_move(state, *, shop, bag_index, direction,
             and all(type(v) is int for v in changes.values()),"invalid derived weapon fields")
     staged.character=PlayerState({**staged.character.fields,**changes})
     return staged,"equipped" if new is not None else "unequipped"
+
+
+WEAPON_REFERENCE_FLAG = "reference:weapon-effects-unverified"
+
+def reference_first_weapon_move(session, *, shop, bag_index, direction):
+    """Explicit map-only movement prototype, not historical eligibility.
+    
+    Preserve character attributes verbatim; never fill unknown requirement
+    fields, never present fabricated effective stats. The persistent marker
+    distinguishes provisional equipped state from any later gameplay contract.
+    """
+    require(session.world_profile=="recovered25","unsupported reference world")
+    state=session.player_state
+    require(state.character is not None,"missing character")
+    fields=state.character.fields
+    require(not any(k in fields for k in ("attack","defence","quick")),
+            "effective stats already recorded; reference movement unavailable")
+    require(bool(state.equipment)==(WEAPON_REFERENCE_FLAG in session.world_flags),
+            "unqualified existing equipment state")
+    def reference_admission(_state,requirements):
+        # Modern restricted preview admission, not the original full gate.
+        level=fields.get("level")
+        trans=fields.get("transmigrations")
+        required=requirements[0]
+        return (type(level) is int and level>=1 and type(trans) is int and trans==0
+                and type(required) is int and 0<=required<=level
+                and all(v is None for v in requirements[1:]))
+    staged,reason=_stage_first_weapon_move(state,shop=shop,bag_index=bag_index,
+                 direction=direction,eligibility_check=reference_admission,recompute=None)
+    if staged is state:
+        return session,reason
+    flags=set(session.world_flags)
+    if staged.equipment:
+        flags.add(WEAPON_REFERENCE_FLAG)
+    else:
+        flags.discard(WEAPON_REFERENCE_FLAG)
+    return replace(session,player_state=staged,world_flags=frozenset(flags)),reason
 
 
 def stock_detail_text(row, buy_rate):
