@@ -172,6 +172,16 @@ class SourceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"lineage DAT identity"):
                 src.floor(2)
 
+    def test_pinned_duplicate_receipt_and_reject_drift(self):
+        import copy,json
+        from tools.stoneage_map_world_gap_assets import DUPLICATE_REPORT,equivalent_records
+        receipt=json.loads(DUPLICATE_REPORT.read_bytes())
+        self.assertEqual(set(equivalent_records(receipt)),{8326,8327,8328,15999})
+        bad=copy.deepcopy(receipt)
+        bad["audit"]["rows"][0]["candidates"][1]["indices_sha256"]="0"*64
+        with self.assertRaisesRegex(ValueError,"duplicate equivalence drift"):
+            equivalent_records(bad)
+
     def test_viewport_checks_all_planes_before_draw(self):
         src=self.fixture();w,h,digest,planes=src.floor(1)
         v=SourceMapViewport.__new__(SourceMapViewport)
