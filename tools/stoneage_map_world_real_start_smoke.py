@@ -130,7 +130,7 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
                 all_floor_movement_verified=False,all_floor_private_pixels_verified=False,
                 original_same_deployment_verified=False)
 
-def decode_missing_rows(wanted, adrn, real, real_size, palette):
+def decode_missing_rows(wanted, adrn, real, real_size, palette, emit_png=None):
     """Exact unique alias only; never choose a duplicate or invent a pixel."""
     from tools.stoneage_item06_mixed25_item_pixels import resolve_aliases, render_bitmap
     matches=resolve_aliases(adrn,wanted)
@@ -160,10 +160,12 @@ def decode_missing_rows(wanted, adrn, real, real_size, palette):
             row["decode_error"]=error
         if indices is not None and png is not None:
             row.update(indices_sha256=sha256(indices).hexdigest(),candidate_png_sha256=sha256(png).hexdigest())
+            if status=="strict" and emit_png is not None:
+                emit_png(key,png)
     return records
 
 
-def verify_missing_images(coverage, adrn_path, real_path, palette_path):
+def verify_missing_images(coverage, adrn_path, real_path, palette_path, emit_png=None):
     """Actual original recovered25 resources; only derived receipts leave this run."""
     from collections import Counter
     from tools.stoneage_item06_mixed25_item_pixels import ASSETS, source_pin
@@ -175,7 +177,7 @@ def verify_missing_images(coverage, adrn_path, real_path, palette_path):
     require(len(wanted)==coverage["missing_distinct_aliases"],"missing alias inventory drift")
     with real_path.open("rb") as real:
         rows=decode_missing_rows(wanted,adrn_path.read_bytes(),real,ASSETS["real_15.bin"][0],
-                                 initial_rgb(palette_path.read_bytes()))
+                                 initial_rgb(palette_path.read_bytes()),emit_png=emit_png)
     decoded={r["alias"] for r in rows if "indices_sha256" in r and "candidate_png_sha256" in r}
     fully_covered=[g["floor_id"] for g in gaps if not g["client_crosswalk_required"]
                    and set(g["missing_image_aliases"])<=decoded]

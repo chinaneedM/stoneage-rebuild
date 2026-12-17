@@ -33,6 +33,33 @@ class SourceTests(unittest.TestCase):
         src._zip=zipfile.ZipFile(arc)
         return src
 
+    def test_gap_pack_hash_inventory_and_precedence(self):
+        from tools.stoneage_map_world_gap_assets import GapAssets
+        im=Image.new("P",(1,1),1)
+        im.putpalette([0,0,0,0,255,0]+[0]*762)
+        out=BytesIO();im.save(out,format="PNG",transparency=0)
+        raw=out.getvalue()
+        row=dict(alias=102,status="strict",width=1,height=1,xoff=-1,yoff=2,
+                 candidate_png_sha256=sha256(raw).hexdigest(),indices_sha256=sha256(b"\x01").hexdigest())
+        with tempfile.TemporaryDirectory() as d, patch(
+                "tools.stoneage_map_world_gap_assets.load_receipt",
+                return_value={"decode":{"records":[row]}}):
+            path=Path(d)/"gap.zip"
+            with zipfile.ZipFile(path,"w") as z:z.writestr("tiles/102.png",raw)
+            src=self.fixture();src._world_gap=GapAssets(path)
+            self.assertEqual(src.qualified_image_keys(),{101,102})
+            images,records,_=src.load({101,102})
+            self.assertEqual(images[101].getpixel((0,0)),(255,0,0,255))
+            self.assertEqual(images[102].getpixel((0,0)),(0,255,0,255))
+            self.assertEqual(records[102]["xoff"],-1)
+            src._world_gap.close()
+            with zipfile.ZipFile(path,"w") as z:z.writestr("tiles/102.png",raw+b"x")
+            src._world_gap=GapAssets(path)
+            with self.assertRaisesRegex(ValueError,"gap PNG identity"):src.load({102})
+            src._world_gap.close()
+            with zipfile.ZipFile(path,"w") as z:z.writestr("tiles/103.png",raw)
+            with self.assertRaisesRegex(ValueError,"gap image archive inventory"):GapAssets(path)
+
     def test_wrong_archive_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/"bad.zip";path.write_bytes(b"not an admitted archive")

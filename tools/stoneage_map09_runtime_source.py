@@ -43,7 +43,7 @@ def identity(raw):
 
 
 class Map09RuntimeSource:
-    def __init__(self, path: Path, *, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None):
+    def __init__(self, path: Path, *, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, world_gap: Path | None = None):
         self._file = Path(path).open("rb")
         self._zip = self._dat = self._village = self._village1000 = self._village3000 = self._village_all = None
         self.partial_maps = {}
@@ -53,6 +53,7 @@ class Map09RuntimeSource:
         self.village_all_records = {}
         self.full_server_image_inventory = {}
         self._last = None
+        self._world_gap = None
         try:
             require(village_all is None or all(v is None for v in (village_exit,village1000,village3000)),
                     "choose combined village image supplement or legacy supplements")
@@ -87,6 +88,9 @@ class Map09RuntimeSource:
                 self._open_village3000(village3000)
             if village_all is not None:
                 self._open_village_all(village_all)
+            if world_gap is not None:
+                from tools.stoneage_map_world_gap_assets import GapAssets
+                self._world_gap=GapAssets(world_gap)
         except BaseException:
             self.close()
             raise
@@ -206,7 +210,7 @@ class Map09RuntimeSource:
         return {int(k) for k in (self.records.keys()|getattr(self,"village_records",{}).keys()|
                                 getattr(self,"village1000_records",{}).keys()|
                                 getattr(self,"village3000_records",{}).keys()|
-                                getattr(self,"village_all_records",{}).keys())}
+                                getattr(self,"village_all_records",{}).keys())} | set(getattr(getattr(self,"_world_gap",None),"records",{}))
 
     def supports_partial_floor(self,floor_id):
         return type(floor_id) is int and str(floor_id) not in self.maps and (
@@ -218,6 +222,8 @@ class Map09RuntimeSource:
         return file_digest(self._file, "sha256").hexdigest()
 
     def close(self):
+        if getattr(self,"_world_gap",None) is not None:
+            self._world_gap.close()
         for handle in (getattr(self,"_village_all",None),getattr(self,"_village3000",None),getattr(self,"_village1000",None),getattr(self,"_village",None),self._dat, self._zip, self._file):
             if handle is not None:
                 handle.close()
@@ -268,7 +274,12 @@ class Map09RuntimeSource:
             extra1000=getattr(self,"village1000_records",{})
             extra3000=getattr(self,"village3000_records",{})
             all_extra=getattr(self,"village_all_records",{})
-            require(str(key) in self.records or str(key) in extra or str(key) in extra1000 or str(key) in extra3000 or str(key) in all_extra,"MAP09 image not admitted")
+            existing=str(key) in self.records or str(key) in extra or str(key) in extra1000 or str(key) in extra3000 or str(key) in all_extra
+            gap=getattr(self,"_world_gap",None)
+            if not existing and gap is not None and key in gap.records:
+                images[key],records[key]=gap.load(key)
+                continue
+            require(existing,"MAP09 image not admitted")
             row=self.records.get(str(key))
             archive=self._zip
             if row is None and str(key) in extra:

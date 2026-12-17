@@ -24,7 +24,7 @@ LEGACY_FILES={
 }
 COMBINED_FILES={"village_all_preview":"assets/villages.zip"}
 OPTIONAL_FILES={"actor_preview":"assets/actor.zip","classic_ui":"assets/classic-ui.zip",
-                "npc_preview":"assets/npc-16207.png","shop_preview":"assets/first-shop.zip"}
+                "npc_preview":"assets/npc-16207.png","shop_preview":"assets/first-shop.zip","world_gap_preview":"assets/world-gap.zip"}
 
 def default_bundle():
     """A frozen executable lives alongside runtime/ and assets/."""
