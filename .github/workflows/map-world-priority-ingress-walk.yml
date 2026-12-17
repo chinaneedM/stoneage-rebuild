@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_priority_ingress_walk.py'
+      - 'tools/stoneage_map_world_priority_gate.py'
+      - 'tools/stoneage_recovered25_world_profile_adapter.py'
+      - 'tools/stoneage_map_world_start.py'
       - 'tests/test_stoneage_map_world_priority_ingress_walk.py'
       - '.github/workflows/map-world-priority-ingress-walk.yml'
   workflow_dispatch:
