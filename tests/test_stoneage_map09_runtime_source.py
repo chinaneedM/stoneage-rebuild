@@ -132,6 +132,46 @@ class SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"DAT identity"):
             src.floor(1)
 
+    def test_lineage_DAT_supplement_exact_source_and_no_old_override(self):
+        from tools.stoneage_map09_runtime_source import LineageDATSupplement
+        from tools.stoneage_world_map_library import StableLaterMapCandidate
+        raw=struct.pack("<II12H",2,2,101,2,0,101,0,0,101,0,9,0,0,0)
+        digest=identity(raw)[1]
+        row=StableLaterMapCandidate("2.dat",2,2,2,len(raw),digest,1,3)
+        with tempfile.TemporaryDirectory() as d, patch(
+                "tools.stoneage_map09_runtime_source.LINEAGE_SUPPLEMENT_FLOORS",frozenset({2})), patch(
+                "tools.stoneage_world_map_library.parse_stable_later_map_manifest",
+                return_value=SimpleNamespace(candidates=[row])):
+            path=Path(d)/"2.dat";path.write_bytes(raw)
+            src=self.fixture()
+            src._lineage_dat=LineageDATSupplement(d,{"1.dat":(len(raw),digest)})
+            self.assertEqual(src.supplemental_dat_pin(2),(len(raw),digest))
+            self.assertTrue(src.supports_partial_floor(2))
+            self.assertFalse(src.supports_partial_floor(3))
+            w,h,got,planes=src.floor(2)
+            p=EngineNeutralMapRegion(2,w,h,0,0,1,1,*planes,
+                CLIENT_DAT_THREE_PLANE,EVENT_PLANE_PRESENT,got)
+            region=MaterializedWorldRegion(WorldRegionRequest(2,0,0,1,1,"test"),p,{"payload_sha256":got})
+            v=SourceMapViewport.__new__(SourceMapViewport)
+            v.map09=src;v.images={};v.records={};v.pins={};v.ready={}
+            _,receipt=v.frame(region,MapPosition(2,0,0),size=(160,120))
+            self.assertTrue(receipt["partial_floor_viewport_only"])
+            from dataclasses import replace
+            with self.assertRaisesRegex(ValueError,"plane differs"):
+                src.verify_region(replace(p,event_ids=(0,0,0,0)))
+            src.records={}
+            with self.assertRaisesRegex(ValueError,"unqualified image"):
+                v.frame(region,MapPosition(2,0,0),size=(160,120))
+            with self.assertRaisesRegex(ValueError,"overlaps old"):
+                LineageDATSupplement(d,{"2.dat":(len(raw),"0"*64)})
+            v.pins={"2.dat":(len(raw),"0"*64)}
+            with self.assertRaisesRegex(ValueError,"exact admitted DAT"):
+                v.frame(region,MapPosition(2,0,0),size=(160,120))
+            path.write_bytes(raw[:-1]+b"x")
+            src._last=None
+            with self.assertRaisesRegex(ValueError,"lineage DAT identity"):
+                src.floor(2)
+
     def test_viewport_checks_all_planes_before_draw(self):
         src=self.fixture();w,h,digest,planes=src.floor(1)
         v=SourceMapViewport.__new__(SourceMapViewport)
