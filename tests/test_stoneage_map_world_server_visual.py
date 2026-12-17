@@ -33,4 +33,20 @@ class ServerVisualTest(unittest.TestCase):
             (root/"Nested"/"Map").write_bytes(raw[:-1]+b"\xff")
             with self.assertRaises(ValueError):ServerVillageViewportSource(root).verify_region(p)
 
+    def test_non_village_source_uses_exact_explicit_pin(self):
+        header=bytearray(44)
+        header[:6]=b"LS2MAP"
+        struct.pack_into(">H",header,6,4321)
+        struct.pack_into(">HH",header,40,2,1)
+        raw=bytes(header)+struct.pack(">4H",101,102,0,201)
+        digest=hashlib.sha256(raw).hexdigest()
+        p=EngineNeutralMapRegion(4321,2,1,0,0,1,0,(101,102),(0,201),None,
+                                 SERVER_LS2MAP_TWO_PLANE,EVENT_PLANE_SEPARATE,digest)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/"map").write_bytes(raw)
+            self.assertTrue(ServerVillageViewportSource(root,pins={4321:("map",(2,1),digest)}).verify_region(p))
+            with self.assertRaises(ValueError):
+                ServerVillageViewportSource(root).verify_region(p)
+
 if __name__=="__main__":unittest.main()
