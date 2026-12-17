@@ -45,6 +45,9 @@ def default_saves():
 
 def make_facade(a):
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    if getattr(a,"priority_ingress",False):
+        from tools.stoneage_map_world_priority_gate import extend_profile
+        profile=extend_profile(profile)
     initial_stone=load_initial_stone(a.setup)
     stack=Recovered25LocalRuntimeStack.from_verified_bundle(
         profile=profile,player_state_factory=lambda ordinal: player_state(ordinal,initial_stone=initial_stone),
