@@ -24,6 +24,7 @@ DATA=[
     "research/recovered/STONEAGE-MAP-SCENE-MODULE-04-955-ORIGINAL-DAT-4166-RD-PIXEL-INDEX-R1.json",
     "research/recovered/STONEAGE-MAP09-691-SOURCE-READY-SCENES-R1.json",
     "research/recovered/STONEAGE-MAP-WORLD-GAP-IMAGE-SOURCE-R8.json",
+    "research/recovered/STONEAGE-MAP-WORLD-EQUIVALENT-DUPLICATE-IMAGE-SOURCE-R1.json",
     "research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt"
 ]
 
