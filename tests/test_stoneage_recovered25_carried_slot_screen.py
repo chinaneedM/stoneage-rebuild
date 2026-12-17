@@ -46,6 +46,18 @@ class ScreenTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             summarize([])
 
+    def test_sale_cap_candidates_are_not_authorization(self):
+        from tools.stoneage_recovered25_carried_slot_screen import sale_cap_candidates
+        result=sale_cap_candidates(parse_disassembly("""
+00490000 <_NPC_SellNewItem>:
+  490000: cmp eax,0x186a0
+  490005: jge 490010
+  490010: ret
+"""))
+        self.assertEqual(result["candidate_count"],1)
+        self.assertEqual(result["windows"][0]["operand"],100000)
+        self.assertIsNone(result["verified_cap"])
+
     def test_wrong_binary_never_disassembled(self):
         with TemporaryDirectory() as d:
             p = Path(d) / "wrong.exe"

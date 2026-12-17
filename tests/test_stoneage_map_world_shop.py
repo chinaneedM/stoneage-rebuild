@@ -105,6 +105,27 @@ class ShopTests(unittest.TestCase):
         self.assertEqual(encode_local_runtime_session(before),raw)
         self.assertEqual(self.facade.coordinator.persistence.rows,{})
 
+    def test_sale_quote_only_current_owned_verified_item(self):
+        from tools.stoneage_singleplayer_domain import PlayerState, InventorySlot, InventoryItem, ItemTemplateId
+        from tools.stoneage_local_runtime_core import encode_local_runtime_session
+        named=replace(reference(names=True),normal_sell_rate=0.2,sell_type="OFFENCE")
+        before=replace(self.session,player_state=replace(self.session.player_state,
+                       character=PlayerState({"gold":130})))
+        out=named.purchase_at(self.facade,before,RECT,(1,0),0).session
+        raw=encode_local_runtime_session(out)
+        self.assertEqual(named.sale_quotes_at(self.facade,out,RECT,(1,0)),((0,0,"fixture 0",13),))
+        self.assertEqual(named.sale_quotes_at(self.facade,before,RECT,(1,0)),())
+        self.assertEqual(named.sale_quotes_at(self.facade,out,RECT,(-1,0)),())
+        self.assertEqual(replace(named,normal_sell_rate=None).sale_quotes_at(self.facade,out,RECT,(1,0)),())
+        self.assertEqual(replace(named,sell_type="DEFENCE").sale_quotes_at(self.facade,out,RECT,(1,0)),())
+        self.assertEqual(replace(named,source="INDEX_ONLY").sale_quotes_at(self.facade,out,RECT,(1,0)),())
+        slot=InventorySlot(0)
+        bad=replace(out,player_state=replace(out.player_state,
+                    inventory={slot:InventoryItem(slot,ItemTemplateId(0),{"name":"forged"})}))
+        self.assertEqual(named.sale_quotes_at(self.facade,bad,RECT,(1,0)),())
+        self.assertEqual(encode_local_runtime_session(out),raw)
+        self.assertEqual(self.facade.coordinator.persistence.rows,{})
+
     def test_all_displayed_prices_against_bounded_model_only(self):
         """17 verified rows; synthetic money and one test slot, no UI purchase."""
         from tools.stoneage_local_runtime_core import (

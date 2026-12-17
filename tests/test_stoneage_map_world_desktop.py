@@ -260,6 +260,27 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual(self.facade.continue_game(SAVE_KEY),after)
         self.assertFalse(a.dirty)
 
+    def test_sale_quote_after_purchase_does_not_mutate(self):
+        from tools.stoneage_singleplayer_domain import PlayerState
+        a=self._shop_app(names=True)
+        a.shop=replace(a.shop,normal_sell_rate=0.2,sell_type="OFFENCE")
+        p=a.session.player_state
+        fields=dict(p.character.fields)
+        fields["gold"]=130
+        a.session=replace(a.session,player_state=replace(p,character=PlayerState(fields)))
+        self.assertTrue(a.render())
+        a.save()
+        self._click_counter(a)
+        a.shop_table.selection_set("0")
+        a.shop_buy_button.invoke()
+        original,raw=a.session,self.store.load(SAVE_KEY)
+        with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as modal:
+            a.shop_sale_quote_button.invoke()
+            self.assertIn("13 石币",modal.call_args.args[1])
+            self.assertIn("暂不执行出售",modal.call_args.args[1])
+        self.assertIs(a.session,original)
+        self.assertEqual(self.store.load(SAVE_KEY),raw)
+
     def test_shop_detail_button_reads_selected_offer_without_mutation(self):
         from tools.stoneage_map_world_shop import COUNTER
         a = self._shop_app()

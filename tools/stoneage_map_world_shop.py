@@ -16,12 +16,12 @@ from zipfile import ZipFile
 
 from PIL import Image
 
-from tools.stoneage_item_shop_model import buy_unit_price
+from tools.stoneage_item_shop_model import buy_unit_price, ShopItem, sell_whitelisted, sell_unit_price
 from tools.stoneage_map_collision_model import CHARACTER
 from tools.stoneage_preserved_item_shop_r44 import INDEX, arg_fields, inventory_tokens, parse_items
 from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
 from tools.stoneage_scene14_room_shop import IDS, MEMBERS, blocks
-from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_singleplayer_domain import MapPosition, InventorySlot
 from tools.stoneage_rules01_shop_gate_reference import BoundedOrdinaryShopOffer
 
 SHOP = MapPosition(1001, 17, 13)
@@ -89,6 +89,8 @@ class ShopReference:
     buy_rate: float
     source: str
     image: Image.Image | None = field(default=None, compare=False, repr=False)
+    normal_sell_rate: float | None = None
+    sell_type: str | None = None
 
     def visible(self, facade, session, rectangle):
         x1, y1, x2, y2 = rectangle
@@ -132,6 +134,35 @@ class ShopReference:
                        "raw_six":list(row.raw_six)},
             base_cost=row.raw_cost, buy_rate=self.buy_rate, usable_slot_count=CARRIED_SLOTS)
         return facade.purchase_reference_offer(session, offer)
+
+    def sale_quotes_at(self, facade, session, rectangle, facing):
+        """Read-only quotes for owned instances of the verified 17 stock rows.
+        No arbitrary item metadata, no quantity/stack inference, no gold mutation.
+        A quote is not approval to sell (compiled gold cap remains unverified).
+        """
+        if (not self.rows_at(facade,session,rectangle,facing)
+                or self.source not in ("ITEMSET","SCENE14")
+                or self.normal_sell_rate!=0.2 or self.sell_type!="OFFENCE"):
+            return ()
+        verified={r.item_id:r for r in _numeric_rows()}
+        offered={r.item_id:r for r in self.stock}
+        quotes=[]
+        for slot,item in sorted(session.player_state.inventory.items()):
+            if not isinstance(slot,InventorySlot) or slot!=item.slot or not 0<=slot.value<CARRIED_SLOTS:
+                continue
+            row=offered.get(item.template_id.value)
+            if row is None or not row.name or replace(row,name=None)!=verified.get(row.item_id):
+                continue
+            expected={"name":row.name,"image_alias":row.image_alias,
+                      "source_row_sha256":row.source_row_sha256,"raw_type":row.raw_type,
+                      "raw_level":row.raw_level,"raw_six":list(row.raw_six)}
+            if dict(item.view)!=expected:
+                continue
+            template=ShopItem(row.item_id,row.raw_type,row.raw_cost)
+            if sell_whitelisted(template,limit_item_types=(self.sell_type,)):
+                quotes.append((slot.value,row.item_id,row.name,sell_unit_price(
+                    row.raw_cost,normal_sell_rate=self.normal_sell_rate)))
+        return tuple(quotes)
 
 
 def stock_detail_text(row, buy_rate):
@@ -253,4 +284,7 @@ def load_first_shop(npc_dir, client_dat_dir, *, private_pack=None):
     if table is not None:
         stock = _with_names(stock, table)
     return ShopReference(_text(selected[0]["name"]), _text(fields["main_msg"]),
-                         stock, float(fields["buy_rate"]), source, image)
+                         stock, float(fields["buy_rate"]), source, image,
+                         normal_sell_rate=(0.2 if fields.get("sell_rate")==b"0.2" and
+                            fields.get("special_item")==b"" and fields.get("limititemno")==b"" else None),
+                         sell_type=("OFFENCE" if fields.get("limititemtype")==b"OFFENCE" else None))
