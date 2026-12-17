@@ -38,7 +38,7 @@ def placements(region):
 
 class SourceMapViewport:
     """Reuse the pinned private pixel reader; cache admitted images in memory."""
-    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, server_map_root: Path | None = None, world_gap: Path | None = None):
+    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, server_map_root: Path | None = None, world_gap: Path | None = None, client_dat_dir: Path | None = None):
         if (tiles is None) == (map09 is None):
             raise ValueError("select exactly one qualified pixel source")
         if village_exit is not None and map09 is None:
@@ -49,10 +49,10 @@ class SourceMapViewport:
         self.images={}
         self.records={}
         self.actor=ActorPreview(actor_preview) if actor_preview is not None else None
-        if (village1000 is not None or village3000 is not None or village_all is not None or server_map_root is not None or world_gap is not None) and map09 is None:
+        if (village1000 is not None or village3000 is not None or village_all is not None or server_map_root is not None or world_gap is not None or client_dat_dir is not None) and map09 is None:
             raise ValueError("server visual bridge requires MAP09")
         self.server_visual=ServerVillageViewportSource(server_map_root,pins=canonical_server_pins()) if server_map_root is not None else None
-        self.map09=Map09RuntimeSource(map09,village_exit=village_exit,village1000=village1000,village3000=village3000,village_all=village_all,world_gap=world_gap) if map09 is not None else None
+        self.map09=Map09RuntimeSource(map09,village_exit=village_exit,village1000=village1000,village3000=village3000,village_all=village_all,world_gap=world_gap,client_dat_dir=client_dat_dir) if map09 is not None else None
 
     def set_actor_pose(self,key,index):
         if self.actor is not None:self.actor.pose(key,index)
@@ -72,12 +72,15 @@ class SourceMapViewport:
         server=p.source_kind==SERVER_LS2MAP_TWO_PLANE
         server_visual=getattr(self,"server_visual",None)
         partial=server or (source is not None and source.supports_partial_floor(p.floor_id))
+        pin=self.pins.get(name)
+        if pin is None and source is not None:
+            pin=source.supplemental_dat_pin(p.floor_id)
         if server:
             if server_visual is None or source is None:
                 raise ValueError("server layout visual source unavailable")
         elif p.source_kind!=CLIENT_DAT_THREE_PLANE or (
-                (name not in self.ready and not partial) or name not in self.pins or
-                p.payload_sha256!=self.pins[name][1]):
+                (name not in self.ready and not partial) or pin is None or
+                p.payload_sha256!=pin[1]):
             raise ValueError("floor lacks exact admitted DAT and TW1 image crosswalk")
         if region.provenance.get("payload_sha256")!=p.payload_sha256:
             raise ValueError("region provenance mismatch")

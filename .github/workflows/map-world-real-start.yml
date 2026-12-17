@@ -21,6 +21,9 @@ on:
       - 'tools/stoneage_recovered25_carried_slot_screen.py'
       - 'tests/test_stoneage_recovered25_carried_slot_screen.py'
       - 'tools/stoneage_map_world_gap_assets.py'
+      - 'tools/stoneage_map09_runtime_source.py'
+      - 'tools/stoneage_map_world_viewport.py'
+      - 'tests/test_stoneage_map09_runtime_source.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-GAP-IMAGE-SOURCE-R8.json'
       - '.github/workflows/map-world-real-start.yml'
   workflow_dispatch:
