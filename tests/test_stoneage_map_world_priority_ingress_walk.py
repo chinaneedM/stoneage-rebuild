@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace as N
-from tools.stoneage_map_world_priority_ingress_walk import floor_route,search_approach
+from tools.stoneage_map_world_priority_ingress_walk import floor_route,search_approach,search_long_outbound
 from tools.stoneage_singleplayer_domain import MapPosition
 class PriorityIngressWalkTest(unittest.TestCase):
     def test_graph_does_not_use_conditional_or_inactive(self):
@@ -23,4 +23,27 @@ class PriorityIngressWalkTest(unittest.TestCase):
         self.assertEqual(result.player_position,target)
         self.assertNotIn(MapPosition(1,1,0),path)
         self.assertEqual(search_approach(Facade(),start,(2,0,2,0),1)[3],"SEARCH_BOUND_REACHED")
+    def test_weighted_long_route_uses_real_step_and_exact_warp(self):
+        goal=MapPosition(1,50,50)
+        end=MapPosition(2,3,4)
+        edge=N(source=goal,destination=end,active=True,time_token=None)
+        t=N(legacy_warps=[edge],is_valid_position=lambda p:0<=p.x<=60 and 0<=p.y<=60,
+            active_warp_at=lambda p:edge if p==goal else None)
+        class Facade:
+            coordinator=N(topology=t)
+            def move_one_cell(self,state,*,destination):
+                p=state.player_position
+                self.assert_adjacent(p,destination)
+                if destination==goal:
+                    return N(resolution=N(moved=True,warp_triggered=True,encounter_suppressed=True),
+                             session=N(player_position=end))
+                return N(resolution=N(moved=True,warp_triggered=False),session=N(player_position=destination))
+            def assert_adjacent(self,p,q):
+                assert p.floor_id==q.floor_id and max(abs(p.x-q.x),abs(p.y-q.y))==1
+        result,path,expanded,status=search_long_outbound(Facade(),N(player_position=MapPosition(1,0,0)),2,100)
+        self.assertEqual(status,"REACHED")
+        self.assertEqual(result.player_position,end)
+        self.assertEqual(len(path),50)
+        self.assertLessEqual(expanded,50)
+        self.assertEqual(search_long_outbound(Facade(),N(player_position=MapPosition(1,0,0)),3,100)[3],"NO_ACTIVE_EDGE")
 if __name__=="__main__":unittest.main()
