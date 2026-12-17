@@ -178,6 +178,57 @@ def replay_shop_count(raw):
             "stale_invalid_count_can_differ_from_minus_one_allocator":True}
 
 
+def replay_sale_cap(raw):
+    """Execute the exact helper and the sale price/cap branch in isolation."""
+    if (len(raw),hashlib.sha256(raw).hexdigest())!=(EXE_BYTES,EXE_EXPECTED_SHA):
+        raise ValueError("recovered25 executable identity mismatch")
+    from unicorn import UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,Uc
+    from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP
+    base,rows=sections(raw)
+    end=max(max(rva+size for _,rva,size,_,_ in rows),0x6c63f4-base)
+    scratch=0x20000000
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+    cpu.mem_map(base,(end+4095)&~4095)
+    for _,rva,size,ptr,_ in rows:
+        if size:
+            cpu.mem_write(base+rva,raw[ptr:ptr+size])
+    cpu.mem_map(scratch,0x20000)
+    character,stack,frame,sentinel=scratch+0x1000,scratch+0x11000,scratch+0x10000,scratch+0x1f000
+    def put(addr,value):
+        cpu.mem_write(addr,struct.pack("<I",value&0xffffffff))
+    put(0x6c63f0,character)
+    cases=0
+    for n in range(6):
+        put(character+0x24a4+0x140,n)
+        put(stack,sentinel)
+        put(stack+4,1)
+        cpu.reg_write(UC_X86_REG_ESP,stack)
+        cpu.emu_start(0x433c40,sentinel,count=100)
+        cap=1_000_000+1_800_000*n
+        if cpu.reg_read(UC_X86_REG_EIP)!=sentinel or cpu.reg_read(UC_X86_REG_EAX)!=cap:
+            raise AssertionError("compiled wallet formula mismatch")
+        for price,gold in ((13,cap-14),(13,cap-13),(13,cap-12),(-1,0)):
+            put(frame-0x8228,gold)
+            put(frame-0x822c,cap)
+            cpu.reg_write(UC_X86_REG_EBP,frame)
+            cpu.reg_write(UC_X86_REG_EAX,price&0xffffffff)
+            hits=[]
+            def stop(_cpu,addr,size,_):
+                if addr in (0x49e298,0x49e331):
+                    hits.append(addr)
+                    cpu.emu_stop()
+            hook=cpu.hook_add(UC_HOOK_CODE,stop)
+            cpu.emu_start(0x49e27f,0x49e332,count=30)
+            cpu.hook_del(hook)
+            want=0x49e331 if price!=-1 and gold+price<cap else 0x49e298
+            if hits!=[want]:
+                raise AssertionError("compiled sale cap branch mismatch")
+            cases+=1
+    return {"wallet_formula_cases":6,"sale_cap_branch_cases":cases,
+            "wallet_offset_semantics":"DESCENDANT_EXACT_FORMULA_CORRESPONDENCE",
+            "native_sale_mutation_replayed":False}
+
+
 def shop_count_trace(path):
     """Exact bounded loop trace for subsequent dataflow review, not execution."""
     decoded = subprocess.check_output(["objdump","-d","-Mintel","--no-show-raw-insn",
@@ -198,6 +249,7 @@ def main():
     raw=args.exe.read_bytes()
     report=replay(raw)
     report.update(replay_shop_count(raw))
+    report.update(replay_sale_cap(raw))
     report["shop_count_loop_trace"]=shop_count_trace(args.exe)
     print(json.dumps(report,sort_keys=True))
 

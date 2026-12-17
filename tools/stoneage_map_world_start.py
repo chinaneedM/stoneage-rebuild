@@ -36,6 +36,8 @@ def player_state(_ordinal, *, initial_stone):
     if type(initial_stone) is not int or initial_stone<=0:
         raise ValueError("verified initial Stone required for new reference character")
     fields["gold"]=initial_stone
+    # New reference character, never retroactively fill missing legacy fields.
+    fields["transmigrations"]=0
     return PersistentPlayerState(character=PlayerState(MappingProxyType(fields)))
 
 def default_saves():

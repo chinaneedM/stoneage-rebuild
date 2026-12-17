@@ -16,12 +16,13 @@ from zipfile import ZipFile
 
 from PIL import Image
 
-from tools.stoneage_item_shop_model import buy_unit_price, ShopItem, sell_whitelisted, sell_unit_price
+from tools.stoneage_item_shop_model import buy_unit_price, ShopItem, sell_whitelisted, sell_unit_price, simulate_sale
 from tools.stoneage_map_collision_model import CHARACTER
 from tools.stoneage_preserved_item_shop_r44 import INDEX, arg_fields, inventory_tokens, parse_items
 from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
 from tools.stoneage_scene14_room_shop import IDS, MEMBERS, blocks
-from tools.stoneage_singleplayer_domain import MapPosition, InventorySlot
+from tools.stoneage_singleplayer_domain import MapPosition, InventorySlot, PlayerState
+from tools.stoneage_singleplayer_persistence import encode_persistent_state, decode_persistent_state
 from tools.stoneage_rules01_shop_gate_reference import BoundedOrdinaryShopOffer
 
 SHOP = MapPosition(1001, 17, 13)
@@ -50,6 +51,18 @@ CAPACITY_RECEIPT = "recovered25:49717077491:153151318246:40-allocator-fixtures"
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
+
+
+def wallet_cap(session):
+    """Exact mixed25 formula; semantic correspondence from fixed descendant source.
+    Bound the current reference model to explicitly recorded 0..5 trans counts.
+    Unknown old character fields never receive an assumed zero.
+    """
+    character=session.player_state.character
+    n=None if character is None else character.fields.get("transmigrations")
+    if type(n) is not int or not 0<=n<=5:
+        return None
+    return 1_000_000+1_800_000*n
 
 
 def distance(p, q):
@@ -138,7 +151,7 @@ class ShopReference:
     def sale_quotes_at(self, facade, session, rectangle, facing):
         """Read-only quotes for owned instances of the verified 17 stock rows.
         No arbitrary item metadata, no quantity/stack inference, no gold mutation.
-        A quote is not approval to sell (compiled gold cap remains unverified).
+        A quote alone is not approval to sell; current state must be rechecked.
         """
         if (not self.rows_at(facade,session,rectangle,facing)
                 or self.source not in ("ITEMSET","SCENE14")
@@ -163,6 +176,35 @@ class ShopReference:
                 quotes.append((slot.value,row.item_id,row.name,sell_unit_price(
                     row.raw_cost,normal_sell_rate=self.normal_sell_rate)))
         return tuple(quotes)
+
+    def sell_at(self,facade,session,rectangle,facing,slot_index):
+        """Source-bound normal sale of exactly one owned first-counter item.
+        Clone before mutation; use existing model, no bank overflow or special sale.
+        """
+        require(type(slot_index) is int and 0<=slot_index<CARRIED_SLOTS,"无效背包位置")
+        quote=next((q for q in self.sale_quotes_at(facade,session,rectangle,facing)
+                    if q[0]==slot_index),None)
+        require(quote is not None,"商品或商店已不可用")
+        cap=wallet_cap(session)
+        require(cap is not None,"转生次数未记录或超出当前验证范围")
+        state=session.player_state
+        gold=state.character.fields.get("gold")
+        require(type(gold) is int and 0<=gold<cap,"随身石币状态不可用")
+        require(all(isinstance(s,InventorySlot) and s==v.slot and
+                    0<=s.value<CARRIED_SLOTS for s,v in state.inventory.items()),
+                "背包状态超出验证范围")
+        row=next(r for r in self.stock if r.item_id==quote[1])
+        result=simulate_sale(item=ShopItem(row.item_id,row.raw_type,row.raw_cost),
+            sell_quantity=1,current_gold=gold,max_gold=cap,whitelisted=True,
+            normal_sell_rate=self.normal_sell_rate)
+        if not result["success"]:
+            return session,result["reason"]
+        require(result["item_instance_deleted"] and result["proceeds"]==quote[3],
+                "出售结果与原报价不一致")
+        copy=decode_persistent_state(encode_persistent_state(state))
+        del copy.inventory[InventorySlot(slot_index)]
+        copy.character=PlayerState({**copy.character.fields,"gold":result["gold_after"]})
+        return replace(session,player_state=copy),"sold"
 
 
 def stock_detail_text(row, buy_rate):

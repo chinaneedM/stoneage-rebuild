@@ -154,6 +154,7 @@ def verify_counter_click(facade, session, shop, viewport):
         gold=session.player_state.character.fields.get("gold")
         row=next((r for r in shop.stock if type(gold) is int and r.raw_cost<=gold),None)
         purchased=False
+        sold=False
         if shop.source!="INDEX_ONLY" and row is not None:
             from tools.stoneage_singleplayer_domain import InventorySlot
             require(not session.player_state.inventory,"fresh shop purchase fixture is not empty")
@@ -169,9 +170,23 @@ def verify_counter_click(facade, session, shop, viewport):
             require(not session.player_state.inventory and session.player_state.character.fields["gold"]==gold,
                     "source purchase mutated input")
             purchased=True
+            # Exercise the same live sell callback; no synthetic gold or trans count.
+            from unittest.mock import patch
+            quotes=shop.sale_quotes_at(facade,app.session,
+                app.frame_receipt["local_reference_rectangle"],DIRECTIONS[app.pose_key])
+            if quotes:
+                slot,_,_,proceeds=quotes[0]
+                with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=slot+1):
+                    app.shop_sale_quote_button.invoke()
+                require(not app.session.player_state.inventory and
+                        app.session.player_state.character.fields["gold"]==gold-row.raw_cost+proceeds,
+                        "actual source sale mismatch")
+                facade.save_game("shop-sale-smoke",app.session)
+                require(facade.continue_game("shop-sale-smoke")==app.session,"actual sale save reopen")
+                sold=True
         app._close_classic_menu()
         require(app.shop_table is None and not table.winfo_exists(), "counter close failed")
-        return purchased
+        return purchased,sold
     finally:
         root.destroy()
 
@@ -228,9 +243,9 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 "shop occupancy, names or reference prices")
         return rows
     before = inspect_counter(facade, near)
-    purchased = False
+    purchased = sold = False
     if check_tk:
-        purchased = verify_counter_click(facade, near, shop, viewport)
+        purchased,sold = verify_counter_click(facade, near, shop, viewport)
     restored=reopened.continue_game(key)
     require(restored==near and reopened.save_revision(key)==revision,
             "shop room disk reopen mismatch")
@@ -257,4 +272,4 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 private_counter_image_verified=shop.image is not None,
                 synthetic_background=check_tk and viewport is None,
                 private_viewports_verified=viewport is not None,
-                shop_window_verified=check_tk,transaction_verified=purchased)
+                shop_window_verified=check_tk,transaction_verified=purchased,sale_verified=sold)
