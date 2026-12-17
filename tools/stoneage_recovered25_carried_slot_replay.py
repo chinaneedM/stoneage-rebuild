@@ -229,6 +229,76 @@ def replay_sale_cap(raw):
             "native_sale_mutation_replayed":False}
 
 
+# Return blocks verified in the same-carrier ITEM_getEquipPlace screen.
+EQUIP_RETURNS = {0x4f9ac0:-1, 0x4f9aea:2, 0x4f9af1:3,
+                 0x4f9af8:0, 0x4f9afc:1}
+
+def equip_place_fixtures():
+    # The 20 jump-table entries, out-of-range category, unused item, -1 item.
+    yield from ((0,1,t) for t in range(20))
+    yield 0,1,-1
+    yield 0,1,20
+    yield 0,1,21
+    yield 0,0,1
+    yield -1,1,1
+
+def replay_equip_place(raw):
+    """Exact compiled type->place selector, not full equip eligibility or mutation."""
+    if (len(raw),hashlib.sha256(raw).hexdigest())!=(EXE_BYTES,EXE_EXPECTED_SHA):
+        raise ValueError("recovered25 executable identity mismatch")
+    from unicorn import UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,Uc
+    from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ESP,UC_X86_REG_EIP
+    base,rows=sections(raw)
+    end=max(max(rva+size for _,rva,size,_,_ in rows),0x61b654-base)
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+    cpu.mem_map(base,(end+4095)&~4095)
+    for _,rva,size,ptr,_ in rows:
+        if size:
+            cpu.mem_write(base+rva,raw[ptr:ptr+size])
+    scratch=0x20000000
+    cpu.mem_map(scratch,0x10000)
+    item,stack,sentinel=scratch+0x1000,scratch+0x8000,scratch+0xf000
+    def put(addr,value):
+        cpu.mem_write(addr,struct.pack("<I",value&0xffffffff))
+    def read(addr):
+        return struct.unpack("<I",cpu.mem_read(addr,4))[0]
+    targets=[read(0x5a4d40+t*4) for t in range(20)]
+    if not all(a in EQUIP_RETURNS for a in targets):
+        raise AssertionError("unexpected compiled equipment jump target")
+    put(0x61b650,1)
+    put(0x61b640,item)
+    cases=[]
+    def guard(_cpu,addr,size,_):
+        if not 0x4f9a70<=addr<0x4f9b03:
+            raise AssertionError(f"equipment selector escaped scope: {addr:#x}")
+    cpu.hook_add(UC_HOOK_CODE,guard)
+    for index,used,category in equip_place_fixtures():
+        put(item,used)
+        put(item+0x10,category)
+        before=bytes(cpu.mem_read(item,0x784))
+        put(stack,sentinel)
+        put(stack+4,202)
+        put(stack+8,index)
+        cpu.reg_write(UC_X86_REG_ESP,stack)
+        cpu.emu_start(0x4f9a70,sentinel,count=100)
+        want=EQUIP_RETURNS[targets[category]] if index==0 and used and 0<=category<20 else -1
+        actual=struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0]
+        if cpu.reg_read(UC_X86_REG_EIP)!=sentinel or actual!=want:
+            raise AssertionError("compiled equipment selector disagrees with return block")
+        if bytes(cpu.mem_read(item,0x784))!=before:
+            raise AssertionError("equipment selector mutated synthetic item")
+        cases.append([index,used,category,actual])
+    # A first-counter type-1 weapon is the initial material target.
+    if cases[1][-1]!=2:
+        raise AssertionError("type-1 weapon place differs from descendant hypothesis")
+    return {"equip_place_fixture_cases":len(cases),
+            "equip_place_results":cases,
+            "equip_place_jump_targets":[hex(a) for a in targets],
+            "equip_place_verified":True,
+            "equip_eligibility_verified":False,
+            "equip_mutation_replayed":False,
+            "equipment_parameter_recompute_verified":False}
+
 def shop_count_trace(path):
     """Exact bounded loop trace for subsequent dataflow review, not execution."""
     decoded = subprocess.check_output(["objdump","-d","-Mintel","--no-show-raw-insn",
@@ -250,6 +320,7 @@ def main():
     report=replay(raw)
     report.update(replay_shop_count(raw))
     report.update(replay_sale_cap(raw))
+    report.update(replay_equip_place(raw))
     report["shop_count_loop_trace"]=shop_count_trace(args.exe)
     print(json.dumps(report,sort_keys=True))
 
