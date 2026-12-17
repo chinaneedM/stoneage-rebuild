@@ -1,0 +1,235 @@
+{
+  "schema": "stoneage.map-world.equivalent-duplicate-receipt.r1",
+  "source_head": "035eb2a15da42c848c746eff52abebe1a0cfe480",
+  "run_id": 50081756706,
+  "job_id": 154404116084,
+  "checks_passed": 5,
+  "audit": {
+    "admitted_new_aliases": 0,
+    "cross_version_equivalence_verified": false,
+    "native_selector_verified": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "alias": 8326,
+        "candidates": [
+          {
+            "bitmap": 3571,
+            "candidate_png_sha256": "a0053478dec10b0eddbd5bb8832d38f681a6e1f06fd95f807b7d3f684c0dee86",
+            "exact_RD_geometry_reference_matches": [
+              "TW10",
+              "CN50"
+            ],
+            "height": 47,
+            "index": 3571,
+            "indices_sha256": "d65f963565e00953e84d2a2cbd4e2dc12ae6993d7c29f61d7b37c144fb4d24e9",
+            "nonstorage_record_sha256": "25373ce134809a0ba1aa16ffdbef655d85d236c1e46188544ebc46b352c898f8",
+            "rd_sha256": "73a74eaad49a0c6239b595c564cc401551cafd4afd7e4bc6a6353c426f39708f",
+            "record_sha256": "7371dbb7babfd81fd4394f9b4fc7b602347419a876539ebe1b7ef1b02ab767e7",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          },
+          {
+            "bitmap": 3574,
+            "candidate_png_sha256": "a0053478dec10b0eddbd5bb8832d38f681a6e1f06fd95f807b7d3f684c0dee86",
+            "exact_RD_geometry_reference_matches": [
+              "TW10",
+              "CN50"
+            ],
+            "height": 47,
+            "index": 3574,
+            "indices_sha256": "d65f963565e00953e84d2a2cbd4e2dc12ae6993d7c29f61d7b37c144fb4d24e9",
+            "nonstorage_record_sha256": "25373ce134809a0ba1aa16ffdbef655d85d236c1e46188544ebc46b352c898f8",
+            "rd_sha256": "73a74eaad49a0c6239b595c564cc401551cafd4afd7e4bc6a6353c426f39708f",
+            "record_sha256": "cff6687f069f8c0ab77f04ead72c953ea388ebe38395ee9ccdf8edc2f8de16fa",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "cross_version_reference_status": {
+          "CN50": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE",
+          "TW10": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE"
+        },
+        "relation": "PIXELS_AND_NONSTORAGE_FIELDS_EQUIVALENT"
+      },
+      {
+        "alias": 8327,
+        "candidates": [
+          {
+            "bitmap": 3572,
+            "candidate_png_sha256": "e462be0a485d3ca4adc89f48f3196a2225069a6283ad1ef4076e1cf34af4a178",
+            "exact_RD_geometry_reference_matches": [
+              "TW10",
+              "CN50"
+            ],
+            "height": 47,
+            "index": 3572,
+            "indices_sha256": "0659fd61737d269a975bec68b7bd8ed63f7d04afb4f6bd0566503483686a5f0a",
+            "nonstorage_record_sha256": "a7b433d038c1e3f5695e4835c59f27f582670640aa66fba31ff6aede018a9869",
+            "rd_sha256": "860e1966893cb2559984ab0179c92a0c0b85fbcd1f56260dff185ca9259bfc98",
+            "record_sha256": "0010322c60772c796407b5b9ff7da939a67dac63528a502775e62c68464ec085",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          },
+          {
+            "bitmap": 3575,
+            "candidate_png_sha256": "e462be0a485d3ca4adc89f48f3196a2225069a6283ad1ef4076e1cf34af4a178",
+            "exact_RD_geometry_reference_matches": [
+              "TW10",
+              "CN50"
+            ],
+            "height": 47,
+            "index": 3575,
+            "indices_sha256": "0659fd61737d269a975bec68b7bd8ed63f7d04afb4f6bd0566503483686a5f0a",
+            "nonstorage_record_sha256": "a7b433d038c1e3f5695e4835c59f27f582670640aa66fba31ff6aede018a9869",
+            "rd_sha256": "860e1966893cb2559984ab0179c92a0c0b85fbcd1f56260dff185ca9259bfc98",
+            "record_sha256": "463706a6a9991ce947c03baa4a051f32361f07a8e0b5e029c559421aecfc9933",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "cross_version_reference_status": {
+          "CN50": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE",
+          "TW10": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE"
+        },
+        "relation": "PIXELS_AND_NONSTORAGE_FIELDS_EQUIVALENT"
+      },
+      {
+        "alias": 8328,
+        "candidates": [
+          {
+            "bitmap": 3573,
+            "candidate_png_sha256": "bb50cc18c197060ff76dd4a8afc451ae913663d23a9183343b4a0b3286a219cf",
+            "exact_RD_geometry_reference_matches": [
+              "TW10",
+              "CN50"
+            ],
+            "height": 47,
+            "index": 3573,
+            "indices_sha256": "467a3142ecf61ba92768a4cfcf6009908311c553827f161c175342f611068fab",
+            "nonstorage_record_sha256": "b6bc30c3a79fe99eb36610ca107324622a0574d0d72877aabbb4c3b14adc9882",
+            "rd_sha256": "d2e0b8f02ab6748599aed82f11d9b6eb321d8ae22d24f81fe3b13495de014df8",
+            "record_sha256": "2610f695696d0fa524c57c46d590b4963f00d78312d4c3ccb34cd1e3fd28dc20",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          },
+          {
+            "bitmap": 3576,
+            "candidate_png_sha256": "bb50cc18c197060ff76dd4a8afc451ae913663d23a9183343b4a0b3286a219cf",
+            "exact_RD_geometry_reference_matches": [
+              "TW10",
+              "CN50"
+            ],
+            "height": 47,
+            "index": 3576,
+            "indices_sha256": "467a3142ecf61ba92768a4cfcf6009908311c553827f161c175342f611068fab",
+            "nonstorage_record_sha256": "b6bc30c3a79fe99eb36610ca107324622a0574d0d72877aabbb4c3b14adc9882",
+            "rd_sha256": "d2e0b8f02ab6748599aed82f11d9b6eb321d8ae22d24f81fe3b13495de014df8",
+            "record_sha256": "1b4606133447c6354d1dca52a9634817b4768dfeff5c411c24e3980ede321037",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "cross_version_reference_status": {
+          "CN50": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE",
+          "TW10": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE"
+        },
+        "relation": "PIXELS_AND_NONSTORAGE_FIELDS_EQUIVALENT"
+      },
+      {
+        "alias": 10651,
+        "candidates": [],
+        "cross_version_reference_status": {
+          "CN50": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE",
+          "TW10": "ABSENT_FROM_SAVED_EFFECTIVE_ALIAS_INDEX"
+        },
+        "relation": "ABSENT_FROM_THIS_SOURCE"
+      },
+      {
+        "alias": 10681,
+        "candidates": [],
+        "cross_version_reference_status": {
+          "CN50": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE",
+          "TW10": "ABSENT_FROM_SAVED_EFFECTIVE_ALIAS_INDEX"
+        },
+        "relation": "ABSENT_FROM_THIS_SOURCE"
+      },
+      {
+        "alias": 15402,
+        "candidates": [],
+        "cross_version_reference_status": {
+          "CN50": "ABSENT_FROM_SAVED_EFFECTIVE_ALIAS_INDEX",
+          "TW10": "ABSENT_FROM_SAVED_EFFECTIVE_ALIAS_INDEX"
+        },
+        "relation": "ABSENT_FROM_THIS_SOURCE"
+      },
+      {
+        "alias": 15404,
+        "candidates": [],
+        "cross_version_reference_status": {
+          "CN50": "ABSENT_FROM_SAVED_EFFECTIVE_ALIAS_INDEX",
+          "TW10": "ABSENT_FROM_SAVED_EFFECTIVE_ALIAS_INDEX"
+        },
+        "relation": "ABSENT_FROM_THIS_SOURCE"
+      },
+      {
+        "alias": 15999,
+        "candidates": [
+          {
+            "bitmap": 232707,
+            "candidate_png_sha256": "f683260119ca2628595689f650dd6699f4c76ebe670ca676d3d7d6571e879e24",
+            "exact_RD_geometry_reference_matches": [
+              "CN50"
+            ],
+            "height": 48,
+            "index": 232707,
+            "indices_sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293",
+            "nonstorage_record_sha256": "ac1a004907a74213298315f21617465572ce3f0583a9737cdf86595954026dc4",
+            "rd_sha256": "62035d480ac7fb2d9fca57f033a108c0bfe9f9bf3ced783dbee245c3be4be370",
+            "record_sha256": "780b8034b2c70907798308685838a38f64ccabacdd83218332ed380bf313204f",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          },
+          {
+            "bitmap": 233110,
+            "candidate_png_sha256": "f683260119ca2628595689f650dd6699f4c76ebe670ca676d3d7d6571e879e24",
+            "exact_RD_geometry_reference_matches": [
+              "CN50"
+            ],
+            "height": 48,
+            "index": 233110,
+            "indices_sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293",
+            "nonstorage_record_sha256": "ac1a004907a74213298315f21617465572ce3f0583a9737cdf86595954026dc4",
+            "rd_sha256": "62035d480ac7fb2d9fca57f033a108c0bfe9f9bf3ced783dbee245c3be4be370",
+            "record_sha256": "fb720933c71df9cc0070c84b08120289c68c99c4f24538b371540ff0715c103f",
+            "status": "strict",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "cross_version_reference_status": {
+          "CN50": "CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE",
+          "TW10": "ABSENT_FROM_SAVED_EFFECTIVE_ALIAS_INDEX"
+        },
+        "relation": "PIXELS_AND_NONSTORAGE_FIELDS_EQUIVALENT"
+      }
+    ],
+    "schema": "stoneage.map-world.residual-physical-identity.r1",
+    "source_pins_verified": true
+  }
+}

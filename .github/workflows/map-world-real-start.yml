@@ -21,6 +21,8 @@ on:
       - 'tools/stoneage_recovered25_carried_slot_screen.py'
       - 'tests/test_stoneage_recovered25_carried_slot_screen.py'
       - 'tools/stoneage_map_world_gap_assets.py'
+      - 'tools/stoneage_map_world_residual_physical.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-EQUIVALENT-DUPLICATE-IMAGE-SOURCE-R1.json'
       - 'tools/stoneage_map09_runtime_source.py'
       - 'tools/stoneage_map_world_viewport.py'
       - 'tests/test_stoneage_map09_runtime_source.py'
@@ -141,7 +143,7 @@ jobs:
           done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
           test -n "$P"
           xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk
-          python -m tools.stoneage_map_world_gap_assets --adrn "$A" --real "$R" --palette "$P" --output /tmp/sa25/world-gap-private.zip
+          python -m tools.stoneage_map_world_gap_assets --adrn "$A" --real "$R" --palette "$P" --output /tmp/sa25/world-gap-private.zip --include-equivalent
           rm /tmp/sa25/world-gap-private.zip
       - name: Screen exact same-carrier compiled shop slots (derived only)
         run: |
