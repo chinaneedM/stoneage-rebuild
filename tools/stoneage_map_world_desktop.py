@@ -90,7 +90,19 @@ def inventory_reference_text(session):
     if not state.inventory:
         lines.append("当前角色尚未持有道具")
     lines.append("")
-    lines.append("当前存档只读参考；容量、装备与使用规则尚未接入")
+    lines.append("装备栏 · 五位置参考")
+    from tools.stoneage_singleplayer_domain import EquipmentSlot
+    labels=("头部","身体","武器","饰品一","饰品二")
+    for i,label in enumerate(labels):
+        item=state.equipment.get(EquipmentSlot(i))
+        if item is None:
+            lines.append(label+"  空")
+        else:
+            name=item.view.get("name")
+            display=" ".join(name.split()) if isinstance(name,str) else ""
+            lines.append(f"{label}  {display+'  ' if display else ''}ID {item.template_id.value}")
+    lines.append("")
+    lines.append("当前存档只读参考；穿戴、卸下及属性重算尚未开放")
     return "\n".join(lines)
 
 

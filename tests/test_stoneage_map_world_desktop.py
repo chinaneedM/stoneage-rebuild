@@ -949,6 +949,16 @@ class DesktopTest(unittest.TestCase):
         self.assertIn("石币 65",view)
         self.assertIn("第 5 格  fixture  ID 0",view)
         self.assertIn("已占用物品栏 1 格",view)
+        self.assertIn("武器  空",view)
+        from tools.stoneage_singleplayer_domain import EquipmentSlot, EquippedItem
+        eslot=EquipmentSlot(2)
+        equipped=replace(snapshot,player_state=replace(snapshot.player_state,
+            equipment={eslot:EquippedItem(eslot,ItemTemplateId(0),{"name":"weapon fixture"})}))
+        view=inventory_reference_text(equipped)
+        self.assertIn("第 5 格  fixture  ID 0",view)
+        self.assertIn("武器  weapon fixture  ID 0",view)
+        self.assertIn("头部  空",view)
+        self.assertIn("穿戴、卸下及属性重算尚未开放",view)
         self.assertEqual(self.store.load(SAVE_KEY),before)
         self.assertFalse(a.dirty)
         self.assertNotEqual(a.session,snapshot)
