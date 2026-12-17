@@ -771,6 +771,8 @@ class MapWorldDesktop:
         receipt={**receipt,"local_reference_rectangle":(request.x1,request.y1,request.x2,request.y2)}
         photo = ImageTk.PhotoImage(image, master=self.root)
         suffix = " | 服务器布局参考画面（非原客户端同一性认证）" if receipt.get("server_layout_reference") else ""
+        if receipt.get("later_PC_visual_fallback_aliases"):
+            suffix+=" | 后期端游补图（原地图数据不变）"
         return photo, receipt, session_summary(session), suffix
 
     def _display(self, session, frame, notice):
