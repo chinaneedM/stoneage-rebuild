@@ -4,6 +4,8 @@ from types import MappingProxyType
 
 from tools.stoneage_singleplayer_domain import (
     EnemyVariantId,
+    EquipmentSlot,
+    EquippedItem,
     InventoryItem,
     InventorySlot,
     ItemTemplateId,
@@ -20,6 +22,7 @@ from tools.stoneage_singleplayer_domain import (
 )
 from tools.stoneage_singleplayer_persistence import (
     PERSISTENCE_SCHEMA,
+    EQUIPMENT_PERSISTENCE_SCHEMA,
     decode_persistent_state,
     dump_persistent_state,
     encode_persistent_state,
@@ -118,6 +121,48 @@ class SinglePlayerPersistenceTests(unittest.TestCase):
         self.assertEqual(restored_pet.growth.internal_dexterity, 2200)
         self.assertEqual(restored_pet.growth.variable_ai, 500)
         self.assertEqual(restored.default_pet_slot, PetSlot(2))
+
+    def test_independent_equipment_roundtrip_and_empty_baseline(self):
+        state=make_state()
+        baseline=encode_persistent_state(state)
+        self.assertEqual(decode_persistent_state(baseline).equipment,{})
+        for i in range(5):
+            slot=EquipmentSlot(i)
+            state.equipment[slot]=EquippedItem(slot,ItemTemplateId(i),{"raw":[i,0]})
+        state.dead_pet_count=3
+        encoded=encode_persistent_state(state)
+        payload=dump_persistent_state(state)
+        self.assertEqual(payload["schema"],EQUIPMENT_PERSISTENCE_SCHEMA)
+        self.assertEqual(len(payload["equipment"]),5)
+        restored=decode_persistent_state(encoded)
+        self.assertEqual(restored.equipment,state.equipment)
+        self.assertEqual(restored.inventory,state.inventory)
+        self.assertEqual(restored.dead_pet_count,3)
+        self.assertEqual(encode_persistent_state(restored),encoded)
+        restored.equipment[EquipmentSlot(0)].view["raw"][0]=99
+        self.assertEqual(state.equipment[EquipmentSlot(0)].view["raw"][0],0)
+        state.equipment.clear()
+        state.dead_pet_count=0
+        self.assertEqual(encode_persistent_state(state),baseline)
+
+    def test_equipment_schema_rejects_malformed_rows_and_old_schema_injection(self):
+        import copy
+        state=make_state()
+        slot=EquipmentSlot(0)
+        state.equipment[slot]=EquippedItem(slot,ItemTemplateId(0),{"x":1})
+        original=dump_persistent_state(state)
+        for value in (-1,5,True,1.0,"0"):
+            payload=copy.deepcopy(original)
+            payload["equipment"][0]["slot"]=value
+            with self.assertRaises(ValueError):
+                load_persistent_state(payload)
+        for patch in ({"equipment":[]},{"equipment":original["equipment"]*2},
+                      {"schema":PERSISTENCE_SCHEMA}):
+            with self.assertRaises(ValueError):
+                load_persistent_state({**original,**patch})
+        state.equipment={EquipmentSlot(1):state.equipment[slot]}
+        with self.assertRaises(ValueError):
+            dump_persistent_state(state)
 
     def test_json_encoding_is_deterministic_and_roundtrips(self):
         state = make_state()

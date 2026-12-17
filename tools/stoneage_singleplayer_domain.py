@@ -78,6 +78,16 @@ class InventorySlot:
 
 
 @dataclass(frozen=True, order=True)
+class EquipmentSlot:
+    """Modern independent five-place baseline, not carried inventory."""
+    value: int
+
+    def __post_init__(self) -> None:
+        if type(self.value) is not int or not 0 <= self.value < 5:
+            raise ValueError("equipment slot must be an integer in 0..4")
+
+
+@dataclass(frozen=True, order=True)
 class PetSlot:
     value: int
 
@@ -129,6 +139,13 @@ class PlayerState:
 @dataclass(frozen=True)
 class InventoryItem:
     slot: InventorySlot
+    template_id: ItemTemplateId
+    view: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class EquippedItem:
+    slot: EquipmentSlot
     template_id: ItemTemplateId
     view: Mapping[str, Any]
 
@@ -257,6 +274,7 @@ class PersistentPlayerState:
     # Modern authoritative selection state corresponding to the historical
     # DEFAULTPET roster slot. Ownership and battle occupancy stay independent.
     default_pet_slot: PetSlot | None = None
+    equipment: dict[EquipmentSlot, EquippedItem] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if type(self.dead_pet_count) is not int:

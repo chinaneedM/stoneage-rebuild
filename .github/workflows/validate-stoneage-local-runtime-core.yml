@@ -2,6 +2,13 @@ name: Validate StoneAge local runtime core
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - tools/stoneage_singleplayer_domain.py
+      - tools/stoneage_singleplayer_persistence.py
+      - tests/test_stoneage_singleplayer_persistence.py
+      - .github/workflows/validate-stoneage-local-runtime-core.yml
   push:
     paths:
       - game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json
