@@ -502,6 +502,82 @@ def verify_persistent_frontier(facade, independent, origin_keys, prior_rows, exc
                 max_rounds=rounds,max_targets=max_targets,complete_world_verified=False)
 
 
+def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payload,report_stage,
+                             *,max_retries=8,max_followups=8,search_limit=32768,planner=None):
+    """Retry only real failed origin/target pairs; expand successful new arrivals.
+
+    The historical bounded search receipts are retained. Every newly planned
+    route must pass the canonical executor and independent disk replay.
+    """
+    if planner is None:
+        from tools.stoneage_map_world_priority_ingress_walk import planned_walk
+        planner=planned_walk
+    require(max_retries>=0 and max_followups>=0 and search_limit>0,"invalid directed frontier limits")
+    known=set(excluded)
+    keys=set()
+    for row in prior_rows:
+        if row["status"]=="REACHED":
+            require(row["independent_replay_verified"] and row["independent_disk_reopen_verified"],
+                    "directed frontier historical seed not verified")
+            known.add(row["target_floor"])
+    initial=set(known)
+    attempted=set()
+    rows=[]
+    def attempt(key,floor,target,phase,expected_origin=None):
+        start=facade.continue_game(key)
+        origin=position_row(start.player_position)
+        require(origin[0]==floor and (expected_origin is None or origin==expected_origin),
+                "directed frontier original save drift")
+        require(independent.continue_game(key)==start,"directed frontier seed reopen drift")
+        identity=(*origin,target)
+        if target in known or identity in attempted:return
+        attempted.add(identity)
+        report_stage("directed_frontier_"+phase,target)
+        got,path,expanded,status,diagnostic=planner(facade,start,target_floor=target,limit=search_limit)
+        row=dict(phase=phase,origin_floor=floor,origin=origin,origin_save=key,target_floor=target,
+                 status=status,expanded=expanded,search_limit=search_limit,actual_commands=len(path),
+                 collision_planning=diagnostic)
+        rows.append(row)
+        if got is None:
+            require(status!="REACHED" and not path,"invalid unsuccessful route")
+            return
+        require(status=="REACHED" and got.player_position.floor_id==target and bool(path),
+                "directed frontier wrong arrival")
+        replay=independent.continue_game(key)
+        for q in path:
+            step=independent.move_one_cell(replay,destination=q)
+            require(step.resolution.moved,"directed frontier replay refused")
+            replay=step.session
+        require(replay==got,"directed frontier independent route differs")
+        payload=inspect_payload(facade,got)
+        require(inspect_payload(independent,replay)==payload,"directed frontier independent payload differs")
+        dest_key=f"map-world-directed-{floor}-{target}"
+        facade.save_game(dest_key,got)
+        require(independent.continue_game(dest_key)==got,"directed frontier disk reopen differs")
+        row.update(destination=position_row(got.player_position),destination_save=dest_key,
+                   payload_verified=True,independent_replay_verified=True,independent_disk_reopen_verified=True)
+        known.add(target);keys.add(dest_key)
+    failures=sorted((r for r in prior_rows if r["status"]=="SEARCH_BOUND_REACHED"),
+                    key=lambda r:(r.get("heuristic_distance",0),r["origin_floor"],r["target_floor"],r["origin_save"]))
+    for old in failures:
+        if len(rows)>=max_retries:break
+        attempt(old["origin_save"],old["origin_floor"],old["target_floor"],"retry",old["origin"])
+    retry_count=len(rows)
+    for wave in range(max_followups):
+        if not keys or len(rows)-retry_count>=max_followups:break
+        starts={key:facade.continue_game(key).player_position for key in sorted(keys)}
+        plan=rank_outdoor_targets(facade.coordinator.topology,starts,known,limit_per_floor=2,
+                                 excluded_attempts=frozenset(attempted))
+        if not plan:break
+        before=len(rows)
+        for floor,distance,target,key in sorted(plan,key=lambda r:(r[1],r[0],r[2],r[3])):
+            if len(rows)-retry_count>=max_followups:break
+            attempt(key,floor,target,"followup")
+        if len(rows)==before:break
+    return dict(attempts=rows,newly_verified_floor_ids=sorted(known-initial),
+                retry_attempt_count=retry_count,followup_attempt_count=len(rows)-retry_count,
+                search_limit=search_limit,complete_world_verified=False)
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn"):
@@ -917,12 +993,15 @@ def main():
             persistent=verify_persistent_frontier(reopened,facade,outdoor_keys,
                       outdoor_expansion+multihop["attempts"],excluded,destination_payload,stage)
             stage("persistent_frontier_complete")
+            directed=verify_directed_frontier(reopened,facade,outdoor_expansion+multihop["attempts"]+persistent["attempts"],
+                      excluded,destination_payload,stage)
+            stage("directed_frontier_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r12",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
               outdoor_expansion_witnesses=outdoor_expansion,multihop_frontier=multihop,
-              persistent_frontier=persistent,expanded_image_coverage=expanded_images,
+              persistent_frontier=persistent,directed_frontier=directed,expanded_image_coverage=expanded_images,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
