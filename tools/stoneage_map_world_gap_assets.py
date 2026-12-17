@@ -36,12 +36,54 @@ def load_receipt():
 def strict_records(r):
     return {x["alias"]:x for x in r["decode"]["records"] if x["status"]=="strict"}
 
+DUPLICATE_REPORT=ROOT/"research/recovered/STONEAGE-MAP-WORLD-EQUIVALENT-DUPLICATE-IMAGE-SOURCE-R1.json"
+
+def equivalent_records(report):
+    require(report["schema"]=="stoneage.map-world.equivalent-duplicate-receipt.r1" and
+            report["source_head"]=="035eb2a15da42c848c746eff52abebe1a0cfe480" and
+            report["run_id"]==50081756706 and report["job_id"]==154404116084 and report["checks_passed"]==5,
+            "duplicate source receipt identity")
+    audit=report["audit"]
+    require(audit["source_pins_verified"] is True and audit["admitted_new_aliases"]==0 and
+            audit["native_selector_verified"] is False and audit["raw_assets_published"] is False,
+            "duplicate source receipt scope")
+    require(sorted(row["alias"] for row in audit["rows"])==[8326,8327,8328,10651,10681,15402,15404,15999],
+            "duplicate source inventory")
+    out={}
+    fields=("width","height","xoff","yoff","indices_sha256","candidate_png_sha256","rd_sha256","nonstorage_record_sha256")
+    for row in audit["rows"]:
+        alias=row["alias"]
+        candidates=row["candidates"]
+        if alias not in (8326,8327,8328,15999):
+            require(not candidates and row["relation"]=="ABSENT_FROM_THIS_SOURCE","absent source changed")
+            continue
+        require(row["relation"]=="PIXELS_AND_NONSTORAGE_FIELDS_EQUIVALENT" and len(candidates)==2 and
+                candidates[0]["index"]!=candidates[1]["index"] and all(c["status"]=="strict" for c in candidates)
+                and all(candidates[0][k]==candidates[1][k] for k in fields),"duplicate equivalence drift")
+        out[alias]={k:candidates[0][k] for k in fields}
+        out[alias].update(alias=alias,status="strict",source_kind="EXACT_SAME_SOURCE_DUPLICATE_EQUIVALENCE")
+    require(set(out)=={8326,8327,8328,15999},"duplicate alias scope")
+    return out
+
+def verify_equivalent(adrn,real,palette,emit_png=None):
+    from tools.stoneage_map_world_residual_physical import audit
+    receipt=json.loads(DUPLICATE_REPORT.read_bytes())
+    records=equivalent_records(receipt)
+    actual=audit(adrn,real,palette,emit_png=emit_png)
+    require(actual==receipt["audit"],"duplicate exact source replay differs")
+    return records
+
 class GapAssets:
     def __init__(self,path):
         self.records=strict_records(load_receipt())
         self.archive=zipfile.ZipFile(path)
         try:
             names=self.archive.namelist()
+            old_names={f"tiles/{k}.png" for k in self.records}
+            if set(names)!=old_names:
+                extra=equivalent_records(json.loads(DUPLICATE_REPORT.read_bytes()))
+                require(not set(extra)&set(self.records),"duplicate image overlaps old strict receipt")
+                self.records.update(extra)
             require(len(names)==len(set(names))==len(self.records) and
                     set(names)=={f"tiles/{k}.png" for k in self.records},"gap image archive inventory")
         except BaseException:
@@ -63,7 +105,7 @@ class GapAssets:
             rgba=im.convert("RGBA")
         return rgba,{k:row[k] for k in ("width","height","xoff","yoff")}
 
-def export(adrn,real,palette,output):
+def export(adrn,real,palette,output,*,include_equivalent=False):
     from tools.stoneage_map_world_real_start_smoke import verify_missing_images
     output=Path(output).resolve()
     require(not output.exists() and output!=ROOT and ROOT not in output.parents,
@@ -73,6 +115,8 @@ def export(adrn,real,palette,output):
         with zipfile.ZipFile(output,"x",compression=zipfile.ZIP_DEFLATED) as z:
             actual=verify_missing_images(receipt["coverage"],adrn,real,palette,
                 emit_png=lambda key,png:z.writestr(f"tiles/{key}.png",png))
+            if include_equivalent:
+                verify_equivalent(adrn,real,palette,emit_png=lambda key,png:z.writestr(f"tiles/{key}.png",png))
         require(actual["records"]==receipt["decode"]["records"],"gap source exact replay differs")
         reader=GapAssets(output)
         try:
@@ -83,7 +127,7 @@ def export(adrn,real,palette,output):
     except BaseException:
         output.unlink(missing_ok=True)
         raise
-    return {"private_candidate_pngs_verified":len(strict_records(receipt)),
+    return {"private_candidate_pngs_verified":len(strict_records(receipt))+(4 if include_equivalent else 0),
             "private_runtime_admission_verified":False,"original_renderer_verified":False,
             "raw_assets_published":False}
 
@@ -91,7 +135,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ("adrn","real","palette","output"):
         parser.add_argument("--"+key,type=Path,required=True)
+    parser.add_argument("--include-equivalent",action="store_true",help="include four exact same-source duplicate-equivalent tiles")
     args=parser.parse_args()
-    print(json.dumps(export(args.adrn,args.real,args.palette,args.output),sort_keys=True))
+    print(json.dumps(export(args.adrn,args.real,args.palette,args.output,include_equivalent=args.include_equivalent),sort_keys=True))
 
 if __name__=="__main__":main()
