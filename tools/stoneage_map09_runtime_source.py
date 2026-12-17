@@ -73,6 +73,10 @@ class Map09RuntimeSource:
             require(identity(raw) == DAT_ARCHIVE, "MAP09 nested DAT archive identity")
             self._dat = zipfile.ZipFile(BytesIO(raw))
             require(len(self._dat.namelist()) == len(set(self._dat.namelist())) == 955, "MAP09 DAT inventory")
+            from tools.stoneage_map08_private_dat_batch import pinned
+            self._all_dat_pins=pinned()
+            require(set(self._dat.namelist())==set(self._all_dat_pins),
+                    "MAP09 full DAT member identity")
             if village_exit is not None:
                 self._open_village(village_exit)
             if village1000 is not None:
@@ -205,7 +209,9 @@ class Map09RuntimeSource:
                                 getattr(self,"village_all_records",{}).keys())}
 
     def supports_partial_floor(self,floor_id):
-        return type(floor_id) is int and str(floor_id) in getattr(self,"partial_maps",{})
+        return type(floor_id) is int and str(floor_id) not in self.maps and (
+            str(floor_id) in getattr(self,"partial_maps",{}) or
+            f"{floor_id}.dat" in getattr(self,"_all_dat_pins",{}))
 
     def _hash_file(self):
         self._file.seek(0)
@@ -229,13 +235,15 @@ class Map09RuntimeSource:
         if self._last is not None and self._last[0] == floor_id:
             return self._last[1]
         row = self.maps.get(str(floor_id))
-        if row is None:row=self.partial_maps[str(floor_id)]
+        if row is None:row=getattr(self,"partial_maps",{}).get(str(floor_id))
         raw = self._dat.read(f"{floor_id}.dat")
-        require(identity(raw) == (row["source_bytes"], row["source_sha256"]), "MAP09 DAT identity")
+        expected=(row["source_bytes"],row["source_sha256"]) if row is not None else self._all_dat_pins[f"{floor_id}.dat"]
+        require(identity(raw)==expected,"MAP09 DAT identity")
         w,h = struct.unpack_from("<II", raw)
-        require([w,h] == row["geometry"] and len(raw) == 8+6*w*h, "MAP09 DAT geometry")
+        require(w>0 and h>0 and len(raw)==8+6*w*h and
+                (row is None or [w,h]==row["geometry"]), "MAP09 DAT geometry")
         planes = tuple(struct.unpack_from(f"<{w*h}H", raw, 8+i*2*w*h) for i in range(3))
-        value = (w,h,row["source_sha256"],planes)
+        value = (w,h,expected[1],planes)
         self._last = (floor_id,value)
         return value
 

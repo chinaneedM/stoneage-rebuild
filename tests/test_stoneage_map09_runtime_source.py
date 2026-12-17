@@ -87,6 +87,24 @@ class SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"plane differs"):
             src.verify_region(replace(p,event_ids=(0,0,0,0)))
 
+    def test_full_dat_inventory_admits_only_qualified_partial_rectangles(self):
+        src=self.fixture()
+        old=src.maps.pop("1")
+        src._all_dat_pins={"1.dat":(old["source_bytes"],old["source_sha256"])}
+        self.assertTrue(src.supports_partial_floor(1))
+        self.assertFalse(src.supports_partial_floor(2))
+        w,h,digest,planes=src.floor(1)
+        p=EngineNeutralMapRegion(1,w,h,0,0,1,1,*planes,
+            CLIENT_DAT_THREE_PLANE,EVENT_PLANE_PRESENT,digest)
+        src.verify_region(p)
+        src.records={}
+        with self.assertRaisesRegex(ValueError,"unqualified image"):
+            src.verify_region(p)
+        src._last=None
+        src._all_dat_pins["1.dat"]=(old["source_bytes"],"0"*64)
+        with self.assertRaisesRegex(ValueError,"DAT identity"):
+            src.floor(1)
+
     def test_viewport_checks_all_planes_before_draw(self):
         src=self.fixture();w,h,digest,planes=src.floor(1)
         v=SourceMapViewport.__new__(SourceMapViewport)
