@@ -320,6 +320,67 @@ def fourth_village_exit_witnesses(facade, independent, birth_key):
     return rows
 
 
+def rank_outdoor_targets(topology, starts, excluded, limit_per_floor=4):
+    """One closest saved origin per destination, with deterministic ties.
+    
+    Distance is a search heuristic, never a proof of coordinate reachability.
+    """
+    ranked=[]
+    for floor in sorted({p.floor_id for p in starts.values()}):
+        by_target={}
+        for e in topology.legacy_warps:
+            if not e.active or e.time_token is not None or e.source.floor_id!=floor:
+                continue
+            target=e.destination.floor_id
+            if target==floor or target in excluded:
+                continue
+            for key,p in starts.items():
+                if p.floor_id!=floor:
+                    continue
+                distance=max(abs(p.x-e.source.x),abs(p.y-e.source.y))
+                candidate=(distance,target,key)
+                if target not in by_target or candidate<by_target[target]:
+                    by_target[target]=candidate
+        ranked.extend((floor,distance,target,key) for distance,target,key in
+                      sorted(by_target.values())[:limit_per_floor])
+    return ranked
+
+
+def verify_outdoor_expansion(facade, independent, source_keys, excluded, inspect_payload, report_stage):
+    starts={key:facade.continue_game(key) for key in source_keys}
+    require({s.player_position.floor_id for s in starts.values()}=={100,200},
+            "outdoor expansion must start from both actual outdoor floors")
+    plan=rank_outdoor_targets(facade.coordinator.topology,
+          {k:s.player_position for k,s in starts.items()},excluded)
+    rows=[]
+    for floor,distance,target,key in plan:
+        report_stage("outdoor_expansion_search",target)
+        limit=4096
+        got,path,expanded,status=search_outbound(facade,starts[key],target,limit=limit)
+        row=dict(origin_floor=floor,origin_save=key,target_floor=target,
+                 origin=position_row(starts[key].player_position),
+                 heuristic_distance=distance,search_limit=limit,expanded=expanded,
+                 status=status,actual_commands=len(path))
+        rows.append(row)
+        if got is None:
+            continue
+        replay=independent.continue_game(key)
+        for command in path:
+            step=independent.move_one_cell(replay,destination=command)
+            require(step.resolution.moved,"outdoor expansion independent movement blocked")
+            replay=step.session
+        require(replay==got and got.player_position.floor_id==target,
+                "outdoor expansion independent route differs")
+        payload=inspect_payload(facade,got)
+        save_key=f"map-world-expanded-{floor}-{target}"
+        facade.save_game(save_key,got)
+        require(independent.continue_game(save_key)==got,"outdoor expansion disk reopen differs")
+        row.update(destination=position_row(got.player_position),payload_verified=True,
+                   destination_absent_base_image_count=len(payload["absent_from_base_MAP09"]),
+                   independent_replay_verified=True,independent_disk_reopen_verified=True)
+    return rows
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn"):
@@ -684,10 +745,22 @@ def main():
             stage("fourth_village_all_birth_exits")
             fourth_exits=fourth_village_exit_witnesses(reopened,facade,saved[4][0])
             stage("fourth_village_all_birth_exits_complete")
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r9",**counts,
+            outdoor_keys=[f"map-world-outbound-{r['origin_ordinal']}-{r['target_floor']}"
+                          for r in outbound_witnesses if r["status"]=="REACHED" and r["target_floor"] in (100,200)]
+            for i,row in enumerate(fourth_exits):
+                if any(r["status"]=="REACHED" and r["target_floor"]==200 for r in row["routes"]):
+                    outdoor_keys.append(f"map-world-fourth-arrival-{i}-to-200")
+            excluded=set(birth_floors)|{1000,2000,3000,4000}|{
+                r["target_floor"] for r in outbound_witnesses if r["status"]=="REACHED"}|{
+                r["target_floor"] for row in fourth_exits for r in row["routes"] if r["status"]=="REACHED"}
+            stage("outdoor_expansion")
+            outdoor_expansion=verify_outdoor_expansion(reopened,facade,outdoor_keys,excluded,destination_payload,stage)
+            stage("outdoor_expansion_complete")
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r10",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
+              outdoor_expansion_witnesses=outdoor_expansion,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,

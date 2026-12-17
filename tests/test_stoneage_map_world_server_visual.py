@@ -128,4 +128,48 @@ class OutboundDiagnosticTest(unittest.TestCase):
         self.assertEqual(got.player_position,dest_b)
         self.assertEqual(path,(exit_b,))
 
+class OutdoorTargetRankingTest(unittest.TestCase):
+    def test_ranking_deduplicates_and_excludes_unavailable_edges(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import rank_outdoor_targets
+        def e(f,x,y,t,active=True,token=None):
+            return N(source=P(f,x,y),destination=P(t,0,0),active=active,time_token=token)
+        topology=N(legacy_warps=(
+            e(100,1,0,11),e(100,9,0,11),e(100,3,0,12),e(100,0,0,13),
+            e(100,0,0,14,False),e(100,0,0,15,token="TIME"),e(100,0,0,100),
+            e(200,0,2,21),e(200,0,4,22)))
+        starts={"a":P(100,0,0),"b":P(100,10,0),"c":P(200,0,0)}
+        self.assertEqual(rank_outdoor_targets(topology,starts,{13},1),
+                         [(100,1,11,"a"),(200,2,21,"c")])
+        self.assertEqual(rank_outdoor_targets(topology,starts,{13},4),
+                         [(100,1,11,"a"),(100,3,12,"a"),(200,2,21,"c"),(200,4,22,"c")])
+
+    def test_expansion_orchestration_reports_and_replays(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_outdoor_expansion
+        a=N(player_position=P(100,0,0))
+        b=N(player_position=P(200,0,0))
+        c=N(player_position=P(101,0,0))
+        command=P(100,1,0)
+        edge=N(source=command,destination=c.player_position,active=True,time_token=None)
+        saved={"a":a,"b":b}
+        events=[]
+        def save(key,value):saved[key]=value
+        first=N(continue_game=saved.__getitem__,save_game=save,
+                coordinator=N(topology=N(legacy_warps=(edge,))))
+        second=N(continue_game=saved.__getitem__,
+                 move_one_cell=lambda session,**kw:N(session=c,resolution=N(moved=True)))
+        with patch("tools.stoneage_map_world_real_start_smoke.search_outbound",
+                   return_value=(c,(command,),1,"REACHED")):
+            rows=verify_outdoor_expansion(first,second,["a","b"],set(),
+                 lambda facade,session:{"absent_from_base_MAP09":[]},
+                 lambda stage,target:events.append((stage,target)))
+        self.assertEqual(events,[("outdoor_expansion_search",101)])
+        self.assertEqual(len(rows),1)
+        self.assertTrue(rows[0]["independent_replay_verified"])
+        self.assertTrue(rows[0]["independent_disk_reopen_verified"])
+        self.assertEqual(saved["map-world-expanded-100-101"],c)
+
 if __name__=="__main__":unittest.main()
