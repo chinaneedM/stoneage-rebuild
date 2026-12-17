@@ -54,6 +54,9 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
             "full_server_image_keys":0,"server_missing_image_keys":0,
             "client_missing_crosswalk":0}
     ready=[];gaps=[]
+    from collections import Counter
+    missing_by_floor=Counter()
+    missing_occurrences=Counter()
     for floor in sorted(floors):
         w,h,tile,obj,event,digest,kind,event_status=provider._full_payload(floor)
         definition=topology.maps[floor]
@@ -62,6 +65,8 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
                 "coverage payload identity drift")
         needed={v for plane in (tile,obj) for v in plane if v>99}
         absent=needed-image_keys
+        missing_by_floor.update(absent)
+        missing_occurrences.update(v for plane in (tile,obj) for v in plane if v in absent)
         if kind==CLIENT_DAT_THREE_PLANE:
             counts["client_dat"]+=1
             row=maps.get(str(floor))
@@ -84,8 +89,61 @@ def audit_world_coverage(stack, maps, image_keys, server_pins):
                 collision_server_routes=len(router.server_floor_ids),
                 collision_client_routes=len(router.client_floor_ids),
                 image_key_ready_floor_ids=ready,visual_gap_floor_ids=gaps,
+                missing_distinct_aliases=len(missing_by_floor),
+                most_widespread_missing_aliases=[
+                    [key,n,missing_occurrences[key]] for key,n in
+                    sorted(missing_by_floor.items(),key=lambda r:(-r[1],r[0]))[:30]],
                 all_floor_movement_verified=False,all_floor_private_pixels_verified=False,
                 original_same_deployment_verified=False)
+
+def search_outbound(facade, start, target_floor, limit=768):
+    """Bounded same-floor search through actual one-cell commands only.
+
+    No synthetic relocation, no NPC/conditional transition activation.
+    Returns a replayable path or explicit unresolved status.
+    """
+    topology=facade.coordinator.topology
+    origin=start.player_position
+    sources={e.source for e in topology.legacy_warps if
+             e.active and e.time_token is None and e.source.floor_id==origin.floor_id
+             and e.destination.floor_id==target_floor}
+    if not sources:
+        return None,(),0,"NO_ACTIVE_EDGE"
+    def distance(p):
+        return min(max(abs(p.x-q.x),abs(p.y-q.y)) for q in sources)
+    queue=[];serial=count()
+    heappush(queue,(distance(origin),next(serial),start,()))
+    seen={origin}
+    expanded=0
+    while queue and expanded<limit:
+        _,_,current,path=heappop(queue)
+        expanded+=1
+        p=current.player_position
+        for dx,dy in STEPS:
+            q=MapPosition(p.floor_id,p.x+dx,p.y+dy)
+            if not topology.is_valid_position(q):
+                continue
+            # Avoid unrelated transfer cells and loops before issuing commands.
+            if q in seen:
+                continue
+            edge=topology.active_warp_at(q)
+            if edge is not None and q not in sources:
+                continue
+            result=facade.move_one_cell(current,destination=q)
+            res=result.resolution
+            if not res.moved:
+                require(result.session.player_position==p,"outbound blocked position drift")
+                continue
+            end=result.session.player_position
+            if res.warp_triggered:
+                require(q in sources and edge is not None and end==edge.destination and
+                        end.floor_id==target_floor and res.encounter_suppressed,
+                        "outbound warp differs from exact edge")
+                return result.session,path+(q,),expanded,"REACHED"
+            require(end==q and end.floor_id==origin.floor_id,"outbound ordinary step drift")
+            seen.add(q)
+            heappush(queue,(len(path)+1+distance(q),next(serial),result.session,path+(q,)))
+    return None,(),expanded,"SEARCH_BOUND_REACHED" if queue else "SEARCH_EXHAUSTED"
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -122,6 +180,7 @@ def main():
                 destination_payload_views=0,destination_LS2MAP_views=0,destination_moves=0,destination_disk_reopens=0,
                 private_destination_move_views=0,independent_server_views=0)
     warp_witnesses=[]
+    outbound_witnesses=[]
     npc_witnesses=[]
     shop_witness=None
     def check_view(facade,session):
@@ -389,9 +448,51 @@ def main():
                     maps,server_visual,viewport=viewport, private_pack=a.shop_preview,
                     allow_index=a.shop_allow_index, check_tk=a.shop_tk)
                 stage("shop_entry_round_trip_complete")
+            # Existing real village saves, not synthetic coordinates. Four
+            # interiors and two outdoor regions are first traversal targets.
+            for ordinal,targets in ((1,(1002,100)),(2,(2002,100)),
+                                    (3,(3003,200)),(4,(4002,200))):
+                for target_floor in targets:
+                    stage("outbound_route_search",ordinal)
+                    key=f"map-world-village-{ordinal}"
+                    start=reopened.continue_game(key)
+                    arrived,path,expanded,status=search_outbound(reopened,start,target_floor)
+                    row=dict(origin_ordinal=ordinal,target_floor=target_floor,
+                             expanded=expanded,status=status,actual_commands=len(path),
+                             private_destination_view_verified=False)
+                    if arrived is not None:
+                        # Replay every selected command through independent coordinator.
+                        replay=facade.continue_game(key)
+                        for q in path:
+                            step=facade.move_one_cell(replay,destination=q)
+                            require(step.resolution.moved,"outbound replay blocked")
+                            replay=step.session
+                        require(replay==arrived,"outbound independent replay differs")
+                        dest=destination_payload(reopened,arrived)
+                        save_key=f"map-world-outbound-{ordinal}-{target_floor}"
+                        reopened.save_game(save_key,arrived)
+                        require(facade.continue_game(save_key)==arrived,
+                                "outbound independent disk reopen mismatch")
+                        row.update(payload_verified=True,independent_replay_verified=True,
+                                   independent_disk_reopen_verified=True,
+                                   visual_index_ready=target_floor in coverage["image_key_ready_floor_ids"],
+                                   destination_absent_base_image_count=len(dest["absent_from_base_MAP09"]))
+                        if viewport is not None:
+                            try:
+                                check_view(reopened,arrived)
+                            except ValueError as exc:
+                                # Only image admission gaps are nonfatal; identity drift is fatal.
+                                if str(exc) not in ("server layout viewport has an unqualified image",
+                                        "village exit viewport has an unqualified image","MAP09 image not admitted"):
+                                    raise
+                                row["private_visual_gap"]=True
+                            else:
+                                row["private_destination_view_verified"]=True
+                    outbound_witnesses.append(row)
+                    stage("outbound_route_search_complete",ordinal)
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r6",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
-              whole_world_coverage=coverage,
+              whole_world_coverage=coverage,outbound_route_witnesses=outbound_witnesses,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
