@@ -71,4 +71,23 @@ class DirectedFloorCoverageTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             directed_floor_coverage(topology,[1])
 
+class GapImageSourceTest(unittest.TestCase):
+    def test_unique_alias_extent_and_ambiguous_fail_closed(self):
+        from io import BytesIO
+        from tools.stoneage_map_world_real_start_smoke import decode_missing_rows
+        def record(alias,start,size):
+            raw=bytearray(80)
+            struct.pack_into("<IIIiiii",raw,0,77,start,size,-1,2,1,1)
+            struct.pack_into("<I",raw,76,alias)
+            return bytes(raw)
+        adrn=record(101,0,16)+record(102,0,16)*2+record(103,8,16)
+        with patch("tools.stoneage_item06_mixed25_item_pixels.render_bitmap",
+                   return_value=("strict",None,b"\x01",b"synthetic PNG")) as decoder:
+            rows=decode_missing_rows({101,102,103,104},adrn,BytesIO(b"x"*16),16,[])
+        self.assertEqual([r["status"] for r in rows],
+                         ["strict","AMBIGUOUS","OUTSIDE_BOUNDED_RD_EXTENT","ABSENT"])
+        self.assertEqual(decoder.call_count,1)
+        self.assertIn("indices_sha256",rows[0])
+        self.assertTrue(all("indices_sha256" not in r for r in rows[1:]))
+
 if __name__=="__main__":unittest.main()

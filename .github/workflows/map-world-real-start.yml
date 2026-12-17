@@ -126,7 +126,16 @@ jobs:
           M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
-          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --shop-entry --shop-tk
+          R="$(find "$(dirname "$A")" -maxdepth 1 -type f -iname 'real_15.bin' -print -quit)"
+          test -n "$R"
+          P=""
+          while IFS= read -r -d '' f; do
+            if test "$(sha256sum "$f" | awk '{print $1}')" = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"; then
+              P="$f"; break
+            fi
+          done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
+          test -n "$P"
+          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk
       - name: Screen exact same-carrier compiled shop slots (derived only)
         run: |
           set -euo pipefail
