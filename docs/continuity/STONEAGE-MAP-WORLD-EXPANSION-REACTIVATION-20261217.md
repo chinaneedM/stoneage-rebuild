@@ -61,3 +61,33 @@
 #938 head51760fc19ba6d6ace81d1b326c447f22d2f0391f 五项通过，run50075217764/job154380968762。三波新增4033(24命令)、2035(28)、2033(35)、3033(43)、10912(59)、10913(110)、10914(123)，合计7图422步，各独立复放、原载荷和存档重开通过；20302搜索4096上限不作不可达判定。#937+#938 新增13图996命令；不等同真实私人渲染。合并 b620988130fd134ab0b4eb27cea6870e31e9db24/tree b80c020a566c991490ba267f7bb8c95e95bc736f。条件入口清单仅候选，未开任务。历史CURRENT不改。
 
 新候选保留全部既有独立重开野外及后续地图存档，不仅最新一波；记录已尝试坐标/目标组合、排除已验证目标、不同真实抵达点可以再尝试。最多三波24次额外尝试，仍逐格原碰撞、原传送、载荷/独立复放/重开。另对132缺口楼层从实际canonical payload重新读取，按全955 DAT原始size/SHA pin核验（与历史691全帧目录独立），加入1528严格像素候选，报告53旧crosswalk-only实际精确匹配数量及剩余楼层；未把来源候选说成私人渲染或官方原生完整。合成负例覆盖pin不一致、未解图号、历史起点保留与已尝试过滤。尚待实源CI。8图号及条件拓扑不造证，不发布新私人包。
+
+
+## #938–940 实源验收、合并与14张DAT精确补件定位（2026-12-18）
+
+#938 已合入 b620988130fd134ab0b4eb27cea6870e31e9db24；run50075217764/job154380968762 七张2033/2035/3033/4033/10912/10913/10914共422命令实源通行。#939 head5feb11f43c4a8a3de83e2705f75f84e975d02722 五项CI成功；run50076247108/job154384637548 日志直接复核：21保留起点、24额外尝试，10914→10915(90)、10915→10916(76)、10916→10917(95)共261实际命令，三条独立逐格复放、payload核验和磁盘重开均成功。其余21次达4096搜索限，不称不可达。804/826严格图号及旧DAT准入候选齐，剩22；private_runtime_joint_verified=false、actual_full_floor_pixels_verified=false。合入3bc10efc16423ec371b6dcc5cef93931b79d9ca4，push run50078279643 success。
+
+#940 head15f414db70f0cad496b62c6e292167d51ef4ab98 五项CI成功；run50077508430/job154389021700 直接核实CN50六候选8326/8327/8328/10651/10681/15999，TW10三候选8326/8327/8328（重叠）；15402/15404两个已存effective index都无。不证明全原ADRN无记录，亦不选择混合包重复图号、不升格跨版等同；新增准入0。与#939改动路径不重叠，合入6b6b87000780de8308982479229abbbd9cf50e60，push run50078372627 success。
+
+本轮直接将#939真实日志中的14条 exact_full_DAT_pin_match=false 与MAP04 blob 1ef8c004179128ea44ffa4fb4259748bc8c83911 的955个文件名、LINEAGE blob 33ef2ff668c9e85b7519fd5889deaeea8130691e 逐行对比。14/14完全未列入旧955 DAT清单（非不同哈希冲突），全部唯一STABLE_COMPATIBLE 行、几何/字节长度/完整SHA与实际 canonical payload 完全匹配，合计6726892B；所有14的remaining_aliases均为空。以下保留精确历史证据行，不增改旧清单：
+
+```text
+STABLE_COMPATIBLE|path=119.dat|width=200|height=200|bytes=240008|sha256=b2b68446a3b1409c04aabb780d4f8b220fbc3d4f833aa10ad43ac4424984ad02|required_ids=44|required_cells=31276
+STABLE_COMPATIBLE|path=400.dat|width=150|height=149|bytes=134108|sha256=f579e8605d7dba878de3bf68279e8b98a8f36c0d3ec53e1350ea65281bcb88b4|required_ids=327|required_cells=17415
+STABLE_COMPATIBLE|path=701.dat|width=400|height=400|bytes=960008|sha256=86fd4bfcd297f68bef1973fcb374db20780437e7f45a3b0f1061b7f4b7d82173|required_ids=564|required_cells=108741
+STABLE_COMPATIBLE|path=1100.dat|width=130|height=150|bytes=117008|sha256=50e01ffb3cdb66560543f01d4b371f9f160f57610fc1379b541679b3044f9831|required_ids=397|required_cells=19836
+STABLE_COMPATIBLE|path=1300.dat|width=100|height=100|bytes=60008|sha256=97448b7e2478fdb8469b09b5f05a2b0b908174d0eb4bec066f7d526fa052af20|required_ids=405|required_cells=8146
+STABLE_COMPATIBLE|path=3021.dat|width=407|height=144|bytes=351656|sha256=2ea145bcc356988607e243140ba11e505b7a8a9997e8d390a5bfae993c886dd8|required_ids=116|required_cells=1648
+STABLE_COMPATIBLE|path=3400.dat|width=120|height=120|bytes=86408|sha256=a3c6918ba21c909e6312329c936615aa6b6d8800d7967ed85a2146d55ca263c4|required_ids=329|required_cells=6461
+STABLE_COMPATIBLE|path=5540.dat|width=800|height=800|bytes=3840008|sha256=eafd0c5eb8a56da2ec1d707ada7250fdc0474426da411e8ab0316508c4b6c256|required_ids=912|required_cells=132910
+STABLE_COMPATIBLE|path=5561.dat|width=200|height=200|bytes=240008|sha256=a19eb7e0d8be7a0b966a96b8c8ba2679d3ef25b7c8678c4537cc0493ddb07966|required_ids=4|required_cells=8316
+STABLE_COMPATIBLE|path=5581.dat|width=150|height=150|bytes=135008|sha256=ce534e1ce05eee0273015f8ab13dc312360b78fecb56fbfeed4028c3430131ba|required_ids=0|required_cells=0
+STABLE_COMPATIBLE|path=6000.dat|width=92|height=117|bytes=64592|sha256=b75c4602471c9096e8ce5d71eb4208202f57357946da210ef1fa43297b00127b|required_ids=290|required_cells=9779
+STABLE_COMPATIBLE|path=7104.dat|width=407|height=144|bytes=351656|sha256=fdb8bb080650aadabf3d10dc26493024f160b3c44791fcb3d1fdd42ad23000f6|required_ids=115|required_cells=555
+STABLE_COMPATIBLE|path=10920.dat|width=100|height=100|bytes=60008|sha256=5286f4229796c4adc7e3b1ca6acec7e102939842b504470b624f75214485bc50|required_ids=337|required_cells=10623
+STABLE_COMPATIBLE|path=21201.dat|width=120|height=120|bytes=86408|sha256=3cdecaa60f18fbfeec12dbfb895af1be5bc078e4988216c07e0b73c8eb12697d|required_ids=122|required_cells=9853
+```
+
+剩余8楼层为100/200/3000/30691–30695，受8个未准入别名影响。14楼层已有实源布局证据和图号候选，仍缺私人视觉包的精确DAT读入，不将804虚增818，也不声称实际像素显示。旧CURRENT blob c89e0e33537990aa2132b47c40fef49a985a935c 不改。
+
+NEXT 优先复用真实 recovered25 client DAT目录，对这14个精确文件逐完整SHA、几何、独立三平面视口核验；接入同一私有资源路径/现有SourceMapViewport，不复制全955包、不放松旧pin冲突门禁；无原图外发。并从10917继续向下一有效入口、利用现有真实合法条件传送执行器核9条LV-only及其余条件/NPC候选，严格不把候选当活动边。任务、玩法仍锁定。原生、Windows私有实机、所有地图通行及总体完成率保持未验。
