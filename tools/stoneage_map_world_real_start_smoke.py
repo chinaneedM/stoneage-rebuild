@@ -503,7 +503,7 @@ def verify_persistent_frontier(facade, independent, origin_keys, prior_rows, exc
 
 
 def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payload,report_stage,
-                             *,max_retries=8,max_followups=8,search_limit=32768,planner=None):
+                             *,max_retries=8,max_followups=8,search_limit=32768,planner=None,previous_directed=()):
     """Retry only real failed origin/target pairs; expand successful new arrivals.
 
     The historical bounded search receipts are retained. Every newly planned
@@ -520,8 +520,19 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             require(row["independent_replay_verified"] and row["independent_disk_reopen_verified"],
                     "directed frontier historical seed not verified")
             known.add(row["target_floor"])
-    initial=set(known)
     attempted=set()
+    for row in previous_directed:
+        attempted.add((*row["origin"],row["target_floor"]))
+        if row["status"]!="REACHED":continue
+        require(row["independent_replay_verified"] and row["independent_disk_reopen_verified"] and
+                row["payload_verified"],"directed continuation seed not verified")
+        key=row["destination_save"]
+        state=facade.continue_game(key)
+        require(position_row(state.player_position)==row["destination"] and
+                state.player_position.floor_id==row["target_floor"] and independent.continue_game(key)==state,
+                "directed continuation save drift")
+        keys.add(key);known.add(row["target_floor"])
+    initial=set(known)
     rows=[]
     def attempt(key,floor,target,phase,expected_origin=None):
         start=facade.continue_game(key)
@@ -1010,12 +1021,17 @@ def main():
             directed=verify_directed_frontier(reopened,facade,outdoor_expansion+multihop["attempts"]+persistent["attempts"],
                       excluded,destination_payload,stage)
             stage("directed_frontier_complete")
+            next_directed=verify_directed_frontier(reopened,facade,
+                       outdoor_expansion+multihop["attempts"]+persistent["attempts"],
+                       excluded,destination_payload,stage,max_retries=4,max_followups=12,
+                       previous_directed=directed["attempts"])
+            stage("directed_continuation_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r12",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
               outdoor_expansion_witnesses=outdoor_expansion,multihop_frontier=multihop,
-              persistent_frontier=persistent,directed_frontier=directed,expanded_image_coverage=expanded_images,
+              persistent_frontier=persistent,directed_frontier=directed,directed_continuation=next_directed,expanded_image_coverage=expanded_images,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
