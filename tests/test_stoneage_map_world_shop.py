@@ -134,6 +134,33 @@ class ShopTests(unittest.TestCase):
         self.assertEqual(encode_persistent_state(owned),raw)
         self.assertEqual(self.facade.coordinator.persistence.rows,{})
 
+    def test_map_weapon_reference_marks_provisional_state_without_fabricating_stats(self):
+        from tools.stoneage_singleplayer_domain import PlayerState, InventorySlot, EquipmentSlot
+        from tools.stoneage_local_runtime_core import encode_local_runtime_session, decode_local_runtime_session
+        named=replace(reference(names=True),first_weapon_inputs=((0,None,None,None,None),
+                       (9,9,-3,-3,-3,-3)+(0,)*10,(False,)*4))
+        before=replace(self.session,player_state=replace(self.session.player_state,
+            character=PlayerState({"gold":130,"transmigrations":0,"level":1})))
+        owned=named.purchase_at(self.facade,before,RECT,(1,0),0).session
+        raw=encode_local_runtime_session(owned)
+        equipped,reason=shop.reference_first_weapon_move(owned,shop=named,bag_index=0,direction="equip")
+        self.assertEqual(reason,"equipped")
+        self.assertIn(shop.WEAPON_REFERENCE_FLAG,equipped.world_flags)
+        self.assertEqual(equipped.player_state.character,owned.player_state.character)
+        self.assertEqual(equipped.player_state.equipment[EquipmentSlot(2)].template_id.value,0)
+        self.assertFalse(equipped.player_state.inventory)
+        self.assertEqual(decode_local_runtime_session(encode_local_runtime_session(equipped)),equipped)
+        restored,reason=shop.reference_first_weapon_move(equipped,shop=named,bag_index=0,direction="unequip")
+        self.assertEqual(reason,"unequipped")
+        self.assertEqual(restored,owned)
+        self.assertEqual(encode_local_runtime_session(owned),raw)
+        for invalid in (replace(equipped,world_flags=frozenset()),
+                        replace(owned,player_state=replace(owned.player_state,
+                            character=PlayerState({"gold":65,"level":1,"transmigrations":0,"attack":12})))):
+            with self.assertRaises(ValueError):
+                shop.reference_first_weapon_move(invalid,shop=named,bag_index=0,direction="equip")
+        self.assertEqual(self.facade.coordinator.persistence.rows,{})
+
     def test_live_purchase_source_and_capacity_gate(self):
         from tools.stoneage_singleplayer_domain import (
             PlayerState, InventorySlot, InventoryItem, ItemTemplateId,

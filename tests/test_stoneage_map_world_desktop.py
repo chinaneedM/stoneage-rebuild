@@ -958,7 +958,7 @@ class DesktopTest(unittest.TestCase):
         self.assertIn("第 5 格  fixture  ID 0",view)
         self.assertIn("武器  weapon fixture  ID 0",view)
         self.assertIn("头部  空",view)
-        self.assertIn("穿戴、卸下及属性重算尚未开放",view)
+        self.assertIn("原始穿戴、卸下及属性重算尚未开放",view)
         self.assertEqual(self.store.load(SAVE_KEY),before)
         self.assertFalse(a.dirty)
         self.assertNotEqual(a.session,snapshot)

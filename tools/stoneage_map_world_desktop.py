@@ -10,6 +10,7 @@ from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_map_world_classic_ui import load_classic_ui
 from tools.stoneage_map_world_shop import (
     SHOP, OFFSET, SHOP_DIR, DIRECTION, shop_talk_position, stock_detail_text, wallet_cap,
+    reference_first_weapon_move, WEAPON_REFERENCE_FLAG,
 )
 from tools.stoneage_village_npc_reference import load_npc_preview, NPC_PREVIEW_GRAPHIC, NPC_PREVIEW_OFFSET
 from tools.stoneage_player_creation_model import INTERNAL_PER_DISPLAY_STAT, INTERNAL_PER_ELEMENT_POINT
@@ -102,7 +103,10 @@ def inventory_reference_text(session):
             display=" ".join(name.split()) if isinstance(name,str) else ""
             lines.append(f"{label}  {display+'  ' if display else ''}ID {item.template_id.value}")
     lines.append("")
-    lines.append("当前存档只读参考；穿戴、卸下及属性重算尚未开放")
+    if WEAPON_REFERENCE_FLAG in session.world_flags:
+        lines.append("武器为参考穿戴；原始穿戴条件与属性重算未验证，不用于战斗。")
+    else:
+        lines.append("原始穿戴、卸下及属性重算尚未开放；仅支持限定武器位置参考操作。")
     return "\n".join(lines)
 
 
@@ -284,7 +288,39 @@ class MapWorldDesktop:
         self._hide_shop()
         if not self.ready or self.session is None:
             return
-        messagebox.showinfo("道具 · 随身物品参考",inventory_reference_text(self.session),parent=self.root)
+        previous=self.session
+        text=inventory_reference_text(previous)
+        if self.shop is None or not self.shop.first_weapon_inputs or not (
+                any(i.template_id.value==0 for i in previous.player_state.inventory.values())
+                or WEAPON_REFERENCE_FLAG in previous.world_flags):
+            messagebox.showinfo("道具 · 随身物品参考",text,parent=self.root)
+            self.canvas.focus_set()
+            return
+        decision=messagebox.askyesnocancel("道具 · 武器位置参考",
+            text+"\n\n仅测试第一件武器的位置移动，未验证完整穿戴条件，不改变人物属性。"
+            "\n是：穿戴／替换；否：卸下；取消：退出。",parent=self.root,default="cancel")
+        if decision is None or self.session is not previous or not self.ready:
+            return
+        slot=simpledialog.askinteger("背包格号","输入背包格号（1–15）。",
+                                     minvalue=1,maxvalue=15,parent=self.root)
+        if slot is None or self.session is not previous or not self.ready:
+            return
+        try:
+            updated,reason=reference_first_weapon_move(previous,shop=self.shop,bag_index=slot-1,
+                                     direction="equip" if decision else "unequip")
+        except (ValueError,TypeError) as exc:
+            self.status.set(self._position_label()+" | 武器参考操作未完成："+str(exc))
+            return
+        if updated is previous:
+            self.status.set(self._position_label()+" | 武器参考操作未通过条件")
+            return
+        self.session=updated
+        self.dirty=True
+        self.summary.set(session_summary(updated))
+        if self.details.get():
+            self.details.set(session_details(updated))
+            self._refresh_details_art()
+        self.status.set(self._position_label()+" | 武器位置参考已更新（属性未变，尚未存档）")
         self.canvas.focus_set()
 
     def _show_classic_menu(self):

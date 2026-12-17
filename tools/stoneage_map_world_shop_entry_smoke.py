@@ -154,7 +154,7 @@ def verify_counter_click(facade, session, shop, viewport):
         gold=session.player_state.character.fields.get("gold")
         row=next((r for r in shop.stock if type(gold) is int and r.raw_cost<=gold),None)
         purchased=False
-        sold=cap_rejected=fixture_sold=False
+        sold=cap_rejected=fixture_sold=weapon_reference=False
         if shop.source!="INDEX_ONLY" and row is not None:
             from tools.stoneage_singleplayer_domain import InventorySlot
             require(not session.player_state.inventory,"fresh shop purchase fixture is not empty")
@@ -170,6 +170,36 @@ def verify_counter_click(facade, session, shop, viewport):
             require(not session.player_state.inventory and session.player_state.character.fields["gold"]==gold,
                     "source purchase mutated input")
             purchased=True
+            # The actual row, real Tk input and R2 save; explicitly provisional
+            # movement with unchanged character attributes, not native equip.
+            from unittest.mock import patch
+            from tools.stoneage_map_world_shop import WEAPON_REFERENCE_FLAG
+            from tools.stoneage_singleplayer_domain import EquipmentSlot
+            owned=app.session
+            if row.item_id==0:
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesnocancel",return_value=True), \
+                     patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1):
+                    app.inventory_button.invoke()
+                require(WEAPON_REFERENCE_FLAG in app.session.world_flags and
+                        app.session.player_state.equipment[EquipmentSlot(2)].template_id.value==0 and
+                        not app.session.player_state.inventory and
+                        app.session.player_state.character==owned.player_state.character,
+                        "actual weapon reference equip mismatch")
+                facade.save_game("shop-weapon-reference-smoke",app.session)
+                require(facade.continue_game("shop-weapon-reference-smoke")==app.session,
+                        "actual weapon reference save reopen")
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesnocancel",return_value=False), \
+                     patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1):
+                    app.inventory_button.invoke()
+                require(app.session==owned,"actual weapon reference unload mismatch")
+                require(facade.continue_game("shop-purchase-smoke")==owned,
+                        "weapon reference changed purchase save")
+                weapon_reference=True
+                # Inventory closes the counter. Reopen it through the same
+                # map action before exercising sale.
+                app._open_shop()
+                table=app.shop_table
+                require(table is not None,"counter reopen after weapon reference")
             # Exercise the same live sell callback; no synthetic gold or trans count.
             from unittest.mock import patch
             quotes=shop.sale_quotes_at(facade,app.session,
@@ -239,7 +269,7 @@ def verify_counter_click(facade, session, shop, viewport):
                     "sale acceptance witness missing")
         app._close_classic_menu()
         require(app.shop_table is None and not table.winfo_exists(), "counter close failed")
-        return purchased,sold,cap_rejected,fixture_sold
+        return purchased,sold,cap_rejected,fixture_sold,weapon_reference
     finally:
         root.destroy()
 
@@ -300,9 +330,9 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 "shop occupancy, names or reference prices")
         return rows
     before = inspect_counter(facade, near)
-    purchased = sold = cap_rejected = fixture_sold = False
+    purchased = sold = cap_rejected = fixture_sold = weapon_reference = False
     if check_tk:
-        purchased,sold,cap_rejected,fixture_sold = verify_counter_click(facade, near, shop, viewport)
+        purchased,sold,cap_rejected,fixture_sold,weapon_reference = verify_counter_click(facade, near, shop, viewport)
     restored=reopened.continue_game(key)
     require(restored==near and reopened.save_revision(key)==revision,
             "shop room disk reopen mismatch")
@@ -331,4 +361,6 @@ def verify_shop_entry(facade, reopened, arrival, npc_dir, client_dat_dir,
                 private_viewports_verified=viewport is not None,
                 shop_window_verified=check_tk,transaction_verified=purchased,sale_verified=sold,
                 actual_wallet_cap_rejection_verified=cap_rejected,
-                synthetic_wallet_source_row_sale_verified=fixture_sold,**weapon_receipt)
+                synthetic_wallet_source_row_sale_verified=fixture_sold,
+                weapon_reference_position_save_verified=weapon_reference,
+                weapon_native_equip_verified=False,**weapon_receipt)
