@@ -42,8 +42,48 @@ def identity(raw):
     return len(raw), sha256(raw).hexdigest()
 
 
+# Only the fourteen source-ready stable-lineage DATs missing from MAP04's
+# original 955-member archive. Never use this as a fallback for a bad old pin.
+LINEAGE_SUPPLEMENT_FLOORS = frozenset({
+    119, 400, 701, 1100, 1300, 3021, 3400, 5540, 5561, 5581,
+    6000, 7104, 10920, 21201,
+})
+
+
+class LineageDATSupplement:
+    """Exact owner-local recovered25 DAT files, independently parsed on read."""
+    def __init__(self, root, old_pins):
+        from tools.stoneage_world_map_library import LINEAGE_REPORT_REF, parse_stable_later_map_manifest
+        report = Path(__file__).resolve().parents[1] / LINEAGE_REPORT_REF
+        manifest = parse_stable_later_map_manifest(report.read_text(encoding="utf-8"))
+        self.rows = {r.floor_id: r for r in manifest.candidates if r.floor_id in LINEAGE_SUPPLEMENT_FLOORS}
+        require(set(self.rows) == LINEAGE_SUPPLEMENT_FLOORS, "lineage supplement inventory")
+        require(not any(r.path in old_pins for r in self.rows.values()), "lineage supplement overlaps old DAT pin")
+        self.pins = {r.path: (r.byte_length, r.sha256) for r in self.rows.values()}
+        root = Path(root)
+        require(root.is_dir(), "lineage DAT directory missing")
+        self.paths = {}
+        for path in root.iterdir():
+            key = path.name.casefold()
+            if path.is_file() and key in self.pins:
+                require(key not in self.paths, "duplicate lineage DAT path")
+                self.paths[key] = path
+
+    def read(self, floor_id):
+        require(floor_id in self.rows, "lineage DAT outside supplement")
+        row = self.rows[floor_id]
+        require(row.path in self.paths, "lineage DAT file missing")
+        raw = self.paths[row.path].read_bytes()
+        require(identity(raw) == self.pins[row.path], "lineage DAT identity")
+        w, h = struct.unpack_from("<II", raw)
+        require((w, h) == (row.width, row.height) and len(raw) == 8 + 6*w*h,
+                "lineage DAT geometry")
+        planes = tuple(struct.unpack_from(f"<{w*h}H", raw, 8+i*2*w*h) for i in range(3))
+        return w, h, row.sha256, planes
+
+
 class Map09RuntimeSource:
-    def __init__(self, path: Path, *, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, world_gap: Path | None = None):
+    def __init__(self, path: Path, *, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, world_gap: Path | None = None, client_dat_dir: Path | None = None):
         self._file = Path(path).open("rb")
         self._zip = self._dat = self._village = self._village1000 = self._village3000 = self._village_all = None
         self.partial_maps = {}
@@ -78,6 +118,7 @@ class Map09RuntimeSource:
             self._all_dat_pins=pinned()
             require(set(self._dat.namelist())==set(self._all_dat_pins),
                     "MAP09 full DAT member identity")
+            self._lineage_dat = LineageDATSupplement(client_dat_dir, self._all_dat_pins) if client_dat_dir is not None else None
             if village_exit is not None:
                 self._open_village(village_exit)
             if village1000 is not None:
@@ -212,10 +253,16 @@ class Map09RuntimeSource:
                                 getattr(self,"village3000_records",{}).keys()|
                                 getattr(self,"village_all_records",{}).keys())} | set(getattr(getattr(self,"_world_gap",None),"records",{}))
 
+    def supplemental_dat_pin(self, floor_id):
+        source = getattr(self, "_lineage_dat", None)
+        name = f"{floor_id}.dat"
+        return source.pins.get(name) if source is not None and name in source.paths else None
+
     def supports_partial_floor(self,floor_id):
         return type(floor_id) is int and str(floor_id) not in self.maps and (
             str(floor_id) in getattr(self,"partial_maps",{}) or
-            f"{floor_id}.dat" in getattr(self,"_all_dat_pins",{}))
+            f"{floor_id}.dat" in getattr(self,"_all_dat_pins",{}) or
+            self.supplemental_dat_pin(floor_id) is not None)
 
     def _hash_file(self):
         self._file.seek(0)
@@ -242,6 +289,11 @@ class Map09RuntimeSource:
             return self._last[1]
         row = self.maps.get(str(floor_id))
         if row is None:row=getattr(self,"partial_maps",{}).get(str(floor_id))
+        if row is None and f"{floor_id}.dat" not in getattr(self,"_all_dat_pins",{}):
+            require(self.supplemental_dat_pin(floor_id) is not None, "MAP09 DAT source missing")
+            value = self._lineage_dat.read(floor_id)
+            self._last = (floor_id,value)
+            return value
         raw = self._dat.read(f"{floor_id}.dat")
         expected=(row["source_bytes"],row["source_sha256"]) if row is not None else self._all_dat_pins[f"{floor_id}.dat"]
         require(identity(raw)==expected,"MAP09 DAT identity")
