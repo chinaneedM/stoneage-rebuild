@@ -135,6 +135,8 @@ def main():
     p.add_argument("--village-all-preview",type=Path,help="one complete four-village image supplement")
     p.add_argument("--world-gap-preview",type=Path,help="optional exact world gap image supplement")
     p.add_argument("--saves",type=Path,default=default_saves())
+    p.add_argument("--priority-ingress",action=argparse.BooleanOptionalAction,default=True,
+                   help="enable two exact source-qualified level-only dialogue routes (default on)")
     a=p.parse_args()
     root=tk.Tk();root.withdraw()
     viewport=None
