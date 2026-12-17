@@ -130,6 +130,7 @@ def main():
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
     p.add_argument("--village-all-preview",type=Path,help="one complete four-village image supplement")
+    p.add_argument("--world-gap-preview",type=Path,help="optional exact world gap image supplement")
     p.add_argument("--saves",type=Path,default=default_saves())
     a=p.parse_args()
     root=tk.Tk();root.withdraw()
@@ -144,7 +145,7 @@ def main():
             mandatory=("client_dat_dir","npc_dir","setup","server_map_root","mapset","client_adrn","map09")
             if any(getattr(a,k) is None for k in mandatory):
                 raise ValueError("请指定完整运行包 --bundle 或全部必要资源路径")
-        viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root)
+        viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root,world_gap=a.world_gap_preview)
         sources=load_with_status(root, lambda: desktop_sources(a))
         if sources is None:
             return 0
