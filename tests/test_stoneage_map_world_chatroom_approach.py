@@ -80,4 +80,19 @@ class ChatroomApproachTest(unittest.TestCase):
         self.assertFalse(result["facing_state_verified"])
         self.assertFalse(result["dialogue_dispatched"])
 
+
+    def test_timed_warp_original_exact_token_binding(self):
+        from tools.stoneage_map_world_chatroom_approach import match_timed_block
+        block=[(b"floorid",b"1000"),(b"borncorner",b"63,117,63,117"),
+               (b"enemy",b"npcgen_warp|1011|10|15|M")]
+        fs={b"npcgen_warp":b"warp"}
+        source=(1000,63,117);target=(1011,10,15)
+        self.assertTrue(match_timed_block(block,source,target,"M",fs))
+        self.assertFalse(match_timed_block(block,source,target,"A",fs))
+        self.assertFalse(match_timed_block(block,source,(1014,10,15),"M",fs))
+        self.assertFalse(match_timed_block(block,source,target,"M",{b"npcgen_warp":b"warpman"}))
+        self.assertFalse(match_timed_block(block,(1000,63,118),target,"M",fs))
+        with self.assertRaises(ValueError):
+            match_timed_block(block+[block[-1]],source,target,"M",fs)
+
 if __name__=="__main__":unittest.main()
