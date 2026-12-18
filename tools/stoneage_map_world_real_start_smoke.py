@@ -1026,12 +1026,17 @@ def main():
                        excluded,destination_payload,stage,max_retries=4,max_followups=12,
                        previous_directed=directed["attempts"])
             stage("directed_continuation_complete")
+            third_directed=verify_directed_frontier(reopened,facade,
+                        outdoor_expansion+multihop["attempts"]+persistent["attempts"],
+                        excluded,destination_payload,stage,max_retries=4,max_followups=12,
+                        previous_directed=directed["attempts"]+next_directed["attempts"])
+            stage("directed_third_wave_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r12",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
               outdoor_expansion_witnesses=outdoor_expansion,multihop_frontier=multihop,
-              persistent_frontier=persistent,directed_frontier=directed,directed_continuation=next_directed,expanded_image_coverage=expanded_images,
+              persistent_frontier=persistent,directed_frontier=directed,directed_continuation=next_directed,directed_third_wave=third_directed,expanded_image_coverage=expanded_images,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,
