@@ -80,6 +80,8 @@ class RuntimeDynamicOccupancyRegistry:
 
     def __init__(self) -> None:
         self._objects: dict[str, LiveRuntimeObject] = {}
+        # Store IDs only. Changes to overability must be visible immediately.
+        self._ids_by_position: dict[MapPosition, set[str]] = {}
 
     @property
     def objects(self) -> Mapping[str, LiveRuntimeObject]:
@@ -88,10 +90,24 @@ class RuntimeDynamicOccupancyRegistry:
     def upsert(self, obj: LiveRuntimeObject) -> None:
         if not isinstance(obj, LiveRuntimeObject):
             raise TypeError("occupancy registry accepts LiveRuntimeObject values")
+        old = self._objects.get(obj.object_id)
+        if old is None or old.position != obj.position:
+            self._ids_by_position.setdefault(obj.position, set()).add(obj.object_id)
+            if old is not None:
+                self._discard_position(old)
         self._objects[obj.object_id] = obj
 
+    def _discard_position(self, obj: LiveRuntimeObject) -> None:
+        ids = self._ids_by_position[obj.position]
+        ids.remove(obj.object_id)
+        if not ids:
+            del self._ids_by_position[obj.position]
+
     def remove(self, object_id: str) -> LiveRuntimeObject | None:
-        return self._objects.pop(str(object_id), None)
+        obj = self._objects.pop(str(object_id), None)
+        if obj is not None:
+            self._discard_position(obj)
+        return obj
 
     def move(self, object_id: str, position: MapPosition) -> LiveRuntimeObject:
         key = str(object_id)
@@ -105,7 +121,7 @@ class RuntimeDynamicOccupancyRegistry:
             overable=current.overable,
             provenance=current.provenance,
         )
-        self._objects[key] = updated
+        self.upsert(updated)
         return updated
 
     def set_overable(self, object_id: str, overable: bool) -> LiveRuntimeObject:
@@ -120,21 +136,14 @@ class RuntimeDynamicOccupancyRegistry:
             overable=bool(overable),
             provenance=current.provenance,
         )
-        self._objects[key] = updated
+        self.upsert(updated)
         return updated
 
     def query(self, position: MapPosition) -> RuntimeOccupancyQuery:
         if not isinstance(position, MapPosition):
             raise TypeError("occupancy query position must be MapPosition")
-        rows = tuple(
-            sorted(
-                (
-                    obj for obj in self._objects.values()
-                    if obj.position == position
-                ),
-                key=lambda obj: obj.object_id,
-            )
-        )
+        ids = self._ids_by_position.get(position, ())
+        rows = tuple(self._objects[key] for key in sorted(ids))
         return RuntimeOccupancyQuery(position=position, objects=rows)
 
     def register_character(
