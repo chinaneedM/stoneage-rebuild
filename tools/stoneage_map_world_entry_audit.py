@@ -152,9 +152,71 @@ def inspect_remaining(facade, independent, retained, tried, root, region, birth_
         require(row["origin_save"] in new_slots, "unrelated saved origin in entry audit")
         if row["status"] == "REACHED":
             new_slots.add(row["destination_save"])
-    final, _ = audit_batch(facade, independent, batch, saves, root, pending, prefix, tried)
+    final, tried = audit_batch(facade, independent, batch, saves, root, pending, prefix, tried)
     walked = {p.floor_id for p in final.values()}
     report.update(expansion=batch, newly_verified_floor_ids=sorted(walked - prior),
                   remaining_candidate_floor_ids=sorted(region - walked),
                   retained_position_count=len(set(final.values())))
+    cave = set(range(30501, 30512))
+    if cave & (region - walked) and cave & walked and len(batch["attempts"]) < batch["max_attempts"]:
+        report["passages"] = verify_passages(facade, independent, final, tried, root, region, birth_floors, cave)
     return report
+
+
+def verify_passages(facade, independent, retained, tried, root, region, birth_floors, cave):
+    """Exhaust distinct landings between reached cave rooms, then test new exits.
+
+    Preserve each original seed and every earlier failed position/target pair.
+    Each pass must add a true landing. Never enter the same landing twice.
+    """
+    topo = facade.coordinator.topology
+    saves = dict(retained)
+    first = {p.floor_id for p in saves.values()}
+    edges = [e for e in topo.legacy_warps if e.active and e.time_token is None
+             and e.source.floor_id in cave and e.destination.floor_id in cave]
+    attempts, batches, checked = [], [], set()
+    budget = False
+    while True:
+        before = {p.floor_id for p in saves.values()}
+        newly_saved = set()
+        queue = deque(saves.values())
+        while queue and not budget:
+            p = queue.popleft()
+            for e in edges:
+                if (e.source.floor_id != p.floor_id or e.destination.floor_id not in before
+                        or e.destination in saves.values() or (p, e.source) in checked):
+                    continue
+                if len(attempts) >= 64:
+                    budget = True
+                    break
+                checked.add((p, e.source))
+                slot = f"passage-{len(attempts) + 1}-{e.destination.floor_id}"
+                if p == e.source:
+                    row = leave_and_return(facade, independent, saves, root, p, e.destination, slot)
+                else:
+                    row = alternate_landing(facade, independent, saves, root, p, e.source, e.destination, slot)
+                attempts.append(row)
+                if row["status"] == "REACHED":
+                    newly_saved.add(slot)
+                    queue.append(e.destination)
+        if not newly_saved:
+            break
+        prefix = f"passage-wave-{len(batches) + 1}"
+        batch = expand_priority_arrivals(facade, independent, saves, birth_floors, max_attempts=48,
+                                         save_prefix=prefix, excluded_attempts=tried)
+        for row in batch["attempts"]:
+            require(row["origin_save"] in newly_saved and row["target_floor"] in cave,
+                    "unrelated origin or target in cave replay")
+            if row["status"] == "REACHED":
+                newly_saved.add(row["destination_save"])
+        saves, tried = audit_batch(facade, independent, batch, saves, root, region - before, prefix, tried)
+        batches.append(batch)
+        if len(batch["attempts"]) == batch["max_attempts"]:
+            budget = True
+        if budget or not batch["newly_verified_floor_ids"]:
+            break
+    reached = {p.floor_id for p in saves.values()}
+    return dict(alternate_attempts=attempts, batches=batches, budget_reached=budget,
+                newly_verified_floor_ids=sorted(reached - first), remaining_candidate_floor_ids=sorted(region - reached),
+                retained_position_count=len(set(saves.values())), reference_seed=True, synthetic_relocation=False,
+                native_precedence_verified=False, new_active_edges=0, desktop_enabled=False, complete_world_verified=False)
