@@ -1,0 +1,253 @@
+{
+  "schema": "stoneage.map-world.regional-outer-return-log-receipt.r1",
+  "pull_request": 1007,
+  "source_head": "1c11e2bf338585fea7ff39c62570207c42c35b67",
+  "source_tree": "7619489ed539325447881852c346491a5f0f18ad",
+  "merged_main": "98709a09bf583aeae2f2aa496197970466f79555",
+  "checks_passed": 5,
+  "world_log": {
+    "run_id": 50290406695,
+    "job_id": 155118845779,
+    "actual_json_utf8_bytes": 1845692,
+    "actual_json_sha256": "7959b5a1a47980aa98ca68fd54379f8bf3f1e47ca052b69daaa89e0c034fec0b",
+    "source": "EXACT_COMPLETED_ACTION_JOB_JSON_LOG"
+  },
+  "hash_rule": "UTF-8 of the single actual_recovered25_input JSON object in the completed world job log, excluding timestamp and newline",
+  "prior_receipt": {
+    "path": "research/recovered/STONEAGE-MAP-WORLD-REGIONAL-REPLAY-20261218.json",
+    "git_blob": "12f83ce09e60ab4efcdae544638f969462661edc",
+    "pull_request": 1006,
+    "distinct_ids_including_isolated": 288,
+    "priority_job_repeated_on_this_head": false
+  },
+  "geometry_git_blob": "41d900714e2b302e4563ed7399fa7b20d7ad9a7b",
+  "create_order_git_blob": "12c5601926c998a67517d67af1140cfc3999408c",
+  "origin_exit": [30301,23,37],
+  "exit_placement": 3952,
+  "actual_walks_columns": [
+    "origin_save",
+    "origin",
+    "destination_save",
+    "destination",
+    "actual_commands"
+  ],
+  "failed_attempts_columns": [
+    "origin",
+    "target_floor",
+    "status",
+    "expanded",
+    "permitted_goal_neighbor_checks"
+  ],
+  "status": "REACHED",
+  "shared_gate_dependency": true,
+  "native_precedence_verified": false,
+  "actual_walks": [
+    [
+      "regional-via-walk-4-30301",
+      [30301,40,3],
+      "regional-30301-return",
+      [300,247,222],
+      43
+    ],
+    [
+      "regional-30301-return",
+      [300,247,222],
+      "regional-30301-walk-2-31601",
+      [31601,17,69],
+      65
+    ],
+    [
+      "regional-30301-walk-2-31601",
+      [31601,17,69],
+      "regional-30301-walk-3-31602",
+      [31602,6,51],
+      95
+    ],
+    [
+      "regional-30301-walk-3-31602",
+      [31602,6,51],
+      "regional-30301-walk-4-31603",
+      [31603,49,4],
+      134
+    ],
+    [
+      "regional-30301-return",
+      [300,247,222],
+      "regional-30301-walk-6-30600",
+      [30600,15,21],
+      192
+    ],
+    [
+      "regional-30301-return",
+      [300,247,222],
+      "regional-30301-walk-9-5000",
+      [5000,29,33],
+      255
+    ],
+    [
+      "regional-30301-walk-9-5000",
+      [5000,29,33],
+      "regional-30301-walk-10-31301",
+      [31301,10,10],
+      29
+    ],
+    [
+      "regional-30301-walk-9-5000",
+      [5000,29,33],
+      "regional-30301-walk-11-5005",
+      [5005,10,15],
+      27
+    ],
+    [
+      "regional-30301-walk-9-5000",
+      [5000,29,33],
+      "regional-30301-walk-12-5003",
+      [5003,10,15],
+      24
+    ],
+    [
+      "regional-30301-walk-9-5000",
+      [5000,29,33],
+      "regional-30301-walk-13-5001",
+      [5001,10,15],
+      24
+    ],
+    [
+      "regional-30301-walk-10-31301",
+      [31301,10,10],
+      "regional-30301-walk-14-31302",
+      [31302,52,11],
+      103
+    ],
+    [
+      "regional-30301-return",
+      [300,247,222],
+      "regional-30301-walk-15-31101",
+      [31101,0,27],
+      414
+    ],
+    [
+      "regional-30301-walk-15-31101",
+      [31101,0,27],
+      "regional-30301-walk-16-31102",
+      [31102,8,4],
+      42
+    ],
+    [
+      "regional-30301-walk-16-31102",
+      [31102,8,4],
+      "regional-30301-walk-17-31103",
+      [31103,0,12],
+      41
+    ],
+    [
+      "regional-30301-return",
+      [300,247,222],
+      "regional-30301-walk-18-31001",
+      [31001,24,49],
+      384
+    ],
+    [
+      "regional-30301-walk-18-31001",
+      [31001,24,49],
+      "regional-30301-walk-19-31002",
+      [31002,8,5],
+      53
+    ],
+    [
+      "regional-30301-walk-19-31002",
+      [31002,8,5],
+      "regional-30301-walk-20-31003",
+      [31003,13,24],
+      37
+    ],
+    [
+      "regional-30301-return",
+      [300,247,222],
+      "regional-30301-walk-21-31201",
+      [31201,23,49],
+      464
+    ],
+    [
+      "regional-30301-walk-21-31201",
+      [31201,23,49],
+      "regional-30301-walk-22-31202",
+      [31202,36,5],
+      52
+    ],
+    [
+      "regional-30301-walk-22-31202",
+      [31202,36,5],
+      "regional-30301-walk-23-31203",
+      [31203,44,43],
+      98
+    ],
+    [
+      "regional-30301-walk-23-31203",
+      [31203,44,43],
+      "regional-30301-walk-24-31204",
+      [31204,10,3],
+      63
+    ],
+    [
+      "regional-30301-walk-24-31204",
+      [31204,10,3],
+      "regional-30301-walk-25-31205",
+      [31205,0,13],
+      67
+    ]
+  ],
+  "failed_attempts": [
+    [
+      [300,247,222],
+      30505,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      22774,
+      6
+    ],
+    [
+      [300,247,222],
+      30606,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      40,
+      5
+    ],
+    [
+      [300,247,222],
+      30501,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      1654,
+      6
+    ],
+    [
+      [300,247,222],
+      30504,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      1654,
+      6
+    ]
+  ],
+  "new_floor_ids": [5000,5001,5003,5005,30600,31001,31002,31003,31101,31102,31103,31201,31202,31203,31204,31205,31301,31302,31601,31602,31603],
+  "remaining": [30501,30502,30503,30504,30505,30506,30507,30508,30509,30510,30511,30606,31706],
+  "total_reference_region": 66,
+  "union_including_isolated": 309,
+  "distinct_reopened_positions": 71,
+  "commands": 2706,
+  "canonical_floor_count": 826,
+  "ordinary_birth_coverage": [193,223],
+  "remaining_without_witness_in_combined_groups": 517,
+  "regional_commands_across_separate_walks": 6351,
+  "reference_entrance": "ISOLATED_REVERSE_ENDPOINT_FIXTURE",
+  "conditional_overlap_source_cells": [
+    [300,182,162],
+    [300,247,222]
+  ],
+  "affected_reference_floor_ids": [5000,5001,5003,5005,30301,30302,30303,30304,30305,30306,30307,30600,31001,31002,31003,31101,31102,31103,31201,31202,31203,31204,31205,31301,31302,31601,31602,31603],
+  "new_active_edges": 0,
+  "original_transport_verified": false,
+  "original_runtime_verified": false,
+  "desktop_admission_verified": false,
+  "complete_world_verified": false,
+  "private_pixels_verified": false,
+  "raw_assets_published": false
+}
