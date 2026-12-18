@@ -9,6 +9,8 @@ on:
       - 'tools/stoneage_map_world_start.py'
       - 'tests/test_stoneage_map_world_priority_ingress_walk.py'
       - 'tools/stoneage_map_world_timed_warp_inventory.py'
+      - 'tools/stoneage_recovered25_timed_admission_replay.py'
+      - 'tests/test_stoneage_recovered25_timed_admission_replay.py'
       - 'tests/test_stoneage_map_world_timed_warp_inventory.py'
       - '.github/workflows/map-world-priority-ingress-walk.yml'
   workflow_dispatch:
@@ -26,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_priority_ingress_walk tests.test_stoneage_map_world_timed_warp_inventory
+      - run: python -m unittest tests.test_stoneage_map_world_priority_ingress_walk tests.test_stoneage_map_world_timed_warp_inventory tests.test_stoneage_recovered25_timed_admission_replay
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
@@ -103,5 +105,19 @@ jobs:
         with:
           name: recovered25-timed-warp-inventory
           path: /tmp/timed-warp-inventory.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Replay original isolated time predicate and screen callers (derived only)
+        run: |
+          set -euo pipefail
+          python -m pip install unicorn==2.1.4
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/gmsv.exe' -print0)
+          test "${#files[@]}" = 1
+          python -m tools.stoneage_recovered25_timed_admission_replay --exe "${files[0]}" > /tmp/timed-admission-replay.json
+          python -m json.tool /tmp/timed-admission-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered25-timed-admission-replay
+          path: /tmp/timed-admission-replay.json
           if-no-files-found: error
           retention-days: 14
