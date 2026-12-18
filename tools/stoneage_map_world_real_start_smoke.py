@@ -730,6 +730,8 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             result["timed_village_approaches"]=verify_timed_village_approaches(facade,independent,starts,chatroom_npc_dir)
             from tools.stoneage_map_world_chatroom_approach import verify_timed_village_reference_roundtrips
             result["timed_village_reference_roundtrips"]=verify_timed_village_reference_roundtrips(facade,independent,result["timed_village_approaches"])
+            from tools.stoneage_map_world_airplane_approach import verify_airplane_approaches
+            result["airplane_6000_approaches"]=verify_airplane_approaches(facade,independent,starts,chatroom_npc_dir)
     return result
 
 def main():
