@@ -148,3 +148,106 @@ def verify_chatroom_approaches(facade, independent, starts, npc_dir, *, planner=
                 facing_basis="PINNED_DESCENDANT_GEOMETRY_ONLY", facing_state_verified=False,
                 ticket_issued=False, dialogue_dispatched=False, new_active_edges=0,
                 new_verified_floor_ids=[], original_native_talk_range_verified=False)
+
+
+# Original time-gated overlap entrances, not dialogue WarpMan.
+TIMED_CREATE_HASHES={
+    "genout/warp_y.create":"859ff2ed23baadb20382508874cd3a63e603b84c7205c6f5d8998229f4f4c8b1",
+    "genout/warp_y2.create":"a2e60d39af1d008b1f1d3c8d084cfdf36ad275c896a83895b4c295531a361352",
+}
+TIMED_PINS=(
+    ((1000,63,117),(1011,10,15),"M","genout/warp_y.create"),
+    ((1000,63,118),(1014,10,16),"A","genout/warp_y.create"),
+    ((2000,103,80),(2011,15,21),"M","genout/warp_y.create"),
+    ((2000,102,80),(2014,16,21),"A","genout/warp_y.create"),
+    ((3000,105,66),(3011,15,21),"M","genout/warp_y2.create"),
+    ((3000,106,66),(3014,16,21),"A","genout/warp_y2.create"),
+    ((4000,55,93),(4011,15,21),"M","genout/warp_y2.create"),
+    ((4000,56,93),(4014,16,21),"A","genout/warp_y2.create"),
+)
+
+
+def match_timed_block(block,source,target,token,functionsets):
+    from tools.stoneage_versioned_world_geometry_probe import _rect_from_fields
+    floor,x,y=source
+    fields={k:v for k,v in block if k!=b"enemy"}
+    if fields.get(b"floorid")!=str(floor).encode():return False
+    if _rect_from_fields(fields,center_key=b"borncenter",corner_key=b"borncorner")!=(x,y,x,y):return False
+    expected=b"|".join(str(v).encode() for v in (*target,token))
+    matches=[]
+    for k,v in block:
+        if k!=b"enemy":continue
+        name,sep,arg=v.partition(b"|")
+        if sep and functionsets.get(name.strip().lower())==b"warp" and arg==expected:
+            matches.append(v)
+    require(len(matches)<=1,"duplicate timed Warp reference")
+    return bool(matches)
+
+
+def timed_village_source_rows(npc_dir):
+    from tools.stoneage_versioned_world_geometry_probe import _template_functionsets
+    functions=_template_functionsets(npc_dir)
+    blocks={}
+    for path,digest in TIMED_CREATE_HASHES.items():
+        p=npc_dir/path
+        require(sha256(p.read_bytes()).hexdigest()==digest,"timed Warp CREATE SHA drift")
+        blocks[path]=list(iter_blocks(p))
+    rows=[]
+    for source,target,token,path in TIMED_PINS:
+        ordinals=[i for i,b in enumerate(blocks[path]) if match_timed_block(b,source,target,token,functions)]
+        require(len(ordinals)==1,"timed Warp exact source not unique")
+        rows.append(dict(source=list(source),target=list(target),time_token=token,
+                         create_path=path,create_sha256=TIMED_CREATE_HASHES[path],
+                         create_ordinal=ordinals[0],source_hash_verified=True))
+    return rows
+
+
+def verify_timed_village_approaches(facade,independent,starts,npc_dir):
+    """Exact original source and actual adjacent approach, without time activation."""
+    from tools.stoneage_map_world_priority_ingress_walk import planned_walk,replay_save
+    topology=facade.coordinator.topology
+    rows=timed_village_source_rows(npc_dir)
+    timed={MapPosition(*r["source"]) for r in rows}
+    for row in rows:
+        p=MapPosition(*row["source"]);target=MapPosition(*row["target"])
+        require(topology.is_valid_position(p) and topology.is_valid_position(target),
+                "timed Warp coordinate outside canonical maps")
+        require(topology.active_warp_at(p) is None,"unqualified timed Warp already active")
+        backs=[e for e in topology.legacy_warps if e.active and e.time_token is None
+               and e.source==target and e.destination==p]
+        require(len(backs)==1,"timed Warp reciprocal ordinary return drift")
+        row.update(reciprocal_ordinary_edge_verified=True,attempts=[],status="NO_VERIFIED_SOURCE")
+        keys=sorted((k for k,v in starts.items() if v.floor_id==p.floor_id),
+                    key=lambda k:(max(abs(starts[k].x-p.x),abs(starts[k].y-p.y)),k))
+        goals=[MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))]
+        goals=[q for q in goals if topology.is_valid_position(q) and q not in timed
+               and topology.active_warp_at(q) is None]
+        for key in keys:
+            initial=facade.continue_game(key)
+            require(initial.player_position==starts[key] and independent.continue_game(key)==initial,
+                    "timed Warp verified seed drift")
+            for q in sorted(goals,key=lambda v:(max(abs(v.x-initial.player_position.x),
+                    abs(v.y-initial.player_position.y)),v.x,v.y)):
+                got,commands,expanded,status,_=planned_walk(facade,initial,rect=(q.x,q.y,q.x,q.y))
+                attempt=dict(origin_save=key,goal=position(q),status=status,expanded=expanded,
+                             actual_commands=len(commands))
+                row["attempts"].append(attempt)
+                if got is None:continue
+                if any(c in timed for c in commands):
+                    attempt["status"]="PLAN_CROSSES_UNQUALIFIED_TIMED_CELL"
+                    continue
+                require(got.player_position==q and got.player_state==initial.player_state
+                        and got.world_flags==initial.world_flags,"timed Warp approach state drift")
+                slot=f"timed-village-approach-{target.floor_id}"
+                replay_save(facade,independent,key,commands,got,slot)
+                row.update(status="ADJACENT_REACHED",approach=position(q),approach_save=slot,
+                           independent_replay_verified=True,payload_verified=True,
+                           independent_disk_reopen_verified=True,player_state_preserved=True)
+                break
+            if row["status"]=="ADJACENT_REACHED":break
+        if row["status"]!="ADJACENT_REACHED" and row["attempts"]:
+            row["status"]="ADJACENT_NOT_REACHED"
+    return dict(schema="stoneage.map-world.timed-village-approach.r1",rows=rows,
+                original_time_token_semantics_verified=False,native_execution=False,
+                time_gate_activated=False,new_active_edges=0,newly_verified_floor_ids=[],
+                adjacent_reached_count=sum(r["status"]=="ADJACENT_REACHED" for r in rows))
