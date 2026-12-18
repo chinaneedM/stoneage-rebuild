@@ -202,10 +202,13 @@ def outer_return(facade, independent, retained, tried, root, region, birth_floor
         require(row["origin_save"] in lineage, "unrelated origin in shared-gate expansion")
         if row["status"] == "REACHED":
             lineage.add(row["destination_save"])
-    final, _ = audit_batch(facade, independent, batch, saves, root, region - prior, prefix, tried)
+    final, tried = audit_batch(facade, independent, batch, saves, root, region - prior, prefix, tried)
     reached = {p.floor_id for p in final.values()}
     record.update(expansion=batch, newly_verified_floor_ids=sorted(reached - prior),
                   remaining_candidate_floor_ids=sorted(region - reached),
                   retained_position_count=len(set(final.values())),
                   attempt_limit_reached=len(batch["attempts"]) == batch["max_attempts"])
+    if region - reached and not record["attempt_limit_reached"]:
+        from tools.stoneage_map_world_entry_audit import inspect_remaining
+        record["entry_audit"] = inspect_remaining(facade, independent, final, tried, root, region, birth_floors)
     return record
