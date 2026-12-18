@@ -735,6 +735,8 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             from tools.stoneage_map_world_airplane_reference import verify_airplane_endpoints,expand_airplane_endpoints
             result["airplane_6000_reference"],airplane_seeds=verify_airplane_endpoints(facade,independent,result["airplane_6000_approaches"],chatroom_npc_dir)
             result["airplane_6000_expansion"]=expand_airplane_endpoints(facade,independent,airplane_seeds,sorted({p.floor_id for p in starts.values()}))
+            from tools.stoneage_map_world_mugen_reference import verify_mugen_reference
+            result["mugen_timed_reference"]=verify_mugen_reference(facade,independent,result["airplane_6000_expansion"],chatroom_npc_dir)
     return result
 
 def main():
