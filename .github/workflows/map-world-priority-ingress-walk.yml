@@ -9,6 +9,8 @@ on:
       - 'tools/stoneage_map_world_start.py'
       - 'tests/test_stoneage_map_world_priority_ingress_walk.py'
       - 'tools/stoneage_map_world_timed_warp_inventory.py'
+      - 'tools/stoneage_map_world_region_frontier.py'
+      - 'tests/test_stoneage_map_world_region_frontier.py'
       - 'tools/stoneage_recovered25_timed_admission_replay.py'
       - 'tests/test_stoneage_recovered25_timed_admission_replay.py'
       - 'tests/test_stoneage_map_world_timed_warp_inventory.py'
@@ -28,7 +30,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_priority_ingress_walk tests.test_stoneage_map_world_timed_warp_inventory tests.test_stoneage_recovered25_timed_admission_replay
+      - run: python -m unittest tests.test_stoneage_map_world_priority_ingress_walk tests.test_stoneage_map_world_timed_warp_inventory tests.test_stoneage_recovered25_timed_admission_replay tests.test_stoneage_map_world_region_frontier
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
