@@ -222,7 +222,8 @@ def ordinary_reachable(topology,origins):
                 seen.add(target);queue.append(target)
     return seen
 
-def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempts=12,limit=32768,planner=None,save_prefix="priority-frontier"):
+def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempts=12,limit=32768,planner=None,
+                             save_prefix="priority-frontier",excluded_attempts=frozenset()):
     """Actual post-dialogue exploration, starting only at independently reopened saves.
 
     Ordinary graph complement is a search scope, not an impossibility proof.
@@ -244,7 +245,9 @@ def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempt
     initial={p.floor_id for p in keys.values()}
     potential=ordinary_reachable(topology,initial)-ordinary-initial
     known=ordinary|initial
-    attempted=set();rows=[]
+    # An exclusion is specific to the full saved position and target.
+    # A new entrance on a known floor must remain eligible.
+    attempted=set(excluded_attempts);rows=[]
     while keys and len(rows)<max_attempts:
         ranked=rank_outdoor_targets(topology,keys,known,limit_per_floor=3,excluded_attempts=frozenset(attempted))
         if not ranked:break
