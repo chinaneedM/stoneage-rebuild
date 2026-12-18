@@ -113,3 +113,69 @@ def verify_dojo_paid_routes(facade,independent,starts,npc_dir):
     return dict(schema="stoneage.map-world.dojo-paid-reference.r1",rows=rows,
                 new_reference_arrival_floor_ids=sorted(r["target"] for r in rows if r["status"]=="REACHED_REFERENCE"),
                 native_execution=False,desktop_enabled=False,battle_executed=False)
+
+
+def verified_dojo_seeds(report):
+    expected={p[1]:p[0] for p in PINS}
+    rows=report["rows"]
+    require(len(rows)==len(expected) and {r["target"] for r in rows}==set(expected),
+            "dojo receipt scope drift")
+    seeds=[]
+    for row in rows:
+        s=expected[row["target"]];t=row["target"]
+        require(row["source"]==s,"dojo receipt source drift")
+        if row["status"]!="REACHED_REFERENCE":continue
+        require(all(row.get(k) is True for k in ("independent_disk_reopen","independent_replay",
+                    "payload_verified","only_gold_changed")),"dojo receipt not verified")
+        require(row["arrival"]==[t,400,130] and row["arrival_save"]==f"dojo-paid-{s}-{t}"
+                and type(row["fee"]) is int and row["fee"]>0,"dojo receipt position or fee drift")
+        seeds.append(row)
+    require(sorted(r["target"] for r in seeds)==report["new_reference_arrival_floor_ids"],
+            "dojo receipt inventory drift")
+    return seeds
+
+
+def verify_dojo_infirmary_roundtrips(facade,independent,report,*,limit=32768):
+    """Explore only the exact ordinary exit chains from verified paid arrivals."""
+    from tools.stoneage_map_world_priority_ingress_walk import planned_walk,replay_save
+    rows=[];arrivals=set()
+    topology=facade.coordinator.topology
+    for seed in verified_dojo_seeds(report):
+        s=seed["source"];t=seed["target"];u=t+1
+        origin=seed["arrival_save"]
+        initial=facade.continue_game(origin)
+        require(initial.player_position==MapPosition(t,400,130)
+                and independent.continue_game(origin)==initial,"dojo paid seed drift")
+        level=initial.player_state.character.fields["level"]
+        require(seed["fee"]==5*level,"dojo fee/level receipt drift")
+        # Exact same-floor untimed exit topology, not a synthetic teleport.
+        for src,dst,count in ((t,u,200),(u,s,3)):
+            edges=[e for e in topology.legacy_warps if e.active and e.time_token is None
+                   and e.source.floor_id==src and e.destination.floor_id==dst]
+            require(len(edges)==count,"dojo ordinary exit count drift")
+        row=dict(source=s,dojo=t,infirmary=u,fee=seed["fee"],legs=[])
+        rows.append(row)
+        current=initial;key=origin
+        for src,dst,xy in ((t,u,(1,7)),(u,s,(12,9))):
+            require(current.player_position.floor_id==src,"dojo exit source drift")
+            got,commands,expanded,status,diagnostic=planned_walk(facade,current,target_floor=dst,limit=limit)
+            leg=dict(source=src,target=dst,status=status,actual_commands=len(commands),
+                     expanded=expanded,collision_planning=diagnostic)
+            row["legs"].append(leg)
+            if got is None:
+                require(status!="REACHED" and not commands,"dojo false failed leg")
+                break
+            require(status=="REACHED" and commands and got.player_position==MapPosition(dst,*xy)
+                    and got.player_state==initial.player_state and got.world_flags==initial.world_flags,
+                    "dojo ordinary exit arrival or paid-state drift")
+            slot=f"dojo-paid-{s}-exit-{dst}"
+            replay_save(facade,independent,key,commands,got,slot)
+            leg.update(arrival=[dst,*xy],arrival_save=slot,independent_replay_verified=True,
+                       independent_disk_reopen_verified=True,payload_verified=True,
+                       paid_state_preserved=True)
+            if dst==u:arrivals.add(u)
+            current=got;key=slot
+        row["roundtrip_verified"]=len(row["legs"])==2 and all(l["status"]=="REACHED" for l in row["legs"])
+    return dict(schema="stoneage.map-world.dojo-infirmary-roundtrip.r1",rows=rows,
+                newly_verified_floor_ids=sorted(arrivals),original_native_execution=False,
+                battle_executed=False,desktop_enabled=False,synthetic_relocation=False)

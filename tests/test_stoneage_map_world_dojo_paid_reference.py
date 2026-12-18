@@ -1,5 +1,5 @@
 import unittest
-from tools.stoneage_map_world_dojo_paid_reference import DojoPaidReference,source_fields
+from tools.stoneage_map_world_dojo_paid_reference import DojoPaidReference,source_fields,verified_dojo_seeds
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition,PersistentPlayerState,PlayerState
 
@@ -26,4 +26,16 @@ class PaidDojoTests(unittest.TestCase):
         self.assertEqual(r.dispatch(f,s,1020,facing=(1,0),confirmed=False),(s,"CONFIRMATION_REQUIRED",0))
         poor=session(3,14)
         self.assertEqual(r.dispatch(f,poor,1020,facing=(1,0),confirmed=True),(poor,"INSUFFICIENT_STONE",0))
+    def test_seed_receipts_fail_closed(self):
+        row=dict(source=1020,target=1021,status="REACHED_REFERENCE",arrival=[1021,400,130],
+                 arrival_save="dojo-paid-1020-1021",fee=5,independent_replay=True,
+                 independent_disk_reopen=True,payload_verified=True,only_gold_changed=True)
+        report=dict(rows=[row,dict(source=3020,target=3021,status="APPROACH_NOT_REACHED")],
+                    new_reference_arrival_floor_ids=[1021])
+        self.assertEqual(verified_dojo_seeds(report),[row])
+        row["independent_disk_reopen"]=False
+        with self.assertRaises(ValueError):verified_dojo_seeds(report)
+        row["independent_disk_reopen"]=True
+        row["arrival"][1]=401
+        with self.assertRaises(ValueError):verified_dojo_seeds(report)
 if __name__=="__main__":unittest.main()
