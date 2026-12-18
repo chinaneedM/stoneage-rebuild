@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_singleplayer_world.py'
+      - 'tools/stoneage_runtime_occupancy_registry.py'
       - 'tools/stoneage_local_application_facade.py'
       - 'tools/stoneage_local_filesystem_persistence.py'
       - 'tests/test_stoneage_local_application_facade.py'

@@ -11,6 +11,38 @@ from tools.stoneage_singleplayer_domain import MapPosition
 
 class RuntimeOccupancyRegistryTests(unittest.TestCase):
 
+    def test_live_position_index_matches_scan_across_replacement_and_removal(self):
+        registry = RuntimeDynamicOccupancyRegistry()
+        a, b, c = (MapPosition(floor, 2, 3) for floor in (1, 2, 3))
+
+        def check():
+            current = registry.objects
+            for pos in (a, b, c):
+                expected = tuple(current[k] for k in sorted(current)
+                                 if current[k].position == pos)
+                self.assertEqual(registry.query(pos).objects, expected)
+
+        registry.register_character(object_id="z", position=a, overable=False, provenance="first")
+        registry.register_gold(object_id="a", position=a, provenance="second")
+        check()
+        original = registry.query(a)
+        registry.register_item(object_id="z", position=b, overable=True, provenance="replaced")
+        check()
+        registry.move("z", b)
+        registry.set_overable("z", False)
+        check()
+        registry.move("a", b)
+        check()
+        registry.move("z", c)
+        registry.remove("a")
+        self.assertIsNone(registry.remove("a"))
+        check()
+        registry.remove("z")
+        check()
+        self.assertEqual(original.object_ids, ("a", "z"))
+        self.assertEqual(original.objects[1].kind, CHARACTER)
+        self.assertEqual(registry._ids_by_position, {})
+
     def test_query_is_coordinate_scoped_and_deterministic(self):
         registry = RuntimeDynamicOccupancyRegistry()
         registry.upsert(

@@ -81,6 +81,19 @@ def encounter_static():
 
 
 class SinglePlayerWorldTopologyTests(unittest.TestCase):
+    def test_active_warp_lookup_matches_ordered_scan_including_inactive_and_timed(self):
+        a, b, c = (MapPosition(floor, 3, 4) for floor in (1, 2, 3))
+        edges = [LegacyWarpEdge(a, c, None, False), LegacyWarpEdge(a, b, "D", True),
+                 LegacyWarpEdge(b, c, None, True), LegacyWarpEdge(c, a, None, False)]
+        maps = {i: HistoricalMapDefinition(i, 8, 8) for i in (1, 2, 3)}
+        topology = HistoricalWorldTopology(maps, edges)
+        edges.clear()
+        for pos in (a, b, c, MapPosition(1, 4, 3), MapPosition(4, 3, 4)):
+            expected = next((e for e in topology.legacy_warps
+                             if e.active and e.source == pos), None)
+            self.assertIs(topology.active_warp_at(pos), expected)
+        self.assertIsNone(HistoricalWorldTopology(maps).active_warp_at(a))
+
     def test_map_bounds_are_explicit_and_player_placement_is_validated(self):
         topology = HistoricalWorldTopology(
             maps={1000: HistoricalMapDefinition(1000, 20, 10)}

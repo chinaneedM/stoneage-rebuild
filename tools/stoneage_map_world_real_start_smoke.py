@@ -503,7 +503,8 @@ def verify_persistent_frontier(facade, independent, origin_keys, prior_rows, exc
 
 
 def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payload,report_stage,
-                             *,max_retries=8,max_followups=8,search_limit=32768,planner=None,previous_directed=(),reuse_expanded_arrivals=False):
+                             *,max_retries=8,max_followups=8,search_limit=32768,planner=None,
+                             previous_directed=(),reuse_expanded_arrivals=False,entry_saves=None):
     """Retry only real failed origin/target pairs; expand successful new arrivals.
 
     The historical bounded search receipts are retained. Every newly planned
@@ -514,7 +515,9 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
         planner=planned_walk
     require(max_retries>=0 and max_followups>=0 and search_limit>0,"invalid directed frontier limits")
     known=set(excluded)
-    keys=set()
+    # Retain every distinct start, including different landings on the same
+    # floor. Rank by position only and reopen the selected save before walking.
+    starts={}
     for row in prior_rows:
         if row["status"]=="REACHED":
             require(row["independent_replay_verified"] and row["independent_disk_reopen_verified"],
@@ -531,7 +534,8 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
         require(position_row(state.player_position)==row["destination"] and
                 state.player_position.floor_id==row["target_floor"] and independent.continue_game(key)==state,
                 "directed continuation save drift")
-        keys.add(key);known.add(row["target_floor"])
+        starts[key]=state.player_position
+        known.add(row["target_floor"])
     expanded_seed_rows=[]
     if reuse_expanded_arrivals:
         for row in prior_rows:
@@ -545,10 +549,22 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
                     "expanded arrival save drift")
             require(inspect_payload(facade,state)==inspect_payload(independent,other),
                     "expanded arrival independent payload differs")
-            if key not in keys:
+            if key not in starts:
                 expanded_seed_rows.append(dict(save_key=key,position=row["destination"],
                     payload_verified=True,independent_disk_reopen_verified=True))
-                keys.add(key)
+                starts[key]=state.player_position
+    if entry_saves is not None:
+        for key,expected in sorted(entry_saves.items()):
+            state=facade.continue_game(key)
+            other=independent.continue_game(key)
+            require(key not in starts and position_row(state.player_position)==expected and
+                    state.player_position.floor_id in excluded and state==other,
+                    "entry origin save drift")
+            require(inspect_payload(facade,state)==inspect_payload(independent,other),
+                    "entry origin independent payload differs")
+            starts[key]=state.player_position
+        require({p.floor_id for p in starts.values()}==known,
+                "known floor lacks verified origin save")
     initial=set(known)
     rows=[]
     def attempt(key,floor,target,phase,expected_origin=None):
@@ -584,7 +600,7 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
         require(independent.continue_game(dest_key)==got,"directed frontier disk reopen differs")
         row.update(destination=position_row(got.player_position),destination_save=dest_key,
                    payload_verified=True,independent_replay_verified=True,independent_disk_reopen_verified=True)
-        known.add(target);keys.add(dest_key)
+        known.add(target);starts[dest_key]=got.player_position
     failures=sorted((r for r in prior_rows if r["status"]=="SEARCH_BOUND_REACHED"),
                     key=lambda r:(r.get("heuristic_distance",0),r["origin_floor"],r["target_floor"],r["origin_save"]))
     for old in failures:
@@ -592,21 +608,24 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
         attempt(old["origin_save"],old["origin_floor"],old["target_floor"],"retry",old["origin"])
     retry_count=len(rows)
     for wave in range(max_followups):
-        if not keys or len(rows)-retry_count>=max_followups:break
-        starts={key:facade.continue_game(key).player_position for key in sorted(keys)}
+        if not starts or len(rows)-retry_count>=max_followups:break
         plan=rank_outdoor_targets(facade.coordinator.topology,starts,known,limit_per_floor=2,
                                  excluded_attempts=frozenset(attempted))
         if not plan:break
         before=len(rows)
         for floor,distance,target,key in sorted(plan,key=lambda r:(r[1],r[0],r[2],r[3])):
             if len(rows)-retry_count>=max_followups:break
-            attempt(key,floor,target,"followup")
+            attempt(key,floor,target,"followup",position_row(starts[key]))
         if len(rows)==before:break
     result=dict(attempts=rows,newly_verified_floor_ids=sorted(known-initial),
                 retry_attempt_count=retry_count,followup_attempt_count=len(rows)-retry_count,
                 search_limit=search_limit,complete_world_verified=False)
     if reuse_expanded_arrivals:
         result["reused_expanded_arrivals"]=expanded_seed_rows
+    if entry_saves is not None:
+        result.update(verified_entry_saves=entry_saves,
+                      verified_floor_ids=sorted({p.floor_id for p in starts.values()}),
+                      followup_limit=max_followups)
     return result
 
 def main():
@@ -827,9 +846,11 @@ def main():
             stage("independent_verified_stack_rebuild")
             reopened=make_facade(a)
             stage("independent_verified_stack_ready")
+            entry_saves={}
             for ordinal,(key,moved) in saved.items():
                 restored=reopened.continue_game(key)
                 require(restored==moved,"actual disk restart state drift")
+                entry_saves[key]=position_row(restored.player_position)
                 check_view(reopened,restored);counts["disk_reopens"]+=1
                 stage("disk_reopen_complete",ordinal)
             # Keep optional bounded warp discovery separate from required checks.
@@ -946,6 +967,7 @@ def main():
                                     "post-warp village disk restart drift")
                             counts["destination_disk_reopens"]+=1
                             np=next_session.player_position
+                            entry_saves[village_key]=position_row(np)
                             witness=dict(source=[res.entered_position.floor_id,res.entered_position.x,res.entered_position.y],
                                          destination=[target.floor_id,target.x,target.y],visual_admission=admission,
                                          arrival_DAT=arrival_DAT,ordinary_village_position=[np.floor_id,np.x,np.y],
@@ -999,6 +1021,7 @@ def main():
                         reopened.save_game(save_key,arrived)
                         require(facade.continue_game(save_key)==arrived,
                                 "outbound independent disk reopen mismatch")
+                        entry_saves[save_key]=position_row(arrived.player_position)
                         row.update(payload_verified=True,independent_replay_verified=True,
                                    independent_disk_reopen_verified=True,
                                    visual_index_ready=target_floor in coverage["image_key_ready_floor_ids"],
@@ -1024,8 +1047,14 @@ def main():
             outdoor_keys=[f"map-world-outbound-{r['origin_ordinal']}-{r['target_floor']}"
                           for r in outbound_witnesses if r["status"]=="REACHED" and r["target_floor"] in (100,200)]
             for i,row in enumerate(fourth_exits):
-                if any(r["status"]=="REACHED" and r["target_floor"]==200 for r in row["routes"]):
-                    outdoor_keys.append(f"map-world-fourth-arrival-{i}-to-200")
+                if row["status"]!="REACHED":continue
+                key=f"map-world-fourth-arrival-{i}"
+                entry_saves[key]=row["arrival"]
+                for route in row["routes"]:
+                    if route["status"]!="REACHED":continue
+                    slot=f"{key}-to-{route['target_floor']}"
+                    entry_saves[slot]=route["destination"]
+                    if route["target_floor"]==200:outdoor_keys.append(slot)
             excluded=set(birth_floors)|{1000,2000,3000,4000}|{
                 r["target_floor"] for r in outbound_witnesses if r["status"]=="REACHED"}|{
                 r["target_floor"] for row in fourth_exits for r in row["routes"] if r["status"]=="REACHED"}
@@ -1038,31 +1067,38 @@ def main():
             persistent=verify_persistent_frontier(reopened,facade,outdoor_keys,
                       outdoor_expansion+multihop["attempts"],excluded,destination_payload,stage)
             stage("persistent_frontier_complete")
-            directed=verify_directed_frontier(reopened,facade,outdoor_expansion+multihop["attempts"]+persistent["attempts"],
-                      excluded,destination_payload,stage)
-            stage("directed_frontier_complete")
-            next_directed=verify_directed_frontier(reopened,facade,
-                       outdoor_expansion+multihop["attempts"]+persistent["attempts"],
-                       excluded,destination_payload,stage,max_retries=4,max_followups=12,
-                       previous_directed=directed["attempts"])
-            stage("directed_continuation_complete")
-            third_directed=verify_directed_frontier(reopened,facade,
-                        outdoor_expansion+multihop["attempts"]+persistent["attempts"],
-                        excluded,destination_payload,stage,max_retries=4,max_followups=12,
-                        previous_directed=directed["attempts"]+next_directed["attempts"])
-            stage("directed_third_wave_complete")
-            fourth_directed=verify_directed_frontier(reopened,facade,
-                        outdoor_expansion+multihop["attempts"]+persistent["attempts"],
-                        excluded,destination_payload,stage,max_retries=0,max_followups=12,
-                        previous_directed=directed["attempts"]+next_directed["attempts"]+third_directed["attempts"],
-                        reuse_expanded_arrivals=True)
-            stage("directed_fourth_wave_complete")
-        print(json.dumps(dict(schema="stoneage.map-world-real-start.r12",**counts,
+            # Replay the four historical batches unchanged. Then use all verified
+            # birth/village/outdoor/interior saves in one bounded traversal.
+            prior=outdoor_expansion+multihop["attempts"]+persistent["attempts"]
+            history=[]
+            waves={}
+            for name,retries,followups,reuse in (
+                ("directed_frontier",8,8,False),
+                ("directed_continuation",4,12,False),
+                ("directed_third_wave",4,12,False),
+                ("directed_fourth_wave",0,12,True),
+            ):
+                wave=verify_directed_frontier(reopened,facade,prior,excluded,destination_payload,stage,
+                        max_retries=retries,max_followups=followups,previous_directed=history,
+                        reuse_expanded_arrivals=reuse)
+                waves[name]=wave
+                history.extend(wave["attempts"])
+                stage(name+"_complete")
+            ordinary=set(graph["reachable_floor_ids"])
+            retained=verify_directed_frontier(reopened,facade,prior,excluded,destination_payload,stage,
+                    max_retries=0,max_followups=len(ordinary),previous_directed=history,
+                    reuse_expanded_arrivals=True,entry_saves=entry_saves)
+            verified=set(retained["verified_floor_ids"])
+            require(verified<=ordinary,"ordinary arrival outside graph")
+            retained["unverified_ordinary_floor_ids"]=sorted(ordinary-verified)
+            stage("directed_retained_origins_complete")
+        print(json.dumps(dict(schema="stoneage.map-world-real-start.r13",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
               outdoor_expansion_witnesses=outdoor_expansion,multihop_frontier=multihop,
-              persistent_frontier=persistent,directed_frontier=directed,directed_continuation=next_directed,directed_third_wave=third_directed,directed_fourth_wave=fourth_directed,expanded_image_coverage=expanded_images,
+              persistent_frontier=persistent,**waves,directed_retained_origins=retained,
+              expanded_image_coverage=expanded_images,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,

@@ -327,6 +327,62 @@ class DirectedFrontierTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"expanded arrival independent payload differs"):
             verify_directed_frontier(f,other,[row],{100},lambda facade,s:facade is f,lambda *a:None,**kw)
 
+    def test_retained_entry_saves_try_another_landing_then_continue_from_disk(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_directed_frontier
+        first,second,room,exit_pos=P(10,1,1),P(10,8,1),P(11,2,3),P(12,1,1)
+        q,r=P(10,2,1),P(11,3,3)
+        def edge(src,dst,active=True,token=None):
+            return N(source=src,destination=dst,active=active,time_token=token)
+        edges=[edge(q,room),edge(r,exit_pos),edge(P(10,7,1),P(13,0,0),False),
+               edge(P(10,8,2),P(14,0,0),token="N"),edge(P(11,2,2),first)]
+        def state(pos):return N(player_position=pos)
+        saved={"village":state(first),"alternate":state(second),"duplicate":state(first)}
+        f=N(continue_game=saved.__getitem__,save_game=saved.__setitem__,
+            coordinator=N(topology=N(legacy_warps=edges)))
+        other=N(continue_game=saved.__getitem__,move_one_cell=lambda s,*,destination:
+                N(resolution=N(moved=True),session=state({q:room,r:exit_pos}[destination])))
+        calls=[]
+        def plan(facade,s,*,target_floor,limit):
+            calls.append((s.player_position,target_floor))
+            if s.player_position==first:return None,(),1,"DIRECTED_FRONTIER_EXHAUSTED",{}
+            goal,step={11:(room,q),12:(exit_pos,r)}[target_floor]
+            return state(goal),(step,),1,"REACHED",{}
+        entries={"village":[10,1,1],"duplicate":[10,1,1],"alternate":[10,8,1]}
+        def run(**kw):
+            return verify_directed_frontier(f,other,[],{10},lambda f,s:s.player_position,
+                    lambda *a:None,max_retries=0,entry_saves=entries,planner=plan,**kw)
+        result=run()
+        self.assertEqual(calls,[(first,11),(second,11),(room,12)])
+        self.assertEqual(result["verified_floor_ids"],[10,11,12])
+        self.assertEqual(result["newly_verified_floor_ids"],[11,12])
+        self.assertFalse(result["complete_world_verified"])
+        calls.clear()
+        retry=run(previous_directed=result["attempts"][:1],max_followups=1)
+        self.assertEqual(calls,[(second,11)])
+        self.assertEqual(retry["verified_floor_ids"],[10,11])
+
+    def test_retained_entry_saves_fail_closed_on_missing_or_changed_evidence(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_directed_frontier
+        saved=N(player_position=P(10,1,1))
+        f=N(continue_game=lambda key:saved)
+        other=N(continue_game=lambda key:saved)
+        def run(floors=(10,),position=(10,1,1),inspect=lambda f,s:s.player_position):
+            return verify_directed_frontier(f,other,[],floors,inspect,lambda *a:None,
+                    entry_saves={"entry":list(position)},max_followups=0)
+        with self.assertRaisesRegex(ValueError,"lacks verified origin"):
+            run(floors=(10,11))
+        with self.assertRaisesRegex(ValueError,"entry origin save drift"):
+            run(position=(10,2,1))
+        with self.assertRaisesRegex(ValueError,"entry origin independent payload differs"):
+            run(inspect=lambda facade,s:facade is f)
+        other.continue_game=lambda key:N(player_position=P(10,1,1),changed=True)
+        with self.assertRaisesRegex(ValueError,"entry origin save drift"):
+            run()
+
 class ExpandedCoverageTest(unittest.TestCase):
     def test_exact_DAT_pin_and_remaining_alias_partition(self):
         from types import SimpleNamespace as N

@@ -250,7 +250,7 @@ class HistoricalWorldTopology:
         )
         object.__setattr__(self, "legacy_warps", tuple(self.legacy_warps))
 
-        seen_active_sources: set[MapPosition] = set()
+        active_by_source: dict[MapPosition, LegacyWarpEdge] = {}
         for edge in self.legacy_warps:
             if not self.is_valid_position(edge.source):
                 raise ValueError(f"warp source outside recovered map bounds: {edge.source}")
@@ -259,22 +259,22 @@ class HistoricalWorldTopology:
                     f"warp destination outside recovered map bounds: {edge.destination}"
                 )
             if edge.active:
-                if edge.source in seen_active_sources:
+                if edge.source in active_by_source:
                     raise ValueError(
                         "multiple active classic warp edges share one source cell; "
                         "time/condition semantics must be resolved explicitly first"
                     )
-                seen_active_sources.add(edge.source)
+                active_by_source[edge.source] = edge
+        # The validated edges and their positions are immutable. Retain the
+        # unique source lookup without changing edge order or token semantics.
+        object.__setattr__(self, "_active_by_source", MappingProxyType(active_by_source))
 
     def is_valid_position(self, position: MapPosition) -> bool:
         definition = self.maps.get(int(position.floor_id))
         return definition is not None and definition.contains(position)
 
     def active_warp_at(self, position: MapPosition) -> LegacyWarpEdge | None:
-        for edge in self.legacy_warps:
-            if edge.active and edge.source == position:
-                return edge
-        return None
+        return self._active_by_source.get(position)
 
     def provenance_for_floor(self, floor_id: int) -> WorldMapProvenance | None:
         definition = self.maps.get(int(floor_id))
