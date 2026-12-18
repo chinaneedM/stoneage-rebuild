@@ -278,6 +278,113 @@ def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempt
                 attempts=rows,search_limit=limit,max_attempts=max_attempts,
                 synthetic_relocation=False,complete_world_verified=False)
 
+
+def verified_20606_seeds(frontier):
+    """Admit only a successful, independently reopened ordinary arrival receipt."""
+    rows=[r for r in frontier["attempts"] if r["target_floor"]==20606 and r["status"]=="REACHED"]
+    require(len(rows)<=1,"ambiguous 20606 arrival receipt")
+    require(bool(rows)==(20606 in frontier["newly_verified_floor_ids"]),"20606 receipt inventory drift")
+    for row in rows:
+        require(all(row.get(k) is True for k in ("payload_verified","independent_replay_verified",
+                    "independent_disk_reopen_verified")),"20606 arrival receipt unverified")
+        position=row["destination"]
+        key=row["destination_save"]
+        require(len(position)==3 and position[0]==20606 and all(type(v) is int for v in position)
+                and isinstance(key,str) and key.startswith("priority-frontier-") and key.endswith("-20606"),
+                "20606 arrival identity drift")
+    return rows
+
+
+def verify_20607_reference(facade,independent,frontier,npc_dir,setup):
+    """One source-pinned legacy LV-only continuation; never install a global edge."""
+    from dataclasses import replace
+    from hashlib import sha256
+    from tools.stoneage_transport_usage_probe import assigned_file,iter_blocks,merge_file
+    from tools.stoneage_versioned_world_geometry_probe import _rect_from_fields
+    from tools.stoneage_map_world_priority_warpman import screen_plain
+    from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _configured_maxlevel
+    from tools.stoneage_shadowed_branch_fresh_start_dialogue_warp_bridge_probe import WARPMAN,_collect_dialogue_warps
+    script_path="genout/wpm_20606_9_23"
+    create_path="genout/20600npc.create"
+    script=npc_dir/script_path
+    create=npc_dir/create_path
+    require(sha256(script.read_bytes()).hexdigest()=="6936519676f71b1478d4208241cd20b3437d61af7ac1c0d7ad4780e60b2e51de"
+            and sha256(create.read_bytes()).hexdigest()=="245ab7ab71d299710b7828edfe6ee10219e6350f598b9cf9d579426e495e20b7",
+            "20607 original source identity drift")
+    matches=[]
+    for ordinal,block in enumerate(iter_blocks(create)):
+        fields={k:v for k,v in block if k!=b"enemy"}
+        refs=[v for k,v in block if k==b"enemy" and b"|" in v and
+              assigned_file(v.partition(b"|")[2])==script_path]
+        if fields.get(b"floorid")==b"20606" and refs:
+            require(len(refs)==1,"20607 duplicate create reference")
+            matches.append((ordinal,fields))
+    require(len(matches)==1,"20607 unique create binding missing")
+    ordinal,fields=matches[0]
+    rect=_rect_from_fields(fields,center_key=b"borncenter",corner_key=b"borncorner")
+    require(rect is not None,"20607 original source rectangle missing")
+    merged=merge_file(script)
+    target=(20607,7,5)
+    qualification=screen_plain(merged,target,_configured_maxlevel(setup))
+    require(qualification["ready_for_level_only_gate_replay"] and qualification["level_one_predicate_only"],
+            "20607 source is not a pure level-one-compatible legacy gate")
+    edges,_,_,_=_collect_dialogue_warps(npc_dir)
+    matches=[e for e in edges if e.kind==WARPMAN and e.source_floor==20606 and e.source_rect==rect
+             and (e.destination_floor,e.destination_x,e.destination_y)==target and e.argument_data==merged]
+    require(len(matches)==1,"20607 collector binding drift")
+    x1,y1,x2,y2=rect
+    topology=facade.coordinator.topology
+    require(all(topology.is_valid_position(MapPosition(*p)) for p in
+                ((20606,x1,y1),(20606,x2,y2),target)),"20607 source/target outside canonical map")
+    result=dict(schema="stoneage.map-world.legacy-level-chain-20607.r1",
+                source_floor=20606,target=list(target),source_rect=list(rect),create_ordinal=ordinal,
+                source_hashes_verified=True,qualification=qualification,status="NO_VERIFIED_SOURCE",
+                newly_verified_floor_ids=[],native_execution=False,desktop_enabled=False,
+                synthetic_walk=False,new_active_edges=0)
+    def dispatch(f,state,confirmed):
+        p=state.player_position
+        ch=state.player_state.character
+        if (confirmed is not True or state.world_profile!="recovered25" or p.floor_id!=20606
+                or not (x1<=p.x<=x2 and y1<=p.y<=y2)
+                or ch is None or type(ch.fields.get("level")) is not int or ch.fields["level"]!=1):
+            return None
+        f.read_viewport(state,radius=1)
+        candidate=replace(state,player_position=MapPosition(*target))
+        f.read_viewport(candidate,radius=1)
+        return candidate
+    for row in verified_20606_seeds(frontier):
+        key=row["destination_save"]
+        state=facade.continue_game(key)
+        require(state.player_position==MapPosition(*row["destination"]) and independent.continue_game(key)==state,
+                "20607 source save drift")
+        reached,commands,expanded,status,diagnostic=planned_walk(facade,state,rect=rect)
+        result.update(status=status,origin_save=key,actual_commands=len(commands),expanded=expanded,
+                      collision_planning=diagnostic)
+        if reached is None:
+            require(not commands,"20607 failed walk produced commands")
+            continue
+        approach="legacy-level-20607-approach"
+        replay_save(facade,independent,key,commands,reached,approach)
+        require(reached.player_state==state.player_state and reached.world_flags==state.world_flags,
+                "20607 approach changed persistent state")
+        require(dispatch(facade,reached,False) is None,"20607 unconfirmed reference admitted")
+        left=dispatch(facade,reached,True)
+        right=dispatch(independent,independent.continue_game(approach),True)
+        require(left is not None and left==right and left.player_position==MapPosition(*target)
+                and left.player_state==reached.player_state and left.world_flags==reached.world_flags,
+                "20607 reference dispatch drift")
+        require(facade.read_viewport(left,radius=1)==independent.read_viewport(right,radius=1),
+                "20607 payload drift")
+        dest="legacy-level-20607-arrival"
+        facade.save_game(dest,left)
+        require(independent.continue_game(dest)==left,"20607 independent reopen drift")
+        result.update(status="REACHED_REFERENCE",arrival=list(target),arrival_save=dest,
+                      newly_verified_floor_ids=[20607],independent_replay_verified=True,
+                      payload_verified=True,independent_disk_reopen_verified=True,
+                      player_state_preserved=True)
+    return result
+
+
 def run(a):
     preflight=audit(a.npc_dir,a.setup)
     candidates=[r for r in preflight["rows"] if r.get("ready_for_level_only_gate_replay")]
@@ -379,6 +486,7 @@ def run(a):
                                           [floor for _,floor in starts.values()])
         return dict(schema="stoneage.map-world.priority-ingress-walk.r5",rows=results,
                     post_dialogue_frontier=frontier,
+                    legacy_level_chain_20607=verify_20607_reference(facade,independent,frontier,a.npc_dir,a.setup),
                     raw_assets_published=False,new_active_edges=0,
                     opt_in_dialogue_contracts=2,verified_dialogue_dispatches=sum(r["dialogue_dispatched"] for r in results),
                     synthetic_relocation=False,
