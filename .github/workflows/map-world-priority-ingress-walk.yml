@@ -8,6 +8,8 @@ on:
       - 'tools/stoneage_recovered25_world_profile_adapter.py'
       - 'tools/stoneage_map_world_start.py'
       - 'tests/test_stoneage_map_world_priority_ingress_walk.py'
+      - 'tools/stoneage_map_world_timed_warp_inventory.py'
+      - 'tests/test_stoneage_map_world_timed_warp_inventory.py'
       - '.github/workflows/map-world-priority-ingress-walk.yml'
   workflow_dispatch:
 permissions:
@@ -24,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_priority_ingress_walk
+      - run: python -m unittest tests.test_stoneage_map_world_priority_ingress_walk tests.test_stoneage_map_world_timed_warp_inventory
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
@@ -90,3 +92,16 @@ jobs:
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
           python -m tools.stoneage_map_world_priority_ingress_walk --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A"
+      - name: Crosswalk all original timed classic Warp entries (derived only)
+        run: |
+          set -euo pipefail
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          test -n "$N"
+          python -m tools.stoneage_map_world_timed_warp_inventory --npc-dir "$N" > /tmp/timed-warp-inventory.json
+          python -m json.tool /tmp/timed-warp-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered25-timed-warp-inventory
+          path: /tmp/timed-warp-inventory.json
+          if-no-files-found: error
+          retention-days: 14
