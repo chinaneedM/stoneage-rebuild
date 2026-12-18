@@ -58,6 +58,42 @@ def adjacent_goals(topology,source):
             if (p:=MapPosition(source.floor_id,source.x+dx,source.y+dy)) not in timed
             and topology.is_valid_position(p) and topology.active_warp_at(p) is None]
 
+def ordinary_return_reentry(facade,state,back):
+    """When standing on the original exit, use two real moves, never a new edge.
+
+    A blocked candidate is evidence of that attempted direction only. Keep the
+    original session unchanged, and try other non-warp adjacent cells.
+    """
+    topology=facade.coordinator.topology
+    source=state.player_position
+    edge=topology.active_warp_at(source)
+    if edge is None or not edge.active or edge.time_token is not None or edge.destination!=back:
+        return None,(),0,"NO_EXACT_ACTIVE_RETURN",[]
+    attempts=[]
+    for dx,dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+        q=MapPosition(source.floor_id,source.x+dx,source.y+dy)
+        if not topology.is_valid_position(q) or topology.active_warp_at(q) is not None:continue
+        out=facade.move_one_cell(state,destination=q)
+        attempt=dict(adjacent=position(q),leave_moved=out.resolution.moved,return_moved=False)
+        attempts.append(attempt)
+        if not out.resolution.moved:
+            require(out.session==state,"blocked return departure changed session")
+            continue
+        require(out.session.player_position==q and not out.resolution.warp_triggered
+                and out.session.player_state==state.player_state
+                and out.session.world_flags==state.world_flags,"return departure state drift")
+        entered=facade.move_one_cell(out.session,destination=source)
+        attempt["return_moved"]=entered.resolution.moved
+        if not entered.resolution.moved:
+            require(entered.session==out.session,"blocked return reentry changed session")
+            continue
+        require(entered.resolution.warp_triggered and entered.resolution.encounter_suppressed
+                and entered.session.player_position==back and entered.session.player_state==state.player_state
+                and entered.session.world_flags==state.world_flags,"exact return reentry differs")
+        return entered.session,(q,source),len(attempts),"REACHED",attempts
+    return None,(),len(attempts),"REENTRY_NOT_REACHED",attempts
+
+
 def verify_mugen_reference(facade,independent,expansion,npc_dir):
     from tools.stoneage_map_world_priority_ingress_walk import planned_walk,replay_save
     receipt=qualified_400_receipt(expansion)
@@ -112,7 +148,10 @@ def verify_mugen_reference(facade,independent,expansion,npc_dir):
                        independent_replay_verified=True,payload_verified=True,independent_disk_reopen_verified=True)
             reached.add(target.floor_id)
             ret,moves,count,status,_=planned_walk(facade,a,target_floor=400)
-            leg=dict(status=status,actual_commands=len(moves),expanded=count)
+            reentry=[]
+            if ret is None and status=="NO_ACTIVE_EDGE" and row["ordinary_return_candidate_active"]:
+                ret,moves,count,status,reentry=ordinary_return_reentry(facade,a,back)
+            leg=dict(status=status,actual_commands=len(moves),expanded=count,reentry_attempts=reentry)
             row["return_leg"]=leg
             if ret is not None:
                 require(ret.player_position==back and ret.player_state==a.player_state
