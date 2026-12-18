@@ -200,3 +200,31 @@ class RegionalOverlapTests(unittest.TestCase):
                 (root / "test").write_bytes(arg + b"\n")
                 with self.assertRaisesRegex(ValueError, "source identity"):
                     screen_region(root, topo, {12})
+
+
+class SharedGateTests(unittest.TestCase):
+    def test_reopened_origin_only_and_no_claim_for_missing_exit(self):
+        room, portal, landing = Pos(30301, 40, 3), Pos(30301, 23, 37), Pos(300, 247, 222)
+        old, dest = Pos(300, 3, 3), Pos(987, 4, 3)
+        near = Pos(300, 248, 222)
+        edges = (Edge(portal, landing), Edge(landing, portal), Edge(near, dest))
+        cells = {landing, old, dest, near}
+        cells.update(Pos(30301, 40, y) for y in range(3, 38))
+        cells.update(Pos(30301, x, 37) for x in range(23, 41))
+        top = N(legacy_warps=edges, active_warp_at={e.source:e for e in edges}.get,
+                is_valid_position=cells.__contains__)
+        retained = {"room":room, "old":old}
+        saves = {key:session(400, pos) for key, pos in retained.items()}
+        a, b = Facade(saves, top), Facade(saves, top)
+        scope = {300, 30301, 987}
+        skipped = audit.outer_return(a, b, {"old":old}, set(), saves["old"], scope, [1])
+        self.assertNotIn("expansion", skipped)
+        with patch("tools.stoneage_runtime_dynamic_occupancy.resolve_runtime_collision_with_occupancy",
+                   return_value=N(decision=N(allowed=True, reason=None))):
+            r = audit.outer_return(a, b, retained, {(300, 3, 3, 987)}, saves["old"], scope, [1])
+        self.assertEqual(r["newly_verified_floor_ids"], [987])
+        self.assertTrue(r["shared_gate_dependency"])
+        self.assertFalse(r["native_precedence_verified"])
+        self.assertEqual(r["expansion"]["attempts"][0]["origin_save"], r["return_leg"]["destination_save"])
+        self.assertEqual(r["return_leg"]["destination"], [300, 247, 222])
+        self.assertEqual(retained, {"room":room, "old":old})
