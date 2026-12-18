@@ -27,6 +27,8 @@ on:
       - 'tools/stoneage_recovered25_carried_slot_replay.py'
       - 'tests/test_stoneage_recovered25_carried_slot_replay.py'
       - 'tools/stoneage_recovered25_carried_slot_screen.py'
+      - 'tools/stoneage_recovered25_timed_warp_screen.py'
+      - 'tests/test_stoneage_recovered25_timed_warp_screen.py'
       - 'tests/test_stoneage_recovered25_carried_slot_screen.py'
       - 'tools/stoneage_map_world_gap_assets.py'
       - 'tools/stoneage_map_world_residual_physical.py'
@@ -53,7 +55,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
       - name: Test server viewport exact source and fail-closed behavior
-        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference
+        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference tests.test_stoneage_recovered25_timed_warp_screen
       - name: Export exact public code-only replay capsule
         run: |
           set -euo pipefail
@@ -179,5 +181,18 @@ jobs:
         with:
           name: recovered25-carried-slot-replay
           path: /tmp/carried-slot-replay.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Screen original compiled timed Warp and clock (derived only)
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/gmsv.exe' -print0)
+          test "${#files[@]}" = 1
+          python -m tools.stoneage_recovered25_timed_warp_screen --exe "${files[0]}" > /tmp/timed-warp-screen.json
+          python -m json.tool /tmp/timed-warp-screen.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered25-timed-warp-screen
+          path: /tmp/timed-warp-screen.json
           if-no-files-found: error
           retention-days: 14
