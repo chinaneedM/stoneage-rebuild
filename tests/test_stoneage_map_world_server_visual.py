@@ -91,6 +91,29 @@ class GapImageSourceTest(unittest.TestCase):
         self.assertTrue(all("indices_sha256" not in r for r in rows[1:]))
 
 class OutboundDiagnosticTest(unittest.TestCase):
+    def test_exact_source_at_arrival_needs_a_real_step_off_and_back(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_map_world_real_start_smoke import search_outbound
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        origin,side,end=P(5,3,3),P(5,4,3),P(6,3,3)
+        edge=N(source=origin,destination=end,active=True,time_token=None)
+        topology=N(legacy_warps=[edge],active_warp_at={origin:edge}.get,
+                   is_valid_position=lambda p:p in (origin,side))
+        calls=[]
+        def move(state,*,destination):
+            calls.append((state.player_position,destination))
+            warp=destination==origin
+            return N(session=N(player_position=end if warp else destination),
+                     resolution=N(moved=True,warp_triggered=warp,encounter_suppressed=warp))
+        f=N(coordinator=N(topology=topology),move_one_cell=move)
+        state=N(player_position=origin)
+        result,path,_,status=search_outbound(f,state,6,exact_source=origin)
+        self.assertEqual((result.player_position,path,status),(end,(side,origin),"REACHED"))
+        self.assertEqual(calls,[(origin,side),(side,origin)])
+        f.move_one_cell=lambda state,**kw:N(session=state,resolution=N(moved=False))
+        result,path,_,status=search_outbound(f,state,6,exact_source=origin)
+        self.assertEqual((result,path,status),(None,(),"SEARCH_EXHAUSTED"))
+
     def test_exact_exit_selection_and_collision_reason(self):
         from types import SimpleNamespace as N
         from tools.stoneage_map_world_real_start_smoke import search_outbound
@@ -216,6 +239,98 @@ class OutdoorTargetRankingTest(unittest.TestCase):
         self.assertEqual(report["newly_verified_floor_ids"],[21])
 
 class DirectedFrontierTest(unittest.TestCase):
+    def test_arrival_views_use_reopened_positions_and_require_exact_planes_and_actor(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_map_world_real_start_smoke import verify_arrival_views,CLIENT_DAT_THREE_PLANE
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        pos=P(1,2,3)
+        starts={"a":pos,"b":pos,"c":P(1,2,4),"d":P(2,1,1)}
+        def region(s):
+            kind=CLIENT_DAT_THREE_PLANE if s.player_position.floor_id==1 else SERVER_LS2MAP_TWO_PLANE
+            return N(payload=N(source_kind=kind,payload_sha256="source"))
+        f=N(continue_game=lambda key:N(player_position=starts[key]),read_viewport=region)
+        def frame(view,p):
+            server=p.floor_id==2
+            return N(size=(960,640),tobytes=lambda:b"test"),dict(floor=p.floor_id,
+                    payload_sha256="source",exact_runtime_LS2MAP_planes_verified=server,
+                    exact_runtime_DAT_planes_verified=not server,player_marker_only=False,
+                    actor_source_preview_verified=True)
+        result=verify_arrival_views(f,f,starts,N(frame=frame))
+        self.assertEqual((result["reopened_frames"],result["distinct_positions"],
+                          result["distinct_floors"]),(4,3,2))
+        for bad in (dict(player_marker_only=True),dict(actor_source_preview_verified=False),
+                    dict(payload_sha256="changed"),dict(exact_runtime_DAT_planes_verified=False)):
+            def broken(view,p):
+                image,receipt=frame(view,p)
+                return image,{**receipt,**bad}
+            with self.assertRaisesRegex(ValueError,"arrival frame identity"):
+                verify_arrival_views(f,f,starts,N(frame=broken))
+        with self.assertRaisesRegex(ValueError,"arrival frame save drift"):
+            verify_arrival_views(f,f,{"a":P(1,1,1)},N(frame=frame))
+
+    def test_missing_landing_can_require_return_through_a_chain_of_known_floors(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_map_world_real_start_smoke import alternate_entry
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        starts={str(i):P(i,0,0) for i in (1,2,3,4)}
+        known={1,2,3,4}
+        def edge(i,j):
+            return N(source=P(i,1,0),destination=P(j,2,0),active=True,time_token=None)
+        # Exit to 5 is inaccessible from the old arrival on 1. Work backwards
+        # through the failed 2 -> 1 and 3 -> 2 entries to select 4 -> 3.
+        a,b,c=edge(2,1),edge(3,2),edge(4,3)
+        topology=N(legacy_warps=[edge(1,5),a,b,c,edge(9,1)])
+        tried={(starts["2"],a.source),(starts["3"],b.source)}
+        self.assertEqual(alternate_entry(topology,starts,known,tried),("4",c))
+        starts["new"]=c.destination
+        self.assertEqual(alternate_entry(topology,starts,known,tried),("new",b))
+        tried.add((c.destination,b.source))
+        self.assertIsNone(alternate_entry(topology,starts,known,tried))
+        # An exhausted cycle has no untried source and must terminate.
+        topology.legacy_warps=[edge(1,5),a,b,edge(1,3)]
+        tried.add((starts["1"],P(1,1,0)))
+        del starts["new"]
+        self.assertIsNone(alternate_entry(topology,starts,known,tried))
+
+    def test_alternate_arrival_unlocks_exit_without_counting_the_same_floor_twice(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_directed_frontier
+        start,old,new,end=P(1,0,0),P(2,1,1),P(2,7,7),P(3,1,1)
+        q,r=P(1,1,0),P(2,8,7)
+        def edge(src,dst,active=True,token=None):
+            return N(source=src,destination=dst,active=active,time_token=token)
+        edges=[edge(q,new),edge(r,end),edge(P(1,0,1),old),
+               edge(start,P(2,5,5),False),edge(P(1,0,2),P(2,5,6),True,"N")]
+        topology=N(legacy_warps=edges,is_valid_position=lambda p:p in (start,q,r,old,new,end),
+                   active_warp_at={e.source:e for e in edges if e.active}.get)
+        state=lambda p:N(player_position=p)
+        saved={"start":state(start),"first":state(old)}
+        def move(s,*,destination):
+            self.assertIn((s.player_position,destination),[(start,q),(new,r)])
+            return N(session=state({q:new,r:end}[destination]),
+                     resolution=N(moved=True,warp_triggered=True,encounter_suppressed=True))
+        f=N(coordinator=N(topology=topology),continue_game=saved.__getitem__,
+            save_game=saved.__setitem__,move_one_cell=move)
+        other=N(continue_game=saved.__getitem__,move_one_cell=move)
+        calls=[]
+        def plan(facade,s,*,target_floor,limit):
+            calls.append((s.player_position,target_floor))
+            if s.player_position==old:return None,(),1,"DIRECTED_FRONTIER_EXHAUSTED",{}
+            return state(end),(r,),1,"REACHED",{}
+        result=verify_directed_frontier(f,other,[],{1,2},lambda f,s:s.player_position,
+                  lambda *a:None,entry_saves={"start":[1,0,0],"first":[2,1,1]},
+                  max_alternates=2,planner=plan)
+        self.assertEqual(calls,[(old,3),(new,3)])
+        self.assertEqual(result["newly_verified_floor_ids"],[3])
+        self.assertEqual(result["verified_floor_ids"],[1,2,3])
+        self.assertEqual(len(result["alternate_attempts"]),1)
+        arrival=result["alternate_attempts"][0]
+        self.assertEqual(arrival["destination"],[2,7,7])
+        self.assertTrue(arrival["independent_disk_reopen_verified"])
+        self.assertEqual(result["attempts"][-1]["origin_save"],arrival["destination_save"])
+        self.assertEqual(saved["first"].player_position,old)
+
     def test_retry_only_verified_saved_origin_and_followup(self):
         from types import SimpleNamespace as N
         from tools.stoneage_singleplayer_domain import MapPosition as P
