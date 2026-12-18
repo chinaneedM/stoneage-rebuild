@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_warpman_money_screen.py'
+      - 'tools/stoneage_map_world_chatroom_native_screen.py'
+      - 'tests/test_stoneage_map_world_chatroom_native_screen.py'
       - 'tests/test_stoneage_map_world_warpman_money_screen.py'
       - '.github/workflows/map-world-warpman-money-source.yml'
 permissions:
@@ -20,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_warpman_money_screen
+      - run: python -m unittest tests.test_stoneage_map_world_warpman_money_screen tests.test_stoneage_map_world_chatroom_native_screen
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
@@ -83,3 +85,4 @@ jobs:
           E="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/gmsv.exe' -print -quit)"
           test -n "$N"; test -n "$C"; test -n "$E"
           python -m tools.stoneage_map_world_warpman_money_screen --npc-dir "$N" --setup "$C" --exe "$E"
+          python -m tools.stoneage_map_world_chatroom_native_screen --npc-dir "$N" --exe "$E"
