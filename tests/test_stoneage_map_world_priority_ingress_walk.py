@@ -77,4 +77,40 @@ class PriorityIngressWalkTest(unittest.TestCase):
         self.assertTrue(all(not new.transitions[i].unconditional for i in IDS.values()))
         self.assertEqual(len(old.transitions),3)
         with self.assertRaises(ValueError):extend_profile(new)
+    def test_priority_frontier_expands_only_verified_saved_arrivals(self):
+        from tools.stoneage_map_world_priority_ingress_walk import expand_priority_arrivals
+        a=MapPosition(11,0,0);b=MapPosition(12,0,0);c=MapPosition(13,0,0)
+        q1=MapPosition(11,1,0);q2=MapPosition(12,1,0)
+        def edge(q,p,active=True,time=None):
+            return N(source=q,destination=p,active=active,time_token=time)
+        topology=N(legacy_warps=[edge(MapPosition(1,1,0),MapPosition(2,0,0)),
+                  edge(q1,b),edge(q2,c),edge(MapPosition(11,2,0),MapPosition(14,0,0),time=1),
+                  edge(MapPosition(11,3,0),MapPosition(15,0,0),active=False)])
+        saved={"arrival":N(player_position=a)}
+        class Facade:
+            coordinator=N(topology=topology)
+            def continue_game(self,key):return saved[key]
+            def save_game(self,key,state):saved[key]=state
+            def move_one_cell(self,state,*,destination):
+                end={q1:b,q2:c}[destination]
+                return N(resolution=N(moved=True),session=N(player_position=end))
+            def read_viewport(self,state,radius=1):return state.player_position
+        def plan(f,state,*,target_floor,limit):
+            q,end={12:(q1,b),13:(q2,c)}[target_floor]
+            return N(player_position=end),(q,),1,"REACHED",{}
+        result=expand_priority_arrivals(Facade(),Facade(),{"arrival":a},[1],planner=plan)
+        self.assertEqual(result["ordinary_graph_floor_count"],2)
+        self.assertEqual(result["graph_additional_candidate_floor_ids"],[12,13])
+        self.assertEqual(result["newly_verified_floor_ids"],[12,13])
+        self.assertTrue(all(r["independent_disk_reopen_verified"] for r in result["attempts"]))
+        with self.assertRaisesRegex(ValueError,"seed save drift"):
+            expand_priority_arrivals(Facade(),Facade(),{"arrival":b},[1],planner=plan)
+        calls=[]
+        def fail(f,state,*,target_floor,limit):
+            calls.append(target_floor)
+            return None,(),limit,"PLANNING_BOUND_REACHED",{}
+        result=expand_priority_arrivals(Facade(),Facade(),{"arrival":a},[1],planner=fail)
+        self.assertEqual(calls,[12])
+        self.assertEqual(result["newly_verified_floor_ids"],[])
+        self.assertFalse(result["complete_world_verified"])
 if __name__=="__main__":unittest.main()
