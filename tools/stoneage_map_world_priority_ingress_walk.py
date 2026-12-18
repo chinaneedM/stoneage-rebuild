@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import tempfile
 from tools.stoneage_map_world_start import make_facade
-from tools.stoneage_map_world_real_start_smoke import search_outbound,STEPS,position_row
+from tools.stoneage_map_world_real_start_smoke import search_outbound,STEPS,position_row,rank_outdoor_targets
 from tools.stoneage_map_world_priority_warpman import audit
 from tools.stoneage_singleplayer_domain import MapPosition
 
@@ -209,6 +209,75 @@ def replay_save(facade,independent,key,commands,expected,next_key):
     facade.save_game(next_key,expected)
     require(independent.continue_game(next_key)==expected,"independent ingress reopen differs")
 
+def ordinary_reachable(topology,origins):
+    """Graph-only closure through active untimed ordinary warps."""
+    adjacency={}
+    for e in topology.legacy_warps:
+        if e.active and e.time_token is None:
+            adjacency.setdefault(e.source.floor_id,set()).add(e.destination.floor_id)
+    seen=set(origins);queue=deque(sorted(seen))
+    while queue:
+        for target in sorted(adjacency.get(queue.popleft(),())):
+            if target not in seen:
+                seen.add(target);queue.append(target)
+    return seen
+
+def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempts=12,limit=32768,planner=None):
+    """Actual post-dialogue exploration, starting only at independently reopened saves.
+
+    Ordinary graph complement is a search scope, not an impossibility proof.
+    No new interaction contracts, coordinate injection, or predicate relaxation.
+    """
+    planner=planned_walk if planner is None else planner
+    require(type(max_attempts) is int and max_attempts>=0 and type(limit) is int and limit>0,
+            "priority frontier limits")
+    topology=facade.coordinator.topology
+    ordinary=ordinary_reachable(topology,birth_floors)
+    keys={};seed_rows=[]
+    for key,expected in sorted(seeds.items()):
+        state=facade.continue_game(key)
+        require(state.player_position==expected and independent.continue_game(key)==state,
+                "priority frontier seed save drift")
+        require(expected.floor_id not in ordinary,"priority frontier seed inside ordinary closure")
+        keys[key]=expected
+        seed_rows.append(dict(save_key=key,position=position_row(expected),independent_reopen_verified=True))
+    initial={p.floor_id for p in keys.values()}
+    potential=ordinary_reachable(topology,initial)-ordinary-initial
+    known=ordinary|initial
+    attempted=set();rows=[]
+    while keys and len(rows)<max_attempts:
+        ranked=rank_outdoor_targets(topology,keys,known,limit_per_floor=3,excluded_attempts=frozenset(attempted))
+        if not ranked:break
+        # Rank globally by proximity but keep verified arrival origins for all waves.
+        floor,distance,target,key=min(ranked,key=lambda r:(r[1],r[0],r[2],r[3]))
+        origin=keys[key]
+        require(target in potential,"priority frontier outside graph scope")
+        attempted.add((floor,origin.x,origin.y,target))
+        state=facade.continue_game(key)
+        require(state.player_position==origin and independent.continue_game(key)==state,
+                "priority frontier retained origin drift")
+        reached,commands,expanded,status,diagnostic=planner(facade,state,target_floor=target,limit=limit)
+        row=dict(origin=position_row(origin),origin_save=key,target_floor=target,
+                 heuristic_distance=distance,status=status,expanded=expanded,actual_commands=len(commands),
+                 collision_planning=diagnostic)
+        rows.append(row)
+        if reached is None:
+            require(status!="REACHED" and not commands,"unsuccessful priority frontier replay")
+            continue
+        require(status=="REACHED" and reached.player_position.floor_id==target and bool(commands),
+                "priority frontier wrong arrival")
+        next_key=f"priority-frontier-{len(rows)}-{target}"
+        replay_save(facade,independent,key,commands,reached,next_key)
+        pos=reached.player_position
+        row.update(destination=position_row(pos),destination_save=next_key,payload_verified=True,
+                   independent_replay_verified=True,independent_disk_reopen_verified=True)
+        keys[next_key]=pos;known.add(target)
+    return dict(seed_arrivals=seed_rows,ordinary_graph_floor_count=len(ordinary),
+                graph_additional_candidate_floor_ids=sorted(potential),
+                newly_verified_floor_ids=sorted(known-ordinary-initial),
+                attempts=rows,search_limit=limit,max_attempts=max_attempts,
+                synthetic_relocation=False,complete_world_verified=False)
+
 def run(a):
     preflight=audit(a.npc_dir,a.setup)
     candidates=[r for r in preflight["rows"] if r.get("ready_for_level_only_gate_replay")]
@@ -226,7 +295,7 @@ def run(a):
             facade.save_game(key,state)
             require(independent.continue_game(key)==state,"birth reopen differs")
             starts[ordinal]=(key,state.player_position.floor_id)
-        results=[]
+        results=[];arrival_seeds={}
         for candidate in candidates:
             floor=candidate["source_floor"];target=candidate["target"][0]
             routes=[]
@@ -300,12 +369,16 @@ def run(a):
                         attempt.update(dialogue_dispatched=True,arrival=position_row(arrived.player_position),
                                        independent_dispatch_verified=True,arrival_payload_verified=True,
                                        arrival_disk_reopen_verified=True,player_state_preserved=True)
+                        arrival_seeds[arrival_key]=arrived.player_position
                         dispatch_verified=True
                         break
             results.append(dict(source_floor=floor,target_floor=target,source_rect=candidate["source_rect"],
                                 level_one_source_predicate=candidate["level_one_predicate_only"],attempts=attempts,
                                 dialogue_dispatched=dispatch_verified))
-        return dict(schema="stoneage.map-world.priority-ingress-walk.r4",rows=results,
+        frontier=expand_priority_arrivals(facade,independent,arrival_seeds,
+                                          [floor for _,floor in starts.values()])
+        return dict(schema="stoneage.map-world.priority-ingress-walk.r5",rows=results,
+                    post_dialogue_frontier=frontier,
                     raw_assets_published=False,new_active_edges=0,
                     opt_in_dialogue_contracts=2,verified_dialogue_dispatches=sum(r["dialogue_dispatched"] for r in results),
                     synthetic_relocation=False,
