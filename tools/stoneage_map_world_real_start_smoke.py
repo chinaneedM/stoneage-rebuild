@@ -562,7 +562,7 @@ def alternate_entry(topology,starts,known,tried):
 def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payload,report_stage,
                              *,max_retries=8,max_followups=8,search_limit=32768,planner=None,
                              previous_directed=(),reuse_expanded_arrivals=False,entry_saves=None,
-                             max_alternates=0,arrival_viewport=None,chatroom_npc_dir=None):
+                             max_alternates=0,arrival_viewport=None,chatroom_npc_dir=None,chatroom_roundtrips=False):
     """Retry only real failed origin/target pairs; expand successful new arrivals.
 
     The historical bounded search receipts are retained. Every newly planned
@@ -714,6 +714,11 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
     if chatroom_npc_dir is not None:
         from tools.stoneage_map_world_chatroom_approach import verify_chatroom_approaches
         result["chatroom_approaches"]=verify_chatroom_approaches(facade,independent,starts,chatroom_npc_dir)
+        if chatroom_roundtrips:
+            from tools.stoneage_map_world_chatroom_reference import verify_chatroom_roundtrips, expand_chatroom_arrivals
+            result["chatroom_reference_roundtrips"]=verify_chatroom_roundtrips(facade,independent,result["chatroom_approaches"],chatroom_npc_dir)
+            result["chatroom_reference_expansion"]=expand_chatroom_arrivals(facade,independent,
+                result["chatroom_reference_roundtrips"],sorted({p.floor_id for p in starts.values()}))
     return result
 
 def main():
@@ -733,11 +738,13 @@ def main():
     parser.add_argument("--world-gap-preview",type=Path,
                         help="owner-local world supplement, also check actual arrival frames with actor")
     parser.add_argument("--chatroom-approaches",action="store_true",help="movement-only ticket issuer and gate approaches from retained saves")
+    parser.add_argument("--chatroom-roundtrips",action="store_true",help="explicit bounded reconstruction reference, not native execution")
     parser.add_argument("--shop-entry",action="store_true",help="actual first-shop round trip and private source stock")
     parser.add_argument("--shop-preview", type=Path, help="optional owner-local SCENE14 archive")
     parser.add_argument("--shop-allow-index", action="store_true", help="allow old bundle numeric-only check")
     parser.add_argument("--shop-tk", action="store_true", help="exercise a real Tk click on the counter")
     a=parser.parse_args()
+    require(not a.chatroom_roundtrips or a.chatroom_approaches,"chatroom roundtrips require verified approaches")
     require((a.client_real is None)==(a.client_palette is None),"REAL and palette must be paired")
     require(a.shop_entry or not (a.shop_preview or a.shop_allow_index or a.shop_tk),
             "shop verification flags require --shop-entry")
@@ -1182,7 +1189,8 @@ def main():
                     max_retries=0,max_followups=len(ordinary),previous_directed=history,
                     reuse_expanded_arrivals=True,entry_saves=entry_saves,max_alternates=64,
                     arrival_viewport=viewport if a.world_gap_preview is not None else None,
-                    chatroom_npc_dir=a.npc_dir if a.chatroom_approaches else None)
+                    chatroom_npc_dir=a.npc_dir if a.chatroom_approaches else None,
+                    chatroom_roundtrips=a.chatroom_roundtrips)
             verified=set(retained["verified_floor_ids"])
             require(verified<=ordinary,"ordinary arrival outside graph")
             retained["unverified_ordinary_floor_ids"]=sorted(ordinary-verified)
