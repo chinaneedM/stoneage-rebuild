@@ -268,6 +268,34 @@ class DirectedFrontierTest(unittest.TestCase):
             verify_directed_frontier(f,other,[],{100},None,lambda *a:None,
                     previous_directed=[{**row,"payload_verified":False}],**kw)
 
+    def test_third_wave_retains_both_prior_rounds_and_failed_pair_scope(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_directed_frontier
+        a=N(player_position=P(11,0,0));b=N(player_position=P(12,0,0));c=N(player_position=P(13,0,0))
+        q=P(11,1,0);r=P(12,1,0)
+        saved={"one":a,"two":b}
+        edges=[N(source=q,destination=P(14,0,0),active=True,time_token=None),
+               N(source=r,destination=c.player_position,active=True,time_token=None)]
+        f=N(continue_game=saved.__getitem__,save_game=lambda k,v:saved.__setitem__(k,v),
+            coordinator=N(topology=N(legacy_warps=edges)))
+        other=N(continue_game=saved.__getitem__,move_one_cell=lambda state,**kw:N(resolution=N(moved=True),session=c))
+        def row(target,origin,dest,key):
+            return dict(status="REACHED",origin=origin,target_floor=target,destination=dest,
+                        destination_save=key,independent_replay_verified=True,
+                        independent_disk_reopen_verified=True,payload_verified=True)
+        previous=[row(11,[100,0,0],[11,0,0],"one"),
+                  row(12,[11,0,0],[12,0,0],"two"),
+                  dict(status="DIRECTED_FRONTIER_EXHAUSTED",origin=[11,0,0],target_floor=14)]
+        calls=[]
+        def planner(f,state,*,target_floor,limit):
+            calls.append((state.player_position.floor_id,target_floor))
+            return c,(r,),1,"REACHED",{}
+        result=verify_directed_frontier(f,other,[],{100},lambda f,s:s.player_position,
+                lambda *a:None,max_retries=0,max_followups=2,planner=planner,previous_directed=previous)
+        self.assertEqual(calls,[(12,13)])
+        self.assertEqual(result["newly_verified_floor_ids"],[13])
+
 class ExpandedCoverageTest(unittest.TestCase):
     def test_exact_DAT_pin_and_remaining_alias_partition(self):
         from types import SimpleNamespace as N
