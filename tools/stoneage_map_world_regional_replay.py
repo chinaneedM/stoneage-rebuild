@@ -167,11 +167,45 @@ def alternate_wave(facade, independent, retained, tried, root, region, birth_flo
                 queue.append(e.destination)
     batch = expand_priority_arrivals(facade, independent, saves, birth_floors, max_attempts=96,
                                      save_prefix="regional-via-walk", excluded_attempts=tried)
-    final, _ = audit_batch(facade, independent, batch, saves, root, region - prior, "regional-via-walk", tried)
+    final, tried = audit_batch(facade, independent, batch, saves, root, region - prior, "regional-via-walk", tried)
     reached = {p.floor_id for p in final.values()}
-    return dict(reference_seed=True, alternate_attempts=attempts, expansion=batch,
+    outer = outer_return(facade, independent, final, tried, root, region, birth_floors)
+    return dict(reference_seed=True, alternate_attempts=attempts, expansion=batch, outer_return=outer,
                 prior_reference_floor_ids=sorted(prior), newly_verified_floor_ids=sorted(reached - prior),
                 verified_reference_floor_ids=sorted(reached), remaining_candidate_floor_ids=sorted(region - reached),
                 retained_position_count=len(set(final.values())), synthetic_relocation=False, new_active_edges=0,
                 desktop_enabled=False, native_transport_execution=False, complete_world_verified=False,
                 attempt_limit_reached=len(batch["attempts"]) == batch["max_attempts"])
+
+
+def outer_return(facade, independent, retained, tried, root, region, birth_floors):
+    """Keep the contested 30301 return separate, including every resulting walk."""
+    saves = dict(retained)
+    prior = {p.floor_id for p in saves.values()}
+    slot = "regional-30301-return"
+    # Placement 3952 ends at a shared Warp/WarpMan cell on 300. Even a
+    # successful smoke cannot establish original selection order on entry.
+    leg = alternate_landing(facade, independent, saves, root, MapPosition(30301, 40, 3),
+                            MapPosition(30301, 23, 37), MapPosition(300, 247, 222), slot)
+    record = dict(reference_seed=True, shared_gate_dependency=True, native_precedence_verified=False,
+                  return_leg=leg, new_active_edges=0, complete_world_verified=False, desktop_enabled=False,
+                  newly_verified_floor_ids=[], remaining_candidate_floor_ids=sorted(region - prior))
+    if leg["status"] != "REACHED":
+        return record
+    # Retry only from the new landing and its descendants. Prior attempts
+    # from unrelated origins must not get relabelled as gate-dependent.
+    prefix = "regional-30301-walk"
+    batch = expand_priority_arrivals(facade, independent, saves, birth_floors, max_attempts=96,
+                                     save_prefix=prefix, excluded_attempts=tried)
+    lineage = {slot}
+    for row in batch["attempts"]:
+        require(row["origin_save"] in lineage, "unrelated origin in shared-gate expansion")
+        if row["status"] == "REACHED":
+            lineage.add(row["destination_save"])
+    final, _ = audit_batch(facade, independent, batch, saves, root, region - prior, prefix, tried)
+    reached = {p.floor_id for p in final.values()}
+    record.update(expansion=batch, newly_verified_floor_ids=sorted(reached - prior),
+                  remaining_candidate_floor_ids=sorted(region - reached),
+                  retained_position_count=len(set(final.values())),
+                  attempt_limit_reached=len(batch["attempts"]) == batch["max_attempts"])
+    return record

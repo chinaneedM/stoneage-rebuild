@@ -1,0 +1,1069 @@
+{
+  "schema": "stoneage.map-world.regional-replay-log-receipt.r1",
+  "source_head": "712322c1b24d4808254f2f561988fd0d02ddda75",
+  "source_tree": "801911cadfe2711a4cd9ea136307d96f73328652",
+  "merged_main": "f3bd2cc846dc51d5ab9d91274789cc77f1422feb",
+  "pull_request": 1006,
+  "checks_passed": 6,
+  "inputs": {
+    "world": {
+      "run_id": 50289464709,
+      "job_id": 155115660280,
+      "actual_json_utf8_bytes": 1798607,
+      "actual_json_sha256": "b47667bec616a9f0eaa9ee42aa491f5c3bd36c0ab4cdf9f94d11d40c7488d3ce",
+      "source": "EXACT_COMPLETED_ACTION_JOB_JSON_LOG"
+    },
+    "priority": {
+      "run_id": 50289464704,
+      "job_id": 155115661221,
+      "actual_json_utf8_bytes": 24176,
+      "actual_json_sha256": "f42a9ac71d137445eb746f62cc6b3d84045cda05ff86c8b53a9d62e124e96702",
+      "source": "EXACT_COMPLETED_ACTION_JOB_JSON_LOG"
+    },
+    "hash_rule": "UTF-8 of the single actual_recovered25_input JSON object per completed job log, excluding timestamp and newline",
+    "geometry_git_blob": "41d900714e2b302e4563ed7399fa7b20d7ad9a7b",
+    "warpman_git_blob": "006f47a7aed7a565a643d6bf0d1f477a584d63db"
+  },
+  "scope": {
+    "runtime": "recovered25",
+    "canonical_floor_count": 826,
+    "birth_ordinary_graph_count": 223,
+    "ordinary_walked": 193,
+    "prior_mixed_reference_lower_bound": 228,
+    "distinct_ids_including_isolated_fixtures": 288,
+    "other_ids_without_witness_in_these_groups": 538,
+    "original_executable_world_verified": false,
+    "original_transport_verified": false,
+    "desktop_coverage_verified": false,
+    "private_pixels_verified": false,
+    "complete_world_verified": false,
+    "new_active_edges": 0,
+    "raw_assets_published": false
+  },
+  "disjoint_floor_groups": {
+    "ordinary": [100,101,120,121,200,201,811,851,1000,1001,1002,1003,1004,1005,1006,1009,1012,1013,1020,1040,1043,1048,1100,1101,1102,1103,1104,1105,1106,1112,1200,1201,1202,1203,1204,1205,1206,1210,1212,1300,1301,1302,1303,1304,1305,1306,1310,1400,1401,1402,1403,1404,1405,1406,2000,2001,2002,2003,2004,2005,2006,2009,2012,2020,2030,2033,2035,3000,3001,3002,3003,3004,3005,3006,3009,3012,3020,3030,3033,3100,3103,3104,3105,3106,3109,3110,3200,3203,3204,3205,3206,3209,3300,3303,3304,3305,3306,3309,3400,3403,3404,3405,3406,3409,3412,3413,4000,4001,4002,4003,4004,4005,4006,4009,4012,4020,4030,4033,10001,10002,10003,10004,10005,10006,10007,10101,10102,10103,10201,10202,10203,10701,10702,10703,10704,10705,10901,10912,10913,10914,10915,10916,10917,10918,11001,11002,11003,11004,11005,11006,20101,20102,20103,20104,20105,20301,20401,20402,20403,20404,20405,20406,20501,20502,20503,20504,20505,20506,20507,20508,20601,20602,20603,20604,20701,20702,20703,20704,20705,20706,20707,20708,20709,20710,20801,20802,20803,20804,20805,20806,20807,31401,31501],
+    "dialogue": [11101,11102,11103,11104,11105,11106,11107,20605,20606],
+    "chatroom": [110,111,112,113,114,115,116],
+    "level": [10402,10403,10404,10405,10406,10407,10408,10601,10602,10603,10604,10605,10919,20711],
+    "dojo": [1021,1022,3021,3022],
+    "alternate_level": [20607],
+    "village_phase": [1011,2011,2014,3011,3014,4011,4014],
+    "air_6000": [400,6000,6004,6005,6006,6009],
+    "mugen_phase": [41,42],
+    "air_5100": [300,5100,5101,5103,5105,5106,30101,30102,30103,30104,30105,30106,30107,30108,30201,30202,30203,30204,30205,30301,30302,30303,30304,30305,30306,30307,30401,30402,30403,30701,30702,30703,31701,31702,31703,31704,31705,31801,31802,31803,31804,31805,31901,31902,31903]
+  },
+  "regional_reference": {
+    "root_save": "airplane-reverse-reference-5100",
+    "root_position": [5100,43,37],
+    "source_kind": "ISOLATED_REVERSE_ENDPOINT_FIXTURE",
+    "waves": [
+      {
+        "distinct_floor_ids_after": 29,
+        "saved_positions_after": 29,
+        "alternate_attempts": 0,
+        "alternate_successes": 0,
+        "alternate_commands": 0,
+        "ordinary_attempts": 32,
+        "ordinary_commands": 2132,
+        "new_distinct_floor_ids": [300,5101,5103,5105,5106,30101,30102,30103,30104,30105,30106,30107,30108,30201,30202,30203,30204,30205,31701,31702,31703,31704,31705,31801,31802,31803,31804,31805]
+      },
+      {
+        "distinct_floor_ids_after": 41,
+        "saved_positions_after": 42,
+        "alternate_attempts": 1,
+        "alternate_successes": 1,
+        "alternate_commands": 65,
+        "ordinary_attempts": 33,
+        "ordinary_commands": 1091,
+        "new_distinct_floor_ids": [30305,30306,30307,30401,30402,30403,30701,30702,30703,31901,31902,31903]
+      },
+      {
+        "distinct_floor_ids_after": 45,
+        "saved_positions_after": 49,
+        "alternate_attempts": 7,
+        "alternate_successes": 3,
+        "alternate_commands": 154,
+        "ordinary_attempts": 14,
+        "ordinary_commands": 203,
+        "new_distinct_floor_ids": [30301,30302,30303,30304]
+      }
+    ],
+    "successful_walk_columns": [
+      "origin_save",
+      "origin",
+      "exact_alternate_exit_if_requested",
+      "destination_save",
+      "destination",
+      "actual_commands"
+    ],
+    "successful_walks": [
+      [
+        "airplane-reverse-reference-5100",
+        [5100,43,37],
+        null,
+        "reverse5100-frontier-1-5105",
+        [5105,0,22],
+        13
+      ],
+      [
+        "airplane-reverse-reference-5100",
+        [5100,43,37],
+        null,
+        "reverse5100-frontier-2-300",
+        [300,511,151],
+        7
+      ],
+      [
+        "airplane-reverse-reference-5100",
+        [5100,43,37],
+        null,
+        "reverse5100-frontier-3-5103",
+        [5103,23,29],
+        13
+      ],
+      [
+        "airplane-reverse-reference-5100",
+        [5100,43,37],
+        null,
+        "reverse5100-frontier-4-5101",
+        [5101,41,49],
+        17
+      ],
+      [
+        "airplane-reverse-reference-5100",
+        [5100,43,37],
+        null,
+        "reverse5100-frontier-5-5106",
+        [5106,16,49],
+        22
+      ],
+      [
+        "reverse5100-frontier-2-300",
+        [300,511,151],
+        null,
+        "reverse5100-frontier-6-31801",
+        [31801,37,49],
+        118
+      ],
+      [
+        "reverse5100-frontier-6-31801",
+        [31801,37,49],
+        null,
+        "reverse5100-frontier-7-31802",
+        [31802,7,6],
+        92
+      ],
+      [
+        "reverse5100-frontier-7-31802",
+        [31802,7,6],
+        null,
+        "reverse5100-frontier-8-31803",
+        [31803,28,45],
+        59
+      ],
+      [
+        "reverse5100-frontier-8-31803",
+        [31803,28,45],
+        null,
+        "reverse5100-frontier-9-31804",
+        [31804,7,3],
+        89
+      ],
+      [
+        "reverse5100-frontier-9-31804",
+        [31804,7,3],
+        null,
+        "reverse5100-frontier-10-31805",
+        [31805,44,40],
+        140
+      ],
+      [
+        "reverse5100-frontier-2-300",
+        [300,511,151],
+        null,
+        "reverse5100-frontier-11-30105",
+        [30105,0,6],
+        162
+      ],
+      [
+        "reverse5100-frontier-11-30105",
+        [30105,0,6],
+        null,
+        "reverse5100-frontier-12-30103",
+        [30103,49,6],
+        22
+      ],
+      [
+        "reverse5100-frontier-12-30103",
+        [30103,49,6],
+        null,
+        "reverse5100-frontier-13-30104",
+        [30104,12,5],
+        67
+      ],
+      [
+        "reverse5100-frontier-12-30103",
+        [30103,49,6],
+        null,
+        "reverse5100-frontier-14-30101",
+        [30101,87,44],
+        67
+      ],
+      [
+        "reverse5100-frontier-14-30101",
+        [30101,87,44],
+        null,
+        "reverse5100-frontier-15-30107",
+        [30107,36,50],
+        46
+      ],
+      [
+        "reverse5100-frontier-15-30107",
+        [30107,36,50],
+        null,
+        "reverse5100-frontier-16-30108",
+        [30108,26,10],
+        89
+      ],
+      [
+        "reverse5100-frontier-14-30101",
+        [30101,87,44],
+        null,
+        "reverse5100-frontier-17-30102",
+        [30102,12,19],
+        78
+      ],
+      [
+        "reverse5100-frontier-12-30103",
+        [30103,49,6],
+        null,
+        "reverse5100-frontier-18-30106",
+        [30106,15,23],
+        66
+      ],
+      [
+        "reverse5100-frontier-2-300",
+        [300,511,151],
+        null,
+        "reverse5100-frontier-19-30201",
+        [30201,42,25],
+        200
+      ],
+      [
+        "reverse5100-frontier-19-30201",
+        [30201,42,25],
+        null,
+        "reverse5100-frontier-20-30202",
+        [30202,45,19],
+        55
+      ],
+      [
+        "reverse5100-frontier-20-30202",
+        [30202,45,19],
+        null,
+        "reverse5100-frontier-21-30203",
+        [30203,55,40],
+        57
+      ],
+      [
+        "reverse5100-frontier-21-30203",
+        [30203,55,40],
+        null,
+        "reverse5100-frontier-22-30204",
+        [30204,7,42],
+        34
+      ],
+      [
+        "reverse5100-frontier-22-30204",
+        [30204,7,42],
+        null,
+        "reverse5100-frontier-23-30205",
+        [30205,39,9],
+        120
+      ],
+      [
+        "reverse5100-frontier-2-300",
+        [300,511,151],
+        null,
+        "reverse5100-frontier-25-31701",
+        [31701,29,49],
+        232
+      ],
+      [
+        "reverse5100-frontier-25-31701",
+        [31701,29,49],
+        null,
+        "reverse5100-frontier-26-31702",
+        [31702,20,2],
+        96
+      ],
+      [
+        "reverse5100-frontier-26-31702",
+        [31702,20,2],
+        null,
+        "reverse5100-frontier-27-31703",
+        [31703,45,41],
+        44
+      ],
+      [
+        "reverse5100-frontier-27-31703",
+        [31703,45,41],
+        null,
+        "reverse5100-frontier-28-31704",
+        [31704,5,5],
+        63
+      ],
+      [
+        "reverse5100-frontier-28-31704",
+        [31704,5,5],
+        null,
+        "reverse5100-frontier-29-31705",
+        [31705,7,65],
+        64
+      ],
+      [
+        "reverse5100-frontier-23-30205",
+        [30205,39,9],
+        [30205,10,4],
+        "reverse5100-reentry-300",
+        [300,272,134],
+        65
+      ],
+      [
+        "reverse5100-reentry-300",
+        [300,272,134],
+        null,
+        "regional5100-1-30401",
+        [30401,15,3],
+        26
+      ],
+      [
+        "reverse5100-reentry-300",
+        [300,272,134],
+        null,
+        "regional5100-2-31901",
+        [31901,0,43],
+        66
+      ],
+      [
+        "regional5100-2-31901",
+        [31901,0,43],
+        null,
+        "regional5100-3-31903",
+        [31903,15,66],
+        157
+      ],
+      [
+        "regional5100-1-30401",
+        [30401,15,3],
+        null,
+        "regional5100-4-30402",
+        [30402,26,34],
+        54
+      ],
+      [
+        "regional5100-4-30402",
+        [30402,26,34],
+        null,
+        "regional5100-5-30403",
+        [30403,13,3],
+        69
+      ],
+      [
+        "regional5100-2-31901",
+        [31901,0,43],
+        null,
+        "regional5100-6-31902",
+        [31902,0,4],
+        104
+      ],
+      [
+        "reverse5100-reentry-300",
+        [300,272,134],
+        null,
+        "regional5100-8-30307",
+        [30307,10,6],
+        137
+      ],
+      [
+        "regional5100-8-30307",
+        [30307,10,6],
+        null,
+        "regional5100-9-30306",
+        [30306,16,3],
+        46
+      ],
+      [
+        "regional5100-9-30306",
+        [30306,16,3],
+        null,
+        "regional5100-10-30305",
+        [30305,36,5],
+        42
+      ],
+      [
+        "reverse5100-reentry-300",
+        [300,272,134],
+        null,
+        "regional5100-16-30701",
+        [30701,14,6],
+        201
+      ],
+      [
+        "regional5100-16-30701",
+        [30701,14,6],
+        null,
+        "regional5100-17-30702",
+        [30702,19,13],
+        74
+      ],
+      [
+        "regional5100-17-30702",
+        [30702,19,13],
+        null,
+        "regional5100-18-30703",
+        [30703,43,5],
+        115
+      ],
+      [
+        "regional5100-10-30305",
+        [30305,36,5],
+        [30305,34,18],
+        "regional-via-4-30306",
+        [30306,4,41],
+        30
+      ],
+      [
+        "regional5100-18-30703",
+        [30703,43,5],
+        [30703,15,44],
+        "regional-via-5-300",
+        [300,157,209],
+        72
+      ],
+      [
+        "regional-via-4-30306",
+        [30306,4,41],
+        [30306,44,37],
+        "regional-via-6-30305",
+        [30305,33,48],
+        52
+      ],
+      [
+        "regional-via-6-30305",
+        [30305,33,48],
+        null,
+        "regional-via-walk-1-30304",
+        [30304,37,11],
+        54
+      ],
+      [
+        "regional-via-walk-1-30304",
+        [30304,37,11],
+        null,
+        "regional-via-walk-2-30303",
+        [30303,47,19],
+        45
+      ],
+      [
+        "regional-via-walk-2-30303",
+        [30303,47,19],
+        null,
+        "regional-via-walk-3-30302",
+        [30302,16,3],
+        55
+      ],
+      [
+        "regional-via-walk-3-30302",
+        [30302,16,3],
+        null,
+        "regional-via-walk-4-30301",
+        [30301,40,3],
+        49
+      ]
+    ],
+    "unsuccessful_attempt_columns": [
+      "origin",
+      "target_floor_if_grouped",
+      "exact_alternate_exit_if_requested",
+      "status",
+      "expanded",
+      "permitted_goal_neighbor_checks"
+    ],
+    "unsuccessful_attempts": [
+      [
+        [300,511,151],
+        30501,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        1654,
+        6
+      ],
+      [
+        [31705,7,65],
+        31706,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        2,
+        0
+      ],
+      [
+        [300,511,151],
+        30504,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        1654,
+        6
+      ],
+      [
+        [300,511,151],
+        30505,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        6
+      ],
+      [
+        [300,272,134],
+        30301,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        5
+      ],
+      [
+        [30305,36,5],
+        30304,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        235,
+        6
+      ],
+      [
+        [300,272,134],
+        30703,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        6
+      ],
+      [
+        [300,272,134],
+        30505,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        6
+      ],
+      [
+        [300,272,134],
+        31601,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        6
+      ],
+      [
+        [300,272,134],
+        30606,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        40,
+        5
+      ],
+      [
+        [300,272,134],
+        30600,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        14
+      ],
+      [
+        [300,272,134],
+        30501,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        1654,
+        6
+      ],
+      [
+        [300,272,134],
+        30504,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        1654,
+        6
+      ],
+      [
+        [300,511,151],
+        30600,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        14
+      ],
+      [
+        [300,511,151],
+        30606,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        40,
+        5
+      ],
+      [
+        [300,511,151],
+        31101,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        6
+      ],
+      [
+        [300,511,151],
+        30301,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        5
+      ],
+      [
+        [300,511,151],
+        5000,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        34
+      ],
+      [
+        [300,272,134],
+        31101,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        6
+      ],
+      [
+        [300,511,151],
+        31601,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        6
+      ],
+      [
+        [300,511,151],
+        31001,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        6
+      ],
+      [
+        [300,272,134],
+        5000,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        34
+      ],
+      [
+        [300,272,134],
+        31001,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        6
+      ],
+      [
+        [300,511,151],
+        31201,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        21535,
+        6
+      ],
+      [
+        [300,272,134],
+        31201,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        18533,
+        6
+      ],
+      [
+        [30306,16,3],
+        null,
+        [30306,4,41],
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        663,
+        4
+      ],
+      [
+        [30306,16,3],
+        null,
+        [30306,44,37],
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        663,
+        6
+      ],
+      [
+        [30305,36,5],
+        null,
+        [30305,33,48],
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        235,
+        6
+      ],
+      [
+        [30305,33,48],
+        null,
+        [30305,36,5],
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        426,
+        6
+      ],
+      [
+        [300,157,209],
+        31601,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        19687,
+        6
+      ],
+      [
+        [300,157,209],
+        30600,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        19687,
+        14
+      ],
+      [
+        [300,157,209],
+        30606,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        40,
+        5
+      ],
+      [
+        [300,157,209],
+        30505,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        19687,
+        6
+      ],
+      [
+        [300,157,209],
+        5000,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        19687,
+        34
+      ],
+      [
+        [300,157,209],
+        30501,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        1654,
+        6
+      ],
+      [
+        [300,157,209],
+        31001,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        19687,
+        6
+      ],
+      [
+        [300,157,209],
+        30504,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        1654,
+        6
+      ],
+      [
+        [300,157,209],
+        31201,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        19687,
+        6
+      ],
+      [
+        [300,157,209],
+        31101,
+        null,
+        "DIRECTED_FRONTIER_EXHAUSTED",
+        19687,
+        6
+      ]
+    ],
+    "remaining_candidate_floor_ids": [5000,5001,5003,5005,30501,30502,30503,30504,30505,30506,30507,30508,30509,30510,30511,30600,30606,31001,31002,31003,31101,31102,31103,31201,31202,31203,31204,31205,31301,31302,31601,31602,31603,31706]
+  },
+  "regional_gate_screen": {
+    "native_precedence_verified": false,
+    "new_active_edges": 0,
+    "newly_verified_floor_ids": [],
+    "predicates_evaluated": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ITEM"
+        ],
+        "create": "genout/31900npc.create",
+        "floor": 31903,
+        "index_ordinal": 4,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 4,
+        "script": "genout/wpm_31903_39_4",
+        "source_rect": [39,4,39,4],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [31904,7,3]
+      },
+      {
+        "active_ordinary_overlaps": [
+          {
+            "destination": [30301,23,37],
+            "same_target": true,
+            "source": [300,247,222]
+          }
+        ],
+        "condition_keywords": [
+          "ENDEV",
+          "LV"
+        ],
+        "create": "genout/dungeon01.create",
+        "floor": 300,
+        "index_ordinal": 255,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 255,
+        "script": "genout/wpm_300_247_222",
+        "source_rect": [247,222,247,222],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [30301,23,37]
+      },
+      {
+        "active_ordinary_overlaps": [
+          {
+            "destination": [30307,10,6],
+            "same_target": true,
+            "source": [300,182,162]
+          }
+        ],
+        "condition_keywords": [
+          "ENDEV",
+          "LV"
+        ],
+        "create": "genout/dungeon01.create",
+        "floor": 300,
+        "index_ordinal": 256,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 256,
+        "script": "genout/wpm_300_182_162",
+        "source_rect": [182,162,182,162],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [30307,10,6]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV",
+          "NOWEV"
+        ],
+        "create": "genout/ev28.create",
+        "floor": 31705,
+        "index_ordinal": 28,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 28,
+        "script": "genout/wpm_31705_25_8",
+        "source_rect": [25,8,25,8],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [31706,37,75]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV"
+        ],
+        "create": "genout/ev28.create",
+        "floor": 31706,
+        "index_ordinal": 29,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 29,
+        "script": "genout/wpm_31706_42_74",
+        "source_rect": [42,74,42,74],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [31705,25,13]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV",
+          "LV"
+        ],
+        "create": "genout/genou.create",
+        "floor": 30502,
+        "index_ordinal": 57,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 57,
+        "script": "genout/wpm_30502_45_41",
+        "source_rect": [45,41,45,41],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [30001,29,14]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV",
+          "LV"
+        ],
+        "create": "genout/genou.create",
+        "floor": 30503,
+        "index_ordinal": 58,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 58,
+        "script": "genout/wpm_30503_26_5",
+        "source_rect": [26,5,26,5],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [30015,70,95]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ITEM"
+        ],
+        "create": "genout/giruev2.create",
+        "floor": 31805,
+        "index_ordinal": 20,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 20,
+        "script": "genout/wpm_31805_22_4",
+        "source_rect": [22,4,22,4],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [31806,34,6]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ITEM",
+          "LV"
+        ],
+        "create": "genout/nev_1.create",
+        "floor": 31603,
+        "index_ordinal": 10,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 10,
+        "script": "genout/wpm_31603_49_52",
+        "source_rect": [49,52,49,52],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [31604,51,33]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ITEM",
+          "LV"
+        ],
+        "create": "genout/nev_1.create",
+        "floor": 31603,
+        "index_ordinal": 11,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 11,
+        "script": "genout/wpm_31603_49_51",
+        "source_rect": [49,51,49,51],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [31604,51,33]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV",
+          "LV"
+        ],
+        "create": "genout/sikkoku.create",
+        "floor": 300,
+        "index_ordinal": 83,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 83,
+        "script": "genout/wpm_300_103_228",
+        "source_rect": [103,228,103,228],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [300,105,228]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV",
+          "LV"
+        ],
+        "create": "genout/sikkoku.create",
+        "floor": 300,
+        "index_ordinal": 84,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 84,
+        "script": "genout/wpm_300_108_225",
+        "source_rect": [108,225,108,225],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [32001,29,3]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV",
+          "LV"
+        ],
+        "create": "genout/sikkoku.create",
+        "floor": 300,
+        "index_ordinal": 85,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 85,
+        "script": "genout/wpm_300_118_171",
+        "source_rect": [118,171,118,171],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [300,120,171]
+      },
+      {
+        "active_ordinary_overlaps": [],
+        "condition_keywords": [
+          "ENDEV",
+          "ITEM",
+          "NOWEV"
+        ],
+        "create": "king/event69_alpha.create",
+        "floor": 30606,
+        "index_ordinal": 0,
+        "matched_rectangles": 1,
+        "parsed_ordinal": 0,
+        "script": "king/event69_2",
+        "source_rect": [29,9,29,9],
+        "source_verified": true,
+        "status": "SOURCE_RECT_AND_TARGET_MATCHED",
+        "target": [30601,86,34]
+      }
+    ],
+    "schema": "stoneage.map-world.regional-overlap.r1",
+    "shared_source_rows": 2,
+    "verified_sources": 14
+  }
+}
