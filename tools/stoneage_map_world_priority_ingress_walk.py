@@ -160,10 +160,11 @@ def plan_directed_collision(topology,origin,goals,verdict,limit):
         side=1-side
     return None,("PLANNING_BOUND_REACHED" if all(queues) else "DIRECTED_FRONTIER_EXHAUSTED"),stats
 
-def planned_walk(facade,start,*,rect=None,target_floor=None,limit=32768):
+def planned_walk(facade,start,*,rect=None,target_floor=None,limit=32768,exact_source=None):
     from tools.stoneage_runtime_dynamic_occupancy import resolve_runtime_collision_with_occupancy
     coordinator=facade.coordinator;topology=coordinator.topology;origin=start.player_position
     require((rect is None)!=(target_floor is None),"one goal required")
+    require(exact_source is None or target_floor is not None, "exact source requires a warp target")
     if rect is not None:
         x1,y1,x2,y2=rect
         goals=[MapPosition(origin.floor_id,x,y) for x in range(x1,x2+1) for y in range(y1,y2+1)
@@ -171,7 +172,8 @@ def planned_walk(facade,start,*,rect=None,target_floor=None,limit=32768):
                and topology.active_warp_at(MapPosition(origin.floor_id,x,y)) is None]
     else:
         goals=[e.source for e in topology.legacy_warps if e.active and e.time_token is None and
-               e.source.floor_id==origin.floor_id and e.destination.floor_id==target_floor and e.source!=origin]
+               e.source.floor_id==origin.floor_id and e.destination.floor_id==target_floor and e.source!=origin
+               and (exact_source is None or e.source==exact_source)]
     def verdict(p,q):
         return resolve_runtime_collision_with_occupancy(router=coordinator.stack.collision_router,
             origin=p,destination=q,destination_occupants=coordinator.occupancy_registry.query(q).occupants).decision

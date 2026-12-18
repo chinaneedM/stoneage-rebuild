@@ -1,8 +1,10 @@
-"""Audit a second wave of ordinary walks from the isolated 5100 fixture.
+"""Audit successive waves of ordinary walks from the isolated 5100 fixture.
 
 A floor is counted once. A second position on it can still expose different
 exits. All input saves are produced within the same temporary smoke run.
 """
+from collections import deque
+
 from tools.stoneage_map_world_airplane_return_reference import TARGET, FEE
 from tools.stoneage_map_world_chatroom_approach import position, require
 from tools.stoneage_map_world_priority_ingress_walk import (
@@ -68,31 +70,32 @@ def audit_batch(facade, independent, batch, seeds, root, scope, prefix, excluded
     return saves, tried
 
 
-def alternate_landing(facade, independent, saves, root):
+def alternate_landing(facade, independent, saves, root, origin, exit_cell, landing, slot):
     """Try the far exit of an already reached passage, without synthesizing a save."""
-    key = next((k for k, p in saves.items() if p == LAST_ROOM), None)
-    if key is None or not any(p.floor_id == LANDING.floor_id for p in saves.values()):
+    key = next((k for k, p in saves.items() if p == origin), None)
+    if key is None or not any(p.floor_id == landing.floor_id for p in saves.values()):
         return {"status": "NO_VERIFIED_PAIR"}
-    if LANDING in saves.values():
+    if landing in saves.values():
         return {"status": "ALREADY_RETAINED"}
-    edge = facade.coordinator.topology.active_warp_at(EXIT)
-    require(edge is not None and edge.active and edge.time_token is None and edge.destination == LANDING,
+    edge = facade.coordinator.topology.active_warp_at(exit_cell)
+    require(edge is not None and edge.active and edge.time_token is None and edge.destination == landing,
             "regional return edge drift")
-    state = reopen(facade, independent, key, LAST_ROOM, root)
-    end, commands, count, status, diagnostics = planned_walk(facade, state, target_floor=LANDING.floor_id)
-    row = dict(origin_save=key, origin=position(LAST_ROOM), exit=position(EXIT), status=status,
+    state = reopen(facade, independent, key, origin, root)
+    end, commands, count, status, diagnostics = planned_walk(
+        facade, state, target_floor=landing.floor_id, exact_source=exit_cell)
+    row = dict(origin_save=key, origin=position(origin), exit=position(exit_cell), status=status,
                actual_commands=len(commands), expanded=count, collision_planning=diagnostics)
     if end is None:
         require(status != "REACHED" and not commands, "unverified alternate landing")
         return row
-    require(status == "REACHED" and commands and commands[-1] == EXIT and end.player_position == LANDING
+    require(status == "REACHED" and commands and commands[-1] == exit_cell and end.player_position == landing
             and diagnostics["planned_commands"] == len(commands)
             and end.player_state == root.player_state and end.world_flags == root.world_flags
-            and RETURN_SAVE not in saves, "regional return replay drift")
-    replay_save(facade, independent, key, commands, end, RETURN_SAVE)
-    reopen(facade, independent, RETURN_SAVE, LANDING, root)
-    saves[RETURN_SAVE] = LANDING
-    row.update(destination=position(LANDING), destination_save=RETURN_SAVE,
+            and slot not in saves, "regional return replay drift")
+    replay_save(facade, independent, key, commands, end, slot)
+    reopen(facade, independent, slot, landing, root)
+    saves[slot] = landing
+    row.update(destination=position(landing), destination_save=slot,
                independent_replay_verified=True, independent_disk_reopen_verified=True, payload_verified=True)
     return row
 
@@ -119,14 +122,56 @@ def continue_region(facade, independent, receipt, first, birth_floors):
     saves, tried = audit_batch(facade, independent, first, {ROOT_SAVE: TARGET}, root,
                                region - {TARGET.floor_id}, "reverse5100-frontier")
     prior = {p.floor_id for p in saves.values()}
-    alternate = alternate_landing(facade, independent, saves, root)
+    alternate = alternate_landing(facade, independent, saves, root, LAST_ROOM, EXIT, LANDING, RETURN_SAVE)
     batch = expand_priority_arrivals(facade, independent, saves, birth_floors, max_attempts=96,
                                      save_prefix="regional5100", excluded_attempts=tried)
-    final, _ = audit_batch(facade, independent, batch, saves, root, region - prior, "regional5100", tried)
+    final, tried = audit_batch(facade, independent, batch, saves, root, region - prior, "regional5100", tried)
     reached = {p.floor_id for p in final.values()}
     require(reached <= region and reached.isdisjoint(ordinary), "regional scope escaped")
+    further = alternate_wave(facade, independent, final, tried, root, region, birth_floors)
     return dict(report, status="AUDITED", alternate_return=alternate, expansion=batch,
+                alternate_wave=further,
                 reference_region_floor_ids=sorted(region), prior_reference_floor_ids=sorted(prior),
                 newly_verified_floor_ids=sorted(reached - prior), verified_reference_floor_ids=sorted(reached),
                 remaining_candidate_floor_ids=sorted(region - reached), retained_position_count=len(set(final.values())),
+                attempt_limit_reached=len(batch["attempts"]) == batch["max_attempts"])
+
+
+def alternate_wave(facade, independent, retained, tried, root, region, birth_floors):
+    """Follow existing cross-passage exits and distinct landings inside the split cave."""
+    saves = dict(retained)
+    prior = {p.floor_id for p in saves.values()}
+    attempts = []
+    pairs = {(30703, 300), (30306, 30305), (30305, 30306)}
+    edges = [e for e in facade.coordinator.topology.legacy_warps
+             if e.active and e.time_token is None and (e.source.floor_id, e.destination.floor_id) in pairs]
+    # For each real arrival, try every different existing exit of interest once.
+    # A successful return can expose another exit, but never earns another floor.
+    queue = deque(saves.values())
+    visited = set()
+    while queue:
+        p = queue.popleft()
+        if p in visited:
+            continue
+        visited.add(p)
+        for e in edges:
+            if p.floor_id != e.source.floor_id or p == e.source or e.destination in saves.values():
+                continue
+            if e.destination.floor_id not in prior:
+                continue
+            require(len(attempts) < 24, "review alternate passage budget")
+            key = f"regional-via-{len(attempts)+1}-{e.destination.floor_id}"
+            row = alternate_landing(facade, independent, saves, root, p, e.source, e.destination, key)
+            attempts.append(row)
+            if row["status"] == "REACHED":
+                queue.append(e.destination)
+    batch = expand_priority_arrivals(facade, independent, saves, birth_floors, max_attempts=96,
+                                     save_prefix="regional-via-walk", excluded_attempts=tried)
+    final, _ = audit_batch(facade, independent, batch, saves, root, region - prior, "regional-via-walk", tried)
+    reached = {p.floor_id for p in final.values()}
+    return dict(reference_seed=True, alternate_attempts=attempts, expansion=batch,
+                prior_reference_floor_ids=sorted(prior), newly_verified_floor_ids=sorted(reached - prior),
+                verified_reference_floor_ids=sorted(reached), remaining_candidate_floor_ids=sorted(region - reached),
+                retained_position_count=len(set(final.values())), synthetic_relocation=False, new_active_edges=0,
+                desktop_enabled=False, native_transport_execution=False, complete_world_verified=False,
                 attempt_limit_reached=len(batch["attempts"]) == batch["max_attempts"])
