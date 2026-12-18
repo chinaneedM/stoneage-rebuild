@@ -132,4 +132,22 @@ class PriorityIngressWalkTest(unittest.TestCase):
             verified_20606_seeds(dict(attempts=[],newly_verified_floor_ids=[20606]))
         self.assertEqual(verified_20606_seeds(dict(attempts=[],newly_verified_floor_ids=[])),[])
 
+
+    def test_alternate_legacy_seed_receipts_fail_closed(self):
+        from tools.stoneage_map_world_priority_ingress_walk import verified_legacy_20605_seeds,verified_legacy_reference_seed
+        row=dict(position=[20605,4,71],save_key="priority-20605-3-arrival",independent_reopen_verified=True)
+        self.assertEqual(verified_legacy_20605_seeds(dict(seed_arrivals=[row])),
+                         [dict(destination=[20605,4,71],destination_save=row["save_key"])])
+        with self.assertRaises(ValueError):
+            verified_legacy_20605_seeds(dict(seed_arrivals=[dict(row,independent_reopen_verified=False)]))
+        r=dict(status="REACHED_REFERENCE",source_floor=20605,target=[20606,64,3],arrival=[20606,64,3],
+               arrival_save="alt-arrival",newly_verified_floor_ids=[20606],
+               independent_replay_verified=True,payload_verified=True,independent_disk_reopen_verified=True,
+               player_state_preserved=True)
+        self.assertEqual(verified_legacy_reference_seed(r,20605,(20606,64,3),"alt"),
+                         [dict(destination=[20606,64,3],destination_save="alt-arrival")])
+        with self.assertRaises(ValueError):
+            verified_legacy_reference_seed(dict(r,arrival=[20606,48,38]),20605,(20606,64,3),"alt")
+        with self.assertRaises(ValueError):
+            verified_legacy_reference_seed(dict(r,status="DIRECTED_FRONTIER_EXHAUSTED"),20605,(20606,64,3),"alt")
 if __name__=="__main__":unittest.main()
