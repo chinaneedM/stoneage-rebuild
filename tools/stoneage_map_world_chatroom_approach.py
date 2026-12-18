@@ -35,7 +35,11 @@ def source_binding(npc_dir, blocks, ordinal, floor, xy, script, digest, family):
             "chatroom create binding drift")
     raw = (npc_dir / script).read_bytes()
     require(sha256(raw).hexdigest() == digest, "chatroom script SHA drift")
-    return dict(floor=floor, xy=list(xy), create_ordinal=ordinal, script=script, script_sha256=digest)
+    direction = [v for k,v in block if k == b"dir"]
+    require(len(direction) == 1 and direction[0] in tuple(str(i).encode() for i in range(8)),
+            "chatroom source direction drift")
+    return dict(floor=floor, xy=list(xy), direction=int(direction[0]), create_ordinal=ordinal,
+                script=script, script_sha256=digest)
 
 
 def chatroom_source_rows(npc_dir):
@@ -52,6 +56,8 @@ def chatroom_source_rows(npc_dir):
                               f"genout/wpm_{floor}_14_13", gate_hash, "npcgen_warpman")
         back = source_binding(npc_dir, blocks[CREATE_GATE], 14+i, 110, (37,y-1),
                               f"genout/wpm_110_37_{y-1}", return_hash, "npcgen_warpman")
+        require((issuer["direction"],gate["direction"],back["direction"]) == (6,4,6),
+                "chatroom source facing drift")
         rows.append(dict(floor=floor, ticket=item, issuer=issuer, gate=gate, return_gate=back,
                          target=[110,37,y], return_target=[floor,13,13]))
     return rows
@@ -61,10 +67,23 @@ def position(p):
     return [p.floor_id,p.x,p.y]
 
 
+def front_cell(source, distance):
+    """Pinned descendant CHAR_getDXDY ray, not a native talk-execution claim."""
+    require(type(distance) is int and distance in (1,2), "chatroom ray distance")
+    directions=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))
+    direction=source["direction"]
+    require(type(direction) is int and 0<=direction<8,"chatroom direction")
+    dx,dy=directions[direction]
+    x,y=source["xy"]
+    return x+distance*dx,y+distance*dy
+
+
 def verify_chatroom_approaches(facade, independent, starts, npc_dir, *, planner=None, replayer=None):
     """Use existing verified arrival saves. Only walking, never a dialogue.
     
-    A one-cell rectangle is a geometric observation, not native talk range.
+    Keep the historical one-cell rectangle attempt. If it fails, walk to the
+    exact two-cell facing ray endpoint across the original counter. The ray is
+    supported by a fixed descendant, not evidence of native dialogue execution.
     """
     from tools.stoneage_map_world_priority_ingress_walk import planned_walk, replay_save
     planner = planned_walk if planner is None else planner
@@ -77,23 +96,24 @@ def verify_chatroom_approaches(facade, independent, starts, npc_dir, *, planner=
         x,y = issuer["xy"]
         keys = sorted((key for key,p in starts.items() if p.floor_id == floor),
                       key=lambda key:(max(abs(starts[key].x-x),abs(starts[key].y-y)),key))
-        row = dict(**source, issuer_attempts=[], gate_attempt=None, status="NO_VERIFIED_FLOOR_SAVE")
+        row = dict(**source, issuer_attempts=[], counter_attempts=[], gate_attempt=None, status="NO_VERIFIED_FLOOR_SAVE")
         rows.append(row)
-        def approach(key, expected, point, name):
+        def approach(key, expected, point, name, *, exact=False):
             start = facade.continue_game(key)
             require(start.player_position == expected and independent.continue_game(key) == start,
                     "chatroom verified origin drift")
             px,py = point
+            rect=(px,py,px,py) if exact else (px-1,py-1,px+1,py+1)
             got, commands, expanded, status, _ = planner(
-                facade,start,rect=(px-1,py-1,px+1,py+1),limit=32768)
+                facade,start,rect=rect,limit=32768)
             result = dict(origin_save=key, origin=position(expected), status=status,
-                          expanded=expanded, actual_commands=len(commands))
+                          expanded=expanded, actual_commands=len(commands), target_rect=list(rect))
             if got is None:
                 require(not commands and status != "REACHED_SOURCE_RECT","chatroom false approach")
                 return result, None
             p = got.player_position
             require(status == "REACHED_SOURCE_RECT" and p.floor_id == floor
-                    and max(abs(p.x-px),abs(p.y-py)) <= 1,
+                    and max(abs(p.x-px),abs(p.y-py)) <= (0 if exact else 1),
                     "chatroom approach position drift")
             require(got.player_state == start.player_state and got.world_flags == start.world_flags,
                     "chatroom movement changed persistent player or world flags")
@@ -109,14 +129,22 @@ def verify_chatroom_approaches(facade, independent, starts, npc_dir, *, planner=
             issue_result,p = approach(key,starts[key],issuer["xy"],"issuer")
             row["issuer_attempts"].append(issue_result)
             row["status"] = "ISSUER_NOT_REACHED"
+            counter = False
             if p is None:
-                continue
-            gate_result,_ = approach(issue_result["destination_save"],p,gate["xy"],"gate")
+                issue_result,p = approach(key,starts[key],front_cell(issuer,2),"issuer-counter",exact=True)
+                row["counter_attempts"].append(issue_result)
+                if p is None:
+                    continue
+                counter=True
+            # Facing endpoint only: no rotation, interaction, wall crossing or grant.
+            gate_result,_ = approach(issue_result["destination_save"],p,front_cell(gate,1),"gate-facing",exact=True)
             row["gate_attempt"] = gate_result
-            row["status"] = ("BOTH_POSITIONS_REACHED" if gate_result["status"] == "REACHED_SOURCE_RECT"
-                             else "GATE_NOT_REACHED")
+            row["status"] = (("COUNTER_AND_GATE_REACHED" if counter else "BOTH_POSITIONS_REACHED")
+                             if gate_result["status"] == "REACHED_SOURCE_RECT" else "GATE_NOT_REACHED")
             break
-    return dict(schema="stoneage.map-world.chatroom-approach.r1",rows=rows,
-                reached_both_count=sum(r["status"] == "BOTH_POSITIONS_REACHED" for r in rows),
+    return dict(schema="stoneage.map-world.chatroom-approach.r2",rows=rows,
+                reached_both_count=sum(r["status"] in ("BOTH_POSITIONS_REACHED","COUNTER_AND_GATE_REACHED") for r in rows),
+                counter_and_gate_count=sum(r["status"] == "COUNTER_AND_GATE_REACHED" for r in rows),
+                facing_basis="PINNED_DESCENDANT_GEOMETRY_ONLY", facing_state_verified=False,
                 ticket_issued=False, dialogue_dispatched=False, new_active_edges=0,
                 new_verified_floor_ids=[], original_native_talk_range_verified=False)
