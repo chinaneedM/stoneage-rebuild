@@ -114,3 +114,48 @@ def verify_free_level_routes(facade,independent,starts,npc_dir):
     return dict(schema="stoneage.map-world.free-level-reference.r1",rows=rows,
                 new_reference_arrival_floor_ids=sorted(r["target"] for r in rows if r["status"]=="REACHED_REFERENCE"),
                 native_execution=False,desktop_enabled=False,negative_money_native_semantics_verified=False)
+
+
+FREE_LEVEL_CHILDREN=frozenset((10403,10404,10405,10406,10407,10408,10602,10603,10604,10605,20712))
+
+
+def verified_seed_positions(report):
+    """Validate receipt scope; never invent a missing arrival."""
+    expected={p[3]:(p[0],p[4],p[5]) for p in PINS}
+    rows=report["rows"]
+    require(len(rows)==len(expected) and {r["target"] for r in rows}==set(expected),
+            "free level receipt scope drift")
+    seeds={}
+    for row in rows:
+        target=row["target"]
+        source,x,y=expected[target]
+        require(row["source"]==source,"free level source identity drift")
+        if row["status"]!="REACHED_REFERENCE":continue
+        require(all(row.get(k) is True for k in ("independent_disk_reopen","independent_replay",
+                    "payload_verified","persistent_player_and_flags_preserved")),
+                "free level seed lacks verification")
+        require(row["arrival"]==[target,x,y] and
+                row["arrival_save"]==f"free-level-reference-{source}-{target}",
+                "free level seed identity drift")
+        seeds[row["arrival_save"]]=MapPosition(target,x,y)
+    require(sorted(p.floor_id for p in seeds.values())==report["new_reference_arrival_floor_ids"],
+            "free level arrival inventory drift")
+    return seeds
+
+
+def expand_free_level_arrivals(facade,independent,report,ordinary_origins):
+    """Ordinary canonical moves only, seeded with actual independent arrivals."""
+    from tools.stoneage_map_world_priority_ingress_walk import expand_priority_arrivals,ordinary_reachable
+    seeds=verified_seed_positions(report)
+    ordinary=ordinary_reachable(facade.coordinator.topology,ordinary_origins)
+    initial={p.floor_id for p in seeds.values()}
+    potential=ordinary_reachable(facade.coordinator.topology,initial)-ordinary-initial
+    require(not initial&ordinary and potential<=FREE_LEVEL_CHILDREN,
+            "free level child graph scope drift")
+    if len(seeds)==len(PINS):
+        require(potential==FREE_LEVEL_CHILDREN,"free level full child graph drift")
+    result=expand_priority_arrivals(facade,independent,seeds,ordinary_origins,max_attempts=32)
+    require(set(result["graph_additional_candidate_floor_ids"])==potential and
+            set(result["newly_verified_floor_ids"])<=potential,"free level expansion scope drift")
+    return dict(**result,reference_seed=True,native_execution=False,desktop_enabled=False,
+                total_reference_arrival_floor_ids=sorted(initial|set(result["newly_verified_floor_ids"])))
