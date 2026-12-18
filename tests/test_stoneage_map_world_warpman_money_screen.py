@@ -17,4 +17,12 @@ class WarpmanMoneyScreenTest(unittest.TestCase):
         self.assertEqual(r[0]["literal_references"][0]["keys"],["MONEY"])
         self.assertEqual(r[0]["focused_call_count"],1)
         with self.assertRaises(ValueError):compiled_summary([other],{})
+    def test_message_shape_keeps_dynamic_cost_distinct_from_plain_refusal(self):
+        from tools.stoneage_map_world_warpman_money_screen import message_shape
+        r=message_shape(b"FreeMsg:ok|PayMsg:cost %8d floor %4d|# note")
+        self.assertEqual(r["free_message"]["count"],1)
+        self.assertTrue(r["pay_message"]["contains_percent8d"])
+        self.assertTrue(r["pay_message"]["contains_percent4d"])
+        self.assertTrue(r["unrecognized_segments"][0]["comment_like"])
+        self.assertFalse(message_shape(b"PayMsg:no")["pay_message"]["contains_percent8d"])
 if __name__=="__main__":unittest.main()
