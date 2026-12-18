@@ -1,0 +1,9 @@
+# MAP_WORLD 原时段准入隔离执行（2026-12-18）
+
+基于 main febd40431c6c7b285dadb867b4895fa3a16dcb57/tree dfeb60c097a974aa266f3cef499b4aa0531646f0。#993 dbea789031e5b4d6cbd6abe54ed0c269ee6386cd 原时钟叶执行仍在运行；本候选独立文件和priority ingress流水线，与#993无重叠，不预认其结果。
+
+#991原全PE SHA d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00、NPC_TimeWarpCheck入口4788304、边界下一函数4788512、trace85f638da100dd1088a485a520a653f6c108db888b910a471c7ff19e69c7e58c9。原直接调用RealTimeToLSTime/getLSTime/strstr/CHAR_getWorkInt。WarpWatch尾跳NPC_WarpWarpCharacter，不能假设实际路径调用时段检查。固定后代WarpWarpCharacter中存在独立分支，且源码未直接显示其调用TimeWarpCheck；必须查原直接调用图，不能用后代替原件。
+
+新增独立候选：同一原全PE和trace下隔离执行120组mode/phase/token/event组合（mode0九token×4；mode1十六事件×4；mode2五负例×4），四实际helper地址从原直接调用解析，时钟及角色字段显式fixture stub，strstr按实源内存字符串操作并验证参数；拒绝未建模调用/返回、输入变异，不注入真实时钟或存档。仅观察原谓词返回，绝不认定原传送执行。另提取TimeWarpCheck、WarpWarpCharacter、两个时钟函数直接call/jmp调用者，原WarpWarpCharacter有界派生轨迹，间接调用未解析。单测校验尾跳/普通调用、fixture范围、未解析符号。原程序不公开，仅派生报告。CI未收取。
+
+NEXT：#993原时钟区间及本候选谓词/调用链验收后决定原时段规则是否足够建立明确标注的单机参考入口；若原完整准入链缺失，不把时段门擅自放行。累计228下限，826画面，未增加地图。停止重复静态检查，保留缺口并转独立地图区域。任务/战斗保持锁定。
