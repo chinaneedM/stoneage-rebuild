@@ -1,0 +1,82 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from tests.test_stoneage_map_world_entry_audit import topology
+from tests.test_stoneage_map_world_regional_replay import Facade, session
+from tools.stoneage_map_collision_model import CollisionDecision
+from tools.stoneage_map_world_entry_audit import verify_passages
+from tools import stoneage_map_world_regional_access as access
+from tools.stoneage_singleplayer_domain import MapPosition as P
+from tools.stoneage_singleplayer_world import LegacyWarpEdge as Edge
+from types import SimpleNamespace as N
+
+
+class RegionalAccessTests(unittest.TestCase):
+    def test_split_landing_then_new_floor_once(self):
+        room, first, second, exit_cell = P(11, 0, 0), P(12, 0, 0), P(12, 6, 0), P(11, 1, 0)
+        gate, target = P(12, 7, 0), P(13, 0, 0)
+        edges = [Edge(exit_cell, second), Edge(second, exit_cell), Edge(gate, target)]
+        topo = topology({room, first, second, exit_cell, gate, target}, edges)
+        positions = {"room":room, "old":first}
+        saved = {k:session(300, p) for k, p in positions.items()}
+        with patch("tools.stoneage_runtime_dynamic_occupancy.resolve_runtime_collision_with_occupancy",
+                   return_value=N(decision=CollisionDecision(True))):
+            result = verify_passages(Facade(saved, topo), Facade(saved, topo), positions,
+                                     {(12, 0, 0, 13)}, saved["room"], {11, 12, 13}, [1], {11, 12, 13})
+        self.assertEqual(result["newly_verified_floor_ids"], [13])
+        self.assertEqual(result["retained_position_count"], 4)
+        self.assertEqual(result["batches"][0]["attempts"][0]["origin"], [12, 6, 0])
+        self.assertFalse(result["budget_reached"])
+        self.assertFalse(result["complete_world_verified"])
+
+    def test_walk_stops_at_adjacent_cell_and_gate_blocks_a_through_path(self):
+        cells = [P(12, n, 0) for n in range(6)]
+        top = topology(set(cells), [])
+        saves = {"start":session(150, cells[0])}
+        a, b = Facade(saves, top), Facade(saves, top)
+        args = (a, b, {"start":cells[0]}, saves["start"], cells[-1])
+        with patch.object(access, "collision", return_value=CollisionDecision(True)):
+            blocked = access.approach(*args, {cells[2], cells[-1]}, "blocked")
+            self.assertEqual(blocked["status"], "NO_VERIFIED_APPROACH")
+            good = access.approach(*args, {cells[-1]}, "approach")
+        self.assertEqual(good["actual_commands"], 4)
+        self.assertEqual(saves["approach"].player_position, cells[4])
+        self.assertNotIn("blocked", saves)
+        self.assertTrue(good["independent_disk_reopen_verified"])
+        self.assertEqual(saves["approach"].player_state, saves["start"].player_state)
+
+    def test_no_verified_source_is_not_an_approach(self):
+        p = P(12, 1, 1)
+        a = Facade({}, topology({p}, []))
+        row = access.approach(a, a, {}, None, p, {p}, "empty")
+        self.assertEqual(row["status"], "NO_VERIFIED_ORIGIN")
+        self.assertNotIn("approach_save", row)
+
+    def test_endpoint_geometry_does_not_relocate_a_character(self):
+        cells = [P(300, n, 0) for n in range(6)]
+        edge = Edge(cells[-1], P(30501, 4, 5))
+        top = topology(set(cells), [edge])
+        with patch.object(access, "collision", return_value=CollisionDecision(True)):
+            row, = access.endpoint_relations(N(topology=top), [[300, 1, 0]])
+        self.assertIn([[300, 1, 0], 4], row["probe_distances"])
+        self.assertNotIn("arrival", row)
+        self.assertNotIn("origin_save", row)
+
+    def test_changed_bus_source_refused(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in (access.CREATE, access.BUS_FILE):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("changed")
+            with self.assertRaisesRegex(ValueError, "bus source identity"):
+                access.bus_endpoints(root)
+
+    def test_no_outer_receipt_does_not_use_a_later_save(self):
+        chain = dict(alternate_wave=dict(outer_return=dict(return_leg=dict(status="NO_VERIFIED_PAIR"))))
+        result = access.verify_access(None, None, chain, None, {}, None)
+        self.assertEqual(result["status"], "NO_VERIFIED_OUTER_RETURN")
+        self.assertEqual(result["newly_verified_floor_ids"], [])
+        self.assertFalse(result["dialogue_dispatched"])

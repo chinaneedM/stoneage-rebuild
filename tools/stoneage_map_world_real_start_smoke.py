@@ -749,6 +749,10 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
                 result["regional_gate_overlaps"]=screen_region(
                     chatroom_npc_dir,facade.coordinator.topology,
                     set(result["airplane_5100_continuation"]["reference_region_floor_ids"]))
+                from tools.stoneage_map_world_regional_access import verify_access
+                result["regional_access"]=verify_access(
+                    facade,independent,result["airplane_5100_continuation"],result["regional_gate_overlaps"],
+                    starts,chatroom_npc_dir)
             from tools.stoneage_map_world_mugen_reference import verify_mugen_reference
             result["mugen_timed_reference"]=verify_mugen_reference(facade,independent,result["airplane_6000_expansion"],chatroom_npc_dir)
     return result
