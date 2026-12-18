@@ -251,3 +251,117 @@ def verify_timed_village_approaches(facade,independent,starts,npc_dir):
                 original_time_token_semantics_verified=False,native_execution=False,
                 time_gate_activated=False,new_active_edges=0,newly_verified_floor_ids=[],
                 adjacent_reached_count=sum(r["status"]=="ADJACENT_REACHED" for r in rows))
+
+
+# Exact isolated original getLSTime result (accepted #993) and predicate (#994).
+# This is a test-only reference, not a verified original overlap call path.
+TIMED_PHASE={"N":0,"M":1,"A":2}
+
+
+def recovered25_reference_phase(hour):
+    require(type(hour) is int and 0<=hour<1024,"reference hour outside original domain")
+    if 701<=hour<=930:return 1
+    if 201<=hour<=300:return 3
+    if 301<=hour<=700:return 0
+    return 2
+
+
+def timed_reference_allowed(token,hour):
+    require(token in TIMED_PHASE,"unqualified original time token")
+    return TIMED_PHASE[token]==recovered25_reference_phase(hour)
+
+
+def verified_timed_approaches(report):
+    expected={target[0]:(source,target,token,path) for source,target,token,path in TIMED_PINS}
+    rows=report["rows"]
+    require(len(rows)==len(expected) and {r["target"][0] for r in rows}==set(expected),
+            "timed approach scope drift")
+    seeds=[]
+    for row in rows:
+        s,t,token,path=expected[row["target"][0]]
+        require(row["source"]==list(s) and row["target"]==list(t) and row["time_token"]==token
+                and row["create_path"]==path and row["create_sha256"]==TIMED_CREATE_HASHES[path]
+                and row["source_hash_verified"] is True and row["reciprocal_ordinary_edge_verified"] is True,
+                "timed original receipt drift")
+        if row["status"]!="ADJACENT_REACHED":continue
+        p=row["approach"]
+        require(p[0]==s[0] and abs(p[1]-s[1])+abs(p[2]-s[2])==1
+                and row["approach_save"]==f"timed-village-approach-{t[0]}"
+                and all(row.get(k) is True for k in ("independent_replay_verified","payload_verified",
+                    "independent_disk_reopen_verified","player_state_preserved")),
+                "timed approach seed not qualified")
+        seeds.append(row)
+    require(len(seeds)==report["adjacent_reached_count"],"timed approach count drift")
+    return seeds
+
+
+def timed_reference_step(facade,state,source,target,token,hour):
+    """Explicit fixture-phase, real cell-entry command, bounded reference arrival."""
+    from dataclasses import replace
+    p=state.player_position
+    if state.world_profile!="recovered25" or p.floor_id!=source.floor_id or abs(p.x-source.x)+abs(p.y-source.y)!=1:
+        return None,"SOURCE_NOT_ADJACENT"
+    if not timed_reference_allowed(token,hour):return None,"TIME_DENIED"
+    topology=facade.coordinator.topology
+    require(topology.active_warp_at(source) is None and topology.is_valid_position(target),
+            "timed reference topology drift")
+    step=facade.move_one_cell(state,destination=source)
+    if not step.resolution.moved:return None,"ENTRY_COLLISION_REFUSED"
+    require(step.session.player_position==source and not step.resolution.warp_triggered
+            and step.session.player_state==state.player_state and step.session.world_flags==state.world_flags,
+            "timed reference actual cell entry drift")
+    facade.read_viewport(step.session,radius=1)
+    arrived=replace(step.session,player_position=target)
+    facade.read_viewport(arrived,radius=1)
+    return arrived,"REACHED_REFERENCE"
+
+
+def verify_timed_village_reference_roundtrips(facade,independent,report):
+    from tools.stoneage_map_world_priority_ingress_walk import planned_walk,replay_save
+    rows=[];reached_ids=[]
+    for seed in verified_timed_approaches(report):
+        source=MapPosition(*seed["source"]);target=MapPosition(*seed["target"])
+        token=seed["time_token"];key=seed["approach_save"]
+        state=facade.continue_game(key)
+        require(state.player_position==MapPosition(*seed["approach"]) and independent.continue_game(key)==state,
+                "timed reference origin drift")
+        hour={"N":500,"M":800,"A":100}[token]
+        row=dict(source=seed["source"],target=seed["target"],token=token,hour_fixture=hour,
+                 phase_fixture_only=True,denied_hours=[],status="NOT_REACHED",return_leg=None)
+        rows.append(row)
+        for wrong in (100,250,500,800):
+            if timed_reference_allowed(token,wrong):continue
+            denied,reason=timed_reference_step(facade,state,source,target,token,wrong)
+            require(denied is None and reason=="TIME_DENIED","wrong phase admitted")
+            row["denied_hours"].append(wrong)
+        require(len(row["denied_hours"])==3,"timed denial scope drift")
+        a,status=timed_reference_step(facade,state,source,target,token,hour)
+        b,other=timed_reference_step(independent,independent.continue_game(key),source,target,token,hour)
+        require(a==b and status==other,"timed reference independent replay drift")
+        row["status"]=status
+        if a is None:continue
+        require(a.player_position==target and a.player_state==state.player_state and a.world_flags==state.world_flags
+                and facade.read_viewport(a,radius=1)==independent.read_viewport(b,radius=1),
+                "timed reference arrival state or payload drift")
+        slot=f"timed-village-reference-{target.floor_id}"
+        facade.save_game(slot,a)
+        require(independent.continue_game(slot)==a,"timed reference reopen drift")
+        row.update(arrival=position(target),arrival_save=slot,actual_entry_commands=1,
+                   independent_replay_verified=True,independent_disk_reopen_verified=True,payload_verified=True,
+                   player_state_preserved=True)
+        reached_ids.append(target.floor_id)
+        got,commands,expanded,why,_=planned_walk(facade,a,target_floor=source.floor_id)
+        leg=dict(status=why,actual_commands=len(commands),expanded=expanded)
+        row["return_leg"]=leg
+        if got is not None:
+            require(got.player_position==source and got.player_state==state.player_state
+                    and got.world_flags==state.world_flags,"timed ordinary return drift")
+            back=slot+"-return"
+            replay_save(facade,independent,slot,commands,got,back)
+            leg.update(arrival=position(source),arrival_save=back,independent_replay_verified=True,
+                       payload_verified=True,independent_disk_reopen_verified=True)
+    return dict(schema="stoneage.map-world.timed-village-reference-roundtrip.r1",rows=rows,
+                reference_arrival_floor_ids=sorted(reached_ids),original_overlap_admission_verified=False,
+                original_clock_leaf_and_predicate_fixtures_verified=True,phase_fixture_only=True,
+                native_execution=False,desktop_enabled=False,game_clock_mutated=False,
+                new_active_edges=0,newly_verified_floor_ids=[])

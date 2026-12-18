@@ -95,4 +95,19 @@ class ChatroomApproachTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             match_timed_block(block+[block[-1]],source,target,"M",fs)
 
+
+    def test_exact_original_phase_and_wrong_phase_denial(self):
+        from tools.stoneage_map_world_chatroom_approach import recovered25_reference_phase,timed_reference_allowed,timed_reference_step
+        self.assertEqual([recovered25_reference_phase(h) for h in (0,200,201,300,301,700,701,930,931,1023)],
+                         [2,2,3,3,0,0,1,1,2,2])
+        self.assertEqual([sum(timed_reference_allowed(t,h) for h in range(1024)) for t in ("N","M","A")],[400,230,294])
+        with self.assertRaises(ValueError):timed_reference_allowed("X",100)
+        with self.assertRaises(ValueError):recovered25_reference_phase(1024)
+        with self.assertRaises(ValueError):recovered25_reference_phase(True)
+        s=MapPosition(1000,63,117);t=MapPosition(1011,10,15)
+        state=N(player_position=MapPosition(1000,63,116),world_profile="recovered25")
+        self.assertEqual(timed_reference_step(None,state,s,t,"M",100),(None,"TIME_DENIED"))
+        state.player_position=MapPosition(1000,1,1)
+        self.assertEqual(timed_reference_step(None,state,s,t,"M",800),(None,"SOURCE_NOT_ADJACENT"))
+
 if __name__=="__main__":unittest.main()

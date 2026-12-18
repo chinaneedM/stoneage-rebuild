@@ -728,6 +728,8 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             result["dojo_infirmary_roundtrips"]=verify_dojo_infirmary_roundtrips(facade,independent,result["dojo_paid_reference_routes"])
             from tools.stoneage_map_world_chatroom_approach import verify_timed_village_approaches
             result["timed_village_approaches"]=verify_timed_village_approaches(facade,independent,starts,chatroom_npc_dir)
+            from tools.stoneage_map_world_chatroom_approach import verify_timed_village_reference_roundtrips
+            result["timed_village_reference_roundtrips"]=verify_timed_village_reference_roundtrips(facade,independent,result["timed_village_approaches"])
     return result
 
 def main():
