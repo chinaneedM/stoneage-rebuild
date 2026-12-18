@@ -503,7 +503,7 @@ def verify_persistent_frontier(facade, independent, origin_keys, prior_rows, exc
 
 
 def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payload,report_stage,
-                             *,max_retries=8,max_followups=8,search_limit=32768,planner=None,previous_directed=()):
+                             *,max_retries=8,max_followups=8,search_limit=32768,planner=None,previous_directed=(),reuse_expanded_arrivals=False):
     """Retry only real failed origin/target pairs; expand successful new arrivals.
 
     The historical bounded search receipts are retained. Every newly planned
@@ -532,6 +532,23 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
                 state.player_position.floor_id==row["target_floor"] and independent.continue_game(key)==state,
                 "directed continuation save drift")
         keys.add(key);known.add(row["target_floor"])
+    expanded_seed_rows=[]
+    if reuse_expanded_arrivals:
+        for row in prior_rows:
+            if row["status"]!="REACHED":continue
+            require(row["payload_verified"],"expanded arrival payload not verified")
+            key=f"map-world-expanded-{row['origin_floor']}-{row['target_floor']}"
+            state=facade.continue_game(key)
+            other=independent.continue_game(key)
+            require(position_row(state.player_position)==row["destination"] and
+                    state.player_position.floor_id==row["target_floor"] and other==state,
+                    "expanded arrival save drift")
+            require(inspect_payload(facade,state)==inspect_payload(independent,other),
+                    "expanded arrival independent payload differs")
+            if key not in keys:
+                expanded_seed_rows.append(dict(save_key=key,position=row["destination"],
+                    payload_verified=True,independent_disk_reopen_verified=True))
+                keys.add(key)
     initial=set(known)
     rows=[]
     def attempt(key,floor,target,phase,expected_origin=None):
@@ -585,9 +602,12 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             if len(rows)-retry_count>=max_followups:break
             attempt(key,floor,target,"followup")
         if len(rows)==before:break
-    return dict(attempts=rows,newly_verified_floor_ids=sorted(known-initial),
+    result=dict(attempts=rows,newly_verified_floor_ids=sorted(known-initial),
                 retry_attempt_count=retry_count,followup_attempt_count=len(rows)-retry_count,
                 search_limit=search_limit,complete_world_verified=False)
+    if reuse_expanded_arrivals:
+        result["reused_expanded_arrivals"]=expanded_seed_rows
+    return result
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -1031,12 +1051,18 @@ def main():
                         excluded,destination_payload,stage,max_retries=4,max_followups=12,
                         previous_directed=directed["attempts"]+next_directed["attempts"])
             stage("directed_third_wave_complete")
+            fourth_directed=verify_directed_frontier(reopened,facade,
+                        outdoor_expansion+multihop["attempts"]+persistent["attempts"],
+                        excluded,destination_payload,stage,max_retries=0,max_followups=12,
+                        previous_directed=directed["attempts"]+next_directed["attempts"]+third_directed["attempts"],
+                        reuse_expanded_arrivals=True)
+            stage("directed_fourth_wave_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r12",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
               gap_image_source_decode=gap_images,fourth_village_birth_exit_witnesses=fourth_exits,
               outdoor_expansion_witnesses=outdoor_expansion,multihop_frontier=multihop,
-              persistent_frontier=persistent,directed_frontier=directed,directed_continuation=next_directed,directed_third_wave=third_directed,expanded_image_coverage=expanded_images,
+              persistent_frontier=persistent,directed_frontier=directed,directed_continuation=next_directed,directed_third_wave=third_directed,directed_fourth_wave=fourth_directed,expanded_image_coverage=expanded_images,
               new_character_stone_source_verified=gold_verified,old_unknown_stone_preserved=old_unknown_preserved,
               actual_recovered25_input=True,private_pixels_loaded=viewport is not None,
               actual_tk_window_verified=all(row["actual_private_tk_click"] for row in npc_witnesses),original_renderer_verified=False,

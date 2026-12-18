@@ -296,6 +296,37 @@ class DirectedFrontierTest(unittest.TestCase):
         self.assertEqual(calls,[(12,13)])
         self.assertEqual(result["newly_verified_floor_ids"],[13])
 
+    def test_reuse_expanded_arrival_validates_position_payload_and_replay(self):
+        from types import SimpleNamespace as N
+        from tools.stoneage_singleplayer_domain import MapPosition as P
+        from tools.stoneage_map_world_real_start_smoke import verify_directed_frontier
+        a=N(player_position=P(11,2,3));b=N(player_position=P(12,0,0))
+        q=P(11,3,3);key="map-world-expanded-100-11"
+        saved={key:a}
+        edge=N(source=q,destination=b.player_position,active=True,time_token=None)
+        f=N(continue_game=saved.__getitem__,save_game=lambda k,v:saved.__setitem__(k,v),
+            coordinator=N(topology=N(legacy_warps=[edge])))
+        other=N(continue_game=saved.__getitem__,move_one_cell=lambda state,**kw:N(resolution=N(moved=True),session=b))
+        row=dict(status="REACHED",origin=[100,0,0],origin_floor=100,target_floor=11,
+                 destination=[11,2,3],independent_replay_verified=True,
+                 independent_disk_reopen_verified=True,payload_verified=True)
+        calls=[]
+        def planner(f,state,*,target_floor,limit):
+            calls.append((state.player_position.floor_id,target_floor))
+            return b,(q,),1,"REACHED",{}
+        kw=dict(max_retries=0,max_followups=1,planner=planner,reuse_expanded_arrivals=True)
+        inspect=lambda f,s:s.player_position
+        result=verify_directed_frontier(f,other,[row],{100},inspect,lambda *a:None,**kw)
+        self.assertEqual(result["newly_verified_floor_ids"],[12])
+        self.assertEqual(result["reused_expanded_arrivals"][0]["save_key"],key)
+        self.assertEqual(calls,[(11,12)])
+        with self.assertRaisesRegex(ValueError,"expanded arrival payload not verified"):
+            verify_directed_frontier(f,other,[{**row,"payload_verified":False}],{100},inspect,lambda *a:None,**kw)
+        with self.assertRaisesRegex(ValueError,"expanded arrival save drift"):
+            verify_directed_frontier(f,other,[{**row,"destination":[11,0,0]}],{100},inspect,lambda *a:None,**kw)
+        with self.assertRaisesRegex(ValueError,"expanded arrival independent payload differs"):
+            verify_directed_frontier(f,other,[row],{100},lambda facade,s:facade is f,lambda *a:None,**kw)
+
 class ExpandedCoverageTest(unittest.TestCase):
     def test_exact_DAT_pin_and_remaining_alias_partition(self):
         from types import SimpleNamespace as N
