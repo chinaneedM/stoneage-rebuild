@@ -259,7 +259,9 @@ def search_outbound(facade, start, target_floor, limit=768, *, exact_source=None
         return min(max(abs(p.x-q.x),abs(p.y-q.y)) for q in sources)
     queue=[];serial=count()
     heappush(queue,(distance(origin),next(serial),start,()))
-    seen={origin}
+    # Landing on a warp does not activate it. For an explicit return via
+    # that cell, allow a real step off followed by a real step back onto it.
+    seen=set() if exact_source==origin else {origin}
     expanded=0
     while queue and expanded<limit:
         _,_,current,path=heappop(queue)
@@ -502,9 +504,65 @@ def verify_persistent_frontier(facade, independent, origin_keys, prior_rows, exc
                 max_rounds=rounds,max_targets=max_targets,complete_world_verified=False)
 
 
+def verify_arrival_views(facade,independent,starts,viewport):
+    """Check actual reopened positions with the owner's images, in memory only."""
+    frames=[]
+    for key,pos in sorted(starts.items()):
+        state=independent.continue_game(key)
+        require(state.player_position==pos and facade.continue_game(key)==state,
+                "arrival frame save drift")
+        region=independent.read_viewport(state)
+        image,receipt=viewport.frame(region,pos)
+        server=region.payload.source_kind==SERVER_LS2MAP_TWO_PLANE
+        require(region.payload.source_kind in (CLIENT_DAT_THREE_PLANE,SERVER_LS2MAP_TWO_PLANE) and
+                image.size==(960,640) and receipt["floor"]==pos.floor_id and
+                receipt["payload_sha256"]==region.payload.payload_sha256 and
+                receipt["exact_runtime_LS2MAP_planes_verified"] is server and
+                receipt["exact_runtime_DAT_planes_verified"] is (not server) and
+                receipt["player_marker_only"] is False and receipt.get("actor_source_preview_verified") is True,
+                "arrival frame identity or actor missing")
+        frames.append((key,position_row(pos),sha256(image.tobytes()).hexdigest()))
+    return dict(reopened_frames=len(frames),distinct_positions=len(set(starts.values())),
+                distinct_floors=len({p.floor_id for p in starts.values()}),
+                frame_list_sha256=sha256(json.dumps(frames,separators=(",",":")).encode()).hexdigest(),
+                original_renderer_verified=False)
+
+
+def alternate_entry(topology,starts,known,tried):
+    """Work back through missing landings, never through a fabricated route.
+
+    A route may have to descend a series of floors and return on another
+    side of each. Use the graph only to rank which exact warp to walk to.
+    """
+    edges=[e for e in topology.legacy_warps if e.active and e.time_token is None]
+    boundary={e.source.floor_id for e in edges
+              if e.source.floor_id in known and e.destination.floor_id not in known}
+    landed=set(starts.values())
+    visited=set()
+    while boundary:
+        visited.update(boundary)
+        upstream=set()
+        choices=[]
+        for edge in edges:
+            q=edge.source
+            if (edge.destination.floor_id not in boundary or edge.destination in landed
+                    or q.floor_id not in known):
+                continue
+            upstream.add(q.floor_id)
+            for key,p in starts.items():
+                if p.floor_id==q.floor_id and (p,q) not in tried:
+                    distance=max(abs(p.x-q.x),abs(p.y-q.y))
+                    choices.append((distance,q.floor_id,q.x,q.y,key,edge))
+        if choices:
+            *_,key,edge=min(choices,key=lambda row:row[:-1])
+            return key,edge
+        boundary=upstream-visited
+
+
 def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payload,report_stage,
                              *,max_retries=8,max_followups=8,search_limit=32768,planner=None,
-                             previous_directed=(),reuse_expanded_arrivals=False,entry_saves=None):
+                             previous_directed=(),reuse_expanded_arrivals=False,entry_saves=None,
+                             max_alternates=0,arrival_viewport=None):
     """Retry only real failed origin/target pairs; expand successful new arrivals.
 
     The historical bounded search receipts are retained. Every newly planned
@@ -513,7 +571,8 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
     if planner is None:
         from tools.stoneage_map_world_priority_ingress_walk import planned_walk
         planner=planned_walk
-    require(max_retries>=0 and max_followups>=0 and search_limit>0,"invalid directed frontier limits")
+    require(max_retries>=0 and max_followups>=0 and max_alternates>=0 and search_limit>0,
+            "invalid directed frontier limits")
     known=set(excluded)
     # Retain every distinct start, including different landings on the same
     # floor. Rank by position only and reopen the selected save before walking.
@@ -567,26 +626,39 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
                 "known floor lacks verified origin save")
     initial=set(known)
     rows=[]
-    def attempt(key,floor,target,phase,expected_origin=None):
+    alternate_rows=[]
+    tried_entries=set()
+    def attempt(key,floor,target,phase,expected_origin=None,edge=None):
         start=facade.continue_game(key)
         origin=position_row(start.player_position)
         require(origin[0]==floor and (expected_origin is None or origin==expected_origin),
                 "directed frontier original save drift")
         require(independent.continue_game(key)==start,"directed frontier seed reopen drift")
-        identity=(*origin,target)
-        if target in known or identity in attempted:return
-        attempted.add(identity)
-        report_stage("directed_frontier_"+phase,target)
-        got,path,expanded,status,diagnostic=planner(facade,start,target_floor=target,limit=search_limit)
+        if edge is None:
+            identity=(*origin,target)
+            if target in known or identity in attempted:return
+            attempted.add(identity)
+            report_stage("directed_frontier_"+phase,target)
+            got,path,expanded,status,diagnostic=planner(facade,start,target_floor=target,limit=search_limit)
+        else:
+            tried_entries.add((start.player_position,edge.source))
+            report_stage("directed_frontier_alternate",target)
+            got,path,expanded,status=search_outbound(facade,start,target,limit=search_limit,
+                                                     exact_source=edge.source)
+            diagnostic=dict(exact_source=position_row(edge.source),
+                            expected_landing=position_row(edge.destination))
         row=dict(phase=phase,origin_floor=floor,origin=origin,origin_save=key,target_floor=target,
                  status=status,expanded=expanded,search_limit=search_limit,actual_commands=len(path),
                  collision_planning=diagnostic)
-        rows.append(row)
+        (rows if edge is None else alternate_rows).append(row)
         if got is None:
             require(status!="REACHED" and not path,"invalid unsuccessful route")
             return
         require(status=="REACHED" and got.player_position.floor_id==target and bool(path),
                 "directed frontier wrong arrival")
+        if edge is not None:
+            require(path[-1]==edge.source and got.player_position==edge.destination,
+                    "alternate landing differs from selected warp")
         replay=independent.continue_game(key)
         for q in path:
             step=independent.move_one_cell(replay,destination=q)
@@ -596,6 +668,8 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
         payload=inspect_payload(facade,got)
         require(inspect_payload(independent,replay)==payload,"directed frontier independent payload differs")
         dest_key=f"map-world-directed-{floor}-{target}"
+        if edge is not None:
+            dest_key=f"map-world-alt-{target}-{edge.destination.x}-{edge.destination.y}"
         facade.save_game(dest_key,got)
         require(independent.continue_game(dest_key)==got,"directed frontier disk reopen differs")
         row.update(destination=position_row(got.player_position),destination_save=dest_key,
@@ -607,11 +681,18 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
         if len(rows)>=max_retries:break
         attempt(old["origin_save"],old["origin_floor"],old["target_floor"],"retry",old["origin"])
     retry_count=len(rows)
-    for wave in range(max_followups):
+    for wave in range(max_followups+max_alternates):
         if not starts or len(rows)-retry_count>=max_followups:break
         plan=rank_outdoor_targets(facade.coordinator.topology,starts,known,limit_per_floor=2,
                                  excluded_attempts=frozenset(attempted))
-        if not plan:break
+        if not plan:
+            if len(alternate_rows)>=max_alternates:break
+            candidate=alternate_entry(facade.coordinator.topology,starts,known,tried_entries)
+            if candidate is None:break
+            key,edge=candidate
+            attempt(key,edge.source.floor_id,edge.destination.floor_id,"alternate",
+                    position_row(starts[key]),edge)
+            continue
         before=len(rows)
         for floor,distance,target,key in sorted(plan,key=lambda r:(r[1],r[0],r[2],r[3])):
             if len(rows)-retry_count>=max_followups:break
@@ -622,10 +703,14 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
                 search_limit=search_limit,complete_world_verified=False)
     if reuse_expanded_arrivals:
         result["reused_expanded_arrivals"]=expanded_seed_rows
+    if max_alternates:
+        result.update(alternate_attempts=alternate_rows,alternate_limit=max_alternates)
     if entry_saves is not None:
         result.update(verified_entry_saves=entry_saves,
                       verified_floor_ids=sorted({p.floor_id for p in starts.values()}),
                       followup_limit=max_followups)
+    if arrival_viewport is not None:
+        result["private_arrival_views"]=verify_arrival_views(facade,independent,starts,arrival_viewport)
     return result
 
 def main():
@@ -642,6 +727,8 @@ def main():
     parser.add_argument("--village1000-preview",type=Path)
     parser.add_argument("--village3000-preview",type=Path)
     parser.add_argument("--village-all-preview",type=Path)
+    parser.add_argument("--world-gap-preview",type=Path,
+                        help="owner-local world supplement, also check actual arrival frames with actor")
     parser.add_argument("--shop-entry",action="store_true",help="actual first-shop round trip and private source stock")
     parser.add_argument("--shop-preview", type=Path, help="optional owner-local SCENE14 archive")
     parser.add_argument("--shop-allow-index", action="store_true", help="allow old bundle numeric-only check")
@@ -660,7 +747,9 @@ def main():
     public_keys={int(v) for v in report["qualified_image_aliases"]}
     require(a.map09 is not None or (a.village1000_preview is None and a.village3000_preview is None and a.village_all_preview is None),"village supplements require MAP09")
     server_visual=ServerVillageViewportSource(a.server_map_root,pins=canonical_server_pins())
-    viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root,client_dat_dir=a.client_dat_dir) if a.map09 else None
+    require(a.world_gap_preview is None or (a.map09 is not None and a.actor_preview is not None),
+            "arrival frames require MAP09 and actor")
+    viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root,client_dat_dir=a.client_dat_dir,world_gap=a.world_gap_preview) if a.map09 else None
     counts=dict(birth_views=0,ordinary_moves=0,blocked_moves=0,disk_reopens=0,
                 canonical_warps=0,admitted_warps=0,private_warp_views=0,private_pixel_views=0,
                 destination_payload_views=0,destination_LS2MAP_views=0,destination_moves=0,destination_disk_reopens=0,
@@ -1087,7 +1176,8 @@ def main():
             ordinary=set(graph["reachable_floor_ids"])
             retained=verify_directed_frontier(reopened,facade,prior,excluded,destination_payload,stage,
                     max_retries=0,max_followups=len(ordinary),previous_directed=history,
-                    reuse_expanded_arrivals=True,entry_saves=entry_saves)
+                    reuse_expanded_arrivals=True,entry_saves=entry_saves,max_alternates=64,
+                    arrival_viewport=viewport if a.world_gap_preview is not None else None)
             verified=set(retained["verified_floor_ids"])
             require(verified<=ordinary,"ordinary arrival outside graph")
             retained["unverified_ordinary_floor_ids"]=sorted(ordinary-verified)
