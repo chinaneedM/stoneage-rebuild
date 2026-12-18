@@ -5549,6 +5549,18 @@ class LocalRuntimeSessionCoordinator:
             )
         return tuple(rows)
 
+    def execute_chatroom_reference(self, session, reference, action, floor, *, facing, confirmed):
+        """Explicit opt-in reference, not a generic teleport or native interpreter."""
+        from tools.stoneage_map_world_chatroom_reference import ChatroomReference
+        if not isinstance(reference, ChatroomReference):
+            raise TypeError("source-qualified chatroom reference required")
+        session=self._validate_session(session)
+        result=reference.execute(session,action,floor,facing=facing,confirmed=confirmed)
+        if result.allowed:
+            self._validate_session(result.session)
+            self.materialize_viewport(result.session,radius=1)
+        return result
+
     def dispatch_state_gated_interaction(
         self,
         session: LocalRuntimeSessionState,

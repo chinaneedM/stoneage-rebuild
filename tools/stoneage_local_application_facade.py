@@ -171,6 +171,11 @@ class LocalApplicationFacade:
         from tools.stoneage_rules01_shop_gate_reference import apply_normal_single_item_purchase
         return apply_normal_single_item_purchase(session, offer)
 
+    def dispatch_chatroom_reference(self, session, reference, action, floor, *, facing, confirmed):
+        """Explicit bounded reconstruction command; not in default discovery."""
+        return self.coordinator.execute_chatroom_reference(session,reference,action,floor,
+                                                           facing=facing,confirmed=confirmed)
+
     def dispatch_interaction(
         self,
         session: LocalRuntimeSessionState,
