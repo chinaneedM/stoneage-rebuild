@@ -1,5 +1,5 @@
 import unittest
-from tools.stoneage_map_world_free_level_reference import FreeLevelReference,plain_fields
+from tools.stoneage_map_world_free_level_reference import FreeLevelReference,plain_fields,verified_seed_positions,PINS
 from tools.stoneage_singleplayer_domain import MapPosition
 from types import SimpleNamespace as N
 from dataclasses import dataclass
@@ -34,4 +34,19 @@ class FreeLevelReferenceTests(unittest.TestCase):
             self.assertIsNone(ref.dispatch(f,s,source,facing=face,confirmed=yes)[0])
         self.assertIsNone(ref.dispatch(f,Session("recovered25",MapPosition(100,410,340),st),100,facing=(1,0),confirmed=True)[0])
         self.assertIsNone(ref.dispatch(f,Session("recovered25",s.player_position,N(character=N(fields={"level":0}))),100,facing=(1,0),confirmed=True)[0])
+    def test_expansion_seeds_only_actual_qualified_receipts(self):
+        rows=[dict(source=p[0],target=p[3],status="APPROACH_NOT_REACHED") for p in PINS]
+        report=dict(rows=rows,new_reference_arrival_floor_ids=[])
+        self.assertEqual(verified_seed_positions(report),{})
+        p=PINS[0]
+        rows[0].update(status="REACHED_REFERENCE",arrival=[p[3],p[4],p[5]],
+                       arrival_save=f"free-level-reference-{p[0]}-{p[3]}",independent_disk_reopen=True,
+                       independent_replay=True,payload_verified=True,persistent_player_and_flags_preserved=True)
+        report["new_reference_arrival_floor_ids"]=[p[3]]
+        self.assertEqual(list(verified_seed_positions(report).values()),[MapPosition(p[3],p[4],p[5])])
+        rows[0]["independent_disk_reopen"]=False
+        with self.assertRaises(ValueError):verified_seed_positions(report)
+        rows[0]["independent_disk_reopen"]=True
+        rows[0]["arrival"][1]+=1
+        with self.assertRaises(ValueError):verified_seed_positions(report)
 if __name__=="__main__":unittest.main()
