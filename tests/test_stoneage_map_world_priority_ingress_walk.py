@@ -113,4 +113,23 @@ class PriorityIngressWalkTest(unittest.TestCase):
         self.assertEqual(calls,[12])
         self.assertEqual(result["newly_verified_floor_ids"],[])
         self.assertFalse(result["complete_world_verified"])
+
+    def test_20606_chain_seed_receipt_is_fail_closed(self):
+        from tools.stoneage_map_world_priority_ingress_walk import verified_20606_seeds
+        row=dict(target_floor=20606,status="REACHED",destination=[20606,48,38],
+                 destination_save="priority-frontier-2-20606",payload_verified=True,
+                 independent_replay_verified=True,independent_disk_reopen_verified=True)
+        report=dict(attempts=[row],newly_verified_floor_ids=[20606])
+        self.assertEqual(verified_20606_seeds(report),[row])
+        for key in ("payload_verified","independent_replay_verified","independent_disk_reopen_verified"):
+            broken=dict(row,**{key:False})
+            with self.assertRaises(ValueError):
+                verified_20606_seeds(dict(attempts=[broken],newly_verified_floor_ids=[20606]))
+        with self.assertRaises(ValueError):
+            verified_20606_seeds(dict(attempts=[dict(row,destination=[20605,48,38])],
+                                      newly_verified_floor_ids=[20606]))
+        with self.assertRaises(ValueError):
+            verified_20606_seeds(dict(attempts=[],newly_verified_floor_ids=[20606]))
+        self.assertEqual(verified_20606_seeds(dict(attempts=[],newly_verified_floor_ids=[])),[])
+
 if __name__=="__main__":unittest.main()
