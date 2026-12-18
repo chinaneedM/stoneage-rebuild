@@ -3,9 +3,9 @@ from tools.stoneage_map_world_chatroom_native_screen import source_contract,comp
 
 class NativeScreenTest(unittest.TestCase):
     def test_preserve_outbound_ticket_and_return_delete_scope(self):
-        issue=b"EventNo:-1|TYPE:ACCEPT|EVENT:LV>0|GetItem:2521|DelItem:2522,2523,2524,2597,2598,2599,2600,2601|EventEnd|EventNo:-1|TYPE:MESSAGE|EVENT:ITEM=2521|EventEnd"
-        out=b"WARP:110,37,21|FREE:ITEM=2521*1|MONEY:-1|DelItem:2522,2523,2524,2597,2598,2599,2600,2601"
-        back=b"WARP:1012,13,13|FREE:ITEM=2521*1|MONEY:-1|DelItem:2521,2522,2523,2524,2597,2598,2599,2600,2601,2609"
+        issue=b"EventNo:-1|TYPE:ACCEPT|EVENT:LV>0|GetItem:2521|DelItem:2522,2523,2524,2597,2598,2599,2600,2601,2602|EventEnd|EventNo:-1|TYPE:MESSAGE|EVENT:ITEM=2521|EventEnd"
+        out=b"WARP:110,37,21|Floor:111,112,113,114,115,116|FREE:ITEM=2521*1|MONEY:-1|DelItem:2522,2523,2524,2597,2598,2599,2600,2601,2602"
+        back=b"WARP:1012,13,13|FREE:ITEM=2521*1|MONEY:-1|DelItem:2521,2522,2523,2524,2597,2598,2599,2600,2601,2602,2609"
         args=(2521,[110,37,21],[1012,13,13])
         row=source_contract(issue,out,back,*args)
         self.assertNotIn(2521,row["outbound"]["delete_ids"])

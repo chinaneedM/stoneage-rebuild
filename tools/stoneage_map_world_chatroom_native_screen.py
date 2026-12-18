@@ -47,7 +47,7 @@ def source_contract(issuer, outbound, inbound, ticket, target, back):
             and scalar(second,b"event")==f"ITEM={ticket}".encode()
             and scalar(first,b"getitem")==str(ticket).encode(),"chatroom issue event shape")
     issue_del=ids(scalar(first,b"delitem"))
-    require(ticket not in issue_del and len(issue_del)==8,"chatroom issuer deletion scope")
+    require(ticket not in issue_del and len(issue_del)==9,"chatroom issuer deletion scope")
     gates=[]
     for data,expected in ((outbound,target),(inbound,back)):
         fields=key_fields(data)
@@ -57,10 +57,13 @@ def source_contract(issuer, outbound, inbound, ticket, target, back):
         require(scalar(fields,b"money")==b"-1" and scalar(fields,b"warp")==",".join(map(str,expected)).encode(),
                 "chatroom gate money or target drift")
         gates.append(dict(free=free.decode("ascii"),money=-1,warp=list(expected),
+                          floor_field_ids=ids(scalar(fields,b"floor")) if b"floor" in fields else [],
                           delete_ids=ids(scalar(fields,b"delitem"))))
+    require(gates[0]["floor_field_ids"]==[111,112,113,114,115,116] and not gates[1]["floor_field_ids"],
+            "chatroom Floor field drift")
     require(set(gates[0]["delete_ids"])==set(issue_del)
             and set(gates[1]["delete_ids"])==set(issue_del)|{ticket,2609}
-            and len(gates[1]["delete_ids"])==10,"chatroom gate deletion scope")
+            and len(gates[1]["delete_ids"])==11,"chatroom gate deletion scope")
     return dict(ticket=ticket,issue_condition="LV>0",issue_delete_ids=issue_del,
                 issue_existing_ticket_condition=f"ITEM={ticket}",outbound=gates[0],inbound=gates[1],
                 selected_event_verified=False,actual_item_grant_verified=False,
