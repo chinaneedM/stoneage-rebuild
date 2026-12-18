@@ -13,6 +13,9 @@ on:
       - 'tests/test_stoneage_map_world_mugen_reference.py'
       - 'tools/stoneage_map_world_airplane_return_screen.py'
       - 'tests/test_stoneage_map_world_airplane_return_screen.py'
+      - 'tools/stoneage_map_world_airplane_return_reference.py'
+      - 'tests/test_stoneage_map_world_airplane_return_reference.py'
+      - 'tools/stoneage_map_world_priority_ingress_walk.py'
       - 'tools/stoneage_map_world_chatroom_reference.py'
       - 'tools/stoneage_map_world_free_level_reference.py'
       - 'tools/stoneage_map_world_dojo_paid_reference.py'
@@ -65,7 +68,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
       - name: Test server viewport exact source and fail-closed behavior
-        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference tests.test_stoneage_recovered25_timed_warp_screen tests.test_stoneage_recovered25_clock_phase_replay tests.test_stoneage_map_world_airplane_approach tests.test_stoneage_map_world_airplane_reference tests.test_stoneage_map_world_mugen_reference tests.test_stoneage_map_world_airplane_return_screen
+        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference tests.test_stoneage_recovered25_timed_warp_screen tests.test_stoneage_recovered25_clock_phase_replay tests.test_stoneage_map_world_airplane_approach tests.test_stoneage_map_world_airplane_reference tests.test_stoneage_map_world_mugen_reference tests.test_stoneage_map_world_airplane_return_screen tests.test_stoneage_map_world_airplane_return_reference
       - name: Export exact public code-only replay capsule
         run: |
           set -euo pipefail
