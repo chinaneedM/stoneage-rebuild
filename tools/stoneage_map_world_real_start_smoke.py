@@ -715,8 +715,10 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
         from tools.stoneage_map_world_chatroom_approach import verify_chatroom_approaches
         result["chatroom_approaches"]=verify_chatroom_approaches(facade,independent,starts,chatroom_npc_dir)
         if chatroom_roundtrips:
-            from tools.stoneage_map_world_chatroom_reference import verify_chatroom_roundtrips
+            from tools.stoneage_map_world_chatroom_reference import verify_chatroom_roundtrips, expand_chatroom_arrivals
             result["chatroom_reference_roundtrips"]=verify_chatroom_roundtrips(facade,independent,result["chatroom_approaches"],chatroom_npc_dir)
+            result["chatroom_reference_expansion"]=expand_chatroom_arrivals(facade,independent,
+                result["chatroom_reference_roundtrips"],sorted({p.floor_id for p in starts.values()}))
     return result
 
 def main():

@@ -1,5 +1,5 @@
 import unittest
-from tools.stoneage_map_world_chatroom_reference import ChatroomReference
+from tools.stoneage_map_world_chatroom_reference import ChatroomReference, dispatch_reference
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import MapPosition, PersistentPlayerState, PlayerState, InventoryItem, InventorySlot, ItemTemplateId
 from dataclasses import replace
@@ -50,4 +50,17 @@ class ChatroomReferenceTest(unittest.TestCase):
             b=self.run_cmd(replace(a.session,player_position=MapPosition(110,36,y-1)),"inbound",floor=floor)
             self.assertEqual(b.session.player_position,MapPosition(floor,13,13))
             self.assertEqual(b.removed_ids,(ticket,))
+    def test_adapter_materializes_source_and_destination_without_changing_core(self):
+        class Facade:
+            def __init__(self):self.calls=[]
+            def read_viewport(self,s,*,radius):self.calls.append((s.player_position,radius))
+        f=Facade();s=state((1012,14,14),(2521,))
+        denied=dispatch_reference(f,s,self.ref,"outbound",1012,facing=(0,-1),confirmed=False)
+        self.assertFalse(denied.allowed)
+        self.assertEqual(f.calls,[(MapPosition(1012,14,14),1)])
+        f.calls.clear()
+        arrived=dispatch_reference(f,s,self.ref,"outbound",1012,facing=(0,-1),confirmed=True)
+        self.assertTrue(arrived.allowed)
+        self.assertEqual(f.calls,[(MapPosition(1012,14,14),1),(MapPosition(110,37,21),1)])
+        self.assertEqual(s.player_position,MapPosition(1012,14,14))
 if __name__=="__main__":unittest.main()

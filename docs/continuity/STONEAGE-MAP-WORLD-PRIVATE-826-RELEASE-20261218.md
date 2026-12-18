@@ -206,3 +206,8 @@ INTEGRATION96 blob f98ebaad7c730df91737f293f109dc4eda7a3bc3 与 QUEST02 blob 006
 #981 四项通过，合入 08c0dac4031fd82a4c4e586655ba6778a29b17a4/tree 811ccdecce0b0ce35eebe99596a92f84c3ce1744。本轮明确区分原程序精确证据与单机重构：在既有统一 facade/coordinator 增加显式 reference 命令，不改变默认发现、历史bootstrap或通用传送规则，不启用桌面交互。只允许原14文件哈希及12脚本字段通过的四处发票/八处往返，精确柜台和守门人站位、显式朝向输入、确认、LV>=1、单张本票条件；拒绝远程/未确认/无票/重领/超容量/装备票。道具以原ID及发票脚本哈希标记，未补造原物品名/图/效果。按源9/11删除集合执行，去程留本票、返程清本票；原MONEY:-1与FREE成功分支的后代证据支持零石参考，原生完整结算仍未知。采用现代原子背包、已证15携带槽，满包有删除项可释放、无空位拒绝、已有本票拒绝重领，属于明确重构选择，非原服容量/重复授票/失败副作用复刻。显式确认和朝向参数并非原生窗口或持久方向状态。无任意目标、无直接改历史存档。
 
 候选三项合成单测，加 --chatroom-roundtrips 走现有实源CI：独立实际柜台存档领票→逐格走守门人→拒绝无票/未确认→110原落点→逐格返程守门人→原村目标；两独立coordinator结果相等、payload及存档重开、金币及其他状态保持。实际CI未完成前不宣称110到达；通过后分别记录重构reference到达与原程序语义未验，不把合成单测中的坐标构造计入实走。六子图下一轮由110真实reference存档扩展，不提前开启任务玩法。
+
+
+## #982 验收边界修正及七图实际探索候选（2026-12-18）
+
+首次候选 fd588256：41检查中38成功、两处 two-axis-protocol 失败、real-start当时仍运行。两处失败同一根因：历史 Stage A review R2 对 current_coordinator 的源文件全长/SHA256/Git blob固定，新增方法触发 source custody: current_coordinator（15测试中4失败5错误）。保留历史完整性保护与原manifest，不更新历史pin；本次候选将 coordinator 精确恢复至 main blob220bc95c2d895364bfb7748cea3dad7adfad0e67、facade恢复至1518ce1322075c226ad911b88363849ccb37a8bb。将 opt-in 参考命令放入地图模块独立适配器，借原facade.read_viewport核当前/目标位置与session，不修改冻结底层、默认桌面或历史bootstrap。新增适配器单测。四村参考往返成功后，在同一实源CI内仅用四个110实际独立重开的存档，复用现有 expand_priority_arrivals/ canonical planned_walk，限24次尝试；先断言110普通闭包减出生闭包正好110–116，再核六张目标，无任意坐标移植。未通过不计入202下限。原版原子性、道具名图、实际面对面状态仍未复刻；此为明确参考重构。后续须读新head CI和真实回执，不将旧head测试冒充新head通过。

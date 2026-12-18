@@ -87,6 +87,20 @@ class ChatroomReference:
                                      ticket if action=="issue" else None)
 
 
+def dispatch_reference(facade,session,reference,action,floor,*,facing,confirmed):
+    """Map-stage opt-in adapter over the unchanged public facade.
+
+    Materialize the authoritative source and destination using its existing
+    validation path. No change to historical coordinator or facade code.
+    """
+    require(isinstance(reference,ChatroomReference),"qualified chatroom reference required")
+    facade.read_viewport(session,radius=1)
+    result=reference.execute(session,action,floor,facing=facing,confirmed=confirmed)
+    if result.allowed:
+        facade.read_viewport(result.session,radius=1)
+    return result
+
+
 def verify_chatroom_roundtrips(facade,independent,approaches,npc_dir):
     """Start only with the accepted actual approach saves; independent command replay."""
     from tools.stoneage_map_world_priority_ingress_walk import planned_walk,replay_save
@@ -95,8 +109,8 @@ def verify_chatroom_roundtrips(facade,independent,approaches,npc_dir):
     rows=[]
     def held(s):return sorted(i.template_id.value for i in s.player_state.inventory.values())
     def command(a,b,action,floor,facing,confirmed=True):
-        x=facade.dispatch_chatroom_reference(a,left,action,floor,facing=facing,confirmed=confirmed)
-        y=independent.dispatch_chatroom_reference(b,right,action,floor,facing=facing,confirmed=confirmed)
+        x=dispatch_reference(facade,a,left,action,floor,facing=facing,confirmed=confirmed)
+        y=dispatch_reference(independent,b,right,action,floor,facing=facing,confirmed=confirmed)
         require(x==y,"chatroom independent command drift")
         return x
     def save(key,s):
@@ -159,3 +173,27 @@ def verify_chatroom_roundtrips(facade,independent,approaches,npc_dir):
                 native_settlement_verified=False,desktop_enabled=False,
                 new_reference_arrival_floor_ids=[110] if rows else [],
                 raw_assets_published=False)
+
+
+def expand_chatroom_arrivals(facade,independent,roundtrips,ordinary_origins):
+    """Only expand from the independently persisted, successful reference arrivals."""
+    from tools.stoneage_map_world_priority_ingress_walk import expand_priority_arrivals,ordinary_reachable
+    rows=roundtrips["rows"]
+    require(len(rows)==4 and {r["floor"] for r in rows}=={p[0] for p in PINS},
+            "chatroom roundtrip seed scope")
+    require(all(r["independently_replayed"] and r["independent_disk_reopen"] and
+                r["ticket_granted_and_consumed"] for r in rows),"unverified chatroom seed")
+    seeds={r["arrival_save"]:MapPosition(*r["arrival"]) for r in rows}
+    require(len(seeds)==4 and {p.floor_id for p in seeds.values()}=={110},"chatroom seed identity")
+    topology=facade.coordinator.topology
+    ordinary=ordinary_reachable(topology,ordinary_origins)
+    require(ordinary_reachable(topology,{110})-ordinary==set(range(110,117)),
+            "chatroom ordinary subgraph drift")
+    result=expand_priority_arrivals(facade,independent,seeds,ordinary_origins,max_attempts=24)
+    require(result["graph_additional_candidate_floor_ids"]==list(range(111,117)),
+            "chatroom child candidate scope drift")
+    require(set(result["newly_verified_floor_ids"])<=set(range(111,117)),
+            "chatroom unexpected child arrival")
+    return dict(**result,reference_seed=True,original_native_execution=False,
+                desktop_enabled=False,
+                total_reference_arrival_floor_ids=[110,*result["newly_verified_floor_ids"]])
