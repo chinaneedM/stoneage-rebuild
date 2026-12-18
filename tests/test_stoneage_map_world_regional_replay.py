@@ -128,3 +128,75 @@ class RegionalReplayTests(unittest.TestCase):
         self.assertEqual(result["remaining_candidate_floor_ids"], [self.next.floor_id])
         self.assertEqual(result["expansion"]["attempts"], [])
         self.assertNotIn(audit.RETURN_SAVE, self.saves)
+
+    def test_different_exits_to_the_same_floor_are_not_interchangeable(self):
+        origin, old, new = Pos(30306, 1, 1), Pos(30305, 1, 1), Pos(30305, 5, 5)
+        near, far = Pos(30306, 1, 2), Pos(30306, 3, 1)
+        edges = (Edge(near, old), Edge(far, new))
+        cells = {origin, near, far, Pos(30306, 2, 1), old, new}
+        topo = N(legacy_warps=edges, active_warp_at={e.source:e for e in edges}.get,
+                 is_valid_position=cells.__contains__)
+        keys = {"a":origin, "b":old}
+        saves = {key:session(400, p) for key, p in keys.items()}
+        a, b = Facade(saves, topo), Facade(saves, topo)
+        out = audit.alternate_wave(a, b, keys, set(), saves["a"], {30305, 30306}, [1])
+        self.assertEqual(out["newly_verified_floor_ids"], [])
+        self.assertEqual(out["retained_position_count"], 3)
+        self.assertEqual([r["exit"] for r in out["alternate_attempts"]], [[30306, 3, 1]])
+        self.assertEqual(out["alternate_attempts"][0]["actual_commands"], 2)
+        self.assertEqual(audit.planned_walk(a, saves["a"], target_floor=30305,
+                                            exact_source=Pos(30306, 0, 0))[3], "NO_ACTIVE_EDGE")
+        with self.assertRaisesRegex(ValueError, "exact source"):
+            audit.planned_walk(a, saves["a"], rect=(1, 1, 1, 1), exact_source=near)
+
+
+class RegionalOverlapTests(unittest.TestCase):
+    def test_only_actual_single_placement_and_template_match(self):
+        from tools.stoneage_map_world_regional_overlap import matched_rectangles
+        block = [(b"floorid", b"12"), (b"borncorner", b"7,9,7,9"),
+                 (b"enemy", b"gate|file:test_12_1_2")]
+        def find(rows, name=b"warpman"):
+            return matched_rectangles([rows], {b"gate":name}, 12, "test_12_1_2")
+        self.assertEqual(find(block), [(0, (7, 9, 7, 9))])
+        self.assertEqual(find(block, b"warp"), [])
+        self.assertEqual(find(block + [block[1]]), [])
+        self.assertEqual(find(block[:-1] + [(b"enemy", b"gate|profile:test_12_1_2")]), [])
+
+    def test_same_source_does_not_imply_same_destination_or_activation(self):
+        from tools.stoneage_map_world_regional_overlap import overlaps
+        p, q = Pos(12, 7, 9), Pos(13, 4, 1)
+        edges = (Edge(p, q), Edge(p, q, active=False), Edge(p, q, time_token="N"),
+                 Edge(Pos(14, 7, 9), q), Edge(Pos(12, 7, 10), q))
+        self.assertEqual(overlaps(edges, 12, (7, 9, 7, 9), [13, 3, 1]),
+                         [dict(source=[12, 7, 9], destination=[13, 4, 1], same_target=False)])
+        self.assertTrue(overlaps(edges, 12, (7, 9, 7, 9), [13, 4, 1])[0]["same_target"])
+
+    def test_source_match_is_read_only_and_rejects_digest_drift(self):
+        from hashlib import sha256
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from tools.stoneage_map_world_regional_overlap import screen_region
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            create = b"# test\n{\nfloorid=12\nborncorner=7,9,7,9\nenemy=gate|file:test\n}\n"
+            arg = b"FREE:LV>0\nWARP:13,4,1\n"
+            (root / "c").write_bytes(create)
+            (root / "test").write_bytes(arg)
+            digest = sha256(arg).hexdigest()
+            ref = dict(floor_id=12, source_create_path="c", source_create_brace_ordinal=0,
+                       original_source_script_path="test", original_source_script_sha256=digest,
+                       source_create_sha256=sha256(create).hexdigest())
+            seg = dict(script_path="test", original_file_sha256=digest, source_condition_keywords={"LV":1},
+                       source_warp_coordinate_triples=[[13, 4, 1]])
+            data = dict(source_create_references=[ref], source_control_segments=[seg])
+            topo = N(legacy_warps=(Edge(Pos(12, 7, 9), Pos(13, 4, 1)),))
+            with patch("tools.stoneage_map_world_regional_overlap.pinned_json", return_value=data), \
+                 patch("tools.stoneage_map_world_regional_overlap._template_functionsets",
+                       return_value={b"gate":b"warpman"}):
+                report = screen_region(root, topo, {12})
+                self.assertEqual((report["verified_sources"], report["shared_source_rows"]), (1, 1))
+                self.assertFalse(report["native_precedence_verified"])
+                self.assertEqual(report["newly_verified_floor_ids"], [])
+                (root / "test").write_bytes(arg + b"\n")
+                with self.assertRaisesRegex(ValueError, "source identity"):
+                    screen_region(root, topo, {12})

@@ -744,6 +744,11 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             result["airplane_5100_continuation"]=continue_region(
                 facade,independent,result["airplane_5100_reverse_reference"],result["airplane_5100_expansion"],
                 sorted({p.floor_id for p in starts.values()}))
+            if result["airplane_5100_continuation"]["status"] == "AUDITED":
+                from tools.stoneage_map_world_regional_overlap import screen_region
+                result["regional_gate_overlaps"]=screen_region(
+                    chatroom_npc_dir,facade.coordinator.topology,
+                    set(result["airplane_5100_continuation"]["reference_region_floor_ids"]))
             from tools.stoneage_map_world_mugen_reference import verify_mugen_reference
             result["mugen_timed_reference"]=verify_mugen_reference(facade,independent,result["airplane_6000_expansion"],chatroom_npc_dir)
     return result
