@@ -737,6 +737,9 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             result["airplane_6000_expansion"]=expand_airplane_endpoints(facade,independent,airplane_seeds,sorted({p.floor_id for p in starts.values()}))
             from tools.stoneage_map_world_airplane_return_screen import verify_return_approach
             result["airplane_5100_return_approach"]=verify_return_approach(facade,independent,result["airplane_6000_reference"],airplane_seeds,chatroom_npc_dir)
+            from tools.stoneage_map_world_airplane_return_reference import verify_reverse_endpoint,expand_reverse_region
+            result["airplane_5100_reverse_reference"],reverse_seeds=verify_reverse_endpoint(facade,independent,result["airplane_5100_return_approach"],chatroom_npc_dir)
+            result["airplane_5100_expansion"]=expand_reverse_region(facade,independent,reverse_seeds,sorted({p.floor_id for p in starts.values()}))
             from tools.stoneage_map_world_mugen_reference import verify_mugen_reference
             result["mugen_timed_reference"]=verify_mugen_reference(facade,independent,result["airplane_6000_expansion"],chatroom_npc_dir)
     return result

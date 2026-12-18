@@ -222,7 +222,7 @@ def ordinary_reachable(topology,origins):
                 seen.add(target);queue.append(target)
     return seen
 
-def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempts=12,limit=32768,planner=None):
+def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempts=12,limit=32768,planner=None,save_prefix="priority-frontier"):
     """Actual post-dialogue exploration, starting only at independently reopened saves.
 
     Ordinary graph complement is a search scope, not an impossibility proof.
@@ -266,7 +266,7 @@ def expand_priority_arrivals(facade,independent,seeds,birth_floors,*,max_attempt
             continue
         require(status=="REACHED" and reached.player_position.floor_id==target and bool(commands),
                 "priority frontier wrong arrival")
-        next_key=f"priority-frontier-{len(rows)}-{target}"
+        next_key=f"{save_prefix}-{len(rows)}-{target}"
         replay_save(facade,independent,key,commands,reached,next_key)
         pos=reached.player_position
         row.update(destination=position_row(pos),destination_save=next_key,payload_verified=True,
