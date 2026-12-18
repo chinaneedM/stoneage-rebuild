@@ -723,6 +723,8 @@ def verify_directed_frontier(facade,independent,prior_rows,excluded,inspect_payl
             result["free_level_reference_routes"]=verify_free_level_routes(facade,independent,starts,chatroom_npc_dir)
             result["free_level_reference_expansion"]=expand_free_level_arrivals(facade,independent,
                 result["free_level_reference_routes"],sorted({p.floor_id for p in starts.values()}))
+            from tools.stoneage_map_world_dojo_paid_reference import verify_dojo_paid_routes
+            result["dojo_paid_reference_routes"]=verify_dojo_paid_routes(facade,independent,starts,chatroom_npc_dir)
     return result
 
 def main():
