@@ -1,0 +1,5 @@
+# 2026-12-20 | Actual-approach passenger transit reference candidate
+
+#1069 5/5 merged f869f9d031c5fc76b054d24650fb2796a615c0d6; original job155869043600 confirmed22 nonpositive references,16 no WARP triples,6 zero targets,11 files. Reuse actual ordinary hometown→airport approaches in 2000 and4000 and the exact 1068 route data. Reopen the legitimate approach saves in the full 1067 stack, run existing boarding eligibility/debit reference, request original region at every route point, save only terminal after all views validate, independent replay/disk reopen. Explicitly transient snapshots, not native aircraft movement, active desktop transport or independent player arrival on999. No synthetic origin, task activation, private asset publication or official topology changes. Actual CI pending.
+
+First CI job155871418285 stopped on the new rejection fixture: expected a three-tuple instead of the documented four-tuple including empty visits. Correct test expectation only; no relaxation of boarding or original-source assertions. Rerun actual source check pending.
