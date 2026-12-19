@@ -7,3 +7,7 @@ Next: prioritize floors with full catalog coverage, actual physical ADRN and REA
 ## Actual catalog acceptance
 
 #1044 merged e10f6df2b1ce2c4bd05cfbef377aad39b4941432, 5/5 checks, job155833227419. 2518 requested, 1584 CN50 effective, 2518 TW85 repair join, zero TW10 and zero absent from all saved catalogs. Full derived receipt `research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-67-CATALOG-CI-20261219.json` blob fa45a0de6a1aa96ac20335feaf2e385f2e308621. 44 client + 7 server floor gap sets also covered by CN50. Physical original ADRN/REAL qualification now submitted separately: actual 557 TW85 and 413 CN50 file rehash; all physical matches for requested aliases; held ambiguous patch references, strict pixel checks, separate per-floor candidate coverage. No pixel equivalence to recovered25 or new arrivals claimed. Both jobs pending.
+
+## CN50 workflow correction
+
+Original PR #1045 head 447e85d144cc8d928565a06a40eee6ab3258cf5b run50504360739/job155834449928 was still invoking the old 155-alias command; it cannot count as 2518 validation, regardless of its outcome. Replace test and module command with residual_2518_pixels --version cn50. Actual TW85 job155834449601 independently passed all 2518; source code unchanged. Recheck required after correction.

@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_cn50_155_original
+      - run: python -m unittest tests.test_stoneage_map_world_residual_2518_pixels
       - run: sudo apt-get update && sudo apt-get install -y -qq cabextract
-      - name: Reacquire authenticated complete CN50 original and scan 155 aliases
-        run: python -m tools.stoneage_map_world_cn50_155_original
+      - name: Reacquire authenticated complete CN50 original and scan 2518 requested aliases
+        run: python -m tools.stoneage_map_world_residual_2518_pixels --version cn50
