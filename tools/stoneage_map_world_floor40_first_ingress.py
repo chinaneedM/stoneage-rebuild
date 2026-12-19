@@ -69,7 +69,7 @@ def admit_two(adapter,npc):
     return candidate
 
 
-def verify(a,base,independent,carrier):
+def verify(a,base,independent,carrier,*,paid_returns=False):
     from tools.stoneage_map_world_947_stack_candidate import run
     blocked={MapPosition(f,x,y) for f,x,y,*_ in FLOOR40_SITES}
     adjacent=[]
@@ -86,6 +86,7 @@ def verify(a,base,independent,carrier):
     def inspect(stack):
         facade=facade_from_stack(stack,a)
         rows=[]
+        arrival_keys=[]
         for source,dest,key,report in adjacent:
             old=base.continue_game(key)
             session=facade.continue_game(key)
@@ -104,15 +105,20 @@ def verify(a,base,independent,carrier):
             require(replay.resolution.warp_triggered and replay.session==landed,"independent actual ingress replay")
             out="floor40-actual-arrival-"+str(source[0])
             facade.save_game(out,landed)
+            arrival_keys.append(out)
             require(fresh.continue_game(out)==landed,"actual arrival save/readback")
             rows.append(dict(source=list(source),destination=list(dest),approach=report,
                              actual_arrival=True,original_payload_verified=True,
                              independent_replay_verified=True,independent_disk_reopen_verified=True))
-        return dict(schema="stoneage.map-world.floor40-first-ingress.r1",rows=rows,
+        result=dict(schema="stoneage.map-world.floor40-first-ingress.r1",rows=rows,
                     actual_arrival_floor_ids=[40],actual_arrival_count=len(rows),
                     original_native_execution_verified=False,held_sources=[31301,6000],
                     new_reverse_edges=0,production_topology_changed=False,
                     synthetic_relocation=False)
+        if paid_returns:
+            from tools.stoneage_map_world_floor40_paid_return import verify_returns
+            result["paid_return_reference"]=verify_returns(facade,facade_from_stack(stack,a),a.npc_dir,arrival_keys)
+        return result
     result=run(carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,a.mapset,a.client_adrn,
                include_five=True,include_server=True,include_residual_server=True,
                include_residual_client=True,owner_direct=True,floor40_ingress=True,inspect_stack=inspect)

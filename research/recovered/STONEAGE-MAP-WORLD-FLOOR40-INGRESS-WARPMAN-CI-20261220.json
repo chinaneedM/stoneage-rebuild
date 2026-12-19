@@ -1,0 +1,776 @@
+{
+  "schema": "stoneage.map-world.floor40-ingress-warpman-receipt.r1",
+  "ingress": {
+    "source_head": "c282951ca62f2293beeb6d67d7fcf8083ebce8c6",
+    "run_id": 50512238020,
+    "job_id": 155858872300,
+    "main_merge": "a40991fac24686e659a9f619854f36c9b09aad37",
+    "result": {
+      "actual_arrival_count": 2,
+      "actual_arrival_floor_ids": [
+        40
+      ],
+      "held_sources": [
+        31301,
+        6000
+      ],
+      "new_reverse_edges": 0,
+      "original_native_execution_verified": false,
+      "production_topology_changed": false,
+      "rows": [
+        {
+          "actual_arrival": true,
+          "approach": {
+            "actual_commands": 136,
+            "adjacent": [
+              31401,
+              93,
+              27
+            ],
+            "approach_save": "floor40-actual-adjacent-31401",
+            "attempts": [
+              {
+                "actual_commands": 136,
+                "expanded": 418,
+                "origin_save": "map-world-directed-100-31401",
+                "status": "ADJACENT_REACHED"
+              }
+            ],
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin_save": "map-world-directed-100-31401",
+            "payload_verified": true,
+            "player_state_preserved": true,
+            "source": [
+              31401,
+              94,
+              27
+            ],
+            "status": "ADJACENT_REACHED"
+          },
+          "destination": [
+            40,
+            1,
+            9
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "original_payload_verified": true,
+          "source": [
+            31401,
+            94,
+            27
+          ]
+        },
+        {
+          "actual_arrival": true,
+          "approach": {
+            "actual_commands": 125,
+            "adjacent": [
+              31501,
+              34,
+              3
+            ],
+            "approach_save": "floor40-actual-adjacent-31501",
+            "attempts": [
+              {
+                "actual_commands": 125,
+                "expanded": 296,
+                "origin_save": "map-world-directed-200-31501",
+                "status": "ADJACENT_REACHED"
+              }
+            ],
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin_save": "map-world-directed-200-31501",
+            "payload_verified": true,
+            "player_state_preserved": true,
+            "source": [
+              31501,
+              34,
+              2
+            ],
+            "status": "ADJACENT_REACHED"
+          },
+          "destination": [
+            40,
+            11,
+            18
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "original_payload_verified": true,
+          "source": [
+            31501,
+            34,
+            2
+          ]
+        }
+      ],
+      "schema": "stoneage.map-world.floor40-first-ingress.r1",
+      "synthetic_relocation": false
+    }
+  },
+  "warpman": {
+    "source_head": "36be5b73693547ff1495d4dc3b31815f96dcd957",
+    "run_id": 50512630858,
+    "job_id": 155860084321,
+    "main_merge": "8d5e307db49ef52b9cfef062c5f73cf0558acaf7",
+    "result": {
+      "actual_arrivals": [],
+      "bounds_verified": 19,
+      "dialogue_dispatched": false,
+      "distinct_verified_source_files": 23,
+      "floor40_fixed_fee_return_count": 3,
+      "indexed_incoming_added_floor_ids": [
+        40,
+        130,
+        30689
+      ],
+      "new_active_edges": 0,
+      "predicates_evaluated": false,
+      "production_topology_changed": false,
+      "rows": [
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {},
+          "create": "genout/40npc.create",
+          "create_ordinal": 0,
+          "create_sha256": "a06d646ff271c3486f2846f0dfdec4c5e86efd797f28ab67d08a627c3938d190",
+          "fixed_fee_source": {
+            "confirmation_required_for_candidate": true,
+            "empty_free": true,
+            "source_keys": [
+              "FREE",
+              "FreeMsg",
+              "MONEY",
+              "MoneyMsg",
+              "PartyMsg",
+              "PayMsg",
+              "WARP"
+            ],
+            "stone_fee": 300
+          },
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_40_1_8",
+          "script_sha256": "1f6303a0fef777459f722ba8f515702be7d26a4fcee75a5b292de3390363994c",
+          "source_floor": 40,
+          "source_hashes_verified": true,
+          "source_money": 300,
+          "source_rect": [
+            1,
+            8,
+            1,
+            8
+          ],
+          "status": "MONEY_DIALOGUE_HELD",
+          "target": [
+            31401,
+            92,
+            27
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {},
+          "create": "genout/40npc.create",
+          "create_ordinal": 1,
+          "create_sha256": "a06d646ff271c3486f2846f0dfdec4c5e86efd797f28ab67d08a627c3938d190",
+          "fixed_fee_source": {
+            "confirmation_required_for_candidate": true,
+            "empty_free": true,
+            "source_keys": [
+              "FREE",
+              "FreeMsg",
+              "MONEY",
+              "MoneyMsg",
+              "PartyMsg",
+              "PayMsg",
+              "WARP"
+            ],
+            "stone_fee": 300
+          },
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_40_13_1",
+          "script_sha256": "0b8b38b2c73bf065edd0bc8a28aaec307879e767627ad357fb6b5171c2b4fa67",
+          "source_floor": 40,
+          "source_hashes_verified": true,
+          "source_money": 300,
+          "source_rect": [
+            13,
+            1,
+            13,
+            1
+          ],
+          "status": "MONEY_DIALOGUE_HELD",
+          "target": [
+            31301,
+            10,
+            104
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {},
+          "create": "genout/40npc.create",
+          "create_ordinal": 2,
+          "create_sha256": "a06d646ff271c3486f2846f0dfdec4c5e86efd797f28ab67d08a627c3938d190",
+          "fixed_fee_source": {
+            "confirmation_required_for_candidate": true,
+            "empty_free": true,
+            "source_keys": [
+              "FREE",
+              "FreeMsg",
+              "MONEY",
+              "MoneyMsg",
+              "PartyMsg",
+              "PayMsg",
+              "WARP"
+            ],
+            "stone_fee": 300
+          },
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_40_12_18",
+          "script_sha256": "03af9623c831e41f68a449a8e305b57f12a9ce92f8b2588ad4db0906ef976e09",
+          "source_floor": 40,
+          "source_hashes_verified": true,
+          "source_money": 300,
+          "source_rect": [
+            12,
+            18,
+            12,
+            18
+          ],
+          "status": "MONEY_DIALOGUE_HELD",
+          "target": [
+            31501,
+            32,
+            2
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 10
+          },
+          "create": "genout/chatroom.create",
+          "create_ordinal": 4,
+          "create_sha256": "b22738c60c5b57513e23ae7abba4f20f7c5ecb41827aa72ba28b65aaa1c51bf0",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_130_57_48",
+          "script_sha256": "49a8390faaaedb32611974068dfcd4213dd98a4071e6ec77bc21610178a9d481",
+          "source_floor": 130,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            57,
+            48,
+            57,
+            48
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            110,
+            37,
+            37
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 0,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_1000_56_59",
+          "script_sha256": "9ebd7a48c3ab5e9b83f1e2d4b88b07ca623a42235f5b2e1867982119011f0cc9",
+          "source_floor": 1000,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            56,
+            59,
+            56,
+            59
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            130,
+            57,
+            13
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 1,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_2000_85_79",
+          "script_sha256": "8a634de622a142f8fe41367efcb69cde4734f027ef88979b0d1cf9bde1675be8",
+          "source_floor": 2000,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            85,
+            79,
+            85,
+            79
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            130,
+            57,
+            22
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 2,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_3000_93_86",
+          "script_sha256": "ca8a5435474ad3baeea6295f42b8700bf9f216ca195bdd5076c5f1b46e8b6aa2",
+          "source_floor": 3000,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            93,
+            86,
+            93,
+            86
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            130,
+            57,
+            31
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 3,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_4000_88_61",
+          "script_sha256": "02444eb8065cd097f9b60baba6ca1d0f0410fd3355b7585b2f7310caf64f0459",
+          "source_floor": 4000,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            88,
+            61,
+            88,
+            61
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            130,
+            57,
+            40
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 5
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 4,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_110_38_37",
+          "script_sha256": "3f18af9489b570d6af5d558a43ce2fc5d4536c00163d2e7832bf1e5178a33b30",
+          "source_floor": 110,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            38,
+            37,
+            38,
+            37
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            130,
+            57,
+            49
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 5,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_130_57_12",
+          "script_sha256": "ba56c3038ebf934447bb0674eae7a085c60bd917aef620024c45718c5f643d59",
+          "source_floor": 130,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            57,
+            12,
+            57,
+            12
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            1000,
+            55,
+            59
+          ],
+          "target_event_low": null,
+          "target_source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 6,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_130_57_21",
+          "script_sha256": "a4fd41a6d73e0370c95a03ea93dd76b882b70472269921f1c64e0da28d9f53fa",
+          "source_floor": 130,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            57,
+            21,
+            57,
+            21
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            2000,
+            84,
+            79
+          ],
+          "target_event_low": null,
+          "target_source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 7,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_130_57_30",
+          "script_sha256": "efcc67cee31a033faf7ccbd313a09ee686292a3652f422d0617f8bc1e6597000",
+          "source_floor": 130,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            57,
+            30,
+            57,
+            30
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            3000,
+            92,
+            86
+          ],
+          "target_event_low": null,
+          "target_source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ITEM": 1
+          },
+          "create": "genout/duelroom.create",
+          "create_ordinal": 8,
+          "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_130_57_39",
+          "script_sha256": "699d5930778fab218b4726c9e9ba4d3e986c5746a737fc466f7c50ddde66df0a",
+          "source_floor": 130,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            57,
+            39,
+            57,
+            39
+          ],
+          "status": "UNRESOLVED_130_SERVER_VARIANTS",
+          "target": [
+            4000,
+            87,
+            61
+          ],
+          "target_event_low": null,
+          "target_source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ENDEV": 2,
+            "ITEM": 2,
+            "LV": 2,
+            "NOWEV": 2
+          },
+          "create": "genout/quiz.create",
+          "create_ordinal": 77,
+          "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_830_28_13",
+          "script_sha256": "3f4d619f4193cc66e6fd90b76bded1d5da292eba53d77c9a4371abfbd6eb61b2",
+          "source_floor": 830,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            28,
+            13,
+            28,
+            13
+          ],
+          "status": "PREDICATES_HELD",
+          "target": [
+            812,
+            29,
+            20
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "LV": 1
+          },
+          "create": "genout/quiz.create",
+          "create_ordinal": 78,
+          "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "genout/wpm_830_33_17",
+          "script_sha256": "66a2671a10de906580250f699658d3554b163a3f81fa065198de64542279db4a",
+          "source_floor": 830,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            33,
+            17,
+            33,
+            17
+          ],
+          "status": "PREDICATES_HELD",
+          "target": [
+            811,
+            32,
+            26
+          ],
+          "target_event_low": null,
+          "target_source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 1,
+          "condition_keywords": {
+            "ENDEV": 6,
+            "NOWEV": 3
+          },
+          "create": "king/event69_alpha.create",
+          "create_ordinal": 6,
+          "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+          "header": "TALKEVENT1",
+          "ordinary_warp_overlaps": [],
+          "script": "king/event69_9",
+          "script_sha256": "f87e22d47c8fd7f46ec520c04f3ea0069e2c2fb7b35efffb46f45f7ba843ccf0",
+          "source_floor": 40,
+          "source_hashes_verified": true,
+          "source_money": null,
+          "source_rect": [
+            10,
+            9,
+            10,
+            9
+          ],
+          "status": "PREDICATES_HELD",
+          "target": [
+            30621,
+            25,
+            22
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 2,
+          "condition_keywords": {
+            "ENDEV": 9,
+            "NOWEV": 1
+          },
+          "create": "king/event69_alpha.create",
+          "create_ordinal": 6,
+          "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+          "header": "TALKEVENT2",
+          "ordinary_warp_overlaps": [],
+          "script": "king/event69_9",
+          "script_sha256": "f87e22d47c8fd7f46ec520c04f3ea0069e2c2fb7b35efffb46f45f7ba843ccf0",
+          "source_floor": 40,
+          "source_hashes_verified": true,
+          "source_money": null,
+          "source_rect": [
+            10,
+            9,
+            10,
+            9
+          ],
+          "status": "PREDICATES_HELD",
+          "target": [
+            30621,
+            25,
+            22
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 0,
+          "condition_keywords": {
+            "ENDEV": 5
+          },
+          "create": "king/event69_alpha.create",
+          "create_ordinal": 22,
+          "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+          "header": "PLAIN",
+          "ordinary_warp_overlaps": [],
+          "script": "king/event69_25",
+          "script_sha256": "508a658491bde5a38157f311f738f1ad3e6a251b04e57d93bf4608ab4114326f",
+          "source_floor": 30695,
+          "source_hashes_verified": true,
+          "source_money": -1,
+          "source_rect": [
+            43,
+            29,
+            43,
+            29
+          ],
+          "status": "PREDICATES_HELD",
+          "target": [
+            40,
+            9,
+            10
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        {
+          "bounds_verified": true,
+          "branch_ordinal": 1,
+          "condition_keywords": {
+            "ENDEV": 4,
+            "NOWEV": 1
+          },
+          "create": "king/event69_alpha.create",
+          "create_ordinal": 23,
+          "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+          "header": "TALKEVENT1",
+          "ordinary_warp_overlaps": [],
+          "script": "king/event69_26",
+          "script_sha256": "ba904f7def28ddf59c2208129042e1204855ff7c25c78d917fb82c5b24e3dc6c",
+          "source_floor": 30695,
+          "source_hashes_verified": true,
+          "source_money": null,
+          "source_rect": [
+            31,
+            15,
+            31,
+            15
+          ],
+          "status": "PREDICATES_HELD",
+          "target": [
+            30689,
+            12,
+            34
+          ],
+          "target_event_low": 0,
+          "target_source_kind": "CLIENT_DAT_THREE_PLANE"
+        }
+      ],
+      "schema": "stoneage.map-world.1067-warpman-source-census.r1",
+      "source_branch_records": 19,
+      "status_counts": {
+        "MONEY_DIALOGUE_HELD": 3,
+        "PREDICATES_HELD": 6,
+        "UNRESOLVED_130_SERVER_VARIANTS": 10
+      },
+      "stone_debited": false
+    }
+  }
+}
