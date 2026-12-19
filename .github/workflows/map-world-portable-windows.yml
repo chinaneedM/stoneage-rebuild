@@ -12,6 +12,8 @@ on:
       - 'tools/stoneage_map_world_shop.py'
       - 'research/recovered/STONEAGE-INTEGRATION59-FOUR-VILLAGE-SHOP-120-ORIGINAL-NUMERIC-TW1-PIXEL-CROSSWALK-R1.json'
       - 'tools/stoneage_map_world_bundle.py'
+      - 'tools/stoneage_map_world_expansion_desktop_metadata.py'
+      - 'game/STONEAGE-MAP-WORLD-EXPANSION-DESKTOP-METADATA-R1.json'
   push:
     branches: ['agent/map-world-portable-windows-*']
     paths:
@@ -55,6 +57,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Write-Output (Get-FileHash -Algorithm SHA256 $exe).Hash
           Copy-Item $receipt "dist/StoneAgeMap/frozen-receipt.json"
+      - name: Frozen 1067 derived metadata and fixed resource path selftest
+        shell: pwsh
+        run: |
+          $receipt=Join-Path $env:RUNNER_TEMP "map-expansion-frozen-receipt.json"
+          $exe=(Resolve-Path "dist/StoneAgeMap/StoneAgeMap.exe").Path
+          $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--expansion-selftest", ('"'+$receipt+'"') -PassThru -Wait
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+          Get-Content $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,metadata_files=32,metadata_bytes=33014001,candidate_DAT=176,candidate_LS2MAP=65,fixed_expansion_paths=True,private_pixels_loaded=False,actual_expanded_gui=False)" $receipt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "dist/StoneAgeMap/StartExpanded.cmd")) { exit 1 }
+          Copy-Item $receipt "dist/StoneAgeMap/expansion-frozen-receipt.json"
       # The existing release push retains its full replay before any upload.
       # PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay

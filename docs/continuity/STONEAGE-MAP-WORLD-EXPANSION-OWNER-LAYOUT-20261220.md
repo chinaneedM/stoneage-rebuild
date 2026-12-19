@@ -1,3 +1,8 @@
 # 1067 isolated mode — owner-local resource installation candidate
 
 This standalone work unit is independent of the pending #1056 launcher repair. No new production admission. Owner installation takes already-owned original recovered25 RAR, recovered25 REAL/PALET and extracted original TW85 client (no download), and the existing resolved base runtime bundle. Both independently pinned expansion ZIPs are generated and copied into a staging directory, original carrier verified again, 2893 and 5244 indexed PNGs read back, and combined 660 existing sample frames replayed before atomic directory publication. Fixed owner layout: expansion/recovered25.rar, expansion/first-174.zip, expansion/residual-69.zip. Existing expansion folder is never overwritten; partial staging removed on failure. No raw resources in Git or Actions artifacts. New tests cover fixed paths, missing resources, existing directory and failed pack rollback. Actual installation on private resources remains pending; later join the one-click launcher and exact frozen metadata closure after #1056 acceptance. This candidate does not yet alter the launcher, portable binary or saves.
+
+
+## 2026-12-20｜固定目录及便携依赖整合候选
+
+#1056 11/11通过合入7fa93e11b6a5de0ebe7d46f4a758237863de7102；实源run50510395791/job155853176472：owner direct大小写修复、1067实际栈、654运行帧、四出生地R2存读档全通过，Windows code-only自检通过，不等于私人GUI。#1057 5/5通过合入5ab94f8c23008b753f3eafb8ae96ee292d0167a6 / tree 82b3855fec972862a2c7b5da536b287f4a55827a，资源安装固定路径/回滚/禁止覆盖fixture通过，真实私有安装待验。此候选按实际记录32份33,014,001字节固定派生元数据（保留原程序已有依赖），逐SHA并按Git HEAD构建，实际运行再比较读取集合；Windows新frozen自检直接读取候选DAT/LS2MAP资料与固定目录解析，生成StartExpanded.cmd双击显式隔离入口，原exe默认正式入口不变。无原资产打包上传，无GUI完整验收声明。NEXT实际CI结果、完整私有安装及Windows实际启动/走动/存读档验证，后续推进有证传送。正式826，147仍未选，其他模块冻结。

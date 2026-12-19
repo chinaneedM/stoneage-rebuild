@@ -5,6 +5,7 @@ No proprietary map, image, original executable, account or save files included.
 from pathlib import Path
 import hashlib,json,subprocess,sys
 import PyInstaller.__main__
+from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata, MANIFEST
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
@@ -34,7 +35,8 @@ def main():
     if sys.platform!="win32":raise ValueError("Windows build host required")
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
-    for name in DATA:
+    expansion=expansion_metadata(ROOT)
+    for name in sorted(set(DATA)|set(expansion)|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)
@@ -50,7 +52,8 @@ def main():
     (out/"public-metadata-manifest.json").write_text(json.dumps(metadata,sort_keys=True),encoding="utf-8")
     # Owner-local verifier uses the same frozen application and private input.
     (out/"VerifyMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --verify-maps\r\nset "RESULT=%ERRORLEVEL%"\r\necho Map acceptance exit code: %RESULT%\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"StartExpanded.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --expansion-1067\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
-    assert not (out/"assets").exists() and not (out/"runtime").exists()
+    assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 
 if __name__=="__main__":main()
