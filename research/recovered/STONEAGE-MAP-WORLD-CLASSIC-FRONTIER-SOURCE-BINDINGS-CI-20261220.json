@@ -1,0 +1,3417 @@
+{
+  "schema": "stoneage.map-world.classic-frontier-source-bindings-ci.r1",
+  "source_head": "041eefadaf4b47980e191bba28ff563e9c79166a",
+  "run_id": 50522167998,
+  "job_id": 155889739018,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "expansion_records": 78,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "raw_classic_records": 2904,
+    "remaining_ordinary_rows": [
+      {
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "source": [
+          5107,
+          0,
+          6,
+          0,
+          6
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "a7cc3b6aeb23813ab7f666563695b845020f378201eb04d0659c39e623210d27",
+            "byte_window": [
+              5498,
+              5600
+            ],
+            "create_ordinal": 46,
+            "create_sha256": "b038d10f1923cc43cf4cb04fab68477bb33961cdf1a26bcd9dfdc194a79d6bc1",
+            "enemy_ordinal": 0,
+            "path": "genout/warp_g1_mura.create"
+          }
+        ],
+        "static_allowed_approaches": 4,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "source": [
+          5107,
+          0,
+          7,
+          0,
+          7
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "666bc61f7a31a07477adf7f8d62b7cfa802bb3ecbe0ee41f316a2899c1e8384f",
+            "byte_window": [
+              5609,
+              5711
+            ],
+            "create_ordinal": 47,
+            "create_sha256": "b038d10f1923cc43cf4cb04fab68477bb33961cdf1a26bcd9dfdc194a79d6bc1",
+            "enemy_ordinal": 0,
+            "path": "genout/warp_g1_mura.create"
+          }
+        ],
+        "static_allowed_approaches": 4,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30604,
+          20,
+          53
+        ],
+        "source": [
+          30607,
+          7,
+          24,
+          7,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "130c926490de2d563d456f7cd965690544e7e066764cf41e188004c8e375103e",
+            "byte_window": [
+              691,
+              798
+            ],
+            "create_ordinal": 5,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 3,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          16,
+          24,
+          16,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5768cbdfb1cc789a638df7a26d1f04e4076ca6a0d18bbdc5c849b5eb48f13aa8",
+            "byte_window": [
+              35891,
+              36000
+            ],
+            "create_ordinal": 305,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          24,
+          23,
+          24,
+          23
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5c7ec60a92b37fe24cc0c8e4be72340a2be7562ef2409a2e736bfca0c546466a",
+            "byte_window": [
+              35653,
+              35762
+            ],
+            "create_ordinal": 303,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "source": [
+          30689,
+          32,
+          28,
+          32,
+          28
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "7e1643f4a636ea2e63e059647078dcbc15f8fb855de85fd7d074e9806fdbe749",
+            "byte_window": [
+              36129,
+              36238
+            ],
+            "create_ordinal": 307,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "source": [
+          30689,
+          38,
+          9,
+          38,
+          9
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dfb11d94dc9edddeb38590cb031b8754b4e95a9a730c7f3230fc2e80018e0681",
+            "byte_window": [
+              36248,
+              36355
+            ],
+            "create_ordinal": 308,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "source": [
+          30689,
+          39,
+          51,
+          39,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "24ae1a2b52c9c02d885e0c57ce025fb67262bb8174e5f015c7ec099ffc1cbb1e",
+            "byte_window": [
+              36010,
+              36119
+            ],
+            "create_ordinal": 306,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          47,
+          9,
+          47,
+          9
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "334db009c079849a3b571cdf9aaef96c82f291e29b344f130c0dfb6eb7883f75",
+            "byte_window": [
+              35536,
+              35643
+            ],
+            "create_ordinal": 302,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          49,
+          50,
+          49,
+          50
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "b2aaedd12c3402517c568f2b16e9a5e33d9c8b45e78a4deb2225baa4ae39a768",
+            "byte_window": [
+              35772,
+              35881
+            ],
+            "create_ordinal": 304,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      }
+    ],
+    "remaining_same_floor_rows": [
+      {
+        "destination": [
+          30689,
+          24,
+          26
+        ],
+        "source": [
+          30689,
+          9,
+          47,
+          9,
+          47
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dfae652326c21791c185612e0fc2f1f13aa7c959c92e3bcf054dd9624d3b7cff",
+            "byte_window": [
+              34467,
+              34574
+            ],
+            "create_ordinal": 293,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          29,
+          27
+        ],
+        "source": [
+          30689,
+          12,
+          19,
+          12,
+          19
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ee1245c0d40b531b9f0d141d83ce2c80e778b617f7e43433dd444036ce329c05",
+            "byte_window": [
+              35060,
+              35169
+            ],
+            "create_ordinal": 298,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          37,
+          19
+        ],
+        "source": [
+          30689,
+          12,
+          46,
+          12,
+          46
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "99f978116f56d183743a5fd27e55ca6cf55dbc778c2e1bed308e412ec3a388dc",
+            "byte_window": [
+              33754,
+              33863
+            ],
+            "create_ordinal": 287,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          33,
+          51
+        ],
+        "source": [
+          30689,
+          12,
+          51,
+          12,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5c9c7497a99cf86b268e7227fee4e8a2344acd2036b28c2bad2759d1d002f110",
+            "byte_window": [
+              34584,
+              34693
+            ],
+            "create_ordinal": 294,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          28,
+          11
+        ],
+        "source": [
+          30689,
+          19,
+          34,
+          19,
+          34
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "49a623ec05714c9dd2cd603199abf96e0f1bf1edcded0d41f6a4749098a9a46e",
+            "byte_window": [
+              32564,
+              32673
+            ],
+            "create_ordinal": 277,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          50,
+          42
+        ],
+        "source": [
+          30689,
+          19,
+          38,
+          19,
+          38
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "f3745be3b8eb31f9b7f1e1e59975f33726e13782c2af3947a5ada2e65380d62c",
+            "byte_window": [
+              33635,
+              33744
+            ],
+            "create_ordinal": 286,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          24,
+          36
+        ],
+        "source": [
+          30689,
+          19,
+          46,
+          19,
+          46
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ebcb8d19bf4f408d02d78014f795a28923a469b1bbfe294b7e75a6acabefccac",
+            "byte_window": [
+              34111,
+              34220
+            ],
+            "create_ordinal": 290,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          38,
+          42
+        ],
+        "source": [
+          30689,
+          20,
+          11,
+          20,
+          11
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "cdb4c75f2cbb412ea9343a678a6ab38d16c28092e8faf2f00679ccfded593912",
+            "byte_window": [
+              34941,
+              35050
+            ],
+            "create_ordinal": 297,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          35,
+          24
+        ],
+        "source": [
+          30689,
+          23,
+          51,
+          23,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "a21a6f90792cffa48aecf97f9e399c2d91e7a52303c546da7db245e3e80e9984",
+            "byte_window": [
+              33159,
+              33268
+            ],
+            "create_ordinal": 282,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          9,
+          47
+        ],
+        "source": [
+          30689,
+          24,
+          26,
+          24,
+          26
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dc1ba04466503220ac8bb4d9a01b5095a2750e2b8a5e746460f4e2c161c3fb9a",
+            "byte_window": [
+              34349,
+              34457
+            ],
+            "create_ordinal": 292,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          46
+        ],
+        "source": [
+          30689,
+          24,
+          36,
+          24,
+          36
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "f51b050648291ddc6d7711db72b40dd1c1b5ece58c3ba0e6bef2e13dd99e877f",
+            "byte_window": [
+              34230,
+              34339
+            ],
+            "create_ordinal": 291,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          34
+        ],
+        "source": [
+          30689,
+          28,
+          11,
+          28,
+          11
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "09bb3a7026203a55ffe045ff467228161cf09eb1927b9265a3aa127474d878a8",
+            "byte_window": [
+              32683,
+              32792
+            ],
+            "create_ordinal": 278,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          19
+        ],
+        "source": [
+          30689,
+          29,
+          27,
+          29,
+          27
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "70911491526971caaf47b50308fa9ee58f566d34bf705a4294e947852c5e2259",
+            "byte_window": [
+              35179,
+              35288
+            ],
+            "create_ordinal": 299,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          43,
+          49
+        ],
+        "source": [
+          30689,
+          29,
+          42,
+          29,
+          42
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ebf2350a3f3272352a9d781856ae643b688bae7358a3bc37c9091d17117084c2",
+            "byte_window": [
+              33278,
+              33387
+            ],
+            "create_ordinal": 283,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          32,
+          35
+        ],
+        "source": [
+          30689,
+          31,
+          23,
+          31,
+          23
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "0196f2b5147ff027c0e7c591596f1081953ea2d6d736daa520435b9d1c625e50",
+            "byte_window": [
+              35417,
+              35526
+            ],
+            "create_ordinal": 301,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          31,
+          23
+        ],
+        "source": [
+          30689,
+          32,
+          35,
+          32,
+          35
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "291518e4c0fe8a0b1ede2644b324c40b616a8c2b2edc3789c9cf2d8bdfd04cdb",
+            "byte_window": [
+              35298,
+              35407
+            ],
+            "create_ordinal": 300,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          35,
+          26
+        ],
+        "source": [
+          30689,
+          33,
+          10,
+          33,
+          10
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5307afb7cbacdbaf9edb563a38b79a1921f6c5ab8875c23626d5e2fc565d18e9",
+            "byte_window": [
+              32802,
+              32911
+            ],
+            "create_ordinal": 279,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          51
+        ],
+        "source": [
+          30689,
+          33,
+          51,
+          33,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "104fc063dd31cbc39d517beed2ae2023ae2a7cd6efe8ec0cfd1e103ff779d735",
+            "byte_window": [
+              34703,
+              34812
+            ],
+            "create_ordinal": 295,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          23,
+          51
+        ],
+        "source": [
+          30689,
+          35,
+          24,
+          35,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5693fa7e7918ae1ad3a2aebf1ec1238a5116bd50a73018ce017ee47accb00857",
+            "byte_window": [
+              33040,
+              33149
+            ],
+            "create_ordinal": 281,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          33,
+          10
+        ],
+        "source": [
+          30689,
+          35,
+          26,
+          35,
+          26
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "8baf4e74df83e2de34cce82e0f9c1005698c9356f1776a0dbaddbf34a72c64da",
+            "byte_window": [
+              32921,
+              33030
+            ],
+            "create_ordinal": 280,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          46
+        ],
+        "source": [
+          30689,
+          37,
+          19,
+          37,
+          19
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "97d42b390d3582671f39a0dde071e891b019ac296f94feb8708efe8e4dbb03b9",
+            "byte_window": [
+              33873,
+              33982
+            ],
+            "create_ordinal": 288,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          20,
+          11
+        ],
+        "source": [
+          30689,
+          38,
+          42,
+          38,
+          42
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "10151f03f32ee92ae7dae6c4fd5d40cbccbdd58468962b75fd867b0e5d1ea3aa",
+            "byte_window": [
+              34822,
+              34931
+            ],
+            "create_ordinal": 296,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          29,
+          42
+        ],
+        "source": [
+          30689,
+          43,
+          49,
+          43,
+          49
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ff258be44a692f53c748bfe3f91454324c6b9334d119a9a48d4e789fe6239537",
+            "byte_window": [
+              33397,
+              33506
+            ],
+            "create_ordinal": 284,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          42,
+          29
+        ],
+        "source": [
+          30689,
+          44,
+          19,
+          44,
+          19
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "30a6907287fc96bf3d3037f9c3b02e4c99c35075dbb7fb029f50349f6d7ae3c8",
+            "byte_window": [
+              33992,
+              34101
+            ],
+            "create_ordinal": 289,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          38
+        ],
+        "source": [
+          30689,
+          50,
+          42,
+          50,
+          42
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "0bc0860ad75361b5ba35cf8d074013c5e6f4787d5846031cdbe12610d062b762",
+            "byte_window": [
+              33516,
+              33625
+            ],
+            "create_ordinal": 285,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      }
+    ],
+    "remaining_source_floors": [
+      5107,
+      30607,
+      30689
+    ],
+    "rows": [
+      {
+        "destination": [
+          6000,
+          32,
+          68
+        ],
+        "source": [
+          40,
+          6,
+          3,
+          6,
+          3
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "6f224d9c26adb589c008ee422eaa00d2cf11ca382b8f07d0fdb1b89e8a116f31",
+            "byte_window": [
+              1407,
+              1508
+            ],
+            "create_ordinal": 11,
+            "create_sha256": "baf71a27eb74958c37e85ea362e16e0cf515bf31f1a3c5c08ee3ed0c55e267e8",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon03.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          141,
+          27,
+          1
+        ],
+        "source": [
+          130,
+          29,
+          59,
+          29,
+          59
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "2b4f91ff1af5925b27db1fb897f5d6644596580d70a202d5cca8351d026636d5",
+            "byte_window": [
+              4144,
+              4248
+            ],
+            "create_ordinal": 23,
+            "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+            "enemy_ordinal": 0,
+            "path": "genout/family.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "destination": [
+          141,
+          28,
+          1
+        ],
+        "source": [
+          130,
+          30,
+          59,
+          30,
+          59
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "b5113907c199b130cb000d3c24a5137352d3c7eebf7db58e4f1b12d5ea024c33",
+            "byte_window": [
+              4370,
+              4474
+            ],
+            "create_ordinal": 25,
+            "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+            "enemy_ordinal": 0,
+            "path": "genout/family.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "destination": [
+          130,
+          29,
+          59
+        ],
+        "source": [
+          141,
+          27,
+          1,
+          27,
+          1
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5716a02a3d0054c0ef5b9b88e29b891e6708323179cebef72f284c85cb66a5a6",
+            "byte_window": [
+              4258,
+              4361
+            ],
+            "create_ordinal": 24,
+            "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+            "enemy_ordinal": 0,
+            "path": "genout/family.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "destination": [
+          130,
+          30,
+          59
+        ],
+        "source": [
+          141,
+          28,
+          1,
+          28,
+          1
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "c3a9db01ef5ddd352bf331702d44818c85d671e015bf4426e4dcd8f5f70141fc",
+            "byte_window": [
+              4484,
+              4587
+            ],
+            "create_ordinal": 26,
+            "create_sha256": "fba2f95c4ce755ef8186649133db09bb107eeb59f85869042706d6da5c6e1314",
+            "enemy_ordinal": 0,
+            "path": "genout/family.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "source": [
+          5107,
+          0,
+          6,
+          0,
+          6
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "a7cc3b6aeb23813ab7f666563695b845020f378201eb04d0659c39e623210d27",
+            "byte_window": [
+              5498,
+              5600
+            ],
+            "create_ordinal": 46,
+            "create_sha256": "b038d10f1923cc43cf4cb04fab68477bb33961cdf1a26bcd9dfdc194a79d6bc1",
+            "enemy_ordinal": 0,
+            "path": "genout/warp_g1_mura.create"
+          }
+        ],
+        "static_allowed_approaches": 4,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "source": [
+          5107,
+          0,
+          7,
+          0,
+          7
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "666bc61f7a31a07477adf7f8d62b7cfa802bb3ecbe0ee41f316a2899c1e8384f",
+            "byte_window": [
+              5609,
+              5711
+            ],
+            "create_ordinal": 47,
+            "create_sha256": "b038d10f1923cc43cf4cb04fab68477bb33961cdf1a26bcd9dfdc194a79d6bc1",
+            "enemy_ordinal": 0,
+            "path": "genout/warp_g1_mura.create"
+          }
+        ],
+        "static_allowed_approaches": 4,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "source": [
+          6000,
+          32,
+          68,
+          32,
+          68
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "b3c5dda9369f12347ff21a972d6910b66c5058c3b03271e671efc22ac6d2fd84",
+            "byte_window": [
+              1518,
+              1621
+            ],
+            "create_ordinal": 12,
+            "create_sha256": "baf71a27eb74958c37e85ea362e16e0cf515bf31f1a3c5c08ee3ed0c55e267e8",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon03.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10302,
+          27,
+          6
+        ],
+        "source": [
+          10301,
+          6,
+          43,
+          6,
+          43
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dce61032178f1ef58a0e6418c490e29fc9d55b30ba7319d667168095b4169b88",
+            "byte_window": [
+              3986,
+              4092
+            ],
+            "create_ordinal": 33,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10303,
+          7,
+          24
+        ],
+        "source": [
+          10302,
+          6,
+          29,
+          6,
+          29
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "2fea2966107f5c0d2240fb80e736abe44ec1afcc82dac0f9c75101346b0a7b5c",
+            "byte_window": [
+              4217,
+              4323
+            ],
+            "create_ordinal": 35,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10303,
+          7,
+          41
+        ],
+        "source": [
+          10302,
+          15,
+          37,
+          15,
+          37
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "b752fbde16ca796cb0b7c4a5fb905b68448099c8ab1ed9188fc2f40393a942e5",
+            "byte_window": [
+              4685,
+              4793
+            ],
+            "create_ordinal": 39,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10301,
+          6,
+          43
+        ],
+        "source": [
+          10302,
+          27,
+          6,
+          27,
+          6
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "0152ad38fbe9831abf36ef7b006d415dbe90bf5b47239b6341419be4e6df47e5",
+            "byte_window": [
+              4102,
+              4208
+            ],
+            "create_ordinal": 34,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10303,
+          25,
+          33
+        ],
+        "source": [
+          10302,
+          29,
+          36,
+          29,
+          36
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "7a096e34f7a547d5bf28d7b36bb3fbf259db15c756103c9be6fce4e2b1ca3c42",
+            "byte_window": [
+              4448,
+              4557
+            ],
+            "create_ordinal": 37,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10302,
+          6,
+          29
+        ],
+        "source": [
+          10303,
+          7,
+          24,
+          7,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "e8c3e2c8ba5a9a9d3080d83c991c0619131f3abb1e0437743913f69234e22248",
+            "byte_window": [
+              4333,
+              4439
+            ],
+            "create_ordinal": 36,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10302,
+          15,
+          37
+        ],
+        "source": [
+          10303,
+          7,
+          41,
+          7,
+          41
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "32475c912bc1036aaef210c603f562efd495737ecc816f8f6d3d6ea056fa73d9",
+            "byte_window": [
+              4803,
+              4910
+            ],
+            "create_ordinal": 40,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10304,
+          14,
+          7
+        ],
+        "source": [
+          10303,
+          14,
+          7,
+          14,
+          7
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dd308b4d7601c602cf7cc65ae767ac3faf020727061fb5c1e104514f8441ef51",
+            "byte_window": [
+              4919,
+              5025
+            ],
+            "create_ordinal": 41,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10302,
+          29,
+          36
+        ],
+        "source": [
+          10303,
+          25,
+          33,
+          25,
+          33
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "e1aa34b3fed724a74b29b5421a7468d55e745cf2f9a002af01c2e8d93d48863e",
+            "byte_window": [
+              4567,
+              4676
+            ],
+            "create_ordinal": 38,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10304,
+          44,
+          4
+        ],
+        "source": [
+          10303,
+          45,
+          4,
+          45,
+          4
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "b0992028a6c26459ae9e482516a3a5012762b57f9e89e9a43f86cace29c03902",
+            "byte_window": [
+              5150,
+              5257
+            ],
+            "create_ordinal": 43,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10303,
+          14,
+          7
+        ],
+        "source": [
+          10304,
+          14,
+          7,
+          14,
+          7
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "953ba1bcaebf10add0be74639d62e5ecc33125bcfdafa5c8217d02194da54abb",
+            "byte_window": [
+              5035,
+              5141
+            ],
+            "create_ordinal": 42,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10305,
+          37,
+          6
+        ],
+        "source": [
+          10304,
+          21,
+          37,
+          21,
+          37
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "969a1c9cac0a962ec38aa252515521a11b8bf553de68028a82a6dcc3602aea41",
+            "byte_window": [
+              5384,
+              5492
+            ],
+            "create_ordinal": 45,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 5,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10303,
+          45,
+          4
+        ],
+        "source": [
+          10304,
+          44,
+          4,
+          44,
+          4
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "4e079127220d167c615dd6a1386e344066360154cfd5e048af6e5730996a0ee1",
+            "byte_window": [
+              5267,
+              5375
+            ],
+            "create_ordinal": 44,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10306,
+          5,
+          26
+        ],
+        "source": [
+          10305,
+          5,
+          24,
+          5,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "3b11f5a48c6d37b469db387574e9a0859fa81d51293c411bddfa6da0d72a526e",
+            "byte_window": [
+              6317,
+              6423
+            ],
+            "create_ordinal": 53,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10306,
+          9,
+          6
+        ],
+        "source": [
+          10305,
+          9,
+          5,
+          9,
+          5
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "72fcf53d597f72468e3e6c5a960271607b960d996e66a780eacd743cd0d850c4",
+            "byte_window": [
+              5855,
+              5958
+            ],
+            "create_ordinal": 49,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10306,
+          19,
+          39
+        ],
+        "source": [
+          10305,
+          18,
+          38,
+          18,
+          38
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "780bd75ab4b60e0de25b774a88672f99ef703219cde9ae6ef6c453600675a2cb",
+            "byte_window": [
+              5618,
+              5727
+            ],
+            "create_ordinal": 47,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10306,
+          23,
+          11
+        ],
+        "source": [
+          10305,
+          24,
+          11,
+          24,
+          11
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "be03a51fd016eb743bd288be5698c3ef4b4ee92617eda3d08472a70e848a8b07",
+            "byte_window": [
+              6080,
+              6189
+            ],
+            "create_ordinal": 51,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10304,
+          21,
+          37
+        ],
+        "source": [
+          10305,
+          37,
+          6,
+          37,
+          6
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ce78e7be4b285afa9bd0bfc7dd9654338deb82c43726201a9a4df28870bee9d4",
+            "byte_window": [
+              5502,
+              5609
+            ],
+            "create_ordinal": 46,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10305,
+          5,
+          24
+        ],
+        "source": [
+          10306,
+          5,
+          26,
+          5,
+          26
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "c25210010a9a6fd967c3524aaeae51bf7efde3dca36fc7fce2b12e11dd469962",
+            "byte_window": [
+              6433,
+              6539
+            ],
+            "create_ordinal": 54,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10305,
+          9,
+          5
+        ],
+        "source": [
+          10306,
+          9,
+          6,
+          9,
+          6
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "8a87b7423fdc1cab834df9456094453978948f872f12ed17725c16d95e3efd0c",
+            "byte_window": [
+              5968,
+              6071
+            ],
+            "create_ordinal": 50,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10305,
+          18,
+          38
+        ],
+        "source": [
+          10306,
+          19,
+          39,
+          19,
+          39
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "c3495116acfe96e2467afa2b9be0ed6be23476d0afbb0eded27c540e09aee65c",
+            "byte_window": [
+              5737,
+              5846
+            ],
+            "create_ordinal": 48,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10305,
+          24,
+          11
+        ],
+        "source": [
+          10306,
+          23,
+          11,
+          23,
+          11
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "6d15383eee288fdc759b47adf7334a964b659e95141ff881463f1316c26921e1",
+            "byte_window": [
+              6199,
+              6308
+            ],
+            "create_ordinal": 52,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10307,
+          37,
+          6
+        ],
+        "source": [
+          10306,
+          38,
+          6,
+          38,
+          6
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ec6f4e4370ef95e9c5f043ed3feba33ac4e74850e669111e61db16534b638547",
+            "byte_window": [
+              6548,
+              6654
+            ],
+            "create_ordinal": 55,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10307,
+          39,
+          41
+        ],
+        "source": [
+          10306,
+          42,
+          41,
+          42,
+          41
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "da3db417024f6922310d19bf0706d8a144b6fda13c028b32a00ae917b84e9c11",
+            "byte_window": [
+              6779,
+              6888
+            ],
+            "create_ordinal": 57,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10308,
+          12,
+          5
+        ],
+        "source": [
+          10307,
+          13,
+          19,
+          13,
+          19
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "d8d54ffab2bde6c20a1b55e6862ca018c2b527aaaceaf9549548c99b8762749a",
+            "byte_window": [
+              7016,
+              7124
+            ],
+            "create_ordinal": 59,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10308,
+          20,
+          5
+        ],
+        "source": [
+          10307,
+          18,
+          17,
+          18,
+          17
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "a80b4bf12a4e0139bd570d720b15b231fd53937d0ac00a55735bad3ed3378a82",
+            "byte_window": [
+              7250,
+              7358
+            ],
+            "create_ordinal": 61,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 5,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10308,
+          28,
+          4
+        ],
+        "source": [
+          10307,
+          22,
+          17,
+          22,
+          17
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "7399ca9e2a0f52de6f9018fb573c85debf5727f7fda1102893689c658aabf31c",
+            "byte_window": [
+              7484,
+              7592
+            ],
+            "create_ordinal": 63,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10308,
+          40,
+          5
+        ],
+        "source": [
+          10307,
+          27,
+          18,
+          27,
+          18
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "6e8529b718c29ad851acf1337e7a481746a6d297bee728ac02ba68cac1239456",
+            "byte_window": [
+              7718,
+              7826
+            ],
+            "create_ordinal": 65,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10306,
+          38,
+          6
+        ],
+        "source": [
+          10307,
+          37,
+          6,
+          37,
+          6
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "e07c251f4ecdf0614139d0844f15c5efd67c27ad1654ac81c600aa4df6100027",
+            "byte_window": [
+              6664,
+              6770
+            ],
+            "create_ordinal": 56,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10306,
+          42,
+          41
+        ],
+        "source": [
+          10307,
+          39,
+          41,
+          39,
+          41
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "74c45f0a6cb7094cbea2fccba89fdec4031568af5595333a2d22844f2f4e9280",
+            "byte_window": [
+              6898,
+              7007
+            ],
+            "create_ordinal": 58,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10307,
+          13,
+          19
+        ],
+        "source": [
+          10308,
+          12,
+          5,
+          12,
+          5
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "8977cb3ebf4c7161ab4f5e818d58546a805c1ab32dc05a291358e3d5a8b86943",
+            "byte_window": [
+              7134,
+              7241
+            ],
+            "create_ordinal": 60,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10307,
+          18,
+          17
+        ],
+        "source": [
+          10308,
+          20,
+          5,
+          20,
+          5
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "08008f17fa27aaae602e2ad08dcf8c9ba1d2f3f5f41366ac3b2edd5c6b274a4c",
+            "byte_window": [
+              7368,
+              7475
+            ],
+            "create_ordinal": 62,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10307,
+          22,
+          17
+        ],
+        "source": [
+          10308,
+          28,
+          4,
+          28,
+          4
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "63182fae53e226c1a69879a0dca4c7c000cb0b201c3078b4558cfb8f47eba4f3",
+            "byte_window": [
+              7602,
+              7709
+            ],
+            "create_ordinal": 64,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 5,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          10307,
+          27,
+          18
+        ],
+        "source": [
+          10308,
+          40,
+          5,
+          40,
+          5
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "29480ad434315430c3339943bb2fd878bc2dc3e3c242261a337bd8debfee122f",
+            "byte_window": [
+              7836,
+              7943
+            ],
+            "create_ordinal": 66,
+            "create_sha256": "1b3d189ea8ae5e42de4321efce19d3fb9517f0b25b6130ff0cb73761cd62514b",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon00.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30604,
+          20,
+          53
+        ],
+        "source": [
+          30607,
+          7,
+          24,
+          7,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "130c926490de2d563d456f7cd965690544e7e066764cf41e188004c8e375103e",
+            "byte_window": [
+              691,
+              798
+            ],
+            "create_ordinal": 5,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 3,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          24,
+          26
+        ],
+        "source": [
+          30689,
+          9,
+          47,
+          9,
+          47
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dfae652326c21791c185612e0fc2f1f13aa7c959c92e3bcf054dd9624d3b7cff",
+            "byte_window": [
+              34467,
+              34574
+            ],
+            "create_ordinal": 293,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          29,
+          27
+        ],
+        "source": [
+          30689,
+          12,
+          19,
+          12,
+          19
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ee1245c0d40b531b9f0d141d83ce2c80e778b617f7e43433dd444036ce329c05",
+            "byte_window": [
+              35060,
+              35169
+            ],
+            "create_ordinal": 298,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          37,
+          19
+        ],
+        "source": [
+          30689,
+          12,
+          46,
+          12,
+          46
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "99f978116f56d183743a5fd27e55ca6cf55dbc778c2e1bed308e412ec3a388dc",
+            "byte_window": [
+              33754,
+              33863
+            ],
+            "create_ordinal": 287,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          33,
+          51
+        ],
+        "source": [
+          30689,
+          12,
+          51,
+          12,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5c9c7497a99cf86b268e7227fee4e8a2344acd2036b28c2bad2759d1d002f110",
+            "byte_window": [
+              34584,
+              34693
+            ],
+            "create_ordinal": 294,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          16,
+          24,
+          16,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5768cbdfb1cc789a638df7a26d1f04e4076ca6a0d18bbdc5c849b5eb48f13aa8",
+            "byte_window": [
+              35891,
+              36000
+            ],
+            "create_ordinal": 305,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          28,
+          11
+        ],
+        "source": [
+          30689,
+          19,
+          34,
+          19,
+          34
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "49a623ec05714c9dd2cd603199abf96e0f1bf1edcded0d41f6a4749098a9a46e",
+            "byte_window": [
+              32564,
+              32673
+            ],
+            "create_ordinal": 277,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          50,
+          42
+        ],
+        "source": [
+          30689,
+          19,
+          38,
+          19,
+          38
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "f3745be3b8eb31f9b7f1e1e59975f33726e13782c2af3947a5ada2e65380d62c",
+            "byte_window": [
+              33635,
+              33744
+            ],
+            "create_ordinal": 286,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          24,
+          36
+        ],
+        "source": [
+          30689,
+          19,
+          46,
+          19,
+          46
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ebcb8d19bf4f408d02d78014f795a28923a469b1bbfe294b7e75a6acabefccac",
+            "byte_window": [
+              34111,
+              34220
+            ],
+            "create_ordinal": 290,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          38,
+          42
+        ],
+        "source": [
+          30689,
+          20,
+          11,
+          20,
+          11
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "cdb4c75f2cbb412ea9343a678a6ab38d16c28092e8faf2f00679ccfded593912",
+            "byte_window": [
+              34941,
+              35050
+            ],
+            "create_ordinal": 297,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          35,
+          24
+        ],
+        "source": [
+          30689,
+          23,
+          51,
+          23,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "a21a6f90792cffa48aecf97f9e399c2d91e7a52303c546da7db245e3e80e9984",
+            "byte_window": [
+              33159,
+              33268
+            ],
+            "create_ordinal": 282,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          24,
+          23,
+          24,
+          23
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5c7ec60a92b37fe24cc0c8e4be72340a2be7562ef2409a2e736bfca0c546466a",
+            "byte_window": [
+              35653,
+              35762
+            ],
+            "create_ordinal": 303,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          9,
+          47
+        ],
+        "source": [
+          30689,
+          24,
+          26,
+          24,
+          26
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dc1ba04466503220ac8bb4d9a01b5095a2750e2b8a5e746460f4e2c161c3fb9a",
+            "byte_window": [
+              34349,
+              34457
+            ],
+            "create_ordinal": 292,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          46
+        ],
+        "source": [
+          30689,
+          24,
+          36,
+          24,
+          36
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "f51b050648291ddc6d7711db72b40dd1c1b5ece58c3ba0e6bef2e13dd99e877f",
+            "byte_window": [
+              34230,
+              34339
+            ],
+            "create_ordinal": 291,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          34
+        ],
+        "source": [
+          30689,
+          28,
+          11,
+          28,
+          11
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "09bb3a7026203a55ffe045ff467228161cf09eb1927b9265a3aa127474d878a8",
+            "byte_window": [
+              32683,
+              32792
+            ],
+            "create_ordinal": 278,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          19
+        ],
+        "source": [
+          30689,
+          29,
+          27,
+          29,
+          27
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "70911491526971caaf47b50308fa9ee58f566d34bf705a4294e947852c5e2259",
+            "byte_window": [
+              35179,
+              35288
+            ],
+            "create_ordinal": 299,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          43,
+          49
+        ],
+        "source": [
+          30689,
+          29,
+          42,
+          29,
+          42
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ebf2350a3f3272352a9d781856ae643b688bae7358a3bc37c9091d17117084c2",
+            "byte_window": [
+              33278,
+              33387
+            ],
+            "create_ordinal": 283,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          32,
+          35
+        ],
+        "source": [
+          30689,
+          31,
+          23,
+          31,
+          23
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "0196f2b5147ff027c0e7c591596f1081953ea2d6d736daa520435b9d1c625e50",
+            "byte_window": [
+              35417,
+              35526
+            ],
+            "create_ordinal": 301,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "source": [
+          30689,
+          32,
+          28,
+          32,
+          28
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "7e1643f4a636ea2e63e059647078dcbc15f8fb855de85fd7d074e9806fdbe749",
+            "byte_window": [
+              36129,
+              36238
+            ],
+            "create_ordinal": 307,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          31,
+          23
+        ],
+        "source": [
+          30689,
+          32,
+          35,
+          32,
+          35
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "291518e4c0fe8a0b1ede2644b324c40b616a8c2b2edc3789c9cf2d8bdfd04cdb",
+            "byte_window": [
+              35298,
+              35407
+            ],
+            "create_ordinal": 300,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          35,
+          26
+        ],
+        "source": [
+          30689,
+          33,
+          10,
+          33,
+          10
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5307afb7cbacdbaf9edb563a38b79a1921f6c5ab8875c23626d5e2fc565d18e9",
+            "byte_window": [
+              32802,
+              32911
+            ],
+            "create_ordinal": 279,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          51
+        ],
+        "source": [
+          30689,
+          33,
+          51,
+          33,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "104fc063dd31cbc39d517beed2ae2023ae2a7cd6efe8ec0cfd1e103ff779d735",
+            "byte_window": [
+              34703,
+              34812
+            ],
+            "create_ordinal": 295,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          23,
+          51
+        ],
+        "source": [
+          30689,
+          35,
+          24,
+          35,
+          24
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5693fa7e7918ae1ad3a2aebf1ec1238a5116bd50a73018ce017ee47accb00857",
+            "byte_window": [
+              33040,
+              33149
+            ],
+            "create_ordinal": 281,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          33,
+          10
+        ],
+        "source": [
+          30689,
+          35,
+          26,
+          35,
+          26
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "8baf4e74df83e2de34cce82e0f9c1005698c9356f1776a0dbaddbf34a72c64da",
+            "byte_window": [
+              32921,
+              33030
+            ],
+            "create_ordinal": 280,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          46
+        ],
+        "source": [
+          30689,
+          37,
+          19,
+          37,
+          19
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "97d42b390d3582671f39a0dde071e891b019ac296f94feb8708efe8e4dbb03b9",
+            "byte_window": [
+              33873,
+              33982
+            ],
+            "create_ordinal": 288,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "source": [
+          30689,
+          38,
+          9,
+          38,
+          9
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "dfb11d94dc9edddeb38590cb031b8754b4e95a9a730c7f3230fc2e80018e0681",
+            "byte_window": [
+              36248,
+              36355
+            ],
+            "create_ordinal": 308,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          20,
+          11
+        ],
+        "source": [
+          30689,
+          38,
+          42,
+          38,
+          42
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "10151f03f32ee92ae7dae6c4fd5d40cbccbdd58468962b75fd867b0e5d1ea3aa",
+            "byte_window": [
+              34822,
+              34931
+            ],
+            "create_ordinal": 296,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "source": [
+          30689,
+          39,
+          51,
+          39,
+          51
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "24ae1a2b52c9c02d885e0c57ce025fb67262bb8174e5f015c7ec099ffc1cbb1e",
+            "byte_window": [
+              36010,
+              36119
+            ],
+            "create_ordinal": 306,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          29,
+          42
+        ],
+        "source": [
+          30689,
+          43,
+          49,
+          43,
+          49
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "ff258be44a692f53c748bfe3f91454324c6b9334d119a9a48d4e789fe6239537",
+            "byte_window": [
+              33397,
+              33506
+            ],
+            "create_ordinal": 284,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          42,
+          29
+        ],
+        "source": [
+          30689,
+          44,
+          19,
+          44,
+          19
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "30a6907287fc96bf3d3037f9c3b02e4c99c35075dbb7fb029f50349f6d7ae3c8",
+            "byte_window": [
+              33992,
+              34101
+            ],
+            "create_ordinal": 289,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          47,
+          9,
+          47,
+          9
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "334db009c079849a3b571cdf9aaef96c82f291e29b344f130c0dfb6eb7883f75",
+            "byte_window": [
+              35536,
+              35643
+            ],
+            "create_ordinal": 302,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "source": [
+          30689,
+          49,
+          50,
+          49,
+          50
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "b2aaedd12c3402517c568f2b16e9a5e33d9c8b45e78a4deb2225baa4ae39a768",
+            "byte_window": [
+              35772,
+              35881
+            ],
+            "create_ordinal": 304,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          38
+        ],
+        "source": [
+          30689,
+          50,
+          42,
+          50,
+          42
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "0bc0860ad75361b5ba35cf8d074013c5e6f4787d5846031cdbe12610d062b762",
+            "byte_window": [
+              33516,
+              33625
+            ],
+            "create_ordinal": 285,
+            "create_sha256": "33f29f58215d07e139df4cd94b8a9b8bacb87b0acdebba58af704a3174712983",
+            "enemy_ordinal": 0,
+            "path": "genout/kingwarp.create"
+          }
+        ],
+        "static_allowed_approaches": null,
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "destination": [
+          40,
+          12,
+          1
+        ],
+        "source": [
+          31301,
+          10,
+          103,
+          10,
+          103
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "5f932d3e89013c86d9ab54663efece86889c1d7e9fca72e386765b7549776842",
+            "byte_window": [
+              1057,
+              1164
+            ],
+            "create_ordinal": 8,
+            "create_sha256": "baf71a27eb74958c37e85ea362e16e0cf515bf31f1a3c5c08ee3ed0c55e267e8",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon03.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          40,
+          1,
+          9
+        ],
+        "source": [
+          31401,
+          94,
+          27,
+          94,
+          27
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "341d7057e42f3d02fcd239d172c82d425686040745884d8079a7942ecd3a651c",
+            "byte_window": [
+              357,
+              461
+            ],
+            "create_ordinal": 2,
+            "create_sha256": "baf71a27eb74958c37e85ea362e16e0cf515bf31f1a3c5c08ee3ed0c55e267e8",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon03.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "destination": [
+          40,
+          11,
+          18
+        ],
+        "source": [
+          31501,
+          34,
+          2,
+          34,
+          2
+        ],
+        "source_bindings": [
+          {
+            "block_sha256": "c917078e7f8b4dd1f7c97faa187c80c9817c1648337835d8480c1770884779ac",
+            "byte_window": [
+              709,
+              813
+            ],
+            "create_ordinal": 5,
+            "create_sha256": "baf71a27eb74958c37e85ea362e16e0cf515bf31f1a3c5c08ee3ed0c55e267e8",
+            "enemy_ordinal": 0,
+            "path": "genout/dungeon03.create"
+          }
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      }
+    ],
+    "schema": "stoneage.map-world.classic-frontier-source-bindings.r1",
+    "verified_original_create_files": 5
+  }
+}
