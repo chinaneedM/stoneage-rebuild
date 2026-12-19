@@ -115,12 +115,14 @@ def leave_and_return(facade, independent, saves, root, origin, landing, slot):
     return row
 
 
-def inspect_remaining(facade, independent, retained, tried, root, region, birth_floors):
+def inspect_remaining(facade, independent, retained, tried, root, region, birth_floors, *,
+                      after_passages=False):
     """One bounded pass over the current graph boundary, then the ordinary walker."""
     saves = dict(retained)
     prior = {p.floor_id for p in saves.values()}
     pending = region - prior
     screens, trials = screen_exits(facade.coordinator, saves, pending)
+    label = "passage-return" if after_passages else "entry-audit"
     attempts, seen = [], set()
     for _, _, origin, edge in trials:
         pair = (origin, edge.source)
@@ -129,7 +131,7 @@ def inspect_remaining(facade, independent, retained, tried, root, region, birth_
         if len(attempts) >= 48:
             break
         seen.add(pair)
-        slot = f"entry-audit-{len(attempts) + 1}-{edge.destination.floor_id}"
+        slot = f"{label}-{len(attempts) + 1}-{edge.destination.floor_id}"
         if origin == edge.source:
             row = leave_and_return(facade, independent, saves, root, origin, edge.destination, slot)
         else:
@@ -145,7 +147,7 @@ def inspect_remaining(facade, independent, retained, tried, root, region, birth_
         return report
     # A candidate is an additional starting position on a known floor only.
     require({p.floor_id for p in saves.values()} == prior, "screen credited an unwalked floor")
-    prefix = "entry-audit-walk"
+    prefix = f"{label}-walk"
     batch = expand_priority_arrivals(facade, independent, saves, birth_floors, max_attempts=64,
                                      save_prefix=prefix, excluded_attempts=tried)
     for row in batch["attempts"]:
@@ -158,7 +160,7 @@ def inspect_remaining(facade, independent, retained, tried, root, region, birth_
                   remaining_candidate_floor_ids=sorted(region - walked),
                   retained_position_count=len(set(final.values())))
     cave = set(range(30501, 30512))
-    if cave & (region - walked) and cave & walked and len(batch["attempts"]) < batch["max_attempts"]:
+    if not after_passages and cave & (region - walked) and cave & walked and len(batch["attempts"]) < batch["max_attempts"]:
         report["passages"] = verify_passages(facade, independent, final, tried, root, region, birth_floors, cave)
     return report
 
@@ -216,7 +218,13 @@ def verify_passages(facade, independent, retained, tried, root, region, birth_fl
         if budget or not batch["newly_verified_floor_ids"]:
             break
     reached = {p.floor_id for p in saves.values()}
-    return dict(alternate_attempts=attempts, batches=batches, budget_reached=budget,
+    record = dict(alternate_attempts=attempts, batches=batches, budget_reached=budget,
                 newly_verified_floor_ids=sorted(reached - first), remaining_candidate_floor_ids=sorted(region - reached),
                 retained_position_count=len(set(saves.values())), reference_seed=True, synthetic_relocation=False,
                 native_precedence_verified=False, new_active_edges=0, desktop_enabled=False, complete_world_verified=False)
+    # A formerly circular pair of exits can gain a real origin via the cave.
+    # Recompute once, with fresh save names and the complete attempted set.
+    if reached - first and region - reached and not budget:
+        record["return_check"] = inspect_remaining(
+            facade, independent, saves, tried, root, region, birth_floors, after_passages=True)
+    return record

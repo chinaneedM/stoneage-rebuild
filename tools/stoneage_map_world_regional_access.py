@@ -9,7 +9,7 @@ from tools.stoneage_map_world_priority_ingress_walk import (
     plan_directed_collision, replay_save,
 )
 from tools.stoneage_map_world_regional_replay import ROOT_SAVE, TARGET, audit_batch, reopen
-from tools.stoneage_map_world_regional_transport_frontier import TRANSIT, pinned_json
+from tools.stoneage_map_world_regional_transport_frontier import TRANSIT, WARP, pinned_json
 from tools.stoneage_runtime_dynamic_occupancy import resolve_runtime_collision_with_occupancy
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_transport_usage_probe import assigned_file, iter_blocks, merge_file
@@ -146,6 +146,8 @@ def retained_saves(facade, independent, continuation):
     passages = entry.get("passages", {})
     batches = passages.get("batches", [])
     batch = batches[-1] if batches else entry.get("expansion", outer["expansion"])
+    recheck = passages.get("return_check", {})
+    batch = recheck.get("expansion", batch)
     seeds = {r["save_key"]: MapPosition(*r["position"]) for r in batch["seed_arrivals"]}
     require(seeds.get(ROOT_SAVE) == TARGET and len(seeds) == len(batch["seed_arrivals"]),
             "invalid regional root or repeated seed")
@@ -156,11 +158,48 @@ def retained_saves(facade, independent, continuation):
     prefix = "entry-audit-walk" if "expansion" in entry else "regional-30301-walk"
     if batches:
         prefix = f"passage-wave-{len(batches)}"
+    if "expansion" in recheck:
+        prefix = "passage-return-walk"
     saves, _ = audit_batch(facade, independent, batch, seeds, root, remaining, prefix)
     known = {p.floor_id for p in saves.values()}
-    require(known <= region and sorted(region - known) == (passages or entry).get(
+    require(known <= region and sorted(region - known) == (recheck or passages or entry).get(
         "remaining_candidate_floor_ids", outer["remaining_candidate_floor_ids"]), "landing inventory drift")
     return saves, root
+
+
+def village_site(npc_dir):
+    """Independently verify the indexed floor and placement, never a dispatch."""
+    data = pinned_json(WARP)
+    script = "poru/wpm_500_470_470"
+    row, = (c for c in data["source_create_references"] if c["original_source_script_path"] == script)
+    segment, = (s for s in data["source_control_segments"] if s["script_path"] == script)
+    require(row["floor_id"] == 1000 and row["source_borncenter_numbers"] == [71, 48, 1, 1]
+            and segment["source_warp_coordinate_triples"] == [[500, 274, 369]]
+            and segment["source_item_numbers_by_operation"]["condition_ITEM"] == [2414]
+            and sorted(segment["source_condition_keywords"]) == ["ITEM", "LV"], "Poru index drift")
+    create = npc_dir / row["source_create_path"]
+    param = npc_dir / script
+    if not (create.is_file() and param.is_file()):
+        return dict(status="SOURCE_ABSENT", placement_verified=False)
+    require(sha256(create.read_bytes()).hexdigest() == row["source_create_sha256"]
+            and sha256(param.read_bytes()).hexdigest() == row["original_source_script_sha256"]
+            == segment["original_file_sha256"], "Poru file identity drift")
+    matches = []
+    for ordinal, block in enumerate(iter_blocks(create)):
+        if [v for k, v in block if k == b"floorid"] != [b"1000"]:
+            continue
+        centers = [v for k, v in block if k == b"borncenter"]
+        if len(centers) != 1 or any(k == b"borncorner" for k, _ in block):
+            continue
+        values = [v.strip() for v in centers[0].split(b",")]
+        if len(values) != 4 or not all(v.isdigit() for v in values):
+            continue
+        if [int(v) for v in values] != row["source_borncenter_numbers"]:
+            continue
+        matches.append(ordinal)
+    ok = matches == [row["source_create_brace_ordinal"]]
+    return dict(status="INDEXED_POINT_MATCHED" if ok else "PLACEMENT_UNRESOLVED",
+                placement_verified=ok, matched_ordinals=matches, index_ordinal=row["source_create_brace_ordinal"])
 
 
 def verify_access(facade, independent, continuation, gates, starts, npc_dir):
@@ -195,13 +234,17 @@ def verify_access(facade, independent, continuation, gates, starts, npc_dir):
     poru, = (r for r in village["rows"] if r["script"] == "poru/wpm_500_470_470")
     key = "map-world-village-1"
     entry = dict(status="NO_VERIFIED_ORIGIN_OR_GATE", source_verified=poru["source_verified"])
-    if poru["source_verified"] and starts.get(key) == MapPosition(1000, 98, 46):
+    site = village_site(npc_dir)
+    if poru["source_verified"]:
         require(list(poru["source_rect"]) == [71, 48, 71, 48] and poru["target"] == [500, 274, 369]
                 and poru["condition_keywords"] == ["ITEM", "LV"], "Poru source gate drift")
+    if site["placement_verified"] and starts.get(key) == MapPosition(1000, 98, 46):
         origin = facade.continue_game(key)
         p = MapPosition(1000, 71, 48)
         result = approach(facade, independent, {key: starts[key]}, origin, p, {p}, "village-poru-approach")
-        entry = dict(result, source_verified=True, script=poru["script"], target=poru["target"],
-                     conditions=poru["condition_keywords"], item_supplied=False)
+        entry = dict(result, source_verified=poru["source_verified"], script=poru["script"],
+                     indexed_target=[500, 274, 369], indexed_conditions=["ITEM", "LV"], item_supplied=False)
+    entry.update(placement=site, gate_source_status=poru["status"],
+                 matched_gate_rectangles=poru.get("matched_rectangles"), admission_verified=False)
     return dict(report, status="CHECKED", bus=bus, regional_gate_approaches=checks,
                 village_500_approach=entry)
