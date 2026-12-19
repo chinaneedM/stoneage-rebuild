@@ -1,0 +1,3 @@
+# 2026-12-20 | 5107 and 30607 remaining original portal boundaries
+
+Main 1bdf4932af6f63b542befd72846e1018a409ae87 tree 615157b64d34951fb7256471431fe2862f579c7b; #1082 isolated desktop third ingress checks pending. #1080 accepted exact source binding receipt: three remaining original ordinary records, two 5107->5106 and one 30607->30604. Revalidate source bindings and full2904 classic census; inspect all incident classic records and prior nonclassic frontier, exact source approaches, target event and active source overlap, collision-limited continuation from original landing, and diagnostic directed birth-floor graph effect. No synthetic entrance, native retrigger assumption, actual player arrival, save or topology activation. CI pending.
