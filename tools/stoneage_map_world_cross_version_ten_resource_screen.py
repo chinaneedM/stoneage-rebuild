@@ -9,6 +9,7 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import json
+from io import BytesIO
 from pathlib import Path
 import struct
 from tools.stoneage_map_world_inventory_audit import require
@@ -52,8 +53,53 @@ def alias_scope(planes):
     collision=visual|{x for p in planes[:2] for x in p if 60<=x<=79}
     return visual,collision
 
-def inspect(tw85,dec_root,dec_carrier):
-    require(file_identity(dec_carrier)[1]==DEC_SHA,"December archive identity")
+def selected_tokens(scope):
+    require(scope in ("all","tw85","dec2003"),"explicit source scope")
+    return LATER|DEC if scope=="all" else LATER if scope=="tw85" else DEC
+
+
+def sample_frames(w,h,planes,images,offsets):
+    """Bounded independent scene windows, never allocate an entire giant map."""
+    from PIL import Image
+    out=[]
+    points=sorted({(0,0),(w//2,h//2),(w-1,h-1)})
+    for cx,cy in points:
+        x1,x2=max(0,cx-4),min(w-1,cx+4)
+        y1,y2=max(0,cy-4),min(h-1,cy+4)
+        coords=sorted(((x,y) for y in range(y1,y2+1) for x in range(x1,x2+1)),
+                      key=lambda p:(p[0]-p[1],-p[0]))
+        placements=[(v,x,y) for plane in planes[:2] for x,y in coords
+                    for v in (plane[y*w+x],) if v>99]
+        missing=sorted({v for v,_,_ in placements}-images.keys())
+        row=dict(rect=[x1,y1,x2,y2],placement_count=len(placements),missing_aliases=missing)
+        if missing:
+            row["status"]="HELD_MISSING_VISUAL_ALIAS";out.append(row);continue
+        if not placements:
+            row["status"]="NO_GRAPHIC_PLACEMENTS";out.append(row);continue
+        rects=[]
+        for v,x,y in placements:
+            dx,dy=offsets[v];im=images[v]
+            px=(x-x1+y-y1)*32+dx;py=(y-y1-x+x1)*24+dy
+            rects.append((v,px,py,im.width,im.height))
+        left=min(q[1] for q in rects)-16;top=min(q[2] for q in rects)-16
+        right=max(q[1]+q[3] for q in rects)+16;bottom=max(q[2]+q[4] for q in rects)+16
+        require(0<right-left<=4096 and 0<bottom-top<=4096,"bounded reference scene")
+        canvas=Image.new("RGBA",(right-left,bottom-top),(17,35,42,255))
+        for v,x,y,_,_ in rects:canvas.alpha_composite(images[v],(x-left,y-top))
+        pixels=canvas.tobytes();buffer=BytesIO();canvas.save(buffer,format="PNG")
+        with Image.open(BytesIO(buffer.getvalue())) as replay:
+            require(replay.convert("RGBA").tobytes()==pixels,"scene PNG readback")
+        row.update(status="REFERENCE_FRAME_RENDERED",geometry=list(canvas.size),
+                   rgba_sha256=sha256(pixels).hexdigest(),png_sha256=sha256(buffer.getvalue()).hexdigest())
+        out.append(row)
+    return out
+
+
+def inspect(tw85,dec_root=None,dec_carrier=None,*,scope="all"):
+    selected=selected_tokens(scope)
+    if selected&DEC:
+        require(dec_root is not None and dec_carrier is not None and
+                file_identity(dec_carrier)[1]==DEC_SHA,"December archive identity")
     receipt=json.loads(RECEIPT.read_bytes())
     require(receipt["job_id"]==155874663459 and receipt["checks_passed"]==5 and
             {r["numeric_token"]:(r["sha256"],r["geometry"]) for r in receipt["result"]["rows"]}==PINS,
@@ -62,7 +108,7 @@ def inspect(tw85,dec_root,dec_carrier):
     for name,pin in RESOURCE_PINS.items():
         require(file_identity(data/name)==pin,"TW85 original resource identity "+name)
     maps={}
-    for number in sorted(LATER|DEC):
+    for number in sorted(selected):
         paths=[tw85/"map"/f"{number}.dat"] if number in LATER else [
             p for p in dec_root.rglob("*") if p.is_file() and p.name.casefold()==f"{number}.dat"]
         require(len(paths)==1,"unique source file")
@@ -76,7 +122,7 @@ def inspect(tw85,dec_root,dec_carrier):
     require(len(adrn)==416220*80,"complete ADRN")
     matches=resolve_aliases(adrn,wanted)
     palette=initial_rgb((data/"pal/PALET_1.SAP").read_bytes())
-    attrs={};qualified=set();records=[]
+    attrs={};qualified=set();records=[];images={};offsets={}
     with (data/"real_158.bin").open("rb") as real:
         for alias in sorted(wanted):
             found=matches.get(alias,[])
@@ -107,6 +153,10 @@ def inspect(tw85,dec_root,dec_carrier):
             summary["status"]=status
             if status=="strict":
                 require(pixels is not None and png is not None,"strict decode missing")
+                from PIL import Image
+                with Image.open(BytesIO(png)) as image:
+                    images[alias]=image.convert("RGBA")
+                offsets[alias]=(a["xoff"],a["yoff"])
                 qualified.add(alias)
                 summary.update(indices_sha256=sha256(pixels).hexdigest(),png_sha256=sha256(png).hexdigest())
     tw1=load_taiwan_v10_collision_profile(ROOT/"research/recovered/tw10-resource-metadata/COLLISION-ATTR-R1.tsv.gz")
@@ -126,11 +176,13 @@ def inspect(tw85,dec_root,dec_carrier):
                                     profile=ClientCollisionProfile({a:attrs[a] for a in collision}))
             row["descendant_reference_hit_counts"]=dict(Counter(hit.cells))
             row["descendant_reference_hit_sha256"]=sha256(bytes(hit.cells)).hexdigest()
+        row["reference_scene_samples"]=sample_frames(w,h,planes,images,offsets)
         row["visual_source_complete"]=not missing and number in LATER
         row["descendant_collision_reference_complete"]=not missing_attrs
         rows.append(row)
     return dict(schema="stoneage.map-world.cross-version-ten-resource-screen.r1",
-                rows=rows,original_map_files=10,physical_adrn_records=416220,
+                rows=rows,source_scope=scope,original_map_files=len(maps),physical_adrn_records=416220,
+                reference_frames_rendered=sum(s['status']=='REFERENCE_FRAME_RENDERED' for r in rows for s in r['reference_scene_samples']),
                 required_distinct_aliases=len(wanted),strict_visual_aliases=len(qualified),
                 alias_status_counts=dict(Counter(r["status"] for r in records)),alias_rows=records,
                 same_carrier_visual_complete=sum(r["visual_source_complete"] for r in rows),
@@ -139,6 +191,8 @@ def inspect(tw85,dec_root,dec_carrier):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for k in ("tw85","dec-root","dec-carrier"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--tw85",type=Path,required=True)
+    for k in ("dec-root","dec-carrier"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--scope",choices=("all","tw85","dec2003"),default="all")
     a=p.parse_args()
-    print(json.dumps(inspect(a.tw85,a.dec_root,a.dec_carrier),sort_keys=True))
+    print(json.dumps(inspect(a.tw85,a.dec_root,a.dec_carrier,scope=a.scope),sort_keys=True))
