@@ -1,0 +1,3691 @@
+{
+  "schema": "stoneage.map-world.tw85-155-pixels-ci-receipt.r1",
+  "source_head": "3f7198a6eb59ee5ebbc71f30a4bfded14374bc5b",
+  "source_tree": "1abc56a459b27908efdb584569e7538ff87fab48",
+  "run_id": 50485314694,
+  "job_id": 155775964311,
+  "checks_passed": 5,
+  "result": {
+    "active_topology_changed": false,
+    "candidate_complete_floors": [
+      601,
+      815,
+      816,
+      887,
+      3016,
+      5031,
+      5032,
+      5033,
+      6030,
+      7001,
+      7009,
+      7010,
+      7012,
+      7034,
+      7100,
+      7105,
+      7107,
+      7109,
+      7111,
+      7112,
+      7116,
+      7117,
+      7118,
+      7119,
+      7121,
+      7130,
+      7131,
+      7132,
+      7203,
+      7204,
+      7205,
+      7206,
+      7208,
+      7217,
+      7304,
+      7305,
+      7306,
+      7309,
+      7310,
+      7350,
+      7351,
+      7358,
+      7400,
+      7407,
+      7421,
+      7452,
+      8000,
+      8009,
+      8021,
+      8024,
+      8030,
+      8033,
+      8034,
+      9030,
+      9033,
+      9034,
+      9035,
+      9038,
+      60009,
+      60036,
+      60049,
+      60050,
+      60051,
+      60052,
+      60055,
+      60056,
+      60064,
+      60065,
+      60072,
+      60073,
+      60074,
+      60076,
+      60100,
+      60101,
+      60102,
+      60103,
+      60313,
+      60315,
+      60316,
+      60317,
+      60318,
+      60319,
+      60320,
+      60321,
+      60322,
+      60323,
+      60324,
+      60325,
+      60326,
+      60327,
+      60328,
+      60329,
+      60330,
+      60331,
+      60332,
+      60333,
+      60334,
+      60335,
+      60336,
+      60342,
+      60344
+    ],
+    "catalog_blob": "823b5205e3819d1212105552b4e7a90a51bcf6b7",
+    "cross_version_equivalence_verified": false,
+    "full_ADRN_records": 416220,
+    "native_selector_verified": false,
+    "original_collision_changed": false,
+    "raw_assets_published": false,
+    "requested": 155,
+    "rows": [
+      {
+        "alias": 1800,
+        "candidates": [
+          {
+            "attr_sha256": "d468d616465a6641747c6abce8481b648f1035ae905cac7861714f367ae47b27",
+            "bitmapno": 240517,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240517,
+            "indexed_png_readback": true,
+            "indices_sha256": "7ea67a27a54b0fb276f3b10e2102e6e403802c889bdc87eb850dc72246ff0ab6",
+            "png_sha256": "237b526d5fc577cd25d57b93eaf357a957ffe4dcdcdf1bd1ce155f5cdc88be03",
+            "rd_sha256": "c490a6a55e3291b55873c3d173d1eb3d26b2c9680309d392947477abab5cacda",
+            "record_sha256": "35ced95a0808c3432d37af05b01c0d2d58a1a0d4f50a9af2e2010fb62e5c619c",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1801,
+        "candidates": [
+          {
+            "attr_sha256": "95400ecbcf74f90e7fbd05eeb900d73e0aa01a6b5b3e3fbcde5f5e3c12c0da85",
+            "bitmapno": 240518,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240518,
+            "indexed_png_readback": true,
+            "indices_sha256": "6ed53ef921d9426ec53d118f1a1ba84d75234184270f0a22b1f0c9bd9fd9bc16",
+            "png_sha256": "3628d62b09a0e153199e0db099cebdcae40266e144a3fcb7b529d9eae54a68d7",
+            "rd_sha256": "4a3ef61479e68d66a33c18101d85e84e9eb677eba5bda2c81ae66a9a1b0f7e0e",
+            "record_sha256": "ee207633bf2f8bbc3c411967558fea3b1c31930ca050532e2ffa6f14c94a4751",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1802,
+        "candidates": [
+          {
+            "attr_sha256": "ea0d1a09fa3818cb7f88affac64edcc31f0a6f62b38cc89cfb7479f8b2c77530",
+            "bitmapno": 240519,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240519,
+            "indexed_png_readback": true,
+            "indices_sha256": "b536cb32b90837bf45ec43e58f867e4a7d988c5434dd708e8ee345c269ff97d2",
+            "png_sha256": "9c38977eb0e37be457e5752fd999cb58454d9a45d7e60ad4abe17f30bc788c23",
+            "rd_sha256": "89c3eec7a9bf04460c3aba4bbab6039298c65cdee15fbbfd58cbc5f1541a7783",
+            "record_sha256": "82e7175fdfbaa3e48ffdd47cc8c3cb326bea1fc1c8c87b4c7bd317d224469785",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1803,
+        "candidates": [
+          {
+            "attr_sha256": "9d41753f5a4164f40c462c1eefdde8df85bcef724793f0783300848dd1598a76",
+            "bitmapno": 240520,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240520,
+            "indexed_png_readback": true,
+            "indices_sha256": "f49caf5fa36d9c8dfbe39e7630c8cf1fcfbbe8819bb1e51fac8210c5e6bb06c8",
+            "png_sha256": "9fdbaaffddbee5301451bc3996071cb28396f6a8eb841ffcb42632cc5d221946",
+            "rd_sha256": "237b506a1c706c812ca8e00cd6190684af6e2cd715f7c69d4bbe54007fa06221",
+            "record_sha256": "760d25c2669fe1ed4f45f6634e37b7e2759eeba986cd124ed23ae0ff88e8d542",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1804,
+        "candidates": [
+          {
+            "attr_sha256": "f3023d361b905560b887ebddff38164315a7fbe92b7fc439e2ba62f4b00231d8",
+            "bitmapno": 240521,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240521,
+            "indexed_png_readback": true,
+            "indices_sha256": "07e3faaf1506f209c72eb05922ac6b8e8a75659362e7802c5518f1bb9895da83",
+            "png_sha256": "78778e7f8efe4f65172e4ddff8f38c1426da38ef622b127a96be867feeacffe2",
+            "rd_sha256": "6cd3fab95dc419555a2c788959357e027d7f09aca2ca5e37b269b3629310df9d",
+            "record_sha256": "448dfe44e2b9411c1b456449ce52ea325bd100c95b6373d05c5e9576d9b467d5",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1805,
+        "candidates": [
+          {
+            "attr_sha256": "45ecb756f231b5a061f1f8df8f46eed3e0b187b5972ccdcecc95d94885ccb3e8",
+            "bitmapno": 240522,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240522,
+            "indexed_png_readback": true,
+            "indices_sha256": "3a581cba27813e09d6a646b1875f865575672f050c1bdbf1fecf3b73fe8584c0",
+            "png_sha256": "2b508618e6ab1aa0ff5e2f2b648ae6f51a8eb54efedd0423ae33b9cbdecd9765",
+            "rd_sha256": "ff32174a06285036ef2646bb699df68ee1c371da24db3209f8504ee3dc70b74a",
+            "record_sha256": "8837e6633c948c0c6c425f9637adfcf36613658a5eb49cd21d999ce8779a17d5",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1806,
+        "candidates": [
+          {
+            "attr_sha256": "d45ded9245d367b5514860aae8b810d383713a8d29f9c0af883a80666aa82eb2",
+            "bitmapno": 240523,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240523,
+            "indexed_png_readback": true,
+            "indices_sha256": "05ecdac18642deedf3fcdefd0e1a46c709a1f693796743f8fbdf1870a95873ec",
+            "png_sha256": "16c5fe8501be7f5973d801915857881435f9812b9a3d5712175ccbe12f000847",
+            "rd_sha256": "4e8a5317940ddebca90f4985e4cba3bc4a06f2d849e37ec176a2e309f438a812",
+            "record_sha256": "207739192d251023b7e7cb152c4b5e8a1d10f8e0dcb35d8697f92f0995b676b5",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1807,
+        "candidates": [
+          {
+            "attr_sha256": "67e3c54a597c45547b2009b05e7dad6ecc49b9348175be973ab43fb0777550ad",
+            "bitmapno": 240524,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240524,
+            "indexed_png_readback": true,
+            "indices_sha256": "9567fa10ca504a94c0dc8d065c7c8af9a2110c9fbeb83c96cda6bd20dc6683f3",
+            "png_sha256": "7f66f6b8e3ed87b883e9e9d683bc6571607118d988824ff098fb137a1e2abd7b",
+            "rd_sha256": "249798e93eaa510e70aeaa2227b5f8dd426787cf1a04733fa1e45eb81f3fc47e",
+            "record_sha256": "76df88bb69f888d20f885ee509e0928be4bd57e7804cd4f6d1ef1edad4a253f8",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1808,
+        "candidates": [
+          {
+            "attr_sha256": "ebfacf798a42f688af28a4028194f3ebdc70c88a0dd7cd2b4f270165037dfcc4",
+            "bitmapno": 240525,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240525,
+            "indexed_png_readback": true,
+            "indices_sha256": "b2dcc7e95143d785a2a2ae1a8518a03271fa10c4359c82f710c078c95efc666d",
+            "png_sha256": "36cdac3fe624615cf0efedea8c204375595459c7968f57b52cda3a284da4750b",
+            "rd_sha256": "30519fd71604a4e904fece36c3dd9473e3b4fcfb819433bb13af37d7a0cb92ea",
+            "record_sha256": "40f48db7f31a19fe2f0f8bd64f9552c8674aceffa80524e6a27645e4c70a57f6",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1809,
+        "candidates": [
+          {
+            "attr_sha256": "da231f98fdf750c9fcd7e5ed8f3cdf2c0d6a29e999741e36d174f99771b6b89c",
+            "bitmapno": 240526,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240526,
+            "indexed_png_readback": true,
+            "indices_sha256": "c4e73bea7e06d612b7a4a47dcc166a5ce05de0947f08ef12f07377b72c80a392",
+            "png_sha256": "7ecd80842535bfb2fce6e8b853f80f58d396990c7732cbdf802c5f85260d3f25",
+            "rd_sha256": "0a8de05d9d9d6a02c59e8fbabc6200db67cd0c59cb15afacab11f9cec07cc13d",
+            "record_sha256": "458947d3be3e2573442d5ed67237e30c027720c1caced2f83a7fea6d51c56744",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1810,
+        "candidates": [
+          {
+            "attr_sha256": "a53438be573566d4359928b63165957e78c5164bab8ec409f80d26198c2d7d71",
+            "bitmapno": 240527,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240527,
+            "indexed_png_readback": true,
+            "indices_sha256": "8bdca17a1ec014df6e8850598d64f1e74c64c1ebc73547180145778cb97be882",
+            "png_sha256": "a7fa1e57a4bc6efe30456a122cf797818de6d65374ae023dbb3616bbba710a94",
+            "rd_sha256": "2dd0346a9dfdc798971df02cae062d8b9f71a5f65c14b9dc9f726e015b1ce920",
+            "record_sha256": "694f000caeeb7ba023286791a35c22fe663a9a22f2742be93f2c12210cc8eb39",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1811,
+        "candidates": [
+          {
+            "attr_sha256": "8d7ddbaec34d4b12fe924a2be63332ea4874fa0f33dbe999950aa2ad39be2ffe",
+            "bitmapno": 240528,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240528,
+            "indexed_png_readback": true,
+            "indices_sha256": "06fe7d57c1b775d33cab2768a7f0a6fa4da9bb82661ea21aff9ac4c1d2b4f4ae",
+            "png_sha256": "0dfbf4266ee6956c328529bfd29983b330f3f2711022c7d253e798cc2046bfb1",
+            "rd_sha256": "69e4edb98936b63884c94d6a7c534dd66e914e301ae0368070a3861d1807cc79",
+            "record_sha256": "2cf89b7dc7144121eff1d972586371db4fdffc1938a7559ca82ae1fdc65946a1",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1812,
+        "candidates": [
+          {
+            "attr_sha256": "4cc217736dd20c249f3c111a95253c7a63eac16fa9865702606ca523619c03f7",
+            "bitmapno": 240529,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240529,
+            "indexed_png_readback": true,
+            "indices_sha256": "6637066a1128bc7360fb4d0d4c994c5c93b931408e34558175b45c38ce07ea11",
+            "png_sha256": "8e899c9155f655228df98fd391f83e7c901a9487f2f7ab2bbee24af01baffb10",
+            "rd_sha256": "6d527a0a0685bf21b3f3b82733356aba83afa9b37ba4f784d4b06dbd2977dc47",
+            "record_sha256": "68be86bf3691ca15f0332911c1b38ccdfa742650d771dc49db83ef1b1bcbe583",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1813,
+        "candidates": [
+          {
+            "attr_sha256": "98a59ced32b7484f1ea5118771fba53db089760b071bca048839f9a9c2b84788",
+            "bitmapno": 240530,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240530,
+            "indexed_png_readback": true,
+            "indices_sha256": "53051b3c70a46f186681b2816b8cf7da579619a4d2ff56f4066085bcbfc60ed9",
+            "png_sha256": "edf2526b1fba04414ecc42f875e072738bd3d28613bd20f3a1bcdbd30de13a2e",
+            "rd_sha256": "5d8503ce32d34be4db55fc14e21f68877a3677ac32c4879066798edba2e63537",
+            "record_sha256": "d68af34a6cb57bcccd47d999942a5fa79dbeb33bd3cc4ef858ce2473586af027",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1814,
+        "candidates": [
+          {
+            "attr_sha256": "abf5a31b33b35912baa37b11b4c8d9920ae841e4dc4a59ef2f1eecd13ba1c959",
+            "bitmapno": 240531,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240531,
+            "indexed_png_readback": true,
+            "indices_sha256": "2a623a63fd1e7be17c044276543ac73223b9fdc71e36d61d1e04be948ff4102a",
+            "png_sha256": "ed524c61410676fc271ed27984fd7155829b29fbf95173f8f69f7e461a61897d",
+            "rd_sha256": "390d02ffff4f9704f12ec30742c08d55814bbf859ef6afe4a5e04de35ed64ad9",
+            "record_sha256": "92c2b4a4730a6b9ff5d5961970bc7ee8a3920b9401c2d8130b800b55c36c800e",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1815,
+        "candidates": [
+          {
+            "attr_sha256": "e535ca0295c05e46cc13ffe1331db4f3ef185c3c4690d19c364f1a951eac88a6",
+            "bitmapno": 240532,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240532,
+            "indexed_png_readback": true,
+            "indices_sha256": "a7b14fa9903f8294bc6162e7b514f49a760556fd5b5f56fd0ceb8fe7a1bd2bca",
+            "png_sha256": "c41528aa702c3e1afc0f82c76bbbc15b0ee973cc0bc37de019f1c255e09ea2a7",
+            "rd_sha256": "041f1282e3c19a9a5b7a3df0e7ff45fda0daf2f60eecf15b98a031b6a5d978c5",
+            "record_sha256": "60c837b944d8c7c3c78907bde1c17f63e09f7d2e960cd16ff1bc28664c73a66a",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1816,
+        "candidates": [
+          {
+            "attr_sha256": "c3f93903533d67d412ab2365442b3fee9ea76b7bdc26af2240b1aa820c7719fb",
+            "bitmapno": 240533,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240533,
+            "indexed_png_readback": true,
+            "indices_sha256": "5826323899925d15716d2a53c335bd116d972e3c97e9f1cbf63f5efd71c1ee30",
+            "png_sha256": "b4830aadb3207d273f72caa04f53b901db1799f8dbeb770f0a636901049fe409",
+            "rd_sha256": "bed90ca1f73dc8bc3e2b080a46a65b44d13ed6220c6fdd7ff695df3e936173df",
+            "record_sha256": "85ce7a19234ca68b6ded007c164483228e4c5310d76f68e49a77ef7886f69632",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1817,
+        "candidates": [
+          {
+            "attr_sha256": "ea54a67f8401cbaffbfef66bd1b85656ba79301d76987a8571a8c11e914c8238",
+            "bitmapno": 240534,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240534,
+            "indexed_png_readback": true,
+            "indices_sha256": "78e002205cfe21b498d583fc05d78bec20efd5754628bf3aedeb602790e4d494",
+            "png_sha256": "5b8361f169a880ad644f6c448eb3bb1b69ab35fa69cbf9529c25fe43103451e0",
+            "rd_sha256": "cb6ba09a17e2f329d4082e6b6aea5edf1d6337e47af6f5d14babcfa45e430f17",
+            "record_sha256": "4091cf03cde116f7a449bbca493dbfe78b7e001e82607a45f64546e4a869a73c",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1818,
+        "candidates": [
+          {
+            "attr_sha256": "fcb3989039f0011b559d2c1053610e13a7cf0c1fe16686fdd19347dac7efb3ed",
+            "bitmapno": 240535,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240535,
+            "indexed_png_readback": true,
+            "indices_sha256": "47e19afe35e322bd83d3f764da6eedc168d10e85250d21fc39676f814634ed93",
+            "png_sha256": "e8fb066b0d0c5ac5c8f879ffd6e40f1b21773edb38488ddf0994592d4bd8c9b6",
+            "rd_sha256": "58616a3c51bf2d4474a4d0d9cceeafcee49e4ec92a698d960e0f624126b7979d",
+            "record_sha256": "d6568d26637f436e06cbd4713eae4e7609ac4320361707130434e8355fe8c01c",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1819,
+        "candidates": [
+          {
+            "attr_sha256": "01a160a2137dce4dbc0ed0917b75ec0688a71d54f0c091b77f08e6f453a99bbf",
+            "bitmapno": 240536,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240536,
+            "indexed_png_readback": true,
+            "indices_sha256": "f2594b62f7aabbb75b5585946c60639b36185d926de3e1c704fb396b6c8c9349",
+            "png_sha256": "daa5ecf1b16e0588ae3644828341a1351b6edd2a17e0e7647c2fd1b5c5aa3742",
+            "rd_sha256": "1e9c31ac3cedaba8686852426d8bf1f467d20baa02ff264ffeabd90b2092b55b",
+            "record_sha256": "a8815bf05e8dfb28d6d444ffe1b03860a6e6b1170a4fefb1f9e0ff839e1b6cf7",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1820,
+        "candidates": [
+          {
+            "attr_sha256": "c36f2bcec96e1f56ebd52437f0b17e48156721d72f0737eaab316dc38e8352ae",
+            "bitmapno": 240537,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240537,
+            "indexed_png_readback": true,
+            "indices_sha256": "9903f9ab3d897aee745f52150143da71a33ce0b05dd0c8b69c09b71d93c2552e",
+            "png_sha256": "a3ff218e5f888f41528a857f3efc5f170766c8465397f6e5c3c778800a7c8cb8",
+            "rd_sha256": "88375fa74959ac07b1fa8d6494dbd7d1db4837fc48bcd0e17beab5af22d12d48",
+            "record_sha256": "1a2845bfa085e9ac4247444958c51adbaa2b1221ede1f1f033f9687d11077a1c",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1821,
+        "candidates": [
+          {
+            "attr_sha256": "604ba60a86e17075a5d17cf01f3886b2ccf5479a6ba774d7e55e5d1dc533c586",
+            "bitmapno": 240538,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240538,
+            "indexed_png_readback": true,
+            "indices_sha256": "ed92d78b3b89161529e54e9bdba7bfa0b88f8ad059672f7a224dccb1aa944e4e",
+            "png_sha256": "aab55114c5669c11a345377941190058e83180fdb3ac1ffa75497de8ca997eea",
+            "rd_sha256": "a62e6b7ed0141454f52f0e97128d2887e13d8187b4517da600e56e7be9b6e352",
+            "record_sha256": "8e8176b36670aeb011092b051ae3673f7f927bc04d498add7d0c95bea518c8c0",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1822,
+        "candidates": [
+          {
+            "attr_sha256": "d7e9f6cf8fe13c4d81ea96aaffb9ca5d2d6ffb872e13a00d5a9f2e7729941ffc",
+            "bitmapno": 240539,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240539,
+            "indexed_png_readback": true,
+            "indices_sha256": "40047b8c0197fc53912a00ee1e0b6207d0df79f126e6b8431afef36e4b503425",
+            "png_sha256": "0a82f5b92c3bf794cb0c83180fcd440dac41e70bdcef1a010ad74870d535d113",
+            "rd_sha256": "5ca707a14c7e571d869e3d14e2d0fcd5acf0bf3704b473752b4bd92b96fc33cb",
+            "record_sha256": "1f633ce42ed03f88b7758cf49f45cfb64bea1dd30c3c8cdd062b0a46fa771792",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1823,
+        "candidates": [
+          {
+            "attr_sha256": "51841a699f749b9c84e7304d269c8296fb5ea3af6340216a2a79159e94a9af73",
+            "bitmapno": 240540,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240540,
+            "indexed_png_readback": true,
+            "indices_sha256": "6cd5b5e17df7f2210f25b700783ba4a4519b745a7f881ec94109b6978174cd6b",
+            "png_sha256": "3b3df6c670b949933d5dcfda3aea61e17a03aeb4670dbc47bd21edf99783d8d8",
+            "rd_sha256": "ad279c636b5663f95020fb2ba9e09ffcbcc2565b2644936d73c2157d2d3b8eae",
+            "record_sha256": "4012473bcc96a16deb310c490e8442b40c2f11840bb207334df0c92ed15c5db4",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1824,
+        "candidates": [
+          {
+            "attr_sha256": "dcf6516352c5e8441a9f33a51f20781e7f536b664089c2413c3618e32822f89d",
+            "bitmapno": 240541,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240541,
+            "indexed_png_readback": true,
+            "indices_sha256": "ae4faa0580c7affd6a1e28a263d6e602823d8d884fcdc2c269c29b20af3bcedc",
+            "png_sha256": "b0a651aa9145dde35f4d67595e9d40d9b87a9af108a460c6d0f4a4ce6ebc6cad",
+            "rd_sha256": "3a1f807468252cd017bd8fc012c623fa6dfbbb6f6293cbfdb8083208e56f9263",
+            "record_sha256": "c953b21727b76c655c7a0d5d1138e09b0ba3dff1cb13e20ef9443886ffa3e363",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1825,
+        "candidates": [
+          {
+            "attr_sha256": "e5251090aac6f55308f2d29b5415d1dc6e179ce648628d1f5b11d46629125562",
+            "bitmapno": 243351,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 243351,
+            "indexed_png_readback": true,
+            "indices_sha256": "50114100e8da78357568f0af8456fac3839f8542e86cc5d1a8fc5068c6028be9",
+            "png_sha256": "caa7eea55b34977b2ccc5e7245b4bdd67dcf348ad09b6973b996f3b2c5319c55",
+            "rd_sha256": "e6baf425cd0806d327ffb04ed4db7fb0af15115e8c669e1bba28c58b4f2e2779",
+            "record_sha256": "cdcec8c09f579be0ae5cd0c4a9b268d457b27c11ba1a8999606dabfe20eab467",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1840,
+        "candidates": [
+          {
+            "attr_sha256": "2c2ff393ebfe2dca1007bc4836b9977dbd2effd90e5ab44de747eb83b400e843",
+            "bitmapno": 243366,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 243366,
+            "indexed_png_readback": true,
+            "indices_sha256": "0404af6770ec8d60efbaf8efa0cdd7ccf06ff9cfc0aa2a481fd4823ea9bad304",
+            "png_sha256": "c4f669ec6605d77582f919e9444a443759c6e0d2707d925530fc1a8cdc10047c",
+            "rd_sha256": "42844e0f8f9e86f8f8f14c31b7f6a972258d286d430c48cee5589b650889bb19",
+            "record_sha256": "eafb4d66ccb90318da2487543d63ca31c5a42d8141b68bdda15fc533f41fb189",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1841,
+        "candidates": [
+          {
+            "attr_sha256": "d55205f6725475d48ba59d17f66527adf43b79794e6d702a2f352c3a90f760b2",
+            "bitmapno": 243367,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 243367,
+            "indexed_png_readback": true,
+            "indices_sha256": "c4f1f012e6f479f52c60d566d92ac3fc1ed91b749147c9ee845684e67dfb1553",
+            "png_sha256": "7c67ace05de11aec558ab29f545457b581c1c8737b74f41fbb07cb2029fb164d",
+            "rd_sha256": "1140e59511d4fcb505ca16310acb5152ef7cb2c8dfcf7e1c49ef52fef1a883e1",
+            "record_sha256": "ccd26caf41f1cd5df40363c600e2a4e16b885e3ceb57e0c5c67cf888224c3eaa",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1842,
+        "candidates": [
+          {
+            "attr_sha256": "2b33b4b1d6bf202cb0a3b8162b46f63a3753fefff206795818a50096f43d58b3",
+            "bitmapno": 243368,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 243368,
+            "indexed_png_readback": true,
+            "indices_sha256": "840eb93f875b4d7a9a829b941bc78b249b123001ec0673060a7446c7c4a80b23",
+            "png_sha256": "fe7c6c07c89cc0661157b5c6c6a62dadd0a30d7030d6bf920b6901c2c3cc0562",
+            "rd_sha256": "93f0be06f8e7642cfe0f3d619e7495c3f3c06c9abb6394ba672a73c11733203d",
+            "record_sha256": "02b199a294d302214f8ba7f4c9ff8b1ffcc0cdeb533edebe19616e4c85aaba30",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 1843,
+        "candidates": [
+          {
+            "attr_sha256": "15d7d9b8ed397d58158da26096e41d9f3c821a1dbe2657a3372ea872a7f5ec65",
+            "bitmapno": 243369,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 243369,
+            "indexed_png_readback": true,
+            "indices_sha256": "0eff8e6f4134afc600309c6476194bab39fcd551133b0f8d4d23c4c5c8519ba3",
+            "png_sha256": "380a3a4e4aeb2a1f271cf4105c03392de1e26d9ca872242a5c572a56268035aa",
+            "rd_sha256": "671d95b69878d631baf29eea16af75631b1b7db954616374156b9b1198473117",
+            "record_sha256": "db0bd64f51479116047d25cf3762b3c934dfc023733e053eea2c9ec30db054b2",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2601,
+        "candidates": [
+          {
+            "attr_sha256": "a6082c09b0e17ba34f6613fcbf089ccdb5f48aefb584b6626bcafd90d60ee8c3",
+            "bitmapno": 240815,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240815,
+            "indexed_png_readback": true,
+            "indices_sha256": "84fcac574fe733e0186d5c95f1035a3d23b2c63d6c0c602ded4f6c7106344f43",
+            "png_sha256": "103ae59d49955b9ea50a253419f41043dc20f672e7ceb35ff056d8264e66b0d3",
+            "rd_sha256": "e24c2cd2809720e1ec41f2a7148510d952847c4e2049d9c393a4df91ddca8208",
+            "record_sha256": "85c965fe0b64be67e4ea59b886a1f933024d61f21eb699e7cbd36b2b4535b295",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2622,
+        "candidates": [
+          {
+            "attr_sha256": "3faa580050b330c10a62c7193d85bcd843a85e4fcd2b00da60feed8209baccb0",
+            "bitmapno": 240836,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 240836,
+            "indexed_png_readback": true,
+            "indices_sha256": "6dfe5027972055f1648a0ab6599363e5c259c8a37426afe9014b23fc499eb4fb",
+            "png_sha256": "54ea63b9da0bf0fc43c27991d743b8b13370a1326286ea9f9cffd67a9d013598",
+            "rd_sha256": "a8d1c69e2bfa96eef1ab797ab52dd0e49ddc24721a851af6083b3926b1da6410",
+            "record_sha256": "01100b5068daa0b716b5e4231886d957196925c1ebd1e26047365294af5a2151",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2716,
+        "candidates": [
+          {
+            "attr_sha256": "9ef5e1eed4bb7fafe5dcfed54ab41bce0533511bdebc44f4ae3838f089c000e5",
+            "bitmapno": 244130,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244130,
+            "indexed_png_readback": true,
+            "indices_sha256": "e5fef644dc388dd122552b034479be88e16d120d140ae98586f8db39d28256ad",
+            "png_sha256": "2f1bd7d04865599f8f8fa1a1b00aebcb84d0bbcd0aede0a69be3cfa508856f9a",
+            "rd_sha256": "b3043e2ed326b0e378dfc85f4668bbf48f04d8ccfd1d3a15c8ca5479fec81a57",
+            "record_sha256": "a30068ce484224f04699287a88752b6eda9576e6bcfca0a11d704d934619087d",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2717,
+        "candidates": [
+          {
+            "attr_sha256": "16ab1394f39078458cc602b1b1024517d14fc10a782878d1b915db33902c7ac2",
+            "bitmapno": 244131,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244131,
+            "indexed_png_readback": true,
+            "indices_sha256": "0befddb9adfe6c5b46c64bb02f67f2c1591bb53d8b8981819a475dec5a66380c",
+            "png_sha256": "bccbba8cb92987a73693011b325c7a8a27b744b411decfcad61553ad57ad2eb8",
+            "rd_sha256": "57691fa1f4472540cafb6f099d38741d4a719fc15c6e477f02d116a68d7b43f9",
+            "record_sha256": "3d3563f584624df12358c0984a0b52ebf407cd5f7ba9661c0bfc9ce934ab3b37",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2718,
+        "candidates": [
+          {
+            "attr_sha256": "f8b1b2f85368f76c0e199389c2a41cf30378c8265f3b2850f3994e4f2bb8e2ca",
+            "bitmapno": 244132,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244132,
+            "indexed_png_readback": true,
+            "indices_sha256": "783319bb9e55a49a01a87eac10338dddc8fa79f1c29989ff78694075d7b9966c",
+            "png_sha256": "71f45e3e1f6c01a42278e4b6a1f6f9a27bd672693066382859e25f5abd2a8f11",
+            "rd_sha256": "8179f232c11838b399cb21aceb1b95905758c8076f60118f287c2ba368ab3bfe",
+            "record_sha256": "1452bc10383ab84627c8a94ed308241a6b8e5a374a47fd0ffa35e1f33a97f33c",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2720,
+        "candidates": [
+          {
+            "attr_sha256": "ebe34ddbd6ac37e9e3871a3d8abcc0a5918446581aef55eb557904d5ccb1f8b6",
+            "bitmapno": 244134,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244134,
+            "indexed_png_readback": true,
+            "indices_sha256": "00e409f57b653253ae1f38539aab4e711920018486ebd7d2831cf2868f1209bf",
+            "png_sha256": "29af2c24284604b3219613e7764c6541bf7bd9e138545c0362325aab6ae279d0",
+            "rd_sha256": "feb9cd887f0e8c7b12460969a552562c5ab26798e8e04956e06e78553a723b8b",
+            "record_sha256": "897e7a7e732f635ecc67a2752832d7d805642c4c79897e270503dd59423c7e58",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2721,
+        "candidates": [
+          {
+            "attr_sha256": "d17e9277ed34ac65de8851379814eb790fc4c34fce43e20cf216e6c0669ca7cf",
+            "bitmapno": 244135,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244135,
+            "indexed_png_readback": true,
+            "indices_sha256": "908c65ef02f605ee5cc826081ea8398eff39bd33b682afc561e5e6fc83ca7082",
+            "png_sha256": "115d70e4d42041a5ed1dac4f534c3fd3cac2be3ea30be94b02ccecc18987be3f",
+            "rd_sha256": "31a05e56f517ce00a1c7464bb3b9ca8a49184d347e50fd2b353d5806a26be002",
+            "record_sha256": "dbcf9f1ca30ce30fc6499d5de5a3752cdbe793ce0d0f14145b905c11b28f87d9",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2722,
+        "candidates": [
+          {
+            "attr_sha256": "ccbe0f46e9c9eef969930942dd9a23f64f564b37defa2aba4353b4daf3586d25",
+            "bitmapno": 244136,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244136,
+            "indexed_png_readback": true,
+            "indices_sha256": "4d4dd80b28584673b9a2b484eb9c6c8536218a4f554f7ecc1fef082d0ef4df0d",
+            "png_sha256": "36cd74e35bebff86260ff1e66e55ffb2cda6d471c48ded015da28c92571dfd52",
+            "rd_sha256": "7fd270b93ab8ebe4ab6950adf583deb57455b84dbad9fce18c16678c85306cf9",
+            "record_sha256": "09dbe221226a23c28d42660151c760c40c86abed90dd13b2145ed28c97a64db2",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2723,
+        "candidates": [
+          {
+            "attr_sha256": "73be4f69159915da1d163c88157095afa815bb3a3d4b55535adeba7ff3947fd6",
+            "bitmapno": 244137,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244137,
+            "indexed_png_readback": true,
+            "indices_sha256": "867ded2019ed9c965d296e9a806c0a6495cb04e85a82a656a0230502a0cc24aa",
+            "png_sha256": "8fa4b927534898b0b8102024942bb8dd453845aaeece47215706451d2c71d052",
+            "rd_sha256": "a4add718fdfb81cade1ce9424546f21556d8e0866b6f0c1ef692d153d8b96361",
+            "record_sha256": "02a2b87001a9e2fa910129032759d053da04ed96cf122959b0a149f48a05c040",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2724,
+        "candidates": [
+          {
+            "attr_sha256": "5cd0ada9ae783d140db2e61973e857793314083a381fe6dca94f27de2dc31aa4",
+            "bitmapno": 244138,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244138,
+            "indexed_png_readback": true,
+            "indices_sha256": "ea78fad2600289b9462e087bc7120d8358fd20e0a2f3334f9d70b9fa51b0728a",
+            "png_sha256": "25f70a0d876dd728a9d8bf85254f6c632e040aaeeda07053ad211182d3398bfa",
+            "rd_sha256": "489f78610a05f3160f3488f89c0d9b1d8a62c60d5563ea99af95fe96d33bbb78",
+            "record_sha256": "862c0dfe401c45e56c8b6034d90e9f650e2e902bcecdfbc11ddcb4ca555b543b",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2725,
+        "candidates": [
+          {
+            "attr_sha256": "5b0b74ffb33fc80cf2a9c1b867efe65a150b7e4903651a138c8b8141466aa5d8",
+            "bitmapno": 244139,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244139,
+            "indexed_png_readback": true,
+            "indices_sha256": "5fb2b611ce4524367dfd32cb06d81c459adfb142e01eac111cb56343e84825aa",
+            "png_sha256": "46ac00995827937ce9ca368a9fcdf8044007f5ca54d142793f9a4a3b52d36413",
+            "rd_sha256": "bba7c9532a0a28dde69f30d65ec3f5233f0ae47358ea7fde48e35dff12a0cbee",
+            "record_sha256": "1ed9c84e83a0a8d830286ea6f996da078e5b33b169311a00b3cc08414d551e7e",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2726,
+        "candidates": [
+          {
+            "attr_sha256": "18074f31810d9407027d405b8b4cc70326eb6e3b2d8a0109e7ed066b71f759af",
+            "bitmapno": 244140,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244140,
+            "indexed_png_readback": true,
+            "indices_sha256": "3abcdad5e484a61d51f400228802c37bdfce2d29c6753be60bc50445b044909a",
+            "png_sha256": "3f646bd65706171e0089bc674f17c339bc06b0fd5d79c9140c82309175e8dd03",
+            "rd_sha256": "815f42f10e59092e0a7972f62314fd57c5c78fc192e19346e5eec68de91f72f3",
+            "record_sha256": "ccb75d9835f3d3150384275827daa20e5896ab6514ec5dc23445a09cf3467e93",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2727,
+        "candidates": [
+          {
+            "attr_sha256": "a6fbce9a3b684d2035db93b860ebb897d4378e207a87655f3361f4d326d4dfb3",
+            "bitmapno": 244141,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244141,
+            "indexed_png_readback": true,
+            "indices_sha256": "0efd943990fcc951647250bba85926034b5bd0acdb80d8bdc2c9730c060407f1",
+            "png_sha256": "3aad189adc7ac1095efb423fe8a4cf46bb3d9d808fc79b10538f644549d34c25",
+            "rd_sha256": "7cb780777856f91b825e5fa7ac8947acf7547235bf8cf184989bf7f715afbb0d",
+            "record_sha256": "fc7db78d1665877e24ffd3459b7dd94a56f6a6b088a75990ace01b3ec2f8bae3",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2728,
+        "candidates": [
+          {
+            "attr_sha256": "d72ad954c973ff870941a77cc0121de0766e48cf3d6152bffbcc3d9841ffa084",
+            "bitmapno": 244142,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244142,
+            "indexed_png_readback": true,
+            "indices_sha256": "3f11f9f8e959e27657513198316c52b393c0d9d9697da0b1ac3f5c93ad1bef16",
+            "png_sha256": "f241d9ebf81871166b03c0ff5b317c6481f965cd713db36aec2222cf3f33494f",
+            "rd_sha256": "5f01aec47e3169ba63e4e7856be5eaa410db7b4deb2c165fa28864573af2b5f0",
+            "record_sha256": "9bb5b8187eedfe3fe5c8ccebd1d05e085290e75fa17830f912efa3aa3e60972f",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2729,
+        "candidates": [
+          {
+            "attr_sha256": "1bc3d18628047c619a16659c738a431078b0f5edcca95783ccbf175a1e384304",
+            "bitmapno": 244143,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244143,
+            "indexed_png_readback": true,
+            "indices_sha256": "8d5d4ccb4e16e744a710a49d2dc8b102ae5ac3cf4d1af55621d8e1390d6eb618",
+            "png_sha256": "066bff56193857ff8348d729303c508216cffec89b91a342aa292bac6678ad16",
+            "rd_sha256": "259d936edc074dd10b4bce6e9e6a557d3f4111dd7e4eb9caa37b483d54345b56",
+            "record_sha256": "e9d869378b60e39daf183eb36e2e81932192ab878cd5ea1fd43e7909f761d811",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2730,
+        "candidates": [
+          {
+            "attr_sha256": "f9169dc5dde64c473b38c45cb7d03f7ec16697a307de6676712c17f9922420c1",
+            "bitmapno": 244144,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244144,
+            "indexed_png_readback": true,
+            "indices_sha256": "b1d423a91b4427ecabab36a2408f9b2ba9625af6ab13c3239cabe14c8bdd20e5",
+            "png_sha256": "7455066546b96d04f7555e28ed299b2ab20116eee2d124bceb18c5b3edd9738d",
+            "rd_sha256": "e746ed76a4661de17bb5b773735b17094a887bcfa464d78018e4afb42de76fb2",
+            "record_sha256": "fe65645e74a7e4aad98f7ba3ede648fe4ff8e0b52316f956660a6a1fa8bce861",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2731,
+        "candidates": [
+          {
+            "attr_sha256": "6eb52ff61e2f8a501594f8c9d98d2232dd665d92c6795d74dd5a3e84fa6685a7",
+            "bitmapno": 244145,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244145,
+            "indexed_png_readback": true,
+            "indices_sha256": "a0879dad940d97e41f0f8531095b55ca8b78e83e703ef752cecf8c8a2570a355",
+            "png_sha256": "db1ae186f4574fcd88f1fbb2026058b36a196c4734e7eb09fe2e73889b17377f",
+            "rd_sha256": "205451ed5c4c5fa68ae6b1ff13f060b149e333af527c95738b0def237f79d264",
+            "record_sha256": "9053d9627787d7f26877f5953e1b5c140cb9a43717418c7b461c16b7999601f6",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2732,
+        "candidates": [
+          {
+            "attr_sha256": "5a825991603287acfb5e503918f14ad8eb6c923164c6067166a112b314a4afd8",
+            "bitmapno": 244146,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244146,
+            "indexed_png_readback": true,
+            "indices_sha256": "25bfd9d48bd99435f5d1b62479caf34e3bec63f010d843eaf21c353602d147c0",
+            "png_sha256": "99a23992333804ec2d416e7c2cf38d715dd0bf0444ebe84bac77d10ef1a33e9e",
+            "rd_sha256": "b72275ffc98da1444b656592a6152bdcea13ca5dcb62d461319a1be9a3c3be9a",
+            "record_sha256": "c16b33708939e55c3731a33194388e8c40f749d4fbe63f2a6baa72575537a20f",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2733,
+        "candidates": [
+          {
+            "attr_sha256": "5e5d781d2aab22151f3124682a4436a6c905d2ae92f6c324f4588863e2292364",
+            "bitmapno": 244147,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244147,
+            "indexed_png_readback": true,
+            "indices_sha256": "30d01f268fd05f9105aea6b4eab496c82ba1037f9cbfd996a837642661c92287",
+            "png_sha256": "20fded4755adb4bd223a7729c8e833284acb194615b8588e679418455608ca34",
+            "rd_sha256": "fd3feec69c767c60dbe43a1410aba33e576766665e9f116835d027243592693c",
+            "record_sha256": "cade3ea579ba1c7bbd729b76729643010390527369b23a6f588f82be1f8ef01f",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2734,
+        "candidates": [
+          {
+            "attr_sha256": "a4c73046075201a06cdaa05a3d582e3bc7dc2323e88d90544052777cfb745683",
+            "bitmapno": 244148,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244148,
+            "indexed_png_readback": true,
+            "indices_sha256": "372fc396d71010d42f3b71f4631bfab033f99bef2aa2396c47c19d07c916fed6",
+            "png_sha256": "aa0e0a1c176beacd1f1036aff695e52ec1097ff543f5d5d43a4bff0e0ca5f57c",
+            "rd_sha256": "d1f8d8b1694f52d93b6a2121382dad4dd42ce6bff079d9c4fb61f1ffc88a528b",
+            "record_sha256": "64dffa896d0a3ad45a642c446623dacaa722a95465752531bcb2f318cd259d04",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2735,
+        "candidates": [
+          {
+            "attr_sha256": "89671bf41e5f2fd14e7434a5c6f522649e7ffefe0214b10691ad0f12b83b2050",
+            "bitmapno": 244149,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244149,
+            "indexed_png_readback": true,
+            "indices_sha256": "bb52ea3477e1ce2c94ddf6664042e18e5d384371799db818d1973d12a32ab67f",
+            "png_sha256": "5754f9476009623d7824af81fd8b7c447c8989b11846c962e2ce88ff996d3524",
+            "rd_sha256": "ae94d52d6b9eaaef0ac6963321a4285af4a17662cb136e3e0c9bf70faac6a706",
+            "record_sha256": "22c919f1583ecc18adf57e0405643b889fc91caccf0691b5bdb999ebae9a6728",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2736,
+        "candidates": [
+          {
+            "attr_sha256": "ebcd63c924d871b35bbeddfd98d0c6cd706f2afd1734f947c1027ed8cabfd767",
+            "bitmapno": 244150,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244150,
+            "indexed_png_readback": true,
+            "indices_sha256": "b7e6823e6b3c6b5e118e66a94dcbf4e8363af19ccaae4762e5f27f247a2a5b42",
+            "png_sha256": "3d6a23e9f4eecf626207e1f41bb2ef7a8a208d5b3f0003a2b2b35c5f0b48b695",
+            "rd_sha256": "84a70faad615ba9100d53620bcaac3bdd88756ab2039ae3e1e0e67aebb07ede2",
+            "record_sha256": "60f3f41b60c7047bf1359495c3ffed7666c5c01611836b217a2635e70b0dc691",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2737,
+        "candidates": [
+          {
+            "attr_sha256": "894ffb770821c77100862515ebae4256d530439419eed161a481b7771d8fd8d3",
+            "bitmapno": 244151,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244151,
+            "indexed_png_readback": true,
+            "indices_sha256": "d24421e9d5bf7930cb8e5e3c5faadf3851517f584a0abc1f25928656f5b856c7",
+            "png_sha256": "fdcc4d112080d6544c0eec897629258909714ee6a249ccdc2feeae85f61d4d28",
+            "rd_sha256": "a3b2a884c506fd68da2a7b67bfb0dd8098530be8ae6d8e3c63683726d0ea1ad8",
+            "record_sha256": "5d5458d5f01941d5abe724b657f67f6f93a42f9a69826d2af025d9b7f2b9a1cb",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2738,
+        "candidates": [
+          {
+            "attr_sha256": "43dbf993ba40c2045a04e8b7b3845431a43a9839e5049f8cb3751f6fc2856c8c",
+            "bitmapno": 244152,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244152,
+            "indexed_png_readback": true,
+            "indices_sha256": "20320884442f000b5333f2e123b73bdebd16061a2f70042c3c181e1a0f1c4982",
+            "png_sha256": "49a7501d4c3013f65591f36e899bf99d044e7800ee62bcfcc1e1788e6b33daa2",
+            "rd_sha256": "1a341d644a59d92b25eb17e8d2f4e59fc463ca560b4d6b127f4c962ea0eb7a86",
+            "record_sha256": "2c19a2eb0c170d91c9fe5f51a5672dffb67d973f6ca564c27385a9c1c22b27c5",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2739,
+        "candidates": [
+          {
+            "attr_sha256": "428c99e92d413cd557862dada56be716b68e80cdfb974ed5692c3ce5deafaed6",
+            "bitmapno": 244153,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244153,
+            "indexed_png_readback": true,
+            "indices_sha256": "b09b1c4ff4a87115373b2cb7689f760151a67a49a7f07d663204acabda910fa9",
+            "png_sha256": "c6cd664ff45e9c69ab9232d70c26ea05be7fae14475be81824d52f7b065bd149",
+            "rd_sha256": "c52a26e5d6396f3984969d5ed094b8f0f98f9a087cb2ba6d90c0173f603fb7c3",
+            "record_sha256": "d68eacebd28589bf66ae567e79ea5aaabfd7b6f7022198486531bee3de28ac18",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2740,
+        "candidates": [
+          {
+            "attr_sha256": "5d0628f33a6d75f84e64e2604473b3a2e3b7e316e5447f6cb33bd3fc7ff1ba1d",
+            "bitmapno": 244154,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244154,
+            "indexed_png_readback": true,
+            "indices_sha256": "34c006df26ecc5da35afc3f4a6311b0ecb9c52485faa023683477c7919f9eb20",
+            "png_sha256": "86b84978ccf8ea931cccb8f0fd9de9acff0e73d6f42305664faee4a14a136a47",
+            "rd_sha256": "00d2d16da941ff7addc6c6a883b24b1dfebcd0a207da0a36a1564faa082f236d",
+            "record_sha256": "0eb989a79c9d877db22e857e75209a7f3f2eb3e9d0b53eeda8a9655a9cd1ac46",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2741,
+        "candidates": [
+          {
+            "attr_sha256": "6b771242aecbe06657175a16cec12332d23f3f9b9b422a78599270dacd8817ab",
+            "bitmapno": 244155,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244155,
+            "indexed_png_readback": true,
+            "indices_sha256": "59fad4d5b5f47883aa88d0cefdb7c30e75646f03a0519ec597bb5f88f13d8bb2",
+            "png_sha256": "87a57344cde23b112bc8a86cf5bc7ca37b533745e306c5985ce981d609cb27e1",
+            "rd_sha256": "eada897d45234df9b6e3ac367bacd1e0b968199cfa29759d89a9f3c955578ff0",
+            "record_sha256": "af837be62100ba7026583372c509347f82098d8b0d10c9b61bc7cb5496c6840b",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 2748,
+        "candidates": [
+          {
+            "attr_sha256": "8e55e55cc0382f3f00d1b6466a26ff5cabeb98e26a27ac06f90d3d46d86cccb4",
+            "bitmapno": 244162,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 244162,
+            "indexed_png_readback": true,
+            "indices_sha256": "646236f9015ba661f3a15df3f850a449f7a1b1de08183287fa80528b543af70f",
+            "png_sha256": "a8e80fbc8a9be0c0a81b56ccf785c7047e05b79ac90caf141f28952d106d8697",
+            "rd_sha256": "97f613a639aa1156aec8a548f6c4d3c7fbe62e4b46182b70166496c0b56511c6",
+            "record_sha256": "95038c23249af5730fef3fb9dbd77d51db4fbfb25dab650b728d55232657ef11",
+            "width": 64,
+            "xoff": -32,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10620,
+        "candidates": [
+          {
+            "attr_sha256": "93931d7d31d091a03a3bdee230f756f09b13d865bbe37b30cbb0c536321529ef",
+            "bitmapno": 240590,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 233,
+            "index": 240590,
+            "indexed_png_readback": true,
+            "indices_sha256": "9ffe1235f440a451d6b36a8d5e1daf6e9c5e5cbef0147c96415c61501e8b3697",
+            "png_sha256": "bb4ac983004a1c23cdd75e39236e51d543c9766facb075f0a35e25d63eb85d0d",
+            "rd_sha256": "cd202e8d1a162d761d90922ddeadde137efd55b2b182596b20e95605ed282bdd",
+            "record_sha256": "622bc222a40e89f361944b146cc1c1714807b91373ddb82b6d0b5c83d3e57372",
+            "width": 248,
+            "xoff": -153,
+            "yoff": -218
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10621,
+        "candidates": [
+          {
+            "attr_sha256": "c0f76652f8ccb5c88acb7b4abaf40cb4f38db78e18ffdafeb84c22546cca192f",
+            "bitmapno": 240591,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 183,
+            "index": 240591,
+            "indexed_png_readback": true,
+            "indices_sha256": "fbc9eef43f4b5dcd36f0d51581adb6f30b3b9bfb6ca3068e16726bbd8e74835a",
+            "png_sha256": "5ef01eaca0f5886f0eb8eaeb20943f5ca3a94f1288cc82e2d862f98a4314fb38",
+            "rd_sha256": "f5871ad803c85cd90810ce4879814dcbaa82556aa0ef30e2b235e481390ad31f",
+            "record_sha256": "bb73d8cdf2f0d5297f51478874548a1188ea7ab4bcf70afddac61b3314712fe4",
+            "width": 124,
+            "xoff": -47,
+            "yoff": -163
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10622,
+        "candidates": [
+          {
+            "attr_sha256": "ec0214c766ebbca957e3e57d408db0ab480c42bdbfcc67d1aca34b685f828c8c",
+            "bitmapno": 240592,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 183,
+            "index": 240592,
+            "indexed_png_readback": true,
+            "indices_sha256": "204ccbfc23fea8b0e464a17b0c6d462665411c02ec9a51a39f35de02b2b96c52",
+            "png_sha256": "a616985a2879cb1f3db46d6f0f87af10a01f013d23995470c71fa83670c9fd31",
+            "rd_sha256": "4787b8e25b02f82f325bd2c75d9f031d3c1c09bd274d89a8646dfa118db7a92f",
+            "record_sha256": "dca5a42efc8b496e87b4fbea09cb39be75f93983252e66842728221ed9900f96",
+            "width": 124,
+            "xoff": -76,
+            "yoff": -166
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10623,
+        "candidates": [
+          {
+            "attr_sha256": "676b2c8a4c3538f0650c4d5c2bd82331021d3031bde9f5488b186d3723c049c8",
+            "bitmapno": 240593,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 269,
+            "index": 240593,
+            "indexed_png_readback": true,
+            "indices_sha256": "9ffcb7e4f6dbb0a1a2e3ea6879dbf0c0f9c30a841436f2db6d66e75a66461ec9",
+            "png_sha256": "708d8c800e698df20873dc17eea609579264899a5da025a8a5d7136c11424eae",
+            "rd_sha256": "a00d6201fab3242402837cd5c938b84ca6aa78cb1ab6889d86da8fee9c38994d",
+            "record_sha256": "e67894fc50e065e8600333ebb4c49f3770a23018e34b50fd2ef3186f6ffa8570",
+            "width": 284,
+            "xoff": -154,
+            "yoff": -249
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10624,
+        "candidates": [
+          {
+            "attr_sha256": "33e85f924ee64d834b1057d4ac5bb75f1485d76cf47e02fcb5f889b7b0da6c4f",
+            "bitmapno": 240594,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 168,
+            "index": 240594,
+            "indexed_png_readback": true,
+            "indices_sha256": "210d9763de18640450fe575f737815dacc78183c7c4bc7a4358f5e258c75f5f4",
+            "png_sha256": "a6f86eb3b85dd41809695cc90e69fd24ea05b0649b031578814d2790022c24a6",
+            "rd_sha256": "1489f57a09c9e2a5c223cd168a86afb4246e8818c808f70ed8976add6dfb7104",
+            "record_sha256": "70cb6865d71365976763602fbc6c3476186aeeaa1f2081df50f855c2fdbd07a9",
+            "width": 160,
+            "xoff": -88,
+            "yoff": -144
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10625,
+        "candidates": [
+          {
+            "attr_sha256": "9f80b5e0b08e67c8f40efec3124d50c4f9550b4051944ff385b32d7486d661b3",
+            "bitmapno": 240595,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 209,
+            "index": 240595,
+            "indexed_png_readback": true,
+            "indices_sha256": "f60991098a13b4bb1bb87b26afd3da69dcae748c64dd962893fc33df0dffcdaa",
+            "png_sha256": "9c56994ffc33bee5b7703baf81d78ec86dfc24efd668bebde5da1c1df4142e3c",
+            "rd_sha256": "1c48386af68e07a1552092a879657de1fbbfb2104905a1116b35a06be5d29c38",
+            "record_sha256": "23f81dc8c6779c20e69cde573e5f6808e82b16dc97e32a58438858cf62c20536",
+            "width": 80,
+            "xoff": -38,
+            "yoff": -194
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10626,
+        "candidates": [
+          {
+            "attr_sha256": "486031c0bb61a4161d5f80403e28532d4ea37c5a0c439812cd78823786085af2",
+            "bitmapno": 240596,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 209,
+            "index": 240596,
+            "indexed_png_readback": true,
+            "indices_sha256": "eca2723e62b0c2bfd2f76976a0a74167abef3fde0833c9afa36c8b2672269558",
+            "png_sha256": "d9a0f50d9f4de5e61caa4f7fcc571ab0a0275aba6ac0e2d6ac8667b650676470",
+            "rd_sha256": "0f14400b20838ca781e13000733c46519d92cb5294cf0d203695eb7f07f03393",
+            "record_sha256": "82937cfb97be2e941947434c9ae47c3593fa291b4e51e074c147154818486950",
+            "width": 80,
+            "xoff": -37,
+            "yoff": -188
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10627,
+        "candidates": [
+          {
+            "attr_sha256": "01f35de4c3f8e4e02d2a4cc7108e3ae8b896dbd750b75a4db6a86d9d8fd3534c",
+            "bitmapno": 240597,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 189,
+            "index": 240597,
+            "indexed_png_readback": true,
+            "indices_sha256": "2d8e21bdf4c4c3fa643e04e7d58e494396619eac7f35e54a4bd95a83287d2400",
+            "png_sha256": "35dbb16c4abc77cd971e23477cceefb184f5a060d018bc5224556190d3e94e2a",
+            "rd_sha256": "0363d848b7a28e0fb4e2003a346ff97375f77269ff558f0ff9d2738af08595c9",
+            "record_sha256": "f7ee4c82152d44457a140d41c51aaffb84c2b441cca15b7cf84414492517ad73",
+            "width": 76,
+            "xoff": -36,
+            "yoff": -170
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10628,
+        "candidates": [
+          {
+            "attr_sha256": "ef29abd9f1626e172308d3b450a42d988f9850c17309e21d8a1e6c798a0f320a",
+            "bitmapno": 240598,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 137,
+            "index": 240598,
+            "indexed_png_readback": true,
+            "indices_sha256": "fb2c98ba3adaf3031b7bc2294b9feb6f3e0cfadf9d064e56897f76fd7bf0dc54",
+            "png_sha256": "12c724860627e1c0fb3950422b2efda1765bb7125bdcf90bf601263e6f2edfe1",
+            "rd_sha256": "18b26f5702dc727a6177bf4c1f54a6c5e8d4b038a06e4ab7c1b8e14a7392382b",
+            "record_sha256": "f13408b5adfc2a04150095069477a65b9fac06c5ca596cbd190e27090b76a976",
+            "width": 76,
+            "xoff": -32,
+            "yoff": -126
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10629,
+        "candidates": [
+          {
+            "attr_sha256": "4f5b09ac7c52539f2716ab585ca7b5f9856ebf1cd94b9b249d27fc093f471f58",
+            "bitmapno": 240599,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 138,
+            "index": 240599,
+            "indexed_png_readback": true,
+            "indices_sha256": "91c344c2d1f8e1f1397c78f023060171fc94cc24d970d71a8417381e0284d8fb",
+            "png_sha256": "a466222d92b616e4f97cfe067be7dfa3819f76bf27d5a734bcff73a38f24eb87",
+            "rd_sha256": "f3fa916c7c8611c54373c670402dda872ea400fd903723405e9237cd74278c31",
+            "record_sha256": "77b098982c6a034738d4e909bb7cf7203b2023593617a3bd5424f435b6da76f4",
+            "width": 76,
+            "xoff": -45,
+            "yoff": -125
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10630,
+        "candidates": [
+          {
+            "attr_sha256": "8dd90dd6560fd4adb596fab22175cad7f861780f7be283025081e9aae64f158b",
+            "bitmapno": 240600,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 129,
+            "index": 240600,
+            "indexed_png_readback": true,
+            "indices_sha256": "7922fe939ee58744ee97c0bfe884b0dac4b8b8e4903d9b00e13b72abf8117b1e",
+            "png_sha256": "18c757fdde9de52517ecea3d90b8a9b22cc9cc3e453e3c35fc804d884dbddf61",
+            "rd_sha256": "e5058f0791c5fb4d711eb6acb4bc4aefdeeb365a89f23122744ba9ba2a916430",
+            "record_sha256": "15a7702ec94bd71ba8ce845174df0189a41fd778e04fd221a9ea97b7cdbedd9c",
+            "width": 76,
+            "xoff": -41,
+            "yoff": -111
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10631,
+        "candidates": [
+          {
+            "attr_sha256": "685d5fd7ce2b3eaa4888db6c9f7bbc7e61bafd10d37f2df62d6e59c9cb2c90ea",
+            "bitmapno": 240601,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 131,
+            "index": 240601,
+            "indexed_png_readback": true,
+            "indices_sha256": "ba598982a047eb59d1edfd472d6bdac5e539216903b60358c6ac7f6a9f24049c",
+            "png_sha256": "a89774364cd193f3ce7cef72cc86211b2055e88dd8320d319de8f83867b44f1d",
+            "rd_sha256": "f7edd8d3e6a305b550bd5944e96b7cd84c21f1c00b999bb291ee1db0d913ae7c",
+            "record_sha256": "83611ad72074210a0314418841878087d6503a5175bf6d05447e582569051b6e",
+            "width": 80,
+            "xoff": -48,
+            "yoff": -116
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10632,
+        "candidates": [
+          {
+            "attr_sha256": "1eebe1b873dcd6f93b6da00f6df2e07bc8213adbdacb2a6e42f969a3a0693864",
+            "bitmapno": 240602,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 126,
+            "index": 240602,
+            "indexed_png_readback": true,
+            "indices_sha256": "ef9f1f6ec4469c388b1256ff22a023180781742a2a2fca7d1f35f98ee8846d33",
+            "png_sha256": "0b77b1254267fae4d296870b238aa32581c3ff8cd18da1eb90d146a25998d22b",
+            "rd_sha256": "48a9333addc8314634a415f996db24e83964090de164e404801464e6e325c95b",
+            "record_sha256": "f2ccbddf14807b6a5d73fc674d4adfe1bd5ea3c704d56823215b318d2fb54a93",
+            "width": 72,
+            "xoff": -22,
+            "yoff": -186
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10633,
+        "candidates": [
+          {
+            "attr_sha256": "6724047c0d57a7003821a47a6556b479f8df164c67c5112296bb3957016f0596",
+            "bitmapno": 240603,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 131,
+            "index": 240603,
+            "indexed_png_readback": true,
+            "indices_sha256": "e03342024cbc8e040d8626dbd261a00a23f9efaaee78a7ba9fb4866f1f82ab4a",
+            "png_sha256": "ccbd5855251f58363bcafcdc9a152baca32e856d5ea31f1823b29629d1632353",
+            "rd_sha256": "21cf4078ad730b347915d3b0baf648406694d7aefe3113f81335da4baca6a0bd",
+            "record_sha256": "13e872a9afc8aac5d8ef13a76a8a9443a4f4f9973218f06d634d6721e03bdd0c",
+            "width": 84,
+            "xoff": -40,
+            "yoff": -108
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10634,
+        "candidates": [
+          {
+            "attr_sha256": "11f3a7a277764f5f80c0c75a799b253d5f39530a065f9c104ddf6fd947ca83ce",
+            "bitmapno": 240604,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 126,
+            "index": 240604,
+            "indexed_png_readback": true,
+            "indices_sha256": "6126cc71c0a16b8e8d470139465cb3273b5f26fe52810936bfb28f3f2c3c12c5",
+            "png_sha256": "1efc4d722968a050f7c3fd44969e2fb81df0840a30e864ccf6483d4936c85aa3",
+            "rd_sha256": "d7e517efcce21695f8a23051b40eb1ed9cfc5c9d4d96a68e81e4ab4006fe50da",
+            "record_sha256": "ecbe87754ccbde257f458dfb2ba210aa69a4e29e819de9d70079c4fd355d1ca8",
+            "width": 72,
+            "xoff": -45,
+            "yoff": -186
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10635,
+        "candidates": [
+          {
+            "attr_sha256": "9193edd1c612b23faf1e666bdacc1acd18eb4410653cb11658167a0ad29e55ae",
+            "bitmapno": 240605,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 172,
+            "index": 240605,
+            "indexed_png_readback": true,
+            "indices_sha256": "d8f2fc0c3cba316a22617283e34d889fbab1ebf061cb481dd7d47b27821734a9",
+            "png_sha256": "6b2590bfbc1aa126097e65209b176996d333c6ca84729250adababf973e626fe",
+            "rd_sha256": "4d8f4cafcf9ddc75a682f32f71e37a7077c0dd8fefe34b43cd8c4065f34137c3",
+            "record_sha256": "974b23c92fa5cd079030102e6c7e834d351970d58f431fd49a13883e5ddb828d",
+            "width": 124,
+            "xoff": -49,
+            "yoff": -154
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10636,
+        "candidates": [
+          {
+            "attr_sha256": "38e1000f078d1664d7c3a76b5abec20d20bb6c640fc0f86678259526b7161447",
+            "bitmapno": 240606,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 172,
+            "index": 240606,
+            "indexed_png_readback": true,
+            "indices_sha256": "f066154641441259cd15ebf6f95da57a4835c705a1667877af5dedcf01d568fa",
+            "png_sha256": "d95d9826c6f8ece807d2355ea7d33831472c754a9acf2ded23f316e958eb467b",
+            "rd_sha256": "76f0ac5f8db0d42839cb10548aea50daf2e7f37ad0d85ad68f94dff0d9e57443",
+            "record_sha256": "ab845bcd4ff794900edd54e09db23fad1e04e1ea1c54b45a2ecdf9a9ed76bf73",
+            "width": 124,
+            "xoff": -71,
+            "yoff": -153
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10637,
+        "candidates": [
+          {
+            "attr_sha256": "5626d9dd27f58f273e73a08518380e5287a1d1a9d3c25f16dfbe9d458ef959e0",
+            "bitmapno": 240607,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 156,
+            "index": 240607,
+            "indexed_png_readback": true,
+            "indices_sha256": "3473bcaafc54725a675b6dfb7b76d77fc404dfd0f1f13c0c86dbb3485467e0a1",
+            "png_sha256": "55afbf7b74573a843350b09d60f58a78d97e9ff30925a23fb801928299e8df9a",
+            "rd_sha256": "faf3093c44f024908d0c1b567f8859a3030684c8d27bbbc5070097d6215c5254",
+            "record_sha256": "6eab858bb234b757dcdeca5a12a8ab5c45dc150fbc9b6415f907a0c6a11eeb47",
+            "width": 172,
+            "xoff": -112,
+            "yoff": -139
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10638,
+        "candidates": [
+          {
+            "attr_sha256": "90dd288499729c814f4c690e123b4575a789f19a0329d3e64c3c8ac1748db69f",
+            "bitmapno": 240608,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 154,
+            "index": 240608,
+            "indexed_png_readback": true,
+            "indices_sha256": "e45aab8abfca26112981cbbfeeba1ead772bcb77ce0d4de2a3e4e7367328961a",
+            "png_sha256": "93230c8940b3fb11197178d966ad23456669acdca4d9fe475b753bd91de266d6",
+            "rd_sha256": "a9e564c889d0c86c83d84c11fb1f015ab50e1294614fca7a0f46dd3be07a9006",
+            "record_sha256": "2a4ea5efa682a275f081ebf6b41dd18c8f80b57828110901e58af906f95541be",
+            "width": 184,
+            "xoff": -72,
+            "yoff": -140
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10650,
+        "candidates": [
+          {
+            "attr_sha256": "6f6ecb0cac5cff7f2c5bfb4cfead69b35ceeeefa4bb78a155d7cda5d1d71a778",
+            "bitmapno": 240609,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 77,
+            "index": 240609,
+            "indexed_png_readback": true,
+            "indices_sha256": "9bda8d202772feb8d8dd298a46f2862924ea9b3093d346c5fb50325c40815fbf",
+            "png_sha256": "c5a4e928201fb10616c73b12bf121660af8849a4712b488a6f0b0d425f0b0f6b",
+            "rd_sha256": "ce7ffdf6de510c7a6cde57823005c078284f026cf447ea991b5282544ea4b56d",
+            "record_sha256": "49b33957dc96e3ba70f1e42660411724231cfdfeafeb755b30f8762d1c359041",
+            "width": 72,
+            "xoff": -33,
+            "yoff": -45
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10651,
+        "candidates": [
+          {
+            "attr_sha256": "edeba59669d2b12b7cfcc2a822a4fa3ae5576325c6c89e821c19a28a5972626f",
+            "bitmapno": 240610,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 80,
+            "index": 240610,
+            "indexed_png_readback": true,
+            "indices_sha256": "70f37d1cdfd8a15c3c913ec3fe84afef69e7acfdfb883a72148358f165d83de6",
+            "png_sha256": "c96e4627f694ae07e16bc5efd6c3fc4bae8762668865e44316ad2485261d96d3",
+            "rd_sha256": "f0e58e6f5dfbd18b72c4132daa20758010c9228ac0d31bfe766a88a962b5017a",
+            "record_sha256": "6458286af9bd350a2be83051e99d9011ef0eef9948c2e61f901b8599ca9f597f",
+            "width": 76,
+            "xoff": -32,
+            "yoff": -48
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10652,
+        "candidates": [
+          {
+            "attr_sha256": "c5b1f409603e89e073fafdd6290e016307c742a338f39e98567375c3d598d4ce",
+            "bitmapno": 240611,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 76,
+            "index": 240611,
+            "indexed_png_readback": true,
+            "indices_sha256": "da039c483658d1a081095b73f4ea1d3284dbe22a7fc05e49b58622a4ba754bd1",
+            "png_sha256": "54e76742423bb71427981654787150627e772434c74359600f3d04aaf4c485c1",
+            "rd_sha256": "5fbe08b3aecc150a053c5c471e2e33444127094e9fcf6d613050b339e734173e",
+            "record_sha256": "3e216edc2b50eda6d5e22aff1e1dee57d7cf16c4f61b62afb7f473dcc1a1be73",
+            "width": 68,
+            "xoff": -32,
+            "yoff": -47
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10653,
+        "candidates": [
+          {
+            "attr_sha256": "bfb31c302f37de140068399ae38832cee5618dae43c0f9b25acecf74bc1e77d9",
+            "bitmapno": 240612,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 78,
+            "index": 240612,
+            "indexed_png_readback": true,
+            "indices_sha256": "a505f5a0f017d7bc7fde5c6b2e4b2167238b6f923f11b663f04ae087a904ea22",
+            "png_sha256": "939c3478d48ee622c60347392cfee552d2511a350a8df1e4adbd169f4bb7780e",
+            "rd_sha256": "3b330c1705fd42f7dbf23e1dd0338d4bafed22def215d49fd742d8d86b7c8d3d",
+            "record_sha256": "543d04624051d49b7ca57ae554f6315d06e1e46d88a8362682b2407d84993d7a",
+            "width": 72,
+            "xoff": -32,
+            "yoff": -47
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10654,
+        "candidates": [
+          {
+            "attr_sha256": "9daa0babbf104005c587c1faa0746d693c631ff1717290b2fd99a1f582f845f1",
+            "bitmapno": 240613,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 80,
+            "index": 240613,
+            "indexed_png_readback": true,
+            "indices_sha256": "e35cb8aa9232623f46a4c1db7de3deffd21c0cb97e1fa19b3fc658b968b60efa",
+            "png_sha256": "7700accbe54d4cd73fd9a36b22446d43aa2b1d435b14001ba8cfabcaef406b50",
+            "rd_sha256": "a7ae1e5e646940b07ec408f2477bcc4c618caf39189138209f2e4c09639fabdd",
+            "record_sha256": "219290f0704aa33e7b1b029e4837cae3d42cd015fcc599d5bc21b02a373da4ce",
+            "width": 72,
+            "xoff": -31,
+            "yoff": -45
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10667,
+        "candidates": [
+          {
+            "attr_sha256": "f051c86d28c305744ca62dfb5ba456fa2149da4530a33ea314b38212c6716fd4",
+            "bitmapno": 240621,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 102,
+            "index": 240621,
+            "indexed_png_readback": true,
+            "indices_sha256": "1e069da3820a04ae9cd8992c0b4ffe06178fa78bd3325fecce916567780545e2",
+            "png_sha256": "dbd08981bf06c30aae435039e28363a2cc8a2a7d619543a4d35ff6407fb2746c",
+            "rd_sha256": "447c6d1ac38489002f4e9c05cf949923b959b8fb16a4b8e8cc8ae9fb80b03671",
+            "record_sha256": "d966c7dd251c979dcb511850af2f189b8d25b532587dead47661e60f5241f49c",
+            "width": 68,
+            "xoff": -34,
+            "yoff": -86
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10676,
+        "candidates": [
+          {
+            "attr_sha256": "955566c80ba2830b4dd6e8dfa59cf6655f10e3649c836259c84253f6cf1b4068",
+            "bitmapno": 240630,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 562,
+            "index": 240630,
+            "indexed_png_readback": true,
+            "indices_sha256": "d0d92550b9ace409356c88a54bfb696140c1be6d0f2821f109a1d013e9de1f2e",
+            "png_sha256": "5a713189945774bcebc677b6d176b8bbd96d68e6034b798fc137acdfd13ae26f",
+            "rd_sha256": "07a6fae60f900de7fe04e01153c8ab6f744f6150b4d02a14d62789a0b63c8bfd",
+            "record_sha256": "1055aa1a5398458ecdcb7597f2d4a5afdf0f18ce928b3b8082b2cffcdbb3f7a9",
+            "width": 268,
+            "xoff": -129,
+            "yoff": -528
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10677,
+        "candidates": [
+          {
+            "attr_sha256": "d76125a31bece909812805f056e4301f07a770860ee472678f8dcc7e84643cb3",
+            "bitmapno": 240631,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 404,
+            "index": 240631,
+            "indexed_png_readback": true,
+            "indices_sha256": "7779ea554af68429b623de9de8f3f6153cdddde2019d51a1a63cf3cf7afe7b92",
+            "png_sha256": "77ce3ed9e791e32beaed85058f59f93120092c8fff0606470ca94ada73b6f64e",
+            "rd_sha256": "b797fb01fa8503292571606697166dfe7138101cc6e2ede8265393f6a03990cd",
+            "record_sha256": "cefd49c13cdbf5bb26f217e93dfce3b07c6af5b8b8ea1507a5eec915013b7523",
+            "width": 216,
+            "xoff": -112,
+            "yoff": -361
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10678,
+        "candidates": [
+          {
+            "attr_sha256": "afad9c77767cfe4311ef88ceadf8f22b2a9258ca00fadfa7f166c0d833ab1ba8",
+            "bitmapno": 240632,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 354,
+            "index": 240632,
+            "indexed_png_readback": true,
+            "indices_sha256": "319f105747c978a31c144f826e778fb221abbf2c0a1900f1e5099221c53457f8",
+            "png_sha256": "7296b5d9f421133f7c8c260a98adada54adf7b852d1531ca03137856a186a2eb",
+            "rd_sha256": "5f93cdadff1cc865b2a0c15b2bda51356c9fa9bf5c6f684cdc7140fe2c28dbd5",
+            "record_sha256": "128aa16ab52b9b1df61d63cf0c1db8a8a2edec331568bdad51e8c8d5c37e3bc3",
+            "width": 208,
+            "xoff": -107,
+            "yoff": -308
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10679,
+        "candidates": [
+          {
+            "attr_sha256": "35d34fec3d3844c3056d4d729ae49c3ca80a3f37025ce08446facee8947b0022",
+            "bitmapno": 240633,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 307,
+            "index": 240633,
+            "indexed_png_readback": true,
+            "indices_sha256": "8fc75f8fbc70545870de394dda21203a115b253c3f2767573cf5a16e8c38bd1a",
+            "png_sha256": "8d4ca11f6d223dfba6cd79456bad5e5813ab811fa81bf2f2f1a4cbe02fd9091b",
+            "rd_sha256": "1b9e0cccac411bf83758168e4184c079dcea0279af54d33869f6e394ae96e22f",
+            "record_sha256": "8c21f604c8d6d39e44a54781088cfebf110c1ad64466d8fa3a237544b7e20069",
+            "width": 196,
+            "xoff": -104,
+            "yoff": -258
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10680,
+        "candidates": [
+          {
+            "attr_sha256": "5cf1089207b4fc1b85ace54d4d0288106f48a688ebd89b1597efc685badd48f9",
+            "bitmapno": 240634,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 213,
+            "index": 240634,
+            "indexed_png_readback": true,
+            "indices_sha256": "daf68c2be62b170d9be7e7dabc11b5c0fa302334b09851195104d02ea1f31c9e",
+            "png_sha256": "420cf22daeb6a21fa87eafbfb1aef3d3c141d0c33a5b2d1439d4cb0f67d53f46",
+            "rd_sha256": "6d7eb2719790868b4bc43046fba38ea9573f12710b8daa3bc929ba42dc859cc7",
+            "record_sha256": "3b7ae473a156cf279aed1f2504d9b0575f64ad4546f192950c0d80c4381982d6",
+            "width": 164,
+            "xoff": -88,
+            "yoff": -164
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10681,
+        "candidates": [
+          {
+            "attr_sha256": "cb242cd52f94f45555539594ac8d11580ca65a2c48372c94b45d81ee1d3db770",
+            "bitmapno": 240635,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 77,
+            "index": 240635,
+            "indexed_png_readback": true,
+            "indices_sha256": "35cbfb3ecc2e64f902dd5b22e1e5c56b1e2196044915e6d824881203bd454ddf",
+            "png_sha256": "6e8ba5c0967224f20d06c0bef494beec67d3ac9fddba79d9b0f058cc48da746e",
+            "rd_sha256": "a513e3ed4c03323cee7e4468c91fc8775d4189d9baf2ad9f3af0c5f757d95585",
+            "record_sha256": "39c4e74829dd9044961601c669abeaac06c6922e50a8a6b3ba1c3d42634ac817",
+            "width": 96,
+            "xoff": -44,
+            "yoff": -63
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10682,
+        "candidates": [
+          {
+            "attr_sha256": "6759682dd36c2a8bda65e8f40549460579193a4b542772247f4e3018d742fe73",
+            "bitmapno": 240636,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 77,
+            "index": 240636,
+            "indexed_png_readback": true,
+            "indices_sha256": "43264b98b6a77655ec6a657095b0c3b5b613a9aada68e2b737fb60323642fc43",
+            "png_sha256": "96646de85be429cdf3b271fe453bd57a8a68816aedfccf657930fd7f7b50f516",
+            "rd_sha256": "3eb42de2a8190b100d2698aa19d93f0a4cf46f23d5b8765cdcd7d710e3600f17",
+            "record_sha256": "eefaf19f80fa521265fa9ab2442fed39efea7c5f36c71a11f118fb57311748b7",
+            "width": 96,
+            "xoff": -50,
+            "yoff": -62
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10683,
+        "candidates": [
+          {
+            "attr_sha256": "04cc9649242d443ba16e3f3a344bb76ddb6e48bcc387b7cc14606fd0610c70d9",
+            "bitmapno": 240637,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 76,
+            "index": 240637,
+            "indexed_png_readback": true,
+            "indices_sha256": "0a9002c8cbbfce72f16fa6b7a56a54b700b9e317c51c7a67f9d1c7fcca61dfcc",
+            "png_sha256": "aaba4f57124bb4476f6bdaa8756000730861a60d6642716c41025e162c921cc2",
+            "rd_sha256": "7eaefe9a7a88cb15846967eadecf72328076a5b0afbaf6f70627ba6b91616056",
+            "record_sha256": "e803c8648aa60c6eed0b0a69091841674b999e5f48eb02e128b1cfb81b93787a",
+            "width": 96,
+            "xoff": -49,
+            "yoff": -62
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10684,
+        "candidates": [
+          {
+            "attr_sha256": "e64e0dacb62965622d8e9e70733dd4b8df709bfdf766f47e2a1b053ad08bef6f",
+            "bitmapno": 240638,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 78,
+            "index": 240638,
+            "indexed_png_readback": true,
+            "indices_sha256": "312263f808cd342091bcf7395c54c92baef09e695052722c3536ee78cf594f59",
+            "png_sha256": "72cd0f556f26b84e786394723d20a87313e026fe4cac64444b108f0872c87050",
+            "rd_sha256": "56ecaa3397d6e44e577fc64813db606489352e1dfa47c0d2277104e93b144bad",
+            "record_sha256": "3e103b3b4401b14670159c649e249081364750b429ada05c27bfbadb6f5fbfed",
+            "width": 96,
+            "xoff": -44,
+            "yoff": -63
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10685,
+        "candidates": [
+          {
+            "attr_sha256": "3344f723eaa2e0ce4f8b51478f92f946e4c26a9771fa77de9bac8a79a3ea709e",
+            "bitmapno": 240639,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 75,
+            "index": 240639,
+            "indexed_png_readback": true,
+            "indices_sha256": "1a7f7aad59872a0c6a48d0bb340af48c9a384256e7e99a4e105b25f4425ac510",
+            "png_sha256": "3c6a5ee0dd32abb6dcb5330cb2ddf2f20d22fd94c5ac32ebbd263fc29c0ef151",
+            "rd_sha256": "abdd5c5fa922be6c35b5e2ade0df7cd721432879beb6a574f80a4919c60f84c0",
+            "record_sha256": "8046c16ccbcbd16d97df6e8d2a71cdf40371f5c5ba6dcc030dcd9fecd7520a22",
+            "width": 88,
+            "xoff": -35,
+            "yoff": -59
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10686,
+        "candidates": [
+          {
+            "attr_sha256": "d800added96ef4df5af07a45b7018719b51704e472319b6aa7120e09c941a9cc",
+            "bitmapno": 240640,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 87,
+            "index": 240640,
+            "indexed_png_readback": true,
+            "indices_sha256": "b2a185fe70b8e9c566aab6eaa57068ed95416384b9ca79f61ab382fa4f7717dd",
+            "png_sha256": "145aa01b585ae05507bfcaba2c7322034f7ba70d9ffad12e9953b002cfb821ad",
+            "rd_sha256": "25038b07e4eb0a0172302b040390881cdf3be42795472a3168575299da3a27be",
+            "record_sha256": "783692ebcb3313db3d735beeff887ab6ad131d0fc2c27c44648f75f02d693b5f",
+            "width": 84,
+            "xoff": -40,
+            "yoff": -66
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10688,
+        "candidates": [
+          {
+            "attr_sha256": "a13b874af5836deb6d31f01441099fbf850e77c51db6467206d56c8b9086a5a6",
+            "bitmapno": 240642,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 88,
+            "index": 240642,
+            "indexed_png_readback": true,
+            "indices_sha256": "f0c0edc3289ec1067f7fedcedf85beee0f836e754dae0be82a4dcf6a005961f0",
+            "png_sha256": "4b2978b3373e0e73ba81060a3464f4b7a0930f09094e7415204004b07bbba5da",
+            "rd_sha256": "c2f6e14cb25abcd592a0e68e186bd71b070362d7c90b117fe53d21c2a388732f",
+            "record_sha256": "5ae389661b754d7594cf7784d4af4badbd7abe2ea0ba92f549322d52aaac22fb",
+            "width": 84,
+            "xoff": -42,
+            "yoff": -67
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10775,
+        "candidates": [
+          {
+            "attr_sha256": "c567d229c91f9984e1b28781e61f8b0fd57df8626126844773846886dee12be4",
+            "bitmapno": 240505,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 214,
+            "index": 240505,
+            "indexed_png_readback": true,
+            "indices_sha256": "4fa7aac9e74d06f817bf46b9c11956b7129c1027125ca257d66b02921d544f97",
+            "png_sha256": "b1c37403bc2fb3cadc7bdd77ad92b653c126426b0c0056ee06374480f19895bb",
+            "rd_sha256": "f08e888f912f31efc91bc02e7444c90e92365a3098f7d2cdfd4bb5ab57afc172",
+            "record_sha256": "5a52406eb078f08b3ebeccb995e2c65a2ec1e77b7d9b743b5361443e3a839318",
+            "width": 224,
+            "xoff": -126,
+            "yoff": -189
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10776,
+        "candidates": [
+          {
+            "attr_sha256": "cde1a8de28f1d5c2b3c138e0ea569bf2d9e6cf9759e79795c72f464e2f5dac3d",
+            "bitmapno": 240506,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 208,
+            "index": 240506,
+            "indexed_png_readback": true,
+            "indices_sha256": "90f7822ee2dfa4954ba22de02d5351f36e3110b9784f623df257ad610a3dd7e5",
+            "png_sha256": "5b3289f4c8248abfbf9cb43b7c8279958073b7ac50da38239d6730d520519676",
+            "rd_sha256": "060ef7b85b6389de64bc2edb514add555bdd64915bcea9ffbf37a40ef02f039c",
+            "record_sha256": "ffdc52526ac3896198d415a70a02824aeac7e4455a9558cb6c79152bc262437c",
+            "width": 224,
+            "xoff": -96,
+            "yoff": -183
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10778,
+        "candidates": [
+          {
+            "attr_sha256": "874be86b511b79ead176d4d6f40254665ad2fc3ca92838bf7f2a3a831fea4e55",
+            "bitmapno": 240508,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 633,
+            "index": 240508,
+            "indexed_png_readback": true,
+            "indices_sha256": "965ef2d1aad2035927d621f23ae7583b7aa14f6cbc1fae532114a67cb7bcb128",
+            "png_sha256": "f7b5889a46789c1677b9ea36f52911585a6255ae8eec3e3457296675cf23aeca",
+            "rd_sha256": "e91cddb0a8a4d9f4064e5de164882cec1f2525c97e09788120499cc2be2f1dcb",
+            "record_sha256": "c6a133395cd40ea9a3d763f9d58e8c99749421609779c1d9c65af9e24a3bbd24",
+            "width": 608,
+            "xoff": -288,
+            "yoff": -611
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10779,
+        "candidates": [
+          {
+            "attr_sha256": "2f7108eb913fe58d09e7dadc08f58cf516475454f5cd18d58c8ffd6283dd613c",
+            "bitmapno": 240509,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 195,
+            "index": 240509,
+            "indexed_png_readback": true,
+            "indices_sha256": "34c2ecdf0aea373a93d4d5d0a680d1dc8bcbe4f95bbd29806e6ffcdb27bc3821",
+            "png_sha256": "fa93404a15ceeadf93c9bc5c547be6f9a532d25e5a2945da66121551d907369a",
+            "rd_sha256": "7021ce405083a857ba2a4d14fd6e485f59bd8bac831fcc704c5d7d08cb6b79b1",
+            "record_sha256": "4d3b634ea33d73a3b90c6d4c9728d1341433084a00091e25c735268d3762f6b4",
+            "width": 228,
+            "xoff": -98,
+            "yoff": -170
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10780,
+        "candidates": [
+          {
+            "attr_sha256": "0eb811db7b3c97580242ef1e070721725f606dd7fdfbaef77cc53e9e25ba0477",
+            "bitmapno": 240510,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 205,
+            "index": 240510,
+            "indexed_png_readback": true,
+            "indices_sha256": "2f9e71d1446597fd28dbaae593448958fa35c7c2293e54ceee278dea0179bf1b",
+            "png_sha256": "ccc1408c370457c58507d585f6f5e791172ab3b040c355f711e870f365d28dba",
+            "rd_sha256": "f7cedfd0eb84c4c94e12a5b35820c34cae48c1d6b1df8b8254cd0cc769b495c2",
+            "record_sha256": "9f9d06ea76fc39700c8cc08c8ccab795f8b9aa2e2a5ad30da8ed774bee91e7cd",
+            "width": 224,
+            "xoff": -126,
+            "yoff": -180
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10781,
+        "candidates": [
+          {
+            "attr_sha256": "2928cb3e6c618ebc5d84d7632eb82912d39a0119d6edc9b401909900d49c0380",
+            "bitmapno": 240511,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 230,
+            "index": 240511,
+            "indexed_png_readback": true,
+            "indices_sha256": "a1702179969b4173b84d57291a04886bc3a9ff7bbd885469f8f1a41e0258342d",
+            "png_sha256": "3b2dec7d8263d233ad0c6d4727dfde828b3e02f78d3aa0c08a124142f40d97c6",
+            "rd_sha256": "8efef36222725918645ee01220258442e27a2067a5b99c06506788544b576efd",
+            "record_sha256": "512589e324cb815091b94f9c9a13993e93108c7fb602e0136189ac7cd0f0862d",
+            "width": 224,
+            "xoff": -127,
+            "yoff": -206
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10782,
+        "candidates": [
+          {
+            "attr_sha256": "ced3a5426556da86e3078eec4eca962e0785af821ba6c9f89b401a7ac051d8bb",
+            "bitmapno": 240512,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 191,
+            "index": 240512,
+            "indexed_png_readback": true,
+            "indices_sha256": "a4f44c61ff062c946954f3ef5967a62bfadc6de8f5d771ed936cbfe3d664023a",
+            "png_sha256": "eb62ee77d1df7a77c91d0d8d8b4cde3d7e8896d539b0740087f6c895755c5256",
+            "rd_sha256": "30d42a4412ae7bd4b606d9c766b71ff1db85ac4acf918442d259f7d9ded8e423",
+            "record_sha256": "af0dce29ee2021a21e2e4a8bc3ee6feb843b1b8caead7152d49a2d68f4949182",
+            "width": 224,
+            "xoff": -96,
+            "yoff": -166
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10783,
+        "candidates": [
+          {
+            "attr_sha256": "8a0db48caaecbbd3335356bf3230bb6e0525a09ef43a1569f549b3d365a3b08d",
+            "bitmapno": 240513,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 211,
+            "index": 240513,
+            "indexed_png_readback": true,
+            "indices_sha256": "2edf843cbc319f7adab5fb8bca5f77abd3e3f6f3993a4fe4dea1effaf332e4fb",
+            "png_sha256": "96d6addd22b7c6ccb8d1bcb62e24e6348c2c21ae195021d6d7e82e6cd2732d48",
+            "rd_sha256": "fc81a048d940b5a5001cb07f4f1231a8f3264915a06c49491b88ee8f3070f1be",
+            "record_sha256": "607d853f69cd23b78058a499687f11e4bb2654e050d955497d4e78000b2ede82",
+            "width": 256,
+            "xoff": -127,
+            "yoff": -187
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10784,
+        "candidates": [
+          {
+            "attr_sha256": "2a64bc5d59f77773efc74fe10e754aea8ac2741868e875d6dcb951228dc1fa1b",
+            "bitmapno": 240514,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 231,
+            "index": 240514,
+            "indexed_png_readback": true,
+            "indices_sha256": "c3a4e9dbe344ca30508a7c48859e40a63b6c59ff48a8b5cdde363a37494f3979",
+            "png_sha256": "22f8360d2e5e57713a50552b7f093b8fc616f36039138aec40ebc2761f59c6f7",
+            "rd_sha256": "a54a80f09b3c73fd922eb6d80f116df2bd654189b506ac119c8521a095a4a1b2",
+            "record_sha256": "380b930a6ae71a6c32fc877f603c907ec8fedf13ce66eba161e4d435a6dd1ec5",
+            "width": 304,
+            "xoff": -149,
+            "yoff": -207
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10785,
+        "candidates": [
+          {
+            "attr_sha256": "699232eacd4c42fef1099defc5a2d4a52f71be20149e95a2ffe78d75c18f8235",
+            "bitmapno": 240515,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 214,
+            "index": 240515,
+            "indexed_png_readback": true,
+            "indices_sha256": "e8eeaaf0c0af8d292863f2a0e0aa605a9a37a8f8bcfedd5840283a9974d0ed9f",
+            "png_sha256": "5a916efeb7998fa10cea57cae8f73541fc2f8e0de5872fbb2f40d6f5567ff3b9",
+            "rd_sha256": "110c378d36386f198e95273bc648eb3efa1ee01517a43166184da8d51abd4c13",
+            "record_sha256": "c0fdfb4b4b292ca86271985ad2f7825c447399c6e4771cecd00f2815d5fe3dd2",
+            "width": 228,
+            "xoff": -126,
+            "yoff": -189
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10786,
+        "candidates": [
+          {
+            "attr_sha256": "4bf5f89eecd14ae59841918f96b0ee85f44d5b302d4541212cf7357503d19270",
+            "bitmapno": 240516,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 214,
+            "index": 240516,
+            "indexed_png_readback": true,
+            "indices_sha256": "bb80f57dda1b92354d5b5b1eff42f7c3549852170500f641eee3552787f1ca50",
+            "png_sha256": "f9ac688451d9d0a0a1e3773fc1170ca92aa072ece8a004622d055c6a5dadf16e",
+            "rd_sha256": "7c7b159738431e3a94fb6a753becffde262e0df4efa4b80c5047a7b6b770fce6",
+            "record_sha256": "1a8f0338aae4ba4c6cb4794ed6d234cf7570f2b0cfdaa064b08169fa5ba54bd9",
+            "width": 224,
+            "xoff": -97,
+            "yoff": -189
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10810,
+        "candidates": [
+          {
+            "attr_sha256": "bfea01a8453a3e33653f42e4ca694495927033ab30bd461c2cca9e2044a46776",
+            "bitmapno": 243923,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 62,
+            "index": 243923,
+            "indexed_png_readback": true,
+            "indices_sha256": "f2e7934f4baeff99e688350a1e4b2e681831292a6a434f246401b8f87f9b07fe",
+            "png_sha256": "4374b168a0f16caae107f6b0a8ccb90345fb3f15e6426e2e2e37d7581f5181ca",
+            "rd_sha256": "63b3cdeb6173155fa07142a7c78de0ec2d08b201d8179213c68d72c35c0004f2",
+            "record_sha256": "26a7b24992dfd88cac08a181bf2bc5905d2aa42b5d34191ffbda15ecb891fc7c",
+            "width": 64,
+            "xoff": -29,
+            "yoff": -40
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10811,
+        "candidates": [
+          {
+            "attr_sha256": "1280d1b2c1acdb9ae209c079b892a502639cecea0b5bbd1d4c6b70630b419b0e",
+            "bitmapno": 243924,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 60,
+            "index": 243924,
+            "indexed_png_readback": true,
+            "indices_sha256": "0e18e1a975b182b3c35da379f5536ebbf7ef8a6d7f3ca13272fc9f3934b8d426",
+            "png_sha256": "f8b6ef002b9b0a512b3ba3bc999b73b4a4939ebeeda108792316cb5b6160ca9f",
+            "rd_sha256": "34f08a2eb421a00bacc07ffe1a2e0bc1f91e92d66ff03f9cfd47ae812e4e7ce7",
+            "record_sha256": "8ca6fc6dfee0baff7f09720f1f9071c5c95bce353e9a2d31d1759a7f990e870e",
+            "width": 68,
+            "xoff": -32,
+            "yoff": -46
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10816,
+        "candidates": [
+          {
+            "attr_sha256": "c4e7a6f424c382e42bef166c5a4a5b0ef7850358820df6f9c060852f59103302",
+            "bitmapno": 243929,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 64,
+            "index": 243929,
+            "indexed_png_readback": true,
+            "indices_sha256": "ab10092a87539a3acef251c9b4dad4fef97c02107ba9b0f3c702fd2f951167b1",
+            "png_sha256": "d463acf74d8587d2abb57bb8308c44e3f92fa3dfc7b96e8f5aad2207293b66da",
+            "rd_sha256": "a283ac626ed061778d77a04042c368431a64aab40eef4c0a1519392ac0526058",
+            "record_sha256": "2c8fb37bbd1fd4352122145ea9510126d48bac0598540f6acaeae64c67539c7c",
+            "width": 72,
+            "xoff": -35,
+            "yoff": -48
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10836,
+        "candidates": [
+          {
+            "attr_sha256": "7c72fb756eefd450af8892911396f7f814063c5ca636cf1fbd6690dfcf9b5bf7",
+            "bitmapno": 243953,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 408,
+            "index": 243953,
+            "indexed_png_readback": true,
+            "indices_sha256": "85f8f92f229ce1735873e91aa8b40f2abd92700c1cde0cacb749b986a9dac1c2",
+            "png_sha256": "263d5a809806c7dcd94cc1d2a614b0040077ec8ec787930054090e99e62f9259",
+            "rd_sha256": "ab6fb3707cbae25f3d04e76c5c93b68bd094c7e6a1602880d924c3d441ac4dd2",
+            "record_sha256": "277491ba559b60c76353f4c476f5cbde35af07e5697ba9cd1650a335f89abe11",
+            "width": 496,
+            "xoff": -254,
+            "yoff": -414
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10837,
+        "candidates": [
+          {
+            "attr_sha256": "6587ed0c35f63ba48de9373b65256b5ee94ddac37c679cd96784be7667fa35d2",
+            "bitmapno": 243954,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 393,
+            "index": 243954,
+            "indexed_png_readback": true,
+            "indices_sha256": "45cb362c5555215ffc8b5d7f2e2ae17d6aca95b63e690896b046eddf09199c9b",
+            "png_sha256": "cf65d0a06b145c4026bec4f0bea7844d5d8851870e2b61c3b7244697c25045e7",
+            "rd_sha256": "3f5a19864f1fe3285a1313162f8388a26be0dc2f3b94341e539c171097465057",
+            "record_sha256": "ab0eae9801885a7d0cf8e8e7ca7586f00bf3dd2c625dfaf2d396836f82e40d85",
+            "width": 592,
+            "xoff": -307,
+            "yoff": -407
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10841,
+        "candidates": [
+          {
+            "attr_sha256": "67c546eeebb92dc58c7e192af09eed232f5569a957f74657c680ac0cc48165ca",
+            "bitmapno": 243958,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 398,
+            "index": 243958,
+            "indexed_png_readback": true,
+            "indices_sha256": "de9026a7456f00111957e3ac66b387a8c94fc2aa3794ee3cc636a23aea44272d",
+            "png_sha256": "72108208f697c9b534a9d0195af31c7752e0a8945a0f2636bcf3af2211264478",
+            "rd_sha256": "a4943ea3d9c5792c5ef7de91948a17dca322eaa8e4fc2962d59854d5ec2aacdf",
+            "record_sha256": "7351a82c487d0822ef55e6f3fff0c9096a4bb623db45728fc149f1ad17cb16fd",
+            "width": 440,
+            "xoff": -244,
+            "yoff": -401
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10842,
+        "candidates": [
+          {
+            "attr_sha256": "a17ad91eac17b999072a38e7ec8b97b511febaeb36467a49c1b4c6da93fd4fe9",
+            "bitmapno": 243959,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 412,
+            "index": 243959,
+            "indexed_png_readback": true,
+            "indices_sha256": "f1735e41e3c1bea3614e3f1ee3407dee60160dd1c5ef6f5a60dd65335c3ce8f7",
+            "png_sha256": "860ca21e6d8e551a2d171a838eb78160e5a017a784dc817ffc09ce2953c75ec1",
+            "rd_sha256": "f5ed907432f88be31caf938bc93004e4917cfcec9b6c056e21aa6fe3b81079ff",
+            "record_sha256": "e36b77f84a9fc211d7643946c7a4970abaafcd0def128096630e98c6edc6f206",
+            "width": 408,
+            "xoff": -197,
+            "yoff": -400
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10843,
+        "candidates": [
+          {
+            "attr_sha256": "e84f0b82efa0e2795178d2c89f65bdac68197877c70623acdfaca9915b60b2e2",
+            "bitmapno": 243960,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 268,
+            "index": 243960,
+            "indexed_png_readback": true,
+            "indices_sha256": "78eafb6467a9fec0127ad037b81aa5f294d589eed35fabf3e2370a764297bd37",
+            "png_sha256": "34f59074a065e451e748068605b6712730541a067d33c2bdbc201ebe57d582b6",
+            "rd_sha256": "7bf19e9b567b7a8bf26424b889a1cb126d0602e5651c814a6198d305054aaced",
+            "record_sha256": "38a0fc437d0c1648473db727f5272ac46614171c22d5d9aafb78ef54690cd20e",
+            "width": 416,
+            "xoff": -200,
+            "yoff": -252
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10844,
+        "candidates": [
+          {
+            "attr_sha256": "663e9d2a081a0b3461a1a3b358270cd64eea328aa5df77bcb4bc07cb59375dd4",
+            "bitmapno": 243961,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 305,
+            "index": 243961,
+            "indexed_png_readback": true,
+            "indices_sha256": "a6c03c1026972e4393012118619986fdc02f65d7706bf202dfc595036c9df373",
+            "png_sha256": "119dea765dc393482373bbebb6b7bbbdcee9b80cf9c0c5daae5d433b8da887e7",
+            "rd_sha256": "7a3e3e834f506cda38584c2dcdd2bb6ae6ec05d2a398c3862d10c012df821094",
+            "record_sha256": "24397a6ba340e7af8fb0a4f2ce78917849423f9f91bd6b9fd66f133520b664e8",
+            "width": 428,
+            "xoff": -265,
+            "yoff": -299
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10845,
+        "candidates": [
+          {
+            "attr_sha256": "188b31f07abf80d588f79b84f3cad3a69b5665bc85155545590b9f8ee500ebcf",
+            "bitmapno": 243962,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 305,
+            "index": 243962,
+            "indexed_png_readback": true,
+            "indices_sha256": "c8ede4284fbaae269affc1eaed76db853f40af16c2efceab2340d40d5f955681",
+            "png_sha256": "d9f2b024135adb59c230cef772813e4cd3aaa972f3d3587267624632152b25d5",
+            "rd_sha256": "14f0bdbc12b4a19dbf193591a1d265c99292b30cdb8300edf8f18115d285d959",
+            "record_sha256": "a4beac0a8f0ecbbf6fb15c4f77cd8e25c30fbad7bd45bca1991fb70eaa4ed836",
+            "width": 400,
+            "xoff": -191,
+            "yoff": -301
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10846,
+        "candidates": [
+          {
+            "attr_sha256": "fae9b2aefa8e47d7942cc839be7482924171e460bb17148619cc8b3e03bd7b62",
+            "bitmapno": 243963,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 308,
+            "index": 243963,
+            "indexed_png_readback": true,
+            "indices_sha256": "3e818ead3f34ae8d28a6ca5c23b97c3a8fc96bc7c236bd436ebb8613d2d4efc0",
+            "png_sha256": "90851d133dfaa9f9dc0fb00ddd614b34e1325b40c09b93170e23fd50b5e07573",
+            "rd_sha256": "9fc29bae9bf134ebbd4b7afebb68866b20132fb56b951e1d29f9c58eeeddddb5",
+            "record_sha256": "967eb4757cb2b8a8e674db6093de1b9e5080779fa637eb3aee14f509c7e62c54",
+            "width": 444,
+            "xoff": -185,
+            "yoff": -302
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10847,
+        "candidates": [
+          {
+            "attr_sha256": "5654346bae567dd47c1cd4f6bded631468fa53a7fef1ee04efea20c40b51811e",
+            "bitmapno": 243964,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 360,
+            "index": 243964,
+            "indexed_png_readback": true,
+            "indices_sha256": "49feec0f0f7a784845e618a8fa07d619c5bc4f4fd4106f5448b6516def551b3f",
+            "png_sha256": "6417fa78903b1c25d6479eabc73de9dc3a31e724b33d4524032d0ea064bc3f2a",
+            "rd_sha256": "66addf9ca72ba1839533f8f58037ada28429afa6a7c99102eb8bbab698957c3d",
+            "record_sha256": "409ed6bf16379142cb9161fcf65a151ff7827d4496c2bb2607af6aba05617adf",
+            "width": 528,
+            "xoff": -328,
+            "yoff": -310
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10848,
+        "candidates": [
+          {
+            "attr_sha256": "05f3f485bc78b71c28f667dc63c8998254927739f98159252b967eddfce30e19",
+            "bitmapno": 243965,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 385,
+            "index": 243965,
+            "indexed_png_readback": true,
+            "indices_sha256": "1dde3453c20b1f86abe1ffa9bd2a3ba0bed8cf5fd6b77a110073152fd484390a",
+            "png_sha256": "d95e5f56c9e940d36fa9257bea59510e70032064a31d61cdd0428e5d181a2ac5",
+            "rd_sha256": "13d3b46875cc4f3889b376d1cc63073d95cee61fca603430842bd5a52f60e2e4",
+            "record_sha256": "539757a72172324ac2d5fd2153c2de728964987bdef7e309eb5d4ce97180d304",
+            "width": 532,
+            "xoff": -247,
+            "yoff": -401
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10849,
+        "candidates": [
+          {
+            "attr_sha256": "83c659b48c49bd7a97da4466b5b1ebcb56bb58cb127102f526b106ed55b51ff1",
+            "bitmapno": 243966,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 222,
+            "index": 243966,
+            "indexed_png_readback": true,
+            "indices_sha256": "b2276f1f99beca16222cf49a377c29aa03ff235b6c3c283a619326e56e5280c2",
+            "png_sha256": "691fa710e48aeec3c1dc98cd961810715f351f3d17632ae669179de2ceecdabb",
+            "rd_sha256": "6e03f15dd18d9716cf470510ed5142b27271561ceb6b81e043bed155d42e0b4a",
+            "record_sha256": "318d6e9f4747e5ab21993a4b42a5b91431536195be1ff24830d73c61270fff38",
+            "width": 164,
+            "xoff": -79,
+            "yoff": -198
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10850,
+        "candidates": [
+          {
+            "attr_sha256": "c51af4c19bc3a409a25ee0b48352fc57e90a92ea173823e6a3c5c850042c36dc",
+            "bitmapno": 243967,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 157,
+            "index": 243967,
+            "indexed_png_readback": true,
+            "indices_sha256": "9025ce8ed40d6ca06c85ff2fc08002154be654045c9e3aa139237108c566e961",
+            "png_sha256": "5d7501eb22fecbb1138a0441612a54e425cc2bf873d298f356cea6cd220aeb11",
+            "rd_sha256": "b7e97cfcd906043e7de1f5801b1c2de151b3ca457f6d800c407b4a54b94b22f2",
+            "record_sha256": "81e3cabaa4abd0426c1f30d1176e6a0a703cf4c177352a5abdd70c21af2b20a3",
+            "width": 120,
+            "xoff": -57,
+            "yoff": -135
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10851,
+        "candidates": [
+          {
+            "attr_sha256": "38805a12b08e460eae476e20f9cf0b15f57da81cc2d73983dd44eb96c8db4ab4",
+            "bitmapno": 243968,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 137,
+            "index": 243968,
+            "indexed_png_readback": true,
+            "indices_sha256": "325d62d9e12a130f82c61988c15d916b76347da033e29f812d53b9aa58ecf109",
+            "png_sha256": "d746ed96a9aa88e46c59b44837563c919755a1e8e3ef01d6b68db07e34a2618e",
+            "rd_sha256": "ca71b665ba16dc3170a0cd21f4721fb778f9ed119869ba25d750b02c53422181",
+            "record_sha256": "d3e2f06548c4d85169c7ee5610d02cbb35af106d229e5e157d91206f5ba78611",
+            "width": 116,
+            "xoff": -50,
+            "yoff": -112
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10852,
+        "candidates": [
+          {
+            "attr_sha256": "941625fe892cdad951172117589ccb2bc2f368968df970699bb0cdf22b593291",
+            "bitmapno": 243969,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 177,
+            "index": 243969,
+            "indexed_png_readback": true,
+            "indices_sha256": "bed7b58dce16ddf5d16fe9164a8d2d4d31e8ccd80fc1ede634ed49661a82ce4b",
+            "png_sha256": "28264fd7b8545d663c5fc4ee9322b14d0092485ec976a2f6ba207e61c29b663c",
+            "rd_sha256": "992da5c85369484a85e3939f6af161fc5e043e84633809bd712771aa785c632c",
+            "record_sha256": "beb9ba4d28368c6bb97cfd575fcf06e0a2d20667e80af41e2f6a87619c5a0a64",
+            "width": 136,
+            "xoff": -67,
+            "yoff": -148
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10853,
+        "candidates": [
+          {
+            "attr_sha256": "31631fcbfa453d69c511ddddbb10e18f14cb3ec00414b4c29a3a75b6b75f5587",
+            "bitmapno": 243970,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 207,
+            "index": 243970,
+            "indexed_png_readback": true,
+            "indices_sha256": "f3bf13cb4b3289887bddcbf514c81b72a737639be032c98dab1130d0226f8dec",
+            "png_sha256": "9d014b7c2c394ea4da5c8db60e80324ba3e34d1805640907a8fe357aa73d59c1",
+            "rd_sha256": "6c5d2d78aaa2f08ac141b462357e981af220f168ec321e503bce658cf33ba633",
+            "record_sha256": "ef611f7286c087a7cc334004ccc6770e831ac0f1cb8a15691383a35c75c5049a",
+            "width": 176,
+            "xoff": -90,
+            "yoff": -180
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10854,
+        "candidates": [
+          {
+            "attr_sha256": "b37285e2b9537fabcf888d12f45564bba47b18cee2a08fdca33fa8ebb7a8ccdc",
+            "bitmapno": 243971,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 213,
+            "index": 243971,
+            "indexed_png_readback": true,
+            "indices_sha256": "7045b6189ee68925d885075d2b89dc7150996dc85c6a485d5666ddbb5bf0c87d",
+            "png_sha256": "477e8322c5a6c1f1dc0bd4e9598fcab68b7caf467f763b765696d1e49eaf37a2",
+            "rd_sha256": "d803b90c7e406467c2c931a19b5d84fbdd27403059bce611c08e35be28287832",
+            "record_sha256": "1ee4779d66bf7d3e50165d8888d4a18bdb704bc1804ae3c793c7c47388d2b21f",
+            "width": 180,
+            "xoff": -94,
+            "yoff": -179
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10861,
+        "candidates": [
+          {
+            "attr_sha256": "54983ef471a261c92bed5a570c3b9540f2b6979a454db8700ca6618b00cca918",
+            "bitmapno": 244010,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 453,
+            "index": 244010,
+            "indexed_png_readback": true,
+            "indices_sha256": "87b097e9fe9d077c637514c296eb171c4dd14e6fa1916059809aee713d49bd22",
+            "png_sha256": "ded4c36e905e03efbcb2929f46822f4d299c26a01f7d07d07be2421e3491c905",
+            "rd_sha256": "cc6cdbc6c7a02d44d86c3ad3ab7c1247f09240d1ec0d337ab3299a18e70fe566",
+            "record_sha256": "613628ddc44021ecfa681748f9045856c633ce5c18a0ec757642fd74bb648ce2",
+            "width": 424,
+            "xoff": -185,
+            "yoff": -443
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10862,
+        "candidates": [
+          {
+            "attr_sha256": "b1b2164ec2b3d559b601c1215830421bb2c3611a4e9e6b646806ba671e8ac3b4",
+            "bitmapno": 244011,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 401,
+            "index": 244011,
+            "indexed_png_readback": true,
+            "indices_sha256": "026d7d9c83932390d1c340f608e5d00587a138bd9b58bdfaff4eca0c25d389e4",
+            "png_sha256": "e2a713ac751ce9e7ab35da30c7c1d7bb336887c57c19003353f750383828eccf",
+            "rd_sha256": "af03a74540e2c78c517eefa9ecdc3465614084588098fcafe2ecf200dd38bf06",
+            "record_sha256": "6a95151be335a3337243f87e51061826831b6cfa6e175c0a89fbc7cf5ee8fe6f",
+            "width": 444,
+            "xoff": -108,
+            "yoff": -378
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10864,
+        "candidates": [
+          {
+            "attr_sha256": "2d9cb21252ccf80332ba3c0d00cda186a327ab5ece62bf3c5ed7de4d3b92a1c1",
+            "bitmapno": 244013,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 496,
+            "index": 244013,
+            "indexed_png_readback": true,
+            "indices_sha256": "aa6622e99ebdb3edb3a98ee1e8e6ee1309482637b8d6a910b2d181bf57108a6a",
+            "png_sha256": "5ef4581a0236ee93b0bf36be0d2db3d9f1371cc6c854c4fa86fbecd91a196744",
+            "rd_sha256": "b2c46939ee3dbc03940b5691164b23a7f824b36d7a314901ed05b8d48fadefc5",
+            "record_sha256": "08932ddac2e99f3d6c69c26c9d7686dfbc33dac25f1295964f474b49334e46ae",
+            "width": 460,
+            "xoff": -164,
+            "yoff": -498
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10865,
+        "candidates": [
+          {
+            "attr_sha256": "d5f90ab04b46ab68314b5680f55562ed13b3c043a886e1df65eaa5dfdce8872f",
+            "bitmapno": 244014,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 467,
+            "index": 244014,
+            "indexed_png_readback": true,
+            "indices_sha256": "229912d04945f7cf13ba2fcfd9cc2adc49cb29ebcd6744b7f8b9d1c22fd0db50",
+            "png_sha256": "585444c700b076b373c4b1f46adfd7085e1a6ecc65fa7bf088eddb80e2997846",
+            "rd_sha256": "4cf53c2b678f090a7a248bbca3f8d2844a187fc908344a5be7a739113c058917",
+            "record_sha256": "9e1ec5c31dcafbe4efcc56216950cdb0c366b648e671ac2a24c38f21b7e74f4c",
+            "width": 388,
+            "xoff": -224,
+            "yoff": -452
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10866,
+        "candidates": [
+          {
+            "attr_sha256": "b3a6deaf7b1dbd71cac0c5c329b2174397816666ee361b13af4769e3c9923615",
+            "bitmapno": 244015,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 474,
+            "index": 244015,
+            "indexed_png_readback": true,
+            "indices_sha256": "7684d36e06e9119305bc095d4dc21275eb458b6b3d37b7447887b1c436acd3f0",
+            "png_sha256": "1e0b80c1dc4cb95186c403f87937490080a667fd09cb24eb4011d3ce48476e22",
+            "rd_sha256": "6dfd50d5518aca8d095492de99a5a3724bad84e4a3b235816b8fcb5914146e69",
+            "record_sha256": "dbf3e0e4de8649f5ef9a2647940b6c2ecc65ef8100852546ae4aafa08afb401c",
+            "width": 392,
+            "xoff": -178,
+            "yoff": -463
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10867,
+        "candidates": [
+          {
+            "attr_sha256": "193750b50e35a4918213ad471fadc688aad4cc678fbeac7a3c23c7d9142b4bfa",
+            "bitmapno": 244000,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 438,
+            "index": 244000,
+            "indexed_png_readback": true,
+            "indices_sha256": "7a5bc2505021d479cf71f68dbd1265689fe1964604db55ba225fae2d1aa9a8e5",
+            "png_sha256": "0f867576c005622a0b6962d63be968fbc35db5053471435962bc8fc1f964f8f6",
+            "rd_sha256": "f01403454b6f6836dda3027379e25426bc21fbf6d427968824c52e7098d5b463",
+            "record_sha256": "eaf6ad0e4760770083bc159af8cc98f1116c192d80ef30ec13af180c550e2cb5",
+            "width": 400,
+            "xoff": -221,
+            "yoff": -409
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10868,
+        "candidates": [
+          {
+            "attr_sha256": "916019d73bf0d9269432c9e871232cf91ffdf32b81c4b8b790e8b5f8a539937e",
+            "bitmapno": 244001,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 433,
+            "index": 244001,
+            "indexed_png_readback": true,
+            "indices_sha256": "65833f01537bd0fac8f83dd55e2ad3d04dbb65da6e25735a0b4ead8c816541d2",
+            "png_sha256": "e1e4684e9f33dc81234adcf369be5c57e4115b6064a7167601b620226bd3caa9",
+            "rd_sha256": "a4451b98d7b69004b061abc2fcd52e60c64766624a7bdc6910646e138d226e13",
+            "record_sha256": "b3563c112a8a7de50bc443328d713c1d14dd53859bf9749e0f0c16fb534478cb",
+            "width": 396,
+            "xoff": -128,
+            "yoff": -416
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10869,
+        "candidates": [
+          {
+            "attr_sha256": "8ae278280e1fbf5e8e2e27e6c58260363f830febdbd95e4bc20469e8eed297cf",
+            "bitmapno": 244002,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 749,
+            "index": 244002,
+            "indexed_png_readback": true,
+            "indices_sha256": "559e5d001a1f95d29762947dcdd65782093bc19e2eb719be1dce8d4e51cb332f",
+            "png_sha256": "48956eef8f6f0e59c0b5843719469e5bad848d3c15125c1448d82a1700a56817",
+            "rd_sha256": "62e7b9ca2e7c87953fb99af3ba5bda0be0a269a1c09e40d979824fb1b8217943",
+            "record_sha256": "e5a41b9f3a9e7367326610e7188808e1ff5f51f0c612ca6a36d97df4fdb1c444",
+            "width": 668,
+            "xoff": -285,
+            "yoff": -673
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10870,
+        "candidates": [
+          {
+            "attr_sha256": "94df4ce715dfdcde44b99cdbe74e3636f6f9cdff95f6d694ab5b2708a78216ce",
+            "bitmapno": 244003,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 407,
+            "index": 244003,
+            "indexed_png_readback": true,
+            "indices_sha256": "4a419fc6e5f9d4b91ac109718826d2a84eec567a9381347b57f58fc5214b7089",
+            "png_sha256": "de7acf0119ebbbd5aa708fb96d2f82685142a72ce2c47eb7084afa94524d5339",
+            "rd_sha256": "3ce247b54d86107d49fbb194c4e722399d8cf77b2c1aca5a68773012f172063f",
+            "record_sha256": "24849d07c06f735ca605e0b7cef3ab86227e014566dc3cdb905f0557c3c5aae3",
+            "width": 344,
+            "xoff": -154,
+            "yoff": -422
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10871,
+        "candidates": [
+          {
+            "attr_sha256": "79082a55284d70b11b25596e751ae6b22d3a165af3d1d8cfc5c9dae703533b54",
+            "bitmapno": 244004,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 517,
+            "index": 244004,
+            "indexed_png_readback": true,
+            "indices_sha256": "49a60e1a228bacbbaa7f798eef4f96d7f74bb6bcf865b7c9aec2de838eb827c4",
+            "png_sha256": "dc2c1755b1626981d2163dbbd32d61e2c94508c74b303dd3883b95f9be5a89dd",
+            "rd_sha256": "2c0ab2a3744c1b447a765e4c7d810ddffa19fcca03e2241e3be52850ba9bad2a",
+            "record_sha256": "5835db2c8cb2e1bab3dbdd3ea854e9ed2d3d95bd010cae4205b5bc89ac766524",
+            "width": 424,
+            "xoff": -133,
+            "yoff": -479
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10872,
+        "candidates": [
+          {
+            "attr_sha256": "ef55f68b19e20b8b0c02093cbf1900dcaf39b527848093efcd07a442e2d00235",
+            "bitmapno": 244005,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 465,
+            "index": 244005,
+            "indexed_png_readback": true,
+            "indices_sha256": "4116154dfa534d7dba499ab18a31e1008bb71a5ed5e99855b5807f8db0a246b1",
+            "png_sha256": "93b7fed4dd842a12abacdd7f796595ef951a4fd2e6bd3484a53b5e82ee323c56",
+            "rd_sha256": "e79c2f5775c3dae4a7e3967656fc629d792374a2a2d6ed26a96e43b3d0d81597",
+            "record_sha256": "1fe151153cf30b9f7263c00076affc411b65405a13e445ffca409c5433ef8d1d",
+            "width": 476,
+            "xoff": -203,
+            "yoff": -452
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10873,
+        "candidates": [
+          {
+            "attr_sha256": "f871f56da8712829ef286d9d89fefc67548eb835c70f833e23d5ffc36d9f46c1",
+            "bitmapno": 244006,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 520,
+            "index": 244006,
+            "indexed_png_readback": true,
+            "indices_sha256": "483e5239198b06537e0e60dc4bcffb7a69f6580ffc266ce1dc4c860ce4de7e04",
+            "png_sha256": "3ab76607af22c4bc2546eca409ebaf4f0567b2352777f1267f23b2c5a0c2b8e6",
+            "rd_sha256": "8f348bb3f41342657c5b0b79c4bb99fed22e2c3e9eecb0a2a3b2592cc4dce906",
+            "record_sha256": "76040e38c63cc66e7529d1d846db08b3623516933242bd66a2e03cfb2db73681",
+            "width": 460,
+            "xoff": -196,
+            "yoff": -492
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10874,
+        "candidates": [
+          {
+            "attr_sha256": "3220c94ac43f179e2b02f49ec0fcb67438b20d1137e80f13208b1b772fa38a82",
+            "bitmapno": 244007,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 515,
+            "index": 244007,
+            "indexed_png_readback": true,
+            "indices_sha256": "6769bc509f63b3ceea2340a903bdb19f765915294c8f4fc022e193c965cbb4ca",
+            "png_sha256": "c98e1d6eeb39bcb19330ddf509bebbdb51bc33a1422a2c37827969bf7fcbaee4",
+            "rd_sha256": "1b7d57740f53c081a9d3d27d4110421fd472362045429d4c3492e4a7e16ae018",
+            "record_sha256": "36f43f3ef7215090e5677f3ef3e7cb430c99ac30cb1a746a382fbac6f778d347",
+            "width": 520,
+            "xoff": -212,
+            "yoff": -508
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10875,
+        "candidates": [
+          {
+            "attr_sha256": "6ecd9f6e0c78f156774b2449ede7fba23f6db6b28fff41c17df71b55f00a9a08",
+            "bitmapno": 244008,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 482,
+            "index": 244008,
+            "indexed_png_readback": true,
+            "indices_sha256": "9f458f124d650d9276b6e202485ac30f07d8311783de5e377a957317520d6915",
+            "png_sha256": "feb89cfada2988538b3f7097ccb21fcee4be33c91708b5778e8b2ef79d0eb4ee",
+            "rd_sha256": "1a71b963784df4c0da03e64bad0d4ca00be6b21343171c595ac7e7da684b6aee",
+            "record_sha256": "c5f2c0941aa4127a7936ed3fc0e05c0315bfd9e2213c17a4f54fdc3f53a41ea0",
+            "width": 576,
+            "xoff": -285,
+            "yoff": -484
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10876,
+        "candidates": [
+          {
+            "attr_sha256": "c23aea33ed2f50ae4d3c0aa8dc2bcd106e4e44c5e3b44c7ee49aaf3a4f76c1bd",
+            "bitmapno": 244009,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 469,
+            "index": 244009,
+            "indexed_png_readback": true,
+            "indices_sha256": "93baffa653c7bc1a352ba281466c8a4daffd8650693ec57dc3470d8c81e6dca9",
+            "png_sha256": "a37ae9baf4fd102481ce64e9b0c116486263f83afcb9bed8dfb5f6269b886514",
+            "rd_sha256": "928787bb9b0b504752b123bbc3d946e9cbe6c7d8787ec9d2607d65cf495ce902",
+            "record_sha256": "9f3ec3d90e755adf237aafed5a69b856469ddd8f15040aa3a612a3b1b154a923",
+            "width": 444,
+            "xoff": -166,
+            "yoff": -444
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 10967,
+        "candidates": [
+          {
+            "attr_sha256": "475cccf1c952a13316024c02f66287f4cc693506ae6cbedf0b5b3b065be05310",
+            "bitmapno": 243985,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 169,
+            "index": 243985,
+            "indexed_png_readback": true,
+            "indices_sha256": "9ec717ce9dd21a8bd58bf9ef0fd0ac6fb1994028adfb428ac095376080e36e1b",
+            "png_sha256": "a55d75ce5772dd535a5b7f3456935819049fd882de30923d1d4aa81bdd5fee7b",
+            "rd_sha256": "e50916b945acbf49c31aa0c9ba05d34c6e1021c412a0dfd3ab8452fd0a052e36",
+            "record_sha256": "1c73f369b9e410926333f93f8efa7b09658a54f3395d6d929a9b78a0bc467fbe",
+            "width": 88,
+            "xoff": -39,
+            "yoff": -156
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11139,
+        "candidates": [
+          {
+            "attr_sha256": "e828b892d9331b94a66c2d661e01465c8c3c4a0530dde744a5435371f99f0ace",
+            "bitmapno": 283494,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 169,
+            "index": 283494,
+            "indexed_png_readback": true,
+            "indices_sha256": "9ec717ce9dd21a8bd58bf9ef0fd0ac6fb1994028adfb428ac095376080e36e1b",
+            "png_sha256": "a55d75ce5772dd535a5b7f3456935819049fd882de30923d1d4aa81bdd5fee7b",
+            "rd_sha256": "b42678d3fc6af433c8eaf7fc58b3d5ceafe89b4bdbbd5bc8618ed08ff44133dd",
+            "record_sha256": "69ad3fa0dd3b2ac1f8aa33634b9e7b2f80758a399b40ba0aed64e79fc76a19da",
+            "width": 88,
+            "xoff": -30,
+            "yoff": -145
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11144,
+        "candidates": [
+          {
+            "attr_sha256": "75904df36d159b153313c87b9e263f62860a4911635895acdc7ae6caff2b35d2",
+            "bitmapno": 283499,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 100,
+            "index": 283499,
+            "indexed_png_readback": true,
+            "indices_sha256": "1d5022d87aa4f654483b49981de8b4c72dacd7be27417296836b8187c0ffc115",
+            "png_sha256": "e0b85e12a28a8a6823ca7bf85eb3609dff16e93407e13bf7f5e11f4429eb504b",
+            "rd_sha256": "bf5d05a6c2bb1fa2d7042328d8956ef9b22f1a6bc10f7201d1e271228cbb12f5",
+            "record_sha256": "5b7a6156becb3487ab27375490386b4fc219e62760d05748b373c44522441ba6",
+            "width": 124,
+            "xoff": -61,
+            "yoff": -86
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11801,
+        "candidates": [
+          {
+            "attr_sha256": "2449ef5a77599cd81186e2654553c3ca6f6786b47c9c7e9f8512671884d722c0",
+            "bitmapno": 304205,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 43,
+            "index": 304205,
+            "indexed_png_readback": true,
+            "indices_sha256": "26a583fbb663f5d474d3dbaa7015c8db3887e89d1f9e68411036b552812dbd02",
+            "png_sha256": "ad9ee18f4f143e979b68f15eca05f2617566add1e4afd2bff5b91733a9e59ed5",
+            "rd_sha256": "4c2ee1bf7c1ae5628f3c32fda35974716718da19a7744de433f51c7123f4c0b4",
+            "record_sha256": "94afd77964c8a681b14539d5651d0ef39e41961c13a59086ee4665d1a1863a7c",
+            "width": 32,
+            "xoff": -18,
+            "yoff": -20
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11802,
+        "candidates": [
+          {
+            "attr_sha256": "61e0bcb33cebe8e3bf1061ba3cc8da12d28220554b9723d94506bf2f9979e320",
+            "bitmapno": 304206,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 21,
+            "index": 304206,
+            "indexed_png_readback": true,
+            "indices_sha256": "efe63cec46c43be93590550e14c50bbf04456236be208db53f1ec925ad90dc52",
+            "png_sha256": "77deec7ad4a13d95917327b410a8ed9ecac34b299ab08b3b42ba1f8d6def7079",
+            "rd_sha256": "d2173a9f7b97f1470b4c85e06650be3c610c3bb68dec8fd1b3f3cc6d4c88249c",
+            "record_sha256": "a892decdc9cd4814f5ef83c432e9dfbb07449469c8580c5be8be0add544e8d40",
+            "width": 44,
+            "xoff": -20,
+            "yoff": -12
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11803,
+        "candidates": [
+          {
+            "attr_sha256": "a5896c18a9261a2e83570b007d344ae4c2188fa8877009dd81f4d00878c0efd3",
+            "bitmapno": 304207,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 21,
+            "index": 304207,
+            "indexed_png_readback": true,
+            "indices_sha256": "485a641b67a26bc277d0ef0b35802f76fa84ed8dad28cebfe2e235520cf5d7b7",
+            "png_sha256": "c45dafcc69c78cefe96c39770aeb687c552d30576b07527ecd1bc1f4e9079a7c",
+            "rd_sha256": "06d538e33c691591780fc4275a4e9d01f53f88d2894d8d3763c2d43593d2382f",
+            "record_sha256": "e4afa1ca000b0a3f8efca87c61cebd97fa5a3ad9cb4cb66533dd5e9b9fbc4e3f",
+            "width": 44,
+            "xoff": -20,
+            "yoff": -12
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11804,
+        "candidates": [
+          {
+            "attr_sha256": "58088523e6852c337071c4593d7ae528750cfe09a029bb7ed10f1ccf9f6815d2",
+            "bitmapno": 304208,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 33,
+            "index": 304208,
+            "indexed_png_readback": true,
+            "indices_sha256": "fd88825a9d30ae904202a14e6c8e832173a9585e4f3ffe118a73f4aeaf75d229",
+            "png_sha256": "a71fe2681dc505cd75777d8a410ab2d17aee70505d9a2c5bfd0b73e501163f93",
+            "rd_sha256": "eb173f2679a3d10de0c73a00f4cfccceaf64913d2a28aca09fe5253cecfb3179",
+            "record_sha256": "3771ccdbf65e10e4ff74e4cbde4b93493ac9161f950041c4c2a230237105005f",
+            "width": 40,
+            "xoff": -20,
+            "yoff": -17
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11805,
+        "candidates": [
+          {
+            "attr_sha256": "0803220d15d5579d4ad467520c9bd85a239acafa3f67f3b7c93b7c62460ef8c9",
+            "bitmapno": 304209,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 31,
+            "index": 304209,
+            "indexed_png_readback": true,
+            "indices_sha256": "ef705f13e4d84d9dd0ab2e8530a7bc0787a0dfe4309eb3b3b6fc45ef7e72e30f",
+            "png_sha256": "2d83ed830348b05cbcaef5d57208938caa8f2f3560eaa7d280dc69e3c2a1280e",
+            "rd_sha256": "8511591792cbbbd30b4103d42cda6e00d8d4880f25b472ee74a2d4022e0601dc",
+            "record_sha256": "c160c3c3cf6e94eb2e6837a5156e72d3476b49b924ed83b9cfa9f1691b519379",
+            "width": 36,
+            "xoff": -17,
+            "yoff": -14
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11806,
+        "candidates": [
+          {
+            "attr_sha256": "950d32ab071c23887caa883d1f0aec579179d246fd01ba76d91f4e32b754a6ae",
+            "bitmapno": 304210,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 47,
+            "index": 304210,
+            "indexed_png_readback": true,
+            "indices_sha256": "d21b16cde9bf7a09b6626fb12517efc9e02450bacd6b0c9a8d4ca399343e8862",
+            "png_sha256": "c689024fbeab37060c2958c8b05f25150960d3a031200be44f21a0025e3e13e2",
+            "rd_sha256": "d4d88181ea19bc6bc5bfb3d5deebcfd8e27a2f4c2ed4dca1686b00d7b8e84970",
+            "record_sha256": "c038ca3807177b4bdfa33f1e08c5fbd1a61ee0b3041f6a138bc719d025b719bd",
+            "width": 52,
+            "xoff": -28,
+            "yoff": -24
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11807,
+        "candidates": [
+          {
+            "attr_sha256": "687ff8fc9442b059504772978f9cbed043dc76f0ee6aa0351eac6faa2ac81e3b",
+            "bitmapno": 304211,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 53,
+            "index": 304211,
+            "indexed_png_readback": true,
+            "indices_sha256": "c5015df89c1ba01591812b2e58014aa8c7e4974e0b5201929a185c0c1c6774d1",
+            "png_sha256": "a0d91806ddf78bd315942fee31f9b93da8efd2c23ab621c2a4a2c08e16d548a6",
+            "rd_sha256": "c4d6773c722287808cfe0918f77245a048d1cfe32a5c0bec80d9d47cedaceb55",
+            "record_sha256": "dc5a0b86c88ef4dc55980037121ae9143755d42225ae36972878cbab52357435",
+            "width": 40,
+            "xoff": -20,
+            "yoff": -35
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11809,
+        "candidates": [
+          {
+            "attr_sha256": "65e42bbb68e7e2da3aa7d9446f1c31d3a890c818d04c5cb362eab8b03168a5e1",
+            "bitmapno": 304213,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 44,
+            "index": 304213,
+            "indexed_png_readback": true,
+            "indices_sha256": "228a20a259fed516a7efb080e1e40952ba96766d11e987e8ef304cd0fccde53b",
+            "png_sha256": "0ae962ed418e4fe3fc319f841bb76d4c870cf779280aade5c0d0ee22e5cd8c11",
+            "rd_sha256": "9e2ea7dae61a4965e162d937bef6bc1b42777d7770a001db50607201488fada1",
+            "record_sha256": "e9ea1fb7a20fbf565c249980c7536d4d37be07e647109cf3993273bb3570cafb",
+            "width": 52,
+            "xoff": -26,
+            "yoff": -29
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11810,
+        "candidates": [
+          {
+            "attr_sha256": "fce9e56594722e4ce69d540a9801f1806d6be71a96ac53294ef082f8be19a5ae",
+            "bitmapno": 304214,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 44,
+            "index": 304214,
+            "indexed_png_readback": true,
+            "indices_sha256": "66090aded7966e4625412f1dd900c0f3fd98cea5d262499339a0b2cd916805a3",
+            "png_sha256": "c2b835fa222c53aca9e523be382ad105dc6478d71dbf79fcffe1f773da7f6b43",
+            "rd_sha256": "9c81619973be755aa7d252600f246cc163ec8e3eeef0482caa1efd0ec7877175",
+            "record_sha256": "ccf11f46fb1ca7d606fcd0dd717f58f41e6ee5b0f8c15c4b56fb9b4a4f9ba1dd",
+            "width": 52,
+            "xoff": -26,
+            "yoff": -29
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11820,
+        "candidates": [
+          {
+            "attr_sha256": "e96c1b4e8f351846d549f73679eeb4b2bf788294d2f402c4fcae2136c3590b74",
+            "bitmapno": 304224,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 407,
+            "index": 304224,
+            "indexed_png_readback": true,
+            "indices_sha256": "9948d2afdfbd6f2916fa1ba41f16494de867d70b68bba620bd07dfbf48eb1517",
+            "png_sha256": "4d8dda82d66a815b85436ecb4051ec0a500c722f167794568f2cdeb49cc7568e",
+            "rd_sha256": "bd3cb5aa35012042be94595b6d148e9eb0776d4db0d2dac30be8ff3459755a50",
+            "record_sha256": "f5c1611275349c2da0e6b3a9f51e30d16e3b58c0f20cff3be7eda304922c970c",
+            "width": 168,
+            "xoff": -94,
+            "yoff": -388
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 11821,
+        "candidates": [
+          {
+            "attr_sha256": "589dd2ceef39b59931cc58cd5ba3322beaee5d216a87f4db3efbb8c896e68e6c",
+            "bitmapno": 304225,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 268,
+            "index": 304225,
+            "indexed_png_readback": true,
+            "indices_sha256": "b2a5287004319ce4075985623e4476f3095fc447b4b01af6217b900b0df64175",
+            "png_sha256": "01e9c2a643d0c451ed563407ab1621d4509affd314454f8c8187c249f452ec5b",
+            "rd_sha256": "7ad4a72f78dbb9d7b759d1ca45d2d798a8931ba4bae1dd9e95abc51015fe4acf",
+            "record_sha256": "8a8acd5ee6499c2eaf7644b0b71f2e14994ff957c63f157b850317adc73e3e1a",
+            "width": 152,
+            "xoff": -51,
+            "yoff": -253
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      },
+      {
+        "alias": 13489,
+        "candidates": [
+          {
+            "attr_sha256": "05632ed0aca075f78fb2decbe3d5f7eb3c72fd8e9f5efb6ef7aaa713df6bba63",
+            "bitmapno": 243914,
+            "decode_status": "strict",
+            "exact_repair_native_match": true,
+            "height": 387,
+            "index": 243914,
+            "indexed_png_readback": true,
+            "indices_sha256": "b6dc2aef22523745da69864e93850f350ebaa091679c72fcdd5b8947bb9ecc4a",
+            "png_sha256": "0b3e46f3d2dcfc58000a3d431194b8ad1e96666fff9a4b361f0e1f06f948b402",
+            "rd_sha256": "70882a30f861b5f327825bf7693d358a28798ec7afa6c1892adafab2b315873d",
+            "record_sha256": "4d58deab0319ec010a0062e3a43b28fa8071133cf9069a0d5f5272f549839245",
+            "width": 208,
+            "xoff": -106,
+            "yoff": -366
+          }
+        ],
+        "physical_match_count": 1,
+        "unique_strict_later_pixel_candidate": true
+      }
+    ],
+    "schema": "stoneage.map-world.tw85-155-pixels.r1",
+    "source_557_files_rehashed": true,
+    "unique_strict_later_pixel_candidates": 155
+  }
+}
