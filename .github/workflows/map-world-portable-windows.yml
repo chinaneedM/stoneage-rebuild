@@ -69,6 +69,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "dist/StoneAgeMap/StartExpanded.cmd")) { exit 1 }
           Copy-Item $receipt "dist/StoneAgeMap/expansion-frozen-receipt.json"
+      - name: Frozen observation metadata and explicit owner paths selftest
+        shell: pwsh
+        run: |
+          $receipt=Join-Path $env:RUNNER_TEMP "map-observation-frozen-receipt.json"
+          $exe=(Resolve-Path "dist/StoneAgeMap/StoneAgeMap.exe").Path
+          $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--observation-selftest", ('"'+$receipt+'"') -PassThru -Wait
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+          Get-Content $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,observation_metadata_files=2,source_map_tokens=10,explicit_147_variants=2,fixed_owner_paths=True,reference_camera_fixture=True,private_pixels_loaded=False,actual_observation_gui=False)" $receipt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "dist/StoneAgeMap/ObserveMaps.cmd")) { exit 1 }
+          Copy-Item $receipt "dist/StoneAgeMap/observation-frozen-receipt.json"
       # The existing release push retains its full replay before any upload.
       # PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay

@@ -180,6 +180,9 @@ def load_with_status(root, build):
 def main():
     # Explicit observation submode; ordinary game bootstrap and saves stay untouched.
     import sys
+    if len(sys.argv)>1 and sys.argv[1]=="--observe-maps":
+        from tools.stoneage_map_world_observation_menu import main as observe_menu
+        return observe_menu(sys.argv[2:])
     if len(sys.argv)>1 and sys.argv[1]=="--cross-version-observe":
         from tools.stoneage_map_world_cross_version_desktop_observation import main as observe
         return observe(sys.argv[2:])

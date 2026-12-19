@@ -7,6 +7,8 @@ import hashlib,json,subprocess,sys
 import PyInstaller.__main__
 from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata, connected_metadata, MANIFEST
 
+from tools.stoneage_map_world_observation_metadata import observation_metadata
+
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
     "research/recovered/STONEAGE-INTEGRATION59-FOUR-VILLAGE-SHOP-120-ORIGINAL-NUMERIC-TW1-PIXEL-CROSSWALK-R1.json",
@@ -36,7 +38,7 @@ def main():
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
     expansion=expansion_metadata(ROOT)
-    for name in sorted(set(DATA)|set(expansion)|set(connected_metadata(ROOT))|{MANIFEST}):
+    for name in sorted(set(DATA)|set(expansion)|set(connected_metadata(ROOT))|set(observation_metadata(ROOT))|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)
@@ -53,6 +55,7 @@ def main():
     # Owner-local verifier uses the same frozen application and private input.
     (out/"VerifyMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --verify-maps\r\nset "RESULT=%ERRORLEVEL%"\r\necho Map acceptance exit code: %RESULT%\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"StartExpanded.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --expansion-1067\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
+    (out/"ObserveMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --observe-maps\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
     assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 
