@@ -1,0 +1,1262 @@
+{
+  "schema": "stoneage.map-world.cross-version-ten-resource-summary-receipt.r1",
+  "source_head": "1aa43fc5f834c9136a143a0665c65a13daa27ba4",
+  "run_id": 50518737526,
+  "checks_passed": 5,
+  "scope": "summary retains all floor rows and non-strict alias rows; strict per-alias rows omitted",
+  "jobs": [
+    {
+      "job_id": 155879063412,
+      "result": {
+        "actual_arrivals": [],
+        "alias_rows": [
+          {
+            "alias": 60,
+            "attr_sha256": "03e747fac5ae8b0363de3d19bc3f9794b53e5c4a2dde5fcc1bc8fe5fc4ce9313",
+            "attributes": {
+              "atari_x": 1,
+              "atari_y": 1,
+              "bitmapno": 2,
+              "height_flag": 0,
+              "hit_raw": 0
+            },
+            "candidate_record_sha256": [
+              "eeb51b6acf4ea8b1c2781e926ecc705cff0893eb60aba6c332c4e19729022b24"
+            ],
+            "index": 2,
+            "physical_matches": 1,
+            "status": "COLLISION_ATTRIBUTE_ONLY"
+          },
+          {
+            "alias": 63,
+            "attr_sha256": "dac1d7ae4d022f0e500df302f4210329d322723cd44c3f14888aca83c15bdc58",
+            "attributes": {
+              "atari_x": 1,
+              "atari_y": 1,
+              "bitmapno": 5,
+              "height_flag": 0,
+              "hit_raw": 0
+            },
+            "candidate_record_sha256": [
+              "604599383d64eeef803f242ae1fbac9a755312f775626b8c3594605cd36c425b"
+            ],
+            "index": 5,
+            "physical_matches": 1,
+            "status": "COLLISION_ATTRIBUTE_ONLY"
+          },
+          {
+            "alias": 65,
+            "attr_sha256": "1d255a95b02884241de3c0d800ad0b3a0c445547cad1c1e9c8fdac1edac414bf",
+            "attributes": {
+              "atari_x": 1,
+              "atari_y": 1,
+              "bitmapno": 7,
+              "height_flag": 0,
+              "hit_raw": 0
+            },
+            "candidate_record_sha256": [
+              "3f27fa8e9ac5c7bd8a8751bd0329c7dce61402ed4d3202a2b641b087f2620f4f"
+            ],
+            "index": 7,
+            "physical_matches": 1,
+            "status": "COLLISION_ATTRIBUTE_ONLY"
+          }
+        ],
+        "alias_status_counts": {
+          "COLLISION_ATTRIBUTE_ONLY": 3,
+          "strict": 314
+        },
+        "native_collision_verified": false,
+        "new_active_edges": 0,
+        "new_runtime_maps": 0,
+        "original_map_files": 7,
+        "physical_adrn_records": 416220,
+        "raw_assets_published": false,
+        "reference_frames_rendered": 5,
+        "required_distinct_aliases": 317,
+        "rows": [
+          {
+            "descendant_collision_reference_complete": true,
+            "descendant_reference_hit_counts": {
+              "0": 2219,
+              "1": 281
+            },
+            "descendant_reference_hit_sha256": "9852aab86ed789e6d9fba95d1acc22e019a62f461d86fbf1f2f930fba3d0a4c4",
+            "event_plane_preserved_sha256": "5fad171851e238b348204d0385ab5c33819814cc7411d6b57d65ab96583dcb31",
+            "geometry": [
+              50,
+              50
+            ],
+            "missing_collision_aliases": [],
+            "missing_or_unqualified_visual_aliases": [],
+            "native_collision_verified": false,
+            "numeric_token": 1214,
+            "original_sha256": "c79f115baee4f5ebc8cc2be0308ef590132b16eec6902360d0ff1dca4ec61ebd",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "geometry": [
+                  336,
+                  359
+                ],
+                "missing_aliases": [],
+                "placement_count": 8,
+                "png_sha256": "f23012dc98ac267048d28a6c2aa2e0b9ed802b32607187cd236304a5fd6257f6",
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "rgba_sha256": "e1dbb44a4aedf547d9919fb1e29efbbabf8d2b2c71b3386dee5f4943e6fa882e",
+                "status": "REFERENCE_FRAME_RENDERED"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  21,
+                  21,
+                  29,
+                  29
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  45,
+                  45,
+                  49,
+                  49
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 56,
+            "required_visual_aliases": 55,
+            "source_scope": "TW85_SAME_CARRIER",
+            "strict_visual_aliases": 55,
+            "tw1_missing_collision_aliases": [],
+            "visual_source_complete": true
+          },
+          {
+            "descendant_collision_reference_complete": true,
+            "descendant_reference_hit_counts": {
+              "0": 223,
+              "1": 402
+            },
+            "descendant_reference_hit_sha256": "2e68c84742d6139373dfeaaaa1f9c9dc64e782a7fc47575edc62210f40745d10",
+            "event_plane_preserved_sha256": "e3aa5fd18a9800c51ed780d17165db291d3c8fdf5aece809df9048bc35fdff7c",
+            "geometry": [
+              25,
+              25
+            ],
+            "missing_collision_aliases": [],
+            "missing_or_unqualified_visual_aliases": [],
+            "native_collision_verified": false,
+            "numeric_token": 1215,
+            "original_sha256": "b1037d54c9d71da34a4eaf00b8ab0f8d86abb7d6b0a8b087b9444518a481d364",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "geometry": [
+                  608,
+                  463
+                ],
+                "missing_aliases": [],
+                "placement_count": 81,
+                "png_sha256": "63243e3340cfc864df73857610a1def94a5746cc2688ba67e443f177eb8f645b",
+                "rect": [
+                  8,
+                  8,
+                  16,
+                  16
+                ],
+                "rgba_sha256": "98d167b5e51de64319003c9a5dda1574e8fab8863aaaf51afaa613d3a7b17016",
+                "status": "REFERENCE_FRAME_RENDERED"
+              },
+              {
+                "geometry": [
+                  260,
+                  287
+                ],
+                "missing_aliases": [],
+                "placement_count": 4,
+                "png_sha256": "1043b0339c6e6f15d9029380a67b0602d34669fd9738d268b95385c5382326fb",
+                "rect": [
+                  20,
+                  20,
+                  24,
+                  24
+                ],
+                "rgba_sha256": "2c3c9c2dc459c9697f2795ac1ba9c5003394c862b4bd1cfeae0b3711a94eaa71",
+                "status": "REFERENCE_FRAME_RENDERED"
+              }
+            ],
+            "required_collision_aliases": 181,
+            "required_visual_aliases": 180,
+            "source_scope": "TW85_SAME_CARRIER",
+            "strict_visual_aliases": 180,
+            "tw1_missing_collision_aliases": [
+              9768,
+              9769,
+              9770,
+              9772,
+              9773,
+              9774,
+              9775,
+              9779,
+              9780,
+              9781,
+              9782,
+              9783,
+              9784,
+              9785,
+              9786,
+              9787,
+              9790,
+              9791,
+              9792,
+              9793,
+              9794,
+              9795,
+              9796,
+              9797,
+              9798,
+              9799,
+              9802,
+              9803,
+              9804,
+              9805,
+              9806,
+              9807,
+              9808,
+              9809,
+              9810,
+              9811,
+              9812,
+              9813,
+              9816,
+              9817,
+              9818,
+              9819,
+              9820,
+              9821,
+              9822,
+              9823,
+              9824,
+              9825,
+              9826,
+              9827,
+              9828,
+              9830,
+              9831,
+              9832,
+              9833,
+              9834,
+              9835,
+              9836,
+              9837,
+              9838,
+              9839,
+              9840,
+              9841,
+              9842,
+              9844,
+              9845,
+              9846,
+              9847,
+              9848,
+              9849,
+              9850,
+              9851,
+              9852,
+              9853,
+              9854,
+              9855,
+              9856,
+              9857,
+              9858,
+              9860,
+              9861,
+              9862,
+              9863,
+              9864,
+              9865,
+              9866,
+              9867,
+              9868,
+              9869,
+              9870,
+              9871,
+              9872,
+              9874,
+              9875,
+              9876,
+              9877,
+              9878,
+              9879,
+              9880,
+              9881,
+              9882,
+              9883,
+              9884,
+              9885,
+              9886,
+              9889,
+              9890,
+              9891,
+              9892,
+              9893,
+              9894,
+              9895,
+              9896,
+              9897,
+              9898,
+              9899,
+              9900,
+              9902,
+              9903,
+              9904,
+              9905,
+              9906,
+              9907,
+              9908,
+              9909,
+              9910,
+              9914,
+              9915,
+              9916,
+              9917,
+              9918,
+              9919,
+              9920,
+              9921,
+              9922,
+              9923,
+              9929,
+              9930,
+              9931,
+              9932,
+              9934,
+              9935,
+              9936
+            ],
+            "visual_source_complete": true
+          },
+          {
+            "descendant_collision_reference_complete": true,
+            "descendant_reference_hit_counts": {
+              "0": 492,
+              "1": 408
+            },
+            "descendant_reference_hit_sha256": "7d2bbbed54daf86776543c7c0a8fffc313de201388ba049df28d861decc4bf50",
+            "event_plane_preserved_sha256": "0b1a9890bf37cbdd9c11660217614dcc9e5ca66a88eec88ca691e4031fd283a5",
+            "geometry": [
+              30,
+              30
+            ],
+            "missing_collision_aliases": [],
+            "missing_or_unqualified_visual_aliases": [],
+            "native_collision_verified": false,
+            "numeric_token": 7503,
+            "original_sha256": "e0b9f8b072e2477f27dd89d5cea380309ca5128624fdad5101ee663261fbaafb",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "geometry": [
+                  616,
+                  463
+                ],
+                "missing_aliases": [],
+                "placement_count": 69,
+                "png_sha256": "259a4dfbb6e447c9b236afaee25b14e5240f30eee9655fd8ec60d48e085ba8e0",
+                "rect": [
+                  11,
+                  11,
+                  19,
+                  19
+                ],
+                "rgba_sha256": "c5b6cf2c9c9cc29c08ebea2f23614026d8a9cff0a6a6393f05c3230249609a53",
+                "status": "REFERENCE_FRAME_RENDERED"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  25,
+                  25,
+                  29,
+                  29
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 18,
+            "required_visual_aliases": 18,
+            "source_scope": "TW85_SAME_CARRIER",
+            "strict_visual_aliases": 18,
+            "tw1_missing_collision_aliases": [
+              9645,
+              9669,
+              9676,
+              9750,
+              15407
+            ],
+            "visual_source_complete": true
+          },
+          {
+            "descendant_collision_reference_complete": true,
+            "descendant_reference_hit_counts": {
+              "0": 1484,
+              "1": 116
+            },
+            "descendant_reference_hit_sha256": "b04b11f4cdaaf7be71f13db9956d0428f4eb8abfc28ec758dd005daf6e034355",
+            "event_plane_preserved_sha256": "61e9727f58659f9fd4f7bcbcb94f5721b06cda7bdba49082592d30c8557d04a1",
+            "geometry": [
+              40,
+              40
+            ],
+            "missing_collision_aliases": [],
+            "missing_or_unqualified_visual_aliases": [],
+            "native_collision_verified": false,
+            "numeric_token": 8216,
+            "original_sha256": "56015369364f5f39140c08df21e7422f4c11218320b7b03a44ad179d7476b0d8",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  16,
+                  16,
+                  24,
+                  24
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  35,
+                  35,
+                  39,
+                  39
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 8,
+            "required_visual_aliases": 7,
+            "source_scope": "TW85_SAME_CARRIER",
+            "strict_visual_aliases": 7,
+            "tw1_missing_collision_aliases": [
+              5245,
+              5300,
+              10626,
+              10627
+            ],
+            "visual_source_complete": true
+          },
+          {
+            "descendant_collision_reference_complete": true,
+            "descendant_reference_hit_counts": {
+              "0": 7567,
+              "1": 533
+            },
+            "descendant_reference_hit_sha256": "579915ee04a5d4d55df44118363c847043a2b957ed6da65c7c8994666207a1be",
+            "event_plane_preserved_sha256": "274413f9e204defa90f3e46a5ff51ec56a1e335eaf09b5b8cfcafe152bed75cd",
+            "geometry": [
+              90,
+              90
+            ],
+            "missing_collision_aliases": [],
+            "missing_or_unqualified_visual_aliases": [],
+            "native_collision_verified": false,
+            "numeric_token": 9000,
+            "original_sha256": "7750791b2b1c82dc90c7ee413865ecc224970e81896d886aa2b89483c0292677",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "geometry": [
+                  546,
+                  729
+                ],
+                "missing_aliases": [],
+                "placement_count": 33,
+                "png_sha256": "0003d5d01c4a83a4a070548e71034cbabf0f44d94c5fab3dd044dc54a76427ae",
+                "rect": [
+                  41,
+                  41,
+                  49,
+                  49
+                ],
+                "rgba_sha256": "5ed06d4aeee3b956b69cd763daada93331800d4a42769b0e16e95e59c1fbafb5",
+                "status": "REFERENCE_FRAME_RENDERED"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  85,
+                  85,
+                  89,
+                  89
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 86,
+            "required_visual_aliases": 85,
+            "source_scope": "TW85_SAME_CARRIER",
+            "strict_visual_aliases": 85,
+            "tw1_missing_collision_aliases": [],
+            "visual_source_complete": true
+          },
+          {
+            "descendant_collision_reference_complete": true,
+            "descendant_reference_hit_counts": {
+              "0": 158542,
+              "1": 1458
+            },
+            "descendant_reference_hit_sha256": "94ca7750566d8ef29d51a96177eab7abdc08b87e9802906a8c6cb950820ad7f8",
+            "event_plane_preserved_sha256": "135979ac920ca1f71b6e8d939950d28d83a4b93cd1a8b07e40eb5978a40b31b1",
+            "geometry": [
+              400,
+              400
+            ],
+            "missing_collision_aliases": [],
+            "missing_or_unqualified_visual_aliases": [],
+            "native_collision_verified": false,
+            "numeric_token": 61000,
+            "original_sha256": "15bba75a455f8b778be53b8eac38973f1e34664570ae14e113a56c41c422a202",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  196,
+                  196,
+                  204,
+                  204
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  395,
+                  395,
+                  399,
+                  399
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 1,
+            "required_visual_aliases": 0,
+            "source_scope": "TW85_SAME_CARRIER",
+            "strict_visual_aliases": 0,
+            "tw1_missing_collision_aliases": [],
+            "visual_source_complete": true
+          },
+          {
+            "descendant_collision_reference_complete": true,
+            "descendant_reference_hit_counts": {
+              "0": 357813,
+              "1": 2187
+            },
+            "descendant_reference_hit_sha256": "a651fff5dd86397f0f94fcbd0aa4c3c6ee8e022dfcb6fbb0d656369015e14d17",
+            "event_plane_preserved_sha256": "be16a5dc79d238462f23e6fe0e1d92fa3a6661d6336186800a64ee99cc07ef39",
+            "geometry": [
+              600,
+              600
+            ],
+            "missing_collision_aliases": [],
+            "missing_or_unqualified_visual_aliases": [],
+            "native_collision_verified": false,
+            "numeric_token": 61100,
+            "original_sha256": "f8f6bafb4f08ea7dbf67ef720d1f23d4911e0d8c35733367ce7a7298937eced6",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  296,
+                  296,
+                  304,
+                  304
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  595,
+                  595,
+                  599,
+                  599
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 1,
+            "required_visual_aliases": 0,
+            "source_scope": "TW85_SAME_CARRIER",
+            "strict_visual_aliases": 0,
+            "tw1_missing_collision_aliases": [],
+            "visual_source_complete": true
+          }
+        ],
+        "same_carrier_visual_complete": 7,
+        "schema": "stoneage.map-world.cross-version-ten-resource-screen.r1",
+        "source_scope": "tw85",
+        "strict_visual_aliases": 314
+      }
+    },
+    {
+      "job_id": 155879063698,
+      "result": {
+        "actual_arrivals": [],
+        "alias_rows": [
+          {
+            "alias": 65,
+            "attr_sha256": "1d255a95b02884241de3c0d800ad0b3a0c445547cad1c1e9c8fdac1edac414bf",
+            "attributes": {
+              "atari_x": 1,
+              "atari_y": 1,
+              "bitmapno": 7,
+              "height_flag": 0,
+              "hit_raw": 0
+            },
+            "candidate_record_sha256": [
+              "3f27fa8e9ac5c7bd8a8751bd0329c7dce61402ed4d3202a2b641b087f2620f4f"
+            ],
+            "index": 7,
+            "physical_matches": 1,
+            "status": "COLLISION_ATTRIBUTE_ONLY"
+          },
+          {
+            "alias": 15999,
+            "candidate_record_sha256": [
+              "780b8034b2c70907798308685838a38f64ccabacdd83218332ed380bf313204f",
+              "fb720933c71df9cc0070c84b08120289c68c99c4f24538b371540ff0715c103f"
+            ],
+            "physical_matches": 2,
+            "status": "AMBIGUOUS"
+          }
+        ],
+        "alias_status_counts": {
+          "AMBIGUOUS": 1,
+          "COLLISION_ATTRIBUTE_ONLY": 1,
+          "strict": 617
+        },
+        "native_collision_verified": false,
+        "new_active_edges": 0,
+        "new_runtime_maps": 0,
+        "original_map_files": 3,
+        "physical_adrn_records": 416220,
+        "raw_assets_published": false,
+        "reference_frames_rendered": 3,
+        "required_distinct_aliases": 619,
+        "rows": [
+          {
+            "descendant_collision_reference_complete": false,
+            "event_plane_preserved_sha256": "61c8b691592fc73ad080467ad1f179006454c593eb64df766aa1effa0bc73b1b",
+            "geometry": [
+              40,
+              40
+            ],
+            "missing_collision_aliases": [
+              15999
+            ],
+            "missing_or_unqualified_visual_aliases": [
+              15999
+            ],
+            "native_collision_verified": false,
+            "numeric_token": 8008,
+            "original_sha256": "a38fe519d463be0622bae82e2fe6b9a01bb97002a9e78c456bf14b74a843ba0f",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "geometry": [
+                  325,
+                  396
+                ],
+                "missing_aliases": [],
+                "placement_count": 19,
+                "png_sha256": "10f84a74b3f28813b2c8937d7985f1f0b8e7221037cb021ee7c78de97319d634",
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "rgba_sha256": "7f2c7b73bf656d6196d8d158207075f1f84fffc610f5c6df916aa2a16a160981",
+                "status": "REFERENCE_FRAME_RENDERED"
+              },
+              {
+                "geometry": [
+                  608,
+                  463
+                ],
+                "missing_aliases": [],
+                "placement_count": 114,
+                "png_sha256": "8a6709e3ce8d02cd8910ebab359a46552f7167a0d6820071c7b916ccb001e78c",
+                "rect": [
+                  16,
+                  16,
+                  24,
+                  24
+                ],
+                "rgba_sha256": "066286b56f28dec42c3660feb01c75ef4e4cdb3690b1b05871f6f21758f25ab8",
+                "status": "REFERENCE_FRAME_RENDERED"
+              },
+              {
+                "geometry": [
+                  290,
+                  366
+                ],
+                "missing_aliases": [],
+                "placement_count": 14,
+                "png_sha256": "1bb847838d169d4aa0c4f65b320658915ba9b3f279c5cde1c9a9d32118f8ab9f",
+                "rect": [
+                  35,
+                  35,
+                  39,
+                  39
+                ],
+                "rgba_sha256": "56bfbdccc7e3f330882961086b56bb7c8fd5835e733e5d312cadfe30d7369b92",
+                "status": "REFERENCE_FRAME_RENDERED"
+              }
+            ],
+            "required_collision_aliases": 462,
+            "required_visual_aliases": 461,
+            "source_scope": "DEC2003_CROSS_VERSION_CANDIDATE_ONLY",
+            "strict_visual_aliases": 460,
+            "tw1_missing_collision_aliases": [
+              10624,
+              10627,
+              10631,
+              10651,
+              10675,
+              15999
+            ],
+            "visual_source_complete": false
+          },
+          {
+            "descendant_collision_reference_complete": false,
+            "event_plane_preserved_sha256": "8db74f1e4585fc4fc8f44f74e5b92c900500e4a9a023327ccb1ae64eefdbcc57",
+            "geometry": [
+              60,
+              60
+            ],
+            "missing_collision_aliases": [
+              15999
+            ],
+            "missing_or_unqualified_visual_aliases": [
+              15999
+            ],
+            "native_collision_verified": false,
+            "numeric_token": 8100,
+            "original_sha256": "7b851a6e4ed64d45b7f25a829d60b720d6e514d277f3b5c972658fa079e98668",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  26,
+                  26,
+                  34,
+                  34
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  55,
+                  55,
+                  59,
+                  59
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 157,
+            "required_visual_aliases": 156,
+            "source_scope": "DEC2003_CROSS_VERSION_CANDIDATE_ONLY",
+            "strict_visual_aliases": 155,
+            "tw1_missing_collision_aliases": [
+              5241,
+              5242,
+              5243,
+              5244,
+              5245,
+              5246,
+              5247,
+              5248,
+              5249,
+              5251,
+              5253,
+              5255,
+              5256,
+              5257,
+              5258,
+              5259,
+              5601,
+              5602,
+              5603,
+              5604,
+              5605,
+              5606,
+              5607,
+              5608,
+              5609,
+              5610,
+              5611,
+              5612,
+              5613,
+              5614,
+              5615,
+              5616,
+              5617,
+              5618,
+              5619,
+              5620,
+              5621,
+              5622,
+              5623,
+              5624,
+              5625,
+              5626,
+              5636,
+              5637,
+              5638,
+              5639,
+              5640,
+              5641,
+              5642,
+              5643,
+              5644,
+              5645,
+              5646,
+              5647,
+              5648,
+              5649,
+              5650,
+              5651,
+              5652,
+              5653,
+              5654,
+              5655,
+              5656,
+              5657,
+              5658,
+              5659,
+              5660,
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671,
+              5672,
+              5673,
+              5674,
+              5675,
+              5676,
+              5677,
+              5678,
+              5679,
+              5680,
+              5681,
+              5682,
+              5683,
+              5684,
+              5685,
+              5686,
+              5687,
+              5688,
+              5689,
+              5690,
+              5691,
+              5692,
+              5693,
+              5694,
+              5695,
+              5696,
+              5697,
+              5698,
+              5699,
+              5700,
+              5701,
+              5702,
+              5703,
+              5704,
+              5705,
+              5706,
+              5707,
+              5708,
+              5709,
+              5710,
+              5711,
+              5712,
+              11612,
+              11613,
+              11614,
+              11617,
+              11619,
+              11620,
+              11622,
+              11624,
+              11627,
+              11633,
+              11637,
+              11638,
+              11639,
+              11640,
+              11649,
+              11650,
+              11652,
+              11656,
+              11658,
+              11659,
+              11668,
+              11669,
+              11672,
+              11677,
+              11801,
+              11804,
+              11806,
+              11807,
+              11808,
+              11810,
+              11811,
+              11812,
+              11813,
+              11814,
+              11818,
+              11819,
+              15999
+            ],
+            "visual_source_complete": false
+          },
+          {
+            "descendant_collision_reference_complete": false,
+            "event_plane_preserved_sha256": "59e6ee01de0282c0d2bb26b3836023d0dffc70a5fe3aba578ff6f80c576891f3",
+            "geometry": [
+              60,
+              60
+            ],
+            "missing_collision_aliases": [
+              15999
+            ],
+            "missing_or_unqualified_visual_aliases": [
+              15999
+            ],
+            "native_collision_verified": false,
+            "numeric_token": 8101,
+            "original_sha256": "be5166945f34a9e9421011eb93c902e8e1f9c0e80713dc32e144a0c64dba10e6",
+            "plane_semantics_proven": false,
+            "reference_scene_samples": [
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  26,
+                  26,
+                  34,
+                  34
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              },
+              {
+                "missing_aliases": [],
+                "placement_count": 0,
+                "rect": [
+                  55,
+                  55,
+                  59,
+                  59
+                ],
+                "status": "NO_GRAPHIC_PLACEMENTS"
+              }
+            ],
+            "required_collision_aliases": 159,
+            "required_visual_aliases": 158,
+            "source_scope": "DEC2003_CROSS_VERSION_CANDIDATE_ONLY",
+            "strict_visual_aliases": 157,
+            "tw1_missing_collision_aliases": [
+              5241,
+              5242,
+              5243,
+              5244,
+              5245,
+              5246,
+              5247,
+              5248,
+              5249,
+              5250,
+              5251,
+              5253,
+              5254,
+              5255,
+              5256,
+              5257,
+              5258,
+              5259,
+              5601,
+              5602,
+              5603,
+              5604,
+              5605,
+              5606,
+              5607,
+              5608,
+              5609,
+              5610,
+              5611,
+              5612,
+              5613,
+              5614,
+              5615,
+              5616,
+              5617,
+              5618,
+              5619,
+              5620,
+              5621,
+              5622,
+              5623,
+              5624,
+              5625,
+              5626,
+              5636,
+              5637,
+              5638,
+              5639,
+              5640,
+              5641,
+              5642,
+              5643,
+              5644,
+              5645,
+              5646,
+              5647,
+              5648,
+              5649,
+              5650,
+              5651,
+              5652,
+              5653,
+              5654,
+              5655,
+              5656,
+              5657,
+              5658,
+              5659,
+              5660,
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671,
+              5672,
+              5673,
+              5674,
+              5675,
+              5676,
+              5677,
+              5678,
+              5679,
+              5680,
+              5681,
+              5682,
+              5683,
+              5684,
+              5685,
+              5686,
+              5687,
+              5688,
+              5689,
+              5690,
+              5691,
+              5692,
+              5693,
+              5694,
+              5695,
+              5696,
+              5697,
+              5698,
+              5699,
+              5700,
+              5701,
+              5702,
+              5703,
+              5704,
+              5705,
+              5706,
+              5707,
+              5708,
+              5709,
+              5710,
+              5711,
+              5712,
+              11612,
+              11613,
+              11614,
+              11617,
+              11619,
+              11620,
+              11622,
+              11624,
+              11627,
+              11633,
+              11637,
+              11638,
+              11639,
+              11640,
+              11649,
+              11650,
+              11652,
+              11656,
+              11658,
+              11659,
+              11668,
+              11669,
+              11672,
+              11677,
+              11801,
+              11804,
+              11806,
+              11807,
+              11808,
+              11810,
+              11811,
+              11812,
+              11813,
+              11814,
+              11818,
+              11819,
+              15999
+            ],
+            "visual_source_complete": false
+          }
+        ],
+        "same_carrier_visual_complete": 0,
+        "schema": "stoneage.map-world.cross-version-ten-resource-screen.r1",
+        "source_scope": "dec2003",
+        "strict_visual_aliases": 617
+      }
+    }
+  ]
+}

@@ -58,11 +58,54 @@ def selected_tokens(scope):
     return LATER|DEC if scope=="all" else LATER if scope=="tw85" else DEC
 
 
+def sample_centers(w,h,planes):
+    centers={(0,0),(w//2,h//2),(w-1,h-1)}
+    # Use actual graphic placements, not synthetic fill. Prefer a position
+    # near the center to avoid repeatedly sampling map-cache blank margins.
+    for plane in planes[:2]:
+        best=min(((abs(i%w-w//2)+abs(i//w-h//2),i) for i,v in enumerate(plane) if v>99),
+                 default=None)
+        if best is not None:
+            i=best[1];centers.add((i%w,i//w))
+    return sorted(centers)
+
+
+def equivalent_duplicate(real,found,alias,palette,real_size):
+    """All physical candidates must agree, including native nonstorage fields."""
+    candidates=[];pictures=[]
+    for i,raw in found:
+        a=parse_adrn_record(raw)
+        require(a["map_number"]==alias,"duplicate alias mismatch")
+        row=dict(index=i,record_sha256=sha256(raw).hexdigest(),
+                 nonstorage_record_sha256=sha256(raw[12:]).hexdigest())
+        candidates.append(row)
+        start,size,w,h=a["adder"],a["size"],a["width"],a["height"]
+        if not (16<=size<=2_000_000 and start+size<=real_size and 0<w<=1024 and 0<h<=1024):
+            row["status"]="UNQUALIFIED_RD_EXTENT";continue
+        real.seek(start);block=real.read(size)
+        require(len(block)==size,"short duplicate RD")
+        row["rd_sha256"]=sha256(block).hexdigest()
+        try:
+            status,err,pixels,png=render_bitmap(block,w,h,palette)
+        except ValueError:
+            row["status"]="DECODE_OR_GEOMETRY_CONFLICT";continue
+        row["status"]=status
+        if status=="strict":
+            row.update(indices_sha256=sha256(pixels).hexdigest(),png_sha256=sha256(png).hexdigest())
+            pictures.append((pixels,png))
+    keys=("nonstorage_record_sha256","rd_sha256","indices_sha256","png_sha256")
+    equal=len(candidates)>1 and all(r["status"]=="strict" for r in candidates) and all(
+        candidates[0][k]==r[k] for r in candidates for k in keys)
+    if equal:
+        require(len(pictures)==len(candidates) and all(x==pictures[0] for x in pictures),"duplicate actual pixels differ")
+    return candidates,equal
+
+
 def sample_frames(w,h,planes,images,offsets):
     """Bounded independent scene windows, never allocate an entire giant map."""
     from PIL import Image
     out=[]
-    points=sorted({(0,0),(w//2,h//2),(w-1,h-1)})
+    points=sample_centers(w,h,planes)
     for cx,cy in points:
         x1,x2=max(0,cx-4),min(w-1,cx+4)
         y1,y2=max(0,cy-4),min(h-1,cy+4)
@@ -129,9 +172,15 @@ def inspect(tw85,dec_root=None,dec_carrier=None,*,scope="all"):
             summary=dict(alias=alias,physical_matches=len(found),
                          candidate_record_sha256=[sha256(raw).hexdigest() for _,raw in found])
             records.append(summary)
-            if len(found)!=1:
-                summary["status"]="MISSING" if not found else "AMBIGUOUS"
-                continue
+            if not found:
+                summary["status"]="MISSING";continue
+            if len(found)>1:
+                candidates,equal=equivalent_duplicate(real,found,alias,palette,RESOURCE_PINS["real_158.bin"][0])
+                summary["duplicate_candidates"]=candidates
+                summary["duplicate_equivalence_verified"]=equal
+                if not equal:
+                    summary["status"]="AMBIGUOUS";continue
+                # A shared value only, not a native selector precedence claim.
             i,raw=found[0];a=parse_adrn_record(raw)
             require(a["map_number"]==alias,"alias mismatch")
             fields={k:a[k] for k in ("bitmapno","atari_x","atari_y","hit_raw","height_flag")}
@@ -159,6 +208,7 @@ def inspect(tw85,dec_root=None,dec_carrier=None,*,scope="all"):
                 offsets[alias]=(a["xoff"],a["yoff"])
                 qualified.add(alias)
                 summary.update(indices_sha256=sha256(pixels).hexdigest(),png_sha256=sha256(png).hexdigest())
+                if len(found)>1:summary["status"]="STRICT_EQUIVALENT_DUPLICATE"
     tw1=load_taiwan_v10_collision_profile(ROOT/"research/recovered/tw10-resource-metadata/COLLISION-ATTR-R1.tsv.gz")
     rows=[]
     for number,(w,h,planes,visual,collision) in sorted(maps.items()):
@@ -186,7 +236,7 @@ def inspect(tw85,dec_root=None,dec_carrier=None,*,scope="all"):
                 required_distinct_aliases=len(wanted),strict_visual_aliases=len(qualified),
                 alias_status_counts=dict(Counter(r["status"] for r in records)),alias_rows=records,
                 same_carrier_visual_complete=sum(r["visual_source_complete"] for r in rows),
-                native_collision_verified=False,raw_assets_published=False,
+                native_collision_verified=False,native_duplicate_selector_verified=False,raw_assets_published=False,
                 new_runtime_maps=0,new_active_edges=0,actual_arrivals=[])
 
 if __name__=="__main__":
