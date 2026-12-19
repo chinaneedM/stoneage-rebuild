@@ -1,0 +1,3798 @@
+{
+  "schema": "stoneage.map-world.dual-collision-ci-receipt.r1",
+  "source_head": "b99baceafd586fa19f48d4a6c6b64ae00c1aee1f",
+  "source_tree": "247149e742d4aad9347015ee4c886cfe31ab45c1",
+  "run_id": 50496558703,
+  "job_id": 155810460552,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "cn50_actual_native_duplicates_not_rechecked": true,
+    "cn50_effective_catalog_only": true,
+    "dual_source_aliases": [
+      1800,
+      1801,
+      1802,
+      1803,
+      1804,
+      1805,
+      1806,
+      1807,
+      1808,
+      1809,
+      1810,
+      1811,
+      1812,
+      1813,
+      1814,
+      1815,
+      1816,
+      1817,
+      1818,
+      1819,
+      1820,
+      1821,
+      1822,
+      1823,
+      1824,
+      1825,
+      1840,
+      1841,
+      1842,
+      1843,
+      2601,
+      2622,
+      2716,
+      2717,
+      2718,
+      2720,
+      2721,
+      2722,
+      2723,
+      2724,
+      2725,
+      2726,
+      2727,
+      2728,
+      2729,
+      2730,
+      2731,
+      2732,
+      2733,
+      2734,
+      2735,
+      2736,
+      2737,
+      2738,
+      2739,
+      2740,
+      2741,
+      2748,
+      10620,
+      10621,
+      10622,
+      10623,
+      10624,
+      10625,
+      10626,
+      10627,
+      10628,
+      10629,
+      10630,
+      10631,
+      10632,
+      10633,
+      10634,
+      10635,
+      10636,
+      10637,
+      10638,
+      10650,
+      10651,
+      10652,
+      10653,
+      10654,
+      10667,
+      10676,
+      10677,
+      10678,
+      10679,
+      10680,
+      10681,
+      10682,
+      10683,
+      10684,
+      10685,
+      10686,
+      10688,
+      10775,
+      10776,
+      10778,
+      10779,
+      10780,
+      10781,
+      10782,
+      10783,
+      10784,
+      10785,
+      10786,
+      10810,
+      10811,
+      10816,
+      10836,
+      10837,
+      10841,
+      10842,
+      10843,
+      10844,
+      10845,
+      10846,
+      10847,
+      10848,
+      10849,
+      10850,
+      10851,
+      10852,
+      10853,
+      10854,
+      10861,
+      10862,
+      10864,
+      10865,
+      10866,
+      10867,
+      10868,
+      10869,
+      10870,
+      10871,
+      10872,
+      10873,
+      10874,
+      10875,
+      10876,
+      10967,
+      11139,
+      11144,
+      13489
+    ],
+    "held": [
+      {
+        "floor": 815,
+        "missing_dual_source_aliases": [
+          11820,
+          11821
+        ]
+      },
+      {
+        "floor": 816,
+        "missing_dual_source_aliases": [
+          11802,
+          11804,
+          11807,
+          11809,
+          11810,
+          11820,
+          11821
+        ]
+      },
+      {
+        "floor": 8000,
+        "missing_dual_source_aliases": [
+          11801,
+          11802,
+          11803,
+          11804,
+          11805,
+          11806,
+          11807,
+          11810
+        ]
+      },
+      {
+        "floor": 8009,
+        "missing_dual_source_aliases": [
+          11803,
+          11805
+        ]
+      }
+    ],
+    "original_collision_binary_proof": false,
+    "original_mapset_metadata": [
+      {
+        "alias": 1800,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1801,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1802,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1803,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1804,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1805,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1806,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1807,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1808,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1809,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1810,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1811,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1812,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1813,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1814,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1815,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1816,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1817,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1818,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1819,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1820,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1821,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1822,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1823,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1824,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1825,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1840,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1841,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1842,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 1843,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2601,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2622,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2716,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2717,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2718,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2720,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2721,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2722,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2723,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2724,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2725,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2726,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2727,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2728,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2729,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2730,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2731,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2732,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2733,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2734,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2735,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2736,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2737,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2738,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2739,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2740,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2741,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 2748,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10620,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10621,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10622,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10623,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10624,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10625,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10626,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10627,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10628,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10629,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10630,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10631,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10632,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10633,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10634,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10635,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10636,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10637,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10638,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10650,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10651,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10652,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10653,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10654,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10667,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10676,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10677,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10678,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10679,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10680,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10681,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10682,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10683,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10684,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10685,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10686,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10688,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 1
+      },
+      {
+        "alias": 10775,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10776,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10778,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10779,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10780,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10781,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10782,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10783,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10784,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10785,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10786,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10810,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10811,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10816,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10836,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10837,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10841,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10842,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10843,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10844,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10845,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10846,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10847,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10848,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10849,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10850,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10851,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10852,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10853,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10854,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10861,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10862,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10864,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10865,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10866,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10867,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10868,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10869,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10870,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10871,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10872,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10873,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10874,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10875,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10876,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 10967,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11139,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11144,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11801,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11802,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11803,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11804,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11805,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11806,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11807,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11809,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11810,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11820,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 11821,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      },
+      {
+        "alias": 13489,
+        "duplicate": false,
+        "have_height": false,
+        "present": true,
+        "walkable": 0
+      }
+    ],
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "requested_floors": 101,
+    "rows": [
+      {
+        "all_original_planes_preserved": true,
+        "floor": 601,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 363,
+          "1": 537
+        },
+        "hit_sha256": "79c7c6db040ddb9425199b639b4261095e5ce46329e287610c3d7a5064418ddf",
+        "later_dual_source_collision_aliases": [
+          10622,
+          10636
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "35b9f931426967d1816a7195eae85a77e429329fd8210799c05d5b54699b25a0"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 887,
+        "geometry": [
+          70,
+          30
+        ],
+        "hit_counts": {
+          "0": 639,
+          "1": 1461
+        },
+        "hit_sha256": "6542acd29ac2c1958140bde02eadd07d82892db918b3351c6a795f109e426a91",
+        "later_dual_source_collision_aliases": [
+          10620,
+          10627,
+          10650
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "9defa55d55ea5f677db193be2974d10204659d93bbeda4a34006d914db71a22a"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 3016,
+        "geometry": [
+          35,
+          55
+        ],
+        "hit_counts": {
+          "0": 825,
+          "1": 1100
+        },
+        "hit_sha256": "ad603e12e3feb65046d721c8437461dc5b43ac281cf5dfb10c379a10f0180df7",
+        "later_dual_source_collision_aliases": [
+          10638
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "b2c5f8b0ee5695ed4c5224ffb39d36ee98a809c7258a7c0dcede91add0a0fd39"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 5031,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 264,
+          "1": 136
+        },
+        "hit_sha256": "2f246be240929dfed70e9daeb00f6d11ee2ec3277d7ac80f26072e3f0f3b6d96",
+        "later_dual_source_collision_aliases": [
+          10625,
+          10653
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "5a052b21b7e8b73a8cf73d3ac638692ed7ec65b775796b8f93ef29fb8f1f4c3d"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 5032,
+        "geometry": [
+          40,
+          40
+        ],
+        "hit_counts": {
+          "0": 1112,
+          "1": 488
+        },
+        "hit_sha256": "d8a1c3932d9e76860735009746ee53c92ff2bf9f0891302ef238bbc770fc17ab",
+        "later_dual_source_collision_aliases": [
+          10626,
+          10652
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "8797adb9216196137b8cbd13c2fdd5f81e73ded50796a1d560b79170b37cbec3"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 5033,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 109,
+          "1": 291
+        },
+        "hit_sha256": "de2aad369016a0b5f5fe95184da46d0547dac9d3d30ebf68c0a4efedddc72340",
+        "later_dual_source_collision_aliases": [
+          10620,
+          10628,
+          10636
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "273c5152aa3dbe62fb026a8fa86c6b38273e0ac391427160884b4121a5aad855"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 6030,
+        "geometry": [
+          80,
+          80
+        ],
+        "hit_counts": {
+          "0": 2697,
+          "1": 3703
+        },
+        "hit_sha256": "bffed0c56978810bcfec300a0761e73db79533b8c6bfc8f76ba99c8bde87ac6c",
+        "later_dual_source_collision_aliases": [
+          10775,
+          10776,
+          10778,
+          10784
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "81a6472f5e783be6c196810339d3b3df40809b44c0985f40cc96cda16953657b"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7001,
+        "geometry": [
+          50,
+          60
+        ],
+        "hit_counts": {
+          "0": 2275,
+          "1": 725
+        },
+        "hit_sha256": "f078914ed8d229137ab2b6f9920e24f2104ef9c9c5725901ffed4dc15ddf6c6e",
+        "later_dual_source_collision_aliases": [
+          10627,
+          10629,
+          10630,
+          10631
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "e29fb79794c71dcfd3fb0078ccfbbca65161f4e16159007a4dacfc8d647c3177"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7009,
+        "geometry": [
+          18,
+          16
+        ],
+        "hit_counts": {
+          "0": 192,
+          "1": 96
+        },
+        "hit_sha256": "63487b069ce3d35303f933e41b08ef9f33e8aa789ab235a0a2163eb6b428f415",
+        "later_dual_source_collision_aliases": [
+          10634,
+          10636,
+          10651
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "85bd25ab0a00cc93cc1bf7f43c2055abf3c4083d9748b8c40d98d9749e85fd68"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7010,
+        "geometry": [
+          20,
+          18
+        ],
+        "hit_counts": {
+          "0": 254,
+          "1": 106
+        },
+        "hit_sha256": "cf6b82bd8f2f817d8c9e0e130c9d6e069249b12cf98accc6630381fac96253b2",
+        "later_dual_source_collision_aliases": [
+          10651,
+          10652,
+          10654
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "440f4a4e982200d7373b04cff181eab84059f87e2fed09ab984cb7c3f6238b9d"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7012,
+        "geometry": [
+          30,
+          25
+        ],
+        "hit_counts": {
+          "0": 492,
+          "1": 258
+        },
+        "hit_sha256": "30f4feac349259c15ddad49c3790815701a73f66559ed18ce67316b624a79f54",
+        "later_dual_source_collision_aliases": [
+          10620,
+          10628,
+          10630,
+          10635,
+          10637,
+          10638,
+          10651
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "ccc91a346247e56b0826bc43d851827f9967bcd4b1cf44f1e77ba92cf55f809d"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7034,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 451,
+          "1": 449
+        },
+        "hit_sha256": "cf1fa984aeed047be550095ff077c9073be3183900e384c28f855f2a208709ab",
+        "later_dual_source_collision_aliases": [
+          10627
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "0732746c0cb8967ae8fc4bc64b3b8d4b7653fab58eeee7b76e69957ca2317a8a"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7100,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 362,
+          "1": 538
+        },
+        "hit_sha256": "967c361dfbe47354b89c33d7cf5cdcc09961612b7dd427bb9ebc986e35697e85",
+        "later_dual_source_collision_aliases": [
+          10783
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "ac66a35af1a7762a09f8b4c3c7ffe7d171a71f7ab706a089a971a7e042307e91"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7105,
+        "geometry": [
+          40,
+          40
+        ],
+        "hit_counts": {
+          "0": 506,
+          "1": 1094
+        },
+        "hit_sha256": "ebe58aa6c30b3832ebb5205f13daad194bc6766af951db8a99efbb8949075582",
+        "later_dual_source_collision_aliases": [
+          10780,
+          10783,
+          10784,
+          10785
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "1357c6f6301d471c2281f14bcac0af4074985b03ec528ddfc9b51e11f928850c"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7107,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 325,
+          "1": 575
+        },
+        "hit_sha256": "65b98cc40b16ccaa4a1e561bf24224de380ad2c0ec6026c5d90383be02db21ec",
+        "later_dual_source_collision_aliases": [
+          10775,
+          10776,
+          10783
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "0216e2f35fecebdc310aa523273880cd5601d3acebb6b63e41c6726d8488061a"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7109,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 281,
+          "1": 619
+        },
+        "hit_sha256": "77dcdffaf87943bdd4a2a2e1b36004a6caa0b0a1d2e8af0825944de765f41f55",
+        "later_dual_source_collision_aliases": [
+          10775,
+          10776,
+          10783
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "ec5be540edfcc573db02ff936155d71dac65eaca084afd2e77089f36b41ee514"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7111,
+        "geometry": [
+          40,
+          40
+        ],
+        "hit_counts": {
+          "0": 561,
+          "1": 1039
+        },
+        "hit_sha256": "4de44c1a73938968d93b18eb15104d211966a9173915158370dc66e0fad5a5c4",
+        "later_dual_source_collision_aliases": [
+          10779,
+          10781,
+          10782,
+          10783,
+          10786
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "9bf2ea662e4429647865242e6015a5d3977821a170134feef16d42243f7aca83"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7112,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 278,
+          "1": 622
+        },
+        "hit_sha256": "32b0b9b8fb3f0b1d216a8960f355e6659ec5d860dc2814e73639a98be8b4bba7",
+        "later_dual_source_collision_aliases": [
+          10778,
+          10783
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "59cb646d6e83814c76046be7f4c81dc2d8ceb7e70a0fcf9a2980234eea2e4dce"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7116,
+        "geometry": [
+          15,
+          15
+        ],
+        "hit_counts": {
+          "0": 94,
+          "1": 131
+        },
+        "hit_sha256": "1268d873f95ae3d468d1cb1046574f8c6b4af80289347ba9bbc49b186313cbbf",
+        "later_dual_source_collision_aliases": [
+          10650
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "0887734caf4079a5b21a7361a4a0db6a670c54e3d7ef338d298adb600c1ab50e"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7117,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 205,
+          "1": 195
+        },
+        "hit_sha256": "c8f823dd3f3c3f682bba1acf01f3fd732e20cf78b98a53fcb60b3d68cf110de9",
+        "later_dual_source_collision_aliases": [
+          10650,
+          10651,
+          10654
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "6b13d3c522f6de8369d50567ad81fda16db38f226c83518c1e0034060ab97dd1"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7118,
+        "geometry": [
+          30,
+          40
+        ],
+        "hit_counts": {
+          "0": 675,
+          "1": 525
+        },
+        "hit_sha256": "9c95de2f72ee7c7408959011f61bf3d642f3697b41b97ad76528102f9d60d0f8",
+        "later_dual_source_collision_aliases": [
+          10620,
+          10621,
+          10622,
+          10630,
+          10650
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "d82b085ada9695b3619693b2a270298a7e0221dd5ee4bd7ff4fcd5d8f3068dbf"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7119,
+        "geometry": [
+          35,
+          25
+        ],
+        "hit_counts": {
+          "0": 437,
+          "1": 438
+        },
+        "hit_sha256": "c0a9a3aef413d1cbfcbcd3add70e6d6626e7fb88bea89cecdddcdd57b68984b5",
+        "later_dual_source_collision_aliases": [
+          10630,
+          10633,
+          10637,
+          10652
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "c6f83c0b43e760b344b78e8f6d1c2061c6386ce8611041617e46946a8224ba67"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7121,
+        "geometry": [
+          15,
+          10
+        ],
+        "hit_counts": {
+          "0": 72,
+          "1": 78
+        },
+        "hit_sha256": "00693a17e1be58d4cbd0cd39f6e0c440840f1bfb4aaa34405ee4a0fe5be64f1d",
+        "later_dual_source_collision_aliases": [
+          10621,
+          10651
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "75552585a25d2d9c7e8beb7b303475cef53a28de935242116715f1f8d920fe03"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7130,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 153,
+          "1": 247
+        },
+        "hit_sha256": "bc3afa16c587275d66759cf245a54a1dcbcf844fe6f22321e39a9296162a963d",
+        "later_dual_source_collision_aliases": [
+          1800,
+          1801,
+          1802,
+          1803,
+          1804,
+          1805,
+          1806,
+          1807,
+          1808,
+          1809,
+          1810,
+          1811,
+          1812,
+          1813,
+          1814,
+          1815,
+          1816,
+          1817,
+          1818,
+          1819,
+          1820,
+          1821,
+          1822,
+          1823,
+          1824
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "2db5d87c025afe921100a2e2c03b66303d7a7989a7fca8dc80fe80df2d5830ff"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7131,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 192,
+          "1": 208
+        },
+        "hit_sha256": "968e3b476987645e4428795d1431b728a32c15a7b362b2780e735fa976c43018",
+        "later_dual_source_collision_aliases": [
+          1800,
+          1801,
+          1802,
+          1803,
+          1804,
+          1805,
+          1806,
+          1807,
+          1808,
+          1809,
+          1810,
+          1811,
+          1812,
+          1813,
+          1814,
+          1815,
+          1816,
+          1817,
+          1818,
+          1819,
+          1820,
+          1821,
+          1822,
+          1823,
+          1824
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "d5d38566f9b805ad8985b871086f910ad1ff82a2cfa54dc024e4fc4e34b6f2c6"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7132,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 192,
+          "1": 208
+        },
+        "hit_sha256": "968e3b476987645e4428795d1431b728a32c15a7b362b2780e735fa976c43018",
+        "later_dual_source_collision_aliases": [
+          1800,
+          1801,
+          1802,
+          1803,
+          1804,
+          1805,
+          1806,
+          1807,
+          1808,
+          1809,
+          1810,
+          1811,
+          1812,
+          1813,
+          1814,
+          1815,
+          1816,
+          1817,
+          1818,
+          1819,
+          1820,
+          1821,
+          1822,
+          1823,
+          1824
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "8a27d148883cdc109a31865a78ae8289db90e917ede75dc3e57cfe1288f2ce7d"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7203,
+        "geometry": [
+          40,
+          40
+        ],
+        "hit_counts": {
+          "0": 943,
+          "1": 657
+        },
+        "hit_sha256": "3abe1796b6033e343eba4a25bdc8c161ef7d9f35fb113f035a5d98ffc5d98dbd",
+        "later_dual_source_collision_aliases": [
+          10623,
+          10627,
+          10629,
+          10631,
+          10634,
+          10637,
+          10667
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "a9ddacbc8f139194096e25703aaae239e9ff371fbd483739bfa21da82e60406a"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7204,
+        "geometry": [
+          18,
+          18
+        ],
+        "hit_counts": {
+          "0": 179,
+          "1": 145
+        },
+        "hit_sha256": "f9fde6f8a35ceb72006fcfd573cb6c14def66181c20585d2aff1bbe94b5f1065",
+        "later_dual_source_collision_aliases": [
+          10627,
+          10631
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "dd6cf8faa9f043023d289bbd487ac9196cde99d0ae651bda7997a9a397f42531"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7205,
+        "geometry": [
+          15,
+          15
+        ],
+        "hit_counts": {
+          "0": 130,
+          "1": 95
+        },
+        "hit_sha256": "8d5b89b7f8ac2c5eb9081779386016699185955977aec3b7f1d9d08acf8ac1c7",
+        "later_dual_source_collision_aliases": [
+          10632
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "e0662079ab214ae896078780756eb98ed0ca0cc2f74833d636bf078a89116afd"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7206,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 375,
+          "1": 525
+        },
+        "hit_sha256": "c867e267b8bd50181661a219dda4a9b6294e0032f5757f2d166d0f3d03d7bc43",
+        "later_dual_source_collision_aliases": [
+          10636
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "f7a40baaf3f3f526cf1c799b315648185208729b88174ed779a19cbf6c3ed515"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7208,
+        "geometry": [
+          14,
+          14
+        ],
+        "hit_counts": {
+          "0": 87,
+          "1": 109
+        },
+        "hit_sha256": "0a5218c35136b84f95d6ce923738117f0feba140f32ff1e2b44e820cb6c604d0",
+        "later_dual_source_collision_aliases": [
+          10622,
+          10635
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "5d22b7ec8729580dc69f1b9b5e10e8979367067618e750414b53a6b434706cd9"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7217,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 460,
+          "1": 440
+        },
+        "hit_sha256": "0ddfd2188cf6e37a4eef619cdd87db2f70f6e465fc6ea18038ccfd23864fe7b2",
+        "later_dual_source_collision_aliases": [
+          1825,
+          1840,
+          1841,
+          1842,
+          1843,
+          10624,
+          10682
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "b62c48d6f98b00589e4aa6cf56200a023001ababd6a9b06e848b35afb1f78476"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7304,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 219,
+          "1": 181
+        },
+        "hit_sha256": "22c444f6af48c477266dea82994504aebdbfe2a81124270db177fd07c7de17a1",
+        "later_dual_source_collision_aliases": [
+          10650
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "37fc4320431b28d518e89a226616e0fe0d2d23c7478f48faff154f0234c45d96"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7305,
+        "geometry": [
+          30,
+          25
+        ],
+        "hit_counts": {
+          "0": 486,
+          "1": 264
+        },
+        "hit_sha256": "227c9ef410fc055b0d8a8a994adb6dfbc807f7ca7e47107d6a2f376745a67dbd",
+        "later_dual_source_collision_aliases": [
+          10620,
+          10628,
+          10630,
+          10635,
+          10637,
+          10638,
+          10651
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "356bcb5b4af9ca3c0fb4ad0f8e1ce4a73f85dd31bfc4316d54898b2ea6d6136f"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7306,
+        "geometry": [
+          18,
+          16
+        ],
+        "hit_counts": {
+          "0": 199,
+          "1": 89
+        },
+        "hit_sha256": "19cc70cb0bdd6a1b5d4ed2727c41cf0c650adcff98676fd8df079a399710910d",
+        "later_dual_source_collision_aliases": [
+          10634,
+          10636,
+          10651
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "77f2a522314b0ad6c337c49222c2692edbd200bd5aa714b7ad1310a37f889b12"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7309,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 525,
+          "1": 375
+        },
+        "hit_sha256": "7108e402b4b0a9d241667906a69b109d23719542d30c65dd2bb62e48e0c7f300",
+        "later_dual_source_collision_aliases": [
+          10654
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "003656369869427e92cf69a2cb5baba2585176e3d6ee1caed4d8a26eb4dc533a"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7310,
+        "geometry": [
+          20,
+          18
+        ],
+        "hit_counts": {
+          "0": 220,
+          "1": 140
+        },
+        "hit_sha256": "664bd43f9d5eb44345dc71a6dafb324916471dfdbe76705b6159c021f2e70399",
+        "later_dual_source_collision_aliases": [
+          10651,
+          10654
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "c7d564d5c14b1b383bc9f80754310e9e39733adeab0490141436b28c063567bf"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7350,
+        "geometry": [
+          110,
+          110
+        ],
+        "hit_counts": {
+          "0": 9940,
+          "1": 2124,
+          "2": 36
+        },
+        "hit_sha256": "4347e5725f3e18d9d7fa71399d38785821fe3fffb44bdb961ba308300b971121",
+        "later_dual_source_collision_aliases": [
+          10841,
+          10842,
+          10843,
+          10844,
+          10845,
+          10846,
+          10847
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "7102c827718fde70ea04426b7d9d2b6455a1227fb97a64f00e4de81cc6054aa1"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7351,
+        "geometry": [
+          110,
+          110
+        ],
+        "hit_counts": {
+          "0": 10457,
+          "1": 1593,
+          "2": 50
+        },
+        "hit_sha256": "eb83044bf7fb63244dc48caebbedcc1d7bf84084b4019ca3712efa86df3e6f41",
+        "later_dual_source_collision_aliases": [
+          10841,
+          10842,
+          10843,
+          10844,
+          10845,
+          10846,
+          10848
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "dc442edecf0274fa03bc7850c4b1a7a3e7febabaf5850338e069e78429249a34"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7358,
+        "geometry": [
+          20,
+          25
+        ],
+        "hit_counts": {
+          "0": 93,
+          "1": 407
+        },
+        "hit_sha256": "b86b149f82fdb271212df551cf1a75f6e84d1ac9a9230591132adb9dc403a927",
+        "later_dual_source_collision_aliases": [
+          10632
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "5fa5b26189ac9eba2f025d8dbe265cae33fdd81ddcb670d593229ae93273d476"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7400,
+        "geometry": [
+          160,
+          160
+        ],
+        "hit_counts": {
+          "0": 20217,
+          "1": 5267,
+          "2": 116
+        },
+        "hit_sha256": "93ae6db46c5c643e05a950ca3afc1d6fa36a92b810a1684e4eb59dbd65a9d16e",
+        "later_dual_source_collision_aliases": [
+          10623,
+          10867,
+          10868,
+          10869,
+          10870,
+          10871,
+          10872,
+          10873,
+          10874,
+          10875,
+          10876
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "ad960dea1cfb4ad26118516763259c0e063da6d0a9a0b84b2a63881536b0aaca"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7407,
+        "geometry": [
+          40,
+          30
+        ],
+        "hit_counts": {
+          "0": 697,
+          "1": 503
+        },
+        "hit_sha256": "5d3637e2757b47ceb9fd01470106852fa182bdd38f7fa1fe56bca725dd5a177c",
+        "later_dual_source_collision_aliases": [
+          10632,
+          10634
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "757992751c0b139ee657914ae52e0f1f4025f98c00aa1bf0ce735637503120c0"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7421,
+        "geometry": [
+          18,
+          18
+        ],
+        "hit_counts": {
+          "0": 204,
+          "1": 120
+        },
+        "hit_sha256": "d86bceb23665ec8320fbac69caa6a6e0c9a032eaa187cb6af67847e71b583efc",
+        "later_dual_source_collision_aliases": [
+          10634
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "6838d43ab395aba96a3ee953f7bf85f14545b9cc79edb4e4f79c8b30a83e4e1d"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 7452,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 1442,
+          "1": 2158
+        },
+        "hit_sha256": "3581dee77ce0e151e8e449f58b03c930272ef699a70057199d348b8ccfbdf085",
+        "later_dual_source_collision_aliases": [
+          10849,
+          10850,
+          10851,
+          10852,
+          10853,
+          10854
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "f12854109c2a859ffc1814306dc68c84583bd99a6b9cc38c1420fb5894182bd5"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 8021,
+        "geometry": [
+          60,
+          50
+        ],
+        "hit_counts": {
+          "0": 379,
+          "1": 2621
+        },
+        "hit_sha256": "6d4b5483dcb893af8067e18e8020193596606f54f63b1e1007997094e68e1793",
+        "later_dual_source_collision_aliases": [
+          10621,
+          10635
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "35cb6926e65e32d245556062587592e06a85279e03e8eb4bec4254e4d44523ae"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 8024,
+        "geometry": [
+          30,
+          30
+        ],
+        "hit_counts": {
+          "0": 211,
+          "1": 689
+        },
+        "hit_sha256": "240b195b8d4e4ef3690881b8bfeda9358f87fc51f3c8ff6626557b3a3eee02ef",
+        "later_dual_source_collision_aliases": [
+          10621,
+          10635,
+          10636
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "21d60c791c0f67e34471de4f9057b59feb3378e0dd5750a26bcb4d4c4fe4fed5"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 8030,
+        "geometry": [
+          80,
+          80
+        ],
+        "hit_counts": {
+          "0": 5451,
+          "1": 949
+        },
+        "hit_sha256": "7ce4e7b9cb728deeb5a84abb7dcb8d888514ab20b1d6bf54490bbfb896b312b6",
+        "later_dual_source_collision_aliases": [
+          10624,
+          10676,
+          10678,
+          10679,
+          10680,
+          10836,
+          10837,
+          10843,
+          10844,
+          10845,
+          10846,
+          10848
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "6aff96aab591fd854ce0186fd332e2722738b7d28b53a56a376ca765736a9c1d"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 8033,
+        "geometry": [
+          12,
+          12
+        ],
+        "hit_counts": {
+          "0": 68,
+          "1": 76
+        },
+        "hit_sha256": "23911b53a539941847f1579b22b943bee7851f6e2c15674ffeb6d0bdd44a738e",
+        "later_dual_source_collision_aliases": [
+          10680
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "a2eafa043142c1f383ae9c6318fa411739e9ed5a6081793e2a6561e0ed6dad4c"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 8034,
+        "geometry": [
+          18,
+          18
+        ],
+        "hit_counts": {
+          "0": 213,
+          "1": 111
+        },
+        "hit_sha256": "4af7605bc8c307011efe234cf9e5f4d9d4ca0bf74c196e2448fea76f8964e37d",
+        "later_dual_source_collision_aliases": [
+          10676,
+          10677,
+          10678,
+          10680
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "728fd40fa842bc7bdf0a74020fbde5ce609c4e5f22ff30a1581e32bb02a4b76e"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 9030,
+        "geometry": [
+          120,
+          120
+        ],
+        "hit_counts": {
+          "0": 10612,
+          "1": 3788
+        },
+        "hit_sha256": "202881ed3325adf45703027062aebff2e07947d4547a9c2216a85bf4710bcefa",
+        "later_dual_source_collision_aliases": [
+          10623,
+          10627,
+          10861,
+          10862,
+          10864,
+          10865,
+          10866,
+          10869,
+          10871
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "053d990fefecd4ea9de5c6fda3eca9c6c4f534dcabca8819d91bdd9822e0379c"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 9033,
+        "geometry": [
+          13,
+          13
+        ],
+        "hit_counts": {
+          "0": 84,
+          "1": 85
+        },
+        "hit_sha256": "bc7465eb0aacbe3932818e7e8c8ea3fc88694b9c63052d883393226f2201a6f0",
+        "later_dual_source_collision_aliases": [
+          10637
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "a9b835e6c55a86eebe9a67a347023c08a006f1806b41598a8cb7c97d37d7a53a"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 9034,
+        "geometry": [
+          35,
+          35
+        ],
+        "hit_counts": {
+          "0": 959,
+          "1": 266
+        },
+        "hit_sha256": "255f141e3dee322d4fe8527e9a17510994e86191b61749c2bc9f269b17cc52a2",
+        "later_dual_source_collision_aliases": [
+          10623,
+          10627
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "b09746b3d5b772bd1a53823ad636694f958ce0d0ce0ea28fc9d72e3eef91ae16"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 9035,
+        "geometry": [
+          18,
+          18
+        ],
+        "hit_counts": {
+          "0": 234,
+          "1": 90
+        },
+        "hit_sha256": "c68fea6b98fc6399552bc68090f4445f6355755e5e998bc7975409d076a55c34",
+        "later_dual_source_collision_aliases": [
+          10634
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "1baee0c100e471844b4cb6c1979a63d236483f84d5d381d68bb040297518ec10"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 9038,
+        "geometry": [
+          18,
+          18
+        ],
+        "hit_counts": {
+          "0": 167,
+          "1": 157
+        },
+        "hit_sha256": "3a6120df80108e111b520f28a8fa468330dae0bc845ec6e5803a89073ed18961",
+        "later_dual_source_collision_aliases": [
+          10634
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "1b2a18ff1fc53628e02729700a6212405986264767ae3a646f756d6c80d320e7"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60009,
+        "geometry": [
+          60,
+          128
+        ],
+        "hit_counts": {
+          "0": 3172,
+          "1": 4412,
+          "2": 96
+        },
+        "hit_sha256": "f39658d2cd358d7fc87259b981abc82ef222c4e68f99ede8c082f11f17bd94a5",
+        "later_dual_source_collision_aliases": [
+          10685
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "199138013b856b71f9e6c6032464cef09aae9c15541d12d9e7748e59e1391b14"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60036,
+        "geometry": [
+          50,
+          50
+        ],
+        "hit_counts": {
+          "0": 1123,
+          "1": 1343,
+          "2": 34
+        },
+        "hit_sha256": "4a9bc50964aa9e196a76a9fed57e9ac10da67162cd430360b11d9ed27bcd0154",
+        "later_dual_source_collision_aliases": [
+          11139
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "dcae9369449c6bd504a1b435c6b1471d3767ce4209fd399a99727d928d3c2351"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60049,
+        "geometry": [
+          70,
+          70
+        ],
+        "hit_counts": {
+          "0": 2105,
+          "1": 2795
+        },
+        "hit_sha256": "711642ec2012f7e2fb55ffe97da6ae890b26f7d3535ec72fd5ed3e5e8a1fb051",
+        "later_dual_source_collision_aliases": [
+          10681,
+          10684,
+          10688
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "6c126cfeb934e6ef25bf5562d6bf4bc96540c8caed3a83248bf60bb37c4c0907"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60050,
+        "geometry": [
+          90,
+          70
+        ],
+        "hit_counts": {
+          "0": 2391,
+          "1": 3909
+        },
+        "hit_sha256": "d45c083c03b2b7b8b36162e34716ddbfd571dbbeea2376ddfd1dd84d4effb6a0",
+        "later_dual_source_collision_aliases": [
+          10681,
+          10682,
+          10683,
+          10684,
+          10685,
+          10688
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "b580a00f9147e938224000e8bc4db8735cd97ac6b6f0d862b0279880fb5f348f"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60051,
+        "geometry": [
+          120,
+          90
+        ],
+        "hit_counts": {
+          "0": 2971,
+          "1": 7829
+        },
+        "hit_sha256": "03e82c4c16c3f9e8268bb55a8ed2a82b7d71f265d4a2f15a311e78c6756372bf",
+        "later_dual_source_collision_aliases": [
+          10681,
+          10683,
+          10685,
+          10686,
+          10688
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "200e80eb87b46fddb9167e8c589c8ec2c7a772d01535466ae24192eda0438b22"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60052,
+        "geometry": [
+          60,
+          70
+        ],
+        "hit_counts": {
+          "0": 1050,
+          "1": 3150
+        },
+        "hit_sha256": "b9e79d5018edfd4ab011ac065c267911bc3438d527205dd9f8bfbb9f23a0f9e9",
+        "later_dual_source_collision_aliases": [
+          10686,
+          10688
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "8e6ef99262c069a6259847e3458d437c20b120cab1697da2c1e89cdb539666a7"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60055,
+        "geometry": [
+          60,
+          100
+        ],
+        "hit_counts": {
+          "0": 3414,
+          "1": 2586
+        },
+        "hit_sha256": "b1ce5f64a4f8adfbbe9ba02e27a317c94654c83502c27398120fc61db80af2f2",
+        "later_dual_source_collision_aliases": [
+          1800,
+          10810,
+          10816
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "4bab5c11d829947d6c607239d4b77ad7583843025a3957c3195555628d3e79e2"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60056,
+        "geometry": [
+          60,
+          100
+        ],
+        "hit_counts": {
+          "0": 1291,
+          "1": 4709
+        },
+        "hit_sha256": "bb0d167a1259f73301205fe8bb633f2c96a3c6fc08eba4ceff4fbc07bf5afaba",
+        "later_dual_source_collision_aliases": [
+          1800,
+          10810,
+          10811,
+          10816,
+          13489
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "48a1b0a9e31ddf959015de82297ce618b0590e9236b529ac868c376edf74b86c"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60064,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 1164,
+          "1": 2436
+        },
+        "hit_sha256": "c2cbcdbf0bf7922e09b9dbf9c75da051b4636be7518d343b48eb532c6583dd23",
+        "later_dual_source_collision_aliases": [
+          2601
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "5587ae374f23022744aa19449dbff5370acba025b03de097976e7efea03e35f9"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60065,
+        "geometry": [
+          80,
+          70
+        ],
+        "hit_counts": {
+          "0": 1537,
+          "1": 4063
+        },
+        "hit_sha256": "1b805e4250a723ffef8d35d616c7f9a07722ddf32984c0eaec8e41a52d1caea0",
+        "later_dual_source_collision_aliases": [
+          2622
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "26948b14bb5f630aaa998b812d87084ca92d38be17f3f32e63b1bc7c0d5e7a2e"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60072,
+        "geometry": [
+          90,
+          90
+        ],
+        "hit_counts": {
+          "0": 1486,
+          "1": 6614
+        },
+        "hit_sha256": "c69abf11f1f198ec8be652552417ffdb584c2c9c10cfcc09f4b6228c2e90c360",
+        "later_dual_source_collision_aliases": [
+          2622,
+          10650
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "6d94199c87938cf6dd02b09c11afc7bcebaeabee339648928a8ee425bb953f9d"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60073,
+        "geometry": [
+          90,
+          90
+        ],
+        "hit_counts": {
+          "0": 1486,
+          "1": 6614
+        },
+        "hit_sha256": "c69abf11f1f198ec8be652552417ffdb584c2c9c10cfcc09f4b6228c2e90c360",
+        "later_dual_source_collision_aliases": [
+          2622,
+          10650
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "a30b9917da00c9a09103cce066e709f5f7948763a40ebf79279601b26b59adb9"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60074,
+        "geometry": [
+          90,
+          90
+        ],
+        "hit_counts": {
+          "0": 1486,
+          "1": 6614
+        },
+        "hit_sha256": "c69abf11f1f198ec8be652552417ffdb584c2c9c10cfcc09f4b6228c2e90c360",
+        "later_dual_source_collision_aliases": [
+          2622,
+          10650
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "62d3b7653be418c3354b6788c5f6efcb39f344e177caa4820d13f971ddcb2c84"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60076,
+        "geometry": [
+          70,
+          100
+        ],
+        "hit_counts": {
+          "0": 2250,
+          "1": 4750
+        },
+        "hit_sha256": "cedbb6881f3a1486a75e876a05551decea03038e3ef078cf9959ba654e82efa8",
+        "later_dual_source_collision_aliases": [
+          10783
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "d527ddea66f4f5a51f5926cd7f9e0289a7c580c54deb9c7a64ec6da0ad28f804"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60100,
+        "geometry": [
+          70,
+          70
+        ],
+        "hit_counts": {
+          "0": 1517,
+          "1": 3383
+        },
+        "hit_sha256": "9ba4de6d265e17682c80c06690ac0dbe7e4e9ba76166eaba7af97490e5a490be",
+        "later_dual_source_collision_aliases": [
+          1800
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "a4f38caaf1bde8a3d800b01d5a80f5959fa72533bf83b73225bb88a88008557e"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60101,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 867,
+          "1": 2733
+        },
+        "hit_sha256": "29db3fcd888394679c183c1cf304f31df0eddfd01e7281346c80c78b5389cf6e",
+        "later_dual_source_collision_aliases": [
+          1800
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "9261c83cb382ddcd9495046450841ca58237f53dee1c86181e6b77a2f5c0fd46"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60102,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 814,
+          "1": 2786
+        },
+        "hit_sha256": "d0cbeea7f271e3fb94507b18bc430b880942ecfcc021a3315befe98b0a08f21f",
+        "later_dual_source_collision_aliases": [
+          1800
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "f4a15ad7d54540019380b552e081088207576f503db6ccf4c17a1482ffc115b0"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60103,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 814,
+          "1": 2786
+        },
+        "hit_sha256": "d0cbeea7f271e3fb94507b18bc430b880942ecfcc021a3315befe98b0a08f21f",
+        "later_dual_source_collision_aliases": [
+          1800
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "f4a15ad7d54540019380b552e081088207576f503db6ccf4c17a1482ffc115b0"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60313,
+        "geometry": [
+          45,
+          35
+        ],
+        "hit_counts": {
+          "0": 463,
+          "1": 1112
+        },
+        "hit_sha256": "1c6da33b0188b2388852b0af9d21dfc1cbc19aa8d10879aadcf6771ba7749612",
+        "later_dual_source_collision_aliases": [
+          1800
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "640fae9d57faa25d0fdf60b550fec259f468d1d5b3e6d7870ebf431d79e03011"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60315,
+        "geometry": [
+          45,
+          35
+        ],
+        "hit_counts": {
+          "0": 469,
+          "1": 1106
+        },
+        "hit_sha256": "e5fe4ffa37e41ef20cc1419b710843340dd48db84f9b481f198abd7f2754f2aa",
+        "later_dual_source_collision_aliases": [
+          1800
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "67945f36a59aef5db2bbb793dc9b621465454ef179c16e4a1acbf8344e0d5549"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60316,
+        "geometry": [
+          45,
+          35
+        ],
+        "hit_counts": {
+          "0": 497,
+          "1": 1078
+        },
+        "hit_sha256": "52ce5f5a02137c244b1ee16a488fecebbf02d17b9f8f32288d1dda9c48109ec2",
+        "later_dual_source_collision_aliases": [
+          1800
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "f26bfc8ee270518deacdf913f54ad7c9ebf07f80a7deca21167a3620bba4f5ca"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60317,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 113,
+          "1": 387
+        },
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60318,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60319,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60320,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60321,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 113,
+          "1": 387
+        },
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60322,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60323,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60324,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60325,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60326,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 113,
+          "1": 387
+        },
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60327,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 113,
+          "1": 387
+        },
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60328,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60329,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60330,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60331,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60332,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60333,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60334,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60335,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60336,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 133,
+          "1": 367
+        },
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60342,
+        "geometry": [
+          25,
+          20
+        ],
+        "hit_counts": {
+          "0": 130,
+          "1": 370
+        },
+        "hit_sha256": "37faf7c7129a9aff34903af177a8aa997159ccaed826cfdca2bc3ef6cce5371b",
+        "later_dual_source_collision_aliases": [
+          2716,
+          2717,
+          2718,
+          2720,
+          2721,
+          2722,
+          2723,
+          2724,
+          2725,
+          2726,
+          2727,
+          2728,
+          2729,
+          2730,
+          2731,
+          2732,
+          2733,
+          2734,
+          2735,
+          2736,
+          2737,
+          2738,
+          2739,
+          2740,
+          2741,
+          2748
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "f3bf4d713f18ca0d3cf03f4bbd1033cef8a00e3e95954bb1b48e28aa202b7bbf"
+      },
+      {
+        "all_original_planes_preserved": true,
+        "floor": 60344,
+        "geometry": [
+          15,
+          15
+        ],
+        "hit_counts": {
+          "0": 141,
+          "1": 84
+        },
+        "hit_sha256": "54d2abf24f443f36e723fbbbfad185c5357d2d34ac84bb99081f7c7b1eca84e5",
+        "later_dual_source_collision_aliases": [
+          10652
+        ],
+        "original_collision_entries_unchanged": true,
+        "source_sha256": "daa9f383d0cd307f4d22956686340da4a7b3977cd198046c71e5024451b6eddd"
+      }
+    ],
+    "schema": "stoneage.map-world.dual-version-collision-candidate.r1",
+    "single_later_source_aliases": [
+      11801,
+      11802,
+      11803,
+      11804,
+      11805,
+      11806,
+      11807,
+      11809,
+      11810,
+      11820,
+      11821
+    ]
+  }
+}
