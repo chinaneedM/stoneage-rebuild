@@ -20,3 +20,22 @@ class CombinedExpansionAssetsTests(TestCase):
             select_layout(floors,layouts,147)
         with self.assertRaisesRegex(ValueError,"explicit layout outside"):
             select_layout(floors,layouts,40,"extra")
+
+    def test_observer_cannot_run_on_partial_stack(self):
+        from tools.stoneage_map_world_947_stack_candidate import run
+        with self.assertRaisesRegex(ValueError,"observer requires full 1067"):
+            run(*([None]*7),inspect_stack=lambda stack:None)
+
+    def test_runtime_binding_rejects_wrong_provenance_before_render(self):
+        from types import SimpleNamespace
+        from tools.stoneage_map_world_combined_expansion_assets import ExpansionAssetBridge
+        from tools.stoneage_map_world_twenty_visual_candidate import region
+        p=region(40,1,1,(100,),(0,),(0,),"a"*64,0,0)
+        request=SimpleNamespace(floor_id=40,x1=0,y1=0,x2=0,y2=0,world_profile="recovered25")
+        v=SimpleNamespace(payload=p,request=request,provenance={"payload_sha256":"b"*64})
+        pos=SimpleNamespace(floor_id=40,x=0,y=0)
+        with self.assertRaisesRegex(ValueError,"runtime region provenance mismatch"):
+            ExpansionAssetBridge.render_runtime_frame(None,v,pos)
+        request.x2=1
+        with self.assertRaisesRegex(ValueError,"runtime rectangle mismatch"):
+            ExpansionAssetBridge.render_runtime_frame(None,v,pos)

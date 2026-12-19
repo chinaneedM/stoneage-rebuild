@@ -1,9 +1,10 @@
-name: MAP World combined expansion asset viewport
+name: MAP World combined expansion asset and 1067 runtime viewport
 on:
   pull_request:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_combined_expansion_assets.py'
+      - 'tools/stoneage_map_world_runtime_expansion_viewport.py'
       - 'tests/test_stoneage_map_world_combined_expansion_assets.py'
       - '.github/workflows/map-world-combined-expansion-assets.yml'
 permissions:
@@ -11,7 +12,7 @@ permissions:
 jobs:
   combined-expansion-assets:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,7 +72,7 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
-      - name: Render bounded original DAT source candidates (derived only)
+      - name: Verify expanded actual runtime and unified viewport (derived only)
         run: |
           set -euo pipefail
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
@@ -90,4 +91,7 @@ jobs:
           test -n "$S"; test -n "$M"
           D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
           test -n "$D"
-          python -m tools.stoneage_map_world_combined_expansion_assets --client "$D" --server "$S" --adrn "$A" --real "$R" --palette "$P"
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          test -n "$N"; test -n "$C"
+          python -m tools.stoneage_map_world_runtime_expansion_viewport --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --real "$R" --palette "$P"

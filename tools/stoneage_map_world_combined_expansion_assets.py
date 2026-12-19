@@ -5,7 +5,7 @@ checked before rendering any engine-neutral region. Floor 147 is held outside
 ordinary floor resolution; its two layouts can only be explicitly inspected.
 """
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import json
 from pathlib import Path
 import struct
@@ -141,36 +141,73 @@ class ExpansionAssetBridge:
             isolated_expansion_candidate=True)
 
 
-def replay(bridge):
+    def render_runtime_frame(self,materialized,position,*,size=(960,640)):
+        """Only the actual provider region, not a reconstructed observation."""
+        p=materialized.payload
+        request=materialized.request
+        require(isinstance(p,EngineNeutralMapRegion),"engine-neutral runtime region required")
+        require((request.floor_id,request.x1,request.y1,request.x2,request.y2)==
+                (p.floor_id,p.x1,p.y1,p.x2,p.y2),"runtime rectangle mismatch")
+        require(materialized.provenance.get("payload_sha256")==p.payload_sha256 and
+                materialized.provenance.get("payload_kind")==p.source_kind and
+                materialized.provenance.get("event_plane_status")==p.event_plane_status and
+                request.world_profile==materialized.provenance.get("world_profile")=="recovered25",
+                "runtime region provenance mismatch")
+        require(position.floor_id==p.floor_id,"runtime position floor mismatch")
+        return self.render_region(p,position.x,position.y,size=size)
+
+
+def replay(bridge,*,stack=None):
     first,_=accepted_rows()
     q=json.loads(pinned(ROOT/VISUAL,VISUAL_BLOB))
     require(q["checks_passed"]==5 and q["job_id"]==155836835426,"residual receipt identity")
     rows=[(f"LS2MAP/{r['server_path']}" if "server_path" in r else f"DAT/{r['floor']}",r) for r in first]
     rows.extend((r["layout"],r) for r in q["result"]["rows"])
     require({key for key,_ in rows}==bridge.layouts.keys() and len(rows)==243,"replay layout membership")
-    frames=0
+    frames=runtime_frames=0
+    runtime_floors=set()
+    if stack is not None:
+        from tools.stoneage_map_world_sixteen_stack_extension import WorldRegionRequest, MapPosition
+        ordinary=set(bridge.by_floor)-{147}
+        topology=set(stack.world_adapter.topology.maps)
+        require(len(topology)==1067 and ordinary<=topology and len(topology-ordinary)==826
+                and 147 not in topology,"runtime expansion scope")
     for key,r in rows:
         f=r["floor"];w,h=r["geometry"]
         for sample in r["sample_frames"]:
             x,y=sample["center"]
-            p=bridge.original_region(key,max(0,x-8),max(0,y-8),min(w-1,x+8),min(h-1,y+8))
-            frame,v=bridge.render_region(p,x,y,size=(640,480),explicit_layout=key if f==147 else None)
+            rect=(max(0,x-8),max(0,y-8),min(w-1,x+8),min(h-1,y+8))
+            if stack is not None and f!=147:
+                materialized=stack.region_provider.materialize_region(WorldRegionRequest(
+                    floor_id=f,x1=rect[0],y1=rect[1],x2=rect[2],y2=rect[3],world_profile="recovered25"))
+                frame,v=bridge.render_runtime_frame(materialized,MapPosition(f,x,y),size=(640,480))
+                runtime_frames+=1
+                runtime_floors.add(f)
+            else:
+                p=bridge.original_region(key,*rect)
+                frame,v=bridge.render_region(p,x,y,size=(640,480),explicit_layout=key if f==147 else None)
             require(frame.size==(640,480) and v["layout"]==key and
                     v["drawn_positions"]==sample["drawn_positions"] and
                     digest(frame.tobytes())==sample["frame_sha256"],"combined accepted frame replay")
             require(v["later_PC_visual_fallback_aliases"]==sample.get("late_aliases",[]),"fallback frame scope")
             frames+=1
     require(frames==660,"combined frame count")
-    return dict(schema="stoneage.map-world.combined-expansion-assets-check.r1",
+    result=dict(schema="stoneage.map-world.combined-expansion-assets-check.r1",
         layout_count=len(rows),distinct_floor_ids=len(bridge.by_floor),ordinary_candidate_floor_count=241,
         common_aliases=len(bridge.shared_aliases),distinct_aliases=len(bridge.records),
         later_aliases=sum(r["later_PC_fallback"] for r in bridge.records.values()),
         all_common_alias_records_equal=True,all_original_layouts_verified=True,
         sample_frames_replayed=frames,selected_floor147_variant=None,
         production_topology_changed=False,actual_arrivals=[],raw_assets_published=False)
+    if stack is not None:
+        require(runtime_floors==ordinary and runtime_frames==654,"runtime frame coverage")
+        result.update(runtime_provider_floors=len(runtime_floors),runtime_provider_frames=runtime_frames,
+                      explicit_147_reference_frames=frames-runtime_frames,actual_runtime_region_replay=True)
+    return result
 
 
-def run(client,server,adrn,real,palette,*,tw85_client_root=None):
+@contextmanager
+def open_bridge(client,server,adrn,real,palette,*,tw85_client_root=None):
     with tempfile.TemporaryDirectory(prefix="stoneage-combined-assets-") as temp:
         work=Path(temp)
         if tw85_client_root is None:
@@ -186,7 +223,12 @@ def run(client,server,adrn,real,palette,*,tw85_client_root=None):
         export_first(client,server,adrn,real,palette,a,tw85_client_root=tw85_client_root)
         export_residual(client,server,adrn,real,palette,b,tw85_client_root=tw85_client_root)
         with ExpansionAssetBridge(a,b,client,server) as bridge:
-            return replay(bridge)
+            yield bridge
+
+
+def run(client,server,adrn,real,palette,*,tw85_client_root=None):
+    with open_bridge(client,server,adrn,real,palette,tw85_client_root=tw85_client_root) as bridge:
+        return replay(bridge)
 
 
 if __name__=="__main__":

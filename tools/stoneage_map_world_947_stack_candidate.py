@@ -102,7 +102,9 @@ def load_five():
     return rows, result["server_comparisons"]
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False):
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None):
+    require(inspect_stack is None or (callable(inspect_stack) and include_residual_client),
+            "runtime viewport observer requires full 1067 candidate")
     require(not include_residual_server or include_server,"residual server requires server stack")
     require(not include_residual_client or include_residual_server,"residual client requires residual server stack")
     require(not include_server or include_five,"server candidate requires 952 DAT stack")
@@ -245,6 +247,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         require([b.position for b in births]==list(base.hometown_positions().values()),"birth regression")
         require(all(s.collision_router.route_for_floor(f).evidence_class!="CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25"
                     for f in base.topology.maps),"base route affected")
+        inspection=inspect_stack(s) if inspect_stack is not None else None
     result=dict(schema=("stoneage.map-world.952-stack-candidate.r1" if include_five else "stoneage.map-world.947-stack-candidate.r1"),base_count=826,
         candidate_count=(952 if include_five else 947),actual_stack_constructed=True,original_metadata_unchanged=True,
         old_maps_and_warps_unchanged=True,birth_seeds_verified=4,rows=out,
@@ -265,6 +268,8 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
                       floor147_selected_variant=None,
                       residual_client_original_native_collision_proof=False,
                       residual_client_cn50_physical_recheck_pending=include_residual_client)
+    if inspect_stack is not None:
+        result["runtime_viewport"]=inspection
     return result
 
 
