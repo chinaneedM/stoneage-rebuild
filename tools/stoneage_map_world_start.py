@@ -100,7 +100,7 @@ def make_facade(a):
         result=run(a.expansion_carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,
                    a.mapset,a.client_adrn,include_five=True,include_server=True,
                    include_residual_server=True,include_residual_client=True,owner_direct=True,
-                   inspect_stack=lambda stack:facade_from_stack(stack,a))
+                   floor40_ingress=True,inspect_stack=lambda stack:facade_from_stack(stack,a))
         return result["runtime_viewport"]
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     if getattr(a,"priority_ingress",False):
@@ -117,8 +117,13 @@ def make_facade(a):
 
 def desktop_sources(a):
     """Check source data in the existing worker. Tk images stay on the UI thread."""
-    return (make_facade(a), load_village_npc_references(a.npc_dir),
-            load_first_shop(a.npc_dir, a.client_dat_dir, private_pack=a.shop_preview))
+    facade=make_facade(a)
+    paid=None
+    if getattr(a,"expansion_1067",False):
+        from tools.stoneage_map_world_floor40_paid_return import PaidReturnReference
+        paid=PaidReturnReference.from_original(a.npc_dir)
+    return (facade, load_village_npc_references(a.npc_dir),
+            load_first_shop(a.npc_dir, a.client_dat_dir, private_pack=a.shop_preview),paid)
 
 
 def load_with_status(root, build):
@@ -187,7 +192,7 @@ def main():
     p.add_argument("--village-all-preview",type=Path,help="one complete four-village image supplement")
     p.add_argument("--world-gap-preview",type=Path,help="optional exact world gap image supplement")
     p.add_argument("--saves",type=Path)
-    p.add_argument("--expansion-1067",action="store_true",help="explicit isolated 1067 candidate; no new ingress")
+    p.add_argument("--expansion-1067",action="store_true",help="explicit isolated 1067 candidate with qualified floor40 ingress")
     for option in ("expansion-carrier","expansion-first","expansion-residual"):
         p.add_argument("--"+option,type=Path)
     p.add_argument("--priority-ingress",action=argparse.BooleanOptionalAction,default=None,
@@ -215,9 +220,10 @@ def main():
         sources=load_with_status(root, lambda: desktop_sources(a))
         if sources is None:
             return 0
-        facade, npc_references, shop = sources
+        facade, npc_references, shop, paid = sources
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
-                            npc_references=npc_references,npc_preview=a.npc_preview,shop=shop)
+                            npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
+                            paid_return=paid,allow_legacy=not isolated)
         if isolated:
             root.title("石器时代 · 1067地图隔离候选 R2")
             app.legacy_button.configure(state="disabled")

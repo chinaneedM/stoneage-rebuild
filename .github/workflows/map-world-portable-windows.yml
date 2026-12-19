@@ -65,7 +65,7 @@ jobs:
           $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--expansion-selftest", ('"'+$receipt+'"') -PassThru -Wait
           if ($process.ExitCode -ne 0) { exit $process.ExitCode }
           Get-Content $receipt
-          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,metadata_files=32,metadata_bytes=33014001,candidate_DAT=176,candidate_LS2MAP=65,fixed_expansion_paths=True,private_pixels_loaded=False,actual_expanded_gui=False)" $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,metadata_files=32,metadata_bytes=33014001,candidate_DAT=176,candidate_LS2MAP=65,fixed_expansion_paths=True,connected_metadata_files=3,qualified_ingress_records=2,private_pixels_loaded=False,actual_expanded_gui=False)" $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "dist/StoneAgeMap/StartExpanded.cmd")) { exit 1 }
           Copy-Item $receipt "dist/StoneAgeMap/expansion-frozen-receipt.json"

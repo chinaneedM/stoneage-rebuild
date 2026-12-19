@@ -2,7 +2,7 @@
 No source archive, map, image or save bytes in the build manifest.
 """
 from pathlib import Path
-from hashlib import sha256
+from hashlib import sha256, sha1
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -25,4 +25,20 @@ def expansion_metadata(root=ROOT):
         raw=(root/p).read_bytes()
         if (len(raw),sha256(raw).hexdigest())!=(r["bytes"],r["sha256"]):
             raise ValueError("expansion metadata identity: "+name)
+    return rows
+
+# These are independently accepted derived source receipts, not raw assets.
+CONNECTED_PINS={
+    "research/recovered/STONEAGE-MAP-WORLD-1067-WARP-CENSUS-CI-20261220.json":"9a2485eb8907297a3b7cb40d4fa094b638024dff",
+    "research/recovered/STONEAGE-MAP-WORLD-FLOOR40-INGRESS-WARPMAN-CI-20261220.json":"0c92655e7c553ba485cfd0807406cf023b7b7cfe",
+    "research/recovered/STONEAGE-INTEGRATION80-DUNGEON03-NPC-WARP-DAT-SOURCE-R1.json":"af8bfb07a1446cde2cdd727a57e032c6b77cc13b",
+}
+
+def connected_metadata(root=ROOT):
+    rows={}
+    for name,pin in CONNECTED_PINS.items():
+        raw=(Path(root)/name).read_bytes()
+        if sha1(b"blob %d\0"%len(raw)+raw).hexdigest()!=pin:
+            raise ValueError("connected source receipt identity: "+name)
+        rows[name]=dict(bytes=len(raw),sha256=sha256(raw).hexdigest())
     return rows
