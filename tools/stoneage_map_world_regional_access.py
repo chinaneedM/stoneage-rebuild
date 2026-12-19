@@ -251,5 +251,8 @@ def verify_access(facade, independent, continuation, gates, starts, npc_dir):
                      indexed_target=[500, 274, 369], indexed_conditions=["ITEM", "LV"], item_supplied=False)
     entry.update(placement=site, gate_source_status=poru["status"],
                  matched_gate_rectangles=poru.get("matched_rectangles"), admission_verified=False)
+    from tools.stoneage_map_world_gate_approaches import verify_control_approaches
+    report["control_approaches"] = verify_control_approaches(
+        facade, independent, starts, saves, root, npc_dir, blocked)
     return dict(report, status="CHECKED", bus=bus, regional_gate_approaches=checks,
                 village_500_approach=entry)
