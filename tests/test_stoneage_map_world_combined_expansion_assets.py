@@ -68,3 +68,40 @@ class CombinedExpansionAssetsTests(TestCase):
         from tools.stoneage_map_world_947_stack_candidate import run
         with self.assertRaisesRegex(ValueError,"owner direct mode requires"):
             run(*([None]*7),owner_direct=True)
+
+    def test_owner_direct_casefold_and_exact_pin(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from hashlib import sha256
+        from tools.stoneage_map_world_947_stack_candidate import owner_dat_paths,read_owner_dat
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            upper=root/"40.DAT"
+            raw=b"original bytes"
+            upper.write_bytes(raw)
+            pin=(len(raw),sha256(raw).hexdigest())
+            paths=owner_dat_paths(root)
+            self.assertEqual(paths["40.dat"],upper)
+            self.assertEqual(read_owner_dat(paths,{"40.dat":pin}),{"40.dat":raw})
+            with self.assertRaisesRegex(ValueError,"owner DAT source identity"):
+                read_owner_dat(paths,{"40.dat":(len(raw),"0"*64)})
+            with self.assertRaisesRegex(ValueError,"owner DAT missing"):
+                read_owner_dat(paths,{"41.dat":pin})
+
+    def test_runtime_metadata_trace_excludes_owner_files(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from tools.stoneage_map_world_runtime_expansion_viewport import trace_runtime_metadata,metadata_rows
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            file=root/"research/recovered/derived.json"
+            file.parent.mkdir(parents=True)
+            file.write_bytes(b"{}")
+            owner=root/"runtime.dat"
+            owner.write_bytes(b"private")
+            with trace_runtime_metadata(root) as paths:
+                file.read_bytes()
+                owner.read_bytes()
+            rows=metadata_rows(root,paths)
+            self.assertEqual(set(rows),{"research/recovered/derived.json"})
+            self.assertEqual(rows["research/recovered/derived.json"]["bytes"],2)

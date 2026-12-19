@@ -2,7 +2,11 @@
 No new ingress, synthetic starting position, or production profile changes.
 """
 import argparse
+from hashlib import sha256
 import json
+import os
+import sys
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -10,6 +14,41 @@ from tools.stoneage_map_world_start import facade_from_stack
 from tools.stoneage_map_world_desktop import SAVE_KEY
 from tools.stoneage_map_world_combined_expansion_assets import open_bridge,replay
 from tools.stoneage_map_world_947_stack_candidate import run as stack_run
+
+
+@contextmanager
+def trace_runtime_metadata(root):
+    """Capture actual repository metadata reads, never owner files or raw assets."""
+    root=Path(root).resolve()
+    seen=set()
+    enabled=True
+
+    def hook(event,args):
+        if not enabled or event!="open" or not isinstance(args[0],(str,bytes)):
+            return
+        if args[2]&os.O_ACCMODE!=os.O_RDONLY:
+            return
+        path=Path(os.fsdecode(args[0])).resolve()
+        if not path.is_relative_to(root):
+            return
+        rel=path.relative_to(root)
+        if (rel.parts[:1]==("game",) or rel.parts[:2]==("research","recovered")) and path.is_file():
+            seen.add(rel.as_posix())
+
+    sys.addaudithook(hook)
+    try:
+        yield seen
+    finally:
+        enabled=False
+
+
+def metadata_rows(root,paths):
+    rows={}
+    for name in sorted(paths):
+        path=Path(root)/name
+        raw=path.read_bytes()
+        rows[name]=dict(bytes=len(raw),sha256=sha256(raw).hexdigest())
+    return rows
 
 
 def inspect_owner(stack,bridge,npc):
@@ -35,10 +74,14 @@ def inspect_owner(stack,bridge,npc):
 
 def run(bundle,client,npc,server,setup,mapset,adrn,real,palette,*,tw85_client_root=None):
     with open_bridge(client,server,adrn,real,palette,tw85_client_root=tw85_client_root) as bridge:
-        return stack_run(bundle,client,npc,server,setup,mapset,adrn,
-                         include_five=True,include_server=True,include_residual_server=True,
-                         include_residual_client=True,owner_direct=True,
-                         inspect_stack=lambda stack:inspect_owner(stack,bridge,npc))
+        root=Path(__file__).resolve().parents[1]
+        with trace_runtime_metadata(root) as paths:
+            result=stack_run(bundle,client,npc,server,setup,mapset,adrn,
+                             include_five=True,include_server=True,include_residual_server=True,
+                             include_residual_client=True,owner_direct=True,
+                             inspect_stack=lambda stack:inspect_owner(stack,bridge,npc))
+        result["desktop_runtime_metadata_reads"]=metadata_rows(root,paths)
+        return result
 
 
 if __name__=="__main__":
