@@ -9,6 +9,7 @@ on:
       - 'tests/test_stoneage_map_world_candidate_links.py'
       - 'tools/stoneage_map_world_inventory_audit.py'
       - 'tests/test_stoneage_map_world_inventory_audit.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-SOURCE-CENSUS-CI-20261219.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-947-STACK-CI-20261219.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-CN50-155-ORIGINAL-CI-20261219.json'
       - '.github/workflows/map-world-regional-transport-frontier.yml'
