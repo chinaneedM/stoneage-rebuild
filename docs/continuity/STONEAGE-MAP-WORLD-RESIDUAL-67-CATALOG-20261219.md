@@ -1,0 +1,5 @@
+# Remaining 67 original PC map asset gaps — 2026-12-19
+
+Based on main 469de77c230f359b8fa29d6d008fa1ce4933348f and actual #1042 source job 155830576825. 50 remaining client DATs, 17 server-only maps with 463 distinct missing image aliases; 147 held independently. The 17-map derived subrecord is pinned (a86e80e8540ef7ba8f6bc6f375933ce60d087021); #1043 may archive the complete receipt separately. Source-side replay of all 50 original client hashes and alias sets; strict original pixel decode and prior equivalent duplicate qualification; separate visual and collision gap sets. Scan complete retained effective TW10/CN50 catalogs and TW85 repair-to-native index; native-only aliases not scanned. Match is metadata candidate only, not pixel or collision equivalence. No raw assets, no production changes. CI pending. Independent of #1043 stack result.
+
+Next: prioritize floors with full catalog coverage, actual physical ADRN and REAL pixel decoding, then explicit per-floor collision reconstruction as applicable. Do not claim original 2.5 native behavior or invent missing event layers.
