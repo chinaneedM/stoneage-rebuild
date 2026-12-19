@@ -51,11 +51,12 @@ def admit_two(adapter,npc,*,include_regional=False):
     require(len(old.maps)==1067 and 147 not in old.maps,"full isolated map extent")
     require(old.maps[40].provenance.payload_sha256==FLOOR40_SHA,"floor40 exact original")
     edges=[]
-    for source,dest,_ in SITES:
+    for source,dest,_ in SITES+((REGIONAL_SITE,) if include_regional else ()):
         start,end=MapPosition(*source),MapPosition(*dest)
         require(old.is_valid_position(start) and old.is_valid_position(end)
                 and old.active_warp_at(start) is None,"source collision with prior active warp")
         edges.append(LegacyWarpEdge(source=start,destination=end,time_token=None,active=True))
+    require(len(edges)==len(qualified_rows(include_regional=include_regional)),"qualified ingress admission count")
     new=HistoricalWorldTopology.from_provenance_maps(old.maps,legacy_warps=old.legacy_warps+tuple(edges))
     raw=dict(adapter.profile.raw);world=dict(raw["world"])
     world["active_classic_warp_count"]=len(new.legacy_warps)
@@ -94,7 +95,7 @@ def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=Fals
             require(session==old,"candidate read of fresh ordinary approach differs")
             step=facade.move_one_cell(session,destination=MapPosition(*source))
             require(step.resolution.moved and step.resolution.warp_triggered
-                    and step.session.player_position==MapPosition(*dest),"actual floor40 entry refused")
+                    and step.session.player_position==MapPosition(*dest),"actual floor40 entry refused: "+str((source,dest,step.session.player_position,step.resolution)))
             landed=step.session
             require(landed.player_state==session.player_state and landed.world_flags==session.world_flags,
                     "ordinary warp changes player or flags")
