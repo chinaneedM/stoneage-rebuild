@@ -1,0 +1,1017 @@
+{
+  "schema": "stoneage.map-world.outside-inventory-source-candidates.r1",
+  "source_main": "9536d35b68a7ac81a140adac0510b8a0ce2c4e9b",
+  "source_blobs": {
+    "STONEAGE-MAP09-264-EXCLUDED-SOURCE-GAPS-R1.json": "bbfe6bfa894dc8ca234ea47992d699c619731135",
+    "STONEAGE-MAP-WORLD-GAP-IMAGE-SOURCE-R8.json": "c330b1fd9353f9186190cb18f85b2b6604ac1ace",
+    "STONEAGE-MAP-WORLD-EQUIVALENT-DUPLICATE-IMAGE-SOURCE-R1.json": "338d3df8ea003b13ef6d2a3e3547340d7d5385b9",
+    "STONEAGE-25-STABLE-WORLD-CONTENT-COVERAGE-R1.txt": "455fa7abef06ffefec6b7e46f87ac12c9ee83972",
+    "STONEAGE-25-SUPPLEMENTAL-WORLD-AUDIT-R1.txt": "b24546451905add4c4dcfdd42d25ca3aa9c980f5",
+    "STONEAGE-MAP08-955-DAT-SOURCE-ACQUISITION-R1.json": "0dc27e9528a48847f9d9b8cbfff09c9921ab7daf",
+    "STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json": "a088b61a3212f7049e7793f587123ffb29bebad7",
+    "STONEAGE-25-MATERIALIZABLE-WORLD-WARP-GEOMETRY-R1.txt": "41d900714e2b302e4563ed7399fa7b20d7ad9a7b",
+    "STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json": "006f47a7aed7a565a643d6bf0d1f477a584d63db"
+  },
+  "original_inventory": 826,
+  "old_excluded_count": 264,
+  "source_screen_count": 19,
+  "local_create_count": 40,
+  "rows": [
+    {
+      "floor": 40,
+      "geometry": [
+        20,
+        20
+      ],
+      "source_sha256": "3c62e11cba026ab27b212d7450ebdc9b73859bb7f3037657b2a6b70a8d3ec874",
+      "bytes": 2408,
+      "old_missing_alias_occurrences": {
+        "15999": 7
+      },
+      "create_count": 5,
+      "create_rows": [
+        {
+          "path": "genout/40npc.create",
+          "ordinal": 0,
+          "block_sha256": "4e2f913bb07c2099413e469ea7fea3c695398142bf427dc554254a2c76e98a6c",
+          "corner": [
+            1,
+            8,
+            1,
+            8
+          ],
+          "center": null,
+          "template": "npcgen_warpman"
+        },
+        {
+          "path": "genout/40npc.create",
+          "ordinal": 1,
+          "block_sha256": "0f9984cc16c824ffcf25a8bf08aef59032181cde8ce7b6945048e361665da041",
+          "corner": [
+            13,
+            1,
+            13,
+            1
+          ],
+          "center": null,
+          "template": "npcgen_warpman"
+        },
+        {
+          "path": "genout/40npc.create",
+          "ordinal": 2,
+          "block_sha256": "3ead5503756e2a39f57f7e5c3cb1127fc04a16f7df8f9ff5fbf0b0881d29ebd6",
+          "corner": [
+            12,
+            18,
+            12,
+            18
+          ],
+          "center": null,
+          "template": "npcgen_warpman"
+        },
+        {
+          "path": "genout/dungeon03.create",
+          "ordinal": 11,
+          "block_sha256": "6f224d9c26adb589c008ee422eaa00d2cf11ca382b8f07d0fdb1b89e8a116f31",
+          "corner": [
+            6,
+            3,
+            6,
+            3
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "king/event69_alpha.create",
+          "ordinal": 6,
+          "block_sha256": "ef8b1c88167237f953e7084f3e7aa6b71fbbb96f9f31a679ba3f9d2ac09a82db",
+          "corner": [
+            10,
+            9,
+            10,
+            9
+          ],
+          "center": null,
+          "template": "npcgen_warpman"
+        }
+      ],
+      "quarantined_inbound": [
+        "QUARANTINED_WARP|source_floor=31401|placement=2140|source=94,27,94,27|destination=40,1,9|conditional_time=0|reason=OUTSIDE_REPRESENTED_WORLD",
+        "QUARANTINED_WARP|source_floor=31501|placement=2143|source=34,2,34,2|destination=40,11,18|conditional_time=0|reason=OUTSIDE_REPRESENTED_WORLD",
+        "QUARANTINED_WARP|source_floor=31301|placement=2146|source=10,103,10,103|destination=40,12,1|conditional_time=0|reason=OUTSIDE_REPRESENTED_WORLD",
+        "QUARANTINED_WARP|source_floor=6000|placement=2149|source=32,68,32,68|destination=40,6,3|conditional_time=0|reason=OUTSIDE_REPRESENTED_WORLD"
+      ]
+    },
+    {
+      "floor": 5576,
+      "geometry": [
+        100,
+        100
+      ],
+      "source_sha256": "d26350469ba4cf321d07ced9885aa18eaa1905001d24f47712fae53bc4d41096",
+      "bytes": 60008,
+      "old_missing_alias_occurrences": {
+        "15999": 107
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 5580,
+      "geometry": [
+        100,
+        100
+      ],
+      "source_sha256": "c8d8015f6f7c6146f49d56f1e6164bd81ae96e29eb809f25c55648cff0ee1c99",
+      "bytes": 60008,
+      "old_missing_alias_occurrences": {
+        "15999": 165
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 5582,
+      "geometry": [
+        100,
+        100
+      ],
+      "source_sha256": "07ce6d512caeaf78b1cb38d5a0b65e62f300ccf33b9205a1f25f3025be0510ec",
+      "bytes": 60008,
+      "old_missing_alias_occurrences": {
+        "15999": 165
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 7425,
+      "geometry": [
+        40,
+        30
+      ],
+      "source_sha256": "4decdb7c8e942b920bdbf6677d114c12d24eaa48e2799b1fc0f165c45d71de11",
+      "bytes": 7208,
+      "old_missing_alias_occurrences": {
+        "15999": 2
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 7453,
+      "geometry": [
+        15,
+        15
+      ],
+      "source_sha256": "11c1680d62abf65a526ac7ec395aff3e12e3bb2bfb1d8f795b8df010de49c9e1",
+      "bytes": 1358,
+      "old_missing_alias_occurrences": {
+        "15999": 12
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 7454,
+      "geometry": [
+        15,
+        15
+      ],
+      "source_sha256": "39504cb292e34c4377c41b47f80a722f2efc7af7ac5dfbc5131815142710e251",
+      "bytes": 1358,
+      "old_missing_alias_occurrences": {
+        "15999": 12
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 8016,
+      "geometry": [
+        60,
+        60
+      ],
+      "source_sha256": "dfa7340f720c8864d9f6343f92ce70a04a4e823ab7b896e9ed2aee81e868b1e4",
+      "bytes": 21608,
+      "old_missing_alias_occurrences": {
+        "15999": 1
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 8025,
+      "geometry": [
+        50,
+        50
+      ],
+      "source_sha256": "21efce5236d4979496e9ac45f71614c8838b30bcfc4225b5450e1ff902ba2f9b",
+      "bytes": 15008,
+      "old_missing_alias_occurrences": {
+        "10942": 324,
+        "10943": 974,
+        "10944": 1,
+        "10946": 2,
+        "10948": 1,
+        "10950": 1,
+        "15999": 25
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 9032,
+      "geometry": [
+        60,
+        60
+      ],
+      "source_sha256": "b1adc68184edc1a190d94b2110d2a3d68a6213925afb2fba5032b53418d4d50d",
+      "bytes": 21608,
+      "old_missing_alias_occurrences": {
+        "15999": 4
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 30607,
+      "geometry": [
+        15,
+        25
+      ],
+      "source_sha256": "bb361594d6c947045ec5883dc1b4a293bc4bd8dfd59995f436b6536f9970902e",
+      "bytes": 2258,
+      "old_missing_alias_occurrences": {
+        "20609": 2,
+        "20617": 1,
+        "23900": 2
+      },
+      "create_count": 2,
+      "create_rows": [
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 5,
+          "block_sha256": "130c926490de2d563d456f7cd965690544e7e066764cf41e188004c8e375103e",
+          "corner": [
+            7,
+            24,
+            7,
+            24
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "king/event69_alpha.create",
+          "ordinal": 4,
+          "block_sha256": "fed1747d0a21b95b9de76c31e8fedaee8a2a168b2be5afd41391b57f3ae5c523",
+          "corner": [
+            7,
+            9,
+            7,
+            9
+          ],
+          "center": null,
+          "template": "changeevent"
+        }
+      ],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 30689,
+      "geometry": [
+        60,
+        60
+      ],
+      "source_sha256": "0edd2db1e46846e68f32cb4aab2ef2a6f1a77baadd62427351bbfc0bd0e305b1",
+      "bytes": 21608,
+      "old_missing_alias_occurrences": {
+        "13620": 2,
+        "13621": 2,
+        "13622": 1,
+        "13623": 2,
+        "13625": 2,
+        "13626": 1,
+        "13629": 1,
+        "15999": 36
+      },
+      "create_count": 33,
+      "create_rows": [
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 277,
+          "block_sha256": "49a623ec05714c9dd2cd603199abf96e0f1bf1edcded0d41f6a4749098a9a46e",
+          "corner": [
+            19,
+            34,
+            19,
+            34
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 278,
+          "block_sha256": "09bb3a7026203a55ffe045ff467228161cf09eb1927b9265a3aa127474d878a8",
+          "corner": [
+            28,
+            11,
+            28,
+            11
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 279,
+          "block_sha256": "5307afb7cbacdbaf9edb563a38b79a1921f6c5ab8875c23626d5e2fc565d18e9",
+          "corner": [
+            33,
+            10,
+            33,
+            10
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 280,
+          "block_sha256": "8baf4e74df83e2de34cce82e0f9c1005698c9356f1776a0dbaddbf34a72c64da",
+          "corner": [
+            35,
+            26,
+            35,
+            26
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 281,
+          "block_sha256": "5693fa7e7918ae1ad3a2aebf1ec1238a5116bd50a73018ce017ee47accb00857",
+          "corner": [
+            35,
+            24,
+            35,
+            24
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 282,
+          "block_sha256": "a21a6f90792cffa48aecf97f9e399c2d91e7a52303c546da7db245e3e80e9984",
+          "corner": [
+            23,
+            51,
+            23,
+            51
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 283,
+          "block_sha256": "ebf2350a3f3272352a9d781856ae643b688bae7358a3bc37c9091d17117084c2",
+          "corner": [
+            29,
+            42,
+            29,
+            42
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 284,
+          "block_sha256": "ff258be44a692f53c748bfe3f91454324c6b9334d119a9a48d4e789fe6239537",
+          "corner": [
+            43,
+            49,
+            43,
+            49
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 285,
+          "block_sha256": "0bc0860ad75361b5ba35cf8d074013c5e6f4787d5846031cdbe12610d062b762",
+          "corner": [
+            50,
+            42,
+            50,
+            42
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 286,
+          "block_sha256": "f3745be3b8eb31f9b7f1e1e59975f33726e13782c2af3947a5ada2e65380d62c",
+          "corner": [
+            19,
+            38,
+            19,
+            38
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 287,
+          "block_sha256": "99f978116f56d183743a5fd27e55ca6cf55dbc778c2e1bed308e412ec3a388dc",
+          "corner": [
+            12,
+            46,
+            12,
+            46
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 288,
+          "block_sha256": "97d42b390d3582671f39a0dde071e891b019ac296f94feb8708efe8e4dbb03b9",
+          "corner": [
+            37,
+            19,
+            37,
+            19
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 289,
+          "block_sha256": "30a6907287fc96bf3d3037f9c3b02e4c99c35075dbb7fb029f50349f6d7ae3c8",
+          "corner": [
+            44,
+            19,
+            44,
+            19
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 290,
+          "block_sha256": "ebcb8d19bf4f408d02d78014f795a28923a469b1bbfe294b7e75a6acabefccac",
+          "corner": [
+            19,
+            46,
+            19,
+            46
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 291,
+          "block_sha256": "f51b050648291ddc6d7711db72b40dd1c1b5ece58c3ba0e6bef2e13dd99e877f",
+          "corner": [
+            24,
+            36,
+            24,
+            36
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 292,
+          "block_sha256": "dc1ba04466503220ac8bb4d9a01b5095a2750e2b8a5e746460f4e2c161c3fb9a",
+          "corner": [
+            24,
+            26,
+            24,
+            26
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 293,
+          "block_sha256": "dfae652326c21791c185612e0fc2f1f13aa7c959c92e3bcf054dd9624d3b7cff",
+          "corner": [
+            9,
+            47,
+            9,
+            47
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 294,
+          "block_sha256": "5c9c7497a99cf86b268e7227fee4e8a2344acd2036b28c2bad2759d1d002f110",
+          "corner": [
+            12,
+            51,
+            12,
+            51
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 295,
+          "block_sha256": "104fc063dd31cbc39d517beed2ae2023ae2a7cd6efe8ec0cfd1e103ff779d735",
+          "corner": [
+            33,
+            51,
+            33,
+            51
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 296,
+          "block_sha256": "10151f03f32ee92ae7dae6c4fd5d40cbccbdd58468962b75fd867b0e5d1ea3aa",
+          "corner": [
+            38,
+            42,
+            38,
+            42
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 297,
+          "block_sha256": "cdb4c75f2cbb412ea9343a678a6ab38d16c28092e8faf2f00679ccfded593912",
+          "corner": [
+            20,
+            11,
+            20,
+            11
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 298,
+          "block_sha256": "ee1245c0d40b531b9f0d141d83ce2c80e778b617f7e43433dd444036ce329c05",
+          "corner": [
+            12,
+            19,
+            12,
+            19
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 299,
+          "block_sha256": "70911491526971caaf47b50308fa9ee58f566d34bf705a4294e947852c5e2259",
+          "corner": [
+            29,
+            27,
+            29,
+            27
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 300,
+          "block_sha256": "291518e4c0fe8a0b1ede2644b324c40b616a8c2b2edc3789c9cf2d8bdfd04cdb",
+          "corner": [
+            32,
+            35,
+            32,
+            35
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 301,
+          "block_sha256": "0196f2b5147ff027c0e7c591596f1081953ea2d6d736daa520435b9d1c625e50",
+          "corner": [
+            31,
+            23,
+            31,
+            23
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 302,
+          "block_sha256": "334db009c079849a3b571cdf9aaef96c82f291e29b344f130c0dfb6eb7883f75",
+          "corner": [
+            47,
+            9,
+            47,
+            9
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 303,
+          "block_sha256": "5c7ec60a92b37fe24cc0c8e4be72340a2be7562ef2409a2e736bfca0c546466a",
+          "corner": [
+            24,
+            23,
+            24,
+            23
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 304,
+          "block_sha256": "b2aaedd12c3402517c568f2b16e9a5e33d9c8b45e78a4deb2225baa4ae39a768",
+          "corner": [
+            49,
+            50,
+            49,
+            50
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 305,
+          "block_sha256": "5768cbdfb1cc789a638df7a26d1f04e4076ca6a0d18bbdc5c849b5eb48f13aa8",
+          "corner": [
+            16,
+            24,
+            16,
+            24
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 306,
+          "block_sha256": "24ae1a2b52c9c02d885e0c57ce025fb67262bb8174e5f015c7ec099ffc1cbb1e",
+          "corner": [
+            39,
+            51,
+            39,
+            51
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 307,
+          "block_sha256": "7e1643f4a636ea2e63e059647078dcbc15f8fb855de85fd7d074e9806fdbe749",
+          "corner": [
+            32,
+            28,
+            32,
+            28
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "genout/kingwarp.create",
+          "ordinal": 308,
+          "block_sha256": "dfb11d94dc9edddeb38590cb031b8754b4e95a9a730c7f3230fc2e80018e0681",
+          "corner": [
+            38,
+            9,
+            38,
+            9
+          ],
+          "center": null,
+          "template": "npcgen_warp"
+        },
+        {
+          "path": "king/event69_alpha.create",
+          "ordinal": 20,
+          "block_sha256": "cd57feedd80528a68cee44f51f717f58c0eb1968c26173b6bd0bd3c8e0b30553",
+          "corner": [
+            46,
+            29,
+            46,
+            29
+          ],
+          "center": null,
+          "template": "event69_23"
+        }
+      ],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 60033,
+      "geometry": [
+        25,
+        25
+      ],
+      "source_sha256": "1fbc72cf71e14a296753fe7171218f9f9dacb6e040c75dc330a293b92dace010",
+      "bytes": 3758,
+      "old_missing_alias_occurrences": {
+        "15999": 32
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 60034,
+      "geometry": [
+        25,
+        25
+      ],
+      "source_sha256": "63c12c5ba3afc38e4a2e54382fa55462b770cd15f20fedcb4a0fa86b13a710a9",
+      "bytes": 3758,
+      "old_missing_alias_occurrences": {
+        "15999": 36
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 60047,
+      "geometry": [
+        80,
+        60
+      ],
+      "source_sha256": "5e489f86ce2aa92222f5025b5e7b9a22a321d27090133b6d171378af2bfdbdd8",
+      "bytes": 28808,
+      "old_missing_alias_occurrences": {
+        "15999": 9
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 60301,
+      "geometry": [
+        100,
+        40
+      ],
+      "source_sha256": "c5db26842e9094d5760535528b2dd4e15257161e3c40c622740a41100b7cbfc4",
+      "bytes": 24008,
+      "old_missing_alias_occurrences": {
+        "15999": 5
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 60312,
+      "geometry": [
+        30,
+        40
+      ],
+      "source_sha256": "26e8ddafe94d237bc612c35abb49884d8a5d31624e13da941e37a3a460ed7317",
+      "bytes": 7208,
+      "old_missing_alias_occurrences": {
+        "10940": 1
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 60338,
+      "geometry": [
+        50,
+        50
+      ],
+      "source_sha256": "b7a548443655945050f916b3a896ab821d57f902de9574abbb9db2b49644e97b",
+      "bytes": 15008,
+      "old_missing_alias_occurrences": {
+        "15999": 76
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    },
+    {
+      "floor": 60343,
+      "geometry": [
+        30,
+        40
+      ],
+      "source_sha256": "be0bdb0206337a60b4ad776120d96fcd1be4a0dec6e0a1720d824b16418994cb",
+      "bytes": 7208,
+      "old_missing_alias_occurrences": {
+        "10940": 1
+      },
+      "create_count": 0,
+      "create_rows": [],
+      "quarantined_inbound": []
+    }
+  ],
+  "warpman_branch_links": [
+    {
+      "source_floor": 40,
+      "source_path": "genout/40npc.create",
+      "source_ordinal": 2,
+      "script": "genout/wpm_40_12_18",
+      "script_sha256": "03af9623c831e41f68a449a8e305b57f12a9ce92f8b2588ad4db0906ef976e09",
+      "branch": 0,
+      "marker": "PLAIN",
+      "target": [
+        31501,
+        32,
+        2
+      ],
+      "condition_keywords": {},
+      "nowev": [],
+      "endev": []
+    },
+    {
+      "source_floor": 40,
+      "source_path": "genout/40npc.create",
+      "source_ordinal": 1,
+      "script": "genout/wpm_40_13_1",
+      "script_sha256": "0b8b38b2c73bf065edd0bc8a28aaec307879e767627ad357fb6b5171c2b4fa67",
+      "branch": 0,
+      "marker": "PLAIN",
+      "target": [
+        31301,
+        10,
+        104
+      ],
+      "condition_keywords": {},
+      "nowev": [],
+      "endev": []
+    },
+    {
+      "source_floor": 40,
+      "source_path": "genout/40npc.create",
+      "source_ordinal": 0,
+      "script": "genout/wpm_40_1_8",
+      "script_sha256": "1f6303a0fef777459f722ba8f515702be7d26a4fcee75a5b292de3390363994c",
+      "branch": 0,
+      "marker": "PLAIN",
+      "target": [
+        31401,
+        92,
+        27
+      ],
+      "condition_keywords": {},
+      "nowev": [],
+      "endev": []
+    },
+    {
+      "source_floor": 30695,
+      "source_path": "king/event69_alpha.create",
+      "source_ordinal": 22,
+      "script": "king/event69_25",
+      "script_sha256": "508a658491bde5a38157f311f738f1ad3e6a251b04e57d93bf4608ab4114326f",
+      "branch": 0,
+      "marker": "PLAIN",
+      "target": [
+        40,
+        9,
+        10
+      ],
+      "condition_keywords": {
+        "ENDEV": 5
+      },
+      "nowev": [],
+      "endev": [
+        4,
+        69,
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "source_floor": 30695,
+      "source_path": "king/event69_alpha.create",
+      "source_ordinal": 23,
+      "script": "king/event69_26",
+      "script_sha256": "ba904f7def28ddf59c2208129042e1204855ff7c25c78d917fb82c5b24e3dc6c",
+      "branch": 1,
+      "marker": "TALKEVENT1",
+      "target": [
+        30689,
+        12,
+        34
+      ],
+      "condition_keywords": {
+        "ENDEV": 4,
+        "NOWEV": 1
+      },
+      "nowev": [
+        72
+      ],
+      "endev": [
+        4,
+        69,
+        70,
+        71
+      ]
+    },
+    {
+      "source_floor": 40,
+      "source_path": "king/event69_alpha.create",
+      "source_ordinal": 6,
+      "script": "king/event69_9",
+      "script_sha256": "f87e22d47c8fd7f46ec520c04f3ea0069e2c2fb7b35efffb46f45f7ba843ccf0",
+      "branch": 1,
+      "marker": "TALKEVENT1",
+      "target": [
+        30621,
+        25,
+        22
+      ],
+      "condition_keywords": {
+        "ENDEV": 6,
+        "NOWEV": 3
+      },
+      "nowev": [
+        71,
+        72
+      ],
+      "endev": [
+        4,
+        69,
+        70
+      ]
+    },
+    {
+      "source_floor": 40,
+      "source_path": "king/event69_alpha.create",
+      "source_ordinal": 6,
+      "script": "king/event69_9",
+      "script_sha256": "f87e22d47c8fd7f46ec520c04f3ea0069e2c2fb7b35efffb46f45f7ba843ccf0",
+      "branch": 2,
+      "marker": "TALKEVENT2",
+      "target": [
+        30621,
+        25,
+        22
+      ],
+      "condition_keywords": {
+        "ENDEV": 9,
+        "NOWEV": 1
+      },
+      "nowev": [
+        72
+      ],
+      "endev": [
+        4,
+        69,
+        70,
+        71,
+        72
+      ]
+    }
+  ],
+  "scope": {
+    "static_index_only": true,
+    "raw_dat_newly_read": false,
+    "collision_verified": false,
+    "actual_arrivals": [],
+    "topology_changed": false,
+    "raw_assets_published": false
+  }
+}

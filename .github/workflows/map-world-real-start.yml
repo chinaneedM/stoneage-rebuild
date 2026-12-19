@@ -15,6 +15,9 @@ on:
       - 'tests/test_stoneage_map_world_airplane_return_screen.py'
       - 'tools/stoneage_map_world_missing_floor_audit.py'
       - 'tests/test_stoneage_map_world_missing_floor_audit.py'
+      - 'tools/stoneage_map_world_outside_inventory.py'
+      - 'tests/test_stoneage_map_world_outside_inventory.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-OUTSIDE-826-CANDIDATES-20261219.json'
       - 'tools/stoneage_map_world_floor40_qualification.py'
       - 'tests/test_stoneage_map_world_floor40_qualification.py'
       - 'tools/stoneage_map_world_gate_approaches.py'
@@ -83,7 +86,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
       - name: Test server viewport exact source and fail-closed behavior
-        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference tests.test_stoneage_recovered25_timed_warp_screen tests.test_stoneage_recovered25_clock_phase_replay tests.test_stoneage_map_world_airplane_approach tests.test_stoneage_map_world_airplane_reference tests.test_stoneage_map_world_mugen_reference tests.test_stoneage_map_world_airplane_return_screen tests.test_stoneage_map_world_airplane_return_reference tests.test_stoneage_map_world_regional_replay tests.test_stoneage_map_world_entry_audit tests.test_stoneage_map_world_regional_access tests.test_stoneage_map_world_gate_sources tests.test_stoneage_map_world_gate_approaches tests.test_stoneage_map_world_missing_floor_audit tests.test_stoneage_map_world_floor40_qualification
+        run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference tests.test_stoneage_recovered25_timed_warp_screen tests.test_stoneage_recovered25_clock_phase_replay tests.test_stoneage_map_world_airplane_approach tests.test_stoneage_map_world_airplane_reference tests.test_stoneage_map_world_mugen_reference tests.test_stoneage_map_world_airplane_return_screen tests.test_stoneage_map_world_airplane_return_reference tests.test_stoneage_map_world_regional_replay tests.test_stoneage_map_world_entry_audit tests.test_stoneage_map_world_regional_access tests.test_stoneage_map_world_gate_sources tests.test_stoneage_map_world_gate_approaches tests.test_stoneage_map_world_missing_floor_audit tests.test_stoneage_map_world_floor40_qualification tests.test_stoneage_map_world_outside_inventory
       - name: Export exact public code-only replay capsule
         run: |
           set -euo pipefail
@@ -183,8 +186,8 @@ jobs:
           test -n "$P"
           xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips
           python -m tools.stoneage_map_world_gap_assets --adrn "$A" --real "$R" --palette "$P" --output /tmp/sa25/world-gap-private.zip --include-equivalent
-          test -f "$D/40.dat"
-          python -m tools.stoneage_map_world_floor40_qualification --dat "$D/40.dat" --adrn "$A" --npc "$N" --server "$S" --gap /tmp/sa25/world-gap-private.zip
+          python -m pip install libarchive-c==5.3
+          python -m tools.stoneage_map_world_outside_inventory --bundle /tmp/sa25/bundle.rar --adrn "$A" --npc "$N" --server "$S" --gap /tmp/sa25/world-gap-private.zip
           rm /tmp/sa25/world-gap-private.zip
       - name: Screen exact same-carrier compiled shop slots (derived only)
         run: |
