@@ -56,12 +56,16 @@ def inspect_owner(stack,bridge,npc):
     result=replay(bridge,stack=stack)
     from tools.stoneage_map_world_floor40_first_ingress import SITES,REGIONAL_SITE
     from tools.stoneage_map_world_floor40_paid_return import PaidReturnReference
+    from tools.stoneage_map_world_floor40_6000_pair import PAIR
     from tools.stoneage_singleplayer_domain import MapPosition
     qualified=PaidReturnReference.from_original(npc)
     assert len(qualified.qualified)==3
     for source,dest,_ in SITES+(REGIONAL_SITE,):
         assert stack.world_adapter.topology.active_warp_at(MapPosition(*source)).destination==MapPosition(*dest)
-    result.update(connected_ingress_edges=3,qualified_paid_return_sites=3)
+    for source,dest in PAIR:
+        assert stack.world_adapter.topology.active_warp_at(MapPosition(*source)).destination==MapPosition(*dest)
+    result.update(connected_ingress_edges=4,connected_reciprocal_edges=2,
+                  connected_total_edges=5,qualified_paid_return_sites=3)
     with TemporaryDirectory(prefix="stoneage-expansion-save-") as tmp:
         a=SimpleNamespace(npc_dir=npc,saves=Path(tmp))
         facade=facade_from_stack(stack,a)
@@ -87,7 +91,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,real,palette,*,tw85_client_ro
         with trace_runtime_metadata(root) as paths:
             result=stack_run(bundle,client,npc,server,setup,mapset,adrn,
                              include_five=True,include_server=True,include_residual_server=True,
-                             include_residual_client=True,owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,
+                             include_residual_client=True,owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
                              inspect_stack=lambda stack:inspect_owner(stack,bridge,npc))
         result["desktop_runtime_metadata_reads"]=metadata_rows(root,paths)
         if result["desktop_runtime_metadata_reads"]!={**expansion_metadata(root),**connected_metadata(root)}:
