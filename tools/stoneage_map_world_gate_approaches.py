@@ -28,6 +28,13 @@ EXTRA_WARPS = (
 )
 
 
+# Keep the prior 21201 replay and apply the same finite geometry budget to two
+# independently archived PLANNING_BOUND_REACHED sites. This never opens a gate.
+BOUNDED_RETRY_WARPS = frozenset((
+    "genout/wpm_200_73_696", "genout/wpm_200_316_711", "genout/wpm_100_278_325",
+))
+
+
 def exchange_index():
     raw = EXCHANGE.read_bytes()
     require(sha1(b"blob %d\0" % len(raw) + raw).hexdigest() == EXCHANGE_BLOB,
@@ -202,7 +209,7 @@ def verify_control_approaches(facade, independent, ordinary, regional, paid_root
             row["status"] = attempt["status"]
             if attempt["status"] in ("ADJACENT_REACHED", "ALREADY_ADJACENT"):
                 break
-        if row["status"] == "NO_VERIFIED_APPROACH" and row["script"] == "genout/wpm_200_73_696":
+        if row["status"] == "NO_VERIFIED_APPROACH" and row["script"] in BOUNDED_RETRY_WARPS:
             # Keep the initial attempts. No teleport, coordinate substitution, or collision fallback.
             for j, key in enumerate(bounded_retry_keys(row["approaches"], base)):
                 attempt = approach(facade, independent, {key:base[key]}, facade.continue_game(key),
