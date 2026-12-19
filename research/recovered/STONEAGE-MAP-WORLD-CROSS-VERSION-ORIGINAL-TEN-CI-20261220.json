@@ -1,0 +1,371 @@
+{
+  "schema": "stoneage.map-world.cross-version-original-ten-receipt.r1",
+  "source_head": "ce534b84a8579782a8bab79fcdcc6faf6192e2b0",
+  "run_id": 50517324531,
+  "job_id": 155874663459,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "all_deployed_floors_authenticated": false,
+    "dec2003_carrier_sha256": "5f7f58e0d26d596e926a7d551d7c24e8a9a27824d5bdc53be3955b19b0e13abc",
+    "native_collision_verified": false,
+    "new_active_edges": 0,
+    "new_runtime_maps": 0,
+    "original_files_verified": 10,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 15008,
+        "geometry": [
+          50,
+          50
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 1214,
+        "planes": [
+          {
+            "bytes": 5000,
+            "distinct_values": 44,
+            "nonzero_cells": 380,
+            "ordinal": 1,
+            "sha256": "f048e379827392d678d279a5e4619db0267b191751875d1dcbb8e1bf3bc1f45a"
+          },
+          {
+            "bytes": 5000,
+            "distinct_values": 16,
+            "nonzero_cells": 148,
+            "ordinal": 2,
+            "sha256": "f1ea4c83b8db6be9078a36050d9be0f4a3409b7347a96718d34c62b3915fa74b"
+          },
+          {
+            "bytes": 5000,
+            "distinct_values": 2,
+            "nonzero_cells": 380,
+            "ordinal": 3,
+            "sha256": "5fad171851e238b348204d0385ab5c33819814cc7411d6b57d65ab96583dcb31"
+          }
+        ],
+        "sha256": "c79f115baee4f5ebc8cc2be0308ef590132b16eec6902360d0ff1dca4ec61ebd",
+        "source_scope": "TW85_PRESERVED_MSI_CACHE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 3758,
+        "geometry": [
+          25,
+          25
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 1215,
+        "planes": [
+          {
+            "bytes": 1250,
+            "distinct_values": 169,
+            "nonzero_cells": 625,
+            "ordinal": 1,
+            "sha256": "bc0d5b934d4ed2b09e3260688aa870edd83c8955585782fbdcaf46903b423c1a"
+          },
+          {
+            "bytes": 1250,
+            "distinct_values": 15,
+            "nonzero_cells": 147,
+            "ordinal": 2,
+            "sha256": "9f5ae880ab7bb858685b43dddc24251e8f5103868a5754ecc1b6056195c30f83"
+          },
+          {
+            "bytes": 1250,
+            "distinct_values": 2,
+            "nonzero_cells": 625,
+            "ordinal": 3,
+            "sha256": "e3aa5fd18a9800c51ed780d17165db291d3c8fdf5aece809df9048bc35fdff7c"
+          }
+        ],
+        "sha256": "b1037d54c9d71da34a4eaf00b8ab0f8d86abb7d6b0a8b087b9444518a481d364",
+        "source_scope": "TW85_PRESERVED_MSI_CACHE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 5408,
+        "geometry": [
+          30,
+          30
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 7503,
+        "planes": [
+          {
+            "bytes": 1800,
+            "distinct_values": 6,
+            "nonzero_cells": 286,
+            "ordinal": 1,
+            "sha256": "d18fd0ba31a64604195c859393316b02bc47e3891f97ba65823fc148ffe48f79"
+          },
+          {
+            "bytes": 1800,
+            "distinct_values": 15,
+            "nonzero_cells": 364,
+            "ordinal": 2,
+            "sha256": "2f1412fbd5a0c39663408bee79119c67c9aed8afc03e6aa7709b93d3d079b208"
+          },
+          {
+            "bytes": 1800,
+            "distinct_values": 3,
+            "nonzero_cells": 596,
+            "ordinal": 3,
+            "sha256": "0b1a9890bf37cbdd9c11660217614dcc9e5ca66a88eec88ca691e4031fd283a5"
+          }
+        ],
+        "sha256": "e0b9f8b072e2477f27dd89d5cea380309ca5128624fdad5101ee663261fbaafb",
+        "source_scope": "TW85_PRESERVED_MSI_CACHE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 9608,
+        "geometry": [
+          40,
+          40
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 8216,
+        "planes": [
+          {
+            "bytes": 3200,
+            "distinct_values": 7,
+            "nonzero_cells": 448,
+            "ordinal": 1,
+            "sha256": "e97def4c94908c5927210c21f244f014331ca319c9f6caa8f02a62bedd96667e"
+          },
+          {
+            "bytes": 3200,
+            "distinct_values": 4,
+            "nonzero_cells": 26,
+            "ordinal": 2,
+            "sha256": "070e6809c6a7d95bc13e76222d7dd89a5a7dc7956c146e14f53904ef59baa3ab"
+          },
+          {
+            "bytes": 3200,
+            "distinct_values": 3,
+            "nonzero_cells": 448,
+            "ordinal": 3,
+            "sha256": "61e9727f58659f9fd4f7bcbcb94f5721b06cda7bdba49082592d30c8557d04a1"
+          }
+        ],
+        "sha256": "56015369364f5f39140c08df21e7422f4c11218320b7b03a44ad179d7476b0d8",
+        "source_scope": "TW85_PRESERVED_MSI_CACHE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 48608,
+        "geometry": [
+          90,
+          90
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 9000,
+        "planes": [
+          {
+            "bytes": 16200,
+            "distinct_values": 56,
+            "nonzero_cells": 986,
+            "ordinal": 1,
+            "sha256": "07f39c2a59a0839fc3d442a4b67347cb1c3266484cadd34174e4dd36c7c62b51"
+          },
+          {
+            "bytes": 16200,
+            "distinct_values": 36,
+            "nonzero_cells": 370,
+            "ordinal": 2,
+            "sha256": "dbf0c458758ed2c8f9c025f77d775deb071c128528091e805303fab20f9566f1"
+          },
+          {
+            "bytes": 16200,
+            "distinct_values": 3,
+            "nonzero_cells": 986,
+            "ordinal": 3,
+            "sha256": "274413f9e204defa90f3e46a5ff51ec56a1e335eaf09b5b8cfcafe152bed75cd"
+          }
+        ],
+        "sha256": "7750791b2b1c82dc90c7ee413865ecc224970e81896d886aa2b89483c0292677",
+        "source_scope": "TW85_PRESERVED_MSI_CACHE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 960008,
+        "geometry": [
+          400,
+          400
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 61000,
+        "planes": [
+          {
+            "bytes": 320000,
+            "distinct_values": 2,
+            "nonzero_cells": 1458,
+            "ordinal": 1,
+            "sha256": "dedf96f66ee478e3c89d3db516ca3670ded163ecc8dc5b2aefb262648c8f2096"
+          },
+          {
+            "bytes": 320000,
+            "distinct_values": 1,
+            "nonzero_cells": 0,
+            "ordinal": 2,
+            "sha256": "ac2878215ad33205d1732578c89f25ededaad1b676911c540825bcf4baa42d9b"
+          },
+          {
+            "bytes": 320000,
+            "distinct_values": 2,
+            "nonzero_cells": 1458,
+            "ordinal": 3,
+            "sha256": "135979ac920ca1f71b6e8d939950d28d83a4b93cd1a8b07e40eb5978a40b31b1"
+          }
+        ],
+        "sha256": "15bba75a455f8b778be53b8eac38973f1e34664570ae14e113a56c41c422a202",
+        "source_scope": "TW85_PRESERVED_MSI_CACHE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 2160008,
+        "geometry": [
+          600,
+          600
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 61100,
+        "planes": [
+          {
+            "bytes": 720000,
+            "distinct_values": 2,
+            "nonzero_cells": 2187,
+            "ordinal": 1,
+            "sha256": "c4f1aff504e951aae1d1c078f7fd75f2c034c002b3b25b3f7a37b8cb61bba516"
+          },
+          {
+            "bytes": 720000,
+            "distinct_values": 1,
+            "nonzero_cells": 0,
+            "ordinal": 2,
+            "sha256": "943696a366338cdf1765680dd633ef600abb4a015c7c6bd3d41cd7d585bc98c8"
+          },
+          {
+            "bytes": 720000,
+            "distinct_values": 2,
+            "nonzero_cells": 2187,
+            "ordinal": 3,
+            "sha256": "be16a5dc79d238462f23e6fe0e1d92fa3a6661d6336186800a64ee99cc07ef39"
+          }
+        ],
+        "sha256": "f8f6bafb4f08ea7dbf67ef720d1f23d4911e0d8c35733367ce7a7298937eced6",
+        "source_scope": "TW85_PRESERVED_MSI_CACHE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 9608,
+        "geometry": [
+          40,
+          40
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 8008,
+        "planes": [
+          {
+            "bytes": 3200,
+            "distinct_values": 422,
+            "nonzero_cells": 1591,
+            "ordinal": 1,
+            "sha256": "23179fc907c98486e7dde965455782492e7b8498d0a9050d032aa13a85e58d60"
+          },
+          {
+            "bytes": 3200,
+            "distinct_values": 57,
+            "nonzero_cells": 409,
+            "ordinal": 2,
+            "sha256": "6cf1928b81421f0db08d50436ceaf37f4ce6c6a0856b41af6017b216a79d4b93"
+          },
+          {
+            "bytes": 3200,
+            "distinct_values": 3,
+            "nonzero_cells": 1591,
+            "ordinal": 3,
+            "sha256": "61c8b691592fc73ad080467ad1f179006454c593eb64df766aa1effa0bc73b1b"
+          }
+        ],
+        "sha256": "a38fe519d463be0622bae82e2fe6b9a01bb97002a9e78c456bf14b74a843ba0f",
+        "source_scope": "DEC2003_ARCHIVED_MAP_PACKAGE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 21608,
+        "geometry": [
+          60,
+          60
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 8100,
+        "planes": [
+          {
+            "bytes": 7200,
+            "distinct_values": 121,
+            "nonzero_cells": 833,
+            "ordinal": 1,
+            "sha256": "e33cb90ee7050e927f15d5944cdd84496ff95758274ce8aa6f32ab65cb55094f"
+          },
+          {
+            "bytes": 7200,
+            "distinct_values": 40,
+            "nonzero_cells": 188,
+            "ordinal": 2,
+            "sha256": "1b9fb28472c8228dc8fd77f61e0e537aba42d633488c573c77241050d873bf73"
+          },
+          {
+            "bytes": 7200,
+            "distinct_values": 4,
+            "nonzero_cells": 833,
+            "ordinal": 3,
+            "sha256": "8db74f1e4585fc4fc8f44f74e5b92c900500e4a9a023327ccb1ae64eefdbcc57"
+          }
+        ],
+        "sha256": "7b851a6e4ed64d45b7f25a829d60b720d6e514d277f3b5c972658fa079e98668",
+        "source_scope": "DEC2003_ARCHIVED_MAP_PACKAGE"
+      },
+      {
+        "authenticated_deployed_floor": false,
+        "bytes": 21608,
+        "geometry": [
+          60,
+          60
+        ],
+        "native_collision_verified": false,
+        "numeric_token": 8101,
+        "planes": [
+          {
+            "bytes": 7200,
+            "distinct_values": 123,
+            "nonzero_cells": 856,
+            "ordinal": 1,
+            "sha256": "7e68f65a00f6e25743e9836bf108e687b4101d37facb8db9e03751dcb2711d7f"
+          },
+          {
+            "bytes": 7200,
+            "distinct_values": 40,
+            "nonzero_cells": 200,
+            "ordinal": 2,
+            "sha256": "c348339d4c0ca9a69b0b979dd38674c43d34d7e2e6280b11b8da17e5dc86f109"
+          },
+          {
+            "bytes": 7200,
+            "distinct_values": 3,
+            "nonzero_cells": 856,
+            "ordinal": 3,
+            "sha256": "59e6ee01de0282c0d2bb26b3836023d0dffc70a5fe3aba578ff6f80c576891f3"
+          }
+        ],
+        "sha256": "be5166945f34a9e9421011eb93c902e8e1f9c0e80713dc32e144a0c64dba10e6",
+        "source_scope": "DEC2003_ARCHIVED_MAP_PACKAGE"
+      }
+    ],
+    "schema": "stoneage.map-world.cross-version-original-ten.r1",
+    "tw85_original_42_file_metadata_replayed": true
+  }
+}
