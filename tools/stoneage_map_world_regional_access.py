@@ -203,6 +203,72 @@ def village_site(npc_dir):
                 placement_verified=ok, matched_ordinals=matches, index_ordinal=row["source_create_brace_ordinal"])
 
 
+
+FLOOR40_CREATE = "genout/dungeon03.create"
+FLOOR40_SHA = "baf71a27eb74958c37e85ea362e16e0cf515bf31f1a3c5c08ee3ed0c55e267e8"
+FLOOR40_SITES = (
+    (31401, 94, 27, 1, 9, 3, "ORDINARY"),
+    (31501, 34, 2, 11, 18, 6, "ORDINARY"),
+    (31301, 10, 103, 12, 1, 9, "REGIONAL_REFERENCE"),
+    (6000, 32, 68, 6, 3, 13, "HELD_EVENT_OVERLAP"),
+)
+
+
+def floor40_source_receipt(npc_dir):
+    """Read the original CREATE and match the already authenticated derived index."""
+    import json
+    from tools.stoneage_map_world_candidate_links import ROOT, pinned
+    report = json.loads(pinned(
+        ROOT / "STONEAGE-INTEGRATION80-DUNGEON03-NPC-WARP-DAT-SOURCE-R1.json",
+        "af8bfb07a1446cde2cdd727a57e032c6b77cc13b"))
+    raw = (npc_dir / FLOOR40_CREATE).read_bytes()
+    source = report["original_create_source"]
+    require(len(raw) == source["bytes"] == 1621
+            and sha256(raw).hexdigest() == source["sha256"] == FLOOR40_SHA,
+            "floor40 original CREATE identity")
+    rows = [r for r in report["static_warp_creates"] if r["target_floorid"] == 40]
+    require(sorted((r["source_floorid"], *r["source_xy"], *r["target_xy"], r["create_order"])
+                   for r in rows) == sorted(s[:6] for s in FLOOR40_SITES), "floor40 ingress identity")
+    return FLOOR40_SHA
+
+
+def verify_floor40_approaches(facade, independent, ordinary, regional, paid_root, npc_dir, blocked):
+    """Stop outside each quarantined entrance; never create a floor40 arrival."""
+    digest = floor40_source_receipt(npc_dir)
+    topology = facade.coordinator.topology
+    obstacles = set(blocked) | {MapPosition(f, x, y) for f, x, y, *_ in FLOOR40_SITES}
+    checks = []
+    for f, x, y, u, v, ordinal, scope in FLOOR40_SITES:
+        p = MapPosition(f, x, y)
+        require(topology.is_valid_position(p) and topology.active_warp_at(p) is None,
+                "floor40 source no longer quarantined")
+        row = dict(source=position(p), target=[40, u, v], source_ordinal=ordinal,
+                   origin_scope=scope, attempts=[], status="NO_VERIFIED_ORIGIN")
+        checks.append(row)
+        if scope == "HELD_EVENT_OVERLAP":
+            row["status"] = scope
+            continue
+        allowed = ordinary if scope == "ORDINARY" else regional
+        choices = sorted((k for k, q in allowed.items() if q.floor_id == f),
+                         key=lambda k: (max(abs(allowed[k].x-x), abs(allowed[k].y-y)), k))
+        visited = set()
+        for k in choices:
+            if allowed[k] in visited:
+                continue
+            visited.add(allowed[k])
+            root = facade.continue_game(k) if scope == "ORDINARY" else paid_root
+            result = approach(facade, independent, {k: allowed[k]}, root, p, obstacles,
+                              f"floor40-adjacent-{ordinal}-{len(visited)}", search_limit=32768)
+            row["attempts"].append(result)
+            row["status"] = result["status"]
+            if result["status"] in ("ADJACENT_REACHED", "ALREADY_ADJACENT"):
+                break
+    return dict(schema="stoneage.map-world.floor40-approaches.r1", create_sha256=digest,
+                sites=checks, new_active_edges=0, newly_verified_floor_ids=[],
+                floor40_entry_verified=False, native_return_verified=False,
+                synthetic_relocation=False)
+
+
 def verify_access(facade, independent, continuation, gates, starts, npc_dir):
     report = dict(schema="stoneage.map-world.regional-access.r1", new_active_edges=0,
                   newly_verified_floor_ids=[], native_execution_verified=False,
@@ -253,6 +319,8 @@ def verify_access(facade, independent, continuation, gates, starts, npc_dir):
                  matched_gate_rectangles=poru.get("matched_rectangles"), admission_verified=False)
     from tools.stoneage_map_world_gate_approaches import verify_control_approaches
     report["control_approaches"] = verify_control_approaches(
+        facade, independent, starts, saves, root, npc_dir, blocked)
+    report["floor40_approaches"] = verify_floor40_approaches(
         facade, independent, starts, saves, root, npc_dir, blocked)
     return dict(report, status="CHECKED", bus=bus, regional_gate_approaches=checks,
                 village_500_approach=entry)
