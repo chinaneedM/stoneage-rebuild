@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_floor40_first_ingress.py'
+      - 'tools/stoneage_map_world_floor40_paid_return.py'
+      - 'tests/test_stoneage_map_world_floor40_paid_return.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-FLOOR40-INGRESS-WARPMAN-CI-20261220.json'
       - 'tests/test_stoneage_map_world_floor40_first_ingress.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-1067-WARP-CENSUS-CI-20261220.json'
       - '.github/workflows/map-world-floor40-first-ingress.yml'
@@ -120,5 +123,5 @@ jobs:
             fi
           done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
           test -n "$P"
-          python -m unittest tests.test_stoneage_map_world_floor40_first_ingress
-          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips --floor40-carrier /tmp/sa25/bundle.rar
+          python -m unittest tests.test_stoneage_map_world_floor40_first_ingress tests.test_stoneage_map_world_floor40_paid_return
+          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips --floor40-carrier /tmp/sa25/bundle.rar --floor40-paid-returns
