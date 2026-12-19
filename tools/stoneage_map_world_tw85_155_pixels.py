@@ -49,12 +49,13 @@ def readback(png,pixels,width,height):
                 "indexed PNG readback mismatch")
 
 
-def scan(adrn,real,real_size,refs,palette,record_count=416220):
+def scan(adrn,real,real_size,refs,palette,record_count=416220,*,emit_png=None):
     require(len(adrn)==80*record_count,"complete native ADRN extent")
     matches=resolve_aliases(adrn,set(refs))
     out=[]
     for alias,ref in sorted(refs.items()):
         candidates=[]
+        exact_png=None
         for index,record in matches.get(alias,[]):
             bitmap,start,size,xoff,yoff,w,h=struct.unpack_from("<IIIiiii",record)
             row=dict(index=index,bitmapno=bitmap,width=w,height=h,xoff=xoff,yoff=yoff,
@@ -79,16 +80,21 @@ def scan(adrn,real,real_size,refs,palette,record_count=416220):
                 if status=="strict":
                     readback(png,pixels,w,h)
                     row["indexed_png_readback"]=True
+                    if row["exact_repair_native_match"]:
+                        exact_png=png
         exact=[c for c in candidates if c["exact_repair_native_match"]]
         require(len(exact)==1,"pinned patch/native identity drift: "+str(alias))
         qualified=(len(candidates)==1 and exact[0]["decode_status"]=="strict" and
                    exact[0].get("indexed_png_readback",False))
+        if qualified and emit_png is not None:
+            require(exact_png is not None,"qualified candidate PNG absent")
+            emit_png(alias,exact_png)
         out.append(dict(alias=alias,physical_match_count=len(candidates),candidates=candidates,
                         unique_strict_later_pixel_candidate=qualified))
     return out
 
 
-def run():
+def run(*,emit_png=None):
     refs=references(json.loads(pinned(ROOT/CAT,CAT_BLOB)))
     expected=json.loads((ROOT/CARRIER).read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
     old={r["path"]:(r["size"],r["sha256"]) for r in expected}
@@ -109,7 +115,7 @@ def run():
             (palette,(708,"32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"))):
             require(file_identity(path)==pin,"original file identity: "+path.name)
         with real.open("rb") as stream:
-            rows=scan(adrn.read_bytes(),stream,1607321502,refs,initial_rgb(palette.read_bytes()))
+            rows=scan(adrn.read_bytes(),stream,1607321502,refs,initial_rgb(palette.read_bytes()),emit_png=emit_png)
     qualified={r["alias"] for r in rows if r["unique_strict_later_pixel_candidate"]}
     prior=json.loads((ROOT/SRC).read_bytes())["result"]
     require({k for r in prior["rows"] for k in r["remaining_unqualified"]}==set(refs),"floor gap scope")
