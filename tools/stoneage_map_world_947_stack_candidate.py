@@ -1,0 +1,150 @@
+"""947-floor isolated full stack; actual original DATs and floor-scoped collision.
+
+No global later metadata substitution. Compare all 101 reconstructed hit maps
+to prior actual CI receipts. Preserve original 826 and verified 20 routes;
+no artificial transfer, save, or production bootstrap change.
+"""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import tempfile
+from tools.stoneage_map_world_four_collision_candidate import (
+    ROOT,ACQUISITION,RECEIPT,LATE,CAT,CAT_BLOB,DUAL,HELD,SINGLE,require,pinned,
+    extract,qualify_carrier,consensus,exact_patch_attrs,
+)
+from tools.stoneage_map_world_sixteen_stack_extension import (
+    RECEIPT as TWENTY, EXPECTED, HELD as FIRST_HELD, SERVER_FLOORS, select,
+    extend_adapter, _npc_floor_counts, _encounter_floor_counts, VersionedWorldFloor,
+    VersionedWorldSemanticCoverage, load_runtime_bootstrap_file,
+    Recovered25WorldProfileAdapter, Recovered25LocalRuntimeStack,
+    load_initial_stone, player_state, WorldRegionRequest, MapPosition,
+    parse_dat, SERVER_PROVIDER_KIND, CLIENT_PROVIDER_KIND,
+)
+from tools.stoneage_map_world_twenty_stack_extension import inspect_held
+from tools.stoneage_client_hitmap_core import ClientCollisionAttr
+from tools.stoneage_recovered25_client_collision_provider import _profile_from_recovered25_adrn
+
+FOUR="research/recovered/STONEAGE-MAP-WORLD-FOUR-COLLISION-CI-20261219.json"
+
+
+def load_candidate_data():
+    first=json.loads((ROOT/TWENTY).read_bytes())
+    selected=select(first)
+    selected.update({r["floor"]:r for r in first["result"]["rows"] if r["floor"] in FIRST_HELD})
+    mixed=json.loads((ROOT/RECEIPT).read_bytes())
+    dual=json.loads((ROOT/DUAL).read_bytes())
+    four=json.loads((ROOT/FOUR).read_bytes())
+    require(mixed["job_id"]==155797428715 and dual["job_id"]==155810460552 and
+        four["job_id"]==155811785754 and four["checks_passed"]==5,"receipt identities")
+    hitrows={r["floor"]:r for r in dual["result"]["rows"]+four["result"]["rows"]}
+    mixedrows={r["floor"]:r for r in mixed["result"]["rows"]}
+    require(len(selected)==20 and len(hitrows)==101 and set(hitrows)==set(mixedrows)
+        and not set(selected)&set(mixedrows),"candidate partition")
+    late=json.loads((ROOT/LATE).read_bytes())
+    catalog=json.loads(pinned(ROOT/CAT,CAT_BLOB))["result"]
+    attrs=consensus(catalog,late["result"])
+    refs={r["alias"]:r["candidates"][0] for r in catalog["tw85_patch_join"]["rows"]}
+    single=exact_patch_attrs(SINGLE,refs)
+    require(list(single.values())==four["result"]["single_later_attrs"],"single source receipt drift")
+    attrs.update(single)
+    require(len(attrs)==155,"attribute inventory")
+    extra={}
+    for f,row in mixedrows.items():
+        hit=hitrows[f]
+        require(hit["source_sha256"]==row["source_sha256"] and hit["geometry"]==row["geometry"] and
+                row["sample_frames"] and not row["missing_visual_aliases"],"visual/collision identity")
+        extra[f]={k:ClientCollisionAttr(map_number=k,**{name:attrs[k][name] for name in
+            ("bitmapno","atari_x","atari_y","hit_raw","height_flag")})
+            for k in row["original_collision_missing"]}
+    selected.update(mixedrows)
+    return selected,extra,hitrows
+
+
+def run(bundle,client,npc,server,setup,mapset,adrn):
+    qualify_carrier(bundle)
+    selected,extra,hitrows=load_candidate_data()
+    acq=json.loads(pinned(ROOT/ACQUISITION,"0dc27e9528a48847f9d9b8cbfff09c9921ab7daf"))
+    pins={}
+    for f,r in selected.items():
+        name=str(f)+".dat";d=acq["members"][name]
+        require(d["sha256"]==r["source_sha256"],"DAT identity")
+        pins[name]=(d["bytes"],d["sha256"])
+    original=extract(bundle,pins)
+    audit,policy,extra_server=inspect_held(server,original)
+    servers=set(SERVER_FLOORS)|extra_server
+    expected=set(selected)
+    npc_counts,warp_counts=_npc_floor_counts(npc,expected)
+    _,enc,active=_encounter_floor_counts(server.parent,setup)
+    rows=[]
+    for f,row in sorted(selected.items()):
+        w,h=row["geometry"]
+        sem=VersionedWorldSemanticCoverage("recovered25",f in servers,
+            npc_counts[f],warp_counts[f],enc[f],active[f])
+        rows.append(VersionedWorldFloor(f,str(f)+".dat",w,h,row["source_sha256"],sem))
+    profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    base=Recovered25WorldProfileAdapter.from_repository(profile)
+    candidate=extend_adapter(base,rows,expected_ids=expected,evidence_ref=FOUR,
+        evidence_kind="RECOVERED25_ORIGINAL_DAT_EXPLICIT_COLLISION_SOURCE_CANDIDATE")
+    with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
+        root=Path(tmp)
+        for path in client.rglob("*"):
+            if not path.is_file() or path.name.lower() in pins:continue
+            target=root/path.relative_to(client)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.symlink_to(path.resolve())
+        for name,raw in original.items():(root/name).write_bytes(raw)
+        stone=load_initial_stone(setup)
+        s=Recovered25LocalRuntimeStack.from_verified_bundle(profile=candidate.profile,
+            world_adapter=candidate,player_state_factory=lambda n:player_state(n,initial_stone=stone),
+            client_dat_dir=root,npc_dir=npc,setup=setup,server_map_root=server,mapset_path=mapset,
+            client_adrn_path=adrn,client_dat_source_policy=policy,supplemental_floor_attrs=extra)
+        require(s.collision_router.floor_ids==frozenset(candidate.topology.maps) and
+                len(candidate.topology.maps)==947,"stack closure")
+        require(s.client_collision_provider.collision_profile.by_map_number==
+                _profile_from_recovered25_adrn(adrn).by_map_number,"original collision metadata changed")
+        out=[]
+        for r in rows:
+            f=r.floor_id
+            w,h,t,p,e=parse_dat(root/r.path)
+            region=s.region_provider.materialize_region(WorldRegionRequest(
+                floor_id=f,x1=0,y1=0,x2=w-1,y2=h-1,world_profile="recovered25")).payload
+            require((region.tile_ids,region.object_ids,region.event_ids)==(tuple(t),tuple(p),tuple(e)),"DAT replay")
+            route=s.collision_router.route_for_floor(f)
+            require(route.provider_kind==(SERVER_PROVIDER_KIND if f in servers else CLIENT_PROVIDER_KIND),"source route")
+            hit_hash=None
+            if f in extra:
+                require(route.evidence_class=="CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+                        "candidate route must be labelled")
+                hit=s.client_collision_provider._hit_map(f)
+                hit_hash=sha256(bytes(hit.cells)).hexdigest()
+                require(hit_hash==hitrows[f]["hit_sha256"],"hit grid differs from actual prior receipt")
+            else:
+                require(route.evidence_class!="CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+                        "ordinary route mislabeled")
+            allowed=blocked=0
+            for y in range(min(h,8)):
+                for x in range(min(w-1,8)):
+                    verdict=s.collision_router.routed_step_verdict(origin=MapPosition(f,x,y),
+                        destination=MapPosition(f,x+1,y)).decision
+                    if verdict.allowed:allowed+=1
+                    else:blocked+=1
+            out.append(dict(floor=f,full_DAT_planes=True,source_kind=route.provider_kind,
+                evidence_class=route.evidence_class,hit_sha256=hit_hash,allowed=allowed,blocked=blocked))
+        births=[s.fresh_start_factory.create_fresh_start(candidate.profile,n) for n in range(1,5)]
+        require([b.position for b in births]==list(base.hometown_positions().values()),"birth regression")
+        require(all(s.collision_router.route_for_floor(f).evidence_class!="CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25"
+                    for f in base.topology.maps),"base route affected")
+    return dict(schema="stoneage.map-world.947-stack-candidate.r1",base_count=826,
+        candidate_count=947,actual_stack_constructed=True,original_metadata_unchanged=True,
+        old_maps_and_warps_unchanged=True,birth_seeds_verified=4,rows=out,
+        exact_prior_hit_grids_replayed=len(extra),cross_version_native25_proof=False,
+        production_bootstrap_changed=False,actual_arrivals=[],raw_assets_published=False)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    for name in ("bundle","client","npc","server","setup","mapset","adrn"):
+        p.add_argument("--"+name,type=Path,required=True)
+    a=p.parse_args()
+    print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn),sort_keys=True))

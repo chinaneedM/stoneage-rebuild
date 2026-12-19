@@ -132,13 +132,14 @@ class Recovered25LocalRuntimeStack:
         server_exe: Path | None = None,
         world_adapter: Recovered25WorldProfileAdapter | None = None,
         client_dat_source_policy: dict[int, tuple[str, ...]] | None = None,
+        supplemental_floor_attrs: dict | None = None,
     ) -> "Recovered25LocalRuntimeStack":
         adapter = (Recovered25WorldProfileAdapter.from_repository(profile)
                    if world_adapter is None else world_adapter)
         if adapter.profile != profile:
             raise ValueError("explicit world adapter/profile mismatch")
         adapter._validate()
-        if client_dat_source_policy and (world_adapter is None or client_adrn_path is None):
+        if (client_dat_source_policy or supplemental_floor_attrs) and (world_adapter is None or client_adrn_path is None):
             raise ValueError("explicit source policy requires explicit adapter and client ADRN")
         region_provider = Recovered25RegionPayloadSource(
             profile=profile,
@@ -176,6 +177,7 @@ class Recovered25LocalRuntimeStack:
                 region_provider=region_provider,
                 fallback_floor_ids=collision_provider.unsupported_floor_ids,
                 client_adrn_path=client_adrn_path,
+                supplemental_floor_attrs=supplemental_floor_attrs,
             )
         )
         collision_router = (
