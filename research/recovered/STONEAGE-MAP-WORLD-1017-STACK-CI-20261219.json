@@ -1,0 +1,1822 @@
+{
+  "schema": "stoneage.map-world.1017-stack-receipt.r1",
+  "pr": 1049,
+  "source_head": "e4f379e7e75ae4f8dfa7c1a88abcec7edb132cb2",
+  "source_tree": "973107b032ea617ded87c73519149d2a6b25d5e3",
+  "main_merge": "6600991216235e090764e359030f0a3ce7e8874e",
+  "run_id": 50505800668,
+  "job_id": 155838942333,
+  "checks_passed": 6,
+  "result": {
+    "actual_arrivals": [],
+    "actual_stack_constructed": true,
+    "base_count": 826,
+    "birth_seeds_verified": 4,
+    "candidate_count": 1017,
+    "cross_version_native25_proof": false,
+    "exact_prior_hit_grids_replayed": 101,
+    "exact_static_pairs_replayed": 2,
+    "floor147_selected_variant": null,
+    "old_maps_and_warps_unchanged": true,
+    "original_metadata_unchanged": true,
+    "prior_952_DAT_rows_replayed": true,
+    "production_bootstrap_changed": false,
+    "raw_assets_published": false,
+    "region_evidence_bindings_verified": 191,
+    "residual_client_cn50_physical_recheck_pending": false,
+    "residual_client_count": 0,
+    "residual_client_original_native_collision_proof": false,
+    "residual_server_count": 17,
+    "rows": [
+      {
+        "allowed": 27,
+        "blocked": 37,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 40,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 36,
+        "blocked": 28,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 130,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 15,
+        "blocked": 49,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 601,
+        "full_DAT_planes": true,
+        "hit_sha256": "79c7c6db040ddb9425199b639b4261095e5ce46329e287610c3d7a5064418ddf",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 703,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 707,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 57,
+        "blocked": 7,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 815,
+        "full_DAT_planes": true,
+        "hit_sha256": "0f146cd7fb2680e7199acfe6a8bd7f60e57496005bff81b2c54f5c110f1a9a78",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 816,
+        "full_DAT_planes": true,
+        "hit_sha256": "ddd99770d98938e763f6a1723de709b9e2aca8e588ad7339796869eeb0ef4050",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 887,
+        "full_DAT_planes": true,
+        "hit_sha256": "6542acd29ac2c1958140bde02eadd07d82892db918b3351c6a795f109e426a91",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 999,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 9,
+        "blocked": 55,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 3016,
+        "full_DAT_planes": true,
+        "hit_sha256": "ad603e12e3feb65046d721c8437461dc5b43ac281cf5dfb10c379a10f0180df7",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 44,
+        "blocked": 20,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 5031,
+        "full_DAT_planes": true,
+        "hit_sha256": "2f246be240929dfed70e9daeb00f6d11ee2ec3277d7ac80f26072e3f0f3b6d96",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 39,
+        "blocked": 25,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 5032,
+        "full_DAT_planes": true,
+        "hit_sha256": "d8a1c3932d9e76860735009746ee53c92ff2bf9f0891302ef238bbc770fc17ab",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 2,
+        "blocked": 62,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 5033,
+        "full_DAT_planes": true,
+        "hit_sha256": "de2aad369016a0b5f5fe95184da46d0547dac9d3d30ebf68c0a4efedddc72340",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 5576,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 5580,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_SERVER_COLLISION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 5582,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 6030,
+        "full_DAT_planes": true,
+        "hit_sha256": "bffed0c56978810bcfec300a0761e73db79533b8c6bfc8f76ba99c8bde87ac6c",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7001,
+        "full_DAT_planes": true,
+        "hit_sha256": "f078914ed8d229137ab2b6f9920e24f2104ef9c9c5725901ffed4dc15ddf6c6e",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 40,
+        "blocked": 24,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7009,
+        "full_DAT_planes": true,
+        "hit_sha256": "63487b069ce3d35303f933e41b08ef9f33e8aa789ab235a0a2163eb6b428f415",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 46,
+        "blocked": 18,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7010,
+        "full_DAT_planes": true,
+        "hit_sha256": "cf6b82bd8f2f817d8c9e0e130c9d6e069249b12cf98accc6630381fac96253b2",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 41,
+        "blocked": 23,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7012,
+        "full_DAT_planes": true,
+        "hit_sha256": "30f4feac349259c15ddad49c3790815701a73f66559ed18ce67316b624a79f54",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 33,
+        "blocked": 31,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7034,
+        "full_DAT_planes": true,
+        "hit_sha256": "cf1fa984aeed047be550095ff077c9073be3183900e384c28f855f2a208709ab",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 15,
+        "blocked": 49,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7100,
+        "full_DAT_planes": true,
+        "hit_sha256": "967c361dfbe47354b89c33d7cf5cdcc09961612b7dd427bb9ebc986e35697e85",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7105,
+        "full_DAT_planes": true,
+        "hit_sha256": "ebe58aa6c30b3832ebb5205f13daad194bc6766af951db8a99efbb8949075582",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 8,
+        "blocked": 56,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7107,
+        "full_DAT_planes": true,
+        "hit_sha256": "65b98cc40b16ccaa4a1e561bf24224de380ad2c0ec6026c5d90383be02db21ec",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 18,
+        "blocked": 46,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7109,
+        "full_DAT_planes": true,
+        "hit_sha256": "77dcdffaf87943bdd4a2a2e1b36004a6caa0b0a1d2e8af0825944de765f41f55",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7111,
+        "full_DAT_planes": true,
+        "hit_sha256": "4de44c1a73938968d93b18eb15104d211966a9173915158370dc66e0fad5a5c4",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 9,
+        "blocked": 55,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7112,
+        "full_DAT_planes": true,
+        "hit_sha256": "32b0b9b8fb3f0b1d216a8960f355e6659ec5d860dc2814e73639a98be8b4bba7",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 24,
+        "blocked": 40,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7116,
+        "full_DAT_planes": true,
+        "hit_sha256": "1268d873f95ae3d468d1cb1046574f8c6b4af80289347ba9bbc49b186313cbbf",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 30,
+        "blocked": 34,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7117,
+        "full_DAT_planes": true,
+        "hit_sha256": "c8f823dd3f3c3f682bba1acf01f3fd732e20cf78b98a53fcb60b3d68cf110de9",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 33,
+        "blocked": 31,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7118,
+        "full_DAT_planes": true,
+        "hit_sha256": "9c95de2f72ee7c7408959011f61bf3d642f3697b41b97ad76528102f9d60d0f8",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 23,
+        "blocked": 41,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7119,
+        "full_DAT_planes": true,
+        "hit_sha256": "c0a9a3aef413d1cbfcbcd3add70e6d6626e7fb88bea89cecdddcdd57b68984b5",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 38,
+        "blocked": 26,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7121,
+        "full_DAT_planes": true,
+        "hit_sha256": "00693a17e1be58d4cbd0cd39f6e0c440840f1bfb4aaa34405ee4a0fe5be64f1d",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 23,
+        "blocked": 41,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7130,
+        "full_DAT_planes": true,
+        "hit_sha256": "bc3afa16c587275d66759cf245a54a1dcbcf844fe6f22321e39a9296162a963d",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 23,
+        "blocked": 41,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7131,
+        "full_DAT_planes": true,
+        "hit_sha256": "968e3b476987645e4428795d1431b728a32c15a7b362b2780e735fa976c43018",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 23,
+        "blocked": 41,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7132,
+        "full_DAT_planes": true,
+        "hit_sha256": "968e3b476987645e4428795d1431b728a32c15a7b362b2780e735fa976c43018",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 10,
+        "blocked": 54,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7203,
+        "full_DAT_planes": true,
+        "hit_sha256": "3abe1796b6033e343eba4a25bdc8c161ef7d9f35fb113f035a5d98ffc5d98dbd",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 32,
+        "blocked": 32,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7204,
+        "full_DAT_planes": true,
+        "hit_sha256": "f9fde6f8a35ceb72006fcfd573cb6c14def66181c20585d2aff1bbe94b5f1065",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7205,
+        "full_DAT_planes": true,
+        "hit_sha256": "8d5b89b7f8ac2c5eb9081779386016699185955977aec3b7f1d9d08acf8ac1c7",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 18,
+        "blocked": 46,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7206,
+        "full_DAT_planes": true,
+        "hit_sha256": "c867e267b8bd50181661a219dda4a9b6294e0032f5757f2d166d0f3d03d7bc43",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 34,
+        "blocked": 30,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7208,
+        "full_DAT_planes": true,
+        "hit_sha256": "0a5218c35136b84f95d6ce923738117f0feba140f32ff1e2b44e820cb6c604d0",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 16,
+        "blocked": 48,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7217,
+        "full_DAT_planes": true,
+        "hit_sha256": "0ddfd2188cf6e37a4eef619cdd87db2f70f6e465fc6ea18038ccfd23864fe7b2",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 34,
+        "blocked": 30,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7304,
+        "full_DAT_planes": true,
+        "hit_sha256": "22c444f6af48c477266dea82994504aebdbfe2a81124270db177fd07c7de17a1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 33,
+        "blocked": 31,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7305,
+        "full_DAT_planes": true,
+        "hit_sha256": "227c9ef410fc055b0d8a8a994adb6dfbc807f7ca7e47107d6a2f376745a67dbd",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 41,
+        "blocked": 23,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7306,
+        "full_DAT_planes": true,
+        "hit_sha256": "19cc70cb0bdd6a1b5d4ed2727c41cf0c650adcff98676fd8df079a399710910d",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 27,
+        "blocked": 37,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7309,
+        "full_DAT_planes": true,
+        "hit_sha256": "7108e402b4b0a9d241667906a69b109d23719542d30c65dd2bb62e48e0c7f300",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 38,
+        "blocked": 26,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7310,
+        "full_DAT_planes": true,
+        "hit_sha256": "664bd43f9d5eb44345dc71a6dafb324916471dfdbe76705b6159c021f2e70399",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7350,
+        "full_DAT_planes": true,
+        "hit_sha256": "4347e5725f3e18d9d7fa71399d38785821fe3fffb44bdb961ba308300b971121",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7351,
+        "full_DAT_planes": true,
+        "hit_sha256": "eb83044bf7fb63244dc48caebbedcc1d7bf84084b4019ca3712efa86df3e6f41",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 3,
+        "blocked": 61,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7358,
+        "full_DAT_planes": true,
+        "hit_sha256": "b86b149f82fdb271212df551cf1a75f6e84d1ac9a9230591132adb9dc403a927",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7400,
+        "full_DAT_planes": true,
+        "hit_sha256": "93ae6db46c5c643e05a950ca3afc1d6fa36a92b810a1684e4eb59dbd65a9d16e",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 23,
+        "blocked": 41,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7407,
+        "full_DAT_planes": true,
+        "hit_sha256": "5d3637e2757b47ceb9fd01470106852fa182bdd38f7fa1fe56bca725dd5a177c",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 46,
+        "blocked": 18,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7421,
+        "full_DAT_planes": true,
+        "hit_sha256": "d86bceb23665ec8320fbac69caa6a6e0c9a032eaa187cb6af67847e71b583efc",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 7425,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 7450,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 7451,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 7452,
+        "full_DAT_planes": true,
+        "hit_sha256": "3581dee77ce0e151e8e449f58b03c930272ef699a70057199d348b8ccfbdf085",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 7453,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 7454,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 8000,
+        "full_DAT_planes": true,
+        "hit_sha256": "2f3531d7da21127773fac5a0a43476e65de961d6a2c3836bd825627ae410cc79",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 8009,
+        "full_DAT_planes": true,
+        "hit_sha256": "c8632dbeab0106a3b06776d0e11dd457e5b878a04ae691601a63ba326bd0399e",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 17,
+        "blocked": 47,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 8016,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 8021,
+        "full_DAT_planes": true,
+        "hit_sha256": "6d4b5483dcb893af8067e18e8020193596606f54f63b1e1007997094e68e1793",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 8024,
+        "full_DAT_planes": true,
+        "hit_sha256": "240b195b8d4e4ef3690881b8bfeda9358f87fc51f3c8ff6626557b3a3eee02ef",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 1,
+        "blocked": 63,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 8025,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 8030,
+        "full_DAT_planes": true,
+        "hit_sha256": "7ce4e7b9cb728deeb5a84abb7dcb8d888514ab20b1d6bf54490bbfb896b312b6",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 42,
+        "blocked": 22,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 8033,
+        "full_DAT_planes": true,
+        "hit_sha256": "23911b53a539941847f1579b22b943bee7851f6e2c15674ffeb6d0bdd44a738e",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 43,
+        "blocked": 21,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 8034,
+        "full_DAT_planes": true,
+        "hit_sha256": "4af7605bc8c307011efe234cf9e5f4d9d4ca0bf74c196e2448fea76f8964e37d",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 48,
+        "blocked": 16,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 9030,
+        "full_DAT_planes": true,
+        "hit_sha256": "202881ed3325adf45703027062aebff2e07947d4547a9c2216a85bf4710bcefa",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 40,
+        "blocked": 24,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 9032,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 41,
+        "blocked": 23,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 9033,
+        "full_DAT_planes": true,
+        "hit_sha256": "bc7465eb0aacbe3932818e7e8c8ea3fc88694b9c63052d883393226f2201a6f0",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 50,
+        "blocked": 14,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 9034,
+        "full_DAT_planes": true,
+        "hit_sha256": "255f141e3dee322d4fe8527e9a17510994e86191b61749c2bc9f269b17cc52a2",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 45,
+        "blocked": 19,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 9035,
+        "full_DAT_planes": true,
+        "hit_sha256": "c68fea6b98fc6399552bc68090f4445f6355755e5e998bc7975409d076a55c34",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 9038,
+        "full_DAT_planes": true,
+        "hit_sha256": "3a6120df80108e111b520f28a8fa468330dae0bc845ec6e5803a89073ed18961",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 18,
+        "blocked": 46,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30607,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_SERVER_COLLISION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 30689,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 25,
+        "blocked": 39,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60009,
+        "full_DAT_planes": true,
+        "hit_sha256": "f39658d2cd358d7fc87259b981abc82ef222c4e68f99ede8c082f11f17bd94a5",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 29,
+        "blocked": 35,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 60033,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 23,
+        "blocked": 41,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 60034,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 24,
+        "blocked": 40,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60036,
+        "full_DAT_planes": true,
+        "hit_sha256": "4a9bc50964aa9e196a76a9fed57e9ac10da67162cd430360b11d9ed27bcd0154",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 60047,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 12,
+        "blocked": 52,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60049,
+        "full_DAT_planes": true,
+        "hit_sha256": "711642ec2012f7e2fb55ffe97da6ae890b26f7d3535ec72fd5ed3e5e8a1fb051",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60050,
+        "full_DAT_planes": true,
+        "hit_sha256": "d45c083c03b2b7b8b36162e34716ddbfd571dbbeea2376ddfd1dd84d4effb6a0",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60051,
+        "full_DAT_planes": true,
+        "hit_sha256": "03e82c4c16c3f9e8268bb55a8ed2a82b7d71f265d4a2f15a311e78c6756372bf",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60052,
+        "full_DAT_planes": true,
+        "hit_sha256": "b9e79d5018edfd4ab011ac065c267911bc3438d527205dd9f8bfbb9f23a0f9e9",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60055,
+        "full_DAT_planes": true,
+        "hit_sha256": "b1ce5f64a4f8adfbbe9ba02e27a317c94654c83502c27398120fc61db80af2f2",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 24,
+        "blocked": 40,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60056,
+        "full_DAT_planes": true,
+        "hit_sha256": "bb0d167a1259f73301205fe8bb633f2c96a3c6fc08eba4ceff4fbc07bf5afaba",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 24,
+        "blocked": 40,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60064,
+        "full_DAT_planes": true,
+        "hit_sha256": "c2cbcdbf0bf7922e09b9dbf9c75da051b4636be7518d343b48eb532c6583dd23",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60065,
+        "full_DAT_planes": true,
+        "hit_sha256": "1b805e4250a723ffef8d35d616c7f9a07722ddf32984c0eaec8e41a52d1caea0",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60072,
+        "full_DAT_planes": true,
+        "hit_sha256": "c69abf11f1f198ec8be652552417ffdb584c2c9c10cfcc09f4b6228c2e90c360",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60073,
+        "full_DAT_planes": true,
+        "hit_sha256": "c69abf11f1f198ec8be652552417ffdb584c2c9c10cfcc09f4b6228c2e90c360",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60074,
+        "full_DAT_planes": true,
+        "hit_sha256": "c69abf11f1f198ec8be652552417ffdb584c2c9c10cfcc09f4b6228c2e90c360",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60076,
+        "full_DAT_planes": true,
+        "hit_sha256": "cedbb6881f3a1486a75e876a05551decea03038e3ef078cf9959ba654e82efa8",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60100,
+        "full_DAT_planes": true,
+        "hit_sha256": "9ba4de6d265e17682c80c06690ac0dbe7e4e9ba76166eaba7af97490e5a490be",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60101,
+        "full_DAT_planes": true,
+        "hit_sha256": "29db3fcd888394679c183c1cf304f31df0eddfd01e7281346c80c78b5389cf6e",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60102,
+        "full_DAT_planes": true,
+        "hit_sha256": "d0cbeea7f271e3fb94507b18bc430b880942ecfcc021a3315befe98b0a08f21f",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60103,
+        "full_DAT_planes": true,
+        "hit_sha256": "d0cbeea7f271e3fb94507b18bc430b880942ecfcc021a3315befe98b0a08f21f",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 17,
+        "blocked": 47,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 60301,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 32,
+        "blocked": 32,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 60312,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 31,
+        "blocked": 33,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60313,
+        "full_DAT_planes": true,
+        "hit_sha256": "1c6da33b0188b2388852b0af9d21dfc1cbc19aa8d10879aadcf6771ba7749612",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 7,
+        "blocked": 57,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60315,
+        "full_DAT_planes": true,
+        "hit_sha256": "e5fe4ffa37e41ef20cc1419b710843340dd48db84f9b481f198abd7f2754f2aa",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 7,
+        "blocked": 57,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60316,
+        "full_DAT_planes": true,
+        "hit_sha256": "52ce5f5a02137c244b1ee16a488fecebbf02d17b9f8f32288d1dda9c48109ec2",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60317,
+        "full_DAT_planes": true,
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60318,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60319,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60320,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60321,
+        "full_DAT_planes": true,
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60322,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60323,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60324,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60325,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60326,
+        "full_DAT_planes": true,
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60327,
+        "full_DAT_planes": true,
+        "hit_sha256": "b9e22dbb652db760de3c563070c8016fe16d06de0b15dae4b09204cc8fc658aa",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60328,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60329,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60330,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60331,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60332,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60333,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60334,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60335,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60336,
+        "full_DAT_planes": true,
+        "hit_sha256": "b22c7527f885e9d9b16cfd48f44bb98078266563773b7b402f5a29c39f1b98e1",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 60338,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 4,
+        "blocked": 60,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60342,
+        "full_DAT_planes": true,
+        "hit_sha256": "37faf7c7129a9aff34903af177a8aa997159ccaed826cfdca2bc3ef6cce5371b",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 13,
+        "blocked": 51,
+        "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+        "floor": 60343,
+        "full_DAT_planes": true,
+        "hit_sha256": null,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 43,
+        "blocked": 21,
+        "evidence_class": "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
+        "floor": 60344,
+        "full_DAT_planes": true,
+        "hit_sha256": "54d2abf24f443f36e723fbbbfad185c5357d2d34ac84bb99081f7c7b1eca84e5",
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      }
+    ],
+    "same_source_hit_grids_replayed": 23,
+    "schema": "stoneage.map-world.1017-stack-candidate.r1",
+    "server_event_planes_fabricated": false,
+    "server_only_rows": [
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 104,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "fb8ab08c4bc97bb4718ade831b771343c4c21a646d36763f62634d86ba522369"
+      },
+      {
+        "allowed": 44,
+        "blocked": 20,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 132,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "02937075c2fe4302e1626328bf64e1a589ea44c8f58b9036e9a50ec978cea7b9"
+      },
+      {
+        "allowed": 37,
+        "blocked": 27,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 148,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "ee16ab273a0e566781c4f370459f7267b47f2014f9ae9054c3e7f22970919730"
+      },
+      {
+        "allowed": 52,
+        "blocked": 12,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 154,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "303301fc19d76c2afc1870ae0b2dd3814bbf18fa451eba10e1ba178fe14bacc1"
+      },
+      {
+        "allowed": 52,
+        "blocked": 12,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 155,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "974dc01788d9ae5aa284111da21ded919d94c41bdc0e9b0155b766ec886bdd7d"
+      },
+      {
+        "allowed": 52,
+        "blocked": 12,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 156,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "00017c9995217f3293287caa393ee9eeaebabe2c322821178e5af8631bdcebe5"
+      },
+      {
+        "allowed": 52,
+        "blocked": 12,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 157,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "95704941853b4834440aafcdc614c87570c7353a1f4e3c5580e60bb320bcb576"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 516,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "dc19d4eca2e2e53cd805bfab367b0d4b2882fc9d670b4dba8eca74605f0dda47"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 517,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "118a7e0ac43002f547e4c540b04ef4d49195b321c36b4107d2b77debbf20a1ee"
+      },
+      {
+        "allowed": 38,
+        "blocked": 26,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 518,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "c230d1ca7f38cfc333150e4ad1b69f071592de38bf78c2fa9eb0fd3e6fd96e47"
+      },
+      {
+        "allowed": 29,
+        "blocked": 35,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 519,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "4c9a115c67a8a0b9b9f2abd0ce9289eb52eebb6a5efb81862f1bac0a885a7c61"
+      },
+      {
+        "allowed": 1,
+        "blocked": 63,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 520,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "605dea4c4a79a0bf90e0a631ca5c57d2f61f9d6065b82bf24a4d4c161d3f5186"
+      },
+      {
+        "allowed": 26,
+        "blocked": 38,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 521,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "b93d32fd47ed5af973dd7699503d1773799305d1a4dd381e9d5c4d9ab1d80ca5"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 522,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "88b149a5d72cef36d0649ed33fb09957fc661db4528c3cdee1711d9b596ced4f"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 830,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "01b2efc9a0714affc86e13a37430388722eb51fb0b60054cfd3c8612c5b88cca"
+      },
+      {
+        "allowed": 56,
+        "blocked": 8,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 1099,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "72792e1832344fc24e992b1c2a8ecd9f4bf204d220db64e827ee0dd1b2ee3859"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 1208,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "a99f81bd504b343201ab1f79d3ec8f303ba974b4758250fde4786e4fe03a70ad"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 1209,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "a3336c20b26fec72915705e5495553b0e27090b5fb3958b49e163698e338731e"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 1408,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "2a99dc8e206f65290a687551d93f7a23237d474a82221a1f5cdcf3ed77430929"
+      },
+      {
+        "allowed": 38,
+        "blocked": 26,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 5107,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "92f8fa8b4731614f16b48b7bc82cd0873df828b40a1adbc450cfee170ae2cab1"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 6012,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "6173e23f702530edcf0ea867a788181d3b893595be00cb592dfc1a68d3539e73"
+      },
+      {
+        "allowed": 50,
+        "blocked": 14,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 7025,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "3f66d36871af6daa6d5ed3f32d2fe9eaf060fc99b8ea9be18857f9a24bd21988"
+      },
+      {
+        "allowed": 56,
+        "blocked": 8,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9001,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "c94f02ee6baef1bc5c8f71a9a362d23634e181584e74d435968e87b6cd8c1c45"
+      },
+      {
+        "allowed": 52,
+        "blocked": 12,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9002,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "af270541255c2b95984b6516d064368de2a38c2cddbd2f5902e24fb1783fa9b7"
+      },
+      {
+        "allowed": 34,
+        "blocked": 30,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9003,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "437754bf0646a8cd323f6acd8482da2fddaf6f20aba1d8383fef7aacb230cd27"
+      },
+      {
+        "allowed": 37,
+        "blocked": 27,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9004,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "d57cb63b39af5951930fe9e44973707896f182346d8cb5cf9272025d4317f88f"
+      },
+      {
+        "allowed": 48,
+        "blocked": 16,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9005,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "56f5071df4c62ed34295e7008d07e0add5dc656ad465893d3736746d04d490ab"
+      },
+      {
+        "allowed": 20,
+        "blocked": 44,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9101,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "f2c6a172807781e4f022a65c54d83b77776a639d1defdc64f50afcd642b337e8"
+      },
+      {
+        "allowed": 22,
+        "blocked": 42,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9102,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "2dfec743db2eb2a7fddf9717680c3b3154456f44a6a27103e8642c057a247e9a"
+      },
+      {
+        "allowed": 30,
+        "blocked": 34,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9103,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "fcaea508843f905136eabcbbfeabb03b3746cbd67af706af448bd668c2b3c9f2"
+      },
+      {
+        "allowed": 28,
+        "blocked": 36,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9104,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "41667af9916d56d8107ceb56167dfe5b6a9d2d49c8be5e01dbf2bda9e4408ce0"
+      },
+      {
+        "allowed": 2,
+        "blocked": 62,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9105,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "fa044f40b6318bd3e0120ed4b631cc3ef607dfc221f78a9d625e43937df0de84"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9106,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "e497d1418157c0c7c21ad32dfea59c0cada998ed698c8b99a6e83a5e0ba5c9db"
+      },
+      {
+        "allowed": 5,
+        "blocked": 59,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9107,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "db79a01575636a8fbaecff5b33bb77415e728700af215d4a06b48b82fe2343cb"
+      },
+      {
+        "allowed": 22,
+        "blocked": 42,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9108,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "c943826f3b0c992cc2446c4b28d1b60d859c740c46ab2565983493719696e42a"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9109,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "8ce76035be7e89c6ec42aa79f78c935c1a7dca4211d9d1a6f76d37eec1702f88"
+      },
+      {
+        "allowed": 37,
+        "blocked": 27,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9110,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "362dd04cea330255c74aac4e5fb05e31d96aa24bcde8decac4fc7c3cf127805e"
+      },
+      {
+        "allowed": 28,
+        "blocked": 36,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9355,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "85d70907c6b0b3c1de1de9552e811487aee9325a71580a943279791570294cfb"
+      },
+      {
+        "allowed": 20,
+        "blocked": 44,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9356,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "a57f31bb821f75d336e6d0012aaa3a3c143d17d6dabfcf9c28f22792deeb3caa"
+      },
+      {
+        "allowed": 28,
+        "blocked": 36,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 9357,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "737ad5864074af686dbdc8fb2e97869fb08a795cbe307058b18ac85775c4a6c4"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10301,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "dd9c3caa7c71a94246dbe99440045ab336ea2093ebe83db29d059af5f77e1f14"
+      },
+      {
+        "allowed": 1,
+        "blocked": 63,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10302,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "c752d35eb529a0d14a472229c9fc33bd27188b9765513cf7095f22be95cefcb8"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10303,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "f6bdb37c431f8ff5c97dc35aade98a7be60b114f3cae4632d8bb1f122d863922"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10304,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "fc1e8d08ebde863d43e686490f97328eaef219754e708125debdc0592acd1723"
+      },
+      {
+        "allowed": 12,
+        "blocked": 52,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10305,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "eede55fc3cb670245f5db47dd979102c3923ddc837c8aaf6744053104e2acf90"
+      },
+      {
+        "allowed": 9,
+        "blocked": 55,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10306,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "590285f740f8f96c665c7a250aa58551eaf6e46bf81e8382de298f2837883d60"
+      },
+      {
+        "allowed": 5,
+        "blocked": 59,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10307,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "29578b2da9a7ae5b9ebf8051d0d4092a91e454ed4273b9253f2603cf2b2828a5"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 10308,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "3e8bb9dea0db10a5b005c7c5994da0851458df3da048caa963acf203498b4bbd"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21103,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "ae1c451b519614b63d69eaf70c0c35033a9f872cf85fe2b2b753578aa1ff6c76"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21106,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "dbb0ee2fe59856edd8fd5aab6fe250381668a1590b6a260488e095e6339baade"
+      },
+      {
+        "allowed": 9,
+        "blocked": 55,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21108,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "15d4b1365c3f530f14528af4a2da6581472be4933bf2046e01172e500ec9f04f"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21109,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "7426e1cf83cb90b03b22853613201fc7f267442eca0bbc19d2a0138acca4f747"
+      },
+      {
+        "allowed": 9,
+        "blocked": 55,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21110,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "bc2980688fbfae1f662f0541175d66767a60a7f17d13ff7bafbdc7e28758dedf"
+      },
+      {
+        "allowed": 9,
+        "blocked": 55,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21111,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "9a5b0cdf9ec00cb54b240b016c9091ac1d14afbfaf932bfc05a9f134f08c8c8a"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21112,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "30c8f85d2a480a51c669d4e96d7b2f3af03bff8b4e9b1d4557ecad4cd4704ad2"
+      },
+      {
+        "allowed": 9,
+        "blocked": 55,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 21113,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "43af40a9ed3557e162e5d93b08b0554ea437dcff09530d7f1b40cc8663428fc3"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30022,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "548673651a771aa8e8e2eec9632b398bfab7b0c7549c0d869fd26caf414883f9"
+      },
+      {
+        "allowed": 43,
+        "blocked": 21,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30023,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "9ddaebe392ad3d40fcb24c384460ac957fe2c4f6e9370ce1c2a9a892fa37faf0"
+      },
+      {
+        "allowed": 31,
+        "blocked": 33,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30024,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "db7939133bea52e2bf838ae661e9fb921f07f2bba17982c12aa47beacb843182"
+      },
+      {
+        "allowed": 47,
+        "blocked": 17,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30025,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "410e0a6fcf5450a8577a6c2d3c05a0244117d9c8bab482c81424e89b8bd28ef6"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30026,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "ef3647e2a34eb1aa584a4ac578eadcfeae973b315f6ddf4113079e8bea2e1eb1"
+      },
+      {
+        "allowed": 6,
+        "blocked": 58,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30902,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "e99ca409abd200e346ccf6d75bf544631d42dfa162956fb38a4a456715a57fd7"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30903,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "bb8ad34b8da27afc9dbebbb9942eb5bc75851a75b0c6252c873aca335fc1b0ee"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30904,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "73dfe2a375edcbd3d94a0a06ad423f2b8f84011fea652b1f3995025db6070833"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "event_plane_absent": true,
+        "evidence_class": "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET",
+        "floor": 30905,
+        "full_LS2MAP_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION",
+        "source_sha256": "435f87ee8ae8189bfac754e0b3fb765047aa7db736da8671fd70e971c03a8035"
+      }
+    ]
+  }
+}

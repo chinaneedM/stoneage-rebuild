@@ -656,10 +656,14 @@ PR #1041 run50502193956/job155827784003：原947回放及实源库存通过，95
 #1047 5/5通过，合入20f77ea6447f937112150bd0e6a9d6c6955852c6，job155836835426：69布局、68编号、203代表帧、2524补充图号；147两份独立画面。完整派生结果 research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-69-VISUAL-CI-20261219.json blob ad6bdf551219421ef3a75b6228c173cfb60ee26d。
 #1048 5/5通过，合入d0487cb9c12b263f784a75b757ea5927f67ae5cd，job155837696311：50 DAT独立候选碰撞网格，2069缺失属性均有原服务端字面WALKABLE佐证，1321另有CN50有效目录一致；完整派生结果 research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-50-COLLISION-CI-20261219.json blob 76830bbfed5d60a135cd340280f4879e25b9a4df。CN50物理复核#1045仍未结束，不能宣称原生碰撞。下一候选1017=1000+17服务端；1067=1017+50客户端，50仅隔离跨版本候选，实际CI待验，不授权生产或真实进图。147两版本均不默认选择。正式826及321观察保持。
 
-## 2026-12-19｜1000栈验收及剩余资源全目录覆盖
+## 2026-12-19｜1067隔离运行栈验收及私有资源桥
 
-#1043 6/6通过，合入e34973311321dfadc99b4c042c4adda093ce7d66；job155832259899 实构1000，174区域绑定、126 DAT回放、48双层服务端地图、3072碰撞探针；完整派生结果 `research/recovered/STONEAGE-MAP-WORLD-1000-STACK-CI-20261219.json` blob d57a85c5b09ecacbfc2eca059da228a7756a0237。正式826及321观察不变。
-#1044 5/5通过，合入e10f6df2b1ce2c4bd05cfbef377aad39b4941432；job155833227419，2518缺失编号全有TW85修补索引，CN50有效目录1584，TW10零。完整派生结果 `research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-67-CATALOG-CI-20261219.json` blob fa45a0de6a1aa96ac20335feaf2e385f2e308621。下一步双端游载体原件扫描，分别核验实际物理重复、RD解码、逐图候选范围；不把目录命中当作原图或早期等价。147独立保留。正式接入仍需私有资源桥、实际跨图及桌面验收，不自动放行。
+#1049 6/6通过，合入6600991216235e090764e359030f0a3ce7e8874e，run50505800668/job155838942333。1017与1067实际栈均成功；1067含241新增绑定、151重构碰撞整图复放、23同源网格、2静态对、15424探针、4出生点，147无默认。归档1017-STACK-CI blob2241b6b626a5d2e47c43907813442ec16741c835、1067-STACK-CI blobb3e2a2dec1ed8850aad0702137f00db72c954982。正式826、实走321不变。CN50 #1045物理复验仍待完成。
+转入私有资源与桌面衔接：对最后69布局全5244图号（2719同源严格+1等价+2524后期）建立独立私有ZIP/读取接口，逐图号索引PNG校验、布局精确源SHA及显式147变体；复放原203代表画面结果，生成可独立固定的manifest SHA，CI临时包读回后销毁，无上传。用户本地可用精确TW85三文件及原25资源离线重建；尚未合入主程序或发布新运行包。后续需将可信manifest SHA固化，并为前174图建立相应资源桥，接入统一候选启动和桌面真实测试；不要将隔离覆盖率冒充正式游戏可达率。候选CI待验。
 
-## 2026-12-19｜CN50实际复验及合并冲突修正
-#1045 corrected head 2b0f7cc308eaec6e13d925fd670bb8b499178eb4, six checks passed; CN50 job155837214003 exact 1584 unique strict, 934 absent, zero duplicates. All 1584 equal TW85 attr/RD/indexed pixels; native palette and recovered25 equivalence not proven. Preserve both full derived results. Resolve additive continuity document conflict without removing intervening main records. Merge candidate recheck pending.
+#1050首次 run50506384798/job155840774645 单元测试失败：测试合成P模式PNG未显式赋调色板/8位深度，读回未满足索引像素校验；尚未执行实源任务。修正测试夹具，不放宽生产校验。复验待执行。
+
+
+## 2026-12-19｜69布局私有资源桥验收与独立清单固定
+
+#1050 修正夹具后 5/5 通过，合入 d4f280d8b287d3eb548e698e807732af23720bf6；精确PR头3f4ca003d5933e2e0d1652ba1f4fd02d1b31fab4，实源run50506657961/job155841632706，4项单测通过。实际5244图号PNG索引读回、69布局与203既有代表画面原报告精确复放，2524后期补图，147仍无默认变体。独立日志manifest SHA256 `2f7d5d0ca3b2390290e9eb624c2943ffcba96a13cfeea530a94d98b1bc76d33f`；无原资产上传。此候选将其固定为读取默认与导出拒绝门禁，新增不受信清单拒绝测试；候选复验尚待执行。正式826、隔离1067、321既有观察不变，无新增实走或Windows验收。NEXT 复验固定清单，随后建立前174图的对应资源桥并接入同一隔离桌面入口；#1045 CN50独立实源复核须看实际结果，不将后期候选称原生碰撞。任务未解锁。
