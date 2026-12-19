@@ -1,9 +1,10 @@
-name: MAP World twenty original visual candidates
+name: MAP World original visual candidates
 on:
   pull_request:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_twenty_visual_candidate.py'
+      - 'tools/stoneage_map_world_five_residual_visual.py'
       - 'tests/test_stoneage_map_world_twenty_visual_candidate.py'
       - '.github/workflows/map-world-twenty-visual-candidate.yml'
 permissions:
@@ -11,7 +12,7 @@ permissions:
 jobs:
   residual-visual:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -86,3 +87,8 @@ jobs:
           done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
           test -n "$P"
           python -m tools.stoneage_map_world_twenty_visual_candidate --bundle /tmp/sa25/bundle.rar --adrn "$A" --real "$R" --palette "$P"
+
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
+          test -n "$D"; test -n "$S"
+          python -m tools.stoneage_map_world_five_residual_visual --client "$D" --server "$S" --adrn "$A" --real "$R" --palette "$P"

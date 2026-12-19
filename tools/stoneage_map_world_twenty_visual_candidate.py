@@ -66,6 +66,16 @@ def run(bundle,adrn,real,palette):
     pins={str(f)+".dat":(source["members"][str(f)+".dat"]["bytes"],
                          source["members"][str(f)+".dat"]["sha256"]) for f in ids}
     originals=extract(bundle,pins)
+    return render_candidates(originals,pins,adrn,real,palette)
+
+
+def render_candidates(originals,pins,adrn,real,palette):
+    """Reuse the exact visual pipeline for a separately qualified DAT set."""
+    require(originals.keys()==pins.keys() and bool(pins),"DAT candidate membership")
+    ids={int(Path(name).stem) for name in pins}
+    require({str(f)+".dat" for f in ids}==pins.keys(),"DAT candidate names")
+    for name,raw in originals.items():
+        require((len(raw),sha256(raw).hexdigest())==pins[name],"DAT candidate identity")
     floors={}
     requests=[]
     for f in sorted(ids):
