@@ -1,0 +1,563 @@
+{
+  "schema": "stoneage.map-world.all-source-transport-frontier-receipt.r1",
+  "source_head": "365eede9ea943d27bca90f3ae8e3534a21474b56",
+  "run_id": 50514809821,
+  "job_id": 155866816435,
+  "result": {
+    "actual_arrivals": [],
+    "classic_all_source_records": 2904,
+    "classic_outside_records": 0,
+    "classic_outside_rows": [],
+    "classic_outside_status_counts": {},
+    "custom_routes_admitted": false,
+    "dungeon103_nonclassic_incident": [],
+    "dungeon103_unmaterialized_classic_incident": [],
+    "literal_scan_only": true,
+    "map_count": 1067,
+    "native_route_execution_verified": false,
+    "new_active_edges": 0,
+    "nonclassic_family_ref_counts": {
+      "airplane": 5,
+      "bus": 7,
+      "fmwarpman": 9,
+      "warpman": 202
+    },
+    "nonclassic_frontier_records": 29,
+    "nonclassic_frontier_status_counts": {
+      "BASE_TO_EXPANSION": 12,
+      "EXPANSION_TO_BASE": 17
+    },
+    "nonclassic_rows": [
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 2000,
+        "create_ordinal": 0,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane.arg",
+        "script_sha256": "6f433c230b7831ae3e479f5906a27be001a7a3676b4c6f1ff1fef5b696aab742",
+        "source_floor": 100,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          999,
+          10,
+          100
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 2000,
+        "create_ordinal": 0,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane.arg",
+        "script_sha256": "6f433c230b7831ae3e479f5906a27be001a7a3676b4c6f1ff1fef5b696aab742",
+        "source_floor": 999,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          400,
+          10,
+          135
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 4000,
+        "create_ordinal": 1,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane2.arg",
+        "script_sha256": "c476f4196dd6aea0383b6c35c37af829385a65d06418ae2e2713afc660029b88",
+        "source_floor": 200,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          999,
+          10,
+          190
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 4000,
+        "create_ordinal": 1,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane2.arg",
+        "script_sha256": "c476f4196dd6aea0383b6c35c37af829385a65d06418ae2e2713afc660029b88",
+        "source_floor": 999,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          400,
+          10,
+          135
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 5100,
+        "create_ordinal": 2,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane3.arg",
+        "script_sha256": "37f05434f802c3aff6d6491d339b5bcfda8bed1915ab0c9697d09208cd950f49",
+        "source_floor": 300,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          999,
+          50,
+          20
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 5100,
+        "create_ordinal": 2,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane3.arg",
+        "script_sha256": "37f05434f802c3aff6d6491d339b5bcfda8bed1915ab0c9697d09208cd950f49",
+        "source_floor": 999,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          400,
+          20,
+          50
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 5000,
+        "create_ordinal": 3,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane5.arg",
+        "script_sha256": "2d637cc0cf0b7189045d1165eeb74fdf52968644b2c8e2de53e8cca5e266d3d1",
+        "source_floor": 5000,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          999,
+          162,
+          123
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 5000,
+        "create_ordinal": 3,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane5.arg",
+        "script_sha256": "2d637cc0cf0b7189045d1165eeb74fdf52968644b2c8e2de53e8cca5e266d3d1",
+        "source_floor": 999,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          300,
+          79,
+          94
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 5000,
+        "create_ordinal": 4,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane4.arg",
+        "script_sha256": "85090c5f032b7aefc0b54875f22474d1ab0318a4692b3b39869f7d23bce94470",
+        "source_floor": 5000,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          999,
+          173,
+          110
+        ]
+      },
+      {
+        "create": "chatroom/airplane.create",
+        "create_floor": 5000,
+        "create_ordinal": 4,
+        "create_sha256": "1083c890f2cb8a0218ae5c0d2e05533b3f4ee5660c264889ba8a8ac6068f92bf",
+        "custom_scope": false,
+        "family": "airplane",
+        "field": "routeto1",
+        "script": "chatroom/airplane4.arg",
+        "script_sha256": "85090c5f032b7aefc0b54875f22474d1ab0318a4692b3b39869f7d23bce94470",
+        "source_floor": 999,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          300,
+          141,
+          392
+        ]
+      },
+      {
+        "create": "genout/40npc.create",
+        "create_floor": 40,
+        "create_ordinal": 0,
+        "create_sha256": "a06d646ff271c3486f2846f0dfdec4c5e86efd797f28ab67d08a627c3938d190",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_40_1_8",
+        "script_sha256": "1f6303a0fef777459f722ba8f515702be7d26a4fcee75a5b292de3390363994c",
+        "source_floor": 40,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          31401,
+          92,
+          27
+        ]
+      },
+      {
+        "create": "genout/40npc.create",
+        "create_floor": 40,
+        "create_ordinal": 1,
+        "create_sha256": "a06d646ff271c3486f2846f0dfdec4c5e86efd797f28ab67d08a627c3938d190",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_40_13_1",
+        "script_sha256": "0b8b38b2c73bf065edd0bc8a28aaec307879e767627ad357fb6b5171c2b4fa67",
+        "source_floor": 40,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          31301,
+          10,
+          104
+        ]
+      },
+      {
+        "create": "genout/40npc.create",
+        "create_floor": 40,
+        "create_ordinal": 2,
+        "create_sha256": "a06d646ff271c3486f2846f0dfdec4c5e86efd797f28ab67d08a627c3938d190",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_40_12_18",
+        "script_sha256": "03af9623c831e41f68a449a8e305b57f12a9ce92f8b2588ad4db0906ef976e09",
+        "source_floor": 40,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          31501,
+          32,
+          2
+        ]
+      },
+      {
+        "create": "genout/chatroom.create",
+        "create_floor": 130,
+        "create_ordinal": 4,
+        "create_sha256": "b22738c60c5b57513e23ae7abba4f20f7c5ecb41827aa72ba28b65aaa1c51bf0",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_130_57_48",
+        "script_sha256": "49a8390faaaedb32611974068dfcd4213dd98a4071e6ec77bc21610178a9d481",
+        "source_floor": 130,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          110,
+          37,
+          37
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 1000,
+        "create_ordinal": 0,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_1000_56_59",
+        "script_sha256": "9ebd7a48c3ab5e9b83f1e2d4b88b07ca623a42235f5b2e1867982119011f0cc9",
+        "source_floor": 1000,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          130,
+          57,
+          13
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 2000,
+        "create_ordinal": 1,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_2000_85_79",
+        "script_sha256": "8a634de622a142f8fe41367efcb69cde4734f027ef88979b0d1cf9bde1675be8",
+        "source_floor": 2000,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          130,
+          57,
+          22
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 3000,
+        "create_ordinal": 2,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_3000_93_86",
+        "script_sha256": "ca8a5435474ad3baeea6295f42b8700bf9f216ca195bdd5076c5f1b46e8b6aa2",
+        "source_floor": 3000,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          130,
+          57,
+          31
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 4000,
+        "create_ordinal": 3,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_4000_88_61",
+        "script_sha256": "02444eb8065cd097f9b60baba6ca1d0f0410fd3355b7585b2f7310caf64f0459",
+        "source_floor": 4000,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          130,
+          57,
+          40
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 110,
+        "create_ordinal": 4,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_110_38_37",
+        "script_sha256": "3f18af9489b570d6af5d558a43ce2fc5d4536c00163d2e7832bf1e5178a33b30",
+        "source_floor": 110,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          130,
+          57,
+          49
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 130,
+        "create_ordinal": 5,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_130_57_12",
+        "script_sha256": "ba56c3038ebf934447bb0674eae7a085c60bd917aef620024c45718c5f643d59",
+        "source_floor": 130,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          1000,
+          55,
+          59
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 130,
+        "create_ordinal": 6,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_130_57_21",
+        "script_sha256": "a4fd41a6d73e0370c95a03ea93dd76b882b70472269921f1c64e0da28d9f53fa",
+        "source_floor": 130,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          2000,
+          84,
+          79
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 130,
+        "create_ordinal": 7,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_130_57_30",
+        "script_sha256": "efcc67cee31a033faf7ccbd313a09ee686292a3652f422d0617f8bc1e6597000",
+        "source_floor": 130,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          3000,
+          92,
+          86
+        ]
+      },
+      {
+        "create": "genout/duelroom.create",
+        "create_floor": 130,
+        "create_ordinal": 8,
+        "create_sha256": "4c47e9c320f9d3fe6616e6860d14d2681df1994bb8c4a849e5b6d93a38998a91",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_130_57_39",
+        "script_sha256": "699d5930778fab218b4726c9e9ba4d3e986c5746a737fc466f7c50ddde66df0a",
+        "source_floor": 130,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          4000,
+          87,
+          61
+        ]
+      },
+      {
+        "create": "genout/quiz.create",
+        "create_floor": 830,
+        "create_ordinal": 77,
+        "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_830_28_13",
+        "script_sha256": "3f4d619f4193cc66e6fd90b76bded1d5da292eba53d77c9a4371abfbd6eb61b2",
+        "source_floor": 830,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          812,
+          29,
+          20
+        ]
+      },
+      {
+        "create": "genout/quiz.create",
+        "create_floor": 830,
+        "create_ordinal": 78,
+        "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "genout/wpm_830_33_17",
+        "script_sha256": "66a2671a10de906580250f699658d3554b163a3f81fa065198de64542279db4a",
+        "source_floor": 830,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          811,
+          32,
+          26
+        ]
+      },
+      {
+        "create": "king/event69_alpha.create",
+        "create_floor": 40,
+        "create_ordinal": 6,
+        "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "king/event69_9",
+        "script_sha256": "f87e22d47c8fd7f46ec520c04f3ea0069e2c2fb7b35efffb46f45f7ba843ccf0",
+        "source_floor": 40,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          30621,
+          25,
+          22
+        ]
+      },
+      {
+        "create": "king/event69_alpha.create",
+        "create_floor": 40,
+        "create_ordinal": 6,
+        "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "king/event69_9",
+        "script_sha256": "f87e22d47c8fd7f46ec520c04f3ea0069e2c2fb7b35efffb46f45f7ba843ccf0",
+        "source_floor": 40,
+        "status": "EXPANSION_TO_BASE",
+        "target": [
+          30621,
+          25,
+          22
+        ]
+      },
+      {
+        "create": "king/event69_alpha.create",
+        "create_floor": 30695,
+        "create_ordinal": 22,
+        "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "king/event69_25",
+        "script_sha256": "508a658491bde5a38157f311f738f1ad3e6a251b04e57d93bf4608ab4114326f",
+        "source_floor": 30695,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          40,
+          9,
+          10
+        ]
+      },
+      {
+        "create": "king/event69_alpha.create",
+        "create_floor": 30695,
+        "create_ordinal": 23,
+        "create_sha256": "ee3880c5c75daec92f640b95f26bf36c7b4595da20c14be66e6ef85ce0e7d4b4",
+        "custom_scope": false,
+        "family": "warpman",
+        "field": "warp",
+        "script": "king/event69_26",
+        "script_sha256": "ba904f7def28ddf59c2208129042e1204855ff7c25c78d917fb82c5b24e3dc6c",
+        "source_floor": 30695,
+        "status": "BASE_TO_EXPANSION",
+        "target": [
+          30689,
+          12,
+          34
+        ]
+      }
+    ],
+    "nonclassic_unresolved_counts": {
+      "NO_RECOGNIZED_LITERAL_warpman": 22
+    },
+    "observed_create_floor_count": 633,
+    "original_relevant_files_verified": 29,
+    "production_topology_changed": false,
+    "schema": "stoneage.map-world.all-source-transport-frontier.r1",
+    "unmaterialized_create_floor_ids": []
+  }
+}
