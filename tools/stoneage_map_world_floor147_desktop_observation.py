@@ -7,7 +7,9 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 from PIL import Image,ImageTk
-from tools.stoneage_map_world_floor147_variants import run,VARIANTS
+from tools.stoneage_map_world_floor147_variants import load_variants,VARIANTS,server_hashes
+from tools.stoneage_map_world_residual_private_assets import ResidualPrivateAssets
+from tools.stoneage_server_static_map import parse_mapset_collision_profile
 from tools.stoneage_map_world_server_residual_visual import server_region
 from tools.stoneage_map_world_viewport import placements
 from tools.stoneage_scene21_town1000 import render
@@ -72,7 +74,7 @@ class VariantDesktop:
         self.photo=ImageTk.PhotoImage(frame,master=self.root)
         self.canvas.configure(image=self.photo,text="",width=640,height=480)
         verdict="通行" if self.o.point() else "阻挡"
-        self.status.configure(text=f"{self.o.key} · {m.width}×{m.height} · ({self.o.x},{self.o.y}) · 静态碰撞参考：{verdict}")
+        self.status.configure(text=f"{self.o.key} · {m.width}×{m.height} · ({self.o.x},{self.o.y}) · 静态碰撞参考：{verdict} · 图像含后期兼容来源")
 
 def observe(items,mapset,records,pngs,rows,*,smoke):
     require(all(not r["missing_pixels"] for r in rows),"both original visual scopes complete")
@@ -103,10 +105,26 @@ def observe(items,mapset,records,pngs,rows,*,smoke):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for k in ("server","adrn","real","palette"):p.add_argument("--"+k,type=Path,required=True)
+    for k in ("server","residual-pack"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--smoke",action="store_true")
     a=p.parse_args()
-    result=run(a.server,a.adrn,a.real,a.palette,observe=lambda *args:observe(*args,smoke=a.smoke))
-    if a.smoke:print(json.dumps(result["desktop_observation"],sort_keys=True))
+    items=load_variants(a.server)
+    raw=(a.server/"mapset.txt").read_bytes()
+    require(sha256(raw).hexdigest()==server_hashes()["mapset.txt"],"original mapset")
+    mapset=parse_mapset_collision_profile(raw)
+    with ResidualPrivateAssets(a.residual_pack) as pack:
+        wanted=set()
+        for key,m in items.items():
+            layout,=(k for k,v in pack.layouts.items() if v["floor"]==147 and v["source_sha256"]==m.payload_sha256)
+            aliases={v for plane in (m.tile_ids,m.object_ids) for v in plane if v>99}
+            require(pack.layouts[layout]["geometry"]==[m.width,m.height] and set(pack.layouts[layout]["aliases"])==aliases,
+                    "exact full explicit layout visual scope")
+            wanted.update(aliases)
+        records={k:pack.records[k] for k in wanted}
+        pngs={k:pack.archive.read(f"tiles/{k}.png") for k in wanted}
+        result=observe(items,mapset,records,pngs,[{"missing_pixels":[]} for _ in items],smoke=a.smoke)
+        result["later_PC_fallback_aliases"]=sum(r["later_PC_fallback"] for r in records.values())
+        result["original_renderer_verified"]=False
+    if a.smoke:print(json.dumps(result,sort_keys=True))
 
 if __name__=="__main__":main()

@@ -11,14 +11,14 @@ permissions:
 jobs:
   residual-visual:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
       - run: python -m unittest tests.test_stoneage_map_world_floor147_desktop_observation
-      - run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth
+      - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth
       - name: Recover verified preservation bundle
         run: |
           set -euo pipefail
@@ -87,4 +87,11 @@ jobs:
           test -n "$P"
           S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
           test -n "$S"
-          xvfb-run -a python -m tools.stoneage_map_world_floor147_desktop_observation --smoke --server "$S" --adrn "$A" --real "$R" --palette "$P"
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          test -n "$D"
+          python -m tools.stoneage_wayi85_sixpart_acquisition --work /tmp/tw85-map --output /tmp/tw85-map-acquisition.json
+          python -m tools.stoneage_map_world_residual_private_assets --client "$D" --server "$S" --adrn "$A" --real "$R" --palette "$P" --tw85-client-root '/tmp/tw85-map/msi-client/Program Files/WAYI/石器時代 魔域大冒險' --output /tmp/147-residual.zip
+          xvfb-run -a python -m tools.stoneage_map_world_floor147_desktop_observation --smoke --server "$S" --residual-pack /tmp/147-residual.zip
+      - name: Remove temporary proprietary inputs
+        if: always()
+        run: rm -rf /tmp/sa25 /tmp/tw85-map /tmp/tw85-map-acquisition.json /tmp/147-residual.zip

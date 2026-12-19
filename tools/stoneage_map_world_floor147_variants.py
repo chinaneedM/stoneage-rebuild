@@ -64,7 +64,7 @@ def load_variants(server):
     return items
 
 
-def run(server,adrn,real,palette,*,observe=None):
+def run(server,adrn,real,palette):
     items=load_variants(server)
     raw=(server/"mapset.txt").read_bytes()
     require(sha256(raw).hexdigest()==server_hashes()["mapset.txt"],"mapset identity")
@@ -121,9 +121,7 @@ def run(server,adrn,real,palette,*,observe=None):
         "147 production topology changed")
     quarantined=[r for r in topo.base.quarantined_warps if 147 in (r.source_floor,r.destination.floor_id)]
     a,b=items.values()
-    observation=observe(items,mapset,records,pngs,out) if observe is not None else None
     return dict(schema="stoneage.map-world.floor147-variants.r1",floor=147,variants=out,
-                desktop_observation=observation,
                 comparison=compare_at_literal_origin(a,b),
                 shared_visual_alias_count=len(set(samples["extra/147"][0])&set(samples["family/147"][0])),
                 local_indexed_create_count=len(local),quarantined_warp_records=len(quarantined),
