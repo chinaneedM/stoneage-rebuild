@@ -1,0 +1,2531 @@
+{
+  "schema": "stoneage.map-world.gate-and-missing-floor-audit.r1",
+  "source": "EXACT_COMPLETED_ACTION_JOB_JSON_LOG_AND_PINNED_DERIVED_METADATA",
+  "jobs": [
+    {
+      "pull_request": 1013,
+      "source_head": "0ce258ee712d6171183b485818ee7e0946669724",
+      "source_tree": "f4bfa513f5b7e6f81c34e3ce6bfa4dcf1e81c98a",
+      "run_id": 50472933498,
+      "job_id": 155737901570,
+      "merged_main": "6a601097d031a66284c8e854793be385a3d3893a",
+      "success_count": 5,
+      "remote_unit_tests": 123,
+      "actual_json_bytes": 1965563,
+      "actual_json_sha256": "d30c35b6b5b44c4dd8cc604ffdc3ac15f879a286ca1243946e8d1f3d21f7d2d0"
+    },
+    {
+      "pull_request": 1014,
+      "source_head": "b545e41b1b06c769951b349faefd5cbc33c540c7",
+      "source_tree": "4e918d67857b4e211e1f2faa071e4eaaf2fcda70",
+      "run_id": 50473538798,
+      "job_id": 155739798712,
+      "merged_main": "f76441e6b90f495a810d30cc406dba74fbc8de73",
+      "success_count": 5,
+      "remote_unit_tests": 128,
+      "actual_json_bytes": 1987264,
+      "actual_json_sha256": "a35dcd03cd480dc9f60c447023e80a9858093906f6d84922f57e814aa8efe521"
+    },
+    {
+      "pull_request": 1015,
+      "source_head": "2a58e3a66a4f55b897e9a07fd55cd2c72944773e",
+      "source_tree": "2a3b888a0754f7ba6ee97e84c30d420fc4f3e30c",
+      "run_id": 50474232949,
+      "job_id": 155741918979,
+      "merged_main": "c6cf8a3e58f5a6f351daf7409c95e2df588e9a3b",
+      "success_count": 5,
+      "remote_unit_tests": 133,
+      "actual_json_bytes": 1995150,
+      "actual_json_sha256": "8aae0a7597d767dbabeda12002e34868f2a945ab7446d9feabbcf7928f8a5d2f"
+    }
+  ],
+  "input_git_blobs": {
+    "research/recovered/STONEAGE-25-STABLE-WORLD-CONTENT-COVERAGE-R1.txt": "455fa7abef06ffefec6b7e46f87ac12c9ee83972",
+    "research/recovered/STONEAGE-25-SUPPLEMENTAL-WORLD-AUDIT-R1.txt": "b24546451905add4c4dcfdd42d25ca3aa9c980f5",
+    "research/recovered/STONEAGE-25-MATERIALIZABLE-WORLD-WARP-GEOMETRY-R1.txt": "41d900714e2b302e4563ed7399fa7b20d7ad9a7b",
+    "research/recovered/STONEAGE-25-AMBIGUOUS-WARP-CREATE-ORDER-R1.txt": "12c5601926c998a67517d67af1140cfc3999408c",
+    "research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json": "a088b61a3212f7049e7793f587123ffb29bebad7",
+    "research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
+    "research/recovered/STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json": "006f47a7aed7a565a643d6bf0d1f477a584d63db",
+    "research/recovered/STONEAGE-MAP-WORLD-REGIONAL-REPLAY-20261218.json": "12f83ce09e60ab4efcdae544638f969462661edc",
+    "research/recovered/STONEAGE-MAP-WORLD-REGIONAL-OUTER-RETURN-20261218.json": "13783d68efaf5b0f53c5832f581405271cc60065",
+    "research/recovered/STONEAGE-MAP-WORLD-REGIONAL-ENTRY-AUDIT-20261219.json": "114757e13d8229c8bb33b0ac79bd6bc29bd161a3"
+  },
+  "hash_rule": "Single actual_recovered25_input JSON object, UTF-8 excluding timestamp and line ending",
+  "scope": {
+    "profile": "recovered25",
+    "isolated_reverse_fixture": true,
+    "raw_assets_published": false,
+    "ordinary_graph_rules_changed": false,
+    "desktop_coverage_verified": false,
+    "private_pixels_verified": false,
+    "original_runtime_verified": false,
+    "original_transport_verified": false,
+    "native_precedence_verified": false,
+    "full_world_verified": false,
+    "new_active_edges": 0,
+    "quests_executed": false,
+    "items_granted": false,
+    "synthetic_position_injected_for_approaches": false,
+    "missing_floor_groups_static_only": true,
+    "eligibility_proven": false,
+    "new_arrival_ids": []
+  },
+  "counts": {
+    "ordinary_walked": 193,
+    "ordinary_graph": 223,
+    "prior_combined_including_fixtures": 321,
+    "missing": 505,
+    "new_walked_floor_ids": [],
+    "overall_completion_verified": false
+  },
+  "indexed_controls": {
+    "char_blob": "a088b61a3212f7049e7793f587123ffb29bebad7",
+    "dual": {
+      "dual_rows": 55,
+      "index_rows": 4985,
+      "index_same_point": 55,
+      "parsed_ordinal_same_point": 55,
+      "slice_verified": 55,
+      "template_counts": {
+        "npcgen_savepoint": 1,
+        "npcgen_shop": 3,
+        "npcgen_warp": 46,
+        "npcgen_warpman": 2,
+        "npcgen_winhealer": 3
+      },
+      "unique_files": 6
+    },
+    "native_coordinate_precedence_verified": false,
+    "new_active_edges": 0,
+    "newly_verified_floor_ids": [],
+    "original_admission_verified": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "create": "genout/genou.create",
+        "create_ordinal": 56,
+        "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+        "create_slice_sha256": "f2b12f5ebbaa10d2bdea3967dbe58048368d32cde0421883dcf498ba7a48c3e7",
+        "exact_free_hash_match": true,
+        "floor": 200,
+        "index_ordinal": 56,
+        "indexed_center": null,
+        "indexed_corner": [358, 671, 358, 671],
+        "indexed_free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+        "indexed_target": [21001, 4, 3],
+        "literal_level_and_event_four": true,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "LV",
+            ">",
+            64
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "genout/wpm_200_358_671",
+        "script_sha256": "ee3ad55ae6da677f37e357fda8a2f1189a2677c5815495e94d40a459f0b5c4ee"
+      },
+      {
+        "create": "genout/genou.create",
+        "create_ordinal": 55,
+        "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+        "create_slice_sha256": "c28f3bedc1dc3eb464f19aeaa8956b492c204921454f0e147348dac5bf1e963e",
+        "exact_free_hash_match": true,
+        "floor": 200,
+        "index_ordinal": 55,
+        "indexed_center": null,
+        "indexed_corner": [359, 671, 359, 671],
+        "indexed_free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+        "indexed_target": [21001, 4, 3],
+        "literal_level_and_event_four": true,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "LV",
+            ">",
+            64
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "genout/wpm_200_359_671",
+        "script_sha256": "ee3ad55ae6da677f37e357fda8a2f1189a2677c5815495e94d40a459f0b5c4ee"
+      },
+      {
+        "create": "genout/dungeon01.create",
+        "create_ordinal": 251,
+        "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+        "create_slice_sha256": "472191000482a15bd2b73747ca20954ad7eb5873d028d8b278366b8255eaa176",
+        "exact_free_hash_match": true,
+        "floor": 200,
+        "index_ordinal": 251,
+        "indexed_center": null,
+        "indexed_corner": [73, 696, 73, 696],
+        "indexed_free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+        "indexed_target": [21201, 61, 46],
+        "literal_level_and_event_four": true,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "LV",
+            ">",
+            64
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "genout/wpm_200_73_696",
+        "script_sha256": "486ef5eb5e5e5bc39cf78d51ee42a6371841db1a2c5e8cff903a6e947792af4c"
+      },
+      {
+        "create": "genout/dungeon01.create",
+        "create_ordinal": 256,
+        "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+        "create_slice_sha256": "def454c9db97c5f04e990802bb9fe58ad4883f6aeac8d0e98234408ded9751bb",
+        "exact_free_hash_match": true,
+        "floor": 300,
+        "index_ordinal": 256,
+        "indexed_center": null,
+        "indexed_corner": [182, 162, 182, 162],
+        "indexed_free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+        "indexed_target": [30307, 10, 6],
+        "literal_level_and_event_four": true,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "LV",
+            ">",
+            64
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "genout/wpm_300_182_162",
+        "script_sha256": "90832665af769cb93b235004aa52ffe471e79dde87623106b67891d457305777"
+      },
+      {
+        "create": "genout/dungeon01.create",
+        "create_ordinal": 255,
+        "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+        "create_slice_sha256": "5cf6f2071ad23939f46672d15178f3b09d428a66245cf44bcf2d6d86a89a86f4",
+        "exact_free_hash_match": true,
+        "floor": 300,
+        "index_ordinal": 255,
+        "indexed_center": null,
+        "indexed_corner": [247, 222, 247, 222],
+        "indexed_free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+        "indexed_target": [30301, 23, 37],
+        "literal_level_and_event_four": true,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "LV",
+            ">",
+            64
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "genout/wpm_300_247_222",
+        "script_sha256": "a8883588080acec72edec3749f5612ad5657e4e152c1977e1973772824f6a5ff"
+      },
+      {
+        "create": "genout/genou.create",
+        "create_ordinal": 57,
+        "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+        "create_slice_sha256": "56b7f101225fddcb5808341cbe430b72ffb3fb1969fc1b1c1b12de80251c3d76",
+        "exact_free_hash_match": true,
+        "floor": 30502,
+        "index_ordinal": 57,
+        "indexed_center": null,
+        "indexed_corner": [45, 41, 45, 41],
+        "indexed_free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+        "indexed_target": [30001, 29, 14],
+        "literal_level_and_event_four": true,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "LV",
+            ">",
+            64
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "genout/wpm_30502_45_41",
+        "script_sha256": "47de2d65308cbae98b8cc465ef3e55ba89e8a11af7e685de5806f0fbdcda0a7c"
+      },
+      {
+        "create": "genout/genou.create",
+        "create_ordinal": 58,
+        "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+        "create_slice_sha256": "b26ea038add414574c233711fa2f79241e4818e3ec4336537cd3d9027f13f6b1",
+        "exact_free_hash_match": true,
+        "floor": 30503,
+        "index_ordinal": 58,
+        "indexed_center": null,
+        "indexed_corner": [26, 5, 26, 5],
+        "indexed_free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+        "indexed_target": [30015, 70, 95],
+        "literal_level_and_event_four": true,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "LV",
+            ">",
+            64
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "genout/wpm_30503_26_5",
+        "script_sha256": "17937cb4b6b027ab6d77020cbc20f095fe494973247b7c3b650cebca3073de3c"
+      },
+      {
+        "create": "poru/samugiru_grandfather.create",
+        "create_ordinal": 1,
+        "create_sha256": "a94aae32b84f120655fb1bbb806886aad51583206c259dd531ff29ef690aaf91",
+        "create_slice_sha256": "025acceff32151ce3391de5330058bc2a6c70b6180f16be6f584f49afb090aba",
+        "exact_free_hash_match": true,
+        "floor": 1000,
+        "index_ordinal": 1,
+        "indexed_center": [71, 48, 1, 1],
+        "indexed_corner": [71, 48, 71, 48],
+        "indexed_free_sha256": "28a41e4fcfef1bcc25ad44045def8c581b4d02e72cfe28c3077439676d1bbb43",
+        "indexed_target": [500, 274, 369],
+        "literal_level_and_event_four": false,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "ITEM",
+            "=",
+            2414
+          ],
+          [
+            "LV",
+            ">",
+            79
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "poru/wpm_500_470_470",
+        "script_sha256": "0d68d8be4666a80073eadc9385e429c0e7a1e3aeaa29a1e71dd7f7be53acfa28"
+      },
+      {
+        "create": "poru/poru01.create",
+        "create_ordinal": 21,
+        "create_sha256": "c689b3d67fe6e05b7af94409472ff08910327c6dad2fdef280952c367ffc1e6e",
+        "create_slice_sha256": "8b54c19e66a621d09519c8fa450d58414fad14eeda46ff43b6ba381900cf3435",
+        "exact_free_hash_match": true,
+        "floor": 5509,
+        "index_ordinal": 21,
+        "indexed_center": [37, 35, 1, 1],
+        "indexed_corner": [37, 35, 37, 35],
+        "indexed_free_sha256": "adf993729f74f4a214ec36ef411ea4da6c6b4396d929307703518a16fece84fb",
+        "indexed_target": [5510, 16, 49],
+        "literal_level_and_event_four": false,
+        "literal_negative_one": true,
+        "numeric_terms": [
+          [
+            "ITEM",
+            "=",
+            2414
+          ]
+        ],
+        "parsed_placement_match": true,
+        "parsed_target_match": true,
+        "script": "poru/wpm_5509_35_35",
+        "script_sha256": "51d73ce6e287eac1f0c879ec65707fae7ef918f8927c76eacc899e75368ddc53"
+      }
+    ],
+    "schema": "stoneage.map-world.gate-sources.r1"
+  },
+  "village_500": {
+    "actual_commands": 27,
+    "adjacent": [1000, 71, 47],
+    "admission_verified": false,
+    "approach_save": "village-poru-approach",
+    "attempts": [
+      {
+        "actual_commands": 27,
+        "expanded": 31,
+        "origin_save": "map-world-village-1",
+        "status": "ADJACENT_REACHED"
+      }
+    ],
+    "gate_source_status": "SOURCE_RECT_AND_TARGET_MATCHED",
+    "independent_disk_reopen_verified": true,
+    "independent_replay_verified": true,
+    "indexed_conditions": [
+      "ITEM",
+      "LV"
+    ],
+    "indexed_target": [500, 274, 369],
+    "item_supplied": false,
+    "matched_gate_rectangles": 1,
+    "origin_save": "map-world-village-1",
+    "payload_verified": true,
+    "placement": {
+      "index_ordinal": 1,
+      "matched_ordinals": [1],
+      "placement_verified": true,
+      "status": "INDEXED_POINT_MATCHED"
+    },
+    "player_state_preserved": true,
+    "script": "poru/wpm_500_470_470",
+    "source": [1000, 71, 48],
+    "source_verified": true,
+    "status": "ADJACENT_REACHED"
+  },
+  "first_control_site_pass": {
+    "pull_request": 1014,
+    "summary": {
+      "statuses": {
+        "ADJACENT_REACHED": 10,
+        "NO_VERIFIED_APPROACH": 1,
+        "NO_VERIFIED_ORIGIN": 4
+      },
+      "independent_successes": 10,
+      "by_origin": {
+        "ORDINARY": 5,
+        "REGIONAL_REFERENCE": 5
+      },
+      "successful_commands": 2059
+    },
+    "attempted_21201": [
+      {
+        "attempts": [
+          {
+            "expanded": 32768,
+            "origin_save": "map-world-fourth-arrival-0-to-200",
+            "status": "PLANNING_BOUND_REACHED"
+          }
+        ],
+        "origin_scope": "ORDINARY",
+        "source": [200, 73, 696],
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 32768,
+            "origin_save": "map-world-fourth-arrival-1-to-200",
+            "status": "PLANNING_BOUND_REACHED"
+          }
+        ],
+        "origin_scope": "ORDINARY",
+        "source": [200, 73, 696],
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 32768,
+            "origin_save": "map-world-outbound-3-200",
+            "status": "PLANNING_BOUND_REACHED"
+          }
+        ],
+        "origin_scope": "ORDINARY",
+        "source": [200, 73, 696],
+        "status": "NO_VERIFIED_APPROACH"
+      }
+    ],
+    "added_in_followup": [
+      "genout/wpm_100_278_325",
+      "genout/wpm_10913_37_11",
+      "genout/wpm_120_19_15",
+      "genout/wpm_200_316_711",
+      "genout/wpm_200_337_653",
+      "genout/wpm_811_28_20"
+    ],
+    "changed_success_position_or_status": {
+      "genout/wpm_200_73_696": {
+        "before": [
+          "NO_VERIFIED_APPROACH",
+          []
+        ],
+        "after": [
+          "ADJACENT_REACHED",
+          [
+            [
+              [200, 74, 696],
+              1143
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "final_control_site_pass": {
+    "pull_request": 1015,
+    "summary": {
+      "statuses": {
+        "NO_VERIFIED_APPROACH": 3,
+        "ADJACENT_REACHED": 14,
+        "NO_VERIFIED_ORIGIN": 4
+      },
+      "independent_successes": 14,
+      "by_origin": {
+        "ORDINARY": 9,
+        "REGIONAL_REFERENCE": 5
+      },
+      "successful_commands": 3392
+    },
+    "report": {
+      "dialogue_dispatched": false,
+      "event_effects_applied": false,
+      "excluded": [
+        {
+          "event_four_literal": true,
+          "reason": "CUSTOM_SCOPE"
+        }
+      ],
+      "graph": {
+        "actual_arrival_verified": false,
+        "ordinary_only_outside_birth_and_region": {
+          "500": [500, 5500, 5501, 5502, 5503, 5504, 5505, 5506, 5507, 5508, 5509, 5530, 5532],
+          "5510": [117, 5510],
+          "10204": [10204],
+          "21001": [117, 21001, 21002, 21003, 21004, 21005, 21006, 21007, 21008, 21009, 21010, 21011, 21012, 21013, 21014, 21016],
+          "21201": [117, 21201, 21202, 21203, 21204, 21205, 21206, 21207, 21208, 21209, 21210, 21211, 21212, 21213, 21214],
+          "30001": [30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016],
+          "30015": [30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016]
+        },
+        "paired_unique_count": 16,
+        "shared_across_5510_21001_21201": [117],
+        "unique_event_four_candidates": [117, 21001, 21002, 21003, 21004, 21005, 21006, 21007, 21008, 21009, 21010, 21011, 21012, 21013, 21014, 21016, 21201, 21202, 21203, 21204, 21205, 21206, 21207, 21208, 21209, 21210, 21211, 21212, 21213, 21214, 30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016]
+      },
+      "items_granted": false,
+      "native_execution": false,
+      "new_active_edges": 0,
+      "newly_verified_floor_ids": [],
+      "schema": "stoneage.map-world.gate-approaches.r1",
+      "sites": [
+        {
+          "approaches": [
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-outbound-2-100",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [100, 278, 325],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-outbound-1-100",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [100, 278, 325],
+              "status": "NO_VERIFIED_APPROACH"
+            }
+          ],
+          "create": "genout/genou.create",
+          "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+          "create_slice_sha256": "f96512e51ad4bb0770480a70624cc2cf28e89348349fea60dc3ccccf2f5208dc",
+          "floor": 100,
+          "free_sha256": "2f8ce4cebba595ea58bcb8c371b8b90f1ddf9b686c2e93ea07b2268182d4f9f8",
+          "indexed_target": [11201, 29, 79],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              69
+            ],
+            [
+              "ENDEV",
+              "=",
+              4
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [100, 278, 325],
+          "script": "genout/wpm_100_278_325",
+          "script_sha256": "15f91458fd7a1eed5d3a2b9f98e036f29dfdef151527cd45a6c130a3919b17b7",
+          "source_ordinal": 54,
+          "status": "NO_VERIFIED_APPROACH"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 23,
+              "adjacent": [10202, 30, 13],
+              "approach_save": "control-site-1-0",
+              "attempts": [
+                {
+                  "actual_commands": 23,
+                  "expanded": 26,
+                  "origin_save": "map-world-directed-10201-10202",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-directed-10201-10202",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [10202, 31, 13],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "create": "genout/event04n.create",
+          "create_sha256": "dd2409aa19ec12176cef8b81334c4baeb07aab6c773b2d16c4314d54a6a3da62",
+          "create_slice_sha256": "0511809fa423f28b45f9538d8ce2fd6ac6c18dfa28bdfc4e7d5fc00829a01530",
+          "floor": 10202,
+          "free_sha256": "dfe4c71868a5844f3e08b9d0f404a3256658a0acfed7ffa110b79bc55b456733",
+          "indexed_target": [10204, 2, 6],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              29
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [10202, 31, 13],
+          "script": "genout/wpm_10202_31_13",
+          "script_sha256": "b940ac0290b837f1cfc4e3616ded0c9cd8b329b61f24935adee4abb8fb98c3fe",
+          "source_ordinal": 0,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 132,
+              "adjacent": [10913, 36, 11],
+              "approach_save": "control-site-2-0",
+              "attempts": [
+                {
+                  "actual_commands": 132,
+                  "expanded": 658,
+                  "origin_save": "map-world-expanded-10912-10913",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-expanded-10912-10913",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [10913, 37, 11],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "create": "genout/10900npc.create",
+          "create_sha256": "9a1213a1eeed372fd4d9d913f219b0f0a172588341b85aab06da7cc6651dc87b",
+          "create_slice_sha256": "0855d94094ec4cf5684f134e2c777b9423c5346235add83eec70572ce3bc4f2b",
+          "floor": 10913,
+          "free_sha256": "1b8ff5a256d3442c7bc68640a321fd302599b1251a7e887694b81b138249a467",
+          "indexed_target": [10920, 57, 79],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "ITEM",
+              "=",
+              2479
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [10913, 37, 11],
+          "script": "genout/wpm_10913_37_11",
+          "script_sha256": "f7a66fcad0bbe9ac92ff893012d2cd6f3db12bd8840bb6727ad3f28d6ad95e7b",
+          "source_ordinal": 4,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 15,
+              "adjacent": [120, 19, 16],
+              "approach_save": "control-site-3-0",
+              "attempts": [
+                {
+                  "actual_commands": 15,
+                  "expanded": 41,
+                  "origin_save": "map-world-directed-100-120",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-directed-100-120",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [120, 19, 15],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "create": "genout/meiro.create",
+          "create_sha256": "4aac9ba239351b9bdb932fb1f47d58854023afd17d371119718684103c241574",
+          "create_slice_sha256": "ad6c8d9c20776a1cd6ea415d53aee77f316322b7a17d72b522e033eb46d5f374",
+          "floor": 120,
+          "free_sha256": "d3ffba49f3722e5f70cd76737b6e48227f166981d5cf11602de2959decbdf41e",
+          "indexed_target": [122, 6, 5],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              49
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [120, 19, 15],
+          "script": "genout/wpm_120_19_15",
+          "script_sha256": "03f96263b3cbc36d3cbe54f7002d5634c4dfcb52c1e57ddb33e7dec8a9c166e1",
+          "source_ordinal": 16,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-0-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 316, 711],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-1-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 316, 711],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-outbound-3-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 316, 711],
+              "status": "NO_VERIFIED_APPROACH"
+            }
+          ],
+          "create": "genout/dungeon01.create",
+          "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+          "create_slice_sha256": "c1e248156405256ee93742e8c374463456f2161a1c4fcb07e5552d8036d1379e",
+          "floor": 200,
+          "free_sha256": "176b8ded4dd0937ef5355afbbbb09cc88ba73bc777a28c45a71d13b7355fb1ee",
+          "indexed_target": [21301, 7, 3],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              64
+            ],
+            [
+              "ENDEV",
+              "=",
+              46
+            ],
+            [
+              "ITEM",
+              "=",
+              2766
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [200, 316, 711],
+          "script": "genout/wpm_200_316_711",
+          "script_sha256": "785c39d5b535eb1c5c076059f42c4739fea63fbc8487ff3768898ef82b941c5e",
+          "source_ordinal": 254,
+          "status": "NO_VERIFIED_APPROACH"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 43,
+              "adjacent": [200, 336, 653],
+              "approach_save": "control-site-5-0",
+              "attempts": [
+                {
+                  "actual_commands": 43,
+                  "expanded": 79,
+                  "origin_save": "map-world-fourth-arrival-0-to-200",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-fourth-arrival-0-to-200",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [200, 337, 653],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "create": "genout/bait_01.create",
+          "create_sha256": "d98e0863def90f5c99240308312c8475aba05ceb329e7efae93f42ca7e49d570",
+          "create_slice_sha256": "4c8fed3d5f87f9b58fee8d2374997d5f89483a909262f34640cb1863b31dbb7d",
+          "floor": 200,
+          "free_sha256": "fbe958b97ce452a4d1e70b16f7c88d490a09f556660159eda1fb02e187bf296c",
+          "indexed_target": [20901, 0, 8],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              4
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [200, 337, 653],
+          "script": "genout/wpm_200_337_653",
+          "script_sha256": "48b353b0559c4dccfd6d555f112498b3c900447ca6b8d9b9fbb2862e292b15c6",
+          "source_ordinal": 0,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-0-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 358, 671],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-1-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 358, 671],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "actual_commands": 947,
+              "adjacent": [200, 358, 672],
+              "approach_save": "control-site-6-2",
+              "attempts": [
+                {
+                  "actual_commands": 947,
+                  "expanded": 15744,
+                  "origin_save": "map-world-outbound-3-200",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-outbound-3-200",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [200, 358, 671],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "create": "genout/genou.create",
+          "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+          "create_slice_sha256": "f2b12f5ebbaa10d2bdea3967dbe58048368d32cde0421883dcf498ba7a48c3e7",
+          "floor": 200,
+          "free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+          "indexed_target": [21001, 4, 3],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              64
+            ],
+            [
+              "ENDEV",
+              "=",
+              4
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [200, 358, 671],
+          "script": "genout/wpm_200_358_671",
+          "script_sha256": "ee3ad55ae6da677f37e357fda8a2f1189a2677c5815495e94d40a459f0b5c4ee",
+          "source_ordinal": 56,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-0-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 359, 671],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-1-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 359, 671],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "actual_commands": 950,
+              "adjacent": [200, 359, 672],
+              "approach_save": "control-site-7-2",
+              "attempts": [
+                {
+                  "actual_commands": 950,
+                  "expanded": 15678,
+                  "origin_save": "map-world-outbound-3-200",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-outbound-3-200",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [200, 359, 671],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "create": "genout/genou.create",
+          "create_sha256": "47e6dea94ea14a7900381b69e4c9ee0959456b325c3f580d58dd516f0bbd8586",
+          "create_slice_sha256": "c28f3bedc1dc3eb464f19aeaa8956b492c204921454f0e147348dac5bf1e963e",
+          "floor": 200,
+          "free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+          "indexed_target": [21001, 4, 3],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              64
+            ],
+            [
+              "ENDEV",
+              "=",
+              4
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [200, 359, 671],
+          "script": "genout/wpm_200_359_671",
+          "script_sha256": "ee3ad55ae6da677f37e357fda8a2f1189a2677c5815495e94d40a459f0b5c4ee",
+          "source_ordinal": 55,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-0-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 73, 696],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-fourth-arrival-1-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 73, 696],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 32768,
+                  "origin_save": "map-world-outbound-3-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [200, 73, 696],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 131072,
+                  "origin_save": "map-world-fourth-arrival-0-to-200",
+                  "status": "PLANNING_BOUND_REACHED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "retry_limit": 131072,
+              "source": [200, 73, 696],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "actual_commands": 1143,
+              "adjacent": [200, 74, 696],
+              "approach_save": "control-retry-8-1",
+              "attempts": [
+                {
+                  "actual_commands": 1143,
+                  "expanded": 87804,
+                  "origin_save": "map-world-outbound-3-200",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-outbound-3-200",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "retry_limit": 131072,
+              "source": [200, 73, 696],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "create": "genout/dungeon01.create",
+          "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+          "create_slice_sha256": "472191000482a15bd2b73747ca20954ad7eb5873d028d8b278366b8255eaa176",
+          "floor": 200,
+          "free_sha256": "53e41172d47d298a898cb876895c647db9b6acd5a4000899cdf260d8f065b65d",
+          "indexed_target": [21201, 61, 46],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              64
+            ],
+            [
+              "ENDEV",
+              "=",
+              4
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [200, 73, 696],
+          "script": "genout/wpm_200_73_696",
+          "script_sha256": "486ef5eb5e5e5bc39cf78d51ee42a6371841db1a2c5e8cff903a6e947792af4c",
+          "source_ordinal": 251,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "attempts": [
+                {
+                  "expanded": 50,
+                  "origin_save": "map-world-alt-811-28-29",
+                  "status": "DIRECTED_FRONTIER_EXHAUSTED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [811, 28, 20],
+              "status": "NO_VERIFIED_APPROACH"
+            },
+            {
+              "attempts": [
+                {
+                  "expanded": 50,
+                  "origin_save": "map-world-directed-2020-811",
+                  "status": "DIRECTED_FRONTIER_EXHAUSTED"
+                }
+              ],
+              "origin_scope": "ORDINARY",
+              "source": [811, 28, 20],
+              "status": "NO_VERIFIED_APPROACH"
+            }
+          ],
+          "create": "genout/quiz.create",
+          "create_sha256": "337b3d1997cf2407b10ece9722cf45e92e495af332c88839aa2b749a980ba7e1",
+          "create_slice_sha256": "cf3a8e03189c4907903f81f30fe303dfef89f83ba508e8b4653367b8e8098401",
+          "floor": 811,
+          "free_sha256": "5ab3e355598963f0a747d8d5f5f9946c7f065a266dad4dae92f34521620ad502",
+          "indexed_target": [820, 14, 26],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "LV",
+              ">",
+              49
+            ],
+            [
+              "LV",
+              "<",
+              70
+            ],
+            [
+              "ITEM",
+              "=",
+              2756
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [811, 28, 20],
+          "script": "genout/wpm_811_28_20",
+          "script_sha256": "52535980470856d009d9545677aa13fdc3eec8aa9c9f5d010dfa34a440abd778",
+          "source_ordinal": 13,
+          "status": "NO_VERIFIED_APPROACH"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 9,
+              "adjacent": [31902, 8, 7],
+              "approach_save": "control-site-10-0",
+              "attempts": [
+                {
+                  "actual_commands": 9,
+                  "expanded": 13,
+                  "origin_save": "regional5100-6-31902",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "regional5100-6-31902",
+              "origin_scope": "REGIONAL_REFERENCE",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [31902, 9, 7],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "34da6151bc935ed9967c53ceb7986ffad5d1d4323292d62f54fed80155c6545f",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "=",
+                  4
+                ],
+                [
+                  "ENDEV",
+                  "=",
+                  29
+                ],
+                [
+                  "ENDEV",
+                  "=",
+                  30
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2392
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2391
+                ]
+              ],
+              "ordinal": 4,
+              "relevant_getitem": [2549],
+              "type": "ACCEPT"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "7aff241a71b3a0c839ebe548132af51d7406f5561a5146024481afcc2588d315",
+              "event_four_literal": false,
+              "numeric_terms": null,
+              "ordinal": 6,
+              "relevant_getitem": [2549],
+              "type": "ACCEPT"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "b64004e6ddc18adef1d8f0035a44e98de62bfca6c2e8fe8b50d2bdf1734e1f81",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "=",
+                  4
+                ],
+                [
+                  "ENDEV",
+                  "!=",
+                  30
+                ]
+              ],
+              "ordinal": 7,
+              "relevant_getitem": [2549],
+              "type": "REQUEST"
+            }
+          ],
+          "create": "giiru/event/event30.create",
+          "create_sha256": "bef3faf56b9e4598ca432628ccc9dc32c13ded755cfedab95da4e46be4e037e0",
+          "create_slice_sha256": "2339d98a13c4c191f848a1ff6e34e9769cdb86d14b45ad71b2b5aa5b800a6c90",
+          "floor": 31902,
+          "placement_verified": true,
+          "point": [31902, 9, 7],
+          "script": "giiru/event/event30_1",
+          "script_sha256": "f0db13cf322115d5a862fc108b408edd9862676ee01d4c4d07ca54c2dad4fd24",
+          "source_ordinal": 0,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 17,
+              "adjacent": [31103, 15, 8],
+              "approach_save": "control-site-11-0",
+              "attempts": [
+                {
+                  "actual_commands": 17,
+                  "expanded": 27,
+                  "origin_save": "regional-30301-walk-17-31103",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "regional-30301-walk-17-31103",
+              "origin_scope": "REGIONAL_REFERENCE",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [31103, 16, 8],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "cb29e2d541d5dacc84f7f0283feb383be156f365ca8a8172bf7eac69bfe8db8e",
+              "event_four_literal": false,
+              "numeric_terms": null,
+              "ordinal": 0,
+              "relevant_getitem": [2414],
+              "type": "REQUEST"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "d83303d5bc7cc40f8d18174390c6a8a378274b5803e5006d53aacc25ad633e24",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "!=",
+                  24
+                ],
+                [
+                  "LV",
+                  ">",
+                  30
+                ]
+              ],
+              "ordinal": 3,
+              "relevant_getitem": [2414],
+              "type": "REQUEST"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "78bb22d9043c10947bd538bcd893366a0889e6c878c1881beeeb77010b6b888f",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "NOWEV",
+                  "=",
+                  23
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2414
+                ]
+              ],
+              "ordinal": 4,
+              "relevant_getitem": [2414],
+              "type": "MESSAGE"
+            }
+          ],
+          "create": "giiru/event/garunaev1.create",
+          "create_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+          "create_slice_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+          "floor": 31103,
+          "placement_verified": true,
+          "point": [31103, 16, 8],
+          "script": "giiru/event/garunaev2",
+          "script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+          "source_ordinal": 1,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 17,
+              "adjacent": [31003, 16, 9],
+              "approach_save": "control-site-12-0",
+              "attempts": [
+                {
+                  "actual_commands": 17,
+                  "expanded": 23,
+                  "origin_save": "regional-30301-walk-20-31003",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "regional-30301-walk-20-31003",
+              "origin_scope": "REGIONAL_REFERENCE",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [31003, 16, 8],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "cb29e2d541d5dacc84f7f0283feb383be156f365ca8a8172bf7eac69bfe8db8e",
+              "event_four_literal": false,
+              "numeric_terms": null,
+              "ordinal": 0,
+              "relevant_getitem": [2414],
+              "type": "REQUEST"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "aec9eb36f5b1311786a4b3137b1c43872038ac96525dc8fb919f397619c99763",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "!=",
+                  23
+                ],
+                [
+                  "LV",
+                  ">",
+                  30
+                ]
+              ],
+              "ordinal": 3,
+              "relevant_getitem": [2414],
+              "type": "REQUEST"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "4c809d1b36f6920cfd002b9279bad70b356c91bfb831c9d7c5770c8fe9b706f0",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "NOWEV",
+                  "=",
+                  24
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2414
+                ]
+              ],
+              "ordinal": 4,
+              "relevant_getitem": [2414],
+              "type": "MESSAGE"
+            }
+          ],
+          "create": "giiru/event/garunaev1.create",
+          "create_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+          "create_slice_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+          "floor": 31003,
+          "placement_verified": true,
+          "point": [31003, 16, 8],
+          "script": "giiru/event/garunaev5",
+          "script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+          "source_ordinal": 4,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 31,
+              "adjacent": [31805, 19, 22],
+              "approach_save": "control-site-13-0",
+              "attempts": [
+                {
+                  "actual_commands": 31,
+                  "expanded": 61,
+                  "origin_save": "reverse5100-frontier-10-31805",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "reverse5100-frontier-10-31805",
+              "origin_scope": "REGIONAL_REFERENCE",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [31805, 19, 21],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "5de6c83ef9c19843d39a66ec3191972a05e244ad035250a28051574f35a0ebf7",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "=",
+                  27
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2391
+                ]
+              ],
+              "ordinal": 0,
+              "relevant_getitem": [2527],
+              "type": "REQUEST"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "16873a832a1341c11517ba331e20998c45a2ecf9ef304265f2e223bcf97d1e5a",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ITEM",
+                  "=",
+                  2533
+                ],
+                [
+                  "ENDEV",
+                  "!=",
+                  27
+                ]
+              ],
+              "ordinal": 1,
+              "relevant_getitem": [2527],
+              "type": "ACCEPT"
+            }
+          ],
+          "create": "giiru/event/giruev2.create",
+          "create_sha256": "c04975eb9d46cb328df5d4bee99a235547fae10010d28de95ae1557b21037ace",
+          "create_slice_sha256": "7c0baea30371e316a9470396771c398ddd95850c63a13a540d6cba71b8d2f59e",
+          "floor": 31805,
+          "placement_verified": true,
+          "point": [31805, 19, 21],
+          "script": "giiru/event/giruev2_1",
+          "script_sha256": "e18cbf24d2f067bdcf6d797756e14c4b24d11f19b9698b5fc75e0f9405a86557",
+          "source_ordinal": 0,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "249a117938cf87f5c89543a5c7c8aec380fe524c2d2c87c2e70ce0f9429c2d38",
+              "event_four_literal": true,
+              "numeric_terms": null,
+              "ordinal": 0,
+              "relevant_getitem": [],
+              "type": "ACCEPT"
+            }
+          ],
+          "create": "jaruga/event/event.create",
+          "create_sha256": "ef033da9cd7a7f51a89cdac065dddb64deed9ca01c39a17953cb21de76b80737",
+          "create_slice_sha256": "843177f72962636d2bcf1a8f0cbd24bd0e0fc332a3f484203202f67eb923031b",
+          "floor": 10204,
+          "placement_verified": true,
+          "point": [10204, 14, 6],
+          "script": "jaruga/event/event04_1",
+          "script_sha256": "9785f553c3b47f85d131f3907bd005ceb32db38ab23df1241aded602071a9e66",
+          "source_ordinal": 2,
+          "status": "NO_VERIFIED_ORIGIN"
+        },
+        {
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "38e04b83d30ceced98c2d1710fcd5d7d70bdb7c0318a96dd61582a9055e6f56a",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "NOWEV",
+                  "=",
+                  4
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2417
+                ]
+              ],
+              "ordinal": 0,
+              "relevant_getitem": [2417],
+              "type": "ACCEPT"
+            }
+          ],
+          "create": "jaruga/event/event.create",
+          "create_sha256": "ef033da9cd7a7f51a89cdac065dddb64deed9ca01c39a17953cb21de76b80737",
+          "create_slice_sha256": "06371e19b64e9b3c309b9119ce1123e9aae2e65d70fd83fe7166b612163f629c",
+          "floor": 10204,
+          "placement_verified": true,
+          "point": [10204, 188, 13],
+          "script": "jaruga/event/event04_2",
+          "script_sha256": "52bc9548245324522b83384c6021b0b97e00d4cc46050ce26ced53dd8ad2be6b",
+          "source_ordinal": 3,
+          "status": "NO_VERIFIED_ORIGIN"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 12,
+              "adjacent": [4000, 72, 97],
+              "approach_save": "control-site-16-0",
+              "attempts": [
+                {
+                  "actual_commands": 12,
+                  "expanded": 15,
+                  "origin_save": "map-world-fourth-arrival-0",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-fourth-arrival-0",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [4000, 71, 97],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "cfdee82add7387220b19ee9ac64fde5030029a91667469905cf56fcb05569f4b",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "NOWEV",
+                  "=",
+                  6
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2414
+                ]
+              ],
+              "ordinal": 0,
+              "relevant_getitem": [2414],
+              "type": "ACCEPT"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "3c0f0e4cb2c743ac8aed0306d02d0d92e61b377327e50929f77ebe6046d5974e",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "NOWEV",
+                  "=",
+                  6
+                ],
+                [
+                  "ITEM",
+                  "=",
+                  2414
+                ]
+              ],
+              "ordinal": 2,
+              "relevant_getitem": [2414],
+              "type": "ACCEPT"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "ec1e67c646f3b3cebdd1fc6e5969e5068a185f28fa68b653c5f41e82bba39ff2",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "=",
+                  6
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  2414
+                ]
+              ],
+              "ordinal": 3,
+              "relevant_getitem": [2414],
+              "type": "ACCEPT"
+            }
+          ],
+          "create": "jaruga/event/event06n.create",
+          "create_sha256": "195f73a42e97bd7b868fb9d7567a8a83e47180deb953856ec46cd257662d5108",
+          "create_slice_sha256": "9193a116cff3b9ed2eb978e28b661a7a833cf13f1d5b7257dc5987cc7dc4460a",
+          "floor": 4000,
+          "placement_verified": true,
+          "point": [4000, 71, 97],
+          "script": "jaruga/event/event06_2",
+          "script_sha256": "850fd1fc97ad04ac373c09c8303abc52b9a8114c09b62e4ce9e243a6f99b3243",
+          "source_ordinal": 1,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 10,
+              "adjacent": [30600, 15, 11],
+              "approach_save": "control-site-17-0",
+              "attempts": [
+                {
+                  "actual_commands": 10,
+                  "expanded": 10,
+                  "origin_save": "regional-30301-walk-6-30600",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "regional-30301-walk-6-30600",
+              "origin_scope": "REGIONAL_REFERENCE",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [30600, 15, 10],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "1a5727d4d664137716ed2c94c089bd38dbd018bdbf6b3de9b4ae5987697ae7e0",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "=",
+                  4
+                ],
+                [
+                  "NOWEV",
+                  "=",
+                  69
+                ],
+                [
+                  "NOWEV",
+                  "=",
+                  70
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  19621
+                ]
+              ],
+              "ordinal": 0,
+              "relevant_getitem": [19621],
+              "type": "ACCEPT"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "ca8bc84c9f8c98ce68ea7c625bc3149144bd9e9a36b83f21ce6add322b8b9f3e",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "ENDEV",
+                  "=",
+                  4
+                ],
+                [
+                  "NOWEV",
+                  "=",
+                  69
+                ],
+                [
+                  "ITEM",
+                  "!=",
+                  19621
+                ]
+              ],
+              "ordinal": 1,
+              "relevant_getitem": [19621],
+              "type": "ACCEPT"
+            }
+          ],
+          "create": "giiru/event/event30.create",
+          "create_sha256": "bef3faf56b9e4598ca432628ccc9dc32c13ded755cfedab95da4e46be4e037e0",
+          "create_slice_sha256": "0443e5dc229377ba6dd5c12df6e7533f713c5ee3feea0cf3142077c596d0befd",
+          "floor": 30600,
+          "placement_verified": true,
+          "point": [30600, 15, 10],
+          "script": "king/event69_1",
+          "script_sha256": "634ff3e405b3829da55b9291cad2f98b3fbef3567a46cc048ae52a045df324e9",
+          "source_ordinal": 4,
+          "status": "ADJACENT_REACHED"
+        },
+        {
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "99a5a41dc70b8aef5bbb51f1eab6495d3b7aec96bbb2bcba54450e9e3e1ccbcd",
+              "event_four_literal": false,
+              "numeric_terms": null,
+              "ordinal": 0,
+              "relevant_getitem": [2414],
+              "type": "ACCEPT"
+            }
+          ],
+          "create": "poru/poru01.create",
+          "create_sha256": "c689b3d67fe6e05b7af94409472ff08910327c6dad2fdef280952c367ffc1e6e",
+          "create_slice_sha256": "b6d6100864bfb0e0eeee74879a7dd4c35e692d66d17b1186ff4fc3f7dd276cf1",
+          "floor": 500,
+          "placement_verified": true,
+          "point": [500, 172, 358],
+          "script": "poru/boy05",
+          "script_sha256": "00ffca4dc6f57db94fa5799f8e17986cff7b3929aedccafc43d301f8223c0d9a",
+          "source_ordinal": 24,
+          "status": "NO_VERIFIED_ORIGIN"
+        },
+        {
+          "create": "poru/poru01.create",
+          "create_sha256": "c689b3d67fe6e05b7af94409472ff08910327c6dad2fdef280952c367ffc1e6e",
+          "create_slice_sha256": "83649b9c951c37732e075a1fd8105e09a7a1a7e8bf06aff329b69f878d2c33c2",
+          "floor": 500,
+          "free_sha256": "adf993729f74f4a214ec36ef411ea4da6c6b4396d929307703518a16fece84fb",
+          "indexed_target": [1000, 71, 49],
+          "money_is_negative_one": true,
+          "numeric_terms": [
+            [
+              "ITEM",
+              "=",
+              2414
+            ]
+          ],
+          "parsed_target_match": true,
+          "placement_verified": true,
+          "point": [500, 275, 369],
+          "script": "poru/wpm_1000_71_49",
+          "script_sha256": "0d16fec7a530a0abdd0bbbd4cf847de95c559b46a1707a87573901e3d699047c",
+          "source_ordinal": 15,
+          "status": "NO_VERIFIED_ORIGIN"
+        },
+        {
+          "approaches": [
+            {
+              "actual_commands": 43,
+              "adjacent": [2000, 55, 91],
+              "approach_save": "control-site-20-0",
+              "attempts": [
+                {
+                  "actual_commands": 43,
+                  "expanded": 58,
+                  "origin_save": "map-world-village-2",
+                  "status": "ADJACENT_REACHED"
+                }
+              ],
+              "independent_disk_reopen_verified": true,
+              "independent_replay_verified": true,
+              "origin_save": "map-world-village-2",
+              "origin_scope": "ORDINARY",
+              "payload_verified": true,
+              "player_state_preserved": true,
+              "source": [2000, 55, 92],
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "blocks": [
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "76e427c15920e5aa71da041c644a94e3dda3b9aaf84e5844bef6db4009094dce",
+              "event_four_literal": false,
+              "numeric_terms": [
+                [
+                  "NOWEV",
+                  "=",
+                  2
+                ],
+                [
+                  "ITEM",
+                  "=",
+                  2415
+                ]
+              ],
+              "ordinal": 1,
+              "relevant_getitem": [2414],
+              "type": "ACCEPT"
+            },
+            {
+              "condition_hash_matched": true,
+              "condition_sha256": "72561048cf6b450236a74ff35d7622911c87efd4bb5f9e163de5ea2e8e3f8e49",
+              "event_four_literal": false,
+              "numeric_terms": null,
+              "ordinal": 2,
+              "relevant_getitem": [2414],
+              "type": "REQUEST"
+            }
+          ],
+          "create": "sainasu/event/event02.create",
+          "create_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+          "create_slice_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+          "floor": 2000,
+          "placement_verified": true,
+          "point": [2000, 55, 92],
+          "script": "sainasu/event/event02_1",
+          "script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+          "source_ordinal": 0,
+          "status": "ADJACENT_REACHED"
+        }
+      ]
+    }
+  },
+  "direct_gate_review": {
+    "plain": [
+      {
+        "script": "genout/wpm_10913_37_11",
+        "origin_floor": 10913,
+        "target": 10920,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_31903_39_4",
+        "origin_floor": 31903,
+        "target": 31904,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_200_337_653",
+        "origin_floor": 200,
+        "target": 20901,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_200_73_696",
+        "origin_floor": 200,
+        "target": 21201,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_200_316_711",
+        "origin_floor": 200,
+        "target": 21301,
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "script": "genout/wpm_10202_31_13",
+        "origin_floor": 10202,
+        "target": 10204,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_100_278_325",
+        "origin_floor": 100,
+        "target": 11201,
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "script": "genout/wpm_200_359_671",
+        "origin_floor": 200,
+        "target": 21001,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_200_358_671",
+        "origin_floor": 200,
+        "target": 21001,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_30502_45_41",
+        "origin_floor": 30502,
+        "target": 30001,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_30503_26_5",
+        "origin_floor": 30503,
+        "target": 30015,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_31805_22_4",
+        "origin_floor": 31805,
+        "target": 31806,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_120_19_15",
+        "origin_floor": 120,
+        "target": 122,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "genout/wpm_31603_49_52",
+        "origin_floor": 31603,
+        "target": 31604,
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "script": "genout/wpm_31603_49_51",
+        "origin_floor": 31603,
+        "target": 31604,
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "script": "genout/wpm_811_28_20",
+        "origin_floor": 811,
+        "target": 820,
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "script": "genout/wpm_300_108_225",
+        "origin_floor": 300,
+        "target": 32001,
+        "status": "NO_VERIFIED_APPROACH"
+      },
+      {
+        "script": "king/event69_2",
+        "origin_floor": 30606,
+        "target": 30601,
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "script": "poru/wpm_500_470_470",
+        "origin_floor": 1000,
+        "target": 500,
+        "status": "ADJACENT_REACHED"
+      }
+    ],
+    "plain_statuses": {
+      "ADJACENT_REACHED": 13,
+      "NO_VERIFIED_APPROACH": 6
+    },
+    "other_branch_targets": [1041, 1044, 1045, 1046, 1047, 2031, 2034, 2036, 2037, 2038, 3031, 3034, 3035, 3036, 3037, 4031, 4034, 4035, 4037, 4038],
+    "prior_54_subset_of_direct_151": true,
+    "event_group_46_subset_of_direct_151": true,
+    "prior_54_event_group_shared": [30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016],
+    "extra_first_layer_after_ordinary": [812],
+    "subset_21201_inside_21301": true,
+    "no_approach_counted_as_arrival": true
+  },
+  "floor_partition": {
+    "schema": "stoneage.map-world.missing-floor-audit.r1",
+    "receipts": {
+      "REGIONAL-REPLAY-20261218": "12f83ce09e60ab4efcdae544638f969462661edc",
+      "REGIONAL-OUTER-RETURN-20261218": "13783d68efaf5b0f53c5832f581405271cc60065",
+      "REGIONAL-ENTRY-AUDIT-20261219": "114757e13d8229c8bb33b0ac79bd6bc29bd161a3"
+    },
+    "inputs": {
+      "geometry_git_blob": "41d900714e2b302e4563ed7399fa7b20d7ad9a7b",
+      "create_order_git_blob": "12c5601926c998a67517d67af1140cfc3999408c",
+      "warp_index_git_blob": "006f47a7aed7a565a643d6bf0d1f477a584d63db",
+      "char_blob": "a088b61a3212f7049e7793f587123ffb29bebad7"
+    },
+    "reference_target_counts": {
+      "noncanonical": 113,
+      "indexed_cross_floor": 173,
+      "same_floor": 17
+    },
+    "static_only": true,
+    "new_active_edges": 0,
+    "newly_verified_floor_ids": [],
+    "origin_verified": false,
+    "predicates_evaluated": false,
+    "ordinary_includes_timed": false,
+    "inventory": 826,
+    "previous_distinct_including_fixtures": 321,
+    "missing_before": 505,
+    "ordinary_only": [800, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 20302, 20303, 20304, 20305, 20306, 20307, 20308, 20309, 20608, 20712, 31706],
+    "ordinary_boundary_pairs": [
+      [811, 800],
+      [851, 840],
+      [20301, 20302],
+      [20607, 20608],
+      [20711, 20712],
+      [31705, 31706]
+    ],
+    "direct_gate_ordinary_groups": {
+      "122": [118, 119, 122],
+      "500": [500, 5500, 5501, 5502, 5503, 5504, 5505, 5506, 5507, 5508, 5509, 5530, 5532],
+      "820": [820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 831],
+      "1041": [1041],
+      "1044": [1044],
+      "1045": [1045],
+      "1046": [1046],
+      "1047": [1047],
+      "2031": [2031],
+      "2034": [2034],
+      "2036": [2036],
+      "2037": [2037],
+      "2038": [2038],
+      "3031": [3031],
+      "3034": [3034],
+      "3035": [3035],
+      "3036": [3036],
+      "3037": [3037],
+      "4031": [4031],
+      "4034": [4034],
+      "4035": [4035],
+      "4037": [4037],
+      "4038": [4038],
+      "10204": [10204],
+      "10920": [10920],
+      "11201": [11201, 11202, 11203, 11204, 11205, 11206, 11207, 11208, 11209, 11210, 11211, 11212, 11213, 11214],
+      "20901": [20901],
+      "21001": [117, 21001, 21002, 21003, 21004, 21005, 21006, 21007, 21008, 21009, 21010, 21011, 21012, 21013, 21014, 21016],
+      "21201": [117, 21201, 21202, 21203, 21204, 21205, 21206, 21207, 21208, 21209, 21210, 21211, 21212, 21213, 21214],
+      "21301": [117, 21201, 21202, 21203, 21204, 21205, 21206, 21207, 21208, 21209, 21210, 21211, 21212, 21213, 21214, 21215, 21301, 21302, 21303, 21304, 21305, 21306, 21307, 21308, 21309, 21310, 21311, 21312, 21313, 21314, 21315],
+      "30001": [30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016],
+      "30015": [30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016],
+      "30601": [30601, 30602, 30603, 30604, 30605],
+      "31604": [31604, 31605, 31606],
+      "31806": [31806],
+      "31904": [31904, 31905, 31906, 31907, 31908, 31909],
+      "32001": [32001, 32002, 32003, 32004, 32005, 32006, 32007, 32008, 32009, 32010]
+    },
+    "direct_gate_unique_count": 151,
+    "gate_layers": [
+      {
+        "minimum_indexed_gates": 1,
+        "destinations": [122, 500, 812, 820, 1041, 1044, 1045, 1046, 1047, 2031, 2034, 2036, 2037, 2038, 3031, 3034, 3035, 3036, 3037, 4031, 4034, 4035, 4037, 4038, 10204, 10920, 11201, 20901, 21001, 21201, 21301, 30001, 30015, 30601, 31604, 31806, 31904, 32001],
+        "floor_ids": [117, 118, 119, 122, 500, 812, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 831, 1041, 1044, 1045, 1046, 1047, 2031, 2034, 2036, 2037, 2038, 3031, 3034, 3035, 3036, 3037, 4031, 4034, 4035, 4037, 4038, 5500, 5501, 5502, 5503, 5504, 5505, 5506, 5507, 5508, 5509, 5530, 5532, 10204, 10920, 11201, 11202, 11203, 11204, 11205, 11206, 11207, 11208, 11209, 11210, 11211, 11212, 11213, 11214, 20901, 21001, 21002, 21003, 21004, 21005, 21006, 21007, 21008, 21009, 21010, 21011, 21012, 21013, 21014, 21016, 21201, 21202, 21203, 21204, 21205, 21206, 21207, 21208, 21209, 21210, 21211, 21212, 21213, 21214, 21215, 21301, 21302, 21303, 21304, 21305, 21306, 21307, 21308, 21309, 21310, 21311, 21312, 21313, 21314, 21315, 30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016, 30601, 30602, 30603, 30604, 30605, 31604, 31605, 31606, 31806, 31904, 31905, 31906, 31907, 31908, 31909, 32001, 32002, 32003, 32004, 32005, 32006, 32007, 32008, 32009, 32010]
+      },
+      {
+        "minimum_indexed_gates": 2,
+        "destinations": [5510, 5533, 5536, 20902, 20903, 31607, 31910],
+        "floor_ids": [5510, 5533, 5534, 5535, 5536, 5537, 5538, 20902, 20903, 31607, 31608, 31609, 31910]
+      },
+      {
+        "minimum_indexed_gates": 3,
+        "destinations": [31610, 31911],
+        "floor_ids": [31610, 31911]
+      }
+    ],
+    "outside_both_indexes_from_prior": [125, 141, 142, 143, 144, 145, 146, 501, 701, 777, 1007, 1008, 1014, 1042, 1108, 1308, 2007, 2008, 2032, 3007, 3008, 3015, 3032, 3038, 3208, 3308, 4007, 4008, 4032, 4036, 5035, 5036, 5037, 5038, 5511, 5540, 5541, 5542, 5543, 5560, 5561, 5570, 5571, 5572, 5573, 5574, 5575, 5577, 5578, 5579, 5581, 6031, 6032, 6033, 6034, 6035, 6036, 6037, 6039, 6040, 6041, 7013, 7014, 7015, 7016, 7017, 7018, 7019, 7020, 7024, 7031, 7032, 7033, 7035, 7036, 7037, 7038, 7101, 7102, 7103, 7104, 7106, 7108, 7110, 7122, 7123, 7124, 7125, 7126, 7127, 7133, 7134, 7135, 7201, 7202, 7207, 7209, 7210, 7211, 7212, 7213, 7214, 7303, 7307, 7352, 7353, 7354, 7355, 7356, 7357, 7359, 7403, 7404, 7405, 7406, 7408, 7409, 7410, 7420, 7422, 7423, 7424, 8001, 8002, 8003, 8004, 8005, 8006, 8010, 8011, 8012, 8013, 8014, 8017, 8018, 8019, 8020, 8022, 8023, 8031, 8035, 8036, 8037, 8038, 9031, 9036, 9037, 10801, 10802, 10803, 10804, 10805, 10806, 10807, 10808, 10809, 10902, 10903, 10904, 10905, 10906, 10907, 10908, 10909, 10910, 10911, 11215, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 21015, 30611, 30612, 30613, 30614, 30615, 30616, 30617, 30618, 30619, 30620, 30621, 30622, 30623, 30624, 30625, 30626, 30627, 30628, 30670, 30691, 30692, 30693, 30694, 30695, 30696, 30697, 30698, 30699, 30901, 32011, 32012, 32013, 32014, 32015, 32016, 32017, 32018, 32019, 32020, 32021, 60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 60010, 60011, 60012, 60013, 60014, 60015, 60016, 60017, 60018, 60019, 60020, 60021, 60022, 60023, 60024, 60025, 60026, 60027, 60028, 60029, 60030, 60031, 60032, 60035, 60040, 60041, 60042, 60043, 60044, 60045, 60046, 60048, 60053, 60057, 60058, 60059, 60060, 60061, 60062, 60063, 60066, 60068, 60069, 60070, 60071, 60078, 60079, 60201, 60202, 60203, 60204, 60205, 60206, 60207, 60208, 60209, 60210, 60211, 60212, 60213, 60300, 60302, 60303, 60304, 60305, 60306, 60308, 60309, 60310, 60311, 60314, 60337, 60339, 60340, 60341, 60345],
+    "upstream_components_outside_both_indexes": [
+      [20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013],
+      [10902, 10903, 10904, 10905, 10906, 10907, 10908, 10909, 10910, 10911],
+      [10801, 10802, 10803, 10804, 10805, 10806, 10807, 10808, 10809],
+      [30620, 30621, 30622, 30623, 30624, 30625, 30626, 30627, 30628],
+      [5540, 5541, 5542, 5543],
+      [125],
+      [141],
+      [142],
+      [143],
+      [144],
+      [145],
+      [146],
+      [501],
+      [701],
+      [777],
+      [1007],
+      [1008],
+      [1014],
+      [1042],
+      [1108],
+      [1308],
+      [2007],
+      [2008],
+      [2032],
+      [3007],
+      [3008],
+      [3015],
+      [3032],
+      [3038],
+      [3208],
+      [3308],
+      [4007],
+      [4008],
+      [4032],
+      [4036],
+      [5035],
+      [5036],
+      [5037],
+      [5038],
+      [5511],
+      [5560],
+      [5561],
+      [5570],
+      [5571],
+      [5572],
+      [5573],
+      [5574],
+      [5575],
+      [5577],
+      [5578],
+      [5579],
+      [5581],
+      [6031],
+      [6032],
+      [6033],
+      [6034],
+      [6035],
+      [6036],
+      [6037],
+      [6039],
+      [6040],
+      [6041],
+      [7013],
+      [7014],
+      [7015],
+      [7016],
+      [7017],
+      [7018],
+      [7019],
+      [7020],
+      [7024],
+      [7031],
+      [7032],
+      [7033],
+      [7035],
+      [7036],
+      [7037],
+      [7038],
+      [7101],
+      [7102],
+      [7103],
+      [7104],
+      [7106],
+      [7108],
+      [7110],
+      [7122],
+      [7123],
+      [7124],
+      [7125],
+      [7126],
+      [7127],
+      [7133],
+      [7134],
+      [7135],
+      [7201],
+      [7202],
+      [7207],
+      [7209],
+      [7210],
+      [7211],
+      [7212],
+      [7213],
+      [7214],
+      [7303],
+      [7307],
+      [7352],
+      [7353],
+      [7354],
+      [7355],
+      [7356],
+      [7357],
+      [7359],
+      [7403],
+      [7404],
+      [7405],
+      [7406],
+      [7408],
+      [7409],
+      [7410],
+      [7420],
+      [7422],
+      [7423],
+      [7424],
+      [8001],
+      [8002],
+      [8003],
+      [8004],
+      [8005],
+      [8006],
+      [8010],
+      [8011],
+      [8012],
+      [8013],
+      [8014],
+      [8017],
+      [8018],
+      [8019],
+      [8020],
+      [8022],
+      [8023],
+      [8031],
+      [8035],
+      [8036],
+      [8037],
+      [8038],
+      [9031],
+      [9036],
+      [9037],
+      [11215],
+      [21015],
+      [30670],
+      [30901],
+      [32021],
+      [60001],
+      [60002],
+      [60003],
+      [60004],
+      [60005],
+      [60006],
+      [60007],
+      [60008],
+      [60010],
+      [60011],
+      [60012],
+      [60013],
+      [60014],
+      [60015],
+      [60016],
+      [60017],
+      [60018],
+      [60019],
+      [60020],
+      [60021],
+      [60022],
+      [60023],
+      [60024],
+      [60025],
+      [60026],
+      [60027],
+      [60028],
+      [60029],
+      [60030],
+      [60031],
+      [60032],
+      [60035],
+      [60040],
+      [60041],
+      [60042],
+      [60043],
+      [60044],
+      [60045],
+      [60046],
+      [60048],
+      [60053],
+      [60057],
+      [60058],
+      [60059],
+      [60060],
+      [60061],
+      [60062],
+      [60063],
+      [60066],
+      [60068],
+      [60069],
+      [60070],
+      [60071],
+      [60078],
+      [60079],
+      [60201],
+      [60202],
+      [60203],
+      [60204],
+      [60205],
+      [60206],
+      [60207],
+      [60208],
+      [60209],
+      [60210],
+      [60211],
+      [60212],
+      [60213],
+      [60300],
+      [60302],
+      [60303],
+      [60304],
+      [60305],
+      [60306],
+      [60308],
+      [60309],
+      [60310],
+      [60311],
+      [60314],
+      [60337],
+      [60339],
+      [60340],
+      [60341],
+      [60345]
+    ],
+    "remaining_local_create_record": {
+      "with_noncustom_path": [141, 142, 143, 144, 145, 146, 1007, 1008, 1014, 1042, 2007, 2032, 3007, 3008, 3032, 3038, 4007, 4032, 4036, 5511, 5540, 5541, 5542, 5543, 10801, 10802, 10803, 10804, 10805, 10806, 10807, 10808, 10809, 10902, 10903, 10904, 10905, 10906, 10907, 10908, 10909, 10910, 10911, 11215, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 21015, 30611, 30612, 30613, 30614, 30615, 30616, 30617, 30618, 30619, 30620, 30621, 30622, 30623, 30624, 30625, 30626, 30627, 30628, 30670, 30691, 30692, 30693, 30694, 30695, 30696, 30697, 30698, 30699, 32011, 32012, 32013, 32014, 32015, 32016, 32017, 32018, 32019, 32020, 32021],
+      "without_noncustom_path": [125, 501, 701, 777, 1108, 1308, 2008, 3015, 3208, 3308, 4008, 5035, 5036, 5037, 5038, 5560, 5561, 5570, 5571, 5572, 5573, 5574, 5575, 5577, 5578, 5579, 5581, 6031, 6032, 6033, 6034, 6035, 6036, 6037, 6039, 6040, 6041, 7013, 7014, 7015, 7016, 7017, 7018, 7019, 7020, 7024, 7031, 7032, 7033, 7035, 7036, 7037, 7038, 7101, 7102, 7103, 7104, 7106, 7108, 7110, 7122, 7123, 7124, 7125, 7126, 7127, 7133, 7134, 7135, 7201, 7202, 7207, 7209, 7210, 7211, 7212, 7213, 7214, 7303, 7307, 7352, 7353, 7354, 7355, 7356, 7357, 7359, 7403, 7404, 7405, 7406, 7408, 7409, 7410, 7420, 7422, 7423, 7424, 8001, 8002, 8003, 8004, 8005, 8006, 8010, 8011, 8012, 8013, 8014, 8017, 8018, 8019, 8020, 8022, 8023, 8031, 8035, 8036, 8037, 8038, 9031, 9036, 9037, 30901, 60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 60010, 60011, 60012, 60013, 60014, 60015, 60016, 60017, 60018, 60019, 60020, 60021, 60022, 60023, 60024, 60025, 60026, 60027, 60028, 60029, 60030, 60031, 60032, 60035, 60040, 60041, 60042, 60043, 60044, 60045, 60046, 60048, 60053, 60057, 60058, 60059, 60060, 60061, 60062, 60063, 60066, 60068, 60069, 60070, 60071, 60078, 60079, 60201, 60202, 60203, 60204, 60205, 60206, 60207, 60208, 60209, 60210, 60211, 60212, 60213, 60300, 60302, 60303, 60304, 60305, 60306, 60308, 60309, 60310, 60311, 60314, 60337, 60339, 60340, 60341, 60345]
+    }
+  },
+  "independent_cost_crosscheck": "All 826 IDs matched separate 0/1 weighted shortest paths. Starts were the 321 observed IDs including reference fixtures.",
+  "remaining_inventory": {
+    "method": "Join FLOOR id and materializable SUPPLEMENTAL_AUDIT floor to the 826 identifiers, checking dimensions and local CREATE presence. Stable-map SHA256 comparisons concern file identity only.",
+    "input_names": [
+      "research/recovered/STONEAGE-25-STABLE-WORLD-CONTENT-COVERAGE-R1.txt",
+      "research/recovered/STONEAGE-25-SUPPLEMENTAL-WORLD-AUDIT-R1.txt"
+    ],
+    "groups": {
+      "server_with_encounter_no_local_create": [125, 777],
+      "server_with_local_create": [141, 142, 143, 144, 145, 146, 1007, 1008, 1014, 1042, 2007, 2032, 3007, 3008, 3032, 3038, 4007, 4032, 4036, 5511, 5540, 5541, 5542, 5543, 10801, 10802, 10803, 10804, 10805, 10806, 10807, 10808, 10809, 10902, 10903, 10904, 10905, 10906, 10907, 10908, 10909, 10910, 10911, 11215, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 21015, 30611, 30612, 30613, 30614, 30615, 30616, 30617, 30618, 30619, 30620, 30621, 30622, 30623, 30624, 30625, 30626, 30627, 30628, 30670, 30691, 30692, 30693, 30694, 30695, 30696, 30697, 30698, 30699, 32011, 32012, 32013, 32014, 32015, 32016, 32017, 32018, 32019, 32020, 32021],
+      "server_no_local_create_or_active_encounter": [501, 1108, 1308, 2008, 3208, 3308, 4008, 5560, 5561, 5570, 5571, 5572, 5573, 5574, 5575, 5581, 30901],
+      "no_matching_server_map": [701, 3015, 5035, 5036, 5037, 5038, 5577, 5578, 5579, 6031, 6032, 6033, 6034, 6035, 6036, 6037, 6039, 6040, 6041, 7013, 7014, 7015, 7016, 7017, 7018, 7019, 7020, 7024, 7031, 7032, 7033, 7035, 7036, 7037, 7038, 7101, 7102, 7103, 7104, 7106, 7108, 7110, 7122, 7123, 7124, 7125, 7126, 7127, 7133, 7134, 7135, 7201, 7202, 7207, 7209, 7210, 7211, 7212, 7213, 7214, 7303, 7307, 7352, 7353, 7354, 7355, 7356, 7357, 7359, 7403, 7404, 7405, 7406, 7408, 7409, 7410, 7420, 7422, 7423, 7424, 8001, 8002, 8003, 8004, 8005, 8006, 8010, 8011, 8012, 8013, 8014, 8017, 8018, 8019, 8020, 8022, 8023, 8031, 8035, 8036, 8037, 8038, 9031, 9036, 9037, 60001, 60002, 60003, 60004, 60005, 60006, 60007, 60008, 60010, 60011, 60012, 60013, 60014, 60015, 60016, 60017, 60018, 60019, 60020, 60021, 60022, 60023, 60024, 60025, 60026, 60027, 60028, 60029, 60030, 60031, 60032, 60035, 60040, 60041, 60042, 60043, 60044, 60045, 60046, 60048, 60053, 60057, 60058, 60059, 60060, 60061, 60062, 60063, 60066, 60068, 60069, 60070, 60071, 60078, 60079, 60201, 60202, 60203, 60204, 60205, 60206, 60207, 60208, 60209, 60210, 60211, 60212, 60213, 60300, 60302, 60303, 60304, 60305, 60306, 60308, 60309, 60310, 60311, 60314, 60337, 60339, 60340, 60341, 60345]
+    },
+    "no_server_map_distinct_sha256": 184,
+    "no_server_identical_map_sha256_groups": [
+      [7207, 7213],
+      [7210, 7214],
+      [60209, 60211],
+      [60210, 60212],
+      [60302, 60305]
+    ],
+    "no_server_map_sha256_also_in_server_rows": 0,
+    "index_with_local_create_and_encounter": [5511, 5540, 5541, 5542, 5543, 11215, 21015, 30611, 30612, 30613, 30614, 30615, 30616, 30617, 30618, 30621, 30622, 30623, 30624, 30625, 30626, 30627, 30628, 30691, 30692, 30693, 30694, 32011, 32012, 32013, 32014, 32015, 32016, 32017, 32018, 32019, 32020, 32021],
+    "no_server_record_implies_invalid_floor": false,
+    "official_version_membership_verified": false
+  },
+  "remaining_source_priority": {
+    "static_only": true,
+    "includes_unverified_warpman_branches": true,
+    "entry_or_admission_verified": false,
+    "components": [
+      {
+        "component": [30620, 30621, 30622, 30623, 30624, 30625, 30626, 30627, 30628],
+        "indexed_descendants_in_97": [30611, 30612, 30613, 30614, 30615, 30616, 30617, 30618, 30619, 30620, 30621, 30622, 30623, 30624, 30625, 30626, 30627, 30628, 30691]
+      },
+      {
+        "component": [20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013],
+        "indexed_descendants_in_97": [20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013]
+      },
+      {
+        "component": [32021],
+        "indexed_descendants_in_97": [32011, 32012, 32013, 32014, 32015, 32016, 32017, 32018, 32019, 32020, 32021]
+      },
+      {
+        "component": [10902, 10903, 10904, 10905, 10906, 10907, 10908, 10909, 10910, 10911],
+        "indexed_descendants_in_97": [10902, 10903, 10904, 10905, 10906, 10907, 10908, 10909, 10910, 10911]
+      },
+      {
+        "component": [30670],
+        "indexed_descendants_in_97": [30670, 30691, 30692, 30693, 30694, 30695, 30696, 30697, 30698, 30699]
+      },
+      {
+        "component": [10801, 10802, 10803, 10804, 10805, 10806, 10807, 10808, 10809],
+        "indexed_descendants_in_97": [10801, 10802, 10803, 10804, 10805, 10806, 10807, 10808, 10809]
+      },
+      {
+        "component": [5540, 5541, 5542, 5543],
+        "indexed_descendants_in_97": [5540, 5541, 5542, 5543]
+      },
+      {
+        "component": [141],
+        "indexed_descendants_in_97": [141]
+      },
+      {
+        "component": [142],
+        "indexed_descendants_in_97": [142]
+      },
+      {
+        "component": [143],
+        "indexed_descendants_in_97": [143]
+      },
+      {
+        "component": [144],
+        "indexed_descendants_in_97": [144]
+      },
+      {
+        "component": [145],
+        "indexed_descendants_in_97": [145]
+      },
+      {
+        "component": [146],
+        "indexed_descendants_in_97": [146]
+      },
+      {
+        "component": [1007],
+        "indexed_descendants_in_97": [1007]
+      },
+      {
+        "component": [1008],
+        "indexed_descendants_in_97": [1008]
+      },
+      {
+        "component": [1014],
+        "indexed_descendants_in_97": [1014]
+      },
+      {
+        "component": [1042],
+        "indexed_descendants_in_97": [1042]
+      },
+      {
+        "component": [2007],
+        "indexed_descendants_in_97": [2007]
+      },
+      {
+        "component": [2032],
+        "indexed_descendants_in_97": [2032]
+      },
+      {
+        "component": [3007],
+        "indexed_descendants_in_97": [3007]
+      },
+      {
+        "component": [3008],
+        "indexed_descendants_in_97": [3008]
+      },
+      {
+        "component": [3032],
+        "indexed_descendants_in_97": [3032]
+      },
+      {
+        "component": [3038],
+        "indexed_descendants_in_97": [3038]
+      },
+      {
+        "component": [4007],
+        "indexed_descendants_in_97": [4007]
+      },
+      {
+        "component": [4032],
+        "indexed_descendants_in_97": [4032]
+      },
+      {
+        "component": [4036],
+        "indexed_descendants_in_97": [4036]
+      },
+      {
+        "component": [5511],
+        "indexed_descendants_in_97": [5511]
+      },
+      {
+        "component": [11215],
+        "indexed_descendants_in_97": [11215]
+      },
+      {
+        "component": [21015],
+        "indexed_descendants_in_97": [21015]
+      }
+    ],
+    "top_seven_unique": 75,
+    "top_seven_repeated": [30691]
+  },
+  "raw_ordinary_geometry_boundary_to_remaining": {
+    "timed_only": [
+      [1000, 1014, 1]
+    ],
+    "prior_approach": {
+      "attempts": [
+        {
+          "actual_commands": 86,
+          "expanded": 177,
+          "goal": [1000, 62, 118],
+          "origin_save": "map-world-village-1",
+          "status": "PLAN_CROSSES_UNQUALIFIED_TIMED_CELL"
+        },
+        {
+          "actual_commands": 0,
+          "expanded": 2,
+          "goal": [1000, 64, 118],
+          "origin_save": "map-world-village-1",
+          "status": "DIRECTED_FRONTIER_EXHAUSTED"
+        },
+        {
+          "actual_commands": 0,
+          "expanded": 2,
+          "goal": [1000, 63, 119],
+          "origin_save": "map-world-village-1",
+          "status": "DIRECTED_FRONTIER_EXHAUSTED"
+        }
+      ],
+      "create_ordinal": 43,
+      "create_path": "genout/warp_y.create",
+      "create_sha256": "859ff2ed23baadb20382508874cd3a63e603b84c7205c6f5d8998229f4f4c8b1",
+      "reciprocal_ordinary_edge_verified": true,
+      "source": [1000, 63, 118],
+      "source_hash_verified": true,
+      "status": "ADJACENT_NOT_REACHED",
+      "target": [1014, 10, 16],
+      "time_token": "A"
+    },
+    "active": false
+  }
+}
