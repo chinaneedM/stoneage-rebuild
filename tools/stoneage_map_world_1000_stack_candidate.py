@@ -21,7 +21,7 @@ DAT_RECEIPT="research/recovered/STONEAGE-MAP-WORLD-952-STACK-CI-20261219.json"
 DAT_BLOB="855c02e469a56d01e69f7c10e9c23801ee5f58ed"
 
 
-def load_server_rows():
+def load_server_rows(*,include_mixed=False):
     receipt=json.loads(pinned(ROOT/SERVER_RECEIPT,SERVER_BLOB))
     result=receipt["result"]
     require(receipt["checks_passed"]==5 and receipt["job_id"]==155830576825,"server receipt identity")
@@ -37,6 +37,18 @@ def load_server_rows():
                 and c["missing_mapset_entries"]==0 and len(r["sample_frames"])==2
                 and r["event_plane_status"]==EVENT_PLANE_SEPARATE
                 and r["source_kind"]==SERVER_LS2MAP_TWO_PLANE,"server source qualification")
+    if include_mixed:
+        from tools.stoneage_map_world_1067_stack_candidate import visual_rows,VISUAL
+        _,mixed=visual_rows()
+        require(set(mixed)==set(rows)-set(good),"mixed server scope")
+        for f,v in mixed.items():
+            r=rows[f];c,=census[f]["copies"]
+            require(r["source_sha256"]==v["source_sha256"]==c["sha256"] and
+                    r["geometry"]==v["geometry"]==c["geometry"] and
+                    c["missing_mapset_entries"]==0 and v["event_plane_absent"] and
+                    set(r["missing_pixels"])==set(v["late_visual_aliases"]) and
+                    v["layout"]=="LS2MAP/"+r["server_path"],"mixed server evidence")
+            good[f]=dict(r,evidence_refs=(SERVER_RECEIPT,VISUAL))
     return good
 
 
@@ -48,12 +60,13 @@ class IsolatedServerFloor:
     height:int
     map_sha256:str
     local_create_count:int
+    evidence_refs:tuple[str,...]=(SERVER_RECEIPT,)
 
     def to_map_definition(self):
         return HistoricalMapDefinition(floor_id=self.floor_id,width=self.width,height=self.height,
             evidence="RECOVERED25_ISOLATED_SERVER_ONLY_VISUAL_STATIC_CANDIDATE",
             provenance=WorldMapProvenance(content_role=LATER_RECOVERED,source_versions=("recovered25",),
-                evidence_refs=(SERVER_RECEIPT,),payload_sha256=self.map_sha256))
+                evidence_refs=self.evidence_refs,payload_sha256=self.map_sha256))
 
 
 @dataclass(frozen=True)
@@ -84,10 +97,11 @@ class IsolatedServerExtension(SupplementalWorldExtension):
 
 
 def extend_server_adapter(base, rows):
-    require(len(base.topology.maps)==952 and len(rows)==48,"952 to 1000 scope")
+    require((len(base.topology.maps),len(rows)) in {(952,48),(952,65),(1002,65)},"server extension scope")
+    total=len(base.topology.maps)+len(rows)
     ext=base.runtime.base.extension
     descriptors=tuple(IsolatedServerFloor(f,(r["server_path"],),*r["geometry"],
-                      r["source_sha256"],r["local_create_count"]) for f,r in sorted(rows.items()))
+                      r["source_sha256"],r["local_create_count"],tuple(r.get("evidence_refs",(SERVER_RECEIPT,)))) for f,r in sorted(rows.items()))
     new_ext=IsolatedServerExtension(stable_world=ext.stable_world,resolved_floors=ext.resolved_floors,
         unresolved_floors=ext.unresolved_floors,semantic_source_version=ext.semantic_source_version,
         audit_report_ref=ext.audit_report_ref,candidate_server_floors=descriptors)
@@ -99,11 +113,11 @@ def extend_server_adapter(base, rows):
     runtime=replace(base.runtime,base=new_base,topology=HistoricalWorldTopology.from_provenance_maps(
         maps,legacy_warps=base.topology.legacy_warps))
     raw=dict(base.profile.raw);world=dict(raw["world"])
-    world.update(materializable_floor_count=1000,full_materializable_world_closed=False,
-                 remaining_unreachable_floor_count=base.profile.remaining_unreachable_floor_count+48)
+    world.update(materializable_floor_count=total,full_materializable_world_closed=False,
+                 remaining_unreachable_floor_count=base.profile.remaining_unreachable_floor_count+len(rows))
     raw["world"]=world
-    profile=replace(base.profile,materializable_floor_count=1000,
-        remaining_unreachable_floor_count=base.profile.remaining_unreachable_floor_count+48,raw=raw)
+    profile=replace(base.profile,materializable_floor_count=total,
+        remaining_unreachable_floor_count=base.profile.remaining_unreachable_floor_count+len(rows),raw=raw)
     candidate=Recovered25WorldProfileAdapter(profile=profile,runtime=runtime)
     candidate._validate()
     require(candidate.topology.legacy_warps==base.topology.legacy_warps
@@ -123,7 +137,7 @@ def verify_server_stack(stack, rows, server):
         v=p.payload
         require(v.source_kind==SERVER_LS2MAP_TWO_PLANE and v.event_plane_status==EVENT_PLANE_SEPARATE
                 and v.event_ids is None and v.tile_ids==m.tile_ids and v.object_ids==m.object_ids
-                and p.provenance["evidence_refs"]==(SERVER_RECEIPT,)
+                and p.provenance["evidence_refs"]==tuple(r.get("evidence_refs",(SERVER_RECEIPT,)))
                 and v.payload_sha256==m.payload_sha256,"server payload replay")
         route=stack.collision_router.route_for_floor(f)
         chosen=stack.collision_provider.floors[f].selected_source

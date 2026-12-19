@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/stoneage_map_world_947_stack_candidate.py'
       - 'tools/stoneage_map_world_1000_stack_candidate.py'
+      - 'tools/stoneage_map_world_1067_stack_candidate.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-FIVE-RESIDUAL-VISUAL-CI-20261219.json'
       - 'tools/stoneage_map_world_source_census.py'
       - 'tests/test_stoneage_map_world_source_census.py'
@@ -15,7 +16,7 @@ permissions:
 jobs:
   pair-extension:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -90,3 +91,5 @@ jobs:
           python -m tools.stoneage_map_world_source_census --client "$D" --server "$S" --adrn "$A"
           python -m tools.stoneage_map_world_947_stack_candidate --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --include-five
           python -m tools.stoneage_map_world_947_stack_candidate --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --include-five --include-server
+          python -m tools.stoneage_map_world_947_stack_candidate --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --include-five --include-server --include-residual-server
+          python -m tools.stoneage_map_world_947_stack_candidate --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --include-five --include-server --include-residual-server --include-residual-client

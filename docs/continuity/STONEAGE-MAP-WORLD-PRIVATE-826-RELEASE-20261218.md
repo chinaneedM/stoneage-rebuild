@@ -651,7 +651,15 @@ PR #1041 run50502193956/job155827784003：原947回放及实源库存通过，95
 #1042 5/5通过并合入469de77c230f359b8fa29d6d008fa1ce4933348f，实源run50503098000/job155830576825：65静态图层、48同源完整图像、96代表画面、1491严格图号及15999等价图号；17地图缺463不同图号，147双版本保留。全量派生结果SERVER-RESIDUAL-VISUAL-CI，blobcc711d58d734ac232485ecd3fbeceba8f897ee56。
 下一候选1000=952+48。独立候选服务端扩展不虚构SupplementalWorldSemantic可达入口，双层LS2MAP缺事件保持None，原952 DAT逐行复验，48实际载荷/碰撞路由和静态计数验证。正式826、旧321观察及旧传送不变。候选未验收。其余50客户端+17服务端+147双版本共68编号。
 
+## 2026-12-19｜69布局画面及50 DAT碰撞验收；1017/1067隔离候选
+
+#1047 5/5通过，合入20f77ea6447f937112150bd0e6a9d6c6955852c6，job155836835426：69布局、68编号、203代表帧、2524补充图号；147两份独立画面。完整派生结果 research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-69-VISUAL-CI-20261219.json blob ad6bdf551219421ef3a75b6228c173cfb60ee26d。
+#1048 5/5通过，合入d0487cb9c12b263f784a75b757ea5927f67ae5cd，job155837696311：50 DAT独立候选碰撞网格，2069缺失属性均有原服务端字面WALKABLE佐证，1321另有CN50有效目录一致；完整派生结果 research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-50-COLLISION-CI-20261219.json blob 76830bbfed5d60a135cd340280f4879e25b9a4df。CN50物理复核#1045仍未结束，不能宣称原生碰撞。下一候选1017=1000+17服务端；1067=1017+50客户端，50仅隔离跨版本候选，实际CI待验，不授权生产或真实进图。147两版本均不默认选择。正式826及321观察保持。
+
 ## 2026-12-19｜1000栈验收及剩余资源全目录覆盖
 
 #1043 6/6通过，合入e34973311321dfadc99b4c042c4adda093ce7d66；job155832259899 实构1000，174区域绑定、126 DAT回放、48双层服务端地图、3072碰撞探针；完整派生结果 `research/recovered/STONEAGE-MAP-WORLD-1000-STACK-CI-20261219.json` blob d57a85c5b09ecacbfc2eca059da228a7756a0237。正式826及321观察不变。
 #1044 5/5通过，合入e10f6df2b1ce2c4bd05cfbef377aad39b4941432；job155833227419，2518缺失编号全有TW85修补索引，CN50有效目录1584，TW10零。完整派生结果 `research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-67-CATALOG-CI-20261219.json` blob fa45a0de6a1aa96ac20335feaf2e385f2e308621。下一步双端游载体原件扫描，分别核验实际物理重复、RD解码、逐图候选范围；不把目录命中当作原图或早期等价。147独立保留。正式接入仍需私有资源桥、实际跨图及桌面验收，不自动放行。
+
+## 2026-12-19｜CN50实际复验及合并冲突修正
+#1045 corrected head 2b0f7cc308eaec6e13d925fd670bb8b499178eb4, six checks passed; CN50 job155837214003 exact 1584 unique strict, 934 absent, zero duplicates. All 1584 equal TW85 attr/RD/indexed pixels; native palette and recovered25 equivalence not proven. Preserve both full derived results. Resolve additive continuity document conflict without removing intervening main records. Merge candidate recheck pending.
