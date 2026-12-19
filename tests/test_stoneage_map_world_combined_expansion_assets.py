@@ -105,3 +105,16 @@ class CombinedExpansionAssetsTests(TestCase):
             rows=metadata_rows(root,paths)
             self.assertEqual(set(rows),{"research/recovered/derived.json"})
             self.assertEqual(rows["research/recovered/derived.json"]["bytes"],2)
+
+    def test_explicit_1067_desktop_admits_regional_route(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from tools.stoneage_map_world_start import make_facade
+        a=SimpleNamespace(expansion_1067=True,expansion_carrier=None,client_dat_dir=None,
+            npc_dir=None,server_map_root=None,setup=None,mapset=None,client_adrn=None)
+        sentinel=object()
+        with patch("tools.stoneage_map_world_947_stack_candidate.run",return_value={"runtime_viewport":sentinel}) as run:
+            self.assertIs(make_facade(a),sentinel)
+            self.assertTrue(run.call_args.kwargs["floor40_ingress"])
+            self.assertTrue(run.call_args.kwargs["regional_floor40_ingress"])
+            self.assertTrue(run.call_args.kwargs["include_residual_client"])
