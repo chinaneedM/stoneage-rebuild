@@ -11,14 +11,31 @@ from tools.stoneage_transport_usage_probe import iter_blocks, merge_file
 from tools.stoneage_versioned_world_geometry_probe import _rect_from_fields, _template_functionsets
 
 
+def placement_rectangle(block):
+    """Accept two distinct position fields only if both specify exactly one identical cell."""
+    pairs = [(k, v) for k, v in block if k in (b"borncorner", b"borncenter")]
+    fields = dict(pairs)
+    if not pairs or len(pairs) != len(fields):
+        return None
+    values = {}
+    for k, raw in fields.items():
+        parts = [v.strip() for v in raw.split(b",")]
+        if len(parts) != 4 or not all(v.isdigit() for v in parts):
+            return None
+        values[k] = tuple(map(int, parts))
+    if len(fields) == 2:
+        x, y, w, h = values[b"borncenter"]
+        if (w, h) != (1, 1) or values[b"borncorner"] != (x, y, x, y):
+            return None
+        return x, y, x, y
+    return _rect_from_fields(fields, center_key=b"borncenter", corner_key=b"borncorner")
+
+
 def matched_rectangles(blocks, functions, floor, script):
     """Use the actual CREATE placement. Numeric filename suffixes are insufficient."""
     matches = []
     for ordinal, block in enumerate(blocks):
         if [v for k, v in block if k == b"floorid"] != [str(floor).encode()]:
-            continue
-        fields = [(k, v) for k, v in block if k in (b"borncorner", b"borncenter")]
-        if len(fields) != 1:
             continue
         for key, value in block:
             if key != b"enemy":
@@ -30,7 +47,7 @@ def matched_rectangles(blocks, functions, floor, script):
                     if sep and k.strip().lower() == b"file"]
             if refs != [script.encode()]:
                 continue
-            rect = _rect_from_fields(dict(fields), center_key=b"borncenter", corner_key=b"borncorner")
+            rect = placement_rectangle(block)
             if rect is not None:
                 matches.append((ordinal, rect))
     return matches

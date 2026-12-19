@@ -169,6 +169,7 @@ def retained_saves(facade, independent, continuation):
 
 def village_site(npc_dir):
     """Independently verify the indexed floor and placement, never a dispatch."""
+    from tools.stoneage_map_world_regional_overlap import placement_rectangle
     data = pinned_json(WARP)
     script = "poru/wpm_500_470_470"
     row, = (c for c in data["source_create_references"] if c["original_source_script_path"] == script)
@@ -189,7 +190,7 @@ def village_site(npc_dir):
         if [v for k, v in block if k == b"floorid"] != [b"1000"]:
             continue
         centers = [v for k, v in block if k == b"borncenter"]
-        if len(centers) != 1 or any(k == b"borncorner" for k, _ in block):
+        if len(centers) != 1 or placement_rectangle(block) != (71, 48, 71, 48):
             continue
         values = [v.strip() for v in centers[0].split(b",")]
         if len(values) != 4 or not all(v.isdigit() for v in values):
@@ -230,6 +231,8 @@ def verify_access(facade, independent, continuation, gates, starts, npc_dir):
 
     # The separate ordinary village origin must never inherit the paid reference state.
     from tools.stoneage_map_world_regional_overlap import screen_region
+    from tools.stoneage_map_world_gate_sources import audit_gate_sources
+    report["source_controls"] = audit_gate_sources(npc_dir)
     village = screen_region(npc_dir, facade.coordinator.topology, {1000})
     poru, = (r for r in village["rows"] if r["script"] == "poru/wpm_500_470_470")
     key = "map-world-village-1"
@@ -241,7 +244,9 @@ def verify_access(facade, independent, continuation, gates, starts, npc_dir):
     if site["placement_verified"] and starts.get(key) == MapPosition(1000, 98, 46):
         origin = facade.continue_game(key)
         p = MapPosition(1000, 71, 48)
-        result = approach(facade, independent, {key: starts[key]}, origin, p, {p}, "village-poru-approach")
+        # The neighboring ExChangeMan is a separate actor in CREATE block 0.
+        result = approach(facade, independent, {key: starts[key]}, origin, p,
+                          {p, MapPosition(1000, 72, 48)}, "village-poru-approach")
         entry = dict(result, source_verified=poru["source_verified"], script=poru["script"],
                      indexed_target=[500, 274, 369], indexed_conditions=["ITEM", "LV"], item_supplied=False)
     entry.update(placement=site, gate_source_status=poru["status"],
