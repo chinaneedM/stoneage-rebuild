@@ -96,8 +96,10 @@ class Recovered25CollisionRouter:
             return Recovered25CollisionRoute(
                 floor_id=floor_id,
                 provider_kind=CLIENT_PROVIDER_KIND,
-                evidence_class=self.client_provider.evidence_role,
-                semantic_profile=self.client_provider.semantic_profile,
+                evidence_class=getattr(self.client_provider, "evidence_role_for_floor",
+                    lambda _: self.client_provider.evidence_role)(floor_id),
+                semantic_profile=getattr(self.client_provider, "semantic_profile_for_floor",
+                    lambda _: self.client_provider.semantic_profile)(floor_id),
                 exact_recovered25_binary_proof=(
                     self.client_provider.exact_recovered25_binary_proof
                 ),

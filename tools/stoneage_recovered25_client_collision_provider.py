@@ -72,6 +72,22 @@ def _profile_from_recovered25_adrn(path: Path) -> ClientCollisionProfile:
     return ClientCollisionProfile(attrs)
 
 
+def normalize_supplements(base, floors, supplements):
+    source = {} if supplements is None else dict(supplements)
+    if not set(source) <= set(floors):
+        raise ValueError("supplemental collision floor outside client route")
+    out = {}
+    for floor, attrs in source.items():
+        attrs = dict(attrs)
+        if not attrs or set(attrs) & set(base.by_map_number):
+            raise ValueError("supplemental collision cannot replace original metadata")
+        if any(not isinstance(a, ClientCollisionAttr) or k != a.map_number
+               for k, a in attrs.items()):
+            raise ValueError("supplemental collision alias identity")
+        out[floor] = MappingProxyType(attrs)
+    return MappingProxyType(out)
+
+
 class Recovered25ClientCollisionProvider:
     """Lazy recovered25 client hit-map provider for server-collision gaps."""
 
@@ -83,6 +99,7 @@ class Recovered25ClientCollisionProvider:
         region_provider,
         fallback_floor_ids,
         client_adrn_path: Path,
+        supplemental_floor_attrs: Mapping[int, Mapping[int, ClientCollisionAttr]] | None = None,
     ) -> None:
         self.profile = profile
         self.adapter = adapter
@@ -109,6 +126,8 @@ class Recovered25ClientCollisionProvider:
         self.collision_profile = _profile_from_recovered25_adrn(
             self.client_adrn_path
         )
+        self._supplemental_floor_attrs = normalize_supplements(
+            self.collision_profile, floors, supplemental_floor_attrs)
         self._hit_maps: dict[int, ClientHitMap] = {}
 
     @property
@@ -126,6 +145,16 @@ class Recovered25ClientCollisionProvider:
     @property
     def exact_recovered25_binary_proof(self) -> bool:
         return EXACT_RECOVERED25_BINARY_PROOF
+
+    def evidence_role_for_floor(self, floor_id: int) -> str:
+        if floor_id in self._supplemental_floor_attrs:
+            return "CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25"
+        return self.evidence_role
+
+    def semantic_profile_for_floor(self, floor_id: int) -> str:
+        if floor_id in self._supplemental_floor_attrs:
+            return "RECOVERED25_DESCENDANT_HITMAP_EXPLICIT_CROSS_VERSION_R1"
+        return self.semantic_profile
 
     def _hit_map(self, floor_id: int) -> ClientHitMap:
         floor_id = int(floor_id)
@@ -149,13 +178,21 @@ class Recovered25ClientCollisionProvider:
         if event is None:
             raise ValueError("client collision requires recovered event plane")
 
+        collision_profile = self.collision_profile
+        extra = self._supplemental_floor_attrs.get(floor_id)
+        if extra is not None:
+            keys = {k for k in set(tile) | set(parts) if k > 99 or 60 <= k <= 79}
+            missing = keys - set(collision_profile.by_map_number)
+            if missing != set(extra):
+                raise ValueError("supplemental collision floor missing-alias scope drift")
+            collision_profile = ClientCollisionProfile({**collision_profile.by_map_number, **extra})
         hit_map = build_client_hit_map(
             width=int(width),
             height=int(height),
             tile=tile,
             parts=parts,
             event=event,
-            profile=self.collision_profile,
+            profile=collision_profile,
         )
         definition = self.adapter.topology.maps[floor_id]
         if (hit_map.width, hit_map.height) != (

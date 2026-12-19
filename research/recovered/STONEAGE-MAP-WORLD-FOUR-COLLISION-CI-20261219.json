@@ -1,0 +1,233 @@
+{
+  "schema": "stoneage.map-world.four-collision-ci-receipt.r1",
+  "source_head": "a9cd130a4ee988976203cbc8a9022ed17a91938b",
+  "source_tree": "3d3038480a5d9fa750aea9b9090d45afcd34cbd6",
+  "run_id": 50496998224,
+  "job_id": 155811785754,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "combined_collision_candidate_floors": 101,
+    "hypothetical_profile_admitted": false,
+    "original_client_collision_binary_proof": false,
+    "original_mapset_later_literal_walkability_matches": 155,
+    "previously_verified_dual_floors": 97,
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "floor": 815,
+        "geometry": [
+          80,
+          70
+        ],
+        "hit_counts": {
+          "0": 2201,
+          "1": 3399
+        },
+        "hit_sha256": "0f146cd7fb2680e7199acfe6a8bd7f60e57496005bff81b2c54f5c110f1a9a78",
+        "hypothetical_one_cell_footprint_diff_cells": 0,
+        "original_planes_preserved": true,
+        "single_later_aliases": [
+          11820,
+          11821
+        ],
+        "source_sha256": "8d6cc4ab3b24cce316cf2e6fa829b1d3f27f7b944a5ceb7ea027d73033b4aaaf"
+      },
+      {
+        "floor": 816,
+        "geometry": [
+          180,
+          180
+        ],
+        "hit_counts": {
+          "0": 10985,
+          "1": 21403,
+          "2": 12
+        },
+        "hit_sha256": "ddd99770d98938e763f6a1723de709b9e2aca8e588ad7339796869eeb0ef4050",
+        "hypothetical_one_cell_footprint_diff_cells": 0,
+        "original_planes_preserved": true,
+        "single_later_aliases": [
+          11802,
+          11804,
+          11807,
+          11809,
+          11810,
+          11820,
+          11821
+        ],
+        "source_sha256": "6dde05364ddc0d4c2c98bf5dc5b9e3b03b72b2f9efdd44b07fd1379757471b80"
+      },
+      {
+        "floor": 8000,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 847,
+          "1": 2753
+        },
+        "hit_sha256": "2f3531d7da21127773fac5a0a43476e65de961d6a2c3836bd825627ae410cc79",
+        "hypothetical_one_cell_footprint_diff_cells": 0,
+        "original_planes_preserved": true,
+        "single_later_aliases": [
+          11801,
+          11802,
+          11803,
+          11804,
+          11805,
+          11806,
+          11807,
+          11810
+        ],
+        "source_sha256": "768cc67e705c4d58305d633630c837227f0aabbdf8d4f449fa1beb939c5eec93"
+      },
+      {
+        "floor": 8009,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 780,
+          "1": 2820
+        },
+        "hit_sha256": "c8632dbeab0106a3b06776d0e11dd457e5b878a04ae691601a63ba326bd0399e",
+        "hypothetical_one_cell_footprint_diff_cells": 0,
+        "original_planes_preserved": true,
+        "single_later_aliases": [
+          11803,
+          11805
+        ],
+        "source_sha256": "9b20672a5976dd8e500410ebc1ff36d292fc991c1d8d9a46b605eb9dddcac793"
+      }
+    ],
+    "schema": "stoneage.map-world.four-collision-candidate.r1",
+    "single_later_attrs": [
+      {
+        "alias": 11801,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "2449ef5a77599cd81186e2654553c3ca6f6786b47c9c7e9f8512671884d722c0",
+        "bitmapno": 304205,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "94afd77964c8a681b14539d5651d0ef39e41961c13a59086ee4665d1a1863a7c",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11802,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "61e0bcb33cebe8e3bf1061ba3cc8da12d28220554b9723d94506bf2f9979e320",
+        "bitmapno": 304206,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "a892decdc9cd4814f5ef83c432e9dfbb07449469c8580c5be8be0add544e8d40",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11803,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "a5896c18a9261a2e83570b007d344ae4c2188fa8877009dd81f4d00878c0efd3",
+        "bitmapno": 304207,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "e4afa1ca000b0a3f8efca87c61cebd97fa5a3ad9cb4cb66533dd5e9b9fbc4e3f",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11804,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "58088523e6852c337071c4593d7ae528750cfe09a029bb7ed10f1ccf9f6815d2",
+        "bitmapno": 304208,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "3771ccdbf65e10e4ff74e4cbde4b93493ac9161f950041c4c2a230237105005f",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11805,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "0803220d15d5579d4ad467520c9bd85a239acafa3f67f3b7c93b7c62460ef8c9",
+        "bitmapno": 304209,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "c160c3c3cf6e94eb2e6837a5156e72d3476b49b924ed83b9cfa9f1691b519379",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11806,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "950d32ab071c23887caa883d1f0aec579179d246fd01ba76d91f4e32b754a6ae",
+        "bitmapno": 304210,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "c038ca3807177b4bdfa33f1e08c5fbd1a61ee0b3041f6a138bc719d025b719bd",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11807,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "687ff8fc9442b059504772978f9cbed043dc76f0ee6aa0351eac6faa2ac81e3b",
+        "bitmapno": 304211,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "dc5a0b86c88ef4dc55980037121ae9143755d42225ae36972878cbab52357435",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11809,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "65e42bbb68e7e2da3aa7d9446f1c31d3a890c818d04c5cb362eab8b03168a5e1",
+        "bitmapno": 304213,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "e9ea1fb7a20fbf565c249980c7536d4d37be07e647109cf3993273bb3570cafb",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11810,
+        "atari_x": 1,
+        "atari_y": 1,
+        "attr_sha256": "fce9e56594722e4ce69d540a9801f1806d6be71a96ac53294ef082f8be19a5ae",
+        "bitmapno": 304214,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "ccf11f46fb1ca7d606fcd0dd717f58f41e6ee5b0f8c15c4b56fb9b4a4f9ba1dd",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11820,
+        "atari_x": 2,
+        "atari_y": 2,
+        "attr_sha256": "e96c1b4e8f351846d549f73679eeb4b2bf788294d2f402c4fcae2136c3590b74",
+        "bitmapno": 304224,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "f5c1611275349c2da0e6b3a9f51e30d16e3b58c0f20cff3be7eda304922c970c",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      },
+      {
+        "alias": 11821,
+        "atari_x": 2,
+        "atari_y": 2,
+        "attr_sha256": "589dd2ceef39b59931cc58cd5ba3322beaee5d216a87f4db3efbb8c896e68e6c",
+        "bitmapno": 304225,
+        "height_flag": 0,
+        "hit_raw": 0,
+        "record_sha256": "8a8acd5ee6499c2eaf7644b0b71f2e14994ff957c63f157b850317adc73e3e1a",
+        "source_kind": "TW85_FOOTPRINT_WITH_ORIGINAL25_SERVER_WALKABILITY_CORROBORATION"
+      }
+    ],
+    "single_later_footprint_original25_proof": false
+  }
+}
