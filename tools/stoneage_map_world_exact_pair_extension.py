@@ -4,6 +4,7 @@ No new legacy warp, no synthetic arrival or production bootstrap changes.
 Retain recovered client event plane; independently verify exact server static
 layers and use the existing server collision provider for isolated probes.
 """
+from collections.abc import Mapping
 from dataclasses import replace
 from hashlib import sha256
 import argparse
@@ -41,12 +42,20 @@ def extend_adapter(base, rows, *, expected_ids=FLOORS, evidence_ref=RECEIPT,
     require(len(base.topology.maps)==826 and {r.floor_id for r in rows}==set(expected_ids) and len(rows)==len(expected_ids),
             "base/candidate map scope")
     require(not (set(base.topology.maps)&set(expected_ids)),"candidate overlaps base")
+    if isinstance(evidence_ref, str):
+        refs = {f: (evidence_ref,) for f in expected_ids}
+    else:
+        require(isinstance(evidence_ref, Mapping) and set(evidence_ref) == set(expected_ids),
+                "per-floor evidence scope")
+        refs = dict(evidence_ref)
+        require(all(isinstance(v, tuple) and v and all(isinstance(s, str) and s.strip() for s in v)
+                    for v in refs.values()), "per-floor evidence must contain nonempty paths")
     ext=base.runtime.base.extension
     old=ext.stable_world
     maps=dict(old.topology.maps)
     for row in rows:
         provenance=WorldMapProvenance(content_role=LATER_RECOVERED,
-            source_versions=("recovered25",),evidence_refs=(evidence_ref,),
+            source_versions=("recovered25",),evidence_refs=refs[row.floor_id],
             payload_sha256=row.map_sha256)
         maps[row.floor_id]=HistoricalMapDefinition(floor_id=row.floor_id,width=row.width,
             height=row.height,evidence=evidence_kind,provenance=provenance)

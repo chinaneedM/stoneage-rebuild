@@ -18,3 +18,14 @@ class ExactPairExtensionTests(TestCase):
         self.assertFalse(extended.topology.maps[5580].provenance.claims_early_membership)
         with self.assertRaises(ValueError):
             extend_adapter(base,rows[:1])
+
+    def test_refuse_incomplete_or_malformed_per_floor_provenance(self):
+        base = Recovered25WorldProfileAdapter.from_repository(load_runtime_bootstrap_file(
+            ROOT / "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json"))
+        sem = VersionedWorldSemanticCoverage("recovered25", True, 0, 0, 0, 0)
+        rows = [VersionedWorldFloor(f, f"{f}.dat", 2, 2, "a"*64, sem) for f in (5580, 30607)]
+        for refs in ({5580: ("visual",)}, {5580: ("visual",), 30607: ()},
+                     {5580: ("visual",), 30607: "not-a-tuple"},
+                     {5580: ("visual",), 30607: ("visual",), 40: ("extra",)}):
+            with self.subTest(refs=refs), self.assertRaisesRegex(ValueError, "per-floor evidence"):
+                extend_adapter(base, rows, evidence_ref=refs)

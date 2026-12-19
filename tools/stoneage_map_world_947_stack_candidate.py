@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import tempfile
 from tools.stoneage_map_world_four_collision_candidate import (
-    ROOT,ACQUISITION,RECEIPT,LATE,CAT,CAT_BLOB,DUAL,HELD,SINGLE,require,pinned,
+    ROOT,ACQUISITION,RECEIPT,CAT,CAT_BLOB,DUAL,HELD,SINGLE,require,pinned,
     extract,qualify_carrier,consensus,exact_patch_attrs,
 )
 from tools.stoneage_map_world_sixteen_stack_extension import (
@@ -22,31 +22,46 @@ from tools.stoneage_map_world_sixteen_stack_extension import (
     parse_dat, SERVER_PROVIDER_KIND, CLIENT_PROVIDER_KIND,
 )
 from tools.stoneage_map_world_twenty_stack_extension import inspect_held
+from tools.stoneage_map_world_inventory_audit import by_floor, ci_result, physical_aliases, read
+from tools.stoneage_server_static_map import parse_ls2map
 from tools.stoneage_client_hitmap_core import ClientCollisionAttr
 from tools.stoneage_recovered25_client_collision_provider import _profile_from_recovered25_adrn
 
-FOUR="research/recovered/STONEAGE-MAP-WORLD-FOUR-COLLISION-CI-20261219.json"
+FOUR = "research/recovered/STONEAGE-MAP-WORLD-FOUR-COLLISION-CI-20261219.json"
+TWENTY_STACK = "research/recovered/STONEAGE-MAP-WORLD-TWENTY-STACK-CI-20261219.json"
+
+
+def floor_evidence(selected, hitrows):
+    """Every cited report must cover this floor. Keep visual and collision sources distinct."""
+    require(set(selected) - set(hitrows) == EXPECTED | FIRST_HELD and set(hitrows) <= set(selected)
+            and len(hitrows) == 101 and HELD <= set(hitrows), "per-floor receipt partition")
+    return {f: ((TWENTY, TWENTY_STACK) if f not in hitrows else
+                (RECEIPT, FOUR if f in HELD else DUAL)) for f in selected}
 
 
 def load_candidate_data():
-    first=json.loads((ROOT/TWENTY).read_bytes())
-    selected=select(first)
-    selected.update({r["floor"]:r for r in first["result"]["rows"] if r["floor"] in FIRST_HELD})
-    mixed=json.loads((ROOT/RECEIPT).read_bytes())
-    dual=json.loads((ROOT/DUAL).read_bytes())
-    four=json.loads((ROOT/FOUR).read_bytes())
-    require(mixed["job_id"]==155797428715 and dual["job_id"]==155810460552 and
-        four["job_id"]==155811785754 and four["checks_passed"]==5,"receipt identities")
-    hitrows={r["floor"]:r for r in dual["result"]["rows"]+four["result"]["rows"]}
-    mixedrows={r["floor"]:r for r in mixed["result"]["rows"]}
-    require(len(selected)==20 and len(hitrows)==101 and set(hitrows)==set(mixedrows)
-        and not set(selected)&set(mixedrows),"candidate partition")
-    late=json.loads((ROOT/LATE).read_bytes())
+    first = json.loads(read(Path(TWENTY).name.removeprefix("STONEAGE-")))
+    select(first)  # Retain the existing visual/collision checks.
+    selected = by_floor(first["result"])
+    require(set(selected) == set(by_floor(ci_result("TWENTY-STACK"))) == EXPECTED | FIRST_HELD,
+            "twenty receipt scope")
+    mixedrows = by_floor(ci_result("MIXED-101-VISUAL"))
+    dual = by_floor(ci_result("DUAL-COLLISION"))
+    four = ci_result("FOUR-COLLISION")
+    held = by_floor(four)
+    require(set(held) == HELD and len(dual) == 97 and not held.keys() & dual.keys(),
+            "independent collision groups")
+    hitrows = dual | held
+    require(hitrows.keys() == mixedrows.keys() and not selected.keys() & mixedrows.keys(),
+            "candidate partition")
+    late = ci_result("TW85-155-PIXELS")
     catalog=json.loads(pinned(ROOT/CAT,CAT_BLOB))["result"]
-    attrs=consensus(catalog,late["result"])
+    attrs=consensus(catalog,late)
+    physical, absent = physical_aliases()
+    require(absent == SINGLE and set(attrs) == physical - absent, "CN50 physical scope drift")
     refs={r["alias"]:r["candidates"][0] for r in catalog["tw85_patch_join"]["rows"]}
     single=exact_patch_attrs(SINGLE,refs)
-    require(list(single.values())==four["result"]["single_later_attrs"],"single source receipt drift")
+    require(list(single.values())==four["single_later_attrs"],"single source receipt drift")
     attrs.update(single)
     require(len(attrs)==155,"attribute inventory")
     extra={}
@@ -54,6 +69,9 @@ def load_candidate_data():
         hit=hitrows[f]
         require(hit["source_sha256"]==row["source_sha256"] and hit["geometry"]==row["geometry"] and
                 row["sample_frames"] and not row["missing_visual_aliases"],"visual/collision identity")
+        missing = set(row["original_collision_missing"])
+        require(missing == set(row["late_visual_aliases"]) and bool(missing & SINGLE) == (f in HELD),
+                "missing-alias evidence class")
         extra[f]={k:ClientCollisionAttr(map_number=k,**{name:attrs[k][name] for name in
             ("bitmapno","atari_x","atari_y","hit_raw","height_flag")})
             for k in row["original_collision_missing"]}
@@ -84,7 +102,8 @@ def run(bundle,client,npc,server,setup,mapset,adrn):
         rows.append(VersionedWorldFloor(f,str(f)+".dat",w,h,row["source_sha256"],sem))
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     base=Recovered25WorldProfileAdapter.from_repository(profile)
-    candidate=extend_adapter(base,rows,expected_ids=expected,evidence_ref=FOUR,
+    evidence = floor_evidence(selected, hitrows)
+    candidate=extend_adapter(base,rows,expected_ids=expected,evidence_ref=evidence,
         evidence_kind="RECOVERED25_ORIGINAL_DAT_EXPLICIT_COLLISION_SOURCE_CANDIDATE")
     with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
         root=Path(tmp)
@@ -107,12 +126,24 @@ def run(bundle,client,npc,server,setup,mapset,adrn):
         for r in rows:
             f=r.floor_id
             w,h,t,p,e=parse_dat(root/r.path)
-            region=s.region_provider.materialize_region(WorldRegionRequest(
-                floor_id=f,x1=0,y1=0,x2=w-1,y2=h-1,world_profile="recovered25")).payload
+            materialized=s.region_provider.materialize_region(WorldRegionRequest(
+                floor_id=f,x1=0,y1=0,x2=w-1,y2=h-1,world_profile="recovered25"))
+            require(materialized.provenance["evidence_refs"] == evidence[f], "region source binding")
+            region = materialized.payload
             require((region.tile_ids,region.object_ids,region.event_ids)==(tuple(t),tuple(p),tuple(e)),"DAT replay")
             route=s.collision_router.route_for_floor(f)
             require(route.provider_kind==(SERVER_PROVIDER_KIND if f in servers else CLIENT_PROVIDER_KIND),"source route")
             hit_hash=None
+            if f in servers:
+                chosen = s.collision_provider.floors[f].selected_source
+                server_map = parse_ls2map(chosen.path.read_bytes())
+                require(server_map.floor_id == f and (server_map.width, server_map.height) == (w, h)
+                        and server_map.tile_ids == tuple(t) and server_map.object_ids == tuple(p),
+                        "server/client static layers differ")
+            elif f not in extra:
+                grid = s.client_collision_provider._hit_map(f)
+                require(sha256(bytes(grid.cells)).hexdigest() == selected[f]["hit_sha256"],
+                        "same-source client grid differs from visual receipt")
             if f in extra:
                 require(route.evidence_class=="CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25",
                         "candidate route must be labelled")
@@ -138,6 +169,8 @@ def run(bundle,client,npc,server,setup,mapset,adrn):
     return dict(schema="stoneage.map-world.947-stack-candidate.r1",base_count=826,
         candidate_count=947,actual_stack_constructed=True,original_metadata_unchanged=True,
         old_maps_and_warps_unchanged=True,birth_seeds_verified=4,rows=out,
+        region_evidence_bindings_verified=len(evidence), exact_static_pairs_replayed=len(servers),
+        same_source_hit_grids_replayed=len(rows)-len(servers)-len(extra),
         exact_prior_hit_grids_replayed=len(extra),cross_version_native25_proof=False,
         production_bootstrap_changed=False,actual_arrivals=[],raw_assets_published=False)
 
