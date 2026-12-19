@@ -38,7 +38,8 @@ def placements(region):
 
 class SourceMapViewport:
     """Reuse the pinned private pixel reader; cache admitted images in memory."""
-    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, server_map_root: Path | None = None, world_gap: Path | None = None, client_dat_dir: Path | None = None):
+    def __init__(self, tiles: Path | None = None, *, map09: Path | None = None, actor_preview: Path | None = None, village_exit: Path | None = None, village1000: Path | None = None, village3000: Path | None = None, village_all: Path | None = None, server_map_root: Path | None = None, world_gap: Path | None = None, client_dat_dir: Path | None = None, expansion=None):
+        self.expansion=expansion
         if (tiles is None) == (map09 is None):
             raise ValueError("select exactly one qualified pixel source")
         if village_exit is not None and map09 is None:
@@ -67,6 +68,17 @@ class SourceMapViewport:
         p=region.payload
         if not isinstance(p,EngineNeutralMapRegion):
             raise ValueError("no admitted engine-neutral visual source")
+        expansion=getattr(self,"expansion",None)
+        if expansion is not None and expansion.has_floor(p.floor_id):
+            frame,receipt=expansion.render_runtime_frame(region,position,size=size)
+            cx,cy=size[0]//2,size[1]//2
+            actor=getattr(self,"actor",None)
+            if actor is None:
+                ImageDraw.Draw(frame).polygon([(cx,cy-7),(cx+7,cy),(cx,cy+7),(cx-7,cy)],fill="white",outline="black")
+                actor_receipt={}
+            else:
+                actor_receipt=actor.draw(frame,(cx,cy))
+            return frame,{**receipt,"player_marker_only":actor is None,**actor_receipt}
         name=f"{p.floor_id}.dat"
         source=getattr(self,"map09",None)
         server=p.source_kind==SERVER_LS2MAP_TWO_PLANE

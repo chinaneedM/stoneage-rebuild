@@ -5,6 +5,7 @@ to prior actual CI receipts. Preserve original 826 and verified 20 routes;
 no artificial transfer, save, or production bootstrap change.
 """
 import argparse
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -102,7 +103,29 @@ def load_five():
     return rows, result["server_comparisons"]
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None):
+def owner_dat_paths(client):
+    paths={}
+    for p in Path(client).iterdir():
+        if p.is_file() and p.suffix.casefold()==".dat":
+            key=p.name.casefold()
+            require(key not in paths,"ambiguous owner DAT filename: "+key)
+            paths[key]=p
+    return paths
+
+
+def read_owner_dat(paths,pins):
+    result={}
+    for name,pin in pins.items():
+        require(name in paths,"owner DAT missing: "+name)
+        raw=paths[name].read_bytes()
+        require((len(raw),sha256(raw).hexdigest())==pin,"owner DAT source identity: "+name)
+        result[name]=raw
+    return result
+
+
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None,owner_direct=False):
+    require(not owner_direct or (include_residual_client and inspect_stack is not None),
+            "owner direct mode requires complete candidate and observer")
     require(inspect_stack is None or (callable(inspect_stack) and include_residual_client),
             "runtime viewport observer requires full 1067 candidate")
     require(not include_residual_server or include_server,"residual server requires server stack")
@@ -116,7 +139,10 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         name=str(f)+".dat";d=acq["members"][name]
         require(d["sha256"]==r["source_sha256"],"DAT identity")
         pins[name]=(d["bytes"],d["sha256"])
-    original=extract(bundle,pins)
+    owner_paths=owner_dat_paths(client) if owner_direct else None
+    # Exact archive-member length/SHA pins plus whole original RAR identity
+    # suffice for the owner-local read. No libarchive/DLL needed at launch.
+    original=read_owner_dat(owner_paths,pins) if owner_direct else extract(bundle,pins)
     audit,policy,extra_server=inspect_held(server,original)
     evidence = floor_evidence(selected, hitrows)
     unresolved_candidates = {}
@@ -150,7 +176,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         require(not set(residual)&set(selected),"residual DAT overlap")
         from tools.stoneage_map_world_inventory_audit import dat_inventory
         dat,_,_,_=dat_inventory()
-        paths={p.name.casefold():p for p in client.iterdir() if p.is_file()}
+        paths=owner_paths if owner_direct else {p.name.casefold():p for p in client.iterdir() if p.is_file()}
         for f,r in residual.items():
             name=f"{f}.dat"; raw=paths[name].read_bytes()
             require((len(raw),sha256(raw).hexdigest())==dat[f][:2],"residual DAT identity")
@@ -181,14 +207,21 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         from tools.stoneage_map_world_1000_stack_candidate import load_server_rows, extend_server_adapter
         server_rows=load_server_rows(include_mixed=include_residual_server)
         candidate=extend_server_adapter(candidate,server_rows)
-    with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
+    # Keep verified owner-local files live for the desktop, without symlinks.
+    if owner_direct:
+        paths=owner_paths
+        require(all(name in paths and paths[name].read_bytes()==raw for name,raw in original.items()),
+                "owner direct DAT source differs from accepted archive")
+    scope=nullcontext(str(client)) if owner_direct else tempfile.TemporaryDirectory(prefix="stoneage-947-stack-")
+    with scope as tmp:
         root=Path(tmp)
-        for path in client.rglob("*"):
-            if not path.is_file() or path.name.lower() in pins:continue
-            target=root/path.relative_to(client)
-            target.parent.mkdir(parents=True,exist_ok=True)
-            target.symlink_to(path.resolve())
-        for name,raw in original.items():(root/name).write_bytes(raw)
+        if not owner_direct:
+            for path in client.rglob("*"):
+                if not path.is_file() or path.name.lower() in pins:continue
+                target=root/path.relative_to(client)
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.symlink_to(path.resolve())
+            for name,raw in original.items():(root/name).write_bytes(raw)
         stone=load_initial_stone(setup)
         s=Recovered25LocalRuntimeStack.from_verified_bundle(profile=candidate.profile,
             world_adapter=candidate,player_state_factory=lambda n:player_state(n,initial_stone=stone),
@@ -201,7 +234,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         out=[]
         for r in rows:
             f=r.floor_id
-            w,h,t,p,e=parse_dat(root/r.path)
+            w,h,t,p,e=parse_dat(owner_paths[r.path.casefold()] if owner_direct else root/r.path)
             materialized=s.region_provider.materialize_region(WorldRegionRequest(
                 floor_id=f,x1=0,y1=0,x2=w-1,y2=h-1,world_profile="recovered25"))
             require(materialized.provenance["evidence_refs"] == evidence[f], "region source binding")
