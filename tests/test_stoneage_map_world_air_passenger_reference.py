@@ -26,7 +26,7 @@ class PassengerTests(TestCase):
         _,_,fee,rows=passenger_reference(f,s,Reference(),2000,route,confirmed=True,elapsed_fixture=180)
         self.assertEqual(fee,1000)
         self.assertEqual([r["save_permitted"] for r in rows],[False,False,True])
-        self.assertEqual(passenger_reference(f,s,Reference(),2000,route,confirmed=False,elapsed_fixture=180),(s,"CONFIRMATION_REQUIRED",0))
+        self.assertEqual(passenger_reference(f,s,Reference(),2000,route,confirmed=False,elapsed_fixture=180),(s,"CONFIRMATION_REQUIRED",0,[]))
         route["points"][1]["original_payload_sha256"]="wrong"
         with self.assertRaises(ValueError):
             passenger_reference(f,s,Reference(),2000,route,confirmed=True,elapsed_fixture=180)
