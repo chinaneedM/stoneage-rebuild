@@ -1,0 +1,49 @@
+{
+  "schema": "stoneage.map-world.exact-pair-extension-ci-receipt.r1",
+  "source_head": "3d825ec623517da1987e33f97d01b85967d0074e",
+  "source_tree": "3549baa3f98d971e3a5fb6155c6d70080ce240d8",
+  "run_id": 50485211463,
+  "job_id": 155775643670,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrival_ids": [],
+    "base_floor_count": 826,
+    "candidate_floor_count": 828,
+    "old_maps_unchanged": true,
+    "old_warps_unchanged": true,
+    "private_renderer_verified": false,
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "all_three_planes_replayed": true,
+        "allowed": 11,
+        "blocked": 133,
+        "dat_sha256": "c8d8015f6f7c6146f49d56f1e6164bd81ae96e29eb809f25c55648cff0ee1c99",
+        "floor": 5580,
+        "geometry": [
+          100,
+          100
+        ],
+        "original_event_plane_preserved": true,
+        "server_sha256": "f70b9d22deae27961dd35666f504b4b3a5749b97e1b485eefb820cf1b581590e",
+        "static_provider_queries": 144
+      },
+      {
+        "all_three_planes_replayed": true,
+        "allowed": 58,
+        "blocked": 86,
+        "dat_sha256": "bb361594d6c947045ec5883dc1b4a293bc4bd8dfd59995f436b6536f9970902e",
+        "floor": 30607,
+        "geometry": [
+          15,
+          25
+        ],
+        "original_event_plane_preserved": true,
+        "server_sha256": "980df9c8121febd8f315c959786e59c6e82d9c7b6517de88963f55ff5f363a3f",
+        "static_provider_queries": 144
+      }
+    ],
+    "schema": "stoneage.map-world.exact-pair-extension-candidate.r1"
+  }
+}
