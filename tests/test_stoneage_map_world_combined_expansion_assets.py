@@ -117,4 +117,5 @@ class CombinedExpansionAssetsTests(TestCase):
             self.assertIs(make_facade(a),sentinel)
             self.assertTrue(run.call_args.kwargs["floor40_ingress"])
             self.assertTrue(run.call_args.kwargs["regional_floor40_ingress"])
+            self.assertTrue(run.call_args.kwargs["floor40_pair"])
             self.assertTrue(run.call_args.kwargs["include_residual_client"])
