@@ -1,0 +1,3 @@
+# 2026-12-20 | Close the 22 no-positive-target WarpMan reference inventory
+
+Following #1067 (5/5, main 03a67fc46f0eecac3118ebada4beddf18d6c73a0), join the pinned original WarpMan catalog of 202 source references. Exactly22 lack any positive destination in the catalog. Reparse actual source under the same literal scanner, require exact membership, source CREATE and parameter SHA identity and segment source identity. Distinguish zero target, no WARP triples, other nonpositive triples, NPCPOINT (not interpreted as WARP), condition names and unparsed fields. Never execute conditions, infer an entry or claim exhaustive dynamic semantics. #1068 five-air-route check remains independent. CI pending; all maps retained, no new active edges, no task/other module changes.
