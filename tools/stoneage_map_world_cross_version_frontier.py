@@ -91,7 +91,17 @@ def audit():
         if f in dat:
             require(fields["p_sha256"]==dat[f][1],"timeline recovered25 byte drift")
         common[f]=fields
-    require(len(common)==1008 and set(dat)<=common.keys(),"timeline corpus extent")
+    # The historical emitter publishes only changed rows; stable rows are
+    # counted in the aggregate header, not enumerated with individual hashes.
+    totals={}
+    for line in timeline.splitlines():
+        if line.startswith("LINEAGE_COUNT|"):
+            fields=dict(x.split("=",1) for x in line.split("|")[1:])
+            totals[fields["code"]]=int(fields["maps"])
+    require(totals=={"STABLE_ALL":698,"DEC_ONLY_DIVERGENCE":295,"THREE_DISTINCT":15}
+            and "COUNT|common_three|1008" in timeline.splitlines(),"timeline aggregate extent")
+    require(len(common)==310 and Counter(r["lineage"] for r in common.values())==
+            Counter({k:v for k,v in totals.items() if k!="STABLE_ALL"}),"changed row extent")
     counts=Counter(r["status"] for r in rows)
     require(counts=={"EXACT_CLIENT_BYTES":1,"SAME_TOKEN_DIFFERENT_CLIENT_BYTES":34,
                      "OUTSIDE_RECOVERED25_NUMERIC_UNION":7},"later evidence classes")
@@ -101,8 +111,8 @@ def audit():
         tw85_rows=rows,tw85_outside_numeric_tokens=sorted(later_extra),
         dec2003_exclusive_numeric_tokens=sorted(dec_extra),
         dec2003_exclusive_exact_bytes_requalified=False,
-        timeline_common_numeric_files=len(common),
-        timeline_lineage_counts=dict(Counter(r["lineage"] for r in common.values())),
+        timeline_common_numeric_files=sum(totals.values()),timeline_explicit_changed_rows=len(common),
+        timeline_lineage_counts=totals,
         newly_cataloged_outside_numeric_tokens=sorted(later_extra|dec_extra),
         combined_numeric_reference_union=len(union|later_extra|dec_extra),
         metadata_only=True,new_original_bytes_reread=False,all_deployed_floors_authenticated=False,
