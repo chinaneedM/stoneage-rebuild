@@ -80,3 +80,53 @@ class RegionalAccessTests(unittest.TestCase):
         self.assertEqual(result["status"], "NO_VERIFIED_OUTER_RETURN")
         self.assertEqual(result["newly_verified_floor_ids"], [])
         self.assertFalse(result["dialogue_dispatched"])
+
+    def test_new_room_supplies_return_to_previously_disconnected_exit(self):
+        room, first, second = P(11, 0, 0), P(12, 0, 0), P(12, 6, 0)
+        exit_cell, gate, target = P(11, 1, 0), P(12, 7, 0), P(13, 0, 0)
+        # The outdoor map has a retained landing, distinct from the cave floors.
+        hub = P(15, 0, 0)
+        last_exit, back, next_gate, final = P(13, 1, 0), P(15, 9, 0), P(15, 10, 0), P(14, 0, 0)
+        edges = [Edge(exit_cell, second), Edge(gate, target), Edge(last_exit, back), Edge(next_gate, final)]
+        topo = topology({hub, room, first, second, exit_cell, gate, target, last_exit, back, next_gate, final}, edges)
+        positions = {"room":room, "old":first, "hub":hub}
+        saved = {k:session(300, p) for k, p in positions.items()}
+        with patch("tools.stoneage_runtime_dynamic_occupancy.resolve_runtime_collision_with_occupancy",
+                   return_value=N(decision=CollisionDecision(True))):
+            result = verify_passages(Facade(saved, topo), Facade(saved, topo), positions,
+                                     {(12, 0, 0, 13), (15, 0, 0, 14)}, saved["room"],
+                                     {11, 12, 13, 14, 15}, [1], {11, 12, 13})
+        self.assertEqual(result["newly_verified_floor_ids"], [13])
+        check = result["return_check"]
+        self.assertEqual(check["newly_verified_floor_ids"], [14])
+        self.assertEqual(check["remaining_candidate_floor_ids"], [])
+        self.assertEqual(check["alternate_attempts"][0]["destination"], [15, 9, 0])
+        self.assertEqual(check["expansion"]["attempts"][0]["origin"], [15, 9, 0])
+        self.assertNotIn("passages", check)
+
+    def test_indexed_point_is_not_a_verified_gate(self):
+        from hashlib import sha256
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            fn = "poru/wpm_500_470_470"
+            (root / "poru").mkdir()
+            raw = b"# test\n{\nfloorid=1000\nborncenter=71, 48,1,1\n}\n"
+            (root / "site").write_bytes(raw)
+            (root / fn).write_bytes(b"test")
+            h = sha256(b"test").hexdigest()
+            row = dict(floor_id=1000, source_borncenter_numbers=[71, 48, 1, 1], source_create_path="site",
+                       original_source_script_path=fn, source_create_brace_ordinal=0,
+                       source_create_sha256=sha256(raw).hexdigest(), original_source_script_sha256=h)
+            seg = dict(script_path=fn, source_warp_coordinate_triples=[[500,274,369]],
+                       source_item_numbers_by_operation={"condition_ITEM":[2414]},
+                       source_condition_keywords={"ITEM":1, "LV":1}, original_file_sha256=h)
+            with patch.object(access, "pinned_json", return_value={
+                    "source_create_references":[row],"source_control_segments":[seg]}):
+                point = access.village_site(root)
+                self.assertTrue(point["placement_verified"])
+                self.assertNotIn("source_verified", point)
+                row["source_create_brace_ordinal"] = 1
+                self.assertFalse(access.village_site(root)["placement_verified"])
+                (root / fn).write_bytes(b"altered")
+                with self.assertRaisesRegex(ValueError, "file identity"):
+                    access.village_site(root)
