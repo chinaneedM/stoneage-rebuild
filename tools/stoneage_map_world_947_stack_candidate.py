@@ -5,6 +5,7 @@ to prior actual CI receipts. Preserve original 826 and verified 20 routes;
 no artificial transfer, save, or production bootstrap change.
 """
 import argparse
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -102,7 +103,9 @@ def load_five():
     return rows, result["server_comparisons"]
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None):
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None,owner_direct=False):
+    require(not owner_direct or (include_residual_client and inspect_stack is not None),
+            "owner direct mode requires complete candidate and observer")
     require(inspect_stack is None or (callable(inspect_stack) and include_residual_client),
             "runtime viewport observer requires full 1067 candidate")
     require(not include_residual_server or include_server,"residual server requires server stack")
@@ -181,14 +184,21 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         from tools.stoneage_map_world_1000_stack_candidate import load_server_rows, extend_server_adapter
         server_rows=load_server_rows(include_mixed=include_residual_server)
         candidate=extend_server_adapter(candidate,server_rows)
-    with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
+    # Keep verified owner-local files live for the desktop, without symlinks.
+    if owner_direct:
+        paths={p.name.casefold():p for p in client.iterdir() if p.is_file()}
+        require(all(name in paths and paths[name].read_bytes()==raw for name,raw in original.items()),
+                "owner direct DAT source differs from accepted archive")
+    scope=nullcontext(str(client)) if owner_direct else tempfile.TemporaryDirectory(prefix="stoneage-947-stack-")
+    with scope as tmp:
         root=Path(tmp)
-        for path in client.rglob("*"):
-            if not path.is_file() or path.name.lower() in pins:continue
-            target=root/path.relative_to(client)
-            target.parent.mkdir(parents=True,exist_ok=True)
-            target.symlink_to(path.resolve())
-        for name,raw in original.items():(root/name).write_bytes(raw)
+        if not owner_direct:
+            for path in client.rglob("*"):
+                if not path.is_file() or path.name.lower() in pins:continue
+                target=root/path.relative_to(client)
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.symlink_to(path.resolve())
+            for name,raw in original.items():(root/name).write_bytes(raw)
         stone=load_initial_stone(setup)
         s=Recovered25LocalRuntimeStack.from_verified_bundle(profile=candidate.profile,
             world_adapter=candidate,player_state_factory=lambda n:player_state(n,initial_stone=stone),

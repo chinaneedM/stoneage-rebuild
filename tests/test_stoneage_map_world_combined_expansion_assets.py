@@ -39,3 +39,32 @@ class CombinedExpansionAssetsTests(TestCase):
         request.x2=1
         with self.assertRaisesRegex(ValueError,"runtime rectangle mismatch"):
             ExpansionAssetBridge.render_runtime_frame(None,v,pos)
+
+    def test_expansion_save_root_separate(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from tools.stoneage_map_world_start import configure_expansion
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            p=root/"local";p.touch()
+            with patch("tools.stoneage_map_world_start.default_saves",return_value=root/"regular"):
+                a=SimpleNamespace(expansion_1067=True,expansion_carrier=p,expansion_first=p,
+                    expansion_residual=p,saves=None,priority_ingress=None)
+                self.assertTrue(configure_expansion(a))
+                self.assertEqual(a.saves,root/"map-expansion-1067-r2")
+                self.assertFalse(a.priority_ingress)
+                a.saves=root/"regular"
+                with self.assertRaisesRegex(ValueError,"固定独立存档"):
+                    configure_expansion(a)
+                normal=SimpleNamespace(expansion_1067=False,expansion_carrier=None,
+                    expansion_first=None,expansion_residual=None,saves=None,priority_ingress=None)
+                self.assertFalse(configure_expansion(normal))
+                self.assertEqual(normal.saves,root/"regular")
+                self.assertTrue(normal.priority_ingress)
+
+    def test_owner_direct_rejects_partial_stack(self):
+        from tools.stoneage_map_world_947_stack_candidate import run
+        with self.assertRaisesRegex(ValueError,"owner direct mode requires"):
+            run(*([None]*7),owner_direct=True)

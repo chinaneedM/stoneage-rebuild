@@ -43,7 +43,50 @@ def player_state(_ordinal, *, initial_stone):
 def default_saves():
     return Path(os.environ.get("LOCALAPPDATA") or Path.home())/"StoneAgeWorld"/"map-reference-r1"
 
+def expansion_saves():
+    return default_saves().with_name("map-expansion-1067-r2")
+
+
+def configure_expansion(a):
+    selected=bool(getattr(a,"expansion_1067",False))
+    resources=tuple(getattr(a,k,None) for k in ("expansion_carrier","expansion_first","expansion_residual"))
+    if selected:
+        if not all(p is not None and Path(p).is_file() for p in resources):
+            raise ValueError("1067隔离模式需要本地原始RAR及两份可信扩展资源ZIP")
+        if a.saves is not None or a.priority_ingress is True:
+            raise ValueError("1067隔离模式固定独立存档，不混用正式入口选项")
+        a.saves=expansion_saves()
+        if a.saves.resolve().is_relative_to(default_saves().resolve()) or default_saves().resolve().is_relative_to(a.saves.resolve()):
+            raise ValueError("隔离存档目录与正式目录重叠")
+        a.priority_ingress=False
+    else:
+        if any(p is not None for p in resources):
+            raise ValueError("扩展资源须显式指定 --expansion-1067")
+        a.saves=a.saves or default_saves()
+        if Path(a.saves).resolve().is_relative_to(expansion_saves().resolve()) or expansion_saves().resolve().is_relative_to(Path(a.saves).resolve()):
+            raise ValueError("正式存档目录与隔离目录重叠")
+        if a.priority_ingress is None:a.priority_ingress=True
+    return selected
+
+
+def facade_from_stack(stack,a):
+    if stack.collision_router is None:
+        raise ValueError("qualified collision route required")
+    refs=load_village_npc_references(a.npc_dir)
+    objects=load_village_npc_occupancy(a.npc_dir,refs,stack.npc_initial_occupancy.overability_profile)
+    return LocalApplicationFacade(LocalRuntimeSessionCoordinator(
+        stack=stack,persistence=LocalFilesystemPersistenceStore(a.saves)),
+        initial_reference_objects=objects)
+
+
 def make_facade(a):
+    if getattr(a,"expansion_1067",False):
+        from tools.stoneage_map_world_947_stack_candidate import run
+        result=run(a.expansion_carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,
+                   a.mapset,a.client_adrn,include_five=True,include_server=True,
+                   include_residual_server=True,include_residual_client=True,owner_direct=True,
+                   inspect_stack=lambda stack:facade_from_stack(stack,a))
+        return result["runtime_viewport"]
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     if getattr(a,"priority_ingress",False):
         from tools.stoneage_map_world_priority_gate import extend_profile
@@ -54,13 +97,7 @@ def make_facade(a):
         client_dat_dir=a.client_dat_dir,
         npc_dir=a.npc_dir,setup=a.setup,server_map_root=a.server_map_root,
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
-    if stack.collision_router is None:
-        raise ValueError("qualified collision route required")
-    refs=load_village_npc_references(a.npc_dir)
-    objects=load_village_npc_occupancy(a.npc_dir,refs,stack.npc_initial_occupancy.overability_profile)
-    return LocalApplicationFacade(LocalRuntimeSessionCoordinator(
-        stack=stack,persistence=LocalFilesystemPersistenceStore(a.saves)),
-        initial_reference_objects=objects)
+    return facade_from_stack(stack,a)
 
 
 def desktop_sources(a):
@@ -134,13 +171,18 @@ def main():
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
     p.add_argument("--village-all-preview",type=Path,help="one complete four-village image supplement")
     p.add_argument("--world-gap-preview",type=Path,help="optional exact world gap image supplement")
-    p.add_argument("--saves",type=Path,default=default_saves())
-    p.add_argument("--priority-ingress",action=argparse.BooleanOptionalAction,default=True,
+    p.add_argument("--saves",type=Path)
+    p.add_argument("--expansion-1067",action="store_true",help="explicit isolated 1067 candidate; no new ingress")
+    for option in ("expansion-carrier","expansion-first","expansion-residual"):
+        p.add_argument("--"+option,type=Path)
+    p.add_argument("--priority-ingress",action=argparse.BooleanOptionalAction,default=None,
                    help="enable two exact source-qualified level-only dialogue routes (default on)")
     a=p.parse_args()
     root=tk.Tk();root.withdraw()
     viewport=None
+    expansion=None
     try:
+        isolated=configure_expansion(a)
         bundle=a.bundle or default_bundle()
         if bundle is not None:
             if any(getattr(a,k) is not None for k in (*REQUIRED_DIRS,*REQUIRED_FILES,*LEGACY_FILES,*COMBINED_FILES,*OPTIONAL_FILES)):
@@ -150,13 +192,19 @@ def main():
             mandatory=("client_dat_dir","npc_dir","setup","server_map_root","mapset","client_adrn","map09")
             if any(getattr(a,k) is None for k in mandatory):
                 raise ValueError("请指定完整运行包 --bundle 或全部必要资源路径")
-        viewport=SourceMapViewport(map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root,world_gap=a.world_gap_preview,client_dat_dir=a.client_dat_dir)
+        if isolated:
+            from tools.stoneage_map_world_combined_expansion_assets import ExpansionAssetBridge
+            expansion=ExpansionAssetBridge(a.expansion_first,a.expansion_residual,a.client_dat_dir,a.server_map_root)
+        viewport=SourceMapViewport(expansion=expansion,map09=a.map09,actor_preview=a.actor_preview,village_exit=a.village_exit_preview,village1000=a.village1000_preview,village3000=a.village3000_preview,village_all=a.village_all_preview,server_map_root=a.server_map_root,world_gap=a.world_gap_preview,client_dat_dir=a.client_dat_dir)
         sources=load_with_status(root, lambda: desktop_sources(a))
         if sources is None:
             return 0
         facade, npc_references, shop = sources
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop)
+        if isolated:
+            root.title("石器时代 · 1067地图隔离候选 R2")
+            app.legacy_button.configure(state="disabled")
         root.deiconify()
         root.mainloop()
         return 0
@@ -165,6 +213,7 @@ def main():
         return 2
     finally:
         if viewport is not None:viewport.close()
+        if expansion is not None:expansion.close()
         try:root.destroy()
         except tk.TclError:pass
 

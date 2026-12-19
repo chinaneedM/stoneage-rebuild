@@ -5,6 +5,9 @@ on:
     paths:
       - 'tools/stoneage_map_world_combined_expansion_assets.py'
       - 'tools/stoneage_map_world_runtime_expansion_viewport.py'
+      - 'tools/stoneage_map_world_start.py'
+      - 'tools/stoneage_map_world_viewport.py'
+      - 'tools/stoneage_map_world_947_stack_candidate.py'
       - 'tests/test_stoneage_map_world_combined_expansion_assets.py'
       - '.github/workflows/map-world-combined-expansion-assets.yml'
 permissions:
