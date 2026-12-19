@@ -16,6 +16,8 @@ from tools.stoneage_map_world_residual_69_visual import run,ROOT,require
 
 VISUAL="research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-69-VISUAL-CI-20261219.json"
 VISUAL_BLOB="ad6bdf551219421ef3a75b6228c173cfb60ee26d"
+# Independent original-source CI: run 50506657961, job 155841632706.
+ACCEPTED_MANIFEST_SHA256="2f7d5d0ca3b2390290e9eb624c2943ffcba96a13cfeea530a94d98b1bc76d33f"
 
 
 def digest(raw):
@@ -51,7 +53,7 @@ def read_image(raw,record):
 
 class ResidualPrivateAssets:
     """Separate pack reader; cannot select a numeric floor147 by default."""
-    def __init__(self,path,expected_manifest_sha256):
+    def __init__(self,path,expected_manifest_sha256=ACCEPTED_MANIFEST_SHA256):
         self.archive=zipfile.ZipFile(path)
         try:
             raw=self.archive.read("manifest.json")
@@ -110,6 +112,7 @@ def export(client,server,adrn,real,palette,output,*,tw85_client_root=None):
             def emit(records,pngs,scans,rows,late):
                 m=manifest(records,scans,rows,late)
                 raw=canonical(m)
+                require(digest(raw)==ACCEPTED_MANIFEST_SHA256,"accepted manifest replay changed")
                 captured.update(manifest_sha256=digest(raw),layout_count=len(m["layouts"]),
                                 alias_count=len(m["records"]),later_alias_count=len(late))
                 archive.writestr("manifest.json",raw)
@@ -117,7 +120,7 @@ def export(client,server,adrn,real,palette,output,*,tw85_client_root=None):
                     archive.writestr(f"tiles/{k}.png",pngs[k])
             result=run(client,server,adrn,real,palette,tw85_client_root=tw85_client_root,emit_assets=emit)
             require(result==accepted["result"],"accepted visual frames/source replay changed")
-        with ResidualPrivateAssets(output,captured["manifest_sha256"]) as pack:
+        with ResidualPrivateAssets(output) as pack:
             require(pack.verify_all()==captured["alias_count"],"private readback")
             for row in result["rows"]:
                 require(pack.layouts[row["layout"]]["source_sha256"]==row["source_sha256"],
