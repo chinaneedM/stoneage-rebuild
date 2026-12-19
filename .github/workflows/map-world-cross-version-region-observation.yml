@@ -19,8 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: '3.11'}
-      - run: python -m pip install Pillow
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0
       - run: python -m unittest tests.test_stoneage_map_world_cross_version_region_observation
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq msitools 7zip unar
       - name: Recover pinned TW85 carrier without executing installer
