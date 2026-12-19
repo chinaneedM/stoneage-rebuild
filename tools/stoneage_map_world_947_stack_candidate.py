@@ -79,7 +79,30 @@ def load_candidate_data():
     return selected,extra,hitrows
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn):
+FIVE_RECEIPT = "research/recovered/STONEAGE-MAP-WORLD-FIVE-RESIDUAL-VISUAL-CI-20261219.json"
+FIVE_BLOB = "f58eb264f842beb7224d6ca83c46cf23ee66534e"
+
+
+def load_five():
+    from tools.stoneage_map_world_five_residual_visual import candidate_rows, FLOORS
+    prior = candidate_rows(ci_result("SOURCE-CENSUS"))
+    receipt = json.loads(pinned(ROOT/FIVE_RECEIPT,FIVE_BLOB))
+    require(receipt["checks_passed"] == 5 and receipt["job_id"] == 155826518626, "five receipt identity")
+    result = receipt["result"]
+    visual = result["visual"]
+    rows = by_floor(visual)
+    require(rows.keys() == FLOORS == prior.keys() and
+            set(visual["complete_same_source_sampled_floors"]) == FLOORS and
+            set(visual["collision_candidate_floors"]) == FLOORS and
+            not result["selected_server_variants"] and not result["new_arrivals"], "five source scope")
+    require(all(r["hit_sha256"] == prior[f]["client_hit_sha256"] and
+                not r["missing_same_source_pixels"] and not r["collision_missing"] and
+                not r["collision_conflicts"] and len(r["sample_frames"]) == 2 for f,r in rows.items()),
+            "five visual or collision qualification")
+    return rows, result["server_comparisons"]
+
+
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
     qualify_carrier(bundle)
     selected,extra,hitrows=load_candidate_data()
     acq=json.loads(pinned(ROOT/ACQUISITION,"0dc27e9528a48847f9d9b8cbfff09c9921ab7daf"))
@@ -90,6 +113,31 @@ def run(bundle,client,npc,server,setup,mapset,adrn):
         pins[name]=(d["bytes"],d["sha256"])
     original=extract(bundle,pins)
     audit,policy,extra_server=inspect_held(server,original)
+    evidence = floor_evidence(selected, hitrows)
+    unresolved_candidates = {}
+    if include_five:
+        from tools.stoneage_map_world_inventory_audit import dat_inventory, server_hashes
+        from tools.stoneage_map_world_five_residual_visual import server_comparisons
+        five, comparisons = load_five()
+        require(not selected.keys() & five.keys(), "five overlaps previous candidate")
+        dat, _, _, _ = dat_inventory()
+        five_pins = {str(f)+".dat": dat[f][:2] for f in five}
+        paths = {p.name.casefold():p for p in client.iterdir() if p.is_file()}
+        five_raw = {name:paths[name].read_bytes() for name in five_pins}
+        require(all((len(raw),sha256(raw).hexdigest()) == five_pins[name]
+                    for name,raw in five_raw.items()), "five original DAT identity")
+        require(server_comparisons(server,five_raw,server_hashes()) == comparisons, "five server comparison drift")
+        for r in comparisons:
+            if r["copies"]:
+                require(all(c["valid"] for c in r["copies"]), "unexpected rejected server copy")
+                policy[r["floor"]] = tuple(sorted(c["sha256"] for c in r["copies"]))
+        original.update(five_raw)
+        pins.update(five_pins)
+        selected.update(five)
+        evidence.update({f:(FIVE_RECEIPT,) for f in five})
+        # 130 is the sole pre-existing unresolved supplemental server floor.
+        # Both original server copies remain preserved, not selected.
+        unresolved_candidates = {130:policy[130]}
     servers=set(SERVER_FLOORS)|extra_server
     expected=set(selected)
     npc_counts,warp_counts=_npc_floor_counts(npc,expected)
@@ -102,9 +150,13 @@ def run(bundle,client,npc,server,setup,mapset,adrn):
         rows.append(VersionedWorldFloor(f,str(f)+".dat",w,h,row["source_sha256"],sem))
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     base=Recovered25WorldProfileAdapter.from_repository(profile)
-    evidence = floor_evidence(selected, hitrows)
+    for f in unresolved_candidates:
+        evidence[f] += (base.runtime.base.extension.audit_report_ref,)
     candidate=extend_adapter(base,rows,expected_ids=expected,evidence_ref=evidence,
-        evidence_kind="RECOVERED25_ORIGINAL_DAT_EXPLICIT_COLLISION_SOURCE_CANDIDATE")
+        evidence_kind="RECOVERED25_ORIGINAL_DAT_EXPLICIT_COLLISION_SOURCE_CANDIDATE",
+        unresolved_client_candidates=unresolved_candidates)
+    require(set(base.runtime.base.extension.unresolved_by_floor)=={130},
+            "original unresolved server scope changed")
     with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
         root=Path(tmp)
         for path in client.rglob("*"):
@@ -119,7 +171,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn):
             client_dat_dir=root,npc_dir=npc,setup=setup,server_map_root=server,mapset_path=mapset,
             client_adrn_path=adrn,client_dat_source_policy=policy,supplemental_floor_attrs=extra)
         require(s.collision_router.floor_ids==frozenset(candidate.topology.maps) and
-                len(candidate.topology.maps)==947,"stack closure")
+                len(candidate.topology.maps)==(952 if include_five else 947),"stack closure")
         require(s.client_collision_provider.collision_profile.by_map_number==
                 _profile_from_recovered25_adrn(adrn).by_map_number,"original collision metadata changed")
         out=[]
@@ -166,8 +218,8 @@ def run(bundle,client,npc,server,setup,mapset,adrn):
         require([b.position for b in births]==list(base.hometown_positions().values()),"birth regression")
         require(all(s.collision_router.route_for_floor(f).evidence_class!="CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25"
                     for f in base.topology.maps),"base route affected")
-    return dict(schema="stoneage.map-world.947-stack-candidate.r1",base_count=826,
-        candidate_count=947,actual_stack_constructed=True,original_metadata_unchanged=True,
+    return dict(schema=("stoneage.map-world.952-stack-candidate.r1" if include_five else "stoneage.map-world.947-stack-candidate.r1"),base_count=826,
+        candidate_count=(952 if include_five else 947),actual_stack_constructed=True,original_metadata_unchanged=True,
         old_maps_and_warps_unchanged=True,birth_seeds_verified=4,rows=out,
         region_evidence_bindings_verified=len(evidence), exact_static_pairs_replayed=len(servers),
         same_source_hit_grids_replayed=len(rows)-len(servers)-len(extra),
@@ -179,5 +231,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     for name in ("bundle","client","npc","server","setup","mapset","adrn"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--include-five",action="store_true")
     a=p.parse_args()
-    print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn),sort_keys=True))
+    print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,include_five=a.include_five),sort_keys=True))

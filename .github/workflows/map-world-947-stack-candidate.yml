@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_947_stack_candidate.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-FIVE-RESIDUAL-VISUAL-CI-20261219.json'
       - 'tools/stoneage_map_world_source_census.py'
       - 'tests/test_stoneage_map_world_source_census.py'
       - 'tests/test_stoneage_map_world_947_stack_candidate.py'
@@ -86,3 +87,4 @@ jobs:
           test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"
           python -m tools.stoneage_map_world_947_stack_candidate --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"
           python -m tools.stoneage_map_world_source_census --client "$D" --server "$S" --adrn "$A"
+          python -m tools.stoneage_map_world_947_stack_candidate --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --include-five

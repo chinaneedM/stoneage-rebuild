@@ -66,3 +66,43 @@ class CandidateReceiptTests(TestCase):
         bad[40] = bad.pop(815)
         with self.assertRaisesRegex(ValueError, "per-floor receipt partition"):
             floor_evidence(self.selected, bad)
+
+    def test_five_receipt_stays_disjoint_from_existing_candidate(self):
+        from tools.stoneage_map_world_947_stack_candidate import load_five, FIVE_RECEIPT
+        rows, comparisons = load_five()
+        self.assertEqual(set(rows), {130,703,707,999,7450})
+        self.assertFalse(set(rows) & self.selected.keys())
+        self.assertEqual({r["floor"]: len(r["copies"]) for r in comparisons},
+                         {130:2,703:0,707:0,999:1,7450:0})
+        self.assertTrue(all(r["selected_server_variant"] is None for r in comparisons))
+
+    def test_130_unresolved_server_conflict_requires_explicit_client_admission(self):
+        from tools.stoneage_map_world_947_stack_candidate import (
+            ROOT, FIVE_RECEIPT, load_five, load_runtime_bootstrap_file,
+            Recovered25WorldProfileAdapter, VersionedWorldFloor,
+            VersionedWorldSemanticCoverage, extend_adapter, floor_evidence)
+        rows, comparisons = load_five()
+        base = Recovered25WorldProfileAdapter.from_repository(load_runtime_bootstrap_file(
+            ROOT / "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json"))
+        ext = base.runtime.base.extension
+        self.assertEqual(set(ext.unresolved_by_floor), {130})
+        allrows = self.selected | rows
+        refs = floor_evidence(self.selected, self.hitrows) | {f:(FIVE_RECEIPT,) for f in rows}
+        refs[130] += (ext.audit_report_ref,)
+        sem = VersionedWorldSemanticCoverage("recovered25", False, 0, 0, 0, 0)
+        descriptors = [VersionedWorldFloor(f,f"{f}.dat",*r["geometry"],r["source_sha256"],sem)
+                       for f,r in allrows.items()]
+        with self.assertRaisesRegex(ValueError, "overlap requires explicit evidence"):
+            extend_adapter(base, descriptors, expected_ids=set(allrows), evidence_ref=refs)
+        with self.assertRaisesRegex(ValueError, "variant identities differ"):
+            extend_adapter(base, descriptors, expected_ids=set(allrows), evidence_ref=refs,
+                           unresolved_client_candidates={130:("a"*64,)})
+        hashes = tuple(c["sha256"] for r in comparisons if r["floor"]==130 for c in r["copies"])
+        candidate = extend_adapter(base, descriptors, expected_ids=set(allrows), evidence_ref=refs,
+                                   unresolved_client_candidates={130:hashes})
+        self.assertEqual(len(candidate.topology.maps),952)
+        self.assertEqual(len(base.topology.maps),826)
+        self.assertEqual(set(ext.unresolved_by_floor),{130})
+        self.assertFalse(candidate.runtime.base.extension.unresolved_by_floor)
+        self.assertEqual(candidate.topology.legacy_warps,base.topology.legacy_warps)
+        self.assertEqual(candidate.topology.maps[130].provenance.evidence_refs,refs[130])
