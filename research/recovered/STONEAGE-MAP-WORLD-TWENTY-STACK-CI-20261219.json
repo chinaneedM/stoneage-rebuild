@@ -1,0 +1,221 @@
+{
+  "schema": "stoneage.map-world.twenty-stack-ci-receipt.r1",
+  "source_head": "d9e8beda970f1215bfd6bf2bbe1721832e6c260b",
+  "source_tree": "0a1cce62f0e15a60afa6317ef04ec0bf03725a8d",
+  "run_id": 50489840163,
+  "job_id": 155789852961,
+  "checks_passed": 7,
+  "result": {
+    "actual_arrivals": [],
+    "actual_stack_constructed": true,
+    "base_count": 826,
+    "birth_seeds_verified": 4,
+    "candidate_count": 846,
+    "collision_routes_closed": true,
+    "held": [],
+    "old_maps_and_warps_unchanged": true,
+    "production_bootstrap_changed": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "allowed": 27,
+        "blocked": 37,
+        "floor": 40,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "floor": 5576,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "floor": 5580,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "floor": 5582,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "floor": 7425,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "floor": 7451,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "floor": 7453,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 35,
+        "blocked": 29,
+        "floor": 7454,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 17,
+        "blocked": 47,
+        "floor": 8016,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 1,
+        "blocked": 63,
+        "floor": 8025,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 40,
+        "blocked": 24,
+        "floor": 9032,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 18,
+        "blocked": 46,
+        "floor": 30607,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_SERVER_COLLISION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "floor": 30689,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 29,
+        "blocked": 35,
+        "floor": 60033,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 23,
+        "blocked": 41,
+        "floor": 60034,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 0,
+        "blocked": 64,
+        "floor": 60047,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 17,
+        "blocked": 47,
+        "floor": 60301,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 32,
+        "blocked": 32,
+        "floor": 60312,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 64,
+        "blocked": 0,
+        "floor": 60338,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      },
+      {
+        "allowed": 13,
+        "blocked": 51,
+        "floor": 60343,
+        "full_DAT_planes": true,
+        "source_kind": "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"
+      }
+    ],
+    "schema": "stoneage.map-world.twenty-stack-extension.r1",
+    "source_policy_audit": [
+      {
+        "copies": [
+          {
+            "geometry": [
+              100,
+              100
+            ],
+            "object_diff_cells": 1245,
+            "path": "EDEN/edenporu/5576",
+            "sha256": "50909ef9af12df3d90926bcca4698f9e4dccd4f0a5d305a017442ecb0611a1d4",
+            "tile_diff_cells": 7949,
+            "valid": true
+          }
+        ],
+        "decision": "CLIENT_DAT_EXPLICIT_SERVER_VARIANT_PRESERVED",
+        "floor": 5576
+      },
+      {
+        "copies": [
+          {
+            "geometry": [
+              100,
+              100
+            ],
+            "object_diff_cells": 3,
+            "path": "EDEN/edenporu/5582",
+            "sha256": "faa67a1e7a97ff737cb5144d41b00ce9fc864034bc23c6aa2047e3793c1071a5",
+            "tile_diff_cells": 16,
+            "valid": true
+          }
+        ],
+        "decision": "CLIENT_DAT_EXPLICIT_SERVER_VARIANT_PRESERVED",
+        "floor": 5582
+      },
+      {
+        "copies": [],
+        "decision": "CLIENT_DAT_NO_VALID_SERVER",
+        "floor": 7451
+      },
+      {
+        "copies": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "object_diff_cells": 0,
+            "path": "king/30689",
+            "sha256": "fcea6306a3948d08c3fd75945cd4e7c5a13dfebb573d841ef3c68fc74b25a89c",
+            "tile_diff_cells": 3,
+            "valid": true
+          }
+        ],
+        "decision": "CLIENT_DAT_EXPLICIT_SERVER_VARIANT_PRESERVED",
+        "floor": 30689
+      }
+    ]
+  }
+}
