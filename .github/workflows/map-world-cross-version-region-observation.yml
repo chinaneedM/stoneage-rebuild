@@ -1,0 +1,57 @@
+name: MAP World cross-version region observation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_cross_version_region_observation.py'
+      - 'tests/test_stoneage_map_world_cross_version_region_observation.py'
+      - '.github/workflows/map-world-cross-version-region-observation.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [tw85, dec2003]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest tests.test_stoneage_map_world_cross_version_region_observation
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq msitools 7zip unar
+      - name: Recover pinned TW85 carrier without executing installer
+        run: python -m tools.stoneage_wayi85_sixpart_acquisition --work /tmp/tw85-map --output /tmp/tw85-map-acquisition.json
+      - name: Recover exact December 2003 archived map package without execution
+        if: matrix.scope == 'dec2003'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dec-map/out
+          python - <<'PY'
+          import hashlib,urllib.request,time
+          from pathlib import Path
+          url='https://web.archive.org/web/20031210092426id_/http://www.wuxitianlong.com:80/sa/map.exe'
+          p=Path('/tmp/dec-map/map.exe')
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'stoneage-rebuild-archaeology/1.0'}),timeout=90) as r,p.open('wb') as f:
+                      while chunk:=r.read(1048576): f.write(chunk)
+                  break
+              except (OSError,TimeoutError):
+                  p.unlink(missing_ok=True)
+                  if attempt==2: raise
+                  time.sleep(5*(attempt+1))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='5f7f58e0d26d596e926a7d551d7c24e8a9a27824d5bdc53be3955b19b0e13abc'
+          PY
+          if ! 7z x -y -o/tmp/dec-map/out /tmp/dec-map/map.exe >/dev/null 2>&1; then
+            rm -rf /tmp/dec-map/out; mkdir -p /tmp/dec-map/out
+            unar -f -o /tmp/dec-map/out /tmp/dec-map/map.exe >/dev/null
+          fi
+      - name: Exercise existing engine region contract and reference viewport/neighbor checks
+        run: python -m tools.stoneage_map_world_cross_version_region_observation --tw85 '/tmp/tw85-map/msi-client/Program Files/WAYI/石器時代 魔域大冒險' --dec-root /tmp/dec-map/out --dec-carrier /tmp/dec-map/map.exe --scope ${{ matrix.scope }}
+      - name: Remove temporary proprietary inputs
+        if: always()
+        run: rm -rf /tmp/tw85-map /tmp/dec-map /tmp/tw85-map-acquisition.json
