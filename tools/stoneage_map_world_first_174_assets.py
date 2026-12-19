@@ -24,6 +24,8 @@ from tools.stoneage_server_static_map import parse_ls2map
 
 ROOT=Path(__file__).resolve().parents[1]
 SCHEMA="stoneage.map-world.first-174-private-assets.r1"
+# Independent source replay: run 50507720515, job 155844883162.
+ACCEPTED_MANIFEST_SHA256="096d3c8c9f540981a8d6887393d229ba94a9dbaa2cb8d6df2229e91a9435a538"
 PINS={
     "TWENTY-VISUAL":("987ebf4d38ab2ed6384d8250efad2ab758956ea2",5,155777627359),
     "FIVE-RESIDUAL-VISUAL":("f58eb264f842beb7224d6ca83c46cf23ee66534e",5,155826518626),
@@ -101,7 +103,7 @@ def sources(rows,client,server):
 
 
 class First174Assets:
-    def __init__(self,path,expected_manifest_sha256):
+    def __init__(self,path,expected_manifest_sha256=ACCEPTED_MANIFEST_SHA256):
         self.archive=zipfile.ZipFile(path)
         try:
             raw=self.archive.read("manifest.json")
@@ -185,12 +187,14 @@ def export(client,server,adrn,real,palette,output,*,tw85_client_root=None):
         layouts=layouts,records={str(k):{**{f:r[f] for f in ("width","height","xoff","yoff",
              "indices_sha256","candidate_png_sha256")},"later_PC_fallback":k in late}
              for k,r in sorted(records.items())})
-    raw=canonical(manifest);sha=digest(raw);created=False
+    raw=canonical(manifest);sha=digest(raw)
+    require(sha==ACCEPTED_MANIFEST_SHA256,"accepted manifest replay changed")
+    created=False
     try:
         with zipfile.ZipFile(output,"x",compression=zipfile.ZIP_DEFLATED) as pack:
             created=True;pack.writestr("manifest.json",raw)
             for k in sorted(pngs):pack.writestr(f"tiles/{k}.png",pngs[k])
-        with First174Assets(output,sha) as pack:
+        with First174Assets(output) as pack:
             require(pack.verify_all()==len(wanted),"all indexed PNG readback")
     except BaseException:
         if created:output.unlink(missing_ok=True)

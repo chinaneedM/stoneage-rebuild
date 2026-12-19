@@ -19,6 +19,6 @@ class First174AssetsTests(TestCase):
             raw=canonical({"schema":"wrong"})
             with ZipFile(p,"w") as pack:pack.writestr("manifest.json",raw)
             with self.assertRaisesRegex(ValueError,"trusted manifest hash mismatch"):
-                First174Assets(p,"0"*64)
+                First174Assets(p)
             with self.assertRaisesRegex(ValueError,"manifest source identity"):
                 First174Assets(p,digest(raw))
