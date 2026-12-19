@@ -1,0 +1,3 @@
+# 2026-12-20 | Ordinary continuation from verified free floor6000 arrival
+
+Main 06f407806570a66c1c0ecdee1ccdbcd53f2c54ea; #1085 9/9 accepted five original directed edges in explicit isolated1067 mode. #1084 actual job155896569085 proved genuine free landing (6000,32,68) and reciprocal return. Reuse newly generated arrival save, fork actual movement to all five original direct ordinary child floors400/6004/6005/6006/6009, collision-constrained planning and actual independent replay/disk reopen. Report bounded failures without inventing connections. This is new free-path evidence, not a claim that every target was previously unknown. No paid transport fixture, new edge, artificial relocation or default topology mutation. CI pending.
