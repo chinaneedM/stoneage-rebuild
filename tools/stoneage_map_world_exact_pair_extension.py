@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import tempfile
 from tools.stoneage_map_world_missing_floor_audit import pinned
-from tools.stoneage_map_world_regional_transport_frontier import ROOT
+ROOT=Path(__file__).resolve().parents[1]
 from tools.stoneage_map08_private_dat_batch import extract
 from tools.stoneage_private_scene_source_r2 import qualify_carrier
 from tools.stoneage_dat_probe import parse_dat
@@ -61,6 +61,7 @@ def extend_adapter(base, rows):
     raw=dict(base.profile.raw)
     world=dict(raw["world"])
     world["materializable_floor_count"]=828
+    world["full_materializable_world_closed"]=False
     world["remaining_unreachable_floor_count"]=base.profile.remaining_unreachable_floor_count+2
     raw["world"]=world
     profile=replace(base.profile,materializable_floor_count=828,
