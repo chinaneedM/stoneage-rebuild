@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from tools.stoneage_map_world_start import facade_from_stack
 from tools.stoneage_map_world_desktop import SAVE_KEY
+from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata
 from tools.stoneage_map_world_combined_expansion_assets import open_bridge,replay
 from tools.stoneage_map_world_947_stack_candidate import run as stack_run
 
@@ -81,6 +82,8 @@ def run(bundle,client,npc,server,setup,mapset,adrn,real,palette,*,tw85_client_ro
                              include_residual_client=True,owner_direct=True,
                              inspect_stack=lambda stack:inspect_owner(stack,bridge,npc))
         result["desktop_runtime_metadata_reads"]=metadata_rows(root,paths)
+        if result["desktop_runtime_metadata_reads"]!=expansion_metadata(root):
+            raise ValueError("actual desktop metadata closure drift")
         return result
 
 

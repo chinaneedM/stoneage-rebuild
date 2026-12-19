@@ -49,3 +49,21 @@ class ExpansionOwnerLayoutTests(TestCase):
             root=Path(tmp);(root/"expansion").mkdir()
             with self.assertRaisesRegex(ValueError,"missing or escaped"):
                 resolve_expansion_bundle(root)
+
+    def test_fixed_arguments_are_explicit_and_complete(self):
+        from types import SimpleNamespace
+        from tools.stoneage_map_world_start import resolve_expansion_arguments
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            target=root/"expansion";target.mkdir()
+            for name in EXPANSION_FILES.values():
+                (target/name).write_bytes(b"fixture")
+            a=SimpleNamespace(expansion_1067=True,expansion_carrier=None,expansion_first=None,expansion_residual=None)
+            resolve_expansion_arguments(a,root)
+            self.assertEqual(a.expansion_first,target.resolve()/"first-174.zip")
+            a.expansion_residual=None
+            with self.assertRaisesRegex(ValueError,"全部指定"):
+                resolve_expansion_arguments(a,root)
+            a.expansion_1067=False
+            resolve_expansion_arguments(a,root)
+            self.assertIsNone(a.expansion_residual)

@@ -47,6 +47,21 @@ def expansion_saves():
     return default_saves().with_name("map-expansion-1067-r2")
 
 
+def resolve_expansion_arguments(a,bundle):
+    if not getattr(a,"expansion_1067",False):
+        return
+    keys=("expansion_carrier","expansion_first","expansion_residual")
+    supplied=[getattr(a,k,None) is not None for k in keys]
+    if any(supplied) and not all(supplied):
+        raise ValueError("扩展资源须全部指定，或使用固定目录")
+    if not any(supplied):
+        if bundle is None:
+            raise ValueError("请指定完整运行包或全部扩展资源")
+        from tools.stoneage_map_world_expansion_owner_layout import resolve_expansion_bundle
+        for k,v in resolve_expansion_bundle(bundle).items():
+            setattr(a,k,v)
+
+
 def configure_expansion(a):
     selected=bool(getattr(a,"expansion_1067",False))
     resources=tuple(getattr(a,k,None) for k in ("expansion_carrier","expansion_first","expansion_residual"))
@@ -182,8 +197,9 @@ def main():
     viewport=None
     expansion=None
     try:
-        isolated=configure_expansion(a)
         bundle=a.bundle or default_bundle()
+        resolve_expansion_arguments(a,bundle)
+        isolated=configure_expansion(a)
         if bundle is not None:
             if any(getattr(a,k) is not None for k in (*REQUIRED_DIRS,*REQUIRED_FILES,*LEGACY_FILES,*COMBINED_FILES,*OPTIONAL_FILES)):
                 raise ValueError("运行包模式不能同时指定独立资源路径")

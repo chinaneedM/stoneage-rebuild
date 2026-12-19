@@ -42,6 +42,35 @@ def frozen_selftest(receipt):
                 private_pixels_loaded=False,original_client_executed=False)
     Path(receipt).write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
 
+def frozen_expansion_selftest(receipt):
+    assert getattr(sys,"frozen",False)
+    from types import SimpleNamespace
+    from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata
+    from tools.stoneage_map_world_947_stack_candidate import load_candidate_data, load_five
+    from tools.stoneage_map_world_1067_stack_candidate import load_client_candidates
+    from tools.stoneage_map_world_1000_stack_candidate import load_server_rows
+    from tools.stoneage_map_world_expansion_owner_layout import EXPANSION_FILES
+    from tools.stoneage_map_world_start import resolve_expansion_arguments
+    rows=expansion_metadata()
+    selected,_,_=load_candidate_data()
+    five,_=load_five()
+    residual,_,_=load_client_candidates()
+    server=load_server_rows(include_mixed=True)
+    assert len(selected)==121 and len(five)==5 and len(residual)==50 and len(server)==65
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)
+        (p/"expansion").mkdir()
+        for name in EXPANSION_FILES.values():
+            (p/"expansion"/name).write_bytes(b"layout fixture only")
+        a=SimpleNamespace(expansion_1067=True,expansion_carrier=None,expansion_first=None,expansion_residual=None)
+        resolve_expansion_arguments(a,p)
+        assert all(getattr(a,k)==p.resolve()/"expansion"/v for k,v in EXPANSION_FILES.items())
+    result=dict(frozen=True,metadata_files=len(rows),metadata_bytes=sum(r["bytes"] for r in rows.values()),
+                candidate_DAT=len(selected)+len(five)+len(residual),candidate_LS2MAP=len(server),
+                fixed_expansion_paths=True,private_pixels_loaded=False,actual_expanded_gui=False)
+    Path(receipt).write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
+
+
 def verify_maps(argv):
     import argparse
     from datetime import datetime, timezone
@@ -69,6 +98,9 @@ def verify_maps(argv):
 def main():
     if sys.argv[1:2]==["--verify-maps"]:
         return verify_maps(sys.argv[2:])
+    if sys.argv[1:2]==["--expansion-selftest"]:
+        if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
+        frozen_expansion_selftest(sys.argv[2]);return 0
     if sys.argv[1:2]==["--portable-selftest"]:
         if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
         frozen_selftest(sys.argv[2]);return 0
