@@ -57,6 +57,15 @@ class ControlApproachTests(TestCase):
         rec[7] = [3,8,3,8]
         self.assertIsNone(control.active_point([block], *args))
 
+    def test_only_bounded_failures_retry_once_per_location(self):
+        starts = {"a":P(200,5,1), "b":P(200,5,1), "c":P(200,5,2), "d":P(200,5,3)}
+        rows = [dict(origin_scope="ORDINARY", attempts=[
+            dict(origin_save=k, status="PLANNING_BOUND_REACHED" if k != "d" else "REPLAY_REFUSED")])
+                for k in starts]
+        rows.append(dict(origin_scope="REGIONAL_REFERENCE", attempts=[
+            dict(origin_save="other", status="PLANNING_BOUND_REACHED")]))
+        self.assertEqual(control.bounded_retry_keys(rows, starts), ["a","c"])
+
     def test_distinct_spawn_and_grant_are_not_interchangeable(self):
         entries = char_index()["create_rows"]
         grouped, _ = control.related_blocks(control.exchange_index())
