@@ -66,6 +66,12 @@ class ControlApproachTests(TestCase):
             dict(origin_save="other", status="PLANNING_BOUND_REACHED")]))
         self.assertEqual(control.bounded_retry_keys(rows, starts), ["a","c"])
 
+    def test_retry_whitelist_only_archived_budget_exhaustion_sites(self):
+        self.assertEqual(control.BOUNDED_RETRY_WARPS, {
+            "genout/wpm_200_73_696", "genout/wpm_200_316_711", "genout/wpm_100_278_325"})
+        self.assertLessEqual(control.BOUNDED_RETRY_WARPS, set(control.EXTRA_WARPS))
+        self.assertNotIn("genout/wpm_811_28_20", control.BOUNDED_RETRY_WARPS)
+
     def test_distinct_spawn_and_grant_are_not_interchangeable(self):
         entries = char_index()["create_rows"]
         grouped, _ = control.related_blocks(control.exchange_index())
