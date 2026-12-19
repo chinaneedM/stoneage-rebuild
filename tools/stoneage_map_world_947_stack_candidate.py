@@ -102,7 +102,9 @@ def load_five():
     return rows, result["server_comparisons"]
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False):
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False):
+    require(not include_residual_server or include_server,"residual server requires server stack")
+    require(not include_residual_client or include_residual_server,"residual client requires residual server stack")
     require(not include_server or include_five,"server candidate requires 952 DAT stack")
     qualify_carrier(bundle)
     selected,extra,hitrows=load_candidate_data()
@@ -139,6 +141,20 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         # 130 is the sole pre-existing unresolved supplemental server floor.
         # Both original server copies remain preserved, not selected.
         unresolved_candidates = {130:policy[130]}
+    prior_ids=set(selected)
+    if include_residual_client:
+        from tools.stoneage_map_world_1067_stack_candidate import load_client_candidates,VISUAL,COLLISION
+        residual,newextra,newhits=load_client_candidates()
+        require(not set(residual)&set(selected),"residual DAT overlap")
+        from tools.stoneage_map_world_inventory_audit import dat_inventory
+        dat,_,_,_=dat_inventory()
+        paths={p.name.casefold():p for p in client.iterdir() if p.is_file()}
+        for f,r in residual.items():
+            name=f"{f}.dat"; raw=paths[name].read_bytes()
+            require((len(raw),sha256(raw).hexdigest())==dat[f][:2],"residual DAT identity")
+            pins[name]=dat[f][:2];original[name]=raw
+        selected.update(residual);extra.update(newextra);hitrows.update(newhits)
+        evidence.update({f:(VISUAL,COLLISION) for f in residual})
     servers=set(SERVER_FLOORS)|extra_server
     expected=set(selected)
     npc_counts,warp_counts=_npc_floor_counts(npc,expected)
@@ -161,7 +177,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
     server_rows={}
     if include_server:
         from tools.stoneage_map_world_1000_stack_candidate import load_server_rows, extend_server_adapter
-        server_rows=load_server_rows()
+        server_rows=load_server_rows(include_mixed=include_residual_server)
         candidate=extend_server_adapter(candidate,server_rows)
     with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
         root=Path(tmp)
@@ -177,7 +193,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
             client_dat_dir=root,npc_dir=npc,setup=setup,server_map_root=server,mapset_path=mapset,
             client_adrn_path=adrn,client_dat_source_policy=policy,supplemental_floor_attrs=extra)
         require(s.collision_router.floor_ids==frozenset(candidate.topology.maps) and
-                len(candidate.topology.maps)==(1000 if include_server else 952 if include_five else 947),"stack closure")
+                len(candidate.topology.maps)==(1067 if include_residual_client else 1017 if include_residual_server else 1000 if include_server else 952 if include_five else 947),"stack closure")
         require(s.client_collision_provider.collision_profile.by_map_number==
                 _profile_from_recovered25_adrn(adrn).by_map_number,"original collision metadata changed")
         out=[]
@@ -223,7 +239,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         server_out=[]
         if include_server:
             from tools.stoneage_map_world_1000_stack_candidate import verify_server_stack, verify_prior_dat_rows
-            verify_prior_dat_rows(out)
+            verify_prior_dat_rows([r for r in out if r['floor'] in prior_ids])
             server_out=verify_server_stack(s,server_rows,server)
         births=[s.fresh_start_factory.create_fresh_start(candidate.profile,n) for n in range(1,5)]
         require([b.position for b in births]==list(base.hometown_positions().values()),"birth regression")
@@ -241,6 +257,14 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
                       region_evidence_bindings_verified=len(evidence)+len(server_rows),
                       server_only_rows=server_out,prior_952_DAT_rows_replayed=True,
                       server_event_planes_fabricated=False)
+    if include_residual_server:
+        result.update(schema=("stoneage.map-world.1067-stack-candidate.r1" if include_residual_client
+                              else "stoneage.map-world.1017-stack-candidate.r1"),
+                      candidate_count=1067 if include_residual_client else 1017,
+                      residual_server_count=17,residual_client_count=50 if include_residual_client else 0,
+                      floor147_selected_variant=None,
+                      residual_client_original_native_collision_proof=False,
+                      residual_client_cn50_physical_recheck_pending=include_residual_client)
     return result
 
 
@@ -250,5 +274,7 @@ if __name__=="__main__":
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--include-five",action="store_true")
     p.add_argument("--include-server",action="store_true")
+    p.add_argument("--include-residual-server",action="store_true")
+    p.add_argument("--include-residual-client",action="store_true")
     a=p.parse_args()
-    print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,include_five=a.include_five,include_server=a.include_server),sort_keys=True))
+    print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,include_five=a.include_five,include_server=a.include_server,include_residual_server=a.include_residual_server,include_residual_client=a.include_residual_client),sort_keys=True))
