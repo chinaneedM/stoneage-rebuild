@@ -130,3 +130,36 @@ class RegionalAccessTests(unittest.TestCase):
                 (root / fn).write_bytes(b"altered")
                 with self.assertRaisesRegex(ValueError, "file identity"):
                     access.village_site(root)
+
+    def test_floor40_approaches_keep_origin_scopes_and_hold_event_overlap(self):
+        sites = [P(f, x, y) for f, x, y, *_ in access.FLOOR40_SITES]
+        ordinary = {"a": P(31401, 90, 27), "duplicate": P(31401, 90, 27),
+                    "wrong_scope": P(31301, 9, 103)}
+        regional = {"ref": P(31301, 8, 103), "wrong_scope": P(31501, 33, 2)}
+        facade = N(coordinator=N(topology=N(is_valid_position=lambda p: True,
+                                               active_warp_at=lambda p: None)),
+                   continue_game=lambda key: key)
+        with patch.object(access, "floor40_source_receipt", return_value=access.FLOOR40_SHA), \
+             patch.object(access, "approach", return_value={"status": "NO_VERIFIED_APPROACH"}) as walk:
+            row = access.verify_floor40_approaches(facade, None, ordinary, regional, "paid", None, set())
+        self.assertEqual([x["status"] for x in row["sites"]], [
+            "NO_VERIFIED_APPROACH", "NO_VERIFIED_ORIGIN", "NO_VERIFIED_APPROACH", "HELD_EVENT_OVERLAP"])
+        self.assertEqual(walk.call_count, 2)
+        first, second = [c.args for c in walk.call_args_list]
+        self.assertEqual(first[2], {"a": ordinary["a"]})
+        self.assertEqual(first[3], "a")
+        self.assertEqual(second[2], {"ref": regional["ref"]})
+        self.assertEqual(second[3], "paid")
+        self.assertEqual(first[5], set(sites))
+        self.assertEqual(row["newly_verified_floor_ids"], [])
+        self.assertFalse(row["floor40_entry_verified"])
+        self.assertFalse(row["native_return_verified"])
+
+    def test_floor40_rejects_activated_source(self):
+        facade = N(coordinator=N(topology=N(is_valid_position=lambda p: True,
+                                               active_warp_at=lambda p: object())))
+        with patch.object(access, "floor40_source_receipt", return_value=access.FLOOR40_SHA), \
+             patch.object(access, "approach") as walk:
+            with self.assertRaisesRegex(ValueError, "no longer quarantined"):
+                access.verify_floor40_approaches(facade, None, {}, {}, None, None, set())
+        walk.assert_not_called()
