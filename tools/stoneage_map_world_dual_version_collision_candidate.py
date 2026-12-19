@@ -32,9 +32,14 @@ def consensus(catalog,actual):
         if row["status"]!="CROSS_VERSION_EFFECTIVE_ALIAS_CANDIDATE":
             continue
         k=row["alias"];a=row["effective_collision_record"];rd=row["adrn_record"]
-        b=later[k];c=pixels[k]
+        b=later.get(k)
+        if b is None:
+            continue
         if (rd["attr_sha256"]!=b["attr_sha256"] or rd["rd_block_sha256"]!=b["rd_sha256"]
                 or any(a[key]!=b[key] for key in ("atari_x","atari_y","hit_raw"))):
+            continue
+        c=pixels.get(k)
+        if c is None:
             continue
         require(c["exact_repair_native_match"] and c["decode_status"]=="strict" and
                 c["indexed_png_readback"] and c["attr_sha256"]==b["attr_sha256"] and
