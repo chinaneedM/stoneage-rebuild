@@ -1,0 +1,3 @@
+# 2026-12-20 | Three remaining blocked ordinary components
+
+Main 06f407806570a66c1c0ecdee1ccdbcd53f2c54ea; #1085 accepted, #1086 actual 6000 continuation pending. Accepted #1084 job155896569085 ordinary baseline graph223/actual193, 30 missing floors across three gateway groups811->800 (11),851->840 (11),20301->20302 (8). Preserve six failed actual-origin rows as derived metadata. Full1067 stack static screen compares collision-only and active-portal-masked directed components, exact source coordinates, event and map payload identities. No mutation, synthetic player or native semantics claim. Distinguishes collision disconnection from intervening portals or discrepancy with prior actual movement. CI pending.
