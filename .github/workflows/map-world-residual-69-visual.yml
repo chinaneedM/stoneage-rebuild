@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_residual_69_visual.py'
+      - 'tools/stoneage_map_world_residual_private_assets.py'
+      - 'tests/test_stoneage_map_world_residual_private_assets.py'
       - 'tests/test_stoneage_map_world_residual_69_visual.py'
       - '.github/workflows/map-world-residual-69-visual.yml'
       - 'research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-69-VISUAL-SOURCE-SEED-20261219.json'
@@ -18,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
-      - run: python -m unittest tests.test_stoneage_map_world_residual_69_visual
+      - run: python -m unittest tests.test_stoneage_map_world_residual_69_visual tests.test_stoneage_map_world_residual_private_assets
       - run: sudo apt-get update && sudo apt-get install -y unar msitools
       - name: Recover verified preservation bundle
         run: |
@@ -91,4 +93,4 @@ jobs:
           test -n "$S"; test -n "$M"
           D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
           test -n "$D"
-          python -m tools.stoneage_map_world_residual_69_visual --client "$D" --server "$S" --adrn "$A" --real "$R" --palette "$P"
+          python -m tools.stoneage_map_world_residual_private_assets --client "$D" --server "$S" --adrn "$A" --real "$R" --palette "$P"
