@@ -14,6 +14,7 @@ import re
 from tools.stoneage_map_world_947_stack_candidate import run as stack_run
 from tools.stoneage_map_world_inventory_audit import require
 from tools.stoneage_map_world_gate_sources import char_index
+from tools.stoneage_map_world_regional_transport_frontier import WARP, pinned_json
 from tools.stoneage_transport_usage_probe import iter_blocks, magic_kind, template_map
 from tools.stoneage_versioned_world_geometry_probe import _parse_create_geometry
 from tools.stoneage_ordered_runtime_world_topology import load_ordered_materializable_runtime_topology
@@ -54,6 +55,18 @@ def scope(source,target,known,base):
     return "BASE_INTERNAL"
 
 
+def classify_empty_reference(segments):
+    triples=[t for s in segments for t in s["source_warp_coordinate_triples"]]
+    require(not any(t[0]>0 for t in triples),"catalog contains positive target")
+    return dict(category="ZERO_TARGET_ONLY" if triples and all(t==[0,0,0] for t in triples) else
+                "OTHER_NONPOSITIVE_TARGET" if triples else "NO_WARP_TRIPLE",
+                zero_triples=sum(t==[0,0,0] for t in triples),
+                branch_count=len(segments),
+                source_condition_keywords=sorted({k for s in segments for k in s["source_condition_keywords"]}),
+                npcpoint_triples=sum(len(s["source_NPCPOINT_coordinate_triples"]) for s in segments),
+                unparsed_numeric_fields=sorted({k for s in segments for k in s["source_unparsed_numeric_fields"]}))
+
+
 def inspect(stack,npc):
     topology=stack.world_adapter.topology
     known=set(topology.maps)
@@ -75,6 +88,19 @@ def inspect(stack,npc):
             require(pins.get(rel)==digest,"original source identity: "+rel)
             verified[rel]=digest
         return rel,verified[rel]
+    catalog=pinned_json(WARP)
+    catalog_refs={}
+    segments=defaultdict(list)
+    for v in catalog["source_control_segments"]:
+        segments[v["script_path"]].append(v)
+    for v in catalog["source_create_references"]:
+        key=(v["source_create_path"],v["source_create_brace_ordinal"],v["original_source_script_path"])
+        require(key not in catalog_refs,"duplicate original reference")
+        catalog_refs[key]=v
+    expected={key for key in catalog_refs if not any(t[0]>0 for s in segments[key[2]] for t in s["source_warp_coordinate_triples"])}
+    require(len(catalog_refs)==202 and len(expected)==22,"original unresolved catalog extent")
+    unresolved_rows=[]
+    observed_empty=set()
     floors=set()
     refs=Counter()
     unresolved=Counter()
@@ -116,6 +142,20 @@ def inspect(stack,npc):
                 targets=literal_targets(kind,data)
                 if not targets:
                     unresolved["NO_RECOGNIZED_LITERAL_"+kind.decode("ascii")]+=1
+                    if kind==b"warpman":
+                        require(script is not None,"unindexed inline WarpMan reference")
+                        create,cd=identity(path);name,sd=identity(script)
+                        key=(create,ordinal,name)
+                        require(key in expected and key not in observed_empty,"empty reference catalog drift")
+                        old=catalog_refs[key]
+                        require(old["floor_id"]==source and old["source_create_sha256"]==cd
+                                and old["original_source_script_sha256"]==sd
+                                and all(s["original_file_sha256"]==sd for s in segments[name]),
+                                "empty reference source identity")
+                        observed_empty.add(key)
+                        unresolved_rows.append(dict(source_floor=source,create=create,create_ordinal=ordinal,
+                            create_sha256=cd,script=name,script_sha256=sd,
+                            **classify_empty_reference(segments[name])))
                 previous=source
                 for field,target in targets:
                     target_floor=target[0]
@@ -130,6 +170,7 @@ def inspect(stack,npc):
                         create_floor=source,target=list(target),create=create,create_ordinal=ordinal,
                         create_sha256=digest,script=s,script_sha256=sd,
                         custom_scope=custom,status=scope(origin,target_floor,known,base)))
+    require(observed_empty==expected,"22 reference membership drift")
     # Reparse original classic Warp from all observed source floor IDs, including
     # sources excluded from the 1067 materializable inventory.
     _,classic=_parse_create_geometry(npc,floors)
@@ -152,6 +193,11 @@ def inspect(stack,npc):
         nonclassic_frontier_status_counts=dict(Counter(r["status"] for r in rows)),
         original_relevant_files_verified=len(verified),nonclassic_rows=rows,
         dungeon103_nonclassic_incident=related,dungeon103_unmaterialized_classic_incident=classic_related,
+        no_positive_warpman_reference_count=len(unresolved_rows),
+        no_positive_warpman_distinct_files=len({r['script'] for r in unresolved_rows}),
+        no_positive_warpman_categories=dict(Counter(r['category'] for r in unresolved_rows)),
+        no_positive_warpman_rows=unresolved_rows,
+        no_positive_catalog_membership_verified=True,
         literal_scan_only=True,native_route_execution_verified=False,
         custom_routes_admitted=False,new_active_edges=0,actual_arrivals=[],
         production_topology_changed=False)
