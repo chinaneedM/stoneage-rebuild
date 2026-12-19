@@ -134,3 +134,15 @@ class CandidateReceiptTests(TestCase):
                          build_payload_source_plan(dat).supplemental_ls2map_floor_ids,set(rows))
         self.assertNotIn(147,candidate.topology.maps)
         self.assertEqual(len(base.topology.maps),826)
+
+    def test_last_residual_source_partition(self):
+        from tools.stoneage_map_world_1067_stack_candidate import load_client_candidates
+        from tools.stoneage_map_world_1000_stack_candidate import load_server_rows
+        dat,attrs,hits=load_client_candidates()
+        self.assertEqual((len(dat),len(attrs),len(hits)),(50,50,50))
+        self.assertEqual(len(set().union(*(set(v) for v in attrs.values()))),2069)
+        server=load_server_rows(include_mixed=True)
+        self.assertEqual(len(server),65)
+        self.assertEqual(len(set(server)-set(load_server_rows())),17)
+        self.assertNotIn(147,server)
+        self.assertFalse(set(dat)&set(server))
