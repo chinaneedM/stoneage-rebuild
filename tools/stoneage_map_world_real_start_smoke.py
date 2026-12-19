@@ -781,7 +781,9 @@ def main():
     parser.add_argument("--shop-tk", action="store_true", help="exercise a real Tk click on the counter")
     parser.add_argument("--floor40-carrier",type=Path,help="isolated CI-only first ingress from freshly reached ordinary origins")
     parser.add_argument("--floor40-paid-returns",action="store_true",help="test original paid return reference after actual ingress")
+    parser.add_argument("--air-passenger-carrier",type=Path,help="isolated passenger route reference")
     a=parser.parse_args()
+    require(a.air_passenger_carrier is None or a.chatroom_roundtrips,"passenger reference requires actual approaches")
     require(not a.floor40_paid_returns or a.floor40_carrier is not None,"paid returns require actual ingress")
     require(not a.chatroom_roundtrips or a.chatroom_approaches,"chatroom roundtrips require verified approaches")
     require((a.client_real is None)==(a.client_palette is None),"REAL and palette must be paired")
@@ -1238,6 +1240,10 @@ def main():
                 from tools.stoneage_map_world_floor40_first_ingress import verify
                 retained["floor40_actual_ingress"]=verify(a,reopened,facade,a.floor40_carrier,paid_returns=a.floor40_paid_returns)
                 stage("floor40_actual_ingress_complete")
+            if a.air_passenger_carrier is not None:
+                from tools.stoneage_map_world_air_passenger_reference import verify
+                retained["air_passenger_transit_reference"]=verify(a,reopened,a.air_passenger_carrier,retained["airplane_6000_approaches"])
+                stage("air_passenger_transit_reference_complete")
         print(json.dumps(dict(schema="stoneage.map-world-real-start.r13",**counts,
               warp_witnesses=warp_witnesses,npc_witnesses=npc_witnesses,shop_witness=shop_witness,
               whole_world_coverage=coverage,directed_floor_graph=graph,outbound_route_witnesses=outbound_witnesses,
