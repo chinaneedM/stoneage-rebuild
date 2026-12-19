@@ -1,0 +1,19 @@
+name: MAP World fixed owner expansion resource layout
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_expansion_owner_layout.py'
+      - 'tests/test_stoneage_map_world_expansion_owner_layout.py'
+      - '.github/workflows/map-world-expansion-owner-layout.yml'
+permissions:
+  contents: read
+jobs:
+  owner-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
+      - run: python -m unittest tests.test_stoneage_map_world_expansion_owner_layout
