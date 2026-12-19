@@ -104,7 +104,7 @@ def audit(dat, adrn, npc, server, gap):
     if not absent and not conflicts:
         hit = build_client_hit_map(width=w,height=h,tile=t,parts=p,event=e,profile=profile)
     ids,_ = collect_server_map_ids(server)
-    require(40 not in ids, "server map identity changed; reassess")
+    # Header membership does not establish full payload or layer identity.
     _,warps = _parse_create_geometry(npc, {40}|{v[0] for v in INGRESS})
     inbound = {(r.source_floor,r.source_rect[0],r.source_rect[1],r.destination_x,r.destination_y)
                for r in warps if r.destination_floor==40 and r.source_floor!=40
@@ -141,7 +141,7 @@ def audit(dat, adrn, npc, server, gap):
                 landing_geometry=[local_frontier(hit,e,(x,y)) for x,y in sorted({v[3:] for v in INGRESS})] if hit else [],
                 raw_inbound=sorted(inbound), gate_position=[40,*GATE],
                 indexed_gate_target=[30621,25,22], indexed_gate_branch_count=2,
-                matching_server_map=False, native_collision_verified=False,
+                matching_server_header_id=40 in ids, native_collision_verified=False,
                 active_topology_changed=False, new_arrival_ids=[], raw_assets_published=False)
 
 

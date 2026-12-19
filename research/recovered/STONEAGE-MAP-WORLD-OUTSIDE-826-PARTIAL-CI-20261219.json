@@ -1,0 +1,555 @@
+{
+  "schema": "stoneage.map-world.outside-inventory-partial-ci-receipt.r1",
+  "source_head": "8b7f6fdb6ce6572c1cb4a019c9d87fb3b42e4e7b",
+  "source_tree": "ea1cc33f850f1503ea489e681c13fa7f1435ebe1",
+  "run_id": 50483374752,
+  "job_id": 155770084405,
+  "checks_passed": 4,
+  "unit_tests_passed": 138,
+  "real_source_workflow_conclusion": "failure",
+  "failure_stage": "floor40 prior no-server-ID assertion contradicted by actual LS2MAP header index",
+  "qualification": {
+    "active_topology_changed": false,
+    "actual_arrival_ids": [],
+    "base_visual_aliases_metadata_only": true,
+    "candidate_blob": "ff4d96ce881b409044f054eda83c80b58d1f7886",
+    "client_collision_candidates": 19,
+    "collision_semantics": "RECOVERED25_DESCENDANT_STABLE_CLIENT_HITMAP_R1",
+    "gap_aliases_readback": 78,
+    "native_collision_verified": false,
+    "old_inventory": 826,
+    "original_dat_verified": 19,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "cells": 400,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 399,
+          "3": 1
+        },
+        "floor": 40,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 178,
+          "1": 222
+        },
+        "hit_sha256": "3690359df29efdca9f478e8dd9bdb8f9b0013ae4d60faf0c87cbfb847f3d26be",
+        "indexed_noncustom_create_count": 5,
+        "matching_server_map": true,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 10000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 9980,
+          "2": 14,
+          "3": 6
+        },
+        "floor": 5576,
+        "geometry": [
+          100,
+          100
+        ],
+        "hit_counts": {
+          "0": 8808,
+          "1": 1191,
+          "2": 1
+        },
+        "hit_sha256": "bcc5b3da1c087cfeacfb01fbd6b996fcb3b3044c518053b80d62f028c7fdac2e",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": true,
+        "missing_visual_aliases": [
+          13540
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 10000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 9999,
+          "3": 1
+        },
+        "floor": 5580,
+        "geometry": [
+          100,
+          100
+        ],
+        "hit_counts": {
+          "0": 5844,
+          "1": 4155,
+          "2": 1
+        },
+        "hit_sha256": "11be4ed627c0cd223c06eb10c299ab084a3594debca23b80503b2beda5ee662e",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": true,
+        "missing_visual_aliases": [
+          13540
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 10000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 9998,
+          "2": 1,
+          "3": 1
+        },
+        "floor": 5582,
+        "geometry": [
+          100,
+          100
+        ],
+        "hit_counts": {
+          "0": 5859,
+          "1": 4140,
+          "2": 1
+        },
+        "hit_sha256": "436b5adbe1ca0eed353e09546d38a4b1fff2b35185675ff948b9160a5d573ce4",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": true,
+        "missing_visual_aliases": [
+          13540
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 1200,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 1198,
+          "3": 2
+        },
+        "floor": 7425,
+        "geometry": [
+          40,
+          30
+        ],
+        "hit_counts": {
+          "0": 219,
+          "1": 981
+        },
+        "hit_sha256": "d980d7101e631124baabd305398cf1aaae6d212be1ee439147f19e33d59d436c",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 225,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 223,
+          "3": 2
+        },
+        "floor": 7453,
+        "geometry": [
+          15,
+          15
+        ],
+        "hit_counts": {
+          "0": 122,
+          "1": 103
+        },
+        "hit_sha256": "ac8244cd86c083d819aa92f1af07462d8f4b3368d7c92e6ee0788b4c19e13b74",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 225,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 222,
+          "2": 1,
+          "3": 2
+        },
+        "floor": 7454,
+        "geometry": [
+          15,
+          15
+        ],
+        "hit_counts": {
+          "0": 107,
+          "1": 118
+        },
+        "hit_sha256": "c67268b7bf7ad22dd0211bb19da3621c8c9ae7bc0d55f8c4e4e5c4a151cc3f36",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 3600,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3598,
+          "3": 2
+        },
+        "floor": 8016,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 1228,
+          "1": 2372
+        },
+        "hit_sha256": "cd6fb10177d14e59445d3b9072e30c16ad9280bf9d115144308cb9e79bebf1d4",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 2500,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 2498,
+          "3": 2
+        },
+        "floor": 8025,
+        "geometry": [
+          50,
+          50
+        ],
+        "hit_counts": {
+          "0": 634,
+          "1": 1866
+        },
+        "hit_sha256": "9b95585f0122fbd96eb291fbd5ebb0c35fc47f674be128f8a7225b7ae654b305",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [
+          14640,
+          14643
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 3600,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3600
+        },
+        "floor": 9032,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 3023,
+          "1": 577
+        },
+        "hit_sha256": "b6d472f5ac15ae6d15abcc63b7521f8b9e35cb9184301223a7b2a88e05955b31",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 375,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [],
+        "event_low_counts": {
+          "0": 374,
+          "3": 1
+        },
+        "floor": 30607,
+        "geometry": [
+          15,
+          25
+        ],
+        "hit_counts": {
+          "0": 102,
+          "1": 273
+        },
+        "hit_sha256": "de919c7bc050dd704683e0320dd45f2a9c7e83793fa87b24e2138093c7edc044",
+        "indexed_noncustom_create_count": 2,
+        "matching_server_map": true,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 3600,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3567,
+          "2": 1,
+          "3": 32
+        },
+        "floor": 30689,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 1107,
+          "1": 2493
+        },
+        "hit_sha256": "8346b325440a672ba66f9711124da1b9345a072bcedb4e81a3bd472acbf4bcae",
+        "indexed_noncustom_create_count": 33,
+        "matching_server_map": true,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 625,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 623,
+          "2": 1,
+          "3": 1
+        },
+        "floor": 60033,
+        "geometry": [
+          25,
+          25
+        ],
+        "hit_counts": {
+          "0": 271,
+          "1": 354
+        },
+        "hit_sha256": "7d1ee539b900c782d3bad995c7333c70177305fda67b21bcb3b9c94753e1a6d3",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 625,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 625
+        },
+        "floor": 60034,
+        "geometry": [
+          25,
+          25
+        ],
+        "hit_counts": {
+          "0": 271,
+          "1": 354
+        },
+        "hit_sha256": "d6d594f051114e385d4c35a2b38b792bc8436d4e87a573efc7077fd5bc3bd346",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 4800,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 4800
+        },
+        "floor": 60047,
+        "geometry": [
+          80,
+          60
+        ],
+        "hit_counts": {
+          "0": 1402,
+          "1": 3398
+        },
+        "hit_sha256": "0aa7a09cfbe526c920147143f2a8def582d17090a1067d9517e8c8433b807b5d",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 4000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3996,
+          "3": 4
+        },
+        "floor": 60301,
+        "geometry": [
+          100,
+          40
+        ],
+        "hit_counts": {
+          "0": 1203,
+          "1": 2797
+        },
+        "hit_sha256": "85cb716236f42412d92beeb456168f3222a9b47c4e21959a585b7b97db481d7d",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [
+          10161,
+          10162
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 1200,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [],
+        "event_low_counts": {
+          "0": 1198,
+          "2": 1,
+          "3": 1
+        },
+        "floor": 60312,
+        "geometry": [
+          30,
+          40
+        ],
+        "hit_counts": {
+          "0": 731,
+          "1": 469
+        },
+        "hit_sha256": "44acbbcb19b3cb55f40a8512a4406e1d25216efd80dac1077382a20afca26402",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 2500,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 2498,
+          "3": 2
+        },
+        "floor": 60338,
+        "geometry": [
+          50,
+          50
+        ],
+        "hit_counts": {
+          "0": 815,
+          "1": 1685
+        },
+        "hit_sha256": "0738bdc5504217fab42722c22cdee60e6f382f4b6fb8a6b3efcfcd4fe0dbf7c6",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 1200,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [],
+        "event_low_counts": {
+          "0": 1199,
+          "3": 1
+        },
+        "floor": 60343,
+        "geometry": [
+          30,
+          40
+        ],
+        "hit_counts": {
+          "0": 514,
+          "1": 686
+        },
+        "hit_sha256": "93e866a811c3bdfb2357ab9d54bf1405d348207db47e061c4e8425b1f7f44a7e",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      }
+    ],
+    "schema": "stoneage.map-world.outside-inventory-qualification.r1",
+    "server_map_matches": 6,
+    "source_bundle_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "visual_inventory_covered": 14
+  }
+}

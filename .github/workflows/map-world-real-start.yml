@@ -187,7 +187,7 @@ jobs:
           xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips
           python -m tools.stoneage_map_world_gap_assets --adrn "$A" --real "$R" --palette "$P" --output /tmp/sa25/world-gap-private.zip --include-equivalent
           python -m pip install libarchive-c==5.3
-          python -m tools.stoneage_map_world_outside_inventory --bundle /tmp/sa25/bundle.rar --adrn "$A" --npc "$N" --server "$S" --gap /tmp/sa25/world-gap-private.zip
+          python -m tools.stoneage_map_world_outside_inventory --bundle /tmp/sa25/bundle.rar --adrn "$A" --npc "$N" --server "$S" --gap /tmp/sa25/world-gap-private.zip --mapset "$M" --real "$R" --palette "$P"
           rm /tmp/sa25/world-gap-private.zip
       - name: Screen exact same-carrier compiled shop slots (derived only)
         run: |

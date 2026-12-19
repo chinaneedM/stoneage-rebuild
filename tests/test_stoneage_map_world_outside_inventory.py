@@ -4,7 +4,7 @@ import struct
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from tools.stoneage_map_world_outside_inventory import candidate_pins, inspect_planes
+from tools.stoneage_map_world_outside_inventory import candidate_pins, inspect_planes, visual_gap_request
 
 
 class OutsideInventoryTests(TestCase):
@@ -32,3 +32,10 @@ class OutsideInventoryTests(TestCase):
             dat.write_bytes(raw[:-1]+b"x")
             with self.assertRaises(ValueError):
                 inspect_planes(dat,row)
+
+    def test_visual_gap_request_deduplicates_aliases(self):
+        got=visual_gap_request([dict(floor=1,missing_visual_aliases=[13540,14640]),
+                                dict(floor=2,missing_visual_aliases=[13540]),
+                                dict(floor=3,missing_visual_aliases=[])])
+        self.assertEqual(got["missing_distinct_aliases"],2)
+        self.assertEqual([r["floor_id"] for r in got["visual_gap_details"]],[1,2])
