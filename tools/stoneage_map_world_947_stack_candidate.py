@@ -114,6 +114,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
     original=extract(bundle,pins)
     audit,policy,extra_server=inspect_held(server,original)
     evidence = floor_evidence(selected, hitrows)
+    unresolved_candidates = {}
     if include_five:
         from tools.stoneage_map_world_inventory_audit import dat_inventory, server_hashes
         from tools.stoneage_map_world_five_residual_visual import server_comparisons
@@ -134,6 +135,9 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
         pins.update(five_pins)
         selected.update(five)
         evidence.update({f:(FIVE_RECEIPT,) for f in five})
+        # 130 is the sole pre-existing unresolved supplemental server floor.
+        # Both original server copies remain preserved, not selected.
+        unresolved_candidates = {130:policy[130]}
     servers=set(SERVER_FLOORS)|extra_server
     expected=set(selected)
     npc_counts,warp_counts=_npc_floor_counts(npc,expected)
@@ -146,8 +150,13 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
         rows.append(VersionedWorldFloor(f,str(f)+".dat",w,h,row["source_sha256"],sem))
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     base=Recovered25WorldProfileAdapter.from_repository(profile)
+    for f in unresolved_candidates:
+        evidence[f] += (base.runtime.base.extension.audit_report_ref,)
     candidate=extend_adapter(base,rows,expected_ids=expected,evidence_ref=evidence,
-        evidence_kind="RECOVERED25_ORIGINAL_DAT_EXPLICIT_COLLISION_SOURCE_CANDIDATE")
+        evidence_kind="RECOVERED25_ORIGINAL_DAT_EXPLICIT_COLLISION_SOURCE_CANDIDATE",
+        unresolved_client_candidates=unresolved_candidates)
+    require(set(base.runtime.base.extension.unresolved_by_floor)=={130},
+            "original unresolved server scope changed")
     with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
         root=Path(tmp)
         for path in client.rglob("*"):

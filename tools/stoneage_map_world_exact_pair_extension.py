@@ -37,7 +37,8 @@ def require(ok, reason):
 
 
 def extend_adapter(base, rows, *, expected_ids=FLOORS, evidence_ref=RECEIPT,
-                   evidence_kind="RECOVERED25_EXACT_CLIENT_SERVER_STATIC_PAIR"):
+                   evidence_kind="RECOVERED25_EXACT_CLIENT_SERVER_STATIC_PAIR",
+                   unresolved_client_candidates=None):
     """The candidate manifest reuses DAT provider storage, not V1 compatibility."""
     require(len(base.topology.maps)==826 and {r.floor_id for r in rows}==set(expected_ids) and len(rows)==len(expected_ids),
             "base/candidate map scope")
@@ -51,6 +52,16 @@ def extend_adapter(base, rows, *, expected_ids=FLOORS, evidence_ref=RECEIPT,
         require(all(isinstance(v, tuple) and v and all(isinstance(s, str) and s.strip() for s in v)
                     for v in refs.values()), "per-floor evidence must contain nonempty paths")
     ext=base.runtime.base.extension
+    # Explicit, candidate-local client DAT admission for an unresolved server ID.
+    # Do not select a server copy or mutate the original unresolved evidence.
+    overrides = {} if unresolved_client_candidates is None else dict(unresolved_client_candidates)
+    overlap = set(expected_ids) & set(ext.unresolved_by_floor)
+    require(set(overrides) == overlap, "unresolved server/client overlap requires explicit evidence")
+    for f, hashes in overrides.items():
+        require(tuple(sorted(hashes)) == tuple(sorted(ext.unresolved_by_floor[f].server_sha256s)),
+                "unresolved server variant identities differ")
+        require(ext.audit_report_ref in refs[f] and len(refs[f]) >= 2,
+                "unresolved client candidate lacks preserved server audit")
     old=ext.stable_world
     maps=dict(old.topology.maps)
     for row in rows:
@@ -61,7 +72,10 @@ def extend_adapter(base, rows, *, expected_ids=FLOORS, evidence_ref=RECEIPT,
             height=row.height,evidence=evidence_kind,provenance=provenance)
     new_manifest=replace(old,floors=old.floors+tuple(rows),
         topology=HistoricalWorldTopology.from_provenance_maps(maps))
-    new_ext=replace(ext,stable_world=new_manifest)
+    new_ext=replace(ext,stable_world=new_manifest,
+        unresolved_floors=tuple(r for r in ext.unresolved_floors if r.floor_id not in overrides))
+    require(set(new_ext.unresolved_by_floor)==set(ext.unresolved_by_floor)-set(overrides),
+            "unresolved inventory drift")
     all_maps=new_ext.materializable_map_definitions
     raw_base=base.runtime.base
     new_base=replace(raw_base,extension=new_ext,topology=HistoricalWorldTopology.from_provenance_maps(
