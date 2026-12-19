@@ -90,7 +90,7 @@ def endpoint_relations(coordinator, endpoints):
     return rows
 
 
-def approach(facade, independent, saves, root, source, blocked, slot):
+def approach(facade, independent, saves, root, source, blocked, slot, *, search_limit=32768):
     coordinator = facade.coordinator
     goals = neighbors(coordinator.topology, source, blocked)
     keys = [k for k, p in saves.items() if p.floor_id == source.floor_id]
@@ -106,7 +106,7 @@ def approach(facade, independent, saves, root, source, blocked, slot):
                 return CollisionDecision(False, "unresolved_interaction_cell")
             return collision(coordinator, p, q)
 
-        commands, status, stats = plan_directed_collision(coordinator.topology, saves[k], goals, verdict, 32768)
+        commands, status, stats = plan_directed_collision(coordinator.topology, saves[k], goals, verdict, search_limit)
         row = dict(origin_save=k, status=status, expanded=stats["forward_expanded"] + stats["reverse_expanded"])
         report["attempts"].append(row)
         report["status"] = "NO_VERIFIED_APPROACH"

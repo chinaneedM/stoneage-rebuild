@@ -23,6 +23,8 @@ ITEMS = frozenset((2414, 2417, 2527, 2549, 19621))
 EXTRA_WARPS = (
     "genout/wpm_10202_31_13", "poru/wpm_1000_71_49",
     "genout/wpm_200_358_671", "genout/wpm_200_359_671", "genout/wpm_200_73_696",
+    "genout/wpm_10913_37_11", "genout/wpm_200_337_653", "genout/wpm_200_316_711",
+    "genout/wpm_100_278_325", "genout/wpm_120_19_15", "genout/wpm_811_28_20",
 )
 
 
@@ -157,6 +159,19 @@ def graph_screen(topology):
                 paired_unique_count=len(groups[30001]), actual_arrival_verified=False)
 
 
+def bounded_retry_keys(attempts, starts):
+    """Retry only exhausted geometry searches, once per physical start."""
+    candidates = {}
+    for attempt in attempts:
+        if attempt["origin_scope"] != "ORDINARY":
+            continue
+        for detail in attempt["attempts"]:
+            if detail["status"] == "PLANNING_BOUND_REACHED":
+                key = detail["origin_save"]
+                candidates.setdefault(starts[key], key)
+    return list(candidates.values())
+
+
 def verify_control_approaches(facade, independent, ordinary, regional, paid_root, npc_dir, blocked):
     from tools.stoneage_map_world_regional_access import approach
     sites, excluded = sources(npc_dir)
@@ -187,6 +202,15 @@ def verify_control_approaches(facade, independent, ordinary, regional, paid_root
             row["status"] = attempt["status"]
             if attempt["status"] in ("ADJACENT_REACHED", "ALREADY_ADJACENT"):
                 break
+        if row["status"] == "NO_VERIFIED_APPROACH" and row["script"] == "genout/wpm_200_73_696":
+            # Keep the initial attempts. No teleport, coordinate substitution, or collision fallback.
+            for j, key in enumerate(bounded_retry_keys(row["approaches"], base)):
+                attempt = approach(facade, independent, {key:base[key]}, facade.continue_game(key),
+                                   p, obstacles, f"control-retry-{i}-{j}", search_limit=131072)
+                row["approaches"].append(dict(attempt, origin_scope="ORDINARY", retry_limit=131072))
+                row["status"] = attempt["status"]
+                if attempt["status"] in ("ADJACENT_REACHED", "ALREADY_ADJACENT"):
+                    break
     return dict(schema="stoneage.map-world.gate-approaches.r1", sites=sites, excluded=excluded,
                 graph=graph_screen(facade.coordinator.topology), native_execution=False, event_effects_applied=False,
                 dialogue_dispatched=False, items_granted=False, new_active_edges=0, newly_verified_floor_ids=[])
