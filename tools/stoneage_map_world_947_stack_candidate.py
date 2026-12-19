@@ -102,7 +102,8 @@ def load_five():
     return rows, result["server_comparisons"]
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False):
+    require(not include_server or include_five,"server candidate requires 952 DAT stack")
     qualify_carrier(bundle)
     selected,extra,hitrows=load_candidate_data()
     acq=json.loads(pinned(ROOT/ACQUISITION,"0dc27e9528a48847f9d9b8cbfff09c9921ab7daf"))
@@ -157,6 +158,11 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
         unresolved_client_candidates=unresolved_candidates)
     require(set(base.runtime.base.extension.unresolved_by_floor)=={130},
             "original unresolved server scope changed")
+    server_rows={}
+    if include_server:
+        from tools.stoneage_map_world_1000_stack_candidate import load_server_rows, extend_server_adapter
+        server_rows=load_server_rows()
+        candidate=extend_server_adapter(candidate,server_rows)
     with tempfile.TemporaryDirectory(prefix="stoneage-947-stack-") as tmp:
         root=Path(tmp)
         for path in client.rglob("*"):
@@ -171,7 +177,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
             client_dat_dir=root,npc_dir=npc,setup=setup,server_map_root=server,mapset_path=mapset,
             client_adrn_path=adrn,client_dat_source_policy=policy,supplemental_floor_attrs=extra)
         require(s.collision_router.floor_ids==frozenset(candidate.topology.maps) and
-                len(candidate.topology.maps)==(952 if include_five else 947),"stack closure")
+                len(candidate.topology.maps)==(1000 if include_server else 952 if include_five else 947),"stack closure")
         require(s.client_collision_provider.collision_profile.by_map_number==
                 _profile_from_recovered25_adrn(adrn).by_map_number,"original collision metadata changed")
         out=[]
@@ -214,17 +220,28 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False):
                     else:blocked+=1
             out.append(dict(floor=f,full_DAT_planes=True,source_kind=route.provider_kind,
                 evidence_class=route.evidence_class,hit_sha256=hit_hash,allowed=allowed,blocked=blocked))
+        server_out=[]
+        if include_server:
+            from tools.stoneage_map_world_1000_stack_candidate import verify_server_stack, verify_prior_dat_rows
+            verify_prior_dat_rows(out)
+            server_out=verify_server_stack(s,server_rows,server)
         births=[s.fresh_start_factory.create_fresh_start(candidate.profile,n) for n in range(1,5)]
         require([b.position for b in births]==list(base.hometown_positions().values()),"birth regression")
         require(all(s.collision_router.route_for_floor(f).evidence_class!="CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25"
                     for f in base.topology.maps),"base route affected")
-    return dict(schema=("stoneage.map-world.952-stack-candidate.r1" if include_five else "stoneage.map-world.947-stack-candidate.r1"),base_count=826,
+    result=dict(schema=("stoneage.map-world.952-stack-candidate.r1" if include_five else "stoneage.map-world.947-stack-candidate.r1"),base_count=826,
         candidate_count=(952 if include_five else 947),actual_stack_constructed=True,original_metadata_unchanged=True,
         old_maps_and_warps_unchanged=True,birth_seeds_verified=4,rows=out,
         region_evidence_bindings_verified=len(evidence), exact_static_pairs_replayed=len(servers),
         same_source_hit_grids_replayed=len(rows)-len(servers)-len(extra),
         exact_prior_hit_grids_replayed=len(extra),cross_version_native25_proof=False,
         production_bootstrap_changed=False,actual_arrivals=[],raw_assets_published=False)
+    if include_server:
+        result.update(schema="stoneage.map-world.1000-stack-candidate.r1",candidate_count=1000,
+                      region_evidence_bindings_verified=len(evidence)+len(server_rows),
+                      server_only_rows=server_out,prior_952_DAT_rows_replayed=True,
+                      server_event_planes_fabricated=False)
+    return result
 
 
 if __name__=="__main__":
@@ -232,5 +249,6 @@ if __name__=="__main__":
     for name in ("bundle","client","npc","server","setup","mapset","adrn"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--include-five",action="store_true")
+    p.add_argument("--include-server",action="store_true")
     a=p.parse_args()
-    print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,include_five=a.include_five),sort_keys=True))
+    print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,include_five=a.include_five,include_server=a.include_server),sort_keys=True))

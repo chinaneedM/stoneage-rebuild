@@ -1,0 +1,3345 @@
+{
+  "schema": "stoneage.map-world.server-residual-visual-receipt.r1",
+  "pr": 1042,
+  "source_head": "01cead57f3e0f9c87e2ba5e31f3d0668a9b527af",
+  "source_tree": "331fc1d8d070819b41ca0505d38c1f79daf5fcef",
+  "main_merge": "469de77c230f359b8fa29d6d008fa1ce4933348f",
+  "run_id": 50503098000,
+  "job_id": 155830576825,
+  "checks_passed": 5,
+  "raw_result_line_bytes": 54122,
+  "result": {
+    "actual_arrivals": [],
+    "complete_sampled_floor_ids": [
+      132,
+      516,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      830,
+      1208,
+      1209,
+      1408,
+      5107,
+      6012,
+      9003,
+      9005,
+      9101,
+      9102,
+      9103,
+      9104,
+      9105,
+      9106,
+      9107,
+      9108,
+      9109,
+      9355,
+      9356,
+      9357,
+      10301,
+      10302,
+      10303,
+      10304,
+      10305,
+      10306,
+      10307,
+      10308,
+      21103,
+      21106,
+      21108,
+      21109,
+      21110,
+      21111,
+      21112,
+      21113,
+      30902,
+      30903,
+      30904,
+      30905
+    ],
+    "equivalent_aliases": [
+      15999
+    ],
+    "held_147": [
+      {
+        "geometry": [
+          30,
+          30
+        ],
+        "path": "extra/147",
+        "sha256": "39c6ed9dfb0a22b2b87075831790f701d5e3f36e7e79f8f906c14b84ac349971"
+      },
+      {
+        "geometry": [
+          180,
+          180
+        ],
+        "path": "family/147",
+        "sha256": "54d9fd437b6414a39f9cff2bd03efb53dd461c5eda28008a1052a3eb2b65ac13"
+      }
+    ],
+    "historical_client_equivalence_verified": false,
+    "missing_visual_aliases": [
+      2514,
+      2515,
+      2516,
+      2517,
+      2518,
+      2519,
+      2520,
+      2521,
+      2622,
+      2709,
+      2749,
+      2750,
+      2751,
+      2752,
+      2753,
+      2754,
+      2755,
+      2756,
+      2757,
+      2758,
+      2759,
+      2760,
+      2761,
+      2762,
+      2763,
+      2764,
+      2765,
+      2766,
+      2767,
+      2768,
+      2769,
+      2770,
+      2771,
+      2772,
+      2773,
+      2774,
+      2775,
+      2776,
+      2777,
+      2778,
+      2779,
+      2780,
+      2781,
+      2782,
+      2783,
+      2784,
+      2785,
+      2786,
+      2787,
+      2788,
+      2789,
+      2790,
+      2791,
+      2792,
+      2793,
+      2794,
+      2795,
+      2796,
+      2797,
+      2798,
+      2799,
+      2800,
+      2801,
+      2802,
+      2803,
+      2804,
+      2805,
+      2806,
+      2807,
+      2808,
+      2809,
+      2810,
+      2811,
+      2812,
+      2813,
+      2814,
+      2815,
+      2816,
+      2817,
+      2818,
+      2819,
+      2820,
+      2821,
+      2822,
+      2823,
+      2824,
+      2825,
+      2826,
+      2827,
+      2828,
+      2829,
+      2830,
+      2831,
+      2832,
+      2833,
+      2834,
+      2835,
+      2836,
+      2837,
+      2838,
+      2839,
+      2840,
+      2841,
+      2842,
+      2843,
+      2844,
+      2845,
+      2846,
+      2847,
+      2848,
+      2849,
+      2850,
+      2851,
+      2852,
+      2853,
+      2854,
+      2855,
+      2856,
+      2857,
+      2858,
+      2859,
+      2860,
+      2861,
+      2862,
+      2863,
+      2864,
+      2865,
+      2866,
+      2867,
+      2868,
+      2869,
+      2870,
+      2871,
+      2872,
+      2873,
+      2874,
+      2875,
+      2876,
+      2877,
+      2878,
+      2879,
+      2880,
+      2881,
+      2882,
+      2883,
+      2884,
+      2885,
+      2886,
+      2887,
+      2888,
+      2889,
+      2890,
+      2891,
+      2892,
+      2893,
+      2894,
+      2895,
+      2896,
+      2897,
+      2898,
+      2899,
+      2900,
+      2901,
+      2902,
+      2903,
+      2904,
+      2905,
+      2906,
+      2907,
+      2908,
+      2909,
+      2910,
+      2911,
+      2912,
+      2913,
+      2914,
+      2915,
+      2916,
+      2917,
+      2918,
+      2919,
+      2920,
+      2921,
+      2922,
+      2923,
+      2924,
+      2925,
+      2926,
+      2927,
+      2928,
+      2929,
+      2930,
+      2931,
+      2932,
+      2933,
+      2934,
+      2935,
+      2936,
+      2937,
+      2938,
+      2939,
+      2940,
+      2941,
+      2942,
+      2943,
+      2944,
+      2945,
+      2946,
+      2947,
+      2948,
+      2949,
+      2950,
+      2951,
+      2952,
+      2953,
+      2954,
+      2955,
+      2956,
+      2957,
+      2958,
+      2959,
+      2960,
+      2961,
+      2962,
+      2963,
+      2964,
+      2965,
+      2966,
+      2967,
+      2968,
+      2969,
+      2970,
+      2971,
+      2972,
+      2973,
+      2974,
+      2975,
+      2976,
+      2977,
+      2978,
+      2979,
+      2980,
+      2981,
+      2982,
+      2983,
+      2984,
+      2985,
+      2986,
+      2987,
+      2988,
+      2989,
+      2990,
+      2991,
+      2992,
+      2993,
+      2994,
+      2995,
+      2996,
+      2997,
+      2998,
+      9560,
+      9561,
+      9562,
+      9563,
+      9564,
+      9565,
+      9566,
+      9567,
+      9568,
+      9569,
+      9570,
+      9571,
+      9572,
+      9573,
+      9574,
+      9575,
+      9576,
+      9577,
+      9578,
+      9579,
+      9580,
+      9581,
+      9582,
+      9583,
+      9584,
+      9585,
+      9586,
+      9587,
+      9588,
+      9589,
+      9590,
+      9591,
+      9592,
+      9593,
+      9594,
+      9595,
+      9596,
+      9597,
+      9598,
+      9599,
+      9600,
+      9601,
+      9602,
+      9603,
+      9604,
+      9605,
+      9606,
+      9607,
+      9608,
+      9609,
+      9610,
+      9611,
+      9612,
+      9613,
+      10627,
+      10650,
+      10651,
+      10653,
+      10677,
+      10788,
+      10789,
+      10791,
+      10808,
+      10814,
+      10820,
+      11133,
+      11142,
+      11144,
+      11146,
+      11475,
+      11807,
+      11809,
+      15320,
+      15428,
+      15429,
+      15430,
+      15431,
+      15432,
+      15433,
+      15434,
+      15435,
+      15436,
+      15437,
+      15438,
+      15439,
+      15440,
+      15441,
+      15442,
+      15443,
+      15444,
+      15448,
+      15449,
+      15450,
+      15451,
+      15452,
+      15453,
+      15454,
+      15455,
+      15456,
+      15457,
+      15458,
+      15459,
+      15461,
+      15462,
+      15464,
+      15468,
+      15469,
+      15470,
+      15471,
+      15472,
+      15473,
+      15474,
+      15475,
+      15476,
+      15477,
+      15478,
+      15479,
+      15480,
+      15481,
+      15482,
+      15487,
+      15488,
+      15489,
+      15491,
+      15493,
+      15494,
+      15495,
+      15496,
+      15497,
+      15498,
+      15499,
+      15500,
+      15501,
+      15502,
+      15503,
+      15505,
+      15509,
+      15511,
+      15514,
+      15515,
+      15516,
+      15517,
+      15518,
+      15525,
+      15526,
+      15528,
+      15529,
+      15531,
+      15532,
+      15534,
+      15535,
+      15538,
+      15542,
+      15543,
+      15544,
+      15546,
+      15547,
+      15548,
+      15549,
+      15550,
+      15551,
+      15554,
+      15561,
+      15562,
+      15572,
+      15573,
+      15574,
+      15575,
+      15576,
+      15577,
+      15578,
+      15579,
+      15580,
+      15582,
+      15583,
+      15586,
+      15587,
+      15589,
+      15591,
+      15592,
+      15596,
+      15597,
+      15602,
+      15604,
+      15605,
+      15607,
+      15609,
+      15610,
+      15611,
+      15612,
+      15614,
+      15615,
+      15619,
+      15620,
+      15621,
+      15622,
+      15623,
+      15624,
+      15625,
+      15627,
+      15628,
+      15630,
+      15634
+    ],
+    "native_collision_verified": false,
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 104,
+        "flying_walkable_cells": 6400,
+        "geometry": [
+          80,
+          80
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          10650,
+          10651,
+          10653,
+          11142,
+          11144,
+          11146
+        ],
+        "ordinary_walkable_cells": 5714,
+        "sample_frames": [],
+        "server_path": "extra/104",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "fb8ab08c4bc97bb4718ade831b771343c4c21a646d36763f62634d86ba522369",
+        "visual_aliases": 112
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 132,
+        "flying_walkable_cells": 960,
+        "geometry": [
+          40,
+          24
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 721,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 108,
+            "frame_sha256": "cae095068162386c94065acef7f9dd45be0dd19b37f27283ccb401e5fe6bbad1"
+          },
+          {
+            "center": [
+              20,
+              12
+            ],
+            "drawn_positions": 367,
+            "frame_sha256": "c04be4f8666cdb3881f1c5a8583d68421d4fe23064bf5e126ca266e41688204c"
+          }
+        ],
+        "server_path": "extra/132",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "02937075c2fe4302e1626328bf64e1a589ea44c8f58b9036e9a50ec978cea7b9",
+        "visual_aliases": 98
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 148,
+        "flying_walkable_cells": 324,
+        "geometry": [
+          18,
+          18
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          2709,
+          10788,
+          10789,
+          10791,
+          10808,
+          10814,
+          10820
+        ],
+        "ordinary_walkable_cells": 232,
+        "sample_frames": [],
+        "server_path": "extra/148",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "ee16ab273a0e566781c4f370459f7267b47f2014f9ae9054c3e7f22970919730",
+        "visual_aliases": 25
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 154,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          11475,
+          11807,
+          11809
+        ],
+        "ordinary_walkable_cells": 798,
+        "sample_frames": [],
+        "server_path": "extra/154",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "303301fc19d76c2afc1870ae0b2dd3814bbf18fa451eba10e1ba178fe14bacc1",
+        "visual_aliases": 69
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 155,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          11475,
+          11807,
+          11809
+        ],
+        "ordinary_walkable_cells": 798,
+        "sample_frames": [],
+        "server_path": "extra/155",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "974dc01788d9ae5aa284111da21ded919d94c41bdc0e9b0155b766ec886bdd7d",
+        "visual_aliases": 69
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 156,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          11475,
+          11807,
+          11809
+        ],
+        "ordinary_walkable_cells": 798,
+        "sample_frames": [],
+        "server_path": "extra/156",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "00017c9995217f3293287caa393ee9eeaebabe2c322821178e5af8631bdcebe5",
+        "visual_aliases": 69
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 157,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          11475,
+          11807,
+          11809
+        ],
+        "ordinary_walkable_cells": 798,
+        "sample_frames": [],
+        "server_path": "extra/157",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "95704941853b4834440aafcdc614c87570c7353a1f4e3c5580e60bb320bcb576",
+        "visual_aliases": 69
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 516,
+        "flying_walkable_cells": 6000,
+        "geometry": [
+          60,
+          100
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 896,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 81,
+            "frame_sha256": "4b1960925465794d6aa93e0368985e55c384f8f0ae0e6d0a31af06f4f9724c6d"
+          },
+          {
+            "center": [
+              30,
+              50
+            ],
+            "drawn_positions": 289,
+            "frame_sha256": "8ffa4ea7bf85f0766b22db5cd00d8659e928da6e652ca7c38b17287755e49a4e"
+          }
+        ],
+        "server_path": "poru/516",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "dc19d4eca2e2e53cd805bfab367b0d4b2882fc9d670b4dba8eca74605f0dda47",
+        "visual_aliases": 74
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 517,
+        "flying_walkable_cells": 6000,
+        "geometry": [
+          60,
+          100
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1115,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 81,
+            "frame_sha256": "bfef67a023768f3b8e68f3065ea958521ed134674a74bd1143275a9e21a30496"
+          },
+          {
+            "center": [
+              30,
+              50
+            ],
+            "drawn_positions": 289,
+            "frame_sha256": "9851186186e0aea6ceac265e78cd199bd7df238847615f27dc51b24a2041519a"
+          }
+        ],
+        "server_path": "poru/517",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "118a7e0ac43002f547e4c540b04ef4d49195b321c36b4107d2b77debbf20a1ee",
+        "visual_aliases": 74
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 518,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 971,
+        "sample_frames": [
+          {
+            "center": [
+              3,
+              1
+            ],
+            "drawn_positions": 88,
+            "frame_sha256": "609e0728f77feaa0c944a2d1d285bfb7f29f3f5d1720edb7b74d3680558bb3c2"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 325,
+            "frame_sha256": "d125ccdcd78f76e674dfa5890e048fe8e6dc0eb17211841e50bac10791f454ac"
+          }
+        ],
+        "server_path": "poru/518",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "c230d1ca7f38cfc333150e4ad1b69f071592de38bf78c2fa9eb0fd3e6fd96e47",
+        "visual_aliases": 67
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 519,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1140,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 303,
+            "frame_sha256": "d31930065bba29736acc0fd311882f58ff32ce389da931d99aac454c1d4886f4"
+          },
+          {
+            "center": [
+              32,
+              2
+            ],
+            "drawn_positions": 134,
+            "frame_sha256": "cd14c7568e1f894accb3ead17cbbe65980c043c6848ee08d664e73bc694f92d4"
+          }
+        ],
+        "server_path": "poru/519",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "4c9a115c67a8a0b9b9f2abd0ce9289eb52eebb6a5efb81862f1bac0a885a7c61",
+        "visual_aliases": 78
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 520,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1171,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 81,
+            "frame_sha256": "e131f96a4f570b87190f686f029e167dec29b3f9a9145816c5d97f4a31fddda7"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 293,
+            "frame_sha256": "55fc776a5b926df9d7ea4a6b413a6e5f6fbfe6f2a191f5749bf41cb1ab0c4cd7"
+          }
+        ],
+        "server_path": "poru/520",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "605dea4c4a79a0bf90e0a631ca5c57d2f61f9d6065b82bf24a4d4c161d3f5186",
+        "visual_aliases": 123
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 521,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 848,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 81,
+            "frame_sha256": "22280dada4050a0a192418bd9eebde027f5a8cf83afdf9ef84a71f31c2916471"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 268,
+            "frame_sha256": "57f059085ce824cc940d48f93adc471b9d201377dfa99e46a5ed914827748463"
+          }
+        ],
+        "server_path": "poru/521",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "b93d32fd47ed5af973dd7699503d1773799305d1a4dd381e9d5c4d9ab1d80ca5",
+        "visual_aliases": 120
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 522,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 329,
+        "sample_frames": [
+          {
+            "center": [
+              15,
+              15
+            ],
+            "drawn_positions": 255,
+            "frame_sha256": "c9c9195be931e7ecfefe9807c8ed3fcc7d94577e8b5ddeed844c442643d6d771"
+          },
+          {
+            "center": [
+              20,
+              2
+            ],
+            "drawn_positions": 118,
+            "frame_sha256": "08df2f63dae51e3e7f23f9d7503e8f4c168294c67bfb865d3f3902dac392ce09"
+          }
+        ],
+        "server_path": "poru/522",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "88b149a5d72cef36d0649ed33fb09957fc661db4528c3cdee1711d9b596ced4f",
+        "visual_aliases": 73
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 830,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 3,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 222,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              9
+            ],
+            "drawn_positions": 113,
+            "frame_sha256": "a9394b55a44061721bac9c75e66a3a0fee9dd363e23bc6639bf871472eb49321"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 151,
+            "frame_sha256": "f24642eebc8da8ba6a80630e7e85688b1285c4cac4d22246cf1721ddabee5ed7"
+          }
+        ],
+        "server_path": "quiz/quiz11a",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "01b2efc9a0714affc86e13a37430388722eb51fb0b60054cfd3c8612c5b88cca",
+        "visual_aliases": 46
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 1099,
+        "flying_walkable_cells": 6400,
+        "geometry": [
+          80,
+          80
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          2514,
+          2515,
+          2516,
+          2517,
+          2518,
+          2519,
+          2520,
+          2521,
+          2622,
+          2749,
+          2750,
+          2751,
+          2752,
+          2753,
+          2754,
+          2755,
+          2756,
+          2757,
+          2758,
+          2759,
+          2760,
+          2761,
+          2762,
+          2763,
+          2764,
+          2765,
+          2766,
+          2767,
+          2768,
+          2769,
+          2770,
+          2771,
+          2772,
+          2773,
+          2774,
+          2775,
+          2776,
+          2777,
+          2778,
+          2779,
+          2780,
+          2781,
+          2782,
+          2783,
+          2784,
+          2785,
+          2786,
+          2787,
+          2788,
+          2789,
+          2790,
+          2791,
+          2792,
+          2793,
+          2794,
+          2795,
+          2796,
+          2797,
+          2798,
+          2799,
+          2800,
+          2801,
+          2802,
+          2803,
+          2804,
+          2805,
+          2806,
+          2807,
+          2808,
+          2809,
+          2810,
+          2811,
+          2812,
+          2813,
+          2814,
+          2815,
+          2816,
+          2817,
+          2818,
+          2819,
+          2820,
+          2821,
+          2822,
+          2823,
+          2824,
+          2825,
+          2826,
+          2827,
+          2828,
+          2829,
+          2830,
+          2831,
+          2832,
+          2833,
+          2834,
+          2835,
+          2836,
+          2837,
+          2838,
+          2839,
+          2840,
+          2841,
+          2842,
+          2843,
+          2844,
+          2845,
+          2846,
+          2847,
+          2848,
+          2849,
+          2850,
+          2851,
+          2852,
+          2853,
+          2854,
+          2855,
+          2856,
+          2857,
+          2858,
+          2859,
+          2860,
+          2861,
+          2862,
+          2863,
+          2864,
+          2865,
+          2866,
+          2867,
+          2868,
+          2869,
+          2870,
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880,
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890,
+          2891,
+          2892,
+          2893,
+          2894,
+          2895,
+          2896,
+          2897,
+          2898,
+          2899,
+          2900,
+          2901,
+          2902,
+          2903,
+          2904,
+          2905,
+          2906,
+          2907,
+          2908,
+          2909,
+          2910,
+          2911,
+          2912,
+          2913,
+          2914,
+          2915,
+          2916,
+          2917,
+          2918,
+          2919,
+          2920,
+          2921,
+          2922,
+          2923,
+          2924,
+          2925,
+          2926,
+          2927,
+          2928,
+          2929,
+          2930,
+          2931,
+          2932,
+          2933,
+          2934,
+          2935,
+          2936,
+          2937,
+          2938,
+          2939,
+          2940,
+          2941,
+          2942,
+          2943,
+          2944,
+          2945,
+          2946,
+          2947,
+          2948,
+          2949,
+          2950,
+          2951,
+          2952,
+          2953,
+          2954,
+          2955,
+          2956,
+          2957,
+          2958,
+          2959,
+          2960,
+          2961,
+          2962,
+          2963,
+          2964,
+          2965,
+          2966,
+          2967,
+          2968,
+          2969,
+          2970,
+          2971,
+          2972,
+          2973,
+          2974,
+          2975,
+          2976,
+          2977,
+          2978,
+          2979,
+          2980,
+          2981,
+          2982,
+          2983,
+          2984,
+          2985,
+          2986,
+          2987,
+          2988,
+          2989,
+          2990,
+          2991,
+          2992,
+          2993,
+          2994,
+          2995,
+          2996,
+          2997,
+          2998,
+          10627
+        ],
+        "ordinary_walkable_cells": 6137,
+        "sample_frames": [],
+        "server_path": "my/1099",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "72792e1832344fc24e992b1c2a8ecd9f4bf204d220db64e827ee0dd1b2ee3859",
+        "visual_aliases": 289
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 1208,
+        "flying_walkable_cells": 1600,
+        "geometry": [
+          40,
+          40
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 305,
+        "sample_frames": [
+          {
+            "center": [
+              12,
+              11
+            ],
+            "drawn_positions": 93,
+            "frame_sha256": "38e54f0d18213b968feebc9eec38159f14afd9a7eac8e4d9673d0c790773fd41"
+          },
+          {
+            "center": [
+              20,
+              20
+            ],
+            "drawn_positions": 308,
+            "frame_sha256": "324e6b54de2be4c8ca23d6ccd31850881ad3c0e96a9b7cbdc3c7cd830fbc8fd3"
+          }
+        ],
+        "server_path": "sainasu/kuruku/1208",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "a99f81bd504b343201ab1f79d3ec8f303ba974b4758250fde4786e4fe03a70ad",
+        "visual_aliases": 54
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 1209,
+        "flying_walkable_cells": 2400,
+        "geometry": [
+          40,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 392,
+        "sample_frames": [
+          {
+            "center": [
+              17,
+              9
+            ],
+            "drawn_positions": 137,
+            "frame_sha256": "b9b8bda9a595a0ea91ffdb505a2356f83236dfd561d59868a23323e17e842640"
+          },
+          {
+            "center": [
+              20,
+              30
+            ],
+            "drawn_positions": 323,
+            "frame_sha256": "f51e75d9e771d6cb6bdf2e7e8de9ba3c84645dea7969073fa455bd2ee38e5dd9"
+          }
+        ],
+        "server_path": "sainasu/kuruku/1209",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "a3336c20b26fec72915705e5495553b0e27090b5fb3958b49e163698e338731e",
+        "visual_aliases": 78
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 1408,
+        "flying_walkable_cells": 1600,
+        "geometry": [
+          40,
+          40
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 287,
+        "sample_frames": [
+          {
+            "center": [
+              12,
+              11
+            ],
+            "drawn_positions": 103,
+            "frame_sha256": "88ec1f94e1b8ec127a92c3dcbdffd1407ba2e5da7e3eab0b0e22b20d8712b772"
+          },
+          {
+            "center": [
+              20,
+              20
+            ],
+            "drawn_positions": 337,
+            "frame_sha256": "34a8541cbf2421d5f06ab16960c6ab6c03052bff7a7dd681d0a4ef72b97ca228"
+          }
+        ],
+        "server_path": "sainasu/katan/1408",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "2a99dc8e206f65290a687551d93f7a23237d474a82221a1f5cdcf3ed77430929",
+        "visual_aliases": 60
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 5107,
+        "flying_walkable_cells": 225,
+        "geometry": [
+          15,
+          15
+        ],
+        "local_create_count": 2,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 97,
+        "sample_frames": [
+          {
+            "center": [
+              7,
+              7
+            ],
+            "drawn_positions": 185,
+            "frame_sha256": "ca76384f86fe8830617561c4219541cc7a5717609477525ab3b6c2c088992b1e"
+          },
+          {
+            "center": [
+              12,
+              0
+            ],
+            "drawn_positions": 90,
+            "frame_sha256": "d18edde6e02f77b14e504c0ffb19ef39fb2a5c1e50f59d1d713d4b0accba2da3"
+          }
+        ],
+        "server_path": "giiru/north/hause_5107",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "92f8fa8b4731614f16b48b7bc82cd0873df828b40a1adbc450cfee170ae2cab1",
+        "visual_aliases": 75
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 6012,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 68,
+        "sample_frames": [
+          {
+            "center": [
+              13,
+              10
+            ],
+            "drawn_positions": 110,
+            "frame_sha256": "a6ffe5c39e5cb7e421536fabc7566e97ef092b5755e9a2cb93eeb4d03b64e1d2"
+          },
+          {
+            "center": [
+              15,
+              15
+            ],
+            "drawn_positions": 142,
+            "frame_sha256": "ebbafef2599c67745babf0d7cdedfff47de2a97af2c3a7b9a4156c95f66c7ffc"
+          }
+        ],
+        "server_path": "seimu/kinui/6012",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "6173e23f702530edcf0ea867a788181d3b893595be00cb592dfc1a68d3539e73",
+        "visual_aliases": 54
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 7025,
+        "flying_walkable_cells": 22500,
+        "geometry": [
+          150,
+          150
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          10677,
+          11133
+        ],
+        "ordinary_walkable_cells": 17074,
+        "sample_frames": [],
+        "server_path": "extra/7025",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "3f66d36871af6daa6d5ed3f32d2fe9eaf060fc99b8ea9be18857f9a24bd21988",
+        "visual_aliases": 383
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9001,
+        "flying_walkable_cells": 6400,
+        "geometry": [
+          80,
+          80
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          2514,
+          2515,
+          2516,
+          2517,
+          2518,
+          2519,
+          2520,
+          2521,
+          2622,
+          2749,
+          2750,
+          2751,
+          2752,
+          2753,
+          2754,
+          2755,
+          2756,
+          2757,
+          2758,
+          2759,
+          2760,
+          2761,
+          2762,
+          2763,
+          2764,
+          2765,
+          2766,
+          2767,
+          2768,
+          2769,
+          2770,
+          2771,
+          2772,
+          2773,
+          2774,
+          2775,
+          2776,
+          2777,
+          2778,
+          2779,
+          2780,
+          2781,
+          2782,
+          2783,
+          2784,
+          2785,
+          2786,
+          2787,
+          2788,
+          2789,
+          2790,
+          2791,
+          2792,
+          2793,
+          2794,
+          2795,
+          2796,
+          2797,
+          2798,
+          2799,
+          2800,
+          2801,
+          2802,
+          2803,
+          2804,
+          2805,
+          2806,
+          2807,
+          2808,
+          2809,
+          2810,
+          2811,
+          2812,
+          2813,
+          2814,
+          2815,
+          2816,
+          2817,
+          2818,
+          2819,
+          2820,
+          2821,
+          2822,
+          2823,
+          2824,
+          2825,
+          2826,
+          2827,
+          2828,
+          2829,
+          2830,
+          2831,
+          2832,
+          2833,
+          2834,
+          2835,
+          2836,
+          2837,
+          2838,
+          2839,
+          2840,
+          2841,
+          2842,
+          2843,
+          2844,
+          2845,
+          2846,
+          2847,
+          2848,
+          2849,
+          2850,
+          2851,
+          2852,
+          2853,
+          2854,
+          2855,
+          2856,
+          2857,
+          2858,
+          2859,
+          2860,
+          2861,
+          2862,
+          2863,
+          2864,
+          2865,
+          2866,
+          2867,
+          2868,
+          2869,
+          2870,
+          2871,
+          2872,
+          2873,
+          2874,
+          2875,
+          2876,
+          2877,
+          2878,
+          2879,
+          2880,
+          2881,
+          2882,
+          2883,
+          2884,
+          2885,
+          2886,
+          2887,
+          2888,
+          2889,
+          2890,
+          2891,
+          2892,
+          2893,
+          2894,
+          2895,
+          2896,
+          2897,
+          2898,
+          2899,
+          2900,
+          2901,
+          2902,
+          2903,
+          2904,
+          2905,
+          2906,
+          2907,
+          2908,
+          2909,
+          2910,
+          2911,
+          2912,
+          2913,
+          2914,
+          2915,
+          2916,
+          2917,
+          2918,
+          2919,
+          2920,
+          2921,
+          2922,
+          2923,
+          2924,
+          2925,
+          2926,
+          2927,
+          2928,
+          2929,
+          2930,
+          2931,
+          2932,
+          2933,
+          2934,
+          2935,
+          2936,
+          2937,
+          2938,
+          2939,
+          2940,
+          2941,
+          2942,
+          2943,
+          2944,
+          2945,
+          2946,
+          2947,
+          2948,
+          2949,
+          2950,
+          2951,
+          2952,
+          2953,
+          2954,
+          2955,
+          2956,
+          2957,
+          2958,
+          2959,
+          2960,
+          2961,
+          2962,
+          2963,
+          2964,
+          2965,
+          2966,
+          2967,
+          2968,
+          2969,
+          2970,
+          2971,
+          2972,
+          2973,
+          2974,
+          2975,
+          2976,
+          2977,
+          2978,
+          2979,
+          2980,
+          2981,
+          2982,
+          2983,
+          2984,
+          2985,
+          2986,
+          2987,
+          2988,
+          2989,
+          2990,
+          2991,
+          2992,
+          2993,
+          2994,
+          2995,
+          2996,
+          2997,
+          2998,
+          10627
+        ],
+        "ordinary_walkable_cells": 6137,
+        "sample_frames": [],
+        "server_path": "my/9001",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "c94f02ee6baef1bc5c8f71a9a362d23634e181584e74d435968e87b6cd8c1c45",
+        "visual_aliases": 289
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9002,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          11475,
+          11807,
+          11809
+        ],
+        "ordinary_walkable_cells": 801,
+        "sample_frames": [],
+        "server_path": "my/9002",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "af270541255c2b95984b6516d064368de2a38c2cddbd2f5902e24fb1783fa9b7",
+        "visual_aliases": 69
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9003,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 459,
+        "sample_frames": [
+          {
+            "center": [
+              11,
+              11
+            ],
+            "drawn_positions": 86,
+            "frame_sha256": "f9ce91481622aa7e3903eeb075d51fc7dde552d18e7cd135f087b15af1003f32"
+          },
+          {
+            "center": [
+              15,
+              15
+            ],
+            "drawn_positions": 139,
+            "frame_sha256": "bb8ea53f73082730a4147448fd08939e503cbbcd26b9ddda42ac8e52c1f4469f"
+          }
+        ],
+        "server_path": "my/9003",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "437754bf0646a8cd323f6acd8482da2fddaf6f20aba1d8383fef7aacb230cd27",
+        "visual_aliases": 21
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9004,
+        "flying_walkable_cells": 324,
+        "geometry": [
+          18,
+          18
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          2709,
+          10788,
+          10789,
+          10791,
+          10808,
+          10814,
+          10820
+        ],
+        "ordinary_walkable_cells": 232,
+        "sample_frames": [],
+        "server_path": "my/9004",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "d57cb63b39af5951930fe9e44973707896f182346d8cb5cf9272025d4317f88f",
+        "visual_aliases": 25
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9005,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 700,
+        "sample_frames": [
+          {
+            "center": [
+              14,
+              0
+            ],
+            "drawn_positions": 168,
+            "frame_sha256": "42dfe212f8a567e4e2b9094cb3991c806fbdaf70691f9661dd36110f42336501"
+          },
+          {
+            "center": [
+              15,
+              15
+            ],
+            "drawn_positions": 311,
+            "frame_sha256": "cf28ab974c69fd4fae0f887bf706cc713b899a22b369b62fe5df54e4cc157fbc"
+          }
+        ],
+        "server_path": "my/9005",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "56f5071df4c62ed34295e7008d07e0add5dc656ad465893d3736746d04d490ab",
+        "visual_aliases": 46
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9101,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 764,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 131,
+            "frame_sha256": "713e682e1a2ead7994314be35016ce366eaeef86c075d4b18439c04a1da1f732"
+          },
+          {
+            "center": [
+              29,
+              2
+            ],
+            "drawn_positions": 140,
+            "frame_sha256": "667b3f7578e5fecc4e2806785cbf60e5250c95486506853bef828a23c94e2ca6"
+          }
+        ],
+        "server_path": "my/9101",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "f2c6a172807781e4f022a65c54d83b77776a639d1defdc64f50afcd642b337e8",
+        "visual_aliases": 24
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9102,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1112,
+        "sample_frames": [
+          {
+            "center": [
+              10,
+              0
+            ],
+            "drawn_positions": 111,
+            "frame_sha256": "d6ac7bb4904213f5a5dfa6ab052d0c68b050b2b9350f8392bd1b8127bb9b6fd7"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 100,
+            "frame_sha256": "57198e72845692ccbf29679a3e0726520faed66ff0d25f3b93855c09baea1fab"
+          }
+        ],
+        "server_path": "my/9102",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "2dfec743db2eb2a7fddf9717680c3b3154456f44a6a27103e8642c057a247e9a",
+        "visual_aliases": 69
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9103,
+        "flying_walkable_cells": 2400,
+        "geometry": [
+          60,
+          40
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1050,
+        "sample_frames": [
+          {
+            "center": [
+              3,
+              2
+            ],
+            "drawn_positions": 96,
+            "frame_sha256": "00b88e16a850001a1ebf10227cb144090182307dfb578aa9fa57558741325622"
+          },
+          {
+            "center": [
+              30,
+              20
+            ],
+            "drawn_positions": 241,
+            "frame_sha256": "3f5b7da0143a7c3496180e9f037e36203805b1ffa5d8ead3645a43bc148e57f6"
+          }
+        ],
+        "server_path": "my/9103",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "fcaea508843f905136eabcbbfeabb03b3746cbd67af706af448bd668c2b3c9f2",
+        "visual_aliases": 56
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9104,
+        "flying_walkable_cells": 1600,
+        "geometry": [
+          20,
+          80
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 628,
+        "sample_frames": [
+          {
+            "center": [
+              8,
+              1
+            ],
+            "drawn_positions": 140,
+            "frame_sha256": "ab7f58519d11161a00942c44300d2e7b24568ab4996a8c3201091c423eb3ee26"
+          },
+          {
+            "center": [
+              10,
+              40
+            ],
+            "drawn_positions": 240,
+            "frame_sha256": "621d4bc4bb2ffacdf72756824f777cc3866ebd802ad093e44ea4b1af146aaa04"
+          }
+        ],
+        "server_path": "my/9104",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "41667af9916d56d8107ceb56167dfe5b6a9d2d49c8be5e01dbf2bda9e4408ce0",
+        "visual_aliases": 30
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9105,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 577,
+        "sample_frames": [
+          {
+            "center": [
+              9,
+              2
+            ],
+            "drawn_positions": 123,
+            "frame_sha256": "12f41f31879f6a02b502de583dcd168d3b7ad5d991302ac9729dd4c860df54c3"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 270,
+            "frame_sha256": "ef5cc9a3cd093260a21d455b50758c146f1633f2ce9c4680460979f885337402"
+          }
+        ],
+        "server_path": "my/9105",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "fa044f40b6318bd3e0120ed4b631cc3ef607dfc221f78a9d625e43937df0de84",
+        "visual_aliases": 64
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9106,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 935,
+        "sample_frames": [
+          {
+            "center": [
+              20,
+              1
+            ],
+            "drawn_positions": 148,
+            "frame_sha256": "4d50e3ebac6ac408b34f135b3fa5c7ab0125124293e0802e21d84eb1f9037739"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 305,
+            "frame_sha256": "ce54929fd3a5575357a6836b81a3fbfa417aa997eec962b2d0e011387bf14dd5"
+          }
+        ],
+        "server_path": "my/9106",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "e497d1418157c0c7c21ad32dfea59c0cada998ed698c8b99a6e83a5e0ba5c9db",
+        "visual_aliases": 78
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9107,
+        "flying_walkable_cells": 7200,
+        "geometry": [
+          80,
+          90
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 2215,
+        "sample_frames": [
+          {
+            "center": [
+              31,
+              4
+            ],
+            "drawn_positions": 109,
+            "frame_sha256": "b630da7540bc76dd4ec46465b19af1714f0d1283628d164804c34a2917671c66"
+          },
+          {
+            "center": [
+              40,
+              45
+            ],
+            "drawn_positions": 148,
+            "frame_sha256": "591de6eac82d8be6727dc2124aa2a32a036ed7ad57607df12553c5289b3b7bf4"
+          }
+        ],
+        "server_path": "my/9107",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "db79a01575636a8fbaecff5b33bb77415e728700af215d4a06b48b82fe2343cb",
+        "visual_aliases": 82
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9108,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 915,
+        "sample_frames": [
+          {
+            "center": [
+              5,
+              1
+            ],
+            "drawn_positions": 104,
+            "frame_sha256": "779424f62324ff0b426fee124b26ac40cbc01bdfe238eb9ef9c8e0c28133e237"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 302,
+            "frame_sha256": "2e5fdda9493d5dcb84b7a36721f84654de4b93f09ca6bd07c36fc081568fe4a9"
+          }
+        ],
+        "server_path": "my/9108",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "c943826f3b0c992cc2446c4b28d1b60d859c740c46ab2565983493719696e42a",
+        "visual_aliases": 122
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9109,
+        "flying_walkable_cells": 1600,
+        "geometry": [
+          40,
+          40
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 728,
+        "sample_frames": [
+          {
+            "center": [
+              15,
+              3
+            ],
+            "drawn_positions": 134,
+            "frame_sha256": "f1de0f116c12f897b6df160c8b7f3ee1ca274b5890859d47b11fb60dd0a4af36"
+          },
+          {
+            "center": [
+              20,
+              20
+            ],
+            "drawn_positions": 407,
+            "frame_sha256": "1ff1fbfaa4218387400ed786a2c27744b887406c936f0e97b049185243b54298"
+          }
+        ],
+        "server_path": "my/9109",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "8ce76035be7e89c6ec42aa79f78c935c1a7dca4211d9d1a6f76d37eec1702f88",
+        "visual_aliases": 67
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9110,
+        "flying_walkable_cells": 324,
+        "geometry": [
+          18,
+          18
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          2709,
+          10788,
+          10789,
+          10791,
+          10808,
+          10814,
+          10820
+        ],
+        "ordinary_walkable_cells": 232,
+        "sample_frames": [],
+        "server_path": "my/9110",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "362dd04cea330255c74aac4e5fb05e31d96aa24bcde8decac4fc7c3cf127805e",
+        "visual_aliases": 25
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9355,
+        "flying_walkable_cells": 525,
+        "geometry": [
+          35,
+          15
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 154,
+        "sample_frames": [
+          {
+            "center": [
+              2,
+              2
+            ],
+            "drawn_positions": 92,
+            "frame_sha256": "7ceb7d0b31303d8f574af561e5858e47ed44b6bbe544b1b40c62a38a3d8e9755"
+          },
+          {
+            "center": [
+              17,
+              7
+            ],
+            "drawn_positions": 164,
+            "frame_sha256": "da5afedca046332b6793bcb92805847b3e26dd13067bec86c75ad2b506999b88"
+          }
+        ],
+        "server_path": "giiru/north/snake_9355",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "85d70907c6b0b3c1de1de9552e811487aee9325a71580a943279791570294cfb",
+        "visual_aliases": 30
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9356,
+        "flying_walkable_cells": 375,
+        "geometry": [
+          15,
+          25
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 112,
+        "sample_frames": [
+          {
+            "center": [
+              3,
+              2
+            ],
+            "drawn_positions": 98,
+            "frame_sha256": "cdc139935e5d509e165b021bc73cd252765a0e53442da2ff19808358f8ebcb20"
+          },
+          {
+            "center": [
+              7,
+              12
+            ],
+            "drawn_positions": 175,
+            "frame_sha256": "e875cd75d9af1e51c2c419c61f81cfbd5d4f689f46e5211c301b9c00ad88cfac"
+          }
+        ],
+        "server_path": "giiru/north/snake_9356",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "a57f31bb821f75d336e6d0012aaa3a3c143d17d6dabfcf9c28f22792deeb3caa",
+        "visual_aliases": 53
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 9357,
+        "flying_walkable_cells": 525,
+        "geometry": [
+          35,
+          15
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 154,
+        "sample_frames": [
+          {
+            "center": [
+              2,
+              2
+            ],
+            "drawn_positions": 92,
+            "frame_sha256": "7ceb7d0b31303d8f574af561e5858e47ed44b6bbe544b1b40c62a38a3d8e9755"
+          },
+          {
+            "center": [
+              17,
+              7
+            ],
+            "drawn_positions": 164,
+            "frame_sha256": "da5afedca046332b6793bcb92805847b3e26dd13067bec86c75ad2b506999b88"
+          }
+        ],
+        "server_path": "giiru/north/snake_9357",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "737ad5864074af686dbdc8fb2e97869fb08a795cbe307058b18ac85775c4a6c4",
+        "visual_aliases": 30
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10301,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 1,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 529,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 90,
+            "frame_sha256": "85c96420367524e495f68dd38b711eca843314758883842d002723a70aafb3ba"
+          },
+          {
+            "center": [
+              38,
+              3
+            ],
+            "drawn_positions": 86,
+            "frame_sha256": "73e9347816ec4c8873709d988ee07018038924ae14067e7186eac3d2422a00d5"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-01",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "dd9c3caa7c71a94246dbe99440045ab336ea2093ebe83db29d059af5f77e1f14",
+        "visual_aliases": 60
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10302,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 4,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 647,
+        "sample_frames": [
+          {
+            "center": [
+              13,
+              4
+            ],
+            "drawn_positions": 104,
+            "frame_sha256": "1ea7c0b2719e9c4c555493f5c9b27607f510844ac58c775d63613a51331e2d7a"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 123,
+            "frame_sha256": "7dc6dd26e316444e8e0fbabd038215bd74c569770bfe75c688f5c700ce9974b1"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-02",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "c752d35eb529a0d14a472229c9fc33bd27188b9765513cf7095f22be95cefcb8",
+        "visual_aliases": 64
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10303,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 5,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 619,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 166,
+            "frame_sha256": "046f7c46ba12a9f16707c41766676f68ae006d04d475d17a93135a87fa5f6027"
+          },
+          {
+            "center": [
+              44,
+              3
+            ],
+            "drawn_positions": 57,
+            "frame_sha256": "43396bd42b17c41844119b3b92ca30363af2eccce31200e8d068472934da7858"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-03",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "f6bdb37c431f8ff5c97dc35aade98a7be60b114f3cae4632d8bb1f122d863922",
+        "visual_aliases": 58
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10304,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 3,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 609,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 102,
+            "frame_sha256": "886fc4a8efc4f802a0ffc9055d53dffaba2e23873e9230d8cf71b44487e61131"
+          },
+          {
+            "center": [
+              43,
+              3
+            ],
+            "drawn_positions": 78,
+            "frame_sha256": "c8591374d9866cb23461c9cc65d454beb4c1d032be7bf6125d190f3e4995b0aa"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-04",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "fc1e8d08ebde863d43e686490f97328eaef219754e708125debdc0592acd1723",
+        "visual_aliases": 57
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10305,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 5,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 691,
+        "sample_frames": [
+          {
+            "center": [
+              22,
+              3
+            ],
+            "drawn_positions": 99,
+            "frame_sha256": "e2caf89da9c29092c71d1df9b8057f01b4f328c30ebadb2308239429e0269b0c"
+          },
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 157,
+            "frame_sha256": "d7c8d6396205f747079e5c4c1f4fa8c6fc0e84e65ac23992da684a7e114a55cb"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-05",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "eede55fc3cb670245f5db47dd979102c3923ddc837c8aaf6744053104e2acf90",
+        "visual_aliases": 65
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10306,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 6,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 751,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 159,
+            "frame_sha256": "19bc574a9154f31669c5e3a15815b71ea828f335e9c6d1ca3dcb4673485ca7d3"
+          },
+          {
+            "center": [
+              30,
+              3
+            ],
+            "drawn_positions": 88,
+            "frame_sha256": "cacf0f8ff3ea4a68031b810c767924a403aa4c0d65e98cc4d0f31688f70bb2b9"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-06",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "590285f740f8f96c665c7a250aa58551eaf6e46bf81e8382de298f2837883d60",
+        "visual_aliases": 65
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10307,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 6,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 738,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 159,
+            "frame_sha256": "41da3d403798bf7b5ea9f94f9db9d37e6f78e677c3880561ca418f159e767266"
+          },
+          {
+            "center": [
+              43,
+              4
+            ],
+            "drawn_positions": 85,
+            "frame_sha256": "948cabe4e13e63d4d40bb4829e9f98b25b222b4ded06bc1a2712cbe280f8df24"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-07",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "29578b2da9a7ae5b9ebf8051d0d4092a91e454ed4273b9253f2603cf2b2828a5",
+        "visual_aliases": 66
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 10308,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 4,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 757,
+        "sample_frames": [
+          {
+            "center": [
+              25,
+              25
+            ],
+            "drawn_positions": 182,
+            "frame_sha256": "6a27a9be27c714f88b778a0cb7657514bb3076ab9f4116e5a62feaf026d1649b"
+          },
+          {
+            "center": [
+              27,
+              3
+            ],
+            "drawn_positions": 90,
+            "frame_sha256": "0310797cb59c9e2e62f15a41d230a6c55c08826b8df49b4ff0aaed99a8955e4c"
+          }
+        ],
+        "server_path": "sainasu/dungeon/dan_1-03-08",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "3e8bb9dea0db10a5b005c7c5994da0851458df3da048caa963acf203498b4bbd",
+        "visual_aliases": 96
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21103,
+        "flying_walkable_cells": 3500,
+        "geometry": [
+          50,
+          70
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1336,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 82,
+            "frame_sha256": "29001268d23a398d478fccc23e614c9cf13eaea4a4657f57972251d0b854192a"
+          },
+          {
+            "center": [
+              25,
+              35
+            ],
+            "drawn_positions": 300,
+            "frame_sha256": "3c2498c6a0db7270bff507088a635cb7297135e7444b6093d3616287b619dcef"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-03",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "ae1c451b519614b63d69eaf70c0c35033a9f872cf85fe2b2b753578aa1ff6c76",
+        "visual_aliases": 319
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21106,
+        "flying_walkable_cells": 3500,
+        "geometry": [
+          50,
+          70
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1385,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 82,
+            "frame_sha256": "29001268d23a398d478fccc23e614c9cf13eaea4a4657f57972251d0b854192a"
+          },
+          {
+            "center": [
+              25,
+              35
+            ],
+            "drawn_positions": 295,
+            "frame_sha256": "4027b9b7bf5ce2abddb9919050da61ac8f56b7db62a66752c346106bc3a93a4e"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-06",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "dbb0ee2fe59856edd8fd5aab6fe250381668a1590b6a260488e095e6339baade",
+        "visual_aliases": 295
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21108,
+        "flying_walkable_cells": 3600,
+        "geometry": [
+          60,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1360,
+        "sample_frames": [
+          {
+            "center": [
+              7,
+              4
+            ],
+            "drawn_positions": 108,
+            "frame_sha256": "ab617b9db47129e0e54998c04f5c6b69d7b155521215b81ed814fb5f8142f81a"
+          },
+          {
+            "center": [
+              30,
+              30
+            ],
+            "drawn_positions": 289,
+            "frame_sha256": "6edbbb74d26d2d13f95c179ab21de52c8727e7388dfd4cd77e41b155af09b46e"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-08",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "15d4b1365c3f530f14528af4a2da6581472be4933bf2046e01172e500ec9f04f",
+        "visual_aliases": 75
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21109,
+        "flying_walkable_cells": 3500,
+        "geometry": [
+          50,
+          70
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1385,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 82,
+            "frame_sha256": "29001268d23a398d478fccc23e614c9cf13eaea4a4657f57972251d0b854192a"
+          },
+          {
+            "center": [
+              25,
+              35
+            ],
+            "drawn_positions": 295,
+            "frame_sha256": "4027b9b7bf5ce2abddb9919050da61ac8f56b7db62a66752c346106bc3a93a4e"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-09",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "7426e1cf83cb90b03b22853613201fc7f267442eca0bbc19d2a0138acca4f747",
+        "visual_aliases": 295
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21110,
+        "flying_walkable_cells": 3600,
+        "geometry": [
+          60,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1461,
+        "sample_frames": [
+          {
+            "center": [
+              7,
+              4
+            ],
+            "drawn_positions": 108,
+            "frame_sha256": "bc10bca1b33792d9ddce539ef33f6c1f2d4d7043dbfc1561864225a2addfbfb0"
+          },
+          {
+            "center": [
+              30,
+              30
+            ],
+            "drawn_positions": 289,
+            "frame_sha256": "716474a0935a3524ed22a4ff771f9d17f0196a69850900f93ef9183d82a6744a"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-10",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "bc2980688fbfae1f662f0541175d66767a60a7f17d13ff7bafbdc7e28758dedf",
+        "visual_aliases": 75
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21111,
+        "flying_walkable_cells": 3600,
+        "geometry": [
+          60,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1375,
+        "sample_frames": [
+          {
+            "center": [
+              7,
+              4
+            ],
+            "drawn_positions": 108,
+            "frame_sha256": "846721619335518f33a27c36563c5c8698cc02b011a5b11a4a54ed66af92752a"
+          },
+          {
+            "center": [
+              30,
+              30
+            ],
+            "drawn_positions": 289,
+            "frame_sha256": "bcf5b2d9e941888ffb71e0b4f22ca782e6bed757e30f0d4609c6bd31c9d263eb"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-11",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "9a5b0cdf9ec00cb54b240b016c9091ac1d14afbfaf932bfc05a9f134f08c8c8a",
+        "visual_aliases": 75
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21112,
+        "flying_walkable_cells": 3500,
+        "geometry": [
+          50,
+          70
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1336,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 82,
+            "frame_sha256": "29001268d23a398d478fccc23e614c9cf13eaea4a4657f57972251d0b854192a"
+          },
+          {
+            "center": [
+              25,
+              35
+            ],
+            "drawn_positions": 300,
+            "frame_sha256": "3c2498c6a0db7270bff507088a635cb7297135e7444b6093d3616287b619dcef"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-12",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "30c8f85d2a480a51c669d4e96d7b2f3af03bff8b4e9b1d4557ecad4cd4704ad2",
+        "visual_aliases": 319
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 21113,
+        "flying_walkable_cells": 3600,
+        "geometry": [
+          60,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1223,
+        "sample_frames": [
+          {
+            "center": [
+              7,
+              4
+            ],
+            "drawn_positions": 108,
+            "frame_sha256": "bc7d0a55c939f3bac1fa4b8dda6b331dc439dd655d54a24427aed5acab786205"
+          },
+          {
+            "center": [
+              30,
+              30
+            ],
+            "drawn_positions": 289,
+            "frame_sha256": "f6dbc5a771204e5b47642ba5960ad04cb760acb4732c390eb4171b787cde00e1"
+          }
+        ],
+        "server_path": "jyaruga/dungeon/dan_2-11-13",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "43af40a9ed3557e162e5d93b08b0554ea437dcff09530d7f1b40cc8663428fc3",
+        "visual_aliases": 76
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30022,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          9560,
+          9561,
+          9562,
+          9563,
+          9564,
+          9565,
+          15428,
+          15429,
+          15430,
+          15431,
+          15432,
+          15433,
+          15434,
+          15435,
+          15436,
+          15437,
+          15438,
+          15439,
+          15440,
+          15441,
+          15442,
+          15443,
+          15444,
+          15509,
+          15511,
+          15514,
+          15515,
+          15516,
+          15517,
+          15518,
+          15525,
+          15526,
+          15528,
+          15529,
+          15531,
+          15532,
+          15534,
+          15535,
+          15538
+        ],
+        "ordinary_walkable_cells": 1626,
+        "sample_frames": [],
+        "server_path": "giiru/dungeon/dan_3-00-22",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "548673651a771aa8e8e2eec9632b398bfab7b0c7549c0d869fd26caf414883f9",
+        "visual_aliases": 39
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30023,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          9566,
+          9567,
+          9568,
+          9569,
+          9570,
+          9571,
+          9572,
+          9573,
+          9574,
+          9575,
+          9576,
+          9577,
+          9578,
+          9579,
+          9580,
+          9581,
+          15448,
+          15449,
+          15450,
+          15451,
+          15452,
+          15453,
+          15454,
+          15455,
+          15456,
+          15457,
+          15458,
+          15459,
+          15461,
+          15462,
+          15464,
+          15542,
+          15543,
+          15544,
+          15546,
+          15547,
+          15548,
+          15549,
+          15550,
+          15551,
+          15554,
+          15561,
+          15562
+        ],
+        "ordinary_walkable_cells": 1340,
+        "sample_frames": [],
+        "server_path": "giiru/dungeon/dan_3-00-23",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "9ddaebe392ad3d40fcb24c384460ac957fe2c4f6e9370ce1c2a9a892fa37faf0",
+        "visual_aliases": 43
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30024,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          9582,
+          9583,
+          9584,
+          9585,
+          9586,
+          9587,
+          9588,
+          9589,
+          9590,
+          9591,
+          9592,
+          9593,
+          9594,
+          9595,
+          9596,
+          9597,
+          15468,
+          15469,
+          15470,
+          15471,
+          15472,
+          15473,
+          15474,
+          15475,
+          15476,
+          15477,
+          15478,
+          15479,
+          15480,
+          15481,
+          15482,
+          15572,
+          15574,
+          15575,
+          15579,
+          15580,
+          15582,
+          15583,
+          15586,
+          15587,
+          15589,
+          15592,
+          15596,
+          15597,
+          15602
+        ],
+        "ordinary_walkable_cells": 1557,
+        "sample_frames": [],
+        "server_path": "giiru/dungeon/dan_3-00-24",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "db7939133bea52e2bf838ae661e9fb921f07f2bba17982c12aa47beacb843182",
+        "visual_aliases": 45
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30025,
+        "flying_walkable_cells": 2500,
+        "geometry": [
+          50,
+          50
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          9598,
+          9599,
+          9600,
+          9601,
+          9602,
+          9603,
+          9604,
+          9605,
+          9606,
+          9607,
+          9608,
+          9609,
+          9610,
+          9611,
+          9612,
+          9613,
+          15488,
+          15489,
+          15491,
+          15493,
+          15494,
+          15495,
+          15496,
+          15497,
+          15498,
+          15499,
+          15500,
+          15501,
+          15502,
+          15503,
+          15505,
+          15604,
+          15605,
+          15607,
+          15609,
+          15610,
+          15611,
+          15612,
+          15614,
+          15615,
+          15619,
+          15620,
+          15621,
+          15622,
+          15623,
+          15624,
+          15625,
+          15627,
+          15628,
+          15630,
+          15634
+        ],
+        "ordinary_walkable_cells": 1406,
+        "sample_frames": [],
+        "server_path": "giiru/dungeon/dan_3-00-25",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "410e0a6fcf5450a8577a6c2d3c05a0244117d9c8bab482c81424e89b8bd28ef6",
+        "visual_aliases": 51
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30026,
+        "flying_walkable_cells": 900,
+        "geometry": [
+          30,
+          30
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [
+          9582,
+          9583,
+          9584,
+          9585,
+          9586,
+          9587,
+          9588,
+          9589,
+          9590,
+          9591,
+          9592,
+          9593,
+          9594,
+          9595,
+          9596,
+          9597,
+          15320,
+          15468,
+          15469,
+          15471,
+          15472,
+          15473,
+          15474,
+          15475,
+          15476,
+          15477,
+          15478,
+          15479,
+          15480,
+          15481,
+          15482,
+          15487,
+          15573,
+          15575,
+          15576,
+          15577,
+          15578,
+          15582,
+          15583,
+          15591
+        ],
+        "ordinary_walkable_cells": 472,
+        "sample_frames": [],
+        "server_path": "giiru/dungeon/dan_3-00-26",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "ef3647e2a34eb1aa584a4ac578eadcfeae973b315f6ddf4113079e8bea2e1eb1",
+        "visual_aliases": 40
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30902,
+        "flying_walkable_cells": 3600,
+        "geometry": [
+          60,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 1121,
+        "sample_frames": [
+          {
+            "center": [
+              30,
+              30
+            ],
+            "drawn_positions": 118,
+            "frame_sha256": "4a33508b8022381a9f114c5787ea68b330c6d071228f0a9f75796f00c84eb15a"
+          },
+          {
+            "center": [
+              50,
+              3
+            ],
+            "drawn_positions": 99,
+            "frame_sha256": "1e88c22926946e7bf21e944263e5ba6ef8e2c07012248a9c132f33faf81d0a26"
+          }
+        ],
+        "server_path": "giiru/dungeon/dun_3-09-02",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "e99ca409abd200e346ccf6d75bf544631d42dfa162956fb38a4a456715a57fd7",
+        "visual_aliases": 127
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30903,
+        "flying_walkable_cells": 4900,
+        "geometry": [
+          70,
+          70
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 834,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 81,
+            "frame_sha256": "54a5f36095751be941531af6e6a90ca74b5e316951e741fb04eb3ee3c38b0052"
+          },
+          {
+            "center": [
+              35,
+              35
+            ],
+            "drawn_positions": 217,
+            "frame_sha256": "3863979ccf98d469a7f41f6424739c666a58acd741746ca281cb3903702c0029"
+          }
+        ],
+        "server_path": "giiru/dungeon/dun_3-09-03",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "bb8ad34b8da27afc9dbebbb9942eb5bc75851a75b0c6252c873aca335fc1b0ee",
+        "visual_aliases": 113
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30904,
+        "flying_walkable_cells": 3600,
+        "geometry": [
+          60,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 941,
+        "sample_frames": [
+          {
+            "center": [
+              0,
+              0
+            ],
+            "drawn_positions": 81,
+            "frame_sha256": "0dcfb0b19db577de9c1b8ee061bd3ecbde2f26da187e12a8869320f22e15d87c"
+          },
+          {
+            "center": [
+              30,
+              30
+            ],
+            "drawn_positions": 169,
+            "frame_sha256": "cc976ca7c50a3d75fa1f6877d392a8be24437d24f16ed21ee17475875c3dd275"
+          }
+        ],
+        "server_path": "giiru/dungeon/dun_3-09-04",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "73dfe2a375edcbd3d94a0a06ad423f2b8f84011fea652b1f3995025db6070833",
+        "visual_aliases": 118
+      },
+      {
+        "event_plane_status": "ABSENT_IN_LS2MAP_WORLD_EVENT_LAYER_SEPARATE",
+        "floor": 30905,
+        "flying_walkable_cells": 3600,
+        "geometry": [
+          60,
+          60
+        ],
+        "local_create_count": 0,
+        "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+        "missing_pixels": [],
+        "ordinary_walkable_cells": 829,
+        "sample_frames": [
+          {
+            "center": [
+              30,
+              30
+            ],
+            "drawn_positions": 264,
+            "frame_sha256": "7477eca26b3cc9d149d336ddff324d249c0897d4e57e503987ed2669d0533b51"
+          },
+          {
+            "center": [
+              45,
+              3
+            ],
+            "drawn_positions": 121,
+            "frame_sha256": "a35f645c2d71954ac6e3fdae6dab5c84c35ad747be29cdc406045ebebbc33ced"
+          }
+        ],
+        "server_path": "giiru/dungeon/dun_3-09-05",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "435f87ee8ae8189bfac754e0b3fb765047aa7db736da8671fd70e971c03a8035",
+        "visual_aliases": 77
+      }
+    ],
+    "schema": "stoneage.map-world.server-residual-visual.r1",
+    "selected_147_variant": null,
+    "strict_aliases": 1491,
+    "unique_server_maps": 65
+  }
+}

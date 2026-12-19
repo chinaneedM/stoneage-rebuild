@@ -106,3 +106,31 @@ class CandidateReceiptTests(TestCase):
         self.assertFalse(candidate.runtime.base.extension.unresolved_by_floor)
         self.assertEqual(candidate.topology.legacy_warps,base.topology.legacy_warps)
         self.assertEqual(candidate.topology.maps[130].provenance.evidence_refs,refs[130])
+
+    def test_1000_isolated_server_extension_has_no_new_reachability(self):
+        from tools.stoneage_map_world_947_stack_candidate import (
+            ROOT,FIVE_RECEIPT,load_five,load_runtime_bootstrap_file,Recovered25WorldProfileAdapter,
+            VersionedWorldFloor,VersionedWorldSemanticCoverage,extend_adapter,floor_evidence)
+        from tools.stoneage_map_world_1000_stack_candidate import load_server_rows,extend_server_adapter
+        from tools.stoneage_recovered25_region_payload import build_payload_source_plan
+        base=Recovered25WorldProfileAdapter.from_repository(load_runtime_bootstrap_file(
+            ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json"))
+        five,comparisons=load_five()
+        allrows=self.selected|five
+        refs=floor_evidence(self.selected,self.hitrows)|{f:(FIVE_RECEIPT,) for f in five}
+        refs[130]+=(base.runtime.base.extension.audit_report_ref,)
+        hashes=tuple(c["sha256"] for r in comparisons if r["floor"]==130 for c in r["copies"])
+        sem=VersionedWorldSemanticCoverage("recovered25",False,0,0,0,0)
+        descriptors=[VersionedWorldFloor(f,f"{f}.dat",*r["geometry"],r["source_sha256"],sem)
+                     for f,r in allrows.items()]
+        dat=extend_adapter(base,descriptors,expected_ids=set(allrows),evidence_ref=refs,
+                           unresolved_client_candidates={130:hashes})
+        rows=load_server_rows()
+        candidate=extend_server_adapter(dat,rows)
+        self.assertEqual(len(candidate.topology.maps),1000)
+        self.assertEqual(candidate.runtime.base.extension.reachable_floor_ids,dat.runtime.base.extension.reachable_floor_ids)
+        self.assertEqual(candidate.topology.legacy_warps,dat.topology.legacy_warps)
+        self.assertEqual(build_payload_source_plan(candidate).supplemental_ls2map_floor_ids-
+                         build_payload_source_plan(dat).supplemental_ls2map_floor_ids,set(rows))
+        self.assertNotIn(147,candidate.topology.maps)
+        self.assertEqual(len(base.topology.maps),826)
