@@ -1,0 +1,174 @@
+{
+  "schema": "stoneage.map-world.floor40-approach-receipt.r1",
+  "pr": 1039,
+  "source_head": "f05ddc7cab12d4ee825bedddd1780ee1e557b45b",
+  "source_tree": "072e6f313948aa6a93ad9054233b0fb0673d1527",
+  "main_merge": "5a9da042c5ba2a0d8d85122c4a6be56bcf60c40c",
+  "run_id": 50501433448,
+  "job_id": 155825451449,
+  "checks_passed": 5,
+  "full_log_line_characters": 1998531,
+  "extracted_subrecord_only": true,
+  "result": {
+    "create_sha256": "baf71a27eb74958c37e85ea362e16e0cf515bf31f1a3c5c08ee3ed0c55e267e8",
+    "floor40_entry_verified": false,
+    "native_return_verified": false,
+    "new_active_edges": 0,
+    "newly_verified_floor_ids": [],
+    "schema": "stoneage.map-world.floor40-approaches.r1",
+    "sites": [
+      {
+        "attempts": [
+          {
+            "actual_commands": 136,
+            "adjacent": [
+              31401,
+              93,
+              27
+            ],
+            "approach_save": "floor40-adjacent-3-1",
+            "attempts": [
+              {
+                "actual_commands": 136,
+                "expanded": 418,
+                "origin_save": "map-world-directed-100-31401",
+                "status": "ADJACENT_REACHED"
+              }
+            ],
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin_save": "map-world-directed-100-31401",
+            "payload_verified": true,
+            "player_state_preserved": true,
+            "source": [
+              31401,
+              94,
+              27
+            ],
+            "status": "ADJACENT_REACHED"
+          }
+        ],
+        "origin_scope": "ORDINARY",
+        "source": [
+          31401,
+          94,
+          27
+        ],
+        "source_ordinal": 3,
+        "status": "ADJACENT_REACHED",
+        "target": [
+          40,
+          1,
+          9
+        ]
+      },
+      {
+        "attempts": [
+          {
+            "actual_commands": 125,
+            "adjacent": [
+              31501,
+              34,
+              3
+            ],
+            "approach_save": "floor40-adjacent-6-1",
+            "attempts": [
+              {
+                "actual_commands": 125,
+                "expanded": 296,
+                "origin_save": "map-world-directed-200-31501",
+                "status": "ADJACENT_REACHED"
+              }
+            ],
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin_save": "map-world-directed-200-31501",
+            "payload_verified": true,
+            "player_state_preserved": true,
+            "source": [
+              31501,
+              34,
+              2
+            ],
+            "status": "ADJACENT_REACHED"
+          }
+        ],
+        "origin_scope": "ORDINARY",
+        "source": [
+          31501,
+          34,
+          2
+        ],
+        "source_ordinal": 6,
+        "status": "ADJACENT_REACHED",
+        "target": [
+          40,
+          11,
+          18
+        ]
+      },
+      {
+        "attempts": [
+          {
+            "actual_commands": 140,
+            "adjacent": [
+              31301,
+              10,
+              104
+            ],
+            "approach_save": "floor40-adjacent-9-1",
+            "attempts": [
+              {
+                "actual_commands": 140,
+                "expanded": 316,
+                "origin_save": "regional-30301-walk-10-31301",
+                "status": "ADJACENT_REACHED"
+              }
+            ],
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin_save": "regional-30301-walk-10-31301",
+            "payload_verified": true,
+            "player_state_preserved": true,
+            "source": [
+              31301,
+              10,
+              103
+            ],
+            "status": "ADJACENT_REACHED"
+          }
+        ],
+        "origin_scope": "REGIONAL_REFERENCE",
+        "source": [
+          31301,
+          10,
+          103
+        ],
+        "source_ordinal": 9,
+        "status": "ADJACENT_REACHED",
+        "target": [
+          40,
+          12,
+          1
+        ]
+      },
+      {
+        "attempts": [],
+        "origin_scope": "HELD_EVENT_OVERLAP",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "source_ordinal": 13,
+        "status": "HELD_EVENT_OVERLAP",
+        "target": [
+          40,
+          6,
+          3
+        ]
+      }
+    ],
+    "synthetic_relocation": false
+  }
+}

@@ -66,3 +66,12 @@ class CandidateReceiptTests(TestCase):
         bad[40] = bad.pop(815)
         with self.assertRaisesRegex(ValueError, "per-floor receipt partition"):
             floor_evidence(self.selected, bad)
+
+    def test_five_receipt_stays_disjoint_from_existing_candidate(self):
+        from tools.stoneage_map_world_947_stack_candidate import load_five, FIVE_RECEIPT
+        rows, comparisons = load_five()
+        self.assertEqual(set(rows), {130,703,707,999,7450})
+        self.assertFalse(set(rows) & self.selected.keys())
+        self.assertEqual({r["floor"]: len(r["copies"]) for r in comparisons},
+                         {130:2,703:0,707:0,999:1,7450:0})
+        self.assertTrue(all(r["selected_server_variant"] is None for r in comparisons))

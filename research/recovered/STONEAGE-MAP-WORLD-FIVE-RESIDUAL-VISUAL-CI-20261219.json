@@ -1,0 +1,272 @@
+{
+  "schema": "stoneage.map-world.five-residual-visual-receipt.r1",
+  "pr": 1040,
+  "source_head": "8044c8def96065402a9bf8b2ffd7554f17b11e82",
+  "source_tree": "5006a4e70c277a083c90b9eef789c3f57c1f2814",
+  "main_merge": "121805650f6ee4c641fa57b31e224d289ffa0a47",
+  "run_id": 50501774320,
+  "job_id": 155826518626,
+  "checks_passed": 5,
+  "raw_result_line_bytes": 4807,
+  "result": {
+    "native_collision_verified": false,
+    "new_arrivals": [],
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "schema": "stoneage.map-world.five-residual-visual.r1",
+    "selected_server_variants": [],
+    "server_comparisons": [
+      {
+        "copies": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "missing_mapset_entries": 0,
+            "object_diff_cells": 60,
+            "path": "extra/130",
+            "sha256": "b62fca539743b5ac91f38b344e34e4655a287d4e71582d8e3547c83fc0ee8fa2",
+            "tile_diff_cells": 1067,
+            "valid": true
+          },
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "missing_mapset_entries": 0,
+            "object_diff_cells": 53,
+            "path": "family/130",
+            "sha256": "8f6e5e1983830694f090decbb32417ea1b6ba3ac0f61953495a910d513e2fe7d",
+            "tile_diff_cells": 1733,
+            "valid": true
+          }
+        ],
+        "floor": 130,
+        "selected_server_variant": null
+      },
+      {
+        "copies": [],
+        "floor": 703,
+        "selected_server_variant": null
+      },
+      {
+        "copies": [],
+        "floor": 707,
+        "selected_server_variant": null
+      },
+      {
+        "copies": [
+          {
+            "geometry": [
+              200,
+              200
+            ],
+            "missing_mapset_entries": 0,
+            "object_diff_cells": 0,
+            "path": "poru/lostsea",
+            "sha256": "dffe189d4ec3521263917280266d8c9b0d04cd6eb8a9c440e68017572e070dc4",
+            "tile_diff_cells": 26568,
+            "valid": true
+          }
+        ],
+        "floor": 999,
+        "selected_server_variant": null
+      },
+      {
+        "copies": [],
+        "floor": 7450,
+        "selected_server_variant": null
+      }
+    ],
+    "visual": {
+      "actual_arrival_ids": [],
+      "collision_candidate_floors": [
+        130,
+        703,
+        707,
+        999,
+        7450
+      ],
+      "complete_same_source_sampled_floors": [
+        130,
+        703,
+        707,
+        999,
+        7450
+      ],
+      "equivalent_aliases_used": [
+        15999
+      ],
+      "original_DATs_verified": 5,
+      "original_renderer_verified": false,
+      "production_topology_changed": false,
+      "raw_assets_published": false,
+      "rows": [
+        {
+          "client_collision_candidate": true,
+          "collision_conflicts": [],
+          "collision_missing": [],
+          "floor": 130,
+          "geometry": [
+            60,
+            60
+          ],
+          "hit_sha256": "a16cda7576ce59a06af0dd212966ea81520f72ae00bb8ab86bc5a8e57d178e44",
+          "missing_same_source_pixels": [],
+          "sample_frames": [
+            {
+              "center": [
+                0,
+                0
+              ],
+              "drawn_positions": 102,
+              "frame_sha256": "81a2fe5a3f76cf54004762bbd36f48f9f31cd24de0ed99a858f881a5b762b19a"
+            },
+            {
+              "center": [
+                30,
+                30
+              ],
+              "drawn_positions": 341,
+              "frame_sha256": "36c18a636e7aea65a3aba54670e07c2719e4b1f807b99ea180161030597129d4"
+            }
+          ],
+          "source_sha256": "85d710a270c6b945de21de53c9257ebaf38647cb54e77071db194cf5c5e203f3",
+          "visual_aliases": 180
+        },
+        {
+          "client_collision_candidate": true,
+          "collision_conflicts": [],
+          "collision_missing": [],
+          "floor": 703,
+          "geometry": [
+            400,
+            400
+          ],
+          "hit_sha256": "185196cb4aa244476e791cd9b05615e1ba00e7e36f6ca36d9c2dc7cfc2051c36",
+          "missing_same_source_pixels": [],
+          "sample_frames": [
+            {
+              "center": [
+                200,
+                200
+              ],
+              "drawn_positions": 288,
+              "frame_sha256": "640457c93628996d82c2960975308f65ea5278d948356fbc5d7e421c6f5bd229"
+            },
+            {
+              "center": [
+                222,
+                1
+              ],
+              "drawn_positions": 105,
+              "frame_sha256": "886f3c9be6ab07643b04b7d43640a1d423d1f687ff4bc4d9cda386008532ce1b"
+            }
+          ],
+          "source_sha256": "c9f936121bd13811d19f2ac03ba7d65e761408fed1186073e6dc421e955def2e",
+          "visual_aliases": 609
+        },
+        {
+          "client_collision_candidate": true,
+          "collision_conflicts": [],
+          "collision_missing": [],
+          "floor": 707,
+          "geometry": [
+            400,
+            400
+          ],
+          "hit_sha256": "988081468b4ba668c1f363ad5e64965fe04a134cafba07fad150578cf9deb101",
+          "missing_same_source_pixels": [],
+          "sample_frames": [
+            {
+              "center": [
+                200,
+                200
+              ],
+              "drawn_positions": 135,
+              "frame_sha256": "5baaf3d9476cabb2cab4e43e9fa750d67bba5ca6612e21f5d0eb4ad8b80bd166"
+            },
+            {
+              "center": [
+                329,
+                126
+              ],
+              "drawn_positions": 138,
+              "frame_sha256": "8e10090f880f27be7f86070efd9c9bb94ce86dec9a0b53e43b2ccd3359fa63a2"
+            }
+          ],
+          "source_sha256": "f237b16062b810bee1dd6eb8a402d8b90d54454e52c09470c56849601b32aee0",
+          "visual_aliases": 201
+        },
+        {
+          "client_collision_candidate": true,
+          "collision_conflicts": [],
+          "collision_missing": [],
+          "floor": 999,
+          "geometry": [
+            200,
+            200
+          ],
+          "hit_sha256": "14cca5e725b8feebe947beea8fc810fb48bd17ba0582920e56e017d6790c81b4",
+          "missing_same_source_pixels": [],
+          "sample_frames": [
+            {
+              "center": [
+                43,
+                0
+              ],
+              "drawn_positions": 114,
+              "frame_sha256": "765fccec00d6c1de5818aadc507407156e75f754ae81d7d957f38a1c8b415400"
+            },
+            {
+              "center": [
+                100,
+                100
+              ],
+              "drawn_positions": 94,
+              "frame_sha256": "57ba84b93c25048f06ee34df1ad3ced393187d6db64905783c27f98fc07279ea"
+            }
+          ],
+          "source_sha256": "d97088a7567b1f05a446ba60aa3be0dc0c052438206a766f5e2ed84396341083",
+          "visual_aliases": 1
+        },
+        {
+          "client_collision_candidate": true,
+          "collision_conflicts": [],
+          "collision_missing": [],
+          "floor": 7450,
+          "geometry": [
+            100,
+            100
+          ],
+          "hit_sha256": "2b9d50cae1cb96f7c9e624c20e00c3c60bfe33b3f95547b2adb2593258200fea",
+          "missing_same_source_pixels": [],
+          "sample_frames": [
+            {
+              "center": [
+                50,
+                50
+              ],
+              "drawn_positions": 302,
+              "frame_sha256": "3d7a1ba2270be3d8d5456576c1ddf765a92b482e293f232337f7fd78732877fb"
+            },
+            {
+              "center": [
+                53,
+                20
+              ],
+              "drawn_positions": 147,
+              "frame_sha256": "a72665b0cadaecac98c542c3c2ca3a474c8298df1f2ca56138033aee0d620be3"
+            }
+          ],
+          "source_sha256": "e7739f72ef1fe9a206178887d7a73fffe1e26c862e1f99663c64c54ee582ff2e",
+          "visual_aliases": 206
+        }
+      ],
+      "same_source_unique_strict_aliases": 964,
+      "schema": "stoneage.map-world.twenty-visual-candidate.r1"
+    }
+  }
+}
