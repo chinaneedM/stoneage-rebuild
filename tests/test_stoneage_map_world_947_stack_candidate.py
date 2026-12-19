@@ -14,3 +14,55 @@ class ScopedCandidateTests(TestCase):
             normalize_supplements(base,{2},{2:{100:a}})
         with self.assertRaises(ValueError):
             normalize_supplements(base,{2},{3:{101:b}})
+
+
+class CandidateReceiptTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from tools.stoneage_map_world_947_stack_candidate import load_candidate_data
+        cls.selected, cls.extra, cls.hitrows = load_candidate_data()
+
+    def test_each_region_points_to_its_own_visual_and_collision_record(self):
+        from tools.stoneage_map_world_947_stack_candidate import (
+            ROOT, HELD, DUAL, FOUR, RECEIPT, TWENTY, TWENTY_STACK,
+            Recovered25WorldProfileAdapter, WorldRegionRequest, VersionedWorldFloor,
+            VersionedWorldSemanticCoverage, extend_adapter, floor_evidence, load_runtime_bootstrap_file,
+        )
+        from tools.stoneage_map_world_inventory_audit import by_floor
+        import json
+
+        base = Recovered25WorldProfileAdapter.from_repository(load_runtime_bootstrap_file(
+            ROOT / "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json"))
+        refs = floor_evidence(self.selected, self.hitrows)
+        reports = {p: by_floor(json.loads((ROOT / p).read_bytes())["result"])
+                   for p in (TWENTY, TWENTY_STACK, RECEIPT, DUAL, FOUR)}
+        # Metadata-only descriptors. No raw DAT or production admission.
+        sem = VersionedWorldSemanticCoverage("recovered25", False, 0, 0, 0, 0)
+        rows = [VersionedWorldFloor(f, f"{f}.dat", *r["geometry"], r["source_sha256"], sem)
+                for f, r in self.selected.items()]
+        candidate = extend_adapter(base, rows, expected_ids=set(self.selected), evidence_ref=refs,
+                                   evidence_kind="RECOVERED25_ORIGINAL_DAT_EXPLICIT_COLLISION_SOURCE_CANDIDATE")
+        self.assertEqual(len(candidate.topology.maps), 947)
+        self.assertEqual(len(base.topology.maps), 826)
+        self.assertEqual(candidate.topology.legacy_warps, base.topology.legacy_warps)
+        for f, row in self.selected.items():
+            with self.subTest(floor=f):
+                out = candidate.materialize_region(WorldRegionRequest(
+                    floor_id=f, x1=0, y1=0, x2=0, y2=0, world_profile="recovered25"))
+                a, b = out.provenance["evidence_refs"]
+                self.assertEqual(out.payload.evidence_refs, (a, b))
+                self.assertEqual(out.payload.map_sha256, reports[a][f]["source_sha256"])
+                self.assertEqual(reports[a][f]["geometry"], row["geometry"])
+                self.assertIn(f, reports[b])
+                if f in self.extra:
+                    self.assertEqual((a, b), (RECEIPT, FOUR if f in HELD else DUAL))
+                    self.assertEqual(reports[b][f]["source_sha256"], out.payload.map_sha256)
+                else:
+                    self.assertEqual((a, b), (TWENTY, TWENTY_STACK))
+
+    def test_reject_wrong_collision_partition(self):
+        from tools.stoneage_map_world_947_stack_candidate import floor_evidence
+        bad = self.hitrows.copy()
+        bad[40] = bad.pop(815)
+        with self.assertRaisesRegex(ValueError, "per-floor receipt partition"):
+            floor_evidence(self.selected, bad)

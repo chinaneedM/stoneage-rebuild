@@ -16,7 +16,7 @@ from tools.stoneage_map_world_missing_floor_audit import (
     load_ordered_materializable_runtime_topology, pinned, prior_groups, require,
 )
 
-ROOT = Path("research/recovered")
+ROOT = Path(__file__).resolve().parents[1] / "research/recovered"
 PINS = {
     "MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json": "03675ee98d391f9ef0246315b2426f2a8b721fd3",
     "MAP08-955-DAT-SOURCE-ACQUISITION-R1.json": "0dc27e9528a48847f9d9b8cbfff09c9921ab7daf",
@@ -25,6 +25,7 @@ PINS = {
     "25-DAT-PROBE-R1.txt": "4d4ccbd652687d6055a7afeda3d949559a433e93",
     "25-DAT-SERVER-CROSSCHECK-R1.txt": "a119d72adf091a79ab4630852d3a1f276680cdc3",
     "MAP-WORLD-PINNED-DAT-RESIDUAL-PARTITION-20261219.json": "27f9084ec49c55c3b1d40aa5528d49ca4ca4d9bc",
+    "MAP-WORLD-TWENTY-STACK-CI-20261219.json": "f3dd4f2f3ae19f2e7e1e848e1598387fa8d6cb61",
     "MAP-WORLD-TWENTY-VISUAL-CI-20261219.json": "987ebf4d38ab2ed6384d8250efad2ab758956ea2",
     "MAP-WORLD-MIXED-101-VISUAL-CI-20261219.json": "0bf5a28ed69628de1ffc99280fdf241136906e17",
     "MAP-WORLD-DUAL-COLLISION-CI-20261219.json": "025b3622a920fe36ba18bb9ca60076b588f457f6",
