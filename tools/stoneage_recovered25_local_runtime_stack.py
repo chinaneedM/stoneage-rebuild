@@ -131,12 +131,15 @@ class Recovered25LocalRuntimeStack:
         client_adrn_path: Path | None = None,
         server_exe: Path | None = None,
         world_adapter: Recovered25WorldProfileAdapter | None = None,
+        client_dat_source_policy: dict[int, tuple[str, ...]] | None = None,
     ) -> "Recovered25LocalRuntimeStack":
         adapter = (Recovered25WorldProfileAdapter.from_repository(profile)
                    if world_adapter is None else world_adapter)
         if adapter.profile != profile:
             raise ValueError("explicit world adapter/profile mismatch")
         adapter._validate()
+        if client_dat_source_policy and (world_adapter is None or client_adrn_path is None):
+            raise ValueError("explicit source policy requires explicit adapter and client ADRN")
         region_provider = Recovered25RegionPayloadSource(
             profile=profile,
             adapter=adapter,
@@ -162,6 +165,7 @@ class Recovered25LocalRuntimeStack:
             adapter=adapter,
             server_map_root=server_map_root,
             mapset_path=mapset_path,
+            client_dat_source_policy=client_dat_source_policy,
         )
         client_collision_provider = (
             None

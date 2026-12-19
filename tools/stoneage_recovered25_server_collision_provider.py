@@ -38,6 +38,7 @@ NO_SERVER_MAP = "NO_SERVER_MAP"
 DIVERGENT_SERVER_DUPLICATE = "DIVERGENT_SERVER_DUPLICATE"
 SERVER_DIMENSION_MISMATCH = "SERVER_DIMENSION_MISMATCH"
 MISSING_MAPSET_METADATA = "MISSING_MAPSET_METADATA"
+EXPLICIT_CLIENT_DAT_SOURCE_POLICY = "EXPLICIT_CLIENT_DAT_SOURCE_POLICY"
 
 
 @dataclass(frozen=True)
@@ -81,6 +82,7 @@ class Recovered25ServerCollisionProvider:
         adapter,
         server_map_root: Path,
         mapset_path: Path,
+        client_dat_source_policy: Mapping[int, tuple[str, ...]] | None = None,
     ) -> None:
         self.profile = profile
         self.adapter = adapter
@@ -96,8 +98,20 @@ class Recovered25ServerCollisionProvider:
         self.mapset = parse_mapset_collision_profile(self.mapset_path.read_bytes())
         sources, invalid_files = self._scan_sources()
         self.invalid_server_files = invalid_files
+        policy = {} if client_dat_source_policy is None else dict(client_dat_source_policy)
+        if not set(policy) <= set(adapter.topology.maps):
+            raise ValueError("explicit client source policy outside topology")
+        for floor, hashes in policy.items():
+            observed = tuple(sorted(x.payload_sha256 for x in sources.get(floor, ())))
+            if not hashes or tuple(sorted(hashes)) != observed:
+                raise ValueError("explicit client source policy server identity drift")
         floors = {}
         for floor_id, definition in sorted(adapter.topology.maps.items()):
+            if floor_id in policy:
+                floors[int(floor_id)] = Recovered25ServerCollisionFloor(
+                    floor_id=int(floor_id), status=EXPLICIT_CLIENT_DAT_SOURCE_POLICY,
+                    sources=tuple(sources[floor_id]))
+                continue
             floors[int(floor_id)] = self._classify(
                 int(floor_id),
                 int(definition.width),
