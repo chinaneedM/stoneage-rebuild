@@ -1,0 +1,26 @@
+name: MAP World TW85 2518 original pixel candidates
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_residual_2518_pixels.py'
+      - 'tests/test_stoneage_map_world_residual_2518_pixels.py'
+      - '.github/workflows/map-world-tw85-2518-pixels.yml'
+permissions:
+  contents: read
+jobs:
+  actual-pixels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest tests.test_stoneage_map_world_residual_2518_pixels
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq msitools
+      - name: Reacquire authenticated original later-client and decode residual aliases
+        run: python -m tools.stoneage_map_world_residual_2518_pixels --version tw85
