@@ -1,0 +1,978 @@
+{
+  "schema": "stoneage.map-world.outside-inventory-full-ci-receipt.r1",
+  "source_head": "12bd4fcae7370a1be1a13589d6c72bc97c2ca237",
+  "source_tree": "faaa664d73b06860c7af909c3bc5820e479329e6",
+  "run_id": 50484073164,
+  "job_id": 155772208166,
+  "checks_passed": 5,
+  "unit_tests_passed": 139,
+  "qualification": {
+    "active_topology_changed": false,
+    "actual_arrival_ids": [],
+    "base_visual_aliases_metadata_only": true,
+    "candidate_blob": "ff4d96ce881b409044f054eda83c80b58d1f7886",
+    "client_collision_candidates": 19,
+    "collision_semantics": "RECOVERED25_DESCENDANT_STABLE_CLIENT_HITMAP_R1",
+    "gap_aliases_readback": 78,
+    "native_collision_verified": false,
+    "old_inventory": 826,
+    "original_dat_verified": 19,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "cells": 400,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 399,
+          "3": 1
+        },
+        "floor": 40,
+        "geometry": [
+          20,
+          20
+        ],
+        "hit_counts": {
+          "0": 178,
+          "1": 222
+        },
+        "hit_sha256": "3690359df29efdca9f478e8dd9bdb8f9b0013ae4d60faf0c87cbfb847f3d26be",
+        "indexed_noncustom_create_count": 5,
+        "matching_server_map": true,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 10000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 9980,
+          "2": 14,
+          "3": 6
+        },
+        "floor": 5576,
+        "geometry": [
+          100,
+          100
+        ],
+        "hit_counts": {
+          "0": 8808,
+          "1": 1191,
+          "2": 1
+        },
+        "hit_sha256": "bcc5b3da1c087cfeacfb01fbd6b996fcb3b3044c518053b80d62f028c7fdac2e",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": true,
+        "missing_visual_aliases": [
+          13540
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 10000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 9999,
+          "3": 1
+        },
+        "floor": 5580,
+        "geometry": [
+          100,
+          100
+        ],
+        "hit_counts": {
+          "0": 5844,
+          "1": 4155,
+          "2": 1
+        },
+        "hit_sha256": "11be4ed627c0cd223c06eb10c299ab084a3594debca23b80503b2beda5ee662e",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": true,
+        "missing_visual_aliases": [
+          13540
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 10000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 9998,
+          "2": 1,
+          "3": 1
+        },
+        "floor": 5582,
+        "geometry": [
+          100,
+          100
+        ],
+        "hit_counts": {
+          "0": 5859,
+          "1": 4140,
+          "2": 1
+        },
+        "hit_sha256": "436b5adbe1ca0eed353e09546d38a4b1fff2b35185675ff948b9160a5d573ce4",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": true,
+        "missing_visual_aliases": [
+          13540
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 1200,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 1198,
+          "3": 2
+        },
+        "floor": 7425,
+        "geometry": [
+          40,
+          30
+        ],
+        "hit_counts": {
+          "0": 219,
+          "1": 981
+        },
+        "hit_sha256": "d980d7101e631124baabd305398cf1aaae6d212be1ee439147f19e33d59d436c",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 225,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 223,
+          "3": 2
+        },
+        "floor": 7453,
+        "geometry": [
+          15,
+          15
+        ],
+        "hit_counts": {
+          "0": 122,
+          "1": 103
+        },
+        "hit_sha256": "ac8244cd86c083d819aa92f1af07462d8f4b3368d7c92e6ee0788b4c19e13b74",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 225,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 222,
+          "2": 1,
+          "3": 2
+        },
+        "floor": 7454,
+        "geometry": [
+          15,
+          15
+        ],
+        "hit_counts": {
+          "0": 107,
+          "1": 118
+        },
+        "hit_sha256": "c67268b7bf7ad22dd0211bb19da3621c8c9ae7bc0d55f8c4e4e5c4a151cc3f36",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 3600,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3598,
+          "3": 2
+        },
+        "floor": 8016,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 1228,
+          "1": 2372
+        },
+        "hit_sha256": "cd6fb10177d14e59445d3b9072e30c16ad9280bf9d115144308cb9e79bebf1d4",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 2500,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 2498,
+          "3": 2
+        },
+        "floor": 8025,
+        "geometry": [
+          50,
+          50
+        ],
+        "hit_counts": {
+          "0": 634,
+          "1": 1866
+        },
+        "hit_sha256": "9b95585f0122fbd96eb291fbd5ebb0c35fc47f674be128f8a7225b7ae654b305",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [
+          14640,
+          14643
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 3600,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3600
+        },
+        "floor": 9032,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 3023,
+          "1": 577
+        },
+        "hit_sha256": "b6d472f5ac15ae6d15abcc63b7521f8b9e35cb9184301223a7b2a88e05955b31",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 375,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [],
+        "event_low_counts": {
+          "0": 374,
+          "3": 1
+        },
+        "floor": 30607,
+        "geometry": [
+          15,
+          25
+        ],
+        "hit_counts": {
+          "0": 102,
+          "1": 273
+        },
+        "hit_sha256": "de919c7bc050dd704683e0320dd45f2a9c7e83793fa87b24e2138093c7edc044",
+        "indexed_noncustom_create_count": 2,
+        "matching_server_map": true,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 3600,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3567,
+          "2": 1,
+          "3": 32
+        },
+        "floor": 30689,
+        "geometry": [
+          60,
+          60
+        ],
+        "hit_counts": {
+          "0": 1107,
+          "1": 2493
+        },
+        "hit_sha256": "8346b325440a672ba66f9711124da1b9345a072bcedb4e81a3bd472acbf4bcae",
+        "indexed_noncustom_create_count": 33,
+        "matching_server_map": true,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 625,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 623,
+          "2": 1,
+          "3": 1
+        },
+        "floor": 60033,
+        "geometry": [
+          25,
+          25
+        ],
+        "hit_counts": {
+          "0": 271,
+          "1": 354
+        },
+        "hit_sha256": "7d1ee539b900c782d3bad995c7333c70177305fda67b21bcb3b9c94753e1a6d3",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 625,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 625
+        },
+        "floor": 60034,
+        "geometry": [
+          25,
+          25
+        ],
+        "hit_counts": {
+          "0": 271,
+          "1": 354
+        },
+        "hit_sha256": "d6d594f051114e385d4c35a2b38b792bc8436d4e87a573efc7077fd5bc3bd346",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 4800,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 4800
+        },
+        "floor": 60047,
+        "geometry": [
+          80,
+          60
+        ],
+        "hit_counts": {
+          "0": 1402,
+          "1": 3398
+        },
+        "hit_sha256": "0aa7a09cfbe526c920147143f2a8def582d17090a1067d9517e8c8433b807b5d",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 4000,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 3996,
+          "3": 4
+        },
+        "floor": 60301,
+        "geometry": [
+          100,
+          40
+        ],
+        "hit_counts": {
+          "0": 1203,
+          "1": 2797
+        },
+        "hit_sha256": "85cb716236f42412d92beeb456168f3222a9b47c4e21959a585b7b97db481d7d",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [
+          10161,
+          10162
+        ],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 1200,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [],
+        "event_low_counts": {
+          "0": 1198,
+          "2": 1,
+          "3": 1
+        },
+        "floor": 60312,
+        "geometry": [
+          30,
+          40
+        ],
+        "hit_counts": {
+          "0": 731,
+          "1": 469
+        },
+        "hit_sha256": "44acbbcb19b3cb55f40a8512a4406e1d25216efd80dac1077382a20afca26402",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 2500,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [
+          15999
+        ],
+        "event_low_counts": {
+          "0": 2498,
+          "3": 2
+        },
+        "floor": 60338,
+        "geometry": [
+          50,
+          50
+        ],
+        "hit_counts": {
+          "0": 815,
+          "1": 1685
+        },
+        "hit_sha256": "0738bdc5504217fab42722c22cdee60e6f382f4b6fb8a6b3efcfcd4fe0dbf7c6",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      },
+      {
+        "cells": 1200,
+        "client_collision_candidate": true,
+        "conflicting_collision_aliases": [],
+        "dat_identity_verified": true,
+        "duplicate_collision_aliases": [],
+        "event_low_counts": {
+          "0": 1199,
+          "3": 1
+        },
+        "floor": 60343,
+        "geometry": [
+          30,
+          40
+        ],
+        "hit_counts": {
+          "0": 514,
+          "1": 686
+        },
+        "hit_sha256": "93e866a811c3bdfb2357ab9d54bf1405d348207db47e061c4e8425b1f7f44a7e",
+        "indexed_noncustom_create_count": 0,
+        "matching_server_map": false,
+        "missing_visual_aliases": [],
+        "unresolved_collision_aliases": []
+      }
+    ],
+    "schema": "stoneage.map-world.outside-inventory-qualification.r1",
+    "server_map_matches": 6,
+    "source_bundle_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "visual_inventory_covered": 14
+  },
+  "server_copies": {
+    "native_collision_verified": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "copies": [
+          {
+            "bytes": 1645,
+            "parse_error": "server_map_bad_size:1645:1644:20:20",
+            "path": "seimu/dungeon/dun_4-00-01",
+            "sha256": "e918399e585a3509bf30c2ad8cc8232d4443323c875c2f18952cccb41cd27e5f",
+            "valid": false
+          }
+        ],
+        "floor": 40
+      },
+      {
+        "copies": [
+          {
+            "bytes": 40044,
+            "dimensions_match": true,
+            "geometry": [
+              100,
+              100
+            ],
+            "object_diff_cells": 1245,
+            "path": "EDEN/edenporu/5576",
+            "sha256": "50909ef9af12df3d90926bcca4698f9e4dccd4f0a5d305a017442ecb0611a1d4",
+            "static_collision_summary": {
+              "cells": 10000,
+              "duplicate_mapset_ids_used": [],
+              "floor_id": 5576,
+              "flying_walkable_cells": 10000,
+              "height": 100,
+              "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+              "missing_image_ids": [],
+              "ordinary_walkable_cells": 5838,
+              "server_map_sha256": "50909ef9af12df3d90926bcca4698f9e4dccd4f0a5d305a017442ecb0611a1d4",
+              "unique_object_ids": 37,
+              "unique_tile_ids": 118,
+              "used_image_ids": 155,
+              "width": 100
+            },
+            "tile_diff_cells": 7949,
+            "valid": true
+          }
+        ],
+        "floor": 5576
+      },
+      {
+        "copies": [
+          {
+            "bytes": 40044,
+            "dimensions_match": true,
+            "geometry": [
+              100,
+              100
+            ],
+            "object_diff_cells": 0,
+            "path": "EDEN/edenporu/5580",
+            "sha256": "f70b9d22deae27961dd35666f504b4b3a5749b97e1b485eefb820cf1b581590e",
+            "static_collision_summary": {
+              "cells": 10000,
+              "duplicate_mapset_ids_used": [],
+              "floor_id": 5580,
+              "flying_walkable_cells": 10000,
+              "height": 100,
+              "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+              "missing_image_ids": [],
+              "ordinary_walkable_cells": 5845,
+              "server_map_sha256": "f70b9d22deae27961dd35666f504b4b3a5749b97e1b485eefb820cf1b581590e",
+              "unique_object_ids": 37,
+              "unique_tile_ids": 118,
+              "used_image_ids": 155,
+              "width": 100
+            },
+            "tile_diff_cells": 0,
+            "valid": true
+          }
+        ],
+        "floor": 5580
+      },
+      {
+        "copies": [
+          {
+            "bytes": 40044,
+            "dimensions_match": true,
+            "geometry": [
+              100,
+              100
+            ],
+            "object_diff_cells": 3,
+            "path": "EDEN/edenporu/5582",
+            "sha256": "faa67a1e7a97ff737cb5144d41b00ce9fc864034bc23c6aa2047e3793c1071a5",
+            "static_collision_summary": {
+              "cells": 10000,
+              "duplicate_mapset_ids_used": [],
+              "floor_id": 5582,
+              "flying_walkable_cells": 10000,
+              "height": 100,
+              "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+              "missing_image_ids": [],
+              "ordinary_walkable_cells": 5845,
+              "server_map_sha256": "faa67a1e7a97ff737cb5144d41b00ce9fc864034bc23c6aa2047e3793c1071a5",
+              "unique_object_ids": 37,
+              "unique_tile_ids": 118,
+              "used_image_ids": 155,
+              "width": 100
+            },
+            "tile_diff_cells": 16,
+            "valid": true
+          }
+        ],
+        "floor": 5582
+      },
+      {
+        "copies": [
+          {
+            "bytes": 1544,
+            "dimensions_match": true,
+            "geometry": [
+              15,
+              25
+            ],
+            "object_diff_cells": 0,
+            "path": "king/dun_3-06-07",
+            "sha256": "980df9c8121febd8f315c959786e59c6e82d9c7b6517de88963f55ff5f363a3f",
+            "static_collision_summary": {
+              "cells": 375,
+              "duplicate_mapset_ids_used": [],
+              "floor_id": 30607,
+              "flying_walkable_cells": 375,
+              "height": 25,
+              "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+              "missing_image_ids": [],
+              "ordinary_walkable_cells": 104,
+              "server_map_sha256": "980df9c8121febd8f315c959786e59c6e82d9c7b6517de88963f55ff5f363a3f",
+              "unique_object_ids": 30,
+              "unique_tile_ids": 40,
+              "used_image_ids": 70,
+              "width": 15
+            },
+            "tile_diff_cells": 0,
+            "valid": true
+          }
+        ],
+        "floor": 30607
+      },
+      {
+        "copies": [
+          {
+            "bytes": 14444,
+            "dimensions_match": true,
+            "geometry": [
+              60,
+              60
+            ],
+            "object_diff_cells": 0,
+            "path": "king/30689",
+            "sha256": "fcea6306a3948d08c3fd75945cd4e7c5a13dfebb573d841ef3c68fc74b25a89c",
+            "static_collision_summary": {
+              "cells": 3600,
+              "duplicate_mapset_ids_used": [],
+              "floor_id": 30689,
+              "flying_walkable_cells": 3600,
+              "height": 60,
+              "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6",
+              "missing_image_ids": [],
+              "ordinary_walkable_cells": 3564,
+              "server_map_sha256": "fcea6306a3948d08c3fd75945cd4e7c5a13dfebb573d841ef3c68fc74b25a89c",
+              "unique_object_ids": 9,
+              "unique_tile_ids": 12,
+              "used_image_ids": 20,
+              "width": 60
+            },
+            "tile_diff_cells": 3,
+            "valid": true
+          }
+        ],
+        "floor": 30689
+      }
+    ],
+    "schema": "stoneage.map-world.outside-inventory-server-copies.r1",
+    "selected_server_copies": []
+  },
+  "new_visual_candidates": {
+    "active_topology_changed": false,
+    "result": {
+      "attempted": 5,
+      "candidate_complete_gap_floor_ids": [
+        5576,
+        5580,
+        5582,
+        8025,
+        60301
+      ],
+      "decoded_alias_count": 5,
+      "native_palette_or_renderer_verified": false,
+      "private_runtime_admission_verified": false,
+      "raw_assets_published": false,
+      "records": [
+        {
+          "alias": 10161,
+          "bitmap": 4672,
+          "candidate_png_sha256": "e5a7b399104cf746e621bf7e7405ced7a829ef64df9567179269de2ea6c08885",
+          "height": 238,
+          "index": 4672,
+          "indices_sha256": "9e5bfd14f430ced3d611a6ec30b261cffb1b23f46ae6f669953fecaf139dfc1e",
+          "match_count": 1,
+          "rd_sha256": "653fceb7de81c5ef2c1901d856dcd44957107dc099140b1f2e865aee845163d3",
+          "record_sha256": "0ceddee69532d522e03561d1bbcccf6fc4efcfeca104096dd6f1734708fb5f27",
+          "status": "strict",
+          "width": 96,
+          "xoff": -48,
+          "yoff": -221
+        },
+        {
+          "alias": 10162,
+          "bitmap": 4673,
+          "candidate_png_sha256": "e69a3b96ffb8d5d36f427f3374c9e2fc5f3120b4ca62035fa8b26e1ff0db1303",
+          "height": 194,
+          "index": 4673,
+          "indices_sha256": "34cee344a5ef1e0d9294e7bb7b040ae5c29a23f43d997d86e98df908c2288210",
+          "match_count": 1,
+          "rd_sha256": "83e73802e5ca7762246409e213baa6a49b592cea45d9ceb9dd2c3ee517c67795",
+          "record_sha256": "8764a20ec3965d4c994af1ee885be4361f59a04cfce0fe4449e3c2d3a60b3a79",
+          "status": "strict",
+          "width": 72,
+          "xoff": -24,
+          "yoff": -176
+        },
+        {
+          "alias": 13540,
+          "bitmap": 5318,
+          "candidate_png_sha256": "05b24655867d44d71e091c86ac19a00817faaa4643fc9a49132c3414cb5d8ea1",
+          "height": 47,
+          "index": 5318,
+          "indices_sha256": "8d32404ebc1ea2adf33ad97ea06fb00fadcee889a20641343b26d57606fdfcf8",
+          "match_count": 1,
+          "rd_sha256": "2db47366de751ed5981ece98600749e8eac589299eb5b365af7004e197860108",
+          "record_sha256": "82119807ed23e3b01c5e8a51973cb5aa1c93b6b4b9c840ed4049451a4a2648d5",
+          "status": "strict",
+          "width": 64,
+          "xoff": -32,
+          "yoff": -24
+        },
+        {
+          "alias": 14640,
+          "bitmap": 5592,
+          "candidate_png_sha256": "c86f794418746b33c477cf74579e692444244a0f3cedd9dd0617e69f3351d3cf",
+          "height": 43,
+          "index": 5592,
+          "indices_sha256": "22a72ea81196d6ddc72b4ffe5785a77a62a9d7c0c8e595049777d2f8f6187004",
+          "match_count": 1,
+          "rd_sha256": "61e9762b241ef30f6f662f8b10f887cced16731ce055ca30e35dd5fa4ed0e98e",
+          "record_sha256": "493f65a7c1cafe1eaadc4fc0353c6627ef160b6c52d29fd6bcb5be83d624d6df",
+          "status": "strict",
+          "width": 68,
+          "xoff": -31,
+          "yoff": -25
+        },
+        {
+          "alias": 14643,
+          "bitmap": 5595,
+          "candidate_png_sha256": "3f4e011281d8b681bbb1ee19fdd9608dbf77ce28c50b5dc4ee5e30af2297a528",
+          "height": 61,
+          "index": 5595,
+          "indices_sha256": "81714ffe8695bef7a5ed1108652d203bd6aa6064a433fe697cd7aaf3e9ded009",
+          "match_count": 1,
+          "rd_sha256": "c17eed0683f36d50e7d1555732a757dd912550349108ac8e858c28a1f631ae63",
+          "record_sha256": "b6f5932a9a652376a0e1b73df2561bf89f00dc530e1883fa2bea069a96c57537",
+          "status": "strict",
+          "width": 68,
+          "xoff": -33,
+          "yoff": -38
+        }
+      ],
+      "source_pins": {
+        "Palet_1.sap": [
+          708,
+          "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0",
+          "dacb3fc9"
+        ],
+        "adrn_15.bin": [
+          18765120,
+          "92d0137590d35a7a1f4fb11af3ad13bbc585813a4b0e1e3f933c397007fbff74",
+          "3113c408"
+        ],
+        "real_15.bin": [
+          763908374,
+          "c7640643804d550bc07e33661103fb7b5f557ee01e68a5a5d92382c5305c2b0d",
+          "bd8bab8d"
+        ]
+      },
+      "source_scope": "EXACT_RECOVERED25_ADRN_REAL_AND_PINNED_PALETTE",
+      "status_counts": {
+        "strict": 5
+      }
+    },
+    "schema": "stoneage.map-world.outside-inventory-new-visual-candidates.r1"
+  },
+  "floor40": {
+    "active_topology_changed": false,
+    "cells": 400,
+    "client_collision_candidate": true,
+    "collision_aliases": 101,
+    "collision_semantics": "RECOVERED25_DESCENDANT_STABLE_CLIENT_HITMAP_R1",
+    "conflicting_collision_aliases": [],
+    "dat_sha256": "3c62e11cba026ab27b212d7450ebdc9b73859bb7f3037657b2a6b70a8d3ec874",
+    "duplicate_collision_aliases": [
+      15999
+    ],
+    "equivalent_alias_15999_readback": true,
+    "event_low_counts": {
+      "0": 399,
+      "3": 1
+    },
+    "gate_position": [
+      40,
+      10,
+      9
+    ],
+    "geometry": [
+      20,
+      20
+    ],
+    "hit_counts": {
+      "0": 178,
+      "1": 222
+    },
+    "hit_sha256": "3690359df29efdca9f478e8dd9bdb8f9b0013ae4d60faf0c87cbfb847f3d26be",
+    "indexed_gate_branch_count": 2,
+    "indexed_gate_target": [
+      30621,
+      25,
+      22
+    ],
+    "landing_geometry": [
+      {
+        "cells": 176,
+        "reaches_gate_neighbor": true,
+        "start": [
+          1,
+          9
+        ],
+        "start_plain_walkable": true
+      },
+      {
+        "cells": 0,
+        "reaches_gate_neighbor": false,
+        "start": [
+          6,
+          3
+        ],
+        "start_plain_walkable": false
+      },
+      {
+        "cells": 176,
+        "reaches_gate_neighbor": true,
+        "start": [
+          11,
+          18
+        ],
+        "start_plain_walkable": true
+      },
+      {
+        "cells": 176,
+        "reaches_gate_neighbor": true,
+        "start": [
+          12,
+          1
+        ],
+        "start_plain_walkable": true
+      }
+    ],
+    "matching_server_header_id": true,
+    "missing_visual_aliases": [],
+    "native_collision_verified": false,
+    "new_arrival_ids": [],
+    "plane_sha256": [
+      "4dbbf6871e62235a11018e6827b061d890343453a4e789661b95c6a33fe29f9c",
+      "65ea03e6b96f838e693073259a4d47648b147d16697fa79938446c1aa26cda9f",
+      "697dd9415e1613aea0a3c2c94e6862279a2633cbdb2f4bbad447c713f8ec4f90"
+    ],
+    "raw_assets_published": false,
+    "raw_inbound": [
+      [
+        6000,
+        32,
+        68,
+        6,
+        3
+      ],
+      [
+        31301,
+        10,
+        103,
+        12,
+        1
+      ],
+      [
+        31401,
+        94,
+        27,
+        1,
+        9
+      ],
+      [
+        31501,
+        34,
+        2,
+        11,
+        18
+      ]
+    ],
+    "schema": "stoneage.map-world.floor40-qualification.r1",
+    "unresolved_collision_aliases": [],
+    "visual_aliases": 100
+  },
+  "all_19_visual_inventory_covered": true,
+  "exact_unique_server_static_matches": [
+    5580,
+    30607
+  ],
+  "active_topology_changed": false
+}
