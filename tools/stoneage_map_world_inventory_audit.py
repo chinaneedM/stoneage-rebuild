@@ -18,6 +18,7 @@ from tools.stoneage_map_world_missing_floor_audit import (
 
 ROOT = Path(__file__).resolve().parents[1] / "research/recovered"
 PINS = {
+    "MAP-WORLD-GRAPHIC-GAP-SCOPE-CI-20261219.json": "92b4dc9fa5ed0751fff344c0e5871657592b2233",
     "MAP-WORLD-SOURCE-CENSUS-CI-20261219.json": "e21926c45e2d88c6a7f654698346bdcbb23563ef",
     "MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json": "03675ee98d391f9ef0246315b2426f2a8b721fd3",
     "MAP08-955-DAT-SOURCE-ACQUISITION-R1.json": "0dc27e9528a48847f9d9b8cbfff09c9921ab7daf",
@@ -201,6 +202,33 @@ def source_partition(dat, combined):
                 distinct_absent_aliases=len(c["absent_aliases"]))
 
 
+def complete_gap_scope(runtime, added, census):
+    """Rebuild the source job's full result with the small extension to the accepted census."""
+    delta = json.loads(read("MAP-WORLD-GRAPHIC-GAP-SCOPE-CI-20261219.json"))
+    require(delta["prior_blob"] == PINS["MAP-WORLD-SOURCE-CENSUS-CI-20261219.json"],
+            "graphic census predecessor")
+    prior = ci_result("SOURCE-CENSUS")
+    scope = delta["graphic_scope"]
+    raw = json.dumps(dict(prior, graphic_scope=scope), sort_keys=True).encode()
+    require(len(raw) == delta["result_bytes"] and sha256(raw).hexdigest() == delta["result_sha256"],
+            "full graphic census result drift")
+    original = set(scope["original_client_ids_with_missing_graphics"])
+    base = set(runtime.topology.maps)
+    require(scope["full_probe"] and len(original) == 156 and
+            sorted(original & base) == scope["default_dat_with_missing_graphics"] and
+            sorted(original & added) == scope["isolated_additions_with_missing_graphics"] and
+            original & added == by_floor(ci_result("MIXED-101-VISUAL")).keys() and
+            sorted(original - base - added) == scope["remaining_with_missing_graphics"] and
+            sorted(original - base - added) == census["client_missing_attributes"],
+            "whole graphic census partition")
+    stable = set(runtime.base.extension.stable_world.by_floor)
+    return dict(dat_ids_with_original_graphic_gaps=len(original),
+                default_uses_client_dat=sorted(original & stable),
+                default_uses_server_layers=sorted((original & base) - stable),
+                candidate_addition_count=len(original & added),
+                outside_candidate_count=len(original - base - added))
+
+
 def audit():
     dat, recovered, gaps, cells = dat_inventory()
     stack = ci_result("947-STACK")
@@ -237,6 +265,7 @@ def audit():
                 candidate=len(combined), candidate_with_dat=len(combined & dat.keys()),
                 server_backed_without_dat=sorted(combined - dat.keys()), prior_index_groups=groups,
                 prior_sample_is_complete=False, source_census=census,
+                graphic_scope=complete_gap_scope(runtime, added, census),
                 previous_distinct_including_fixtures=len(seen), client_server_union_count_only=union_size,
                 server_only_outside_candidate_count=server_only - len(combined - dat.keys()),
                 new_arrivals=[], active_edges_added=0, static_only=True, original_runtime_verified=False)
