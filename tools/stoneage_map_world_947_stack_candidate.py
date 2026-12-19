@@ -123,7 +123,8 @@ def read_owner_dat(paths,pins):
     return result
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None,owner_direct=False,floor40_ingress=False,regional_floor40_ingress=False):
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None,owner_direct=False,floor40_ingress=False,regional_floor40_ingress=False,floor40_pair=False):
+    require(not floor40_pair or floor40_ingress,"pair requires isolated floor40 ingress")
     require(not regional_floor40_ingress or floor40_ingress,"regional ingress requires first ingress isolation")
     require(not floor40_ingress or (include_residual_client and callable(inspect_stack)),
             "floor40 ingress only in observed full isolated candidate")
@@ -212,7 +213,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         candidate=extend_server_adapter(candidate,server_rows)
     if floor40_ingress:
         from tools.stoneage_map_world_floor40_first_ingress import admit_two
-        candidate=admit_two(candidate,npc,include_regional=regional_floor40_ingress)
+        candidate=admit_two(candidate,npc,include_regional=regional_floor40_ingress,include_pair=floor40_pair)
     # Keep verified owner-local files live for the desktop, without symlinks.
     if owner_direct:
         paths=owner_paths
@@ -308,7 +309,7 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
                       residual_client_original_native_collision_proof=False,
                       residual_client_cn50_physical_recheck_pending=include_residual_client)
     if floor40_ingress:
-        result["isolated_floor40_candidate_edge_count"]=3 if regional_floor40_ingress else 2
+        result["isolated_floor40_candidate_edge_count"]=(3 if regional_floor40_ingress else 2)+(2 if floor40_pair else 0)
         result["old_maps_and_warps_unchanged"]=True  # original edges preserved; two candidate-only additions
     if inspect_stack is not None:
         result["runtime_viewport"]=inspection
