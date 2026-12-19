@@ -178,6 +178,11 @@ def load_with_status(root, build):
 
 
 def main():
+    # Explicit observation submode; ordinary game bootstrap and saves stay untouched.
+    import sys
+    if len(sys.argv)>1 and sys.argv[1]=="--cross-version-observe":
+        from tools.stoneage_map_world_cross_version_desktop_observation import main as observe
+        return observe(sys.argv[2:])
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bundle",type=Path,help="complete owner-local runtime bundle; no manual paths")
     for option in ("client-dat-dir","npc-dir","setup","server-map-root","mapset","client-adrn","map09"):
