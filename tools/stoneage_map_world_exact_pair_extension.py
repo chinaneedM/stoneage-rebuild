@@ -35,20 +35,21 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def extend_adapter(base, rows):
+def extend_adapter(base, rows, *, expected_ids=FLOORS, evidence_ref=RECEIPT,
+                   evidence_kind="RECOVERED25_EXACT_CLIENT_SERVER_STATIC_PAIR"):
     """The candidate manifest reuses DAT provider storage, not V1 compatibility."""
-    require(len(base.topology.maps)==826 and {r.floor_id for r in rows}==FLOORS,
+    require(len(base.topology.maps)==826 and {r.floor_id for r in rows}==set(expected_ids) and len(rows)==len(expected_ids),
             "base/candidate map scope")
-    require(not (set(base.topology.maps)&FLOORS),"candidate overlaps base")
+    require(not (set(base.topology.maps)&set(expected_ids)),"candidate overlaps base")
     ext=base.runtime.base.extension
     old=ext.stable_world
     maps=dict(old.topology.maps)
     for row in rows:
         provenance=WorldMapProvenance(content_role=LATER_RECOVERED,
-            source_versions=("recovered25",),evidence_refs=(RECEIPT,),
+            source_versions=("recovered25",),evidence_refs=(evidence_ref,),
             payload_sha256=row.map_sha256)
         maps[row.floor_id]=HistoricalMapDefinition(floor_id=row.floor_id,width=row.width,
-            height=row.height,evidence="RECOVERED25_EXACT_CLIENT_SERVER_STATIC_PAIR",provenance=provenance)
+            height=row.height,evidence=evidence_kind,provenance=provenance)
     new_manifest=replace(old,floors=old.floors+tuple(rows),
         topology=HistoricalWorldTopology.from_provenance_maps(maps))
     new_ext=replace(ext,stable_world=new_manifest)
@@ -60,12 +61,12 @@ def extend_adapter(base, rows):
         all_maps,legacy_warps=base.topology.legacy_warps))
     raw=dict(base.profile.raw)
     world=dict(raw["world"])
-    world["materializable_floor_count"]=828
+    world["materializable_floor_count"]=826+len(rows)
     world["full_materializable_world_closed"]=False
-    world["remaining_unreachable_floor_count"]=base.profile.remaining_unreachable_floor_count+2
+    world["remaining_unreachable_floor_count"]=base.profile.remaining_unreachable_floor_count+len(rows)
     raw["world"]=world
-    profile=replace(base.profile,materializable_floor_count=828,
-        remaining_unreachable_floor_count=base.profile.remaining_unreachable_floor_count+2,raw=raw)
+    profile=replace(base.profile,materializable_floor_count=826+len(rows),
+        remaining_unreachable_floor_count=base.profile.remaining_unreachable_floor_count+len(rows),raw=raw)
     candidate=Recovered25WorldProfileAdapter(profile=profile,runtime=runtime)
     candidate._validate()
     require(candidate.topology.legacy_warps==base.topology.legacy_warps,"warp regression")

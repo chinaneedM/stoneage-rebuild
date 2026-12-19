@@ -130,8 +130,13 @@ class Recovered25LocalRuntimeStack:
         server_data_dir: Path | None = None,
         client_adrn_path: Path | None = None,
         server_exe: Path | None = None,
+        world_adapter: Recovered25WorldProfileAdapter | None = None,
     ) -> "Recovered25LocalRuntimeStack":
-        adapter = Recovered25WorldProfileAdapter.from_repository(profile)
+        adapter = (Recovered25WorldProfileAdapter.from_repository(profile)
+                   if world_adapter is None else world_adapter)
+        if adapter.profile != profile:
+            raise ValueError("explicit world adapter/profile mismatch")
+        adapter._validate()
         region_provider = Recovered25RegionPayloadSource(
             profile=profile,
             adapter=adapter,
