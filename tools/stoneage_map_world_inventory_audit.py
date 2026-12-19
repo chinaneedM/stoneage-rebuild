@@ -18,6 +18,7 @@ from tools.stoneage_map_world_missing_floor_audit import (
 
 ROOT = Path(__file__).resolve().parents[1] / "research/recovered"
 PINS = {
+    "MAP-WORLD-SOURCE-CENSUS-CI-20261219.json": "e21926c45e2d88c6a7f654698346bdcbb23563ef",
     "MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json": "03675ee98d391f9ef0246315b2426f2a8b721fd3",
     "MAP08-955-DAT-SOURCE-ACQUISITION-R1.json": "0dc27e9528a48847f9d9b8cbfff09c9921ab7daf",
     "STAGE-A-INDEPENDENT-RAR-MAP-PIXEL-RECOVERY-R1.json": "391eb7aa12d4772194178dacfc0b49afd042b170",
@@ -167,6 +168,39 @@ def check_stack(dat, stack):
     return set(routes)
 
 
+def server_hashes():
+    inventory = read("25-PRESERVED-BUNDLE-STATIC-INVENTORY-R1.txt").decode()
+    return unique((path.casefold(), digest) for digest, path in re.findall(
+        r"^([a-f0-9]{64})  .*/gmsv/data/map/([^\n]+)$", inventory, re.I | re.M))
+
+
+def source_partition(dat, combined):
+    """The prior text names only the 40 largest gaps. Use all rows from the source census."""
+    c = ci_result("SOURCE-CENSUS")
+    require(not c["raw_assets_published"] and not c["new_arrivals"] and not c["topology_changed"]
+            and not c["selected_server_variants"] and not c["native_collision_verified"], "source boundary")
+    servers = unique((r["floor"], r) for r in c["outside_server_only"])
+    clients = unique((r["floor"], r) for r in c["outside_client"])
+    server_only = set(c["server_only_ids"])
+    require(servers.keys() == server_only - combined and not (server_only & dat.keys())
+            and server_only & combined == combined - dat.keys() and clients.keys() == dat.keys() - combined
+            and c["union_ids"] == len(dat) + len(server_only), "disjoint census partitions")
+    known = set(server_hashes().values())
+    copies = [x["sha256"] for row in servers.values() for x in row["copies"]]
+    require(len(set(copies)) == len(copies) and set(copies) <= known and
+            all(row["copies"] for row in servers.values()), "server copy identity")
+    require(all(bool(row["client_hit_sha256"]) == (row["missing_count"] == row["conflict_count"] == 0)
+                for row in clients.values()), "incomplete collision metadata")
+    return dict(server_only_outside=sorted(servers),
+                multiple_server_copies=sorted(f for f, r in servers.items() if len(r["copies"]) > 1),
+                server_only_with_local_create=sorted(f for f, r in servers.items() if r["local_create_count"]),
+                client_collision_candidates=sorted(f for f, r in clients.items() if r["client_hit_sha256"]),
+                client_missing_attributes=sorted(f for f, r in clients.items() if r["missing_count"]),
+                client_conflicting_attributes=sorted(f for f, r in clients.items() if r["conflict_count"]),
+                client_also_has_server_copy=c["outside_client_with_server"],
+                distinct_absent_aliases=len(c["absent_aliases"]))
+
+
 def audit():
     dat, recovered, gaps, cells = dat_inventory()
     stack = ci_result("947-STACK")
@@ -193,12 +227,16 @@ def audit():
     # The crosscheck publishes totals, not the full server-only ID list.
     server_only = counts["server_unique_ids"] - counts["matched_id"]
     union_size = len(dat) + server_only
+    census = source_partition(dat, combined)
+    require(len(census["server_only_outside"]) == server_only - len(combined - dat.keys()),
+            "server-only aggregate drift")
     return dict(schema="stoneage.map-world.inventory-audit.r1", valid_client_dat=len(dat), cells=cells,
                 distinct_dat_hashes=len({r[1] for r in dat.values()}), recovered_count=len(recovered),
                 recovered_default=sorted(recovered & base), recovered_outside=sorted(recovered - base),
                 default=len(base), default_with_dat=len(base & dat.keys()), isolated_additions=len(added),
                 candidate=len(combined), candidate_with_dat=len(combined & dat.keys()),
-                server_backed_without_dat=sorted(combined - dat.keys()), outside_client_ids=groups,
+                server_backed_without_dat=sorted(combined - dat.keys()), prior_index_groups=groups,
+                prior_sample_is_complete=False, source_census=census,
                 previous_distinct_including_fixtures=len(seen), client_server_union_count_only=union_size,
                 server_only_outside_candidate_count=server_only - len(combined - dat.keys()),
                 new_arrivals=[], active_edges_added=0, static_only=True, original_runtime_verified=False)

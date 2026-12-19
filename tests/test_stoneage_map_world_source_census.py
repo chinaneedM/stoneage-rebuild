@@ -49,3 +49,20 @@ class SourceCensusTests(TestCase):
             (root / "2.dat").write_bytes(raw[:-1] + b"x")
             with self.assertRaisesRegex(ValueError, "DAT hash"):
                 client_inventory(root, data, {1})
+
+    def test_graphic_audit_rejects_a_truncated_report_even_with_all_top_rows(self):
+        from tools.stoneage_map_world_source_census import full_graphic_scope
+
+        def fake(n):
+            return dict(graphic_unresolved_files=[
+                dict(name=f"{i}.DAT", tile_refs=158938 if i == 1 else 0,
+                     parts_refs=48707-n+1 if i == 1 else 1) for i in range(1, n+1)])
+
+        sample = set(range(1, 41))
+        with self.assertRaisesRegex(ValueError, "source total"):
+            full_graphic_scope(fake(40), sample, sample, sample)
+        report = full_graphic_scope(fake(156), sample, set(range(1, 150)), sample)
+        self.assertEqual(len(report["original_client_ids_with_missing_graphics"]), 156)
+        self.assertEqual(report["remaining_with_missing_graphics"], list(range(150, 157)))
+        with self.assertRaisesRegex(ValueError, "sample"):
+            full_graphic_scope(fake(156), sample, sample, sample | {46})

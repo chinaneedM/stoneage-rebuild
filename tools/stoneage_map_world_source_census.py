@@ -8,23 +8,16 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
 
 from tools.stoneage_client_hitmap_core import build_client_hit_map
-from tools.stoneage_dat_probe import EVENT_MASK, parse_dat
+from tools.stoneage_dat_probe import EVENT_MASK, analyze, parse_dat
 from tools.stoneage_map_world_gate_sources import char_index
 from tools.stoneage_map_world_inventory_audit import (
-    by_floor, ci_result, dat_inventory, load_ordered_materializable_runtime_topology, read, require, unique,
+    by_floor, ci_result, dat_inventory, load_ordered_materializable_runtime_topology, read, require, server_hashes, unique,
 )
 from tools.stoneage_map_world_floor40_qualification import collision_signatures
 from tools.stoneage_recovered25_client_collision_provider import _profile_from_recovered25_adrn
 from tools.stoneage_server_static_map import parse_ls2map, parse_mapset_collision_profile
-
-
-def server_hashes():
-    inventory = read("25-PRESERVED-BUNDLE-STATIC-INVENTORY-R1.txt").decode()
-    return unique((path.casefold(), digest) for digest, path in re.findall(
-        r"^([a-f0-9]{64})  .*/gmsv/data/map/([^\n]+)$", inventory, re.I | re.M))
 
 
 def server_inventory(root, expected):
@@ -93,6 +86,25 @@ def screen_client(planes, adrn):
     return rows, sorted(absent), landing
 
 
+def full_graphic_scope(report, base, candidate, old_sample):
+    """Use the full probe result before its text formatter truncates the ranked list."""
+    rows = report["graphic_unresolved_files"]
+    ordered = [int(Path(r["name"]).stem) for r in rows]
+    require(len(set(ordered)) == len(ordered), "duplicate graphic gap ID")
+    facts = set(read("25-DAT-PROBE-R1.txt").decode().splitlines())
+    require(f"GRAPHIC_UNRESOLVED_FILE_COUNT|{len(rows)}" in facts
+            and set(ordered[:len(old_sample)]) == set(old_sample), "graphic gap source total or sample")
+    for layer in ("tile", "parts"):
+        total = sum(r[layer + "_refs"] for r in rows)
+        require(f"{layer.upper()}_GRAPHICS_UNRESOLVED_REFS|{total}" in facts, "graphic reference count")
+    ids = set(ordered)
+    return dict(original_client_ids_with_missing_graphics=sorted(ids),
+                default_dat_with_missing_graphics=sorted(ids & base),
+                isolated_additions_with_missing_graphics=sorted(ids & (candidate - base)),
+                remaining_with_missing_graphics=sorted(ids - candidate),
+                previous_named_sample_size=len(old_sample), full_probe=True)
+
+
 def census(client, server, adrn):
     dat, recovered, gaps, _ = dat_inventory()
     runtime = load_ordered_materializable_runtime_topology()
@@ -111,7 +123,7 @@ def census(client, server, adrn):
     planes = client_inventory(client, dat, outside | {40})
     clients, missing, landing = screen_client(planes, adrn)
     counts = Counter(r[5] for r in char_index()["create_rows"] if not r[0].startswith("my/"))
-    return dict(schema="stoneage.map-world.source-census.r1", checked_client_dat=len(dat),
+    summary = dict(schema="stoneage.map-world.source-census.r1", checked_client_dat=len(dat),
                 checked_server_files=len(expected), valid_server_ids=len(servers),
                 valid_server_files=sum(map(len, servers.values())), invalid_header_matches=rejected,
                 duplicate_server_ids=sorted(f for f in servers if len(servers[f]) > 1),
@@ -123,6 +135,11 @@ def census(client, server, adrn):
                 independently_recovered_without_old_graphic_gap=sorted((outside & recovered) - gaps),
                 selected_server_variants=[], native_collision_verified=False,
                 new_arrivals=[], topology_changed=False, raw_assets_published=False)
+    require(summary == ci_result("SOURCE-CENSUS"), "prior inventory replay changed")
+    graphic = full_graphic_scope(analyze(client, adrn), base, candidate, gaps)
+    require(set(graphic["original_client_ids_with_missing_graphics"]) <= dat.keys(),
+            "graphic gap outside DAT scope")
+    return dict(summary, graphic_scope=graphic)
 
 
 if __name__ == "__main__":

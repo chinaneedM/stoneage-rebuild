@@ -29,7 +29,7 @@ class WorldInventoryTests(TestCase):
         self.assertEqual((len(r["recovered_default"]), len(r["recovered_outside"])), (21, 19))
         self.assertEqual((r["distinct_dat_hashes"], r["client_server_union_count_only"],
                           r["server_only_outside_candidate_count"]), (966, 1068, 66))
-        groups = r["outside_client_ids"]
+        groups = r["prior_index_groups"]
         self.assertEqual(groups["recovered_needing_screen"],
                          [703, 704, 705, 707, 708, 999, 7402, 7450, 7455, 60054, 60067])
         self.assertEqual(groups["late_visual_only"], [7011, 7120, 7308])
@@ -38,6 +38,21 @@ class WorldInventoryTests(TestCase):
         self.assertEqual(sum(map(len, groups.values())), 55)
         self.assertEqual(r["previous_distinct_including_fixtures"], 321)
         self.assertFalse(r["new_arrivals"] or r["active_edges_added"] or r["original_runtime_verified"])
+
+    def test_correct_full_receipt_cannot_be_replaced_by_text_sample(self):
+        r = audit()
+        self.assertFalse(r["prior_sample_is_complete"])
+        c = r["source_census"]
+        self.assertEqual(len(c["server_only_outside"]), 66)
+        self.assertEqual(c["multiple_server_copies"], [147])
+        self.assertEqual(c["server_only_with_local_create"], [830, 5107, *range(10301, 10309)])
+        self.assertEqual(c["client_also_has_server_copy"], [130, 999])
+        self.assertEqual(c["client_collision_candidates"], [130, 703, 707, 999, 7450])
+        self.assertEqual(c["client_conflicting_attributes"], [])
+        self.assertEqual(len(c["client_missing_attributes"]), 50)
+        self.assertEqual(c["distinct_absent_aliases"], 2069)
+        self.assertEqual(len(set(c["client_missing_attributes"]) - self.gaps), 10)
+        self.assertTrue(self.gaps <= set(c["client_missing_attributes"]))
 
     def test_physical_presence_does_not_promote_aliases(self):
         all_ids, absent = physical_aliases()
