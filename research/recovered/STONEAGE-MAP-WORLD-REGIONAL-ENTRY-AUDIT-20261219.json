@@ -1,0 +1,2020 @@
+{
+  "schema": "stoneage.map-world.regional-entry-audit-log-receipt.r1",
+  "source": "EXACT_COMPLETED_ACTION_JOB_JSON_LOG",
+  "jobs": [
+    {
+      "pull_request": 1009,
+      "source_head": "6d13846702608e6b1058238550cef27082e10b8d",
+      "source_tree": "e6b6bdcb835bc9143b44646b6454e6b945665348",
+      "run_id": 50292301637,
+      "job_id": 155125238620,
+      "merged_main": "35465fb6ece414f702603e33d6a22ed402fda437",
+      "actual_json_bytes": 1872426,
+      "actual_json_sha256": "0112a6edd835e6dcdac18db79e7cb513e0c36248f0fc21ee091b8ed24061342f"
+    },
+    {
+      "pull_request": 1010,
+      "source_head": "2e0c6e590666f0d9eb18a3f6e702dea8427f7ae7",
+      "source_tree": "91a4efef1175adfb5abd9cce94b55eb6e50dd3a7",
+      "run_id": 50293499629,
+      "job_id": 155129297001,
+      "merged_main": "a02e96260b3ecbd11296a1d5ad14b6b36f19baa1",
+      "actual_json_bytes": 1940417,
+      "actual_json_sha256": "31987ebff2ec7408db47203c7624d1337aae038544af0fe4ef0d5369466e7551"
+    },
+    {
+      "pull_request": 1011,
+      "source_head": "a5455fb8bffc4b1ed8f5449de31a795bbd4ef22d",
+      "source_tree": "5ba6a268e7291251dd77cc0eb09ec51738019ea9",
+      "run_id": 50469890090,
+      "job_id": 155728291375,
+      "merged_main": "101ac230554d00c6553b9c0e0b77d6d32fdfe233",
+      "actual_json_bytes": 1957292,
+      "actual_json_sha256": "7fd52a5d014c49a91196a926171e02157ad0f25d363547800d0864183a1f21b4"
+    }
+  ],
+  "hash_rule": "Single actual_recovered25_input JSON object, UTF-8 excluding timestamp and line ending",
+  "previous_receipt": {
+    "path": "research/recovered/STONEAGE-MAP-WORLD-REGIONAL-OUTER-RETURN-20261218.json",
+    "git_blob": "13783d68efaf5b0f53c5832f581405271cc60065",
+    "prior_distinct_ids": 309
+  },
+  "topology_inputs": {
+    "geometry_git_blob": "41d900714e2b302e4563ed7399fa7b20d7ad9a7b",
+    "create_order_git_blob": "12c5601926c998a67517d67af1140cfc3999408c"
+  },
+  "scope": {
+    "profile": "recovered25",
+    "isolated_reverse_fixture": true,
+    "raw_assets_published": false,
+    "ordinary_graph_rules_changed": false,
+    "desktop_coverage_verified": false,
+    "private_pixels_verified": false,
+    "original_runtime_verified": false,
+    "original_transport_verified": false,
+    "native_precedence_verified": false,
+    "full_world_verified": false,
+    "new_active_edges": 0,
+    "quests_executed": false,
+    "items_granted": false
+  },
+  "successful_walk_columns": [
+    "origin_save",
+    "origin",
+    "exact_exit_if_requested",
+    "destination_save",
+    "destination",
+    "actual_commands",
+    "inherited_shared_gate_dependency"
+  ],
+  "unsuccessful_walk_columns": [
+    "origin",
+    "exact_exit_if_requested",
+    "target_floor_if_grouped",
+    "status",
+    "expanded"
+  ],
+  "baseline_1010": {
+    "village_500": {
+      "source_verified": false,
+      "status": "NO_VERIFIED_ORIGIN_OR_GATE"
+    },
+    "endpoint_statuses": [
+      "NO_VERIFIED_APPROACH",
+      "NO_VERIFIED_APPROACH"
+    ]
+  },
+  "unseen_in_combined_groups": 505,
+  "observed_delta_ids": [
+    30501,
+    30502,
+    30503,
+    30504,
+    30505,
+    30506,
+    30507,
+    30508,
+    30509,
+    30510,
+    30511,
+    30606
+  ],
+  "canonical_floors": 826,
+  "active_ordinary_edges": 2724,
+  "baseline_ordinary_graph": 223,
+  "baseline_walked": 193,
+  "prior_combined_distinct": 309,
+  "combined_distinct_including_fixtures": 321,
+  "distinct_region_count": 78,
+  "regional_available": 79,
+  "distinct_reopened_positions": 102,
+  "total_regional_branch_commands": 7341,
+  "remaining": [
+    31706
+  ],
+  "shared_gate_dependent_ids": [
+    5000,
+    5001,
+    5003,
+    5005,
+    30301,
+    30302,
+    30303,
+    30304,
+    30305,
+    30306,
+    30307,
+    30600,
+    30606,
+    31001,
+    31002,
+    31003,
+    31101,
+    31102,
+    31103,
+    31201,
+    31202,
+    31203,
+    31204,
+    31205,
+    31301,
+    31302,
+    31601,
+    31602,
+    31603
+  ],
+  "updated_waves": [
+    {
+      "name": "directed_entry_audit",
+      "new_ids": [
+        30505,
+        30506,
+        30606
+      ],
+      "walks": 5,
+      "commands": 225,
+      "failures": 6,
+      "retained_positions": 76,
+      "distinct_ids": 69
+    },
+    {
+      "name": "split_passages",
+      "new_ids": [
+        30501,
+        30502,
+        30507,
+        30508,
+        30509,
+        30510,
+        30511
+      ],
+      "walks": 23,
+      "commands": 642,
+      "failures": 7,
+      "retained_positions": 99,
+      "distinct_ids": 76
+    },
+    {
+      "name": "after_cave_return",
+      "new_ids": [
+        30503,
+        30504
+      ],
+      "walks": 3,
+      "commands": 123,
+      "failures": 0,
+      "retained_positions": 102,
+      "distinct_ids": 78
+    }
+  ],
+  "successful_walks": [
+    [
+      "regional-30301-walk-6-30600",
+      [
+        30600,
+        15,
+        21
+      ],
+      [
+        30600,
+        14,
+        6
+      ],
+      "entry-audit-1-300",
+      [
+        300,
+        266,
+        287
+      ],
+      15,
+      true
+    ],
+    [
+      "regional5100-5-30403",
+      [
+        30403,
+        13,
+        3
+      ],
+      [
+        30403,
+        26,
+        39
+      ],
+      "entry-audit-2-300",
+      [
+        300,
+        289,
+        174
+      ],
+      46,
+      false
+    ],
+    [
+      "entry-audit-1-300",
+      [
+        300,
+        266,
+        287
+      ],
+      null,
+      "entry-audit-walk-1-30606",
+      [
+        30606,
+        0,
+        6
+      ],
+      3,
+      true
+    ],
+    [
+      "entry-audit-2-300",
+      [
+        300,
+        289,
+        174
+      ],
+      null,
+      "entry-audit-walk-3-30505",
+      [
+        30505,
+        8,
+        49
+      ],
+      114,
+      false
+    ],
+    [
+      "entry-audit-walk-3-30505",
+      [
+        30505,
+        8,
+        49
+      ],
+      null,
+      "entry-audit-walk-4-30506",
+      [
+        30506,
+        29,
+        8
+      ],
+      47,
+      false
+    ],
+    [
+      "entry-audit-walk-3-30505",
+      [
+        30505,
+        8,
+        49
+      ],
+      [
+        30505,
+        7,
+        2
+      ],
+      "passage-1-30506",
+      [
+        30506,
+        10,
+        5
+      ],
+      47,
+      false
+    ],
+    [
+      "entry-audit-walk-3-30505",
+      [
+        30505,
+        8,
+        49
+      ],
+      [
+        30505,
+        44,
+        21
+      ],
+      "passage-2-30506",
+      [
+        30506,
+        45,
+        18
+      ],
+      54,
+      false
+    ],
+    [
+      "entry-audit-walk-3-30505",
+      [
+        30505,
+        8,
+        49
+      ],
+      [
+        30505,
+        45,
+        30
+      ],
+      "passage-3-30506",
+      [
+        30506,
+        42,
+        32
+      ],
+      55,
+      false
+    ],
+    [
+      "entry-audit-walk-4-30506",
+      [
+        30506,
+        29,
+        8
+      ],
+      [
+        30506,
+        29,
+        8
+      ],
+      "passage-5-30505",
+      [
+        30505,
+        35,
+        6
+      ],
+      2,
+      false
+    ],
+    [
+      "entry-audit-walk-4-30506",
+      [
+        30506,
+        29,
+        8
+      ],
+      [
+        30506,
+        45,
+        18
+      ],
+      "passage-7-30505",
+      [
+        30505,
+        44,
+        21
+      ],
+      23,
+      false
+    ],
+    [
+      "passage-1-30506",
+      [
+        30506,
+        10,
+        5
+      ],
+      [
+        30506,
+        10,
+        5
+      ],
+      "passage-8-30505",
+      [
+        30505,
+        7,
+        2
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-3-30506",
+      [
+        30506,
+        42,
+        32
+      ],
+      [
+        30506,
+        42,
+        32
+      ],
+      "passage-11-30505",
+      [
+        30505,
+        45,
+        30
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-3-30506",
+      [
+        30506,
+        42,
+        32
+      ],
+      null,
+      "passage-wave-1-1-30507",
+      [
+        30507,
+        13,
+        10
+      ],
+      13,
+      false
+    ],
+    [
+      "passage-wave-1-1-30507",
+      [
+        30507,
+        13,
+        10
+      ],
+      null,
+      "passage-wave-1-2-30508",
+      [
+        30508,
+        14,
+        2
+      ],
+      56,
+      false
+    ],
+    [
+      "passage-wave-1-2-30508",
+      [
+        30508,
+        14,
+        2
+      ],
+      null,
+      "passage-wave-1-3-30509",
+      [
+        30509,
+        15,
+        3
+      ],
+      62,
+      false
+    ],
+    [
+      "passage-wave-1-3-30509",
+      [
+        30509,
+        15,
+        3
+      ],
+      null,
+      "passage-wave-1-4-30510",
+      [
+        30510,
+        8,
+        32
+      ],
+      83,
+      false
+    ],
+    [
+      "passage-wave-1-1-30507",
+      [
+        30507,
+        13,
+        10
+      ],
+      [
+        30507,
+        13,
+        10
+      ],
+      "passage-12-30506",
+      [
+        30506,
+        33,
+        26
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-wave-1-2-30508",
+      [
+        30508,
+        14,
+        2
+      ],
+      [
+        30508,
+        14,
+        2
+      ],
+      "passage-13-30507",
+      [
+        30507,
+        34,
+        43
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-wave-1-3-30509",
+      [
+        30509,
+        15,
+        3
+      ],
+      [
+        30509,
+        15,
+        3
+      ],
+      "passage-14-30508",
+      [
+        30508,
+        41,
+        41
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-wave-1-4-30510",
+      [
+        30510,
+        8,
+        32
+      ],
+      [
+        30510,
+        8,
+        32
+      ],
+      "passage-16-30509",
+      [
+        30509,
+        10,
+        40
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-wave-1-4-30510",
+      [
+        30510,
+        8,
+        32
+      ],
+      [
+        30510,
+        46,
+        17
+      ],
+      "passage-17-30509",
+      [
+        30509,
+        59,
+        26
+      ],
+      47,
+      false
+    ],
+    [
+      "passage-17-30509",
+      [
+        30509,
+        59,
+        26
+      ],
+      [
+        30509,
+        59,
+        26
+      ],
+      "passage-19-30510",
+      [
+        30510,
+        46,
+        17
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-17-30509",
+      [
+        30509,
+        59,
+        26
+      ],
+      null,
+      "passage-wave-2-1-30511",
+      [
+        30511,
+        9,
+        3
+      ],
+      42,
+      false
+    ],
+    [
+      "passage-wave-2-1-30511",
+      [
+        30511,
+        9,
+        3
+      ],
+      null,
+      "passage-wave-2-2-30502",
+      [
+        30502,
+        16,
+        3
+      ],
+      72,
+      false
+    ],
+    [
+      "passage-wave-2-2-30502",
+      [
+        30502,
+        16,
+        3
+      ],
+      null,
+      "passage-wave-2-3-30501",
+      [
+        30501,
+        33,
+        35
+      ],
+      66,
+      false
+    ],
+    [
+      "passage-wave-2-1-30511",
+      [
+        30511,
+        9,
+        3
+      ],
+      [
+        30511,
+        9,
+        3
+      ],
+      "passage-20-30509",
+      [
+        30509,
+        97,
+        12
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-wave-2-2-30502",
+      [
+        30502,
+        16,
+        3
+      ],
+      [
+        30502,
+        16,
+        3
+      ],
+      "passage-21-30511",
+      [
+        30511,
+        44,
+        32
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-wave-2-3-30501",
+      [
+        30501,
+        33,
+        35
+      ],
+      [
+        30501,
+        33,
+        35
+      ],
+      "passage-22-30502",
+      [
+        30502,
+        31,
+        30
+      ],
+      2,
+      false
+    ],
+    [
+      "passage-wave-2-3-30501",
+      [
+        30501,
+        33,
+        35
+      ],
+      [
+        30501,
+        15,
+        2
+      ],
+      "passage-return-1-300",
+      [
+        300,
+        383,
+        299
+      ],
+      48,
+      false
+    ],
+    [
+      "passage-return-1-300",
+      [
+        300,
+        383,
+        299
+      ],
+      null,
+      "passage-return-walk-1-30504",
+      [
+        30504,
+        22,
+        19
+      ],
+      54,
+      false
+    ],
+    [
+      "passage-return-walk-1-30504",
+      [
+        30504,
+        22,
+        19
+      ],
+      null,
+      "passage-return-walk-2-30503",
+      [
+        30503,
+        26,
+        34
+      ],
+      21,
+      false
+    ]
+  ],
+  "unsuccessful_walks": [
+    [
+      [
+        300,
+        266,
+        287
+      ],
+      null,
+      30505,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      17
+    ],
+    [
+      [
+        30506,
+        29,
+        8
+      ],
+      null,
+      30507,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      220
+    ],
+    [
+      [
+        300,
+        266,
+        287
+      ],
+      null,
+      30501,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      17
+    ],
+    [
+      [
+        300,
+        266,
+        287
+      ],
+      null,
+      30504,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      17
+    ],
+    [
+      [
+        300,
+        289,
+        174
+      ],
+      null,
+      30501,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      1654
+    ],
+    [
+      [
+        300,
+        289,
+        174
+      ],
+      null,
+      30504,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      1654
+    ],
+    [
+      [
+        30506,
+        29,
+        8
+      ],
+      [
+        30506,
+        10,
+        5
+      ],
+      null,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      226
+    ],
+    [
+      [
+        30506,
+        29,
+        8
+      ],
+      [
+        30506,
+        42,
+        32
+      ],
+      null,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      220
+    ],
+    [
+      [
+        30506,
+        10,
+        5
+      ],
+      [
+        30506,
+        42,
+        32
+      ],
+      null,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      135
+    ],
+    [
+      [
+        30506,
+        45,
+        18
+      ],
+      [
+        30506,
+        42,
+        32
+      ],
+      null,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      220
+    ],
+    [
+      [
+        30509,
+        15,
+        3
+      ],
+      null,
+      30511,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      1414
+    ],
+    [
+      [
+        30509,
+        15,
+        3
+      ],
+      [
+        30509,
+        59,
+        26
+      ],
+      null,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      1414
+    ],
+    [
+      [
+        30509,
+        10,
+        40
+      ],
+      [
+        30509,
+        59,
+        26
+      ],
+      null,
+      "DIRECTED_FRONTIER_EXHAUSTED",
+      1414
+    ]
+  ],
+  "screens": [
+    {
+      "candidate_landings": [
+        [
+          300,
+          266,
+          287
+        ]
+      ],
+      "distinct_probes": 41,
+      "exit": [
+        300,
+        266,
+        284
+      ],
+      "expanded": 20,
+      "goal_is_landing": true,
+      "goal_rejections": {
+        "diagonal_x_side": 2,
+        "diagonal_y_side": 1
+      },
+      "limit": 65536,
+      "matched_landing_count": 1,
+      "other_hits": [],
+      "retained_hits": [],
+      "search_exhausted": true,
+      "target": [
+        30606,
+        0,
+        6
+      ]
+    },
+    {
+      "candidate_landings": [
+        [
+          300,
+          289,
+          174
+        ]
+      ],
+      "distinct_probes": 41,
+      "exit": [
+        300,
+        295,
+        259
+      ],
+      "expanded": 11387,
+      "goal_is_landing": true,
+      "goal_rejections": {
+        "diagonal_x_side": 2
+      },
+      "limit": 65536,
+      "matched_landing_count": 1,
+      "other_hits": [],
+      "retained_hits": [],
+      "search_exhausted": true,
+      "target": [
+        30505,
+        8,
+        49
+      ]
+    },
+    {
+      "candidate_landings": [],
+      "distinct_probes": 41,
+      "exit": [
+        300,
+        383,
+        299
+      ],
+      "expanded": 827,
+      "goal_is_landing": true,
+      "goal_rejections": {
+        "diagonal_y_side": 2
+      },
+      "limit": 65536,
+      "matched_landing_count": 1,
+      "other_hits": [
+        [
+          300,
+          388,
+          337
+        ]
+      ],
+      "retained_hits": [],
+      "search_exhausted": true,
+      "target": [
+        30501,
+        15,
+        2
+      ]
+    },
+    {
+      "candidate_landings": [],
+      "distinct_probes": 41,
+      "exit": [
+        300,
+        388,
+        337
+      ],
+      "expanded": 827,
+      "goal_is_landing": true,
+      "goal_rejections": {
+        "diagonal_x_side": 2
+      },
+      "limit": 65536,
+      "matched_landing_count": 1,
+      "other_hits": [
+        [
+          300,
+          383,
+          299
+        ]
+      ],
+      "retained_hits": [],
+      "search_exhausted": true,
+      "target": [
+        30504,
+        22,
+        19
+      ]
+    },
+    {
+      "candidate_landings": [],
+      "distinct_probes": 3,
+      "exit": [
+        31705,
+        25,
+        3
+      ],
+      "expanded": 1,
+      "goal_is_landing": true,
+      "goal_rejections": {
+        "object_walkable_mode_0": 8
+      },
+      "limit": 65536,
+      "matched_landing_count": 0,
+      "other_hits": [],
+      "retained_hits": [],
+      "search_exhausted": true,
+      "target": [
+        31706,
+        44,
+        74
+      ]
+    }
+  ],
+  "screens_after_passages": [
+    {
+      "candidate_landings": [
+        [
+          300,
+          383,
+          299
+        ]
+      ],
+      "distinct_probes": 41,
+      "exit": [
+        300,
+        388,
+        337
+      ],
+      "expanded": 827,
+      "goal_is_landing": true,
+      "goal_rejections": {
+        "diagonal_x_side": 2
+      },
+      "limit": 65536,
+      "matched_landing_count": 1,
+      "other_hits": [],
+      "retained_hits": [],
+      "search_exhausted": true,
+      "target": [
+        30504,
+        22,
+        19
+      ]
+    },
+    {
+      "candidate_landings": [],
+      "distinct_probes": 3,
+      "exit": [
+        31705,
+        25,
+        3
+      ],
+      "expanded": 1,
+      "goal_is_landing": true,
+      "goal_rejections": {
+        "object_walkable_mode_0": 8
+      },
+      "limit": 65536,
+      "matched_landing_count": 0,
+      "other_hits": [],
+      "retained_hits": [],
+      "search_exhausted": true,
+      "target": [
+        31706,
+        44,
+        74
+      ]
+    }
+  ],
+  "passage_budget_reached": false,
+  "bus_identity_and_terrain": {
+    "argument_sha256": "e75eeefb6d90663c2b2e7a73ddbd49d587e89ccc26cd9b717d780aff7e735ee3",
+    "boarding_verified": false,
+    "create_sha256": "2a2506a766194a7e203b78f8057814e0152ef7be0c9394b546b20240c99c5ab0",
+    "directed_terrain_only": [
+      {
+        "distinct_probes": 10,
+        "expanded": 827,
+        "goal_is_landing": false,
+        "goal_rejections": {
+          "diagonal_y_side": 2
+        },
+        "limit": 65536,
+        "matched_landing_count": 5,
+        "probe_distances": [
+          [
+            [
+              300,
+              393,
+              340
+            ],
+            43
+          ],
+          [
+            [
+              300,
+              394,
+              339
+            ],
+            42
+          ],
+          [
+            [
+              300,
+              394,
+              340
+            ],
+            42
+          ],
+          [
+            [
+              300,
+              394,
+              341
+            ],
+            43
+          ],
+          [
+            [
+              300,
+              395,
+              340
+            ],
+            42
+          ]
+        ],
+        "search_exhausted": true,
+        "source": [
+          300,
+          383,
+          299
+        ],
+        "target": [
+          30501,
+          15,
+          2
+        ]
+      },
+      {
+        "distinct_probes": 10,
+        "expanded": 827,
+        "goal_is_landing": false,
+        "goal_rejections": {
+          "diagonal_x_side": 2
+        },
+        "limit": 65536,
+        "matched_landing_count": 5,
+        "probe_distances": [
+          [
+            [
+              300,
+              393,
+              340
+            ],
+            5
+          ],
+          [
+            [
+              300,
+              394,
+              339
+            ],
+            6
+          ],
+          [
+            [
+              300,
+              394,
+              340
+            ],
+            6
+          ],
+          [
+            [
+              300,
+              394,
+              341
+            ],
+            6
+          ],
+          [
+            [
+              300,
+              395,
+              340
+            ],
+            7
+          ]
+        ],
+        "search_exhausted": true,
+        "source": [
+          300,
+          388,
+          337
+        ],
+        "target": [
+          30504,
+          22,
+          19
+        ]
+      }
+    ],
+    "endpoints": [
+      [
+        300,
+        394,
+        340
+      ],
+      [
+        300,
+        407,
+        301
+      ]
+    ],
+    "route_point_count": 11,
+    "source_rect": [
+      394,
+      340,
+      394,
+      340
+    ],
+    "transport_executed": false
+  },
+  "approaches": [
+    {
+      "actual_commands": 120,
+      "adjacent": [
+        31903,
+        39,
+        5
+      ],
+      "approach_save": "regional-gate-check-0",
+      "conditions": [
+        "ITEM"
+      ],
+      "independent_disk_reopen_verified": true,
+      "independent_replay_verified": true,
+      "origin_save": "regional5100-3-31903",
+      "payload_verified": true,
+      "player_state_preserved": true,
+      "script": "genout/wpm_31903_39_4",
+      "source": [
+        31903,
+        39,
+        4
+      ],
+      "status": "ADJACENT_REACHED",
+      "target": [
+        31904,
+        7,
+        3
+      ]
+    },
+    {
+      "actual_commands": 86,
+      "adjacent": [
+        31705,
+        25,
+        9
+      ],
+      "approach_save": "regional-gate-check-3",
+      "conditions": [
+        "ENDEV",
+        "NOWEV"
+      ],
+      "independent_disk_reopen_verified": true,
+      "independent_replay_verified": true,
+      "origin_save": "reverse5100-frontier-29-31705",
+      "payload_verified": true,
+      "player_state_preserved": true,
+      "script": "genout/wpm_31705_25_8",
+      "source": [
+        31705,
+        25,
+        8
+      ],
+      "status": "ADJACENT_REACHED",
+      "target": [
+        31706,
+        37,
+        75
+      ]
+    },
+    {
+      "actual_commands": 33,
+      "adjacent": [
+        30502,
+        44,
+        41
+      ],
+      "approach_save": "regional-gate-check-5",
+      "conditions": [
+        "ENDEV",
+        "LV"
+      ],
+      "independent_disk_reopen_verified": true,
+      "independent_replay_verified": true,
+      "origin_save": "passage-22-30502",
+      "payload_verified": true,
+      "player_state_preserved": true,
+      "script": "genout/wpm_30502_45_41",
+      "source": [
+        30502,
+        45,
+        41
+      ],
+      "status": "ADJACENT_REACHED",
+      "target": [
+        30001,
+        29,
+        14
+      ]
+    },
+    {
+      "actual_commands": 42,
+      "adjacent": [
+        30503,
+        26,
+        6
+      ],
+      "approach_save": "regional-gate-check-6",
+      "conditions": [
+        "ENDEV",
+        "LV"
+      ],
+      "independent_disk_reopen_verified": true,
+      "independent_replay_verified": true,
+      "origin_save": "passage-return-walk-2-30503",
+      "payload_verified": true,
+      "player_state_preserved": true,
+      "script": "genout/wpm_30503_26_5",
+      "source": [
+        30503,
+        26,
+        5
+      ],
+      "status": "ADJACENT_REACHED",
+      "target": [
+        30015,
+        70,
+        95
+      ]
+    },
+    {
+      "actual_commands": 45,
+      "adjacent": [
+        31805,
+        22,
+        5
+      ],
+      "approach_save": "regional-gate-check-7",
+      "conditions": [
+        "ITEM"
+      ],
+      "independent_disk_reopen_verified": true,
+      "independent_replay_verified": true,
+      "origin_save": "reverse5100-frontier-10-31805",
+      "payload_verified": true,
+      "player_state_preserved": true,
+      "script": "genout/wpm_31805_22_4",
+      "source": [
+        31805,
+        22,
+        4
+      ],
+      "status": "ADJACENT_REACHED",
+      "target": [
+        31806,
+        34,
+        6
+      ]
+    },
+    {
+      "conditions": [
+        "ITEM",
+        "LV"
+      ],
+      "script": "genout/wpm_31603_49_52",
+      "source": [
+        31603,
+        49,
+        52
+      ],
+      "status": "NO_VERIFIED_APPROACH",
+      "target": [
+        31604,
+        51,
+        33
+      ]
+    },
+    {
+      "conditions": [
+        "ITEM",
+        "LV"
+      ],
+      "script": "genout/wpm_31603_49_51",
+      "source": [
+        31603,
+        49,
+        51
+      ],
+      "status": "NO_VERIFIED_APPROACH",
+      "target": [
+        31604,
+        51,
+        33
+      ]
+    },
+    {
+      "conditions": [
+        "ENDEV",
+        "LV"
+      ],
+      "script": "genout/wpm_300_108_225",
+      "source": [
+        300,
+        108,
+        225
+      ],
+      "status": "NO_VERIFIED_APPROACH",
+      "target": [
+        32001,
+        29,
+        3
+      ]
+    },
+    {
+      "actual_commands": 28,
+      "adjacent": [
+        30606,
+        28,
+        9
+      ],
+      "approach_save": "regional-gate-check-13",
+      "conditions": [
+        "ENDEV",
+        "ITEM",
+        "NOWEV"
+      ],
+      "independent_disk_reopen_verified": true,
+      "independent_replay_verified": true,
+      "origin_save": "entry-audit-walk-1-30606",
+      "payload_verified": true,
+      "player_state_preserved": true,
+      "script": "king/event69_2",
+      "source": [
+        30606,
+        29,
+        9
+      ],
+      "status": "ADJACENT_REACHED",
+      "target": [
+        30601,
+        86,
+        34
+      ]
+    },
+    {
+      "actual_commands": 51,
+      "adjacent": [
+        300,
+        394,
+        339
+      ],
+      "approach_save": "regional-bus-check-0",
+      "independent_disk_reopen_verified": true,
+      "independent_replay_verified": true,
+      "origin_save": "passage-return-1-300",
+      "payload_verified": true,
+      "player_state_preserved": true,
+      "source": [
+        300,
+        394,
+        340
+      ],
+      "status": "ADJACENT_REACHED"
+    },
+    {
+      "source": [
+        300,
+        407,
+        301
+      ],
+      "status": "NO_VERIFIED_APPROACH"
+    },
+    {
+      "admission_verified": false,
+      "gate_source_status": "AMBIGUOUS_OR_UNRESOLVED_BINDING",
+      "matched_gate_rectangles": 0,
+      "placement": {
+        "index_ordinal": 1,
+        "matched_ordinals": [],
+        "placement_verified": false,
+        "status": "PLACEMENT_UNRESOLVED"
+      },
+      "source_verified": false,
+      "status": "NO_VERIFIED_ORIGIN_OR_GATE"
+    }
+  ],
+  "conditional_candidates": {
+    "source_warpman_blob": "006f47a7aed7a565a643d6bf0d1f477a584d63db",
+    "source_exchange_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
+    "scope": "OUTSIDE_BIRTH_AND_5100_ACTIVE_GRAPH_PLUS_PORU_GATE",
+    "candidate_union_count": 54,
+    "topology_only": true,
+    "eligibility_verified": false,
+    "item_grants_verified": false,
+    "newly_verified_floor_ids": [],
+    "groups": [
+      {
+        "start_targets": [
+          500
+        ],
+        "potential_floor_ids": [
+          500,
+          5500,
+          5501,
+          5502,
+          5503,
+          5504,
+          5505,
+          5506,
+          5507,
+          5508,
+          5509,
+          5530,
+          5532
+        ],
+        "gate_sources": [
+          {
+            "source_floor": 1000,
+            "script": "poru/wpm_500_470_470",
+            "keywords": [
+              "ITEM",
+              "LV"
+            ],
+            "literal_items": [
+              2414
+            ],
+            "endev_numbers": [],
+            "nowev_numbers": []
+          }
+        ]
+      },
+      {
+        "start_targets": [
+          30001,
+          30015
+        ],
+        "potential_floor_ids": [
+          30001,
+          30002,
+          30003,
+          30004,
+          30005,
+          30006,
+          30007,
+          30008,
+          30009,
+          30010,
+          30011,
+          30012,
+          30013,
+          30014,
+          30015,
+          30016
+        ],
+        "gate_sources": [
+          {
+            "source_floor": 30502,
+            "script": "genout/wpm_30502_45_41",
+            "keywords": [
+              "ENDEV",
+              "LV"
+            ],
+            "literal_items": [],
+            "endev_numbers": [
+              4
+            ],
+            "nowev_numbers": []
+          },
+          {
+            "source_floor": 30503,
+            "script": "genout/wpm_30503_26_5",
+            "keywords": [
+              "ENDEV",
+              "LV"
+            ],
+            "literal_items": [],
+            "endev_numbers": [
+              4
+            ],
+            "nowev_numbers": []
+          }
+        ]
+      },
+      {
+        "start_targets": [
+          30601
+        ],
+        "potential_floor_ids": [
+          30601,
+          30602,
+          30603,
+          30604,
+          30605
+        ],
+        "gate_sources": [
+          {
+            "source_floor": 30606,
+            "script": "king/event69_2",
+            "keywords": [
+              "ENDEV",
+              "ITEM",
+              "NOWEV"
+            ],
+            "literal_items": [
+              19621
+            ],
+            "endev_numbers": [
+              4
+            ],
+            "nowev_numbers": [
+              69,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "start_targets": [
+          31604
+        ],
+        "potential_floor_ids": [
+          31604,
+          31605,
+          31606
+        ],
+        "gate_sources": [
+          {
+            "source_floor": 31603,
+            "script": "genout/wpm_31603_49_51",
+            "keywords": [
+              "ITEM",
+              "LV"
+            ],
+            "literal_items": [
+              2528,
+              2529,
+              2530,
+              2531
+            ],
+            "endev_numbers": [],
+            "nowev_numbers": []
+          },
+          {
+            "source_floor": 31603,
+            "script": "genout/wpm_31603_49_52",
+            "keywords": [
+              "ITEM",
+              "LV"
+            ],
+            "literal_items": [
+              2528,
+              2529,
+              2530,
+              2531
+            ],
+            "endev_numbers": [],
+            "nowev_numbers": []
+          }
+        ]
+      },
+      {
+        "start_targets": [
+          31806
+        ],
+        "potential_floor_ids": [
+          31806
+        ],
+        "gate_sources": [
+          {
+            "source_floor": 31805,
+            "script": "genout/wpm_31805_22_4",
+            "keywords": [
+              "ITEM"
+            ],
+            "literal_items": [
+              2527
+            ],
+            "endev_numbers": [],
+            "nowev_numbers": []
+          }
+        ]
+      },
+      {
+        "start_targets": [
+          31904
+        ],
+        "potential_floor_ids": [
+          31904,
+          31905,
+          31906,
+          31907,
+          31908,
+          31909
+        ],
+        "gate_sources": [
+          {
+            "source_floor": 31903,
+            "script": "genout/wpm_31903_39_4",
+            "keywords": [
+              "ITEM"
+            ],
+            "literal_items": [
+              2549
+            ],
+            "endev_numbers": [],
+            "nowev_numbers": []
+          }
+        ]
+      },
+      {
+        "start_targets": [
+          32001
+        ],
+        "potential_floor_ids": [
+          32001,
+          32002,
+          32003,
+          32004,
+          32005,
+          32006,
+          32007,
+          32008,
+          32009,
+          32010
+        ],
+        "gate_sources": [
+          {
+            "source_floor": 300,
+            "script": "genout/wpm_300_108_225",
+            "keywords": [
+              "ENDEV",
+              "LV"
+            ],
+            "literal_items": [],
+            "endev_numbers": [
+              39,
+              40,
+              42,
+              46
+            ],
+            "nowev_numbers": []
+          }
+        ]
+      }
+    ],
+    "item_sources": [
+      {
+        "item": 2414,
+        "getitem_literal_blocks": 12,
+        "source_groups": [
+          {
+            "source_script": "giiru/event/garunaev2",
+            "create_floors": [
+              31103
+            ],
+            "block_type_counts": {
+              "REQUEST": 2,
+              "MESSAGE": 1
+            }
+          },
+          {
+            "source_script": "giiru/event/garunaev5",
+            "create_floors": [
+              31003
+            ],
+            "block_type_counts": {
+              "REQUEST": 2,
+              "MESSAGE": 1
+            }
+          },
+          {
+            "source_script": "jaruga/event/event06_2",
+            "create_floors": [
+              4000
+            ],
+            "block_type_counts": {
+              "ACCEPT": 3
+            }
+          },
+          {
+            "source_script": "poru/boy05",
+            "create_floors": [
+              500
+            ],
+            "block_type_counts": {
+              "ACCEPT": 1
+            }
+          },
+          {
+            "source_script": "sainasu/event/event02_1",
+            "create_floors": [
+              2000
+            ],
+            "block_type_counts": {
+              "ACCEPT": 1,
+              "REQUEST": 1
+            }
+          }
+        ]
+      },
+      {
+        "item": 2527,
+        "getitem_literal_blocks": 2,
+        "source_groups": [
+          {
+            "source_script": "giiru/event/giruev2_1",
+            "create_floors": [
+              31805
+            ],
+            "block_type_counts": {
+              "REQUEST": 1,
+              "ACCEPT": 1
+            }
+          }
+        ]
+      },
+      {
+        "item": 2528,
+        "getitem_literal_blocks": 1,
+        "source_groups": [
+          {
+            "source_script": "giiru/event/nev1_1",
+            "create_floors": [
+              31609
+            ],
+            "block_type_counts": {
+              "MESSAGE": 1
+            }
+          }
+        ]
+      },
+      {
+        "item": 2529,
+        "getitem_literal_blocks": 1,
+        "source_groups": [
+          {
+            "source_script": "giiru/event/nev1_2",
+            "create_floors": [
+              31609
+            ],
+            "block_type_counts": {
+              "MESSAGE": 1
+            }
+          }
+        ]
+      },
+      {
+        "item": 2530,
+        "getitem_literal_blocks": 1,
+        "source_groups": [
+          {
+            "source_script": "giiru/event/nev1_3",
+            "create_floors": [
+              31609
+            ],
+            "block_type_counts": {
+              "MESSAGE": 1
+            }
+          }
+        ]
+      },
+      {
+        "item": 2531,
+        "getitem_literal_blocks": 1,
+        "source_groups": [
+          {
+            "source_script": "giiru/event/nev1_4",
+            "create_floors": [
+              31609
+            ],
+            "block_type_counts": {
+              "MESSAGE": 1
+            }
+          }
+        ]
+      },
+      {
+        "item": 2549,
+        "getitem_literal_blocks": 3,
+        "source_groups": [
+          {
+            "source_script": "giiru/event/event30_1",
+            "create_floors": [
+              31902
+            ],
+            "block_type_counts": {
+              "ACCEPT": 2,
+              "REQUEST": 1
+            }
+          }
+        ]
+      },
+      {
+        "item": 19621,
+        "getitem_literal_blocks": 2,
+        "source_groups": [
+          {
+            "source_script": "king/event69_1",
+            "create_floors": [
+              30600
+            ],
+            "block_type_counts": {
+              "ACCEPT": 2
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
