@@ -44,7 +44,7 @@ def qualified_rows(*,include_regional=False):
     return selected
 
 
-def admit_two(adapter,npc,*,include_regional=False):
+def admit_two(adapter,npc,*,include_regional=False,include_pair=False):
     qualified_rows(include_regional=include_regional)
     floor40_source_receipt(npc)
     old=adapter.topology
@@ -57,6 +57,12 @@ def admit_two(adapter,npc,*,include_regional=False):
                 and old.active_warp_at(start) is None,"source collision with prior active warp")
         edges.append(LegacyWarpEdge(source=start,destination=end,time_token=None,active=True))
     require(len(edges)==len(qualified_rows(include_regional=include_regional)),"qualified ingress admission count")
+    if include_pair:
+        from tools.stoneage_map_world_floor40_6000_pair import qualified_pair
+        for source,dest in qualified_pair(npc):
+            start,end=MapPosition(*source),MapPosition(*dest)
+            require(old.is_valid_position(start) and old.is_valid_position(end) and old.active_warp_at(start) is None,"pair original endpoint conflict")
+            edges.append(LegacyWarpEdge(source=start,destination=end,time_token=None,active=True))
     new=HistoricalWorldTopology.from_provenance_maps(old.maps,legacy_warps=old.legacy_warps+tuple(edges))
     raw=dict(adapter.profile.raw);world=dict(raw["world"])
     world["active_classic_warp_count"]=len(new.legacy_warps)
@@ -66,12 +72,13 @@ def admit_two(adapter,npc,*,include_regional=False):
     candidate._validate()
     require(new.legacy_warps[:-len(edges)]==old.legacy_warps and new.maps==old.maps,
             "old topology changed")
-    require(new.active_warp_at(MapPosition(6000,32,68))==old.active_warp_at(MapPosition(6000,32,68)),
-            "held event changed")
+    if not include_pair:
+        require(new.active_warp_at(MapPosition(6000,32,68))==old.active_warp_at(MapPosition(6000,32,68)),
+                "held event changed")
     return candidate
 
 
-def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=False):
+def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=False,include_pair=False):
     from tools.stoneage_map_world_947_stack_candidate import run
     blocked={MapPosition(f,x,y) for f,x,y,*_ in FLOOR40_SITES}
     adjacent=[]
@@ -120,8 +127,11 @@ def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=Fals
         if paid_returns:
             from tools.stoneage_map_world_floor40_paid_return import verify_returns
             result["paid_return_reference"]=verify_returns(facade,facade_from_stack(stack,a),a.npc_dir,arrival_keys)
+        if include_pair:
+            from tools.stoneage_map_world_floor40_6000_pair import verify_pair
+            result["pair_reference"]=verify_pair(facade,facade_from_stack(stack,a),arrival_keys)
         return result
     result=run(carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,a.mapset,a.client_adrn,
                include_five=True,include_server=True,include_residual_server=True,
-               include_residual_client=True,owner_direct=True,floor40_ingress=True,regional_floor40_ingress=include_regional,inspect_stack=inspect)
+               include_residual_client=True,owner_direct=True,floor40_ingress=True,regional_floor40_ingress=include_regional,floor40_pair=include_pair,inspect_stack=inspect)
     return result["runtime_viewport"]
