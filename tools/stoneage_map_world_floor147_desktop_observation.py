@@ -103,11 +103,11 @@ def observe(items,mapset,records,pngs,rows,*,smoke):
             player_sessions_created=0,saves_written=0,new_active_edges=0)
     finally:root.destroy()
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("server","residual-pack"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--smoke",action="store_true")
-    a=p.parse_args()
+    a=p.parse_args(argv)
     items=load_variants(a.server)
     raw=(a.server/"mapset.txt").read_bytes()
     require(sha256(raw).hexdigest()==server_hashes()["mapset.txt"],"original mapset")
