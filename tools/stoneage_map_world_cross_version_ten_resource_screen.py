@@ -138,7 +138,7 @@ def sample_frames(w,h,planes,images,offsets):
     return out
 
 
-def inspect(tw85,dec_root=None,dec_carrier=None,*,scope="all"):
+def inspect(tw85,dec_root=None,dec_carrier=None,*,scope="all",observe=None):
     selected=selected_tokens(scope)
     if selected&DEC:
         require(dec_root is not None and dec_carrier is not None and
@@ -230,7 +230,9 @@ def inspect(tw85,dec_root=None,dec_carrier=None,*,scope="all"):
         row["visual_source_complete"]=not missing and number in LATER
         row["descendant_collision_reference_complete"]=not missing_attrs
         rows.append(row)
+    runtime_reference=observe(maps,attrs,images,offsets,rows) if observe is not None else None
     return dict(schema="stoneage.map-world.cross-version-ten-resource-screen.r1",
+                runtime_reference=runtime_reference,
                 rows=rows,source_scope=scope,original_map_files=len(maps),physical_adrn_records=416220,
                 reference_frames_rendered=sum(s['status']=='REFERENCE_FRAME_RENDERED' for r in rows for s in r['reference_scene_samples']),
                 required_distinct_aliases=len(wanted),strict_visual_aliases=len(qualified),
