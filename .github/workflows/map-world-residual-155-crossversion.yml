@@ -1,0 +1,19 @@
+name: MAP World residual 155 PC source catalog
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_residual_155_crossversion.py'
+      - '.github/workflows/map-world-residual-155-crossversion.yml'
+      - 'research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-102-VISUAL-CI-20261219.json'
+permissions:
+  contents: read
+jobs:
+  residual-source-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m tools.stoneage_map_world_residual_155_crossversion
