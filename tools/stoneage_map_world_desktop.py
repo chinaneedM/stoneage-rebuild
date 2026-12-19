@@ -143,7 +143,7 @@ class _PendingMove:
 
 
 class MapWorldDesktop:
-    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=(), npc_preview=None, shop=None):
+    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=(), npc_preview=None, shop=None, paid_return=None, allow_legacy=True):
         if not isinstance(facade,LocalApplicationFacade):
             raise TypeError("canonical application facade required")
         self.root=root
@@ -153,6 +153,8 @@ class MapWorldDesktop:
         self.npc_photo=(ImageTk.PhotoImage(load_npc_preview(npc_preview),master=root)
                         if npc_preview is not None else None)
         self.shop = shop
+        self.paid_return=paid_return
+        self.allow_legacy=bool(allow_legacy)
         self.shop_photo = (ImageTk.PhotoImage(shop.image, master=root)
                            if shop is not None and shop.image is not None else None)
         self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = self.shop_sale_quote_button = None
@@ -179,6 +181,7 @@ class MapWorldDesktop:
         ttk.Button(toolbar,text="继续游戏",command=self.resume).pack(side="left",padx=3)
         self.legacy_button=ttk.Button(toolbar,text="读取旧地图档",command=self.load_legacy)
         self.legacy_button.pack(side="left",padx=3)
+        if not self.allow_legacy:self.legacy_button.configure(state="disabled")
         self.save_button=ttk.Button(toolbar,text="存档",command=self.save,state="disabled")
         self.save_button.pack(side="left",padx=3)
         ttk.Label(toolbar,textvariable=self.summary).pack(side="right",padx=6)
@@ -202,6 +205,7 @@ class MapWorldDesktop:
         self.controls=ttk.Frame(root)
         self.controls.pack(pady=4)
         self.priority_button=ttk.Button(self.controls,text="传送对话 · 参考",command=self._priority_dialogue,state="disabled")
+        self.paid_return_button=ttk.Button(self.controls,text="返回 · 300石币（参考）",command=self._paid_return_dialogue,state="disabled")
         self.move_buttons=[]
         for key,label in (("Left","←"),("Up","↑"),("Down","↓"),("Right","→"),("q","↖"),("e","↗"),("z","↙"),("c","↘")):
             button=ttk.Button(self.controls,text=label,width=4,command=lambda k=key:self.move(k),state="disabled")
@@ -464,6 +468,7 @@ class MapWorldDesktop:
     def _controls(self,enabled):
         self.ready=bool(enabled)
         self._refresh_priority(enabled)
+        self._refresh_paid_return(enabled)
         for b in (self.save_button,self.details_button,self.map_button,self.inventory_button,*self.move_buttons):
             b.configure(state="normal" if enabled else "disabled")
         if self.classic_art:
@@ -471,6 +476,53 @@ class MapWorldDesktop:
                 available=enabled and label in ("地图","状况","道具")
                 self.classic_buttons[label].configure(
                     image=self.classic_art[9249+2*i+(0 if available else 1)])
+
+    def _paid_return_sites(self):
+        if self.paid_return is None or self.session is None:
+            return ()
+        p=self.session.player_position
+        if p.floor_id!=40:return ()
+        return tuple(xy for xy in self.paid_return.qualified
+                     if abs(p.x-xy[0])+abs(p.y-xy[1])==1)
+
+    def _refresh_paid_return(self,enabled):
+        rows=self._paid_return_sites() if enabled else ()
+        if len(rows)==1:
+            self.paid_return_button.configure(state="normal")
+            if not self.paid_return_button.winfo_manager():
+                self.paid_return_button.pack(side="left",padx=4)
+        else:
+            self.paid_return_button.configure(state="disabled")
+            self.paid_return_button.pack_forget()
+
+    def _paid_return_dialogue(self):
+        if not self.ready or self.session is None or self.frame_receipt is None:return
+        rows=self._paid_return_sites()
+        if len(rows)!=1:return
+        xy=rows[0]
+        previous=self.session
+        from tools.stoneage_map_world_floor40_paid_return import RETURN_SITES, DESTINATIONS, FEE
+        target=DESTINATIONS[RETURN_SITES.index(xy)]
+        if not messagebox.askyesno("返回传送 · 原始费用参考",f"支付{FEE}石币，返回{target[0]}号地图？",
+                                    default="no",parent=self.root):return
+        if not self.ready or self.session is not previous or self._paid_return_sites()!=(xy,):return
+        p=previous.player_position
+        # Explicit dialogue selects the adjacent original NPC and faces it.
+        facing=(xy[0]-p.x,xy[1]-p.y)
+        try:
+            result,status,fee=self.paid_return.dispatch(self.facade,previous,xy,facing=facing,confirmed=True)
+            if status!="REFERENCE_COMPLETE":
+                if result!=previous or fee!=0:raise ValueError("拒绝传送改变了状态")
+                self.status.set(self._position_label()+" | "+("石币不足" if status=="INSUFFICIENT_STONE" else "返回未完成："+status))
+                return
+            if fee!=FEE or result.player_position!=MapPosition(*target):
+                raise ValueError("付费传送结果与原始目标不一致")
+            self._pending_move=_PendingMove(previous,(self.pose_key,self.pose_index),self.dirty,(self.pose_key,0))
+            self.session=result
+            self.dirty=True
+            self.render("付费返回 · 300石币（参考）")
+        except Exception as exc:
+            self.status.set(self._position_label()+" | 返回未完成："+str(exc))
 
     def _priority_interactions(self):
         from tools.stoneage_map_world_priority_gate import IDS
@@ -843,6 +895,9 @@ class MapWorldDesktop:
         self._open(legacy=True)
 
     def _open(self, *, start=False, legacy=False):
+        if legacy and not self.allow_legacy:
+            self.status.set("隔离模式不读取旧地图档")
+            return
         if not self._confirm_discard():
             return
         previous_pose = self.pose_key, self.pose_index
@@ -856,6 +911,8 @@ class MapWorldDesktop:
                     if not legacy:
                         revision = self.facade.save_revision(SAVE_KEY)
                         # Only absence permits fallback. A damaged R2 is an error.
+                        if revision is None and not self.allow_legacy:
+                            raise ValueError("未找到隔离R2存档，可选择新游戏")
                         legacy = revision is None
                     key = LEGACY_SAVE_KEY if legacy else SAVE_KEY
                     if legacy and self.facade.save_revision(key) is None:

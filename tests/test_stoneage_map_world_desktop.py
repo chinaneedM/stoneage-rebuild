@@ -163,6 +163,36 @@ class DesktopTest(unittest.TestCase):
             a.save()
             self.assertNotEqual(self.store.load(SAVE_KEY),before)
 
+    def test_isolated_legacy_refused_and_paid_reference_recovery(self):
+        from tools.stoneage_map_world_floor40_paid_return import PaidReturnReference
+        a=self.app
+        a.allow_legacy=False
+        a.new()
+        before=a.session
+        a.load_legacy()
+        self.assertEqual(a.session,before)
+        a.paid_return=PaidReturnReference(((1,8),))
+        # Existing fixture has no floor40; exercise the actual control's
+        # confirmation and failure recovery with a bounded mock dispatch.
+        a.paid_return=SimpleNamespace(qualified=((1,8),))
+        landed=replace(before,player_position=MapPosition(31401,92,27))
+        with patch.object(a,"_paid_return_sites",return_value=((1,8),)), \
+             patch.object(a,"_prepare_frame",side_effect=ValueError("frame rejected")):
+            a.paid_return.dispatch=lambda *args,**kwargs:(landed,"REFERENCE_COMPLETE",300)
+            a._refresh_paid_return(True)
+            self.assertEqual(a.paid_return_button.winfo_manager(),"pack")
+            with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False):
+                a.paid_return_button.invoke()
+            self.assertEqual(a.session,before)
+            with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                a.paid_return_button.invoke()
+            self.assertFalse(a.ready)
+            self.assertEqual(a._pending_move.previous,before)
+        a.paid_return=None
+        a.back_button.invoke()
+        self.assertTrue(a.ready)
+        self.assertEqual(a.session,before)
+
     def test_source_menu_skin_preserves_existing_gates_and_callbacks(self):
         # Synthetic images test wiring only; actual private pixels remain owner-local.
         sizes={9200:(248,240),**{n:(92 if n<9261 else 88,24) for n in range(9249,9263)}}

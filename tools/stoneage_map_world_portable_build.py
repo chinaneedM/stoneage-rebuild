@@ -5,7 +5,7 @@ No proprietary map, image, original executable, account or save files included.
 from pathlib import Path
 import hashlib,json,subprocess,sys
 import PyInstaller.__main__
-from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata, MANIFEST
+from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata, connected_metadata, MANIFEST
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
@@ -36,7 +36,7 @@ def main():
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
     expansion=expansion_metadata(ROOT)
-    for name in sorted(set(DATA)|set(expansion)|{MANIFEST}):
+    for name in sorted(set(DATA)|set(expansion)|set(connected_metadata(ROOT))|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)
