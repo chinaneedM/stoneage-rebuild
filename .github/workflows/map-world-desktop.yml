@@ -10,6 +10,8 @@ on:
       - 'tests/test_stoneage_local_application_facade.py'
       - 'tests/test_stoneage_local_filesystem_persistence.py'
       - 'tools/stoneage_map_world_desktop.py'
+      - 'tools/stoneage_map_world_947_stack_candidate.py'
+      - 'tools/stoneage_map_world_exact_pair_extension.py'
       - 'tools/stoneage_map_actor_preview.py'
       - 'tests/test_stoneage_map_actor_preview.py'
       - 'tools/stoneage_map_world_start.py'
@@ -44,8 +46,12 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y xvfb xauth
       - if: runner.os == 'Linux'
-        run: xvfb-run -a python -m unittest tests.test_stoneage_map_world_desktop tests.test_stoneage_map_actor_preview
+        run: |
+          xvfb-run -a python -m unittest discover -s tests -t . -p 'test_stoneage_map_world*.py'
+          xvfb-run -a python -m unittest tests.test_stoneage_map_actor_preview
       - if: runner.os == 'Windows'
         run: python -m unittest tests.test_stoneage_map_world_desktop tests.test_stoneage_map_actor_preview
-      - run: python -m unittest tests.test_stoneage_map_world_bundle tests.test_stoneage_local_application_facade tests.test_stoneage_local_filesystem_persistence tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_map_world_shop_entry
+      - if: runner.os == 'Windows'
+        run: python -m unittest tests.test_stoneage_map_world_bundle tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_map_world_shop_entry
+      - run: python -m unittest tests.test_stoneage_local_application_facade tests.test_stoneage_local_filesystem_persistence
       - run: python -m tools.stoneage_map_world_start --help
