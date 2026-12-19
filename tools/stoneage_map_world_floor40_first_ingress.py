@@ -20,17 +20,18 @@ SITES=(
     ((31401,94,27),(40,1,9),"map-world-directed-100-31401"),
     ((31501,34,2),(40,11,18),"map-world-directed-200-31501"),
 )
+REGIONAL_SITE=((31301,10,103),(40,12,1),"regional-30301-walk-10-31301")
 FLOOR40_SHA="3c62e11cba026ab27b212d7450ebdc9b73859bb7f3037657b2a6b70a8d3ec874"
 
 
-def qualified_rows():
+def qualified_rows(*,include_regional=False):
     q=json.loads((ROOT/RECEIPT).read_bytes())
     require(q["source_head"]=="489683484b88f1eb4040397d46301eec60790a85" and
             q["run_id"]==50511768254 and q["job_id"]==155857422627,
             "census receipt identity")
     rows=q["result"]["rows"]
     selected=[]
-    for source,dest,_ in SITES:
+    for source,dest,_ in SITES+((REGIONAL_SITE,) if include_regional else ()):
         matches=[r for r in rows if r["source"]==[*source,source[1],source[2]]
                  and r["destination"]==list(dest)]
         require(len(matches)==1,"unique source record")
@@ -43,8 +44,8 @@ def qualified_rows():
     return selected
 
 
-def admit_two(adapter,npc):
-    qualified_rows()
+def admit_two(adapter,npc,*,include_regional=False):
+    qualified_rows(include_regional=include_regional)
     floor40_source_receipt(npc)
     old=adapter.topology
     require(len(old.maps)==1067 and 147 not in old.maps,"full isolated map extent")
@@ -62,18 +63,18 @@ def admit_two(adapter,npc):
     candidate=replace(adapter,profile=replace(adapter.profile,raw=raw),
                       runtime=replace(adapter.runtime,topology=new))
     candidate._validate()
-    require(new.legacy_warps[:-2]==old.legacy_warps and new.maps==old.maps,
+    require(new.legacy_warps[:-len(edges)]==old.legacy_warps and new.maps==old.maps,
             "old topology changed")
     require(new.active_warp_at(MapPosition(6000,32,68))==old.active_warp_at(MapPosition(6000,32,68)),
             "held event changed")
     return candidate
 
 
-def verify(a,base,independent,carrier,*,paid_returns=False):
+def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=False):
     from tools.stoneage_map_world_947_stack_candidate import run
     blocked={MapPosition(f,x,y) for f,x,y,*_ in FLOOR40_SITES}
     adjacent=[]
-    for source,dest,key in SITES:
+    for source,dest,key in SITES+((REGIONAL_SITE,) if include_regional else ()):
         require(base.save_revision(key) is not None,"legitimate origin save missing: "+key)
         root=base.continue_game(key)
         require(root.player_position.floor_id==source[0],"ordinary origin floor drift")
@@ -112,7 +113,7 @@ def verify(a,base,independent,carrier,*,paid_returns=False):
                              independent_replay_verified=True,independent_disk_reopen_verified=True))
         result=dict(schema="stoneage.map-world.floor40-first-ingress.r1",rows=rows,
                     actual_arrival_floor_ids=[40],actual_arrival_count=len(rows),
-                    original_native_execution_verified=False,held_sources=[31301,6000],
+                    original_native_execution_verified=False,held_sources=[6000] if include_regional else [31301,6000],
                     new_reverse_edges=0,production_topology_changed=False,
                     synthetic_relocation=False)
         if paid_returns:
@@ -121,5 +122,5 @@ def verify(a,base,independent,carrier,*,paid_returns=False):
         return result
     result=run(carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,a.mapset,a.client_adrn,
                include_five=True,include_server=True,include_residual_server=True,
-               include_residual_client=True,owner_direct=True,floor40_ingress=True,inspect_stack=inspect)
+               include_residual_client=True,owner_direct=True,floor40_ingress=True,regional_floor40_ingress=include_regional,inspect_stack=inspect)
     return result["runtime_viewport"]

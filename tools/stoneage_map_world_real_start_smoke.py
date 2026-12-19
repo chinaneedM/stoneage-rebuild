@@ -780,10 +780,12 @@ def main():
     parser.add_argument("--shop-allow-index", action="store_true", help="allow old bundle numeric-only check")
     parser.add_argument("--shop-tk", action="store_true", help="exercise a real Tk click on the counter")
     parser.add_argument("--floor40-carrier",type=Path,help="isolated CI-only first ingress from freshly reached ordinary origins")
+    parser.add_argument("--floor40-regional-ingress",action="store_true",help="explicit third regional source in isolated ingress test")
     parser.add_argument("--floor40-paid-returns",action="store_true",help="test original paid return reference after actual ingress")
     parser.add_argument("--air-passenger-carrier",type=Path,help="isolated passenger route reference")
     a=parser.parse_args()
     require(a.air_passenger_carrier is None or a.chatroom_roundtrips,"passenger reference requires actual approaches")
+    require(not a.floor40_regional_ingress or a.floor40_carrier is not None,"regional ingress requires isolated carrier")
     require(not a.floor40_paid_returns or a.floor40_carrier is not None,"paid returns require actual ingress")
     require(not a.chatroom_roundtrips or a.chatroom_approaches,"chatroom roundtrips require verified approaches")
     require((a.client_real is None)==(a.client_palette is None),"REAL and palette must be paired")
@@ -1238,7 +1240,7 @@ def main():
             stage("directed_retained_origins_complete")
             if a.floor40_carrier is not None:
                 from tools.stoneage_map_world_floor40_first_ingress import verify
-                retained["floor40_actual_ingress"]=verify(a,reopened,facade,a.floor40_carrier,paid_returns=a.floor40_paid_returns)
+                retained["floor40_actual_ingress"]=verify(a,reopened,facade,a.floor40_carrier,paid_returns=a.floor40_paid_returns,include_regional=a.floor40_regional_ingress)
                 stage("floor40_actual_ingress_complete")
             if a.air_passenger_carrier is not None:
                 from tools.stoneage_map_world_air_passenger_reference import verify
