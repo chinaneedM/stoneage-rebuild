@@ -57,25 +57,30 @@ def select_pixels(wanted,early,strict,equivalent,later):
     return missing
 
 
-def replay_later(refs,emit):
-    expected=json.loads((ROOT/CARRIER).read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
-    old={r["path"]:(r["size"],r["sha256"]) for r in expected}
-    with tempfile.TemporaryDirectory(prefix="stoneage-tw85-2524-") as tmp:
-        work=Path(tmp);report=work/"acquisition.json"
-        acquire_tw85(work,report)
-        obs=json.loads(report.read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
-        require(len(old)==len(obs)==557 and {r["path"]:(r["size"],r["sha256"]) for r in obs}==old,
-                "557 original file identities")
-        data=work/"msi-client/Program Files/WAYI/石器時代 魔域大冒險/data"
+def replay_later(refs,emit,*,client_root=None):
+    def scan_root(root):
+        data=Path(root)/"data"
         adrn=data/"adrn_158.bin";real=data/"real_158.bin";palette=data/"pal/PALET_1.SAP"
         for path,pin in ((adrn,(33297600,"16ba4fa3825b2c4b6645bab8b4fe3152a262a4789c8bb89e3043a7d3f0d53681")),
                          (real,(1607321502,"e0f9c0d20fd3d9daae0701d8a872c9842e27d3da1be4d449d558c9c76d1c5f5b")),
                          (palette,(708,"32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"))):
             require(file_identity(path)==pin,"original TW85 source identity")
         with real.open("rb") as stream:
-            rows=scan(adrn.read_bytes(),stream,1607321502,
-                      {k:dict(v,native_index=v["index"]) for k,v in refs.items()},
-                      initial_rgb(palette.read_bytes()),emit_png=emit)
+            return scan(adrn.read_bytes(),stream,1607321502,
+                        {k:dict(v,native_index=v["index"]) for k,v in refs.items()},
+                        initial_rgb(palette.read_bytes()),emit_png=emit)
+    if client_root is not None:
+        rows=scan_root(client_root)
+    else:
+        expected=json.loads((ROOT/CARRIER).read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
+        old={r["path"]:(r["size"],r["sha256"]) for r in expected}
+        with tempfile.TemporaryDirectory(prefix="stoneage-tw85-2524-") as tmp:
+            work=Path(tmp);report=work/"acquisition.json"
+            acquire_tw85(work,report)
+            obs=json.loads(report.read_bytes())["inspection"]["inventory"]["samples"][0]["files"]
+            require(len(old)==len(obs)==557 and {r["path"]:(r["size"],r["sha256"]) for r in obs}==old,
+                    "557 original file identities")
+            rows=scan_root(work/"msi-client/Program Files/WAYI/石器時代 魔域大冒險")
     require(len(rows)==len(refs) and all(r["unique_strict_later_pixel_candidate"] and
                 r["candidates"]==[refs[r["alias"]]] for r in rows),"prior actual pixel replay")
     return {r["alias"]:dict(r["candidates"][0],candidate_png_sha256=r["candidates"][0]["png_sha256"])
@@ -114,7 +119,7 @@ def sources(q,client,server,adrn):
     return result
 
 
-def run(client,server,adrn,real,palette):
+def run(client,server,adrn,real,palette,*,tw85_client_root=None,emit_assets=None):
     q,refs=load_seed()
     floors=sources(q,client,server,adrn.read_bytes())
     scans={}
@@ -141,7 +146,7 @@ def run(client,server,adrn,real,palette):
         require(scans[key][0]&missing==set(r["missing_pixels"]),"per-layout prior gap changed")
     for k in equivalent:
         records[k]=eq[k];pngs[k]=extras[k]
-    records.update(replay_later(refs,lambda k,p:pngs.__setitem__(k,p)))
+    records.update(replay_later(refs,lambda k,p:pngs.__setitem__(k,p),client_root=tw85_client_root))
     require(set(records)==set(pngs)==wanted,"complete source images")
     out=[]
     for key,r,w,h,t,p,e,m,digest in floors:
@@ -166,6 +171,8 @@ def run(client,server,adrn,real,palette):
         out.append(dict(layout=key,floor=f,source_sha256=digest,geometry=[w,h],visual_aliases=len(aliases),
                         late_visual_aliases=sorted(aliases&missing),source_kind="LS2MAP" if m is not None else "DAT",
                         event_plane_absent=e is None,sample_frames=frames))
+    if emit_assets is not None:
+        emit_assets(records,pngs,scans,out,missing)
     return dict(schema="stoneage.map-world.residual-69-visual.r1",rows=out,layout_count=len(out),
                 distinct_floor_ids=len({r["floor"] for r in out}),late_aliases_used=len(missing),
                 early_strict_aliases=early["status_counts"].get("strict",0),
