@@ -100,7 +100,8 @@ def make_facade(a):
         result=run(a.expansion_carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,
                    a.mapset,a.client_adrn,include_five=True,include_server=True,
                    include_residual_server=True,include_residual_client=True,owner_direct=True,
-                   floor40_ingress=True,inspect_stack=lambda stack:facade_from_stack(stack,a))
+                   floor40_ingress=True,regional_floor40_ingress=True,
+                   inspect_stack=lambda stack:facade_from_stack(stack,a))
         return result["runtime_viewport"]
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     if getattr(a,"priority_ingress",False):
