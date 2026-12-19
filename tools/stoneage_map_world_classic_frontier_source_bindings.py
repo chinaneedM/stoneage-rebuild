@@ -77,7 +77,9 @@ def inspect(stack,npc):
     old=json.loads(pinned(RECEIPT,BLOB))
     require(old["job_id"]==155857422627,"accepted census source")
     result=census(stack,npc)
-    require(result==old["result"],"accepted expansion census drift")
+    # The persisted receipt serializes tuples as JSON arrays; compare canonical JSON.
+    actual=json.loads(json.dumps(result,sort_keys=True))
+    require(actual==old["result"],"accepted expansion census drift: "+str(sorted(k for k in set(actual)|set(old["result"]) if actual.get(k)!=old["result"].get(k))))
     known=set(stack.world_adapter.topology.maps)
     rows,files,total=bind(npc,known,result["rows"])
     require(total==2904 and sum(len(r["source_bindings"]) for r in rows)==78,"frontier record extent")
