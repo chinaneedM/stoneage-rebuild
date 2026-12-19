@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/stoneage_map_world_regional_transport_frontier.py'
       - 'tests/test_stoneage_map_world_regional_transport_frontier.py'
+      - 'tools/stoneage_map_world_candidate_links.py'
+      - 'tests/test_stoneage_map_world_candidate_links.py'
       - 'tools/stoneage_map_world_inventory_audit.py'
       - 'tests/test_stoneage_map_world_inventory_audit.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-947-STACK-CI-20261219.json'
@@ -24,5 +26,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest tests.test_stoneage_map_world_regional_transport_frontier tests.test_stoneage_map_world_inventory_audit
+      - run: python -m unittest tests.test_stoneage_map_world_regional_transport_frontier tests.test_stoneage_map_world_inventory_audit tests.test_stoneage_map_world_candidate_links
       - run: python -m tools.stoneage_map_world_regional_transport_frontier
