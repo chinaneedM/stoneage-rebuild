@@ -1,0 +1,2067 @@
+{
+  "schema": "stoneage.map-world.1067-classic-warp-census-receipt.r1",
+  "source_head": "489683484b88f1eb4040397d46301eec60790a85",
+  "run_id": 50511768254,
+  "job_id": 155857422627,
+  "result": {
+    "actual_arrivals": [],
+    "added_count": 241,
+    "added_ids_on_optimistic_classic_paths": [
+      40
+    ],
+    "base_count": 826,
+    "candidate_count": 1067,
+    "conditional_dialogue_evaluated": false,
+    "expansion_related_records": 78,
+    "new_active_edges": 0,
+    "old_quarantined_records_reproduced": 8,
+    "ordinary_static_approach_pairs": [
+      [
+        40,
+        6000
+      ],
+      [
+        5107,
+        5106
+      ],
+      [
+        6000,
+        40
+      ],
+      [
+        10301,
+        10302
+      ],
+      [
+        10302,
+        10301
+      ],
+      [
+        10302,
+        10303
+      ],
+      [
+        10303,
+        10302
+      ],
+      [
+        10303,
+        10304
+      ],
+      [
+        10304,
+        10303
+      ],
+      [
+        10304,
+        10305
+      ],
+      [
+        10305,
+        10304
+      ],
+      [
+        10305,
+        10306
+      ],
+      [
+        10306,
+        10305
+      ],
+      [
+        10306,
+        10307
+      ],
+      [
+        10307,
+        10306
+      ],
+      [
+        10307,
+        10308
+      ],
+      [
+        10308,
+        10307
+      ],
+      [
+        30607,
+        30604
+      ],
+      [
+        30689,
+        30691
+      ],
+      [
+        30689,
+        30692
+      ],
+      [
+        31301,
+        40
+      ],
+      [
+        31401,
+        40
+      ],
+      [
+        31501,
+        40
+      ]
+    ],
+    "production_topology_changed": false,
+    "raw_classic_warp_records": 2904,
+    "rows": [
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10302,
+          27,
+          6
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1653,
+        "source": [
+          10301,
+          6,
+          43,
+          6,
+          43
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10301,
+          6,
+          43
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1654,
+        "source": [
+          10302,
+          27,
+          6,
+          27,
+          6
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10303,
+          7,
+          24
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1655,
+        "source": [
+          10302,
+          6,
+          29,
+          6,
+          29
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10302,
+          6,
+          29
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1656,
+        "source": [
+          10303,
+          7,
+          24,
+          7,
+          24
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10303,
+          25,
+          33
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1657,
+        "source": [
+          10302,
+          29,
+          36,
+          29,
+          36
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10302,
+          29,
+          36
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1658,
+        "source": [
+          10303,
+          25,
+          33,
+          25,
+          33
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10303,
+          7,
+          41
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1659,
+        "source": [
+          10302,
+          15,
+          37,
+          15,
+          37
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10302,
+          15,
+          37
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1660,
+        "source": [
+          10303,
+          7,
+          41,
+          7,
+          41
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10304,
+          14,
+          7
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1661,
+        "source": [
+          10303,
+          14,
+          7,
+          14,
+          7
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10303,
+          14,
+          7
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1662,
+        "source": [
+          10304,
+          14,
+          7,
+          14,
+          7
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10304,
+          44,
+          4
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1663,
+        "source": [
+          10303,
+          45,
+          4,
+          45,
+          4
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10303,
+          45,
+          4
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1664,
+        "source": [
+          10304,
+          44,
+          4,
+          44,
+          4
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10305,
+          37,
+          6
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1665,
+        "source": [
+          10304,
+          21,
+          37,
+          21,
+          37
+        ],
+        "static_allowed_approaches": 5,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10304,
+          21,
+          37
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1666,
+        "source": [
+          10305,
+          37,
+          6,
+          37,
+          6
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10306,
+          19,
+          39
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1667,
+        "source": [
+          10305,
+          18,
+          38,
+          18,
+          38
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10305,
+          18,
+          38
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1668,
+        "source": [
+          10306,
+          19,
+          39,
+          19,
+          39
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10306,
+          9,
+          6
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1669,
+        "source": [
+          10305,
+          9,
+          5,
+          9,
+          5
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10305,
+          9,
+          5
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1670,
+        "source": [
+          10306,
+          9,
+          6,
+          9,
+          6
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10306,
+          23,
+          11
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1671,
+        "source": [
+          10305,
+          24,
+          11,
+          24,
+          11
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10305,
+          24,
+          11
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1672,
+        "source": [
+          10306,
+          23,
+          11,
+          23,
+          11
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10306,
+          5,
+          26
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1673,
+        "source": [
+          10305,
+          5,
+          24,
+          5,
+          24
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10305,
+          5,
+          24
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1674,
+        "source": [
+          10306,
+          5,
+          26,
+          5,
+          26
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10307,
+          37,
+          6
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1675,
+        "source": [
+          10306,
+          38,
+          6,
+          38,
+          6
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10306,
+          38,
+          6
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1676,
+        "source": [
+          10307,
+          37,
+          6,
+          37,
+          6
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10307,
+          39,
+          41
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1677,
+        "source": [
+          10306,
+          42,
+          41,
+          42,
+          41
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10306,
+          42,
+          41
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1678,
+        "source": [
+          10307,
+          39,
+          41,
+          39,
+          41
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10308,
+          12,
+          5
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1679,
+        "source": [
+          10307,
+          13,
+          19,
+          13,
+          19
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10307,
+          13,
+          19
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1680,
+        "source": [
+          10308,
+          12,
+          5,
+          12,
+          5
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10308,
+          20,
+          5
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1681,
+        "source": [
+          10307,
+          18,
+          17,
+          18,
+          17
+        ],
+        "static_allowed_approaches": 5,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10307,
+          18,
+          17
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1682,
+        "source": [
+          10308,
+          20,
+          5,
+          20,
+          5
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10308,
+          28,
+          4
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1683,
+        "source": [
+          10307,
+          22,
+          17,
+          22,
+          17
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10307,
+          22,
+          17
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1684,
+        "source": [
+          10308,
+          28,
+          4,
+          28,
+          4
+        ],
+        "static_allowed_approaches": 5,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10308,
+          40,
+          5
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1685,
+        "source": [
+          10307,
+          27,
+          18,
+          27,
+          18
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          10307,
+          27,
+          18
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 1686,
+        "source": [
+          10308,
+          40,
+          5,
+          40,
+          5
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          40,
+          1,
+          9
+        ],
+        "landing_cell": {
+          "event_low": 0,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2177,
+        "source": [
+          31401,
+          94,
+          27,
+          94,
+          27
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          40,
+          11,
+          18
+        ],
+        "landing_cell": {
+          "event_low": 0,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2180,
+        "source": [
+          31501,
+          34,
+          2,
+          34,
+          2
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          40,
+          12,
+          1
+        ],
+        "landing_cell": {
+          "event_low": 0,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2183,
+        "source": [
+          31301,
+          10,
+          103,
+          10,
+          103
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          6000,
+          32,
+          68
+        ],
+        "landing_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2186,
+        "source": [
+          40,
+          6,
+          3,
+          6,
+          3
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "landing_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2187,
+        "source": [
+          6000,
+          32,
+          68,
+          32,
+          68
+        ],
+        "static_allowed_approaches": 6,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          141,
+          27,
+          1
+        ],
+        "scan_placement": 2254,
+        "source": [
+          130,
+          29,
+          59,
+          29,
+          59
+        ],
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          130,
+          29,
+          59
+        ],
+        "scan_placement": 2255,
+        "source": [
+          141,
+          27,
+          1,
+          27,
+          1
+        ],
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          141,
+          28,
+          1
+        ],
+        "scan_placement": 2256,
+        "source": [
+          130,
+          30,
+          59,
+          30,
+          59
+        ],
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          130,
+          30,
+          59
+        ],
+        "scan_placement": 2257,
+        "source": [
+          141,
+          28,
+          1,
+          28,
+          1
+        ],
+        "status": "UNRESOLVED_SERVER_VARIANT",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30604,
+          20,
+          53
+        ],
+        "landing_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2509,
+        "source": [
+          30607,
+          7,
+          24,
+          7,
+          24
+        ],
+        "static_allowed_approaches": 3,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          28,
+          11
+        ],
+        "scan_placement": 2781,
+        "source": [
+          30689,
+          19,
+          34,
+          19,
+          34
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          19,
+          34
+        ],
+        "scan_placement": 2782,
+        "source": [
+          30689,
+          28,
+          11,
+          28,
+          11
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          35,
+          26
+        ],
+        "scan_placement": 2783,
+        "source": [
+          30689,
+          33,
+          10,
+          33,
+          10
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          33,
+          10
+        ],
+        "scan_placement": 2784,
+        "source": [
+          30689,
+          35,
+          26,
+          35,
+          26
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          23,
+          51
+        ],
+        "scan_placement": 2785,
+        "source": [
+          30689,
+          35,
+          24,
+          35,
+          24
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          35,
+          24
+        ],
+        "scan_placement": 2786,
+        "source": [
+          30689,
+          23,
+          51,
+          23,
+          51
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          43,
+          49
+        ],
+        "scan_placement": 2787,
+        "source": [
+          30689,
+          29,
+          42,
+          29,
+          42
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          29,
+          42
+        ],
+        "scan_placement": 2788,
+        "source": [
+          30689,
+          43,
+          49,
+          43,
+          49
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          19,
+          38
+        ],
+        "scan_placement": 2789,
+        "source": [
+          30689,
+          50,
+          42,
+          50,
+          42
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          50,
+          42
+        ],
+        "scan_placement": 2790,
+        "source": [
+          30689,
+          19,
+          38,
+          19,
+          38
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          37,
+          19
+        ],
+        "scan_placement": 2791,
+        "source": [
+          30689,
+          12,
+          46,
+          12,
+          46
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          12,
+          46
+        ],
+        "scan_placement": 2792,
+        "source": [
+          30689,
+          37,
+          19,
+          37,
+          19
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          42,
+          29
+        ],
+        "scan_placement": 2793,
+        "source": [
+          30689,
+          44,
+          19,
+          44,
+          19
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          24,
+          36
+        ],
+        "scan_placement": 2794,
+        "source": [
+          30689,
+          19,
+          46,
+          19,
+          46
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          19,
+          46
+        ],
+        "scan_placement": 2795,
+        "source": [
+          30689,
+          24,
+          36,
+          24,
+          36
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          9,
+          47
+        ],
+        "scan_placement": 2796,
+        "source": [
+          30689,
+          24,
+          26,
+          24,
+          26
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          24,
+          26
+        ],
+        "scan_placement": 2797,
+        "source": [
+          30689,
+          9,
+          47,
+          9,
+          47
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          33,
+          51
+        ],
+        "scan_placement": 2798,
+        "source": [
+          30689,
+          12,
+          51,
+          12,
+          51
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          12,
+          51
+        ],
+        "scan_placement": 2799,
+        "source": [
+          30689,
+          33,
+          51,
+          33,
+          51
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          20,
+          11
+        ],
+        "scan_placement": 2800,
+        "source": [
+          30689,
+          38,
+          42,
+          38,
+          42
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          38,
+          42
+        ],
+        "scan_placement": 2801,
+        "source": [
+          30689,
+          20,
+          11,
+          20,
+          11
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          29,
+          27
+        ],
+        "scan_placement": 2802,
+        "source": [
+          30689,
+          12,
+          19,
+          12,
+          19
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          12,
+          19
+        ],
+        "scan_placement": 2803,
+        "source": [
+          30689,
+          29,
+          27,
+          29,
+          27
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          31,
+          23
+        ],
+        "scan_placement": 2804,
+        "source": [
+          30689,
+          32,
+          35,
+          32,
+          35
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30689,
+          32,
+          35
+        ],
+        "scan_placement": 2805,
+        "source": [
+          30689,
+          31,
+          23,
+          31,
+          23
+        ],
+        "status": "SAME_FLOOR_REFERENCE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2806,
+        "source": [
+          30689,
+          47,
+          9,
+          47,
+          9
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2807,
+        "source": [
+          30689,
+          24,
+          23,
+          24,
+          23
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2808,
+        "source": [
+          30689,
+          49,
+          50,
+          49,
+          50
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2809,
+        "source": [
+          30689,
+          16,
+          24,
+          16,
+          24
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2810,
+        "source": [
+          30689,
+          39,
+          51,
+          39,
+          51
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2811,
+        "source": [
+          30689,
+          32,
+          28,
+          32,
+          28
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "landing_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "origin_cell": {
+          "event_low": 3,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "scan_placement": 2812,
+        "source": [
+          30689,
+          38,
+          9,
+          38,
+          9
+        ],
+        "static_allowed_approaches": 8,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "landing_cell": {
+          "event_low": 0,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 3983,
+        "source": [
+          5107,
+          0,
+          6,
+          0,
+          6
+        ],
+        "static_allowed_approaches": 4,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      },
+      {
+        "competing_signatures": 1,
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "landing_cell": {
+          "event_low": 0,
+          "event_plane_absent": false,
+          "source_kind": "CLIENT_DAT_THREE_PLANE"
+        },
+        "origin_cell": {
+          "event_low": null,
+          "event_plane_absent": true,
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE"
+        },
+        "scan_placement": 3984,
+        "source": [
+          5107,
+          0,
+          7,
+          0,
+          7
+        ],
+        "static_allowed_approaches": 4,
+        "status": "ORDINARY_GEOMETRY_CANDIDATE",
+        "timed": false
+      }
+    ],
+    "schema": "stoneage.map-world.1067-classic-warp-census.r1",
+    "static_only": true,
+    "status_counts": {
+      "ORDINARY_GEOMETRY_CANDIDATE": 49,
+      "SAME_FLOOR_REFERENCE": 25,
+      "UNRESOLVED_SERVER_VARIANT": 4
+    }
+  }
+}

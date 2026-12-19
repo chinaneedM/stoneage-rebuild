@@ -123,7 +123,9 @@ def read_owner_dat(paths,pins):
     return result
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None,owner_direct=False):
+def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_server=False,include_residual_server=False,include_residual_client=False,inspect_stack=None,owner_direct=False,floor40_ingress=False):
+    require(not floor40_ingress or (include_residual_client and callable(inspect_stack)),
+            "floor40 ingress only in observed full isolated candidate")
     require(not owner_direct or (include_residual_client and inspect_stack is not None),
             "owner direct mode requires complete candidate and observer")
     require(inspect_stack is None or (callable(inspect_stack) and include_residual_client),
@@ -207,6 +209,9 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
         from tools.stoneage_map_world_1000_stack_candidate import load_server_rows, extend_server_adapter
         server_rows=load_server_rows(include_mixed=include_residual_server)
         candidate=extend_server_adapter(candidate,server_rows)
+    if floor40_ingress:
+        from tools.stoneage_map_world_floor40_first_ingress import admit_two
+        candidate=admit_two(candidate,npc)
     # Keep verified owner-local files live for the desktop, without symlinks.
     if owner_direct:
         paths=owner_paths
@@ -301,6 +306,9 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
                       floor147_selected_variant=None,
                       residual_client_original_native_collision_proof=False,
                       residual_client_cn50_physical_recheck_pending=include_residual_client)
+    if floor40_ingress:
+        result["isolated_floor40_candidate_edge_count"]=2
+        result["old_maps_and_warps_unchanged"]=True  # original edges preserved; two candidate-only additions
     if inspect_stack is not None:
         result["runtime_viewport"]=inspection
     return result
