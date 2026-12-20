@@ -1,0 +1,105 @@
+"""Copy existing owner-local resources into a fresh portable code directory.
+
+No download, source modification, overwrite, save migration or claim of
+historical identity. Actual resource qualification remains the game reader's job.
+"""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import stat
+from tempfile import TemporaryDirectory
+from tools.stoneage_map_world_bundle import default_bundle, resolve_bundle
+from tools.stoneage_map_world_expansion_owner_layout import resolve_expansion_bundle
+
+BASE_DIRS=("runtime","assets")
+OPTIONAL_DIRS=("expansion","observations")
+
+
+def ordinary(path):
+    info=path.lstat()
+    if path.is_symlink() or getattr(info,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0x400):
+        raise ValueError("不允许链接或重解析点："+str(path))
+    if not (path.is_dir() or path.is_file()):
+        raise ValueError("资源不是普通文件或目录："+str(path))
+
+
+def inventory(root):
+    ordinary(root)
+    for path in root.rglob("*"):
+        ordinary(path)
+
+
+def migrate(source,target):
+    source=Path(source).resolve(strict=True)
+    target=Path(target).resolve(strict=True)
+    if not source.is_dir() or not target.is_dir() or source.is_relative_to(target) or target.is_relative_to(source):
+        raise ValueError("新旧程序目录必须独立")
+    if not (target/"StoneAgeMap.exe").is_file() or not (target/"_internal").is_dir():
+        raise ValueError("目标不是已解压的新版代码包")
+    resolve_bundle(source)
+    names=list(BASE_DIRS)
+    for name in OPTIONAL_DIRS:
+        src=source/name
+        if src.exists() or src.is_symlink():
+            if not src.is_dir():raise ValueError("无效资源目录："+name)
+            if name=="expansion":resolve_expansion_bundle(source)
+            names.append(name)
+    for name in names:
+        inventory(source/name)
+        if (target/name).exists() or (target/name).is_symlink():
+            raise ValueError("已有目录，拒绝覆盖："+name)
+    lock=target/".owner-migrate-lock"
+    lock.mkdir()
+    moved=[]
+    try:
+        with TemporaryDirectory(prefix=".owner-migrate-",dir=target) as tmp:
+            stage=Path(tmp)
+            for name in names:
+                shutil.copytree(source/name,stage/name)
+            resolve_bundle(stage)
+            if "expansion" in names:resolve_expansion_bundle(stage)
+            try:
+                for name in names:
+                    dest=target/name
+                    if dest.exists() or dest.is_symlink():raise ValueError("已有目录，拒绝覆盖："+name)
+                    (stage/name).rename(dest)
+                    moved.append(dest)
+            except BaseException:
+                for dest in reversed(moved):
+                    dest.rename(stage/dest.name)
+                raise
+    finally:
+        lock.rmdir()
+    return dict(copied=names,base_paths_present=True,expansion_paths_present="expansion" in names,
+                original_bytes_qualified=False,source_modified=False,save_migrated=False)
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--bundle",type=Path,default=default_bundle())
+    p.add_argument("--source",type=Path)
+    a=p.parse_args(argv)
+    if a.bundle is None:p.error("specify new --bundle")
+    if a.source is not None:
+        print(json.dumps(migrate(a.source,a.bundle),ensure_ascii=False))
+        return 0
+    import tkinter as tk
+    from tkinter import filedialog,messagebox
+    root=tk.Tk()
+    root.withdraw()
+    try:
+        source=filedialog.askdirectory(title="选择旧版已解压的 StoneAgeMap 目录",parent=root)
+        if not source:return 0
+        try:result=migrate(source,a.bundle)
+        except (ValueError,OSError) as exc:
+            messagebox.showerror("资源迁移失败",str(exc),parent=root)
+            return 1
+        msg="旧版资源已复制，新旧程序互不覆盖。"
+        if not result["expansion_paths_present"]:
+            msg+="\n尚无扩展资源，1067层和226层入口仍需配套资源。"
+        msg+="\n启动程序时仍会执行原始资源核验。"
+        messagebox.showinfo("资源迁移",msg,parent=root)
+        return 0
+    finally:
+        root.destroy()

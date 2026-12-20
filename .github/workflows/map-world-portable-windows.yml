@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/map-world-portable-windows.yml'
       - 'tools/stoneage_map_world_portable_*.py'
+      - 'tools/stoneage_map_world_owner_migrate.py'
+      - 'tests/test_stoneage_map_world_owner_migrate.py'
       - 'tools/stoneage_map_world_observation_menu.py'
       - 'tools/stoneage_map_world_observation_metadata.py'
       - 'tools/stoneage_map_world_residual_observation.py'
@@ -46,6 +48,8 @@ jobs:
         run: python -m unittest tests.test_stoneage_shadowed_branch_fresh_start_coordinate_probe tests.test_stoneage_shadowed_branch_fresh_start_dialogue_warp_bridge_probe
       - name: Verify runtime metadata from unrelated working directory
         run: python -m unittest tests.test_stoneage_map_world_runtime_metadata_root
+      - name: Verify non-destructive owner resource migration
+        run: python -m unittest tests.test_stoneage_map_world_owner_migrate
       - name: Build exact code-only portable map application
         run: python -m tools.stoneage_map_world_portable_build
       - name: Actual frozen Windows Tk, Pillow, metadata and layout selftest

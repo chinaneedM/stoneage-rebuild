@@ -1,0 +1,44 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from tools.stoneage_map_world_bundle import REQUIRED_DIRS,REQUIRED_FILES,COMBINED_FILES
+from tools.stoneage_map_world_expansion_owner_layout import EXPANSION_FILES
+from tools.stoneage_map_world_owner_migrate import migrate
+
+def fixture(root):
+    source=root/"old";target=root/"new"
+    source.mkdir();target.mkdir()
+    for name in REQUIRED_DIRS.values():(source/name).mkdir(parents=True)
+    for name in (REQUIRED_FILES|COMBINED_FILES).values():
+        path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b"fixture")
+    (target/"StoneAgeMap.exe").write_bytes(b"fixture")
+    (target/"_internal").mkdir()
+    return source,target
+
+class OwnerMigrationTests(TestCase):
+    def test_base_migration_and_no_overwrite(self):
+        with TemporaryDirectory() as tmp:
+            s,t=fixture(Path(tmp))
+            (s/"save.dat").write_bytes(b"private save")
+            result=migrate(s,t)
+            self.assertEqual(result["copied"],["runtime","assets"])
+            self.assertFalse(result["expansion_paths_present"])
+            self.assertFalse((t/"save.dat").exists())
+            self.assertTrue((s/"save.dat").is_file())
+            self.assertEqual((t/"runtime/setup.cf").read_bytes(),b"fixture")
+            with self.assertRaises(ValueError):migrate(s,t)
+
+    def test_complete_expansion_path_only(self):
+        with TemporaryDirectory() as tmp:
+            s,t=fixture(Path(tmp))
+            (s/"expansion").mkdir()
+            with self.assertRaises(ValueError):migrate(s,t)
+            self.assertFalse((t/"runtime").exists())
+            for name in EXPANSION_FILES.values():(s/"expansion"/name).write_bytes(b"fixture")
+            self.assertTrue(migrate(s,t)["expansion_paths_present"])
+            self.assertEqual((t/"expansion/recovered25.rar").read_bytes(),b"fixture")
+
+    def test_overlap_rejected(self):
+        with TemporaryDirectory() as tmp:
+            s,t=fixture(Path(tmp))
+            with self.assertRaises(ValueError):migrate(s,s)

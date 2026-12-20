@@ -146,6 +146,9 @@ def verify_maps(argv):
     return run(bundle,output,a.floor)
 
 def main():
+    if sys.argv[1:2]==["--import-owner-resources"]:
+        from tools.stoneage_map_world_owner_migrate import main as migrate
+        return migrate(sys.argv[2:])
     if sys.argv[1:2]==["--observation-selftest"]:
         if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
         frozen_observation_selftest(sys.argv[2]);return 0
