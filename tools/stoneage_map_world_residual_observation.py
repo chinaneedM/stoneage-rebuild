@@ -23,6 +23,30 @@ def load_index():
     return rows
 
 
+def load_names():
+    data = json.loads(pinned(ROOT / "STONEAGE-MAP-WORLD-RESIDUAL-IDENTITY-CI-20261220.json", "13e19548057033bb6bc9be0f107f276c4983a5a1"))["result"]
+    rows = {r["floor"]: r for r in data["rows"]}
+    require(len(rows) == len(data["rows"]) == 226 and set(rows) == set(load_index())
+            and data["counts"] == {"EXACT_LAYOUT_NAME":56,"NO_EXACT_LAYOUT_NAME":170}
+            and not data["actual_arrivals"] and data["new_active_edges"] == 0,
+            "residual name receipt scope")
+    require(sum(r["name_status"]=="EXACT_LAYOUT_NAME" and bool(r["name"]) for r in rows.values())==56
+            and all(r["name"] is None for r in rows.values() if r["name_status"]!="EXACT_LAYOUT_NAME"),
+            "residual name status")
+    return rows
+
+
+def observation_labels(bridge, rows, names):
+    labels = {}
+    for floor in sorted(rows):
+        r = names[floor]
+        key = bridge.layout_key(floor)
+        require(r["layout"]==key and r["payload_sha256"]==bridge.layouts[key]["source_sha256"],
+                "name layout identity")
+        labels[floor] = str(floor) + (" · "+r["name"] if r["name"] else "")
+    return labels
+
+
 def initial_camera(bridge,key,w,h):
     """Prefer the original center unless its viewport contains no graphic IDs.
 
@@ -97,9 +121,11 @@ class Desktop:
         root.title("石器时代 · 扩展地图观察")
         bar = ttk.Frame(root)
         bar.pack(padx=8,pady=8)
-        ttk.Label(bar,text="地图编号").pack(side="left")
+        ttk.Label(bar,text="地图编号 / 原名").pack(side="left")
+        self.labels = observation_labels(observer.bridge,observer.rows,load_names())
+        self.floors = tuple(self.labels)
         self.selector = ttk.Combobox(bar,state="readonly",
-                                    values=tuple(str(f) for f in sorted(observer.rows)),width=15)
+                                    values=tuple(self.labels.values()),width=32)
         self.selector.pack(side="left",padx=6)
         self.selector.bind("<<ComboboxSelected>>",self.select)
         self.canvas = tk.Label(root,text="请选择地图",width=60,height=12)
@@ -110,7 +136,9 @@ class Desktop:
             root.bind("<"+key+">",lambda event,dx=dx,dy=dy:self.pan(dx,dy))
 
     def select(self,event=None):
-        self.o.select(int(self.selector.get()))
+        index = self.selector.current()
+        require(0 <= index < len(self.floors), "invalid observation selection")
+        self.o.select(self.floors[index])
         self.redraw()
 
     def pan(self,dx,dy):
@@ -124,7 +152,7 @@ class Desktop:
         image, meta = self.o.frame()
         self.photo = ImageTk.PhotoImage(image,master=self.root)
         self.canvas.configure(image=self.photo,text="",width=640,height=480)
-        self.status.configure(text=f"{self.o.floor} · {self.o.w}×{self.o.h} · "
+        self.status.configure(text=f"{self.labels[self.o.floor]} · {self.o.w}×{self.o.h} · "
                               f"({self.o.x},{self.o.y}) · {self.o.key} · "
                               f"碰撞：{'服务器' if meta['collision_source']=='RECOVERED25_SERVER_COLLISION' else '客户端'}")
 
@@ -170,7 +198,12 @@ def batch(bridge, *, gui_smoke=False):
             # Both source families, using actual installed resources.
             for f in (min(r["floor"] for r in result if r["collision_source"]=="RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"),
                       min(r["floor"] for r in result if r["visual_source"]=="LS2MAP"), 5580,704):
-                app.selector.set(str(f))
+                app.selector.current(app.floors.index(f))
+                require(app.selector.get()==app.labels[f],"source name display")
+                if f==104:
+                    require(app.selector.get()=="104 · 元神宮|0","exact original name display")
+                if f==600:
+                    require(app.selector.get()=="600","unresolved name must remain numeric")
                 app.selector.event_generate("<<ComboboxSelected>>")
                 root.update()
                 require(observer.floor==f and app.photo.width()==640 and app.photo.height()==480,
