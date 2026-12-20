@@ -1,0 +1,734 @@
+{
+  "actual_arrivals": [],
+  "battle_executed": false,
+  "branch": [
+    {
+      "active": true,
+      "ordinal": 30,
+      "target": [30016, 28, 99]
+    },
+    {
+      "active": false,
+      "ordinal": 32,
+      "target": [30016, 29, 99]
+    }
+  ],
+  "candidate_selection_verified": false,
+  "center": [
+    {
+      "anchor": [30008, 79, 77],
+      "approach": [
+        32,
+        [25, 67]
+      ],
+      "delivery_checks": [
+        {
+          "adjacent": null,
+          "landing": [30016, 26, 70]
+        },
+        {
+          "adjacent": null,
+          "landing": [30016, 28, 99]
+        }
+      ],
+      "floors": [30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016],
+      "guard": [30016, 26, 66],
+      "landing": [30016, 28, 99],
+      "other_landings": [
+        [30016, 26, 70]
+      ],
+      "path": {
+        "legs": [
+          {
+            "source": [30008, 50, 54],
+            "steps": 182,
+            "target": [30016, 28, 99]
+          }
+        ],
+        "steps": 182
+      },
+      "reset_hits": [
+        [
+          [26, 65],
+          [30016, 26, 70],
+          34
+        ],
+        [
+          [27, 65],
+          [30016, 26, 70],
+          34
+        ]
+      ],
+      "steps_to_guard": 33
+    },
+    {
+      "anchor": [30008, 79, 45],
+      "approach": [
+        32,
+        [25, 67]
+      ],
+      "delivery_checks": [
+        {
+          "adjacent": null,
+          "landing": [30016, 26, 70]
+        },
+        {
+          "adjacent": null,
+          "landing": [30016, 28, 99]
+        }
+      ],
+      "floors": [30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016],
+      "guard": [30016, 26, 66],
+      "landing": [30016, 28, 99],
+      "other_landings": [
+        [30016, 26, 70]
+      ],
+      "path": {
+        "legs": [
+          {
+            "source": [30008, 50, 54],
+            "steps": 30,
+            "target": [30016, 28, 99]
+          }
+        ],
+        "steps": 30
+      },
+      "reset_hits": [
+        [
+          [26, 65],
+          [30016, 26, 70],
+          34
+        ],
+        [
+          [27, 65],
+          [30016, 26, 70],
+          34
+        ]
+      ],
+      "steps_to_guard": 33
+    }
+  ],
+  "conditional_transfers": 0,
+  "delivery": {
+    "anchor": [30016, 26, 63],
+    "approach": [
+      32,
+      [26, 31]
+    ],
+    "outbound_excluding_guards": [
+      {
+        "legs": [
+          {
+            "source": [30016, 26, 65],
+            "steps": 34,
+            "target": [30016, 26, 70]
+          },
+          {
+            "source": [30016, 28, 99],
+            "steps": 29,
+            "target": [30008, 50, 54]
+          },
+          {
+            "source": [30008, 79, 77],
+            "steps": 182,
+            "target": [30007, 17, 14]
+          },
+          {
+            "source": [30007, 15, 12],
+            "steps": 2,
+            "target": [30007, 16, 8]
+          },
+          {
+            "source": [30007, 10, 3],
+            "steps": 7,
+            "target": [30006, 15, 19]
+          },
+          {
+            "source": [30006, 33, 34],
+            "steps": 120,
+            "target": [30005, 55, 52]
+          },
+          {
+            "source": [30005, 52, 6],
+            "steps": 155,
+            "target": [30004, 9, 3]
+          },
+          {
+            "source": [30004, 54, 4],
+            "steps": 59,
+            "target": [30003, 22, 40]
+          },
+          {
+            "source": [30003, 7, 37],
+            "steps": 59,
+            "target": [30002, 9, 42]
+          },
+          {
+            "source": [30002, 23, 4],
+            "steps": 100,
+            "target": [30001, 19, 43]
+          },
+          {
+            "source": [30001, 29, 14],
+            "steps": 50,
+            "target": [30502, 45, 41]
+          }
+        ],
+        "steps": 797
+      },
+      {
+        "legs": [
+          {
+            "source": [30016, 26, 65],
+            "steps": 34,
+            "target": [30016, 26, 70]
+          },
+          {
+            "source": [30016, 28, 99],
+            "steps": 29,
+            "target": [30008, 50, 54]
+          },
+          {
+            "source": [30008, 79, 45],
+            "steps": 30,
+            "target": [30009, 43, 22]
+          },
+          {
+            "source": [30009, 39, 21],
+            "steps": 4,
+            "target": [30009, 38, 17]
+          },
+          {
+            "source": [30009, 7, 23],
+            "steps": 49,
+            "target": [30010, 12, 34]
+          },
+          {
+            "source": [30010, 26, 8],
+            "steps": 50,
+            "target": [30011, 8, 3]
+          },
+          {
+            "source": [30011, 55, 4],
+            "steps": 107,
+            "target": [30012, 30, 2]
+          },
+          {
+            "source": [30012, 36, 51],
+            "steps": 71,
+            "target": [30013, 8, 60]
+          },
+          {
+            "source": [30013, 15, 4],
+            "steps": 59,
+            "target": [30014, 8, 13]
+          },
+          {
+            "source": [30014, 10, 2],
+            "steps": 117,
+            "target": [30015, 8, 5]
+          },
+          {
+            "source": [30015, 70, 95],
+            "steps": 114,
+            "target": [30503, 26, 5]
+          }
+        ],
+        "steps": 664
+      }
+    ],
+    "target": [30016, 26, 30]
+  },
+  "enemies": [
+    {
+      "argument": "200/sb_fusi.arg",
+      "classification": "INHERITED_DEFAULT_OVERABLE",
+      "dieact": 0,
+      "overable": true,
+      "placement": 26,
+      "point": [20309, 17, 16],
+      "target": null
+    },
+    {
+      "argument": "200/sb_fusi.arg",
+      "classification": "INHERITED_DEFAULT_OVERABLE",
+      "dieact": 0,
+      "overable": true,
+      "placement": 27,
+      "point": [20309, 31, 32],
+      "target": null
+    },
+    {
+      "argument": "200/sb_fusi.arg",
+      "classification": "INHERITED_DEFAULT_OVERABLE",
+      "dieact": 0,
+      "overable": true,
+      "placement": 28,
+      "point": [20309, 43, 48],
+      "target": null
+    },
+    {
+      "argument": "200/sb_fusi.arg",
+      "classification": "INHERITED_DEFAULT_OVERABLE",
+      "dieact": 0,
+      "overable": true,
+      "placement": 29,
+      "point": [20309, 54, 52],
+      "target": null
+    },
+    {
+      "argument": "300/sb_hba7.arg",
+      "classification": "INHERITED_DEFAULT_OVERABLE",
+      "dieact": 1,
+      "overable": true,
+      "placement": 57,
+      "point": [30007, 16, 11],
+      "target": [30008, 79, 77]
+    },
+    {
+      "argument": "300/sb_hba9.arg",
+      "classification": "INHERITED_DEFAULT_OVERABLE",
+      "dieact": 1,
+      "overable": true,
+      "placement": 58,
+      "point": [30009, 39, 20],
+      "target": [30008, 79, 45]
+    },
+    {
+      "argument": "300/sb_hpa.arg",
+      "classification": "INHERITED_DEFAULT_OVERABLE",
+      "dieact": 1,
+      "overable": true,
+      "placement": 59,
+      "point": [30016, 26, 66],
+      "target": [30016, 26, 63]
+    }
+  ],
+  "event_executed": false,
+  "inputs_sha256": "887403e939b555a13c1d5633de6730126b6b98574fa517691d155f36e82a1b90",
+  "native_execution_verified": false,
+  "new_active_edges": 0,
+  "outer": [
+    {
+      "anchor": [30001, 29, 14],
+      "approach": [
+        9,
+        [16, 10]
+      ],
+      "floors": [30001, 30002, 30003, 30004, 30005, 30006, 30007],
+      "guard": [30007, 16, 11],
+      "landing": [30007, 10, 3],
+      "other_landings": [
+        [30007, 16, 8]
+      ],
+      "path": {
+        "legs": [
+          {
+            "source": [30001, 19, 43],
+            "steps": 50,
+            "target": [30002, 23, 4]
+          },
+          {
+            "source": [30002, 9, 42],
+            "steps": 100,
+            "target": [30003, 7, 37]
+          },
+          {
+            "source": [30003, 22, 40],
+            "steps": 59,
+            "target": [30004, 54, 4]
+          },
+          {
+            "source": [30004, 9, 3],
+            "steps": 59,
+            "target": [30005, 52, 6]
+          },
+          {
+            "source": [30005, 55, 52],
+            "steps": 155,
+            "target": [30006, 33, 34]
+          },
+          {
+            "source": [30006, 15, 19],
+            "steps": 120,
+            "target": [30007, 10, 3]
+          }
+        ],
+        "steps": 543
+      },
+      "reset_hits": [
+        [
+          [15, 12],
+          [30007, 16, 8],
+          11
+        ],
+        [
+          [16, 12],
+          [30007, 16, 8],
+          11
+        ]
+      ],
+      "steps_to_guard": 10
+    },
+    {
+      "anchor": [30015, 70, 95],
+      "approach": [
+        51,
+        [38, 19]
+      ],
+      "floors": [30009, 30010, 30011, 30012, 30013, 30014, 30015],
+      "guard": [30009, 39, 20],
+      "landing": [30009, 7, 23],
+      "other_landings": [
+        [30009, 38, 17]
+      ],
+      "path": {
+        "legs": [
+          {
+            "source": [30015, 8, 5],
+            "steps": 114,
+            "target": [30014, 10, 2]
+          },
+          {
+            "source": [30014, 8, 13],
+            "steps": 117,
+            "target": [30013, 15, 4]
+          },
+          {
+            "source": [30013, 8, 60],
+            "steps": 59,
+            "target": [30012, 36, 51]
+          },
+          {
+            "source": [30012, 30, 2],
+            "steps": 71,
+            "target": [30011, 55, 4]
+          },
+          {
+            "source": [30011, 8, 3],
+            "steps": 107,
+            "target": [30010, 26, 8]
+          },
+          {
+            "source": [30010, 12, 34],
+            "steps": 50,
+            "target": [30009, 7, 23]
+          }
+        ],
+        "steps": 518
+      },
+      "reset_hits": [
+        [
+          [39, 21],
+          [30009, 38, 17],
+          53
+        ],
+        [
+          [40, 20],
+          [30009, 38, 17],
+          53
+        ],
+        [
+          [40, 21],
+          [30009, 38, 17],
+          53
+        ]
+      ],
+      "steps_to_guard": 52
+    }
+  ],
+  "pickup": {
+    "anchor": [20301, 200, 41],
+    "candidates": [
+      [20309, 18, 13],
+      [20309, 55, 49],
+      [20309, 32, 28],
+      [20309, 46, 45]
+    ],
+    "landings": 30,
+    "placed": [20309, 46, 45],
+    "rows": [
+      {
+        "comparisons": [
+          {
+            "back_to_landing": 17,
+            "guard_excluded": null,
+            "initial": [
+              17,
+              [17, 14]
+            ],
+            "return_with_guard_excluded": null,
+            "target": [20309, 18, 13]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 55, 49]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 32, 28]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 46, 45]
+          }
+        ],
+        "guard": [20309, 17, 16],
+        "guard_approach": [
+          14,
+          [16, 17]
+        ],
+        "origin": [20309, 20, 25],
+        "path": {
+          "legs": [
+            {
+              "source": [20301, 228, 27],
+              "steps": 31,
+              "target": [20302, 65, 6]
+            },
+            {
+              "source": [20302, 64, 87],
+              "steps": 130,
+              "target": [20303, 65, 5]
+            },
+            {
+              "source": [20303, 8, 43],
+              "steps": 223,
+              "target": [20304, 44, 75]
+            },
+            {
+              "source": [20304, 65, 5],
+              "steps": 233,
+              "target": [20309, 20, 25]
+            }
+          ],
+          "steps": 617
+        }
+      },
+      {
+        "comparisons": [
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 18, 13]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 55, 49]
+          },
+          {
+            "back_to_landing": 15,
+            "guard_excluded": null,
+            "initial": [
+              15,
+              [31, 29]
+            ],
+            "return_with_guard_excluded": null,
+            "target": [20309, 32, 28]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 46, 45]
+          }
+        ],
+        "guard": [20309, 31, 32],
+        "guard_approach": [
+          11,
+          [30, 33]
+        ],
+        "origin": [20309, 24, 38],
+        "path": {
+          "legs": [
+            {
+              "source": [20301, 228, 27],
+              "steps": 31,
+              "target": [20302, 65, 6]
+            },
+            {
+              "source": [20302, 64, 87],
+              "steps": 130,
+              "target": [20303, 65, 5]
+            },
+            {
+              "source": [20303, 11, 6],
+              "steps": 269,
+              "target": [20305, 33, 4]
+            },
+            {
+              "source": [20305, 44, 75],
+              "steps": 302,
+              "target": [20309, 24, 38]
+            }
+          ],
+          "steps": 732
+        }
+      },
+      {
+        "comparisons": [
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 18, 13]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 55, 49]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 32, 28]
+          },
+          {
+            "back_to_landing": 29,
+            "guard_excluded": null,
+            "initial": [
+              29,
+              [45, 46]
+            ],
+            "outbound": [
+              {
+                "legs": [
+                  {
+                    "source": [20309, 43, 70],
+                    "steps": 29,
+                    "target": [20307, 8, 31]
+                  },
+                  {
+                    "source": [20307, 44, 75],
+                    "steps": 345,
+                    "target": [20306, 34, 59]
+                  },
+                  {
+                    "source": [20306, 65, 5],
+                    "steps": 180,
+                    "target": [20302, 38, 87]
+                  },
+                  {
+                    "source": [20302, 8, 31],
+                    "steps": 244,
+                    "target": [20301, 240, 24]
+                  },
+                  {
+                    "source": [20301, 200, 40],
+                    "steps": 44,
+                    "target": [20301, 200, 37]
+                  },
+                  {
+                    "source": [20301, 281, 125],
+                    "steps": 225,
+                    "target": [200, 501, 647]
+                  }
+                ],
+                "steps": 1067
+              }
+            ],
+            "return_with_guard_excluded": null,
+            "target": [20309, 46, 45]
+          }
+        ],
+        "guard": [20309, 43, 48],
+        "guard_approach": [
+          25,
+          [42, 49]
+        ],
+        "origin": [20309, 43, 70],
+        "path": {
+          "legs": [
+            {
+              "source": [20301, 228, 27],
+              "steps": 31,
+              "target": [20302, 65, 6]
+            },
+            {
+              "source": [20302, 38, 87],
+              "steps": 255,
+              "target": [20306, 65, 5]
+            },
+            {
+              "source": [20306, 34, 59],
+              "steps": 180,
+              "target": [20307, 44, 75]
+            },
+            {
+              "source": [20307, 8, 31],
+              "steps": 345,
+              "target": [20309, 43, 70]
+            }
+          ],
+          "steps": 811
+        }
+      },
+      {
+        "comparisons": [
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 18, 13]
+          },
+          {
+            "back_to_landing": 21,
+            "guard_excluded": null,
+            "initial": [
+              21,
+              [54, 50]
+            ],
+            "return_with_guard_excluded": null,
+            "target": [20309, 55, 49]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 32, 28]
+          },
+          {
+            "guard_excluded": null,
+            "initial": null,
+            "target": [20309, 46, 45]
+          }
+        ],
+        "guard": [20309, 54, 52],
+        "guard_approach": [
+          18,
+          [53, 53]
+        ],
+        "origin": [20309, 62, 63],
+        "path": {
+          "legs": [
+            {
+              "source": [20301, 228, 27],
+              "steps": 31,
+              "target": [20302, 65, 6]
+            },
+            {
+              "source": [20302, 38, 87],
+              "steps": 255,
+              "target": [20306, 65, 5]
+            },
+            {
+              "source": [20306, 15, 17],
+              "steps": 201,
+              "target": [20308, 44, 75]
+            },
+            {
+              "source": [20308, 66, 47],
+              "steps": 178,
+              "target": [20309, 62, 63]
+            }
+          ],
+          "steps": 665
+        }
+      }
+    ]
+  },
+  "player_created": false,
+  "schema": "stoneage.map-world.event40-access.r1",
+  "scope": "recovered25_initial_occupancy",
+  "static_only": true
+}
