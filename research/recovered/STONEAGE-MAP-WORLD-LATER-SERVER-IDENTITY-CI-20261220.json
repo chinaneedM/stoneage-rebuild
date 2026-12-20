@@ -1,0 +1,5002 @@
+{
+  "schema": "stoneage.map-world.later-server-identity-receipt.r2",
+  "pr": 1115,
+  "source_head": "b7ee4c3030f412c1cfdc5898d882d33afcfc80dd",
+  "source_tree": "f2c2beeb40b079b549a7b77b22c436e0c96f1b83",
+  "main_merge": "a18f9026a7acaa18218edefdb780b416bf3dcf66",
+  "run_id": 50641547535,
+  "job_id": 156262635541,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "candidate_files": 146,
+    "encoding_authority_verified": false,
+    "name_counts": {
+      "EXACT_LAYOUT_ENCODING_UNVERIFIED": 73,
+      "NO_EXACT_LAYOUT_NAME": 97
+    },
+    "new_active_edges": 0,
+    "official_deployment_verified": false,
+    "original_2003_name_proven": false,
+    "raw_assets_published": false,
+    "relation_counts": {
+      "EXACT_TWO_PLANES": 75,
+      "INVALID_LS2MAP": 6,
+      "SAME_DIMENSION_DIFFERENT_PLANES": 65
+    },
+    "rows": [
+      {
+        "dat_sha256": "b6cb18f2702c6eace85412b3f9f46ff4656b362638993485d30c320270316b02",
+        "floor": 600,
+        "geometry": [
+          200,
+          200
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "35b9f931426967d1816a7195eae85a77e429329fd8210799c05d5b54699b25a0",
+        "floor": 601,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "fbb98e44eaa71f5e7f198bbc6c18e1c7d90ebe82d1b0f673fb115412f7b3fbc5",
+        "floor": 700,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟埶⑹",
+              "cp950": "畛菟埶⑹",
+              "gb18030": "伊甸园区",
+              "gb2312": "伊甸园区",
+              "gbk": "伊甸园区"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "23d357c7ca0ea4746079988ab9f8c5cb0c7e2d2b",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/700",
+            "payload_sha256": "b7b185632cb910d75fc9fe226555674476626d76328ea0a38dfa653fcc34e157",
+            "raw_name_sha256": "a9b24ada096a93b098f7376b3c71a009c326b2874d4ffdba5b96b9830f385476",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f5a93bffee449848c3014b2226f4b9ce0d12db30744fad6ef6972c832976eb88",
+        "floor": 702,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴傑⑹",
+              "cp950": "攝親佴傑⑹",
+              "gb18030": "尼克斯城区",
+              "gb2312": "尼克斯城区",
+              "gbk": "尼克斯城区"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "fb976cd1fde85b3e2ce6c28df6606fdbaeab2940",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/702",
+            "payload_sha256": "7467de165c43f3c656f9dc4f57720bae22c74f07d4f77185cec5ad2f0e088712",
+            "raw_name_sha256": "022b8236da98d34b5cc40bb254eb0e9f1f5b41f47f67d37e70cfd19623461082",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "c9f936121bd13811d19f2ac03ba7d65e761408fed1186073e6dc421e955def2e",
+        "floor": 703,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟湮翻鰍源",
+              "cp950": "畛菟湮翻鰍源",
+              "gb18030": "伊甸大陆南方",
+              "gb2312": "伊甸大陆南方",
+              "gbk": "伊甸大陆南方"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "17d74f913512431292f302ce845225843524080f",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/703",
+            "payload_sha256": "5beb0e9e82840be94d213fcb8553b4b8344ca2f00971084d5f3c75929f2c25f9",
+            "raw_name_sha256": "352022354e32a93f177f1afff1830419dc2c1e53fe2ba76584b4d199e2a4faf4",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "e5ed0e6ecef221e8695ee10c385345df528bd7895401e4901f810ee4cff84cce",
+        "floor": 704,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁傑⑹",
+              "cp950": "捚畛韁傑⑹",
+              "gb18030": "亚伊欧城区",
+              "gb2312": "亚伊欧城区",
+              "gbk": "亚伊欧城区"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "fa64c4f67ebb7f66872356b5f14d89a8d1859a9b",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/704",
+            "payload_sha256": "10494b1a6c3bbb9769030e8760810d0c1aefcbe0070e6e2e5f3afeda78437509",
+            "raw_name_sha256": "42ca452fec240f88902ff0ac38b2eb9a63e98eaab2bace4ad659e510ec11751b",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "e70ad5a43040a04fbddf59737028e31b03ce35b2b9c900436b71a04549ba325e",
+        "floor": 705,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟湮翻陲源",
+              "cp950": "畛菟湮翻陲源",
+              "gb18030": "伊甸大陆东方",
+              "gb2312": "伊甸大陆东方",
+              "gbk": "伊甸大陆东方"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "bca72181a0d661a25c0447d89c40d930283e2b5d",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/705",
+            "payload_sha256": "b06eaf5bf7d783f33574f26cbc5102d75ff17cb43d53c08d0712f0d1cf8285b7",
+            "raw_name_sha256": "c1c4b2da0c3e61a012e4c7d14b7c490035db687a03a816f20982fd4c508e12d0",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "a923df3bad3cf26c8b42a2afcc50b393602aa2e650b32e0aa246c4f675340130",
+        "floor": 706,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨傑⑹",
+              "cp950": "艇轄嗨傑⑹",
+              "gb18030": "弗烈顿城区",
+              "gb2312": "弗烈顿城区",
+              "gbk": "弗烈顿城区"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "eec0e9b23ff088944cdfba35ad5b143c6842f92a",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/706",
+            "payload_sha256": "dd4506588014d199a08e8d92f4917911db0c4d28c7d300fa04cf64dcafe35def",
+            "raw_name_sha256": "911babc8ebc82cc8d437332f718221c734b6428e3977a68d9666a63e0f1381fb",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f237b16062b810bee1dd6eb8a402d8b90d54454e52c09470c56849601b32aee0",
+        "floor": 707,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟湮翻控源",
+              "cp950": "畛菟湮翻控源",
+              "gb18030": "伊甸大陆北方",
+              "gb2312": "伊甸大陆北方",
+              "gbk": "伊甸大陆北方"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "b3c3ae8d21f6d21daa483dc8e75f1bdd5f758a90",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/707",
+            "payload_sha256": "ee0e76167c28ee8f0a945af6d9062f94b3a4fa20f1bd0d1667d5ddfe3fe242b4",
+            "raw_name_sha256": "c3f141600245f7627b3eabf090914b5a309e45d7ef5a55c25ea5353266d091f5",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "123640c467225aeed02a17a46865b8ce48080bd9eb7fd1d68008b097d1304064",
+        "floor": 708,
+        "geometry": [
+          400,
+          400
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢傑⑹",
+              "cp950": "坢嫉坢傑⑹",
+              "gb18030": "塔耳塔城区",
+              "gb2312": "塔耳塔城区",
+              "gbk": "塔耳塔城区"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              400
+            ],
+            "git_blob": "dd4991870528ae17a69bf1a95eee97133f623050",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/708",
+            "payload_sha256": "f186abb24609c36b74e51a553bc2397971633e08ff832149a5e90719b06ac192",
+            "raw_name_sha256": "01e88f409713cfac4d5545a423c6631ef599302b40957aede55dfe4cadcab400",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "8d6cc4ab3b24cce316cf2e6fa829b1d3f27f7b944a5ceb7ea027d73033b4aaaf",
+        "floor": 815,
+        "geometry": [
+          80,
+          70
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "6dde05364ddc0d4c2c98bf5dc5b9e3b03b72b2f9efdd44b07fd1379757471b80",
+        "floor": 816,
+        "geometry": [
+          180,
+          180
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "ca29cdf04f9f750712ef9afffe14aebfd571a0c6011eac2c7eff67dfde8cc380",
+        "floor": 817,
+        "geometry": [
+          400,
+          600
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "濡眳漆漆菁|0",
+              "cp950": "濡眳漆漆菁|0",
+              "gb18030": "泪之海海底|0",
+              "gb2312": "泪之海海底|0",
+              "gbk": "泪之海海底|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              400,
+              600
+            ],
+            "git_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "80map/817",
+            "payload_sha256": "09648c14c1296ce92e350016c3537f5a723d5d81bc978b158a28c1ecae75bd39",
+            "raw_name_sha256": "f757bc4e9fecfd180c36358800afce5d6b39f35f59e09b5ff6c60279771c834d",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "9defa55d55ea5f677db193be2974d10204659d93bbeda4a34006d914db71a22a",
+        "floor": 887,
+        "geometry": [
+          70,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "諉渾笢陑|0",
+              "cp950": "諉渾笢陑|0",
+              "gb18030": "接待中心|0",
+              "gb2312": "接待中心|0",
+              "gbk": "接待中心|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              70,
+              30
+            ],
+            "git_blob": "25d03ad891c02a23eb960789189e97784752b9a6",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "won/887",
+            "payload_sha256": "10163ad319bab3810111ae1ad113b38fbce82098e76641918b16e88067a4af1d",
+            "raw_name_sha256": "09f9a222fc57f7c2653061c7784bb8fb8055bf4226886697e5801889981eb7a5",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "b2c5f8b0ee5695ed4c5224ffb39d36ee98a809c7258a7c0dcede91add0a0fd39",
+        "floor": 3016,
+        "geometry": [
+          35,
+          55
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "阨凝華狟韌貓|0",
+              "cp950": "阨凝華狟韌貓|0",
+              "gb18030": "水井地下洞窟|0",
+              "gb2312": "水井地下洞窟|0",
+              "gbk": "水井地下洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              35,
+              55
+            ],
+            "git_blob": "afbd7c48e1023dec3b25af0b8379b0496fd28aeb",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fuck/3016",
+            "payload_sha256": "227afe57ec88b8e6bd1b5e022fa401dc6fa3bc0c55ef13f163e3f64b141888cb",
+            "raw_name_sha256": "97128678536e4e531382d4b2879733a39c247e3b1bb7a66650d60dc401664c43",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "50dd29afe044a351c9270cfdfe015a819271d832761aff158ff6dd340949949e",
+        "floor": 5030,
+        "geometry": [
+          80,
+          80
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟蚽埶",
+              "cp950": "畛菟蚽埶",
+              "gb18030": "伊甸庄园",
+              "gb2312": "伊甸庄园",
+              "gbk": "伊甸庄园"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              80,
+              80
+            ],
+            "git_blob": "04ffeef4a5185b536b59a20114f142db194b652e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/500/5030",
+            "payload_sha256": "c5ee8bb9514fb2559fa59c256da5188f461f0c4be957a8e21b1afb39863ae2bd",
+            "raw_name_sha256": "ff664fd50ee6cddd6a16679852ab845a415f0eb46e07684781e5b462b4026025",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "5a052b21b7e8b73a8cf73d3ac638692ed7ec65b775796b8f93ef29fb8f1f4c3d",
+        "floor": 5031,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟蚽埶逜酗模|0",
+              "cp950": "畛菟蚽埶逜酗模|0",
+              "gb18030": "伊甸庄园族长家|0",
+              "gb2312": "伊甸庄园族长家|0",
+              "gbk": "伊甸庄园族长家|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "20eb0aafc83606acaf9d51aa8a1e2d0e3307205a",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/500/5031",
+            "payload_sha256": "3be113b89868602d0d61f9955849b8b7e25feb785fdf4eac23e8b5461474db6e",
+            "raw_name_sha256": "e94190a95b9901d18658d6994435e4af453d78728225d65eadf8fb35038e898a",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "8797adb9216196137b8cbd13c2fdd5f81e73ded50796a1d560b79170b37cbec3",
+        "floor": 5032,
+        "geometry": [
+          40,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟蚽埶噥撮部|0",
+              "cp950": "畛菟蚽埶噥撮部|0",
+              "gb18030": "伊甸庄园竞技场|0",
+              "gb2312": "伊甸庄园竞技场|0",
+              "gbk": "伊甸庄园竞技场|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              40,
+              40
+            ],
+            "git_blob": "0a65266fec3a422f34af134ba382352e917b02f6",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/500/5032",
+            "payload_sha256": "0c0e07d0f7aeb8813cee8a897bdc1e9c811bf3bb50d926ef472fd06fe3078175",
+            "raw_name_sha256": "e82e6826f1b7a763be9e88d26bbaf5272c0c1f37700098d7c822e2b676b89634",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "273c5152aa3dbe62fb026a8fa86c6b38273e0ac391427160884b4121a5aad855",
+        "floor": 5033,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟蚽埶謐毞弅嶄怢|0",
+              "cp950": "畛菟蚽埶謐毞弅嶄怢|0",
+              "gb18030": "伊甸庄园聊天室柜台|0",
+              "gb2312": "伊甸庄园聊天室柜台|0",
+              "gbk": "伊甸庄园聊天室柜台|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "a38f49e1b47dc260783e6c0c4837628829737630",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/500/5033",
+            "payload_sha256": "20823cff5d69e1ed848f328fe5a1f1ee79554a437a9153f42b4afcd648882a28",
+            "raw_name_sha256": "df762ac4a9f36fd827890341043e0e96033090f47c216a89dc31d5a879d24e5e",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "2fcc0339f442021dddd9f000b992cd2a2fee3b1e365df0fa8c8160a00538cbfd",
+        "floor": 5034,
+        "geometry": [
+          35,
+          35
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟蚽埶謐毞弅|0",
+              "cp950": "畛菟蚽埶謐毞弅|0",
+              "gb18030": "伊甸庄园聊天室|0",
+              "gb2312": "伊甸庄园聊天室|0",
+              "gbk": "伊甸庄园聊天室|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              35,
+              35
+            ],
+            "git_blob": "f448b1b3015ce3c1851375152d68db436deda1dd",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/500/5034",
+            "payload_sha256": "8874a096021319d4f71500f7ec61bc61527576e5e41b54845dc9190e50ea3bae",
+            "raw_name_sha256": "181a0f68985cca068f82a23c1b962b00002ce1c4b5dad5ce0f5d818da2f15a03",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "d26350469ba4cf321d07ced9885aa18eaa1905001d24f47712fae53bc4d41096",
+        "floor": 5576,
+        "geometry": [
+          100,
+          100
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "疏嶺刓嗷|0",
+              "cp950": "疏嶺刓嗷|0",
+              "gb18030": "波拉山谷|0",
+              "gb2312": "波拉山谷|0",
+              "gbk": "波拉山谷|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              100,
+              100
+            ],
+            "git_blob": "d903ff1fb3273eebe56bbe54c18dd26b105c2b07",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenporu/5576",
+            "payload_sha256": "1c71b1b8f1ee82688a40d0d9d5ada08d43e6e84dd0d13f283de488d2ba73daed",
+            "raw_name_sha256": "bc36187fa9aa2836342be718d1038aa2925567ab44d70c1f4060d72ab88f3499",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "07ce6d512caeaf78b1cb38d5a0b65e62f300ccf33b9205a1f25f3025be0510ec",
+        "floor": 5582,
+        "geometry": [
+          100,
+          100
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "疏嶺刓嗷|0",
+              "cp950": "疏嶺刓嗷|0",
+              "gb18030": "波拉山谷|0",
+              "gb2312": "波拉山谷|0",
+              "gbk": "波拉山谷|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              100,
+              100
+            ],
+            "git_blob": "e028be02430dbce4af37868129541076cb86d810",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenporu/5582",
+            "payload_sha256": "74ccdcdee6e238d6cc4ae41533fdfbb603664843715ee476eeadd9d40b668d50",
+            "raw_name_sha256": "bc36187fa9aa2836342be718d1038aa2925567ab44d70c1f4060d72ab88f3499",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "81a6472f5e783be6c196810339d3b3df40809b44c0985f40cc96cda16953657b",
+        "floor": 6030,
+        "geometry": [
+          80,
+          80
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢蚽埶|0",
+              "cp950": "坢嫉坢蚽埶|0",
+              "gb18030": "塔耳塔庄园|0",
+              "gb2312": "塔耳塔庄园|0",
+              "gbk": "塔耳塔庄园|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              80,
+              80
+            ],
+            "git_blob": "a8c27491e9adef748e7f58ec5e62f1e3a355f6cd",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/600/6030",
+            "payload_sha256": "6b090023233d21e9fe290dbe30a3375988851125d6f163dc981ebd972cf9166d",
+            "raw_name_sha256": "3f53c380eb12d94bb946ac5de6819d85cd007daca6934baf9208c0711dc8fda9",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "1711d4ec2d3c49af62b96a31638ac75946ad205aefa0e4c4cd6cb013585b87c0",
+        "floor": 7000,
+        "geometry": [
+          200,
+          200
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟埶",
+              "cp950": "畛菟埶",
+              "gb18030": "伊甸园",
+              "gb2312": "伊甸园",
+              "gbk": "伊甸园"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              200,
+              200
+            ],
+            "git_blob": "c7fd55dd0bcd53252540ce2e379ef9c90ed833bd",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7000",
+            "payload_sha256": "eafd1288eec57578b69885230891d3ab99bd442596dd746a0a27f34087ca4618",
+            "raw_name_sha256": "13cdf674db2465ce62a18200a8ea987efd7a19e9ef934f94d798447fc5ae45f7",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "e29fb79794c71dcfd3fb0078ccfbbca65161f4e16159007a4dacfc8d647c3177",
+        "floor": 7001,
+        "geometry": [
+          50,
+          60
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "雄昜埶|0",
+              "cp950": "雄昜埶|0",
+              "gb18030": "动物园|0",
+              "gb2312": "动物园|0",
+              "gbk": "动物园|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              60
+            ],
+            "git_blob": "bc4ac974b3cf3ceadf2bf04acc0b89c0e3dee0ae",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7001",
+            "payload_sha256": "b535d150f9971bf6c0208a7c3d03c673782490471d4af9035061ab0e6c645240",
+            "raw_name_sha256": "f5e46eb2f976176166ff7a606348de8d6364f55b9c6173ef3a45007f02da50bb",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "1a4b989a619dec4a04df2a02636a8fdb020f70b7a3814506cb8634b2e6ea0eb8",
+        "floor": 7002,
+        "geometry": [
+          60,
+          80
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛菟蚔氈部|0",
+              "cp950": "畛菟蚔氈部|0",
+              "gb18030": "伊甸游乐场|0",
+              "gb2312": "伊甸游乐场|0",
+              "gbk": "伊甸游乐场|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              80
+            ],
+            "git_blob": "af0b45defb242b7beab9253fb41c9d76f97fc2f9",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7002",
+            "payload_sha256": "bed2473c42939dcd26955c6ad96f5c73725282f17e9ba31bb4ea3c4247831d7b",
+            "raw_name_sha256": "b4b413c071064bea18e6095a95a1fbc18fc3ede7ffb263d7d837deab3e340277",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "0a276bba8cb41423cca82ac7d93c190eafac16f185ab49142e6a70a237d511af",
+        "floor": 7003,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "謫攫蚔氈潔|0",
+              "cp950": "謫攫蚔氈潔|0",
+              "gb18030": "轮盘游乐间|0",
+              "gb2312": "轮盘游乐间|0",
+              "gbk": "轮盘游乐间|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "853efbd7b1c2528b4c0e77b71764e12f58814e94",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7003",
+            "payload_sha256": "1c5fab392a076dab7e606f4413573e7ff0c92bdfeece7d79202942dadd561079",
+            "raw_name_sha256": "237cc4e14dd600d4cb71c87cf9e70bd80585aeda3a577752ea058cea5c781834",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "60054c5ae00d493269e955ce85c48118877d18f27e8b38bed8e70d8bbcf93cbb",
+        "floor": 7005,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "噥厒部|0",
+              "cp950": "噥厒部|0",
+              "gb18030": "竞速场|0",
+              "gb2312": "竞速场|0",
+              "gbk": "竞速场|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "1f8cb03946885429efca2411f4b92c10a687baa7",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7005",
+            "payload_sha256": "9680dc0a0adda784c124612805157bbb1f09b6137962d7520556c857b31002bf",
+            "raw_name_sha256": "8cdf3170e0ead200c9f6f73160243753b91c245a3f9b329998604387b4347671",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "ca0641684b24725582d5f544a153382e78ff1b24e924d5f2a34aa843105c4ad6",
+        "floor": 7006,
+        "geometry": [
+          40,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "唾昜噥撮部|0",
+              "cp950": "唾昜噥撮部|0",
+              "gb18030": "宠物竞技场|0",
+              "gb2312": "宠物竞技场|0",
+              "gbk": "宠物竞技场|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              40,
+              40
+            ],
+            "git_blob": "16be538e6624bc7f2e94639157de81d4e9ef4dd1",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7006",
+            "payload_sha256": "049b93b85606106cfa5a829aaea404e5213957da33fa70ba04d3d77022d9e13e",
+            "raw_name_sha256": "e72863daa58209f4a19b6ae71ab9cfa7f72ccd5ec461190049329b3f3917c930",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "04a1f8e7856308a77148df37099ffcab6aa397d8dd4abf2bdb97d58bcd743cc9",
+        "floor": 7007,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "跡須噥撮部|0",
+              "cp950": "跡須噥撮部|0",
+              "gb18030": "格斗竞技场|0",
+              "gb2312": "格斗竞技场|0",
+              "gbk": "格斗竞技场|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "4e516cf54eac3323b584239878932bf624592ea0",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7007",
+            "payload_sha256": "f890fa878dbde5cc851f83a90677fad13fde6a4d767dd2238e7051c2006839ea",
+            "raw_name_sha256": "3f3aafab03bbb9f68d93685c11b7486a6a7707d71abae0abd6c9ed9c174e236e",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "693cb4d0fda1edb267820fc267b3a46f311e321df055747e462f1638f624be11",
+        "floor": 7008,
+        "geometry": [
+          25,
+          25
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鷋赽蚔氈潔|0",
+              "cp950": "鷋赽蚔氈潔|0",
+              "gb18030": "骰子游乐间|0",
+              "gb2312": "骰子游乐间|0",
+              "gbk": "骰子游乐间|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              25,
+              25
+            ],
+            "git_blob": "1624565584a69203ac28c66b2e1e6f4a847f564f",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7008",
+            "payload_sha256": "51e93f0adebcf4964028b11dd28cf9e676f14766d58e4a09c5fd70efa8af8574",
+            "raw_name_sha256": "6405c23745d29375f437b69ebaeb2514dff232c35036a7cb7da2d40ce9cf0cca",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "85bd25ab0a00cc93cc1bf7f43c2055abf3c4083d9748b8c40d98d9749e85fd68",
+        "floor": 7009,
+        "geometry": [
+          18,
+          16
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "唾昜虛|0",
+              "cp950": "唾昜虛|0",
+              "gb18030": "宠物店|0",
+              "gb2312": "宠物店|0",
+              "gbk": "宠物店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              18,
+              16
+            ],
+            "git_blob": "f2fe6ba580841ddaeab404b834861191888a78e2",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7009",
+            "payload_sha256": "0e9486966f4b2e0d054184a598f462223b6122f60c07b9a0c1182092f0887464",
+            "raw_name_sha256": "8885173ecf7692a57566e0fd23edbe349e6e93664b0a4159d570d28dceb97825",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "440f4a4e982200d7373b04cff181eab84059f87e2fed09ab984cb7c3f6238b9d",
+        "floor": 7010,
+        "geometry": [
+          20,
+          18
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "瓟埏|0",
+              "cp950": "瓟埏|0",
+              "gb18030": "医院|0",
+              "gb2312": "医院|0",
+              "gbk": "医院|0",
+              "utf-8": "ҽԺ|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              18
+            ],
+            "git_blob": "e885d0f174412524280fc4b5c9e63a4069601b01",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7010",
+            "payload_sha256": "33ff423adfbb56466bd87a65212e2eea402164c98397f2c6b81429fa6c08e487",
+            "raw_name_sha256": "e15f268d5ee66d9c41edc68e9d8dc57c97ea6533d5d64718aad958f1a5939214",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "90d44f2bf6e4f4a958e5464d91db2ca96f4668e8ff9d05db92d99d6c09ca4fe5",
+        "floor": 7011,
+        "geometry": [
+          12,
+          15
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "肉店|0",
+              "gb2312": "肉店|0",
+              "gbk": "肉店|0"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              12,
+              15
+            ],
+            "git_blob": "dd7b7bb61130d297c85752d0523a4a45eddc6df0",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7011",
+            "payload_sha256": "6b9d3e7159cd0075a03f36886acb373d9dea13a30ea062b291539c4c9f57eadb",
+            "raw_name_sha256": "575881472bff52cc503856fb6b4ec2aaa207ba6c2ca2757057a48b8128d6d47f",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "ccc91a346247e56b0826bc43d851827f9967bcd4b1cf44f1e77ba92cf55f809d",
+        "floor": 7012,
+        "geometry": [
+          30,
+          25
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "藏奩|0",
+              "cp950": "藏奩|0",
+              "gb18030": "旅馆|0",
+              "gb2312": "旅馆|0",
+              "gbk": "旅馆|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              25
+            ],
+            "git_blob": "776f37ff8bb3a279946f06c1a3f96c7bb5682b63",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7012",
+            "payload_sha256": "b66609029acc26b9aab70cbe4d5dba559e579ca5114a4afd0d3db2188a593b77",
+            "raw_name_sha256": "b25057a9767d4579a5f6226bd53a38d729d79b74ca7f0364a3fa3a65946ca912",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "823d234e9ea742f11325f7e44377bcf743c9d743f75fed03b875685bd7f70bbc",
+        "floor": 7021,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "伊甸乐园主人官邸",
+              "gb2312": "伊甸乐园主人官邸",
+              "gbk": "伊甸乐园主人官邸"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "f767149e3c9794149882d286335f347ca1047b51",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7021",
+            "payload_sha256": "c84d4ad67e93bbfc24244c895210b4c1d9bc61110be882c611009abc1f8f9110",
+            "raw_name_sha256": "2d0452392f2e88003e3494d865f96d3f1f34cad533b2755b1b3193b014403b2a",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "ac37a066da7bcac03bd54ccaaf3ba1abc9e4638a7482191df82d839a1a548231",
+        "floor": 7022,
+        "geometry": [
+          25,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鬲匙腎華狟僧蛔|0",
+              "cp950": "鬲匙腎華狟僧蛔|0",
+              "gb18030": "艾巴登地下宫殿|0",
+              "gb2312": "艾巴登地下宫殿|0",
+              "gbk": "艾巴登地下宫殿|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              25,
+              40
+            ],
+            "git_blob": "fd23e875899b92f1688a9e7208a8528cac290109",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7022",
+            "payload_sha256": "af9f4626e5cb0b2d851af825685417575d876727ccd8898f71b2a4111ec6085e",
+            "raw_name_sha256": "4f18c046aec0e20a616a85a13027ffcf0ce0b53c757230c2c334c02506b8c14a",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "7f999127f58aea93678648a2bd5075013a1ede6f1734df29459f2d84e62f63f2",
+        "floor": 7023,
+        "geometry": [
+          25,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鬲匙腎華狟僧蛔|0",
+              "cp950": "鬲匙腎華狟僧蛔|0",
+              "gb18030": "艾巴登地下宫殿|0",
+              "gb2312": "艾巴登地下宫殿|0",
+              "gbk": "艾巴登地下宫殿|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              25,
+              40
+            ],
+            "git_blob": "5457574efca80429bef72c2d7dffb3067a4edf04",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/7023",
+            "payload_sha256": "d57e9c576552157d634e4dc2e816510953dd1c1e26d73ec3323b2996890de22e",
+            "raw_name_sha256": "4f18c046aec0e20a616a85a13027ffcf0ce0b53c757230c2c334c02506b8c14a",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f978cc0441d0854f63912ba2da23de1521727fbef27316720e2dbd3661bdbcb9",
+        "floor": 7030,
+        "geometry": [
+          88,
+          88
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴蚽埶",
+              "cp950": "攝親佴蚽埶",
+              "gb18030": "尼克斯庄园",
+              "gb2312": "尼克斯庄园",
+              "gbk": "尼克斯庄园"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              88,
+              88
+            ],
+            "git_blob": "2cc241ed74f11291eb49f4a5604895783f134c78",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/700/7030",
+            "payload_sha256": "e9636cd8bb3c6c116b5e3fd7eec6b68c79d7166b52cab1ef7f56f12994d47b69",
+            "raw_name_sha256": "6d1fe835bee97c5edfc68707796eca7d0675b8144cd7a0f12678f285d1498edb",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "0732746c0cb8967ae8fc4bc64b3b8d4b7653fab58eeee7b76e69957ca2317a8a",
+        "floor": 7034,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴蚽埶謐毞弅|0",
+              "cp950": "攝親佴蚽埶謐毞弅|0",
+              "gb18030": "尼克斯庄园聊天室|0",
+              "gb2312": "尼克斯庄园聊天室|0",
+              "gbk": "尼克斯庄园聊天室|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "7fd59ef75c89517c610bce277c6535ec990c5181",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/700/7034",
+            "payload_sha256": "7ad8067db5974513ad499ca9f1ac908049a74debc3432363465c96680674805a",
+            "raw_name_sha256": "879df1380d2a384eda8da8d7b16a4d6b64cf873086754b9c34d000d27167c076",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "ac66a35af1a7762a09f8b4c3c7ffe7d171a71f7ab706a089a971a7e042307e91",
+        "floor": 7100,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "git_blob": "6696fb69d3b24f229941f6dd8042f531e5ce14a5",
+            "name": null,
+            "name_status": "INVALID",
+            "path": "EDEN/earth/7100",
+            "payload_sha256": "35da3e553b3c008856be6670c387c12585cf1bc46197aafb4e11de5c2945f57a",
+            "relation": "INVALID_LS2MAP"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "1357c6f6301d471c2281f14bcac0af4074985b03ec528ddfc9b51e11f928850c",
+        "floor": 7105,
+        "geometry": [
+          40,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢華傑陲鰍⑹|0",
+              "cp950": "坢嫉坢華傑陲鰍⑹|0",
+              "gb18030": "塔耳塔地城东南区|0",
+              "gb2312": "塔耳塔地城东南区|0",
+              "gbk": "塔耳塔地城东南区|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              40,
+              40
+            ],
+            "git_blob": "be29a0b2dbc9cc991bdca7932e184750a70cc28d",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7105",
+            "payload_sha256": "04420bd6c260b904ba11cde07caf5119f847ea460893c3504872cb0acd00198c",
+            "raw_name_sha256": "2779d85a979eabd2abe37657ad41e71ef37ef2229bb874c0bd9b02eed3b76e4b",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "0216e2f35fecebdc310aa523273880cd5601d3acebb6b63e41c6726d8488061a",
+        "floor": 7107,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢華傑陲控⑹|0",
+              "cp950": "坢嫉坢華傑陲控⑹|0",
+              "gb18030": "塔耳塔地城东北区|0",
+              "gb2312": "塔耳塔地城东北区|0",
+              "gbk": "塔耳塔地城东北区|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "7b0e989bc6239a2f52d2ddc3ed07a880ab4dece6",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7107",
+            "payload_sha256": "4687e595fdd029ac76f088929a6e776f18eb4d2db13071dc94610ddb273339fa",
+            "raw_name_sha256": "6c880e5c352a97d1679c9a0d91877fcd72eeaaec17c9d2be57408591bca1ece2",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "ec5be540edfcc573db02ff936155d71dac65eaca084afd2e77089f36b41ee514",
+        "floor": 7109,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢華傑昹控⑹|0",
+              "cp950": "坢嫉坢華傑昹控⑹|0",
+              "gb18030": "塔耳塔地城西北区|0",
+              "gb2312": "塔耳塔地城西北区|0",
+              "gbk": "塔耳塔地城西北区|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "9def0434cd6274dcf263adfc29deff4743ef6717",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7109",
+            "payload_sha256": "ec4c86904ec3a462035fd9b8a9fdaf09837509e7ac8532d48281627d515134ec",
+            "raw_name_sha256": "09aca6177732f92461752f915674471fddcf2ad9bd4fe84171ce5e5a481aa77f",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "9bf2ea662e4429647865242e6015a5d3977821a170134feef16d42243f7aca83",
+        "floor": 7111,
+        "geometry": [
+          40,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢華傑昹鰍⑹|0",
+              "cp950": "坢嫉坢華傑昹鰍⑹|0",
+              "gb18030": "塔耳塔地城西南区|0",
+              "gb2312": "塔耳塔地城西南区|0",
+              "gbk": "塔耳塔地城西南区|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              40,
+              40
+            ],
+            "git_blob": "87f452ebd3d8a9b24c36f48cd00549f23c3e4cc1",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7111",
+            "payload_sha256": "f078fe8b5f220c98e04d1c5f3eb83f3c7fdad97eab8be002485047a3602ffe79",
+            "raw_name_sha256": "59d8f473893da0de1dff0a91b0faeb1432f43196c82c05a76e4742ce80a66abf",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "59cb646d6e83814c76046be7f4c81dc2d8ceb7e70a0fcf9a2980234eea2e4dce",
+        "floor": 7112,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢華傑笢栝⑹|0",
+              "cp950": "坢嫉坢華傑笢栝⑹|0",
+              "gb18030": "塔耳塔地城中央区|0",
+              "gb2312": "塔耳塔地城中央区|0",
+              "gbk": "塔耳塔地城中央区|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "1a15f7a7a8f988a6881a9e445d46c71049c43826",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7112",
+            "payload_sha256": "220b01db8e7f98214b4b8bc94dfdeb3ea5f62668daceecdb08d42b8d9028a509",
+            "raw_name_sha256": "c152376da6989b921f16efdae35208475f8a6843a294939aefd34810e6fe390a",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "0887734caf4079a5b21a7361a4a0db6a670c54e3d7ef338d298adb600c1ab50e",
+        "floor": 7116,
+        "geometry": [
+          15,
+          15
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "塔耳塔肉店|0",
+              "gb2312": "塔耳塔肉店|0",
+              "gbk": "塔耳塔肉店|0"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              15,
+              15
+            ],
+            "git_blob": "5946d82700fb1bbef2c43070baa64b7c2ca7eaca",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7116",
+            "payload_sha256": "482493d0aea648c5a4f1776a981fd60107d66fcc0a799e9cb619b1a9f904e1c8",
+            "raw_name_sha256": "8a492422b3f2c7201217780ab4d4a186a0cdbed09c6d624100df9a2b77ce2d6d",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "6b13d3c522f6de8369d50567ad81fda16db38f226c83518c1e0034060ab97dd1",
+        "floor": 7117,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢挕ん虛|0",
+              "cp950": "坢嫉坢挕ん虛|0",
+              "gb18030": "塔耳塔武器店|0",
+              "gb2312": "塔耳塔武器店|0",
+              "gbk": "塔耳塔武器店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "200b9a10c90bc580a9bff54a07e6e0ae21183cdd",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7117",
+            "payload_sha256": "1aa343962b9671a48341382cb6aaed1c91ace5f59111ca3e20d4fc226cfb44d4",
+            "raw_name_sha256": "111753a10f2a1a1559a4f3eaf8e95ee3006e03d582b64d87ab97ec797f85cbb1",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "d82b085ada9695b3619693b2a270298a7e0221dd5ee4bd7ff4fcd5d8f3068dbf",
+        "floor": 7118,
+        "geometry": [
+          30,
+          40
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "git_blob": "ceaf148769897d42b09a5eb029399b81320097e8",
+            "name": null,
+            "name_status": "INVALID",
+            "path": "EDEN/earth/7118",
+            "payload_sha256": "5216647b43f8e37d1c2c9e1770f90523d884f71f22210478beb167d811b1b762",
+            "relation": "INVALID_LS2MAP"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "c6f83c0b43e760b344b78e8f6d1c2061c6386ce8611041617e46946a8224ba67",
+        "floor": 7119,
+        "geometry": [
+          35,
+          25
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢藏奩|0",
+              "cp950": "坢嫉坢藏奩|0",
+              "gb18030": "塔耳塔旅馆|0",
+              "gb2312": "塔耳塔旅馆|0",
+              "gbk": "塔耳塔旅馆|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              35,
+              25
+            ],
+            "git_blob": "52f30798f314e627daf0eb91d64906b90e13db1f",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7119",
+            "payload_sha256": "9a93e608f6a1dd53915d5a469e8f1133ea59468a17e0b75beaf1e098466b9a0c",
+            "raw_name_sha256": "3241768e9cd83abc33e5852dac0117a552b618aed3f72b7678be47e5f545455e",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "33196270e905407a387faff6cfb30c07487b2432c493cc42a93508b27fb95e9a",
+        "floor": 7120,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢瓟埏|0",
+              "cp950": "坢嫉坢瓟埏|0",
+              "gb18030": "塔耳塔医院|0",
+              "gb2312": "塔耳塔医院|0",
+              "gbk": "塔耳塔医院|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "402ab723e7b4060f3bc97542a2cf53e6ecf161a3",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7120",
+            "payload_sha256": "96fa1289b9bce61eac9be639ecac2a5a0ec5ebb8df264141f5c5d72a839d7ed1",
+            "raw_name_sha256": "df13ecf5c2e6f4735cbdd7c8663e66f5e23e4cd47be942493abff417eab63859",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "75552585a25d2d9c7e8beb7b303475cef53a28de935242116715f1f8d920fe03",
+        "floor": 7121,
+        "geometry": [
+          15,
+          10
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢唾昜虛|0",
+              "cp950": "坢嫉坢唾昜虛|0",
+              "gb18030": "塔耳塔宠物店|0",
+              "gb2312": "塔耳塔宠物店|0",
+              "gbk": "塔耳塔宠物店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              15,
+              10
+            ],
+            "git_blob": "736e51bf83cf3e014c8ea154201774f6c939ba2f",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7121",
+            "payload_sha256": "661c1cc8c19d46ed7d86daa4b55e606be3e54cb49967e46ba2becf8b99b85e8f",
+            "raw_name_sha256": "dc2df4eebc99559e952095828e150d2e380d74ce128b77355a6e4ee4ebebe6f4",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "3c47ed322f439e5275ce7ad515526c73e99181e2306853e128867db59c995e94",
+        "floor": 7128,
+        "geometry": [
+          60,
+          40
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "81bdd6fa34d8f0380e6ef115099ead43cc31967358b467f58ce0c4deae84e981",
+        "floor": 7129,
+        "geometry": [
+          40,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢桵尪芶|0",
+              "cp950": "坢嫉坢桵尪芶|0",
+              "gb18030": "塔耳塔战士团|0",
+              "gb2312": "塔耳塔战士团|0",
+              "gbk": "塔耳塔战士团|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              40,
+              40
+            ],
+            "git_blob": "02c9d0bc9dff2553d3163fa068815a3c99ddc75c",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7129",
+            "payload_sha256": "8bcff7cc37c748abfc01b36cab375c41c0b2674b0bda33a74818485367b63f85",
+            "raw_name_sha256": "9f77232acee563ba62bda25a4d6ce0c55197faa0758df3cfb5aa30b12e3f1d3c",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "2db5d87c025afe921100a2e2c03b66303d7a7989a7fca8dc80fe80df2d5830ff",
+        "floor": 7130,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢桵尪芶絃泆|0",
+              "cp950": "坢嫉坢桵尪芶絃泆|0",
+              "gb18030": "塔耳塔战士团餐厅|0",
+              "gb2312": "塔耳塔战士团餐厅|0",
+              "gbk": "塔耳塔战士团餐厅|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "f4aaed8e4165f2d5bbc8b3e27d54c310b6f24382",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7130",
+            "payload_sha256": "9d0892e5bba2016a1c57b9f238141de0f658bd1ccc52da6d3947a84ca419dc7e",
+            "raw_name_sha256": "bf02e4063f99b5f0cdbf69a3f5f39bd51199b27f34fc46dcfcb78c577bdf624e",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "d5d38566f9b805ad8985b871086f910ad1ff82a2cfa54dc024e4fc4e34b6f2c6",
+        "floor": 7131,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢桵尪芶絃泆|0",
+              "cp950": "坢嫉坢桵尪芶絃泆|0",
+              "gb18030": "塔耳塔战士团餐厅|0",
+              "gb2312": "塔耳塔战士团餐厅|0",
+              "gbk": "塔耳塔战士团餐厅|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "c11f92978d48ed0effc698f0f38d42779a1322c0",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7131",
+            "payload_sha256": "d3be46e0e97939a89ae5e6775fea854abd20c6382f6090af1a4137578058613a",
+            "raw_name_sha256": "bf02e4063f99b5f0cdbf69a3f5f39bd51199b27f34fc46dcfcb78c577bdf624e",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "8a27d148883cdc109a31865a78ae8289db90e917ede75dc3e57cfe1288f2ce7d",
+        "floor": 7132,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢桵尪芶絃泆|0",
+              "cp950": "坢嫉坢桵尪芶絃泆|0",
+              "gb18030": "塔耳塔战士团餐厅|0",
+              "gb2312": "塔耳塔战士团餐厅|0",
+              "gbk": "塔耳塔战士团餐厅|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "2b8c7e50e648246676938e40ea195e7530b3d079",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/7132",
+            "payload_sha256": "46e59fcdcce81982660dc24ec77132e54a045e7f7badc0165d2dbefce11852e9",
+            "raw_name_sha256": "bf02e4063f99b5f0cdbf69a3f5f39bd51199b27f34fc46dcfcb78c577bdf624e",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "34d974bde30a6657e12ff6a661c9e4cc6877a853b1a12f36e67acbffbb4a10c7",
+        "floor": 7200,
+        "geometry": [
+          120,
+          120
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "git_blob": "d653163b88bda2c1a5337ca4aca8cf4c42aefa9b",
+            "name": null,
+            "name_status": "INVALID",
+            "path": "EDEN/water/7200",
+            "payload_sha256": "aa1a38609f0e89c26a16e55c237bb5bcab633aa38253e9b9baaa1dea04df71e9",
+            "relation": "INVALID_LS2MAP"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "a9ddacbc8f139194096e25703aaae239e9ff371fbd483739bfa21da82e60406a",
+        "floor": 7203,
+        "geometry": [
+          40,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴藏奩|0",
+              "cp950": "攝親佴藏奩|0",
+              "gb18030": "尼克斯旅馆|0",
+              "gb2312": "尼克斯旅馆|0",
+              "gbk": "尼克斯旅馆|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              40,
+              40
+            ],
+            "git_blob": "e20ffe605880caed6e0da22c750439dea74f1644",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/7203",
+            "payload_sha256": "48651aca7cb0e117f01506d2d5ad4c547475cf3f1b9c6cea5be1f122e9b06916",
+            "raw_name_sha256": "1240d5d991909eabd016303a16b92e28326311a79a30452b34b9d97db3da925f",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "dd6cf8faa9f043023d289bbd487ac9196cde99d0ae651bda7997a9a397f42531",
+        "floor": 7204,
+        "geometry": [
+          18,
+          18
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴瓟埏|0",
+              "cp950": "攝親佴瓟埏|0",
+              "gb18030": "尼克斯医院|0",
+              "gb2312": "尼克斯医院|0",
+              "gbk": "尼克斯医院|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              18,
+              18
+            ],
+            "git_blob": "8a93fa4e9da014bc36fa22fd1544e528ea36bed5",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/7204",
+            "payload_sha256": "583626cb86d35eb7d36bfc003b1f6f557263acd344b07270427680f38636ac6b",
+            "raw_name_sha256": "8c70358c7773937e398b2a49abad8f02148a3546d93c6e3e0c2cfdb3a53cf36c",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "e0662079ab214ae896078780756eb98ed0ca0cc2f74833d636bf078a89116afd",
+        "floor": 7205,
+        "geometry": [
+          15,
+          15
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴唾昜虛|0",
+              "cp950": "攝親佴唾昜虛|0",
+              "gb18030": "尼克斯宠物店|0",
+              "gb2312": "尼克斯宠物店|0",
+              "gbk": "尼克斯宠物店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              15,
+              15
+            ],
+            "git_blob": "93b8817b67a2c1d01db615ec5504bcde7d334154",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/7205",
+            "payload_sha256": "d28d43c3b577623a3c6f1453a151f004411c5bab6c43fcbd8303afdbcd2d3459",
+            "raw_name_sha256": "71cef80d3e08e7325ca5f182796119c18331566c1f8a96d2ee279c547caa3476",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f7a40baaf3f3f526cf1c799b315648185208729b88174ed779a19cbf6c3ed515",
+        "floor": 7206,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴杻莉虛|0",
+              "cp950": "攝親佴杻莉虛|0",
+              "gb18030": "尼克斯特产店|0",
+              "gb2312": "尼克斯特产店|0",
+              "gbk": "尼克斯特产店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "600dd53da8263a6b0ef6bb0fa04cb2d0935f3bbe",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/7206",
+            "payload_sha256": "f17b0f16feb7bab5676799446a3e470d277881aeb4bb9f774c7f26d06bfacb96",
+            "raw_name_sha256": "57cb28458f070d7410bd084fce6d569dafef877ec19c576c67f9ec5bd4e079aa",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "5d22b7ec8729580dc69f1b9b5e10e8979367067618e750414b53a6b434706cd9",
+        "floor": 7208,
+        "geometry": [
+          14,
+          14
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴鏍滇|0",
+              "cp950": "攝親佴鏍滇|0",
+              "gb18030": "尼克斯民房|0",
+              "gb2312": "尼克斯民房|0",
+              "gbk": "尼克斯民房|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              14,
+              14
+            ],
+            "git_blob": "eeb0974b71bc0900e21707fd4a7b01c94560aef8",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/7208",
+            "payload_sha256": "74368d916c86bfc994c0acae486ab44d3070a97bcd06ea889cd0dbc4fac8f20c",
+            "raw_name_sha256": "37314c1f3587067d164e4f899874ca037830db50ea54892a353db93eb3afcb99",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "3244fff2792529bb72b29122fd95bafa058706d4bc63e350b906b7c3809c5f93",
+        "floor": 7215,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "攝親佴卼僧|0",
+              "cp950": "攝親佴卼僧|0",
+              "gb18030": "尼克斯王宫|0",
+              "gb2312": "尼克斯王宫|0",
+              "gbk": "尼克斯王宫|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "04159464a09c13acdffc506d783e5659ece9709e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/7215",
+            "payload_sha256": "b3d2b0e6639d31b3bdc03e1506edb60ebae0d1f00743e0fcc6e404fc048de810",
+            "raw_name_sha256": "6eaa0ab62f2db82891712dc3b3d67fc4ad058f8f186cda946f28163a6ad9e51d",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "b62c48d6f98b00589e4aa6cf56200a023001ababd6a9b06e848b35afb1f78476",
+        "floor": 7217,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "git_blob": "c1509540501df5b5ef0fbabdfc3025dc6e4da118",
+            "name": null,
+            "name_status": "INVALID",
+            "path": "EDEN/water/7217",
+            "payload_sha256": "c79ec9ff1817a1a99590ccc30d1f9ece88939d4452b112ee7084c8c044f057e3",
+            "relation": "INVALID_LS2MAP"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "e93ef217c9ff030b4e2ea1656b03fa6ef9819511fd6572594adaacec3478a076",
+        "floor": 7300,
+        "geometry": [
+          150,
+          150
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨鳶傑",
+              "cp950": "艇轄嗨鳶傑",
+              "gb18030": "弗烈顿火城",
+              "gb2312": "弗烈顿火城",
+              "gbk": "弗烈顿火城"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              150,
+              150
+            ],
+            "git_blob": "935c21c6b84fcdebacd6102c15a7d6a5d75d63bd",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7300",
+            "payload_sha256": "c3390302235e95d05895ee89f5f5aa8e8b29d0828b13e37fed06eb00f81b93d5",
+            "raw_name_sha256": "42aa9818f0c024572d03d0793a49f260f1db459e63854ad47e1e2c3efc37b56b",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "2a963721b2ad4d739b768d19bce7cbc4a2a400f6d2937fff2136482b245251fe",
+        "floor": 7301,
+        "geometry": [
+          100,
+          150
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶刓耋部",
+              "cp950": "鳶刓耋部",
+              "gb18030": "火山道场",
+              "gb2312": "火山道场",
+              "gbk": "火山道场"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              100,
+              150
+            ],
+            "git_blob": "b98d46f8552af7a904e7a28c91f7221c2011949d",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7301",
+            "payload_sha256": "8e6b031e78865583517061d8dbbbc59123453da5da7ea968f75d066fcc84ddb9",
+            "raw_name_sha256": "826532fe78b6ce0e3b7a9522a3361ce1999a3abbdc8fc10f5df297871c56e710",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "3b9c1cd563a6b1de94d90d1cd02219547a4f41db0ed1e5f97f2241de50b15413",
+        "floor": 7302,
+        "geometry": [
+          45,
+          45
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶刓撬抭",
+              "cp950": "鳶刓撬抭",
+              "gb18030": "火山祭坛",
+              "gb2312": "火山祭坛",
+              "gbk": "火山祭坛"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              45,
+              45
+            ],
+            "git_blob": "4695422ce91db7469f50dd415b2d72ded778fdc5",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7302",
+            "payload_sha256": "c09c08e9549914ef029cd0fcd83aa04d35e7ffca44ecde447a23aba92c6734cb",
+            "raw_name_sha256": "28ffe8754b716f7943e3c584ed51ece3c3e65fe6fcd44a84d1051baa4d7ea3b3",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "37fc4320431b28d518e89a226616e0fe0d2d23c7478f48faff154f0234c45d96",
+        "floor": 7304,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨鳶傑腔挕ん虛|0",
+              "cp950": "艇轄嗨鳶傑腔挕ん虛|0",
+              "gb18030": "弗烈顿火城的武器店|0",
+              "gb2312": "弗烈顿火城的武器店|0",
+              "gbk": "弗烈顿火城的武器店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "097cd3b65a0cf7131367f14ed88fbadd1372a981",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7304",
+            "payload_sha256": "c83b766c385cbfd5da769889b4eb2dcae90d92ce068a3a1e6863de5c17183e97",
+            "raw_name_sha256": "0b638b67d74b3b618d3ad79ef7c1f1c3f6e220b665b0d073465ac26c52e30c11",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "356bcb5b4af9ca3c0fb4ad0f8e1ce4a73f85dd31bfc4316d54898b2ea6d6136f",
+        "floor": 7305,
+        "geometry": [
+          30,
+          25
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨鳶傑腔藏奩|0",
+              "cp950": "艇轄嗨鳶傑腔藏奩|0",
+              "gb18030": "弗烈顿火城的旅馆|0",
+              "gb2312": "弗烈顿火城的旅馆|0",
+              "gbk": "弗烈顿火城的旅馆|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              25
+            ],
+            "git_blob": "76896ab0c8443828f6229cb6b0cc221711c85959",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7305",
+            "payload_sha256": "cca28f0e8a1209d302887941f154b0c1b545541b390f39b4ca619e2a1bbd1bd2",
+            "raw_name_sha256": "6fb015118c58173a9eb7cd9f89cb9af442a9a68807c35cbdc5d181cd232e060b",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "77f2a522314b0ad6c337c49222c2692edbd200bd5aa714b7ad1310a37f889b12",
+        "floor": 7306,
+        "geometry": [
+          18,
+          16
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨鳶傑腔唾昜虛|0",
+              "cp950": "艇轄嗨鳶傑腔唾昜虛|0",
+              "gb18030": "弗烈顿火城的宠物店|0",
+              "gb2312": "弗烈顿火城的宠物店|0",
+              "gbk": "弗烈顿火城的宠物店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              18,
+              16
+            ],
+            "git_blob": "b3c8101ea01683d75be21e62c4593204da663c2e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7306",
+            "payload_sha256": "e07adcef0824ad4f97ad8f98effee338e8048db328e1be7d1a40286ec0fbbd9b",
+            "raw_name_sha256": "31461823245b7f48c94d268378066c014dfa2c2dcc979e85542beb365c8aa6cd",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "c1087a85092b5996fc9ecc4127648cf2e8a77cdddef9fafff53b0d4d5442b8c7",
+        "floor": 7308,
+        "geometry": [
+          12,
+          15
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "弗烈顿火城的肉店|0",
+              "gb2312": "弗烈顿火城的肉店|0",
+              "gbk": "弗烈顿火城的肉店|0"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              12,
+              15
+            ],
+            "git_blob": "3dcace42f15f9437ba7a815abda5e448c2bc670b",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7308",
+            "payload_sha256": "3545415ac638fbfc5d8183c095191adc54919c60d357b6669678e423f1ee8008",
+            "raw_name_sha256": "17e72b191db142226b770f7d047ab16606ed1da2f142d04cb2736ee1f5b68ed4",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "003656369869427e92cf69a2cb5baba2585176e3d6ee1caed4d8a26eb4dc533a",
+        "floor": 7309,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨鳶傑腔晞瞳虛|0",
+              "cp950": "艇轄嗨鳶傑腔晞瞳虛|0",
+              "gb18030": "弗烈顿火城的便利店|0",
+              "gb2312": "弗烈顿火城的便利店|0",
+              "gbk": "弗烈顿火城的便利店|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "537d768ae8fe71771acd018b903f79b4617739ec",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7309",
+            "payload_sha256": "98cbab42b2afb1b9ddb2d8412d0c80656862efb640244ede190f41f78307700b",
+            "raw_name_sha256": "274aca04932c0de85245dd7e8a1008e89ac732ae02bf46ea15d2cad6936e4207",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "c7d564d5c14b1b383bc9f80754310e9e39733adeab0490141436b28c063567bf",
+        "floor": 7310,
+        "geometry": [
+          20,
+          18
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "git_blob": "5ecdffb373edc6e955470958b38163a5f244a5b2",
+            "name": null,
+            "name_status": "INVALID",
+            "path": "EDEN/fire/7310",
+            "payload_sha256": "6857ad2bd375f418a4a0c84ae7ed70d84f2bedb7d6fa8f5f292cec2a110f4bad",
+            "relation": "INVALID_LS2MAP"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "7102c827718fde70ea04426b7d9d2b6455a1227fb97a64f00e4de81cc6054aa1",
+        "floor": 7350,
+        "geometry": [
+          110,
+          110
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "蟹湛游",
+              "cp950": "蟹湛游",
+              "gb18030": "蒙达村",
+              "gb2312": "蒙达村",
+              "gbk": "蒙达村"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              110,
+              110
+            ],
+            "git_blob": "39117fd8e249f4b715d008fa50f47448f794a2fe",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7350",
+            "payload_sha256": "9aa5be8dd9405f1e194e546356d7b2a9fb77ebc33ad8567a5d1b06546321dbcb",
+            "raw_name_sha256": "046aae934db69e8a47bc993254e57fcac06ef6fbad859e7e61c1db3dc816336a",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "dc442edecf0274fa03bc7850c4b1a7a3e7febabaf5850338e069e78429249a34",
+        "floor": 7351,
+        "geometry": [
+          110,
+          110
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "12爛ヶ蟹湛游",
+              "cp950": "12爛ヶ蟹湛游",
+              "gb18030": "12年前蒙达村",
+              "gb2312": "12年前蒙达村",
+              "gbk": "12年前蒙达村"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              110,
+              110
+            ],
+            "git_blob": "a6385569629c0bcc81341c1cd78931270cd39d8b",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7351",
+            "payload_sha256": "86eca0cb457465a924fcbb61bdd1166f2dd7434d4f32c4def3f437e5ef0b93cf",
+            "raw_name_sha256": "184a7e50642fe5dd5664fd1d59b23a8f2701856ecbf9970420d31e46d22e797c",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "5fa5b26189ac9eba2f025d8dbe265cae33fdd81ddcb670d593229ae93273d476",
+        "floor": 7358,
+        "geometry": [
+          20,
+          25
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "蟹湛游腔鏍滇|0",
+              "cp950": "蟹湛游腔鏍滇|0",
+              "gb18030": "蒙达村的民房|0",
+              "gb2312": "蒙达村的民房|0",
+              "gbk": "蒙达村的民房|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              25
+            ],
+            "git_blob": "c0fd9f78f40a7ff304e84ddb902a6a4a6f85fe94",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/7358",
+            "payload_sha256": "b32fb724de9ee58d823a080eb44364874becf710d9f498783c398c3b71226cf2",
+            "raw_name_sha256": "4598889cf44b0b8a1c4d89170585a9f581ada593543995c2ec89f98401205553",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "ad960dea1cfb4ad26118516763259c0e063da6d0a9a0b84b2a63881536b0aaca",
+        "floor": 7400,
+        "geometry": [
+          160,
+          160
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁瑞傑",
+              "cp950": "捚畛韁瑞傑",
+              "gb18030": "亚伊欧风城",
+              "gb2312": "亚伊欧风城",
+              "gbk": "亚伊欧风城"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              160,
+              160
+            ],
+            "git_blob": "b91b72a23c94f7fc12d7e7c10bad4e7321aa1462",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7400",
+            "payload_sha256": "67a6509451b3557f2371bacb89bfafad0df0eaf57a26be996b138cfee5ffcbab",
+            "raw_name_sha256": "021fbcdab0bd503d1e08b4dadfc1293e2e3548b21025a107afb4a11f282bb940",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "174f020f0d2ef7f97bc87263f9053fd2abfe61df83cc1dbb164bf26da6feb8dc",
+        "floor": 7401,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁卼僧|0",
+              "cp950": "捚畛韁卼僧|0",
+              "gb18030": "亚伊欧王宫|0",
+              "gb2312": "亚伊欧王宫|0",
+              "gbk": "亚伊欧王宫|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "16e439eb8d1dceb9dbe1cc385abde89a798e7df3",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7401",
+            "payload_sha256": "1debcb8674986717c7fa251b7e4f4c3ab19a4f7f2c2750c712fca56d0e8a283e",
+            "raw_name_sha256": "23579a2211c73b22b00a9110ee67e21ffce97cc7cfad7a87a4fd6cc0709f80be",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "1d9852e6bb57eaaeedd96e032bbe5590c79eea80d4aab8266a170f4cb3b3c456",
+        "floor": 7402,
+        "geometry": [
+          200,
+          150
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "凯菈村",
+              "gbk": "凯菈村"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              200,
+              150
+            ],
+            "git_blob": "65b396b52855e453f645aa1507ce832842ec7760",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7402",
+            "payload_sha256": "3583ed631c9f16ca2ed80999fe74be6c86a357df0878eeadba9137674dd31911",
+            "raw_name_sha256": "11497b71d6ac348e091507152eb7500ca9a57d21b002aa13baaf306430b22502",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "757992751c0b139ee657914ae52e0f1f4025f98c00aa1bf0ce735637503120c0",
+        "floor": 7407,
+        "geometry": [
+          40,
+          30
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁瑞傑腔藏奩|0",
+              "cp950": "捚畛韁瑞傑腔藏奩|0",
+              "gb18030": "亚伊欧风城的旅馆|0",
+              "gb2312": "亚伊欧风城的旅馆|0",
+              "gbk": "亚伊欧风城的旅馆|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              40,
+              30
+            ],
+            "git_blob": "6b10a13cb990a4d17052f0379e5ee9aaadc68a85",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7407",
+            "payload_sha256": "4a87396cf966882e30df6efd725c52ee701451c4f696da1c0d88d900f961910f",
+            "raw_name_sha256": "7d95e269c1bfb940f40f650e432e005acc71efee639292fa8e807b066e58703c",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "52e0742feaa9b71add7e6fec0c8c68766be7b3f37a96a92f3ef37f61639adcc2",
+        "floor": 7411,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁卼僧|0",
+              "cp950": "捚畛韁卼僧|0",
+              "gb18030": "亚伊欧王宫|0",
+              "gb2312": "亚伊欧王宫|0",
+              "gbk": "亚伊欧王宫|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "b65932ba3ec531b05fe0d4f256658430ef250bcc",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7411",
+            "payload_sha256": "4742d39e6379476af817eb9692dd8704f0f9a9080a72cc69330924c5865aad43",
+            "raw_name_sha256": "23579a2211c73b22b00a9110ee67e21ffce97cc7cfad7a87a4fd6cc0709f80be",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "a3c19cc66fb3ea9bcf26222159af30bf34d05fc7eaf05e848fcecdeda7100732",
+        "floor": 7412,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁卼僧|0",
+              "cp950": "捚畛韁卼僧|0",
+              "gb18030": "亚伊欧王宫|0",
+              "gb2312": "亚伊欧王宫|0",
+              "gbk": "亚伊欧王宫|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "5e0c9942f76ccf6962418bfb31309933e58570fa",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7412",
+            "payload_sha256": "e2a21d9b4139f2857106d720b83ee65d0855a74acb83d6c5154dc95dc91d6416",
+            "raw_name_sha256": "23579a2211c73b22b00a9110ee67e21ffce97cc7cfad7a87a4fd6cc0709f80be",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "6838d43ab395aba96a3ee953f7bf85f14545b9cc79edb4e4f79c8b30a83e4e1d",
+        "floor": 7421,
+        "geometry": [
+          18,
+          18
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "4decdb7c8e942b920bdbf6677d114c12d24eaa48e2799b1fc0f165c45d71de11",
+        "floor": 7425,
+        "geometry": [
+          40,
+          30
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "e7739f72ef1fe9a206178887d7a73fffe1e26c862e1f99663c64c54ee582ff2e",
+        "floor": 7450,
+        "geometry": [
+          100,
+          100
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "譎昲伬輿",
+              "cp950": "譎昲伬輿",
+              "gb18030": "迷雾森林",
+              "gb2312": "迷雾森林",
+              "gbk": "迷雾森林"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              100,
+              100
+            ],
+            "git_blob": "171474f97bf488acb39fdfc161bb1dc5e30ecf5e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7450",
+            "payload_sha256": "7ad8f3ccecca039aae628d41aeb9f8746dedcb661c1832716461d8b90d4c0ea7",
+            "raw_name_sha256": "ec2ee5c98e5899d67fb382865716516154e2d0c8f21cc27bd5cdf66de55f145c",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "4881098cbdc1331c04a555e02ed3ab835e00cf3effc4aa2e93ad6b9cb2e454fa",
+        "floor": 7451,
+        "geometry": [
+          100,
+          100
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "譎昲伬輿",
+              "cp950": "譎昲伬輿",
+              "gb18030": "迷雾森林",
+              "gb2312": "迷雾森林",
+              "gbk": "迷雾森林"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              100,
+              100
+            ],
+            "git_blob": "68099d59ce213aad158cfc713c837c92588e3820",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7451",
+            "payload_sha256": "fcd03fc827c0fbce7b7e79ac9e4a650ab3c8af4db3809d2a849913801f1f5248",
+            "raw_name_sha256": "ec2ee5c98e5899d67fb382865716516154e2d0c8f21cc27bd5cdf66de55f145c",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f12854109c2a859ffc1814306dc68c84583bd99a6b9cc38c1420fb5894182bd5",
+        "floor": 7452,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "苤紿伬輿",
+              "cp950": "苤紿伬輿",
+              "gb18030": "小猪森林",
+              "gb2312": "小猪森林",
+              "gbk": "小猪森林"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "173dd38927f3253cc2614d9ab40c8d1d1d0cde7e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7452",
+            "payload_sha256": "fef79d0b3fc3757111022a09382f115dd9ce27be816aa545244addbeb5931ae7",
+            "raw_name_sha256": "9a1cf5309560f2caded6bde56ecaf71579af2f465b2e42325ed57fd2ffc84e0a",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "11c1680d62abf65a526ac7ec395aff3e12e3bb2bfb1d8f795b8df010de49c9e1",
+        "floor": 7453,
+        "geometry": [
+          15,
+          15
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "極躂馱芛腔滇潔|0",
+              "cp950": "極躂馱芛腔滇潔|0",
+              "gb18030": "伐木工头的房间|0",
+              "gb2312": "伐木工头的房间|0",
+              "gbk": "伐木工头的房间|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              15,
+              15
+            ],
+            "git_blob": "957990e7f95d972aa0f6144107a66f881bc40754",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7453",
+            "payload_sha256": "6bf0bea239f0838cc2606adc6eb3825848bffa0e9b2ca0b3cf69cb37c16b762c",
+            "raw_name_sha256": "36a9a33cceb8cc561db12eca11afcfe9a3ee4fa4596d9ca6b8059cbe95cfcd5d",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "39504cb292e34c4377c41b47f80a722f2efc7af7ac5dfbc5131815142710e251",
+        "floor": 7454,
+        "geometry": [
+          15,
+          15
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "極躂馱芛腔滇潔|0",
+              "cp950": "極躂馱芛腔滇潔|0",
+              "gb18030": "伐木工头的房间|0",
+              "gb2312": "伐木工头的房间|0",
+              "gbk": "伐木工头的房间|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              15,
+              15
+            ],
+            "git_blob": "defcb173f950a2051129df26c338faf05f1d74c2",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7454",
+            "payload_sha256": "f576f38cc6c24ff2d2e1c4e091932b8b1a80dfe078554d078251499cdd319dcf",
+            "raw_name_sha256": "36a9a33cceb8cc561db12eca11afcfe9a3ee4fa4596d9ca6b8059cbe95cfcd5d",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f558869d1c6d869b3cf613ae7211aa24c1d9946b7c827b5a7e0176be6f429f06",
+        "floor": 7455,
+        "geometry": [
+          100,
+          150
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "十二年前凯菈村",
+              "gbk": "十二年前凯菈村"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              100,
+              150
+            ],
+            "git_blob": "49671d7528b2a0b0ba62fa1c7f3bd52d875f41e4",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/wind/7455",
+            "payload_sha256": "f62a846c0aa09f9bfc5db026272023452e42921b36486e4adcacfbcfcac80879",
+            "raw_name_sha256": "0b278ebfbe050b2638402fb6ffc3c060fd7d7095c3639875946cc74cc13d2c51",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "768cc67e705c4d58305d633630c837227f0aabbdf8d4f449fa1beb939c5eec93",
+        "floor": 8000,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "妢陲嫌遙ァ耋",
+              "cp950": "妢陲嫌遙ァ耋",
+              "gb18030": "史东尔换气道",
+              "gb2312": "史东尔换气道",
+              "gbk": "史东尔换气道"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "6f5e40f7adb54b0e5afb8ca5918bf83173d4f538",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "namidanoumi/hole/8000",
+            "payload_sha256": "9811241e4a0c97c1406d6fa9594697f8ceffb6fd22e25f785ef8d999adc5d3a9",
+            "raw_name_sha256": "30ca125f896203f6b5cabe174be50c6f818ab4dd0a3729d3037720f5bfdd69f8",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "01db97903279ae323bcbfd9dee58196d0f5c27bf8bffeb3a699b93590ebca39c",
+        "floor": 8007,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "麥摒|0",
+              "cp950": "麥摒|0",
+              "gb18030": "沉船|0",
+              "gb2312": "沉船|0",
+              "gbk": "沉船|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "64b19bfc034a2edf9b7ec7288c688a9f13d780b4",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "namidanoumi/8007",
+            "payload_sha256": "2509f4ec664df874b86c0034fa64e3b0deb85cd07a82342a134ddd032c1e4e18",
+            "raw_name_sha256": "6b308f42902266a44e626ccb4cfff33d62b8746ddc4dfe1be07a4efe9ce74d22",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "9b20672a5976dd8e500410ebc1ff36d292fc991c1d8d9a46b605eb9dddcac793",
+        "floor": 8009,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "伈撩痲遙ァ耋",
+              "cp950": "伈撩痲遙ァ耋",
+              "gb18030": "沙己夫换气道",
+              "gb2312": "沙己夫换气道",
+              "gbk": "沙己夫换气道"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "32efe00232892cebefbe52fb1962a3a13dcfab1c",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "namidanoumi/hole/8009",
+            "payload_sha256": "435cc81df04ebb5315bfe70cd5ff06be7060e912d762856ac5d4fa4aae1c30eb",
+            "raw_name_sha256": "41b5c9912d22f3f574f4eccd68156693d26ecc543ee56b02174d300d6f70fd18",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "floor": 8015,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "漆菁韌貓|0",
+              "cp950": "漆菁韌貓|0",
+              "gb18030": "海底洞窟|0",
+              "gb2312": "海底洞窟|0",
+              "gbk": "海底洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "2cde5af3fd5ad6b896baf8989004aa9c06d2008d",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "namidanoumi/8015",
+            "payload_sha256": "51712dd6bd568871768168524f3c970047b56e2438661322994e6ac63b9ae613",
+            "raw_name_sha256": "2530a2d62ca887a433dbbaefc96af7536ac1a1a5da7b2b3a17820094e3d45308",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "dfa7340f720c8864d9f6343f92ce70a04a4e823ab7b896e9ed2aee81e868b1e4",
+        "floor": 8016,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "35cb6926e65e32d245556062587592e06a85279e03e8eb4bec4254e4d44523ae",
+        "floor": 8021,
+        "geometry": [
+          60,
+          50
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "21d60c791c0f67e34471de4f9057b59feb3378e0dd5750a26bcb4d4c4fe4fed5",
+        "floor": 8024,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "21efce5236d4979496e9ac45f71614c8838b30bcfc4225b5450e1ff902ba2f9b",
+        "floor": 8025,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "56e99a267d713985a1f68aaee2c9f8131796ef40caff2ca88e8564ce2482c0d3",
+        "floor": 8026,
+        "geometry": [
+          75,
+          75
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "floor": 8027,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "漆菁韌貓|0",
+              "cp950": "漆菁韌貓|0",
+              "gb18030": "海底洞窟|0",
+              "gb2312": "海底洞窟|0",
+              "gbk": "海底洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "58d8edf8a00f6008581465d9674d85da9c0efe3a",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "namidanoumi/8027",
+            "payload_sha256": "2596803082a749982a9ea85344220f267998d48bd93a12f6d20fe07903111732",
+            "raw_name_sha256": "2530a2d62ca887a433dbbaefc96af7536ac1a1a5da7b2b3a17820094e3d45308",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "floor": 8028,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "漆菁韌貓|0",
+              "cp950": "漆菁韌貓|0",
+              "gb18030": "海底洞窟|0",
+              "gb2312": "海底洞窟|0",
+              "gbk": "海底洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "fa1b7d56eda50b49219e3b45ce6e31024ec06a79",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "namidanoumi/8028",
+            "payload_sha256": "d86ac220b339f0f532fda47192d68ebc848c16a0f017ae5e6136ec5055ecd007",
+            "raw_name_sha256": "2530a2d62ca887a433dbbaefc96af7536ac1a1a5da7b2b3a17820094e3d45308",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "floor": 8029,
+        "geometry": [
+          20,
+          20
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "漆菁韌貓|0",
+              "cp950": "漆菁韌貓|0",
+              "gb18030": "海底洞窟|0",
+              "gb2312": "海底洞窟|0",
+              "gbk": "海底洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              20,
+              20
+            ],
+            "git_blob": "2974126316206d074bc6deaecc5c29663ac1a3ee",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "namidanoumi/8029",
+            "payload_sha256": "d92d988c2501fee33f81aa9eaeee05a22957aad9721cf9df59f0b1edb91572cb",
+            "raw_name_sha256": "2530a2d62ca887a433dbbaefc96af7536ac1a1a5da7b2b3a17820094e3d45308",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "6aff96aab591fd854ce0186fd332e2722738b7d28b53a56a376ca765736a9c1d",
+        "floor": 8030,
+        "geometry": [
+          80,
+          80
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨蚽埶",
+              "cp950": "艇轄嗨蚽埶",
+              "gb18030": "弗烈顿庄园",
+              "gb2312": "弗烈顿庄园",
+              "gbk": "弗烈顿庄园"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              80,
+              80
+            ],
+            "git_blob": "2ce46e389a716182823717d6d1135992cf0efb3f",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/800/8030",
+            "payload_sha256": "28c6225676cf8d32ffdcd224ea1eba8510bc189130508e8c2a13f81377681bec",
+            "raw_name_sha256": "a53b59e5cb94bbf16c77d89d7bc4afa34ce2ea1d4dae5bb9a00de5425ad47133",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "69f9794fd0befa659ca33997f9ed719b3d5f44758266c45112f0b0d87a8425d0",
+        "floor": 8032,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨蚽埶噥撮部|0",
+              "cp950": "艇轄嗨蚽埶噥撮部|0",
+              "gb18030": "弗烈顿庄园竞技场|0",
+              "gb2312": "弗烈顿庄园竞技场|0",
+              "gbk": "弗烈顿庄园竞技场|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "ee240c0fb39d934efa9858249756a23bbd80e5e1",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/800/8032",
+            "payload_sha256": "88030327c2522923850dfbaba2913b7fa7641da276e228fd33abe94d5a0acf22",
+            "raw_name_sha256": "84285d90a673e7db03678a63ec99486f51d264c057804155f9eeb308c4a9d372",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "a2eafa043142c1f383ae9c6318fa411739e9ed5a6081793e2a6561e0ed6dad4c",
+        "floor": 8033,
+        "geometry": [
+          12,
+          12
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨蚽埶謐毞弅嶄怢|0",
+              "cp950": "艇轄嗨蚽埶謐毞弅嶄怢|0",
+              "gb18030": "弗烈顿庄园聊天室柜台|0",
+              "gb2312": "弗烈顿庄园聊天室柜台|0",
+              "gbk": "弗烈顿庄园聊天室柜台|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              12,
+              12
+            ],
+            "git_blob": "397bc41e83107d1adb4beda84eaee40a758c90cd",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/800/8033",
+            "payload_sha256": "78cc74b9d786c549469f28e9427c4f3f0f4dec2c1534385c7d07f245c915bc85",
+            "raw_name_sha256": "4f507398fcb74f8ad279e841e2445cd4d52e41540d969fbd0c9d13762c4b4c76",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "728fd40fa842bc7bdf0a74020fbde5ce609c4e5f22ff30a1581e32bb02a4b76e",
+        "floor": 8034,
+        "geometry": [
+          18,
+          18
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "艇轄嗨蚽埶謐毞弅|0",
+              "cp950": "艇轄嗨蚽埶謐毞弅|0",
+              "gb18030": "弗烈顿庄园聊天室|0",
+              "gb2312": "弗烈顿庄园聊天室|0",
+              "gbk": "弗烈顿庄园聊天室|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              18,
+              18
+            ],
+            "git_blob": "03de54af1fcee7e7f1166f3ac25e8858333f5ad3",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/800/8034",
+            "payload_sha256": "d949001e050e8b6907d0f0622db0126f88c66110dd5be0310c3a31857519e1fc",
+            "raw_name_sha256": "9ef37b42a882b127400aa4d6e32170802ae5b4c2bcb49618003d90bf26b703a1",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "053d990fefecd4ea9de5c6fda3eca9c6c4f534dcabca8819d91bdd9822e0379c",
+        "floor": 9030,
+        "geometry": [
+          120,
+          120
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁蚽埶",
+              "cp950": "捚畛韁蚽埶",
+              "gb18030": "亚伊欧庄园",
+              "gb2312": "亚伊欧庄园",
+              "gbk": "亚伊欧庄园"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              120,
+              120
+            ],
+            "git_blob": "422a1a8d0eb713618a0c28c7118c0f57d0685f5b",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/900/9030",
+            "payload_sha256": "2ec03c6cf2bf4c297c1c503dce1cf7f9d40b2c5c0ea049652fa507d53444947c",
+            "raw_name_sha256": "74f6089fe5d6926c7158e887128b7ee76d3b2b2906528d49722265037bd1c6ab",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "b1adc68184edc1a190d94b2110d2a3d68a6213925afb2fba5032b53418d4d50d",
+        "floor": 9032,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁蚽埶噥撮部|0",
+              "cp950": "捚畛韁蚽埶噥撮部|0",
+              "gb18030": "亚伊欧庄园竞技场|0",
+              "gb2312": "亚伊欧庄园竞技场|0",
+              "gbk": "亚伊欧庄园竞技场|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "339744095c4e3c11c12943a62b0fd075a12ef48e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/900/9032",
+            "payload_sha256": "de8f036deefbffa7f205b70cbb13730f7c078d7f883c2aff1393fa90af0294b3",
+            "raw_name_sha256": "7f24c9fca6ec5b7c6582d7c8ae2518af34d453825279885d1fe4fad8c80fdf52",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "a9b835e6c55a86eebe9a67a347023c08a006f1806b41598a8cb7c97d37d7a53a",
+        "floor": 9033,
+        "geometry": [
+          13,
+          13
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁蚽埶謐毞弅嶄怢|0",
+              "cp950": "捚畛韁蚽埶謐毞弅嶄怢|0",
+              "gb18030": "亚伊欧庄园聊天室柜台|0",
+              "gb2312": "亚伊欧庄园聊天室柜台|0",
+              "gbk": "亚伊欧庄园聊天室柜台|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              13,
+              13
+            ],
+            "git_blob": "87c7fb2e421cf12079eb537065ac0fd7160b32a2",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/900/9033",
+            "payload_sha256": "2e20be2512cc3f3b10a6536f4faef870e7ee311d68791e2b964912b5f44fe541",
+            "raw_name_sha256": "326ea4bed323d69aca61f44000dd4e1c6f6e70070e1811a9cf43a4ff22fc98d7",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "b09746b3d5b772bd1a53823ad636694f958ce0d0ce0ea28fc9d72e3eef91ae16",
+        "floor": 9034,
+        "geometry": [
+          35,
+          35
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "捚畛韁蚽埶謐毞弅|0",
+              "cp950": "捚畛韁蚽埶謐毞弅|0",
+              "gb18030": "亚伊欧庄园聊天室|0",
+              "gb2312": "亚伊欧庄园聊天室|0",
+              "gbk": "亚伊欧庄园聊天室|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              35,
+              35
+            ],
+            "git_blob": "d4ad9c9af37a539a0e2cd1f0ca6eae001628b90a",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/900/9034",
+            "payload_sha256": "f37249bfc49c471eea84dc31330167a1203b281082e1f0ef9d51239f606865b5",
+            "raw_name_sha256": "5f20a074c2dbfcba62c1332893a1b1b410cb8f5da41e487cfcf516589ba0a6e8",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "1baee0c100e471844b4cb6c1979a63d236483f84d5d381d68bb040297518ec10",
+        "floor": 9035,
+        "geometry": [
+          18,
+          18
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "蚽埶蚳蚚毽闖虛珨|0",
+              "cp950": "蚽埶蚳蚚毽闖虛珨|0",
+              "gb18030": "庄园专用贩卖店一|0",
+              "gb2312": "庄园专用贩卖店一|0",
+              "gbk": "庄园专用贩卖店一|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              18,
+              18
+            ],
+            "git_blob": "582bb07eef49c822217042038cd2f4241304ebc3",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/900/9035",
+            "payload_sha256": "4dc3da2677e69fcd5454a846d2c0d69bc5be048f6b53dd1c26b34c9b913f16dc",
+            "raw_name_sha256": "3785462a51543f1d9736d86eec953eb6570cf8022416408ea217f778f4597e52",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "1b2a18ff1fc53628e02729700a6212405986264767ae3a646f756d6c80d320e7",
+        "floor": 9038,
+        "geometry": [
+          18,
+          18
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "蚽埶蚳蚚毽闖虛媼|0",
+              "cp950": "蚽埶蚳蚚毽闖虛媼|0",
+              "gb18030": "庄园专用贩卖店二|0",
+              "gb2312": "庄园专用贩卖店二|0",
+              "gbk": "庄园专用贩卖店二|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              18,
+              18
+            ],
+            "git_blob": "cd48baaaf6628e7c54a22563b6777ea8ee1d7bc5",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "family/900/9038",
+            "payload_sha256": "275c64d0d42c30851237f192ca6db69c7796c334551e9c9d405f7e395de0a1a4",
+            "raw_name_sha256": "83ffeef4a49a4493331ad5bea9f0639020017466a4f5e09b0caa105825ee240a",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "199138013b856b71f9e6c6032464cef09aae9c15541d12d9e7748e59e1391b14",
+        "floor": 60009,
+        "geometry": [
+          60,
+          128
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "阨韓韌貓|0",
+              "cp950": "阨韓韌貓|0",
+              "gb18030": "水龙洞窟|0",
+              "gb2312": "水龙洞窟|0",
+              "gbk": "水龙洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              128
+            ],
+            "git_blob": "8f74c94d40dbcf3fdb6fc954bc6813992dd87385",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60009",
+            "payload_sha256": "715aa088a77eedee29f9d57f77b058ab1ad1a9d5e6197c0b035c53b71cf9b503",
+            "raw_name_sha256": "de836274874dd4093546c3efd55373d28f2337dee0c49056a40fa50bc65c79bb",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "阨韓韌貓|0",
+              "cp950": "阨韓韌貓|0",
+              "gb18030": "水龙洞窟|0",
+              "gb2312": "水龙洞窟|0",
+              "gbk": "水龙洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              128
+            ],
+            "git_blob": "4f9e309dc8f73bebd4e322d5a30695bebeac42d9",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60009",
+            "payload_sha256": "c79c45e55d3c8e893e1f4fc2a43b264d64b58eca27b93d45de01e7a61e5b4fff",
+            "raw_name_sha256": "de836274874dd4093546c3efd55373d28f2337dee0c49056a40fa50bc65c79bb",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "1fbc72cf71e14a296753fe7171218f9f9dacb6e040c75dc330a293b92dace010",
+        "floor": 60033,
+        "geometry": [
+          25,
+          25
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "酵荌眳賜菴拻脯|0",
+              "cp950": "酵荌眳賜菴拻脯|0",
+              "gb18030": "幻影之界第五层|0",
+              "gb2312": "幻影之界第五层|0",
+              "gbk": "幻影之界第五层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              25,
+              25
+            ],
+            "git_blob": "e4c018ee47f109cc307719b6b4009d24b4ff822f",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/dungeon/60033",
+            "payload_sha256": "1d6aac9a2ff7442dea28a21886f67b0747c6f35b777655771b1a34ebf133d696",
+            "raw_name_sha256": "40d05d22b4c7a0228fc479d7d5cbd730c89587221ed33cc64ca47ae43d6d8e47",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "63c12c5ba3afc38e4a2e54382fa55462b770cd15f20fedcb4a0fa86b13a710a9",
+        "floor": 60034,
+        "geometry": [
+          25,
+          25
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "酵荌眳賜菴拻脯|0",
+              "cp950": "酵荌眳賜菴拻脯|0",
+              "gb18030": "幻影之界第五层|0",
+              "gb2312": "幻影之界第五层|0",
+              "gbk": "幻影之界第五层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              25,
+              25
+            ],
+            "git_blob": "1c2f20e100aae9f92069362d447fa0735bb70ff7",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/dungeon/60034",
+            "payload_sha256": "bb55768930cc44d6803377c7f1d8a4f5f65291ab90d1b14ab7941fa1a8b16874",
+            "raw_name_sha256": "40d05d22b4c7a0228fc479d7d5cbd730c89587221ed33cc64ca47ae43d6d8e47",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "dcae9369449c6bd504a1b435c6b1471d3767ce4209fd399a99727d928d3c2351",
+        "floor": 60036,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "阨韓韌貓眳媼|0",
+              "cp950": "阨韓韌貓眳媼|0",
+              "gb18030": "水龙洞窟之二|0",
+              "gb2312": "水龙洞窟之二|0",
+              "gbk": "水龙洞窟之二|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "149aaf79ff7397b97c70b3defca18542fb2d972d",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60036",
+            "payload_sha256": "206968c5fc648e28434dedc48fa5018c4bd8adb6556cbf80604dece9d463f820",
+            "raw_name_sha256": "010011faac0971cf189f37431fa2d7a237168a34c8cfda1b9b8616d97859e179",
+            "relation": "EXACT_TWO_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "阨韓韌貓眳媼|0",
+              "cp950": "阨韓韌貓眳媼|0",
+              "gb18030": "水龙洞窟之二|0",
+              "gb2312": "水龙洞窟之二|0",
+              "gbk": "水龙洞窟之二|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "149aaf79ff7397b97c70b3defca18542fb2d972d",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60036",
+            "payload_sha256": "206968c5fc648e28434dedc48fa5018c4bd8adb6556cbf80604dece9d463f820",
+            "raw_name_sha256": "010011faac0971cf189f37431fa2d7a237168a34c8cfda1b9b8616d97859e179",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "5e489f86ce2aa92222f5025b5e7b9a22a321d27090133b6d171378af2bfdbdd8",
+        "floor": 60047,
+        "geometry": [
+          80,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "華狟贈躇籵耋|0",
+              "cp950": "華狟贈躇籵耋|0",
+              "gb18030": "地下秘密通道|0",
+              "gb2312": "地下秘密通道|0",
+              "gbk": "地下秘密通道|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              80,
+              60
+            ],
+            "git_blob": "3087afe220e17a1d9d31e2b3680a10740b0a490c",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/edenpark/dungeon/60047",
+            "payload_sha256": "f20ad334d3728f72c16680bf3a6a08595b562973f43202c36cbba63cc716e623",
+            "raw_name_sha256": "dcfabcfede4694ecd36e1c62588e9a7c03faf94fb44608d2e2e4b5325a6c18c5",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "6c126cfeb934e6ef25bf5562d6bf4bc96540c8caed3a83248bf60bb37c4c0907",
+        "floor": 60049,
+        "geometry": [
+          70,
+          70
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱坢畛韌貓華狟珨瞼|0",
+              "cp950": "踱坢畛韌貓華狟珨瞼|0",
+              "gb18030": "库塔伊洞窟地下一楼|0",
+              "gb2312": "库塔伊洞窟地下一楼|0",
+              "gbk": "库塔伊洞窟地下一楼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              70,
+              70
+            ],
+            "git_blob": "b31b5f452afeceaf16c14b190a0cfd6c9eeadd4e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60049",
+            "payload_sha256": "bda97cbe40b09aabf11da64df79edc632309bed20ad80772f9abf92ec98fbe41",
+            "raw_name_sha256": "560b4d144a86ac5785af7d0cb2d6684fe5ec1de35cbffb5bdea4625568564e82",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "踱坢畛韌貓華狟珨瞼|0",
+              "cp950": "踱坢畛韌貓華狟珨瞼|0",
+              "gb18030": "库塔伊洞窟地下一楼|0",
+              "gb2312": "库塔伊洞窟地下一楼|0",
+              "gbk": "库塔伊洞窟地下一楼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              70,
+              70
+            ],
+            "git_blob": "b31b5f452afeceaf16c14b190a0cfd6c9eeadd4e",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60049",
+            "payload_sha256": "bda97cbe40b09aabf11da64df79edc632309bed20ad80772f9abf92ec98fbe41",
+            "raw_name_sha256": "560b4d144a86ac5785af7d0cb2d6684fe5ec1de35cbffb5bdea4625568564e82",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "b580a00f9147e938224000e8bc4db8735cd97ac6b6f0d862b0279880fb5f348f",
+        "floor": 60050,
+        "geometry": [
+          90,
+          70
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱坢畛韌貓華狟媼瞼|0",
+              "cp950": "踱坢畛韌貓華狟媼瞼|0",
+              "gb18030": "库塔伊洞窟地下二楼|0",
+              "gb2312": "库塔伊洞窟地下二楼|0",
+              "gbk": "库塔伊洞窟地下二楼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              90,
+              70
+            ],
+            "git_blob": "95b946b93b90f33beae7963aad46762aa9a414f2",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60050",
+            "payload_sha256": "27861e5c3d03d9bf38f78ea38d9f5006e4cb774fc544072f1c7a8cf6f725ac75",
+            "raw_name_sha256": "a538b61038f4d099413f88a8a28165dd62ecf84ca52efffc65f20afbba67e7f4",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "踱坢畛韌貓華狟媼瞼|0",
+              "cp950": "踱坢畛韌貓華狟媼瞼|0",
+              "gb18030": "库塔伊洞窟地下二楼|0",
+              "gb2312": "库塔伊洞窟地下二楼|0",
+              "gbk": "库塔伊洞窟地下二楼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              90,
+              70
+            ],
+            "git_blob": "95b946b93b90f33beae7963aad46762aa9a414f2",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60050",
+            "payload_sha256": "27861e5c3d03d9bf38f78ea38d9f5006e4cb774fc544072f1c7a8cf6f725ac75",
+            "raw_name_sha256": "a538b61038f4d099413f88a8a28165dd62ecf84ca52efffc65f20afbba67e7f4",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "200e80eb87b46fddb9167e8c589c8ec2c7a772d01535466ae24192eda0438b22",
+        "floor": 60051,
+        "geometry": [
+          120,
+          90
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "库塔伊洞窟地下三楼|0",
+              "gb2312": "库塔伊洞窟地下三楼|0",
+              "gbk": "库塔伊洞窟地下三楼|0"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              120,
+              90
+            ],
+            "git_blob": "2848420d9b4ff8ba9d64da273fec13d943453957",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60051",
+            "payload_sha256": "66b390192db52b1fa125ab8011982f7ac102c940166c1c44e16c16897cbbc4a4",
+            "raw_name_sha256": "edc0b7b6d7d0630cff70627adaf625ba5d5e9c60564f5a46f2407a5c5535da6c",
+            "relation": "EXACT_TWO_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "gb18030": "库塔伊洞窟地下三楼|0",
+              "gb2312": "库塔伊洞窟地下三楼|0",
+              "gbk": "库塔伊洞窟地下三楼|0"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              120,
+              90
+            ],
+            "git_blob": "2848420d9b4ff8ba9d64da273fec13d943453957",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60051",
+            "payload_sha256": "66b390192db52b1fa125ab8011982f7ac102c940166c1c44e16c16897cbbc4a4",
+            "raw_name_sha256": "edc0b7b6d7d0630cff70627adaf625ba5d5e9c60564f5a46f2407a5c5535da6c",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "8e6ef99262c069a6259847e3458d437c20b120cab1697da2c1e89cdb539666a7",
+        "floor": 60052,
+        "geometry": [
+          60,
+          70
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱坢畛韌貓華狟侐瞼|0",
+              "cp950": "踱坢畛韌貓華狟侐瞼|0",
+              "gb18030": "库塔伊洞窟地下四楼|0",
+              "gb2312": "库塔伊洞窟地下四楼|0",
+              "gbk": "库塔伊洞窟地下四楼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              70
+            ],
+            "git_blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60052",
+            "payload_sha256": "583649a714332f11d3e2a173b970ab91df86290c8460a9471be2781cf050ae13",
+            "raw_name_sha256": "a6548417aeff598587b51c898c832d35f7ea0cd23655bc25bd01d8ef91b1c426",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "踱坢畛韌貓華狟侐瞼|0",
+              "cp950": "踱坢畛韌貓華狟侐瞼|0",
+              "gb18030": "库塔伊洞窟地下四楼|0",
+              "gb2312": "库塔伊洞窟地下四楼|0",
+              "gbk": "库塔伊洞窟地下四楼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              70
+            ],
+            "git_blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60052",
+            "payload_sha256": "583649a714332f11d3e2a173b970ab91df86290c8460a9471be2781cf050ae13",
+            "raw_name_sha256": "a6548417aeff598587b51c898c832d35f7ea0cd23655bc25bd01d8ef91b1c426",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "0d4d351a28906172cd971c5944e4ccaa89a99091906bdfa771372b695872f2bd",
+        "floor": 60054,
+        "geometry": [
+          90,
+          90
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鰻嶺鳶眳桉|0",
+              "cp950": "鰻嶺鳶眳桉|0",
+              "gb18030": "帕拉火之眼|0",
+              "gb2312": "帕拉火之眼|0",
+              "gbk": "帕拉火之眼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              90,
+              90
+            ],
+            "git_blob": "2b949c0ecb5e724e02d7d7dc8234e6c5ba3c4762",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60054",
+            "payload_sha256": "18cecb19ef863f228636c45e1621a40f0d8a503763572e5958519b8e4f2b1845",
+            "raw_name_sha256": "aa1b9e1621bf14cdc5bf53b0baf17ff5aad7e2876a962f828b20a09988be91f4",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "鰻嶺鳶眳桉|0",
+              "cp950": "鰻嶺鳶眳桉|0",
+              "gb18030": "帕拉火之眼|0",
+              "gb2312": "帕拉火之眼|0",
+              "gbk": "帕拉火之眼|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              90,
+              90
+            ],
+            "git_blob": "90ad6e0248f2250aec5996419eab58de071edcf6",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60054",
+            "payload_sha256": "25173f9b772b9e90a9e9d05e8c62e35583e3a2d5b85315df1cbf8ed3a6b7f0a4",
+            "raw_name_sha256": "aa1b9e1621bf14cdc5bf53b0baf17ff5aad7e2876a962f828b20a09988be91f4",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "4bab5c11d829947d6c607239d4b77ad7583843025a3957c3195555628d3e79e2",
+        "floor": 60055,
+        "geometry": [
+          60,
+          100
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鰻嶺鳶眳陎韌貓|0",
+              "cp950": "鰻嶺鳶眳陎韌貓|0",
+              "gb18030": "帕拉火之星洞窟|0",
+              "gb2312": "帕拉火之星洞窟|0",
+              "gbk": "帕拉火之星洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              100
+            ],
+            "git_blob": "40805eb7261b9c188ab6d0ad3e760810783608d8",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60055",
+            "payload_sha256": "ef32e63974ed7780cd250f62c98e569d42a0700797d5176716a8d3ab2ee9c9c5",
+            "raw_name_sha256": "46f35b749ae7ab5c1e3f8873f0cc66981b2abb3c726249d59d1ac15479813cc0",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "鰻嶺鳶眳陎韌貓|0",
+              "cp950": "鰻嶺鳶眳陎韌貓|0",
+              "gb18030": "帕拉火之星洞窟|0",
+              "gb2312": "帕拉火之星洞窟|0",
+              "gbk": "帕拉火之星洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              100
+            ],
+            "git_blob": "40805eb7261b9c188ab6d0ad3e760810783608d8",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60055",
+            "payload_sha256": "ef32e63974ed7780cd250f62c98e569d42a0700797d5176716a8d3ab2ee9c9c5",
+            "raw_name_sha256": "46f35b749ae7ab5c1e3f8873f0cc66981b2abb3c726249d59d1ac15479813cc0",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "48a1b0a9e31ddf959015de82297ce618b0590e9236b529ac868c376edf74b86c",
+        "floor": 60056,
+        "geometry": [
+          60,
+          100
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鰻嶺鳶眳霜韌貓|0",
+              "cp950": "鰻嶺鳶眳霜韌貓|0",
+              "gb18030": "帕拉火之流洞窟|0",
+              "gb2312": "帕拉火之流洞窟|0",
+              "gbk": "帕拉火之流洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              100
+            ],
+            "git_blob": "64a7613ea9756b93143b08b6f7e26a2ecfd949f9",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/60056",
+            "payload_sha256": "f5c0c1b00f0619dc420ca2053f6461c5f122f5c8b8d36466ec717e6cfdf46a14",
+            "raw_name_sha256": "4f16eda14445c86a41cabfa5f1a7dc206bb8a58b4a3672e49d2204881715cf1e",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          },
+          {
+            "decoding_candidates": {
+              "big5": "鰻嶺鳶眳霜韌貓|0",
+              "cp950": "鰻嶺鳶眳霜韌貓|0",
+              "gb18030": "帕拉火之流洞窟|0",
+              "gb2312": "帕拉火之流洞窟|0",
+              "gbk": "帕拉火之流洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              100
+            ],
+            "git_blob": "64a7613ea9756b93143b08b6f7e26a2ecfd949f9",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60056",
+            "payload_sha256": "f5c0c1b00f0619dc420ca2053f6461c5f122f5c8b8d36466ec717e6cfdf46a14",
+            "raw_name_sha256": "4f16eda14445c86a41cabfa5f1a7dc206bb8a58b4a3672e49d2204881715cf1e",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "5587ae374f23022744aa19449dbff5370acba025b03de097976e7efea03e35f9",
+        "floor": 60064,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "萨伊洛山洞第二层|13",
+              "gb2312": "萨伊洛山洞第二层|13",
+              "gbk": "萨伊洛山洞第二层|13"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "b9fcdfebfdec16398f706eaacffb9090784941fa",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60064",
+            "payload_sha256": "51e75a1fe6d668a12d476bd9a19ec2c6e8aab06d4ad364147d711e02a96144e6",
+            "raw_name_sha256": "2a783cccd26ed13efdde5e3821ad44eea89c6cac0c1b1045fc772ac54dd53312",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "26948b14bb5f630aaa998b812d87084ca92d38be17f3f32e63b1bc7c0d5e7a2e",
+        "floor": 60065,
+        "geometry": [
+          80,
+          70
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "萨伊洛山洞第三层|13",
+              "gb2312": "萨伊洛山洞第三层|13",
+              "gbk": "萨伊洛山洞第三层|13"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              80,
+              70
+            ],
+            "git_blob": "0586701ba153f9bbff14244115e5935221abf9ac",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60065",
+            "payload_sha256": "0aca7e589f8697866d567202e5eef0cc3b8cd6b771041b377f9ea245496394d0",
+            "raw_name_sha256": "0be7e3d37f73234310eceaf0fdedc727ac00d46bb2e1161a921b1c1b82d3a477",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "e0f448b0c2708f51b6ccb9837abbc4d5150f9c7835a716eda7c31f7a590c087d",
+        "floor": 60067,
+        "geometry": [
+          130,
+          130
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "萨伊洛山洞第五层|13",
+              "gb2312": "萨伊洛山洞第五层|13",
+              "gbk": "萨伊洛山洞第五层|13"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              130,
+              130
+            ],
+            "git_blob": "3e19e1704e0f1fa5203fbf2d4f09ffbf967277d9",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60067",
+            "payload_sha256": "ddc4dd6731bee151a17892d7a8e3f1117ecdd7a1a67500425f4eb3398569f3c8",
+            "raw_name_sha256": "390d5f521ba7822b8a59e21232f6437913e741d2c991076debd7ded950f20765",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "6d94199c87938cf6dd02b09c11afc7bcebaeabee339648928a8ee425bb953f9d",
+        "floor": 60072,
+        "geometry": [
+          90,
+          90
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱伈湛韌貓菴珨脯|0",
+              "cp950": "踱伈湛韌貓菴珨脯|0",
+              "gb18030": "库沙达洞窟第一层|0",
+              "gb2312": "库沙达洞窟第一层|0",
+              "gbk": "库沙达洞窟第一层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              90,
+              90
+            ],
+            "git_blob": "4f72a386a0bfbca99fb75ad40dd7ca6852f2a188",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60072",
+            "payload_sha256": "afceb411bbef98708cafbc024a935646b2f5fa02bc104a3a99d3f3f426a6fb3f",
+            "raw_name_sha256": "c91876c5896ef32b80fe238599d19b746c9062b933590d56096b9505303f7110",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "a30b9917da00c9a09103cce066e709f5f7948763a40ebf79279601b26b59adb9",
+        "floor": 60073,
+        "geometry": [
+          90,
+          90
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱伈湛韌貓菴媼脯|0",
+              "cp950": "踱伈湛韌貓菴媼脯|0",
+              "gb18030": "库沙达洞窟第二层|0",
+              "gb2312": "库沙达洞窟第二层|0",
+              "gbk": "库沙达洞窟第二层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              90,
+              90
+            ],
+            "git_blob": "c587b7999f4cb0d089b60adb1ae7a29f0384b687",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60073",
+            "payload_sha256": "6671b44ddd88da1da2807de6639d20e2c3eb46bc99f3c6122b6efaa65d95bd74",
+            "raw_name_sha256": "9143da65cb6ee856907468bed31a65876a654f162a6eccf7d3ce894ba6c44519",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "62d3b7653be418c3354b6788c5f6efcb39f344e177caa4820d13f971ddcb2c84",
+        "floor": 60074,
+        "geometry": [
+          90,
+          90
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "gb18030": "库沙达洞窟第三层|0",
+              "gb2312": "库沙达洞窟第三层|0",
+              "gbk": "库沙达洞窟第三层|0"
+            },
+            "decoding_status": "ONE_TEXT_UNVERIFIED",
+            "geometry": [
+              90,
+              90
+            ],
+            "git_blob": "76b05ae12156d2365aae7ad342b2587a13546aed",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60074",
+            "payload_sha256": "668ae0ec938a6f6dce84d6cd888184af1549f504dfec1c735d5e02244f58e627",
+            "raw_name_sha256": "9e81bb5c3cc959ef63afb0669667a58f2b1f222659822e624f0f1b9deea75309",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "4c863c66f1fa8f0282bac14e7a42764bf5cc5f6f46f4123245767ace8a93e0c9",
+        "floor": 60075,
+        "geometry": [
+          80,
+          80
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱伈湛韌貓菴侐脯|0",
+              "cp950": "踱伈湛韌貓菴侐脯|0",
+              "gb18030": "库沙达洞窟第四层|0",
+              "gb2312": "库沙达洞窟第四层|0",
+              "gbk": "库沙达洞窟第四层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              80,
+              80
+            ],
+            "git_blob": "bef875b4d5b7a8b5f54a81203c1142b94ed8ce55",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60075",
+            "payload_sha256": "4715172b4d5330acb7bbeb3208442322a5377c0441caeffffda64a55d8881271",
+            "raw_name_sha256": "d3afa35523395dd600941e5cd6fd38dede01aae2452e74955f3c28ca8b51c49a",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "d527ddea66f4f5a51f5926cd7f9e0289a7c580c54deb9c7a64ec6da0ad28f804",
+        "floor": 60076,
+        "geometry": [
+          70,
+          100
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱伈湛韌貓菴拻脯|0",
+              "cp950": "踱伈湛韌貓菴拻脯|0",
+              "gb18030": "库沙达洞窟第五层|0",
+              "gb2312": "库沙达洞窟第五层|0",
+              "gbk": "库沙达洞窟第五层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              70,
+              100
+            ],
+            "git_blob": "34f2c5ee8ffbe1b992b99e83db395fa73d42ec8b",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60076",
+            "payload_sha256": "6a6294b28067216e7d311d103713c7e97cd3b8e674cddd100249da6d4a82eb93",
+            "raw_name_sha256": "e83e2e56cd7d4ef534172cf491350d7e024cb5bcef60b99313f85e9884bb556e",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "960a39c9504f090d91bbcfc7e7a39de9e4d6166aead1efc5fbc4f3da9ba5d710",
+        "floor": 60077,
+        "geometry": [
+          80,
+          80
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "踱伈湛韌貓菴侐脯|0",
+              "cp950": "踱伈湛韌貓菴侐脯|0",
+              "gb18030": "库沙达洞窟第四层|0",
+              "gb2312": "库沙达洞窟第四层|0",
+              "gbk": "库沙达洞窟第四层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              80,
+              80
+            ],
+            "git_blob": "611c796e1e9d037592d2679edec3a0353193eea4",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/eden/dungeon/60077",
+            "payload_sha256": "ecf6c8706c9b265dc2c1de603195ecb186bed4d889f269d484b8ab0ec34d1132",
+            "raw_name_sha256": "d3afa35523395dd600941e5cd6fd38dede01aae2452e74955f3c28ca8b51c49a",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "a4f38caaf1bde8a3d800b01d5a80f5959fa72533bf83b73225bb88a88008557e",
+        "floor": 60100,
+        "geometry": [
+          70,
+          70
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "坢嫉坢敆鄴|0",
+              "cp950": "坢嫉坢敆鄴|0",
+              "gb18030": "塔耳塔盐矿|0",
+              "gb2312": "塔耳塔盐矿|0",
+              "gbk": "塔耳塔盐矿|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              70,
+              70
+            ],
+            "git_blob": "61870a9368b01bf1eb0134a5f0b80288c5cb3fc7",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/dungeon/60100",
+            "payload_sha256": "9db1ffb0b6f1663bb72d5112fb00e365127d77b16ba1a99ba3ad8dc2ea57ac63",
+            "raw_name_sha256": "9523b9db6efaa71404316d0222bf3315e85e3a175506b9981f740265ae6f61cb",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "9261c83cb382ddcd9495046450841ca58237f53dee1c86181e6b77a2f5c0fd46",
+        "floor": 60101,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "華儕鍾韌貓|0",
+              "cp950": "華儕鍾韌貓|0",
+              "gb18030": "地精灵洞窟|0",
+              "gb2312": "地精灵洞窟|0",
+              "gbk": "地精灵洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              60,
+              60
+            ],
+            "git_blob": "03e46406c8cbf9e128c0f6ad3463314d16fe47ad",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/earth/dungeon/60101",
+            "payload_sha256": "4455c0c5940fa6aa8f33e7df63f326afb718078badff2f05730dbb4d7b038a11",
+            "raw_name_sha256": "cac580431855d216f44ba71e97038e1814ce944bfdcc380093c87910410e7f79",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f4a15ad7d54540019380b552e081088207576f503db6ccf4c17a1482ffc115b0",
+        "floor": 60102,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "f4a15ad7d54540019380b552e081088207576f503db6ccf4c17a1482ffc115b0",
+        "floor": 60103,
+        "geometry": [
+          60,
+          60
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "b390fd2e23eb159088d035fd9f96807620bab7772f078f0b2d90ccec0b8d0082",
+        "floor": 60215,
+        "geometry": [
+          35,
+          35
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "阨儕鍾韌貓|0",
+              "cp950": "阨儕鍾韌貓|0",
+              "gb18030": "水精灵洞窟|0",
+              "gb2312": "水精灵洞窟|0",
+              "gbk": "水精灵洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              35,
+              35
+            ],
+            "git_blob": "199cce19e53bb2521a273aba5253f3bab83651fc",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/dungeon/60215",
+            "payload_sha256": "0c474469cad2ed782c6151057b4044b9c915d5da49c13c20b9c10bd22fa3c0ec",
+            "raw_name_sha256": "701a850f0698aa5cb257d7a319c923f97acc64e29112543b168a17d88c705032",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "28b1925aab4f9f55471b0f77faaa66ba5f4d3c4ac8e89b7a87ab68caf1c151bd",
+        "floor": 60216,
+        "geometry": [
+          35,
+          35
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "阨儕鍾韌貓|0",
+              "cp950": "阨儕鍾韌貓|0",
+              "gb18030": "水精灵洞窟|0",
+              "gb2312": "水精灵洞窟|0",
+              "gbk": "水精灵洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              35,
+              35
+            ],
+            "git_blob": "c53fff4247716fdc64e1716f29f665884efedcfa",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/water/dungeon/60216",
+            "payload_sha256": "c23c7049f6286af055056015920c0864ebcb4a853fac145fb8fe118370075940",
+            "raw_name_sha256": "701a850f0698aa5cb257d7a319c923f97acc64e29112543b168a17d88c705032",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "c5db26842e9094d5760535528b2dd4e15257161e3c40c622740a41100b7cbfc4",
+        "floor": 60301,
+        "geometry": [
+          100,
+          40
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "蟹湛刓漆菁籵耋|0",
+              "cp950": "蟹湛刓漆菁籵耋|0",
+              "gb18030": "蒙达山海底通道|0",
+              "gb2312": "蒙达山海底通道|0",
+              "gbk": "蒙达山海底通道|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              100,
+              40
+            ],
+            "git_blob": "ecbc84a5dbcb7450890ed288df532f3d367e6ecc",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60301",
+            "payload_sha256": "ab131f7e9606b860b1d4f1dff14b2c630405c76e8d619cce096dab80a722fc1b",
+            "raw_name_sha256": "6289600a5712e44068ec7edcc900848c6d9f764cf11fa28e41844341ab7fb8ca",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "c58776b6c1f08aaaf8af4ddc4006feca35bb6a13b06fd547fada2a717efeb280",
+        "floor": 60307,
+        "geometry": [
+          30,
+          30
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "縐蹕腔儕朸賦賜|0",
+              "cp950": "縐蹕腔儕朸賦賜|0",
+              "gb18030": "卡罗的精神结界|0",
+              "gb2312": "卡罗的精神结界|0",
+              "gbk": "卡罗的精神结界|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              30
+            ],
+            "git_blob": "f7cb8cfa3256f3a52365229eb45ce69219c6fa3a",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60307",
+            "payload_sha256": "ba15f24de0b2327fe519003ef53be7d3e08d6f9df36100bb9303ef83fb6280eb",
+            "raw_name_sha256": "50f31adeb41e893ad81f78bed4589687a47bd5642f10d4f426992e48e98f966e",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "26e8ddafe94d237bc612c35abb49884d8a5d31624e13da941e37a3a460ed7317",
+        "floor": 60312,
+        "geometry": [
+          30,
+          40
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "git_blob": "ead60add1914202cdaeddc1930521b61b5f05574",
+            "name": null,
+            "name_status": "INVALID",
+            "path": "EDEN/fire/dungeon/60312",
+            "payload_sha256": "4ec5132d95637fd9806c6b7a686034e5a3014cbaf39446678f190f0ee51d504d",
+            "relation": "INVALID_LS2MAP"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "640fae9d57faa25d0fdf60b550fec259f468d1d5b3e6d7870ebf431d79e03011",
+        "floor": 60313,
+        "geometry": [
+          45,
+          35
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶儕鍾鳶刓韌貓|0",
+              "cp950": "鳶儕鍾鳶刓韌貓|0",
+              "gb18030": "火精灵火山洞窟|0",
+              "gb2312": "火精灵火山洞窟|0",
+              "gbk": "火精灵火山洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              45,
+              35
+            ],
+            "git_blob": "4215f1b06c140cd288b6c273eb50763ba73bb791",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60313",
+            "payload_sha256": "65ecf9209afa08f4ddb47b352359ac54ad280575b0470f4c67850bae2d290a0e",
+            "raw_name_sha256": "7e17fcd1187ac195647c0782fb5d31a4938187b7a525c496edeb0fbb4ced3dba",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "67945f36a59aef5db2bbb793dc9b621465454ef179c16e4a1acbf8344e0d5549",
+        "floor": 60315,
+        "geometry": [
+          45,
+          35
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶儕鍾鳶刓韌貓|0",
+              "cp950": "鳶儕鍾鳶刓韌貓|0",
+              "gb18030": "火精灵火山洞窟|0",
+              "gb2312": "火精灵火山洞窟|0",
+              "gbk": "火精灵火山洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              45,
+              35
+            ],
+            "git_blob": "1b8c18fc7006be433f38827da2e2baa90d7ae651",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60315",
+            "payload_sha256": "6ed958da1b8371ed5ff19e4754f8671602bb5d53aeeb4794bd597cdf2765e4eb",
+            "raw_name_sha256": "7e17fcd1187ac195647c0782fb5d31a4938187b7a525c496edeb0fbb4ced3dba",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f26bfc8ee270518deacdf913f54ad7c9ebf07f80a7deca21167a3620bba4f5ca",
+        "floor": 60316,
+        "geometry": [
+          45,
+          35
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶儕鍾鳶刓韌貓|0",
+              "cp950": "鳶儕鍾鳶刓韌貓|0",
+              "gb18030": "火精灵火山洞窟|0",
+              "gb2312": "火精灵火山洞窟|0",
+              "gbk": "火精灵火山洞窟|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              45,
+              35
+            ],
+            "git_blob": "339f902d2fd397e302f649c9a47ba58c80dddecc",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60316",
+            "payload_sha256": "2ed9ad2d12a24085ac9219d4e62e386770efece1fa86a104ce67b5f31daf8693",
+            "raw_name_sha256": "7e17fcd1187ac195647c0782fb5d31a4938187b7a525c496edeb0fbb4ced3dba",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "floor": 60317,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60318,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60319,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60320,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "floor": 60321,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60322,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60323,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60324,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60325,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "floor": 60326,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "floor": 60327,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60328,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60329,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60330,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60331,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60332,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60333,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60334,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60335,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": []
+      },
+      {
+        "dat_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "floor": 60336,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶刓耋部菴媼坋脯|0",
+              "cp950": "鳶刓耋部菴媼坋脯|0",
+              "gb18030": "火山道场第二十层|0",
+              "gb2312": "火山道场第二十层|0",
+              "gbk": "火山道场第二十层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              25,
+              20
+            ],
+            "git_blob": "d01c20a565d5611361a67ab8e241d039ed4964c7",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60336",
+            "payload_sha256": "66506e302d9dc7e684cb0ee73474795944a99ab6a9f13607e7430ae37db2bc4b",
+            "raw_name_sha256": "f501b1a7b5b5f32472b3fecc34b7b40dcab9002e2ba3d0d6c2213bf4f295ecf6",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "b7a548443655945050f916b3a896ab821d57f902de9574abbb9db2b49644e97b",
+        "floor": 60338,
+        "geometry": [
+          50,
+          50
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶刓韌貓菴珨脯|0",
+              "cp950": "鳶刓韌貓菴珨脯|0",
+              "gb18030": "火山洞窟第一层|0",
+              "gb2312": "火山洞窟第一层|0",
+              "gbk": "火山洞窟第一层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              50,
+              50
+            ],
+            "git_blob": "053198c888f9009ab55a211eede01675aa4d201d",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60338",
+            "payload_sha256": "75b19ab3bd30b7abcda526c434a39fb505950c793973e095e55507c8ecace520",
+            "raw_name_sha256": "24a37f6a6fe40761915bc8688470fe4537f1488f9bb6e88e0b0009fe5a11080c",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "f3bf4d713f18ca0d3cf03f4bbd1033cef8a00e3e95954bb1b48e28aa202b7bbf",
+        "floor": 60342,
+        "geometry": [
+          25,
+          20
+        ],
+        "later_name_status": "NO_EXACT_LAYOUT_NAME",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶刓耋部菴媼坋珨脯|0",
+              "cp950": "鳶刓耋部菴媼坋珨脯|0",
+              "gb18030": "火山道场第二十一层|0",
+              "gb2312": "火山道场第二十一层|0",
+              "gbk": "火山道场第二十一层|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              25,
+              20
+            ],
+            "git_blob": "063ac70bc36b38a80839b9d8d08195445920e526",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60342",
+            "payload_sha256": "f005bc82e34d327a3a58ab693b945714f8f2e515cf7cd3531d89054661999ed3",
+            "raw_name_sha256": "0c76c23207556c5c4cecf9c3d09d6f233580604908d2b679d8f486d9a5a947e2",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "be0bdb0206337a60b4ad776120d96fcd1be4a0dec6e0a1720d824b16418994cb",
+        "floor": 60343,
+        "geometry": [
+          30,
+          40
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "畛坢馱釬弅",
+              "cp950": "畛坢馱釬弅",
+              "gb18030": "伊塔工作室",
+              "gb2312": "伊塔工作室",
+              "gbk": "伊塔工作室"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              30,
+              40
+            ],
+            "git_blob": "56fa4a73d323f7c755146b196d4c9143b72d9360",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60343",
+            "payload_sha256": "565752eab97833946136328aba89903bf5bb7db8a2e930c2e7cc43d15a8e15a7",
+            "raw_name_sha256": "284f7583576629595885835badfd8f21e467dc3989ee967c52e2273e8947ad98",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "dat_sha256": "daa9f383d0cd307f4d22956686340da4a7b3977cd198046c71e5024451b6eddd",
+        "floor": 60344,
+        "geometry": [
+          15,
+          15
+        ],
+        "later_name_status": "EXACT_LAYOUT_ENCODING_UNVERIFIED",
+        "later_reference_name": null,
+        "server_candidates": [
+          {
+            "decoding_candidates": {
+              "big5": "鳶刓耋部瓟昢弅|0",
+              "cp950": "鳶刓耋部瓟昢弅|0",
+              "gb18030": "火山道场医务室|0",
+              "gb2312": "火山道场医务室|0",
+              "gbk": "火山道场医务室|0"
+            },
+            "decoding_status": "MULTIPLE_DECODINGS",
+            "geometry": [
+              15,
+              15
+            ],
+            "git_blob": "f360099f00a9f02585adcc0d4337a1d49393070a",
+            "name": null,
+            "name_status": "ENCODING_UNVERIFIED",
+            "path": "EDEN/fire/dungeon/60344",
+            "payload_sha256": "f7883ee52ed6771b4450a5a99d8c567a5e82f46f4fe95914e414f73844eb12cc",
+            "raw_name_sha256": "8ba4071f1c4fc80f10c20985724c816c77c716c5342abeb3398d79cc369515b5",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.later-server-identity.r2",
+    "source_commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56"
+  }
+}
