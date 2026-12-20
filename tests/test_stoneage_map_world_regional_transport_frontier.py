@@ -104,3 +104,50 @@ class RegionalTransportFrontierTest(unittest.TestCase):
         self.assertEqual({s for s, d in edges if s in reachable and d == 40}, {31401, 31501})
         # No literal ingress is equivalent to no recognized reference, not
         # proof of a historically unreachable map. Never activate these rows.
+
+
+    def test_residual_observation_index(self):
+        from collections import Counter
+        from tools.stoneage_map_world_inventory_audit import ROOT
+        from tools.stoneage_map_world_missing_floor_audit import pinned
+        index = json.loads((ROOT / "STONEAGE-MAP-WORLD-RESIDUAL-226-OBSERVATION-INDEX-20261220.json").read_bytes())
+        names = ["STONEAGE-MAP-WORLD-1067-STACK-CI-20261219.json","STONEAGE-MAP-WORLD-1067-WARP-CENSUS-CI-20261220.json","STONEAGE-MAP-WORLD-ALL-SOURCE-TRANSPORT-CI-20261220.json","STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json","STONEAGE-2003-MAP-TIMELINE-R1.txt","STONEAGE-TW85-MIXED25-MAP-PLANE-DIFF-R1.json"]
+        pins = ["b3e2a2dec1ed8850aad0702137f00db72c954982","9a2485eb8907297a3b7cb40d4fa094b638024dff","e6f659b31844d7538f91ed0b347bc29264be680b","a088b61a3212f7049e7793f587123ffb29bebad7","50a86ac87a193b683b1455f0e3ec8b74b82bdb96","5c5d10456d1ec55bf7a1bc2a5d3969fffd338f00"]
+        self.assertEqual(index["pinned_sources"],dict(zip(names,pins)))
+        raw = [pinned(ROOT / name, pin) for name,pin in zip(names,pins)]
+        stack,classic,transport = (json.loads(v)["result"] for v in raw[:3])
+        chars = json.loads(raw[3])["create_rows"]
+        changes = {}
+        for line in raw[4].decode().splitlines():
+            if line.startswith("MAP_TIMELINE|"):
+                fields = dict(s.split("=",1) for s in line.split("|")[1:])
+                changes[int(fields["id"])] = fields["lineage"]
+        tw = {int(r["path"].split("/")[-1].split(".")[0]):r["whole_file_equal"]
+              for r in json.loads(raw[5])["compared_files"]}
+        incident = {f for r in classic["rows"] for f in (r["source"][0],r["destination"][0])}
+        incident.update(f for r in transport["nonclassic_rows"] for f in (r["source_floor"],r["target"][0]))
+        rows = []
+        for r in sorted(stack["rows"] + stack["server_only_rows"], key=lambda r:r["floor"]):
+            f = r["floor"]
+            if f in incident:
+                continue
+            rows.append(dict(floor=f, source_kind=r["source_kind"], evidence_class=r["evidence_class"],
+                             create_refs=[[c[0],c[1],c[11]] for c in chars if c[5]==f],
+                             timeline_explicit_lineage=changes.get(f),tw85_exact_client_bytes=tw.get(f)))
+        self.assertEqual(index["rows"],rows)
+        self.assertEqual(len(rows),226)
+        self.assertEqual(Counter(r["source_kind"] for r in rows),
+                         {"RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION":170,"RECOVERED25_SERVER_COLLISION":56})
+        self.assertEqual(Counter(r["evidence_class"] for r in rows),
+                         {"CROSS_VERSION_ATTR_RECONSTRUCTION_CANDIDATE_NOT_NATIVE25":151,
+                          "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM":19,
+                          "LATER_RECOVERED_SERVER_PAYLOAD_AND_MAPSET":56})
+        self.assertEqual({r["floor"] for r in rows if r["create_refs"]},{9003})
+        self.assertEqual(len(next(r["create_refs"] for r in rows if r["floor"]==9003)),8)
+        self.assertTrue(all(c[0].startswith("my/") for r in rows for c in r["create_refs"]))
+        self.assertEqual(Counter(r["timeline_explicit_lineage"] for r in rows),
+                         {"DEC_ONLY_DIVERGENCE":54,None:172})
+        self.assertEqual([(r["floor"],r["tw85_exact_client_bytes"]) for r in rows
+                          if r["tw85_exact_client_bytes"] is not None],[(7400,False)])
+        self.assertEqual(index["new_active_edges"],0)
+        self.assertEqual(index["actual_arrivals"],[])
