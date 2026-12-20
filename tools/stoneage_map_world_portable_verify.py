@@ -65,6 +65,12 @@ def main():
     assert observation["observation_metadata_files"]==3 and observation["fixed_owner_paths"]
     assert observation["private_pixels_loaded"] is False and observation["actual_observation_gui"] is False
     assert (out/"ObserveMaps.cmd").is_file()
+    # The owner migration launcher must be present and the frozen fixture passed.
+    migration=json.loads((out/"migration-frozen-receipt.json").read_bytes())
+    assert migration==dict(frozen=True,migration_cli=True,copy_sha256_verified=True,
+        expansion_paths_verified=True,save_excluded=True,overwrite_rejected=True,private_resources_loaded=False)
+    assert (out/"ImportResources.cmd").is_file()
+
     manifest=json.loads((out/"public-metadata-manifest.json").read_bytes())
     name="research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-226-OBSERVATION-INDEX-20261220.json"
     raw=(out/"_internal"/name).read_bytes()
