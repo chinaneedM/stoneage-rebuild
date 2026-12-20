@@ -83,6 +83,14 @@ def gate_records(npc):
             script=script, script_sha256=files[script], create=row[0], create_ordinal=row[1],
             control_keywords=segment["source_condition_keywords"], simple_terms=strict_terms(free),
             money_is_negative_one=exact_field(merged, b"MONEY") == b"-1")
+        if point[0] == RESET[0]:
+            records[source.floor_id]["comma_segments"] = event_segments(script, free, files[script], row[4], strict_terms)
+        else:
+            excluded = [r for r in char["create_rows"] if r[5] == source.floor_id and r[11] != "npcgen_warp"]
+            require(all(r[0] == row[0] and r[7] and r[7][:2] == r[7][2:]
+                        and sha256(raw[r[2]:r[3]]).hexdigest() == r[4] for r in excluded),
+                    "nonportal site identity")
+            records[source.floor_id]["excluded_sites"] = sorted(r[7][:2] for r in excluded)
     return records
 
 
@@ -95,6 +103,84 @@ def validate_reset(origin, commands, end):
         require(point[0] == origin[0] and max(abs(point[1] - previous[1]), abs(point[2] - previous[2])) == 1,
                 "nonlocal command in return")
         previous = point
+
+
+def closest_standing_cell(start, site, neighbors):
+    """Minimize Chebyshev distance, then prefer axial, shorter, stable choices."""
+    from collections import deque
+
+    todo, parent, depths = deque([start]), {start: None}, {start: 0}
+    while todo:
+        p = todo.popleft()
+        for q in neighbors(p):
+            if q == site or q in parent:
+                continue
+            parent[q] = p
+            depths[q] = depths[p] + 1
+            todo.append(q)
+    require(len(parent) > 1, "no standing cell beyond the arrival")
+    def rank(p):
+        dx, dy = abs(p[0] - site[0]), abs(p[1] - site[1])
+        return max(dx, dy), dx + dy, depths[p], p
+    # These four original arrivals are themselves active portals.
+    best = min((p for p in parent if p != start), key=rank)
+    path, p = [], best
+    while p != start:
+        path.append(p)
+        p = parent[p]
+    return path[::-1], rank(best)[0], len(parent) - 1
+
+
+def check_closest(facade, independent, root, key, site, blocked, slot):
+    from tools.stoneage_map_world_chatroom_approach import position
+    from tools.stoneage_map_world_priority_ingress_walk import replay_save
+    from tools.stoneage_map_world_real_start_smoke import STEPS
+    from tools.stoneage_map_world_regional_access import collision
+    from tools.stoneage_singleplayer_domain import MapPosition
+
+    coordinator = facade.coordinator
+    topology, f = coordinator.topology, site.floor_id
+    initial = root.player_position
+    m = topology.maps[f]
+    require((m.width, m.height) == (50, 50) and initial.floor_id == f
+            and topology.active_warp_at(initial) is not None, "unexpected hall arrival")
+    def neighbors(point):
+        p = MapPosition(f, *point)
+        for dx, dy in STEPS:
+            q = MapPosition(f, p.x + dx, p.y + dy)
+            if (topology.is_valid_position(q) and (q.x, q.y) not in blocked
+                    and topology.active_warp_at(q) is None and collision(coordinator, p, q).allowed):
+                yield q.x, q.y
+    path, distance, count = closest_standing_cell((initial.x, initial.y), (site.x, site.y), neighbors)
+    moves = [MapPosition(f, *p) for p in path]
+    end = root
+    for p in moves:
+        step = facade.move_one_cell(end, destination=p)
+        end = step.session
+        require(step.resolution.moved and not step.resolution.warp_triggered and end.player_position == p
+                and root.player_state == end.player_state and root.world_flags == end.world_flags,
+                "closest approach not reproduced")
+    replay_save(facade, independent, key, moves, end, slot)
+    return dict(standing_cell=position(end.player_position), chebyshev_distance=distance,
+                reachable_nonportal_cells=count, actual_commands=len(moves), destination_save=slot,
+                excluded_control_cells=sorted(blocked), independent_replay_verified=True,
+                independent_disk_reopen_verified=True, native_talk_range_verified=False)
+
+
+def event_segments(path, free, script_hash, block_hash, strict_terms):
+    """Preserve both literal clauses. No evaluation of operators or comma precedence."""
+    import json
+    from tools.stoneage_map_world_missing_floor_audit import pinned
+    from tools.stoneage_map_world_regional_transport_frontier import ROOT
+
+    prior = json.loads(pinned(ROOT / "STONEAGE-INTEGRATION96-DUNGEON01-SEVEN-WARPMAN-ORIGINAL-SOURCE-R1.json",
+                              "f98ebaad7c730df91737f293f109dc4eda7a3bc3"))
+    item, = (r for r in prior["seven_guardians"] if r["handler_relpath"] == path)
+    require(item["handler_free_literal"].encode("ascii") == free and item["handler_sha256"] == script_hash
+            and item["create_block_sha256"] == block_hash, "cross-index control mismatch")
+    result = [strict_terms(value) for value in free.split(b",")]
+    require(len(result) == 2 and all(result), "unparsed control segment")
+    return result
 
 
 def verify(facade, independent, npc, attempts):
@@ -134,6 +220,9 @@ def verify(facade, independent, npc, attempts):
             record["ordinary_return"] = dict(source=list(RESET), destination=list(LANDING),
                 actual_commands=len(moves), destination_save=slot,
                 independent_replay_verified=True, independent_disk_reopen_verified=True)
+        else:
+            blocked = {tuple(p) for p in gates[origin[0]]["excluded_sites"]}
+            record["closest"] = check_closest(facade, independent, root, key, site, blocked, f"gate-near-{i}")
         require(facade.continue_game(key) == root == independent.continue_game(key), "origin overwritten")
     return dict(schema="stoneage.map-world.blocked-gate-walk.r1", rows=rows,
                 gates=list(gates.values()), predicates_evaluated=False, conditional_transfers=0,
