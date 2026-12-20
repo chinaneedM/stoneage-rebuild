@@ -91,12 +91,31 @@ def main():
         proc=subprocess.run([str(exe),"--public-runtime-smoke","--client-dat-dir",str(d),"--npc-dir",str(n),
                              "--setup",str(c),"--server-map-root",str(s),"--mapset",str(m),"--client-adrn",str(a)],
                              cwd=work,check=False,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=900)
-        print(proc.stdout,flush=True)
+        # The full runtime receipt is retained locally; keep CI logs bounded.
+        print("\n".join(proc.stdout.strip().splitlines()[:-1]),flush=True)
         if proc.stderr:print(proc.stderr,file=sys.stderr,flush=True)
         proc.check_returncode()
         r=json.loads(proc.stdout.strip().splitlines()[-1])
         assert r["actual_recovered25_input"] is True and r["canonical_warps"]==r["destination_moves"]==r["destination_disk_reopens"]==4
-        assert r["independent_server_views"]==12 and r["private_pixels_loaded"] is False
+        # The frozen smoke runner itself asserts exactly 12 independently
+        # verified server rectangles at the four-village checkpoint. Later
+        # retained-origin routes increase the final aggregate to 64.
+        assert r["schema"]=="stoneage.map-world-real-start.r13"
+        assert r["independent_server_views"]==64 and r["private_pixels_loaded"] is False
+        assert len(r["warp_witnesses"])==4
+        assert {v["witness"]["destination"][0] for v in r["warp_witnesses"]}=={1000,2000,3000,4000}
+        assert all(v["witness"]["post_warp_disk_reopen"] and
+                   all(v["witness"][k]["source_kind"]=="SERVER_LS2MAP_TWO_PLANE"
+                       for k in ("arrival_DAT","moved_DAT")) for v in r["warp_witnesses"])
+        retained=r["directed_retained_origins"]
+        verified=set(retained["verified_floor_ids"])
+        blocked=set(retained["unverified_ordinary_floor_ids"])
+        assert len(verified)==193 and blocked==set(range(800,811))|set(range(840,851))|set(range(20302,20310))
+        assert not verified & blocked and len(verified|blocked)==223
+        assert not retained["complete_world_verified"] and r["admitted_warps"]==0
+        print(json.dumps(dict(frozen_runtime_server_views=r["independent_server_views"],
+                              canonical_warps=r["canonical_warps"],ordinary_verified=len(verified),
+                              ordinary_blocked=len(blocked),private_pixels_loaded=False),sort_keys=True),flush=True)
         assert r["original_executable_executed"] is False and r["actual_tk_window_verified"] is False
         r["actual_frozen_windows_runtime"]=True
         (out/"frozen-runtime-receipt.json").write_text(json.dumps(r,sort_keys=True),encoding="utf-8")
