@@ -82,9 +82,16 @@ def inspect(stack):
         production_topology_changed=False)
 
 def run(bundle,client,npc,server,setup,mapset,adrn):
+    from tools.stoneage_map_world_conditional_components import inspect as inspect_held
+
+    def review(stack):
+        result = inspect(stack)
+        result["held_components"] = inspect_held(stack, npc, component, STEPS)
+        return result
+
     return stack_run(bundle,client,npc,server,setup,mapset,adrn,include_five=True,
         include_server=True,include_residual_server=True,include_residual_client=True,
-        owner_direct=True,inspect_stack=inspect)["runtime_viewport"]
+        owner_direct=True,inspect_stack=review)["runtime_viewport"]
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
