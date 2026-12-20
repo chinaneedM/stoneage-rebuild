@@ -1,0 +1,2592 @@
+{
+  "schema": "stoneage.map-world.residual-identity-receipt.r1",
+  "pr": 1111,
+  "source_head": "924de145d1b96505509e9ce2b7a8b4a21e02e646",
+  "source_tree": "9743c4fe7e9f041e64b2392bac1f2c2a9ff2e286",
+  "main_merge": "871c28084aeaa538a4c572b2b7856f7bf3376bfe",
+  "run_id": 50639603274,
+  "job_id": 156256574740,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "counts": {
+      "EXACT_LAYOUT_NAME": 56,
+      "NO_EXACT_LAYOUT_NAME": 170
+    },
+    "new_active_edges": 0,
+    "official_deployment_verified": false,
+    "raw_assets_published": false,
+    "relation_counts": {
+      "EXACT_SERVER_PAYLOAD": 55,
+      "EXACT_TWO_PLANES": 1,
+      "SAME_DIMENSION_DIFFERENT_PLANES": 2
+    },
+    "rows": [
+      {
+        "floor": 104,
+        "layout": "LS2MAP/extra/104",
+        "name": "元神宮|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "fb8ab08c4bc97bb4718ade831b771343c4c21a646d36763f62634d86ba522369",
+        "server_candidates": [
+          {
+            "geometry": [
+              80,
+              80
+            ],
+            "name": "元神宮|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/104",
+            "payload_sha256": "fb8ab08c4bc97bb4718ade831b771343c4c21a646d36763f62634d86ba522369",
+            "raw_name_sha256": "675e25c637f29bcb75b9f407a20c3a52393233c08340bf5def2284fbbd41a8ce",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 132,
+        "layout": "LS2MAP/extra/132",
+        "name": "結婚大禮堂|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "02937075c2fe4302e1626328bf64e1a589ea44c8f58b9036e9a50ec978cea7b9",
+        "server_candidates": [
+          {
+            "geometry": [
+              40,
+              24
+            ],
+            "name": "結婚大禮堂|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/132",
+            "payload_sha256": "02937075c2fe4302e1626328bf64e1a589ea44c8f58b9036e9a50ec978cea7b9",
+            "raw_name_sha256": "df9842ec30e206a96802706e5cbadb159f9ea9b7effd5ac555a1b78b7d339897",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 148,
+        "layout": "LS2MAP/extra/148",
+        "name": "魔王秘境|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "ee16ab273a0e566781c4f370459f7267b47f2014f9ae9054c3e7f22970919730",
+        "server_candidates": [
+          {
+            "geometry": [
+              18,
+              18
+            ],
+            "name": "魔王秘境|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/148",
+            "payload_sha256": "ee16ab273a0e566781c4f370459f7267b47f2014f9ae9054c3e7f22970919730",
+            "raw_name_sha256": "0bfd067619196318bd798aa253d82ca7e5f020df5dbbd572217a52a90c5a9243",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 154,
+        "layout": "LS2MAP/extra/154",
+        "name": "魔王競技場1F|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "303301fc19d76c2afc1870ae0b2dd3814bbf18fa451eba10e1ba178fe14bacc1",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "魔王競技場1F|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/154",
+            "payload_sha256": "303301fc19d76c2afc1870ae0b2dd3814bbf18fa451eba10e1ba178fe14bacc1",
+            "raw_name_sha256": "433f40336e7df35d01c4d851ec0fce4c45174c12bd1bc174b45d399f1cb56a12",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 155,
+        "layout": "LS2MAP/extra/155",
+        "name": "魔王競技場2F|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "974dc01788d9ae5aa284111da21ded919d94c41bdc0e9b0155b766ec886bdd7d",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "魔王競技場2F|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/155",
+            "payload_sha256": "974dc01788d9ae5aa284111da21ded919d94c41bdc0e9b0155b766ec886bdd7d",
+            "raw_name_sha256": "8129e3f0f746c75292a9fefb12ba9fda447dd7a52feae7b6b14c5785b88e0dbd",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 156,
+        "layout": "LS2MAP/extra/156",
+        "name": "魔王競技場3F|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "00017c9995217f3293287caa393ee9eeaebabe2c322821178e5af8631bdcebe5",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "魔王競技場3F|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/156",
+            "payload_sha256": "00017c9995217f3293287caa393ee9eeaebabe2c322821178e5af8631bdcebe5",
+            "raw_name_sha256": "b323b6d12b3922e328de7e9a0c6381106fed004aafe083a3257a7c0c39ad4496",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 157,
+        "layout": "LS2MAP/extra/157",
+        "name": "魔王競技場4F|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "95704941853b4834440aafcdc614c87570c7353a1f4e3c5580e60bb320bcb576",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "魔王競技場4F|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/157",
+            "payload_sha256": "95704941853b4834440aafcdc614c87570c7353a1f4e3c5580e60bb320bcb576",
+            "raw_name_sha256": "848e1dfca217005bccb36d0f1e19a57240e903aa9de2aba57f1dfafce1dcddf6",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 516,
+        "layout": "LS2MAP/poru/516",
+        "name": "516|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "dc19d4eca2e2e53cd805bfab367b0d4b2882fc9d670b4dba8eca74605f0dda47",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              100
+            ],
+            "name": "516|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "poru/516",
+            "payload_sha256": "dc19d4eca2e2e53cd805bfab367b0d4b2882fc9d670b4dba8eca74605f0dda47",
+            "raw_name_sha256": "e1a61958acbd2299b5d8f6a3970affe66a38dd7a92402877699ac99b1f66abd1",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 517,
+        "layout": "LS2MAP/poru/517",
+        "name": "517|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "118a7e0ac43002f547e4c540b04ef4d49195b321c36b4107d2b77debbf20a1ee",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              100
+            ],
+            "name": "517|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "poru/517",
+            "payload_sha256": "118a7e0ac43002f547e4c540b04ef4d49195b321c36b4107d2b77debbf20a1ee",
+            "raw_name_sha256": "e01702c41d9f406a85b5978b60cd03f9ec1e1aa7e04d71eb070ed49c881c98f9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 518,
+        "layout": "LS2MAP/poru/518",
+        "name": "518|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "c230d1ca7f38cfc333150e4ad1b69f071592de38bf78c2fa9eb0fd3e6fd96e47",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "518|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "poru/518",
+            "payload_sha256": "c230d1ca7f38cfc333150e4ad1b69f071592de38bf78c2fa9eb0fd3e6fd96e47",
+            "raw_name_sha256": "7e1fb89153b5e2d1f6875e76d46dc09467e46965a8403a98b1307482a5f36044",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 519,
+        "layout": "LS2MAP/poru/519",
+        "name": "519|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "4c9a115c67a8a0b9b9f2abd0ce9289eb52eebb6a5efb81862f1bac0a885a7c61",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "519|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "poru/519",
+            "payload_sha256": "4c9a115c67a8a0b9b9f2abd0ce9289eb52eebb6a5efb81862f1bac0a885a7c61",
+            "raw_name_sha256": "3220267ecf8b273cfc30d9e51291c143b64bdf0659a39869e486d3bf3442e77d",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 520,
+        "layout": "LS2MAP/poru/520",
+        "name": "520|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "605dea4c4a79a0bf90e0a631ca5c57d2f61f9d6065b82bf24a4d4c161d3f5186",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "520|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "poru/520",
+            "payload_sha256": "605dea4c4a79a0bf90e0a631ca5c57d2f61f9d6065b82bf24a4d4c161d3f5186",
+            "raw_name_sha256": "c2c68986d78961ff2e5e57891ca32f2f7b2de9dfbc2b60ee9d0fc3361d9aa83a",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 521,
+        "layout": "LS2MAP/poru/521",
+        "name": "521|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "b93d32fd47ed5af973dd7699503d1773799305d1a4dd381e9d5c4d9ab1d80ca5",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "521|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "poru/521",
+            "payload_sha256": "b93d32fd47ed5af973dd7699503d1773799305d1a4dd381e9d5c4d9ab1d80ca5",
+            "raw_name_sha256": "48e067e5b168e72d9c6f41c2a07c28d5b6798f77af76179604dcab1dd04a0098",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 522,
+        "layout": "LS2MAP/poru/522",
+        "name": "abc|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "88b149a5d72cef36d0649ed33fb09957fc661db4528c3cdee1711d9b596ced4f",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "abc|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "poru/522",
+            "payload_sha256": "88b149a5d72cef36d0649ed33fb09957fc661db4528c3cdee1711d9b596ced4f",
+            "raw_name_sha256": "faca77149ea2e74b344754d9b33f267279e66e2ab72fc3ba1ce87ed11f22aa20",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 600,
+        "layout": "DAT/600",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b6cb18f2702c6eace85412b3f9f46ff4656b362638993485d30c320270316b02",
+        "server_candidates": []
+      },
+      {
+        "floor": 601,
+        "layout": "DAT/601",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "35b9f931426967d1816a7195eae85a77e429329fd8210799c05d5b54699b25a0",
+        "server_candidates": []
+      },
+      {
+        "floor": 700,
+        "layout": "DAT/700",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "fbb98e44eaa71f5e7f198bbc6c18e1c7d90ebe82d1b0f673fb115412f7b3fbc5",
+        "server_candidates": []
+      },
+      {
+        "floor": 702,
+        "layout": "DAT/702",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f5a93bffee449848c3014b2226f4b9ce0d12db30744fad6ef6972c832976eb88",
+        "server_candidates": []
+      },
+      {
+        "floor": 703,
+        "layout": "DAT/703",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c9f936121bd13811d19f2ac03ba7d65e761408fed1186073e6dc421e955def2e",
+        "server_candidates": []
+      },
+      {
+        "floor": 704,
+        "layout": "DAT/704",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "e5ed0e6ecef221e8695ee10c385345df528bd7895401e4901f810ee4cff84cce",
+        "server_candidates": []
+      },
+      {
+        "floor": 705,
+        "layout": "DAT/705",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "e70ad5a43040a04fbddf59737028e31b03ce35b2b9c900436b71a04549ba325e",
+        "server_candidates": []
+      },
+      {
+        "floor": 706,
+        "layout": "DAT/706",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "a923df3bad3cf26c8b42a2afcc50b393602aa2e650b32e0aa246c4f675340130",
+        "server_candidates": []
+      },
+      {
+        "floor": 707,
+        "layout": "DAT/707",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f237b16062b810bee1dd6eb8a402d8b90d54454e52c09470c56849601b32aee0",
+        "server_candidates": []
+      },
+      {
+        "floor": 708,
+        "layout": "DAT/708",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "123640c467225aeed02a17a46865b8ce48080bd9eb7fd1d68008b097d1304064",
+        "server_candidates": []
+      },
+      {
+        "floor": 815,
+        "layout": "DAT/815",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "8d6cc4ab3b24cce316cf2e6fa829b1d3f27f7b944a5ceb7ea027d73033b4aaaf",
+        "server_candidates": []
+      },
+      {
+        "floor": 816,
+        "layout": "DAT/816",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "6dde05364ddc0d4c2c98bf5dc5b9e3b03b72b2f9efdd44b07fd1379757471b80",
+        "server_candidates": []
+      },
+      {
+        "floor": 817,
+        "layout": "DAT/817",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "ca29cdf04f9f750712ef9afffe14aebfd571a0c6011eac2c7eff67dfde8cc380",
+        "server_candidates": []
+      },
+      {
+        "floor": 887,
+        "layout": "DAT/887",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "9defa55d55ea5f677db193be2974d10204659d93bbeda4a34006d914db71a22a",
+        "server_candidates": []
+      },
+      {
+        "floor": 1099,
+        "layout": "LS2MAP/my/1099",
+        "name": "數碼石器大市場|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "72792e1832344fc24e992b1c2a8ecd9f4bf204d220db64e827ee0dd1b2ee3859",
+        "server_candidates": [
+          {
+            "geometry": [
+              80,
+              80
+            ],
+            "name": "數碼石器大市場|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/1099",
+            "payload_sha256": "72792e1832344fc24e992b1c2a8ecd9f4bf204d220db64e827ee0dd1b2ee3859",
+            "raw_name_sha256": "d1991d29163649f2b542601aa7ec37322c474de34ce2c3fdfc0de3a0264df6be",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 1208,
+        "layout": "LS2MAP/sainasu/kuruku/1208",
+        "name": "柯爾克的道場|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "a99f81bd504b343201ab1f79d3ec8f303ba974b4758250fde4786e4fe03a70ad",
+        "server_candidates": [
+          {
+            "geometry": [
+              40,
+              40
+            ],
+            "name": "柯爾克的道場|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "sainasu/kuruku/1208",
+            "payload_sha256": "a99f81bd504b343201ab1f79d3ec8f303ba974b4758250fde4786e4fe03a70ad",
+            "raw_name_sha256": "4082b5eba3f35cf3846d5a3263ac956310b0cf429c82cf6b849bc3c9336f37c1",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 1209,
+        "layout": "LS2MAP/sainasu/kuruku/1209",
+        "name": "柯爾克的便利商店|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "a3336c20b26fec72915705e5495553b0e27090b5fb3958b49e163698e338731e",
+        "server_candidates": [
+          {
+            "geometry": [
+              40,
+              60
+            ],
+            "name": "柯爾克的便利商店|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "sainasu/kuruku/1209",
+            "payload_sha256": "a3336c20b26fec72915705e5495553b0e27090b5fb3958b49e163698e338731e",
+            "raw_name_sha256": "0f15189e870b4305f11e5dccf82dd9e3ac314d300c98ad2dff5e3da534859f81",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 1408,
+        "layout": "LS2MAP/sainasu/katan/1408",
+        "name": "卡坦的道場|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "2a99dc8e206f65290a687551d93f7a23237d474a82221a1f5cdcf3ed77430929",
+        "server_candidates": [
+          {
+            "geometry": [
+              40,
+              40
+            ],
+            "name": "卡坦的道場|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "sainasu/katan/1408",
+            "payload_sha256": "2a99dc8e206f65290a687551d93f7a23237d474a82221a1f5cdcf3ed77430929",
+            "raw_name_sha256": "f573760bde790009cbd7f2eae5d196d754834d7922e0161369dafc397a57e3cd",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 3016,
+        "layout": "DAT/3016",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b2c5f8b0ee5695ed4c5224ffb39d36ee98a809c7258a7c0dcede91add0a0fd39",
+        "server_candidates": []
+      },
+      {
+        "floor": 5030,
+        "layout": "DAT/5030",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "50dd29afe044a351c9270cfdfe015a819271d832761aff158ff6dd340949949e",
+        "server_candidates": []
+      },
+      {
+        "floor": 5031,
+        "layout": "DAT/5031",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "5a052b21b7e8b73a8cf73d3ac638692ed7ec65b775796b8f93ef29fb8f1f4c3d",
+        "server_candidates": []
+      },
+      {
+        "floor": 5032,
+        "layout": "DAT/5032",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "8797adb9216196137b8cbd13c2fdd5f81e73ded50796a1d560b79170b37cbec3",
+        "server_candidates": []
+      },
+      {
+        "floor": 5033,
+        "layout": "DAT/5033",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "273c5152aa3dbe62fb026a8fa86c6b38273e0ac391427160884b4121a5aad855",
+        "server_candidates": []
+      },
+      {
+        "floor": 5034,
+        "layout": "DAT/5034",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "2fcc0339f442021dddd9f000b992cd2a2fee3b1e365df0fa8c8160a00538cbfd",
+        "server_candidates": []
+      },
+      {
+        "floor": 5576,
+        "layout": "DAT/5576",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "d26350469ba4cf321d07ced9885aa18eaa1905001d24f47712fae53bc4d41096",
+        "server_candidates": [
+          {
+            "geometry": [
+              100,
+              100
+            ],
+            "name": "波拉山谷|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "eden/edenporu/5576",
+            "payload_sha256": "50909ef9af12df3d90926bcca4698f9e4dccd4f0a5d305a017442ecb0611a1d4",
+            "raw_name_sha256": "ffaa292c8f342242078938fe2d5a849bcd56af1624717958e2923fb57df4b9e5",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "floor": 5580,
+        "layout": "DAT/5580",
+        "name": "波拉山谷|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "c8d8015f6f7c6146f49d56f1e6164bd81ae96e29eb809f25c55648cff0ee1c99",
+        "server_candidates": [
+          {
+            "geometry": [
+              100,
+              100
+            ],
+            "name": "波拉山谷|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "eden/edenporu/5580",
+            "payload_sha256": "f70b9d22deae27961dd35666f504b4b3a5749b97e1b485eefb820cf1b581590e",
+            "raw_name_sha256": "ffaa292c8f342242078938fe2d5a849bcd56af1624717958e2923fb57df4b9e5",
+            "relation": "EXACT_TWO_PLANES"
+          }
+        ]
+      },
+      {
+        "floor": 5582,
+        "layout": "DAT/5582",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "07ce6d512caeaf78b1cb38d5a0b65e62f300ccf33b9205a1f25f3025be0510ec",
+        "server_candidates": [
+          {
+            "geometry": [
+              100,
+              100
+            ],
+            "name": "波拉山谷|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "eden/edenporu/5582",
+            "payload_sha256": "faa67a1e7a97ff737cb5144d41b00ce9fc864034bc23c6aa2047e3793c1071a5",
+            "raw_name_sha256": "ffaa292c8f342242078938fe2d5a849bcd56af1624717958e2923fb57df4b9e5",
+            "relation": "SAME_DIMENSION_DIFFERENT_PLANES"
+          }
+        ]
+      },
+      {
+        "floor": 6012,
+        "layout": "LS2MAP/seimu/kinui/6012",
+        "name": "奇努伊的民家|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "6173e23f702530edcf0ea867a788181d3b893595be00cb592dfc1a68d3539e73",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "奇努伊的民家|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "seimu/kinui/6012",
+            "payload_sha256": "6173e23f702530edcf0ea867a788181d3b893595be00cb592dfc1a68d3539e73",
+            "raw_name_sha256": "1e536b67d646aab56334ac25d02aa032e987866fbae8fffed28853af3452d083",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 6030,
+        "layout": "DAT/6030",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "81a6472f5e783be6c196810339d3b3df40809b44c0985f40cc96cda16953657b",
+        "server_candidates": []
+      },
+      {
+        "floor": 7000,
+        "layout": "DAT/7000",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "1711d4ec2d3c49af62b96a31638ac75946ad205aefa0e4c4cd6cb013585b87c0",
+        "server_candidates": []
+      },
+      {
+        "floor": 7001,
+        "layout": "DAT/7001",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "e29fb79794c71dcfd3fb0078ccfbbca65161f4e16159007a4dacfc8d647c3177",
+        "server_candidates": []
+      },
+      {
+        "floor": 7002,
+        "layout": "DAT/7002",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "1a4b989a619dec4a04df2a02636a8fdb020f70b7a3814506cb8634b2e6ea0eb8",
+        "server_candidates": []
+      },
+      {
+        "floor": 7003,
+        "layout": "DAT/7003",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "0a276bba8cb41423cca82ac7d93c190eafac16f185ab49142e6a70a237d511af",
+        "server_candidates": []
+      },
+      {
+        "floor": 7005,
+        "layout": "DAT/7005",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "60054c5ae00d493269e955ce85c48118877d18f27e8b38bed8e70d8bbcf93cbb",
+        "server_candidates": []
+      },
+      {
+        "floor": 7006,
+        "layout": "DAT/7006",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "ca0641684b24725582d5f544a153382e78ff1b24e924d5f2a34aa843105c4ad6",
+        "server_candidates": []
+      },
+      {
+        "floor": 7007,
+        "layout": "DAT/7007",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "04a1f8e7856308a77148df37099ffcab6aa397d8dd4abf2bdb97d58bcd743cc9",
+        "server_candidates": []
+      },
+      {
+        "floor": 7008,
+        "layout": "DAT/7008",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "693cb4d0fda1edb267820fc267b3a46f311e321df055747e462f1638f624be11",
+        "server_candidates": []
+      },
+      {
+        "floor": 7009,
+        "layout": "DAT/7009",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "85bd25ab0a00cc93cc1bf7f43c2055abf3c4083d9748b8c40d98d9749e85fd68",
+        "server_candidates": []
+      },
+      {
+        "floor": 7010,
+        "layout": "DAT/7010",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "440f4a4e982200d7373b04cff181eab84059f87e2fed09ab984cb7c3f6238b9d",
+        "server_candidates": []
+      },
+      {
+        "floor": 7011,
+        "layout": "DAT/7011",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "90d44f2bf6e4f4a958e5464d91db2ca96f4668e8ff9d05db92d99d6c09ca4fe5",
+        "server_candidates": []
+      },
+      {
+        "floor": 7012,
+        "layout": "DAT/7012",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "ccc91a346247e56b0826bc43d851827f9967bcd4b1cf44f1e77ba92cf55f809d",
+        "server_candidates": []
+      },
+      {
+        "floor": 7021,
+        "layout": "DAT/7021",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "823d234e9ea742f11325f7e44377bcf743c9d743f75fed03b875685bd7f70bbc",
+        "server_candidates": []
+      },
+      {
+        "floor": 7022,
+        "layout": "DAT/7022",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "ac37a066da7bcac03bd54ccaaf3ba1abc9e4638a7482191df82d839a1a548231",
+        "server_candidates": []
+      },
+      {
+        "floor": 7023,
+        "layout": "DAT/7023",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "7f999127f58aea93678648a2bd5075013a1ede6f1734df29459f2d84e62f63f2",
+        "server_candidates": []
+      },
+      {
+        "floor": 7025,
+        "layout": "LS2MAP/extra/7025",
+        "name": "飼養叢林",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "3f66d36871af6daa6d5ed3f32d2fe9eaf060fc99b8ea9be18857f9a24bd21988",
+        "server_candidates": [
+          {
+            "geometry": [
+              150,
+              150
+            ],
+            "name": "飼養叢林",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "extra/7025",
+            "payload_sha256": "3f66d36871af6daa6d5ed3f32d2fe9eaf060fc99b8ea9be18857f9a24bd21988",
+            "raw_name_sha256": "d23cc366d9ecba429a4400530316e2ab589ef1b561e9fc6ca5d8aae5979200ec",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 7030,
+        "layout": "DAT/7030",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f978cc0441d0854f63912ba2da23de1521727fbef27316720e2dbd3661bdbcb9",
+        "server_candidates": []
+      },
+      {
+        "floor": 7034,
+        "layout": "DAT/7034",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "0732746c0cb8967ae8fc4bc64b3b8d4b7653fab58eeee7b76e69957ca2317a8a",
+        "server_candidates": []
+      },
+      {
+        "floor": 7100,
+        "layout": "DAT/7100",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "ac66a35af1a7762a09f8b4c3c7ffe7d171a71f7ab706a089a971a7e042307e91",
+        "server_candidates": []
+      },
+      {
+        "floor": 7105,
+        "layout": "DAT/7105",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "1357c6f6301d471c2281f14bcac0af4074985b03ec528ddfc9b51e11f928850c",
+        "server_candidates": []
+      },
+      {
+        "floor": 7107,
+        "layout": "DAT/7107",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "0216e2f35fecebdc310aa523273880cd5601d3acebb6b63e41c6726d8488061a",
+        "server_candidates": []
+      },
+      {
+        "floor": 7109,
+        "layout": "DAT/7109",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "ec5be540edfcc573db02ff936155d71dac65eaca084afd2e77089f36b41ee514",
+        "server_candidates": []
+      },
+      {
+        "floor": 7111,
+        "layout": "DAT/7111",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "9bf2ea662e4429647865242e6015a5d3977821a170134feef16d42243f7aca83",
+        "server_candidates": []
+      },
+      {
+        "floor": 7112,
+        "layout": "DAT/7112",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "59cb646d6e83814c76046be7f4c81dc2d8ceb7e70a0fcf9a2980234eea2e4dce",
+        "server_candidates": []
+      },
+      {
+        "floor": 7116,
+        "layout": "DAT/7116",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "0887734caf4079a5b21a7361a4a0db6a670c54e3d7ef338d298adb600c1ab50e",
+        "server_candidates": []
+      },
+      {
+        "floor": 7117,
+        "layout": "DAT/7117",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "6b13d3c522f6de8369d50567ad81fda16db38f226c83518c1e0034060ab97dd1",
+        "server_candidates": []
+      },
+      {
+        "floor": 7118,
+        "layout": "DAT/7118",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "d82b085ada9695b3619693b2a270298a7e0221dd5ee4bd7ff4fcd5d8f3068dbf",
+        "server_candidates": []
+      },
+      {
+        "floor": 7119,
+        "layout": "DAT/7119",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c6f83c0b43e760b344b78e8f6d1c2061c6386ce8611041617e46946a8224ba67",
+        "server_candidates": []
+      },
+      {
+        "floor": 7120,
+        "layout": "DAT/7120",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "33196270e905407a387faff6cfb30c07487b2432c493cc42a93508b27fb95e9a",
+        "server_candidates": []
+      },
+      {
+        "floor": 7121,
+        "layout": "DAT/7121",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "75552585a25d2d9c7e8beb7b303475cef53a28de935242116715f1f8d920fe03",
+        "server_candidates": []
+      },
+      {
+        "floor": 7128,
+        "layout": "DAT/7128",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "3c47ed322f439e5275ce7ad515526c73e99181e2306853e128867db59c995e94",
+        "server_candidates": []
+      },
+      {
+        "floor": 7129,
+        "layout": "DAT/7129",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "81bdd6fa34d8f0380e6ef115099ead43cc31967358b467f58ce0c4deae84e981",
+        "server_candidates": []
+      },
+      {
+        "floor": 7130,
+        "layout": "DAT/7130",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "2db5d87c025afe921100a2e2c03b66303d7a7989a7fca8dc80fe80df2d5830ff",
+        "server_candidates": []
+      },
+      {
+        "floor": 7131,
+        "layout": "DAT/7131",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "d5d38566f9b805ad8985b871086f910ad1ff82a2cfa54dc024e4fc4e34b6f2c6",
+        "server_candidates": []
+      },
+      {
+        "floor": 7132,
+        "layout": "DAT/7132",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "8a27d148883cdc109a31865a78ae8289db90e917ede75dc3e57cfe1288f2ce7d",
+        "server_candidates": []
+      },
+      {
+        "floor": 7200,
+        "layout": "DAT/7200",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "34d974bde30a6657e12ff6a661c9e4cc6877a853b1a12f36e67acbffbb4a10c7",
+        "server_candidates": []
+      },
+      {
+        "floor": 7203,
+        "layout": "DAT/7203",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "a9ddacbc8f139194096e25703aaae239e9ff371fbd483739bfa21da82e60406a",
+        "server_candidates": []
+      },
+      {
+        "floor": 7204,
+        "layout": "DAT/7204",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "dd6cf8faa9f043023d289bbd487ac9196cde99d0ae651bda7997a9a397f42531",
+        "server_candidates": []
+      },
+      {
+        "floor": 7205,
+        "layout": "DAT/7205",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "e0662079ab214ae896078780756eb98ed0ca0cc2f74833d636bf078a89116afd",
+        "server_candidates": []
+      },
+      {
+        "floor": 7206,
+        "layout": "DAT/7206",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f7a40baaf3f3f526cf1c799b315648185208729b88174ed779a19cbf6c3ed515",
+        "server_candidates": []
+      },
+      {
+        "floor": 7208,
+        "layout": "DAT/7208",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "5d22b7ec8729580dc69f1b9b5e10e8979367067618e750414b53a6b434706cd9",
+        "server_candidates": []
+      },
+      {
+        "floor": 7215,
+        "layout": "DAT/7215",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "3244fff2792529bb72b29122fd95bafa058706d4bc63e350b906b7c3809c5f93",
+        "server_candidates": []
+      },
+      {
+        "floor": 7217,
+        "layout": "DAT/7217",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b62c48d6f98b00589e4aa6cf56200a023001ababd6a9b06e848b35afb1f78476",
+        "server_candidates": []
+      },
+      {
+        "floor": 7300,
+        "layout": "DAT/7300",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "e93ef217c9ff030b4e2ea1656b03fa6ef9819511fd6572594adaacec3478a076",
+        "server_candidates": []
+      },
+      {
+        "floor": 7301,
+        "layout": "DAT/7301",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "2a963721b2ad4d739b768d19bce7cbc4a2a400f6d2937fff2136482b245251fe",
+        "server_candidates": []
+      },
+      {
+        "floor": 7302,
+        "layout": "DAT/7302",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "3b9c1cd563a6b1de94d90d1cd02219547a4f41db0ed1e5f97f2241de50b15413",
+        "server_candidates": []
+      },
+      {
+        "floor": 7304,
+        "layout": "DAT/7304",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "37fc4320431b28d518e89a226616e0fe0d2d23c7478f48faff154f0234c45d96",
+        "server_candidates": []
+      },
+      {
+        "floor": 7305,
+        "layout": "DAT/7305",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "356bcb5b4af9ca3c0fb4ad0f8e1ce4a73f85dd31bfc4316d54898b2ea6d6136f",
+        "server_candidates": []
+      },
+      {
+        "floor": 7306,
+        "layout": "DAT/7306",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "77f2a522314b0ad6c337c49222c2692edbd200bd5aa714b7ad1310a37f889b12",
+        "server_candidates": []
+      },
+      {
+        "floor": 7308,
+        "layout": "DAT/7308",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c1087a85092b5996fc9ecc4127648cf2e8a77cdddef9fafff53b0d4d5442b8c7",
+        "server_candidates": []
+      },
+      {
+        "floor": 7309,
+        "layout": "DAT/7309",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "003656369869427e92cf69a2cb5baba2585176e3d6ee1caed4d8a26eb4dc533a",
+        "server_candidates": []
+      },
+      {
+        "floor": 7310,
+        "layout": "DAT/7310",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c7d564d5c14b1b383bc9f80754310e9e39733adeab0490141436b28c063567bf",
+        "server_candidates": []
+      },
+      {
+        "floor": 7350,
+        "layout": "DAT/7350",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "7102c827718fde70ea04426b7d9d2b6455a1227fb97a64f00e4de81cc6054aa1",
+        "server_candidates": []
+      },
+      {
+        "floor": 7351,
+        "layout": "DAT/7351",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "dc442edecf0274fa03bc7850c4b1a7a3e7febabaf5850338e069e78429249a34",
+        "server_candidates": []
+      },
+      {
+        "floor": 7358,
+        "layout": "DAT/7358",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "5fa5b26189ac9eba2f025d8dbe265cae33fdd81ddcb670d593229ae93273d476",
+        "server_candidates": []
+      },
+      {
+        "floor": 7400,
+        "layout": "DAT/7400",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "ad960dea1cfb4ad26118516763259c0e063da6d0a9a0b84b2a63881536b0aaca",
+        "server_candidates": []
+      },
+      {
+        "floor": 7401,
+        "layout": "DAT/7401",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "174f020f0d2ef7f97bc87263f9053fd2abfe61df83cc1dbb164bf26da6feb8dc",
+        "server_candidates": []
+      },
+      {
+        "floor": 7402,
+        "layout": "DAT/7402",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "1d9852e6bb57eaaeedd96e032bbe5590c79eea80d4aab8266a170f4cb3b3c456",
+        "server_candidates": []
+      },
+      {
+        "floor": 7407,
+        "layout": "DAT/7407",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "757992751c0b139ee657914ae52e0f1f4025f98c00aa1bf0ce735637503120c0",
+        "server_candidates": []
+      },
+      {
+        "floor": 7411,
+        "layout": "DAT/7411",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "52e0742feaa9b71add7e6fec0c8c68766be7b3f37a96a92f3ef37f61639adcc2",
+        "server_candidates": []
+      },
+      {
+        "floor": 7412,
+        "layout": "DAT/7412",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "a3c19cc66fb3ea9bcf26222159af30bf34d05fc7eaf05e848fcecdeda7100732",
+        "server_candidates": []
+      },
+      {
+        "floor": 7421,
+        "layout": "DAT/7421",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "6838d43ab395aba96a3ee953f7bf85f14545b9cc79edb4e4f79c8b30a83e4e1d",
+        "server_candidates": []
+      },
+      {
+        "floor": 7425,
+        "layout": "DAT/7425",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "4decdb7c8e942b920bdbf6677d114c12d24eaa48e2799b1fc0f165c45d71de11",
+        "server_candidates": []
+      },
+      {
+        "floor": 7450,
+        "layout": "DAT/7450",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "e7739f72ef1fe9a206178887d7a73fffe1e26c862e1f99663c64c54ee582ff2e",
+        "server_candidates": []
+      },
+      {
+        "floor": 7451,
+        "layout": "DAT/7451",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "4881098cbdc1331c04a555e02ed3ab835e00cf3effc4aa2e93ad6b9cb2e454fa",
+        "server_candidates": []
+      },
+      {
+        "floor": 7452,
+        "layout": "DAT/7452",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f12854109c2a859ffc1814306dc68c84583bd99a6b9cc38c1420fb5894182bd5",
+        "server_candidates": []
+      },
+      {
+        "floor": 7453,
+        "layout": "DAT/7453",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "11c1680d62abf65a526ac7ec395aff3e12e3bb2bfb1d8f795b8df010de49c9e1",
+        "server_candidates": []
+      },
+      {
+        "floor": 7454,
+        "layout": "DAT/7454",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "39504cb292e34c4377c41b47f80a722f2efc7af7ac5dfbc5131815142710e251",
+        "server_candidates": []
+      },
+      {
+        "floor": 7455,
+        "layout": "DAT/7455",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f558869d1c6d869b3cf613ae7211aa24c1d9946b7c827b5a7e0176be6f429f06",
+        "server_candidates": []
+      },
+      {
+        "floor": 8000,
+        "layout": "DAT/8000",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "768cc67e705c4d58305d633630c837227f0aabbdf8d4f449fa1beb939c5eec93",
+        "server_candidates": []
+      },
+      {
+        "floor": 8007,
+        "layout": "DAT/8007",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "01db97903279ae323bcbfd9dee58196d0f5c27bf8bffeb3a699b93590ebca39c",
+        "server_candidates": []
+      },
+      {
+        "floor": 8009,
+        "layout": "DAT/8009",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "9b20672a5976dd8e500410ebc1ff36d292fc991c1d8d9a46b605eb9dddcac793",
+        "server_candidates": []
+      },
+      {
+        "floor": 8015,
+        "layout": "DAT/8015",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "server_candidates": []
+      },
+      {
+        "floor": 8016,
+        "layout": "DAT/8016",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "dfa7340f720c8864d9f6343f92ce70a04a4e823ab7b896e9ed2aee81e868b1e4",
+        "server_candidates": []
+      },
+      {
+        "floor": 8021,
+        "layout": "DAT/8021",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "35cb6926e65e32d245556062587592e06a85279e03e8eb4bec4254e4d44523ae",
+        "server_candidates": []
+      },
+      {
+        "floor": 8024,
+        "layout": "DAT/8024",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "21d60c791c0f67e34471de4f9057b59feb3378e0dd5750a26bcb4d4c4fe4fed5",
+        "server_candidates": []
+      },
+      {
+        "floor": 8025,
+        "layout": "DAT/8025",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "21efce5236d4979496e9ac45f71614c8838b30bcfc4225b5450e1ff902ba2f9b",
+        "server_candidates": []
+      },
+      {
+        "floor": 8026,
+        "layout": "DAT/8026",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "56e99a267d713985a1f68aaee2c9f8131796ef40caff2ca88e8564ce2482c0d3",
+        "server_candidates": []
+      },
+      {
+        "floor": 8027,
+        "layout": "DAT/8027",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "server_candidates": []
+      },
+      {
+        "floor": 8028,
+        "layout": "DAT/8028",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "server_candidates": []
+      },
+      {
+        "floor": 8029,
+        "layout": "DAT/8029",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "595c0ef6e6ef847d6b7518ec4a38438b6e26be9d14e7b9d2db385e022260dc44",
+        "server_candidates": []
+      },
+      {
+        "floor": 8030,
+        "layout": "DAT/8030",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "6aff96aab591fd854ce0186fd332e2722738b7d28b53a56a376ca765736a9c1d",
+        "server_candidates": []
+      },
+      {
+        "floor": 8032,
+        "layout": "DAT/8032",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "69f9794fd0befa659ca33997f9ed719b3d5f44758266c45112f0b0d87a8425d0",
+        "server_candidates": []
+      },
+      {
+        "floor": 8033,
+        "layout": "DAT/8033",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "a2eafa043142c1f383ae9c6318fa411739e9ed5a6081793e2a6561e0ed6dad4c",
+        "server_candidates": []
+      },
+      {
+        "floor": 8034,
+        "layout": "DAT/8034",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "728fd40fa842bc7bdf0a74020fbde5ce609c4e5f22ff30a1581e32bb02a4b76e",
+        "server_candidates": []
+      },
+      {
+        "floor": 9001,
+        "layout": "LS2MAP/my/9001",
+        "name": "數碼石器集市|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "c94f02ee6baef1bc5c8f71a9a362d23634e181584e74d435968e87b6cd8c1c45",
+        "server_candidates": [
+          {
+            "geometry": [
+              80,
+              80
+            ],
+            "name": "數碼石器集市|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9001",
+            "payload_sha256": "c94f02ee6baef1bc5c8f71a9a362d23634e181584e74d435968e87b6cd8c1c45",
+            "raw_name_sha256": "f3d77a7e255e0e5093c0509a56e653e6d66884a4fc22f408c441a9a5c51621ff",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9002,
+        "layout": "LS2MAP/my/9002",
+        "name": "數碼角鬥場|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "af270541255c2b95984b6516d064368de2a38c2cddbd2f5902e24fb1783fa9b7",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "數碼角鬥場|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9002",
+            "payload_sha256": "af270541255c2b95984b6516d064368de2a38c2cddbd2f5902e24fb1783fa9b7",
+            "raw_name_sha256": "e029dee8fcdf58e42e7fdb8c6f47240499103b9eea6d538314fbc6ddfc78cb0c",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9003,
+        "layout": "LS2MAP/my/9003",
+        "name": "原始石器點卷交易所|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "437754bf0646a8cd323f6acd8482da2fddaf6f20aba1d8383fef7aacb230cd27",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "原始石器點卷交易所|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9003",
+            "payload_sha256": "437754bf0646a8cd323f6acd8482da2fddaf6f20aba1d8383fef7aacb230cd27",
+            "raw_name_sha256": "f1a9489f280528e223ea19009254c41323edcebd16634bf5f27b7634c3947de2",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9004,
+        "layout": "LS2MAP/my/9004",
+        "name": "生死之間|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "d57cb63b39af5951930fe9e44973707896f182346d8cb5cf9272025d4317f88f",
+        "server_candidates": [
+          {
+            "geometry": [
+              18,
+              18
+            ],
+            "name": "生死之間|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9004",
+            "payload_sha256": "d57cb63b39af5951930fe9e44973707896f182346d8cb5cf9272025d4317f88f",
+            "raw_name_sha256": "97bc248cae6891dde0f3b704eb0743017b601b5818ebd1ba5a2cb6043ea4eec3",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9005,
+        "layout": "LS2MAP/my/9005",
+        "name": "魔王3樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "56f5071df4c62ed34295e7008d07e0add5dc656ad465893d3736746d04d490ab",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "魔王3樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9005",
+            "payload_sha256": "56f5071df4c62ed34295e7008d07e0add5dc656ad465893d3736746d04d490ab",
+            "raw_name_sha256": "5985a841c3f633f80830fc124d33c37e6f2d079f7c172363010d64a8e42a34ea",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9030,
+        "layout": "DAT/9030",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "053d990fefecd4ea9de5c6fda3eca9c6c4f534dcabca8819d91bdd9822e0379c",
+        "server_candidates": []
+      },
+      {
+        "floor": 9032,
+        "layout": "DAT/9032",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b1adc68184edc1a190d94b2110d2a3d68a6213925afb2fba5032b53418d4d50d",
+        "server_candidates": []
+      },
+      {
+        "floor": 9033,
+        "layout": "DAT/9033",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "a9b835e6c55a86eebe9a67a347023c08a006f1806b41598a8cb7c97d37d7a53a",
+        "server_candidates": []
+      },
+      {
+        "floor": 9034,
+        "layout": "DAT/9034",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b09746b3d5b772bd1a53823ad636694f958ce0d0ce0ea28fc9d72e3eef91ae16",
+        "server_candidates": []
+      },
+      {
+        "floor": 9035,
+        "layout": "DAT/9035",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "1baee0c100e471844b4cb6c1979a63d236483f84d5d381d68bb040297518ec10",
+        "server_candidates": []
+      },
+      {
+        "floor": 9038,
+        "layout": "DAT/9038",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "1b2a18ff1fc53628e02729700a6212405986264767ae3a646f756d6c80d320e7",
+        "server_candidates": []
+      },
+      {
+        "floor": 9101,
+        "layout": "LS2MAP/my/9101",
+        "name": "魔神洞穴1樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "f2c6a172807781e4f022a65c54d83b77776a639d1defdc64f50afcd642b337e8",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "魔神洞穴1樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9101",
+            "payload_sha256": "f2c6a172807781e4f022a65c54d83b77776a639d1defdc64f50afcd642b337e8",
+            "raw_name_sha256": "72d1e85e13279dcc870326e9e08032cbb55cf8d6019d23553ce7d91b4564d1f3",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9102,
+        "layout": "LS2MAP/my/9102",
+        "name": "魔神洞穴2樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "2dfec743db2eb2a7fddf9717680c3b3154456f44a6a27103e8642c057a247e9a",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "魔神洞穴2樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9102",
+            "payload_sha256": "2dfec743db2eb2a7fddf9717680c3b3154456f44a6a27103e8642c057a247e9a",
+            "raw_name_sha256": "a8b23f7e0de2b89cb5213d7360bb3ba78a7f4b95935090d93f678594b83062e1",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9103,
+        "layout": "LS2MAP/my/9103",
+        "name": "魔神洞穴3樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "fcaea508843f905136eabcbbfeabb03b3746cbd67af706af448bd668c2b3c9f2",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              40
+            ],
+            "name": "魔神洞穴3樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9103",
+            "payload_sha256": "fcaea508843f905136eabcbbfeabb03b3746cbd67af706af448bd668c2b3c9f2",
+            "raw_name_sha256": "d7e8c92c0ac06a1c09bc0fa1219ed66dfb4c596735ad51f90f09090ab9ad1247",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9104,
+        "layout": "LS2MAP/my/9104",
+        "name": "魔神洞穴4樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "41667af9916d56d8107ceb56167dfe5b6a9d2d49c8be5e01dbf2bda9e4408ce0",
+        "server_candidates": [
+          {
+            "geometry": [
+              20,
+              80
+            ],
+            "name": "魔神洞穴4樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9104",
+            "payload_sha256": "41667af9916d56d8107ceb56167dfe5b6a9d2d49c8be5e01dbf2bda9e4408ce0",
+            "raw_name_sha256": "817ec27a71e33434a006abe03ac4de18a362d480370638d73b569d8893fdc6d8",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9105,
+        "layout": "LS2MAP/my/9105",
+        "name": "魔神洞穴5樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "fa044f40b6318bd3e0120ed4b631cc3ef607dfc221f78a9d625e43937df0de84",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "魔神洞穴5樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9105",
+            "payload_sha256": "fa044f40b6318bd3e0120ed4b631cc3ef607dfc221f78a9d625e43937df0de84",
+            "raw_name_sha256": "e602ee1f244fa1a535da7f749ce0f9c0e270412923c62c3662869ac8c9b55a03",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9106,
+        "layout": "LS2MAP/my/9106",
+        "name": "魔神洞穴6樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "e497d1418157c0c7c21ad32dfea59c0cada998ed698c8b99a6e83a5e0ba5c9db",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "魔神洞穴6樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9106",
+            "payload_sha256": "e497d1418157c0c7c21ad32dfea59c0cada998ed698c8b99a6e83a5e0ba5c9db",
+            "raw_name_sha256": "dbaed16989c73a3b3089a01eb68885bab2013bd2aaaa76e4fc01a50d78b19d41",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9107,
+        "layout": "LS2MAP/my/9107",
+        "name": "魔神洞穴7樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "db79a01575636a8fbaecff5b33bb77415e728700af215d4a06b48b82fe2343cb",
+        "server_candidates": [
+          {
+            "geometry": [
+              80,
+              90
+            ],
+            "name": "魔神洞穴7樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9107",
+            "payload_sha256": "db79a01575636a8fbaecff5b33bb77415e728700af215d4a06b48b82fe2343cb",
+            "raw_name_sha256": "0c5f77fb892c0abb87c548ed4dc8eefa6594eebfc77f4efad9b48ad22689abf5",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9108,
+        "layout": "LS2MAP/my/9108",
+        "name": "魔神幻境|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "c943826f3b0c992cc2446c4b28d1b60d859c740c46ab2565983493719696e42a",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "魔神幻境|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9108",
+            "payload_sha256": "c943826f3b0c992cc2446c4b28d1b60d859c740c46ab2565983493719696e42a",
+            "raw_name_sha256": "496241586b4c0e8eceba238d2225fe2da09f464e1dbe4a9d478eda6d2cd21757",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9109,
+        "layout": "LS2MAP/my/9109",
+        "name": "魔神花園|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "8ce76035be7e89c6ec42aa79f78c935c1a7dca4211d9d1a6f76d37eec1702f88",
+        "server_candidates": [
+          {
+            "geometry": [
+              40,
+              40
+            ],
+            "name": "魔神花園|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9109",
+            "payload_sha256": "8ce76035be7e89c6ec42aa79f78c935c1a7dca4211d9d1a6f76d37eec1702f88",
+            "raw_name_sha256": "778141d75ea43d00d1ac9c6961259a012072ea56ed83d50fde5fbb160ca0d51f",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9110,
+        "layout": "LS2MAP/my/9110",
+        "name": "魔神殿|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "362dd04cea330255c74aac4e5fb05e31d96aa24bcde8decac4fc7c3cf127805e",
+        "server_candidates": [
+          {
+            "geometry": [
+              18,
+              18
+            ],
+            "name": "魔神殿|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "my/9110",
+            "payload_sha256": "362dd04cea330255c74aac4e5fb05e31d96aa24bcde8decac4fc7c3cf127805e",
+            "raw_name_sha256": "f55d60c4fc9ca8ef828c337499bf9bcce9715ea1cae6920d8689ff6e6825ea2b",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9355,
+        "layout": "LS2MAP/giiru/north/snake_9355",
+        "name": "達那密道|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "85d70907c6b0b3c1de1de9552e811487aee9325a71580a943279791570294cfb",
+        "server_candidates": [
+          {
+            "geometry": [
+              35,
+              15
+            ],
+            "name": "達那密道|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/north/snake_9355",
+            "payload_sha256": "85d70907c6b0b3c1de1de9552e811487aee9325a71580a943279791570294cfb",
+            "raw_name_sha256": "c57efcc4197a24156c952da1b62f39ba201af27c34c5373c5983ccd4bde50f3e",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9356,
+        "layout": "LS2MAP/giiru/north/snake_9356",
+        "name": "蛇王巢穴|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "a57f31bb821f75d336e6d0012aaa3a3c143d17d6dabfcf9c28f22792deeb3caa",
+        "server_candidates": [
+          {
+            "geometry": [
+              15,
+              25
+            ],
+            "name": "蛇王巢穴|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/north/snake_9356",
+            "payload_sha256": "a57f31bb821f75d336e6d0012aaa3a3c143d17d6dabfcf9c28f22792deeb3caa",
+            "raw_name_sha256": "cba31bd8e7fffff72e4502b8e19673751c776f50446fbb01ac44145beba04f7b",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 9357,
+        "layout": "LS2MAP/giiru/north/snake_9357",
+        "name": "達那密道|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "737ad5864074af686dbdc8fb2e97869fb08a795cbe307058b18ac85775c4a6c4",
+        "server_candidates": [
+          {
+            "geometry": [
+              35,
+              15
+            ],
+            "name": "達那密道|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/north/snake_9357",
+            "payload_sha256": "737ad5864074af686dbdc8fb2e97869fb08a795cbe307058b18ac85775c4a6c4",
+            "raw_name_sha256": "c57efcc4197a24156c952da1b62f39ba201af27c34c5373c5983ccd4bde50f3e",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21103,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-03",
+        "name": "拉多拉洞窟山頂",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "ae1c451b519614b63d69eaf70c0c35033a9f872cf85fe2b2b753578aa1ff6c76",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              70
+            ],
+            "name": "拉多拉洞窟山頂",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-03",
+            "payload_sha256": "ae1c451b519614b63d69eaf70c0c35033a9f872cf85fe2b2b753578aa1ff6c76",
+            "raw_name_sha256": "1bd995f189ec9e9c506478039913cddb7e7512ffe8f938af4e71b027948b2599",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21106,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-06",
+        "name": "拉多拉洞窟山頂",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "dbb0ee2fe59856edd8fd5aab6fe250381668a1590b6a260488e095e6339baade",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              70
+            ],
+            "name": "拉多拉洞窟山頂",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-06",
+            "payload_sha256": "dbb0ee2fe59856edd8fd5aab6fe250381668a1590b6a260488e095e6339baade",
+            "raw_name_sha256": "1bd995f189ec9e9c506478039913cddb7e7512ffe8f938af4e71b027948b2599",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21108,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-08",
+        "name": "碧青的洞窟地下８樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "15d4b1365c3f530f14528af4a2da6581472be4933bf2046e01172e500ec9f04f",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "name": "碧青的洞窟地下８樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-08",
+            "payload_sha256": "15d4b1365c3f530f14528af4a2da6581472be4933bf2046e01172e500ec9f04f",
+            "raw_name_sha256": "540e027f68937d58580ca4c5f9f8a3949a4ca089bfb28116c6cedafea14838f0",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21109,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-09",
+        "name": "拉多拉洞窟山頂",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "7426e1cf83cb90b03b22853613201fc7f267442eca0bbc19d2a0138acca4f747",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              70
+            ],
+            "name": "拉多拉洞窟山頂",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-09",
+            "payload_sha256": "7426e1cf83cb90b03b22853613201fc7f267442eca0bbc19d2a0138acca4f747",
+            "raw_name_sha256": "1bd995f189ec9e9c506478039913cddb7e7512ffe8f938af4e71b027948b2599",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21110,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-10",
+        "name": "碧青的洞窟地下１０樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "bc2980688fbfae1f662f0541175d66767a60a7f17d13ff7bafbdc7e28758dedf",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "name": "碧青的洞窟地下１０樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-10",
+            "payload_sha256": "bc2980688fbfae1f662f0541175d66767a60a7f17d13ff7bafbdc7e28758dedf",
+            "raw_name_sha256": "066b263807b0728c7e8d5503f238ed9b1ebba094b85e15f06c95e5c71b498353",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21111,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-11",
+        "name": "碧青的洞窟地下１１樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "9a5b0cdf9ec00cb54b240b016c9091ac1d14afbfaf932bfc05a9f134f08c8c8a",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "name": "碧青的洞窟地下１１樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-11",
+            "payload_sha256": "9a5b0cdf9ec00cb54b240b016c9091ac1d14afbfaf932bfc05a9f134f08c8c8a",
+            "raw_name_sha256": "e36022017c25309dee2c3b7eedc88d29196c604f73b3a1adcfdc4897ed78b11d",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21112,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-12",
+        "name": "拉多拉洞窟山頂",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "30c8f85d2a480a51c669d4e96d7b2f3af03bff8b4e9b1d4557ecad4cd4704ad2",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              70
+            ],
+            "name": "拉多拉洞窟山頂",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-12",
+            "payload_sha256": "30c8f85d2a480a51c669d4e96d7b2f3af03bff8b4e9b1d4557ecad4cd4704ad2",
+            "raw_name_sha256": "1bd995f189ec9e9c506478039913cddb7e7512ffe8f938af4e71b027948b2599",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 21113,
+        "layout": "LS2MAP/jyaruga/dungeon/dan_2-11-13",
+        "name": "碧青的洞窟地下１３樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "43af40a9ed3557e162e5d93b08b0554ea437dcff09530d7f1b40cc8663428fc3",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "name": "碧青的洞窟地下１３樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "jyaruga/dungeon/dan_2-11-13",
+            "payload_sha256": "43af40a9ed3557e162e5d93b08b0554ea437dcff09530d7f1b40cc8663428fc3",
+            "raw_name_sha256": "4c0e3f9cef65b2fd72ef4f85fe5f8bf38690c9b42870a67bd328903fa4f113f0",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30022,
+        "layout": "LS2MAP/giiru/dungeon/dan_3-00-22",
+        "name": "水晶洞窟|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "548673651a771aa8e8e2eec9632b398bfab7b0c7549c0d869fd26caf414883f9",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "水晶洞窟|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dan_3-00-22",
+            "payload_sha256": "548673651a771aa8e8e2eec9632b398bfab7b0c7549c0d869fd26caf414883f9",
+            "raw_name_sha256": "02479f7b7ca0c56c669c24fe40f63ef5ba7e3ab540334861d3b374a0225e0af9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30023,
+        "layout": "LS2MAP/giiru/dungeon/dan_3-00-23",
+        "name": "水晶洞窟|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "9ddaebe392ad3d40fcb24c384460ac957fe2c4f6e9370ce1c2a9a892fa37faf0",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "水晶洞窟|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dan_3-00-23",
+            "payload_sha256": "9ddaebe392ad3d40fcb24c384460ac957fe2c4f6e9370ce1c2a9a892fa37faf0",
+            "raw_name_sha256": "02479f7b7ca0c56c669c24fe40f63ef5ba7e3ab540334861d3b374a0225e0af9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30024,
+        "layout": "LS2MAP/giiru/dungeon/dan_3-00-24",
+        "name": "水晶洞窟|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "db7939133bea52e2bf838ae661e9fb921f07f2bba17982c12aa47beacb843182",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "水晶洞窟|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dan_3-00-24",
+            "payload_sha256": "db7939133bea52e2bf838ae661e9fb921f07f2bba17982c12aa47beacb843182",
+            "raw_name_sha256": "02479f7b7ca0c56c669c24fe40f63ef5ba7e3ab540334861d3b374a0225e0af9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30025,
+        "layout": "LS2MAP/giiru/dungeon/dan_3-00-25",
+        "name": "水晶洞窟|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "410e0a6fcf5450a8577a6c2d3c05a0244117d9c8bab482c81424e89b8bd28ef6",
+        "server_candidates": [
+          {
+            "geometry": [
+              50,
+              50
+            ],
+            "name": "水晶洞窟|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dan_3-00-25",
+            "payload_sha256": "410e0a6fcf5450a8577a6c2d3c05a0244117d9c8bab482c81424e89b8bd28ef6",
+            "raw_name_sha256": "02479f7b7ca0c56c669c24fe40f63ef5ba7e3ab540334861d3b374a0225e0af9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30026,
+        "layout": "LS2MAP/giiru/dungeon/dan_3-00-26",
+        "name": "水晶洞窟核心|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "ef3647e2a34eb1aa584a4ac578eadcfeae973b315f6ddf4113079e8bea2e1eb1",
+        "server_candidates": [
+          {
+            "geometry": [
+              30,
+              30
+            ],
+            "name": "水晶洞窟核心|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dan_3-00-26",
+            "payload_sha256": "ef3647e2a34eb1aa584a4ac578eadcfeae973b315f6ddf4113079e8bea2e1eb1",
+            "raw_name_sha256": "4e6acc6304a08aba94534c1d42dc08ffe1658749b68b9cf94c7b01704cfb3028",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30902,
+        "layout": "LS2MAP/giiru/dungeon/dun_3-09-02",
+        "name": "地下２樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "e99ca409abd200e346ccf6d75bf544631d42dfa162956fb38a4a456715a57fd7",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "name": "地下２樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dun_3-09-02",
+            "payload_sha256": "e99ca409abd200e346ccf6d75bf544631d42dfa162956fb38a4a456715a57fd7",
+            "raw_name_sha256": "4cc712a8d4a1458684d7e6f020f323cf22365098983a0fda0285d7a0d46a2bc9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30903,
+        "layout": "LS2MAP/giiru/dungeon/dun_3-09-03",
+        "name": "地下３樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "bb8ad34b8da27afc9dbebbb9942eb5bc75851a75b0c6252c873aca335fc1b0ee",
+        "server_candidates": [
+          {
+            "geometry": [
+              70,
+              70
+            ],
+            "name": "地下３樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dun_3-09-03",
+            "payload_sha256": "bb8ad34b8da27afc9dbebbb9942eb5bc75851a75b0c6252c873aca335fc1b0ee",
+            "raw_name_sha256": "e49cd6beab10f5742c18c7384ef782faa75e1660e018621de801579babfb5d57",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30904,
+        "layout": "LS2MAP/giiru/dungeon/dun_3-09-04",
+        "name": "地下２樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "73dfe2a375edcbd3d94a0a06ad423f2b8f84011fea652b1f3995025db6070833",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "name": "地下２樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dun_3-09-04",
+            "payload_sha256": "73dfe2a375edcbd3d94a0a06ad423f2b8f84011fea652b1f3995025db6070833",
+            "raw_name_sha256": "4cc712a8d4a1458684d7e6f020f323cf22365098983a0fda0285d7a0d46a2bc9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 30905,
+        "layout": "LS2MAP/giiru/dungeon/dun_3-09-05",
+        "name": "地下１樓|0",
+        "name_status": "EXACT_LAYOUT_NAME",
+        "payload_sha256": "435f87ee8ae8189bfac754e0b3fb765047aa7db736da8671fd70e971c03a8035",
+        "server_candidates": [
+          {
+            "geometry": [
+              60,
+              60
+            ],
+            "name": "地下１樓|0",
+            "name_status": "RESOLVED_BIG5_CP950_CONSENSUS",
+            "path": "giiru/dungeon/dun_3-09-05",
+            "payload_sha256": "435f87ee8ae8189bfac754e0b3fb765047aa7db736da8671fd70e971c03a8035",
+            "raw_name_sha256": "2d83907dcab719b199c1328e5fd8989a4b74102049874f0a4b02bd9cf58888a9",
+            "relation": "EXACT_SERVER_PAYLOAD"
+          }
+        ]
+      },
+      {
+        "floor": 60009,
+        "layout": "DAT/60009",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "199138013b856b71f9e6c6032464cef09aae9c15541d12d9e7748e59e1391b14",
+        "server_candidates": []
+      },
+      {
+        "floor": 60033,
+        "layout": "DAT/60033",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "1fbc72cf71e14a296753fe7171218f9f9dacb6e040c75dc330a293b92dace010",
+        "server_candidates": []
+      },
+      {
+        "floor": 60034,
+        "layout": "DAT/60034",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "63c12c5ba3afc38e4a2e54382fa55462b770cd15f20fedcb4a0fa86b13a710a9",
+        "server_candidates": []
+      },
+      {
+        "floor": 60036,
+        "layout": "DAT/60036",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "dcae9369449c6bd504a1b435c6b1471d3767ce4209fd399a99727d928d3c2351",
+        "server_candidates": []
+      },
+      {
+        "floor": 60047,
+        "layout": "DAT/60047",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "5e489f86ce2aa92222f5025b5e7b9a22a321d27090133b6d171378af2bfdbdd8",
+        "server_candidates": []
+      },
+      {
+        "floor": 60049,
+        "layout": "DAT/60049",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "6c126cfeb934e6ef25bf5562d6bf4bc96540c8caed3a83248bf60bb37c4c0907",
+        "server_candidates": []
+      },
+      {
+        "floor": 60050,
+        "layout": "DAT/60050",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b580a00f9147e938224000e8bc4db8735cd97ac6b6f0d862b0279880fb5f348f",
+        "server_candidates": []
+      },
+      {
+        "floor": 60051,
+        "layout": "DAT/60051",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "200e80eb87b46fddb9167e8c589c8ec2c7a772d01535466ae24192eda0438b22",
+        "server_candidates": []
+      },
+      {
+        "floor": 60052,
+        "layout": "DAT/60052",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "8e6ef99262c069a6259847e3458d437c20b120cab1697da2c1e89cdb539666a7",
+        "server_candidates": []
+      },
+      {
+        "floor": 60054,
+        "layout": "DAT/60054",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "0d4d351a28906172cd971c5944e4ccaa89a99091906bdfa771372b695872f2bd",
+        "server_candidates": []
+      },
+      {
+        "floor": 60055,
+        "layout": "DAT/60055",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "4bab5c11d829947d6c607239d4b77ad7583843025a3957c3195555628d3e79e2",
+        "server_candidates": []
+      },
+      {
+        "floor": 60056,
+        "layout": "DAT/60056",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "48a1b0a9e31ddf959015de82297ce618b0590e9236b529ac868c376edf74b86c",
+        "server_candidates": []
+      },
+      {
+        "floor": 60064,
+        "layout": "DAT/60064",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "5587ae374f23022744aa19449dbff5370acba025b03de097976e7efea03e35f9",
+        "server_candidates": []
+      },
+      {
+        "floor": 60065,
+        "layout": "DAT/60065",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "26948b14bb5f630aaa998b812d87084ca92d38be17f3f32e63b1bc7c0d5e7a2e",
+        "server_candidates": []
+      },
+      {
+        "floor": 60067,
+        "layout": "DAT/60067",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "e0f448b0c2708f51b6ccb9837abbc4d5150f9c7835a716eda7c31f7a590c087d",
+        "server_candidates": []
+      },
+      {
+        "floor": 60072,
+        "layout": "DAT/60072",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "6d94199c87938cf6dd02b09c11afc7bcebaeabee339648928a8ee425bb953f9d",
+        "server_candidates": []
+      },
+      {
+        "floor": 60073,
+        "layout": "DAT/60073",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "a30b9917da00c9a09103cce066e709f5f7948763a40ebf79279601b26b59adb9",
+        "server_candidates": []
+      },
+      {
+        "floor": 60074,
+        "layout": "DAT/60074",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "62d3b7653be418c3354b6788c5f6efcb39f344e177caa4820d13f971ddcb2c84",
+        "server_candidates": []
+      },
+      {
+        "floor": 60075,
+        "layout": "DAT/60075",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "4c863c66f1fa8f0282bac14e7a42764bf5cc5f6f46f4123245767ace8a93e0c9",
+        "server_candidates": []
+      },
+      {
+        "floor": 60076,
+        "layout": "DAT/60076",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "d527ddea66f4f5a51f5926cd7f9e0289a7c580c54deb9c7a64ec6da0ad28f804",
+        "server_candidates": []
+      },
+      {
+        "floor": 60077,
+        "layout": "DAT/60077",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "960a39c9504f090d91bbcfc7e7a39de9e4d6166aead1efc5fbc4f3da9ba5d710",
+        "server_candidates": []
+      },
+      {
+        "floor": 60100,
+        "layout": "DAT/60100",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "a4f38caaf1bde8a3d800b01d5a80f5959fa72533bf83b73225bb88a88008557e",
+        "server_candidates": []
+      },
+      {
+        "floor": 60101,
+        "layout": "DAT/60101",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "9261c83cb382ddcd9495046450841ca58237f53dee1c86181e6b77a2f5c0fd46",
+        "server_candidates": []
+      },
+      {
+        "floor": 60102,
+        "layout": "DAT/60102",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f4a15ad7d54540019380b552e081088207576f503db6ccf4c17a1482ffc115b0",
+        "server_candidates": []
+      },
+      {
+        "floor": 60103,
+        "layout": "DAT/60103",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f4a15ad7d54540019380b552e081088207576f503db6ccf4c17a1482ffc115b0",
+        "server_candidates": []
+      },
+      {
+        "floor": 60215,
+        "layout": "DAT/60215",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b390fd2e23eb159088d035fd9f96807620bab7772f078f0b2d90ccec0b8d0082",
+        "server_candidates": []
+      },
+      {
+        "floor": 60216,
+        "layout": "DAT/60216",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "28b1925aab4f9f55471b0f77faaa66ba5f4d3c4ac8e89b7a87ab68caf1c151bd",
+        "server_candidates": []
+      },
+      {
+        "floor": 60301,
+        "layout": "DAT/60301",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c5db26842e9094d5760535528b2dd4e15257161e3c40c622740a41100b7cbfc4",
+        "server_candidates": []
+      },
+      {
+        "floor": 60307,
+        "layout": "DAT/60307",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c58776b6c1f08aaaf8af4ddc4006feca35bb6a13b06fd547fada2a717efeb280",
+        "server_candidates": []
+      },
+      {
+        "floor": 60312,
+        "layout": "DAT/60312",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "26e8ddafe94d237bc612c35abb49884d8a5d31624e13da941e37a3a460ed7317",
+        "server_candidates": []
+      },
+      {
+        "floor": 60313,
+        "layout": "DAT/60313",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "640fae9d57faa25d0fdf60b550fec259f468d1d5b3e6d7870ebf431d79e03011",
+        "server_candidates": []
+      },
+      {
+        "floor": 60315,
+        "layout": "DAT/60315",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "67945f36a59aef5db2bbb793dc9b621465454ef179c16e4a1acbf8344e0d5549",
+        "server_candidates": []
+      },
+      {
+        "floor": 60316,
+        "layout": "DAT/60316",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f26bfc8ee270518deacdf913f54ad7c9ebf07f80a7deca21167a3620bba4f5ca",
+        "server_candidates": []
+      },
+      {
+        "floor": 60317,
+        "layout": "DAT/60317",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "server_candidates": []
+      },
+      {
+        "floor": 60318,
+        "layout": "DAT/60318",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60319,
+        "layout": "DAT/60319",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60320,
+        "layout": "DAT/60320",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60321,
+        "layout": "DAT/60321",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "server_candidates": []
+      },
+      {
+        "floor": 60322,
+        "layout": "DAT/60322",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60323,
+        "layout": "DAT/60323",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60324,
+        "layout": "DAT/60324",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60325,
+        "layout": "DAT/60325",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60326,
+        "layout": "DAT/60326",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "server_candidates": []
+      },
+      {
+        "floor": 60327,
+        "layout": "DAT/60327",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "c69b26bc5cd389acf514fafda1d5d4f4fb476bb8d7b9a0f614ce11c5f13a06fc",
+        "server_candidates": []
+      },
+      {
+        "floor": 60328,
+        "layout": "DAT/60328",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60329,
+        "layout": "DAT/60329",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60330,
+        "layout": "DAT/60330",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60331,
+        "layout": "DAT/60331",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60332,
+        "layout": "DAT/60332",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60333,
+        "layout": "DAT/60333",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60334,
+        "layout": "DAT/60334",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60335,
+        "layout": "DAT/60335",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60336,
+        "layout": "DAT/60336",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "704899670d75ba271e2852e07d1a2bb62c0460a7657e960e1448e9a83fd7a425",
+        "server_candidates": []
+      },
+      {
+        "floor": 60338,
+        "layout": "DAT/60338",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "b7a548443655945050f916b3a896ab821d57f902de9574abbb9db2b49644e97b",
+        "server_candidates": []
+      },
+      {
+        "floor": 60342,
+        "layout": "DAT/60342",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "f3bf4d713f18ca0d3cf03f4bbd1033cef8a00e3e95954bb1b48e28aa202b7bbf",
+        "server_candidates": []
+      },
+      {
+        "floor": 60343,
+        "layout": "DAT/60343",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "be0bdb0206337a60b4ad776120d96fcd1be4a0dec6e0a1720d824b16418994cb",
+        "server_candidates": []
+      },
+      {
+        "floor": 60344,
+        "layout": "DAT/60344",
+        "name": null,
+        "name_status": "NO_EXACT_LAYOUT_NAME",
+        "payload_sha256": "daa9f383d0cd307f4d22956686340da4a7b3977cd198046c71e5024451b6eddd",
+        "server_candidates": []
+      }
+    ],
+    "schema": "stoneage.map-world.residual-identity.r1",
+    "source_members_verified": 723,
+    "source_scope": "LATER_RECOVERED25"
+  }
+}
