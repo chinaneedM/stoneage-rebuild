@@ -3,6 +3,7 @@ from pathlib import Path
 from hashlib import sha1,sha256
 ROOT=Path(__file__).resolve().parents[1]
 PINS={
+    "research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-226-OBSERVATION-INDEX-20261220.json":"52228a3b37e0c17ab024f741c168315862c0801c",
     "research/recovered/STONEAGE-MAP-WORLD-CROSS-VERSION-ORIGINAL-TEN-CI-20261220.json":"ac4fbdf179bd2d932129545344f1db987701be68",
     "research/recovered/tw10-resource-metadata/COLLISION-ATTR-R1.tsv.gz":"717345308a1c2d2d5bcd32338f2c9a016de9ab02",
 }
