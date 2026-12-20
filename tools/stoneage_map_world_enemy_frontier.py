@@ -244,11 +244,83 @@ def inspect(stack, npc):
                 new_active_edges=0, actual_arrivals=[])
 
 
+
+def missing_occupancy_points(chars, catalog, base, stable, reachable):
+    """Separate missing point placements from unknown spawn/runtime semantics."""
+    result = []
+    for row, template, arg in catalog_join(chars, catalog, catalog["create_refs"]):
+        f = row[5]
+        if f in stable:
+            continue
+        if row[7] is not None:
+            require(row[7][:2] == row[7][2:], "nonpoint rectangle")
+            xy = row[7][:2]
+        elif row[8] is not None:
+            require(row[8][2:] == [1, 1], "nonpoint center")
+            xy = row[8][:2]
+        else:
+            require(f == 2000 and arg[0].startswith("my/"), "unlocated placement")
+            continue
+        point = (f, *xy)
+        target = None if arg[10] is None else tuple(arg[10:13])
+        result.append(dict(point=point, create=row[0], ordinal=row[1], template=template,
+                           argument=arg[0], dieact=arg[7], target=target,
+                           base=f in base, birth_graph=f in reachable))
+    require(len(result) == 12 and len({r["point"] for r in result}) == 12, "point coverage drift")
+    return sorted(result, key=lambda r: r["point"])
+
+
+def cell_directions(point, grid):
+    """Static entry/exit counts, not an occupancy or interaction verdict."""
+    f, x, y = point
+    w, h, allowed = grid
+    require(0 <= x < w and 0 <= y < h, "point outside map")
+    p = (x, y)
+    neighbors = [(x + dx, y + dy) for dx, dy in STEPS
+                 if 0 <= x + dx < w and 0 <= y + dy < h]
+    return dict(entry=sum(bool(allowed(q, p)) for q in neighbors),
+                exit=sum(bool(allowed(p, q)) for q in neighbors))
+
+
+def inspect_missing_occupancy(stack, npc):
+    """Private R1 replay candidate; never insert actors or enable transfers."""
+    from tools.stoneage_map_world_region_frontier import COVERAGE, read_pinned
+    import json
+    topology = stack.world_adapter.topology
+    base = set(topology.maps)
+    verify_sources(npc, base)
+    stable = set(stack.npc_initial_occupancy.projection.spawn_catalogue.world_geometry.world.topology.maps)
+    graph = json.loads(read_pinned(COVERAGE))["graph"]
+    rows = missing_occupancy_points(char_index(), pinned(ENEMIES, "3d827b98d00c3caa6e779f34a36d28bd70945b75"),
+                                    base, stable, set(graph["reachable_floor_ids"]))
+    expanded = expansion_grids(stack, npc.parent)
+    for row in rows:
+        f, x, y = row["point"]
+        p = MapPosition(f, x, y)
+        if f in base:
+            m = topology.maps[f]
+            grid = m.width, m.height, lambda a, b: stack.collision_router.routed_step_verdict(
+                origin=MapPosition(f, *a), destination=MapPosition(f, *b)).decision.allowed
+        else:
+            grid = expanded[f]
+        row["static_directions"] = cell_directions(row["point"], grid)
+        row["active_source_count"] = sum(e.active and e.source == p for e in topology.legacy_warps)
+        row["active_landing_count"] = sum(e.active and e.destination == p for e in topology.legacy_warps)
+    return dict(schema="stoneage.map-world.missing-occupancy.r1", inputs_sha256=INPUT_SHA,
+                rows=rows, static_only=True, dynamic_occupancy_verified=False,
+                battle_executed=False, new_active_edges=0, actual_arrivals=[])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs-zip", type=Path, required=True)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--missing-occupancy", action="store_true", help="read-only missing point collision probe")
     args = parser.parse_args()
+    if args.missing_occupancy:
+        require(not args.verify, "no accepted missing-occupancy receipt yet")
+        print(serialize(with_inputs(args.inputs_zip, inspect_missing_occupancy)), end="")
+        raise SystemExit(0)
     data = serialize(with_inputs(args.inputs_zip, inspect))
     if args.verify:
         require(data.encode() == RECEIPT.read_bytes(), "frontier receipt drift")
