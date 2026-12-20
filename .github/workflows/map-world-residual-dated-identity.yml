@@ -1,0 +1,20 @@
+name: MAP World residual dated identity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_residual_dated_identity.py'
+      - 'tests/test_stoneage_map_world_residual_dated_identity.py'
+      - '.github/workflows/map-world-residual-dated-identity.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m unittest tests.test_stoneage_map_world_residual_dated_identity
+      - run: python -m tools.stoneage_map_world_residual_dated_identity
