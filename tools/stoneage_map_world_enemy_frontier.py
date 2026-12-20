@@ -125,20 +125,22 @@ def verify_sources(npc, base):
     return report, points, tuple(anchor)
 
 
-def expansion_grids(stack, root):
+def expansion_grids(stack, root, client_dir=None, server_dir=None):
     """Use the two attested collision sources without mounting any expansion map."""
+    client_dir = root / "client-map" if client_dir is None else client_dir
+    server_dir = root / "server-map" if server_dir is None else server_dir
     rows = pinned(TWENTY, "987ebf4d38ab2ed6384d8250efad2ab758956ea2")["result"]["rows"]
     source = pinned(PAIR, "a98206aca9e6d0b02b4ce8a4313070a7ad46e7d9")["result"]["rows"]
     server, = (r for r in source if r["floor"] == 30607)
     grids = {}
     for f in (30607, 30689):
         row, = (r for r in rows if r["floor"] == f)
-        path = root / "client-map" / f"{f}.DAT"
+        path, = (p for p in client_dir.iterdir() if p.is_file() and p.name.casefold() == f"{f}.dat")
         w, h, tile, parts, events = parse_dat(path)
         require([w, h] == row["geometry"] and sha256(path.read_bytes()).hexdigest() == row["source_sha256"],
                 "candidate DAT drift")
         if f == 30607:
-            parsed = parse_ls2map((root / "server-map/king/dun_3-06-07").read_bytes())
+            parsed = parse_ls2map((server_dir / "king/dun_3-06-07").read_bytes())
             require(parsed.floor_id == f and parsed.payload_sha256 == server["server_sha256"]
                     and (parsed.width, parsed.height) == (w, h)
                     and (parsed.tile_ids, parsed.object_ids) == (tuple(tile), tuple(parts)),
@@ -191,11 +193,11 @@ def route(origin, goal, portals, grid):
                 static_entry_directions=approaches_to_origin, approach=sample)
 
 
-def inspect(stack, npc):
+def inspect(stack, npc, client_dir=None, server_dir=None):
     topology = stack.world_adapter.topology
     summary, (first, next_site, second, last_site, gate), anchor = verify_sources(npc, set(topology.maps))
     left, right = (r["target"] for r in summary["crossings"])
-    grids = expansion_grids(stack, npc.parent)
+    grids = expansion_grids(stack, npc.parent, client_dir, server_dir)
     portals = {f: {} for f in (30605, 30607, 30689, 30670, 30695)}
     for f in set(portals) - set(grids):
         m = topology.maps[f]
@@ -282,7 +284,7 @@ def cell_directions(point, grid):
                 exit=sum(bool(allowed(p, q)) for q in neighbors))
 
 
-def inspect_missing_occupancy(stack, npc):
+def inspect_missing_occupancy(stack, npc, client_dir=None, server_dir=None):
     """Private R1 replay candidate; never insert actors or enable transfers."""
     from tools.stoneage_map_world_region_frontier import COVERAGE, read_pinned
     import json
@@ -293,9 +295,9 @@ def inspect_missing_occupancy(stack, npc):
     graph = json.loads(read_pinned(COVERAGE))["graph"]
     rows = missing_occupancy_points(char_index(), pinned(ENEMIES, "3d827b98d00c3caa6e779f34a36d28bd70945b75"),
                                     base, stable, set(graph["reachable_floor_ids"]))
-    expanded = expansion_grids(stack, npc.parent)
-    for row in rows:
-        f, x, y = row["point"]
+    expanded = expansion_grids(stack, npc.parent, client_dir, server_dir)
+    def screen(point):
+        f, x, y = point
         p = MapPosition(f, x, y)
         if f in base:
             m = topology.maps[f]
@@ -303,20 +305,76 @@ def inspect_missing_occupancy(stack, npc):
                 origin=MapPosition(f, *a), destination=MapPosition(f, *b)).decision.allowed
         else:
             grid = expanded[f]
-        row["static_directions"] = cell_directions(row["point"], grid)
-        row["active_source_count"] = sum(e.active and e.source == p for e in topology.legacy_warps)
-        row["active_landing_count"] = sum(e.active and e.destination == p for e in topology.legacy_warps)
+        return dict(static_directions=cell_directions(point, grid),
+                    active_source_count=sum(e.active and e.source == p for e in topology.legacy_warps),
+                    active_landing_count=sum(e.active and e.destination == p for e in topology.legacy_warps))
+
+    for row in rows:
+        row.update(screen(row["point"]))
+        if row["target"] is not None:
+            row["target_screen"] = screen(row["target"])
     return dict(schema="stoneage.map-world.missing-occupancy.r1", inputs_sha256=INPUT_SHA,
                 rows=rows, static_only=True, dynamic_occupancy_verified=False,
                 battle_executed=False, new_active_edges=0, actual_arrivals=[])
 
 
+PRESERVED_ARCHIVE_SHA = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+
+
+def from_extracted_archive(bundle, client, npc, server, setup, mapset, adrn):
+    """Distinct source replay: the workflow extracts the hash-pinned archive.
+
+    The prior ZIP is not reconstructed or asserted byte-identical. Check the
+    existing derived frontier independently before emitting new observations.
+    """
+    from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
+    from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+    h = sha256()
+    with bundle.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            h.update(block)
+    require(h.hexdigest() == PRESERVED_ARCHIVE_SHA, "preservation archive identity")
+
+    def no_player(*args):
+        raise ValueError("analysis cannot create a player")
+
+    stack = Recovered25LocalRuntimeStack.from_verified_bundle(
+        profile=load_runtime_bootstrap_file(ROOT.parents[1] / "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json"),
+        player_state_factory=no_player, client_dat_dir=client, npc_dir=npc, setup=setup,
+        server_map_root=server, mapset_path=mapset, client_adrn_path=adrn)
+    require(len(stack.world_adapter.topology.maps) == 826, "wrong map profile")
+    # The old schema included a ZIP identity. Compare only the derived fields,
+    # not that field; never assert the ZIP was present.
+    import json
+    actual = inspect(stack, npc, client, server)
+    expected = json.loads(RECEIPT.read_bytes())
+    actual.pop("inputs_sha256")
+    expected.pop("inputs_sha256")
+    require(json.loads(json.dumps(actual)) == expected, "prior frontier result drift")
+    report = inspect_missing_occupancy(stack, npc, client, server)
+    report.pop("inputs_sha256")
+    report.update(source_archive_sha256=PRESERVED_ARCHIVE_SHA,
+                  source_mode="WORKFLOW_EXTRACTED_ARCHIVE", prior_frontier_derived_match=True,
+                  private_r1_zip_replayed=False)
+    return report
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inputs-zip", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--inputs-zip", type=Path)
+    source.add_argument("--bundle", type=Path)
+    for key in ("client", "npc", "server", "setup", "mapset", "adrn"):
+        parser.add_argument("--" + key, type=Path)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--missing-occupancy", action="store_true", help="read-only missing point collision probe")
     args = parser.parse_args()
+    if args.bundle is not None:
+        require(args.missing_occupancy and not args.verify, "archive mode is read-only missing occupancy")
+        paths = [getattr(args, k) for k in ("client", "npc", "server", "setup", "mapset", "adrn")]
+        require(all(p is not None for p in paths), "all extracted source paths required")
+        print(serialize(from_extracted_archive(args.bundle, *paths)), end="")
+        raise SystemExit(0)
     if args.missing_occupancy:
         require(not args.verify, "no accepted missing-occupancy receipt yet")
         print(serialize(with_inputs(args.inputs_zip, inspect_missing_occupancy)), end="")

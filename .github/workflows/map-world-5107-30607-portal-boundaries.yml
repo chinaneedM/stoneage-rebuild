@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_5107_30607_portal_boundaries.py'
+      - 'tools/stoneage_map_world_enemy_frontier.py'
+      - 'tests/test_stoneage_map_world_enemy_frontier.py'
       - 'tests/test_stoneage_map_world_5107_30607_portal_boundaries.py'
       - '.github/workflows/map-world-5107-30607-portal-boundaries.yml'
 permissions:
@@ -85,3 +87,4 @@ jobs:
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           test -n "$N"; test -n "$C"
           python -m tools.stoneage_map_world_5107_30607_portal_boundaries --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"
+          python -m tools.stoneage_map_world_enemy_frontier --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --missing-occupancy
