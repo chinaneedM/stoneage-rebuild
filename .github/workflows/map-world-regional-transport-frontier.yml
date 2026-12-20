@@ -3,6 +3,15 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_enemy_frontier.py'
+      - 'tests/test_stoneage_map_world_enemy_frontier.py'
+      - 'tools/stoneage_npcenemy_usage_probe.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-ENEMY-FRONTIER-20261220.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-1067-STACK-CI-20261219.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-CLASSIC-FRONTIER-SOURCE-BINDINGS-CI-20261220.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-TWENTY-VISUAL-CI-20261219.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-EXACT-PAIR-EXTENSION-CI-20261219.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-DIRECTED-COVERAGE-R7.json'
       - 'tools/stoneage_map_world_event40_access.py'
       - 'tests/test_stoneage_map_world_event40_access.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-EVENT40-ACCESS-20261220.json'
@@ -53,4 +62,6 @@ jobs:
       - run: python -m unittest tests.test_stoneage_map_world_access_evidence tests.test_stoneage_map_world_gate_orientation
       - name: Check event 40 source joins and ordinary exits without private inputs
         run: python -m unittest tests.test_stoneage_map_world_event40_access
+      - name: Cross-check candidate NPCEnemy map destinations
+        run: python -m unittest tests.test_stoneage_map_world_enemy_frontier
       - run: python -m tools.stoneage_map_world_regional_transport_frontier

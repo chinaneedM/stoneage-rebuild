@@ -44,18 +44,31 @@ def enemy_rows(chars, catalog):
     """Join exact CREATE blocks, templates and arguments, including repeated files."""
     refs = [r for r in catalog["create_refs"] if r[0] in ("200/sb_fusi.create", "300/sb_sinku.create")]
     require(len(refs) == len({tuple(r[:2]) for r in refs}) == 7, "enemy placement scope")
+    for row, template, a in catalog_join(chars, catalog, refs):
+        require(row[8] and row[8][2:] == [1, 1], "expected single-cell center")
+        yield row, template, a
+
+
+def catalog_join(chars, catalog, refs):
     for ref in refs:
         create, ordinal, block, floor, template, t_index, t_hash, arg, digest = ref
         row, = (r for r in chars["create_rows"] if r[:2] == [create, ordinal])
         t, = (r for r in chars["template_rows"] if r[:2] == [template, t_index])
         a, = (r for r in catalog["argument_files"] if r[0] == arg)
         require(row[4:6] == [block, floor] and row[13] == [[template, t_index]]
-                and t[2:5] == [t_hash, row[11], "NPCEnemy"] and row[8][2:] == [1, 1]
+                and t[2:5] == [t_hash, row[11], "NPCEnemy"]
                 and row[15] == [[arg, "EXACT_SAME_NPC_SUBTREE_PATH", digest]] and a[1] == digest,
                 "enemy identity drift")
         require(all(x is None for x in a[10:13]) or all(type(x) is int for x in a[10:13]),
                 "partial enemy destination")
         yield row, template, a
+
+
+def verify_argument(npc, a):
+    fields = merge_file(npc / a[0])
+    for i, key in enumerate((b"dieact", b"entype", b"onebattle", b"warpfl", b"warpx", b"warpy"), 7):
+        require(exact_field(fields, key) == (None if a[i] is None else str(a[i]).encode()),
+                "enemy field drift")
 
 
 def verify_enemies(npc, manifest):
@@ -75,10 +88,7 @@ def verify_enemies(npc, manifest):
                 and [int(v) for k, v in block if k == b"floorid"] == [row[5]]
                 and [v for k, v in block if k == b"enemy"] == [(row[11] + "|file:" + a[0]).encode()]
                 and files[a[0]] == a[1], "CREATE or argument drift")
-        fields = merge_file(npc / a[0])
-        for i, key in enumerate((b"dieact", b"entype", b"onebattle", b"warpfl", b"warpx", b"warpy"), 7):
-            require(exact_field(fields, key) == (None if a[i] is None else str(a[i]).encode()),
-                    "enemy field drift")
+        verify_argument(npc, a)
         actor, = (r for r in manifest.seedable_rows if r.functionset == "NPCEnemy"
                   and r.position == MapPosition(*point))
         enemies.append(dict(point=point, placement=actor.placement_id, argument=a[0],
@@ -289,7 +299,7 @@ def inspect(stack, npc):
                 actual_arrivals=[], native_execution_verified=False)
 
 
-def run(path):
+def with_inputs(path, check):
     data = path.read_bytes()
     require(sha256(data).hexdigest() == INPUT_SHA, "private input identity")
 
@@ -305,7 +315,11 @@ def run(path):
             setup=root / "setup.cf", server_map_root=root / "server-map",
             mapset_path=root / "mapset.txt", client_adrn_path=root / "adrn_15.bin")
         require(len(stack.world_adapter.topology.maps) == 826, "wrong map profile")
-        return inspect(stack, root / "npc")
+        return check(stack, root / "npc")
+
+
+def run(path):
+    return with_inputs(path, inspect)
 
 
 def serialize(report):

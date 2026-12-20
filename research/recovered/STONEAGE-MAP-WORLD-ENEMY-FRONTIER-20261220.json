@@ -1,0 +1,162 @@
+{
+  "actual_arrivals": [],
+  "battle_executed": false,
+  "census": {
+    "arguments": 260,
+    "counts": {
+      "custom_held": 1,
+      "from_expansion": 1,
+      "new_format_held": 1,
+      "no_transfer_action": 29,
+      "same_floor": 229,
+      "to_expansion": 1,
+      "within_base": 17
+    },
+    "crossings": [
+      {
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "direction": "to_expansion",
+        "onebattle": 1,
+        "ordinal": 3,
+        "point": [30605, 7, 9],
+        "script": "king/event69_5.arg",
+        "target": [30607, 7, 11]
+      },
+      {
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "direction": "from_expansion",
+        "onebattle": 1,
+        "ordinal": 20,
+        "point": [30689, 46, 29],
+        "script": "king/event69_23.arg",
+        "target": [30670, 15, 9]
+      }
+    ],
+    "placements": 279
+  },
+  "dynamic_occupancy_verified": false,
+  "events_evaluated": false,
+  "inputs_sha256": "887403e939b555a13c1d5633de6730126b6b98574fa517691d155f36e82a1b90",
+  "native_warp_verified": false,
+  "new_active_edges": 0,
+  "player_created": false,
+  "schema": "stoneage.map-world.enemy-frontier.r1",
+  "segments": [
+    {
+      "approach": {
+        "local_steps": 14,
+        "stand": [6, 10],
+        "steps": 14,
+        "transfers": []
+      },
+      "goal": [30605, 7, 9],
+      "landings": 1,
+      "origin": [30605, 7, 24],
+      "portal_sources": 1,
+      "static_entry_directions": 3
+    },
+    {
+      "approach": {
+        "local_steps": 1,
+        "stand": [6, 10],
+        "steps": 1,
+        "transfers": []
+      },
+      "exit": {
+        "candidate_only": true,
+        "destination": [30604, 20, 53],
+        "source": [7, 24],
+        "steps": 14
+      },
+      "goal": [30607, 7, 9],
+      "landings": 1,
+      "origin": [30607, 7, 11],
+      "portal_sources": 1,
+      "static_entry_directions": 8
+    },
+    {
+      "approach": {
+        "local_steps": 3,
+        "stand": [45, 28],
+        "steps": 85,
+        "transfers": [
+          {
+            "source": [19, 34],
+            "steps": 11,
+            "target": [30689, 28, 11]
+          },
+          {
+            "source": [33, 10],
+            "steps": 10,
+            "target": [30689, 35, 26]
+          },
+          {
+            "source": [35, 24],
+            "steps": 2,
+            "target": [30689, 23, 51]
+          },
+          {
+            "source": [29, 42],
+            "steps": 12,
+            "target": [30689, 43, 49]
+          },
+          {
+            "source": [50, 42],
+            "steps": 14,
+            "target": [30689, 19, 38]
+          },
+          {
+            "source": [12, 46],
+            "steps": 17,
+            "target": [30689, 37, 19]
+          },
+          {
+            "source": [44, 19],
+            "steps": 16,
+            "target": [30689, 42, 29]
+          }
+        ]
+      },
+      "goal": [30689, 46, 29],
+      "landings": 26,
+      "origin": [30689, 12, 34],
+      "portal_sources": 32,
+      "static_entry_directions": 8
+    },
+    {
+      "approach": {
+        "local_steps": 3,
+        "stand": [14, 6],
+        "steps": 3,
+        "transfers": []
+      },
+      "exit": {
+        "candidate_only": false,
+        "destination": [30695, 41, 27],
+        "source": [15, 29],
+        "steps": 23
+      },
+      "goal": [30670, 15, 5],
+      "landings": 1,
+      "origin": [30670, 15, 9],
+      "portal_sources": 1,
+      "static_entry_directions": 8
+    },
+    {
+      "approach": {
+        "local_steps": 11,
+        "stand": [31, 16],
+        "steps": 11,
+        "transfers": []
+      },
+      "goal": [30695, 31, 15],
+      "landings": 1,
+      "origin": [30695, 41, 27],
+      "portal_sources": 1,
+      "static_entry_directions": 4
+    }
+  ],
+  "static_only": true
+}
