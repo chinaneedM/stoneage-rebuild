@@ -20,6 +20,9 @@ CENTER_BLOB = "e064013b5815fd2e47878f11ca3cef440752da7c"
 def digest(raw):
     return sha256(raw).hexdigest()
 
+def header_name(raw):
+    return raw[8:40].split(bytes(1),1)[0]
+
 def name_binding(records):
     exact = [r for r in records if r["relation"] in ("EXACT_SERVER_PAYLOAD", "EXACT_TWO_PLANES")]
     if not exact:
@@ -64,7 +67,7 @@ def audit(client, server):
                     indexed[floor].append((name,sha,None,None))
             continue
         if parsed.floor_id in rows:
-            indexed[parsed.floor_id].append((name,sha,parsed,raw[8:40].split(b"\\0",1)[0]))
+            indexed[parsed.floor_id].append((name,sha,parsed,header_name(raw)))
     result = []
     for floor,frame in sorted(frames.items()):
         kind,token = frame["layout"].split("/",1)
