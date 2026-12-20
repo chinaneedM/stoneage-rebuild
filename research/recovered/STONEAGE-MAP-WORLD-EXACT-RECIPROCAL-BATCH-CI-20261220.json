@@ -1,0 +1,3854 @@
+{
+  "schema": "stoneage.map-world.exact-reciprocal-batch-receipt.r1",
+  "pr": 1123,
+  "source_head": "a82f7969fd363ccc30d444086c5c5425cbfcc68e",
+  "source_tree": "e203f8a17acb6fa6d6ad59dadeca746985cf3143",
+  "main_merge": "e96d733179bd7c6044067c2bec1b194bce7310bf",
+  "run_id": 50644392079,
+  "job_id": 156271572959,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "floor_count": 15,
+    "floor_pairs": 10,
+    "new_active_edges": 0,
+    "original_deployment_verified": false,
+    "points": [
+      {
+        "inward": 8,
+        "outward": 4,
+        "point": [
+          7105,
+          17,
+          12
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              12
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              17,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              17,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              11
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 4,
+        "point": [
+          7105,
+          17,
+          13
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              17,
+              14
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              17,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              14
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              14
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              12
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              12
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 3,
+        "point": [
+          7105,
+          26,
+          26
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              26
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              25,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              26,
+              27
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              26,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              27
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              25,
+              27
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              25,
+              25
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 3,
+        "point": [
+          7105,
+          26,
+          27
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              27
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              25,
+              27
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              26,
+              28
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              26,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              28
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              25,
+              28
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              26
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              25,
+              26
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 4,
+        "point": [
+          7105,
+          28,
+          11
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              11
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              10
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              12
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              10
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              10
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 4,
+        "point": [
+          7105,
+          28,
+          12
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              12
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              11
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              11
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 5,
+        "point": [
+          7111,
+          9,
+          14
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              14
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              14
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              15
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              15
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              15
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              13
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 4,
+        "point": [
+          7111,
+          9,
+          25
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              24
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 4,
+        "point": [
+          7111,
+          10,
+          14
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              14
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              14
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              15
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              15
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              15
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              13
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 4,
+        "point": [
+          7111,
+          10,
+          25
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              26
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              24
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 5,
+        "point": [
+          7111,
+          28,
+          12
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              27,
+              11
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 3,
+        "point": [
+          7111,
+          29,
+          12
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              30,
+              12
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              29,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              30,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              30,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              28,
+              11
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 3,
+        "point": [
+          7116,
+          6,
+          14
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              7,
+              14
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              5,
+              14
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              6,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              7,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              5,
+              13
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7116,
+          7,
+          14
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              14
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              6,
+              14
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              7,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              6,
+              13
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7117,
+          0,
+          11
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              11
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              10
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              10
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7117,
+          0,
+          12
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              13
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              11
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              11
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7119,
+          17,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              17,
+              23
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              23
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              16,
+              23
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7119,
+          18,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              17,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              23
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              23
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              17,
+              23
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7120,
+          0,
+          9
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              9
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              10
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              8
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              10
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              8
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7120,
+          0,
+          10
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              10
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              11
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              9
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              11
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              9
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7121,
+          4,
+          9
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              5,
+              9
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              3,
+              9
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              4,
+              8
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              5,
+              8
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              3,
+              8
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7121,
+          5,
+          9
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              6,
+              9
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              4,
+              9
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              5,
+              8
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              6,
+              8
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              4,
+              8
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7129,
+          0,
+          19
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              19
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              20
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              18
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              20
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              18
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          7129,
+          0,
+          20
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              20
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              21
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              19
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              21
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              19
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 3,
+        "point": [
+          8030,
+          55,
+          44
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              56,
+              44
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              54,
+              44
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              55,
+              45
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              55,
+              43
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              56,
+              45
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              54,
+              45
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              56,
+              43
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              54,
+              43
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 5,
+        "point": [
+          8030,
+          55,
+          45
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              56,
+              45
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              54,
+              45
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              55,
+              46
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              55,
+              44
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              56,
+              46
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              54,
+              46
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              56,
+              44
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              54,
+              44
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          8033,
+          0,
+          5
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              5
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              6
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              4
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              6
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              4
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 5,
+        "outward": 4,
+        "point": [
+          8033,
+          0,
+          6
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              6
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              7
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              0,
+              5
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              7
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              1,
+              5
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 8,
+        "point": [
+          60064,
+          9,
+          6
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              6
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              6
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              7
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              5
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              7
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              7
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              5
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              8,
+              5
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 8,
+        "point": [
+          60065,
+          10,
+          12
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              12
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              10,
+              11
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              13
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              11,
+              11
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              9,
+              11
+            ],
+            "outward": true
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60072,
+          19,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              23
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60072,
+          44,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              23
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60072,
+          44,
+          72
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              72
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              72
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              73
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              71
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60072,
+          69,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              23
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60072,
+          69,
+          48
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              48
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              48
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              49
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              47
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          19,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              23
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          19,
+          48
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              48
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              48
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              49
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              47
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          19,
+          72
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              72
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              72
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              73
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              71
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          44,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              23
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          44,
+          72
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              72
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              72
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              44,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              73
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              45,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              43,
+              71
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          69,
+          24
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              24
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              24
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              25
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              25
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              23
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              23
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          69,
+          48
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              48
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              48
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              49
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              47
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60073,
+          69,
+          72
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              72
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              72
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              73
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              71
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60074,
+          19,
+          48
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              48
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              48
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              49
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              49
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              47
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              47
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60074,
+          19,
+          72
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              72
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              72
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              19,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              73
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              20,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              18,
+              71
+            ],
+            "outward": false
+          }
+        ]
+      },
+      {
+        "inward": 8,
+        "outward": 2,
+        "point": [
+          60074,
+          69,
+          72
+        ],
+        "steps": [
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              72
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              72
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              69,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              73
+            ],
+            "outward": true
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              73
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              70,
+              71
+            ],
+            "outward": false
+          },
+          {
+            "inward": true,
+            "neighbor": [
+              68,
+              71
+            ],
+            "outward": false
+          }
+        ]
+      }
+    ],
+    "reciprocal_pairs": 23,
+    "records": [
+      {
+        "destination": [
+          7120,
+          0,
+          9
+        ],
+        "guide_candidate": false,
+        "line": 947,
+        "origin": [
+          7105,
+          28,
+          11
+        ],
+        "reverse_line": 948
+      },
+      {
+        "destination": [
+          7105,
+          28,
+          11
+        ],
+        "guide_candidate": false,
+        "line": 948,
+        "origin": [
+          7120,
+          0,
+          9
+        ],
+        "reverse_line": 947
+      },
+      {
+        "destination": [
+          7120,
+          0,
+          10
+        ],
+        "guide_candidate": false,
+        "line": 949,
+        "origin": [
+          7105,
+          28,
+          12
+        ],
+        "reverse_line": 950
+      },
+      {
+        "destination": [
+          7105,
+          28,
+          12
+        ],
+        "guide_candidate": false,
+        "line": 950,
+        "origin": [
+          7120,
+          0,
+          10
+        ],
+        "reverse_line": 949
+      },
+      {
+        "destination": [
+          7117,
+          0,
+          11
+        ],
+        "guide_candidate": false,
+        "line": 951,
+        "origin": [
+          7105,
+          17,
+          12
+        ],
+        "reverse_line": 952
+      },
+      {
+        "destination": [
+          7105,
+          17,
+          12
+        ],
+        "guide_candidate": false,
+        "line": 952,
+        "origin": [
+          7117,
+          0,
+          11
+        ],
+        "reverse_line": 951
+      },
+      {
+        "destination": [
+          7117,
+          0,
+          12
+        ],
+        "guide_candidate": true,
+        "line": 953,
+        "origin": [
+          7105,
+          17,
+          13
+        ],
+        "reverse_line": 954
+      },
+      {
+        "destination": [
+          7105,
+          17,
+          13
+        ],
+        "guide_candidate": true,
+        "line": 954,
+        "origin": [
+          7117,
+          0,
+          12
+        ],
+        "reverse_line": 953
+      },
+      {
+        "destination": [
+          7119,
+          17,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 955,
+        "origin": [
+          7111,
+          28,
+          12
+        ],
+        "reverse_line": 956
+      },
+      {
+        "destination": [
+          7111,
+          28,
+          12
+        ],
+        "guide_candidate": false,
+        "line": 956,
+        "origin": [
+          7119,
+          17,
+          24
+        ],
+        "reverse_line": 955
+      },
+      {
+        "destination": [
+          7119,
+          18,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 957,
+        "origin": [
+          7111,
+          29,
+          12
+        ],
+        "reverse_line": 958
+      },
+      {
+        "destination": [
+          7111,
+          29,
+          12
+        ],
+        "guide_candidate": false,
+        "line": 958,
+        "origin": [
+          7119,
+          18,
+          24
+        ],
+        "reverse_line": 957
+      },
+      {
+        "destination": [
+          7121,
+          4,
+          9
+        ],
+        "guide_candidate": true,
+        "line": 963,
+        "origin": [
+          7111,
+          9,
+          25
+        ],
+        "reverse_line": 964
+      },
+      {
+        "destination": [
+          7111,
+          9,
+          25
+        ],
+        "guide_candidate": true,
+        "line": 964,
+        "origin": [
+          7121,
+          4,
+          9
+        ],
+        "reverse_line": 963
+      },
+      {
+        "destination": [
+          7121,
+          5,
+          9
+        ],
+        "guide_candidate": false,
+        "line": 965,
+        "origin": [
+          7111,
+          10,
+          25
+        ],
+        "reverse_line": 966
+      },
+      {
+        "destination": [
+          7111,
+          10,
+          25
+        ],
+        "guide_candidate": false,
+        "line": 966,
+        "origin": [
+          7121,
+          5,
+          9
+        ],
+        "reverse_line": 965
+      },
+      {
+        "destination": [
+          7116,
+          6,
+          14
+        ],
+        "guide_candidate": false,
+        "line": 967,
+        "origin": [
+          7111,
+          9,
+          14
+        ],
+        "reverse_line": 968
+      },
+      {
+        "destination": [
+          7111,
+          9,
+          14
+        ],
+        "guide_candidate": false,
+        "line": 968,
+        "origin": [
+          7116,
+          6,
+          14
+        ],
+        "reverse_line": 967
+      },
+      {
+        "destination": [
+          7116,
+          7,
+          14
+        ],
+        "guide_candidate": false,
+        "line": 969,
+        "origin": [
+          7111,
+          10,
+          14
+        ],
+        "reverse_line": 970
+      },
+      {
+        "destination": [
+          7111,
+          10,
+          14
+        ],
+        "guide_candidate": false,
+        "line": 970,
+        "origin": [
+          7116,
+          7,
+          14
+        ],
+        "reverse_line": 969
+      },
+      {
+        "destination": [
+          7129,
+          0,
+          19
+        ],
+        "guide_candidate": true,
+        "line": 995,
+        "origin": [
+          7105,
+          26,
+          26
+        ],
+        "reverse_line": 996
+      },
+      {
+        "destination": [
+          7105,
+          26,
+          26
+        ],
+        "guide_candidate": true,
+        "line": 996,
+        "origin": [
+          7129,
+          0,
+          19
+        ],
+        "reverse_line": 995
+      },
+      {
+        "destination": [
+          7129,
+          0,
+          20
+        ],
+        "guide_candidate": false,
+        "line": 997,
+        "origin": [
+          7105,
+          26,
+          27
+        ],
+        "reverse_line": 998
+      },
+      {
+        "destination": [
+          7105,
+          26,
+          27
+        ],
+        "guide_candidate": false,
+        "line": 998,
+        "origin": [
+          7129,
+          0,
+          20
+        ],
+        "reverse_line": 997
+      },
+      {
+        "destination": [
+          60065,
+          10,
+          12
+        ],
+        "guide_candidate": false,
+        "line": 1427,
+        "origin": [
+          60064,
+          9,
+          6
+        ],
+        "reverse_line": 1428
+      },
+      {
+        "destination": [
+          60064,
+          9,
+          6
+        ],
+        "guide_candidate": false,
+        "line": 1428,
+        "origin": [
+          60065,
+          10,
+          12
+        ],
+        "reverse_line": 1427
+      },
+      {
+        "destination": [
+          60073,
+          69,
+          48
+        ],
+        "guide_candidate": false,
+        "line": 1469,
+        "origin": [
+          60072,
+          69,
+          48
+        ],
+        "reverse_line": 1470
+      },
+      {
+        "destination": [
+          60072,
+          69,
+          48
+        ],
+        "guide_candidate": false,
+        "line": 1470,
+        "origin": [
+          60073,
+          69,
+          48
+        ],
+        "reverse_line": 1469
+      },
+      {
+        "destination": [
+          60072,
+          69,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 1473,
+        "origin": [
+          60073,
+          69,
+          24
+        ],
+        "reverse_line": 1474
+      },
+      {
+        "destination": [
+          60073,
+          69,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 1474,
+        "origin": [
+          60072,
+          69,
+          24
+        ],
+        "reverse_line": 1473
+      },
+      {
+        "destination": [
+          60073,
+          44,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 1477,
+        "origin": [
+          60072,
+          44,
+          24
+        ],
+        "reverse_line": 1478
+      },
+      {
+        "destination": [
+          60072,
+          44,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 1478,
+        "origin": [
+          60073,
+          44,
+          24
+        ],
+        "reverse_line": 1477
+      },
+      {
+        "destination": [
+          60072,
+          19,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 1481,
+        "origin": [
+          60073,
+          19,
+          24
+        ],
+        "reverse_line": 1482
+      },
+      {
+        "destination": [
+          60073,
+          19,
+          24
+        ],
+        "guide_candidate": false,
+        "line": 1482,
+        "origin": [
+          60072,
+          19,
+          24
+        ],
+        "reverse_line": 1481
+      },
+      {
+        "destination": [
+          60073,
+          44,
+          72
+        ],
+        "guide_candidate": false,
+        "line": 1489,
+        "origin": [
+          60072,
+          44,
+          72
+        ],
+        "reverse_line": 1490
+      },
+      {
+        "destination": [
+          60072,
+          44,
+          72
+        ],
+        "guide_candidate": false,
+        "line": 1490,
+        "origin": [
+          60073,
+          44,
+          72
+        ],
+        "reverse_line": 1489
+      },
+      {
+        "destination": [
+          60074,
+          69,
+          72
+        ],
+        "guide_candidate": false,
+        "line": 1493,
+        "origin": [
+          60073,
+          69,
+          72
+        ],
+        "reverse_line": 1494
+      },
+      {
+        "destination": [
+          60073,
+          69,
+          72
+        ],
+        "guide_candidate": false,
+        "line": 1494,
+        "origin": [
+          60074,
+          69,
+          72
+        ],
+        "reverse_line": 1493
+      },
+      {
+        "destination": [
+          60073,
+          19,
+          72
+        ],
+        "guide_candidate": false,
+        "line": 1499,
+        "origin": [
+          60074,
+          19,
+          72
+        ],
+        "reverse_line": 1500
+      },
+      {
+        "destination": [
+          60074,
+          19,
+          72
+        ],
+        "guide_candidate": false,
+        "line": 1500,
+        "origin": [
+          60073,
+          19,
+          72
+        ],
+        "reverse_line": 1499
+      },
+      {
+        "destination": [
+          60074,
+          19,
+          48
+        ],
+        "guide_candidate": false,
+        "line": 1503,
+        "origin": [
+          60073,
+          19,
+          48
+        ],
+        "reverse_line": 1504
+      },
+      {
+        "destination": [
+          60073,
+          19,
+          48
+        ],
+        "guide_candidate": false,
+        "line": 1504,
+        "origin": [
+          60074,
+          19,
+          48
+        ],
+        "reverse_line": 1503
+      },
+      {
+        "destination": [
+          8033,
+          0,
+          5
+        ],
+        "guide_candidate": false,
+        "line": 1783,
+        "origin": [
+          8030,
+          55,
+          44
+        ],
+        "reverse_line": 1784
+      },
+      {
+        "destination": [
+          8030,
+          55,
+          44
+        ],
+        "guide_candidate": false,
+        "line": 1784,
+        "origin": [
+          8033,
+          0,
+          5
+        ],
+        "reverse_line": 1783
+      },
+      {
+        "destination": [
+          8033,
+          0,
+          6
+        ],
+        "guide_candidate": false,
+        "line": 1785,
+        "origin": [
+          8030,
+          55,
+          45
+        ],
+        "reverse_line": 1786
+      },
+      {
+        "destination": [
+          8030,
+          55,
+          45
+        ],
+        "guide_candidate": false,
+        "line": 1786,
+        "origin": [
+          8033,
+          0,
+          6
+        ],
+        "reverse_line": 1785
+      }
+    ],
+    "save_created": false,
+    "schema": "stoneage.map-world.exact-reciprocal-batch.r1",
+    "static_both_endpoints_usable_pairs": [
+      947,
+      949,
+      951,
+      953,
+      955,
+      957,
+      963,
+      965,
+      967,
+      969,
+      995,
+      997,
+      1427,
+      1469,
+      1473,
+      1477,
+      1481,
+      1489,
+      1493,
+      1499,
+      1503,
+      1783,
+      1785
+    ],
+    "static_reconstructed_collision_only": true
+  }
+}
