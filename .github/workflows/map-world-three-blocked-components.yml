@@ -3,6 +3,10 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_conditional_components.py'
+      - 'tests/test_stoneage_map_world_conditional_components.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-QUIZ-JANKEN-AND-20301-COLLISION-20261218.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-BLOCKED-ORDINARY-FRONTIER-CI-20261220.json'
       - 'tools/stoneage_map_world_three_blocked_components.py'
       - 'tests/test_stoneage_map_world_three_blocked_components.py'
       - '.github/workflows/map-world-three-blocked-components.yml'
@@ -17,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
-      - run: python -m unittest tests.test_stoneage_map_world_three_blocked_components
+      - run: python -m unittest tests.test_stoneage_map_world_three_blocked_components tests.test_stoneage_map_world_conditional_components
       - run: sudo apt-get update && sudo apt-get install -y unar msitools
       - name: Recover verified preservation bundle
         run: |
