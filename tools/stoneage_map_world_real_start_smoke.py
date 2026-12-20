@@ -780,6 +780,7 @@ def main():
     parser.add_argument("--shop-allow-index", action="store_true", help="allow old bundle numeric-only check")
     parser.add_argument("--shop-tk", action="store_true", help="exercise a real Tk click on the counter")
     parser.add_argument("--floor40-carrier",type=Path,help="isolated CI-only first ingress from freshly reached ordinary origins")
+    parser.add_argument("--gate-prerequisites", action="store_true", help="verify original issuer sites and held map anchors")
     parser.add_argument("--blocked-gate-walk", action="store_true", help="replay blocked approaches and the ordinary 20301 return")
     parser.add_argument("--floor6000-ordinary-continuations",action="store_true",help="replay ordinary exits from real 6000 arrival")
     parser.add_argument("--floor40-pair-reference",action="store_true",help="isolated reciprocal landing reference; not default game")
@@ -788,6 +789,7 @@ def main():
     parser.add_argument("--air-passenger-carrier",type=Path,help="isolated passenger route reference")
     a=parser.parse_args()
     require(a.air_passenger_carrier is None or a.chatroom_roundtrips,"passenger reference requires actual approaches")
+    require(not a.gate_prerequisites or a.chatroom_roundtrips, "gate origins require the existing reference saves")
     require(not a.floor6000_ordinary_continuations or a.floor40_pair_reference,"continuations require real reciprocal landing")
     require(not a.floor40_pair_reference or a.floor40_carrier is not None,"pair reference requires carrier")
     require(not a.floor40_regional_ingress or a.floor40_carrier is not None,"regional ingress requires isolated carrier")
@@ -1243,6 +1245,10 @@ def main():
             require(verified<=ordinary,"ordinary arrival outside graph")
             retained["unverified_ordinary_floor_ids"]=sorted(ordinary-verified)
             stage("directed_retained_origins_complete")
+            if a.gate_prerequisites:
+                from tools.stoneage_map_world_gate_prerequisites import verify as verify_prerequisites
+                retained["gate_prerequisites"] = verify_prerequisites(reopened, facade, a.npc_dir, retained)
+                stage("gate_prerequisites_complete")
             if a.blocked_gate_walk:
                 from tools.stoneage_map_world_blocked_gate_walk import verify as verify_gates
                 retained["blocked_gate_walk"] = verify_gates(
