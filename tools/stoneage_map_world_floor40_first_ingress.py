@@ -78,7 +78,7 @@ def admit_two(adapter,npc,*,include_regional=False,include_pair=False):
     return candidate
 
 
-def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=False,include_pair=False):
+def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=False,include_pair=False,continue_6000=False):
     from tools.stoneage_map_world_947_stack_candidate import run
     blocked={MapPosition(f,x,y) for f,x,y,*_ in FLOOR40_SITES}
     adjacent=[]
@@ -130,6 +130,9 @@ def verify(a,base,independent,carrier,*,paid_returns=False,include_regional=Fals
         if include_pair:
             from tools.stoneage_map_world_floor40_6000_pair import verify_pair
             result["pair_reference"]=verify_pair(facade,facade_from_stack(stack,a),arrival_keys)
+            if continue_6000:
+                from tools.stoneage_map_world_6000_ordinary_continuations import verify_continuations
+                result["ordinary_continuations"]=verify_continuations(facade,facade_from_stack(stack,a))
         return result
     result=run(carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,a.mapset,a.client_adrn,
                include_five=True,include_server=True,include_residual_server=True,
