@@ -1,0 +1,1267 @@
+{
+  "schema": "stoneage.map-world.later-reciprocal-runtime-receipt.r1",
+  "pr": 1124,
+  "source_head": "885c9792e92139fd97e8a9d16a2c2558cce2a609",
+  "source_tree": "8582bfbb0ca50e7465b7349ec6566059caaef19b",
+  "main_merge": "4e87ea022dd6994ebc7ce4f4262afc5da58dc6b8",
+  "run_id": 50645394609,
+  "job_id": 156274725877,
+  "checks_passed": 5,
+  "result": {
+    "actual_arrivals": [],
+    "legitimate_external_ingress_verified": false,
+    "new_active_edges": 0,
+    "original_deployment_verified": false,
+    "original_native_execution_verified": false,
+    "production_topology_changed": false,
+    "roundtrips": 46,
+    "rows": [
+      {
+        "destination": [
+          7120,
+          0,
+          9
+        ],
+        "independent_return_replay": true,
+        "line": 947,
+        "origin": [
+          7105,
+          28,
+          11
+        ],
+        "seed": [
+          7105,
+          29,
+          11
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7120,
+          1,
+          9
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          28,
+          11
+        ],
+        "independent_return_replay": true,
+        "line": 948,
+        "origin": [
+          7120,
+          0,
+          9
+        ],
+        "seed": [
+          7120,
+          1,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          27,
+          11
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7120,
+          0,
+          10
+        ],
+        "independent_return_replay": true,
+        "line": 949,
+        "origin": [
+          7105,
+          28,
+          12
+        ],
+        "seed": [
+          7105,
+          29,
+          12
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7120,
+          1,
+          10
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          28,
+          12
+        ],
+        "independent_return_replay": true,
+        "line": 950,
+        "origin": [
+          7120,
+          0,
+          10
+        ],
+        "seed": [
+          7120,
+          1,
+          10
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          27,
+          12
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7117,
+          0,
+          11
+        ],
+        "independent_return_replay": true,
+        "line": 951,
+        "origin": [
+          7105,
+          17,
+          12
+        ],
+        "seed": [
+          7105,
+          18,
+          12
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7117,
+          1,
+          11
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          17,
+          12
+        ],
+        "independent_return_replay": true,
+        "line": 952,
+        "origin": [
+          7117,
+          0,
+          11
+        ],
+        "seed": [
+          7117,
+          1,
+          11
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          16,
+          12
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7117,
+          0,
+          12
+        ],
+        "independent_return_replay": true,
+        "line": 953,
+        "origin": [
+          7105,
+          17,
+          13
+        ],
+        "seed": [
+          7105,
+          18,
+          13
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7117,
+          1,
+          12
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          17,
+          13
+        ],
+        "independent_return_replay": true,
+        "line": 954,
+        "origin": [
+          7117,
+          0,
+          12
+        ],
+        "seed": [
+          7117,
+          1,
+          12
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          16,
+          13
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7119,
+          17,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 955,
+        "origin": [
+          7111,
+          28,
+          12
+        ],
+        "seed": [
+          7111,
+          27,
+          12
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7119,
+          17,
+          23
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          28,
+          12
+        ],
+        "independent_return_replay": true,
+        "line": 956,
+        "origin": [
+          7119,
+          17,
+          24
+        ],
+        "seed": [
+          7119,
+          16,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          27,
+          12
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7119,
+          18,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 957,
+        "origin": [
+          7111,
+          29,
+          12
+        ],
+        "seed": [
+          7111,
+          30,
+          12
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7119,
+          18,
+          23
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          29,
+          12
+        ],
+        "independent_return_replay": true,
+        "line": 958,
+        "origin": [
+          7119,
+          18,
+          24
+        ],
+        "seed": [
+          7119,
+          19,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          29,
+          13
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7121,
+          4,
+          9
+        ],
+        "independent_return_replay": true,
+        "line": 963,
+        "origin": [
+          7111,
+          9,
+          25
+        ],
+        "seed": [
+          7111,
+          8,
+          25
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7121,
+          4,
+          8
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          9,
+          25
+        ],
+        "independent_return_replay": true,
+        "line": 964,
+        "origin": [
+          7121,
+          4,
+          9
+        ],
+        "seed": [
+          7121,
+          3,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          9,
+          26
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7121,
+          5,
+          9
+        ],
+        "independent_return_replay": true,
+        "line": 965,
+        "origin": [
+          7111,
+          10,
+          25
+        ],
+        "seed": [
+          7111,
+          11,
+          25
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7121,
+          5,
+          8
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          10,
+          25
+        ],
+        "independent_return_replay": true,
+        "line": 966,
+        "origin": [
+          7121,
+          5,
+          9
+        ],
+        "seed": [
+          7121,
+          6,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          10,
+          26
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7116,
+          6,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 967,
+        "origin": [
+          7111,
+          9,
+          14
+        ],
+        "seed": [
+          7111,
+          8,
+          14
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7116,
+          6,
+          13
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          9,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 968,
+        "origin": [
+          7116,
+          6,
+          14
+        ],
+        "seed": [
+          7116,
+          5,
+          14
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          8,
+          14
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7116,
+          7,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 969,
+        "origin": [
+          7111,
+          10,
+          14
+        ],
+        "seed": [
+          7111,
+          11,
+          14
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7116,
+          7,
+          13
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          10,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 970,
+        "origin": [
+          7116,
+          7,
+          14
+        ],
+        "seed": [
+          7116,
+          8,
+          14
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          10,
+          15
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7129,
+          0,
+          19
+        ],
+        "independent_return_replay": true,
+        "line": 995,
+        "origin": [
+          7105,
+          26,
+          26
+        ],
+        "seed": [
+          7105,
+          27,
+          26
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7129,
+          1,
+          19
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          26,
+          26
+        ],
+        "independent_return_replay": true,
+        "line": 996,
+        "origin": [
+          7129,
+          0,
+          19
+        ],
+        "seed": [
+          7129,
+          1,
+          19
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          25,
+          26
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7129,
+          0,
+          20
+        ],
+        "independent_return_replay": true,
+        "line": 997,
+        "origin": [
+          7105,
+          26,
+          27
+        ],
+        "seed": [
+          7105,
+          27,
+          27
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7129,
+          1,
+          20
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          26,
+          27
+        ],
+        "independent_return_replay": true,
+        "line": 998,
+        "origin": [
+          7129,
+          0,
+          20
+        ],
+        "seed": [
+          7129,
+          1,
+          20
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          25,
+          27
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60065,
+          10,
+          12
+        ],
+        "independent_return_replay": true,
+        "line": 1427,
+        "origin": [
+          60064,
+          9,
+          6
+        ],
+        "seed": [
+          60064,
+          10,
+          6
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60065,
+          11,
+          12
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60064,
+          9,
+          6
+        ],
+        "independent_return_replay": true,
+        "line": 1428,
+        "origin": [
+          60065,
+          10,
+          12
+        ],
+        "seed": [
+          60065,
+          11,
+          12
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60064,
+          10,
+          6
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          69,
+          48
+        ],
+        "independent_return_replay": true,
+        "line": 1469,
+        "origin": [
+          60072,
+          69,
+          48
+        ],
+        "seed": [
+          60072,
+          70,
+          48
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          70,
+          48
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60072,
+          69,
+          48
+        ],
+        "independent_return_replay": true,
+        "line": 1470,
+        "origin": [
+          60073,
+          69,
+          48
+        ],
+        "seed": [
+          60073,
+          70,
+          48
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60072,
+          70,
+          48
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60072,
+          69,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 1473,
+        "origin": [
+          60073,
+          69,
+          24
+        ],
+        "seed": [
+          60073,
+          70,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60072,
+          70,
+          24
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          69,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 1474,
+        "origin": [
+          60072,
+          69,
+          24
+        ],
+        "seed": [
+          60072,
+          70,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          70,
+          24
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          44,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 1477,
+        "origin": [
+          60072,
+          44,
+          24
+        ],
+        "seed": [
+          60072,
+          45,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          45,
+          24
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60072,
+          44,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 1478,
+        "origin": [
+          60073,
+          44,
+          24
+        ],
+        "seed": [
+          60073,
+          45,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60072,
+          45,
+          24
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60072,
+          19,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 1481,
+        "origin": [
+          60073,
+          19,
+          24
+        ],
+        "seed": [
+          60073,
+          20,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60072,
+          20,
+          24
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          19,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 1482,
+        "origin": [
+          60072,
+          19,
+          24
+        ],
+        "seed": [
+          60072,
+          20,
+          24
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          20,
+          24
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          44,
+          72
+        ],
+        "independent_return_replay": true,
+        "line": 1489,
+        "origin": [
+          60072,
+          44,
+          72
+        ],
+        "seed": [
+          60072,
+          45,
+          72
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          45,
+          72
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60072,
+          44,
+          72
+        ],
+        "independent_return_replay": true,
+        "line": 1490,
+        "origin": [
+          60073,
+          44,
+          72
+        ],
+        "seed": [
+          60073,
+          45,
+          72
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60072,
+          45,
+          72
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60074,
+          69,
+          72
+        ],
+        "independent_return_replay": true,
+        "line": 1493,
+        "origin": [
+          60073,
+          69,
+          72
+        ],
+        "seed": [
+          60073,
+          70,
+          72
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60074,
+          70,
+          72
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          69,
+          72
+        ],
+        "independent_return_replay": true,
+        "line": 1494,
+        "origin": [
+          60074,
+          69,
+          72
+        ],
+        "seed": [
+          60074,
+          70,
+          72
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          70,
+          72
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          19,
+          72
+        ],
+        "independent_return_replay": true,
+        "line": 1499,
+        "origin": [
+          60074,
+          19,
+          72
+        ],
+        "seed": [
+          60074,
+          20,
+          72
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          20,
+          72
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60074,
+          19,
+          72
+        ],
+        "independent_return_replay": true,
+        "line": 1500,
+        "origin": [
+          60073,
+          19,
+          72
+        ],
+        "seed": [
+          60073,
+          20,
+          72
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60074,
+          20,
+          72
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60074,
+          19,
+          48
+        ],
+        "independent_return_replay": true,
+        "line": 1503,
+        "origin": [
+          60073,
+          19,
+          48
+        ],
+        "seed": [
+          60073,
+          20,
+          48
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60074,
+          20,
+          48
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60073,
+          19,
+          48
+        ],
+        "independent_return_replay": true,
+        "line": 1504,
+        "origin": [
+          60074,
+          19,
+          48
+        ],
+        "seed": [
+          60074,
+          20,
+          48
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60073,
+          20,
+          48
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          8033,
+          0,
+          5
+        ],
+        "independent_return_replay": true,
+        "line": 1783,
+        "origin": [
+          8030,
+          55,
+          44
+        ],
+        "seed": [
+          8030,
+          56,
+          44
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          8033,
+          1,
+          5
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          8030,
+          55,
+          44
+        ],
+        "independent_return_replay": true,
+        "line": 1784,
+        "origin": [
+          8033,
+          0,
+          5
+        ],
+        "seed": [
+          8033,
+          1,
+          5
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          8030,
+          54,
+          44
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          8033,
+          0,
+          6
+        ],
+        "independent_return_replay": true,
+        "line": 1785,
+        "origin": [
+          8030,
+          55,
+          45
+        ],
+        "seed": [
+          8030,
+          56,
+          45
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          8033,
+          1,
+          6
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          8030,
+          55,
+          45
+        ],
+        "independent_return_replay": true,
+        "line": 1786,
+        "origin": [
+          8033,
+          0,
+          6
+        ],
+        "seed": [
+          8033,
+          1,
+          6
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          8030,
+          54,
+          45
+        ],
+        "synthetic_adjacent_seed": true,
+        "temporary_save_reopened": true
+      }
+    ],
+    "schema": "stoneage.map-world.later-reciprocal-runtime.r1",
+    "synthetic_test_origins": true,
+    "temporary_saves_only": true,
+    "test_only_edges": 46
+  }
+}
