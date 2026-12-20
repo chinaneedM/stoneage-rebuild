@@ -37,3 +37,20 @@ class BlockedGateTests(TestCase):
                           (commands[:-1], LANDING), (commands + [RESET], LANDING)):
             with self.subTest(path=path, end=end), self.assertRaises(ValueError):
                 validate_reset(LANDING, path, end)
+
+    def test_nearest_search_uses_directed_edges_and_excludes_the_site(self):
+        from tools.stoneage_map_world_blocked_gate_walk import closest_standing_cell
+        graph = {(0, 0): [(1, 0), (1, 1)], (1, 0): [(2, 0), (1, 1)], (1, 1): [(0, 0)]}
+        path, gap, cells = closest_standing_cell((0, 0), (2, 0), graph.__getitem__)
+        self.assertEqual((path, gap, cells), ([(1, 0)], 1, 2))
+
+    def test_nearer_cell_can_require_a_longer_walk(self):
+        from tools.stoneage_map_world_blocked_gate_walk import closest_standing_cell
+        graph = {(1, 1): [(2, 1), (1, 2)], (2, 1): [], (1, 2): [(2, 2)], (2, 2): [(3, 2)], (3, 2): []}
+        path, gap, _ = closest_standing_cell((1, 1), (4, 1), graph.__getitem__)
+        self.assertEqual((path, gap), ([(1, 2), (2, 2), (3, 2)], 1))
+
+    def test_blocked_origin_never_counts_as_standing_cell(self):
+        from tools.stoneage_map_world_blocked_gate_walk import closest_standing_cell
+        with self.assertRaises(ValueError):
+            closest_standing_cell((0, 0), (1, 0), lambda p: [(1, 0)])
