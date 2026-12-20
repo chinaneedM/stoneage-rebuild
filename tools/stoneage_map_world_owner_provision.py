@@ -1,6 +1,7 @@
 """Explicit offline expansion provisioning using already-owned PC sources only."""
 import argparse
 import json
+import sys
 from pathlib import Path
 from hashlib import sha1, file_digest
 from tools.stoneage_map_world_bundle import default_bundle, resolve_bundle
@@ -70,7 +71,17 @@ def provision(bundle,carrier,real,palette,tw85):
     with portable_png_encoding():
         return install_from_local_sources(*args)
 
+def configure_output(stream):
+    """UTF-8 for redirected machine-readable output; preserve console encoding."""
+    if hasattr(stream, "reconfigure"):
+        if stream.isatty():
+            stream.reconfigure(errors="backslashreplace")
+        else:
+            stream.reconfigure(encoding="utf-8", errors="strict")
+
+
 def main(argv=None):
+    configure_output(sys.stdout)
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bundle",type=Path,default=default_bundle())
     p.add_argument("--carrier",type=Path)

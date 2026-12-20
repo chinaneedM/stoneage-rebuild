@@ -48,3 +48,24 @@ class ProvisionTests(TestCase):
                 self.assertTrue(_PORTABLE_PNG.get())
                 raise RuntimeError("test")
         self.assertFalse(_PORTABLE_PNG.get())
+
+    def test_redirected_windows_output_survives_success(self):
+        import io
+        import json
+        from tools.stoneage_map_world_owner_provision import main
+        raw=io.BytesIO()
+        stream=io.TextIOWrapper(raw,encoding="cp1252",errors="strict")
+        try:
+            result=dict(original_carrier_verified=True, private_packs_readback=True,
+                        path="原始资源")
+            with patch("sys.stdout",stream), patch(
+                    "tools.stoneage_map_world_owner_provision.provision",return_value=result) as provision:
+                self.assertEqual(main(["--bundle","owner","--carrier","a.rar","--real","real.bin",
+                    "--palette","palette.sap","--tw85-client-root","tw85"]),0)
+                provision.assert_called_once()
+            stream.flush()
+            lines=raw.getvalue().decode("utf-8").splitlines()
+            self.assertEqual(json.loads(lines[0]),result)
+            self.assertEqual(lines[1],"扩展资源已验证并安装。")
+        finally:
+            stream.detach()
