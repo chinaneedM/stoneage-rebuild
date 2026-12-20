@@ -1,0 +1,7 @@
+# 2026-12-20 | Windows R4 migration-enabled release candidate
+
+基线 bd6de5a6d6c94ed3c5533ec095ef3129e373667a / tree 0dc8548177944eaf80d916220cf825fd60c2ffd6。#1107全部5/5 CI，Windows run50632978754/job156235814893：4项迁移单测通过，实际冻结EXE子进程fixture回执显示copy_sha256_verified、expansion_paths_verified、frozen、migration_cli、overwrite_rejected、save_excluded=true，private_resources_loaded=false。已合入。
+
+发布门禁追加冻结迁移回执及ImportResources.cmd检查。沿用既有完整原载体Windows运行回归与226观察索引门禁；代码包不包含私人地图原件。新的独立push发布候选等待验收。
+
+私人扩展资料：install_from_local_sources已经存在，必须提供已拥有的合格recovered25.rar、REAL/PALET、TW85原始客户端及基础bundle；open_bridge实际CI能生成并回读全部两包，但不得把CI临时私人包上传公共工件。R3 Library当前无授权原始字节物化路径，不声称已完成一体化交付。不重复以旧代码包冒充完整资源包。
