@@ -118,10 +118,10 @@ jobs:
           if (-not (Test-Path "dist/StoneAgeMap/InstallExpansion.cmd")) { exit 1 }
           Copy-Item $receipt "dist/StoneAgeMap/provision-frozen-receipt.json"
       - name: Real original-source frozen Windows expansion generation and observation
-        if: github.event_name == 'pull_request' && github.head_ref == 'agent/map-world-offline-provision-20261220'
+        if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.head_ref == 'agent/map-world-offline-provision-20261220')
         run: python -m tools.stoneage_map_world_windows_provision_replay
       # The existing release push retains its full replay before any upload.
-      # PRs validate the executable without retrieving source carriers.
+      # Other PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay
         if: github.event_name == 'push'
         run: python -m tools.stoneage_map_world_portable_verify
