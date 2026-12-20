@@ -1,4 +1,5 @@
 """Check the public source join and graph evidence without private map bytes."""
+from collections import Counter
 from copy import deepcopy
 import json
 from unittest import TestCase
@@ -6,7 +7,9 @@ from unittest import TestCase
 from tools.stoneage_map_world_enemy_frontier import (
     CLASSIC, ENEMIES, INPUT_SHA, RECEIPT, census, char_index, pinned, route, serialize,
 )
+from tools.stoneage_map_world_event40_access import catalog_join
 from tools.stoneage_map_world_region_frontier import COVERAGE, read_pinned
+from tools.stoneage_recovered25_npc_initial_occupancy import load_recovered25_npc_initial_occupancy_manifest
 
 
 class LocalApproachTests(TestCase):
@@ -56,6 +59,35 @@ class FrontierTests(TestCase):
         self.assertEqual((got["arguments"], sum(got["counts"].values())), (260, 279))
         self.assertEqual([(r["point"], r["target"]) for r in got["crossings"]],
                          [((30605, 7, 9), (30607, 7, 11)), ((30689, 46, 29), (30670, 15, 9))])
+
+    def test_initial_registry_covers_only_the_761_floor_manifest(self):
+        manifest = load_recovered25_npc_initial_occupancy_manifest()
+        stable = set(manifest.projection.spawn_catalogue.world_geometry.world.topology.maps)
+        self.assertTrue(stable < self.base)
+        self.assertEqual(len(stable), 761)
+        seeded = Counter((r.position.floor_id, r.position.x, r.position.y) for r in manifest.seedable_rows
+                         if r.functionset == "NPCEnemy")
+        original, unlocated = Counter(), []
+        for r, _, arg in catalog_join(self.chars, self.catalog, self.catalog["create_refs"]):
+            if r[7] is not None:
+                self.assertEqual(r[7][:2], r[7][2:])
+                xy = r[7][:2]
+            elif r[8] is not None:
+                self.assertEqual(r[8][2:], [1, 1])
+                xy = r[8][:2]
+            else:
+                unlocated.append((r[5], arg[0].startswith("my/")))
+                continue
+            original[(r[5], *xy)] += 1
+        self.assertEqual(unlocated, [(2000, True)])
+        self.assertEqual((sum(original.values()), sum(seeded.values())), (278, 266))
+        self.assertEqual(seeded, Counter({p: n for p, n in original.items() if p[0] in stable}))
+        missing = original - seeded
+        self.assertEqual(Counter(p[0] for p in missing.elements() if p[0] in self.base), {
+            100: 4, 200: 1, 32020: 1, 30605: 1, 30691: 1, 30692: 1, 30693: 1, 30694: 1})
+        self.assertEqual([p for p in missing if p[0] not in self.base], [(30689, 46, 29)])
+        for link in self.report["census"]["crossings"]:
+            self.assertEqual(missing[tuple(link["point"])], 1)
 
     def test_duplicate_and_outside_target_fail_closed(self):
         changed = deepcopy(self.catalog)
