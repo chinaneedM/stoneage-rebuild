@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_exit_roundtrips.py'
+      - 'tests/test_stoneage_map_world_exit_roundtrips.py'
       - 'tools/stoneage_map_world_blocked_gate_walk.py'
       - 'tests/test_stoneage_map_world_blocked_gate_walk.py'
       - 'tools/stoneage_map_world_floor40_first_ingress.py'
@@ -26,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_blocked_gate_walk
+      - run: python -m unittest tests.test_stoneage_map_world_blocked_gate_walk tests.test_stoneage_map_world_exit_roundtrips
       - name: Test server viewport exact source and fail-closed behavior
         run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference tests.test_stoneage_recovered25_timed_warp_screen tests.test_stoneage_recovered25_clock_phase_replay tests.test_stoneage_map_world_airplane_approach tests.test_stoneage_map_world_airplane_reference tests.test_stoneage_map_world_mugen_reference tests.test_stoneage_map_world_airplane_return_screen tests.test_stoneage_map_world_airplane_return_reference tests.test_stoneage_map_world_regional_replay tests.test_stoneage_map_world_entry_audit tests.test_stoneage_map_world_regional_access tests.test_stoneage_map_world_gate_sources tests.test_stoneage_map_world_gate_approaches tests.test_stoneage_map_world_missing_floor_audit tests.test_stoneage_map_world_floor40_qualification tests.test_stoneage_map_world_outside_inventory
       - name: Export exact public code-only replay capsule
