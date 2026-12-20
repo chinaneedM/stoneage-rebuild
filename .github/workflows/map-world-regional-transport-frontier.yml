@@ -3,6 +3,11 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tests/test_stoneage_map_world_gate_orientation.py'
+      - 'tools/stoneage_map_world_chatroom_approach.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-QUIZ-JANKEN-AND-20301-COLLISION-20261218.json'
       - 'tests/test_stoneage_map_world_access_evidence.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-ACCESS-EVIDENCE-CI-20261220.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-BLOCKED-ORDINARY-FRONTIER-CI-20261220.json'
@@ -34,5 +39,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest tests.test_stoneage_map_world_regional_transport_frontier tests.test_stoneage_map_world_inventory_audit tests.test_stoneage_map_world_candidate_links
-      - run: python -m unittest tests.test_stoneage_map_world_access_evidence
+      - run: python -m unittest tests.test_stoneage_map_world_access_evidence tests.test_stoneage_map_world_gate_orientation
       - run: python -m tools.stoneage_map_world_regional_transport_frontier
