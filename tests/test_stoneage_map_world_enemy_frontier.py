@@ -151,3 +151,44 @@ class FrontierTests(TestCase):
         for leg in r["segments"]:
             self.assertGreater(leg["static_entry_directions"], 0)
             self.assertEqual(max(abs(a-b) for a, b in zip(leg["goal"][1:], leg["approach"]["stand"], strict=True)), 1)
+
+    def test_missing_points_against_pinned_create_and_warp_indexes(self):
+        from tools.stoneage_map_world_enemy_frontier import missing_occupancy_points
+        from tools.stoneage_map_world_region_frontier import GEOMETRY
+        import re
+        graph = json.loads(read_pinned(COVERAGE))["graph"]
+        manifest = load_recovered25_npc_initial_occupancy_manifest()
+        stable = set(manifest.projection.spawn_catalogue.world_geometry.world.topology.maps)
+        rows = missing_occupancy_points(self.chars, self.catalog, self.base, stable,
+                                       set(graph["reachable_floor_ids"]))
+        self.assertEqual(sum(r["base"] for r in rows), 11)
+        self.assertEqual(sum(r["birth_graph"] for r in rows), 5)
+        self.assertEqual(sum(r["dieact"] == 1 for r in rows), 7)
+        self.assertEqual({r["target"][0] for r in rows if r["target"]},
+                         {32021, 30607, 30696, 30697, 30698, 30699, 30670})
+        ordinary = set()
+        for line in read_pinned(GEOMETRY).splitlines():
+            if not line.startswith("MATERIALIZABLE_WARP|"):
+                continue
+            m = re.fullmatch(r"MATERIALIZABLE_WARP\|source=(\d+,\d+,\d+)\|placement=\d+\|destination=(\d+,\d+,\d+)\|conditional_time=[01]", line)
+            self.assertIsNotNone(m)
+            ordinary.update(tuple(map(int, s.split(","))) for s in m.groups())
+        for r in rows:
+            f, x, y = r["point"]
+            self.assertNotIn(r["point"], ordinary)
+            for portal in self.portals:
+                a, x1, y1, x2, y2 = portal["source"]
+                self.assertFalse(a == f and x1 <= x <= x2 and y1 <= y <= y2)
+                self.assertNotEqual(tuple(portal["destination"]), r["point"])
+            hits = [c for c in self.chars["create_rows"] if c[5] == f and
+                    ((c[7] is not None and c[7][0] <= x <= c[7][2] and c[7][1] <= y <= c[7][3])
+                     or (c[8] is not None and c[8][:2] == [x, y]))]
+            self.assertEqual([(c[0], c[1]) for c in hits], [(r["create"], r["ordinal"])])
+
+    def test_static_point_entry_and_exit_are_directional(self):
+        from tools.stoneage_map_world_enemy_frontier import cell_directions
+        grid = (3, 1, lambda a, b: b[0] > a[0])
+        self.assertEqual(cell_directions((1, 0, 0), grid), dict(entry=0, exit=1))
+        self.assertEqual(cell_directions((1, 2, 0), grid), dict(entry=1, exit=0))
+        with self.assertRaises(ValueError):
+            cell_directions((1, 3, 0), grid)

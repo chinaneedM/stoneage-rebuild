@@ -1,0 +1,357 @@
+{
+  "source_head": "bc1ae2b191fbfba87ae8cbd217f7d58785e5f8e8",
+  "source_tree": "a8993c32df1188e0706818f820f68027876116a0",
+  "run_id": 50623983132,
+  "job_id": 156207697610,
+  "source": "Exact JSON text extracted from successful Actions log, timestamps removed; no asset payload.",
+  "result": {
+    "actual_arrivals": [],
+    "battle_executed": false,
+    "dynamic_occupancy_verified": false,
+    "new_active_edges": 0,
+    "prior_frontier_derived_match": true,
+    "private_r1_zip_replayed": false,
+    "rows": [
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "100/sb_dpd.arg",
+        "base": true,
+        "birth_graph": true,
+        "create": "100/sb_dpd.create",
+        "dieact": 0,
+        "ordinal": 0,
+        "point": [
+          100,
+          344,
+          355
+        ],
+        "static_directions": {
+          "entry": 6,
+          "exit": 5
+        },
+        "target": null,
+        "template": "100/sb_dpd.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "100/sb_dpd.arg",
+        "base": true,
+        "birth_graph": true,
+        "create": "100/sb_dpd.create",
+        "dieact": 0,
+        "ordinal": 1,
+        "point": [
+          100,
+          344,
+          356
+        ],
+        "static_directions": {
+          "entry": 8,
+          "exit": 8
+        },
+        "target": null,
+        "template": "100/sb_dpd.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "100/sb_dpd.arg",
+        "base": true,
+        "birth_graph": true,
+        "create": "100/sb_dpd.create",
+        "dieact": 0,
+        "ordinal": 2,
+        "point": [
+          100,
+          344,
+          357
+        ],
+        "static_directions": {
+          "entry": 6,
+          "exit": 5
+        },
+        "target": null,
+        "template": "100/sb_dpd.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "100/sb_ganzo.arg",
+        "base": true,
+        "birth_graph": true,
+        "create": "100/sb_ganzo.create",
+        "dieact": 0,
+        "ordinal": 0,
+        "point": [
+          100,
+          472,
+          297
+        ],
+        "static_directions": {
+          "entry": 4,
+          "exit": 2
+        },
+        "target": null,
+        "template": "100/sb_ganzo.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "200/sb_kinzo.arg",
+        "base": true,
+        "birth_graph": true,
+        "create": "200/sb_kinzo.create",
+        "dieact": 0,
+        "ordinal": 0,
+        "point": [
+          200,
+          479,
+          507
+        ],
+        "static_directions": {
+          "entry": 6,
+          "exit": 4
+        },
+        "target": null,
+        "template": "200/sb_kinzo.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "king/event69_5.arg",
+        "base": true,
+        "birth_graph": false,
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "ordinal": 3,
+        "point": [
+          30605,
+          7,
+          9
+        ],
+        "static_directions": {
+          "entry": 8,
+          "exit": 8
+        },
+        "target": [
+          30607,
+          7,
+          11
+        ],
+        "target_screen": {
+          "active_landing_count": 0,
+          "active_source_count": 0,
+          "static_directions": {
+            "entry": 8,
+            "exit": 8
+          }
+        },
+        "template": "king/event69_5.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "king/event69_23.arg",
+        "base": false,
+        "birth_graph": false,
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "ordinal": 20,
+        "point": [
+          30689,
+          46,
+          29
+        ],
+        "static_directions": {
+          "entry": 8,
+          "exit": 8
+        },
+        "target": [
+          30670,
+          15,
+          9
+        ],
+        "target_screen": {
+          "active_landing_count": 0,
+          "active_source_count": 0,
+          "static_directions": {
+            "entry": 8,
+            "exit": 8
+          }
+        },
+        "template": "king/event69_23.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "king/event69_15.arg",
+        "base": true,
+        "birth_graph": false,
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "ordinal": 12,
+        "point": [
+          30691,
+          49,
+          71
+        ],
+        "static_directions": {
+          "entry": 4,
+          "exit": 2
+        },
+        "target": [
+          30696,
+          16,
+          14
+        ],
+        "target_screen": {
+          "active_landing_count": 0,
+          "active_source_count": 0,
+          "static_directions": {
+            "entry": 8,
+            "exit": 8
+          }
+        },
+        "template": "king/event69_15.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "king/event69_17.arg",
+        "base": true,
+        "birth_graph": false,
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "ordinal": 14,
+        "point": [
+          30692,
+          59,
+          67
+        ],
+        "static_directions": {
+          "entry": 4,
+          "exit": 2
+        },
+        "target": [
+          30697,
+          18,
+          14
+        ],
+        "target_screen": {
+          "active_landing_count": 0,
+          "active_source_count": 0,
+          "static_directions": {
+            "entry": 8,
+            "exit": 8
+          }
+        },
+        "template": "king/event69_17.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "king/event69_19.arg",
+        "base": true,
+        "birth_graph": false,
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "ordinal": 16,
+        "point": [
+          30693,
+          60,
+          36
+        ],
+        "static_directions": {
+          "entry": 4,
+          "exit": 2
+        },
+        "target": [
+          30698,
+          14,
+          14
+        ],
+        "target_screen": {
+          "active_landing_count": 0,
+          "active_source_count": 0,
+          "static_directions": {
+            "entry": 8,
+            "exit": 8
+          }
+        },
+        "template": "king/event69_19.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "king/event69_21.arg",
+        "base": true,
+        "birth_graph": false,
+        "create": "king/event69_alpha.create",
+        "dieact": 1,
+        "ordinal": 18,
+        "point": [
+          30694,
+          54,
+          37
+        ],
+        "static_directions": {
+          "entry": 4,
+          "exit": 2
+        },
+        "target": [
+          30699,
+          17,
+          14
+        ],
+        "target_screen": {
+          "active_landing_count": 0,
+          "active_source_count": 0,
+          "static_directions": {
+            "entry": 8,
+            "exit": 7
+          }
+        },
+        "template": "king/event69_21.template"
+      },
+      {
+        "active_landing_count": 0,
+        "active_source_count": 0,
+        "argument": "300/sb_skt.arg",
+        "base": true,
+        "birth_graph": false,
+        "create": "300/sb_sikkoku.create",
+        "dieact": 1,
+        "ordinal": 1,
+        "point": [
+          32020,
+          20,
+          9
+        ],
+        "static_directions": {
+          "entry": 4,
+          "exit": 2
+        },
+        "target": [
+          32021,
+          29,
+          57
+        ],
+        "target_screen": {
+          "active_landing_count": 0,
+          "active_source_count": 0,
+          "static_directions": {
+            "entry": 6,
+            "exit": 5
+          }
+        },
+        "template": "300/sb_sikkoku.template"
+      }
+    ],
+    "schema": "stoneage.map-world.missing-occupancy.r1",
+    "source_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "source_mode": "WORKFLOW_EXTRACTED_ARCHIVE",
+    "static_only": true
+  }
+}
