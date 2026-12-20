@@ -23,6 +23,7 @@ class OwnerMigrationTests(TestCase):
             result=migrate(s,t)
             self.assertEqual(result["copied"],["runtime","assets"])
             self.assertFalse(result["expansion_paths_present"])
+            self.assertTrue(result["copy_sha256_verified"])
             self.assertFalse((t/"save.dat").exists())
             self.assertTrue((s/"save.dat").is_file())
             self.assertEqual((t/"runtime/setup.cf").read_bytes(),b"fixture")
@@ -42,3 +43,21 @@ class OwnerMigrationTests(TestCase):
         with TemporaryDirectory() as tmp:
             s,t=fixture(Path(tmp))
             with self.assertRaises(ValueError):migrate(s,s)
+
+    def test_corrupt_copy_rolls_back(self):
+        from unittest.mock import patch
+        import shutil
+        with TemporaryDirectory() as tmp:
+            s,t=fixture(Path(tmp))
+            original=shutil.copytree
+            def corrupt(src,dst,*args,**kwargs):
+                result=original(src,dst,*args,**kwargs)
+                if Path(src)==s/"runtime":
+                    (Path(dst)/"setup.cf").write_bytes(b"corrupt")
+                return result
+            with patch("tools.stoneage_map_world_owner_migrate.shutil.copytree",side_effect=corrupt):
+                with self.assertRaises(ValueError):migrate(s,t)
+            self.assertFalse((t/"runtime").exists())
+            self.assertFalse((t/"assets").exists())
+            self.assertFalse((t/".owner-migrate-lock").exists())
+            self.assertEqual((s/"runtime/setup.cf").read_bytes(),b"fixture")

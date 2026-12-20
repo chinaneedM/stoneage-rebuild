@@ -145,7 +145,38 @@ def verify_maps(argv):
     print("Map acceptance report:",output,flush=True)
     return run(bundle,output,a.floor)
 
+def frozen_migration_selftest(receipt):
+    import subprocess
+    from tools.stoneage_map_world_expansion_owner_layout import EXPANSION_FILES
+    assert getattr(sys,"frozen",False)
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        old=root/"old";new=root/"new"
+        old.mkdir();new.mkdir()
+        for name in REQUIRED_DIRS.values():(old/name).mkdir(parents=True)
+        for name in (REQUIRED_FILES|COMBINED_FILES).values():
+            p=old/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(name.encode())
+        (old/"expansion").mkdir()
+        for name in EXPANSION_FILES.values():(old/"expansion"/name).write_bytes(name.encode())
+        (old/"save.dat").write_bytes(b"fixture save")
+        (new/"StoneAgeMap.exe").write_bytes(b"fixture executable")
+        (new/"_internal").mkdir()
+        args=[sys.executable,"--import-owner-resources","--source",str(old),"--bundle",str(new)]
+        proc=subprocess.run(args,capture_output=True,text=True,encoding="utf-8",check=True,timeout=90)
+        r=json.loads(proc.stdout)
+        assert r["copy_sha256_verified"] and r["expansion_paths_present"] and not r["save_migrated"]
+        assert not (new/"save.dat").exists() and (old/"save.dat").read_bytes()==b"fixture save"
+        assert (new/"runtime/setup.cf").read_bytes()==(old/"runtime/setup.cf").read_bytes()
+        assert subprocess.run(args,capture_output=True,timeout=90).returncode!=0
+    Path(receipt).write_text(json.dumps(dict(frozen=True,migration_cli=True,copy_sha256_verified=True,
+        expansion_paths_verified=True,save_excluded=True,overwrite_rejected=True,private_resources_loaded=False),
+        sort_keys=True),encoding="utf-8")
+
+
 def main():
+    if sys.argv[1:2]==["--migration-selftest"]:
+        if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
+        frozen_migration_selftest(sys.argv[2]);return 0
     if sys.argv[1:2]==["--import-owner-resources"]:
         from tools.stoneage_map_world_owner_migrate import main as migrate
         return migrate(sys.argv[2:])

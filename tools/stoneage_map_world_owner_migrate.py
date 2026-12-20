@@ -4,6 +4,7 @@ No download, source modification, overwrite, save migration or claim of
 historical identity. Actual resource qualification remains the game reader's job.
 """
 import argparse
+from hashlib import file_digest
 import json
 from pathlib import Path
 import shutil
@@ -26,13 +27,25 @@ def ordinary(path):
 
 def inventory(root):
     ordinary(root)
-    for path in root.rglob("*"):
+    rows={}
+    for path in sorted(root.rglob("*")):
         ordinary(path)
+        key=path.relative_to(root).as_posix()
+        if path.is_dir():
+            rows[key]=None
+        else:
+            with path.open("rb") as stream:
+                rows[key]=(path.stat().st_size,file_digest(stream,"sha256").hexdigest())
+    return rows
 
 
 def migrate(source,target):
-    source=Path(source).resolve(strict=True)
-    target=Path(target).resolve(strict=True)
+    source=Path(source)
+    target=Path(target)
+    ordinary(source)
+    ordinary(target)
+    source=source.resolve(strict=True)
+    target=target.resolve(strict=True)
     if not source.is_dir() or not target.is_dir() or source.is_relative_to(target) or target.is_relative_to(source):
         raise ValueError("新旧程序目录必须独立")
     if not (target/"StoneAgeMap.exe").is_file() or not (target/"_internal").is_dir():
@@ -45,8 +58,9 @@ def migrate(source,target):
             if not src.is_dir():raise ValueError("无效资源目录："+name)
             if name=="expansion":resolve_expansion_bundle(source)
             names.append(name)
+    manifests={}
     for name in names:
-        inventory(source/name)
+        manifests[name]=inventory(source/name)
         if (target/name).exists() or (target/name).is_symlink():
             raise ValueError("已有目录，拒绝覆盖："+name)
     lock=target/".owner-migrate-lock"
@@ -57,6 +71,8 @@ def migrate(source,target):
             stage=Path(tmp)
             for name in names:
                 shutil.copytree(source/name,stage/name)
+                if inventory(stage/name)!=manifests[name] or inventory(source/name)!=manifests[name]:
+                    raise ValueError("复制资源字节不一致或源目录变化："+name)
             resolve_bundle(stage)
             if "expansion" in names:resolve_expansion_bundle(stage)
             try:
@@ -72,7 +88,8 @@ def migrate(source,target):
     finally:
         lock.rmdir()
     return dict(copied=names,base_paths_present=True,expansion_paths_present="expansion" in names,
-                original_bytes_qualified=False,source_modified=False,save_migrated=False)
+                copied_files=sum(v is not None for rows in manifests.values() for v in rows.values()),
+                copy_sha256_verified=True,original_bytes_qualified=False,source_modified=False,save_migrated=False)
 
 
 def main(argv=None):
