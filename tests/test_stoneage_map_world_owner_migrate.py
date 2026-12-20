@@ -50,13 +50,16 @@ class OwnerMigrationTests(TestCase):
         with TemporaryDirectory() as tmp:
             s,t=fixture(Path(tmp))
             original=shutil.copytree
+            injected=[]
             def corrupt(src,dst,*args,**kwargs):
                 result=original(src,dst,*args,**kwargs)
-                if Path(src)==s/"runtime":
+                if Path(src).resolve()==(s/"runtime").resolve():
                     (Path(dst)/"setup.cf").write_bytes(b"corrupt")
+                    injected.append(True)
                 return result
             with patch("tools.stoneage_map_world_owner_migrate.shutil.copytree",side_effect=corrupt):
-                with self.assertRaises(ValueError):migrate(s,t)
+                with self.assertRaisesRegex(ValueError,"复制资源字节不一致"):migrate(s,t)
+            self.assertEqual(injected,[True])
             self.assertFalse((t/"runtime").exists())
             self.assertFalse((t/"assets").exists())
             self.assertFalse((t/".owner-migrate-lock").exists())
