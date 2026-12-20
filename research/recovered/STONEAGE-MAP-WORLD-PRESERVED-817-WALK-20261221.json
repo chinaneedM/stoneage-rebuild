@@ -1,0 +1,283 @@
+{
+  "actual_arrivals": [],
+  "arrival_scope": "ISOLATED_ONE_WAY_FROM_FRESH_BIRTH",
+  "blocked_births": [
+    {
+      "birth_path": [
+        1006,
+        1000,
+        100,
+        1100,
+        10201,
+        10202
+      ],
+      "commands": 471,
+      "landing": [
+        10202,
+        9,
+        7
+      ],
+      "next_floor": 10203,
+      "ordinary_component_cells": 334,
+      "status": "DIRECTED_FRONTIER_EXHAUSTED"
+    },
+    {
+      "birth_path": [
+        2006,
+        2000,
+        100,
+        1100,
+        10201,
+        10202
+      ],
+      "commands": 552,
+      "landing": [
+        10202,
+        9,
+        7
+      ],
+      "next_floor": 10203,
+      "ordinary_component_cells": 334,
+      "status": "DIRECTED_FRONTIER_EXHAUSTED"
+    }
+  ],
+  "historical_encounters_verified": false,
+  "isolated_arrivals": [
+    817
+  ],
+  "landing_floor": 817,
+  "native_collision_verified": false,
+  "new_active_edges": 0,
+  "official_deployment_verified": false,
+  "production_topology_changed": false,
+  "return_route_verified": false,
+  "runtime_sha256": "9f2d8fe99cddf7c6b1906c01b38ec1882076ffb0ed3ca9ef97ed324ba8140dec",
+  "schema": "stoneage.map-world.preserved-817-walk.r1",
+  "source_comparison": {
+    "client_sha256": "c578faf5cab7bc5033accdb7ec98dcf4f0e8945910f5815f25e75dcff9d83f3d",
+    "points": [
+      {
+        "client_event": 49152,
+        "line": 2930,
+        "object_equal": true,
+        "radius8": {
+          "any_diff": 231,
+          "cells": 289,
+          "exact": false,
+          "object_diff": 2,
+          "rect": [
+            96,
+            1013,
+            112,
+            1029
+          ],
+          "tile_diff": 231
+        },
+        "tile_equal": false
+      },
+      {
+        "client_event": 49152,
+        "line": 2931,
+        "object_equal": true,
+        "radius8": {
+          "any_diff": 231,
+          "cells": 289,
+          "exact": false,
+          "object_diff": 2,
+          "rect": [
+            95,
+            1013,
+            111,
+            1029
+          ],
+          "tile_diff": 231
+        },
+        "tile_equal": true
+      },
+      {
+        "client_event": 49152,
+        "line": 2932,
+        "object_equal": true,
+        "radius8": {
+          "any_diff": 229,
+          "cells": 289,
+          "exact": false,
+          "object_diff": 2,
+          "rect": [
+            94,
+            1014,
+            110,
+            1030
+          ],
+          "tile_diff": 229
+        },
+        "tile_equal": false
+      },
+      {
+        "client_event": 49152,
+        "line": 2933,
+        "object_equal": true,
+        "radius8": {
+          "any_diff": 228,
+          "cells": 289,
+          "exact": false,
+          "object_diff": 2,
+          "rect": [
+            93,
+            1013,
+            109,
+            1029
+          ],
+          "tile_diff": 228
+        },
+        "tile_equal": false
+      },
+      {
+        "client_event": 49152,
+        "line": 2934,
+        "object_equal": true,
+        "radius8": {
+          "any_diff": 227,
+          "cells": 289,
+          "exact": false,
+          "object_diff": 2,
+          "rect": [
+            92,
+            1013,
+            108,
+            1029
+          ],
+          "tile_diff": 227
+        },
+        "tile_equal": false
+      }
+    ],
+    "runtime_event_plane": false,
+    "runtime_source": "LS2MAP",
+    "server_sha256": "3172b0dc9619002016676fa6973f6f3865298e6ed7d0db5fd3903e628ffb5efc"
+  },
+  "synthetic_test_origins": false,
+  "temporary_saves_only": true,
+  "test_floor_count": 827,
+  "test_only_edges": 5,
+  "verified_runs": [
+    {
+      "birth_path": [
+        3006,
+        3000,
+        200
+      ],
+      "rows": [
+        {
+          "command_count": 1114,
+          "command_sha256": "f95cb26cf9335306980d9a487116465cde2176ff4bea05818ea9053cbe1305d2",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 5484,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2930
+        },
+        {
+          "command_count": 1116,
+          "command_sha256": "a5fa183620dfaafce27bc1ea43fc056c5b40fccc2469b5c4164b4ae73bf43301",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 5527,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2931
+        },
+        {
+          "command_count": 1117,
+          "command_sha256": "05814745697ef6a6176f54c354dda79a826a0b80df41b94a33772b0ed87fe865",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 5530,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2932
+        },
+        {
+          "command_count": 1118,
+          "command_sha256": "95d3cb9f03bef80e6198e4496991b924d24ec41f2b9b1cab9f601701f051381b",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 5603,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2933
+        },
+        {
+          "command_count": 1120,
+          "command_sha256": "924ce10626c840ee00763341f9e32fa7dbe251cb193489002ca76a1fe5d746e6",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 5648,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2934
+        }
+      ]
+    },
+    {
+      "birth_path": [
+        4006,
+        4000,
+        200
+      ],
+      "rows": [
+        {
+          "command_count": 1355,
+          "command_sha256": "9c4d38565e956033a04146cad1eead4546dc7054fe55b84b2680e0005728872d",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 111863,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2930
+        },
+        {
+          "command_count": 1355,
+          "command_sha256": "3b887695875dd1217e15b4cdc910dac6886e20ae1c4a4bfad7f21a0a9c3655db",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 111915,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2931
+        },
+        {
+          "command_count": 1356,
+          "command_sha256": "feba6690cdc8637d13eaa01746522424e87af15d9c2390dd0f16b9dd138cd362",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 111915,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2932
+        },
+        {
+          "command_count": 1354,
+          "command_sha256": "a9a48880cf389a698e49a4b7a864e019dd45de6d17f7c1693e272018a1d218b8",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 112013,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2933
+        },
+        {
+          "command_count": 1355,
+          "command_sha256": "ccef4a3653391b39a097396770176ed42f0dfadb19ce61bb7861d050379608a7",
+          "departures": [[1,0,true],[0,1,true],[-1,0,true],[0,-1,true],[1,-1,true],[-1,1,true],[-1,-1,true]],
+          "disk_reopened": true,
+          "expanded_on_200": 112073,
+          "independent_birth_replay": true,
+          "landing_event": 49155,
+          "line": 2934
+        }
+      ]
+    }
+  ]
+}

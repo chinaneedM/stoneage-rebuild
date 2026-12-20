@@ -1,0 +1,42 @@
+name: MAP World preserved mapwarp evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_mapwarp_frontier.py'
+      - 'tools/stoneage_map_world_preserved_817.py'
+      - 'tests/test_stoneage_map_world_mapwarp_frontier.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-LOCAL-RECIPROCAL-RUNTIME-CI-20261221.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-MAPWARP-FRONTIER-20261221.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-PRESERVED-817-WALK-20261221.json'
+      - '.github/workflows/map-world-mapwarp-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  public-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
+      - name: Verify later configuration, preserved projection and derived records only
+        run: |
+          set -euo pipefail
+          export STONEAGE_LATER_MAPWARP="$RUNNER_TEMP/later-mapwarp.txt"
+          curl --fail --silent --show-error --retry 3 --max-time 60 --max-filesize 202465 \
+            -o "$STONEAGE_LATER_MAPWARP" \
+            https://raw.githubusercontent.com/gavinlinasd/StoneAge/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/data/map/mapwarp.txt
+          test "$(git hash-object "$STONEAGE_LATER_MAPWARP")" = 617d2d02cbf17561d0eafc379a015d949055e922
+          python -m unittest -v \
+            tests.test_stoneage_map_world_mapwarp_frontier \
+            tests.test_stoneage_map_world_later_warp_crosscheck \
+            tests.test_stoneage_map_world_later_reciprocal_runtime \
+            tests.test_stoneage_map_world_exact_reciprocal_batch \
+            tests.test_stoneage_map_world_reciprocal_local_layout_batch \
+            tests.test_stoneage_map_world_local_reciprocal_runtime \
+            tests.test_stoneage_map_world_priority_ingress_walk
