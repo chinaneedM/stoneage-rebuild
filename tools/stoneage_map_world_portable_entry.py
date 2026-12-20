@@ -87,8 +87,10 @@ def frozen_observation_selftest(receipt):
     from tools.stoneage_map_world_inventory_audit import ci_result,server_hashes
     from tools.stoneage_map_world_residual_private_assets import ROOT as SOURCE_ROOT
     from types import SimpleNamespace
-    from tools.stoneage_map_world_residual_observation import load_index
-    assert len(observation_metadata())==3 and len(load_index())==226
+    from tools.stoneage_map_world_residual_observation import load_index,load_names
+    assert len(observation_metadata())==4 and len(load_index())==226
+    names=load_names()
+    assert names[104]["name"]=="元神宮|0" and names[600]["name"] is None
     rec=json.loads(RECEIPT.read_bytes())
     assert {r["numeric_token"]:(r["sha256"],r["geometry"]) for r in rec["result"]["rows"]}==PINS
     profile=load_taiwan_v10_collision_profile(SOURCE_ROOT/"research/recovered/tw10-resource-metadata/COLLISION-ATTR-R1.tsv.gz")
@@ -116,7 +118,7 @@ def frozen_observation_selftest(receipt):
     v=VariantObserver({"extra/147":SimpleNamespace(width=30,height=30),"family/147":SimpleNamespace(width=180,height=180)},None,{},{})
     assert v.key is None
     v.select("extra/147");v.pan(500,500);assert (v.x,v.y)==(29,29)
-    result=dict(frozen=True,observation_metadata_files=3,source_map_tokens=10,residual_map_tokens=226,
+    result=dict(frozen=True,observation_metadata_files=4,source_map_tokens=10,residual_map_tokens=226,residual_exact_names=56,
         explicit_147_variants=2,fixed_owner_paths=True,reference_camera_fixture=True,
         private_pixels_loaded=False,actual_observation_gui=False)
     Path(receipt).write_text(json.dumps(result,sort_keys=True),encoding="utf-8")

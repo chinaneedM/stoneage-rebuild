@@ -64,3 +64,16 @@ class ResidualObservationTests(TestCase):
                 t[19*20+10]=101
                 return 20,20,t,[0]*400,None
         self.assertEqual(initial_camera(BlankCenter(),"DAT/1",20,20),(10,19))
+
+    def test_original_name_scope_and_exact_layout(self):
+        from tools.stoneage_map_world_residual_observation import load_names,observation_labels
+        names=load_names()
+        self.assertEqual(sum(bool(r["name"]) for r in names.values()),56)
+        self.assertEqual(names[104]["name"],"元神宮|0")
+        self.assertIsNone(names[600]["name"])
+        chosen={f:names[f] for f in (104,600)}
+        bridge=SimpleNamespace(layout_key=lambda f:chosen[f]["layout"],
+            layouts={r["layout"]:{"source_sha256":r["payload_sha256"]} for r in chosen.values()})
+        self.assertEqual(observation_labels(bridge,chosen,chosen),{104:"104 · 元神宮|0",600:"600"})
+        bridge.layouts[chosen[104]["layout"]]["source_sha256"]="wrong"
+        with self.assertRaises(ValueError):observation_labels(bridge,chosen,chosen)
