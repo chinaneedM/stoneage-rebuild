@@ -780,6 +780,7 @@ def main():
     parser.add_argument("--shop-allow-index", action="store_true", help="allow old bundle numeric-only check")
     parser.add_argument("--shop-tk", action="store_true", help="exercise a real Tk click on the counter")
     parser.add_argument("--floor40-carrier",type=Path,help="isolated CI-only first ingress from freshly reached ordinary origins")
+    parser.add_argument("--blocked-gate-walk", action="store_true", help="replay blocked approaches and the ordinary 20301 return")
     parser.add_argument("--floor6000-ordinary-continuations",action="store_true",help="replay ordinary exits from real 6000 arrival")
     parser.add_argument("--floor40-pair-reference",action="store_true",help="isolated reciprocal landing reference; not default game")
     parser.add_argument("--floor40-regional-ingress",action="store_true",help="explicit third regional source in isolated ingress test")
@@ -1242,6 +1243,11 @@ def main():
             require(verified<=ordinary,"ordinary arrival outside graph")
             retained["unverified_ordinary_floor_ids"]=sorted(ordinary-verified)
             stage("directed_retained_origins_complete")
+            if a.blocked_gate_walk:
+                from tools.stoneage_map_world_blocked_gate_walk import verify as verify_gates
+                retained["blocked_gate_walk"] = verify_gates(
+                    reopened, facade, a.npc_dir, history + retained["attempts"])
+                stage("blocked_gate_walk_complete")
             if a.floor40_carrier is not None:
                 from tools.stoneage_map_world_floor40_first_ingress import verify
                 retained["floor40_actual_ingress"]=verify(a,reopened,facade,a.floor40_carrier,paid_returns=a.floor40_paid_returns,include_regional=a.floor40_regional_ingress,include_pair=a.floor40_pair_reference,continue_6000=a.floor6000_ordinary_continuations)

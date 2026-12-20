@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_blocked_gate_walk.py'
+      - 'tests/test_stoneage_map_world_blocked_gate_walk.py'
       - 'tools/stoneage_map_world_floor40_first_ingress.py'
       - 'tools/stoneage_map_world_floor40_paid_return.py'
       - 'tests/test_stoneage_map_world_floor40_paid_return.py'
@@ -24,6 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest tests.test_stoneage_map_world_blocked_gate_walk
       - name: Test server viewport exact source and fail-closed behavior
         run: python -m unittest tests.test_stoneage_map_world_server_visual tests.test_stoneage_map_world_viewport tests.test_stoneage_map09_runtime_source tests.test_stoneage_map_world_shop_entry tests.test_stoneage_map_world_initial_stone tests.test_stoneage_map_world_shop tests.test_stoneage_recovered25_carried_slot_screen tests.test_stoneage_recovered25_carried_slot_replay tests.test_stoneage_map_world_chatroom_approach tests.test_stoneage_map_world_chatroom_reference tests.test_stoneage_map_world_free_level_reference tests.test_stoneage_map_world_dojo_paid_reference tests.test_stoneage_recovered25_timed_warp_screen tests.test_stoneage_recovered25_clock_phase_replay tests.test_stoneage_map_world_airplane_approach tests.test_stoneage_map_world_airplane_reference tests.test_stoneage_map_world_mugen_reference tests.test_stoneage_map_world_airplane_return_screen tests.test_stoneage_map_world_airplane_return_reference tests.test_stoneage_map_world_regional_replay tests.test_stoneage_map_world_entry_audit tests.test_stoneage_map_world_regional_access tests.test_stoneage_map_world_gate_sources tests.test_stoneage_map_world_gate_approaches tests.test_stoneage_map_world_missing_floor_audit tests.test_stoneage_map_world_floor40_qualification tests.test_stoneage_map_world_outside_inventory
       - name: Export exact public code-only replay capsule
@@ -124,4 +127,4 @@ jobs:
           done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
           test -n "$P"
           python -m unittest tests.test_stoneage_map_world_floor40_first_ingress tests.test_stoneage_map_world_floor40_paid_return tests.test_stoneage_map_world_floor40_third_ingress
-          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips --floor40-carrier /tmp/sa25/bundle.rar --floor40-paid-returns --floor40-regional-ingress --floor40-pair-reference --floor6000-ordinary-continuations
+          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips --floor40-carrier /tmp/sa25/bundle.rar --floor40-paid-returns --floor40-regional-ingress --floor40-pair-reference --floor6000-ordinary-continuations --blocked-gate-walk
