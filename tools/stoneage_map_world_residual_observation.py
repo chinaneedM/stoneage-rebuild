@@ -23,6 +23,23 @@ def load_index():
     return rows
 
 
+def initial_camera(bridge,key,w,h):
+    """Prefer the original center unless its viewport contains no graphic IDs.
+
+    The fallback is a camera coordinate only, not an entry or walkable point.
+    Use the same >99 graphic ID boundary as the existing viewport renderer.
+    """
+    x,y=w//2,h//2
+    region=bridge.original_region(key,max(0,x-8),max(0,y-8),min(w-1,x+8),min(h-1,y+8))
+    if any(v>99 for v in region.tile_ids+region.object_ids):
+        return x,y
+    ow,oh,t,p,_=bridge.original(key)
+    require((ow,oh)==(w,h),"camera original geometry drift")
+    candidates=(i for i,(a,b) in enumerate(zip(t,p)) if a>99 or b>99)
+    chosen=min(candidates,key=lambda i:((i%w-x)**2+(i//w-y)**2,i),default=None)
+    return (x,y) if chosen is None else (chosen%w,chosen//w)
+
+
 class Observer:
     def __init__(self, bridge, rows):
         self.bridge, self.rows = bridge, rows
@@ -30,7 +47,7 @@ class Observer:
         self.floor = None
         self.key = None
 
-    def select(self, floor):
+    def select(self, floor, *, prefer_visible=True):
         require(floor in self.rows, "map outside observation scope")
         key = self.bridge.layout_key(floor)
         w, h = self.bridge.layouts[key]["geometry"]
@@ -38,6 +55,8 @@ class Observer:
         self.floor, self.key = floor, key
         self.w, self.h = w, h
         self.x, self.y = w // 2, h // 2
+        if prefer_visible:
+            self.x, self.y = initial_camera(self.bridge,key,w,h)
 
     def pan(self, dx, dy):
         require(self.key is not None, "select a map first")
@@ -115,7 +134,7 @@ def batch(bridge, *, gui_smoke=False):
     observer = Observer(bridge, rows)
     result = []
     for floor in sorted(rows):
-        observer.select(floor)
+        observer.select(floor,prefer_visible=False)
         image, meta = observer.frame()
         result.append(dict(floor=floor,layout=observer.key,geometry=[observer.w,observer.h],
                            center=[observer.x,observer.y],frame_sha256=sha256(image.tobytes()).hexdigest(),
@@ -129,6 +148,17 @@ def batch(bridge, *, gui_smoke=False):
                              ("RECOVERED25_SERVER_COLLISION","DAT"):1}, "visual/collision scope")
     require([r["floor"] for r in result if r["collision_source"]=="RECOVERED25_SERVER_COLLISION"
              and r["visual_source"]=="DAT"]==[5580],"mixed-source map identity")
+    preferred = []
+    for row in result:
+        if row['drawn_positions']:
+            continue
+        observer.select(row['floor'])
+        image, meta = observer.frame()
+        require(meta['drawn_positions']>0, 'map has no drawable observation fallback')
+        preferred.append(dict(floor=row['floor'],camera=[observer.x,observer.y],
+                              frame_sha256=sha256(image.tobytes()).hexdigest(),
+                              drawn_positions=meta['drawn_positions']))
+    require([r['floor'] for r in preferred]==[704,5576,8007], 'empty center scope drift')
     samples = []
     if gui_smoke:
         import tkinter as tk
@@ -139,12 +169,15 @@ def batch(bridge, *, gui_smoke=False):
             require(app.selector.get()=="","no default selection")
             # Both source families, using actual installed resources.
             for f in (min(r["floor"] for r in result if r["collision_source"]=="RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"),
-                      min(r["floor"] for r in result if r["visual_source"]=="LS2MAP"), 5580):
+                      min(r["floor"] for r in result if r["visual_source"]=="LS2MAP"), 5580,704):
                 app.selector.set(str(f))
                 app.selector.event_generate("<<ComboboxSelected>>")
                 root.update()
                 require(observer.floor==f and app.photo.width()==640 and app.photo.height()==480,
                         "real Tk observation selection")
+                if f==704:
+                    _,meta=observer.frame()
+                    require(meta['drawn_positions']>0,'visible initial camera')
                 app.pan(-observer.w,-observer.h)
                 root.update()
                 require((observer.x,observer.y)==(0,0),"lower camera bound")
@@ -155,7 +188,7 @@ def batch(bridge, *, gui_smoke=False):
         finally:
             root.destroy()
     return dict(schema="stoneage.map-world.residual-observation.r1",frames=result,
-                frame_count=len(result),tk_samples=samples,windows_gui_verified=False,
+                frame_count=len(result),preferred_camera_fallbacks=preferred,tk_samples=samples,windows_gui_verified=False,
                 player_created=False,save_created=False,new_active_edges=0,actual_arrivals=[])
 
 

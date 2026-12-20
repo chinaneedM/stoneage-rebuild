@@ -11,6 +11,7 @@ class FakeBridge:
     def original_region(self,key,*rect):
         self.rect=rect
         return SimpleNamespace(floor_id=1 if key=="DAT/1" else 2,
+                               tile_ids=(100,),object_ids=(0,),
                                event_ids=() if key=="DAT/1" else None)
     def render_region(self,p,x,y,*,size,explicit_layout):
         return Image.new("RGBA",size),{"payload_sha256":"fixture","drawn_positions":0}
@@ -50,3 +51,16 @@ class ResidualObservationTests(TestCase):
         o=Observer(bridge,{1:{"source_kind":"RECOVERED25_SERVER_COLLISION"}})
         o.select(1)
         with self.assertRaises(ValueError):o.frame()
+
+
+    def test_empty_center_uses_nearest_original_graphic(self):
+        from tools.stoneage_map_world_residual_observation import initial_camera
+        class BlankCenter:
+            def original_region(self,key,*rect):
+                return SimpleNamespace(tile_ids=(0,),object_ids=(0,))
+            def original(self,key):
+                t=[0]*400
+                t[0]=120
+                t[19*20+10]=101
+                return 20,20,t,[0]*400,None
+        self.assertEqual(initial_camera(BlankCenter(),"DAT/1",20,20),(10,19))
