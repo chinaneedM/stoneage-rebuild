@@ -66,7 +66,9 @@ def provision(bundle,carrier,real,palette,tw85):
     args=preflight(bundle,carrier,real,palette,tw85)
     generation_metadata()
     # Existing generator qualifies every original and replays every accepted frame.
-    return install_from_local_sources(*args)
+    from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding
+    with portable_png_encoding():
+        return install_from_local_sources(*args)
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)

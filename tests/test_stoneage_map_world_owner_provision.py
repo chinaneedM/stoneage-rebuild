@@ -19,3 +19,32 @@ class ProvisionTests(TestCase):
             root=Path(temp);(root/"expansion").mkdir()
             with self.assertRaisesRegex(ValueError,"拒绝覆盖"):
                 preflight(root,root/"archive",root/"real",root/"palette",root/"tw85")
+
+    def test_portable_png_exact_standard_zlib_receipts(self):
+        import hashlib
+        import io
+        import random
+        from PIL import Image
+        from tools.stoneage_item06_mixed25_item_pixels import ordinary_zlib_png
+        # Synthetic images only. Independent Linux Pillow 12.3.0/zlib 1.3.1
+        # reference hashes; the second fixture crosses multiple IDAT chunks.
+        for w,h,expected in (
+            (76,80,"a083bd22c3d01e3544d0959594fed545dfb6048015accd764ed04bf59915100a"),
+            (640,738,"b48a91d2276c91eee683dd33933858cf939a372eba42b0b42fe5ca2aa2b58596"),
+        ):
+            im=Image.frombytes("P",(w,h),random.Random(42).randbytes(w*h))
+            im.putpalette(bytes(range(256))*3)
+            buf=io.BytesIO();im.save(buf,"PNG",transparency=0)
+            raw=ordinary_zlib_png(buf.getvalue())
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),expected)
+            with Image.open(io.BytesIO(raw)) as restored:
+                self.assertEqual(restored.convert("RGBA").tobytes(),Image.open(io.BytesIO(buf.getvalue())).convert("RGBA").tobytes())
+
+    def test_portable_png_scope_restores_after_failure(self):
+        from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding,_PORTABLE_PNG
+        self.assertFalse(_PORTABLE_PNG.get())
+        with self.assertRaises(RuntimeError):
+            with portable_png_encoding():
+                self.assertTrue(_PORTABLE_PNG.get())
+                raise RuntimeError("test")
+        self.assertFalse(_PORTABLE_PNG.get())

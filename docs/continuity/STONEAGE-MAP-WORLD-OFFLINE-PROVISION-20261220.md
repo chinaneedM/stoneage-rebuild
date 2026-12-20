@@ -9,3 +9,5 @@
 
 
 实际冻结Windows run50635405887/job156243402285：常规四项CI、单测、冻结元数据均通过；2.5源核验、TW85六分卷SHA及静态MSI/CAB三图形文件核验通过，生成器进入first-174，严格拒绝duplicate exact source replay differs。尚不清楚是PNG跨平台压缩字节还是其他字段，未放宽任何回执门禁。追加最多16处字段级差异及Pillow/zlib版本诊断，禁止整份回执输出。等待重新真实源CI。
+
+第二次真实Windows run50635967140/job156245158834在first-174处严格拒绝：最多16处差异诊断实际仅8处，均为四个重复别名的两条candidate_png_sha256；同一审计其余字段未报告差异。Windows Pillow 12.3.0绑定zlib 1.3.1.zlib-ng，Python zlib 1.3.1。独立本地Linux Pillow 12.3.0 / 普通zlib 1.3.1复核18个合成尺寸/数据模式：普通zlib memLevel=9、默认策略、65536 IDAT分块与Pillow编码一致；非原始素材。候选只在离线provision作用域重编码IDAT，保留PNG其他块及所有原始来源、像素、帧、历史PNG和固定清单哈希门禁，增加两条独立合成哈希回归及异常作用域恢复测试。不变更既有验收或旧资源包。必须以真实Windows冻结生成、独立226帧重开和原有全部检查通过后才能发布；若仍有差异继续保留失败，不宣称修复已验收。

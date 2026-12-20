@@ -48,6 +48,53 @@ def resolve_aliases(raw, wanted):
     return rows
 
 
+# Only the offline provisioning entry opts into this compatibility encoding.
+# Historical PNG receipts were produced with ordinary zlib 1.3.1; Pillow's
+# Windows wheel uses zlib-ng. Preserve every chunk except IDAT, using the
+# original scanline bytes, compression parameters and chunk boundaries.
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+_PORTABLE_PNG = ContextVar("stoneage_portable_png", default=False)
+
+@contextmanager
+def portable_png_encoding():
+    token = _PORTABLE_PNG.set(True)
+    try:
+        yield
+    finally:
+        _PORTABLE_PNG.reset(token)
+
+def ordinary_zlib_png(raw):
+    if raw[:8] != b'\x89PNG\r\n\x1a\n':
+        raise ValueError("PNG signature")
+    chunks = []
+    pos = 8
+    while pos < len(raw):
+        size = struct.unpack_from(">I", raw, pos)[0]
+        end = pos + 12 + size
+        if end > len(raw):
+            raise ValueError("PNG chunk extent")
+        chunks.append((raw[pos+4:pos+8], raw[pos+8:pos+8+size], raw[pos:end]))
+        pos = end
+    indices = [i for i, (kind, _, _) in enumerate(chunks) if kind == b'IDAT']
+    if not indices or indices != list(range(indices[0], indices[-1]+1)):
+        raise ValueError("PNG IDAT sequence")
+    scanlines = zlib.decompress(b''.join(chunks[i][1] for i in indices))
+    compressor = zlib.compressobj(-1, zlib.DEFLATED, 15, 9, zlib.Z_DEFAULT_STRATEGY)
+    data = compressor.compress(scanlines) + compressor.flush()
+    output = bytearray(raw[:8])
+    for i, (kind, _, original) in enumerate(chunks):
+        if i == indices[0]:
+            for j in range(0, len(data), 65536):
+                part = data[j:j+65536]
+                output.extend(struct.pack(">I", len(part)) + b'IDAT' + part +
+                              struct.pack(">I", zlib.crc32(b'IDAT'+part)))
+        elif kind != b'IDAT':
+            output.extend(original)
+    return bytes(output)
+
+
 def render_bitmap(block, width, height, palette):
     from PIL import Image
 
@@ -73,6 +120,8 @@ def render_bitmap(block, width, height, palette):
     buffer = io.BytesIO()
     image.save(buffer, 'PNG', transparency=0)
     png = buffer.getvalue()
+    if _PORTABLE_PNG.get():
+        png = ordinary_zlib_png(png)
     with Image.open(io.BytesIO(png)) as replay:
         if replay.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes() != pixels:
             raise ValueError('candidate PNG indexed-pixel round trip differs')
