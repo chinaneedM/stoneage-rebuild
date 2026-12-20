@@ -89,6 +89,8 @@ def run(bundle,client,npc,server,setup,mapset,adrn,real,palette,*,tw85_client_ro
             def inspect(stack):
                 result=replay(bridge,stack=stack)
                 result["birth_local_walk_save_reopen"]=walk_and_reopen(stack,npc,owner/"test-saves")
+                from tools.stoneage_map_world_residual_observation import batch
+                result["residual_observation"]=batch(bridge,gui_smoke=True)
                 return result
             actual=stack_run(paths["expansion_carrier"],client,npc,server,setup,mapset,adrn,
                 include_five=True,include_server=True,include_residual_server=True,

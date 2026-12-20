@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_actual_owner_install.py'
+      - 'tools/stoneage_map_world_residual_observation.py'
+      - 'tests/test_stoneage_map_world_residual_observation.py'
       - 'tests/test_stoneage_map_world_actual_owner_install.py'
       - '.github/workflows/map-world-actual-owner-install.yml'
 permissions:
@@ -17,8 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
-      - run: python -m unittest tests.test_stoneage_map_world_actual_owner_install
-      - run: sudo apt-get update && sudo apt-get install -y unar msitools
+      - run: python -m unittest tests.test_stoneage_map_world_actual_owner_install tests.test_stoneage_map_world_residual_observation
+      - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
           set -euo pipefail
@@ -93,4 +95,4 @@ jobs:
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           test -n "$N"; test -n "$C"
-          python -m tools.stoneage_map_world_actual_owner_install --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --real "$R" --palette "$P"
+          xvfb-run -a python -m tools.stoneage_map_world_actual_owner_install --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --real "$R" --palette "$P"
