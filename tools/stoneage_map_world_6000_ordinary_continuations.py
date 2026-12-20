@@ -40,7 +40,11 @@ def verify_continuations(facade,independent):
         row.update(destination=[p.floor_id,p.x,p.y],destination_save=slot,
             original_payload_sha256=region.payload_sha256,independent_replay_verified=True,
             independent_disk_reopen_verified=True)
+    from tools.stoneage_map_world_exit_roundtrips import verify as verify_exits
+    roundtrips = verify_exits(facade, independent, KEY, LANDING, TARGETS)
+    require(independent.continue_game(KEY) == seed, "hub origin save drift")
     return dict(schema="stoneage.map-world.6000-ordinary-continuations.r1",
+        source_roundtrips=roundtrips,
         genuine_origin_save=KEY,origin=[6000,32,68],rows=rows,
         verified_arrival_floor_ids=[r["target_floor"] for r in rows if r["status"]=="REACHED"],
         source_qualified_target_ids=sorted(TARGETS),synthetic_relocation=False,
