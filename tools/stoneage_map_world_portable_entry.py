@@ -87,7 +87,8 @@ def frozen_observation_selftest(receipt):
     from tools.stoneage_map_world_inventory_audit import ci_result,server_hashes
     from tools.stoneage_map_world_residual_private_assets import ROOT as SOURCE_ROOT
     from types import SimpleNamespace
-    assert len(observation_metadata())==2
+    from tools.stoneage_map_world_residual_observation import load_index
+    assert len(observation_metadata())==3 and len(load_index())==226
     rec=json.loads(RECEIPT.read_bytes())
     assert {r["numeric_token"]:(r["sha256"],r["geometry"]) for r in rec["result"]["rows"]}==PINS
     profile=load_taiwan_v10_collision_profile(SOURCE_ROOT/"research/recovered/tw10-resource-metadata/COLLISION-ATTR-R1.tsv.gz")
@@ -98,19 +99,24 @@ def frozen_observation_selftest(receipt):
         root=Path(tmp)
         for name in {n for v in SOURCES.values() for n in v}:
             q=root/name
-            if name.endswith((".exe",".zip")):
+            if name.endswith((".exe",".zip",".rar")):
                 q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b"fixture only")
             else:q.mkdir(parents=True,exist_ok=True)
         assert observation_args(root,"tw85")[2:]==["--scope","tw85"]
         assert observation_args(root,"dec2003")[2:4]==["--scope","dec2003"]
         assert observation_args(root,"147")[0]=="--server"
+        assert observation_args(root,"residual226")==["--bundle",str(root.resolve())]
+        (root/"expansion/first-174.zip").unlink()
+        try:observation_args(root,"residual226")
+        except ValueError:pass
+        else:raise AssertionError("missing residual observation pack admitted")
     provider=CrossVersionObservationProvider({1214:(2,1,[(0,0),(0,0),(0,1)],set(),set())},{},pins={1214:("fixture",[2,1])})
     o=Observer(provider,{},{});o.pan(-20,-20)
     assert not o.probe(1,0) and o.frame()[0].size==(640,480)
     v=VariantObserver({"extra/147":SimpleNamespace(width=30,height=30),"family/147":SimpleNamespace(width=180,height=180)},None,{},{})
     assert v.key is None
     v.select("extra/147");v.pan(500,500);assert (v.x,v.y)==(29,29)
-    result=dict(frozen=True,observation_metadata_files=2,source_map_tokens=10,
+    result=dict(frozen=True,observation_metadata_files=3,source_map_tokens=10,residual_map_tokens=226,
         explicit_147_variants=2,fixed_owner_paths=True,reference_camera_fixture=True,
         private_pixels_loaded=False,actual_observation_gui=False)
     Path(receipt).write_text(json.dumps(result,sort_keys=True),encoding="utf-8")

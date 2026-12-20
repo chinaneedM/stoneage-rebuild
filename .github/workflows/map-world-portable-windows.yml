@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/map-world-portable-windows.yml'
       - 'tools/stoneage_map_world_portable_*.py'
+      - 'tools/stoneage_map_world_observation_menu.py'
+      - 'tools/stoneage_map_world_observation_metadata.py'
+      - 'tools/stoneage_map_world_residual_observation.py'
       - 'tools/stoneage_shadowed_branch_fresh_start_coordinate_probe.py'
       - 'tools/stoneage_shadowed_branch_fresh_start_dialogue_warp_bridge_probe.py'
       - 'tools/stoneage_map_world_desktop.py'
@@ -77,7 +80,7 @@ jobs:
           $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--observation-selftest", ('"'+$receipt+'"') -PassThru -Wait
           if ($process.ExitCode -ne 0) { exit $process.ExitCode }
           Get-Content $receipt
-          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,observation_metadata_files=2,source_map_tokens=10,explicit_147_variants=2,fixed_owner_paths=True,reference_camera_fixture=True,private_pixels_loaded=False,actual_observation_gui=False)" $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(frozen=True,observation_metadata_files=3,source_map_tokens=10,residual_map_tokens=226,explicit_147_variants=2,fixed_owner_paths=True,reference_camera_fixture=True,private_pixels_loaded=False,actual_observation_gui=False)" $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "dist/StoneAgeMap/ObserveMaps.cmd")) { exit 1 }
           Copy-Item $receipt "dist/StoneAgeMap/observation-frozen-receipt.json"
