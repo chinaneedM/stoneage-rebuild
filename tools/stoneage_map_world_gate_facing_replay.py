@@ -123,14 +123,16 @@ def inspect(exe):
     names = {f["va"]: f["symbol"] for f in functions}
     allowed = {a for f in code.values() for a, _ in f["instructions"]}
     helper_counts = {}
-    for symbol in (COORD, "_CHAR_getDXDY", "_CHAR_getDX", "_CHAR_getDY"):
+    # The original caller reserves its large frame via the compiler's stack
+    # probe. Let that exact helper run on the isolated stack, with no shortcut.
+    for symbol in (COORD, "_CHAR_getDXDY", "_CHAR_getDX", "_CHAR_getDY", "___chkstk"):
         found = [f for f in functions if f["symbol"] == symbol]
         require(len(found) <= 1, "ambiguous geometry function")
         if found:
             ins = found[0]["instructions"]
             allowed.update(a for a, _ in ins)
             helper_counts[symbol] = len(ins)
-    require(COORD in helper_counts, "missing direction helper")
+    require({COORD, "___chkstk"} <= helper_counts.keys(), "missing direction or stack helper")
     base, pieces = sections(data)
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     size = max(rva + n for _, rva, n, _, _ in pieces)
