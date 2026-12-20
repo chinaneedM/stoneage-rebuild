@@ -174,6 +174,15 @@ def frozen_migration_selftest(receipt):
 
 
 def main():
+    if sys.argv[1:2]==["--provision-expansion-selftest"]:
+        from tools.stoneage_map_world_owner_provision import metadata_selftest
+        if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
+        assert getattr(sys,"frozen",False)
+        Path(sys.argv[2]).write_text(json.dumps(metadata_selftest(),sort_keys=True),encoding="utf-8")
+        return 0
+    if sys.argv[1:2]==["--provision-expansion"]:
+        from tools.stoneage_map_world_owner_provision import main as provision
+        return provision(sys.argv[2:])
     if sys.argv[1:2]==["--migration-selftest"]:
         if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
         frozen_migration_selftest(sys.argv[2]);return 0
