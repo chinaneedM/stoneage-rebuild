@@ -50,12 +50,24 @@ class Observer:
                 min(self.w-1,self.x+8),min(self.h-1,self.y+8))
         payload = self.bridge.original_region(self.key,*rect)
         require(payload.floor_id == self.floor, "observation floor drift")
-        server = self.rows[self.floor]["source_kind"] == "RECOVERED25_SERVER_COLLISION"
-        require((payload.event_ids is None) == server, "observation plane scope")
+        # A floor's runtime collision provider and its visual layout can differ.
+        # In particular 5580 uses server collision but original client DAT visuals.
+        layout = self.bridge.layouts[self.key]
+        visual_server = layout["source_kind"] == "LS2MAP"
+        require(layout["source_kind"] in ("DAT","LS2MAP")
+                and visual_server == layout["event_plane_absent"]
+                and (payload.event_ids is None) == visual_server,
+                f"observation plane scope: {self.floor} {self.key}")
+        collision_source = self.rows[self.floor]["source_kind"]
+        require(collision_source in ("RECOVERED25_SERVER_COLLISION",
+                                     "RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"),
+                "unknown collision provenance")
         image, meta = self.bridge.render_region(payload,self.x,self.y,
                                                 size=(640,480),explicit_layout=self.key)
         require(image.size == (640,480), "observation viewport dimensions")
-        return image, meta
+        return image, dict(meta, visual_source=layout["source_kind"],
+                           collision_source=collision_source,
+                           event_plane_absent=visual_server)
 
 
 class Desktop:
@@ -94,7 +106,8 @@ class Desktop:
         self.photo = ImageTk.PhotoImage(image,master=self.root)
         self.canvas.configure(image=self.photo,text="",width=640,height=480)
         self.status.configure(text=f"{self.o.floor} · {self.o.w}×{self.o.h} · "
-                              f"({self.o.x},{self.o.y}) · {self.o.key} · 原始资源参考")
+                              f"({self.o.x},{self.o.y}) · {self.o.key} · "
+                              f"碰撞：{'服务器' if meta['collision_source']=='RECOVERED25_SERVER_COLLISION' else '客户端'}")
 
 
 def batch(bridge, *, gui_smoke=False):
@@ -106,7 +119,16 @@ def batch(bridge, *, gui_smoke=False):
         image, meta = observer.frame()
         result.append(dict(floor=floor,layout=observer.key,geometry=[observer.w,observer.h],
                            center=[observer.x,observer.y],frame_sha256=sha256(image.tobytes()).hexdigest(),
-                           payload_sha256=meta["payload_sha256"],drawn_positions=meta["drawn_positions"]))
+                           payload_sha256=meta["payload_sha256"],drawn_positions=meta["drawn_positions"],
+                           visual_source=meta["visual_source"],collision_source=meta["collision_source"],
+                           event_plane_absent=meta["event_plane_absent"]))
+    from collections import Counter
+    source_pairs = Counter((r["collision_source"],r["visual_source"]) for r in result)
+    require(source_pairs == {("RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION","DAT"):170,
+                             ("RECOVERED25_SERVER_COLLISION","LS2MAP"):55,
+                             ("RECOVERED25_SERVER_COLLISION","DAT"):1}, "visual/collision scope")
+    require([r["floor"] for r in result if r["collision_source"]=="RECOVERED25_SERVER_COLLISION"
+             and r["visual_source"]=="DAT"]==[5580],"mixed-source map identity")
     samples = []
     if gui_smoke:
         import tkinter as tk
@@ -116,8 +138,8 @@ def batch(bridge, *, gui_smoke=False):
             root.update()
             require(app.selector.get()=="","no default selection")
             # Both source families, using actual installed resources.
-            for kind in ("RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION","RECOVERED25_SERVER_COLLISION"):
-                f = min(f for f,r in rows.items() if r["source_kind"]==kind)
+            for f in (min(r["floor"] for r in result if r["collision_source"]=="RECOVERED25_CLIENT_HITMAP_RECONSTRUCTION"),
+                      min(r["floor"] for r in result if r["visual_source"]=="LS2MAP"), 5580):
                 app.selector.set(str(f))
                 app.selector.event_generate("<<ComboboxSelected>>")
                 root.update()
