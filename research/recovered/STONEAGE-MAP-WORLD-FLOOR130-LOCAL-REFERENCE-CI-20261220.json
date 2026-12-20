@@ -1,0 +1,1248 @@
+{
+  "source_head": "ed15b9cd9ae83f0d50f1519920cebbd6277e377b",
+  "source_tree": "dc83dbcb0c20aa24a5a8aa0ca142c38bee8419ce",
+  "run_id": 50625485060,
+  "job_id": 156212360745,
+  "source": "Derived JSON result from successful original preservation archive CI log, timestamp removed.",
+  "result": {
+    "actual_arrivals": [],
+    "cardinal_point_mask_diagnostic_only": true,
+    "client_DAT": {
+      "component_sizes": [
+        2673,
+        27,
+        18,
+        12,
+        12,
+        12,
+        12,
+        12,
+        9,
+        9,
+        8,
+        8,
+        8,
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "components": 18,
+      "endpoint_rows": [
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 2,
+          "directed_static_inbound_count": 3,
+          "event_low": 3,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "classic_landing",
+            "classic_source"
+          ],
+          "xy": [
+            29,
+            59
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 2,
+          "directed_static_inbound_count": 3,
+          "event_low": 3,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "classic_landing",
+            "classic_source"
+          ],
+          "xy": [
+            30,
+            59
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 2,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_source"
+          ],
+          "xy": [
+            57,
+            12
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 3,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_landing"
+          ],
+          "xy": [
+            57,
+            13
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 2,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_source"
+          ],
+          "xy": [
+            57,
+            21
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 3,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_landing"
+          ],
+          "xy": [
+            57,
+            22
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 2,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_source"
+          ],
+          "xy": [
+            57,
+            30
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 3,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_landing"
+          ],
+          "xy": [
+            57,
+            31
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 2,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_source"
+          ],
+          "xy": [
+            57,
+            39
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 3,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_landing"
+          ],
+          "xy": [
+            57,
+            40
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 2,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_source"
+          ],
+          "xy": [
+            57,
+            48
+          ]
+        },
+        {
+          "adjacent_component_ids": [
+            3
+          ],
+          "adjacent_walkable": 3,
+          "directed_static_inbound_count": 4,
+          "event_low": 0,
+          "point_component_size": 2673,
+          "point_walkable": true,
+          "roles": [
+            "dialogue_landing"
+          ],
+          "xy": [
+            57,
+            49
+          ]
+        }
+      ],
+      "event_plane_present": true,
+      "evidence_class": "LATER_RECOVERED_PLUS_PINNED_DESCENDANT_STABLE_ALGORITHM",
+      "hit_sha256": "a16cda7576ce59a06af0dd212966ea81520f72ae00bb8ab86bc5a8e57d178e44",
+      "source_kind": "CLIENT_DAT_THREE_PLANE",
+      "source_sha256": "85d710a270c6b945de21de53c9257ebaf38647cb54e77071db194cf5c5e203f3",
+      "walkable_points": 2837
+    },
+    "client_local_reference": {
+      "actual_arrivals": [],
+      "cardinal_only": true,
+      "conditions_evaluated": false,
+      "held_sources_are_search_terminals": true,
+      "hypothetical_anchor": true,
+      "interaction_verified": false,
+      "native_retrigger_verified": false,
+      "new_active_edges": 0,
+      "rows": [
+        {
+          "classic_source_approaches": [
+            {
+              "cardinal_steps": 38,
+              "xy": [
+                29,
+                59
+              ]
+            },
+            {
+              "cardinal_steps": 37,
+              "xy": [
+                30,
+                59
+              ]
+            }
+          ],
+          "dialogue_adjacent_approaches": [
+            {
+              "cardinal_approach_steps": 0,
+              "destination_floor": 110,
+              "matching_origin": true,
+              "npc_xy": [
+                57,
+                48
+              ]
+            },
+            {
+              "cardinal_approach_steps": 40,
+              "destination_floor": 1000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                12
+              ]
+            },
+            {
+              "cardinal_approach_steps": 31,
+              "destination_floor": 2000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                21
+              ]
+            },
+            {
+              "cardinal_approach_steps": 22,
+              "destination_floor": 3000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                30
+              ]
+            },
+            {
+              "cardinal_approach_steps": 13,
+              "destination_floor": 4000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                39
+              ]
+            }
+          ],
+          "origin_floor": 110,
+          "origin_is_held_source": false,
+          "origin_kind": "dialogue",
+          "origin_xy": [
+            57,
+            49
+          ],
+          "searched_cells": 2673
+        },
+        {
+          "classic_source_approaches": [
+            {
+              "cardinal_steps": 0,
+              "xy": [
+                29,
+                59
+              ]
+            },
+            {
+              "cardinal_steps": 1,
+              "xy": [
+                30,
+                59
+              ]
+            }
+          ],
+          "dialogue_adjacent_approaches": [
+            {
+              "cardinal_approach_steps": 38,
+              "destination_floor": 110,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                48
+              ]
+            },
+            {
+              "cardinal_approach_steps": 74,
+              "destination_floor": 1000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                12
+              ]
+            },
+            {
+              "cardinal_approach_steps": 65,
+              "destination_floor": 2000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                21
+              ]
+            },
+            {
+              "cardinal_approach_steps": 56,
+              "destination_floor": 3000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                30
+              ]
+            },
+            {
+              "cardinal_approach_steps": 47,
+              "destination_floor": 4000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                39
+              ]
+            }
+          ],
+          "origin_floor": 141,
+          "origin_is_held_source": true,
+          "origin_kind": "classic",
+          "origin_xy": [
+            29,
+            59
+          ],
+          "searched_cells": 2673
+        },
+        {
+          "classic_source_approaches": [
+            {
+              "cardinal_steps": 1,
+              "xy": [
+                29,
+                59
+              ]
+            },
+            {
+              "cardinal_steps": 0,
+              "xy": [
+                30,
+                59
+              ]
+            }
+          ],
+          "dialogue_adjacent_approaches": [
+            {
+              "cardinal_approach_steps": 37,
+              "destination_floor": 110,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                48
+              ]
+            },
+            {
+              "cardinal_approach_steps": 73,
+              "destination_floor": 1000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                12
+              ]
+            },
+            {
+              "cardinal_approach_steps": 64,
+              "destination_floor": 2000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                21
+              ]
+            },
+            {
+              "cardinal_approach_steps": 55,
+              "destination_floor": 3000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                30
+              ]
+            },
+            {
+              "cardinal_approach_steps": 46,
+              "destination_floor": 4000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                39
+              ]
+            }
+          ],
+          "origin_floor": 141,
+          "origin_is_held_source": true,
+          "origin_kind": "classic",
+          "origin_xy": [
+            30,
+            59
+          ],
+          "searched_cells": 2673
+        },
+        {
+          "classic_source_approaches": [
+            {
+              "cardinal_steps": 74,
+              "xy": [
+                29,
+                59
+              ]
+            },
+            {
+              "cardinal_steps": 73,
+              "xy": [
+                30,
+                59
+              ]
+            }
+          ],
+          "dialogue_adjacent_approaches": [
+            {
+              "cardinal_approach_steps": 38,
+              "destination_floor": 110,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                48
+              ]
+            },
+            {
+              "cardinal_approach_steps": 0,
+              "destination_floor": 1000,
+              "matching_origin": true,
+              "npc_xy": [
+                57,
+                12
+              ]
+            },
+            {
+              "cardinal_approach_steps": 11,
+              "destination_floor": 2000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                21
+              ]
+            },
+            {
+              "cardinal_approach_steps": 20,
+              "destination_floor": 3000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                30
+              ]
+            },
+            {
+              "cardinal_approach_steps": 29,
+              "destination_floor": 4000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                39
+              ]
+            }
+          ],
+          "origin_floor": 1000,
+          "origin_is_held_source": false,
+          "origin_kind": "dialogue",
+          "origin_xy": [
+            57,
+            13
+          ],
+          "searched_cells": 2673
+        },
+        {
+          "classic_source_approaches": [
+            {
+              "cardinal_steps": 65,
+              "xy": [
+                29,
+                59
+              ]
+            },
+            {
+              "cardinal_steps": 64,
+              "xy": [
+                30,
+                59
+              ]
+            }
+          ],
+          "dialogue_adjacent_approaches": [
+            {
+              "cardinal_approach_steps": 29,
+              "destination_floor": 110,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                48
+              ]
+            },
+            {
+              "cardinal_approach_steps": 13,
+              "destination_floor": 1000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                12
+              ]
+            },
+            {
+              "cardinal_approach_steps": 0,
+              "destination_floor": 2000,
+              "matching_origin": true,
+              "npc_xy": [
+                57,
+                21
+              ]
+            },
+            {
+              "cardinal_approach_steps": 11,
+              "destination_floor": 3000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                30
+              ]
+            },
+            {
+              "cardinal_approach_steps": 20,
+              "destination_floor": 4000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                39
+              ]
+            }
+          ],
+          "origin_floor": 2000,
+          "origin_is_held_source": false,
+          "origin_kind": "dialogue",
+          "origin_xy": [
+            57,
+            22
+          ],
+          "searched_cells": 2673
+        },
+        {
+          "classic_source_approaches": [
+            {
+              "cardinal_steps": 56,
+              "xy": [
+                29,
+                59
+              ]
+            },
+            {
+              "cardinal_steps": 55,
+              "xy": [
+                30,
+                59
+              ]
+            }
+          ],
+          "dialogue_adjacent_approaches": [
+            {
+              "cardinal_approach_steps": 20,
+              "destination_floor": 110,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                48
+              ]
+            },
+            {
+              "cardinal_approach_steps": 22,
+              "destination_floor": 1000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                12
+              ]
+            },
+            {
+              "cardinal_approach_steps": 13,
+              "destination_floor": 2000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                21
+              ]
+            },
+            {
+              "cardinal_approach_steps": 0,
+              "destination_floor": 3000,
+              "matching_origin": true,
+              "npc_xy": [
+                57,
+                30
+              ]
+            },
+            {
+              "cardinal_approach_steps": 11,
+              "destination_floor": 4000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                39
+              ]
+            }
+          ],
+          "origin_floor": 3000,
+          "origin_is_held_source": false,
+          "origin_kind": "dialogue",
+          "origin_xy": [
+            57,
+            31
+          ],
+          "searched_cells": 2673
+        },
+        {
+          "classic_source_approaches": [
+            {
+              "cardinal_steps": 47,
+              "xy": [
+                29,
+                59
+              ]
+            },
+            {
+              "cardinal_steps": 46,
+              "xy": [
+                30,
+                59
+              ]
+            }
+          ],
+          "dialogue_adjacent_approaches": [
+            {
+              "cardinal_approach_steps": 11,
+              "destination_floor": 110,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                48
+              ]
+            },
+            {
+              "cardinal_approach_steps": 31,
+              "destination_floor": 1000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                12
+              ]
+            },
+            {
+              "cardinal_approach_steps": 22,
+              "destination_floor": 2000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                21
+              ]
+            },
+            {
+              "cardinal_approach_steps": 13,
+              "destination_floor": 3000,
+              "matching_origin": false,
+              "npc_xy": [
+                57,
+                30
+              ]
+            },
+            {
+              "cardinal_approach_steps": 0,
+              "destination_floor": 4000,
+              "matching_origin": true,
+              "npc_xy": [
+                57,
+                39
+              ]
+            }
+          ],
+          "origin_floor": 4000,
+          "origin_is_held_source": false,
+          "origin_kind": "dialogue",
+          "origin_xy": [
+            57,
+            40
+          ],
+          "searched_cells": 2673
+        }
+      ]
+    },
+    "conditions_evaluated": false,
+    "distinct_endpoints": 12,
+    "native_collision_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "schema": "stoneage.map-world.floor130-three-layout-endpoints.r1",
+    "selected_server_path": null,
+    "server_layouts": {
+      "extra/130": {
+        "component_sizes": [
+          2671,
+          27,
+          18,
+          12,
+          12,
+          12,
+          12,
+          12,
+          9,
+          9,
+          8,
+          8,
+          8,
+          5,
+          3,
+          3,
+          3,
+          3
+        ],
+        "components": 18,
+        "endpoint_rows": [
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 1,
+            "event_low": null,
+            "point_component_size": 0,
+            "point_walkable": false,
+            "roles": [
+              "classic_landing",
+              "classic_source"
+            ],
+            "xy": [
+              29,
+              59
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 1,
+            "event_low": null,
+            "point_component_size": 0,
+            "point_walkable": false,
+            "roles": [
+              "classic_landing",
+              "classic_source"
+            ],
+            "xy": [
+              30,
+              59
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              12
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              13
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              21
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              22
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              30
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              31
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              39
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              40
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              48
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              3
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2671,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              49
+            ]
+          }
+        ],
+        "event_plane_present": false,
+        "parts_diff_cells": 60,
+        "prior_warp_consistency": "WARP_RUNTIME_CONFLICTING",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "b62fca539743b5ac91f38b344e34e4655a287d4e71582d8e3547c83fc0ee8fa2",
+        "temporal_alignment": "RECOVERED25_ALIGNED",
+        "tile_diff_cells": 1067,
+        "walkable_points": 2835
+      },
+      "family/130": {
+        "component_sizes": [
+          2673,
+          97,
+          31,
+          18,
+          14,
+          14,
+          14,
+          12,
+          12,
+          11,
+          10,
+          9,
+          8,
+          8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "components": 28,
+        "endpoint_rows": [
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "classic_landing",
+              "classic_source"
+            ],
+            "xy": [
+              29,
+              59
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "classic_landing",
+              "classic_source"
+            ],
+            "xy": [
+              30,
+              59
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              12
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              13
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              21
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              22
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              30
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              31
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              39
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              40
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 2,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_source"
+            ],
+            "xy": [
+              57,
+              48
+            ]
+          },
+          {
+            "adjacent_component_ids": [
+              4
+            ],
+            "adjacent_walkable": 3,
+            "event_low": null,
+            "point_component_size": 2673,
+            "point_walkable": true,
+            "roles": [
+              "dialogue_landing"
+            ],
+            "xy": [
+              57,
+              49
+            ]
+          }
+        ],
+        "event_plane_present": false,
+        "parts_diff_cells": 53,
+        "prior_warp_consistency": "WARP_RUNTIME_CONSISTENT",
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "source_sha256": "8f6e5e1983830694f090decbb32417ea1b6ba3ac0f61953495a910d513e2fe7d",
+        "temporal_alignment": "ARCHIVED2003_ALIGNED",
+        "tile_diff_cells": 1733,
+        "walkable_points": 2945
+      }
+    },
+    "source_record_counts": {
+      "classic": 4,
+      "dialogue": 10
+    }
+  }
+}

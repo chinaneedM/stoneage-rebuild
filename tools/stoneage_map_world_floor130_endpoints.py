@@ -76,6 +76,60 @@ def layout_summary(w,h,walkable,points,event=None):
                 event_plane_present=event is not None)
 
 
+
+def held_distances(w, h, start, allowed, stops):
+    """Cardinal directed search; never continue through another held source."""
+    from collections import deque
+    require(0 <= start[0] < w and 0 <= start[1] < h, "origin outside layout")
+    dist = {start: 0}
+    queue = deque([start])
+    while queue:
+        x, y = p = queue.popleft()
+        if p != start and p in stops:
+            continue
+        for dx, dy in STEPS:
+            q = x + dx, y + dy
+            if 0 <= q[0] < w and 0 <= q[1] < h and q not in dist and allowed(p, q):
+                dist[q] = dist[p] + 1
+                queue.append(q)
+    return dist
+
+
+def route_reference(points, classic, dialogue, allowed):
+    """Diagnostic local paths from original landings, without arrival or dialogue."""
+    sources = {p for p, roles in points.items() if any(r.endswith("_source") for r in roles)}
+    origins = [(r["source"][0], tuple(r["destination"][1:3]), "classic")
+               for r in classic if r["destination"][0] == FLOOR]
+    origins += [(r["source_floor"], tuple(r["target"][1:3]), "dialogue")
+                for r in dialogue if r["target"][0] == FLOOR]
+    returns = [(r["target"][0], tuple(r["source_rect"][:2]))
+               for r in dialogue if r["source_floor"] == FLOOR]
+    require(len(origins) == 7 and len(returns) == 5, "held endpoint scope")
+    require({f for f, _, kind in origins if kind == "dialogue"} == {1000, 2000, 3000, 4000, 110},
+            "four village and chatroom source identity")
+    require({f for f, _ in returns} == {1000, 2000, 3000, 4000, 110}, "return destinations")
+    rows = []
+    for source_floor, origin, kind in sorted(origins):
+        dist = held_distances(60, 60, origin, allowed, sources)
+        approaches = []
+        for f, (x, y) in sorted(returns):
+            neighbors = [(x+dx, y+dy) for dx,dy in STEPS]
+            # Stop coordinates are not legitimate NPC approach positions.
+            candidates = [dist[q] for q in neighbors if q in dist and q not in sources]
+            approaches.append(dict(destination_floor=f, npc_xy=[x,y],
+                                   cardinal_approach_steps=min(candidates) if candidates else None,
+                                   matching_origin=f == source_floor))
+        classic_goals = [dict(xy=list(p), cardinal_steps=dist.get(p)) for p in sorted(sources)
+                         if "classic_source" in points[p]]
+        rows.append(dict(origin_floor=source_floor, origin_xy=list(origin), origin_kind=kind,
+                         origin_is_held_source=origin in sources, searched_cells=len(dist),
+                         dialogue_adjacent_approaches=approaches, classic_source_approaches=classic_goals))
+    return dict(rows=rows, cardinal_only=True, hypothetical_anchor=True,
+                held_sources_are_search_terminals=True, native_retrigger_verified=False,
+                interaction_verified=False, conditions_evaluated=False,
+                actual_arrivals=[], new_active_edges=0)
+
+
 def inspect(stack,npc,server,mapset_path):
     classic=classic_census(stack,npc)
     dialogue=dialogue_census(stack,npc)
@@ -96,6 +150,10 @@ def inspect(stack,npc,server,mapset_path):
             stack.collision_router.routed_step_verdict(origin=MapPosition(FLOOR,x+dx,y+dy),
                                                         destination=q).decision.allowed
             for dx,dy in STEPS if 0<=x+dx<60 and 0<=y+dy<60)
+    def allowed(a, b):
+        return stack.collision_router.routed_step_verdict(
+            origin=MapPosition(FLOOR,*a), destination=MapPosition(FLOOR,*b)).decision.allowed
+    local_reference = route_reference(points, classic["rows"], dialogue["rows"], allowed)
     raw=Path(mapset_path).read_bytes()
     hashes=server_hashes()
     require(sha256(raw).hexdigest()==hashes["mapset.txt"],"mapset identity")
@@ -123,6 +181,7 @@ def inspect(stack,npc,server,mapset_path):
     return dict(schema="stoneage.map-world.floor130-three-layout-endpoints.r1",
                 source_record_counts=counts,distinct_endpoints=len(points),
                 client_DAT=client,server_layouts=layouts,selected_server_path=None,
+                client_local_reference=local_reference,
                 native_collision_verified=False,cardinal_point_mask_diagnostic_only=True,
                 conditions_evaluated=False,new_active_edges=0,actual_arrivals=[],
                 production_topology_changed=False)
