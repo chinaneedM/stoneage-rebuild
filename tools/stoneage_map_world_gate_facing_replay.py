@@ -133,6 +133,13 @@ def inspect(exe):
             allowed.update(a for a, _ in ins)
             helper_counts[symbol] = len(ins)
     require({COORD, "___chkstk"} <= helper_counts.keys(), "missing direction or stack helper")
+    # objdump splits the compiler loop and its tail at local labels.
+    chk, = (f["va"] for f in functions if f["symbol"] == "___chkstk")
+    for f in functions:
+        if f["symbol"] in {"probe", "done", "last"} and chk < f["va"] < chk + 128:
+            require(all(chk < a < chk + 128 and not op.startswith("call")
+                        for a, op in f["instructions"]), "stack probe label bounds")
+            allowed.update(a for a, _ in f["instructions"])
     base, pieces = sections(data)
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     size = max(rva + n for _, rva, n, _, _ in pieces)
