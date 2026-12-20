@@ -1,0 +1,3828 @@
+{
+  "by_floor": [
+    {
+      "air_reference": {
+        "actual_commands": 18,
+        "destination": [
+          400,
+          34,
+          99
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "free": {
+        "actual_commands": 13,
+        "destination": [
+          400,
+          33,
+          99
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "target": 400
+    },
+    {
+      "air_reference": {
+        "actual_commands": 29,
+        "destination": [
+          6004,
+          15,
+          21
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "free": {
+        "actual_commands": 26,
+        "destination": [
+          6004,
+          15,
+          21
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "target": 6004
+    },
+    {
+      "air_reference": {
+        "actual_commands": 19,
+        "destination": [
+          6005,
+          16,
+          21
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "free": {
+        "actual_commands": 12,
+        "destination": [
+          6005,
+          16,
+          21
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "target": 6005
+    },
+    {
+      "air_reference": {
+        "actual_commands": 26,
+        "destination": [
+          6006,
+          10,
+          21
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "free": {
+        "actual_commands": 30,
+        "destination": [
+          6006,
+          10,
+          20
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "target": 6006
+    },
+    {
+      "air_reference": {
+        "actual_commands": 17,
+        "destination": [
+          6009,
+          10,
+          26
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "free": {
+        "actual_commands": 23,
+        "destination": [
+          6009,
+          10,
+          25
+        ],
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "status": "REACHED"
+      },
+      "target": 6009
+    }
+  ],
+  "gate_walk": {
+    "conditional_transfers": 0,
+    "gates": [
+      {
+        "conditional_target": [
+          800,
+          14,
+          26
+        ],
+        "control_keywords": {
+          "ITEM": 1,
+          "LV": 2
+        },
+        "create": "genout/quiz.create",
+        "create_ordinal": 12,
+        "excluded_sites": [
+          [
+            26,
+            24
+          ],
+          [
+            28,
+            20
+          ],
+          [
+            30,
+            20
+          ],
+          [
+            32,
+            15
+          ]
+        ],
+        "money_is_negative_one": true,
+        "point": [
+          811,
+          30,
+          20
+        ],
+        "script": "genout/wpm_811_30_20",
+        "script_sha256": "1423d6b5edfd53062a8cec5c9a63c0c22b059ad721cdbb022f12eefe10233f75",
+        "simple_terms": [
+          [
+            "LV",
+            ">",
+            29
+          ],
+          [
+            "LV",
+            "<",
+            50
+          ],
+          [
+            "ITEM",
+            "=",
+            2755
+          ]
+        ]
+      },
+      {
+        "conditional_target": [
+          840,
+          14,
+          26
+        ],
+        "control_keywords": {
+          "ITEM": 1,
+          "LV": 1
+        },
+        "create": "genout/quiz.create",
+        "create_ordinal": 134,
+        "excluded_sites": [
+          [
+            26,
+            24
+          ],
+          [
+            29,
+            20
+          ],
+          [
+            32,
+            15
+          ]
+        ],
+        "money_is_negative_one": true,
+        "point": [
+          851,
+          29,
+          20
+        ],
+        "script": "genout/wpm_851_29_20",
+        "script_sha256": "134be1c82b042cab7108d1be1893be8f082d7b8a28de8fd3e4e593054b4da6c6",
+        "simple_terms": [
+          [
+            "LV",
+            ">",
+            69
+          ],
+          [
+            "ITEM",
+            "=",
+            2757
+          ]
+        ]
+      },
+      {
+        "comma_segments": [
+          [
+            [
+              "LV",
+              ">",
+              0
+            ],
+            [
+              "ENDEV",
+              "=",
+              4
+            ],
+            [
+              "ENDEV",
+              "=",
+              40
+            ]
+          ],
+          [
+            [
+              "LV",
+              ">",
+              0
+            ],
+            [
+              "ENDEV",
+              "=",
+              4
+            ],
+            [
+              "NOWEV",
+              "=",
+              40
+            ]
+          ]
+        ],
+        "conditional_target": [
+          20301,
+          200,
+          41
+        ],
+        "control_keywords": {
+          "ENDEV": 3,
+          "LV": 2,
+          "NOWEV": 1
+        },
+        "create": "genout/dungeon01.create",
+        "create_ordinal": 91,
+        "money_is_negative_one": true,
+        "point": [
+          20301,
+          200,
+          39
+        ],
+        "script": "genout/wpm_20301_200_39",
+        "script_sha256": "189fa235f104a7e00a87a46dc2ef39908e398a1dadfef105a8c934cf3aa43d5e",
+        "simple_terms": null
+      }
+    ],
+    "native_execution_verified": false,
+    "new_floors": [],
+    "predicates_evaluated": false,
+    "rows": [
+      {
+        "approach": {
+          "attempts": [
+            {
+              "expanded": 50,
+              "origin_save": "map-world-alt-811-28-29",
+              "status": "DIRECTED_FRONTIER_EXHAUSTED"
+            }
+          ],
+          "source": [
+            811,
+            30,
+            20
+          ],
+          "status": "NO_VERIFIED_APPROACH"
+        },
+        "closest": {
+          "actual_commands": 8,
+          "chebyshev_distance": 1,
+          "destination_save": "gate-near-0",
+          "excluded_control_cells": [
+            [
+              26,
+              24
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              32,
+              15
+            ]
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "native_talk_range_verified": false,
+          "reachable_nonportal_cells": 149,
+          "standing_cell": [
+            811,
+            31,
+            21
+          ]
+        },
+        "origin": [
+          811,
+          28,
+          29
+        ],
+        "origin_save": "map-world-alt-811-28-29"
+      },
+      {
+        "approach": {
+          "attempts": [
+            {
+              "expanded": 50,
+              "origin_save": "map-world-directed-2020-811",
+              "status": "DIRECTED_FRONTIER_EXHAUSTED"
+            }
+          ],
+          "source": [
+            811,
+            30,
+            20
+          ],
+          "status": "NO_VERIFIED_APPROACH"
+        },
+        "closest": {
+          "actual_commands": 8,
+          "chebyshev_distance": 1,
+          "destination_save": "gate-near-1",
+          "excluded_control_cells": [
+            [
+              26,
+              24
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              32,
+              15
+            ]
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "native_talk_range_verified": false,
+          "reachable_nonportal_cells": 149,
+          "standing_cell": [
+            811,
+            31,
+            21
+          ]
+        },
+        "origin": [
+          811,
+          30,
+          29
+        ],
+        "origin_save": "map-world-directed-2020-811"
+      },
+      {
+        "approach": {
+          "attempts": [
+            {
+              "expanded": 42,
+              "origin_save": "map-world-alt-851-28-29",
+              "status": "DIRECTED_FRONTIER_EXHAUSTED"
+            }
+          ],
+          "source": [
+            851,
+            29,
+            20
+          ],
+          "status": "NO_VERIFIED_APPROACH"
+        },
+        "closest": {
+          "actual_commands": 8,
+          "chebyshev_distance": 1,
+          "destination_save": "gate-near-2",
+          "excluded_control_cells": [
+            [
+              26,
+              24
+            ],
+            [
+              29,
+              20
+            ],
+            [
+              32,
+              15
+            ]
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "native_talk_range_verified": false,
+          "reachable_nonportal_cells": 151,
+          "standing_cell": [
+            851,
+            28,
+            21
+          ]
+        },
+        "origin": [
+          851,
+          28,
+          29
+        ],
+        "origin_save": "map-world-alt-851-28-29"
+      },
+      {
+        "approach": {
+          "attempts": [
+            {
+              "expanded": 42,
+              "origin_save": "map-world-directed-4020-851",
+              "status": "DIRECTED_FRONTIER_EXHAUSTED"
+            }
+          ],
+          "source": [
+            851,
+            29,
+            20
+          ],
+          "status": "NO_VERIFIED_APPROACH"
+        },
+        "closest": {
+          "actual_commands": 8,
+          "chebyshev_distance": 1,
+          "destination_save": "gate-near-3",
+          "excluded_control_cells": [
+            [
+              26,
+              24
+            ],
+            [
+              29,
+              20
+            ],
+            [
+              32,
+              15
+            ]
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "native_talk_range_verified": false,
+          "reachable_nonportal_cells": 151,
+          "standing_cell": [
+            851,
+            28,
+            21
+          ]
+        },
+        "origin": [
+          851,
+          30,
+          29
+        ],
+        "origin_save": "map-world-directed-4020-851"
+      },
+      {
+        "approach": {
+          "actual_commands": 380,
+          "adjacent": [
+            20301,
+            200,
+            38
+          ],
+          "approach_save": "gate-walk-4",
+          "attempts": [
+            {
+              "actual_commands": 380,
+              "expanded": 1789,
+              "origin_save": "map-world-expanded-200-20301",
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "origin_save": "map-world-expanded-200-20301",
+          "payload_verified": true,
+          "player_state_preserved": true,
+          "source": [
+            20301,
+            200,
+            39
+          ],
+          "status": "ADJACENT_REACHED"
+        },
+        "ordinary_return": {
+          "actual_commands": 381,
+          "destination": [
+            20301,
+            200,
+            37
+          ],
+          "destination_save": "gate-return-4",
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "source": [
+            20301,
+            200,
+            40
+          ]
+        },
+        "origin": [
+          20301,
+          18,
+          6
+        ],
+        "origin_save": "map-world-expanded-200-20301"
+      },
+      {
+        "approach": {
+          "actual_commands": 1,
+          "adjacent": [
+            20301,
+            200,
+            38
+          ],
+          "approach_save": "gate-walk-5",
+          "attempts": [
+            {
+              "actual_commands": 1,
+              "expanded": 1,
+              "origin_save": "map-world-alt-20301-200-37",
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "origin_save": "map-world-alt-20301-200-37",
+          "payload_verified": true,
+          "player_state_preserved": true,
+          "source": [
+            20301,
+            200,
+            39
+          ],
+          "status": "ADJACENT_REACHED"
+        },
+        "ordinary_return": {
+          "actual_commands": 3,
+          "destination": [
+            20301,
+            200,
+            37
+          ],
+          "destination_save": "gate-return-5",
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "source": [
+            20301,
+            200,
+            40
+          ]
+        },
+        "origin": [
+          20301,
+          200,
+          37
+        ],
+        "origin_save": "map-world-alt-20301-200-37"
+      },
+      {
+        "approach": {
+          "actual_commands": 264,
+          "adjacent": [
+            20301,
+            200,
+            38
+          ],
+          "approach_save": "gate-walk-6",
+          "attempts": [
+            {
+              "actual_commands": 264,
+              "expanded": 966,
+              "origin_save": "map-world-alt-20301-281-125",
+              "status": "ADJACENT_REACHED"
+            }
+          ],
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "origin_save": "map-world-alt-20301-281-125",
+          "payload_verified": true,
+          "player_state_preserved": true,
+          "source": [
+            20301,
+            200,
+            39
+          ],
+          "status": "ADJACENT_REACHED"
+        },
+        "ordinary_return": {
+          "actual_commands": 257,
+          "destination": [
+            20301,
+            200,
+            37
+          ],
+          "destination_save": "gate-return-6",
+          "independent_disk_reopen_verified": true,
+          "independent_replay_verified": true,
+          "source": [
+            20301,
+            200,
+            40
+          ]
+        },
+        "origin": [
+          20301,
+          281,
+          125
+        ],
+        "origin_save": "map-world-alt-20301-281-125"
+      }
+    ],
+    "schema": "stoneage.map-world.blocked-gate-walk.r1",
+    "synthetic_relocation": false
+  },
+  "hub": {
+    "exits_to_40": [
+      {
+        "commands": 12,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-0",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          30,
+          79
+        ],
+        "origin_save": "hub-in-0",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 11,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-1",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          31,
+          79
+        ],
+        "origin_save": "hub-in-1",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 64,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-2",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          63,
+          28
+        ],
+        "origin_save": "hub-in-2",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 64,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-3",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          64,
+          28
+        ],
+        "origin_save": "hub-in-3",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 48,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-4",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          75,
+          60
+        ],
+        "origin_save": "hub-in-4",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 47,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-5",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          75,
+          61
+        ],
+        "origin_save": "hub-in-5",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 46,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-6",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          75,
+          62
+        ],
+        "origin_save": "hub-in-6",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 28,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-7",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          52,
+          58
+        ],
+        "origin_save": "hub-in-7",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 28,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-8",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          53,
+          58
+        ],
+        "origin_save": "hub-in-8",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 11,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-9",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          43,
+          67
+        ],
+        "origin_save": "hub-in-9",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 12,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-10",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          44,
+          67
+        ],
+        "origin_save": "hub-in-10",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 33,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-11",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          61,
+          58
+        ],
+        "origin_save": "hub-in-11",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 30,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-12",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          61,
+          59
+        ],
+        "origin_save": "hub-in-12",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 23,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-13",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          55,
+          70
+        ],
+        "origin_save": "hub-in-13",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 23,
+        "destination": [
+          40,
+          6,
+          3
+        ],
+        "destination_save": "hub-exit-14",
+        "expected": [
+          40,
+          6,
+          3
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          55,
+          71
+        ],
+        "origin_save": "hub-in-14",
+        "source": [
+          6000,
+          32,
+          68
+        ],
+        "status": "REACHED"
+      }
+    ],
+    "native_retrigger_verified": false,
+    "new_active_edges": 0,
+    "onward_verified": 15,
+    "origin_save": "floor40-pair-6000",
+    "outward": [
+      {
+        "commands": 13,
+        "destination": [
+          400,
+          33,
+          99
+        ],
+        "destination_save": "hub-out-0",
+        "expected": [
+          400,
+          33,
+          99
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          30,
+          80
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 12,
+        "destination": [
+          400,
+          34,
+          99
+        ],
+        "destination_save": "hub-out-1",
+        "expected": [
+          400,
+          34,
+          99
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          31,
+          80
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 12,
+        "destination": [
+          6005,
+          16,
+          21
+        ],
+        "destination_save": "hub-out-2",
+        "expected": [
+          6005,
+          16,
+          21
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          44,
+          67
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 26,
+        "destination": [
+          6004,
+          15,
+          21
+        ],
+        "destination_save": "hub-out-3",
+        "expected": [
+          6004,
+          15,
+          21
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          52,
+          58
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 26,
+        "destination": [
+          6004,
+          16,
+          21
+        ],
+        "destination_save": "hub-out-4",
+        "expected": [
+          6004,
+          16,
+          21
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          53,
+          58
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 23,
+        "destination": [
+          6009,
+          10,
+          25
+        ],
+        "destination_save": "hub-out-5",
+        "expected": [
+          6009,
+          10,
+          25
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          55,
+          70
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 23,
+        "destination": [
+          6009,
+          10,
+          26
+        ],
+        "destination_save": "hub-out-6",
+        "expected": [
+          6009,
+          10,
+          26
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          55,
+          71
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 33,
+        "destination": [
+          6006,
+          10,
+          20
+        ],
+        "destination_save": "hub-out-7",
+        "expected": [
+          6006,
+          10,
+          20
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          61,
+          58
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 30,
+        "destination": [
+          6006,
+          10,
+          21
+        ],
+        "destination_save": "hub-out-8",
+        "expected": [
+          6006,
+          10,
+          21
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          61,
+          59
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 66,
+        "destination": [
+          400,
+          66,
+          44
+        ],
+        "destination_save": "hub-out-9",
+        "expected": [
+          400,
+          66,
+          44
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          63,
+          27
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 66,
+        "destination": [
+          400,
+          67,
+          44
+        ],
+        "destination_save": "hub-out-10",
+        "expected": [
+          400,
+          67,
+          44
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          64,
+          27
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 48,
+        "destination": [
+          400,
+          80,
+          78
+        ],
+        "destination_save": "hub-out-11",
+        "expected": [
+          400,
+          80,
+          78
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          76,
+          60
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 47,
+        "destination": [
+          400,
+          80,
+          79
+        ],
+        "destination_save": "hub-out-12",
+        "expected": [
+          400,
+          80,
+          79
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          76,
+          61
+        ],
+        "status": "REACHED"
+      },
+      {
+        "commands": 46,
+        "destination": [
+          400,
+          80,
+          80
+        ],
+        "destination_save": "hub-out-13",
+        "expected": [
+          400,
+          80,
+          80
+        ],
+        "explicit_reentry": false,
+        "independent_disk_reopen_verified": true,
+        "independent_replay_verified": true,
+        "origin": [
+          6000,
+          32,
+          68
+        ],
+        "origin_save": "floor40-pair-6000",
+        "source": [
+          6000,
+          76,
+          62
+        ],
+        "status": "REACHED"
+      }
+    ],
+    "outward_sources": 14,
+    "outward_verified": 14,
+    "return_sources": 15,
+    "returns": [
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              30,
+              79
+            ],
+            "destination_save": "hub-in-0",
+            "expected": [
+              6000,
+              30,
+              79
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              400,
+              33,
+              99
+            ],
+            "origin_save": "hub-out-0",
+            "source": [
+              400,
+              33,
+              98
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          400,
+          33,
+          98
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              31,
+              79
+            ],
+            "destination_save": "hub-in-1",
+            "expected": [
+              6000,
+              31,
+              79
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              400,
+              33,
+              99
+            ],
+            "origin_save": "hub-out-0",
+            "source": [
+              400,
+              34,
+              98
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          400,
+          34,
+          98
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              63,
+              28
+            ],
+            "destination_save": "hub-in-2",
+            "expected": [
+              6000,
+              63,
+              28
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              400,
+              67,
+              44
+            ],
+            "origin_save": "hub-out-10",
+            "source": [
+              400,
+              66,
+              45
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          400,
+          66,
+          45
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              64,
+              28
+            ],
+            "destination_save": "hub-in-3",
+            "expected": [
+              6000,
+              64,
+              28
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              400,
+              67,
+              44
+            ],
+            "origin_save": "hub-out-10",
+            "source": [
+              400,
+              67,
+              45
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          400,
+          67,
+          45
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              75,
+              60
+            ],
+            "destination_save": "hub-in-4",
+            "expected": [
+              6000,
+              75,
+              60
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              400,
+              80,
+              78
+            ],
+            "origin_save": "hub-out-11",
+            "source": [
+              400,
+              79,
+              78
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          400,
+          79,
+          78
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              75,
+              61
+            ],
+            "destination_save": "hub-in-5",
+            "expected": [
+              6000,
+              75,
+              61
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              400,
+              80,
+              78
+            ],
+            "origin_save": "hub-out-11",
+            "source": [
+              400,
+              79,
+              79
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          400,
+          79,
+          79
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              75,
+              62
+            ],
+            "destination_save": "hub-in-6",
+            "expected": [
+              6000,
+              75,
+              62
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              400,
+              80,
+              79
+            ],
+            "origin_save": "hub-out-12",
+            "source": [
+              400,
+              79,
+              80
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          400,
+          79,
+          80
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 2,
+            "destination": [
+              6000,
+              52,
+              58
+            ],
+            "destination_save": "hub-in-7",
+            "expected": [
+              6000,
+              52,
+              58
+            ],
+            "explicit_reentry": true,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6004,
+              15,
+              21
+            ],
+            "origin_save": "hub-out-3",
+            "source": [
+              6004,
+              15,
+              21
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6004,
+          15,
+          21
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 2,
+            "destination": [
+              6000,
+              53,
+              58
+            ],
+            "destination_save": "hub-in-8",
+            "expected": [
+              6000,
+              53,
+              58
+            ],
+            "explicit_reentry": true,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6004,
+              16,
+              21
+            ],
+            "origin_save": "hub-out-4",
+            "source": [
+              6004,
+              16,
+              21
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6004,
+          16,
+          21
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 1,
+            "destination": [
+              6000,
+              43,
+              67
+            ],
+            "destination_save": "hub-in-9",
+            "expected": [
+              6000,
+              43,
+              67
+            ],
+            "explicit_reentry": false,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6005,
+              16,
+              21
+            ],
+            "origin_save": "hub-out-2",
+            "source": [
+              6005,
+              15,
+              21
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6005,
+          15,
+          21
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 2,
+            "destination": [
+              6000,
+              44,
+              67
+            ],
+            "destination_save": "hub-in-10",
+            "expected": [
+              6000,
+              44,
+              67
+            ],
+            "explicit_reentry": true,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6005,
+              16,
+              21
+            ],
+            "origin_save": "hub-out-2",
+            "source": [
+              6005,
+              16,
+              21
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6005,
+          16,
+          21
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 2,
+            "destination": [
+              6000,
+              61,
+              58
+            ],
+            "destination_save": "hub-in-11",
+            "expected": [
+              6000,
+              61,
+              58
+            ],
+            "explicit_reentry": true,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6006,
+              10,
+              20
+            ],
+            "origin_save": "hub-out-7",
+            "source": [
+              6006,
+              10,
+              20
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6006,
+          10,
+          20
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 2,
+            "destination": [
+              6000,
+              61,
+              59
+            ],
+            "destination_save": "hub-in-12",
+            "expected": [
+              6000,
+              61,
+              59
+            ],
+            "explicit_reentry": true,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6006,
+              10,
+              21
+            ],
+            "origin_save": "hub-out-8",
+            "source": [
+              6006,
+              10,
+              21
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6006,
+          10,
+          21
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 2,
+            "destination": [
+              6000,
+              55,
+              70
+            ],
+            "destination_save": "hub-in-13",
+            "expected": [
+              6000,
+              55,
+              70
+            ],
+            "explicit_reentry": true,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6009,
+              10,
+              25
+            ],
+            "origin_save": "hub-out-5",
+            "source": [
+              6009,
+              10,
+              25
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6009,
+          10,
+          25
+        ],
+        "status": "REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "commands": 2,
+            "destination": [
+              6000,
+              55,
+              71
+            ],
+            "destination_save": "hub-in-14",
+            "expected": [
+              6000,
+              55,
+              71
+            ],
+            "explicit_reentry": true,
+            "independent_disk_reopen_verified": true,
+            "independent_replay_verified": true,
+            "origin": [
+              6009,
+              10,
+              26
+            ],
+            "origin_save": "hub-out-6",
+            "source": [
+              6009,
+              10,
+              26
+            ],
+            "status": "REACHED"
+          }
+        ],
+        "source": [
+          6009,
+          10,
+          26
+        ],
+        "status": "REACHED"
+      }
+    ],
+    "returns_verified": 15,
+    "schema": "stoneage.map-world.hub-roundtrips.r1",
+    "synthetic_relocation": false
+  },
+  "native_execution_verified": false,
+  "new_floor_count": 0,
+  "ordinary": {
+    "frontier_blob": "78f2562a8882ef5195fb4dfeb26b96445414032c",
+    "graph_count": 223,
+    "remaining": [
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      20302,
+      20303,
+      20304,
+      20305,
+      20306,
+      20307,
+      20308,
+      20309
+    ],
+    "verified_count": 193
+  },
+  "original_executable_executed": false,
+  "report_hash_rule": "SHA-256 of the single UTF-8 JSON result line without Actions timestamp or line ending. No archive input.",
+  "schema": "stoneage.map-world.access-evidence.r1",
+  "scope": "PC recovered25. Ordinary 826 baseline, isolated 1067 free-arrival walks and separate static controls.",
+  "sources": [
+    {
+      "checks_passed": 9,
+      "job_id": 155906145782,
+      "merged": "dcc2c2846549663839dd9904fba59f309edd4bde",
+      "merged_push_run": 50588802620,
+      "merged_tree": "d1b3d9311bd0e8dbdf48655e7b7d92be2a66ce24",
+      "pr": 1086,
+      "report_sha256": "9fd26cc68396fc1235c0df01712d8c5bde2aa8636a6af198f8858411b8e9c56b",
+      "run_id": 50527440840,
+      "source_head": "79b9e250a6f7faa0d54c9462fa426266d32e901d",
+      "source_tree": "d1b3d9311bd0e8dbdf48655e7b7d92be2a66ce24"
+    },
+    {
+      "checks_passed": 5,
+      "job_id": 155907116688,
+      "merged": "75c39e42f74afe22ccf05fe0f1e4ce7b543dd87a",
+      "merged_push_run": 50588837891,
+      "merged_tree": "7c06dbdd35ce150657707a8ba05dcadbed6373b5",
+      "pr": 1087,
+      "report_sha256": "fa294434207bbd29c0289fae88128b180b0a04532003c9179bc71a51c828b1c2",
+      "run_id": 50527752571,
+      "source_head": "22c244123ac27ccbf5494602866aef56910d7305",
+      "source_tree": "ce7e8d720f0f41f43382424b290d3b8730c882d1"
+    },
+    {
+      "checks_passed": 6,
+      "job_id": 156099629011,
+      "merged": "5ae8d7b5102c2c08b7b1e1eaa911fe432352da64",
+      "merged_push_run": 50589899117,
+      "merged_tree": "2337f279592ba14d16f2abd2c09eb8ea0ff6bdd0",
+      "pr": 1088,
+      "report_sha256": "eb5e795c14132d2c6f1efd8ea170a94b490ec4c1e923bd6d2396ebbef8704071",
+      "run_id": 50589354061,
+      "source_head": "070b6122bf4ea1ae8fb11c4d9239ef7def6e0c57",
+      "source_tree": "9403d4f34f452625cf1cc4367290a79f2fdf3b56"
+    },
+    {
+      "checks_passed": 5,
+      "job_id": 156100539909,
+      "merged": "cab37f52259b507372b1947bff1dd157c9e72484",
+      "merged_push_run": 50589837353,
+      "merged_tree": "264ba68ffb5f70ec6310b8e262f52d6e77ae0f23",
+      "pr": 1089,
+      "report_sha256": "0fa4f5b751b6f277fd7e9ce9b1f3c718736c736d85ba4545157529a3d8eb10c1",
+      "run_id": 50589644152,
+      "source_head": "c22bba489ebc0a1a8584df6adb6dff5826e694fb",
+      "source_tree": "264ba68ffb5f70ec6310b8e262f52d6e77ae0f23"
+    },
+    {
+      "checks_passed": 5,
+      "job_id": 156101517012,
+      "merged": "cb6ee192523fbb8e2f557b1f356c4af812b1404c",
+      "merged_push_run": 50590473353,
+      "merged_tree": "f2fe4977e04fc54b0f6f23ad4f1c9971cd8a33e3",
+      "pr": 1090,
+      "report_sha256": "187263b421e55d34806becdc33cbcd4a5f17973a22b0e3c1e6a0a989f62c045e",
+      "run_id": 50589958040,
+      "source_head": "b62adff61cefd6cdf1085a12c3519ccda26f428f",
+      "source_tree": "f2fe4977e04fc54b0f6f23ad4f1c9971cd8a33e3"
+    },
+    {
+      "checks_passed": 5,
+      "job_id": 156102028636,
+      "merged": "57dad81fdaef2e76d420cf76183207ea7b100aa6",
+      "merged_push_run": 50590613068,
+      "merged_tree": "9f0a89f61bc9eb6f5201095ce6cb1f1b278b93cf",
+      "pr": 1091,
+      "report_sha256": "ee14691b2700bdefa5ac4077080e886490051b0fa6ec6ef037728edcf710a08c",
+      "run_id": 50590125567,
+      "source_head": "80e52297cab69e7fdf6f2b36fb6d523d01360162",
+      "source_tree": "889ccb1bb974eb9808ad2a8f23629c01e8eaf0fe"
+    }
+  ],
+  "static_screen": {
+    "actual_arrivals": [],
+    "blocked_floor_ids": [
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      20302,
+      20303,
+      20304,
+      20305,
+      20306,
+      20307,
+      20308,
+      20309
+    ],
+    "collision_changed": false,
+    "held_components": {
+      "actual_arrivals": [],
+      "branches": [
+        {
+          "all_links_present": true,
+          "gate": 811,
+          "rows": [
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    800,
+                    14,
+                    26
+                  ]
+                }
+              ],
+              "floor": 800,
+              "held_anchor": [
+                800,
+                29,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  801,
+                  32,
+                  26
+                ],
+                [
+                  801,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    801,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    801,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 801,
+              "held_anchor": [
+                801,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  802,
+                  14,
+                  26
+                ],
+                [
+                  802,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    802,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    802,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 802,
+              "held_anchor": [
+                802,
+                29,
+                15
+              ],
+              "kind": "janken",
+              "next_landings": [
+                [
+                  803,
+                  32,
+                  26
+                ],
+                [
+                  803,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    803,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    803,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 803,
+              "held_anchor": [
+                803,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  804,
+                  14,
+                  26
+                ],
+                [
+                  804,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    804,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    804,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 804,
+              "held_anchor": [
+                804,
+                29,
+                15
+              ],
+              "kind": "janken",
+              "next_landings": [
+                [
+                  805,
+                  32,
+                  26
+                ],
+                [
+                  805,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    805,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    805,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 805,
+              "held_anchor": [
+                805,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  806,
+                  14,
+                  26
+                ],
+                [
+                  806,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    806,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    806,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 806,
+              "held_anchor": [
+                806,
+                29,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  807,
+                  32,
+                  26
+                ],
+                [
+                  807,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    807,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    807,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 807,
+              "held_anchor": [
+                807,
+                18,
+                15
+              ],
+              "kind": "janken",
+              "next_landings": [
+                [
+                  808,
+                  14,
+                  26
+                ],
+                [
+                  808,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    808,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    808,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 808,
+              "held_anchor": [
+                808,
+                29,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  809,
+                  32,
+                  26
+                ],
+                [
+                  809,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    809,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    809,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 809,
+              "held_anchor": [
+                809,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  810,
+                  28,
+                  27
+                ],
+                [
+                  810,
+                  29,
+                  27
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            }
+          ],
+          "terminal_anchors": [
+            [
+              810,
+              28,
+              27
+            ],
+            [
+              810,
+              29,
+              27
+            ]
+          ]
+        },
+        {
+          "all_links_present": true,
+          "gate": 851,
+          "rows": [
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    840,
+                    14,
+                    26
+                  ]
+                }
+              ],
+              "floor": 840,
+              "held_anchor": [
+                840,
+                29,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  841,
+                  32,
+                  26
+                ],
+                [
+                  841,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    841,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    841,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 841,
+              "held_anchor": [
+                841,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  842,
+                  14,
+                  26
+                ],
+                [
+                  842,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    842,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    842,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 842,
+              "held_anchor": [
+                842,
+                29,
+                15
+              ],
+              "kind": "janken",
+              "next_landings": [
+                [
+                  843,
+                  32,
+                  26
+                ],
+                [
+                  843,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    843,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    843,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 843,
+              "held_anchor": [
+                843,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  844,
+                  14,
+                  26
+                ],
+                [
+                  844,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    844,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    844,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 844,
+              "held_anchor": [
+                844,
+                29,
+                15
+              ],
+              "kind": "janken",
+              "next_landings": [
+                [
+                  845,
+                  32,
+                  26
+                ],
+                [
+                  845,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    845,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    845,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 845,
+              "held_anchor": [
+                845,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  846,
+                  14,
+                  26
+                ],
+                [
+                  846,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    846,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    846,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 846,
+              "held_anchor": [
+                846,
+                29,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  847,
+                  32,
+                  26
+                ],
+                [
+                  847,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    847,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    847,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 847,
+              "held_anchor": [
+                847,
+                18,
+                15
+              ],
+              "kind": "janken",
+              "next_landings": [
+                [
+                  848,
+                  14,
+                  26
+                ],
+                [
+                  848,
+                  15,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    848,
+                    14,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    848,
+                    15,
+                    26
+                  ]
+                }
+              ],
+              "floor": 848,
+              "held_anchor": [
+                848,
+                29,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  849,
+                  32,
+                  26
+                ],
+                [
+                  849,
+                  33,
+                  26
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            },
+            {
+              "approaches": [
+                {
+                  "adjacent_steps": 15,
+                  "direct_next": false,
+                  "origin": [
+                    849,
+                    32,
+                    26
+                  ]
+                },
+                {
+                  "adjacent_steps": 16,
+                  "direct_next": false,
+                  "origin": [
+                    849,
+                    33,
+                    26
+                  ]
+                }
+              ],
+              "floor": 849,
+              "held_anchor": [
+                849,
+                18,
+                15
+              ],
+              "kind": "quiz",
+              "next_landings": [
+                [
+                  850,
+                  28,
+                  27
+                ],
+                [
+                  850,
+                  29,
+                  27
+                ]
+              ],
+              "steps": [
+                2,
+                2
+              ]
+            }
+          ],
+          "terminal_anchors": [
+            [
+              850,
+              28,
+              27
+            ],
+            [
+              850,
+              29,
+              27
+            ]
+          ]
+        }
+      ],
+      "cave": {
+        "anchor": [
+          20301,
+          200,
+          41
+        ],
+        "distinct_landings_including_anchor": 30,
+        "missing": [],
+        "witnesses": [
+          {
+            "floor": 20302,
+            "landing": [
+              20302,
+              65,
+              6
+            ],
+            "last_source": [
+              20301,
+              228,
+              27
+            ],
+            "steps": 31,
+            "transfers": 1
+          },
+          {
+            "floor": 20303,
+            "landing": [
+              20303,
+              65,
+              5
+            ],
+            "last_source": [
+              20302,
+              64,
+              87
+            ],
+            "steps": 161,
+            "transfers": 2
+          },
+          {
+            "floor": 20304,
+            "landing": [
+              20304,
+              44,
+              75
+            ],
+            "last_source": [
+              20303,
+              8,
+              43
+            ],
+            "steps": 384,
+            "transfers": 3
+          },
+          {
+            "floor": 20305,
+            "landing": [
+              20305,
+              33,
+              4
+            ],
+            "last_source": [
+              20303,
+              11,
+              6
+            ],
+            "steps": 430,
+            "transfers": 3
+          },
+          {
+            "floor": 20306,
+            "landing": [
+              20306,
+              65,
+              5
+            ],
+            "last_source": [
+              20302,
+              38,
+              87
+            ],
+            "steps": 286,
+            "transfers": 2
+          },
+          {
+            "floor": 20307,
+            "landing": [
+              20307,
+              44,
+              75
+            ],
+            "last_source": [
+              20306,
+              34,
+              59
+            ],
+            "steps": 466,
+            "transfers": 3
+          },
+          {
+            "floor": 20308,
+            "landing": [
+              20308,
+              44,
+              75
+            ],
+            "last_source": [
+              20306,
+              15,
+              17
+            ],
+            "steps": 487,
+            "transfers": 3
+          },
+          {
+            "floor": 20309,
+            "landing": [
+              20309,
+              20,
+              25
+            ],
+            "last_source": [
+              20304,
+              65,
+              5
+            ],
+            "steps": 617,
+            "transfers": 4
+          }
+        ]
+      },
+      "dynamic_occupancy_checked": false,
+      "new_active_edges": 0,
+      "predicates_evaluated": false,
+      "prior_index_mismatches_preserved": 12,
+      "reset_screen": [
+        {
+          "active_target_count": 0,
+          "encountered_destinations": [
+            [
+              200,
+              421,
+              577
+            ],
+            [
+              20301,
+              200,
+              37
+            ],
+            [
+              200,
+              501,
+              647
+            ]
+          ],
+          "ignoring_only_reset_target_count": 4,
+          "origin": [
+            20301,
+            18,
+            6
+          ],
+          "reset_steps": 314
+        },
+        {
+          "active_target_count": 0,
+          "encountered_destinations": [
+            [
+              200,
+              421,
+              577
+            ],
+            [
+              20301,
+              200,
+              37
+            ],
+            [
+              200,
+              501,
+              647
+            ]
+          ],
+          "ignoring_only_reset_target_count": 4,
+          "origin": [
+            20301,
+            200,
+            37
+          ],
+          "reset_steps": 3
+        },
+        {
+          "active_target_count": 0,
+          "encountered_destinations": [
+            [
+              200,
+              421,
+              577
+            ],
+            [
+              20301,
+              200,
+              37
+            ],
+            [
+              200,
+              501,
+              647
+            ]
+          ],
+          "ignoring_only_reset_target_count": 4,
+          "origin": [
+            20301,
+            281,
+            125
+          ],
+          "reset_steps": 228
+        }
+      ],
+      "schema": "stoneage.map-world.held-components.r1",
+      "script_digests_verified": 23,
+      "static_only": true
+    },
+    "new_active_edges": 0,
+    "prior_actual_ordinary_verified": 193,
+    "prior_ordinary_graph_count": 223,
+    "production_topology_changed": false,
+    "rows": [
+      {
+        "anchors": [
+          {
+            "collision_only_component_cells": 153,
+            "masked_component_cells": 153,
+            "origin": [
+              811,
+              30,
+              29
+            ],
+            "prior_actual_status": "DIRECTED_FRONTIER_EXHAUSTED",
+            "reaches_any_target_ignoring_portal_trigger": false,
+            "reaches_any_target_without_crossing_portal": false,
+            "source_paths": [
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  29,
+                  13
+                ],
+                "source_event_low": null
+              },
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  30,
+                  13
+                ],
+                "source_event_low": null
+              }
+            ]
+          },
+          {
+            "collision_only_component_cells": 153,
+            "masked_component_cells": 153,
+            "origin": [
+              811,
+              28,
+              29
+            ],
+            "prior_actual_status": "DIRECTED_FRONTIER_EXHAUSTED",
+            "reaches_any_target_ignoring_portal_trigger": false,
+            "reaches_any_target_without_crossing_portal": false,
+            "source_paths": [
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  29,
+                  13
+                ],
+                "source_event_low": null
+              },
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  30,
+                  13
+                ],
+                "source_event_low": null
+              }
+            ]
+          }
+        ],
+        "blocked_group": [
+          800,
+          801,
+          802,
+          803,
+          804,
+          805,
+          806,
+          807,
+          808,
+          809,
+          810
+        ],
+        "directed_step_verdicts": 510,
+        "geometry": [
+          50,
+          50
+        ],
+        "original_payload_sha256": "737f494772dadf6c04a01f0d3953ce091ff4aeabfbf8c2b2a1146890564fc5c1",
+        "other_active_portals": 3,
+        "source_floor": 811,
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "target_floor": 800,
+        "target_portals": [
+          {
+            "destination": [
+              800,
+              14,
+              26
+            ],
+            "event_low": null,
+            "xy": [
+              29,
+              13
+            ]
+          },
+          {
+            "destination": [
+              800,
+              15,
+              26
+            ],
+            "event_low": null,
+            "xy": [
+              30,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "anchors": [
+          {
+            "collision_only_component_cells": 155,
+            "masked_component_cells": 155,
+            "origin": [
+              851,
+              30,
+              29
+            ],
+            "prior_actual_status": "DIRECTED_FRONTIER_EXHAUSTED",
+            "reaches_any_target_ignoring_portal_trigger": false,
+            "reaches_any_target_without_crossing_portal": false,
+            "source_paths": [
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  29,
+                  13
+                ],
+                "source_event_low": null
+              },
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  30,
+                  13
+                ],
+                "source_event_low": null
+              }
+            ]
+          },
+          {
+            "collision_only_component_cells": 155,
+            "masked_component_cells": 155,
+            "origin": [
+              851,
+              28,
+              29
+            ],
+            "prior_actual_status": "DIRECTED_FRONTIER_EXHAUSTED",
+            "reaches_any_target_ignoring_portal_trigger": false,
+            "reaches_any_target_without_crossing_portal": false,
+            "source_paths": [
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  29,
+                  13
+                ],
+                "source_event_low": null
+              },
+              {
+                "collision_only_steps": null,
+                "masked_steps": null,
+                "source": [
+                  30,
+                  13
+                ],
+                "source_event_low": null
+              }
+            ]
+          }
+        ],
+        "blocked_group": [
+          840,
+          841,
+          842,
+          843,
+          844,
+          845,
+          846,
+          847,
+          848,
+          849,
+          850
+        ],
+        "directed_step_verdicts": 512,
+        "geometry": [
+          50,
+          50
+        ],
+        "original_payload_sha256": "afdca08052035be1ca56f11662426ba91957d04f6f06cfa1ee0a162fb3225574",
+        "other_active_portals": 3,
+        "source_floor": 851,
+        "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+        "target_floor": 840,
+        "target_portals": [
+          {
+            "destination": [
+              840,
+              14,
+              26
+            ],
+            "event_low": null,
+            "xy": [
+              29,
+              13
+            ]
+          },
+          {
+            "destination": [
+              840,
+              15,
+              26
+            ],
+            "event_low": null,
+            "xy": [
+              30,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "anchors": [
+          {
+            "collision_only_component_cells": 10202,
+            "masked_component_cells": 9202,
+            "origin": [
+              20301,
+              200,
+              37
+            ],
+            "prior_actual_status": "DIRECTED_FRONTIER_EXHAUSTED",
+            "reaches_any_target_ignoring_portal_trigger": true,
+            "reaches_any_target_without_crossing_portal": false,
+            "source_paths": [
+              {
+                "collision_only_steps": 34,
+                "masked_steps": null,
+                "source": [
+                  228,
+                  27
+                ],
+                "source_event_low": 3
+              },
+              {
+                "collision_only_steps": 47,
+                "masked_steps": null,
+                "source": [
+                  240,
+                  24
+                ],
+                "source_event_low": 3
+              },
+              {
+                "collision_only_steps": 59,
+                "masked_steps": null,
+                "source": [
+                  254,
+                  30
+                ],
+                "source_event_low": 3
+              },
+              {
+                "collision_only_steps": 81,
+                "masked_steps": null,
+                "source": [
+                  275,
+                  21
+                ],
+                "source_event_low": 3
+              }
+            ]
+          },
+          {
+            "collision_only_component_cells": 10202,
+            "masked_component_cells": 9202,
+            "origin": [
+              20301,
+              281,
+              125
+            ],
+            "prior_actual_status": "DIRECTED_FRONTIER_EXHAUSTED",
+            "reaches_any_target_ignoring_portal_trigger": true,
+            "reaches_any_target_without_crossing_portal": false,
+            "source_paths": [
+              {
+                "collision_only_steps": 259,
+                "masked_steps": null,
+                "source": [
+                  228,
+                  27
+                ],
+                "source_event_low": 3
+              },
+              {
+                "collision_only_steps": 272,
+                "masked_steps": null,
+                "source": [
+                  240,
+                  24
+                ],
+                "source_event_low": 3
+              },
+              {
+                "collision_only_steps": 284,
+                "masked_steps": null,
+                "source": [
+                  254,
+                  30
+                ],
+                "source_event_low": 3
+              },
+              {
+                "collision_only_steps": 306,
+                "masked_steps": null,
+                "source": [
+                  275,
+                  21
+                ],
+                "source_event_low": 3
+              }
+            ]
+          }
+        ],
+        "blocked_group": [
+          20302,
+          20303,
+          20304,
+          20305,
+          20306,
+          20307,
+          20308,
+          20309
+        ],
+        "directed_step_verdicts": 27747,
+        "geometry": [
+          300,
+          150
+        ],
+        "original_payload_sha256": "3bd01a2edb71e3cb3f668991ed3ad5968d47a98746bee6434b14ee8367e83cbd",
+        "other_active_portals": 3,
+        "source_floor": 20301,
+        "source_kind": "CLIENT_DAT_THREE_PLANE",
+        "target_floor": 20302,
+        "target_portals": [
+          {
+            "destination": [
+              20302,
+              65,
+              6
+            ],
+            "event_low": 3,
+            "xy": [
+              228,
+              27
+            ]
+          },
+          {
+            "destination": [
+              20302,
+              8,
+              31
+            ],
+            "event_low": 3,
+            "xy": [
+              240,
+              24
+            ]
+          },
+          {
+            "destination": [
+              20302,
+              8,
+              43
+            ],
+            "event_low": 3,
+            "xy": [
+              254,
+              30
+            ]
+          },
+          {
+            "destination": [
+              20302,
+              58,
+              32
+            ],
+            "event_low": 3,
+            "xy": [
+              275,
+              21
+            ]
+          }
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.three-blocked-components.r1",
+    "static_only": true
+  }
+}
