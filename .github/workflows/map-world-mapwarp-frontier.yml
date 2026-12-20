@@ -5,8 +5,11 @@ on:
     paths:
       - 'tools/stoneage_map_world_mapwarp_frontier.py'
       - 'tools/stoneage_map_world_preserved_817.py'
+      - 'tools/stoneage_map_world_reciprocal_endpoint_review.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-RECIPROCAL-ENDPOINT-REVIEW-20261221.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-RECIPROCAL-MISSING-LAYOUTS-CI-20261221.json'
       - 'tests/test_stoneage_map_world_mapwarp_frontier.py'
-      - 'research/recovered/STONEAGE-MAP-WORLD-LOCAL-RECIPROCAL-RUNTIME-CI-20261221.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-LOCAL-RECIPROCAL-RUNTIME-CI-20261220.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-MAPWARP-FRONTIER-20261221.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-PRESERVED-817-WALK-20261221.json'
       - '.github/workflows/map-world-mapwarp-frontier.yml'
@@ -37,6 +40,7 @@ jobs:
             tests.test_stoneage_map_world_later_warp_crosscheck \
             tests.test_stoneage_map_world_later_reciprocal_runtime \
             tests.test_stoneage_map_world_exact_reciprocal_batch \
+            tests.test_stoneage_map_world_reciprocal_missing_layouts \
             tests.test_stoneage_map_world_reciprocal_local_layout_batch \
             tests.test_stoneage_map_world_local_reciprocal_runtime \
             tests.test_stoneage_map_world_priority_ingress_walk

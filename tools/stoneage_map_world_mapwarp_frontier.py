@@ -16,6 +16,7 @@ from tools.stoneage_ordered_runtime_world_topology import load_ordered_materiali
 from tools.stoneage_singleplayer_domain import MapPosition
 
 PINS = {
+    "LATER-SERVER-IDENTITY-CI-20261220": "d6906e2c2393ce86a4be4b5c570c31e2f0f3419d",
     "DIRECTED-COVERAGE-R7": "cbfa9bb0ab1ee34349dbcea2da0ec579b0a112b6",
     "BLOCKED-ORDINARY-FRONTIER-CI-20261220": "78f2562a8882ef5195fb4dfeb26b96445414032c",
     "1067-STACK-CI-20261219": "b3e2a2dec1ed8850aad0702137f00db72c954982",
@@ -24,7 +25,7 @@ PINS = {
     "LATER-WARP-CROSSCHECK-CI-20261220": "0365b5dc6bcae1e2998a3e302686866c8f4c2dfa",
     "EXACT-RECIPROCAL-BATCH-CI-20261220": "84a8523871a0f2e59aa4a647b174d05ddb01a4ad",
     "LATER-RECIPROCAL-RUNTIME-CI-20261220": "59297cc392afe8015ffefe8db7c2ef74a0e58556",
-    "LOCAL-RECIPROCAL-RUNTIME-CI-20261221": "e5b71beaaeafd17aff97a7c4f3355191b088c571",
+    "LOCAL-RECIPROCAL-RUNTIME-CI-20261220": "0c022dcfcd3a62df36f4424f9e80c5f0ea5755e6",
 }
 PLAIN = ("NONE", "NULL", "NULL")
 REPORT = ROOT / "STONEAGE-MAP-WORLD-MAPWARP-FRONTIER-20261221.json"
@@ -132,7 +133,7 @@ def prior_scope(later):
         by_line[n]["line_sha256"] == r["line_sha256"] and by_line[n]["origin"] == tuple(r["origin"])
         and by_line[n]["destination"] == tuple(r["destination"]) for n, r in subset.items()), "505 line join")
     exact = receipt("LATER-RECIPROCAL-RUNTIME-CI-20261220")["result"]
-    local = receipt("LOCAL-RECIPROCAL-RUNTIME-CI-20261221")["result"]
+    local = receipt("LOCAL-RECIPROCAL-RUNTIME-CI-20261220")["result"]
     static = receipt("EXACT-RECIPROCAL-BATCH-CI-20261220")["result"]["points"]
     all_points = set()
     for run, points, total in ((exact, static, 46), (local, local["static_points"], 100)):

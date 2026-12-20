@@ -6,7 +6,17 @@
 
 主仓 main `7f64c8ecc2cfa375823910fdcf968e3ef7bdd86f`，树 `21b116f34527d79ae60ed00f6dc20200bf61e7f0`。#1126 候选同树，5/5 通过，合入后 push 50647592987 通过。R3 双仓启动通过，CURRENT 冻结。PET `ccbd19b689853c7dbc06610f518d127c1ce936cc`，树 `e09bf4cd136b5ff5fc29cf4d5906debd25905025`，#936 源树相同，49512187991 通过，合入 SHA 无单独 push 回执。按高模型复审执行。MAP_WORLD 保持唯一活动模块。
 
-#1124 的 46 个方向、#1125 的 104 个局部布局端点与 #1126 的 100 个方向是前后相接的不同检查。[#1126 逐点记录](../../research/recovered/STONEAGE-MAP-WORLD-LOCAL-RECIPROCAL-RUNTIME-CI-20261221.json)来自 [50647303312 / 156280722857](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/50647303312/job/156280722857)。本轮复核两批运行记录共 146 个方向、73 对、39 层。对完整后期表复查源唯一、互逆、人工相邻起点、离开与重踩方向、独立重放及存档标记。即使放宽成只看楼层的有向图，在 1067 层内从既有 193 层出发，两个版本的表都没有通往这 39 层的路径。不能把 146 次隔离往返算作出生抵达。
+#1124 的 46 个方向、#1125 的 104 个局部布局端点与 #1126 的 100 个方向是前后相接的不同检查。[#1126 逐点记录](../../research/recovered/STONEAGE-MAP-WORLD-LOCAL-RECIPROCAL-RUNTIME-CI-20261220.json)来自 [50647303312 / 156280722857](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/50647303312/job/156280722857)。本轮复核两批运行记录共 146 个方向、73 对、39 层。对完整后期表复查源唯一、互逆、人工相邻起点、离开与重踩方向、独立重放及存档标记。即使放宽成只看楼层的有向图，在 1067 层内从既有 193 层出发，两个版本的表都没有通往这 39 层的路径。不能把 146 次隔离往返算作出生抵达。
+
+## 上轮待合入记录与传送点复审
+
+#1127 在本轮开始时待合入，5 项检查均通过。已核对 [50647719693 / 156281996841](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/50647719693/job/156281996841) 并合入 `8970a62893054cda11a6fc431349287ff1a06c8e`，树 `d94041a69b8efe14294b5d53c2c41a7a2dccc47e` 与源提交相同。push 50650344395 和 R3 双仓启动通过。沿用该提交的 #1126 回执，已与日志逐字段核对。
+
+[17 层实源回执](../../research/recovered/STONEAGE-MAP-WORLD-RECIPROCAL-MISSING-LAYOUTS-CI-20261221.json)覆盖此前 64 对中缺证的一端。14 层两平面完全一致，7100、7118、7200 三份格式不合格。现已复核另一端的唯一完整布局、两端 DAT 摘要与事件格、完整配置中的源唯一性，以及现有普通传送冲突。
+
+[静态端点复测](../../research/recovered/STONEAGE-MAP-WORLD-RECIPROCAL-ENDPOINT-REVIEW-20261221.json)覆盖其中 48 对、96 个方向、24 层。14 层用基线碰撞路由，10 层重算并核对完整碰撞网格，其中 9 层依赖跨版本属性。排除任一版本表中的触发格与既有活动格后，96 处均有至少一个同一邻格可进可出。尚无从 193 层进入这 24 层的表内有向路径，3015、3016 只有反向线索。此项不创建玩家或增加传送。
+
+后期 139 对严格互逆跨层坐标现分为 73 对已做人工起点隔离往返、48 对仅静态双端通过、16 对源格式不合格和 2 对局部布局有差异。不同阶段不可相加称为可玩地图。
 
 ## 补查遗漏的来源族
 
@@ -46,7 +56,8 @@
 ```sh
 python3 -m tools.stoneage_map_world_mapwarp_frontier --preserved "$R3_RUNTIME/server-map/mapwarp.txt" --later "$STONEAGE_LATER_MAPWARP" --check
 python3 -m tools.stoneage_map_world_preserved_817 --runtime "$R3_RUNTIME" --check
-python3 -m unittest tests.test_stoneage_map_world_mapwarp_frontier
+python3 -m tools.stoneage_map_world_reciprocal_endpoint_review --runtime "$R3_RUNTIME" --later "$STONEAGE_LATER_MAPWARP" --check
+STONEAGE_LATER_MAPWARP="$STONEAGE_LATER_MAPWARP" python3 -m unittest tests.test_stoneage_map_world_mapwarp_frontier
 ```
 
 下一步优先核 817 同版离开机制和服务端与客户端局部差异，再对保存版其余 12 层的 51 行检查落点和通行。缺回程时保留临时测试，不将玩家存档带入单向区域。回退只需停用新增验证工具。旧记录、正常启动、其他模块和用户存档均未修改。

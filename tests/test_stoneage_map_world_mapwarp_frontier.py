@@ -185,3 +185,26 @@ class EvidenceTests(TestCase):
                 self.assertEqual(len({(x, y) for x, y, back in r["departures"] if back}), 7)
                 hashes.add(r["command_sha256"])
         self.assertEqual(len(hashes), 10)
+
+    @skipUnless(LATER, "set STONEAGE_LATER_MAPWARP to replay the 64 remaining pairs")
+    def test_both_sides_of_previous_missing_layout_batch(self):
+        from tools.stoneage_map_world_reciprocal_endpoint_review import REPORT as REVIEW, screen
+        later = parse(pinned(Path(LATER), LATER_BLOB))
+        report = json.loads(pinned(REVIEW, "017a77d335d1bcc0371765c43b9cb52528a03890"))
+        _, rows, held = screen(later)
+        index = {tuple(r["origin"]): r["line"] for r in rows}
+        pairs = {tuple(sorted([r["line"], index[tuple(r["destination"])]])) for r in rows}
+        self.assertEqual(len(pairs), 48)
+        self.assertEqual(sorted(pairs), [tuple(p) for p in report["matched_pairs"]])
+        self.assertEqual(report["usable_pairs"], report["matched_pairs"])
+        self.assertEqual(sorted(index.values()), [r[0] for r in report["rows"]])
+        self.assertTrue(all(0 < both <= min(i, o) and max(i, o) <= 8 for _, i, o, both in report["rows"]))
+        self.assertEqual([r["line"] for r in held], report["held_layout_lines"])
+        self.assertEqual(len(held), 32)
+        self.assertFalse(report["player_created"] or report["new_active_edges"] or report["runtime_transfers"])
+        self.assertEqual(report["optimistic"]["forward_tested"], [])
+        self.assertEqual(report["optimistic"]["reverse_tested"], [3015, 3016])
+        # An origin collision hidden from the old 505-line slice disqualifies the result.
+        duplicate = dict(next(q for q in later if q["line"] == rows[0]["line"]), line=9999)
+        with self.assertRaisesRegex(ValueError, "full-file reciprocal"):
+            screen(later + [duplicate])
