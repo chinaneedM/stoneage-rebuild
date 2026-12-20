@@ -174,6 +174,29 @@ def frozen_migration_selftest(receipt):
 
 
 def main():
+    if sys.argv[1:2]==["--installed-expansion-selftest"]:
+        if len(sys.argv)!=4:raise ValueError("bundle and receipt required")
+        assert getattr(sys,"frozen",False)
+        from tools.stoneage_map_world_expansion_owner_layout import resolve_expansion_bundle
+        from tools.stoneage_map_world_combined_expansion_assets import ExpansionAssetBridge
+        from tools.stoneage_private_scene_source_r2 import qualify_carrier
+        from tools.stoneage_map_world_residual_observation import batch
+        bundle=Path(sys.argv[2]);paths=resolve_bundle(bundle);expansion=resolve_expansion_bundle(bundle)
+        qualify_carrier(expansion["expansion_carrier"])
+        with ExpansionAssetBridge(expansion["expansion_first"],expansion["expansion_residual"],
+                                  paths["client_dat_dir"],paths["server_map_root"]) as bridge:
+            result=batch(bridge,gui_smoke=True)
+        Path(sys.argv[3]).write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
+        return 0
+    if sys.argv[1:2]==["--provision-expansion-selftest"]:
+        from tools.stoneage_map_world_owner_provision import metadata_selftest
+        if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
+        assert getattr(sys,"frozen",False)
+        Path(sys.argv[2]).write_text(json.dumps(metadata_selftest(),sort_keys=True),encoding="utf-8")
+        return 0
+    if sys.argv[1:2]==["--provision-expansion"]:
+        from tools.stoneage_map_world_owner_provision import main as provision
+        return provision(sys.argv[2:])
     if sys.argv[1:2]==["--migration-selftest"]:
         if len(sys.argv)!=3:raise ValueError("selftest receipt path required")
         frozen_migration_selftest(sys.argv[2]);return 0

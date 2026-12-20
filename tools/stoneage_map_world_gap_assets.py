@@ -70,7 +70,30 @@ def verify_equivalent(adrn,real,palette,emit_png=None):
     receipt=json.loads(DUPLICATE_REPORT.read_bytes())
     records=equivalent_records(receipt)
     actual=audit(adrn,real,palette,emit_png=emit_png)
-    require(actual==receipt["audit"],"duplicate exact source replay differs")
+    if actual!=receipt["audit"]:
+        # Bounded derived-field diagnostic, never print entire source receipts.
+        def differences(a,b,path="audit"):
+            if type(a)!=type(b):
+                yield (path,type(a).__name__,type(b).__name__)
+            elif isinstance(a,dict):
+                for key in sorted(a.keys()|b.keys()):
+                    if key not in a or key not in b:
+                        yield (path+"."+key,"present" if key in a else "missing","present" if key in b else "missing")
+                    else:
+                        yield from differences(a[key],b[key],path+"."+key)
+            elif isinstance(a,list):
+                if len(a)!=len(b):yield (path+".length",len(a),len(b))
+                for i,(x,y) in enumerate(zip(a,b)):
+                    yield from differences(x,y,path+"["+str(i)+"]")
+            elif a!=b:
+                yield (path,str(a)[:100],str(b)[:100])
+        from itertools import islice
+        from PIL import features, __version__ as pillow_version
+        import zlib
+        info=dict(pillow=pillow_version,pillow_zlib=features.version_codec("zlib"),
+                  python_zlib=zlib.ZLIB_RUNTIME_VERSION,
+                  differences=list(islice(differences(actual,receipt["audit"]),16)))
+        raise ValueError("duplicate exact source replay differs: "+json.dumps(info,sort_keys=True))
     return records
 
 LATE_REPORT=ROOT/"research/recovered/STONEAGE-MAP-WORLD-LATE-VISUAL-FALLBACK-R1.json"
