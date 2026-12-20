@@ -1,0 +1,326 @@
+{
+  "schema": "stoneage.map-world.facing-receipt.r1",
+  "source_head": "839ae37b2e3374b2ab391de2160d2d954698e964",
+  "source_tree": "4beb04ddc3ab0ef9dc7bf64855c6861cb03cad58",
+  "run_id": 50592958757,
+  "job_id": 156110695254,
+  "checks_passed": 5,
+  "merged": "38c885a783c28b15081eeba53fbead5989d10600",
+  "raw_json_sha256": "b902fdfaac3a45a1463655407559e3a55c2c66f03f0356f637444817c4b2e2e8",
+  "result": {
+    "calls": {
+      "_CHAR_getCoordinationDir": 9477,
+      "_NPC_Util_isFaceToChara": 3097,
+      "_NPC_Util_isFaceToFace": 3132,
+      "___chkstk": 1595
+    },
+    "conditional_transfers": 0,
+    "controls": {
+      "_NPC_ExChangeManTalked": {
+        "different_kind": "refused",
+        "other_floor": "refused",
+        "same_cell": "refused"
+      },
+      "_NPC_WarpManTalked": {
+        "different_kind": "refused",
+        "other_floor": "refused",
+        "same_cell": "refused"
+      }
+    },
+    "dialogue_dispatched": false,
+    "emulator_only": true,
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "full_trace_pins_checked": 4,
+    "grid": {
+      "_NPC_ExChangeManTalked": [
+        {
+          "cases": 512,
+          "counts": {
+            "mutual": 8,
+            "refused": 448,
+            "single": 56
+          },
+          "disagreement_count": 0,
+          "distance": 1,
+          "first_disagreements": []
+        },
+        {
+          "cases": 512,
+          "counts": {
+            "mutual": 8,
+            "refused": 504
+          },
+          "disagreement_count": 0,
+          "distance": 2,
+          "first_disagreements": []
+        },
+        {
+          "cases": 512,
+          "counts": {
+            "refused": 512
+          },
+          "disagreement_count": 0,
+          "distance": 3,
+          "first_disagreements": []
+        }
+      ],
+      "_NPC_WarpManTalked": [
+        {
+          "cases": 512,
+          "counts": {
+            "mutual": 8,
+            "refused": 448,
+            "single": 56
+          },
+          "disagreement_count": 0,
+          "distance": 1,
+          "first_disagreements": []
+        },
+        {
+          "cases": 512,
+          "counts": {
+            "mutual": 8,
+            "refused": 504
+          },
+          "disagreement_count": 0,
+          "distance": 2,
+          "first_disagreements": []
+        },
+        {
+          "cases": 512,
+          "counts": {
+            "refused": 512
+          },
+          "disagreement_count": 0,
+          "distance": 3,
+          "first_disagreements": []
+        }
+      ]
+    },
+    "helper_counts": {
+      "_CHAR_getCoordinationDir": 49,
+      "_CHAR_getDX": 50,
+      "_CHAR_getDXDY": 38,
+      "_CHAR_getDY": 50,
+      "___chkstk": 3
+    },
+    "native_process_started": false,
+    "new_active_edges": 0,
+    "observed": [
+      {
+        "by_direction": [
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "single"
+        ],
+        "gate": [
+          811,
+          30,
+          20,
+          4
+        ],
+        "origin": [
+          811,
+          28,
+          29
+        ],
+        "standing_cell": [
+          811,
+          31,
+          21
+        ]
+      },
+      {
+        "by_direction": [
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "single"
+        ],
+        "gate": [
+          811,
+          30,
+          20,
+          4
+        ],
+        "origin": [
+          811,
+          30,
+          29
+        ],
+        "standing_cell": [
+          811,
+          31,
+          21
+        ]
+      },
+      {
+        "by_direction": [
+          "refused",
+          "single",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused"
+        ],
+        "gate": [
+          851,
+          29,
+          20,
+          4
+        ],
+        "origin": [
+          851,
+          28,
+          29
+        ],
+        "standing_cell": [
+          851,
+          28,
+          21
+        ]
+      },
+      {
+        "by_direction": [
+          "refused",
+          "single",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "refused"
+        ],
+        "gate": [
+          851,
+          29,
+          20,
+          4
+        ],
+        "origin": [
+          851,
+          30,
+          29
+        ],
+        "standing_cell": [
+          851,
+          28,
+          21
+        ]
+      },
+      {
+        "by_direction": [
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "mutual",
+          "refused",
+          "refused",
+          "refused"
+        ],
+        "gate": [
+          20301,
+          200,
+          39,
+          0
+        ],
+        "origin": [
+          20301,
+          18,
+          6
+        ],
+        "standing_cell": [
+          20301,
+          200,
+          38
+        ]
+      },
+      {
+        "by_direction": [
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "mutual",
+          "refused",
+          "refused",
+          "refused"
+        ],
+        "gate": [
+          20301,
+          200,
+          39,
+          0
+        ],
+        "origin": [
+          20301,
+          200,
+          37
+        ],
+        "standing_cell": [
+          20301,
+          200,
+          38
+        ]
+      },
+      {
+        "by_direction": [
+          "refused",
+          "refused",
+          "refused",
+          "refused",
+          "mutual",
+          "refused",
+          "refused",
+          "refused"
+        ],
+        "gate": [
+          20301,
+          200,
+          39,
+          0
+        ],
+        "origin": [
+          20301,
+          281,
+          125
+        ],
+        "standing_cell": [
+          20301,
+          200,
+          38
+        ]
+      }
+    ],
+    "raw_assets_published": false,
+    "reads": {
+      "npc_4": 6229,
+      "npc_5": 15702,
+      "npc_6": 8250,
+      "npc_7": 6104,
+      "person_4": 6229,
+      "person_5": 15702,
+      "person_54": 3134,
+      "person_6": 5902,
+      "person_7": 3373
+    },
+    "real_actor_state": false,
+    "schema": "stoneage.map-world.facing-probe.r1",
+    "stubs": {
+      "suppressed_work_writes": 1595
+    },
+    "ticket_issued": false
+  }
+}
