@@ -1,0 +1,20 @@
+name: MAP World Kushada dated historical guide route
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_map_world_kushada_historical_route.py'
+      - 'tests/test_stoneage_map_world_kushada_historical_route.py'
+      - '.github/workflows/map-world-kushada-historical-route.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m unittest tests.test_stoneage_map_world_kushada_historical_route
+      - run: python -m tools.stoneage_map_world_kushada_historical_route
