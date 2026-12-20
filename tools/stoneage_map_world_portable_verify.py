@@ -59,6 +59,18 @@ def acquire(folder):
 def main():
     if sys.platform!="win32":raise ValueError("Windows verification host required")
     out=ROOT/"dist/StoneAgeMap";exe=out/"StoneAgeMap.exe"
+    # A release must retain the newly accepted frozen observation entry.
+    observation=json.loads((out/"observation-frozen-receipt.json").read_bytes())
+    assert observation["frozen"] and observation["residual_map_tokens"]==226
+    assert observation["observation_metadata_files"]==3 and observation["fixed_owner_paths"]
+    assert observation["private_pixels_loaded"] is False and observation["actual_observation_gui"] is False
+    assert (out/"ObserveMaps.cmd").is_file()
+    manifest=json.loads((out/"public-metadata-manifest.json").read_bytes())
+    name="research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-226-OBSERVATION-INDEX-20261220.json"
+    raw=(out/"_internal"/name).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==manifest[name]["sha256"]
+    assert len(raw)==manifest[name]["bytes"] and len(json.loads(raw)["rows"])==226
+
     with tempfile.TemporaryDirectory(prefix="stoneage-map-windows-") as tmp:
         work=Path(tmp)
         carrier=acquire(work);source=work/"out";source.mkdir()
@@ -88,6 +100,6 @@ def main():
         assert r["original_executable_executed"] is False and r["actual_tk_window_verified"] is False
         r["actual_frozen_windows_runtime"]=True
         (out/"frozen-runtime-receipt.json").write_text(json.dumps(r,sort_keys=True),encoding="utf-8")
-    assert not (out/"assets").exists() and not (out/"runtime").exists()
+    assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 
 if __name__=="__main__":main()
