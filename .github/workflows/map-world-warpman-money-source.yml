@@ -3,6 +3,11 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_gate_item_sources.py'
+      - 'tests/test_stoneage_map_world_gate_item_sources.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-FACING-PROBE-CI-20261220.json'
+      - 'research/recovered/STONEAGE-25-ENCOUNT-CHAIN-R1.txt'
+      - 'research/recovered/STONEAGE-INTEGRATION40-FOUR-CAVE-FLAG-BYPASS-FLOOR2000-SOURCE-R1.json'
       - 'tools/stoneage_map_world_gate_facing_replay.py'
       - 'tests/test_stoneage_map_world_gate_facing_replay.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-ACCESS-EVIDENCE-CI-20261220.json'
@@ -25,7 +30,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 unicorn==2.1.4
-      - run: python -m unittest tests.test_stoneage_map_world_warpman_money_screen tests.test_stoneage_map_world_chatroom_native_screen tests.test_stoneage_map_world_gate_facing_replay
+      - run: python -m unittest tests.test_stoneage_map_world_warpman_money_screen tests.test_stoneage_map_world_chatroom_native_screen tests.test_stoneage_map_world_gate_facing_replay tests.test_stoneage_map_world_gate_item_sources
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
@@ -89,4 +94,15 @@ jobs:
           test -n "$N"; test -n "$C"; test -n "$E"
           python -m tools.stoneage_map_world_warpman_money_screen --npc-dir "$N" --setup "$C" --exe "$E"
           python -m tools.stoneage_map_world_chatroom_native_screen --npc-dir "$N" --exe "$E"
-          python -m tools.stoneage_map_world_gate_facing_replay --exe "$E"
+          python -m tools.stoneage_map_world_gate_facing_replay --exe "$E" | tee "$RUNNER_TEMP/facing.json"
+          python - "$RUNNER_TEMP/facing.json" <<'PY_CHECK'
+          import json, sys
+          from hashlib import sha256
+          from pathlib import Path
+          prior = json.loads(Path('research/recovered/STONEAGE-MAP-WORLD-FACING-PROBE-CI-20261220.json').read_bytes())
+          raw = Path(sys.argv[1]).read_bytes().rstrip(b"\n")
+          if json.loads(raw) != prior['result'] or sha256(raw).hexdigest() != prior['raw_json_sha256']:
+              raise ValueError('Facing replay differs from the accepted #1094 result')
+          print("Verified both callers and seven walked positions against the complete #1094 result")
+          PY_CHECK
+          python -m tools.stoneage_map_world_gate_item_sources --npc-dir "$N" --setup "$C"
