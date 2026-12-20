@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tests/test_stoneage_map_world_access_evidence.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-ACCESS-EVIDENCE-CI-20261220.json'
       - 'tools/stoneage_map_world_exit_roundtrips.py'
       - 'tests/test_stoneage_map_world_exit_roundtrips.py'
       - 'tools/stoneage_map_world_blocked_gate_walk.py'
@@ -129,4 +131,5 @@ jobs:
           done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
           test -n "$P"
           python -m unittest tests.test_stoneage_map_world_floor40_first_ingress tests.test_stoneage_map_world_floor40_paid_return tests.test_stoneage_map_world_floor40_third_ingress
-          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips --floor40-carrier /tmp/sa25/bundle.rar --floor40-paid-returns --floor40-regional-ingress --floor40-pair-reference --floor6000-ordinary-continuations --blocked-gate-walk
+          xvfb-run -a python -m tools.stoneage_map_world_real_start_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --client-real "$R" --client-palette "$P" --shop-entry --shop-tk --chatroom-approaches --chatroom-roundtrips --floor40-carrier /tmp/sa25/bundle.rar --floor40-paid-returns --floor40-regional-ingress --floor40-pair-reference --floor6000-ordinary-continuations --blocked-gate-walk | tee "$RUNNER_TEMP/world-access.jsonl"
+          tail -n 1 "$RUNNER_TEMP/world-access.jsonl" | python tests/test_stoneage_map_world_access_evidence.py
