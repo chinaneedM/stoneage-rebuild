@@ -3,6 +3,17 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_event40_access.py'
+      - 'tests/test_stoneage_map_world_event40_access.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-EVENT40-ACCESS-20261220.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-09-ORIGINAL-NPCENEMY-ROSTER-BRIDGE-R1.json'
+      - 'research/recovered/STONEAGE-QUEST18-GIIRU-SINK-SOURCE-R1.json'
+      - 'research/recovered/STONEAGE-INTEGRATION105-DUNGEON02-151-ORIGINAL-STATIC-ROUTES-R1.json'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json'
+      - 'research/recovered/STONEAGE-25-NPC-OVERABILITY-LINEAGE-R1.txt'
+      - 'tools/stoneage_map_world_conditional_components.py'
+      - 'tools/stoneage_map_world_gate_prerequisites.py'
+      - 'tools/stoneage_map_world_gate_item_sources.py'
       - 'tests/test_stoneage_map_world_gate_orientation.py'
       - 'tools/stoneage_map_world_chatroom_approach.py'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
@@ -40,4 +51,6 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest tests.test_stoneage_map_world_regional_transport_frontier tests.test_stoneage_map_world_inventory_audit tests.test_stoneage_map_world_candidate_links
       - run: python -m unittest tests.test_stoneage_map_world_access_evidence tests.test_stoneage_map_world_gate_orientation
+      - name: Check event 40 source joins and ordinary exits without private inputs
+        run: python -m unittest tests.test_stoneage_map_world_event40_access
       - run: python -m tools.stoneage_map_world_regional_transport_frontier
