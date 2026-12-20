@@ -87,7 +87,10 @@ def matrix(sample):
             counts = Counter()
             deviations = []
             for bearing in range(8):
-                x, y = front_cell(dict(xy=(30, 20), direction=bearing), distance)
+                # The shared ray helper intentionally rejects distances over two.
+                # Scale the one-cell vector only for these diagnostic test points.
+                dx, dy = front_cell(dict(xy=(0, 0), direction=bearing), 1)
+                x, y = 30 + dx * distance, 20 + dy * distance
                 for npc_dir in range(8):
                     for person_dir in range(8):
                         actual = sample(caller, (811, 30, 20, npc_dir), (811, x, y, person_dir))
