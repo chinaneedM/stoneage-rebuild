@@ -1,0 +1,282 @@
+{
+  "schema": "stoneage.map-world.eden-race-collision-receipt.r1",
+  "pr": 1120,
+  "source_head": "53981d44fc4d7c45e1f313022c5c49279708be21",
+  "source_tree": "7879606bfc4b3bc7e7d91d8c9e8cea631887bf4e",
+  "main_merge": "4499cf9ad4285c3d36dbbc2c83f402973e085506",
+  "run_id": 50643275396,
+  "job_id": 156268083998,
+  "result": {
+    "actual_arrivals": [],
+    "historical_collision_verified": false,
+    "isolated_floor_count": 1067,
+    "native_trigger_verified": false,
+    "new_active_edges": 0,
+    "player_relocated": false,
+    "rows": [
+      {
+        "active_warp": false,
+        "event": 49155,
+        "inward_count": 8,
+        "outward_count": 5,
+        "point": [
+          7000,
+          87,
+          134
+        ],
+        "steps": [
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              88,
+              134
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              86,
+              134
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              87,
+              135
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              87,
+              133
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              88,
+              135
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              86,
+              135
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              88,
+              133
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              86,
+              133
+            ],
+            "outward_allowed": true
+          }
+        ]
+      },
+      {
+        "active_warp": false,
+        "event": 49155,
+        "inward_count": 8,
+        "outward_count": 5,
+        "point": [
+          7000,
+          87,
+          135
+        ],
+        "steps": [
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              88,
+              135
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              86,
+              135
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              87,
+              136
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              87,
+              134
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              88,
+              136
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              86,
+              136
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              88,
+              134
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              86,
+              134
+            ],
+            "outward_allowed": true
+          }
+        ]
+      },
+      {
+        "active_warp": false,
+        "event": 49155,
+        "inward_count": 5,
+        "outward_count": 4,
+        "point": [
+          7005,
+          0,
+          25
+        ],
+        "steps": [
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              1,
+              25
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              0,
+              26
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              0,
+              24
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              1,
+              26
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              1,
+              24
+            ],
+            "outward_allowed": true
+          }
+        ]
+      },
+      {
+        "active_warp": false,
+        "event": 49155,
+        "inward_count": 5,
+        "outward_count": 4,
+        "point": [
+          7005,
+          0,
+          26
+        ],
+        "steps": [
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              1,
+              26
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              0,
+              27
+            ],
+            "outward_allowed": false
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              0,
+              25
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              1,
+              27
+            ],
+            "outward_allowed": true
+          },
+          {
+            "inward_allowed": true,
+            "neighbor": [
+              1,
+              25
+            ],
+            "outward_allowed": true
+          }
+        ]
+      }
+    ],
+    "save_created": false,
+    "schema": "stoneage.map-world.eden-race-collision.r1",
+    "static_reconstructed_collision_only": true
+  }
+}
