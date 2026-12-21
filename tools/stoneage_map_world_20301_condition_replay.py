@@ -50,7 +50,7 @@ def dispatch(facade,session,*,facing,confirmed,ended,active):
     return result,"REFERENCE_COMPLETE"
 
 
-def inspect(a):
+def inspect(a, *, inspect_returns=None):
     require(a.bundle.stat().st_size==361255180 and hash_file(a.bundle)==CARRIER_SHA,"carrier identity")
     prior=json.loads(pinned(ACCESS,"db6a36018fa76bbc7dcdcd2a26527c9c5d924381"))
     gates=gate_records(a.npc)
@@ -99,6 +99,7 @@ def inspect(a):
         # record movement failures rather than manufacturing a route.
         reached=[]
         held=[]
+        arrivals={}
         for floor in sorted(SCOPE):
             try:
                 tail=follow(first,second,landed,floor)
@@ -106,12 +107,19 @@ def inspect(a):
                 held.append(dict(floor=floor,reason=str(exc)[:180]))
                 continue
             reached.append(dict(floor=floor,tail=tail))
-        return dict(schema="stoneage.map-world.20301-condition-replay.r1",
+            if inspect_returns is not None:
+                state=first.continue_game(f"leg-20301-{floor}")
+                require(state==second.continue_game(f"leg-20301-{floor}"),"arrival reopen drift")
+                arrivals[floor]=save(first,second,f"20301-return-start-{floor}",state)
+        report=dict(schema="stoneage.map-world.20301-condition-replay.r1",
             source=gates[20301],fresh_birth_entry=entry,approach_commands=len(path),
             approach_expanded=expanded,checks=checks,reached=reached,held=held,
             condition_fixtures_only=True,authentic_event_progress_verified=False,
             local_reference_transaction_verified=True,native_full_transaction_verified=False,
             new_active_edges=0,production_topology_changed=False,raw_assets_published=False)
+        if inspect_returns is not None:
+            return report,inspect_returns(first,second,arrivals)
+        return report
 
 
 if __name__=="__main__":
