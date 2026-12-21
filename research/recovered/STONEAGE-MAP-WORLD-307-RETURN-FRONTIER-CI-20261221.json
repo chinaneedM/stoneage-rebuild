@@ -1,0 +1,372 @@
+{
+  "schema": "stoneage.map-world.307-return-frontier-ci.r1",
+  "head": "4d1acf46c7bf5be7c7667b3a63d7c8084a7791b5",
+  "run_id": 50725519298,
+  "job_id": 156527329556,
+  "result": {
+    "accepted_replay_equal": true,
+    "frontier": {
+      "counterfactuals": [
+        {
+          "case": "all_controls",
+          "cells": 12552,
+          "exit_reachable": false,
+          "floors": [
+            300,
+            30701,
+            30702,
+            30703
+          ],
+          "triggers": 8
+        },
+        {
+          "case": "allow_only_300_103_228",
+          "cells": 12553,
+          "exit_reachable": false,
+          "floors": [
+            300,
+            30701,
+            30702,
+            30703
+          ],
+          "triggers": 9
+        },
+        {
+          "case": "allow_only_300_118_171",
+          "cells": 129159,
+          "exit_reachable": true,
+          "floors": [
+            40,
+            300,
+            5000,
+            5001,
+            5003,
+            5005,
+            5100,
+            5101,
+            5103,
+            5105,
+            5106,
+            30101,
+            30102,
+            30103,
+            30104,
+            30105,
+            30106,
+            30107,
+            30108,
+            30201,
+            30202,
+            30203,
+            30204,
+            30205,
+            30401,
+            30402,
+            30403,
+            30501,
+            30502,
+            30503,
+            30504,
+            30505,
+            30506,
+            30507,
+            30508,
+            30509,
+            30510,
+            30511,
+            30600,
+            30606,
+            30701,
+            30702,
+            30703,
+            31001,
+            31002,
+            31003,
+            31101,
+            31102,
+            31103,
+            31201,
+            31202,
+            31203,
+            31204,
+            31205,
+            31301,
+            31302,
+            31601,
+            31602,
+            31603,
+            31701,
+            31702,
+            31703,
+            31704,
+            31705,
+            31801,
+            31802,
+            31803,
+            31804,
+            31805,
+            31901,
+            31902,
+            31903
+          ],
+          "triggers": 231
+        },
+        {
+          "case": "none",
+          "cells": 133549,
+          "exit_reachable": true,
+          "floors": [
+            40,
+            300,
+            5000,
+            5001,
+            5003,
+            5005,
+            5100,
+            5101,
+            5103,
+            5105,
+            5106,
+            30101,
+            30102,
+            30103,
+            30104,
+            30105,
+            30106,
+            30107,
+            30108,
+            30201,
+            30202,
+            30203,
+            30204,
+            30205,
+            30301,
+            30302,
+            30303,
+            30304,
+            30305,
+            30306,
+            30307,
+            30401,
+            30402,
+            30403,
+            30501,
+            30502,
+            30503,
+            30504,
+            30505,
+            30506,
+            30507,
+            30508,
+            30509,
+            30510,
+            30511,
+            30600,
+            30606,
+            30701,
+            30702,
+            30703,
+            31001,
+            31002,
+            31003,
+            31101,
+            31102,
+            31103,
+            31201,
+            31202,
+            31203,
+            31204,
+            31205,
+            31301,
+            31302,
+            31601,
+            31602,
+            31603,
+            31701,
+            31702,
+            31703,
+            31704,
+            31705,
+            31801,
+            31802,
+            31803,
+            31804,
+            31805,
+            31901,
+            31902,
+            31903
+          ],
+          "triggers": 252
+        }
+      ],
+      "relaxed_routes_executed": false,
+      "restricted_boundary": [
+        {
+          "kind": "COMMAND",
+          "origin": [
+            300,
+            102,
+            228
+          ],
+          "site": [
+            300,
+            103,
+            228
+          ]
+        },
+        {
+          "kind": "COMMAND",
+          "origin": [
+            300,
+            119,
+            171
+          ],
+          "site": [
+            300,
+            118,
+            171
+          ]
+        }
+      ],
+      "source_create": [
+        {
+          "block_sha256": "b763b412b937bc28dbf948844057afbf48863b6aed90ee4d764723faa436bd0b",
+          "floor": 30701,
+          "ordinal": 115,
+          "point": [
+            14,
+            6,
+            14,
+            6
+          ],
+          "source": "genout/warp_g2.create"
+        },
+        {
+          "block_sha256": "3eea76026bf1abb0d2ee4b9e5d68a1c1bbce54ebc8988f91516ba1d989e2688a",
+          "floor": 30701,
+          "ordinal": 116,
+          "point": [
+            55,
+            43,
+            55,
+            43
+          ],
+          "source": "genout/warp_g2.create"
+        },
+        {
+          "block_sha256": "2928b34e13194115a7f20c020e3347db002d177166914b9cb130e356567d4487",
+          "floor": 30702,
+          "ordinal": 117,
+          "point": [
+            19,
+            13,
+            19,
+            13
+          ],
+          "source": "genout/warp_g2.create"
+        },
+        {
+          "block_sha256": "defb753c7f8b341489fa182d82dcef2fa8c7a45e5fb1f2f7e615b3eab8c87f82",
+          "floor": 30702,
+          "ordinal": 118,
+          "point": [
+            43,
+            35,
+            43,
+            35
+          ],
+          "source": "genout/warp_g2.create"
+        },
+        {
+          "block_sha256": "7ec257f060fd1e66886a16a8615ffa65271a22a5bec378bfb56aa820ba946134",
+          "floor": 30703,
+          "ordinal": 119,
+          "point": [
+            43,
+            5,
+            43,
+            5
+          ],
+          "source": "genout/warp_g2.create"
+        },
+        {
+          "block_sha256": "bca27a64d41e8624b91dcb940ae51c32655585c031e7298c5a667dcb92d54b4e",
+          "floor": 30703,
+          "ordinal": 120,
+          "point": [
+            15,
+            44,
+            15,
+            44
+          ],
+          "source": "genout/warp_g2.create"
+        }
+      ],
+      "start": [
+        30703,
+        43,
+        5
+      ],
+      "strict_cells": 12552,
+      "strict_exit_verified": false,
+      "strict_floor_counts": {
+        "300": 9861,
+        "30701": 749,
+        "30702": 968,
+        "30703": 974
+      },
+      "strict_gate_approaches": [
+        {
+          "adjacent": [
+            [
+              300,
+              102,
+              228
+            ],
+            [
+              300,
+              102,
+              229
+            ]
+          ],
+          "commands": 285,
+          "gate": [
+            300,
+            103,
+            228
+          ],
+          "standing": [
+            300,
+            102,
+            228
+          ]
+        },
+        {
+          "adjacent": [
+            [
+              300,
+              119,
+              171
+            ]
+          ],
+          "commands": 168,
+          "gate": [
+            300,
+            118,
+            171
+          ],
+          "standing": [
+            300,
+            119,
+            171
+          ]
+        }
+      ]
+    },
+    "native_occupancy_or_event_priority_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "schema": "stoneage.map-world.307-return-frontier.r1",
+    "temporary_saves_only": true
+  }
+}
