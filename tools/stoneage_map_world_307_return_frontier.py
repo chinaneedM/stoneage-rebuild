@@ -114,15 +114,23 @@ def frontier(first,second,session,region,gates,npc):
                 counterfactuals=cases,strict_exit_verified=False,relaxed_routes_executed=False)
 
 
-def run(a):
+def run(a, *, inspect_occupancy=None):
     accepted=json.loads(RECEIPT.read_bytes())
     require(accepted["head"]=="e63e49c7aca79997437b64ee9182b4d8902bd07c"
             and accepted["job_id"]==156525676819,"accepted source identity")
-    report,extra=inspect(a,inspect_frontier=frontier)
+    extra_result=None
+    def callback(first,second,session,region,gates,npc):
+        nonlocal extra_result
+        result=frontier(first,second,session,region,gates,npc)
+        if inspect_occupancy is not None:
+            extra_result=inspect_occupancy(first,second,session,region,gates,npc)
+        return result
+    report,extra=inspect(a,inspect_frontier=callback)
     require(json.loads(json.dumps(report))==accepted["result"],"accepted report drift")
-    return dict(schema="stoneage.map-world.307-return-frontier.r1",frontier=extra,
+    result=dict(schema="stoneage.map-world.307-return-frontier.r1",frontier=extra,
                 accepted_replay_equal=True,new_active_edges=0,production_topology_changed=False,
                 native_occupancy_or_event_priority_verified=False,temporary_saves_only=True)
+    return (result,extra_result) if inspect_occupancy is not None else result
 
 
 if __name__=="__main__":
