@@ -2,7 +2,7 @@
 
 Keep previously held 117/817 routes excluded. Deduplicate exact repeated
 3030 rows without deleting historical evidence. Revalidate the accepted
-complete difference receipt against the actual startup. No new active
+complete difference receipt on its historical 2808-edge profile. No new active
 production edges, external ingress or original native behavior claimed.
 """
 import argparse
@@ -85,7 +85,7 @@ def run(a, *, inspect_continuation=None):
     require(ci["head"]=="b52358124bf8c0b4bc81e923936053062ed331a4"
             and ci["run_id"]==50732162611 and ci["job_id"]==156548327136,"accepted difference identity")
     prior=ci["result"]
-    require(json.loads(json.dumps(difference(a)))==prior,"accepted complete difference drift")
+    require(json.loads(json.dumps(difference(a,historical_2808=True)))==prior,"accepted complete difference drift")
     rows=selected(prior,preserved(a.server/"mapwarp.txt"))
     with TemporaryDirectory(prefix="table-only-replay-") as folder:
         args=argparse.Namespace(saves=Path(folder),client_dat_dir=a.client,npc_dir=a.npc,

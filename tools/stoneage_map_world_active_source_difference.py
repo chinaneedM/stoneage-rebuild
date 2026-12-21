@@ -2,7 +2,8 @@
 
 Distinguish missing endpoints, nonplain flags, source conflicts, already
 active geometry, and unresolved ordinary candidates. Preserve exact line
-identity and independent CREATE scope; no topology or save mutation.
+identity and independent CREATE scope. Default to the current desktop.
+Use --historical-2808 only for the archived r1 comparison. No saves are changed.
 """
 import argparse
 from collections import Counter,defaultdict
@@ -11,6 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tools.stoneage_map_world_inventory_audit import ROOT,require
+from tools.stoneage_map_world_missing_floor_audit import pinned
 from tools.stoneage_map_world_region300_carrier_replay import CARRIER_SHA,hash_file
 from tools.stoneage_map_world_mapwarp_frontier import preserved,PLAIN
 from tools.stoneage_map_world_1067_warp_census import signature
@@ -86,7 +88,47 @@ def audit(graph,table,raw):
     return counts,details,active_only
 
 
-def run(a):
+HISTORICAL = ROOT / "STONEAGE-MAP-WORLD-ACTIVE-SOURCE-DIFFERENCE-CI-20261221.json"
+HISTORICAL_BLOB = "b9888a3aaef358fb11408e6c7d811ab891b25ce5"
+CANDIDATE = "TABLE_ONLY_PLAIN_CANDIDATE"
+
+
+def reconcile(previous, current, additions):
+    """Account for every original row, including duplicates of one direction."""
+    groups = {}
+    for edge in additions:
+        pair = (point(edge.source), point(edge.destination))
+        require(edge.active and edge.time_token is None and pair not in groups,
+                "unexpected inactive, timed or duplicate addition")
+        groups[pair] = []
+    require(previous["active_profile_edges"] == 2808 and
+            current["active_profile_edges"] == 2808 + len(groups) and bool(groups),
+            "current expansion did not advance from the historical profile")
+    remaining = []
+    counts = Counter(previous["counts"])
+    for row in previous["non_exact_rows"]:
+        pair = (tuple(row["origin"]), tuple(row["destination"]))
+        if pair not in groups:
+            remaining.append(row)
+            continue
+        require(row["status"] == CANDIDATE and tuple(row["flags"]) == PLAIN,
+                "new direction is not a plain candidate")
+        groups[pair].append(row["line"])
+        counts[CANDIDATE] -= 1
+        counts["ACTIVE_EXACT_PLAIN"] += 1
+    require(all(groups.values()), "active direction without a matching source")
+    require(counts[CANDIDATE] >= 0 and current["non_exact_rows"] == remaining
+            and current["counts"] == dict(+counts),
+            "unrelated source row or count changed")
+    for field in ("maps", "original_table_rows", "original_create_rows", "active_not_exact_plain_table"):
+        require(current[field] == previous[field], f"unrelated source change: {field}")
+    return dict(historical_edges=previous["active_profile_edges"], added_directions=len(groups),
+                matched_source_rows=sum(map(len, groups.values())),
+                admitted_line_groups=sorted(groups.values()),
+                remaining_candidate_lines=[r["line"] for r in remaining if r["status"] == CANDIDATE])
+
+
+def run(a, *, historical_2808=False):
     prior=json.loads(RECEIPT.read_bytes())
     require(prior["head"]=="b5a96bd6de5c32769720bf83666e18029eef3802"
             and prior["job_id"]==156545332230 and prior["result"]["reference_returns_to_110"]==7
@@ -96,21 +138,32 @@ def run(a):
         args=argparse.Namespace(saves=Path(folder),client_dat_dir=a.client,npc_dir=a.npc,
             server_map_root=a.server,setup=a.setup,mapset=a.mapset,client_adrn=a.adrn,
             expansion_1067=True,expansion_carrier=a.bundle)
-        facade=make_facade(args,historical_2808=True);graph=facade.coordinator.topology
-        require(len(graph.maps)==1067 and len(graph.legacy_warps)==2808,"actual startup extent")
+        facade=make_facade(args,historical_2808=historical_2808);graph=facade.coordinator.topology
+        require(len(graph.maps)==1067, "expansion map extent")
+        if historical_2808:
+            require(len(graph.legacy_warps)==2808, "historical expansion extent")
         table=preserved(a.server/"mapwarp.txt")
         _,raw=_parse_create_geometry(a.npc,set(graph.maps))
         counts,rows,active_only=audit(graph,table,raw)
-        return dict(schema="stoneage.map-world.active-source-difference.r1",maps=1067,
-            active_profile_edges=2808,original_table_rows=2981,original_create_rows=len(raw),
+        report=dict(schema="stoneage.map-world.active-source-difference.r1",maps=len(graph.maps),
+            active_profile_edges=len(graph.legacy_warps),original_table_rows=len(table),original_create_rows=len(raw),
             counts=dict(sorted(counts.items())),non_exact_rows=rows,
             active_not_exact_plain_table=active_only,
             new_active_edges=0,production_topology_changed=False,
             native_execution_verified=False,raw_assets_published=False)
+        previous=json.loads(pinned(HISTORICAL, HISTORICAL_BLOB))["result"]
+        if historical_2808:
+            require(report==previous,"historical difference drift")
+        else:
+            report["schema"]="stoneage.map-world.active-source-difference.r2"
+            report["delta"]=reconcile(previous,report,graph.legacy_warps[2808:])
+        return report
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn"):
         p.add_argument("--"+k,type=Path,required=True)
-    print(json.dumps(run(p.parse_args()),sort_keys=True))
+    p.add_argument("--historical-2808", action="store_true", help="replay the exact archived r1 report")
+    args=p.parse_args()
+    print(json.dumps(run(args,historical_2808=args.historical_2808),sort_keys=True))
