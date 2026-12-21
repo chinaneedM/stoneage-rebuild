@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_original_117_fee_handoff.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-ORIGINAL-117-FEE-EXECUTION-CI-20261221.json'
       - 'tools/stoneage_map_world_original_117_fee_execution.py'
       - 'tools/stoneage_map_world_original_117_fee_probe.py'
       - 'tests/test_stoneage_map_world_original_117_fee_probe.py'
@@ -114,3 +116,5 @@ jobs:
           python -m tools.stoneage_map_world_original_117_fee_probe --npc-dir "$N" --exe "$E"
 
           python -m tools.stoneage_map_world_original_117_fee_execution --exe "$E"
+
+          python -m tools.stoneage_map_world_original_117_fee_handoff --exe "$E"

@@ -1,6 +1,8 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from tools.stoneage_map_world_817_event_plane_audit import incidence, endpoint_kind, summary
+from tools.stoneage_map_world_817_event_plane_audit import incidence, endpoint_kind, summary, qualified_paths
 
 
 class EventPlaneAuditControls(unittest.TestCase):
@@ -18,3 +20,13 @@ class EventPlaneAuditControls(unittest.TestCase):
         got=summary(rows,cells)
         self.assertEqual(got["origin"]["type_counts"],{"TYPE_0":1,"NO_QUALIFIED_DAT":1})
         self.assertEqual(got["destination"]["type_counts"],{"TYPE_3":2})
+
+    def test_casefold_original_archive_names(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            original=root/"117.DAT"
+            original.write_bytes(b"synthetic")
+            self.assertEqual(qualified_paths(root)["117.dat"],original)
+            (root/"117.dat").write_bytes(b"conflict")
+            with self.assertRaises(ValueError):
+                qualified_paths(root)

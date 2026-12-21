@@ -1,0 +1,395 @@
+{
+  "schema": "stoneage.map-world.original-117-fee-ci-receipt.r1",
+  "accepted_head": "77db64694f06d6ac6bee7df977449310a1c7a075",
+  "accepted_main": "3c8fde747265154540a0dd0e44fc3e5e779faecb",
+  "run_id": 50715721710,
+  "job_id": 156496309102,
+  "result": {
+    "actual_gold_debit": false,
+    "actual_warp": false,
+    "bounded_instruction_execution": true,
+    "branch_trace": [
+      [
+        4873168,
+        "mov    DWORD PTR [esp],edi"
+      ],
+      [
+        4873171,
+        "mov    eax,0x9"
+      ],
+      [
+        4873176,
+        "mov    DWORD PTR [esp+0x4],eax"
+      ],
+      [
+        4873180,
+        "call   42db90 <_CHAR_getInt>"
+      ],
+      [
+        4873185,
+        "mov    DWORD PTR [ebp-0x3aac],eax"
+      ],
+      [
+        4873191,
+        "cmp    eax,0x9"
+      ],
+      [
+        4873194,
+        "jle    4a5c68 <_NPC_WarpMan_selectWindow+0x9b8>"
+      ],
+      [
+        4873196,
+        "fild   DWORD PTR [ebp-0x3aac]"
+      ],
+      [
+        4873202,
+        "fnstcw WORD PTR [ebp-0x3a9a]"
+      ],
+      [
+        4873208,
+        "fmul   QWORD PTR ds:0x59dcf0"
+      ],
+      [
+        4873214,
+        "movzx  edx,WORD PTR [ebp-0x3a9a]"
+      ],
+      [
+        4873221,
+        "or     dx,0xc00"
+      ],
+      [
+        4873226,
+        "mov    WORD PTR [ebp-0x3a9c],dx"
+      ],
+      [
+        4873233,
+        "fldcw  WORD PTR [ebp-0x3a9c]"
+      ],
+      [
+        4873239,
+        "fistp  DWORD PTR [ebp-0x3aac]"
+      ],
+      [
+        4873245,
+        "fldcw  WORD PTR [ebp-0x3a9a]"
+      ],
+      [
+        4873251,
+        "jmp    4a59ac <_NPC_WarpMan_selectWindow+0x6fc>"
+      ],
+      [
+        4873256,
+        "mov    eax,DWORD PTR [ebp-0x3aac]"
+      ],
+      [
+        4873262,
+        "lea    ebx,[ebp-0x3918]"
+      ],
+      [
+        4873268,
+        "lea    esi,[ebp-0x3418]"
+      ],
+      [
+        4873274,
+        "mov    DWORD PTR [esp+0x4],ebx"
+      ],
+      [
+        4873278,
+        "mov    DWORD PTR [esp+0x8],eax"
+      ],
+      [
+        4873282,
+        "mov    DWORD PTR [esp],esi"
+      ],
+      [
+        4873285,
+        "call   55b000 <_sprintf>"
+      ],
+      [
+        4873290,
+        "jmp    4a5992 <_NPC_WarpMan_selectWindow+0x6e2>"
+      ],
+      [
+        4873295,
+        "lea    ecx,[ebp-0x3a58]"
+      ],
+      [
+        4873301,
+        "mov    DWORD PTR [esp],ecx"
+      ],
+      [
+        4873304,
+        "call   55afe0 <_atoi>"
+      ],
+      [
+        4873309,
+        "mov    DWORD PTR [ebp-0x3aac],eax"
+      ],
+      [
+        4873315,
+        "jmp    4a5947 <_NPC_WarpMan_selectWindow+0x697>"
+      ],
+      [
+        4873320,
+        "mov    ebx,DWORD PTR [ebp-0x3aac]"
+      ],
+      [
+        4873326,
+        "test   ebx,ebx"
+      ],
+      [
+        4873328,
+        "jne    4a59ac <_NPC_WarpMan_selectWindow+0x6fc>"
+      ],
+      [
+        4873334,
+        "mov    DWORD PTR [esp+0x8],edi"
+      ],
+      [
+        4873338,
+        "mov    edx,0xd"
+      ],
+      [
+        4873343,
+        "mov    ecx,0x75"
+      ],
+      [
+        4873348,
+        "mov    DWORD PTR [esp+0x14],edx"
+      ],
+      [
+        4873352,
+        "mov    esi,0x13f"
+      ],
+      [
+        4873357,
+        "mov    eax,0xe1"
+      ],
+      [
+        4873362,
+        "mov    DWORD PTR [esp+0x10],eax"
+      ],
+      [
+        4873366,
+        "mov    DWORD PTR [esp+0xc],ecx"
+      ],
+      [
+        4873370,
+        "mov    DWORD PTR [esp+0x4],esi"
+      ],
+      [
+        4873374,
+        "mov    DWORD PTR [esp],0x59db78"
+      ],
+      [
+        4873381,
+        "call   440730 <__CHAR_warpToSpecificPoint>"
+      ]
+    ],
+    "branch_trace_sha256": "51a13d290ffd71c878ce0dab41b7bfe3143f1722ebd3ee858ace3439e4b8bd22",
+    "controls": [
+      {
+        "balance": 0,
+        "fee": 1,
+        "floor": 110,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [],
+        "visited_count": 2
+      },
+      {
+        "balance": 100,
+        "fee": 1,
+        "floor": 110,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [],
+        "visited_count": 2
+      },
+      {
+        "balance": 0,
+        "fee": 1,
+        "floor": 116,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [],
+        "visited_count": 2
+      },
+      {
+        "balance": 100,
+        "fee": 1,
+        "floor": 116,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [],
+        "visited_count": 2
+      },
+      {
+        "balance": 0,
+        "fee": 1,
+        "floor": 118,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [],
+        "visited_count": 2
+      },
+      {
+        "balance": 100,
+        "fee": 1,
+        "floor": 118,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [],
+        "visited_count": 2
+      }
+    ],
+    "entry": 4872611,
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "full_npc_execution": false,
+    "new_active_edges": 0,
+    "read_field": [
+      9
+    ],
+    "rows": [
+      {
+        "balance": 0,
+        "floor": 117,
+        "outcome": "PRE_WARP_CALL",
+        "reads": [
+          9
+        ],
+        "target": [
+          117,
+          225,
+          13
+        ],
+        "visited_count": 22
+      },
+      {
+        "balance": 1,
+        "fee": 1,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 12
+      },
+      {
+        "balance": 2,
+        "fee": 2,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 12
+      },
+      {
+        "balance": 9,
+        "fee": 9,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 12
+      },
+      {
+        "balance": 10,
+        "fee": 9,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 11,
+        "fee": 9,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 19,
+        "fee": 17,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 20,
+        "fee": 18,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 99,
+        "fee": 89,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 100,
+        "fee": 90,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 101,
+        "fee": 90,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 999,
+        "fee": 899,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 1000,
+        "fee": 900,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      },
+      {
+        "balance": 99999,
+        "fee": 89999,
+        "floor": 117,
+        "outcome": "PRE_WORK_WRITE",
+        "reads": [
+          9
+        ],
+        "visited_count": 19
+      }
+    ],
+    "schema": "stoneage.map-world.original-117-fee-isolated.r1"
+  }
+}

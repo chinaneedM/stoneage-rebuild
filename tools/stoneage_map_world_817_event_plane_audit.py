@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from tools.stoneage_dat_probe import parse_dat
-from tools.stoneage_map_world_inventory_audit import dat_inventory, require
+from tools.stoneage_map_world_inventory_audit import dat_inventory, require, unique
 from tools.stoneage_map_world_mapwarp_frontier import preserved
 from tools.stoneage_map_world_later_warp_crosscheck import event_cells
 from tools.stoneage_map_world_missing_floor_audit import pinned
@@ -63,8 +63,14 @@ def summary(rows,cells):
     return out
 
 
-def floor_markers(client,f,valid,incoming,outgoing):
-    path=client/(str(f)+".dat")
+def qualified_paths(client):
+    return unique((p.name.casefold(),p) for p in client.iterdir() if p.is_file())
+
+
+def floor_markers(paths,f,valid,incoming,outgoing):
+    key=str(f)+".dat"
+    require(key in paths,"qualified DAT missing: "+key)
+    path=paths[key]
     size,digest,_,geometry=valid[f]
     raw=path.read_bytes()
     require(len(raw)==size and sha256(raw).hexdigest()==digest,"DAT identity")
@@ -93,7 +99,8 @@ def audit(client,mapwarp):
     valid,_,_,_=dat_inventory()
     cells=event_cells(client,rows)
     counts=summary(rows,cells)
-    floors=[floor_markers(client,f,valid,incoming,outgoing) for f in (117,200,300,817)]
+    paths=qualified_paths(client)
+    floors=[floor_markers(paths,f,valid,incoming,outgoing) for f in (117,200,300,817)]
     f=floors[-1]
     prior=json.loads(PRIOR.read_bytes())
     require(prior["schema"]=="stoneage.map-world.preserved-817-exit.r1"
