@@ -1,0 +1,546 @@
+{
+  "schema": "stoneage.map-world.quiz-corridor-ci.r1",
+  "head": "78cfd006c3c7d6b6b46c279d7489e8e617d36cec",
+  "run_id": 50723139712,
+  "job_id": 156519799071,
+  "result": {
+    "branches": [
+      {
+        "approach_commands": 155,
+        "entry": 800,
+        "gate": 811,
+        "ordinary_commands": 20,
+        "rows": [
+          {
+            "adjacent": [
+              800,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "969a31995dcc4a144d90785af64d54247d86984ed4a2fb5d5c9b44d683ec89c1",
+            "fixture_landing": [
+              800,
+              29,
+              15
+            ],
+            "floor": 800,
+            "kind": "quiz",
+            "next_position": [
+              801,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              801,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "f5f57af6b442593628f5c2f03f366f6367fe3a010fa9b533da02b51f49377d1b",
+            "fixture_landing": [
+              801,
+              18,
+              15
+            ],
+            "floor": 801,
+            "kind": "quiz",
+            "next_position": [
+              802,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              802,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "462dfee571fb03d7e2da5585684614a5a4983793f986502d61ceafe5944ae4e4",
+            "fixture_landing": [
+              802,
+              29,
+              15
+            ],
+            "floor": 802,
+            "kind": "janken",
+            "next_position": [
+              803,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              803,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "4c22a872bcfeb31a06ec877711b257bdd76ddbc87c6bba3d4c7c86c48398e672",
+            "fixture_landing": [
+              803,
+              18,
+              15
+            ],
+            "floor": 803,
+            "kind": "quiz",
+            "next_position": [
+              804,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              804,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "83eadc8466bfb3b06bd852531406e6c1f7c60ebef5fa0e14d7531090abd7f28c",
+            "fixture_landing": [
+              804,
+              29,
+              15
+            ],
+            "floor": 804,
+            "kind": "janken",
+            "next_position": [
+              805,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              805,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "e3f1506f7e37135c70578a780b2553a037ce4c53f2581828ebea80eaed513b95",
+            "fixture_landing": [
+              805,
+              18,
+              15
+            ],
+            "floor": 805,
+            "kind": "quiz",
+            "next_position": [
+              806,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              806,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "2ed3a89e76d237349cce4260accc905baeeffb52ef4669a3d91d5090c0c020df",
+            "fixture_landing": [
+              806,
+              29,
+              15
+            ],
+            "floor": 806,
+            "kind": "quiz",
+            "next_position": [
+              807,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              807,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "0d0a177d60cb9f5ebd8e373cd564939bda0c0428ca210eac8639cf2d9397fb4d",
+            "fixture_landing": [
+              807,
+              18,
+              15
+            ],
+            "floor": 807,
+            "kind": "janken",
+            "next_position": [
+              808,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              808,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "163bcaf83fdef9788d9601cfd514773a3c089a09aba276f5b43065a29742730c",
+            "fixture_landing": [
+              808,
+              29,
+              15
+            ],
+            "floor": 808,
+            "kind": "quiz",
+            "next_position": [
+              809,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              809,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "8a8759cbd659132cf4c3520286f590e749555b940b6c49fbd2eb7050afc7a1eb",
+            "fixture_landing": [
+              809,
+              18,
+              15
+            ],
+            "floor": 809,
+            "kind": "quiz",
+            "next_position": [
+              810,
+              28,
+              27
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          }
+        ],
+        "terminal": 810,
+        "walked_floors": [
+          800,
+          801,
+          802,
+          803,
+          804,
+          805,
+          806,
+          807,
+          808,
+          809,
+          810
+        ]
+      },
+      {
+        "approach_commands": 155,
+        "entry": 840,
+        "gate": 851,
+        "ordinary_commands": 20,
+        "rows": [
+          {
+            "adjacent": [
+              840,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "452a5e596dc118b977b499443492e7eed0ab4d8c071c530b38a085defd7f261e",
+            "fixture_landing": [
+              840,
+              29,
+              15
+            ],
+            "floor": 840,
+            "kind": "quiz",
+            "next_position": [
+              841,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              841,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "2e867669a4e96bd414fcbdd046f02e77f8fb30b12da9174293114ba1ac0586ff",
+            "fixture_landing": [
+              841,
+              18,
+              15
+            ],
+            "floor": 841,
+            "kind": "quiz",
+            "next_position": [
+              842,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              842,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "554cd53518cd864451900f0a67a0b6c127324f677b79f814c930ae0ca7b06b1a",
+            "fixture_landing": [
+              842,
+              29,
+              15
+            ],
+            "floor": 842,
+            "kind": "janken",
+            "next_position": [
+              843,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              843,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "99383ca086f114582e691c53756491847740690c5e28a1878c7bce28347275d8",
+            "fixture_landing": [
+              843,
+              18,
+              15
+            ],
+            "floor": 843,
+            "kind": "quiz",
+            "next_position": [
+              844,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              844,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "531c245b264eb507dc6a913cee493d28a0fcccd0ea34aeaabc55d59aaeeea0fe",
+            "fixture_landing": [
+              844,
+              29,
+              15
+            ],
+            "floor": 844,
+            "kind": "janken",
+            "next_position": [
+              845,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              845,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "efbb4ef299b363177019f37b44251ab6be0114f1c064fc4fe700c01ccda974f5",
+            "fixture_landing": [
+              845,
+              18,
+              15
+            ],
+            "floor": 845,
+            "kind": "quiz",
+            "next_position": [
+              846,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              846,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "c30e6efcb5a18396d0fec7871753f2e112c150e4515e5a7c2d1f9c124160c022",
+            "fixture_landing": [
+              846,
+              29,
+              15
+            ],
+            "floor": 846,
+            "kind": "quiz",
+            "next_position": [
+              847,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              847,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "6584416f5a06d5ac90c333515e8965d8915d3218bf6a1ba3f499520c9ba0fb03",
+            "fixture_landing": [
+              847,
+              18,
+              15
+            ],
+            "floor": 847,
+            "kind": "janken",
+            "next_position": [
+              848,
+              14,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              848,
+              29,
+              20
+            ],
+            "approach_commands": 16,
+            "approach_expanded": 283,
+            "argument_sha256": "5d012fe918074f30c430fc28e747c19a58ec8a1bd2f7a9c9fa6006e721ea9a4b",
+            "fixture_landing": [
+              848,
+              29,
+              15
+            ],
+            "floor": 848,
+            "kind": "quiz",
+            "next_position": [
+              849,
+              32,
+              26
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          },
+          {
+            "adjacent": [
+              849,
+              18,
+              20
+            ],
+            "approach_commands": 15,
+            "approach_expanded": 282,
+            "argument_sha256": "04859491a2a49bed72e3c7529cb0ad64b052a2c849037709cb683219beead91f",
+            "fixture_landing": [
+              849,
+              18,
+              15
+            ],
+            "floor": 849,
+            "kind": "quiz",
+            "next_position": [
+              850,
+              28,
+              27
+            ],
+            "ordinary_commands": 2,
+            "ordinary_expanded": 5
+          }
+        ],
+        "terminal": 850,
+        "walked_floors": [
+          840,
+          841,
+          842,
+          843,
+          844,
+          845,
+          846,
+          847,
+          848,
+          849,
+          850
+        ]
+      }
+    ],
+    "fixture_outcomes": 20,
+    "independent_replay": true,
+    "item_grant_or_consumption_verified": false,
+    "legitimate_gate_ingress_verified": false,
+    "native_quiz_or_janken_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "schema": "stoneage.map-world.quiz-corridor-continuous.r1",
+    "source_controls_verified": 20,
+    "synthetic_initial_placement": true,
+    "temporary_saves_only": true,
+    "walked_floor_count": 22
+  }
+}

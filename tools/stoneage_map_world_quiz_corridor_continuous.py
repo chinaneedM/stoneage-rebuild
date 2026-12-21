@@ -56,7 +56,7 @@ def apply_success_fixture(facade,session,site,landing):
     return result
 
 
-def inspect(a):
+def inspect(a, *, inspect_returns=None):
     require(a.bundle.stat().st_size==361255180 and hash_file(a.bundle)==CARRIER_SHA,"carrier identity")
     prior=json.loads(pinned(ROOT/QUIZ,QUIZ_BLOB))
     gates=gate_records(a.npc)
@@ -75,6 +75,7 @@ def inspect(a):
         def allowed(p,q):
             return collision(first.coordinator,p,q).allowed
         results=[]
+        terminals={}
         for gate,entry in BRANCHES.items():
             anchor=MapPosition(*gates[gate]["conditional_target"])
             require(anchor.floor_id==entry,"gate source")
@@ -103,14 +104,18 @@ def inspect(a):
                     approach_commands=len(path),approach_expanded=expanded,adjacent=[point.floor_id,point.x,point.y],
                     fixture_landing=list(landing),ordinary_commands=len(steps),ordinary_expanded=count,
                     next_position=[state.player_position.floor_id,state.player_position.x,state.player_position.y]))
+            terminals[entry+10]=state
             results.append(dict(gate=gate,entry=entry,terminal=entry+10,rows=rows,
                  walked_floors=list(range(entry,entry+11)),ordinary_commands=sum(r["ordinary_commands"] for r in rows),
                  approach_commands=sum(r["approach_commands"] for r in rows)))
-        return dict(schema="stoneage.map-world.quiz-corridor-continuous.r1",branches=results,
+        report=dict(schema="stoneage.map-world.quiz-corridor-continuous.r1",branches=results,
             source_controls_verified=len(controls),fixture_outcomes=20,walked_floor_count=22,
             independent_replay=True,temporary_saves_only=True,synthetic_initial_placement=True,
             legitimate_gate_ingress_verified=False,native_quiz_or_janken_verified=False,
             item_grant_or_consumption_verified=False,new_active_edges=0,production_topology_changed=False)
+        if inspect_returns is not None:
+            return report,inspect_returns(first,second,terminals,a.npc)
+        return report
 
 
 if __name__=="__main__":
