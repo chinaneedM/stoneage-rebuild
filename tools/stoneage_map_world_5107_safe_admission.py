@@ -80,7 +80,7 @@ def verify(a):
             expansion_1067=True,expansion_carrier=a.bundle)
         first,second=make_facade(args),make_facade(args)
         graph=first.coordinator.topology
-        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2808
+        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2814
                 and first.coordinator.stack.collision_router is not second.coordinator.stack.collision_router,
                 "actual expansion profile")
         seed=first.new_game(1);arrivals=[]

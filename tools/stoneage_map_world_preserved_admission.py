@@ -103,7 +103,7 @@ def verify(a):
         control,_=configuration(args)
         first,second=make_facade(args),make_facade(args)
         graph=first.coordinator.topology
-        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2808
+        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2814
                 and first.coordinator.stack.collision_router is not second.coordinator.stack.collision_router,
                 "actual expansion entry did not admit batch")
         rows=qualified(a.server/"mapwarp.txt")
