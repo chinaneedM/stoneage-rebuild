@@ -1,0 +1,134 @@
+{
+  "schema": "stoneage.map-world.10202-landing-geometry-receipt.r1",
+  "pr": 1170,
+  "head": "b47e9e210269ff2d843a2c67b74f1de0dc4744e5",
+  "tree": "10ba921262961f694cc20ef8fffa03fc0633ace1",
+  "main": "d0c7c9d75fafae78d6d1ca12a4ec37648c757e62",
+  "run_id": 50745931560,
+  "job_id": 156591595669,
+  "checks_passed": 5,
+  "raw_json_sha256": "bfa1360ff1642cc8d1dbb3ef54cece5b16c289f860e7270487b6f5122ae5332c",
+  "result": {
+    "approach_replay_equal": true,
+    "landings": [
+      {
+        "destination": [
+          10202,
+          21,
+          33
+        ],
+        "exits": [
+          {
+            "command_sha256": "8af1d0ec05b807ea7728accac3b1595a47904c474e18c43b7c0d47efa5b2027a",
+            "commands": 25,
+            "destination": [
+              10203,
+              8,
+              6
+            ],
+            "source": [
+              10202,
+              33,
+              49
+            ]
+          }
+        ],
+        "site": [
+          10202,
+          22,
+          28
+        ],
+        "status": "ISOLATED_GEOMETRY_REPLAY",
+        "unique_exit_floors": [
+          10203
+        ]
+      },
+      {
+        "destination": [
+          10202,
+          21,
+          27
+        ],
+        "exits": [
+          {
+            "command_sha256": "a02cea96508244b8ab21e79a122bb6843ea99649784f8ecdaa313c6a20942c85",
+            "commands": 21,
+            "destination": [
+              10201,
+              18,
+              48
+            ],
+            "source": [
+              10202,
+              9,
+              7
+            ]
+          }
+        ],
+        "site": [
+          10202,
+          22,
+          32
+        ],
+        "status": "ISOLATED_GEOMETRY_REPLAY",
+        "unique_exit_floors": [
+          10201
+        ]
+      },
+      {
+        "destination": [
+          10204,
+          2,
+          6
+        ],
+        "exits": [
+          {
+            "command_sha256": "7b9134e2c495880f55463e194d68eb02380d73a7637ce0e09f9e61532189e49c",
+            "commands": 2,
+            "destination": [
+              10202,
+              31,
+              15
+            ],
+            "source": [
+              10204,
+              0,
+              6
+            ]
+          },
+          {
+            "command_sha256": "c3004eaf99a5b5caf0d734e8e164a03c96f397feaeb36e975a7ff72874d504c7",
+            "commands": 2,
+            "destination": [
+              10202,
+              31,
+              15
+            ],
+            "source": [
+              10204,
+              0,
+              7
+            ]
+          }
+        ],
+        "site": [
+          10202,
+          31,
+          13
+        ],
+        "status": "ISOLATED_GEOMETRY_REPLAY",
+        "unique_exit_floors": [
+          10202
+        ]
+      }
+    ],
+    "money_semantics_verified": false,
+    "native_execution_verified": false,
+    "new_active_edges": 0,
+    "player_purchase_verified": false,
+    "predicate_execution_verified": false,
+    "schema": "stoneage.map-world.10202-landing-geometry.r1",
+    "synthetic_landing_placement": true,
+    "temporary_saves_only": true
+  }
+}

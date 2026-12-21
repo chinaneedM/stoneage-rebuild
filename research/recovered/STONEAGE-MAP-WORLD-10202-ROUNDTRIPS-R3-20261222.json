@@ -1,0 +1,553 @@
+{
+  "maps": 826,
+  "result": {
+    "auxiliary_walks_from_saved_stops": true,
+    "exact_home_state_restored": true,
+    "gates": [
+      {
+        "direction": 6,
+        "options": [
+          {
+            "bearing": 0,
+            "distance": 1,
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          },
+          {
+            "bearing": 1,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 2,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 3,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 4,
+            "distance": 1,
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          },
+          {
+            "bearing": 5,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 6,
+            "command_sha256": "c11eb5496fa736d7cf944976d3801a8e193528beb3ea3ed5c0fa3a2c0695ac58",
+            "commands": 3,
+            "distance": 1,
+            "last_direction": 2,
+            "ray": "mutual",
+            "standing": [
+              10202,
+              21,
+              28
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 7,
+            "command_sha256": "9ef2562f940e14e85147fd4fd3a5052ebb5d148da6c8ec5a7f0530c1ea6cd133",
+            "commands": 3,
+            "distance": 1,
+            "last_direction": 3,
+            "ray": "single",
+            "standing": [
+              10202,
+              21,
+              27
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 6,
+            "command_sha256": "cfb1c98fc647d3753b533d24fe8422ca996f091b62ee71d9acb48b3c461a2761",
+            "commands": 4,
+            "distance": 2,
+            "last_direction": 2,
+            "ray": "mutual",
+            "standing": [
+              10202,
+              20,
+              28
+            ],
+            "status": "WALKED"
+          }
+        ],
+        "site": [
+          10202,
+          22,
+          28
+        ]
+      },
+      {
+        "direction": 6,
+        "options": [
+          {
+            "bearing": 0,
+            "distance": 1,
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          },
+          {
+            "bearing": 1,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 2,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 3,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 4,
+            "distance": 1,
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          },
+          {
+            "bearing": 5,
+            "command_sha256": "1b6d3cbe7871e1c991130fc67476ba6252e46307d57617605bb17ab9a0a93faa",
+            "commands": 3,
+            "distance": 1,
+            "last_direction": 1,
+            "ray": "single",
+            "standing": [
+              10202,
+              21,
+              33
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 6,
+            "command_sha256": "8f3e372ee1b192fc60431e758dfc7ed1463aac78bf0927caefea17c9da44b77c",
+            "commands": 3,
+            "distance": 1,
+            "last_direction": 2,
+            "ray": "mutual",
+            "standing": [
+              10202,
+              21,
+              32
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 7,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 6,
+            "command_sha256": "d3066848848281c53c60776d8605cfe2b6b3697f8f3cdf5c621ddf8e2619e445",
+            "commands": 4,
+            "distance": 2,
+            "last_direction": 2,
+            "ray": "mutual",
+            "standing": [
+              10202,
+              20,
+              32
+            ],
+            "status": "WALKED"
+          }
+        ],
+        "site": [
+          10202,
+          22,
+          32
+        ]
+      },
+      {
+        "direction": 5,
+        "options": [
+          {
+            "bearing": 0,
+            "distance": 1,
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          },
+          {
+            "bearing": 1,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 2,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 3,
+            "distance": 1,
+            "status": "FINAL_STEP_BLOCKED"
+          },
+          {
+            "bearing": 4,
+            "command_sha256": "73937866757e6dfa34c7a52596ada919c5908687964136a5e7527c9e38b02923",
+            "commands": 3,
+            "distance": 1,
+            "last_direction": 0,
+            "ray": "single",
+            "standing": [
+              10202,
+              31,
+              14
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 5,
+            "command_sha256": "4cb9affa3011023188bb7741296df4e226ea2dcd0644120cb8462af26e966124",
+            "commands": 3,
+            "distance": 1,
+            "last_direction": 1,
+            "ray": "mutual",
+            "standing": [
+              10202,
+              30,
+              14
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 6,
+            "command_sha256": "fd028eab6437388b2b17186fd049c65f722f60c0a16197b74e3bf331404e71d6",
+            "commands": 2,
+            "distance": 1,
+            "last_direction": 2,
+            "ray": "single",
+            "standing": [
+              10202,
+              30,
+              13
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 7,
+            "command_sha256": "cbbc69982c85b84c1adbd0e9a0cfa84c6606cd027c99dd5da91a03e550d492bb",
+            "commands": 3,
+            "distance": 1,
+            "last_direction": 3,
+            "ray": "single",
+            "standing": [
+              10202,
+              30,
+              12
+            ],
+            "status": "WALKED"
+          },
+          {
+            "bearing": 5,
+            "distance": 2,
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          }
+        ],
+        "site": [
+          10202,
+          31,
+          13
+        ]
+      }
+    ],
+    "initial_inventory_empty": true,
+    "initial_level": 1,
+    "initial_stone": 10000000,
+    "mask": {
+      "area_rows": 1,
+      "centre_only_rows": 18,
+      "excluded_cells": 6510,
+      "files": 55,
+      "single_rows": 278
+    },
+    "money_semantics_verified": false,
+    "native_facing_verified": false,
+    "new_active_edges": 0,
+    "predicate_execution_verified": false,
+    "rows": [
+      {
+        "birth": 1,
+        "checkpoints": 17,
+        "command_sha256": "268ef2f47b4fa18a536668774a9f78e0990438e115c4a68997a82169ebb6b158",
+        "commands": 1016,
+        "floors": [
+          1006,
+          1000,
+          100,
+          1100,
+          10201,
+          10202,
+          10201,
+          1100,
+          100,
+          1000,
+          1006
+        ],
+        "home": [
+          1006,
+          15,
+          22
+        ],
+        "visits": [
+          {
+            "site": [
+              1100,
+              86,
+              107
+            ],
+            "standing": [
+              1100,
+              85,
+              107
+            ],
+            "step": 447
+          },
+          {
+            "mutual_standing": [
+              10202,
+              21,
+              28
+            ],
+            "mutual_step": 579,
+            "site": [
+              10202,
+              22,
+              28
+            ],
+            "standing": [
+              10202,
+              22,
+              27
+            ],
+            "step": 576
+          },
+          {
+            "mutual_standing": [
+              10202,
+              30,
+              14
+            ],
+            "mutual_step": 610,
+            "site": [
+              10202,
+              31,
+              13
+            ],
+            "standing": [
+              10202,
+              30,
+              13
+            ],
+            "step": 607
+          }
+        ]
+      },
+      {
+        "birth": 2,
+        "checkpoints": 17,
+        "command_sha256": "14883a35dcdf219b245c8c5ff2d9b6c33e1bd978a89ab505598151f08f573890",
+        "commands": 1279,
+        "floors": [
+          2006,
+          2000,
+          100,
+          1100,
+          10201,
+          10202,
+          10201,
+          1100,
+          100,
+          2000,
+          2006
+        ],
+        "home": [
+          2006,
+          20,
+          16
+        ],
+        "visits": [
+          {
+            "site": [
+              1100,
+              86,
+              107
+            ],
+            "standing": [
+              1100,
+              85,
+              107
+            ],
+            "step": 526
+          },
+          {
+            "mutual_standing": [
+              10202,
+              21,
+              28
+            ],
+            "mutual_step": 658,
+            "site": [
+              10202,
+              22,
+              28
+            ],
+            "standing": [
+              10202,
+              22,
+              27
+            ],
+            "step": 655
+          },
+          {
+            "mutual_standing": [
+              10202,
+              30,
+              14
+            ],
+            "mutual_step": 689,
+            "site": [
+              10202,
+              31,
+              13
+            ],
+            "standing": [
+              10202,
+              30,
+              13
+            ],
+            "step": 686
+          }
+        ]
+      },
+      {
+        "birth": 3,
+        "checkpoints": 15,
+        "command_sha256": "77460aa692b110ae6b45e73701d00717e87926fc9169bd9c27436deb8493c6de",
+        "commands": 1521,
+        "floors": [
+          3006,
+          3000,
+          200,
+          4000,
+          200,
+          10203,
+          10202,
+          10203,
+          200,
+          3000,
+          3006
+        ],
+        "home": [
+          3006,
+          21,
+          16
+        ],
+        "visits": [
+          {
+            "site": [
+              4000,
+              99,
+              85
+            ],
+            "standing": [
+              4000,
+              98,
+              85
+            ],
+            "step": 617
+          },
+          {
+            "mutual_standing": [
+              10202,
+              21,
+              32
+            ],
+            "mutual_step": 965,
+            "site": [
+              10202,
+              22,
+              32
+            ],
+            "standing": [
+              10202,
+              22,
+              33
+            ],
+            "step": 962
+          }
+        ]
+      },
+      {
+        "birth": 4,
+        "checkpoints": 13,
+        "command_sha256": "4f2e7787f0cc3f141505b03c0618b8fb66f6b51a6c1dd09a1d76a19919b83d10",
+        "commands": 831,
+        "floors": [
+          4006,
+          4000,
+          200,
+          10203,
+          10202,
+          10203,
+          200,
+          4000,
+          4006
+        ],
+        "home": [
+          4006,
+          14,
+          20
+        ],
+        "visits": [
+          {
+            "site": [
+              4000,
+              99,
+              85
+            ],
+            "standing": [
+              4000,
+              98,
+              85
+            ],
+            "step": 85
+          },
+          {
+            "mutual_standing": [
+              10202,
+              21,
+              32
+            ],
+            "mutual_step": 433,
+            "site": [
+              10202,
+              22,
+              32
+            ],
+            "standing": [
+              10202,
+              22,
+              33
+            ],
+            "step": 430
+          }
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.10202-roundtrips.r1",
+    "shop_purchase_verified": false,
+    "synthetic_placement": false
+  },
+  "runtime_sha256": "9f2d8fe99cddf7c6b1906c01b38ec1882076ffb0ed3ca9ef97ed324ba8140dec",
+  "warps": 2724
+}

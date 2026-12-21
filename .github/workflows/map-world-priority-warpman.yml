@@ -6,6 +6,9 @@ on:
       - 'tools/stoneage_map_world_priority_warpman.py'
       - 'tools/stoneage_map_world_10202_access.py'
       - 'tools/stoneage_map_world_10202_access_walk.py'
+      - 'tools/stoneage_map_world_10202_roundtrips.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-10202-LANDING-CI-20261222.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-10202-ROUNDTRIPS-R3-20261222.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-10202-ACCESS-SOURCE-CI-20261221.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-10202-ACCESS-WALK-CI-20261221.json'
       - 'tests/test_stoneage_map_world_10202_access.py'
@@ -89,7 +92,7 @@ jobs:
           test -n "$N"; test -n "$C"
           python -m tools.stoneage_map_world_priority_warpman --npc-dir "$N" --setup "$C"
           python -m tools.stoneage_map_world_10202_access --npc-dir "$N"
-      - name: Replay accepted approaches and inspect isolated original landing geometry
+      - name: Compare independent desktop walks with the four R3 shop, gate and home routes
         run: |
           set -euo pipefail
           D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
@@ -99,4 +102,4 @@ jobs:
           M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
-          python -m tools.stoneage_map_world_10202_access_walk --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"
+          python -m tools.stoneage_map_world_10202_access_walk --roundtrips --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"
