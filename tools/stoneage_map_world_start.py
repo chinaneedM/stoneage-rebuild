@@ -98,11 +98,12 @@ def make_facade(a):
     if getattr(a,"expansion_1067",False):
         from tools.stoneage_map_world_947_stack_candidate import run
         from tools.stoneage_map_world_preserved_admission import admit
+        from tools.stoneage_map_world_103_corridor_admission import admit as admit_103
         result=run(a.expansion_carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,
                    a.mapset,a.client_adrn,include_five=True,include_server=True,
                    include_residual_server=True,include_residual_client=True,owner_direct=True,
                    floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
-                   inspect_stack=lambda stack:facade_from_stack(admit(stack,a.server_map_root/"mapwarp.txt"),a))
+                   inspect_stack=lambda stack:facade_from_stack(admit_103(admit(stack,a.server_map_root/"mapwarp.txt"),a.server_map_root/"mapwarp.txt"),a))
         return result["runtime_viewport"]
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     if getattr(a,"priority_ingress",False):

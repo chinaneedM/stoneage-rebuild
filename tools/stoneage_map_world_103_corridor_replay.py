@@ -64,9 +64,9 @@ def run(a):
             expansion_1067=True,expansion_carrier=a.bundle)
         actual=make_facade(args)
         graph=actual.coordinator.topology
-        require(len(graph.maps)==1067 and len(graph.legacy_warps)==2771,"current runtime topology")
+        require(len(graph.maps)==1067 and len(graph.legacy_warps)==2805,"current runtime topology")
         actual_sources={tuple((e.source.floor_id,e.source.x,e.source.y)) for e in graph.legacy_warps if e.active}
-        require(not any(r["origin"] in actual_sources for r in expected),"already-active candidate")
+        require(all(r["origin"] in actual_sources for r in expected),"admitted candidate missing")
         del actual
         base_stack=extended(args)
         report=inspect(base_stack,a.npc)
@@ -113,7 +113,7 @@ def run(a):
                 steps.append(nxt);commands+=len(path);cursor=nxt
             require(state==sessions[entry],"return origin drift")
         return dict(schema="stoneage.map-world.103-corridor-replay.r1",
-            source_census_equal=True,production_edges_before=2771,overlay_edges=2758,
+            source_census_equal=True,production_edges_before=2805,overlay_edges=2758,
             local_direction_count=len(records),reciprocal_pairs=17,
             mapwarp_comparisons=comparisons,records=list(records.values()),
             tested_onward=sum(map(len,routes.values())),continuous_directions=sorted(visited),

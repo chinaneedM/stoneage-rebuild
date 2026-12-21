@@ -1,0 +1,2205 @@
+{
+  "schema": "stoneage.map-world.103-corridor-replay-ci.r1",
+  "head": "9e87b3582a0e19a639fc3174979c7047e7052dce",
+  "run_id": 50727632389,
+  "job_id": 156533988047,
+  "result": {
+    "birth_ingress_verified": false,
+    "continuous_commands": 1329,
+    "continuous_directions": [
+      1653,
+      1654,
+      1655,
+      1656,
+      1657,
+      1658,
+      1659,
+      1660,
+      1661,
+      1662,
+      1663,
+      1664,
+      1665,
+      1666,
+      1667,
+      1668,
+      1669,
+      1670,
+      1671,
+      1672,
+      1673,
+      1674,
+      1675,
+      1676,
+      1677,
+      1678,
+      1679,
+      1680,
+      1681,
+      1682,
+      1683,
+      1684,
+      1685,
+      1686
+    ],
+    "continuous_floors": [
+      10301,
+      10302,
+      10303,
+      10304,
+      10305,
+      10306,
+      10307,
+      10308
+    ],
+    "continuous_steps": [
+      1654,
+      1653,
+      1655,
+      1656,
+      1657,
+      1658,
+      1659,
+      1660,
+      1659,
+      1661,
+      1662,
+      1663,
+      1664,
+      1661,
+      1665,
+      1666,
+      1665,
+      1667,
+      1668,
+      1673,
+      1670,
+      1669,
+      1674,
+      1667,
+      1670,
+      1671,
+      1672,
+      1671,
+      1675,
+      1676,
+      1677,
+      1678,
+      1675,
+      1679,
+      1680,
+      1681,
+      1682,
+      1683,
+      1684,
+      1685,
+      1686,
+      1676,
+      1672,
+      1669,
+      1668,
+      1666,
+      1662,
+      1660,
+      1654,
+      1653
+    ],
+    "local_direction_count": 34,
+    "mapwarp_comparisons": [
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10302,
+              27,
+              6
+            ],
+            "line": 2563,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1653
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10301,
+              6,
+              43
+            ],
+            "line": 2564,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1654
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10303,
+              7,
+              24
+            ],
+            "line": 2565,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1655
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10302,
+              6,
+              29
+            ],
+            "line": 2566,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1656
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10303,
+              25,
+              33
+            ],
+            "line": 2567,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1657
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10302,
+              29,
+              36
+            ],
+            "line": 2568,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1658
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10303,
+              7,
+              41
+            ],
+            "line": 2569,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1659
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10302,
+              15,
+              37
+            ],
+            "line": 2570,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1660
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10304,
+              14,
+              7
+            ],
+            "line": 2571,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1661
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10303,
+              14,
+              7
+            ],
+            "line": 2572,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1662
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10304,
+              44,
+              4
+            ],
+            "line": 2573,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1663
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10303,
+              45,
+              4
+            ],
+            "line": 2574,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1664
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10305,
+              37,
+              6
+            ],
+            "line": 2575,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1665
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10304,
+              21,
+              37
+            ],
+            "line": 2576,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1666
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10306,
+              19,
+              39
+            ],
+            "line": 2577,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1667
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10305,
+              18,
+              38
+            ],
+            "line": 2578,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1668
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10306,
+              9,
+              6
+            ],
+            "line": 2579,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1669
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10305,
+              9,
+              5
+            ],
+            "line": 2580,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1670
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10306,
+              23,
+              11
+            ],
+            "line": 2581,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1671
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10305,
+              24,
+              11
+            ],
+            "line": 2582,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1672
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10306,
+              5,
+              26
+            ],
+            "line": 2583,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1673
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10305,
+              5,
+              24
+            ],
+            "line": 2584,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1674
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10307,
+              37,
+              6
+            ],
+            "line": 2585,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1675
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10306,
+              38,
+              6
+            ],
+            "line": 2586,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1676
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10307,
+              39,
+              41
+            ],
+            "line": 2587,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1677
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10306,
+              42,
+              41
+            ],
+            "line": 2588,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1678
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10308,
+              12,
+              5
+            ],
+            "line": 2589,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1679
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10307,
+              13,
+              19
+            ],
+            "line": 2590,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1680
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10308,
+              20,
+              5
+            ],
+            "line": 2591,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1681
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10307,
+              18,
+              17
+            ],
+            "line": 2592,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1682
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10308,
+              28,
+              4
+            ],
+            "line": 2593,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1683
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10307,
+              22,
+              17
+            ],
+            "line": 2594,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1684
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10308,
+              40,
+              5
+            ],
+            "line": 2595,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1685
+      },
+      {
+        "conflicting": false,
+        "exact_plain": true,
+        "mapwarp_matches": [
+          {
+            "destination": [
+              10307,
+              27,
+              18
+            ],
+            "line": 2596,
+            "plain": true
+          }
+        ],
+        "scan_placement": 1686
+      }
+    ],
+    "new_active_edges": 0,
+    "overlay_edges": 2758,
+    "production_edges_before": 2771,
+    "production_topology_changed": false,
+    "reciprocal_pairs": 17,
+    "records": [
+      {
+        "landing": [
+          10302,
+          27,
+          6
+        ],
+        "leave": [
+          10302,
+          28,
+          6
+        ],
+        "line": 1653,
+        "next_steps": [
+          [
+            1654,
+            2
+          ],
+          [
+            1655,
+            31
+          ],
+          [
+            1657,
+            60
+          ],
+          [
+            1659,
+            73
+          ]
+        ],
+        "origin": [
+          10301,
+          6,
+          43
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10301,
+          6,
+          43
+        ],
+        "seed": [
+          10301,
+          7,
+          43
+        ],
+        "triggered_line": 1654
+      },
+      {
+        "landing": [
+          10301,
+          6,
+          43
+        ],
+        "leave": [
+          10301,
+          7,
+          43
+        ],
+        "line": 1654,
+        "next_steps": [
+          [
+            1653,
+            2
+          ]
+        ],
+        "origin": [
+          10302,
+          27,
+          6
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10302,
+          27,
+          6
+        ],
+        "seed": [
+          10302,
+          28,
+          6
+        ],
+        "triggered_line": 1653
+      },
+      {
+        "landing": [
+          10303,
+          7,
+          24
+        ],
+        "leave": [
+          10303,
+          8,
+          24
+        ],
+        "line": 1655,
+        "next_steps": [
+          [
+            1656,
+            2
+          ],
+          [
+            1658,
+            26
+          ]
+        ],
+        "origin": [
+          10302,
+          6,
+          29
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10302,
+          6,
+          29
+        ],
+        "seed": [
+          10302,
+          7,
+          29
+        ],
+        "triggered_line": 1656
+      },
+      {
+        "landing": [
+          10302,
+          6,
+          29
+        ],
+        "leave": [
+          10302,
+          7,
+          29
+        ],
+        "line": 1656,
+        "next_steps": [
+          [
+            1654,
+            31
+          ],
+          [
+            1655,
+            2
+          ],
+          [
+            1657,
+            84
+          ],
+          [
+            1659,
+            97
+          ]
+        ],
+        "origin": [
+          10303,
+          7,
+          24
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10303,
+          7,
+          24
+        ],
+        "seed": [
+          10303,
+          8,
+          24
+        ],
+        "triggered_line": 1655
+      },
+      {
+        "landing": [
+          10303,
+          25,
+          33
+        ],
+        "leave": [
+          10303,
+          26,
+          33
+        ],
+        "line": 1657,
+        "next_steps": [
+          [
+            1656,
+            26
+          ],
+          [
+            1658,
+            2
+          ]
+        ],
+        "origin": [
+          10302,
+          29,
+          36
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10302,
+          29,
+          36
+        ],
+        "seed": [
+          10302,
+          30,
+          36
+        ],
+        "triggered_line": 1658
+      },
+      {
+        "landing": [
+          10302,
+          29,
+          36
+        ],
+        "leave": [
+          10302,
+          30,
+          36
+        ],
+        "line": 1658,
+        "next_steps": [
+          [
+            1654,
+            60
+          ],
+          [
+            1655,
+            84
+          ],
+          [
+            1657,
+            2
+          ],
+          [
+            1659,
+            19
+          ]
+        ],
+        "origin": [
+          10303,
+          25,
+          33
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10303,
+          25,
+          33
+        ],
+        "seed": [
+          10303,
+          26,
+          33
+        ],
+        "triggered_line": 1657
+      },
+      {
+        "landing": [
+          10303,
+          7,
+          41
+        ],
+        "leave": [
+          10303,
+          8,
+          41
+        ],
+        "line": 1659,
+        "next_steps": [
+          [
+            1660,
+            2
+          ],
+          [
+            1661,
+            74
+          ],
+          [
+            1663,
+            69
+          ]
+        ],
+        "origin": [
+          10302,
+          15,
+          37
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10302,
+          15,
+          37
+        ],
+        "seed": [
+          10302,
+          15,
+          38
+        ],
+        "triggered_line": 1660
+      },
+      {
+        "landing": [
+          10302,
+          15,
+          37
+        ],
+        "leave": [
+          10302,
+          15,
+          38
+        ],
+        "line": 1660,
+        "next_steps": [
+          [
+            1654,
+            73
+          ],
+          [
+            1655,
+            97
+          ],
+          [
+            1657,
+            19
+          ],
+          [
+            1659,
+            2
+          ]
+        ],
+        "origin": [
+          10303,
+          7,
+          41
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10303,
+          7,
+          41
+        ],
+        "seed": [
+          10303,
+          8,
+          41
+        ],
+        "triggered_line": 1659
+      },
+      {
+        "landing": [
+          10304,
+          14,
+          7
+        ],
+        "leave": [
+          10304,
+          15,
+          7
+        ],
+        "line": 1661,
+        "next_steps": [
+          [
+            1662,
+            2
+          ],
+          [
+            1664,
+            72
+          ],
+          [
+            1665,
+            47
+          ]
+        ],
+        "origin": [
+          10303,
+          14,
+          7
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10303,
+          14,
+          7
+        ],
+        "seed": [
+          10303,
+          15,
+          7
+        ],
+        "triggered_line": 1662
+      },
+      {
+        "landing": [
+          10303,
+          14,
+          7
+        ],
+        "leave": [
+          10303,
+          15,
+          7
+        ],
+        "line": 1662,
+        "next_steps": [
+          [
+            1660,
+            74
+          ],
+          [
+            1661,
+            2
+          ],
+          [
+            1663,
+            34
+          ]
+        ],
+        "origin": [
+          10304,
+          14,
+          7
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10304,
+          14,
+          7
+        ],
+        "seed": [
+          10304,
+          15,
+          7
+        ],
+        "triggered_line": 1661
+      },
+      {
+        "landing": [
+          10304,
+          44,
+          4
+        ],
+        "leave": [
+          10304,
+          45,
+          4
+        ],
+        "line": 1663,
+        "next_steps": [
+          [
+            1662,
+            72
+          ],
+          [
+            1664,
+            2
+          ],
+          [
+            1665,
+            57
+          ]
+        ],
+        "origin": [
+          10303,
+          45,
+          4
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10303,
+          45,
+          4
+        ],
+        "seed": [
+          10303,
+          46,
+          4
+        ],
+        "triggered_line": 1664
+      },
+      {
+        "landing": [
+          10303,
+          45,
+          4
+        ],
+        "leave": [
+          10303,
+          46,
+          4
+        ],
+        "line": 1664,
+        "next_steps": [
+          [
+            1660,
+            69
+          ],
+          [
+            1661,
+            34
+          ],
+          [
+            1663,
+            2
+          ]
+        ],
+        "origin": [
+          10304,
+          44,
+          4
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10304,
+          44,
+          4
+        ],
+        "seed": [
+          10304,
+          45,
+          4
+        ],
+        "triggered_line": 1663
+      },
+      {
+        "landing": [
+          10305,
+          37,
+          6
+        ],
+        "leave": [
+          10305,
+          38,
+          6
+        ],
+        "line": 1665,
+        "next_steps": [
+          [
+            1666,
+            2
+          ],
+          [
+            1667,
+            55
+          ],
+          [
+            1673,
+            56
+          ]
+        ],
+        "origin": [
+          10304,
+          21,
+          37
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10304,
+          21,
+          37
+        ],
+        "seed": [
+          10304,
+          22,
+          37
+        ],
+        "triggered_line": 1666
+      },
+      {
+        "landing": [
+          10304,
+          21,
+          37
+        ],
+        "leave": [
+          10304,
+          22,
+          37
+        ],
+        "line": 1666,
+        "next_steps": [
+          [
+            1662,
+            47
+          ],
+          [
+            1664,
+            57
+          ],
+          [
+            1665,
+            2
+          ]
+        ],
+        "origin": [
+          10305,
+          37,
+          6
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10305,
+          37,
+          6
+        ],
+        "seed": [
+          10305,
+          38,
+          6
+        ],
+        "triggered_line": 1665
+      },
+      {
+        "landing": [
+          10306,
+          19,
+          39
+        ],
+        "leave": [
+          10306,
+          20,
+          39
+        ],
+        "line": 1667,
+        "next_steps": [
+          [
+            1668,
+            2
+          ],
+          [
+            1670,
+            40
+          ],
+          [
+            1674,
+            26
+          ]
+        ],
+        "origin": [
+          10305,
+          18,
+          38
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10305,
+          18,
+          38
+        ],
+        "seed": [
+          10305,
+          19,
+          38
+        ],
+        "triggered_line": 1668
+      },
+      {
+        "landing": [
+          10305,
+          18,
+          38
+        ],
+        "leave": [
+          10305,
+          19,
+          38
+        ],
+        "line": 1668,
+        "next_steps": [
+          [
+            1666,
+            55
+          ],
+          [
+            1667,
+            2
+          ],
+          [
+            1673,
+            63
+          ]
+        ],
+        "origin": [
+          10306,
+          19,
+          39
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10306,
+          19,
+          39
+        ],
+        "seed": [
+          10306,
+          20,
+          39
+        ],
+        "triggered_line": 1667
+      },
+      {
+        "landing": [
+          10306,
+          9,
+          6
+        ],
+        "leave": [
+          10306,
+          10,
+          6
+        ],
+        "line": 1669,
+        "next_steps": [
+          [
+            1668,
+            40
+          ],
+          [
+            1670,
+            2
+          ],
+          [
+            1674,
+            49
+          ]
+        ],
+        "origin": [
+          10305,
+          9,
+          5
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10305,
+          9,
+          5
+        ],
+        "seed": [
+          10305,
+          10,
+          5
+        ],
+        "triggered_line": 1670
+      },
+      {
+        "landing": [
+          10305,
+          9,
+          5
+        ],
+        "leave": [
+          10305,
+          10,
+          5
+        ],
+        "line": 1670,
+        "next_steps": [
+          [
+            1669,
+            2
+          ],
+          [
+            1671,
+            15
+          ]
+        ],
+        "origin": [
+          10306,
+          9,
+          6
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10306,
+          9,
+          6
+        ],
+        "seed": [
+          10306,
+          10,
+          6
+        ],
+        "triggered_line": 1669
+      },
+      {
+        "landing": [
+          10306,
+          23,
+          11
+        ],
+        "leave": [
+          10306,
+          23,
+          12
+        ],
+        "line": 1671,
+        "next_steps": [
+          [
+            1672,
+            2
+          ],
+          [
+            1675,
+            48
+          ],
+          [
+            1677,
+            45
+          ]
+        ],
+        "origin": [
+          10305,
+          24,
+          11
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10305,
+          24,
+          11
+        ],
+        "seed": [
+          10305,
+          24,
+          12
+        ],
+        "triggered_line": 1672
+      },
+      {
+        "landing": [
+          10305,
+          24,
+          11
+        ],
+        "leave": [
+          10305,
+          24,
+          12
+        ],
+        "line": 1672,
+        "next_steps": [
+          [
+            1669,
+            15
+          ],
+          [
+            1671,
+            2
+          ]
+        ],
+        "origin": [
+          10306,
+          23,
+          11
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10306,
+          23,
+          11
+        ],
+        "seed": [
+          10306,
+          23,
+          12
+        ],
+        "triggered_line": 1671
+      },
+      {
+        "landing": [
+          10306,
+          5,
+          26
+        ],
+        "leave": [
+          10306,
+          6,
+          26
+        ],
+        "line": 1673,
+        "next_steps": [
+          [
+            1668,
+            26
+          ],
+          [
+            1670,
+            49
+          ],
+          [
+            1674,
+            2
+          ]
+        ],
+        "origin": [
+          10305,
+          5,
+          24
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10305,
+          5,
+          24
+        ],
+        "seed": [
+          10305,
+          6,
+          24
+        ],
+        "triggered_line": 1674
+      },
+      {
+        "landing": [
+          10305,
+          5,
+          24
+        ],
+        "leave": [
+          10305,
+          6,
+          24
+        ],
+        "line": 1674,
+        "next_steps": [
+          [
+            1666,
+            56
+          ],
+          [
+            1667,
+            63
+          ],
+          [
+            1673,
+            2
+          ]
+        ],
+        "origin": [
+          10306,
+          5,
+          26
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10306,
+          5,
+          26
+        ],
+        "seed": [
+          10306,
+          6,
+          26
+        ],
+        "triggered_line": 1673
+      },
+      {
+        "landing": [
+          10307,
+          37,
+          6
+        ],
+        "leave": [
+          10307,
+          38,
+          6
+        ],
+        "line": 1675,
+        "next_steps": [
+          [
+            1676,
+            2
+          ],
+          [
+            1678,
+            87
+          ],
+          [
+            1679,
+            46
+          ],
+          [
+            1681,
+            52
+          ],
+          [
+            1683,
+            55
+          ],
+          [
+            1685,
+            55
+          ]
+        ],
+        "origin": [
+          10306,
+          38,
+          6
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10306,
+          38,
+          6
+        ],
+        "seed": [
+          10306,
+          39,
+          6
+        ],
+        "triggered_line": 1676
+      },
+      {
+        "landing": [
+          10306,
+          38,
+          6
+        ],
+        "leave": [
+          10306,
+          39,
+          6
+        ],
+        "line": 1676,
+        "next_steps": [
+          [
+            1672,
+            48
+          ],
+          [
+            1675,
+            2
+          ],
+          [
+            1677,
+            57
+          ]
+        ],
+        "origin": [
+          10307,
+          37,
+          6
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10307,
+          37,
+          6
+        ],
+        "seed": [
+          10307,
+          38,
+          6
+        ],
+        "triggered_line": 1675
+      },
+      {
+        "landing": [
+          10307,
+          39,
+          41
+        ],
+        "leave": [
+          10307,
+          40,
+          41
+        ],
+        "line": 1677,
+        "next_steps": [
+          [
+            1676,
+            87
+          ],
+          [
+            1678,
+            2
+          ],
+          [
+            1679,
+            46
+          ],
+          [
+            1681,
+            48
+          ],
+          [
+            1683,
+            48
+          ],
+          [
+            1685,
+            51
+          ]
+        ],
+        "origin": [
+          10306,
+          42,
+          41
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10306,
+          42,
+          41
+        ],
+        "seed": [
+          10306,
+          43,
+          41
+        ],
+        "triggered_line": 1678
+      },
+      {
+        "landing": [
+          10306,
+          42,
+          41
+        ],
+        "leave": [
+          10306,
+          43,
+          41
+        ],
+        "line": 1678,
+        "next_steps": [
+          [
+            1672,
+            45
+          ],
+          [
+            1675,
+            57
+          ],
+          [
+            1677,
+            2
+          ]
+        ],
+        "origin": [
+          10307,
+          39,
+          41
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10307,
+          39,
+          41
+        ],
+        "seed": [
+          10307,
+          40,
+          41
+        ],
+        "triggered_line": 1677
+      },
+      {
+        "landing": [
+          10308,
+          12,
+          5
+        ],
+        "leave": [
+          10308,
+          13,
+          5
+        ],
+        "line": 1679,
+        "next_steps": [
+          [
+            1680,
+            2
+          ],
+          [
+            1684,
+            44
+          ]
+        ],
+        "origin": [
+          10307,
+          13,
+          19
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10307,
+          13,
+          19
+        ],
+        "seed": [
+          10307,
+          14,
+          19
+        ],
+        "triggered_line": 1680
+      },
+      {
+        "landing": [
+          10307,
+          13,
+          19
+        ],
+        "leave": [
+          10307,
+          14,
+          19
+        ],
+        "line": 1680,
+        "next_steps": [
+          [
+            1676,
+            46
+          ],
+          [
+            1678,
+            46
+          ],
+          [
+            1679,
+            2
+          ],
+          [
+            1681,
+            6
+          ],
+          [
+            1683,
+            9
+          ],
+          [
+            1685,
+            14
+          ]
+        ],
+        "origin": [
+          10308,
+          12,
+          5
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10308,
+          12,
+          5
+        ],
+        "seed": [
+          10308,
+          13,
+          5
+        ],
+        "triggered_line": 1679
+      },
+      {
+        "landing": [
+          10308,
+          20,
+          5
+        ],
+        "leave": [
+          10308,
+          21,
+          5
+        ],
+        "line": 1681,
+        "next_steps": [
+          [
+            1682,
+            2
+          ]
+        ],
+        "origin": [
+          10307,
+          18,
+          17
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10307,
+          18,
+          17
+        ],
+        "seed": [
+          10307,
+          19,
+          17
+        ],
+        "triggered_line": 1682
+      },
+      {
+        "landing": [
+          10307,
+          18,
+          17
+        ],
+        "leave": [
+          10307,
+          19,
+          17
+        ],
+        "line": 1682,
+        "next_steps": [
+          [
+            1676,
+            52
+          ],
+          [
+            1678,
+            48
+          ],
+          [
+            1679,
+            6
+          ],
+          [
+            1681,
+            2
+          ],
+          [
+            1683,
+            4
+          ],
+          [
+            1685,
+            9
+          ]
+        ],
+        "origin": [
+          10308,
+          20,
+          5
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10308,
+          20,
+          5
+        ],
+        "seed": [
+          10308,
+          21,
+          5
+        ],
+        "triggered_line": 1681
+      },
+      {
+        "landing": [
+          10308,
+          28,
+          4
+        ],
+        "leave": [
+          10308,
+          29,
+          4
+        ],
+        "line": 1683,
+        "next_steps": [
+          [
+            1680,
+            44
+          ],
+          [
+            1684,
+            2
+          ]
+        ],
+        "origin": [
+          10307,
+          22,
+          17
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10307,
+          22,
+          17
+        ],
+        "seed": [
+          10307,
+          23,
+          17
+        ],
+        "triggered_line": 1684
+      },
+      {
+        "landing": [
+          10307,
+          22,
+          17
+        ],
+        "leave": [
+          10307,
+          23,
+          17
+        ],
+        "line": 1684,
+        "next_steps": [
+          [
+            1676,
+            55
+          ],
+          [
+            1678,
+            48
+          ],
+          [
+            1679,
+            9
+          ],
+          [
+            1681,
+            4
+          ],
+          [
+            1683,
+            2
+          ],
+          [
+            1685,
+            5
+          ]
+        ],
+        "origin": [
+          10308,
+          28,
+          4
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10308,
+          28,
+          4
+        ],
+        "seed": [
+          10308,
+          29,
+          4
+        ],
+        "triggered_line": 1683
+      },
+      {
+        "landing": [
+          10308,
+          40,
+          5
+        ],
+        "leave": [
+          10308,
+          40,
+          6
+        ],
+        "line": 1685,
+        "next_steps": [
+          [
+            1686,
+            2
+          ]
+        ],
+        "origin": [
+          10307,
+          27,
+          18
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10307,
+          27,
+          18
+        ],
+        "seed": [
+          10307,
+          27,
+          19
+        ],
+        "triggered_line": 1686
+      },
+      {
+        "landing": [
+          10307,
+          27,
+          18
+        ],
+        "leave": [
+          10307,
+          27,
+          19
+        ],
+        "line": 1686,
+        "next_steps": [
+          [
+            1676,
+            55
+          ],
+          [
+            1678,
+            51
+          ],
+          [
+            1679,
+            14
+          ],
+          [
+            1681,
+            9
+          ],
+          [
+            1683,
+            5
+          ],
+          [
+            1685,
+            2
+          ]
+        ],
+        "origin": [
+          10308,
+          40,
+          5
+        ],
+        "reentry": "RECIPROCAL",
+        "reentry_position": [
+          10308,
+          40,
+          5
+        ],
+        "seed": [
+          10308,
+          40,
+          6
+        ],
+        "triggered_line": 1685
+      }
+    ],
+    "returned_to_seed_landing": true,
+    "schema": "stoneage.map-world.103-corridor-replay.r1",
+    "source_census_equal": true,
+    "synthetic_initial_placement": true,
+    "temporary_saves_only": true,
+    "tested_onward": 112,
+    "unvisited_directions": []
+  }
+}
