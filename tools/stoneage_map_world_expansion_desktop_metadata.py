@@ -34,11 +34,39 @@ CONNECTED_PINS={
     "research/recovered/STONEAGE-INTEGRATION80-DUNGEON03-NPC-WARP-DAT-SOURCE-R1.json":"af8bfb07a1446cde2cdd727a57e032c6b77cc13b",
 }
 
-def connected_metadata(root=ROOT):
+# Evidence opened by the desktop after the initial floor 40 connections.
+# Pin complete receipts, including the incident list read indirectly by the
+# preserved corridor validator. Never package the owner's mapwarp.txt.
+ADMISSION_PINS = {
+    "research/recovered/STONEAGE-MAP-WORLD-PRESERVED-CORRIDORS-20261221.json": "c37381be84c679114287b3420347f22a5db36e37",
+    "research/recovered/STONEAGE-MAP-WORLD-PRESERVED-CORRIDOR-CARRIER-CI-20261221.json": "c02abe11c9ea492805566f3b62a35888527f9f75",
+    "research/recovered/STONEAGE-MAP-WORLD-MAPWARP-FRONTIER-20261221.json": "78f71a4084b535ad223202beb6095dad4cd6627e",
+    "research/recovered/STONEAGE-MAP-WORLD-103-CORRIDOR-REPLAY-CI-20261221.json": "8d91d439463d88f126485b60d275e1612ab7cb77",
+    "research/recovered/STONEAGE-MAP-WORLD-5107-30607-REPLAY-CI-20261221.json": "520f6f96a42875393cda97951dd362228b2b2589",
+    "research/recovered/STONEAGE-MAP-WORLD-30607-RETURN-CI-20261221.json": "7178bd3d5b9a40cd2dd9121e0672ca2fbf4d5491",
+    "research/recovered/STONEAGE-MAP-WORLD-TABLE-ONLY-REPLAY-CI-20261221.json": "0d2013b66f309b14ae0c04f79f1b11e942268a78",
+    "research/recovered/STONEAGE-MAP-WORLD-TABLE-ONLY-CONTINUATION-CI-20261221.json": "4eac984143b4651fc791e4d0e9b5b4254adc98ad",
+}
+
+
+def _verified_rows(root, pins):
     rows={}
-    for name,pin in CONNECTED_PINS.items():
+    for name,pin in pins.items():
         raw=(Path(root)/name).read_bytes()
         if sha1(b"blob %d\0"%len(raw)+raw).hexdigest()!=pin:
             raise ValueError("connected source receipt identity: "+name)
         rows[name]=dict(bytes=len(raw),sha256=sha256(raw).hexdigest())
     return rows
+
+
+def connected_metadata(root=ROOT):
+    return _verified_rows(root, CONNECTED_PINS)
+
+
+def admission_metadata(root=ROOT):
+    return _verified_rows(root, ADMISSION_PINS)
+
+
+def desktop_runtime_metadata(root=ROOT):
+    """The exact public inputs shared by the portable build and its runtime trace."""
+    return {**expansion_metadata(root), **connected_metadata(root), **admission_metadata(root)}

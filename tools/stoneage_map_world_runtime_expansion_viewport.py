@@ -10,11 +10,10 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from tools.stoneage_map_world_start import facade_from_stack
+from tools.stoneage_map_world_start import facade_from_stack, run_expansion_stack
 from tools.stoneage_map_world_desktop import SAVE_KEY
-from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata, connected_metadata
+from tools.stoneage_map_world_expansion_desktop_metadata import desktop_runtime_metadata
 from tools.stoneage_map_world_combined_expansion_assets import open_bridge,replay
-from tools.stoneage_map_world_947_stack_candidate import run as stack_run
 
 
 @contextmanager
@@ -64,7 +63,8 @@ def inspect_owner(stack,bridge,npc):
         assert stack.world_adapter.topology.active_warp_at(MapPosition(*source)).destination==MapPosition(*dest)
     for source,dest in PAIR:
         assert stack.world_adapter.topology.active_warp_at(MapPosition(*source)).destination==MapPosition(*dest)
-    result.update(connected_ingress_edges=4,connected_reciprocal_edges=2,
+    result.update(desktop_expansion_edges=len(stack.world_adapter.topology.legacy_warps),
+                  connected_ingress_edges=4,connected_reciprocal_edges=2,
                   connected_total_edges=5,qualified_paid_return_sites=3)
     with TemporaryDirectory(prefix="stoneage-expansion-save-") as tmp:
         a=SimpleNamespace(npc_dir=npc,saves=Path(tmp))
@@ -88,14 +88,18 @@ def inspect_owner(stack,bridge,npc):
 def run(bundle,client,npc,server,setup,mapset,adrn,real,palette,*,tw85_client_root=None):
     with open_bridge(client,server,adrn,real,palette,tw85_client_root=tw85_client_root) as bridge:
         root=Path(__file__).resolve().parents[1]
+        args=SimpleNamespace(expansion_carrier=bundle,client_dat_dir=client,npc_dir=npc,
+                             server_map_root=server,setup=setup,mapset=mapset,client_adrn=adrn)
         with trace_runtime_metadata(root) as paths:
-            result=stack_run(bundle,client,npc,server,setup,mapset,adrn,
-                             include_five=True,include_server=True,include_residual_server=True,
-                             include_residual_client=True,owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
-                             inspect_stack=lambda stack:inspect_owner(stack,bridge,npc))
+            result=run_expansion_stack(args,lambda stack:inspect_owner(stack,bridge,npc))
+        # Only compare the manifest after tracing. Reading it inside the
+        # trace would hide unused entries or skipped admission stages.
         result["desktop_runtime_metadata_reads"]=metadata_rows(root,paths)
-        if result["desktop_runtime_metadata_reads"]!={**expansion_metadata(root),**connected_metadata(root)}:
-            raise ValueError("actual desktop metadata closure drift")
+        expected=desktop_runtime_metadata(root)
+        actual=result["desktop_runtime_metadata_reads"]
+        if actual!=expected:
+            raise ValueError(f"desktop metadata drift: missing {sorted(expected.keys()-actual.keys())}, "
+                             f"unexpected {sorted(actual.keys()-expected.keys())}")
         return result
 
 

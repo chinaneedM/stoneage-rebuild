@@ -5,7 +5,7 @@ No proprietary map, image, original executable, account or save files included.
 from pathlib import Path
 import hashlib,json,subprocess,sys
 import PyInstaller.__main__
-from tools.stoneage_map_world_expansion_desktop_metadata import expansion_metadata, connected_metadata, MANIFEST
+from tools.stoneage_map_world_expansion_desktop_metadata import desktop_runtime_metadata, MANIFEST
 
 from tools.stoneage_map_world_observation_metadata import observation_metadata
 from tools.stoneage_map_world_owner_provision import generation_metadata
@@ -38,8 +38,8 @@ def main():
     if sys.platform!="win32":raise ValueError("Windows build host required")
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
-    expansion=expansion_metadata(ROOT)
-    for name in sorted(set(DATA)|set(expansion)|set(connected_metadata(ROOT))|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|{MANIFEST}):
+    expansion=desktop_runtime_metadata(ROOT)
+    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)

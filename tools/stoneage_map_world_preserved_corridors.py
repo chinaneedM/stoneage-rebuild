@@ -268,7 +268,7 @@ def approach_117(args, base, independent, start):
                 predicate_evaluated=False, charged=False, target_reached=False)
 
 
-def follow(base, independent, start, target):
+def follow(base, independent, start, target, *, record_path=None):
     graph = base.coordinator.topology
     origin = start.player_position.floor_id
     route = floor_route(graph, origin, target)
@@ -294,6 +294,8 @@ def follow(base, independent, start, target):
         legs.append(row)
         commands_used.extend(path)
         current = save(base, independent, f"leg-{origin}-{hop}", end)
+    if record_path is not None:
+        record_path(tuple(commands_used))
     return dict(start=position_row(start.player_position), end=position_row(current.player_position),
                 commands=len(commands_used), command_sha256=digest([position_row(q) for q in commands_used]),
                 legs=legs)
