@@ -1,0 +1,2231 @@
+{
+  "schema": "stoneage.map-world.table-only-replay-ci.r1",
+  "head": "1fe8cd6f77ef71ff1aa4c96dfcb863251d57a92d",
+  "run_id": 50732591101,
+  "job_id": 156549695320,
+  "result": {
+    "accepted_difference_equal": true,
+    "actual_approaches": 96,
+    "actual_landings": 19,
+    "distinct_directions": 19,
+    "duplicate_source_lines": [
+      2980,
+      2981
+    ],
+    "external_ingress_verified": false,
+    "floor_graph_is_not_walkability": true,
+    "held_lines": [
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      2930,
+      2931,
+      2932,
+      2933,
+      2934
+    ],
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "rows": [
+      {
+        "approaches": [
+          [
+            5540,
+            600,
+            468
+          ],
+          [
+            5540,
+            599,
+            469
+          ],
+          [
+            5540,
+            598,
+            468
+          ],
+          [
+            5540,
+            599,
+            467
+          ],
+          [
+            5540,
+            600,
+            469
+          ],
+          [
+            5540,
+            600,
+            467
+          ],
+          [
+            5540,
+            598,
+            469
+          ],
+          [
+            5540,
+            598,
+            467
+          ]
+        ],
+        "destination": [
+          5570,
+          0,
+          55
+        ],
+        "exit_neighbors": [
+          [
+            5570,
+            1,
+            55
+          ],
+          [
+            5570,
+            1,
+            56
+          ]
+        ],
+        "landing_verified": true,
+        "line": 401,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5540,
+          599,
+          468
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5540,
+              599,
+              469
+            ],
+            "neighbor": [
+              5570,
+              1,
+              55
+            ]
+          },
+          {
+            "destination": [
+              5540,
+              599,
+              469
+            ],
+            "neighbor": [
+              5570,
+              1,
+              56
+            ]
+          }
+        ],
+        "source_lines": [
+          401
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5570,
+            1,
+            55
+          ],
+          [
+            5570,
+            0,
+            54
+          ],
+          [
+            5570,
+            1,
+            56
+          ]
+        ],
+        "destination": [
+          5540,
+          599,
+          469
+        ],
+        "exit_neighbors": [
+          [
+            5540,
+            598,
+            469
+          ],
+          [
+            5540,
+            598,
+            468
+          ]
+        ],
+        "landing_verified": true,
+        "line": 402,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5570,
+          0,
+          55
+        ],
+        "reentry": [],
+        "source_lines": [
+          402
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5570,
+            1,
+            56
+          ],
+          [
+            5570,
+            0,
+            57
+          ],
+          [
+            5570,
+            1,
+            55
+          ]
+        ],
+        "destination": [
+          5540,
+          599,
+          469
+        ],
+        "exit_neighbors": [
+          [
+            5540,
+            598,
+            469
+          ],
+          [
+            5540,
+            598,
+            468
+          ]
+        ],
+        "landing_verified": true,
+        "line": 403,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5570,
+          0,
+          56
+        ],
+        "reentry": [],
+        "source_lines": [
+          403
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5570,
+            57,
+            5
+          ],
+          [
+            5570,
+            56,
+            6
+          ],
+          [
+            5570,
+            55,
+            5
+          ],
+          [
+            5570,
+            56,
+            4
+          ],
+          [
+            5570,
+            55,
+            6
+          ],
+          [
+            5570,
+            55,
+            4
+          ]
+        ],
+        "destination": [
+          5571,
+          30,
+          53
+        ],
+        "exit_neighbors": [
+          [
+            5571,
+            30,
+            54
+          ],
+          [
+            5571,
+            29,
+            53
+          ],
+          [
+            5571,
+            30,
+            52
+          ],
+          [
+            5571,
+            29,
+            54
+          ],
+          [
+            5571,
+            29,
+            52
+          ]
+        ],
+        "landing_verified": true,
+        "line": 404,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5570,
+          56,
+          5
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5570,
+              56,
+              5
+            ],
+            "neighbor": [
+              5571,
+              30,
+              54
+            ]
+          },
+          {
+            "destination": [
+              5570,
+              56,
+              5
+            ],
+            "neighbor": [
+              5571,
+              29,
+              53
+            ]
+          },
+          {
+            "destination": [
+              5570,
+              56,
+              5
+            ],
+            "neighbor": [
+              5571,
+              30,
+              52
+            ]
+          },
+          {
+            "destination": [
+              5570,
+              56,
+              5
+            ],
+            "neighbor": [
+              5571,
+              29,
+              54
+            ]
+          },
+          {
+            "destination": [
+              5570,
+              56,
+              5
+            ],
+            "neighbor": [
+              5571,
+              29,
+              52
+            ]
+          }
+        ],
+        "source_lines": [
+          404
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5571,
+            31,
+            53
+          ],
+          [
+            5571,
+            30,
+            54
+          ],
+          [
+            5571,
+            29,
+            53
+          ],
+          [
+            5571,
+            30,
+            52
+          ],
+          [
+            5571,
+            29,
+            54
+          ],
+          [
+            5571,
+            29,
+            52
+          ]
+        ],
+        "destination": [
+          5570,
+          56,
+          5
+        ],
+        "exit_neighbors": [
+          [
+            5570,
+            56,
+            6
+          ],
+          [
+            5570,
+            55,
+            5
+          ],
+          [
+            5570,
+            56,
+            4
+          ],
+          [
+            5570,
+            55,
+            6
+          ],
+          [
+            5570,
+            55,
+            4
+          ]
+        ],
+        "landing_verified": true,
+        "line": 405,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5571,
+          30,
+          53
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5571,
+              30,
+              53
+            ],
+            "neighbor": [
+              5570,
+              56,
+              6
+            ]
+          },
+          {
+            "destination": [
+              5571,
+              30,
+              53
+            ],
+            "neighbor": [
+              5570,
+              55,
+              5
+            ]
+          },
+          {
+            "destination": [
+              5571,
+              30,
+              53
+            ],
+            "neighbor": [
+              5570,
+              56,
+              4
+            ]
+          },
+          {
+            "destination": [
+              5571,
+              30,
+              53
+            ],
+            "neighbor": [
+              5570,
+              55,
+              6
+            ]
+          },
+          {
+            "destination": [
+              5571,
+              30,
+              53
+            ],
+            "neighbor": [
+              5570,
+              55,
+              4
+            ]
+          }
+        ],
+        "source_lines": [
+          405
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5571,
+            55,
+            42
+          ],
+          [
+            5571,
+            54,
+            43
+          ],
+          [
+            5571,
+            53,
+            42
+          ],
+          [
+            5571,
+            54,
+            41
+          ],
+          [
+            5571,
+            53,
+            43
+          ],
+          [
+            5571,
+            53,
+            41
+          ]
+        ],
+        "destination": [
+          5572,
+          16,
+          84
+        ],
+        "exit_neighbors": [
+          [
+            5572,
+            16,
+            85
+          ],
+          [
+            5572,
+            15,
+            84
+          ],
+          [
+            5572,
+            15,
+            85
+          ]
+        ],
+        "landing_verified": true,
+        "line": 406,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5571,
+          54,
+          42
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5571,
+              54,
+              42
+            ],
+            "neighbor": [
+              5572,
+              16,
+              85
+            ]
+          },
+          {
+            "destination": [
+              5571,
+              54,
+              42
+            ],
+            "neighbor": [
+              5572,
+              15,
+              84
+            ]
+          },
+          {
+            "destination": [
+              5571,
+              54,
+              42
+            ],
+            "neighbor": [
+              5572,
+              15,
+              85
+            ]
+          }
+        ],
+        "source_lines": [
+          406
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5572,
+            17,
+            84
+          ],
+          [
+            5572,
+            16,
+            85
+          ],
+          [
+            5572,
+            15,
+            84
+          ],
+          [
+            5572,
+            16,
+            83
+          ],
+          [
+            5572,
+            15,
+            85
+          ]
+        ],
+        "destination": [
+          5571,
+          54,
+          42
+        ],
+        "exit_neighbors": [
+          [
+            5571,
+            54,
+            43
+          ],
+          [
+            5571,
+            53,
+            42
+          ],
+          [
+            5571,
+            54,
+            41
+          ],
+          [
+            5571,
+            53,
+            43
+          ],
+          [
+            5571,
+            53,
+            41
+          ]
+        ],
+        "landing_verified": true,
+        "line": 407,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5572,
+          16,
+          84
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5572,
+              16,
+              84
+            ],
+            "neighbor": [
+              5571,
+              54,
+              43
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              16,
+              84
+            ],
+            "neighbor": [
+              5571,
+              53,
+              42
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              16,
+              84
+            ],
+            "neighbor": [
+              5571,
+              54,
+              41
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              16,
+              84
+            ],
+            "neighbor": [
+              5571,
+              53,
+              43
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              16,
+              84
+            ],
+            "neighbor": [
+              5571,
+              53,
+              41
+            ]
+          }
+        ],
+        "source_lines": [
+          407
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5572,
+            28,
+            15
+          ],
+          [
+            5572,
+            27,
+            16
+          ],
+          [
+            5572,
+            26,
+            15
+          ],
+          [
+            5572,
+            27,
+            14
+          ],
+          [
+            5572,
+            26,
+            16
+          ]
+        ],
+        "destination": [
+          5573,
+          14,
+          191
+        ],
+        "exit_neighbors": [
+          [
+            5573,
+            14,
+            192
+          ],
+          [
+            5573,
+            13,
+            191
+          ],
+          [
+            5573,
+            14,
+            190
+          ],
+          [
+            5573,
+            13,
+            192
+          ],
+          [
+            5573,
+            13,
+            190
+          ]
+        ],
+        "landing_verified": true,
+        "line": 408,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5572,
+          27,
+          15
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5572,
+              27,
+              15
+            ],
+            "neighbor": [
+              5573,
+              14,
+              192
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              27,
+              15
+            ],
+            "neighbor": [
+              5573,
+              13,
+              191
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              27,
+              15
+            ],
+            "neighbor": [
+              5573,
+              14,
+              190
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              27,
+              15
+            ],
+            "neighbor": [
+              5573,
+              13,
+              192
+            ]
+          },
+          {
+            "destination": [
+              5572,
+              27,
+              15
+            ],
+            "neighbor": [
+              5573,
+              13,
+              190
+            ]
+          }
+        ],
+        "source_lines": [
+          408
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5573,
+            15,
+            191
+          ],
+          [
+            5573,
+            14,
+            192
+          ],
+          [
+            5573,
+            13,
+            191
+          ],
+          [
+            5573,
+            14,
+            190
+          ],
+          [
+            5573,
+            13,
+            192
+          ],
+          [
+            5573,
+            13,
+            190
+          ]
+        ],
+        "destination": [
+          5572,
+          27,
+          15
+        ],
+        "exit_neighbors": [
+          [
+            5572,
+            27,
+            16
+          ],
+          [
+            5572,
+            26,
+            15
+          ],
+          [
+            5572,
+            26,
+            16
+          ]
+        ],
+        "landing_verified": true,
+        "line": 409,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5573,
+          14,
+          191
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5573,
+              14,
+              191
+            ],
+            "neighbor": [
+              5572,
+              27,
+              16
+            ]
+          },
+          {
+            "destination": [
+              5573,
+              14,
+              191
+            ],
+            "neighbor": [
+              5572,
+              26,
+              15
+            ]
+          },
+          {
+            "destination": [
+              5573,
+              14,
+              191
+            ],
+            "neighbor": [
+              5572,
+              26,
+              16
+            ]
+          }
+        ],
+        "source_lines": [
+          409
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5573,
+            12,
+            6
+          ],
+          [
+            5573,
+            11,
+            7
+          ],
+          [
+            5573,
+            10,
+            6
+          ],
+          [
+            5573,
+            11,
+            5
+          ]
+        ],
+        "destination": [
+          5574,
+          44,
+          89
+        ],
+        "exit_neighbors": [
+          [
+            5574,
+            45,
+            89
+          ],
+          [
+            5574,
+            44,
+            90
+          ],
+          [
+            5574,
+            43,
+            89
+          ],
+          [
+            5574,
+            45,
+            90
+          ],
+          [
+            5574,
+            43,
+            90
+          ]
+        ],
+        "landing_verified": true,
+        "line": 410,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5573,
+          11,
+          6
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5573,
+              11,
+              6
+            ],
+            "neighbor": [
+              5574,
+              45,
+              89
+            ]
+          },
+          {
+            "destination": [
+              5573,
+              11,
+              6
+            ],
+            "neighbor": [
+              5574,
+              44,
+              90
+            ]
+          },
+          {
+            "destination": [
+              5573,
+              11,
+              6
+            ],
+            "neighbor": [
+              5574,
+              43,
+              89
+            ]
+          },
+          {
+            "destination": [
+              5573,
+              11,
+              6
+            ],
+            "neighbor": [
+              5574,
+              45,
+              90
+            ]
+          },
+          {
+            "destination": [
+              5573,
+              11,
+              6
+            ],
+            "neighbor": [
+              5574,
+              43,
+              90
+            ]
+          }
+        ],
+        "source_lines": [
+          410
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5574,
+            45,
+            89
+          ],
+          [
+            5574,
+            44,
+            90
+          ],
+          [
+            5574,
+            43,
+            89
+          ],
+          [
+            5574,
+            44,
+            88
+          ],
+          [
+            5574,
+            45,
+            90
+          ],
+          [
+            5574,
+            43,
+            90
+          ]
+        ],
+        "destination": [
+          5573,
+          11,
+          6
+        ],
+        "exit_neighbors": [
+          [
+            5573,
+            11,
+            7
+          ]
+        ],
+        "landing_verified": true,
+        "line": 411,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5574,
+          44,
+          89
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5574,
+              44,
+              89
+            ],
+            "neighbor": [
+              5573,
+              11,
+              7
+            ]
+          }
+        ],
+        "source_lines": [
+          411
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5574,
+            17,
+            19
+          ],
+          [
+            5574,
+            16,
+            20
+          ],
+          [
+            5574,
+            15,
+            19
+          ],
+          [
+            5574,
+            16,
+            18
+          ]
+        ],
+        "destination": [
+          5575,
+          13,
+          54
+        ],
+        "exit_neighbors": [
+          [
+            5575,
+            14,
+            54
+          ],
+          [
+            5575,
+            13,
+            55
+          ],
+          [
+            5575,
+            12,
+            54
+          ],
+          [
+            5575,
+            14,
+            55
+          ],
+          [
+            5575,
+            12,
+            55
+          ]
+        ],
+        "landing_verified": true,
+        "line": 412,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5574,
+          16,
+          19
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5574,
+              16,
+              19
+            ],
+            "neighbor": [
+              5575,
+              14,
+              54
+            ]
+          },
+          {
+            "destination": [
+              5574,
+              16,
+              19
+            ],
+            "neighbor": [
+              5575,
+              13,
+              55
+            ]
+          },
+          {
+            "destination": [
+              5574,
+              16,
+              19
+            ],
+            "neighbor": [
+              5575,
+              12,
+              54
+            ]
+          },
+          {
+            "destination": [
+              5574,
+              16,
+              19
+            ],
+            "neighbor": [
+              5575,
+              14,
+              55
+            ]
+          },
+          {
+            "destination": [
+              5574,
+              16,
+              19
+            ],
+            "neighbor": [
+              5575,
+              12,
+              55
+            ]
+          }
+        ],
+        "source_lines": [
+          412
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5575,
+            14,
+            54
+          ],
+          [
+            5575,
+            13,
+            55
+          ],
+          [
+            5575,
+            12,
+            54
+          ],
+          [
+            5575,
+            13,
+            53
+          ],
+          [
+            5575,
+            14,
+            55
+          ],
+          [
+            5575,
+            12,
+            55
+          ]
+        ],
+        "destination": [
+          5574,
+          16,
+          19
+        ],
+        "exit_neighbors": [
+          [
+            5574,
+            15,
+            19
+          ]
+        ],
+        "landing_verified": true,
+        "line": 413,
+        "ordinary_floor_graph_reachable": 10,
+        "ordinary_floor_graph_to_birth": [],
+        "origin": [
+          5575,
+          13,
+          54
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5575,
+              13,
+              54
+            ],
+            "neighbor": [
+              5574,
+              15,
+              19
+            ]
+          }
+        ],
+        "source_lines": [
+          413
+        ]
+      },
+      {
+        "approaches": [
+          [
+            4030,
+            24,
+            53
+          ],
+          [
+            4030,
+            23,
+            52
+          ],
+          [
+            4030,
+            24,
+            51
+          ],
+          [
+            4030,
+            25,
+            53
+          ],
+          [
+            4030,
+            23,
+            53
+          ]
+        ],
+        "destination": [
+          4036,
+          4,
+          11
+        ],
+        "exit_neighbors": [
+          [
+            4036,
+            3,
+            11
+          ],
+          [
+            4036,
+            4,
+            10
+          ],
+          [
+            4036,
+            5,
+            10
+          ],
+          [
+            4036,
+            3,
+            10
+          ]
+        ],
+        "landing_verified": true,
+        "line": 537,
+        "ordinary_floor_graph_reachable": 232,
+        "ordinary_floor_graph_to_birth": [
+          100,
+          200,
+          400
+        ],
+        "origin": [
+          4030,
+          24,
+          52
+        ],
+        "reentry": [
+          {
+            "destination": [
+              4030,
+              24,
+              52
+            ],
+            "neighbor": [
+              4036,
+              3,
+              11
+            ]
+          },
+          {
+            "destination": [
+              4030,
+              24,
+              52
+            ],
+            "neighbor": [
+              4036,
+              4,
+              10
+            ]
+          },
+          {
+            "destination": [
+              4030,
+              24,
+              52
+            ],
+            "neighbor": [
+              4036,
+              5,
+              10
+            ]
+          },
+          {
+            "destination": [
+              4030,
+              24,
+              52
+            ],
+            "neighbor": [
+              4036,
+              3,
+              10
+            ]
+          }
+        ],
+        "source_lines": [
+          537
+        ]
+      },
+      {
+        "approaches": [
+          [
+            4030,
+            26,
+            52
+          ],
+          [
+            4030,
+            25,
+            53
+          ],
+          [
+            4030,
+            25,
+            51
+          ],
+          [
+            4030,
+            26,
+            53
+          ],
+          [
+            4030,
+            24,
+            53
+          ]
+        ],
+        "destination": [
+          4036,
+          5,
+          11
+        ],
+        "exit_neighbors": [
+          [
+            4036,
+            6,
+            11
+          ],
+          [
+            4036,
+            5,
+            10
+          ],
+          [
+            4036,
+            6,
+            10
+          ],
+          [
+            4036,
+            4,
+            10
+          ]
+        ],
+        "landing_verified": true,
+        "line": 538,
+        "ordinary_floor_graph_reachable": 232,
+        "ordinary_floor_graph_to_birth": [
+          100,
+          200,
+          400
+        ],
+        "origin": [
+          4030,
+          25,
+          52
+        ],
+        "reentry": [
+          {
+            "destination": [
+              4030,
+              25,
+              52
+            ],
+            "neighbor": [
+              4036,
+              6,
+              11
+            ]
+          },
+          {
+            "destination": [
+              4030,
+              25,
+              52
+            ],
+            "neighbor": [
+              4036,
+              5,
+              10
+            ]
+          },
+          {
+            "destination": [
+              4030,
+              25,
+              52
+            ],
+            "neighbor": [
+              4036,
+              6,
+              10
+            ]
+          },
+          {
+            "destination": [
+              4030,
+              25,
+              52
+            ],
+            "neighbor": [
+              4036,
+              4,
+              10
+            ]
+          }
+        ],
+        "source_lines": [
+          538
+        ]
+      },
+      {
+        "approaches": [
+          [
+            125,
+            3,
+            12
+          ],
+          [
+            125,
+            1,
+            12
+          ],
+          [
+            125,
+            2,
+            11
+          ],
+          [
+            125,
+            3,
+            13
+          ]
+        ],
+        "destination": [
+          200,
+          612,
+          480
+        ],
+        "exit_neighbors": [
+          [
+            200,
+            613,
+            480
+          ],
+          [
+            200,
+            612,
+            481
+          ],
+          [
+            200,
+            611,
+            480
+          ],
+          [
+            200,
+            612,
+            479
+          ],
+          [
+            200,
+            613,
+            481
+          ],
+          [
+            200,
+            613,
+            479
+          ],
+          [
+            200,
+            611,
+            481
+          ]
+        ],
+        "landing_verified": true,
+        "line": 1661,
+        "ordinary_floor_graph_reachable": 232,
+        "ordinary_floor_graph_to_birth": [
+          100,
+          200,
+          400
+        ],
+        "origin": [
+          125,
+          2,
+          12
+        ],
+        "reentry": [
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              613,
+              480
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              612,
+              481
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              611,
+              480
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              612,
+              479
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              613,
+              481
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              613,
+              479
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              611,
+              481
+            ]
+          }
+        ],
+        "source_lines": [
+          1661
+        ]
+      },
+      {
+        "approaches": [
+          [
+            125,
+            3,
+            13
+          ],
+          [
+            125,
+            2,
+            14
+          ],
+          [
+            125,
+            1,
+            13
+          ],
+          [
+            125,
+            3,
+            12
+          ]
+        ],
+        "destination": [
+          200,
+          612,
+          480
+        ],
+        "exit_neighbors": [
+          [
+            200,
+            613,
+            480
+          ],
+          [
+            200,
+            612,
+            481
+          ],
+          [
+            200,
+            611,
+            480
+          ],
+          [
+            200,
+            612,
+            479
+          ],
+          [
+            200,
+            613,
+            481
+          ],
+          [
+            200,
+            613,
+            479
+          ],
+          [
+            200,
+            611,
+            481
+          ]
+        ],
+        "landing_verified": true,
+        "line": 1662,
+        "ordinary_floor_graph_reachable": 232,
+        "ordinary_floor_graph_to_birth": [
+          100,
+          200,
+          400
+        ],
+        "origin": [
+          125,
+          2,
+          13
+        ],
+        "reentry": [
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              613,
+              480
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              612,
+              481
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              611,
+              480
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              612,
+              479
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              613,
+              481
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              613,
+              479
+            ]
+          },
+          {
+            "destination": [
+              200,
+              612,
+              480
+            ],
+            "neighbor": [
+              200,
+              611,
+              481
+            ]
+          }
+        ],
+        "source_lines": [
+          1662
+        ]
+      },
+      {
+        "approaches": [
+          [
+            3030,
+            30,
+            21
+          ],
+          [
+            3030,
+            28,
+            21
+          ],
+          [
+            3030,
+            29,
+            20
+          ],
+          [
+            3030,
+            28,
+            22
+          ],
+          [
+            3030,
+            28,
+            20
+          ]
+        ],
+        "destination": [
+          3038,
+          0,
+          5
+        ],
+        "exit_neighbors": [
+          [
+            3038,
+            1,
+            5
+          ],
+          [
+            3038,
+            0,
+            4
+          ],
+          [
+            3038,
+            1,
+            6
+          ],
+          [
+            3038,
+            1,
+            4
+          ]
+        ],
+        "landing_verified": true,
+        "line": 2940,
+        "ordinary_floor_graph_reachable": 232,
+        "ordinary_floor_graph_to_birth": [
+          100,
+          200,
+          400
+        ],
+        "origin": [
+          3030,
+          29,
+          21
+        ],
+        "reentry": [
+          {
+            "destination": [
+              3030,
+              29,
+              21
+            ],
+            "neighbor": [
+              3038,
+              1,
+              5
+            ]
+          },
+          {
+            "destination": [
+              3030,
+              29,
+              21
+            ],
+            "neighbor": [
+              3038,
+              0,
+              4
+            ]
+          },
+          {
+            "destination": [
+              3030,
+              29,
+              21
+            ],
+            "neighbor": [
+              3038,
+              1,
+              6
+            ]
+          },
+          {
+            "destination": [
+              3030,
+              29,
+              21
+            ],
+            "neighbor": [
+              3038,
+              1,
+              4
+            ]
+          }
+        ],
+        "source_lines": [
+          2940,
+          2980
+        ]
+      },
+      {
+        "approaches": [
+          [
+            3030,
+            30,
+            22
+          ],
+          [
+            3030,
+            29,
+            23
+          ],
+          [
+            3030,
+            28,
+            22
+          ],
+          [
+            3030,
+            28,
+            23
+          ],
+          [
+            3030,
+            28,
+            21
+          ]
+        ],
+        "destination": [
+          3038,
+          0,
+          6
+        ],
+        "exit_neighbors": [
+          [
+            3038,
+            1,
+            6
+          ],
+          [
+            3038,
+            0,
+            7
+          ],
+          [
+            3038,
+            1,
+            7
+          ],
+          [
+            3038,
+            1,
+            5
+          ]
+        ],
+        "landing_verified": true,
+        "line": 2941,
+        "ordinary_floor_graph_reachable": 232,
+        "ordinary_floor_graph_to_birth": [
+          100,
+          200,
+          400
+        ],
+        "origin": [
+          3030,
+          29,
+          22
+        ],
+        "reentry": [
+          {
+            "destination": [
+              3030,
+              29,
+              22
+            ],
+            "neighbor": [
+              3038,
+              1,
+              6
+            ]
+          },
+          {
+            "destination": [
+              3030,
+              29,
+              22
+            ],
+            "neighbor": [
+              3038,
+              0,
+              7
+            ]
+          },
+          {
+            "destination": [
+              3030,
+              29,
+              22
+            ],
+            "neighbor": [
+              3038,
+              1,
+              7
+            ]
+          },
+          {
+            "destination": [
+              3030,
+              29,
+              22
+            ],
+            "neighbor": [
+              3038,
+              1,
+              5
+            ]
+          }
+        ],
+        "source_lines": [
+          2941,
+          2981
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.table-only-replay.r1",
+    "source_records": 21,
+    "synthetic_initial_placement": true,
+    "temporary_saves_only": true
+  }
+}

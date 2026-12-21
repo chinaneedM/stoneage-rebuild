@@ -80,7 +80,7 @@ def floor_reach(graph,start):
     return seen
 
 
-def run(a):
+def run(a, *, inspect_continuation=None):
     ci=json.loads(RECEIPT.read_bytes())
     require(ci["head"]=="b52358124bf8c0b4bc81e923936053062ed331a4"
             and ci["run_id"]==50732162611 and ci["job_id"]==156548327136,"accepted difference identity")
@@ -129,7 +129,8 @@ def run(a):
             results.append(dict(row,approaches=witnesses,landing_verified=bool(witnesses),
                 exit_neighbors=exits,reentry=reentry,ordinary_floor_graph_reachable=len(reachable),
                 ordinary_floor_graph_to_birth=sorted(reachable&{100,200,300,400})))
-        return dict(schema="stoneage.map-world.table-only-replay.r1",
+        extra=inspect_continuation(args,control,independent,first,second,results) if inspect_continuation is not None else None
+        report=dict(schema="stoneage.map-world.table-only-replay.r1",
             accepted_difference_equal=True,source_records=21,distinct_directions=19,
             duplicate_source_lines=[2980,2981],held_lines=sorted(HELD),
             actual_landings=sum(r["landing_verified"] for r in results),
@@ -137,6 +138,7 @@ def run(a):
             rows=results,synthetic_initial_placement=True,external_ingress_verified=False,
             floor_graph_is_not_walkability=True,new_active_edges=0,
             production_topology_changed=False,temporary_saves_only=True)
+        return (report,extra) if inspect_continuation is not None else report
 
 
 if __name__=="__main__":
