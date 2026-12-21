@@ -56,13 +56,21 @@ def acquire(folder):
     with carrier.open("rb") as f:assert hashlib.file_digest(f,"sha256").hexdigest()=="d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
     return carrier
 
-def main():
-    if sys.platform!="win32":raise ValueError("Windows verification host required")
-    out=ROOT/"dist/StoneAgeMap";exe=out/"StoneAgeMap.exe"
+def verify_portable_metadata(out):
+    """Run the release preflight in code-only pull requests too."""
+    from tools.stoneage_map_world_expansion_desktop_metadata import desktop_runtime_metadata
+    from tools.stoneage_map_world_observation_metadata import observation_metadata
+
+    out=Path(out)
+    expansion=json.loads((out/"expansion-frozen-receipt.json").read_bytes())
+    assert expansion["frozen"] and expansion["preserved_corridor_records"]==42
+    assert expansion["admission_metadata_files"]==8 and expansion["admission_metadata_bytes"]==146752
+    assert (out/"StartExpanded.cmd").is_file()
     # A release must retain the newly accepted frozen observation entry.
     observation=json.loads((out/"observation-frozen-receipt.json").read_bytes())
     assert observation["frozen"] and observation["residual_map_tokens"]==226
-    assert observation["observation_metadata_files"]==3 and observation["fixed_owner_paths"]
+    assert observation["observation_metadata_files"]==len(observation_metadata(ROOT)) and observation["fixed_owner_paths"]
+    assert observation["residual_exact_names"]==56 and observation["explicit_147_variants"]==2
     assert observation["private_pixels_loaded"] is False and observation["actual_observation_gui"] is False
     assert (out/"ObserveMaps.cmd").is_file()
     # The owner migration launcher must be present and the frozen fixture passed.
@@ -72,11 +80,20 @@ def main():
     assert (out/"ImportResources.cmd").is_file()
 
     manifest=json.loads((out/"public-metadata-manifest.json").read_bytes())
+    for verify in (desktop_runtime_metadata, observation_metadata):
+        expected=verify(ROOT)
+        assert verify(out/"_internal")==expected
+        assert all(manifest[name]==row for name,row in expected.items())
     name="research/recovered/STONEAGE-MAP-WORLD-RESIDUAL-226-OBSERVATION-INDEX-20261220.json"
     raw=(out/"_internal"/name).read_bytes()
     assert hashlib.sha256(raw).hexdigest()==manifest[name]["sha256"]
     assert len(raw)==manifest[name]["bytes"] and len(json.loads(raw)["rows"])==226
 
+
+def main():
+    if sys.platform!="win32":raise ValueError("Windows verification host required")
+    out=ROOT/"dist/StoneAgeMap";exe=out/"StoneAgeMap.exe"
+    verify_portable_metadata(out)
     with tempfile.TemporaryDirectory(prefix="stoneage-map-windows-") as tmp:
         work=Path(tmp)
         carrier=acquire(work);source=work/"out";source.mkdir()

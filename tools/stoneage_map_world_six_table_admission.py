@@ -68,7 +68,7 @@ def admit(stack,mapwarp):
 def verify(a):
     from tools.stoneage_map_world_region300_carrier_replay import CARRIER_SHA,hash_file
     from tools.stoneage_map_world_start import make_facade
-    from tools.stoneage_map_world_preserved_corridors import replay,save,follow
+    from tools.stoneage_map_world_preserved_corridors import replay,save,follow,position_row
     from tools.stoneage_map_world_103_corridor_admission import birth_reachable
     require(a.bundle.stat().st_size==361255180 and hash_file(a.bundle)==CARRIER_SHA,"carrier identity")
     rows,prior=qualified(a.server/"mapwarp.txt")
@@ -97,15 +97,24 @@ def verify(a):
         added=sorted(birth_reachable(graph)-birth_reachable(old.coordinator.topology))
         continuations=[]
         for r in rows:
-            n=r["line"];state=arrivals[n];target=prior[n]["target"]
-            require(old.continue_game(f"six-active-{n}-0")==state==other.continue_game(f"six-active-{n}-0"),
-                    "prior profile reopen")
+            n=r["line"];target=prior[n]["target"]
+            slot=f"six-active-{n}-0"
+            state=first.continue_game(slot)
+            require(state==arrivals[n]==second.continue_game(slot),"active profile reopen")
+            require(old.continue_game(slot)==state==other.continue_game(slot),"prior profile reopen")
+            # Also test the upgrade direction. All stores are in the test directory.
+            legacy_slot=f"six-previous-{n}"
+            save(old,other,legacy_slot,state)
+            require(first.continue_game(legacy_slot)==state==second.continue_game(legacy_slot),
+                    "previous save failed on active profile")
             if state.player_position.floor_id==target:
-                proof=prior[n]["continuation"]
-                require(proof["commands"]==0,"zero movement evidence")
+                pos=position_row(state.player_position)
+                proof=dict(start=pos,end=pos,commands=0,legs=[])
             else:
-                proof=follow(old,other,state,target)
-                require(proof==prior[n]["continuation"],"accepted onward proof drift")
+                previous=follow(old,other,state,target)
+                require(previous==prior[n]["continuation"],"accepted onward proof drift")
+                proof=follow(first,second,state,target)
+            require(proof==prior[n]["continuation"],"active onward proof drift")
             continuations.append(dict(line=n,target=target,commands=proof["commands"]))
         args.expansion_1067=False
         default,default2=make_facade(args),make_facade(args)
@@ -116,6 +125,7 @@ def verify(a):
                     "default profile reopen")
         return dict(schema="stoneage.map-world.six-table-admission.r1",expansion_edges=AFTER,
             default_edges=2724,admitted_edges=6,actual_approaches=count,default_reopens=6,
+            previous_to_active_reopens=len(continuations),active_onward_commands=sum(c["commands"] for c in continuations),
             onward=continuations,added_birth_floor_graph=added,floor_graph_is_not_walkability=True,
             synthetic_initial_placement=True,legitimate_ingress_verified=False,raw_assets_published=False)
 

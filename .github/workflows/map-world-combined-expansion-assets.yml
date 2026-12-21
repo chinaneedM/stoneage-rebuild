@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/stoneage_map_world_combined_expansion_assets.py'
       - 'tools/stoneage_map_world_runtime_expansion_viewport.py'
+      - 'tools/stoneage_map_world_expansion_desktop_metadata.py'
+      - 'tools/stoneage_map_world_*admission.py'
       - 'tools/stoneage_map_world_start.py'
       - 'tools/stoneage_map_world_viewport.py'
       - 'tools/stoneage_map_world_947_stack_candidate.py'
