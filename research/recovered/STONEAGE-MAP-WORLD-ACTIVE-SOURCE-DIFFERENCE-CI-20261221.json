@@ -1,0 +1,2749 @@
+{
+  "schema": "stoneage.map-world.active-source-difference-ci.r1",
+  "head": "b52358124bf8c0b4bc81e923936053062ed331a4",
+  "run_id": 50732162611,
+  "job_id": 156548327136,
+  "result": {
+    "active_not_exact_plain_table": [
+      {
+        "destination": [
+          100,
+          411,
+          339
+        ],
+        "origin": [
+          10601,
+          30,
+          49
+        ],
+        "time_token": null
+      }
+    ],
+    "active_profile_edges": 2808,
+    "counts": {
+      "30689_CONDITIONAL_RETURN_HELD": 32,
+      "ACTIVE_EXACT_PLAIN": 2858,
+      "ACTIVE_SOURCE_CONFLICT": 37,
+      "ENDPOINT_FLOOR_MISSING": 1,
+      "FLOOR130_VARIANT_HELD": 4,
+      "NONPLAIN_FLAGS_HELD": 14,
+      "TABLE_ONLY_PLAIN_CANDIDATE": 35
+    },
+    "maps": 1067,
+    "native_execution_verified": false,
+    "new_active_edges": 0,
+    "non_exact_rows": [
+      {
+        "destination": [
+          5570,
+          0,
+          55
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 401,
+        "line_sha256": "b6dab407252e6d3b0487a63278aa004b2b173fc1e21c795ea2ae0ef47eb64867",
+        "origin": [
+          5540,
+          599,
+          468
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5540,
+          599,
+          469
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 402,
+        "line_sha256": "597aae0bb820146d85f21c9f0a05d239d854e02a99c37eed7a24754da9dfe29a",
+        "origin": [
+          5570,
+          0,
+          55
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5540,
+          599,
+          469
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 403,
+        "line_sha256": "bbf48a68616d7bddfd37f9a085079eea8b44bb19062a34f64b42c5d9bb340749",
+        "origin": [
+          5570,
+          0,
+          56
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5571,
+          30,
+          53
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 404,
+        "line_sha256": "85be6c4b685eacdd0462c66954886965ce628250465e2b14f43234a8508f1e3b",
+        "origin": [
+          5570,
+          56,
+          5
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5570,
+          56,
+          5
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 405,
+        "line_sha256": "e577e5f7b9297d52796413fea2246982db08adc08916f43b24a9b5585adca053",
+        "origin": [
+          5571,
+          30,
+          53
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5572,
+          16,
+          84
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 406,
+        "line_sha256": "1ad359893cda9ead3a7a5b63a620fe22e58e0975e3cd23eb30dd73593b440a06",
+        "origin": [
+          5571,
+          54,
+          42
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5571,
+          54,
+          42
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 407,
+        "line_sha256": "1e6ed4a56bb6091386699c69e01f42769f1f8df834f5e964bb81df92a75b08fa",
+        "origin": [
+          5572,
+          16,
+          84
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5573,
+          14,
+          191
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 408,
+        "line_sha256": "9e48373a747137ee7e7bc4909a47ccdd7d0f9e82b6e5f872edc0d1e5dfd07f09",
+        "origin": [
+          5572,
+          27,
+          15
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5572,
+          27,
+          15
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 409,
+        "line_sha256": "c0ca89a92b7a17c915d554c345e9095b7e784d2031cb53871427375babdc655f",
+        "origin": [
+          5573,
+          14,
+          191
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5574,
+          44,
+          89
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 410,
+        "line_sha256": "ef4f3174d0225f338c4c79d910319da7a55db4a24d9596d9e8b9d490a03f17d6",
+        "origin": [
+          5573,
+          11,
+          6
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5573,
+          11,
+          6
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 411,
+        "line_sha256": "12840a5cb8505f7667cbaaea1b3f336aa7ace0f59d739ccd7fb07d3b6b381b66",
+        "origin": [
+          5574,
+          44,
+          89
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5575,
+          13,
+          54
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 412,
+        "line_sha256": "7a69d3e6d81a66e71dc99add5a22bdb96cf3851e0e3e4627bae709b163615098",
+        "origin": [
+          5574,
+          16,
+          19
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5574,
+          16,
+          19
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 413,
+        "line_sha256": "42b3eca95b5c3aed6b40ab90a26babe4f783d9d660c7964e2b77dd2e51dfb3f8",
+        "origin": [
+          5575,
+          13,
+          54
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5576,
+          18,
+          60
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 414,
+        "line_sha256": "47cc688a9aca2188d1d8cf0fbfa1ef49c51ede3f60194e0e99124c52fff3012c",
+        "origin": [
+          5575,
+          6,
+          4
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5575,
+          6,
+          4
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 415,
+        "line_sha256": "a6decf75bea4367515d9d7c5a7c6c4726639ebd44c5c16a0826b7f7951754e76",
+        "origin": [
+          5576,
+          18,
+          60
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5575,
+          6,
+          4
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 416,
+        "line_sha256": "2e85c95e0f0313c1914fe9670a18b93a8391d55ed871051b19df53d87bebe4a4",
+        "origin": [
+          5582,
+          18,
+          60
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          5575,
+          6,
+          4
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 417,
+        "line_sha256": "bb29a279aa67cd5ef310b2eb50133ab1418250ee404b64d54b84895f195d17e0",
+        "origin": [
+          5580,
+          18,
+          60
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          117,
+          180,
+          99
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 418,
+        "line_sha256": "8ff08f7605c8ac0e259908cab6816043cecf5cefa5f6266e321ffd40c4976440",
+        "origin": [
+          5576,
+          26,
+          85
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          117,
+          180,
+          99
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 419,
+        "line_sha256": "202a4fe54c54f0b194e72fb391ea9832fc1913b004b672cc61e1cade875115bf",
+        "origin": [
+          5576,
+          26,
+          86
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          117,
+          180,
+          99
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 420,
+        "line_sha256": "6e675b1117f70e12d178df619c86e2a2a6610e178b58f28f087e2454773ca203",
+        "origin": [
+          5576,
+          26,
+          87
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          117,
+          180,
+          99
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 421,
+        "line_sha256": "6ce64b98239e4ce82699baf7e51867345e7ea307b7cd2eecc69e548877f4f874",
+        "origin": [
+          5576,
+          26,
+          88
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          117,
+          180,
+          99
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 422,
+        "line_sha256": "82f23bb935230d3b53a33b7f3b551d8144efeb76fbcdc23fa213a1563391f4c1",
+        "origin": [
+          5576,
+          26,
+          89
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          141,
+          27,
+          1
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 423,
+        "line_sha256": "efd8c2aae3390423ed27229f312be1874eb9b67d6775e7102acbaeb2f51aa908",
+        "origin": [
+          130,
+          29,
+          59
+        ],
+        "overlapping_create_count": 1,
+        "status": "FLOOR130_VARIANT_HELD"
+      },
+      {
+        "destination": [
+          130,
+          29,
+          59
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 424,
+        "line_sha256": "69f4478c2e7c397e82daeab284feb7e7295795a7162e46769ea9e266f8368978",
+        "origin": [
+          141,
+          27,
+          1
+        ],
+        "overlapping_create_count": 1,
+        "status": "FLOOR130_VARIANT_HELD"
+      },
+      {
+        "destination": [
+          141,
+          28,
+          1
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 425,
+        "line_sha256": "72ab279b84cb109c28c31e110cf59966535b94851adc58059359e02461613932",
+        "origin": [
+          130,
+          30,
+          59
+        ],
+        "overlapping_create_count": 1,
+        "status": "FLOOR130_VARIANT_HELD"
+      },
+      {
+        "destination": [
+          130,
+          30,
+          59
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 426,
+        "line_sha256": "6d96a72cee38d8d49f9562898606b732459688f0f9e2591b90d64305be5a1b65",
+        "origin": [
+          141,
+          28,
+          1
+        ],
+        "overlapping_create_count": 1,
+        "status": "FLOOR130_VARIANT_HELD"
+      },
+      {
+        "destination": [
+          4036,
+          4,
+          11
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 537,
+        "line_sha256": "4eb759534914ff8d39be1f68abd439b791649e7e43c957398afe9072cf52c47e",
+        "origin": [
+          4030,
+          24,
+          52
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          4036,
+          5,
+          11
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 538,
+        "line_sha256": "3d29e2e8b432728c3b0880d691af69508c079f429e08e1ed9bd4d01d71bf93e1",
+        "origin": [
+          4030,
+          25,
+          52
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          3011,
+          15,
+          21
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "M",
+          "NULL"
+        ],
+        "line": 640,
+        "line_sha256": "be016b78c946eb13e31d8f98b7f6fd898cb42945a70d6d1dc9a8909874d05dbc",
+        "origin": [
+          3000,
+          105,
+          66
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          3014,
+          16,
+          21
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "A",
+          "NULL"
+        ],
+        "line": 643,
+        "line_sha256": "03d91c0f3adde77a70a40a612d8e681303abba2cf53c0733cb994c576437bcd1",
+        "origin": [
+          3000,
+          106,
+          66
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          4011,
+          15,
+          21
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "M",
+          "NULL"
+        ],
+        "line": 679,
+        "line_sha256": "ce94f7a87bbfca25460c6f6fead84d92121484648732d588d1301ced3bf4cb6e",
+        "origin": [
+          4000,
+          55,
+          93
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          4014,
+          16,
+          21
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "A",
+          "NULL"
+        ],
+        "line": 682,
+        "line_sha256": "7ca36883fdf5e62222758c5b3b50c71471c5efa962250d531e9500f45d1aefac",
+        "origin": [
+          4000,
+          56,
+          93
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          28,
+          11
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1089,
+        "line_sha256": "87443f1e9d2856dbce07676922487070404c631d1b9f192eb1437f458a7c921d",
+        "origin": [
+          30689,
+          19,
+          34
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          34
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1090,
+        "line_sha256": "0f6b958ce516cb2e00c6647d638b7f9b968e880bb6a36b400350b1ebaf9a609f",
+        "origin": [
+          30689,
+          28,
+          11
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          35,
+          26
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1091,
+        "line_sha256": "26a7430b9611627a5df0b878951a0cadd7736e62ae4ad28aae9f3257e2492367",
+        "origin": [
+          30689,
+          33,
+          10
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          33,
+          10
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1092,
+        "line_sha256": "05a0efdf18dcb34c4574651309cf036f99f1c41ecccabf4215a0fb6d6d64e404",
+        "origin": [
+          30689,
+          35,
+          26
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          23,
+          51
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1093,
+        "line_sha256": "87eac3891266f5b90574f758172618ccb719c531f0daa40d690567abac6783e0",
+        "origin": [
+          30689,
+          35,
+          24
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          35,
+          24
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1094,
+        "line_sha256": "21290735aa6f98dc46d29da4484e9403981e613a7d68104e4e74b17a31e051e6",
+        "origin": [
+          30689,
+          23,
+          51
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          43,
+          49
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1095,
+        "line_sha256": "70aff4c91ca314ab70947814291e08e8d684d805499a5566db78cee27b3292f8",
+        "origin": [
+          30689,
+          29,
+          42
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          29,
+          42
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1096,
+        "line_sha256": "0bf40693fc39653a7db426047b1d6636e8c2fc8a1de641e97c68e2fa4bc980c1",
+        "origin": [
+          30689,
+          43,
+          49
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          38
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1097,
+        "line_sha256": "0dc3d90b0b8c74587ddf9c66833df2fda8ac00b23637925a0b22ca01f63df65c",
+        "origin": [
+          30689,
+          50,
+          42
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          50,
+          42
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1098,
+        "line_sha256": "b4ae7625093de5f01e741df907f7b2c56f3a8f3e14c47aec7009fc5ee0fa3f13",
+        "origin": [
+          30689,
+          19,
+          38
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          37,
+          19
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1099,
+        "line_sha256": "4d35d654f17afde3b424f0dc0d22c67858b4818c6ab184bd090272b3a4e7183c",
+        "origin": [
+          30689,
+          12,
+          46
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          46
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1100,
+        "line_sha256": "427df950a83ee292cace0bb7d8b247d42ed741228b2fa4c977e83580435d38e4",
+        "origin": [
+          30689,
+          37,
+          19
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          42,
+          29
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1101,
+        "line_sha256": "45f8597dd347d6e781bbf241d9e6ba4fe8f64e8b6210dee477cf30f366cc5658",
+        "origin": [
+          30689,
+          44,
+          19
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          24,
+          36
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1102,
+        "line_sha256": "8db9b8240c6a09c865e113346e0f343e1db01379345978d523d20718664f4e19",
+        "origin": [
+          30689,
+          19,
+          46
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          19,
+          46
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1103,
+        "line_sha256": "2782063874fe5554ca8106f00ad9e0918190bf6648c770760dd86d7a933faf5e",
+        "origin": [
+          30689,
+          24,
+          36
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          9,
+          47
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1104,
+        "line_sha256": "7a8c9d5e87979b1f909c89305efb7599884640ca0b649c664b080659a0f6ec7c",
+        "origin": [
+          30689,
+          24,
+          26
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          24,
+          26
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1105,
+        "line_sha256": "9a6fef072565c732ae6392b99c4c99e592fa288e44618ea34b5aaa0e60cb05d1",
+        "origin": [
+          30689,
+          9,
+          47
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          33,
+          51
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1106,
+        "line_sha256": "ad2dca15c7699d73ec5474f9bed6aa807a09860f818e3da482b3cecb794b6dba",
+        "origin": [
+          30689,
+          12,
+          51
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          51
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1107,
+        "line_sha256": "d97ed76a925256ce6c9d99f70dd97c6205dca45e80cc3fb346602ea08ff0733a",
+        "origin": [
+          30689,
+          33,
+          51
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          20,
+          11
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1108,
+        "line_sha256": "316c16c5b8fed0a7d39b50a1ad2215002b2166e85fa75d9e365bf1a6f937fb0a",
+        "origin": [
+          30689,
+          38,
+          42
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          38,
+          42
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1109,
+        "line_sha256": "ff923eeaa86c8c389359fef39ee38b1870adb0a6e36060af80b045c023904160",
+        "origin": [
+          30689,
+          20,
+          11
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          29,
+          27
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1110,
+        "line_sha256": "805ab3f33426360acc177174fbed90e4b67fcad9267c506e3be03451c03c6ed5",
+        "origin": [
+          30689,
+          12,
+          19
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          12,
+          19
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1111,
+        "line_sha256": "59b2773eb7e15b134e7411db0bd6425bb89648f9ddc80340ec5bd88c7985a786",
+        "origin": [
+          30689,
+          29,
+          27
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          31,
+          23
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1112,
+        "line_sha256": "2b5034516cedec036151832011204de99324ff06bd13b2a5cdc2f6288b69b584",
+        "origin": [
+          30689,
+          32,
+          35
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30689,
+          32,
+          35
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1113,
+        "line_sha256": "3d3d46d596c13d518f3ffb7368c571703000bcec060ee2ee27e030f1a2287658",
+        "origin": [
+          30689,
+          31,
+          23
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1114,
+        "line_sha256": "f4f2aeb9d6d4b4036a622bb5813beef0e5d1c85a537a70df4d097b28250d1cd8",
+        "origin": [
+          30689,
+          47,
+          9
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1115,
+        "line_sha256": "68584d4aa88f3f426ef70cd9d672720cf9c92c31aeea813937ea95889375a8ae",
+        "origin": [
+          30689,
+          24,
+          23
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1116,
+        "line_sha256": "a414cda3fc0f4b7ee2be1114fd5ef51b91c708ae36b00a48f9af7a5bb0cae5cf",
+        "origin": [
+          30689,
+          49,
+          50
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1117,
+        "line_sha256": "4f9282cd1dd52fe244d23cf5924e0e4d390f89c7efe192f3676ac702a36474f6",
+        "origin": [
+          30689,
+          16,
+          24
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1118,
+        "line_sha256": "7280d2df7b2ec3af9d47b834e752a5c171eaa83acfabe5c742fbc2e67d94dd34",
+        "origin": [
+          30689,
+          39,
+          51
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1119,
+        "line_sha256": "bdd9b53c1b5de1b930c2bde7ee511e6edb1cf0057f352da92df1341dc7aba12e",
+        "origin": [
+          30689,
+          32,
+          28
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1120,
+        "line_sha256": "066229fb1d0ce7baf31ae3bd9535259c63ba88749af16e56f174c711f3a1c05f",
+        "origin": [
+          30689,
+          38,
+          9
+        ],
+        "overlapping_create_count": 1,
+        "status": "30689_CONDITIONAL_RETURN_HELD"
+      },
+      {
+        "destination": [
+          5530,
+          23,
+          59
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "N",
+          "NULL"
+        ],
+        "line": 1121,
+        "line_sha256": "e86b7e761e970ff5fd37ee0272a7dff35b12032f968abf8b5a07904bd51ea266",
+        "origin": [
+          500,
+          147,
+          304
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          811,
+          29,
+          29
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1171,
+        "line_sha256": "83c4ab79800a9b64bd21a27fc193eccc0b9652a4b324e106a39c05be14d127c9",
+        "origin": [
+          2020,
+          11,
+          9
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          829,
+          18,
+          13
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1261,
+        "line_sha256": "24db06752cfbccf61c99a6dbf443212d5f3fa5fd0174a99df9c44c106781ffb9",
+        "origin": [
+          810,
+          28,
+          27
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          829,
+          19,
+          13
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1263,
+        "line_sha256": "92b65e54c3c018077c3a17ef803d58d207fb9df615efc2ad8fabc753242e3eef",
+        "origin": [
+          810,
+          29,
+          27
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          851,
+          29,
+          29
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1270,
+        "line_sha256": "919f78d2b65f01fda88a5fa5695113b141ecf27978edc68a2d89ec5ebab9a7b9",
+        "origin": [
+          4020,
+          11,
+          9
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          1011,
+          10,
+          15
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "M",
+          "NULL"
+        ],
+        "line": 1422,
+        "line_sha256": "ba825efd8f274408f87618da49d2ab1eb5cf82fca49676e769e0cedb62f55a2f",
+        "origin": [
+          1000,
+          63,
+          117
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          1014,
+          10,
+          16
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "A",
+          "NULL"
+        ],
+        "line": 1425,
+        "line_sha256": "5f5838c21e6320f07073c1a092971630ba1f7ce5c8ce757f6fcc8d0ae8d3735d",
+        "origin": [
+          1000,
+          63,
+          118
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          1300,
+          54,
+          26
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1484,
+        "line_sha256": "1c38ff4441c47e70622b726e81d8731e4ed563dd9b667ea9190c7cfedb701b0d",
+        "origin": [
+          1306,
+          21,
+          21
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          2011,
+          15,
+          21
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "M",
+          "NULL"
+        ],
+        "line": 1544,
+        "line_sha256": "2953fc1d96098145b8ac1c2ddbe6723acd99124f2defe82a434a33adae6e1f67",
+        "origin": [
+          2000,
+          103,
+          80
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          2014,
+          16,
+          21
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "A",
+          "NULL"
+        ],
+        "line": 1547,
+        "line_sha256": "2ea07f274105ee06daa135ece28b14007b42eaff4965d07f3f872be1666057d4",
+        "origin": [
+          2000,
+          102,
+          80
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          200,
+          612,
+          480
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1661,
+        "line_sha256": "2f28fa1c3277b9303ffdf27970cd0eae908d94f543318fca2875ff4f8715907f",
+        "origin": [
+          125,
+          2,
+          12
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          200,
+          612,
+          480
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1662,
+        "line_sha256": "350a9e85a793aff5fc65e3edfec6a4133aaef0879e6d6057b360ce73e735f6bb",
+        "origin": [
+          125,
+          2,
+          13
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          30016,
+          29,
+          99
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1695,
+        "line_sha256": "4b64bf0f54b2c3dd04564d8a0bc92895ccaf54c3a3962a097436269b3a8df702",
+        "origin": [
+          30008,
+          50,
+          54
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31001,
+          25,
+          49
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1706,
+        "line_sha256": "8202dda1383e8f5b29ff56c6ff43d0654617aec442b0328045ed85745897d00f",
+        "origin": [
+          300,
+          383,
+          432
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31003,
+          14,
+          24
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1712,
+        "line_sha256": "d92a7464ab076534cd0490fce353d6c6c1e5498dd61d1d2b715b43796aab7106",
+        "origin": [
+          31002,
+          26,
+          3
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31101,
+          0,
+          28
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1716,
+        "line_sha256": "8b85be9440f74b2d96082efaedd1f5da2d17bb19bc7d4752ecb5d7cf03200b8f",
+        "origin": [
+          300,
+          448,
+          405
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31103,
+          0,
+          13
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1722,
+        "line_sha256": "d7d138282c448ecd95f4e1bfc7a692afac83b4c5b1387367e26c77a765ad2a07",
+        "origin": [
+          31102,
+          33,
+          25
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31201,
+          24,
+          49
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1726,
+        "line_sha256": "34a259c14eaf37d562989851188c55c312527167f750ce6f5ad1ce4e508c878e",
+        "origin": [
+          300,
+          444,
+          494
+        ],
+        "overlapping_create_count": 3,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31205,
+          0,
+          14
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1736,
+        "line_sha256": "dcf780d4ce285cd664841ec4c741864aa7eeab6d7c94696d26dbc1405fdbd471",
+        "origin": [
+          31204,
+          55,
+          29
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31205,
+          20,
+          11
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1739,
+        "line_sha256": "cd3b113b0b544a5e94c0fc24f8757fc428f392b7a7b6a4886585e49b42b41d0d",
+        "origin": [
+          300,
+          444,
+          494
+        ],
+        "overlapping_create_count": 3,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31701,
+          28,
+          49
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1742,
+        "line_sha256": "14975af3704702e91d66e178e020e0622a68039f50b8efb8438f82f3126b2d6e",
+        "origin": [
+          300,
+          343,
+          191
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31601,
+          16,
+          69
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1756,
+        "line_sha256": "b2629367145d7838a80bb423e1c94317e23c8665af015b674de7b0b72f9589fc",
+        "origin": [
+          300,
+          232,
+          271
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31901,
+          0,
+          44
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1774,
+        "line_sha256": "cd2cf4fc65a8e23614d351579c9985ae2fb3e8ebfb5ae5c58c2b88fea294140d",
+        "origin": [
+          300,
+          239,
+          98
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31902,
+          0,
+          5
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1778,
+        "line_sha256": "8bf3339e40ad8649010aa82c45a8e9dcc8dabfacd4cb5ad8239311dbbc9ad265",
+        "origin": [
+          31901,
+          71,
+          6
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          31801,
+          38,
+          49
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 1795,
+        "line_sha256": "8f7c74470e09099e1824f14d71128100cbf06014ac9890e8b7b659efd70fdf89",
+        "origin": [
+          300,
+          483,
+          196
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          20011,
+          12,
+          24
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2183,
+        "line_sha256": "41a427fae84a94333680d56cd29049d677685dc6fe5b1b21f4884d3e411bbdd9",
+        "origin": [
+          20010,
+          7,
+          3
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          20013,
+          9,
+          19
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2189,
+        "line_sha256": "d8a9f54027a171774a6b1afb77e0f8c96fb77bab80ccd0f1f55e831acf5df01f",
+        "origin": [
+          20010,
+          75,
+          5
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          200,
+          421,
+          578
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2210,
+        "line_sha256": "611f2c683bdf63591db97a7dc554f6992290a2bb70121ce38f66acfa8e5307e1",
+        "origin": [
+          20301,
+          18,
+          6
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          200,
+          502,
+          647
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2214,
+        "line_sha256": "7c8cfacbe2cb213f9d55dc2e5c22acf1a86c5dc864d5933f178567a63220c98c",
+        "origin": [
+          20301,
+          281,
+          125
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          20508,
+          8,
+          24
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2268,
+        "line_sha256": "7968be6d41ebbb227c542672c42b0da940922136c001a72012cbc94d9d9c63fd",
+        "origin": [
+          20501,
+          8,
+          53
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          20601,
+          10,
+          59
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2295,
+        "line_sha256": "5ffb7ec21d4db7a048592fdb6b2d5cdc6dc2863f9b97db59c1027191db2e40ba",
+        "origin": [
+          200,
+          285,
+          926
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          20608,
+          0,
+          8
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2310,
+        "line_sha256": "0d3538fd758ffccaa7b8a4aa34375f2a2829a8588a45fa3633e6fbaccf0229c5",
+        "origin": [
+          20607,
+          75,
+          13
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          20701,
+          0,
+          24
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2314,
+        "line_sha256": "526432b23b7fdbb16c66b17c1e83213d990052dcab6dbdd310dd0b5a404d3ce1",
+        "origin": [
+          200,
+          432,
+          536
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          21315,
+          53,
+          59
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2399,
+        "line_sha256": "d88270d4190bbfc7c5357af9ded0c03f451f2b3f1a620776d584ab9940fabe41",
+        "origin": [
+          21215,
+          26,
+          11
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          21215,
+          26,
+          10
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2400,
+        "line_sha256": "975532f8dad6c7eb1121dd3b91b663bd2c5fe33246382e9d5783d07f4d6ea2bf",
+        "origin": [
+          21315,
+          53,
+          59
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          21011,
+          14,
+          5
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2435,
+        "line_sha256": "6c7e44485a577c5892aea8e40c1739c782904811cf44345380182bd88c79276c",
+        "origin": [
+          21016,
+          13,
+          21
+        ],
+        "overlapping_create_count": 6,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          21011,
+          21,
+          21
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2437,
+        "line_sha256": "bdc01bca9b07034392001c960a4aa0d44f0760de2adb0a7b4eed71a938d77c29",
+        "origin": [
+          21016,
+          13,
+          21
+        ],
+        "overlapping_create_count": 6,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          21011,
+          21,
+          43
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2440,
+        "line_sha256": "6529939574701e4cdc0d4e43bf8f62972c929a359eee8beaa9e4c7c59e880f1c",
+        "origin": [
+          21016,
+          13,
+          21
+        ],
+        "overlapping_create_count": 6,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          21011,
+          34,
+          32
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2443,
+        "line_sha256": "c9c8b5293baf15b8dbf38da442297f573ca4d0fc56432f3aaea349de7e622705",
+        "origin": [
+          21016,
+          13,
+          21
+        ],
+        "overlapping_create_count": 6,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          21011,
+          40,
+          4
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2446,
+        "line_sha256": "a2a190feaa42a0a4cff1358152830bfb7d4922f11843c04595c359eac1d60d68",
+        "origin": [
+          21016,
+          13,
+          21
+        ],
+        "overlapping_create_count": 6,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          3413,
+          10,
+          16
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2458,
+        "line_sha256": "4fcaab9e7e110069e3970e67f1a6608f28531e95b23a4a7d0bb92fc405645ebb",
+        "origin": [
+          200,
+          229,
+          988
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          10901,
+          26,
+          49
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2626,
+        "line_sha256": "143956b20724a2e7eb4ce184fed331ddc3287dde0c7a921b0137e0cb583e9bd6",
+        "origin": [
+          100,
+          237,
+          445
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          11001,
+          0,
+          44
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2664,
+        "line_sha256": "2d3d224818c14e940ebb82d57a2f074da12acd1ed8602bb29faa44ca8f2c7384",
+        "origin": [
+          100,
+          328,
+          633
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          41,
+          11,
+          8
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "A",
+          "NULL"
+        ],
+        "line": 2746,
+        "line_sha256": "494fc76d9f92097443da63619137b0f912978e99936bc228c1c2f9b4da2ad8ec",
+        "origin": [
+          400,
+          97,
+          119
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          41,
+          11,
+          8
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "M",
+          "NULL"
+        ],
+        "line": 2748,
+        "line_sha256": "d4168dc75890dec5eed11acf6440a74a2e0ab5bbced255464235f094a1b6591f",
+        "origin": [
+          400,
+          98,
+          119
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          41,
+          11,
+          8
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "M",
+          "NULL"
+        ],
+        "line": 2749,
+        "line_sha256": "4da0f2f17bcfb1d07b758d992f69085eb7b91a54da0cfbb876b8df5a64306fe6",
+        "origin": [
+          400,
+          97,
+          120
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          41,
+          11,
+          8
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "M",
+          "NULL"
+        ],
+        "line": 2751,
+        "line_sha256": "aae661bb85a83e42a6975a7ee62ea1b9d9a80e385d0da0bed2d8ecc9735a8ac0",
+        "origin": [
+          400,
+          96,
+          119
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          42,
+          11,
+          8
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "N",
+          "NULL"
+        ],
+        "line": 2801,
+        "line_sha256": "747425a1ac760255c5d3dbb32dba7297100055b6bf1a3fb18a5e9fb831304bc3",
+        "origin": [
+          400,
+          87,
+          101
+        ],
+        "overlapping_create_count": 1,
+        "status": "NONPLAIN_FLAGS_HELD"
+      },
+      {
+        "destination": [
+          42,
+          36,
+          44
+        ],
+        "exact_create_count": 1,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2835,
+        "line_sha256": "8e10e1f28c7753253c9af71e4b423e177b1b2728f82af3686ac1f8b25b8c6c27",
+        "origin": [
+          42,
+          45,
+          59
+        ],
+        "overlapping_create_count": 2,
+        "status": "ACTIVE_SOURCE_CONFLICT"
+      },
+      {
+        "destination": [
+          817,
+          146,
+          19
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2930,
+        "line_sha256": "bd71fda083bfe5bab45e8610e7f6552bac5fde96405204550cd7423a8a1ccd21",
+        "origin": [
+          200,
+          104,
+          1021
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          817,
+          146,
+          19
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2931,
+        "line_sha256": "dd70306e54cc8663953d2967babab05a06dcfe18c9a1eaad1fc1f498d74e0bff",
+        "origin": [
+          200,
+          103,
+          1021
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          817,
+          146,
+          19
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2932,
+        "line_sha256": "df3c008d7f2c35513f2e66c8df4c013d02b96e48ac6f3b71ff7ae9934f828e57",
+        "origin": [
+          200,
+          102,
+          1022
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          817,
+          146,
+          19
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2933,
+        "line_sha256": "95ddf81c9d4e56b648b271868f448d488b279aaae3650a7ebb798a9616e62bab",
+        "origin": [
+          200,
+          101,
+          1021
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          817,
+          146,
+          19
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2934,
+        "line_sha256": "225fa66911c9f731fb591db98e7a5c8e1630f75ecd292a93692a7134824e65ab",
+        "origin": [
+          200,
+          100,
+          1021
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          3038,
+          0,
+          5
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2940,
+        "line_sha256": "3e554530af4162b7204fbebf4e45e036fadf46278eaf76897871c4f0e4e5f9fa",
+        "origin": [
+          3030,
+          29,
+          21
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          3038,
+          0,
+          6
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2941,
+        "line_sha256": "e3000136258e7fba0198530d2a3cd3f1817e1e4bfbc66863cb0da109c17f3c74",
+        "origin": [
+          3030,
+          29,
+          22
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          30008,
+          39,
+          38
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2942,
+        "line_sha256": "0c5da3255aa681faba4aa0009344f8feba0acad359dca970e38f9fde1df7e347",
+        "origin": [
+          30017,
+          18,
+          3
+        ],
+        "overlapping_create_count": 0,
+        "status": "ENDPOINT_FLOOR_MISSING"
+      },
+      {
+        "destination": [
+          3038,
+          0,
+          5
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2980,
+        "line_sha256": "3e554530af4162b7204fbebf4e45e036fadf46278eaf76897871c4f0e4e5f9fa",
+        "origin": [
+          3030,
+          29,
+          21
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      },
+      {
+        "destination": [
+          3038,
+          0,
+          6
+        ],
+        "exact_create_count": 0,
+        "flags": [
+          "NONE",
+          "NULL",
+          "NULL"
+        ],
+        "line": 2981,
+        "line_sha256": "e3000136258e7fba0198530d2a3cd3f1817e1e4bfbc66863cb0da109c17f3c74",
+        "origin": [
+          3030,
+          29,
+          22
+        ],
+        "overlapping_create_count": 0,
+        "status": "TABLE_ONLY_PLAIN_CANDIDATE"
+      }
+    ],
+    "original_create_rows": 2904,
+    "original_table_rows": 2981,
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "schema": "stoneage.map-world.active-source-difference.r1"
+  }
+}
