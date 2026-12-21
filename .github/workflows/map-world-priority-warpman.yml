@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_map_world_priority_warpman.py'
+      - 'tools/stoneage_map_world_10202_access.py'
+      - 'tests/test_stoneage_map_world_10202_access.py'
       - 'tests/test_stoneage_map_world_priority_warpman.py'
       - '.github/workflows/map-world-priority-warpman.yml'
   workflow_dispatch:
@@ -21,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_map_world_priority_warpman
+      - run: python -m unittest tests.test_stoneage_map_world_priority_warpman tests.test_stoneage_map_world_10202_access
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
@@ -83,3 +85,4 @@ jobs:
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           test -n "$N"; test -n "$C"
           python -m tools.stoneage_map_world_priority_warpman --npc-dir "$N" --setup "$C"
+          python -m tools.stoneage_map_world_10202_access --npc-dir "$N"
