@@ -1,0 +1,234 @@
+{
+  "schema": "stoneage.map-world.117-return-chain-ci.r1",
+  "head": "955a7de96a01ea8d22e89d71607307c070dfd1ad",
+  "run_id": 50721351645,
+  "job_id": 156514112842,
+  "result": {
+    "approach_commands": 1068,
+    "balances": [
+      {
+        "balance": 0,
+        "fee": 0,
+        "status": "ZERO_REFERENCE_RELOCATION",
+        "target": [
+          117,
+          225,
+          13
+        ]
+      },
+      {
+        "balance": 1,
+        "fee": 1,
+        "status": "REFERENCE_COMPLETE",
+        "target": [
+          110,
+          23,
+          27
+        ]
+      },
+      {
+        "balance": 9,
+        "fee": 9,
+        "status": "REFERENCE_COMPLETE",
+        "target": [
+          110,
+          23,
+          27
+        ]
+      },
+      {
+        "balance": 10,
+        "fee": 9,
+        "status": "REFERENCE_COMPLETE",
+        "target": [
+          110,
+          23,
+          27
+        ]
+      },
+      {
+        "balance": 11,
+        "fee": 9,
+        "status": "REFERENCE_COMPLETE",
+        "target": [
+          110,
+          23,
+          27
+        ]
+      },
+      {
+        "balance": 100,
+        "fee": 90,
+        "status": "REFERENCE_COMPLETE",
+        "target": [
+          110,
+          23,
+          27
+        ]
+      },
+      {
+        "balance": 99999,
+        "fee": 89999,
+        "status": "REFERENCE_COMPLETE",
+        "target": [
+          110,
+          23,
+          27
+        ]
+      },
+      {
+        "balance": 10000000,
+        "fee": 9000000,
+        "status": "REFERENCE_COMPLETE",
+        "target": [
+          110,
+          23,
+          27
+        ]
+      }
+    ],
+    "conditional_110_gates": [
+      {
+        "delete_items": [
+          2521,
+          2522,
+          2523,
+          2524,
+          2597,
+          2598,
+          2599,
+          2600,
+          2601,
+          2602,
+          2609
+        ],
+        "items": [
+          2521
+        ],
+        "script": "genout/wpm_110_37_20",
+        "targets": [
+          [
+            1012,
+            13,
+            13
+          ]
+        ]
+      },
+      {
+        "delete_items": [
+          2521,
+          2522,
+          2523,
+          2524,
+          2597,
+          2598,
+          2599,
+          2600,
+          2601,
+          2602,
+          2609
+        ],
+        "items": [
+          2522
+        ],
+        "script": "genout/wpm_110_37_24",
+        "targets": [
+          [
+            2012,
+            13,
+            13
+          ]
+        ]
+      },
+      {
+        "delete_items": [
+          2521,
+          2522,
+          2523,
+          2524,
+          2597,
+          2598,
+          2599,
+          2600,
+          2601,
+          2602,
+          2609
+        ],
+        "items": [
+          2523
+        ],
+        "script": "genout/wpm_110_37_28",
+        "targets": [
+          [
+            3012,
+            13,
+            13
+          ]
+        ]
+      },
+      {
+        "delete_items": [
+          2521,
+          2522,
+          2523,
+          2524,
+          2597,
+          2598,
+          2599,
+          2600,
+          2601,
+          2602,
+          2609
+        ],
+        "items": [
+          2524
+        ],
+        "script": "genout/wpm_110_37_32",
+        "targets": [
+          [
+            4012,
+            13,
+            13
+          ]
+        ]
+      },
+      {
+        "delete_items": [],
+        "items": [
+          2597,
+          2598,
+          2599,
+          2600,
+          2601
+        ],
+        "script": "genout/wpm_110_38_37",
+        "targets": [
+          [
+            130,
+            57,
+            49
+          ]
+        ]
+      }
+    ],
+    "external_ingress_verified": false,
+    "held_arrival_saves": 9,
+    "local_reference_transaction_verified": true,
+    "native_full_transaction_verified": false,
+    "new_active_edges": 0,
+    "ordinary_component": [
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+    ],
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "return_to_birth_verified": false,
+    "schema": "stoneage.map-world.117-return-chain-reference.r1",
+    "synthetic_test_origins": true
+  }
+}

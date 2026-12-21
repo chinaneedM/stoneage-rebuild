@@ -104,7 +104,7 @@ def dispatch(facade,session,*,facing,selected,confirmed):
     return result,"REFERENCE_COMPLETE",cost
 
 
-def verify(a):
+def verify(a, *, inspect_return=None):
     require(a.bundle.stat().st_size==361255180 and hash_file(a.bundle)==CARRIER_SHA,"carrier identity")
     gates=evidence(a.npc)
     prior=json.loads(pinned(REPORT,REPORT_BLOB))
@@ -162,12 +162,15 @@ def verify(a):
                 break
             reachable=extended
         require(reachable==set(range(110,117)),"110 ordinary component drift")
-        return dict(schema="stoneage.map-world.117-return-chain-reference.r1",
+        report=dict(schema="stoneage.map-world.117-return-chain-reference.r1",
             held_arrival_saves=9,approach_commands=approach["commands"],balances=outcomes,
             ordinary_component=sorted(reachable),conditional_110_gates=gates,
             local_reference_transaction_verified=True,native_full_transaction_verified=False,
             synthetic_test_origins=True,external_ingress_verified=False,return_to_birth_verified=False,
             new_active_edges=0,production_topology_changed=False,raw_assets_published=False)
+        if inspect_return is not None:
+            return report,inspect_return(first,second,first.continue_game(f"return117-{actual}"),a.npc)
+        return report
 
 
 if __name__=="__main__":
