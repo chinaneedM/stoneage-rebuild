@@ -166,9 +166,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--roundtrips", action="store_true", help="compare the four continuous R3 walks")
     a = p.parse_args()
     with TemporaryDirectory(prefix="map-access-walk-") as tmp:
         args = argparse.Namespace(saves=Path(tmp),client_dat_dir=a.client,npc_dir=a.npc,
             server_map_root=a.server,setup=a.setup,mapset=a.mapset,client_adrn=a.adrn,
             expansion_1067=True,expansion_carrier=a.bundle)
-        print(json.dumps(inspect_followup(args,make_facade(args),make_facade(args)),sort_keys=True))
+        first, second = make_facade(args), make_facade(args)
+        landing = inspect_followup(args, first, second)
+        print(json.dumps(landing, sort_keys=True))
+        if a.roundtrips:
+            from tools.stoneage_map_world_10202_roundtrips import compare_desktop
+            compare_desktop(args, first, second, landing)
