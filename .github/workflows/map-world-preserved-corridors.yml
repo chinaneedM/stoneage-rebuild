@@ -1,0 +1,51 @@
+name: MAP World preserved corridor checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/map-world-preserved-corridors.yml'
+      - 'research/recovered/STONEAGE-MAP-WORLD-PRESERVED-817-EXIT-20261221.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-PRESERVED-CORRIDORS-20261221.json'
+      - 'tests/test_stoneage_map_world_preserved_corridors.py'
+      - 'tools/stoneage_map_world_preserved_817_exit.py'
+      - 'tools/stoneage_map_world_preserved_corridors.py'
+      - 'tools/stoneage_map_world_r3_probe_stack.py'
+      - 'tools/stoneage_map_world_preserved_817.py'
+      - 'tools/stoneage_map_world_mapwarp_frontier.py'
+      - 'tools/stoneage_map_world_priority_ingress_walk.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-MAPWARP-FRONTIER-20261221.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-PRESERVED-817-WALK-20261221.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-ACCESS-EVIDENCE-CI-20261220.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-BLOCKED-ORDINARY-FRONTIER-CI-20261220.json'
+permissions:
+  contents: read
+jobs:
+  derived-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
+      - name: Verify planner controls and published records without private inputs
+        run: |
+          python -m unittest -v \
+            tests.test_stoneage_map_world_preserved_corridors \
+            tests.test_stoneage_map_world_mapwarp_frontier.CensusControls \
+            tests.test_stoneage_map_world_mapwarp_frontier.EvidenceTests.test_census_partition_and_nonpromotion \
+            tests.test_stoneage_map_world_mapwarp_frontier.EvidenceTests.test_private_witness_structure_and_version_boundary \
+            tests.test_stoneage_map_world_priority_ingress_walk \
+            tests.test_stoneage_map_world_blocked_gate_walk \
+            tests.test_stoneage_map_world_local_reciprocal_runtime \
+            tests.test_stoneage_map_world_947_stack_candidate \
+            tests.test_stoneage_map_world_regional_access \
+            tests.test_stoneage_map_world_priority_warpman \
+            tests.test_stoneage_map_world_1067_warp_census \
+            tests.test_stoneage_map_world_1067_warpman_census \
+            tests.test_stoneage_map_world_bundle \
+            tests.test_stoneage_map_world_sixteen_stack_extension \
+            tests.test_stoneage_map_world_twenty_stack_extension

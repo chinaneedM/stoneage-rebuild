@@ -1,0 +1,357 @@
+{
+  "actual_arrivals": [],
+  "birth_route_verified": false,
+  "continuation_replays": 115,
+  "distinct_landings": 43,
+  "frontier_blob": "78f71a4084b535ad223202beb6095dad4cd6627e",
+  "historical_encounters_verified": false,
+  "independent_replay": true,
+  "isolated_floors": 1067,
+  "native_collision_verified": false,
+  "new_active_edges": 0,
+  "official_deployment_verified": false,
+  "onward": {
+    "approach_117": {
+      "adjacent": [
+        117,
+        6,
+        6
+      ],
+      "charged": false,
+      "command_sha256": "506e58e180574bf9a51a14f4a671b6fde71363f1ded5c103077ac0d060a39b6a",
+      "commands": 1068,
+      "create_ordinal_zero_based": 18,
+      "create_sha256": "d09462b9627049b9efb6cb1c05a640c841bd1a15f4e62aceda79efaec41cd40b",
+      "dialogue_dispatched": false,
+      "disk_reopened": true,
+      "empty_free_field": true,
+      "expanded": 5425,
+      "independent_replay": true,
+      "money_literal": 1,
+      "ordinary_departures": 0,
+      "placement": [
+        117,
+        6,
+        5
+      ],
+      "predicate_evaluated": false,
+      "script_sha256": "1e53e423f6de50cb5065b84b01cba1f589712c2a3cced224b7368df0a1626458",
+      "script_target": [
+        110,
+        23,
+        27
+      ],
+      "target_reached": false
+    },
+    "baseline_floors": 826,
+    "continuations": [
+      {
+        "command_sha256": "44d5670ac9994a20698b7eae69ae1983f5061a7ed29dfe9175fb82b96da6a36f",
+        "commands": 49,
+        "end": [
+          1006,
+          10,
+          21
+        ],
+        "legs": [
+          {
+            "commands": 49,
+            "local_transfers": 0,
+            "origin": 1000,
+            "planner_expanded": 113,
+            "planner_status": "REACHED",
+            "target": 1006
+          }
+        ],
+        "start": [
+          1000,
+          80,
+          80
+        ]
+      },
+      {
+        "command_sha256": "78956490ec76bd40126f75b5e24dec6e2c64160616a6b675b0650f1dc76958ca",
+        "commands": 71,
+        "end": [
+          300,
+          498,
+          168
+        ],
+        "legs": [
+          {
+            "commands": 48,
+            "local_transfers": 0,
+            "origin": 5106,
+            "planner_expanded": 60,
+            "planner_status": "REACHED",
+            "target": 5100
+          },
+          {
+            "commands": 23,
+            "local_transfers": 0,
+            "origin": 5100,
+            "planner_expanded": 42,
+            "planner_status": "REACHED",
+            "target": 300
+          }
+        ],
+        "start": [
+          5106,
+          27,
+          4
+        ]
+      },
+      {
+        "command_sha256": "818bbd5e4e69994d409f451a8d743a295484f64be1a3c6feab3b4d51bbb8db29",
+        "commands": 856,
+        "end": [
+          300,
+          383,
+          299
+        ],
+        "legs": [
+          {
+            "commands": 2,
+            "local_transfers": 0,
+            "origin": 30016,
+            "planner_expanded": 2,
+            "planner_status": "REACHED",
+            "target": 30008
+          },
+          {
+            "commands": 201,
+            "local_transfers": 0,
+            "origin": 30008,
+            "planner_expanded": 1708,
+            "planner_status": "REACHED",
+            "target": 30007
+          },
+          {
+            "commands": 9,
+            "local_transfers": 1,
+            "origin": 30007,
+            "planner_expanded": 45,
+            "planner_status": "DIRECTED_FRONTIER_EXHAUSTED",
+            "target": 30006,
+            "transfer_search_expanded": 59
+          },
+          {
+            "commands": 120,
+            "local_transfers": 0,
+            "origin": 30006,
+            "planner_expanded": 622,
+            "planner_status": "REACHED",
+            "target": 30005
+          },
+          {
+            "commands": 159,
+            "local_transfers": 0,
+            "origin": 30005,
+            "planner_expanded": 682,
+            "planner_status": "REACHED",
+            "target": 30004
+          },
+          {
+            "commands": 61,
+            "local_transfers": 0,
+            "origin": 30004,
+            "planner_expanded": 114,
+            "planner_status": "REACHED",
+            "target": 30003
+          },
+          {
+            "commands": 60,
+            "local_transfers": 0,
+            "origin": 30003,
+            "planner_expanded": 341,
+            "planner_status": "REACHED",
+            "target": 30002
+          },
+          {
+            "commands": 107,
+            "local_transfers": 0,
+            "origin": 30002,
+            "planner_expanded": 316,
+            "planner_status": "REACHED",
+            "target": 30001
+          },
+          {
+            "commands": 55,
+            "local_transfers": 0,
+            "origin": 30001,
+            "planner_expanded": 209,
+            "planner_status": "REACHED",
+            "target": 30502
+          },
+          {
+            "commands": 34,
+            "local_transfers": 0,
+            "origin": 30502,
+            "planner_expanded": 178,
+            "planner_status": "REACHED",
+            "target": 30501
+          },
+          {
+            "commands": 48,
+            "local_transfers": 0,
+            "origin": 30501,
+            "planner_expanded": 95,
+            "planner_status": "REACHED",
+            "target": 300
+          }
+        ],
+        "start": [
+          30016,
+          29,
+          97
+        ]
+      }
+    ],
+    "previous_ordinary_controls": [
+      {
+        "expanded": 151,
+        "origin": [
+          811,
+          28,
+          29
+        ],
+        "outcome": "EXHAUSTED",
+        "target": 800
+      },
+      {
+        "expanded": 151,
+        "origin": [
+          811,
+          30,
+          29
+        ],
+        "outcome": "EXHAUSTED",
+        "target": 800
+      },
+      {
+        "expanded": 153,
+        "origin": [
+          851,
+          28,
+          29
+        ],
+        "outcome": "EXHAUSTED",
+        "target": 840
+      },
+      {
+        "expanded": 153,
+        "origin": [
+          851,
+          30,
+          29
+        ],
+        "outcome": "EXHAUSTED",
+        "target": 840
+      },
+      {
+        "expanded": 9200,
+        "origin": [
+          20301,
+          18,
+          6
+        ],
+        "outcome": "EXHAUSTED",
+        "target": 20302
+      },
+      {
+        "expanded": 9199,
+        "origin": [
+          20301,
+          200,
+          37
+        ],
+        "outcome": "EXHAUSTED",
+        "target": 20302
+      },
+      {
+        "expanded": 9200,
+        "origin": [
+          20301,
+          281,
+          125
+        ],
+        "outcome": "EXHAUSTED",
+        "target": 20302
+      }
+    ],
+    "reopened_slots": 51,
+    "unique_terminal_positions": 4
+  },
+  "production_topology_changed": false,
+  "reentries": {
+    "NO_TRIGGER": 11,
+    "OTHER_DESTINATION": 2,
+    "RECIPROCAL": 38
+  },
+  "rows": [
+    {"further_commands":26,"further_lines":[418],"landing":[5576,18,60],"leave":[5576,19,60],"line":414,"next_steps":[[415,2],[418,26],[419,26],[420,27],[421,28],[422,29]],"origin":[5575,6,4],"reentry":"RECIPROCAL","reentry_position":[5575,6,4],"seed":[5575,7,4],"terminal":117,"triggered_line":415},
+    {"further_commands":28,"further_lines":[414,418],"landing":[5575,6,4],"leave":[5575,7,4],"line":415,"next_steps":[[414,2]],"origin":[5576,18,60],"reentry":"RECIPROCAL","reentry_position":[5576,18,60],"seed":[5576,19,60],"terminal":117,"triggered_line":414},
+    {"further_commands":28,"further_lines":[414,418],"landing":[5575,6,4],"leave":[5575,7,4],"line":416,"next_steps":[[414,2]],"origin":[5582,18,60],"reentry":"OTHER_DESTINATION","reentry_position":[5576,18,60],"seed":[5582,19,60],"terminal":117,"triggered_line":414},
+    {"further_commands":28,"further_lines":[414,418],"landing":[5575,6,4],"leave":[5575,7,4],"line":417,"next_steps":[[414,2]],"origin":[5580,18,60],"reentry":"OTHER_DESTINATION","reentry_position":[5576,18,60],"seed":[5580,19,60],"terminal":117,"triggered_line":414},
+    {"further_commands":0,"further_lines":[],"landing":[117,180,99],"leave":[117,180,98],"line":418,"next_steps":[],"origin":[5576,26,85],"reentry":"NO_TRIGGER","reentry_position":[117,180,99],"seed":[5576,25,85],"terminal":117,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[117,180,99],"leave":[117,180,98],"line":419,"next_steps":[],"origin":[5576,26,86],"reentry":"NO_TRIGGER","reentry_position":[117,180,99],"seed":[5576,25,86],"terminal":117,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[117,180,99],"leave":[117,180,98],"line":420,"next_steps":[],"origin":[5576,26,87],"reentry":"NO_TRIGGER","reentry_position":[117,180,99],"seed":[5576,25,87],"terminal":117,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[117,180,99],"leave":[117,180,98],"line":421,"next_steps":[],"origin":[5576,26,88],"reentry":"NO_TRIGGER","reentry_position":[117,180,99],"seed":[5576,25,88],"terminal":117,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[117,180,99],"leave":[117,180,98],"line":422,"next_steps":[],"origin":[5576,26,89],"reentry":"NO_TRIGGER","reentry_position":[117,180,99],"seed":[5576,25,89],"terminal":117,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[1000,80,80],"leave":[1000,81,80],"line":2935,"next_steps":[],"origin":[148,8,17],"reentry":"NO_TRIGGER","reentry_position":[1000,80,80],"seed":[148,7,17],"terminal":1000,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[1000,80,80],"leave":[1000,81,80],"line":2936,"next_steps":[],"origin":[148,9,17],"reentry":"NO_TRIGGER","reentry_position":[1000,80,80],"seed":[148,10,17],"terminal":1000,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[5106,27,4],"leave":[5106,28,4],"line":2937,"next_steps":[],"origin":[9355,0,6],"reentry":"NO_TRIGGER","reentry_position":[5106,27,4],"seed":[9355,1,6],"terminal":5106,"triggered_line":null},
+    {"further_commands":0,"further_lines":[],"landing":[5106,27,4],"leave":[5106,28,4],"line":2938,"next_steps":[],"origin":[9357,0,6],"reentry":"NO_TRIGGER","reentry_position":[5106,27,4],"seed":[9357,1,6],"terminal":5106,"triggered_line":null},
+    {"further_commands":22,"further_lines":[2938],"landing":[9357,22,5],"leave":[9357,23,5],"line":2939,"next_steps":[[2938,22]],"origin":[9356,7,24],"reentry":"NO_TRIGGER","reentry_position":[9357,22,5],"seed":[9356,7,23],"terminal":5106,"triggered_line":null},
+    {"further_commands":28,"further_lines":[2947,2949,2974,2944],"landing":[30022,29,7],"leave":[30022,30,7],"line":2943,"next_steps":[[2946,2],[2947,5],[2948,5]],"origin":[30026,25,22],"reentry":"RECIPROCAL","reentry_position":[30026,25,22],"seed":[30026,25,23],"terminal":30016,"triggered_line":2946},
+    {"further_commands":0,"further_lines":[],"landing":[30016,29,97],"leave":[30016,29,98],"line":2944,"next_steps":[],"origin":[30026,25,7],"reentry":"NO_TRIGGER","reentry_position":[30016,29,97],"seed":[30026,25,8],"terminal":30016,"triggered_line":null},
+    {"further_commands":38,"further_lines":[2978,2974,2944],"landing":[30025,16,7],"leave":[30025,16,8],"line":2945,"next_steps":[[2976,8],[2977,2],[2978,17]],"origin":[30026,24,17],"reentry":"RECIPROCAL","reentry_position":[30026,24,17],"seed":[30026,25,17],"terminal":30016,"triggered_line":2977},
+    {"further_commands":43,"further_lines":[2945,2978,2974,2944],"landing":[30026,25,22],"leave":[30026,25,23],"line":2946,"next_steps":[[2943,2],[2945,5]],"origin":[30022,29,7],"reentry":"RECIPROCAL","reentry_position":[30022,29,7],"seed":[30022,30,7],"terminal":30016,"triggered_line":2943},
+    {"further_commands":23,"further_lines":[2949,2974,2944],"landing":[30022,13,25],"leave":[30022,14,25],"line":2947,"next_steps":[[2949,6],[2950,2],[2951,8]],"origin":[30022,34,9],"reentry":"RECIPROCAL","reentry_position":[30022,34,9],"seed":[30022,34,10],"terminal":30016,"triggered_line":2950},
+    {"further_commands":59,"further_lines":[2971,2978,2974,2944],"landing":[30025,44,34],"leave":[30025,45,34],"line":2948,"next_steps":[[2969,6],[2970,2],[2971,29],[2972,33]],"origin":[30022,24,8],"reentry":"RECIPROCAL","reentry_position":[30022,24,8],"seed":[30022,25,8],"terminal":30016,"triggered_line":2970},
+    {"further_commands":17,"further_lines":[2974,2944],"landing":[30025,35,14],"leave":[30025,35,15],"line":2949,"next_steps":[[2973,2],[2974,12],[2975,28]],"origin":[30022,18,24],"reentry":"RECIPROCAL","reentry_position":[30022,18,24],"seed":[30022,19,24],"terminal":30016,"triggered_line":2973},
+    {"further_commands":25,"further_lines":[2947,2949,2974,2944],"landing":[30022,34,9],"leave":[30022,34,10],"line":2950,"next_steps":[[2946,5],[2947,2],[2948,10]],"origin":[30022,13,25],"reentry":"RECIPROCAL","reentry_position":[30022,13,25],"seed":[30022,14,25],"terminal":30016,"triggered_line":2947},
+    {"further_commands":27,"further_lines":[2963,2949,2974,2944],"landing":[30024,44,14],"leave":[30024,44,15],"line":2951,"next_steps":[[2963,2],[2964,23],[2965,28],[2968,53]],"origin":[30022,21,32],"reentry":"RECIPROCAL","reentry_position":[30022,21,32],"seed":[30022,21,33],"terminal":30016,"triggered_line":2963},
+    {"further_commands":127,"further_lines":[2958,2963,2949,2974,2944],"landing":[30023,10,6],"leave":[30023,11,6],"line":2952,"next_steps":[[2956,2],[2957,22],[2958,49]],"origin":[30022,45,11],"reentry":"RECIPROCAL","reentry_position":[30022,45,11],"seed":[30022,45,12],"terminal":30016,"triggered_line":2956},
+    {"further_commands":78,"further_lines":[2959,2955,2963,2949,2974,2944],"landing":[30023,22,4],"leave":[30023,22,5],"line":2953,"next_steps":[[2959,2],[2960,45]],"origin":[30022,41,24],"reentry":"RECIPROCAL","reentry_position":[30022,41,24],"seed":[30022,42,24],"terminal":30016,"triggered_line":2959},
+    {"further_commands":105,"further_lines":[2958,2963,2949,2974,2944],"landing":[30023,11,28],"leave":[30023,11,29],"line":2954,"next_steps":[[2956,22],[2957,2],[2958,27]],"origin":[30022,44,30],"reentry":"RECIPROCAL","reentry_position":[30022,44,30],"seed":[30022,44,31],"terminal":30016,"triggered_line":2957},
+    {"further_commands":48,"further_lines":[2963,2949,2974,2944],"landing":[30024,44,37],"leave":[30024,44,38],"line":2955,"next_steps":[[2963,23],[2964,2],[2965,26],[2968,51]],"origin":[30022,44,45],"reentry":"RECIPROCAL","reentry_position":[30022,44,45],"seed":[30022,43,45],"terminal":30016,"triggered_line":2964},
+    {"further_commands":129,"further_lines":[2952,2958,2963,2949,2974,2944],"landing":[30022,45,11],"leave":[30022,45,12],"line":2956,"next_steps":[[2952,2]],"origin":[30023,10,6],"reentry":"RECIPROCAL","reentry_position":[30023,10,6],"seed":[30023,11,6],"terminal":30016,"triggered_line":2952},
+    {"further_commands":70,"further_lines":[2955,2963,2949,2974,2944],"landing":[30022,44,30],"leave":[30022,44,31],"line":2957,"next_steps":[[2953,6],[2954,2],[2955,22]],"origin":[30023,11,28],"reentry":"RECIPROCAL","reentry_position":[30023,11,28],"seed":[30023,11,29],"terminal":30016,"triggered_line":2954},
+    {"further_commands":78,"further_lines":[2963,2949,2974,2944],"landing":[30024,10,37],"leave":[30024,10,38],"line":2958,"next_steps":[[2963,53],[2964,51],[2965,30],[2968,2]],"origin":[30023,26,45],"reentry":"RECIPROCAL","reentry_position":[30023,26,45],"seed":[30023,26,46],"terminal":30016,"triggered_line":2968},
+    {"further_commands":76,"further_lines":[2955,2963,2949,2974,2944],"landing":[30022,41,24],"leave":[30022,42,24],"line":2959,"next_steps":[[2953,2],[2954,6],[2955,28]],"origin":[30023,22,4],"reentry":"RECIPROCAL","reentry_position":[30023,22,4],"seed":[30023,22,5],"terminal":30016,"triggered_line":2953},
+    {"further_commands":75,"further_lines":[2962,2971,2978,2974,2944],"landing":[30023,34,14],"leave":[30023,34,15],"line":2960,"next_steps":[[2961,2],[2962,15]],"origin":[30023,42,41],"reentry":"RECIPROCAL","reentry_position":[30023,42,41],"seed":[30023,43,41],"terminal":30016,"triggered_line":2961},
+    {"further_commands":121,"further_lines":[2959,2955,2963,2949,2974,2944],"landing":[30023,42,41],"leave":[30023,43,41],"line":2961,"next_steps":[[2959,45],[2960,2]],"origin":[30023,34,14],"reentry":"RECIPROCAL","reentry_position":[30023,34,14],"seed":[30023,34,15],"terminal":30016,"triggered_line":2960},
+    {"further_commands":60,"further_lines":[2971,2978,2974,2944],"landing":[30025,45,40],"leave":[30025,45,41],"line":2962,"next_steps":[[2969,2],[2970,6],[2971,30],[2972,34]],"origin":[30023,44,26],"reentry":"RECIPROCAL","reentry_position":[30023,44,26],"seed":[30023,44,27],"terminal":30016,"triggered_line":2969},
+    {"further_commands":25,"further_lines":[2949,2974,2944],"landing":[30022,21,32],"leave":[30022,21,33],"line":2963,"next_steps":[[2949,8],[2950,8],[2951,2]],"origin":[30024,44,14],"reentry":"RECIPROCAL","reentry_position":[30024,44,14],"seed":[30024,44,15],"terminal":30016,"triggered_line":2951},
+    {"further_commands":50,"further_lines":[2955,2963,2949,2974,2944],"landing":[30022,44,45],"leave":[30022,43,45],"line":2964,"next_steps":[[2953,28],[2954,22],[2955,2]],"origin":[30024,44,37],"reentry":"RECIPROCAL","reentry_position":[30024,44,37],"seed":[30024,44,38],"terminal":30016,"triggered_line":2955},
+    {"further_commands":55,"further_lines":[2966,2963,2949,2974,2944],"landing":[30024,19,7],"leave":[30024,18,7],"line":2965,"next_steps":[[2966,2],[2967,8]],"origin":[30024,26,22],"reentry":"RECIPROCAL","reentry_position":[30024,26,22],"seed":[30024,27,22],"terminal":30016,"triggered_line":2966},
+    {"further_commands":53,"further_lines":[2963,2949,2974,2944],"landing":[30024,26,22],"leave":[30024,27,22],"line":2966,"next_steps":[[2963,28],[2964,26],[2965,2],[2968,30]],"origin":[30024,19,7],"reentry":"RECIPROCAL","reentry_position":[30024,19,7],"seed":[30024,18,7],"terminal":30016,"triggered_line":2965},
+    {"further_commands":34,"further_lines":[2971,2978,2974,2944],"landing":[30025,44,6],"leave":[30025,45,6],"line":2967,"next_steps":[[2969,34],[2970,33],[2971,4],[2972,2]],"origin":[30024,11,4],"reentry":"RECIPROCAL","reentry_position":[30024,11,4],"seed":[30024,12,4],"terminal":30016,"triggered_line":2972},
+    {"further_commands":80,"further_lines":[2958,2963,2949,2974,2944],"landing":[30023,26,45],"leave":[30023,26,46],"line":2968,"next_steps":[[2956,49],[2957,27],[2958,2]],"origin":[30024,10,37],"reentry":"RECIPROCAL","reentry_position":[30024,10,37],"seed":[30024,10,38],"terminal":30016,"triggered_line":2958},
+    {"further_commands":62,"further_lines":[2962,2971,2978,2974,2944],"landing":[30023,44,26],"leave":[30023,44,27],"line":2969,"next_steps":[[2961,15],[2962,2]],"origin":[30025,45,40],"reentry":"RECIPROCAL","reentry_position":[30025,45,40],"seed":[30025,45,41],"terminal":30016,"triggered_line":2962},
+    {"further_commands":33,"further_lines":[2947,2949,2974,2944],"landing":[30022,24,8],"leave":[30022,25,8],"line":2970,"next_steps":[[2946,5],[2947,10],[2948,2]],"origin":[30025,44,34],"reentry":"RECIPROCAL","reentry_position":[30025,44,34],"seed":[30025,45,34],"terminal":30016,"triggered_line":2948},
+    {"further_commands":30,"further_lines":[2978,2974,2944],"landing":[30025,13,14],"leave":[30025,13,15],"line":2971,"next_steps":[[2976,2],[2977,8],[2978,9]],"origin":[30025,45,10],"reentry":"RECIPROCAL","reentry_position":[30025,45,10],"seed":[30025,45,11],"terminal":30016,"triggered_line":2976},
+    {"further_commands":61,"further_lines":[2966,2963,2949,2974,2944],"landing":[30024,11,4],"leave":[30024,12,4],"line":2972,"next_steps":[[2966,8],[2967,2]],"origin":[30025,44,6],"reentry":"RECIPROCAL","reentry_position":[30025,44,6],"seed":[30025,45,6],"terminal":30016,"triggered_line":2967},
+    {"further_commands":19,"further_lines":[2949,2974,2944],"landing":[30022,18,24],"leave":[30022,19,24],"line":2973,"next_steps":[[2949,2],[2950,6],[2951,8]],"origin":[30025,35,14],"reentry":"RECIPROCAL","reentry_position":[30025,35,14],"seed":[30025,35,15],"terminal":30016,"triggered_line":2949},
+    {"further_commands":5,"further_lines":[2944],"landing":[30026,20,4],"leave":[30026,21,4],"line":2974,"next_steps":[[2944,5],[2979,2]],"origin":[30025,28,26],"reentry":"RECIPROCAL","reentry_position":[30025,28,26],"seed":[30025,28,27],"terminal":30016,"triggered_line":2979},
+    {"further_commands":23,"further_lines":[2978,2974,2944],"landing":[30025,15,23],"leave":[30025,14,23],"line":2975,"next_steps":[[2976,9],[2977,17],[2978,2]],"origin":[30025,12,37],"reentry":"RECIPROCAL","reentry_position":[30025,12,37],"seed":[30025,13,37],"terminal":30016,"triggered_line":2978},
+    {"further_commands":32,"further_lines":[2971,2978,2974,2944],"landing":[30025,45,10],"leave":[30025,45,11],"line":2976,"next_steps":[[2969,30],[2970,29],[2971,2],[2972,4]],"origin":[30025,13,14],"reentry":"RECIPROCAL","reentry_position":[30025,13,14],"seed":[30025,13,15],"terminal":30016,"triggered_line":2971},
+    {"further_commands":40,"further_lines":[2945,2978,2974,2944],"landing":[30026,24,17],"leave":[30026,25,17],"line":2977,"next_steps":[[2943,5],[2945,2]],"origin":[30025,16,7],"reentry":"RECIPROCAL","reentry_position":[30025,16,7],"seed":[30025,16,8],"terminal":30016,"triggered_line":2945},
+    {"further_commands":21,"further_lines":[2974,2944],"landing":[30025,12,37],"leave":[30025,13,37],"line":2978,"next_steps":[[2973,28],[2974,16],[2975,2]],"origin":[30025,15,23],"reentry":"RECIPROCAL","reentry_position":[30025,15,23],"seed":[30025,14,23],"terminal":30016,"triggered_line":2975},
+    {"further_commands":7,"further_lines":[2974,2944],"landing":[30025,28,26],"leave":[30025,28,27],"line":2979,"next_steps":[[2973,12],[2974,2],[2975,16]],"origin":[30026,20,4],"reentry":"RECIPROCAL","reentry_position":[30026,20,4],"seed":[30026,21,4],"terminal":30016,"triggered_line":2974}
+  ],
+  "runtime_sha256": "9f2d8fe99cddf7c6b1906c01b38ec1882076ffb0ed3ca9ef97ed324ba8140dec",
+  "same_floor": 10,
+  "schema": "stoneage.map-world.preserved-corridors.r1",
+  "synthetic_test_origins": true,
+  "temporary_saves_only": true,
+  "terminal_counts": {
+    "1000": 2,
+    "117": 9,
+    "30016": 37,
+    "5106": 3
+  },
+  "test_only_edges": 56,
+  "tested": 51
+}
