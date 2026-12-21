@@ -3,6 +3,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_original_117_fee_execution.py'
       - 'tools/stoneage_map_world_original_117_fee_probe.py'
       - 'tests/test_stoneage_map_world_original_117_fee_probe.py'
       - 'tools/stoneage_map_world_gate_item_sources.py'
@@ -111,3 +112,5 @@ jobs:
           python -m tools.stoneage_map_world_gate_item_sources --npc-dir "$N" --setup "$C"
 
           python -m tools.stoneage_map_world_original_117_fee_probe --npc-dir "$N" --exe "$E"
+
+          python -m tools.stoneage_map_world_original_117_fee_execution --exe "$E"
