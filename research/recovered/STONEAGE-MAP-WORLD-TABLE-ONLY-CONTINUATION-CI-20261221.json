@@ -1,0 +1,362 @@
+{
+  "schema": "stoneage.map-world.table-only-continuation-ci.r1",
+  "head": "893008e237e7d8184486afa5ebc99c18ff28939d",
+  "run_id": 50733461190,
+  "job_id": 156552443463,
+  "result": {
+    "accepted_replay_equal": true,
+    "legitimate_ingress_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "reached": 6,
+    "rows": [
+      {
+        "arrival": [
+          4036,
+          4,
+          11
+        ],
+        "continuation": {
+          "command_sha256": "7294e73c76db4d660f3b733109ae04a8c28bc58bddc6aadaedde8977debf57ee",
+          "commands": 767,
+          "end": [
+            400,
+            33,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 1,
+              "local_transfers": 0,
+              "origin": 4036,
+              "planner_expanded": 1,
+              "planner_status": "REACHED",
+              "target": 4030
+            },
+            {
+              "commands": 58,
+              "local_transfers": 0,
+              "origin": 4030,
+              "planner_expanded": 186,
+              "planner_status": "REACHED",
+              "target": 200
+            },
+            {
+              "commands": 554,
+              "local_transfers": 0,
+              "origin": 200,
+              "planner_expanded": 8404,
+              "planner_status": "REACHED",
+              "target": 31501
+            },
+            {
+              "commands": 125,
+              "local_transfers": 0,
+              "origin": 31501,
+              "planner_expanded": 298,
+              "planner_status": "REACHED",
+              "target": 40
+            },
+            {
+              "commands": 16,
+              "local_transfers": 0,
+              "origin": 40,
+              "planner_expanded": 21,
+              "planner_status": "REACHED",
+              "target": 6000
+            },
+            {
+              "commands": 13,
+              "local_transfers": 0,
+              "origin": 6000,
+              "planner_expanded": 13,
+              "planner_status": "REACHED",
+              "target": 400
+            }
+          ],
+          "start": [
+            4036,
+            4,
+            11
+          ]
+        },
+        "line": 537,
+        "status": "REACHED",
+        "target": 400
+      },
+      {
+        "arrival": [
+          4036,
+          5,
+          11
+        ],
+        "continuation": {
+          "command_sha256": "19b368ab0387f09d5decc0f93fd23ce547015b3a65b7d105f6318d27fa331a89",
+          "commands": 759,
+          "end": [
+            400,
+            33,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 1,
+              "local_transfers": 0,
+              "origin": 4036,
+              "planner_expanded": 1,
+              "planner_status": "REACHED",
+              "target": 4030
+            },
+            {
+              "commands": 50,
+              "local_transfers": 0,
+              "origin": 4030,
+              "planner_expanded": 197,
+              "planner_status": "REACHED",
+              "target": 200
+            },
+            {
+              "commands": 554,
+              "local_transfers": 0,
+              "origin": 200,
+              "planner_expanded": 8404,
+              "planner_status": "REACHED",
+              "target": 31501
+            },
+            {
+              "commands": 125,
+              "local_transfers": 0,
+              "origin": 31501,
+              "planner_expanded": 298,
+              "planner_status": "REACHED",
+              "target": 40
+            },
+            {
+              "commands": 16,
+              "local_transfers": 0,
+              "origin": 40,
+              "planner_expanded": 21,
+              "planner_status": "REACHED",
+              "target": 6000
+            },
+            {
+              "commands": 13,
+              "local_transfers": 0,
+              "origin": 6000,
+              "planner_expanded": 13,
+              "planner_status": "REACHED",
+              "target": 400
+            }
+          ],
+          "start": [
+            4036,
+            5,
+            11
+          ]
+        },
+        "line": 538,
+        "status": "REACHED",
+        "target": 400
+      },
+      {
+        "arrival": [
+          200,
+          612,
+          480
+        ],
+        "continuation": {
+          "commands": 0,
+          "end": [
+            200,
+            612,
+            480
+          ],
+          "legs": [],
+          "start": [
+            200,
+            612,
+            480
+          ]
+        },
+        "line": 1661,
+        "status": "REACHED",
+        "target": 200
+      },
+      {
+        "arrival": [
+          200,
+          612,
+          480
+        ],
+        "continuation": {
+          "commands": 0,
+          "end": [
+            200,
+            612,
+            480
+          ],
+          "legs": [],
+          "start": [
+            200,
+            612,
+            480
+          ]
+        },
+        "line": 1662,
+        "status": "REACHED",
+        "target": 200
+      },
+      {
+        "arrival": [
+          3038,
+          0,
+          5
+        ],
+        "continuation": {
+          "command_sha256": "ca1b07ca4f549d56174c433c42e8a252c253e47cb807b8e80a845a966e3f9382",
+          "commands": 415,
+          "end": [
+            400,
+            33,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 1,
+              "local_transfers": 0,
+              "origin": 3038,
+              "planner_expanded": 1,
+              "planner_status": "REACHED",
+              "target": 3030
+            },
+            {
+              "commands": 22,
+              "local_transfers": 0,
+              "origin": 3030,
+              "planner_expanded": 45,
+              "planner_status": "REACHED",
+              "target": 200
+            },
+            {
+              "commands": 238,
+              "local_transfers": 0,
+              "origin": 200,
+              "planner_expanded": 486,
+              "planner_status": "REACHED",
+              "target": 31501
+            },
+            {
+              "commands": 125,
+              "local_transfers": 0,
+              "origin": 31501,
+              "planner_expanded": 298,
+              "planner_status": "REACHED",
+              "target": 40
+            },
+            {
+              "commands": 16,
+              "local_transfers": 0,
+              "origin": 40,
+              "planner_expanded": 21,
+              "planner_status": "REACHED",
+              "target": 6000
+            },
+            {
+              "commands": 13,
+              "local_transfers": 0,
+              "origin": 6000,
+              "planner_expanded": 13,
+              "planner_status": "REACHED",
+              "target": 400
+            }
+          ],
+          "start": [
+            3038,
+            0,
+            5
+          ]
+        },
+        "line": 2940,
+        "status": "REACHED",
+        "target": 400
+      },
+      {
+        "arrival": [
+          3038,
+          0,
+          6
+        ],
+        "continuation": {
+          "command_sha256": "d2a9832f4bbd5900181769944ca2bdde6d5c2f9c9d330dce505895d55522226b",
+          "commands": 416,
+          "end": [
+            400,
+            33,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 1,
+              "local_transfers": 0,
+              "origin": 3038,
+              "planner_expanded": 1,
+              "planner_status": "REACHED",
+              "target": 3030
+            },
+            {
+              "commands": 23,
+              "local_transfers": 0,
+              "origin": 3030,
+              "planner_expanded": 47,
+              "planner_status": "REACHED",
+              "target": 200
+            },
+            {
+              "commands": 238,
+              "local_transfers": 0,
+              "origin": 200,
+              "planner_expanded": 486,
+              "planner_status": "REACHED",
+              "target": 31501
+            },
+            {
+              "commands": 125,
+              "local_transfers": 0,
+              "origin": 31501,
+              "planner_expanded": 298,
+              "planner_status": "REACHED",
+              "target": 40
+            },
+            {
+              "commands": 16,
+              "local_transfers": 0,
+              "origin": 40,
+              "planner_expanded": 21,
+              "planner_status": "REACHED",
+              "target": 6000
+            },
+            {
+              "commands": 13,
+              "local_transfers": 0,
+              "origin": 6000,
+              "planner_expanded": 13,
+              "planner_status": "REACHED",
+              "target": 400
+            }
+          ],
+          "start": [
+            3038,
+            0,
+            6
+          ]
+        },
+        "line": 2941,
+        "status": "REACHED",
+        "target": 400
+      }
+    ],
+    "schema": "stoneage.map-world.table-only-continuation.r1",
+    "synthetic_initial_placement": true,
+    "temporary_saves_only": true
+  }
+}
