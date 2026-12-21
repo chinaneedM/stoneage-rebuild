@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_original_117_fee_probe.py'
+      - 'tests/test_stoneage_map_world_original_117_fee_probe.py'
       - 'tools/stoneage_map_world_gate_item_sources.py'
       - 'tests/test_stoneage_map_world_gate_item_sources.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-FACING-PROBE-CI-20261220.json'
@@ -31,6 +33,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 unicorn==2.1.4
       - run: python -m unittest tests.test_stoneage_map_world_warpman_money_screen tests.test_stoneage_map_world_chatroom_native_screen tests.test_stoneage_map_world_gate_facing_replay tests.test_stoneage_map_world_gate_item_sources
+      - run: python -m unittest tests.test_stoneage_map_world_original_117_fee_probe
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
@@ -106,3 +109,5 @@ jobs:
           print("Verified both callers and seven walked positions against the complete #1094 result")
           PY_CHECK
           python -m tools.stoneage_map_world_gate_item_sources --npc-dir "$N" --setup "$C"
+
+          python -m tools.stoneage_map_world_original_117_fee_probe --npc-dir "$N" --exe "$E"
