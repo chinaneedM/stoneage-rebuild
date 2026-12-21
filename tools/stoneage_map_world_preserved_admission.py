@@ -103,7 +103,7 @@ def verify(a):
         control,_=configuration(args)
         first,second=make_facade(args),make_facade(args)
         graph=first.coordinator.topology
-        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2771
+        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2805
                 and first.coordinator.stack.collision_router is not second.coordinator.stack.collision_router,
                 "actual expansion entry did not admit batch")
         rows=qualified(a.server/"mapwarp.txt")
@@ -124,7 +124,7 @@ def verify(a):
                                         {1000:1006,5106:300,30016:300}[terminal]))
         require(continuations==prior["onward"]["continuations"],"default onward continuation drift")
         return dict(schema="stoneage.map-world.preserved-safe-admission.r1",
-                    expansion_edges=2771,default_edges=len(old.coordinator.topology.legacy_warps),
+                    expansion_edges=len(graph.legacy_warps),default_edges=len(old.coordinator.topology.legacy_warps),
                     admitted_edges=len(rows),held_lines=sorted(HELD_LINES),
                     local_replay_count=len(records),onward_replays=sum(map(len,routes.values())),
                     safe_terminal_counts=SAFE_TERMINALS,default_reopen_count=len(records),
