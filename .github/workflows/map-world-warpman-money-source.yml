@@ -3,6 +3,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_10202_gate_replay.py'
       - 'tools/stoneage_map_world_10202_predicate.py'
       - 'tests/test_stoneage_map_world_10202_predicate.py'
       - 'tools/stoneage_map_world_original_117_fee_handoff.py'

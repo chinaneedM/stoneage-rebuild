@@ -7,7 +7,6 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
 import subprocess
 
 from tools.stoneage_map_world_10202_access import GATES, inspect as sources
@@ -23,6 +22,17 @@ SELECT = "_NPC_WarpMan_selectWindow"
 CALLBACK = "_NPC_WarpManWindowTalked"
 FOCUS = {PASS, SELECT, CALLBACK, "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck",
          "_NPC_ActionLevelCheck", "_NPC_ActionItemCheck", "_NPC_ActionBigSmallLastCheck"}
+
+
+# Captured from the exact preservation input by run 50882641066, job 157057959535.
+PREDICATES = {
+    "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+    "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+    "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+    "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+    "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+    "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038",
+}
 
 
 def gate_fields(data):
@@ -62,25 +72,12 @@ def inventory(functions):
         ins = fn["instructions"]
         require(name not in records and len(ins) == len(dict(ins)) and ins[0][0] == fn["va"],
                 "ambiguous condition function")
-        calls, indirect, selected = [], [], []
-        for i, (pc, op) in enumerate(ins):
-            if not op.startswith("call"):
-                continue
-            m = DIRECT.fullmatch(op)
-            if not m:
-                indirect.append(pc)
-                continue
-            calls.append([pc, m[2]])
-            if (name == PASS and not selected and "getStringFromIndex" in m[2]) or (
-                    name in ("_NPC_ActionItemCheck", "_NPC_ActionLevelCheck")
-                    and re.search("getInt|ItemIndex|CHECKINDEX", m[2], re.I)):
-                # Retain only small integer operands used for field/slot arguments.
-                values = [int(n, 16) for _, s in ins[max(0, i-9):i]
-                          for n in re.findall(r",0x([0-9a-f]+)$", s) if int(n, 16) <= 1024]
-                selected.append([pc, m[2], values])
-        records[name] = dict(entry=fn["va"], count=len(ins), calls=calls, indirect=indirect,
-                             nearby_small_immediates=selected,
-                             sha256=sha256(json.dumps(ins, separators=(",", ":")).encode()).hexdigest())
+        digest = sha256(json.dumps(ins, separators=(",", ":")).encode()).hexdigest()
+        calls = [[a, DIRECT.fullmatch(op)[2]] for a, op in ins if op.startswith("call")]
+        if name in PREDICATES:
+            require(digest == PREDICATES[name], "predicate fingerprint drift")
+        records[name] = dict(sha256=digest, calls=calls)
+    require(FOCUS == records.keys(), "incomplete call inventory")
     require({PASS, SELECT, CALLBACK} <= records.keys() and [0x4a55b2, PASS] in records[SELECT]["calls"],
             "FREE caller changed")
     return records
@@ -92,9 +89,15 @@ def verify(exe, npc):
     listing = subprocess.check_output(["objdump", "-d", "-Mintel", "--no-show-raw-insn", str(exe)],
                                       text=True, errors="replace", timeout=60)
     functions = parse_disassembly(listing)
-    return dict(schema="stoneage.map-world.10202-gate-static.r1", exe_sha256=EXE_EXPECTED_SHA,
-                fields=inputs(npc), functions=inventory(functions), native_process=False,
-                item_deletion_verified=False, predicate_executed=False, new_active_edges=0)
+    from tools.stoneage_map_world_10202_gate_replay import replay
+    fields = inputs(npc)
+    records = inventory(functions)
+    scripts = [(row["site"], merge_file(npc / gate[0])) for row, gate in zip(fields, GATES, strict=True)]
+    rows = replay(raw, functions, scripts)
+    return dict(schema="stoneage.map-world.10202-condition.r1", exe_sha256=EXE_EXPECTED_SHA,
+                fields=fields, fingerprints={k: v["sha256"] for k, v in records.items()},
+                rows=rows, native_process=False, window_sent=False, item_deletion_verified=False,
+                real_actor=False, callback_executed=False, new_active_edges=0)
 
 
 if __name__ == "__main__":

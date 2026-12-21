@@ -1,0 +1,176 @@
+"""Bounded, in-memory PC checks for 10202. No live character, server or network.
+
+Run the original predicate and the caller's response branch. Supply synthetic
+actor fields, string primitives and a recording work-state interface. Stop at
+the first window request before any message or callback can run.
+"""
+import struct
+from collections import Counter
+
+from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
+from tools.stoneage_map_world_10202_predicate import PASS, SELECT, require
+from tools.stoneage_map_world_priority_warpman import key_fields
+
+NPC, PERSON, FD = 17, 29, 31
+START, RETURN = 0x4a5576, 0x4a55b7
+# All non-code buffers are copied to a new synthetic frame before each case.
+SCRATCH = 0x20000000
+FRAME = SCRATCH + 65536
+STACK = FRAME - 0x5000
+BUF = FRAME - 0x3018
+
+
+def split_one(value, delimiter, index):
+    require(delimiter in (b",", b"&", b"=", b">") and 1 <= index <= 3, "unexpected token")
+    parts = value.split(delimiter)
+    return parts[index-1] if index <= len(parts) else None
+
+
+def replay(raw, functions, scripts):
+    from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_PROT_READ, UC_PROT_EXEC, UC_PROT_WRITE
+    from unicorn.x86_const import (
+        UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP, UC_X86_REG_EIP,
+    )
+
+    base, pieces = sections(raw)
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    size = max(rva + length for _, rva, length, _, _ in pieces)
+    cpu.mem_map(base, (size + 4095) & ~4095, UC_PROT_READ | UC_PROT_EXEC)
+    for _, rva, length, offset, _ in pieces:
+        if length:
+            cpu.mem_write(base + rva, raw[offset:offset+length])
+    cpu.mem_map(SCRATCH, 0x11000, UC_PROT_READ | UC_PROT_WRITE)
+    context = cpu.context_save()
+    names = {f["va"]: f["symbol"] for f in functions}
+    predicates = {PASS, "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck",
+                  "_NPC_ActionItemCheck", "_NPC_ActionLevelCheck", "_NPC_ActionBigSmallLastCheck"}
+    allowed = {pc for fn in functions if fn["symbol"] in predicates | {SELECT}
+               for pc, _ in fn["instructions"]}
+    state = {}
+
+    def string(p):
+        require(base <= p < base+size or SCRATCH <= p < FRAME, "unexpected string pointer")
+        data = bytes(cpu.mem_read(p, 1024))
+        require(b"\0" in data, "unbounded string")
+        return data.partition(b"\0")[0]
+
+    def copy(p, value, capacity):
+        require(SCRATCH <= p < FRAME and len(value) < capacity and p+len(value) < FRAME,
+                "unexpected buffer")
+        cpu.mem_write(p, value+b"\0")
+
+    def word(p, value):
+        cpu.mem_write(p, struct.pack("<I", value))
+
+    def visit(uc, pc, size, user):
+        if pc in (0x4a5b7c, 0x4a5cfd):
+            state["minus_test"] = True
+        if pc == RETURN:
+            state["passed"] = uc.reg_read(UC_X86_REG_EAX)
+        name = names.get(pc)
+        if pc in allowed:
+            if name in predicates:
+                state["visited"].append(name)
+            return
+        sp = uc.reg_read(UC_X86_REG_ESP)
+        ret, a, b, c, d, e, f, g = struct.unpack("<8I", uc.mem_read(sp, 32))
+        require(ret in allowed, f"out of scope {name or hex(pc)} at {ret:x}")
+        state["hooks"][name] += 1
+        if name == "_NPC_Util_GetStrFromStrWithDelim":
+            key = string(b).lower()
+            require(a == BUF and key in (b"free", b"money", b"freemsg", b"paymsg"), "field scope")
+            state["fields"].append(key.decode("ascii"))
+            copy(c, state["fields_in"][key], d)
+            result = c
+        elif name == "_getStringFromIndexWithDelim_body":
+            part = split_one(string(a), string(b), c)
+            copy(d, part or b"", e)
+            result = int(part is not None)
+        elif name in ("_strstr", "_strchr"):
+            offset = string(a).find(string(b) if name == "_strstr" else bytes([b]))
+            result = 0 if offset < 0 else a + offset
+        elif name == "_strcmp":
+            left, right = string(a), string(b)
+            result = int(left > right) - int(left < right)
+        elif name == "_atoi":
+            result = int(string(a))
+        elif name == "_strcpy":
+            copy(a, string(b), 1024)
+            result = a
+        elif name == "_CHAR_getInt":
+            require(a == PERSON and b in (4, 8), f"actor field {a} {b}")
+            state["reads"].append(b)
+            result = state["level"] if b == 8 else 10202
+        elif name == "__CHAR_getItemIndex":
+            require(c == PERSON and d < 128, f"unexpected actor or slot {c} {d}")
+            state["slots"].append(d)
+            result = 1000+d if d in state["items"] else -1
+        elif name == "__ITEM_CHECKINDEX":
+            require(c == 0xffffffff or c-1000 in state["items"], "unexpected item handle")
+            result = int(c != 0xffffffff)
+        elif name == "__ITEM_getInt":
+            require(c-1000 in state["items"] and d == 0, f"unexpected item read {c} {d}")
+            state["item_reads"].append(c-1000)
+            result = state["items"][c-1000]
+        elif name == "__CHAR_setWorkInt":
+            require(c in (PERSON, NPC), "unexpected work write")
+            state["work"].append([c, d, e if e < 0x80000000 else e-0x100000000])
+            result = 1
+        elif name == "__CHAR_getWorkInt":
+            require(c == NPC and d == 0x46, f"unexpected work read {c} {d}")
+            result = 77
+        elif name in ("_CONNECT_set_pass", "_CONNECT_set_first_warp"):
+            require(a == FD, "fixture connection changed")
+            state["flags"].append([name, b])
+            result = 1
+        elif name == "_lssproto_WN_send":
+            require(a == FD and e == 77, f"unexpected window owner {a} {e}")
+            state["window"] = [b, c, d]
+            uc.emu_stop()
+            return
+        else:
+            raise ValueError(f"outside condition scope: {name or hex(pc)} at {ret:x}")
+        uc.reg_write(UC_X86_REG_EAX, result & 0xffffffff)
+        uc.reg_write(UC_X86_REG_ESP, sp+4)
+        uc.reg_write(UC_X86_REG_EIP, ret)
+
+    cpu.hook_add(UC_HOOK_CODE, visit)
+
+    def sample(script, level, items, override=None):
+        fields = {k: values[0] for k, values in key_fields(script).items()
+                  if k in (b"free", b"money", b"freemsg", b"paymsg")}
+        require(fields[b"money"] == b"-1", "unexpected original MONEY")
+        if override is not None:
+            require(override == 1, "only the positive fee control")
+            fields[b"money"] = b"1"
+        cpu.context_restore(context)
+        cpu.mem_write(SCRATCH, bytes(0x11000))
+        word(FRAME-0x3aa4, NPC)
+        word(FRAME-0x3ab0, FD)
+        copy(BUF, script, 0x3000)
+        for reg, value in ((UC_X86_REG_EDX, 0x400), (UC_X86_REG_EDI, PERSON),
+                           (UC_X86_REG_EBP, FRAME), (UC_X86_REG_ESP, STACK)):
+            cpu.reg_write(reg, value)
+        state.clear()
+        state.update(fields_in=fields, level=level, items=items, slots=[], item_reads=[], flags=[],
+                     reads=[], work=[], fields=[], visited=[], hooks=Counter(), minus_test=False)
+        cpu.emu_start(START, 0, count=30000)
+        require("window" in state and state.get("passed") in (0, 1), "no window request or result")
+        return {k: v for k, v in state.items() if k not in ("fields_in", "items", "hooks")}
+
+    rows = []
+    for site, script in scripts:
+        if site[1] == 22:
+            empty = sample(script, 1, {})
+            slots = empty["slots"]
+            require(slots and slots == list(range(slots[0], slots[-1]+1)), "unexpected slot walk")
+            first, last = slots[0], slots[-1]
+            cases = [("empty", empty), ("other", sample(script, 1, {first: 2421})),
+                     ("first", sample(script, 1, {first: 2422})),
+                     ("last", sample(script, 1, {first: 2423, last: 2422})),
+                     ("outside", sample(script, 1, {first-1: 2422, last+1: 2422}))]
+        else:
+            cases = [(str(level), sample(script, level, {})) for level in (1, 28, 29, 30, 31, 160)]
+        cases.append(("positive_fee_control", sample(script, 1, {}, 1)))
+        rows.append(dict(site=site, cases=dict(cases)))
+    return rows
