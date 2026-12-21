@@ -80,7 +80,7 @@ def verify(a):
             expansion_1067=True,expansion_carrier=a.bundle)
         first,second=make_facade(args),make_facade(args)
         graph=first.coordinator.topology
-        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==AFTER
+        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2808
                 and first.coordinator.stack.collision_router is not second.coordinator.stack.collision_router,
                 "actual expansion profile")
         seed=first.new_game(1);arrivals=[]
@@ -101,9 +101,9 @@ def verify(a):
                 slot=f"5107-active-{r['line']}-{n}"
                 require(default.continue_game(slot)==other.continue_game(slot)==result,"default reopen drift")
             require(follow(default,other,result,300)==r["continuation"],"accepted onward drift")
-        return dict(schema="stoneage.map-world.5107-safe-admission.r1",expansion_edges=AFTER,
+        return dict(schema="stoneage.map-world.5107-safe-admission.r1",expansion_edges=len(graph.legacy_warps),
             default_edges=2724,admitted_edges=2,actual_approaches=6,default_reopens=6,
-            onward_replays=2,new_birth_reachable_floors=[],held_30607=True,
+            onward_replays=2,new_birth_reachable_floors=[],held_30607=graph.active_warp_at(MapPosition(30607,7,24)) is None,
             synthetic_initial_placement=True,legitimate_ingress_verified=False,raw_assets_published=False)
 
 
