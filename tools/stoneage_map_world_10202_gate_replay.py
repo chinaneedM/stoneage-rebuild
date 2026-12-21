@@ -13,6 +13,7 @@ import json
 from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
 from tools.stoneage_map_world_10202_predicate import PASS, SELECT, CALLBACK, require
 from tools.stoneage_transport_usage_probe import field
+from tools.stoneage_map_world_10202_access import GATES
 from tools.stoneage_map_world_priority_warpman import key_fields
 
 NPC, PERSON, FD = 17, 29, 31
@@ -53,9 +54,10 @@ def replay(raw, functions, scripts):
     action = "_Action_RunDoEventAction"
     response, = (fn for fn in functions if fn["symbol"] == CALLBACK)
     dispatch, = (fn for fn in functions if fn["symbol"] == action)
+    warp, = (fn for fn in functions if fn["symbol"] == "_NPC_WarpMsg")
     extra_points, = (fn for fn in functions if fn["symbol"] == "_ActionNpc_WarpPoint")
     probe, = (fn["va"] for fn in functions if fn["symbol"] == "___chkstk")
-    response_allowed = common | {pc for fn in [response, dispatch, extra_points] for pc, _ in fn["instructions"]}
+    response_allowed = common | {pc for fn in [response, dispatch, extra_points, warp] for pc, _ in fn["instructions"]}
     for fn in functions:
         if fn["symbol"] in {"___chkstk", "probe", "last", "done"} and probe <= fn["va"] < probe+128:
             for address, op in fn["instructions"]:
@@ -124,8 +126,30 @@ def replay(raw, functions, scripts):
                 state["response"]["hits"].append(key.decode())
                 copy(c, value, d)
                 result = c
-        elif in_response and name in ("_NPC_WarpMsg", "__CHAR_DelGold", "_NPC_ERR_DiSP",
+        elif in_response and name in ("__CHAR_complianceParameter", "_CHAR_send_P_StatusString"):
+            # The fixture has no character backend or status client. Record both
+            # requests explicitly, never run those state/UI side effects.
+            require((c if name == "__CHAR_complianceParameter" else a) == PERSON,
+                    f"unexpected refresh actor {a} {c}")
+            state["response"]["suppressed"].append(name)
+            result = 1
+        elif in_response and name == "_GetRand_WarpPoint":
+            # Each original script has exactly one destination. No random choice.
+            point = state["destination"]
+            require(string(a) == b",".join(str(n).encode() for n in point), "non-single warp")
+            require(len({b, c, d}) == 3 and all(SCRATCH <= p <= FRAME-4 for p in (b,c,d)),
+                    "unexpected point buffers")
+            for p, n in zip((b, c, d), point):
+                word(p, n)
+            state["response"]["literal_point"] = list(point)
+            result = 1
+        elif in_response and name in ("_MAP_IsValidCoordinate", "__CHAR_DelGold", "_NPC_ERR_DiSP",
                                      "__CHAR_warpToSpecificPoint", "_NPC_ActionDelItem"):
+            if name == "_MAP_IsValidCoordinate":
+                state["response"]["requested"] = [a,b,c]
+            if name == "__CHAR_warpToSpecificPoint":
+                require(c == PERSON, "unexpected warp actor")
+                state["response"]["requested"] = [d,e,f]
             state["response"]["boundary"] = name
             uc.emu_stop()
             return
@@ -216,7 +240,7 @@ def replay(raw, functions, scripts):
         require("window" in state and state.get("passed") in (0, 1), "no window request or result")
         return {k: v for k, v in state.items() if k not in ("fields_in", "items", "hooks")}
 
-    def respond(script, chosen, items, choice):
+    def respond(script, chosen, items, choice, destination):
         require(chosen["passed"] == 1 and chosen["window"] == [0, 12, 271], "non-confirming window")
         cpu.context_restore(context)
         cpu.mem_write(SCRATCH, bytes(0x11000))
@@ -224,8 +248,8 @@ def replay(raw, functions, scripts):
         cpu.mem_write(origin, struct.pack("<6I", 0, NPC, PERSON, chosen["window"][2], choice, FRAME-16))
         cpu.reg_write(UC_X86_REG_ESP, origin)
         state.clear()
-        result = dict(choice=choice, events=0, point_checks=0, hits=[], work_reads=[])
-        state.update(response=result, script=script, keys=[], hooks=Counter(), level=chosen["level"],
+        result = dict(choice=choice, suppressed=[], events=0, point_checks=0, hits=[], work_reads=[])
+        state.update(response=result, destination=destination, script=script, keys=[], hooks=Counter(), level=chosen["level"],
                      items=items, work=chosen["work"].copy(), reads=[], item_reads=[], slots=[], visited=[])
         cpu.emu_start(response["va"], 0, count=50000)
         if "boundary" not in result:
@@ -254,7 +278,9 @@ def replay(raw, functions, scripts):
         rows.append(dict(site=site, cases=dict(cases)))
         chosen = dict(cases)["first" if site[1] == 22 else "30"]
         items = {first: 2422} if site[1] == 22 else {}
-        replies.append([respond(script, chosen, items, n) for n in (8, 4)])
-    return rows, dict(extra_points_sha256=sha256(json.dumps(extra_points["instructions"],
+        destination, = (target for _, pt, target, _ in GATES if list(pt) == site[1:])
+        replies.append([respond(script, chosen, items, n, destination) for n in (8, 4)])
+    return rows, dict(warp_sha256=sha256(json.dumps(warp["instructions"],
+                      separators=(",", ":")).encode()).hexdigest(), extra_points_sha256=sha256(json.dumps(extra_points["instructions"],
                       separators=(",", ":")).encode()).hexdigest(), dispatch_sha256=sha256(json.dumps(dispatch["instructions"],
                       separators=(",", ":")).encode()).hexdigest(), responses=replies)
