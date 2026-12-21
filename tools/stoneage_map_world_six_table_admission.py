@@ -65,6 +65,38 @@ def admit(stack,mapwarp):
     return replace(stack,profile=candidate.profile,world_adapter=candidate)
 
 
+def compare_onward(expected, current, changed_floors):
+    """Keep route endpoints and every hop strict. Record search work separately."""
+    require(current["start"] == expected["start"] and current["end"] == expected["end"],
+            "onward endpoint drift")
+    changes = []
+    for old, new in zip(expected["legs"], current["legs"], strict=True):
+        if old == new:
+            continue
+        floor = old["origin"]
+        require(floor in changed_floors, f"unexpected difference on {floor}: {old} -> {new}")
+        keys = {"planner_expanded", "commands"}
+        require({k:v for k,v in old.items() if k not in keys} ==
+                {k:v for k,v in new.items() if k not in keys}, "onward hop or status drift")
+        changes.append(dict(floor=floor, expanded=[old["planner_expanded"], new["planner_expanded"]],
+                            commands=[old["commands"], new["commands"]]))
+    return changes
+
+
+def check_legacy_path(first, second, state, path, additions, expected):
+    """Replay the exact earlier command stream until its first new trigger, if any."""
+    from tools.stoneage_map_world_preserved_corridors import replay, position_row
+    for index, point in enumerate(path):
+        if point in additions:
+            line, dest = additions[point]
+            arrived = replay(first, second, state, path[:index+1])
+            require(arrived.player_position == dest, "unexpected redirect of previous path")
+            return dict(command=index+1, line=line)
+    end = replay(first, second, state, path)
+    require(position_row(end.player_position) == expected["end"], "previous path endpoint drift")
+    return None
+
+
 def verify(a):
     from tools.stoneage_map_world_region300_carrier_replay import CARRIER_SHA,hash_file
     from tools.stoneage_map_world_start import make_facade
@@ -95,6 +127,8 @@ def verify(a):
         other=make_facade(args,historical_2808=True)
         require(old.coordinator.topology.legacy_warps==graph.legacy_warps[:BEFORE],"prior prefix")
         added=sorted(birth_reachable(graph)-birth_reachable(old.coordinator.topology))
+        additions={MapPosition(*r["origin"]):(r["line"],MapPosition(*r["destination"])) for r in rows}
+        changed_floors={p.floor_id for p in additions}
         continuations=[]
         for r in rows:
             n=r["line"];target=prior[n]["target"]
@@ -107,15 +141,24 @@ def verify(a):
             save(old,other,legacy_slot,state)
             require(first.continue_game(legacy_slot)==state==second.continue_game(legacy_slot),
                     "previous save failed on active profile")
+            expected=prior[n]["continuation"]
             if state.player_position.floor_id==target:
                 pos=position_row(state.player_position)
                 proof=dict(start=pos,end=pos,commands=0,legs=[])
+                require(proof==expected,"zero movement evidence")
+                redirect=None
             else:
-                previous=follow(old,other,state,target)
-                require(previous==prior[n]["continuation"],"accepted onward proof drift")
+                path=[]
+                previous=follow(old,other,state,target,record_path=path.extend)
+                require(previous==expected and len(path)==previous["commands"],"accepted onward proof drift")
+                redirect=check_legacy_path(first,second,state,path,additions,expected)
                 proof=follow(first,second,state,target)
-            require(proof==prior[n]["continuation"],"active onward proof drift")
-            continuations.append(dict(line=n,target=target,commands=proof["commands"]))
+            changes=compare_onward(expected,proof,changed_floors)
+            identical=proof.get("command_sha256")==expected.get("command_sha256")
+            require(identical==(redirect is None),f"unexplained command change at {n}: {changes}, {redirect}")
+            continuations.append(dict(line=n,target=target,commands=proof["commands"],
+                                      identical_commands=identical,legacy_redirect=redirect,
+                                      leg_changes=changes,active_digest=proof.get("command_sha256")))
         args.expansion_1067=False
         default,default2=make_facade(args),make_facade(args)
         require(len(default.coordinator.topology.maps)==826 and len(default.coordinator.topology.legacy_warps)==2724,
@@ -123,7 +166,7 @@ def verify(a):
         for n,state in arrivals.items():
             require(default.continue_game(f"six-active-{n}-0")==state==default2.continue_game(f"six-active-{n}-0"),
                     "default profile reopen")
-        return dict(schema="stoneage.map-world.six-table-admission.r1",expansion_edges=AFTER,
+        return dict(schema="stoneage.map-world.six-table-admission.r2",expansion_edges=AFTER,
             default_edges=2724,admitted_edges=6,actual_approaches=count,default_reopens=6,
             previous_to_active_reopens=len(continuations),active_onward_commands=sum(c["commands"] for c in continuations),
             onward=continuations,added_birth_floor_graph=added,floor_graph_is_not_walkability=True,
