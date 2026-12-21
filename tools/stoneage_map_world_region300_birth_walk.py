@@ -253,53 +253,58 @@ def block_31706(graph, region, coordinator):
                 reasons=dict(Counter(d.reason for d in decisions)))
 
 
-def run(runtime):
+def run_with_arguments(args, *, runtime_sha256):
+    """Run the same isolated journey using verified inputs supplied by the caller."""
     base, region, inherited = baseline()
     for key in PINS:
         prior(key)
+    gates = gate_points(args.npc_dir, base, region)
+    initial = load_initial_stone(args.setup)
+    first, second = configuration(args), configuration(args)
+    coord = first[0].coordinator
+    graph = coord.topology
+    require(coord.stack.collision_router is not second[0].coordinator.stack.collision_router,
+            "shared collision router")
+
+    def allowed(p, q):
+        return collision(coord, p, q).allowed
+
+    loops = []
+    for birth in (1, 2, 3, 4):
+        journey = Journey(first, second, birth, initial)
+        journey.enter()
+        if not loops:
+            strict = explore(graph, journey.current.player_position, region, EXIT, gates, allowed)
+            segments, sites = itinerary(graph, ENTRY, EXIT, strict, gates, allowed)
+        report = journey.region(segments, sites)
+        if not loops:
+            common = report
+            touched = {ENTRY.floor_id} | {q[0] for _, _, q in common["crossings"] if q[0] != 40}
+            require(touched == strict.floor_ids, "walked floor set differs from search")
+        require(report == common, "birth-dependent regional replay")
+        loops.append(journey.finish(initial, len(common["crossings"])))
+    controls = sensitivity(graph, region, gates, strict, allowed)
+    return dict(schema="stoneage.map-world.region300-birth-walk.r1", runtime_sha256=runtime_sha256,
+                input_blobs=PINS, initial_stone=initial, fee_per_transaction=FEE,
+                ordinary_base=dict(floors=826, walked=193, graph=223), test_floors=len(graph.maps),
+                configured_edges=len(graph.legacy_warps), reference_paid_operations_per_loop=2,
+                loops=loops, region=common, regional_floor_count=len(region),
+                walked_regional_floors=sorted(touched), held_floors=sorted(region-touched),
+                previous_shared_group_reached_without_overlap=sorted(inherited & touched),
+                excluded_cells=sorted(map(position_row, gates)),
+                no_cardinal_approach=sorted(position_row(g) for g, choices in sites.items() if not choices),
+                coordinate_controls=controls, blocked_31706=block_31706(graph, region, coord),
+                temporary_saves_only=True, refusal_and_wrong_facing_checked=True,
+                synthetic_relocation=False, conditional_predicates_evaluated=False,
+                new_active_edges=0, production_topology_changed=False, ordinary_base_additions=[],
+                native_dialogue_verified=False, original_client_verified=False,
+                historical_encounters_verified=False, windows_verified=False)
+
+
+def run(runtime):
     with TemporaryDirectory(prefix="region-300-walk-") as folder:
         args = arguments(runtime, Path(folder))
-        gates = gate_points(args.npc_dir, base, region)
-        initial = load_initial_stone(args.setup)
-        first, second = configuration(args), configuration(args)
-        coord = first[0].coordinator
-        graph = coord.topology
-        require(coord.stack.collision_router is not second[0].coordinator.stack.collision_router,
-                "shared collision router")
-
-        def allowed(p, q):
-            return collision(coord, p, q).allowed
-
-        loops = []
-        for birth in (1, 2, 3, 4):
-            journey = Journey(first, second, birth, initial)
-            journey.enter()
-            if not loops:
-                strict = explore(graph, journey.current.player_position, region, EXIT, gates, allowed)
-                segments, sites = itinerary(graph, ENTRY, EXIT, strict, gates, allowed)
-            report = journey.region(segments, sites)
-            if not loops:
-                common = report
-                touched = {ENTRY.floor_id} | {q[0] for _, _, q in common["crossings"] if q[0] != 40}
-                require(touched == strict.floor_ids, "walked floor set differs from search")
-            require(report == common, "birth-dependent regional replay")
-            loops.append(journey.finish(initial, len(common["crossings"])))
-        controls = sensitivity(graph, region, gates, strict, allowed)
-        return dict(schema="stoneage.map-world.region300-birth-walk.r1", runtime_sha256=INPUT_DIGEST,
-                    input_blobs=PINS, initial_stone=initial, fee_per_transaction=FEE,
-                    ordinary_base=dict(floors=826, walked=193, graph=223), test_floors=len(graph.maps),
-                    configured_edges=len(graph.legacy_warps), reference_paid_operations_per_loop=2,
-                    loops=loops, region=common, regional_floor_count=len(region),
-                    walked_regional_floors=sorted(touched), held_floors=sorted(region-touched),
-                    previous_shared_group_reached_without_overlap=sorted(inherited & touched),
-                    excluded_cells=sorted(map(position_row, gates)),
-                    no_cardinal_approach=sorted(position_row(g) for g, choices in sites.items() if not choices),
-                    coordinate_controls=controls, blocked_31706=block_31706(graph, region, coord),
-                    temporary_saves_only=True, refusal_and_wrong_facing_checked=True,
-                    synthetic_relocation=False, conditional_predicates_evaluated=False,
-                    new_active_edges=0, production_topology_changed=False, ordinary_base_additions=[],
-                    native_dialogue_verified=False, original_client_verified=False,
-                    historical_encounters_verified=False, windows_verified=False)
+        return run_with_arguments(args, runtime_sha256=INPUT_DIGEST)
 
 
 if __name__ == "__main__":
