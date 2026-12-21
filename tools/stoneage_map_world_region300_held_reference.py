@@ -90,7 +90,7 @@ def find(graph,start,region,forbidden,allowed,goal,*,limit=250000):
     return (),None,expanded,"LIMIT" if todo else "EXHAUSTED"
 
 
-def inspect(a):
+def inspect(a, *, inspect_frontier=None):
     require(a.bundle.stat().st_size==361255180 and hash_file(a.bundle)==CARRIER_SHA,"carrier identity")
     rows={r["point"]:r for r in source(a.npc)}
     require(all(rows[p]["target"]==v[0] and rows[p]["money"]==-1 for p,v in SPECS.items()),
@@ -112,6 +112,7 @@ def inspect(a):
         def allowed(p,q):
             return collision(first.coordinator,p,q).allowed
         result=[]
+        frontier=None
         for i,(site,(target,scope)) in enumerate(SPECS.items()):
             p=MapPosition(*site)
             goal=lambda q:q.floor_id==p.floor_id and abs(q.x-p.x)+abs(q.y-p.y)==1
@@ -149,6 +150,8 @@ def inspect(a):
                 pending.remove(end.floor_id);touched.add(end.floor_id)
                 legs.append(dict(floor=end.floor_id,commands=len(route),expanded=count))
             route,end,count,state=find(graph,current.player_position,region,gates,allowed,lambda q:q==EXIT)
+            if inspect_frontier is not None and site==(300,118,171):
+                frontier=inspect_frontier(first,second,current,region,gates,a.npc)
             if state=="REACHED":
                 current=save(first,second,f"held-{i}-return",replay(first,second,current,route))
                 require(current.player_position==EXIT,"regional return drift")
@@ -158,12 +161,15 @@ def inspect(a):
                 approach_commands=len(path),approach_expanded=expanded,standing=position_row(standing),
                 fixture_target=list(target),reached=sorted(touched),held=sorted(pending),legs=legs,
                 return_status=state,return_commands=len(route),return_expanded=count))
-        return dict(schema="stoneage.map-world.region300-held-reference.r1",rows=result,
+        report=dict(schema="stoneage.map-world.region300-held-reference.r1",rows=result,
             covered=sorted({f for r in result for f in r["reached"]}),
             actual_birth_entry=True,explicit_condition_fixtures=True,
             native_overlap_precedence_verified=False,authentic_event_progress_verified=False,
             native_full_transaction_verified=False,new_active_edges=0,production_topology_changed=False,
             temporary_saves_only=True)
+        if inspect_frontier is not None:
+            return report,frontier
+        return report
 
 
 if __name__=="__main__":
