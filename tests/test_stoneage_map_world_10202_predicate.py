@@ -1,5 +1,5 @@
 import unittest
-from tools.stoneage_map_world_10202_gate_replay import split_one
+from tools.stoneage_map_world_10202_gate_replay import single_point, split_one
 from tools.stoneage_map_world_10202_predicate import gate_fields, accepted_cases, check_cases
 
 
@@ -35,3 +35,10 @@ class GateFieldTest(unittest.TestCase):
         self.assertIsNone(split_one(b"LV>29", b",", 2))
         with self.assertRaises(ValueError):
             split_one(b"ITEM=2422", b"=", 0)
+
+    def test_literal_destination_only(self):
+        point = (10204, 2, 6)
+        self.assertEqual(single_point(b"10204,2,6", point), point)
+        for invalid in (b"10204,2,7", b"10204,02,6", b"10204,2,6;1,2,3", b"", b"10204,-2,6"):
+            with self.assertRaises(ValueError):
+                single_point(invalid, point)
