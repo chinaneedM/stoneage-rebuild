@@ -142,7 +142,11 @@ def overlay(stack, rows):
 
 
 def probes(runtime, tmp):
-    args = arguments(runtime, tmp / "trial")
+    return probes_with_arguments(arguments(runtime, tmp / "trial"), tmp)
+
+
+def probes_with_arguments(args, tmp):
+    require(args.saves == tmp / "trial", "isolated save path")
     rows = incident_rows(preserved(args.server_map_root / "mapwarp.txt"))
     stack = extended(args)
     base = facade_from_stack(stack, type(args)(**(vars(args) | {"saves": tmp / "baseline"})))

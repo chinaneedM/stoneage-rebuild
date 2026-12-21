@@ -15,10 +15,10 @@ from tempfile import TemporaryDirectory
 from tools.stoneage_map_world_inventory_audit import ROOT, require, unique
 from tools.stoneage_map_world_mapwarp_frontier import receipt
 from tools.stoneage_map_world_missing_floor_audit import pinned
-from tools.stoneage_map_world_preserved_817 import INPUT_DIGEST, digest
+from tools.stoneage_map_world_preserved_817 import INPUT_DIGEST, digest, arguments
 from tools.stoneage_map_world_priority_ingress_walk import floor_route, planned_walk
 from tools.stoneage_map_world_priority_warpman import key_fields
-from tools.stoneage_map_world_r3_probe_stack import FRONTIER_BLOB, probes
+from tools.stoneage_map_world_r3_probe_stack import FRONTIER_BLOB, probes, probes_with_arguments
 from tools.stoneage_map_world_real_start_smoke import STEPS, position_row
 from tools.stoneage_map_world_regional_access import collision
 from tools.stoneage_map_world_regional_overlap import matched_rectangles
@@ -317,29 +317,34 @@ def beyond(args, records, exits):
                 continuations=paths, approach_117=gate, previous_ordinary_controls=revisit_blocked(base))
 
 
+def run_with_arguments(args, tmp, *, runtime_sha256):
+    args, rows, base, trial, other = probes_with_arguments(args, tmp)
+    group = [r for r in rows if r["destination"][0] != 817]
+    require(len(group) == 51, "corridor count")
+    records, sessions, routes = crossings(base, trial, other, group)
+    exits = onward(trial, other, records, sessions, routes)
+    tail = beyond(args, records, exits)
+    require(len(base.coordinator.topology.legacy_warps) == 2724
+            and all(base.coordinator.topology.active_warp_at(MapPosition(*r["origin"])) is None
+                    for r in rows), "control mutated")
+    return dict(schema="stoneage.map-world.preserved-corridors.r1", runtime_sha256=runtime_sha256,
+                frontier_blob=FRONTIER_BLOB, isolated_floors=1067, test_only_edges=len(rows),
+                tested=len(records), rows=list(records.values()), onward=tail,
+                distinct_landings=len({s.player_position for s in sessions.values()}),
+                same_floor=sum(r["origin"][0] == r["destination"][0] for r in group),
+                reentries=dict(Counter(r["reentry"] for r in records.values())),
+                continuation_replays=sum(map(len, routes.values())),
+                terminal_counts=dict(Counter(str(r["terminal"]) for r in records.values())),
+                independent_replay=True, temporary_saves_only=True, synthetic_test_origins=True,
+                birth_route_verified=False, official_deployment_verified=False,
+                native_collision_verified=False, historical_encounters_verified=False,
+                production_topology_changed=False, new_active_edges=0, actual_arrivals=[])
+
+
 def run(runtime):
     with TemporaryDirectory(prefix="preserved-51-") as folder:
-        args, rows, base, trial, other = probes(runtime, Path(folder))
-        group = [r for r in rows if r["destination"][0] != 817]
-        require(len(group) == 51, "corridor count")
-        records, sessions, routes = crossings(base, trial, other, group)
-        exits = onward(trial, other, records, sessions, routes)
-        tail = beyond(args, records, exits)
-        require(len(base.coordinator.topology.legacy_warps) == 2724
-                and all(base.coordinator.topology.active_warp_at(MapPosition(*r["origin"])) is None
-                        for r in rows), "control mutated")
-        return dict(schema="stoneage.map-world.preserved-corridors.r1", runtime_sha256=INPUT_DIGEST,
-                    frontier_blob=FRONTIER_BLOB, isolated_floors=1067, test_only_edges=len(rows),
-                    tested=len(records), rows=list(records.values()), onward=tail,
-                    distinct_landings=len({s.player_position for s in sessions.values()}),
-                    same_floor=sum(r["origin"][0] == r["destination"][0] for r in group),
-                    reentries=dict(Counter(r["reentry"] for r in records.values())),
-                    continuation_replays=sum(map(len, routes.values())),
-                    terminal_counts=dict(Counter(str(r["terminal"]) for r in records.values())),
-                    independent_replay=True, temporary_saves_only=True, synthetic_test_origins=True,
-                    birth_route_verified=False, official_deployment_verified=False,
-                    native_collision_verified=False, historical_encounters_verified=False,
-                    production_topology_changed=False, new_active_edges=0, actual_arrivals=[])
+        tmp=Path(folder)
+        return run_with_arguments(arguments(runtime,tmp/"trial"),tmp,runtime_sha256=INPUT_DIGEST)
 
 
 if __name__ == "__main__":
