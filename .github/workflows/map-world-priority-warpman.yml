@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/stoneage_map_world_priority_warpman.py'
       - 'tools/stoneage_map_world_10202_access.py'
+      - 'tools/stoneage_map_world_10202_access_walk.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-10202-ACCESS-SOURCE-CI-20261221.json'
       - 'tests/test_stoneage_map_world_10202_access.py'
       - 'tests/test_stoneage_map_world_priority_warpman.py'
       - '.github/workflows/map-world-priority-warpman.yml'
@@ -14,7 +16,7 @@ permissions:
 jobs:
   source-preflight:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow==12.3.0
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
       - run: python -m unittest tests.test_stoneage_map_world_priority_warpman tests.test_stoneage_map_world_10202_access
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
@@ -86,3 +88,14 @@ jobs:
           test -n "$N"; test -n "$C"
           python -m tools.stoneage_map_world_priority_warpman --npc-dir "$N" --setup "$C"
           python -m tools.stoneage_map_world_10202_access --npc-dir "$N"
+      - name: Walk from fresh births to the five access sites
+        run: |
+          set -euo pipefail
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
+          M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
+          A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
+          test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
+          python -m tools.stoneage_map_world_10202_access_walk --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"

@@ -1,0 +1,109 @@
+{
+  "schema": "stoneage.map-world.10202-access-source-ci.r1",
+  "pr": 1168,
+  "head": "1efff73620b83522c73d6427f51fd1cec927ad2d",
+  "tree": "4769a4569fa979511ad3174686113563af503cb0",
+  "main": "61742fb05fa3255d6a5295cd8283ad3817838d4c",
+  "run_id": 50744591244,
+  "job_id": 156587377537,
+  "checks_passed": 5,
+  "result": {
+    "birth_access_verified": false,
+    "gates": [
+      {
+        "create": "genout/10200npc.create",
+        "create_slice_sha256": "34c6a91b23587030039ce527d4bd6da553df9bce311798aea6e9b15ac786e4db",
+        "destination": [
+          10202,
+          21,
+          33
+        ],
+        "money_raw": -1,
+        "ordinal": 0,
+        "point": [
+          10202,
+          22,
+          28
+        ],
+        "predicate": "ITEM=2422",
+        "script_sha256": "b7a6d9c49af076d1ae71c4025f4f75ac88d88cf53d143a40554d03d99edc8780"
+      },
+      {
+        "create": "genout/10200npc.create",
+        "create_slice_sha256": "4cdbc37f888167af5dc38c8a4c17ce38ea13264f94f3a983b24bd98b8eedc5c0",
+        "destination": [
+          10202,
+          21,
+          27
+        ],
+        "money_raw": -1,
+        "ordinal": 1,
+        "point": [
+          10202,
+          22,
+          32
+        ],
+        "predicate": "ITEM=2422",
+        "script_sha256": "ff6cb42c93e5ad1799cb48d618e5e2b4cdaff69108aeae32d760ed09e46f0f81"
+      },
+      {
+        "create": "genout/event04n.create",
+        "create_slice_sha256": "0511809fa423f28b45f9538d8ce2fd6ac6c18dfa28bdfc4e7d5fc00829a01530",
+        "destination": [
+          10204,
+          2,
+          6
+        ],
+        "money_raw": -1,
+        "ordinal": 0,
+        "point": [
+          10202,
+          31,
+          13
+        ],
+        "predicate": "LV>29",
+        "script_sha256": "b940ac0290b837f1cfc4e3616ded0c9cd8b329b61f24935adee4abb8fb98c3fe"
+      }
+    ],
+    "item_id": 2422,
+    "item_source_cost_raw": "200",
+    "item_source_row_sha256": "767015293a683310f47cd1581ed16a1c71382ab363d74ae9e280723b72424aa7",
+    "money_semantics_verified": false,
+    "new_active_edges": 0,
+    "player_purchase_verified": false,
+    "predicate_execution_verified": false,
+    "schema": "stoneage.map-world.10202-access-source.r1",
+    "shop_candidates": [
+      {
+        "argument": "genout/ss_1100_86_107",
+        "buy_rate": "1.0",
+        "create": "genout/shop_m.create",
+        "floor": 1100,
+        "ordinal": 31,
+        "rect": [
+          86,
+          107,
+          86,
+          107
+        ],
+        "sell_rate": "0.5",
+        "source_sha256": "b52ddaffe27c0efcaf832901162141a49fc2a3410031fc9f90e1c0f79900b287"
+      },
+      {
+        "argument": "genout/ss_4000_99_85",
+        "buy_rate": "1.0",
+        "create": "genout/shop_m2.create",
+        "floor": 4000,
+        "ordinal": 88,
+        "rect": [
+          99,
+          85,
+          99,
+          85
+        ],
+        "sell_rate": "0.5",
+        "source_sha256": "c797eb0eea8f4792fde91eca42f9db478a72c4088840a389a65b165fcc5c5f18"
+      }
+    ]
+  }
+}
