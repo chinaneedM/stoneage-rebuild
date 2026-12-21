@@ -5,6 +5,11 @@ on:
     paths:
       - '.github/workflows/map-world-active-source-difference.yml'
       - 'tools/stoneage_map_world_active_source_difference.py'
+      - 'tests/test_stoneage_map_world_active_source_difference.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-EXPANSION-DESKTOP-AUDIT-CI-20261221.json'
+      - 'tools/stoneage_map_world_start.py'
+      - 'tools/stoneage_map_world_*admission.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-ACTIVE-SOURCE-DIFFERENCE-CI-20261221.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-30689-RETURN-CI-20261221.json'
 permissions:
   contents: read
@@ -21,6 +26,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
       - run: python -m unittest tests.test_stoneage_map_world_103_corridor_replay
+      - run: python -m unittest tests.test_stoneage_map_world_active_source_difference
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar
       - name: Recover verified preservation bundle
@@ -75,7 +81,7 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
-      - name: Replay seven terminal arrivals and accepted 117 paid reference
+      - name: Compare the active desktop with all 2981 source rows
         run: |
           set -euo pipefail
           D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"

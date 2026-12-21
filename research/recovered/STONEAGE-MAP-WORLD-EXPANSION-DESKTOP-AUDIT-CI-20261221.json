@@ -1,0 +1,534 @@
+{
+  "schema": "stoneage.map-world.expansion-desktop-audit-ci.r1",
+  "scope": "PC MAP_WORLD. Derived GitHub Actions results only. No original assets, account, owner save or Windows release artifact.",
+  "preceding": [
+    {
+      "pr": 1162,
+      "head": "0ca915304c18dec85519c3485a61a5b0720d3ce8",
+      "main": "8b87b6f395e693e55505ffaa20018b872ab56ee7",
+      "run_id": 50734910475,
+      "job_id": 156556947269,
+      "result": {
+        "accepted_replay_equal": true,
+        "continuous_commands": 2052,
+        "continuous_directions": [
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413
+        ],
+        "continuous_floors": [
+          5540,
+          5570,
+          5571,
+          5572,
+          5573,
+          5574,
+          5575
+        ],
+        "continuous_steps": [
+          402,
+          401,
+          403,
+          401,
+          404,
+          405,
+          404,
+          406,
+          407,
+          406,
+          408,
+          409,
+          408,
+          410,
+          411,
+          410,
+          412,
+          413,
+          411,
+          409,
+          407,
+          405,
+          402,
+          401
+        ],
+        "legitimate_ingress_verified": false,
+        "new_active_edges": 0,
+        "onward_transitions": 25,
+        "production_topology_changed": false,
+        "returned_to_seed_landing": true,
+        "route_rows": [
+          {
+            "line": 401,
+            "next_steps": [
+              [
+                402,
+                2
+              ],
+              [
+                403,
+                1
+              ],
+              [
+                404,
+                189
+              ]
+            ]
+          },
+          {
+            "line": 402,
+            "next_steps": [
+              [
+                401,
+                1
+              ]
+            ]
+          },
+          {
+            "line": 403,
+            "next_steps": [
+              [
+                401,
+                1
+              ]
+            ]
+          },
+          {
+            "line": 404,
+            "next_steps": [
+              [
+                405,
+                2
+              ],
+              [
+                406,
+                150
+              ]
+            ]
+          },
+          {
+            "line": 405,
+            "next_steps": [
+              [
+                402,
+                189
+              ],
+              [
+                403,
+                189
+              ],
+              [
+                404,
+                2
+              ]
+            ]
+          },
+          {
+            "line": 406,
+            "next_steps": [
+              [
+                407,
+                2
+              ],
+              [
+                408,
+                238
+              ]
+            ]
+          },
+          {
+            "line": 407,
+            "next_steps": [
+              [
+                405,
+                150
+              ],
+              [
+                406,
+                2
+              ]
+            ]
+          },
+          {
+            "line": 408,
+            "next_steps": [
+              [
+                409,
+                2
+              ],
+              [
+                410,
+                186
+              ]
+            ]
+          },
+          {
+            "line": 409,
+            "next_steps": [
+              [
+                407,
+                238
+              ],
+              [
+                408,
+                2
+              ]
+            ]
+          },
+          {
+            "line": 410,
+            "next_steps": [
+              [
+                411,
+                2
+              ],
+              [
+                412,
+                251
+              ]
+            ]
+          },
+          {
+            "line": 411,
+            "next_steps": [
+              [
+                409,
+                186
+              ],
+              [
+                410,
+                2
+              ]
+            ]
+          },
+          {
+            "line": 412,
+            "next_steps": [
+              [
+                413,
+                2
+              ]
+            ]
+          },
+          {
+            "line": 413,
+            "next_steps": [
+              [
+                411,
+                251
+              ],
+              [
+                412,
+                2
+              ]
+            ]
+          }
+        ],
+        "schema": "stoneage.map-world.5540-corridor.r1",
+        "synthetic_initial_placement": true,
+        "temporary_saves_only": true,
+        "unvisited_directions": [],
+        "verified_local_directions": 13
+      }
+    },
+    {
+      "pr": 1163,
+      "head": "58bcd1b4e3fd2373d46573e62f1b6e184a75be07",
+      "main": "17957a98373ff909de2f84573d5384c631a0855a",
+      "run_id": 50735465160,
+      "job_id": 156558646177,
+      "result": {
+        "actual_approaches": 28,
+        "added_birth_floor_graph": [
+          3038,
+          4036
+        ],
+        "admitted_edges": 6,
+        "default_edges": 2724,
+        "default_reopens": 6,
+        "expansion_edges": 2814,
+        "floor_graph_is_not_walkability": true,
+        "legitimate_ingress_verified": false,
+        "onward": [
+          {
+            "commands": 767,
+            "line": 537,
+            "target": 400
+          },
+          {
+            "commands": 759,
+            "line": 538,
+            "target": 400
+          },
+          {
+            "commands": 0,
+            "line": 1661,
+            "target": 200
+          },
+          {
+            "commands": 0,
+            "line": 1662,
+            "target": 200
+          },
+          {
+            "commands": 415,
+            "line": 2940,
+            "target": 400
+          },
+          {
+            "commands": 416,
+            "line": 2941,
+            "target": 400
+          }
+        ],
+        "raw_assets_published": false,
+        "schema": "stoneage.map-world.six-table-admission.r1",
+        "synthetic_initial_placement": true
+      }
+    }
+  ],
+  "pr": 1164,
+  "head": "3f76d82fe945aad06ef890c8aa8c25f6abf86231",
+  "tree": "5d7fca39d5547a11cf39df12cd6a9d683b6047c3",
+  "diagnosis": {
+    "first_head": "aca59220aec6873537875c9211f488e96f381f5e",
+    "run_id": 50736778016,
+    "job_id": 156562693080,
+    "conclusion": "failure",
+    "message": "active onward proof drift",
+    "change": "Keep full historical equality. Replay each old path on the current graph, verify the first new trigger if encountered, then independently replay the current route including its final coordinates and each leg. No production planner change."
+  },
+  "six": {
+    "run_id": 50737500196,
+    "job_id": 156564958325,
+    "result": {
+      "active_onward_commands": 2357,
+      "actual_approaches": 28,
+      "added_birth_floor_graph": [
+        3038,
+        4036
+      ],
+      "admitted_edges": 6,
+      "default_edges": 2724,
+      "default_reopens": 6,
+      "expansion_edges": 2814,
+      "floor_graph_is_not_walkability": true,
+      "legitimate_ingress_verified": false,
+      "onward": [
+        {
+          "active_digest": "7294e73c76db4d660f3b733109ae04a8c28bc58bddc6aadaedde8977debf57ee",
+          "commands": 767,
+          "identical_commands": true,
+          "leg_changes": [],
+          "legacy_redirect": null,
+          "line": 537,
+          "target": 400
+        },
+        {
+          "active_digest": "5487994bf2b78176cd0f69fbe9ce540244c329b42a23722fb0ba259c8c39f647",
+          "commands": 759,
+          "identical_commands": false,
+          "leg_changes": [
+            {
+              "commands": [
+                50,
+                50
+              ],
+              "expanded": [
+                197,
+                195
+              ],
+              "floor": 4030
+            }
+          ],
+          "legacy_redirect": {
+            "command": 2,
+            "line": 538
+          },
+          "line": 538,
+          "target": 400
+        },
+        {
+          "active_digest": null,
+          "commands": 0,
+          "identical_commands": true,
+          "leg_changes": [],
+          "legacy_redirect": null,
+          "line": 1661,
+          "target": 200
+        },
+        {
+          "active_digest": null,
+          "commands": 0,
+          "identical_commands": true,
+          "leg_changes": [],
+          "legacy_redirect": null,
+          "line": 1662,
+          "target": 200
+        },
+        {
+          "active_digest": "ca1b07ca4f549d56174c433c42e8a252c253e47cb807b8e80a845a966e3f9382",
+          "commands": 415,
+          "identical_commands": true,
+          "leg_changes": [],
+          "legacy_redirect": null,
+          "line": 2940,
+          "target": 400
+        },
+        {
+          "active_digest": "7cf51e75de2378b3f40ff5648e276fe37f7ad21ceabd88edde794f59ec226f9c",
+          "commands": 416,
+          "identical_commands": false,
+          "leg_changes": [],
+          "legacy_redirect": {
+            "command": 2,
+            "line": 2941
+          },
+          "line": 2941,
+          "target": 400
+        }
+      ],
+      "previous_to_active_reopens": 6,
+      "raw_assets_published": false,
+      "schema": "stoneage.map-world.six-table-admission.r2",
+      "synthetic_initial_placement": true
+    }
+  },
+  "windows": {
+    "run_id": 50737500206,
+    "job_id": 156564958273,
+    "source": "Frozen Windows selftest and release preflight. No real expansion GUI or private pixels.",
+    "expansion": {
+      "actual_expanded_gui": false,
+      "admission_metadata_bytes": 146752,
+      "admission_metadata_files": 8,
+      "candidate_DAT": 176,
+      "candidate_LS2MAP": 65,
+      "connected_metadata_files": 3,
+      "fixed_expansion_paths": true,
+      "frozen": true,
+      "metadata_bytes": 33014001,
+      "metadata_files": 32,
+      "preserved_corridor_records": 42,
+      "private_pixels_loaded": false,
+      "qualified_ingress_records": 2
+    },
+    "observation": {
+      "actual_observation_gui": false,
+      "explicit_147_variants": 2,
+      "fixed_owner_paths": true,
+      "frozen": true,
+      "observation_metadata_files": 4,
+      "private_pixels_loaded": false,
+      "reference_camera_fixture": true,
+      "residual_exact_names": 56,
+      "residual_map_tokens": 226,
+      "source_map_tokens": 10
+    }
+  },
+  "viewport": {
+    "run_id": 50737500201,
+    "job_id": 156564958594,
+    "source": "Linux. Selected fields from runtime_viewport and actual traced public metadata reads.",
+    "metadata_files": 43,
+    "admission_files": {
+      "research/recovered/STONEAGE-MAP-WORLD-103-CORRIDOR-REPLAY-CI-20261221.json": {
+        "bytes": 36971,
+        "sha256": "0a644685057b062c063f54955cc8ef9704fc60d82cbd79766d502bc86e5b0329"
+      },
+      "research/recovered/STONEAGE-MAP-WORLD-30607-RETURN-CI-20261221.json": {
+        "bytes": 8679,
+        "sha256": "37b7c7cd07a93c5f73c47b9ab800736502d970502b916d1ab1e1a3969ff8ad3a"
+      },
+      "research/recovered/STONEAGE-MAP-WORLD-5107-30607-REPLAY-CI-20261221.json": {
+        "bytes": 7257,
+        "sha256": "d3438a7ed98e0ed3d48d016cfddde77476a84c0983a1246b77a9989656e1f655"
+      },
+      "research/recovered/STONEAGE-MAP-WORLD-MAPWARP-FRONTIER-20261221.json": {
+        "bytes": 23752,
+        "sha256": "d22f6f3d61e12d15bc8d89dedfb5f68b1dcc3fc29a79a94c610f3f0f33e894f1"
+      },
+      "research/recovered/STONEAGE-MAP-WORLD-PRESERVED-CORRIDOR-CARRIER-CI-20261221.json": {
+        "bytes": 934,
+        "sha256": "8d4adff4ee88d2b9336a97a8f427d54cc3cf4416f3c81e3359a082dc506f0a2d"
+      },
+      "research/recovered/STONEAGE-MAP-WORLD-PRESERVED-CORRIDORS-20261221.json": {
+        "bytes": 22090,
+        "sha256": "466c6fed1b55f33d816830c47a16fbbd9dbd7fa69c783c18306930cedc0601bf"
+      },
+      "research/recovered/STONEAGE-MAP-WORLD-TABLE-ONLY-CONTINUATION-CI-20261221.json": {
+        "bytes": 9036,
+        "sha256": "6b07f5c684955d096a91fb2e877eaee81f7cbd41f9e380d9887769e94c9a8e07"
+      },
+      "research/recovered/STONEAGE-MAP-WORLD-TABLE-ONLY-REPLAY-CI-20261221.json": {
+        "bytes": 38033,
+        "sha256": "e045f24d185283d18f67eea4bb27bfd8714fbd8e027d707cdd95e3ea141f3d92"
+      }
+    },
+    "result": {
+      "actual_arrivals": [],
+      "actual_runtime_region_replay": true,
+      "all_common_alias_records_equal": true,
+      "all_original_layouts_verified": true,
+      "common_aliases": 2099,
+      "connected_ingress_edges": 4,
+      "connected_reciprocal_edges": 2,
+      "connected_total_edges": 5,
+      "desktop_expansion_edges": 2814,
+      "desktop_facade_birth_save_restore": 4,
+      "distinct_aliases": 6038,
+      "distinct_floor_ids": 242,
+      "explicit_147_reference_frames": 6,
+      "later_aliases": 2553,
+      "layout_count": 243,
+      "ordinary_candidate_floor_count": 241,
+      "owner_direct_client_verified": true,
+      "production_topology_changed": false,
+      "qualified_paid_return_sites": 3,
+      "raw_assets_published": false,
+      "runtime_provider_floors": 241,
+      "runtime_provider_frames": 654,
+      "sample_frames_replayed": 660,
+      "schema": "stoneage.map-world.combined-expansion-assets-check.r1",
+      "selected_floor147_variant": null,
+      "windows_gui_verified": false
+    }
+  },
+  "desktop": {
+    "run_id": 50737500214,
+    "ubuntu_job_id": 156564958536,
+    "map_world_tests": 450,
+    "skipped": 2,
+    "reason": "optional later mapwarp.txt not set",
+    "windows_job_id": 156564958186
+  },
+  "limits": [
+    "Local arrival probes use synthetic starts. Floor connectivity does not verify birth ingress.",
+    "The 13 internal 5540/5570–5575 directions remain isolated. No change to 117 or 817 admission.",
+    "No Windows package release or owner machine acceptance. No NPC or quest activation."
+  ],
+  "next": "核对 3038、4036 是否有可从出生点逐步走通的路线。分别确认 5540 与 5570 至 5575 内部通道的对外出入条件。继续保留 117 及 817 限制。地图模块通过后先 NPC，再任务。",
+  "main": "a4179741bd9c6be6e65c82011126f0985bcd924a",
+  "checks_passed": 19,
+  "batch": {
+    "type": "High-complexity PC map integration review",
+    "observations_utc": {
+      "first_tool": null,
+      "first_observed_clock": "2026-12-21T05:30:32Z",
+      "startup_complete": "2026-12-21T05:31:14Z",
+      "second_startup": "2026-12-21T05:35:02Z",
+      "targeted_tests": "2026-12-21T05:37:17Z",
+      "verified_remote_merge": "2026-12-21T05:50:05Z"
+    },
+    "limits": "Observed wall clocks include network, CI and one correction. User time and exact first-tool timestamp unavailable."
+  }
+}
