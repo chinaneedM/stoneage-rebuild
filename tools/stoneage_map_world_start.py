@@ -94,21 +94,26 @@ def facade_from_stack(stack,a):
         initial_reference_objects=objects)
 
 
-def run_expansion_stack(a, inspect_stack, *, historical_2808=False):
-    """Apply the same ordered checks for desktop startup and the metadata trace."""
-    from tools.stoneage_map_world_947_stack_candidate import run
+def apply_expansion_admissions(stack, mapwarp, *, historical_2808=False):
+    """Use the desktop admission order for qualified desktop and R3 stacks."""
     from tools.stoneage_map_world_preserved_admission import admit
     from tools.stoneage_map_world_103_corridor_admission import admit as admit_103
     from tools.stoneage_map_world_5107_safe_admission import admit as admit_5107
     from tools.stoneage_map_world_30607_safe_admission import admit as admit_30607
     from tools.stoneage_map_world_six_table_admission import admit as admit_six
 
+    for step in (admit, admit_103, admit_5107, admit_30607):
+        stack = step(stack, mapwarp)
+    return stack if historical_2808 else admit_six(stack, mapwarp)
+
+
+def run_expansion_stack(a, inspect_stack, *, historical_2808=False):
+    """Apply the same ordered checks for desktop startup and the metadata trace."""
+    from tools.stoneage_map_world_947_stack_candidate import run
+
     def complete(stack):
-        mapwarp = a.server_map_root / "mapwarp.txt"
-        for step in (admit, admit_103, admit_5107, admit_30607):
-            stack = step(stack, mapwarp)
-        if not historical_2808:
-            stack = admit_six(stack, mapwarp)
+        stack = apply_expansion_admissions(stack, a.server_map_root / "mapwarp.txt",
+                                           historical_2808=historical_2808)
         return inspect_stack(stack)
 
     return run(a.expansion_carrier, a.client_dat_dir, a.npc_dir, a.server_map_root,
