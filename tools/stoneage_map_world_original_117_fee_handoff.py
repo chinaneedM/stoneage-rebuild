@@ -40,7 +40,7 @@ def verify(exe):
     require(prior["schema"]=="stoneage.map-world.original-117-fee-ci-receipt.r1"
             and prior["run_id"]==50715721710
             and prior["job_id"]==156496309102
-            and fees==prior["result"],"accepted replay receipt drift")
+            and json.loads(json.dumps(fees))==prior["result"],"accepted replay receipt drift")
     raw=exe.read_bytes()
     require((len(raw),sha256(raw).hexdigest())==(EXE_BYTES,EXE_EXPECTED_SHA),
             "EXE identity")
