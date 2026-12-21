@@ -1,0 +1,101 @@
+{
+  "schema": "stoneage.map-world.10202-condition-receipt.r1",
+  "pr": 1172,
+  "head": "c01bfb5975281b32bfc88e0d7cc56c80c2e4a724",
+  "tree": "c247d53b3732c54fc7ad548a548cdb934d11a267",
+  "run_id": 50883264169,
+  "job_id": 157060144423,
+  "checks_passed": 5,
+  "raw_json_sha256": "e30b62bbd85ae3e1c51b64580a68c7cd43898e3f0dc1ce9c1715a8bf171c9ecf",
+  "result": {
+    "callback_executed": false,
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "fields": [
+      {
+        "action_tokens": [],
+        "all_free": false,
+        "free": "ITEM=2422",
+        "free_format": [],
+        "money": "-1",
+        "pay_format": [],
+        "quantity_forms": false,
+        "script_sha256": "b7a6d9c49af076d1ae71c4025f4f75ac88d88cf53d143a40554d03d99edc8780",
+        "site": [10202, 22, 28]
+      },
+      {
+        "action_tokens": [],
+        "all_free": false,
+        "free": "ITEM=2422",
+        "free_format": [],
+        "money": "-1",
+        "pay_format": [],
+        "quantity_forms": false,
+        "script_sha256": "ff6cb42c93e5ad1799cb48d618e5e2b4cdaff69108aeae32d760ed09e46f0f81",
+        "site": [10202, 22, 32]
+      },
+      {
+        "action_tokens": [],
+        "all_free": false,
+        "free": "LV>29",
+        "free_format": [],
+        "money": "-1",
+        "pay_format": [],
+        "quantity_forms": false,
+        "script_sha256": "b940ac0290b837f1cfc4e3616ded0c9cd8b329b61f24935adee4abb8fb98c3fe",
+        "site": [10202, 31, 13]
+      }
+    ],
+    "fingerprints": {
+      "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+      "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+      "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+      "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+      "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+      "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038",
+      "_NPC_WarpManWindowTalked": "2f3d849fdead2a1eb7236ffe1547d8f32d74e9696a8189f0aa35844e26cf122a",
+      "_NPC_WarpMan_selectWindow": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49"
+    },
+    "item_deletion_verified": false,
+    "native_process": false,
+    "new_active_edges": 0,
+    "real_actor": false,
+    "rows": [
+      {
+        "cases": {
+          "empty": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "first": {"fields": ["free", "freemsg"], "flags": [["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [5], "level": 1, "minus_test": false, "passed": 1, "reads": [], "slots": [5], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 1], [29, 89, -1], [29, 87, 2]]},
+          "last": {"fields": ["free", "freemsg"], "flags": [["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [5, 19], "level": 1, "minus_test": false, "passed": 1, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 1], [29, 89, -1], [29, 87, 2]]},
+          "other": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [5], "level": 1, "minus_test": true, "passed": 0, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "outside": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "positive_fee_control": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0], ["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [4], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 0], [29, 89, 1]]}
+        },
+        "site": [10202, 22, 28]
+      },
+      {
+        "cases": {
+          "empty": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "first": {"fields": ["free", "freemsg"], "flags": [["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [5], "level": 1, "minus_test": false, "passed": 1, "reads": [], "slots": [5], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 1], [29, 89, -1], [29, 87, 2]]},
+          "last": {"fields": ["free", "freemsg"], "flags": [["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [5, 19], "level": 1, "minus_test": false, "passed": 1, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 1], [29, 89, -1], [29, 87, 2]]},
+          "other": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [5], "level": 1, "minus_test": true, "passed": 0, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "outside": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "positive_fee_control": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0], ["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [4], "slots": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 0], [29, 89, 1]]}
+        },
+        "site": [10202, 22, 32]
+      },
+      {
+        "cases": {
+          "1": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [8], "slots": [], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "28": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [], "level": 28, "minus_test": true, "passed": 0, "reads": [8], "slots": [], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "29": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0]], "item_reads": [], "level": 29, "minus_test": true, "passed": 0, "reads": [8], "slots": [], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 1, 271], "work": [[29, 96, 0]]},
+          "30": {"fields": ["free", "freemsg"], "flags": [["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [], "level": 30, "minus_test": false, "passed": 1, "reads": [8], "slots": [], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 1], [29, 89, -1], [29, 87, 2]]},
+          "31": {"fields": ["free", "freemsg"], "flags": [["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [], "level": 31, "minus_test": false, "passed": 1, "reads": [8], "slots": [], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 1], [29, 89, -1], [29, 87, 2]]},
+          "160": {"fields": ["free", "freemsg"], "flags": [["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [], "level": 160, "minus_test": false, "passed": 1, "reads": [8], "slots": [], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 1], [29, 89, -1], [29, 87, 2]]},
+          "positive_fee_control": {"fields": ["free", "paymsg", "money"], "flags": [["_CONNECT_set_pass", 0], ["_CONNECT_set_first_warp", 0], ["_CONNECT_set_pass", 1], ["_CONNECT_set_first_warp", 1]], "item_reads": [], "level": 1, "minus_test": true, "passed": 0, "reads": [8, 4], "slots": [], "visited": ["_NPC_ActionPassCheck", "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck"], "window": [0, 12, 271], "work": [[29, 96, 0], [29, 89, 1]]}
+        },
+        "site": [10202, 31, 13]
+      }
+    ],
+    "schema": "stoneage.map-world.10202-condition.r1",
+    "window_sent": false
+  }
+}

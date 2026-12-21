@@ -48,13 +48,14 @@ def replay(raw, functions, scripts):
     names = {f["va"]: f["symbol"] for f in functions}
     predicates = {PASS, "_NPC_ActionBigSmallCheck", "_NPC_ActionFreeIfCheck",
                   "_NPC_ActionItemCheck", "_NPC_ActionLevelCheck", "_NPC_ActionBigSmallLastCheck"}
-    allowed = {pc for fn in functions if fn["symbol"] in predicates | {SELECT}
-               for pc, _ in fn["instructions"]}
+    common = {pc for fn in functions if fn["symbol"] in predicates for pc, _ in fn["instructions"]}
+    allowed = common | {pc for fn in functions if fn["symbol"] == SELECT for pc, _ in fn["instructions"]}
     action = "_Action_RunDoEventAction"
     response, = (fn for fn in functions if fn["symbol"] == CALLBACK)
     dispatch, = (fn for fn in functions if fn["symbol"] == action)
+    extra_points, = (fn for fn in functions if fn["symbol"] == "_ActionNpc_WarpPoint")
     probe, = (fn["va"] for fn in functions if fn["symbol"] == "___chkstk")
-    response_allowed = {pc for fn in [response, dispatch] for pc, _ in fn["instructions"]}
+    response_allowed = common | {pc for fn in [response, dispatch, extra_points] for pc, _ in fn["instructions"]}
     for fn in functions:
         if fn["symbol"] in {"___chkstk", "probe", "last", "done"} and probe <= fn["va"] < probe+128:
             for address, op in fn["instructions"]:
@@ -84,15 +85,17 @@ def replay(raw, functions, scripts):
         name = names.get(pc)
         in_response = "response" in state
         active = response_allowed if in_response else allowed
+        if in_response and name == "_ActionNpc_WarpPoint":
+            state["response"]["point_checks"] += 1
         if in_response and name == action:
             state["response"]["events"] += 1
-        if pc in active or (in_response and pc in allowed and not (0x4a52b0 <= pc < 0x4a6da0)):
+        if pc in active:
             if name in predicates:
                 state["visited"].append(name)
             return
         sp = uc.reg_read(UC_X86_REG_ESP)
         ret, a, b, c, d, e, f, g = struct.unpack("<8I", uc.mem_read(sp, 32))
-        require(ret in allowed or (in_response and ret in response_allowed), f"unexpected call {name} at {ret:x}")
+        require(ret in active, f"unexpected call {name} at {ret:x}")
         state["hooks"][name] += 1
         if in_response and name == "_getfdFromCharaIndex":
             require(a == PERSON, "fixture actor")
@@ -221,7 +224,7 @@ def replay(raw, functions, scripts):
         cpu.mem_write(origin, struct.pack("<6I", 0, NPC, PERSON, chosen["window"][2], choice, FRAME-16))
         cpu.reg_write(UC_X86_REG_ESP, origin)
         state.clear()
-        result = dict(choice=choice, events=0, hits=[], work_reads=[])
+        result = dict(choice=choice, events=0, point_checks=0, hits=[], work_reads=[])
         state.update(response=result, script=script, keys=[], hooks=Counter(), level=chosen["level"],
                      items=items, work=chosen["work"].copy(), reads=[], item_reads=[], slots=[], visited=[])
         cpu.emu_start(response["va"], 0, count=50000)
@@ -229,7 +232,8 @@ def replay(raw, functions, scripts):
             require(cpu.reg_read(UC_X86_REG_EIP) == 0, "response not terminated")
             result["boundary"] = "RETURN"
         result.update(field_queries=len(state["keys"]), item_reads=state["item_reads"],
-                      delitem_queried=b"DelItem" in state["keys"],
+                      delitem_queried=b"delitem" in [key.lower() for key in state["keys"]],
+                      point_keys=[key.decode() for key in state["keys"] if key in (b"NPC_POINT", b"WARPPOINT")],
                       work_writes=state["work"][len(chosen["work"]):])
         return result
 
@@ -251,5 +255,6 @@ def replay(raw, functions, scripts):
         chosen = dict(cases)["first" if site[1] == 22 else "30"]
         items = {first: 2422} if site[1] == 22 else {}
         replies.append([respond(script, chosen, items, n) for n in (8, 4)])
-    return rows, dict(dispatch_sha256=sha256(json.dumps(dispatch["instructions"],
+    return rows, dict(extra_points_sha256=sha256(json.dumps(extra_points["instructions"],
+                      separators=(",", ":")).encode()).hexdigest(), dispatch_sha256=sha256(json.dumps(dispatch["instructions"],
                       separators=(",", ":")).encode()).hexdigest(), responses=replies)

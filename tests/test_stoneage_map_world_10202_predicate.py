@@ -1,5 +1,6 @@
 import unittest
-from tools.stoneage_map_world_10202_predicate import gate_fields
+from tools.stoneage_map_world_10202_gate_replay import split_one
+from tools.stoneage_map_world_10202_predicate import gate_fields, accepted_cases, check_cases
 
 
 class GateFieldTest(unittest.TestCase):
@@ -14,3 +15,23 @@ class GateFieldTest(unittest.TestCase):
         for invalid in (raw+b"|MONEY:0", raw+b"|PayMsg:x", raw.replace(b"FREE:", b"Other:")):
             with self.assertRaises(ValueError):
                 gate_fields(invalid)
+
+    def test_exact_thresholds_and_slot_boundaries(self):
+        rows = accepted_cases()["rows"]
+        check_cases(rows)
+        for index, label, key, value in (
+                (0, "outside", "passed", 1), (1, "last", "item_reads", []),
+                (2, "29", "window", [0, 12, 271]), (2, "30", "passed", 0),
+                (2, "positive_fee_control", "work", [])):
+            with self.subTest(index=index, label=label, key=key):
+                altered = accepted_cases()["rows"]
+                altered[index]["cases"][label][key] = value
+                with self.assertRaises(ValueError):
+                    check_cases(altered)
+
+    def test_bounded_token_fixture(self):
+        self.assertEqual(split_one(b"ITEM=2422", b"=", 2), b"2422")
+        self.assertEqual(split_one(b"LV>29", b">", 1), b"LV")
+        self.assertIsNone(split_one(b"LV>29", b",", 2))
+        with self.assertRaises(ValueError):
+            split_one(b"ITEM=2422", b"=", 0)

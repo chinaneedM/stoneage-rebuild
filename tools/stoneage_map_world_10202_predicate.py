@@ -1,7 +1,7 @@
 """Source and compiled condition evidence for the three held cave entrances.
 
-No native process, game session, item, payment, dialogue or transfer. Only
-derived field and call-site facts leave the isolated data directory.
+No native process, game session, payment, dialogue or transfer. Only
+derived controls and fixture outcomes leave the isolated data directory.
 """
 import argparse
 from hashlib import sha256
@@ -33,6 +33,45 @@ PREDICATES = {
     "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
     "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038",
 }
+
+
+SELECTOR = REPORT.with_name("STONEAGE-MAP-WORLD-10202-CONDITIONS-CI-20261222.json")
+
+
+def accepted_cases():
+    receipt = pinned(SELECTOR, "8f77e1cb19b485c0a4eec42fa85ac8503bf58ff9")
+    result = receipt["result"]
+    require(sha256(json.dumps(result, sort_keys=True).encode()).hexdigest() == receipt["raw_json_sha256"],
+            "selector log digest")
+    return result
+
+
+def check_cases(rows):
+    """Protect the measured cases independently of the byte-exact replay."""
+    require([r["site"] for r in rows] == [[10202, *g[1]] for g in GATES], "gate order")
+    require(rows[0]["cases"] == rows[1]["cases"], "two ITEM gates disagree")
+    for row in rows:
+        item = row["site"][1] == 22
+        labels = {"empty", "other", "first", "last", "outside"} if item else {"1", "28", "29", "30", "31", "160"}
+        require(set(row["cases"]) == labels | {"positive_fee_control"}, "case coverage")
+        for label, case in row["cases"].items():
+            control = label == "positive_fee_control"
+            passed = label in {"first", "last", "30", "31", "160"}
+            require(case["passed"] == int(passed) and case["minus_test"] == (not passed)
+                    and case["fields"] == (["free", "freemsg"] if passed else ["free", "paymsg", "money"]),
+                    "unexpected FREE/MONEY branch")
+            fee = [w for w in case["work"] if w[1] == 89]
+            require(fee == ([[29, 89, 1 if control else -1]] if passed or control else [])
+                    and case["window"] == [0, 12 if passed or control else 1, 271],
+                    "fee or window drift")
+            if item:
+                expected_reads = {"other": [5], "first": [5], "last": [5, 19]}.get(label, [])
+                require(case["slots"] == ([5] if label == "first" else list(range(5, 20)))
+                        and case["item_reads"] == expected_reads, "carried item scope drift")
+            else:
+                require(not case["slots"] and not case["item_reads"]
+                        and case["level"] == (1 if control else int(label))
+                        and case["reads"] == ([8, 4] if control else [8]), "level read drift")
 
 
 def gate_fields(data):
@@ -73,13 +112,19 @@ def inventory(functions):
         require(name not in records and len(ins) == len(dict(ins)) and ins[0][0] == fn["va"],
                 "ambiguous condition function")
         digest = sha256(json.dumps(ins, separators=(",", ":")).encode()).hexdigest()
-        calls = [[a, DIRECT.fullmatch(op)[2]] for a, op in ins if op.startswith("call")]
+        calls = []
+        for address, op in ins:
+            if op.startswith("call"):
+                call = DIRECT.fullmatch(op)
+                require(call is not None, "indirect call outside measured scope")
+                calls.append([address, call[2]])
         if name in PREDICATES:
             require(digest == PREDICATES[name], "predicate fingerprint drift")
         records[name] = dict(sha256=digest, calls=calls)
     require(FOCUS == records.keys(), "incomplete call inventory")
-    require({PASS, SELECT, CALLBACK} <= records.keys() and [0x4a55b2, PASS] in records[SELECT]["calls"],
-            "FREE caller changed")
+    require([0x4a55b2, PASS] in records[SELECT]["calls"]
+            and [0x4a6f0a, "_Action_RunDoEventAction"] in records[CALLBACK]["calls"],
+            "selector or response caller changed")
     return records
 
 
@@ -98,8 +143,8 @@ def verify(exe, npc):
                 fields=fields, fingerprints={k: v["sha256"] for k, v in records.items()},
                 rows=rows, native_process=False, window_sent=False, item_deletion_verified=False,
                 real_actor=False, callback_executed=False, new_active_edges=0)
-    require(sha256(json.dumps(prior, sort_keys=True).encode()).hexdigest() ==
-            "e30b62bbd85ae3e1c51b64580a68c7cd43898e3f0dc1ce9c1715a8bf171c9ecf", "19 selector fixtures changed")
+    check_cases(rows)
+    require(prior == accepted_cases(), "19 selector fixtures changed")
     return dict(schema="stoneage.map-world.10202-response.r1", selector_replayed=True,
                 native_process=False, real_actor=False, new_active_edges=0, **confirmations)
 
