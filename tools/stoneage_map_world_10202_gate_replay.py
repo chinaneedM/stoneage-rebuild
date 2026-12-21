@@ -98,6 +98,14 @@ def replay(raw, functions, scripts):
         name = names.get(pc)
         in_response = "response" in state
         active = response_allowed if in_response else allowed
+        if in_response and state.get("measure"):
+            if state["pending"] and state["pending"][-1][0] == pc:
+                _, tested = state["pending"].pop()
+                state["checks"].append([tested, uc.reg_read(UC_X86_REG_EAX)])
+            if name in (PASS, "_NPC_ActionItemCheck", "_NPC_ActionLevelCheck"):
+                caller, = struct.unpack("<I", uc.mem_read(uc.reg_read(UC_X86_REG_ESP), 4))
+                require(caller in response_allowed, "predicate outside response")
+                state["pending"].append((caller, name))
         if in_response and name == "_ActionNpc_WarpPoint":
             state["response"]["point_checks"] += 1
         if in_response and name == action:
@@ -153,7 +161,8 @@ def replay(raw, functions, scripts):
             state["response"]["literal_point"] = list(point)
             result = 1
         elif in_response and name in ("_MAP_IsValidCoordinate", "__CHAR_DelGold", "_NPC_ERR_DiSP",
-                                     "__CHAR_warpToSpecificPoint", "_NPC_ActionDelItem"):
+                                     "__CHAR_warpToSpecificPoint", "_NPC_ActionDelItem",
+                                     "_CHAR_talkToCli", "_lssproto_WN_send"):
             if name == "_MAP_IsValidCoordinate":
                 state["response"]["requested"] = [a, b, c]
             if name == "__CHAR_warpToSpecificPoint":
@@ -249,7 +258,7 @@ def replay(raw, functions, scripts):
         require("window" in state and state.get("passed") in (0, 1), "no window request or result")
         return {k: v for k, v in state.items() if k not in ("fields_in", "items")}
 
-    def respond(script, chosen, items, choice, destination):
+    def respond(script, chosen, items, choice, destination, *, level=None):
         require(chosen["passed"] == 1 and chosen["window"] == [0, 12, 271], "non-confirming window")
         cpu.context_restore(context)
         cpu.mem_write(SCRATCH, bytes(0x11000))
@@ -259,7 +268,8 @@ def replay(raw, functions, scripts):
         state.clear()
         result = dict(choice=choice, suppressed=[], events=0, point_checks=0, hits=[], work_reads=[])
         state.update(response=result, destination=destination, script=script, keys=[],
-                     level=chosen["level"],
+                     level=chosen["level"] if level is None else level,
+                     measure=level is not None, pending=[], checks=[],
                      items=items, work=chosen["work"].copy(), reads=[], item_reads=[], slots=[], visited=[])
         cpu.emu_start(response["va"], 0, count=50000)
         if "boundary" not in result:
@@ -269,9 +279,13 @@ def replay(raw, functions, scripts):
                       delitem_queried=b"delitem" in [key.lower() for key in state["keys"]],
                       point_keys=[key.decode() for key in state["keys"] if key in (b"NPC_POINT", b"WARPPOINT")],
                       work_writes=state["work"][len(chosen["work"]):])
+        if state["measure"]:
+            require(not state["pending"], "predicate did not finish")
+            result.update(checks=state["checks"], slots=state["slots"], actor_reads=state["reads"],
+                          level=level, items=sorted([k, v] for k, v in items.items()))
         return result
 
-    rows, replies = [], []
+    rows, replies, changes = [], [], []
     for site, script in scripts:
         if site[1] == 22:
             empty = sample(script, 1, {})
@@ -291,8 +305,17 @@ def replay(raw, functions, scripts):
         destination, = (target for _, pt, target, _ in GATES if list(pt) == site[1:])
         replies.append([respond(script, chosen, items, n, destination) for n in (8, 4)])
 
+        # Keep the window and its saved work values fixed. Only the fixture's
+        # condition inputs differ when the confirm callback is entered.
+        variants = (("empty", 1, {}), ("moved", 1, {last: 2422})) if site[1] == 22 else (
+            ("29", 29, {}), ("31", 31, {}))
+        changes.append(dict(site=site, cases={
+            label: respond(script, chosen, bag, 4, destination, level=lv)
+            for label, lv, bag in variants
+        }))
+
     def fingerprint(fn):
         return sha256(json.dumps(fn["instructions"], separators=(",", ":")).encode()).hexdigest()
 
     return rows, dict(warp_sha256=fingerprint(warp), extra_points_sha256=fingerprint(extra_points),
-                      dispatch_sha256=fingerprint(dispatch), responses=replies)
+                      dispatch_sha256=fingerprint(dispatch), responses=replies), changes

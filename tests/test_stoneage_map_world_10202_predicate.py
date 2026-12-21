@@ -1,6 +1,8 @@
 import unittest
 from tools.stoneage_map_world_10202_gate_replay import single_point, split_one
-from tools.stoneage_map_world_10202_predicate import gate_fields, accepted_cases, check_cases
+from tools.stoneage_map_world_10202_predicate import (
+    gate_fields, accepted_cases, check_cases, accepted_replies, check_replies,
+)
 
 
 class GateFieldTest(unittest.TestCase):
@@ -42,3 +44,15 @@ class GateFieldTest(unittest.TestCase):
         for invalid in (b"10204,2,7", b"10204,02,6", b"10204,2,6;1,2,3", b"", b"10204,-2,6"):
             with self.assertRaises(ValueError):
                 single_point(invalid, point)
+
+    def test_cancel_and_confirm_are_distinct(self):
+        check_replies(accepted_replies()["responses"])
+        for gate, choice, key, value in (
+                (0, 0, "events", 1), (1, 0, "requested", [10202, 21, 27]),
+                (0, 1, "requested", [10202, 21, 27]), (2, 1, "item_reads", [5]),
+                (0, 1, "hits", ["FREE", "DelItem", "WARP"]), (1, 1, "boundary", "__CHAR_DelGold")):
+            with self.subTest(gate=gate, choice=choice, key=key):
+                rows = accepted_replies()["responses"]
+                rows[gate][choice][key] = value
+                with self.assertRaises(ValueError):
+                    check_replies(rows)

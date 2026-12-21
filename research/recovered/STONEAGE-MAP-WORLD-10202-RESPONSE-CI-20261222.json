@@ -1,0 +1,305 @@
+{
+  "schema": "stoneage.map-world.10202-response-receipt.r1",
+  "pr": 1172,
+  "head": "82f3841f0e15bb0e7745ad21ff9fae41da737920",
+  "tree": "f3fac47ff0824a915b0d02a5ff776f81b65d13f4",
+  "run_id": 50885398088,
+  "job_id": 157067571153,
+  "checks_passed": 5,
+  "raw_json_sha256": "bc8ec89a81e36fd93e2096a8f212ae3a15420dc56e032879d998d1c642f65bee",
+  "result": {
+    "dispatch_sha256": "43d6b2d9f8a3884812b6bfb8463314bb30c8a1781cf2373692f37e2bc617bc7d",
+    "extra_points_sha256": "80d845434b26166b12989cadd26f0589c6137e990ef763c837bf82e685545948",
+    "native_process": false,
+    "new_active_edges": 0,
+    "real_actor": false,
+    "responses": [
+      [
+        {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [
+            5
+          ],
+          "literal_point": [
+            10202,
+            21,
+            33
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            10202,
+            21,
+            33
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [
+            5
+          ],
+          "literal_point": [
+            10202,
+            21,
+            27
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            10202,
+            21,
+            27
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            10204,
+            2,
+            6
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            10204,
+            2,
+            6
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        }
+      ]
+    ],
+    "schema": "stoneage.map-world.10202-response.r1",
+    "selector_replayed": true,
+    "warp_sha256": "9b1ed7fda87fe42939b1da92d30ccacac961eb939e334eb6f9382c5f9b7b5d79"
+  }
+}

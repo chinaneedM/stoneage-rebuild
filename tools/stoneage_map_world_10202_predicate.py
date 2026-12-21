@@ -38,12 +38,40 @@ PREDICATES = {
 SELECTOR = REPORT.with_name("STONEAGE-MAP-WORLD-10202-CONDITIONS-CI-20261222.json")
 
 
-def accepted_cases():
-    receipt = pinned(SELECTOR, "8f77e1cb19b485c0a4eec42fa85ac8503bf58ff9")
+RESPONSE = REPORT.with_name("STONEAGE-MAP-WORLD-10202-RESPONSE-CI-20261222.json")
+
+
+def _accepted(path, digest):
+    receipt = pinned(path, digest)
     result = receipt["result"]
     require(sha256(json.dumps(result, sort_keys=True).encode()).hexdigest() == receipt["raw_json_sha256"],
-            "selector log digest")
+            "log digest")
     return result
+
+
+def accepted_cases():
+    return _accepted(SELECTOR, "8f77e1cb19b485c0a4eec42fa85ac8503bf58ff9")
+
+
+def accepted_replies():
+    return _accepted(RESPONSE, "2758fb6a5877b9b1a2078755bb64ae51bd452cf4")
+
+
+def check_replies(pairs):
+    """Check the cancellation and coordinate request separately for each gate."""
+    for (cancel, confirm), (_, site, target, _) in zip(pairs, GATES, strict=True):
+        require(cancel["choice"] == 8 and cancel["boundary"] == "RETURN"
+                and cancel["events"] == cancel["point_checks"] == cancel["field_queries"] == 0
+                and not cancel["suppressed"] and "requested" not in cancel
+                and cancel["work_writes"] == [[29, 87, -1]], "unexpected cancel")
+        require(confirm["choice"] == 4 and confirm["boundary"] == "_MAP_IsValidCoordinate"
+                and confirm["literal_point"] == confirm["requested"] == list(target)
+                and confirm["events"] == confirm["point_checks"] == 1, "coordinate handoff drift")
+        require(confirm["hits"] == ["FREE", "WARP"] and confirm["delitem_queried"]
+                and confirm["item_reads"] == ([5] if site[0] == 22 else [])
+                and confirm["work_reads"][-1:] == [[29, 89, -1]]
+                and confirm["suppressed"] == ["__CHAR_complianceParameter", "_CHAR_send_P_StatusString"],
+                "response field drift")
 
 
 def check_cases(rows):
@@ -138,15 +166,20 @@ def verify(exe, npc):
     fields = inputs(npc)
     records = inventory(functions)
     scripts = [(row["site"], merge_file(npc / gate[0])) for row, gate in zip(fields, GATES, strict=True)]
-    rows, confirmations = replay(raw, functions, scripts)
+    rows, confirmations, changes = replay(raw, functions, scripts)
     prior = dict(schema="stoneage.map-world.10202-condition.r1", exe_sha256=EXE_EXPECTED_SHA,
                 fields=fields, fingerprints={k: v["sha256"] for k, v in records.items()},
                 rows=rows, native_process=False, window_sent=False, item_deletion_verified=False,
                 real_actor=False, callback_executed=False, new_active_edges=0)
     check_cases(rows)
     require(prior == accepted_cases(), "19 selector fixtures changed")
-    return dict(schema="stoneage.map-world.10202-response.r1", selector_replayed=True,
+    actual = dict(schema="stoneage.map-world.10202-response.r1", selector_replayed=True,
                 native_process=False, real_actor=False, new_active_edges=0, **confirmations)
+    check_replies(actual["responses"])
+    require(actual == accepted_replies(), "six response fixtures changed")
+    return dict(schema="stoneage.map-world.10202-recheck.r1", selector_replayed=True,
+                responses_replayed=True, native_process=False, real_actor=False,
+                new_active_edges=0, rows=changes)
 
 
 if __name__ == "__main__":
