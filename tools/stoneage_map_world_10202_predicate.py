@@ -93,11 +93,15 @@ def verify(exe, npc):
     fields = inputs(npc)
     records = inventory(functions)
     scripts = [(row["site"], merge_file(npc / gate[0])) for row, gate in zip(fields, GATES, strict=True)]
-    rows = replay(raw, functions, scripts)
-    return dict(schema="stoneage.map-world.10202-condition.r1", exe_sha256=EXE_EXPECTED_SHA,
+    rows, confirmations = replay(raw, functions, scripts)
+    prior = dict(schema="stoneage.map-world.10202-condition.r1", exe_sha256=EXE_EXPECTED_SHA,
                 fields=fields, fingerprints={k: v["sha256"] for k, v in records.items()},
                 rows=rows, native_process=False, window_sent=False, item_deletion_verified=False,
                 real_actor=False, callback_executed=False, new_active_edges=0)
+    require(sha256(json.dumps(prior, sort_keys=True).encode()).hexdigest() ==
+            "e30b62bbd85ae3e1c51b64580a68c7cd43898e3f0dc1ce9c1715a8bf171c9ecf", "19 selector fixtures changed")
+    return dict(schema="stoneage.map-world.10202-response.r1", selector_replayed=True,
+                native_process=False, real_actor=False, new_active_edges=0, **confirmations)
 
 
 if __name__ == "__main__":

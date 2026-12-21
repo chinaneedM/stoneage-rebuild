@@ -1,14 +1,18 @@
 """Bounded, in-memory PC checks for 10202. No live character, server or network.
 
 Run the original predicate and the caller's response branch. Supply synthetic
-actor fields, string primitives and a recording work-state interface. Stop at
-the first window request before any message or callback can run.
+actor fields, string primitives and a recording work-state interface. Stop before
+the first window request. In separate fixtures, use the captured parameters
+to check the response handler up to the first effect boundary.
 """
 import struct
 from collections import Counter
+from hashlib import sha256
+import json
 
 from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
-from tools.stoneage_map_world_10202_predicate import PASS, SELECT, require
+from tools.stoneage_map_world_10202_predicate import PASS, SELECT, CALLBACK, require
+from tools.stoneage_transport_usage_probe import field
 from tools.stoneage_map_world_priority_warpman import key_fields
 
 NPC, PERSON, FD = 17, 29, 31
@@ -46,6 +50,16 @@ def replay(raw, functions, scripts):
                   "_NPC_ActionItemCheck", "_NPC_ActionLevelCheck", "_NPC_ActionBigSmallLastCheck"}
     allowed = {pc for fn in functions if fn["symbol"] in predicates | {SELECT}
                for pc, _ in fn["instructions"]}
+    action = "_Action_RunDoEventAction"
+    response, = (fn for fn in functions if fn["symbol"] == CALLBACK)
+    dispatch, = (fn for fn in functions if fn["symbol"] == action)
+    probe, = (fn["va"] for fn in functions if fn["symbol"] == "___chkstk")
+    response_allowed = {pc for fn in [response, dispatch] for pc, _ in fn["instructions"]}
+    for fn in functions:
+        if fn["symbol"] in {"___chkstk", "probe", "last", "done"} and probe <= fn["va"] < probe+128:
+            for address, op in fn["instructions"]:
+                require(probe <= address < probe+128 and not op.startswith("call"), "stack helper scope")
+                response_allowed.add(address)
     state = {}
 
     def string(p):
@@ -68,15 +82,51 @@ def replay(raw, functions, scripts):
         if pc == RETURN:
             state["passed"] = uc.reg_read(UC_X86_REG_EAX)
         name = names.get(pc)
-        if pc in allowed:
+        in_response = "response" in state
+        active = response_allowed if in_response else allowed
+        if in_response and name == action:
+            state["response"]["events"] += 1
+        if pc in active or (in_response and pc in allowed and not (0x4a52b0 <= pc < 0x4a6da0)):
             if name in predicates:
                 state["visited"].append(name)
             return
         sp = uc.reg_read(UC_X86_REG_ESP)
         ret, a, b, c, d, e, f, g = struct.unpack("<8I", uc.mem_read(sp, 32))
-        require(ret in allowed, f"out of scope {name or hex(pc)} at {ret:x}")
+        require(ret in allowed or (in_response and ret in response_allowed), f"unexpected call {name} at {ret:x}")
         state["hooks"][name] += 1
-        if name == "_NPC_Util_GetStrFromStrWithDelim":
+        if in_response and name == "_getfdFromCharaIndex":
+            require(a == PERSON, "fixture actor")
+            result = FD
+        elif in_response and name == "_NPC_Util_CharDistance":
+            require({a, b} == {NPC, PERSON}, "distance pair")
+            result = 1
+        elif in_response and name == "_NPC_Util_GetArgStr":
+            require(a == NPC, "argument owner")
+            copy(b, state["script"], c)
+            result = b
+        elif in_response and name == "_CONNECT_getCharaindex":
+            require(a == FD, "fixture actor lookup")
+            result = PERSON
+        elif in_response and name == "_NPC_Util_GetStrFromStrWithDelim":
+            key = string(b)
+            data = string(a)
+            require(data == state["script"] and key.isascii(), "unexpected script input")
+            value = field(data, key)
+            state["keys"].append(key)
+            if value is None:
+                result = 0
+            else:
+                require(key.lower() in (b"free", b"money", b"warp", b"freemsg", b"paymsg"),
+                        "unexpected action field")
+                state["response"]["hits"].append(key.decode())
+                copy(c, value, d)
+                result = c
+        elif in_response and name in ("_NPC_WarpMsg", "__CHAR_DelGold", "_NPC_ERR_DiSP",
+                                     "__CHAR_warpToSpecificPoint", "_NPC_ActionDelItem"):
+            state["response"]["boundary"] = name
+            uc.emu_stop()
+            return
+        elif name == "_NPC_Util_GetStrFromStrWithDelim":
             key = string(b).lower()
             require(a == BUF and key in (b"free", b"money", b"freemsg", b"paymsg"), "field scope")
             state["fields"].append(key.decode("ascii"))
@@ -117,8 +167,13 @@ def replay(raw, functions, scripts):
             state["work"].append([c, d, e if e < 0x80000000 else e-0x100000000])
             result = 1
         elif name == "__CHAR_getWorkInt":
-            require(c == NPC and d == 0x46, f"unexpected work read {c} {d}")
-            result = 77
+            if in_response:
+                require(c in (NPC, PERSON), "fixture work read")
+                result = next((v for who, slot, v in reversed(state["work"]) if (who, slot) == (c, d)), 0)
+                state["response"]["work_reads"].append([c, d, result])
+            else:
+                require(c == NPC and d == 0x46, f"unexpected work read {c} {d}")
+                result = 77
         elif name in ("_CONNECT_set_pass", "_CONNECT_set_first_warp"):
             require(a == FD, "fixture connection changed")
             state["flags"].append([name, b])
@@ -158,7 +213,27 @@ def replay(raw, functions, scripts):
         require("window" in state and state.get("passed") in (0, 1), "no window request or result")
         return {k: v for k, v in state.items() if k not in ("fields_in", "items", "hooks")}
 
-    rows = []
+    def respond(script, chosen, items, choice):
+        require(chosen["passed"] == 1 and chosen["window"] == [0, 12, 271], "non-confirming window")
+        cpu.context_restore(context)
+        cpu.mem_write(SCRATCH, bytes(0x11000))
+        origin = FRAME - 128
+        cpu.mem_write(origin, struct.pack("<6I", 0, NPC, PERSON, chosen["window"][2], choice, FRAME-16))
+        cpu.reg_write(UC_X86_REG_ESP, origin)
+        state.clear()
+        result = dict(choice=choice, events=0, hits=[], work_reads=[])
+        state.update(response=result, script=script, keys=[], hooks=Counter(), level=chosen["level"],
+                     items=items, work=chosen["work"].copy(), reads=[], item_reads=[], slots=[], visited=[])
+        cpu.emu_start(response["va"], 0, count=50000)
+        if "boundary" not in result:
+            require(cpu.reg_read(UC_X86_REG_EIP) == 0, "response not terminated")
+            result["boundary"] = "RETURN"
+        result.update(field_queries=len(state["keys"]), item_reads=state["item_reads"],
+                      delitem_queried=b"DelItem" in state["keys"],
+                      work_writes=state["work"][len(chosen["work"]):])
+        return result
+
+    rows, replies = [], []
     for site, script in scripts:
         if site[1] == 22:
             empty = sample(script, 1, {})
@@ -173,4 +248,8 @@ def replay(raw, functions, scripts):
             cases = [(str(level), sample(script, level, {})) for level in (1, 28, 29, 30, 31, 160)]
         cases.append(("positive_fee_control", sample(script, 1, {}, 1)))
         rows.append(dict(site=site, cases=dict(cases)))
-    return rows
+        chosen = dict(cases)["first" if site[1] == 22 else "30"]
+        items = {first: 2422} if site[1] == 22 else {}
+        replies.append([respond(script, chosen, items, n) for n in (8, 4)])
+    return rows, dict(dispatch_sha256=sha256(json.dumps(dispatch["instructions"],
+                      separators=(",", ":")).encode()).hexdigest(), responses=replies)
