@@ -1,0 +1,495 @@
+{
+  "schema": "stoneage.map-world.20301-condition-replay-ci.r1",
+  "head": "837e0b281e9b4ab1b77ea3371eb5893d3dbe12c7",
+  "run_id": 50722668108,
+  "job_id": 156518284685,
+  "result": {
+    "approach_commands": 264,
+    "approach_expanded": 966,
+    "authentic_event_progress_verified": false,
+    "checks": [
+      {
+        "active": [],
+        "allowed": false,
+        "ended": []
+      },
+      {
+        "active": [],
+        "allowed": false,
+        "ended": [
+          4
+        ]
+      },
+      {
+        "active": [],
+        "allowed": false,
+        "ended": [
+          40
+        ]
+      },
+      {
+        "active": [
+          40
+        ],
+        "allowed": false,
+        "ended": []
+      },
+      {
+        "active": [],
+        "allowed": true,
+        "ended": [
+          4,
+          40
+        ]
+      },
+      {
+        "active": [
+          40
+        ],
+        "allowed": true,
+        "ended": [
+          4
+        ]
+      },
+      {
+        "active": [
+          40
+        ],
+        "allowed": true,
+        "ended": [
+          4,
+          40
+        ]
+      }
+    ],
+    "condition_fixtures_only": true,
+    "fresh_birth_entry": {
+      "command_sha256": "992bc27965ae11642dedd8a97a68fbd6572024d0ee30a4f50a96152332f5f54c",
+      "commands": 452,
+      "end": [
+        20301,
+        281,
+        125
+      ],
+      "legs": [
+        {
+          "commands": 5,
+          "local_transfers": 0,
+          "origin": 3006,
+          "planner_expanded": 5,
+          "planner_status": "REACHED",
+          "target": 3000
+        },
+        {
+          "commands": 17,
+          "local_transfers": 0,
+          "origin": 3000,
+          "planner_expanded": 39,
+          "planner_status": "REACHED",
+          "target": 200
+        },
+        {
+          "commands": 430,
+          "local_transfers": 0,
+          "origin": 200,
+          "planner_expanded": 7807,
+          "planner_status": "REACHED",
+          "target": 20301
+        }
+      ],
+      "start": [
+        3006,
+        21,
+        16
+      ]
+    },
+    "held": [],
+    "local_reference_transaction_verified": true,
+    "native_full_transaction_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "reached": [
+      {
+        "floor": 20302,
+        "tail": {
+          "command_sha256": "135cf3be01fc5cbb63db40bfa3280b66e57848bb46a960156a823f16dab4cff3",
+          "commands": 37,
+          "end": [
+            20302,
+            65,
+            6
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      },
+      {
+        "floor": 20303,
+        "tail": {
+          "command_sha256": "eaee8e3a32cf4405354b8f9cdcf2a9223317c4d2b5addae9832c7a5bd42b856b",
+          "commands": 180,
+          "end": [
+            20303,
+            65,
+            5
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            },
+            {
+              "commands": 143,
+              "local_transfers": 0,
+              "origin": 20302,
+              "planner_expanded": 717,
+              "planner_status": "REACHED",
+              "target": 20303
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      },
+      {
+        "floor": 20304,
+        "tail": {
+          "command_sha256": "fbf71e48a572907f751f8584142f85ecdfda0dfe426d0862b345f2c09e25a121",
+          "commands": 432,
+          "end": [
+            20304,
+            44,
+            75
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            },
+            {
+              "commands": 143,
+              "local_transfers": 0,
+              "origin": 20302,
+              "planner_expanded": 717,
+              "planner_status": "REACHED",
+              "target": 20303
+            },
+            {
+              "commands": 252,
+              "local_transfers": 0,
+              "origin": 20303,
+              "planner_expanded": 1554,
+              "planner_status": "REACHED",
+              "target": 20304
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      },
+      {
+        "floor": 20305,
+        "tail": {
+          "command_sha256": "d10dd0f1042823774f8459c06058a86467e03d57875258179dee85cfcb93708f",
+          "commands": 472,
+          "end": [
+            20305,
+            33,
+            4
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            },
+            {
+              "commands": 143,
+              "local_transfers": 0,
+              "origin": 20302,
+              "planner_expanded": 717,
+              "planner_status": "REACHED",
+              "target": 20303
+            },
+            {
+              "commands": 292,
+              "local_transfers": 0,
+              "origin": 20303,
+              "planner_expanded": 1695,
+              "planner_status": "REACHED",
+              "target": 20305
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      },
+      {
+        "floor": 20306,
+        "tail": {
+          "command_sha256": "8c3651a1c82b034fc9f043372d235d6d2565dad9fe06f793e2bb227a1d5c17aa",
+          "commands": 319,
+          "end": [
+            20306,
+            65,
+            5
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            },
+            {
+              "commands": 282,
+              "local_transfers": 0,
+              "origin": 20302,
+              "planner_expanded": 1800,
+              "planner_status": "REACHED",
+              "target": 20306
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      },
+      {
+        "floor": 20307,
+        "tail": {
+          "command_sha256": "4bc1877f5e9a03bdd192cc2849398152cd456e3d33ccd34b050b8adc5e5298a6",
+          "commands": 525,
+          "end": [
+            20307,
+            44,
+            75
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            },
+            {
+              "commands": 282,
+              "local_transfers": 0,
+              "origin": 20302,
+              "planner_expanded": 1800,
+              "planner_status": "REACHED",
+              "target": 20306
+            },
+            {
+              "commands": 206,
+              "local_transfers": 0,
+              "origin": 20306,
+              "planner_expanded": 1455,
+              "planner_status": "REACHED",
+              "target": 20307
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      },
+      {
+        "floor": 20308,
+        "tail": {
+          "command_sha256": "c3cc1deb2b1cd6c849d352164954441822f46f0ee9d8e9f22300d189eba12b15",
+          "commands": 542,
+          "end": [
+            20308,
+            44,
+            75
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            },
+            {
+              "commands": 282,
+              "local_transfers": 0,
+              "origin": 20302,
+              "planner_expanded": 1800,
+              "planner_status": "REACHED",
+              "target": 20306
+            },
+            {
+              "commands": 223,
+              "local_transfers": 0,
+              "origin": 20306,
+              "planner_expanded": 1483,
+              "planner_status": "REACHED",
+              "target": 20308
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      },
+      {
+        "floor": 20309,
+        "tail": {
+          "command_sha256": "9b2b7e76eee5e932ee73c5bdc059158345636c64fc7bbf3417071f9f1803d0f1",
+          "commands": 680,
+          "end": [
+            20309,
+            20,
+            25
+          ],
+          "legs": [
+            {
+              "commands": 37,
+              "local_transfers": 0,
+              "origin": 20301,
+              "planner_expanded": 54,
+              "planner_status": "REACHED",
+              "target": 20302
+            },
+            {
+              "commands": 143,
+              "local_transfers": 0,
+              "origin": 20302,
+              "planner_expanded": 717,
+              "planner_status": "REACHED",
+              "target": 20303
+            },
+            {
+              "commands": 252,
+              "local_transfers": 0,
+              "origin": 20303,
+              "planner_expanded": 1554,
+              "planner_status": "REACHED",
+              "target": 20304
+            },
+            {
+              "commands": 248,
+              "local_transfers": 0,
+              "origin": 20304,
+              "planner_expanded": 1409,
+              "planner_status": "REACHED",
+              "target": 20309
+            }
+          ],
+          "start": [
+            20301,
+            200,
+            41
+          ]
+        }
+      }
+    ],
+    "schema": "stoneage.map-world.20301-condition-replay.r1",
+    "source": {
+      "comma_segments": [
+        [
+          [
+            "LV",
+            ">",
+            0
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ],
+          [
+            "ENDEV",
+            "=",
+            40
+          ]
+        ],
+        [
+          [
+            "LV",
+            ">",
+            0
+          ],
+          [
+            "ENDEV",
+            "=",
+            4
+          ],
+          [
+            "NOWEV",
+            "=",
+            40
+          ]
+        ]
+      ],
+      "conditional_target": [
+        20301,
+        200,
+        41
+      ],
+      "control_keywords": {
+        "ENDEV": 3,
+        "LV": 2,
+        "NOWEV": 1
+      },
+      "create": "genout/dungeon01.create",
+      "create_ordinal": 91,
+      "money_is_negative_one": true,
+      "point": [
+        20301,
+        200,
+        39
+      ],
+      "script": "genout/wpm_20301_200_39",
+      "script_sha256": "189fa235f104a7e00a87a46dc2ef39908e398a1dadfef105a8c934cf3aa43d5e",
+      "simple_terms": null
+    }
+  }
+}
