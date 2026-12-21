@@ -1,0 +1,236 @@
+{
+  "schema": "stoneage.map-world.region300-held-reference-ci.r1",
+  "head": "e63e49c7aca79997437b64ee9182b4d8902bd07c",
+  "run_id": 50724997320,
+  "job_id": 156525676819,
+  "result": {
+    "actual_birth_entry": true,
+    "authentic_event_progress_verified": false,
+    "covered": [
+      30301,
+      30302,
+      30303,
+      30304,
+      30305,
+      30306,
+      30307,
+      30701,
+      30702,
+      30703,
+      31706
+    ],
+    "explicit_condition_fixtures": true,
+    "native_full_transaction_verified": false,
+    "native_overlap_precedence_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "rows": [
+      {
+        "approach_commands": 1057,
+        "approach_expanded": 95532,
+        "fixture_target": [
+          300,
+          120,
+          171
+        ],
+        "held": [],
+        "legs": [
+          {
+            "commands": 2,
+            "expanded": 2,
+            "floor": 30701
+          },
+          {
+            "commands": 64,
+            "expanded": 758,
+            "floor": 30702
+          },
+          {
+            "commands": 99,
+            "expanded": 1716,
+            "floor": 30703
+          }
+        ],
+        "reached": [
+          30701,
+          30702,
+          30703
+        ],
+        "return_commands": 0,
+        "return_expanded": 12552,
+        "return_status": "EXHAUSTED",
+        "site": [
+          300,
+          118,
+          171
+        ],
+        "source_sha256": "bc03f0cc67c41d0cee6d3970c901d8103cca54ed5b68d4564af7207457c708ed",
+        "standing": [
+          300,
+          117,
+          171
+        ]
+      },
+      {
+        "approach_commands": 1011,
+        "approach_expanded": 91693,
+        "fixture_target": [
+          30307,
+          10,
+          6
+        ],
+        "held": [],
+        "legs": [
+          {
+            "commands": 45,
+            "expanded": 2065,
+            "floor": 30306
+          },
+          {
+            "commands": 40,
+            "expanded": 800,
+            "floor": 30305
+          },
+          {
+            "commands": 121,
+            "expanded": 2708,
+            "floor": 30304
+          },
+          {
+            "commands": 43,
+            "expanded": 699,
+            "floor": 30303
+          },
+          {
+            "commands": 49,
+            "expanded": 1010,
+            "floor": 30302
+          },
+          {
+            "commands": 48,
+            "expanded": 1001,
+            "floor": 30301
+          }
+        ],
+        "reached": [
+          30301,
+          30302,
+          30303,
+          30304,
+          30305,
+          30306,
+          30307
+        ],
+        "return_commands": 400,
+        "return_expanded": 47303,
+        "return_status": "REACHED",
+        "site": [
+          300,
+          182,
+          162
+        ],
+        "source_sha256": "90832665af769cb93b235004aa52ffe471e79dde87623106b67891d457305777",
+        "standing": [
+          300,
+          181,
+          162
+        ]
+      },
+      {
+        "approach_commands": 360,
+        "approach_expanded": 39142,
+        "fixture_target": [
+          30301,
+          23,
+          37
+        ],
+        "held": [],
+        "legs": [
+          {
+            "commands": 38,
+            "expanded": 1334,
+            "floor": 30302
+          },
+          {
+            "commands": 48,
+            "expanded": 1414,
+            "floor": 30303
+          },
+          {
+            "commands": 49,
+            "expanded": 1035,
+            "floor": 30304
+          },
+          {
+            "commands": 43,
+            "expanded": 850,
+            "floor": 30305
+          },
+          {
+            "commands": 47,
+            "expanded": 801,
+            "floor": 30306
+          },
+          {
+            "commands": 114,
+            "expanded": 1911,
+            "floor": 30307
+          }
+        ],
+        "reached": [
+          30301,
+          30302,
+          30303,
+          30304,
+          30305,
+          30306,
+          30307
+        ],
+        "return_commands": 703,
+        "return_expanded": 101025,
+        "return_status": "REACHED",
+        "site": [
+          300,
+          247,
+          222
+        ],
+        "source_sha256": "a8883588080acec72edec3749f5612ad5657e4e152c1977e1973772824f6a5ff",
+        "standing": [
+          300,
+          247,
+          223
+        ]
+      },
+      {
+        "approach_commands": 973,
+        "approach_expanded": 87531,
+        "fixture_target": [
+          31706,
+          37,
+          75
+        ],
+        "held": [],
+        "legs": [],
+        "reached": [
+          31706
+        ],
+        "return_commands": 697,
+        "return_expanded": 102946,
+        "return_status": "REACHED",
+        "site": [
+          31705,
+          25,
+          8
+        ],
+        "source_sha256": "08441f43ced28d0f423c0f1d9f5df631c991fcb6695654e775d3beceb39bb78c",
+        "standing": [
+          31705,
+          25,
+          9
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.region300-held-reference.r1",
+    "temporary_saves_only": true
+  }
+}
