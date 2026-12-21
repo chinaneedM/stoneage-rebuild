@@ -1,0 +1,116 @@
+"""Audit exact original 2981 mapwarp rows against the actual 1067 startup.
+
+Distinguish missing endpoints, nonplain flags, source conflicts, already
+active geometry, and unresolved ordinary candidates. Preserve exact line
+identity and independent CREATE scope; no topology or save mutation.
+"""
+import argparse
+from collections import Counter,defaultdict
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from tools.stoneage_map_world_inventory_audit import ROOT,require
+from tools.stoneage_map_world_region300_carrier_replay import CARRIER_SHA,hash_file
+from tools.stoneage_map_world_mapwarp_frontier import preserved,PLAIN
+from tools.stoneage_map_world_1067_warp_census import signature
+from tools.stoneage_versioned_world_geometry_probe import _parse_create_geometry
+from tools.stoneage_map_world_start import make_facade
+from tools.stoneage_singleplayer_domain import MapPosition
+
+RECEIPT=ROOT/"STONEAGE-MAP-WORLD-30689-RETURN-CI-20261221.json"
+
+
+def point(p):
+    return (p.floor_id,p.x,p.y)
+
+
+def audit(graph,table,raw):
+    active=defaultdict(list)
+    for e in graph.legacy_warps:
+        if e.active:
+            active[point(e.source)].append((point(e.destination),e.time_token))
+    by_source=defaultdict(list)
+    for row in table:
+        by_source[row["origin"]].append(row)
+    geometry=defaultdict(set)
+    for r in raw:
+        a,x,y,x2,y2,b,u,v,timed=signature(r)
+        geometry[a].add((x,y,x2,y2,b,u,v,timed))
+    counts=Counter();details=[];matched=set()
+    for row in table:
+        a,b=row["origin"],row["destination"]
+        existing=active.get(a,[])
+        matching=[t for t in existing if t[0]==b]
+        f,x,y=a;g,u,v=b
+        create=geometry[f]
+        same=[r for r in create if r[:4]==(x,y,x,y) and r[4:7]==(g,u,v)]
+        overlapping=[r for r in create if r[0]<=x<=r[2] and r[1]<=y<=r[3]]
+        if row["flags"]==PLAIN and (b,None) in existing:
+            status="ACTIVE_EXACT_PLAIN";matched.add((a,b,None))
+        elif matching:
+            status="ACTIVE_GEOMETRY_FLAG_REVIEW"
+        elif existing:
+            status="ACTIVE_SOURCE_CONFLICT"
+        elif f not in graph.maps or g not in graph.maps:
+            status="ENDPOINT_FLOOR_MISSING"
+        elif not graph.is_valid_position(MapPosition(*a)) or not graph.is_valid_position(MapPosition(*b)):
+            status="ENDPOINT_OUT_OF_BOUNDS"
+        elif row["flags"]!=PLAIN:
+            status="NONPLAIN_FLAGS_HELD"
+        elif len({(r["destination"],r["flags"]) for r in by_source[a]})!=1:
+            status="TABLE_SOURCE_CONFLICT"
+        elif 130 in (f,g):
+            status="FLOOR130_VARIANT_HELD"
+        elif f==30689:
+            status="30689_CONDITIONAL_RETURN_HELD"
+        elif f==g:
+            status="SAME_FLOOR_REVIEW"
+        elif same and (len(overlapping)!=1 or any(r[-1] for r in same)):
+            status="CLASSIC_SOURCE_CONFLICT_OR_TIME_HELD"
+        elif same:
+            status="CLASSIC_PLAIN_CANDIDATE"
+        elif overlapping:
+            status="CLASSIC_OVERLAP_HELD"
+        else:
+            status="TABLE_ONLY_PLAIN_CANDIDATE"
+        counts[status]+=1
+        if status!="ACTIVE_EXACT_PLAIN":
+            details.append(dict(line=row["line"],origin=list(a),destination=list(b),
+                flags=list(row["flags"]),line_sha256=row["line_sha256"],status=status,
+                exact_create_count=len(same),overlapping_create_count=len(overlapping)))
+    active_only=[dict(origin=list(a),destination=list(b),time_token=t)
+        for a,targets in sorted(active.items()) for b,t in targets if (a,b,t) not in matched]
+    require(sum(counts.values())==len(table)==2981,"source partition")
+    require(counts["30689_CONDITIONAL_RETURN_HELD"] in (7,32),"30689 held scope")
+    return counts,details,active_only
+
+
+def run(a):
+    prior=json.loads(RECEIPT.read_bytes())
+    require(prior["head"]=="b5a96bd6de5c32769720bf83666e18029eef3802"
+            and prior["job_id"]==156545332230 and prior["result"]["reference_returns_to_110"]==7
+            and not prior["result"]["legitimate_birth_return_verified"],"accepted return boundary")
+    require(a.bundle.stat().st_size==361255180 and hash_file(a.bundle)==CARRIER_SHA,"carrier identity")
+    with TemporaryDirectory(prefix="active-source-difference-") as folder:
+        args=argparse.Namespace(saves=Path(folder),client_dat_dir=a.client,npc_dir=a.npc,
+            server_map_root=a.server,setup=a.setup,mapset=a.mapset,client_adrn=a.adrn,
+            expansion_1067=True,expansion_carrier=a.bundle)
+        facade=make_facade(args);graph=facade.coordinator.topology
+        require(len(graph.maps)==1067 and len(graph.legacy_warps)==2808,"actual startup extent")
+        table=preserved(a.server/"mapwarp.txt")
+        _,raw=_parse_create_geometry(a.npc,set(graph.maps))
+        counts,rows,active_only=audit(graph,table,raw)
+        return dict(schema="stoneage.map-world.active-source-difference.r1",maps=1067,
+            active_profile_edges=2808,original_table_rows=2981,original_create_rows=len(raw),
+            counts=dict(sorted(counts.items())),non_exact_rows=rows,
+            active_not_exact_plain_table=active_only,
+            new_active_edges=0,production_topology_changed=False,
+            native_execution_verified=False,raw_assets_published=False)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("bundle","client","npc","server","setup","mapset","adrn"):
+        p.add_argument("--"+k,type=Path,required=True)
+    print(json.dumps(run(p.parse_args()),sort_keys=True))

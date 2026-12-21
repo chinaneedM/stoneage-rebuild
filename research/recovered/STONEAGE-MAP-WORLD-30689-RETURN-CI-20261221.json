@@ -1,0 +1,467 @@
+{
+  "schema": "stoneage.map-world.30689-return-ci.r1",
+  "head": "b5a96bd6de5c32769720bf83666e18029eef3802",
+  "run_id": 50731221762,
+  "job_id": 156545332230,
+  "result": {
+    "accepted_component_equal": true,
+    "authentic_ingress_verified": false,
+    "chatroom_controls": [
+      {
+        "approach_commands": 14,
+        "expanded": 23,
+        "floor": 1012,
+        "no_ticket_refused": true,
+        "synthetic_matching_ticket_consumed": true,
+        "synthetic_return_tail": {
+          "command_sha256": "05ad30f5854eb688c59169239579a9b4c9b00355edb7166ab08af530773474bc",
+          "commands": 34,
+          "end": [
+            1006,
+            10,
+            20
+          ],
+          "legs": [
+            {
+              "commands": 9,
+              "local_transfers": 0,
+              "origin": 1012,
+              "planner_expanded": 10,
+              "planner_status": "REACHED",
+              "target": 1000
+            },
+            {
+              "commands": 25,
+              "local_transfers": 0,
+              "origin": 1000,
+              "planner_expanded": 119,
+              "planner_status": "REACHED",
+              "target": 1006
+            }
+          ],
+          "start": [
+            1012,
+            13,
+            13
+          ]
+        },
+        "ticket": 2521,
+        "wrong_ticket_refused": true
+      },
+      {
+        "approach_commands": 14,
+        "expanded": 23,
+        "floor": 2012,
+        "no_ticket_refused": true,
+        "synthetic_matching_ticket_consumed": true,
+        "synthetic_return_tail": {
+          "command_sha256": "6768164e8ac471d34fe32ab52f026474d9477d6b3077ed0af4412ad825de2cc7",
+          "commands": 37,
+          "end": [
+            2006,
+            20,
+            21
+          ],
+          "legs": [
+            {
+              "commands": 9,
+              "local_transfers": 0,
+              "origin": 2012,
+              "planner_expanded": 10,
+              "planner_status": "REACHED",
+              "target": 2000
+            },
+            {
+              "commands": 28,
+              "local_transfers": 0,
+              "origin": 2000,
+              "planner_expanded": 86,
+              "planner_status": "REACHED",
+              "target": 2006
+            }
+          ],
+          "start": [
+            2012,
+            13,
+            13
+          ]
+        },
+        "ticket": 2522,
+        "wrong_ticket_refused": true
+      },
+      {
+        "approach_commands": 13,
+        "expanded": 13,
+        "floor": 3012,
+        "no_ticket_refused": true,
+        "synthetic_matching_ticket_consumed": true,
+        "synthetic_return_tail": {
+          "command_sha256": "eba4a0fe91a0b6101ea75dcf180d2d356e795b20dee0e516e6b7323920eae4ef",
+          "commands": 25,
+          "end": [
+            3006,
+            20,
+            21
+          ],
+          "legs": [
+            {
+              "commands": 9,
+              "local_transfers": 0,
+              "origin": 3012,
+              "planner_expanded": 10,
+              "planner_status": "REACHED",
+              "target": 3000
+            },
+            {
+              "commands": 16,
+              "local_transfers": 0,
+              "origin": 3000,
+              "planner_expanded": 18,
+              "planner_status": "REACHED",
+              "target": 3006
+            }
+          ],
+          "start": [
+            3012,
+            13,
+            13
+          ]
+        },
+        "ticket": 2523,
+        "wrong_ticket_refused": true
+      },
+      {
+        "approach_commands": 14,
+        "expanded": 23,
+        "floor": 4012,
+        "no_ticket_refused": true,
+        "synthetic_matching_ticket_consumed": true,
+        "synthetic_return_tail": {
+          "command_sha256": "134ba91300f872c92182fb57244ca936036d9e1c1c1f3b592746a803d0ddac8e",
+          "commands": 68,
+          "end": [
+            4006,
+            10,
+            20
+          ],
+          "legs": [
+            {
+              "commands": 9,
+              "local_transfers": 0,
+              "origin": 4012,
+              "planner_expanded": 10,
+              "planner_status": "REACHED",
+              "target": 4000
+            },
+            {
+              "commands": 59,
+              "local_transfers": 0,
+              "origin": 4000,
+              "planner_expanded": 222,
+              "planner_status": "REACHED",
+              "target": 4006
+            }
+          ],
+          "start": [
+            4012,
+            13,
+            13
+          ]
+        },
+        "ticket": 2524,
+        "wrong_ticket_refused": true
+      }
+    ],
+    "legitimate_birth_return_verified": false,
+    "legitimate_ticket_acquisition_verified": false,
+    "native_full_transaction_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "reference_returns_to_110": 7,
+    "rows": [
+      {
+        "approach_commands": 1068,
+        "line": 4,
+        "ordinary_to_117": {
+          "command_sha256": "c2f35bb30bf92c3f228c979e74bc436b50d4041183abeb5541901130fba82a67",
+          "commands": 197,
+          "end": [
+            117,
+            180,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 197,
+              "local_transfers": 0,
+              "origin": 30691,
+              "planner_expanded": 1382,
+              "planner_status": "REACHED",
+              "target": 117
+            }
+          ],
+          "start": [
+            30691,
+            84,
+            63
+          ]
+        },
+        "reference_balance": 1000000,
+        "reference_fee": 9000000,
+        "reference_target": [
+          110,
+          23,
+          27
+        ],
+        "terminal": [
+          30691,
+          84,
+          63
+        ]
+      },
+      {
+        "approach_commands": 1068,
+        "line": 10,
+        "ordinary_to_117": {
+          "command_sha256": "c2f35bb30bf92c3f228c979e74bc436b50d4041183abeb5541901130fba82a67",
+          "commands": 197,
+          "end": [
+            117,
+            180,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 197,
+              "local_transfers": 0,
+              "origin": 30691,
+              "planner_expanded": 1382,
+              "planner_status": "REACHED",
+              "target": 117
+            }
+          ],
+          "start": [
+            30691,
+            84,
+            63
+          ]
+        },
+        "reference_balance": 1000000,
+        "reference_fee": 9000000,
+        "reference_target": [
+          110,
+          23,
+          27
+        ],
+        "terminal": [
+          30691,
+          84,
+          63
+        ]
+      },
+      {
+        "approach_commands": 1068,
+        "line": 17,
+        "ordinary_to_117": {
+          "command_sha256": "331f9bd39835af974d53f273a1f37ab6f976125614be6cbab71d90eae7cd51fd",
+          "commands": 82,
+          "end": [
+            117,
+            180,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 82,
+              "local_transfers": 0,
+              "origin": 30692,
+              "planner_expanded": 1009,
+              "planner_status": "REACHED",
+              "target": 117
+            }
+          ],
+          "start": [
+            30692,
+            23,
+            35
+          ]
+        },
+        "reference_balance": 1000000,
+        "reference_fee": 9000000,
+        "reference_target": [
+          110,
+          23,
+          27
+        ],
+        "terminal": [
+          30692,
+          23,
+          35
+        ]
+      },
+      {
+        "approach_commands": 1068,
+        "line": 24,
+        "ordinary_to_117": {
+          "command_sha256": "331f9bd39835af974d53f273a1f37ab6f976125614be6cbab71d90eae7cd51fd",
+          "commands": 82,
+          "end": [
+            117,
+            180,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 82,
+              "local_transfers": 0,
+              "origin": 30692,
+              "planner_expanded": 1009,
+              "planner_status": "REACHED",
+              "target": 117
+            }
+          ],
+          "start": [
+            30692,
+            23,
+            35
+          ]
+        },
+        "reference_balance": 1000000,
+        "reference_fee": 9000000,
+        "reference_target": [
+          110,
+          23,
+          27
+        ],
+        "terminal": [
+          30692,
+          23,
+          35
+        ]
+      },
+      {
+        "approach_commands": 1068,
+        "line": 26,
+        "ordinary_to_117": {
+          "command_sha256": "331f9bd39835af974d53f273a1f37ab6f976125614be6cbab71d90eae7cd51fd",
+          "commands": 82,
+          "end": [
+            117,
+            180,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 82,
+              "local_transfers": 0,
+              "origin": 30692,
+              "planner_expanded": 1009,
+              "planner_status": "REACHED",
+              "target": 117
+            }
+          ],
+          "start": [
+            30692,
+            23,
+            35
+          ]
+        },
+        "reference_balance": 1000000,
+        "reference_fee": 9000000,
+        "reference_target": [
+          110,
+          23,
+          27
+        ],
+        "terminal": [
+          30692,
+          23,
+          35
+        ]
+      },
+      {
+        "approach_commands": 1068,
+        "line": 29,
+        "ordinary_to_117": {
+          "command_sha256": "c2f35bb30bf92c3f228c979e74bc436b50d4041183abeb5541901130fba82a67",
+          "commands": 197,
+          "end": [
+            117,
+            180,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 197,
+              "local_transfers": 0,
+              "origin": 30691,
+              "planner_expanded": 1382,
+              "planner_status": "REACHED",
+              "target": 117
+            }
+          ],
+          "start": [
+            30691,
+            84,
+            63
+          ]
+        },
+        "reference_balance": 1000000,
+        "reference_fee": 9000000,
+        "reference_target": [
+          110,
+          23,
+          27
+        ],
+        "terminal": [
+          30691,
+          84,
+          63
+        ]
+      },
+      {
+        "approach_commands": 1068,
+        "line": 30,
+        "ordinary_to_117": {
+          "command_sha256": "c2f35bb30bf92c3f228c979e74bc436b50d4041183abeb5541901130fba82a67",
+          "commands": 197,
+          "end": [
+            117,
+            180,
+            99
+          ],
+          "legs": [
+            {
+              "commands": 197,
+              "local_transfers": 0,
+              "origin": 30691,
+              "planner_expanded": 1382,
+              "planner_status": "REACHED",
+              "target": 117
+            }
+          ],
+          "start": [
+            30691,
+            84,
+            63
+          ]
+        },
+        "reference_balance": 1000000,
+        "reference_fee": 9000000,
+        "reference_target": [
+          110,
+          23,
+          27
+        ],
+        "terminal": [
+          30691,
+          84,
+          63
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.30689-return.r1",
+    "synthetic_anchor": true,
+    "temporary_saves_only": true
+  }
+}
