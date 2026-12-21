@@ -1,0 +1,49 @@
+name: MAP World region 300 birth walk
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/map-world-region300-birth-walk.yml'
+      - 'research/recovered/STONEAGE-MAP-WORLD-REGION300-BIRTH-WALK-20261221.json'
+      - 'tests/test_stoneage_map_world_region300_birth_walk.py'
+      - 'tools/stoneage_map_world_region300_birth_walk.py'
+      - 'tools/stoneage_map_world_region300_paths.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-REGIONAL-REPLAY-20261218.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-REGIONAL-ENTRY-AUDIT-20261219.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-FLOOR40-INGRESS-WARPMAN-CI-20261220.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-1067-WARP-CENSUS-CI-20261220.json'
+      - 'tools/stoneage_map_world_floor40_first_ingress.py'
+      - 'tools/stoneage_map_world_floor40_paid_return.py'
+      - 'tools/stoneage_map_world_r3_probe_stack.py'
+      - 'tools/stoneage_map_world_preserved_corridors.py'
+      - 'tools/stoneage_map_world_regional_overlap.py'
+permissions:
+  contents: read
+jobs:
+  derived-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
+      - name: Check directed walks, source references and held gates without private inputs
+        run: |
+          python -m unittest -v \
+            tests.test_stoneage_map_world_region300_birth_walk \
+            tests.test_stoneage_map_world_preserved_corridors \
+            tests.test_stoneage_map_world_1067_warp_census \
+            tests.test_stoneage_map_world_1067_warpman_census \
+            tests.test_stoneage_map_world_regional_access \
+            tests.test_stoneage_map_world_regional_replay \
+            tests.test_stoneage_map_world_regional_transport_frontier \
+            tests.test_stoneage_map_world_entry_audit \
+            tests.test_stoneage_map_world_priority_ingress_walk \
+            tests.test_stoneage_map_world_floor40_first_ingress \
+            tests.test_stoneage_map_world_floor40_paid_return \
+            tests.test_stoneage_map_world_floor40_qualification \
+            tests.test_stoneage_map_world_floor40_third_ingress
