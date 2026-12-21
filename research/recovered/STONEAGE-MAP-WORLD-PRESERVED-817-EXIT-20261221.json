@@ -1,0 +1,174 @@
+{
+  "actual_arrivals": [],
+  "birth_commands": 12360,
+  "birth_paths": [
+    [
+      3006,
+      3000,
+      200
+    ],
+    [
+      4006,
+      4000,
+      200
+    ]
+  ],
+  "client_49155_reachable": 2,
+  "client_49155_total": 20,
+  "component": {
+    "allowed": 350,
+    "automatic_transfers": 0,
+    "blocked": 98,
+    "cells": 56,
+    "tested_steps": 448
+  },
+  "event_disk_roundtrips": 10,
+  "historical_encounters_verified": false,
+  "isolated_floors": 1067,
+  "landing": [
+    817,
+    146,
+    19
+  ],
+  "native_collision_verified": false,
+  "new_active_edges": 0,
+  "official_deployment_verified": false,
+  "ordinary_return_verified": false,
+  "other_reachable_event": [
+    817,
+    144,
+    25
+  ],
+  "prior_walk_blob": "5b14d150115dbd0bccdf02c3cf44d103589be175",
+  "production_topology_changed": false,
+  "runtime_sha256": "9f2d8fe99cddf7c6b1906c01b38ec1882076ffb0ed3ca9ef97ed324ba8140dec",
+  "schema": "stoneage.map-world.preserved-817-exit.r1",
+  "scripted_event_semantics_verified": false,
+  "source_static_steps": [
+    {
+      "differences_with_corner_control": 0,
+      "direction": "in",
+      "line": 2930,
+      "outcomes": {
+        "both_allow": 6,
+        "client_only": 2
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "out",
+      "line": 2930,
+      "outcomes": {
+        "both_allow": 5,
+        "both_block": 3
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "in",
+      "line": 2931,
+      "outcomes": {
+        "both_allow": 6,
+        "client_only": 2
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "out",
+      "line": 2931,
+      "outcomes": {
+        "both_allow": 5,
+        "both_block": 2,
+        "client_only": 1
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "in",
+      "line": 2932,
+      "outcomes": {
+        "both_allow": 4,
+        "client_only": 4
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "out",
+      "line": 2932,
+      "outcomes": {
+        "both_allow": 1,
+        "both_block": 5,
+        "client_only": 2
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "in",
+      "line": 2933,
+      "outcomes": {
+        "both_allow": 6,
+        "client_only": 2
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "out",
+      "line": 2933,
+      "outcomes": {
+        "both_allow": 5,
+        "both_block": 2,
+        "client_only": 1
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "in",
+      "line": 2934,
+      "outcomes": {
+        "both_allow": 5,
+        "client_only": 3
+      }
+    },
+    {
+      "differences_with_corner_control": 0,
+      "direction": "out",
+      "line": 2934,
+      "outcomes": {
+        "both_allow": 3,
+        "both_block": 4,
+        "client_only": 1
+      }
+    }
+  ],
+  "sources": {
+    "nonmap_numeric_lines": {
+      "aaa": [],
+      "battlemap.txt": [],
+      "map_noexit.txt": [],
+      "mapset.txt": [
+        773
+      ],
+      "mapset1.txt": [
+        769
+      ],
+      "mapwarp.txt": [
+        2930,
+        2931,
+        2932,
+        2933,
+        2934
+      ],
+      "path.txt": []
+    },
+    "npc_ascii_numeric_hits": 0,
+    "npc_files": 2205,
+    "server_floor_matches": 0,
+    "server_headers": 716,
+    "setup_numeric_hits": 0
+  },
+  "steps_each_way": 6,
+  "synthetic_test_origins": false,
+  "temporary_saves_only": true,
+  "test_only_edges": 56,
+  "verified_birth_runs": 10
+}
