@@ -90,7 +90,7 @@ def verify(a):
             expansion_1067=True,expansion_carrier=a.bundle)
         first,second=make_facade(args),make_facade(args)
         graph=first.coordinator.topology
-        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==AFTER
+        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2807
                 and first.coordinator.stack.collision_router is not second.coordinator.stack.collision_router,
                 "actual production expansion profile")
         control=facade_from_stack(extended(args),args)
@@ -114,7 +114,7 @@ def verify(a):
         require(len(default.coordinator.topology.maps)==826
                 and len(default.coordinator.topology.legacy_warps)==2724,"default profile drift")
         return dict(schema="stoneage.map-world.103-corridor-admission.r1",
-                expansion_edges=AFTER,default_edges=2724,admitted_edges=34,
+                expansion_edges=len(graph.legacy_warps),default_edges=2724,admitted_edges=34,
                 actual_replays=len(records),onward_replays=sum(map(len,routes.values())),
                 continuous_commands=steps,returned_to_seed_landing=True,
                 new_birth_reachable_floors=[],legitimate_ingress_verified=False,
