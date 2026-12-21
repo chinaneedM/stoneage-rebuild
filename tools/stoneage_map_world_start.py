@@ -94,18 +94,23 @@ def facade_from_stack(stack,a):
         initial_reference_objects=objects)
 
 
-def make_facade(a):
+def make_facade(a, *, historical_2808=False):
     if getattr(a,"expansion_1067",False):
         from tools.stoneage_map_world_947_stack_candidate import run
         from tools.stoneage_map_world_preserved_admission import admit
         from tools.stoneage_map_world_103_corridor_admission import admit as admit_103
         from tools.stoneage_map_world_5107_safe_admission import admit as admit_5107
         from tools.stoneage_map_world_30607_safe_admission import admit as admit_30607
+        from tools.stoneage_map_world_six_table_admission import admit as admit_six
+        def complete(stack):
+            mapwarp=a.server_map_root/"mapwarp.txt"
+            previous=admit_30607(admit_5107(admit_103(admit(stack,mapwarp),mapwarp),mapwarp),mapwarp)
+            return facade_from_stack(previous if historical_2808 else admit_six(previous,mapwarp),a)
         result=run(a.expansion_carrier,a.client_dat_dir,a.npc_dir,a.server_map_root,a.setup,
                    a.mapset,a.client_adrn,include_five=True,include_server=True,
                    include_residual_server=True,include_residual_client=True,owner_direct=True,
                    floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
-                   inspect_stack=lambda stack:facade_from_stack(admit_30607(admit_5107(admit_103(admit(stack,a.server_map_root/"mapwarp.txt"),a.server_map_root/"mapwarp.txt"),a.server_map_root/"mapwarp.txt"),a.server_map_root/"mapwarp.txt"),a))
+                   inspect_stack=complete)
         return result["runtime_viewport"]
     profile=load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     if getattr(a,"priority_ingress",False):

@@ -91,7 +91,7 @@ def run(a, *, inspect_continuation=None):
         args=argparse.Namespace(saves=Path(folder),client_dat_dir=a.client,npc_dir=a.npc,
             server_map_root=a.server,setup=a.setup,mapset=a.mapset,client_adrn=a.adrn,
             expansion_1067=True,expansion_carrier=a.bundle)
-        control,independent=make_facade(args),make_facade(args)
+        control,independent=make_facade(args,historical_2808=True),make_facade(args,historical_2808=True)
         first=facade_from_stack(overlay(control.coordinator.stack,rows),args)
         second=facade_from_stack(overlay(independent.coordinator.stack,rows),args)
         graph=first.coordinator.topology

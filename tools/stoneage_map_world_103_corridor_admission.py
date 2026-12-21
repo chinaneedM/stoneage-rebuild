@@ -90,7 +90,7 @@ def verify(a):
             expansion_1067=True,expansion_carrier=a.bundle)
         first,second=make_facade(args),make_facade(args)
         graph=first.coordinator.topology
-        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2808
+        require(len(graph.legacy_warps)==len(second.coordinator.topology.legacy_warps)==2814
                 and first.coordinator.stack.collision_router is not second.coordinator.stack.collision_router,
                 "actual production expansion profile")
         control=facade_from_stack(extended(args),args)
@@ -107,7 +107,8 @@ def verify(a):
             steps+=len(path);at=nxt
         require(at==min(records) and steps==prior["continuous_commands"],"active return drift")
         old=HistoricalWorldTopology.from_provenance_maps(graph.maps,legacy_warps=graph.legacy_warps[:BEFORE])
-        require(birth_reachable(old)==birth_reachable(graph) and not (birth_reachable(graph)&SCOPE),
+        batch=HistoricalWorldTopology.from_provenance_maps(graph.maps,legacy_warps=graph.legacy_warps[:AFTER])
+        require(birth_reachable(old)==birth_reachable(batch) and not (birth_reachable(graph)&SCOPE),
                 "unexpected birth route expansion")
         args.expansion_1067=False
         default=make_facade(args)

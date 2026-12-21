@@ -96,7 +96,7 @@ def run(a):
         args=argparse.Namespace(saves=Path(folder),client_dat_dir=a.client,npc_dir=a.npc,
             server_map_root=a.server,setup=a.setup,mapset=a.mapset,client_adrn=a.adrn,
             expansion_1067=True,expansion_carrier=a.bundle)
-        facade=make_facade(args);graph=facade.coordinator.topology
+        facade=make_facade(args,historical_2808=True);graph=facade.coordinator.topology
         require(len(graph.maps)==1067 and len(graph.legacy_warps)==2808,"actual startup extent")
         table=preserved(a.server/"mapwarp.txt")
         _,raw=_parse_create_geometry(a.npc,set(graph.maps))
