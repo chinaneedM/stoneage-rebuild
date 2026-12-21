@@ -1,0 +1,26 @@
+{
+  "schema": "stoneage.map-world.preserved-corridor-carrier-ci.r1",
+  "head": "8c9b4297e982936384d5b094f5696f2653c33837",
+  "main": "a2db315a994c9ad7e106bd1103c5105a9980550b",
+  "run_id": 50719216350,
+  "job_id": 156507331382,
+  "result": {
+    "carrier_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "complete_report_equal": true,
+    "continuation_replays": 115,
+    "distinct_landings": 43,
+    "new_active_edges": 0,
+    "normalized_report_sha256": "4646e71bc2ab73a5b4a366df013b20a5e9cdcb7fff8794e582b7be648b999119",
+    "prior_blob": "c37381be84c679114287b3420347f22a5db36e37",
+    "private_r3_bytes_verified": false,
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "reentries": {
+      "NO_TRIGGER": 11,
+      "OTHER_DESTINATION": 2,
+      "RECIPROCAL": 38
+    },
+    "schema": "stoneage.map-world.preserved-corridor-carrier-replay.r1",
+    "tested": 51
+  }
+}
