@@ -1,0 +1,1610 @@
+{
+  "schema": "stoneage.map-world.30689-runtime-ci.r1",
+  "head": "0df554e5e96acfda798db29bfd50768af65420f8",
+  "run_id": 50729651801,
+  "job_id": 156540362039,
+  "result": {
+    "authentic_ingress_verified": false,
+    "condition_evaluated": false,
+    "conditional_anchor": [
+      12,
+      34
+    ],
+    "external_floor_ids": [
+      30691,
+      30692
+    ],
+    "native_retrigger_verified": false,
+    "new_active_edges": 0,
+    "original_source_binding_verified": true,
+    "production_topology_changed": false,
+    "reached_external": 7,
+    "reached_portals": 32,
+    "reached_same_floor": 25,
+    "rows": [
+      {
+        "commands": 67,
+        "conflicting": false,
+        "destination": [
+          30689,
+          24,
+          26
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          24,
+          26
+        ],
+        "line": 0,
+        "origin": [
+          30689,
+          9,
+          47
+        ],
+        "original_table_lines": [
+          1105
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ],
+          [
+            30689,
+            20,
+            11
+          ],
+          [
+            30689,
+            33,
+            51
+          ],
+          [
+            30689,
+            9,
+            47
+          ]
+        ]
+      },
+      {
+        "commands": 34,
+        "conflicting": false,
+        "destination": [
+          30689,
+          29,
+          27
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          29,
+          27
+        ],
+        "line": 1,
+        "origin": [
+          30689,
+          12,
+          19
+        ],
+        "original_table_lines": [
+          1110
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ],
+          [
+            30689,
+            12,
+            19
+          ]
+        ]
+      },
+      {
+        "commands": 66,
+        "conflicting": false,
+        "destination": [
+          30689,
+          37,
+          19
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          37,
+          19
+        ],
+        "line": 2,
+        "origin": [
+          30689,
+          12,
+          46
+        ],
+        "original_table_lines": [
+          1099
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            12,
+            46
+          ]
+        ]
+      },
+      {
+        "commands": 65,
+        "conflicting": false,
+        "destination": [
+          30689,
+          33,
+          51
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          33,
+          51
+        ],
+        "line": 3,
+        "origin": [
+          30689,
+          12,
+          51
+        ],
+        "original_table_lines": [
+          1106
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ],
+          [
+            30689,
+            20,
+            11
+          ],
+          [
+            30689,
+            33,
+            51
+          ],
+          [
+            30689,
+            12,
+            51
+          ]
+        ]
+      },
+      {
+        "commands": 11,
+        "conflicting": false,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_plain": true,
+        "landing": [
+          30691,
+          84,
+          63
+        ],
+        "line": 4,
+        "origin": [
+          30689,
+          16,
+          24
+        ],
+        "original_table_lines": [
+          1117
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            16,
+            24
+          ]
+        ]
+      },
+      {
+        "commands": 11,
+        "conflicting": false,
+        "destination": [
+          30689,
+          28,
+          11
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          28,
+          11
+        ],
+        "line": 5,
+        "origin": [
+          30689,
+          19,
+          34
+        ],
+        "original_table_lines": [
+          1089
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ]
+        ]
+      },
+      {
+        "commands": 51,
+        "conflicting": false,
+        "destination": [
+          30689,
+          50,
+          42
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          50,
+          42
+        ],
+        "line": 6,
+        "origin": [
+          30689,
+          19,
+          38
+        ],
+        "original_table_lines": [
+          1098
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            19,
+            38
+          ]
+        ]
+      },
+      {
+        "commands": 57,
+        "conflicting": false,
+        "destination": [
+          30689,
+          24,
+          36
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          24,
+          36
+        ],
+        "line": 7,
+        "origin": [
+          30689,
+          19,
+          46
+        ],
+        "original_table_lines": [
+          1102
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            19,
+            46
+          ]
+        ]
+      },
+      {
+        "commands": 54,
+        "conflicting": false,
+        "destination": [
+          30689,
+          38,
+          42
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          38,
+          42
+        ],
+        "line": 8,
+        "origin": [
+          30689,
+          20,
+          11
+        ],
+        "original_table_lines": [
+          1109
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ],
+          [
+            30689,
+            20,
+            11
+          ]
+        ]
+      },
+      {
+        "commands": 25,
+        "conflicting": false,
+        "destination": [
+          30689,
+          35,
+          24
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          35,
+          24
+        ],
+        "line": 9,
+        "origin": [
+          30689,
+          23,
+          51
+        ],
+        "original_table_lines": [
+          1094
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            23,
+            51
+          ]
+        ]
+      },
+      {
+        "commands": 23,
+        "conflicting": false,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_plain": true,
+        "landing": [
+          30691,
+          84,
+          63
+        ],
+        "line": 10,
+        "origin": [
+          30689,
+          24,
+          23
+        ],
+        "original_table_lines": [
+          1115
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            24,
+            23
+          ]
+        ]
+      },
+      {
+        "commands": 67,
+        "conflicting": false,
+        "destination": [
+          30689,
+          9,
+          47
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          9,
+          47
+        ],
+        "line": 11,
+        "origin": [
+          30689,
+          24,
+          26
+        ],
+        "original_table_lines": [
+          1104
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            19,
+            46
+          ],
+          [
+            30689,
+            24,
+            26
+          ]
+        ]
+      },
+      {
+        "commands": 59,
+        "conflicting": false,
+        "destination": [
+          30689,
+          19,
+          46
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          19,
+          46
+        ],
+        "line": 12,
+        "origin": [
+          30689,
+          24,
+          36
+        ],
+        "original_table_lines": [
+          1103
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            19,
+            46
+          ],
+          [
+            30689,
+            24,
+            36
+          ]
+        ]
+      },
+      {
+        "commands": 13,
+        "conflicting": false,
+        "destination": [
+          30689,
+          19,
+          34
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          19,
+          34
+        ],
+        "line": 13,
+        "origin": [
+          30689,
+          28,
+          11
+        ],
+        "original_table_lines": [
+          1090
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            28,
+            11
+          ]
+        ]
+      },
+      {
+        "commands": 32,
+        "conflicting": false,
+        "destination": [
+          30689,
+          12,
+          19
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          12,
+          19
+        ],
+        "line": 14,
+        "origin": [
+          30689,
+          29,
+          27
+        ],
+        "original_table_lines": [
+          1111
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ]
+        ]
+      },
+      {
+        "commands": 35,
+        "conflicting": false,
+        "destination": [
+          30689,
+          43,
+          49
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          43,
+          49
+        ],
+        "line": 15,
+        "origin": [
+          30689,
+          29,
+          42
+        ],
+        "original_table_lines": [
+          1095
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ]
+        ]
+      },
+      {
+        "commands": 24,
+        "conflicting": false,
+        "destination": [
+          30689,
+          32,
+          35
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          32,
+          35
+        ],
+        "line": 16,
+        "origin": [
+          30689,
+          31,
+          23
+        ],
+        "original_table_lines": [
+          1113
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ]
+        ]
+      },
+      {
+        "commands": 33,
+        "conflicting": false,
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "exact_plain": true,
+        "landing": [
+          30692,
+          23,
+          35
+        ],
+        "line": 17,
+        "origin": [
+          30689,
+          32,
+          28
+        ],
+        "original_table_lines": [
+          1119
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            32,
+            28
+          ]
+        ]
+      },
+      {
+        "commands": 26,
+        "conflicting": false,
+        "destination": [
+          30689,
+          31,
+          23
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          31,
+          23
+        ],
+        "line": 18,
+        "origin": [
+          30689,
+          32,
+          35
+        ],
+        "original_table_lines": [
+          1112
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            32,
+            35
+          ]
+        ]
+      },
+      {
+        "commands": 21,
+        "conflicting": false,
+        "destination": [
+          30689,
+          35,
+          26
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          35,
+          26
+        ],
+        "line": 19,
+        "origin": [
+          30689,
+          33,
+          10
+        ],
+        "original_table_lines": [
+          1091
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ]
+        ]
+      },
+      {
+        "commands": 63,
+        "conflicting": false,
+        "destination": [
+          30689,
+          12,
+          51
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          12,
+          51
+        ],
+        "line": 20,
+        "origin": [
+          30689,
+          33,
+          51
+        ],
+        "original_table_lines": [
+          1107
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ],
+          [
+            30689,
+            20,
+            11
+          ],
+          [
+            30689,
+            33,
+            51
+          ]
+        ]
+      },
+      {
+        "commands": 23,
+        "conflicting": false,
+        "destination": [
+          30689,
+          23,
+          51
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          23,
+          51
+        ],
+        "line": 21,
+        "origin": [
+          30689,
+          35,
+          24
+        ],
+        "original_table_lines": [
+          1093
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ]
+        ]
+      },
+      {
+        "commands": 23,
+        "conflicting": false,
+        "destination": [
+          30689,
+          33,
+          10
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          33,
+          10
+        ],
+        "line": 22,
+        "origin": [
+          30689,
+          35,
+          26
+        ],
+        "original_table_lines": [
+          1092
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            26
+          ]
+        ]
+      },
+      {
+        "commands": 68,
+        "conflicting": false,
+        "destination": [
+          30689,
+          12,
+          46
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          12,
+          46
+        ],
+        "line": 23,
+        "origin": [
+          30689,
+          37,
+          19
+        ],
+        "original_table_lines": [
+          1100
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            12,
+            46
+          ],
+          [
+            30689,
+            37,
+            19
+          ]
+        ]
+      },
+      {
+        "commands": 80,
+        "conflicting": false,
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "exact_plain": true,
+        "landing": [
+          30692,
+          23,
+          35
+        ],
+        "line": 24,
+        "origin": [
+          30689,
+          38,
+          9
+        ],
+        "original_table_lines": [
+          1120
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            12,
+            46
+          ],
+          [
+            30689,
+            38,
+            9
+          ]
+        ]
+      },
+      {
+        "commands": 56,
+        "conflicting": false,
+        "destination": [
+          30689,
+          20,
+          11
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          20,
+          11
+        ],
+        "line": 25,
+        "origin": [
+          30689,
+          38,
+          42
+        ],
+        "original_table_lines": [
+          1108
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ],
+          [
+            30689,
+            20,
+            11
+          ],
+          [
+            30689,
+            38,
+            42
+          ]
+        ]
+      },
+      {
+        "commands": 63,
+        "conflicting": false,
+        "destination": [
+          30692,
+          23,
+          35
+        ],
+        "exact_plain": true,
+        "landing": [
+          30692,
+          23,
+          35
+        ],
+        "line": 26,
+        "origin": [
+          30689,
+          39,
+          51
+        ],
+        "original_table_lines": [
+          1118
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            31,
+            23
+          ],
+          [
+            30689,
+            29,
+            27
+          ],
+          [
+            30689,
+            20,
+            11
+          ],
+          [
+            30689,
+            39,
+            51
+          ]
+        ]
+      },
+      {
+        "commands": 37,
+        "conflicting": false,
+        "destination": [
+          30689,
+          29,
+          42
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          29,
+          42
+        ],
+        "line": 27,
+        "origin": [
+          30689,
+          43,
+          49
+        ],
+        "original_table_lines": [
+          1096
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            43,
+            49
+          ]
+        ]
+      },
+      {
+        "commands": 82,
+        "conflicting": false,
+        "destination": [
+          30689,
+          42,
+          29
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          42,
+          29
+        ],
+        "line": 28,
+        "origin": [
+          30689,
+          44,
+          19
+        ],
+        "original_table_lines": [
+          1101
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            12,
+            46
+          ],
+          [
+            30689,
+            44,
+            19
+          ]
+        ]
+      },
+      {
+        "commands": 80,
+        "conflicting": false,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_plain": true,
+        "landing": [
+          30691,
+          84,
+          63
+        ],
+        "line": 29,
+        "origin": [
+          30689,
+          47,
+          9
+        ],
+        "original_table_lines": [
+          1114
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ],
+          [
+            30689,
+            12,
+            46
+          ],
+          [
+            30689,
+            47,
+            9
+          ]
+        ]
+      },
+      {
+        "commands": 41,
+        "conflicting": false,
+        "destination": [
+          30691,
+          84,
+          63
+        ],
+        "exact_plain": true,
+        "landing": [
+          30691,
+          84,
+          63
+        ],
+        "line": 30,
+        "origin": [
+          30689,
+          49,
+          50
+        ],
+        "original_table_lines": [
+          1116
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            49,
+            50
+          ]
+        ]
+      },
+      {
+        "commands": 49,
+        "conflicting": false,
+        "destination": [
+          30689,
+          19,
+          38
+        ],
+        "exact_plain": true,
+        "landing": [
+          30689,
+          19,
+          38
+        ],
+        "line": 31,
+        "origin": [
+          30689,
+          50,
+          42
+        ],
+        "original_table_lines": [
+          1097
+        ],
+        "status": "REACHED",
+        "triggers": [
+          [
+            30689,
+            19,
+            34
+          ],
+          [
+            30689,
+            33,
+            10
+          ],
+          [
+            30689,
+            35,
+            24
+          ],
+          [
+            30689,
+            29,
+            42
+          ],
+          [
+            30689,
+            50,
+            42
+          ]
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.30689-runtime-component.r1",
+    "synthetic_initial_placement": true,
+    "temporary_saves_only": true,
+    "visited_internal_positions": 955
+  }
+}
