@@ -4,6 +4,7 @@ Use the active desktop topology; no NPC invocation, purchase, gate, paid bridge,
 or synthetic placement. A bounded floor route is not an exhaustive search.
 """
 import argparse
+from dataclasses import replace
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,7 +13,7 @@ from tools.stoneage_map_collision_model import CollisionDecision
 from tools.stoneage_map_world_10202_access import inspect as sources
 from tools.stoneage_map_world_inventory_audit import ROOT, require
 from tools.stoneage_map_world_preserved_817 import digest
-from tools.stoneage_map_world_preserved_corridors import save, walk
+from tools.stoneage_map_world_preserved_corridors import ordinary_routes, save, walk
 from tools.stoneage_map_world_priority_ingress_walk import floor_route, plan_directed_collision
 from tools.stoneage_map_world_real_start_smoke import position_row
 from tools.stoneage_map_world_regional_access import collision, neighbors
@@ -20,6 +21,7 @@ from tools.stoneage_map_world_start import make_facade
 from tools.stoneage_singleplayer_domain import MapPosition
 
 REPORT = ROOT / "STONEAGE-MAP-WORLD-10202-ACCESS-SOURCE-CI-20261221.json"
+WALK_REPORT = ROOT / "STONEAGE-MAP-WORLD-10202-ACCESS-WALK-CI-20261221.json"
 
 def sites_from_source(data):
     return tuple(MapPosition(*p) for p in
@@ -110,6 +112,56 @@ def inspect(args, first, second):
                 temporary_saves_only=True,synthetic_placement=False,player_purchase_verified=False,
                 predicate_execution_verified=False,native_execution_verified=False,new_active_edges=0)
 
+
+def inspect_landing(first, second, row, source, key, forbidden):
+    """Only synthetic landing geometry; do not dispatch or evaluate a gate."""
+    graph = first.coordinator.topology
+    original = first.continue_game(key+"-"+str(row["checkpoints"]))
+    require(original == second.continue_game(key+"-"+str(row["checkpoints"]))
+            and position_row(original.player_position) == row["end"]
+            and row["status"] == "ADJACENT_REACHED", "unverified approach")
+    dest = MapPosition(*source["destination"])
+    if not graph.is_valid_position(dest):
+        return dict(site=source["point"], destination=source["destination"], status="LANDING_NOT_IN_ACTIVE_TOPOLOGY")
+    require(dest not in forbidden, "held landing")
+    seeded = replace(original, player_position=dest)
+    seeded = save(first, second, key+"-isolated-landing", seeded)
+    def allowed(p,q):
+        edge = graph.active_warp_at(q)
+        return (q not in forbidden and (edge is None or edge.destination not in forbidden)
+                and collision(first.coordinator,p,q).allowed)
+    m = graph.maps[dest.floor_id]
+    routes = ordinary_routes(graph,dest,allowed,limit=m.width*m.height+1)
+    results = []
+    for i,(point,path) in enumerate(sorted(routes.items(),key=lambda x:position_row(x[0]))):
+        require(path and path[-1] == point and not forbidden.intersection(path), "held route")
+        end = walk(first,seeded,path)
+        require(end == walk(second,seeded,path) and end.player_state == original.player_state
+                and end.world_flags == original.world_flags, "isolated walk state")
+        end = save(first,second,key+"-exit-"+str(i),end)
+        results.append(dict(source=position_row(point),destination=position_row(end.player_position),
+                            commands=len(path),command_sha256=digest([position_row(p) for p in path])))
+    return dict(site=source["point"],destination=source["destination"],status="ISOLATED_GEOMETRY_REPLAY",
+                exits=results,unique_exit_floors=sorted({r["destination"][0] for r in results}))
+
+def inspect_followup(args, first, second):
+    actual = inspect(args,first,second)
+    prior = json.loads(WALK_REPORT.read_bytes())["result"]
+    require(actual == prior,"accepted approach replay drift")
+    source = sources(args.npc_dir)
+    forbidden = frozenset(sites_from_source(source))
+    landings = []
+    for gate in source["gates"]:
+        successes = [(n,r) for n,r in enumerate(actual["rows"])
+                     if r["site"] == gate["point"] and r["status"] == "ADJACENT_REACHED"]
+        require(len(successes) == 1,"unexpected gate approaches")
+        n,row = successes[0]
+        landings.append(inspect_landing(first,second,row,gate,"access-"+str(n),forbidden))
+    return dict(schema="stoneage.map-world.10202-landing-geometry.r1",approach_replay_equal=True,
+                landings=landings,synthetic_landing_placement=True,temporary_saves_only=True,
+                predicate_execution_verified=False,player_purchase_verified=False,
+                money_semantics_verified=False,native_execution_verified=False,new_active_edges=0)
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn"):
@@ -119,4 +171,4 @@ if __name__ == "__main__":
         args = argparse.Namespace(saves=Path(tmp),client_dat_dir=a.client,npc_dir=a.npc,
             server_map_root=a.server,setup=a.setup,mapset=a.mapset,client_adrn=a.adrn,
             expansion_1067=True,expansion_carrier=a.bundle)
-        print(json.dumps(inspect(args,make_facade(args),make_facade(args)),sort_keys=True))
+        print(json.dumps(inspect_followup(args,make_facade(args),make_facade(args)),sort_keys=True))

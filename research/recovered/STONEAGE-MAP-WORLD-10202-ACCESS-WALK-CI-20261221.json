@@ -1,0 +1,808 @@
+{
+  "schema": "stoneage.map-world.10202-access-walk-ci.r1",
+  "pr": 1169,
+  "head": "7585222f27ee0e0347a2e252b175b8c3b3f5f1e9",
+  "tree": "f1ed92d9e015b34b84328cb655748216de0e9bf9",
+  "main": "7b72ae1862174a852445fb51bbd92f1accb5c51a",
+  "run_id": 50745060216,
+  "job_id": 156588845183,
+  "checks_passed": 5,
+  "result": {
+    "all_other_control_cells_reviewed": false,
+    "excluded_control_cells": 5,
+    "expansion_edges": 2814,
+    "maps": 1067,
+    "native_execution_verified": false,
+    "new_active_edges": 0,
+    "player_purchase_verified": false,
+    "predicate_execution_verified": false,
+    "rows": [
+      {
+        "attempts": [
+          {
+            "expanded": 5,
+            "hop": 1000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 153,
+            "hop": 100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 3646,
+            "hop": 1100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 71,
+            "hop": 10201,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 102,
+            "hop": 10202,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 31,
+            "hop": "adjacent",
+            "status": "PLANNED"
+          }
+        ],
+        "birth": 1,
+        "checkpoints": 7,
+        "command_sha256": "34ca9c9400dfadf77f4045405c9c0179a5ce7d0df5f1e2d6baafcc3678880125",
+        "commands": 496,
+        "crossings": [
+          [
+            [
+              1006,
+              10,
+              20
+            ],
+            [
+              1000,
+              98,
+              44
+            ]
+          ],
+          [
+            [
+              1000,
+              117,
+              112
+            ],
+            [
+              100,
+              706,
+              488
+            ]
+          ],
+          [
+            [
+              100,
+              474,
+              631
+            ],
+            [
+              1100,
+              67,
+              35
+            ]
+          ],
+          [
+            [
+              1100,
+              96,
+              62
+            ],
+            [
+              10201,
+              6,
+              4
+            ]
+          ],
+          [
+            [
+              10201,
+              18,
+              48
+            ],
+            [
+              10202,
+              9,
+              7
+            ]
+          ]
+        ],
+        "end": [
+          10202,
+          22,
+          27
+        ],
+        "player_state_preserved": true,
+        "site": [
+          10202,
+          22,
+          28
+        ],
+        "start": [
+          1006,
+          15,
+          22
+        ],
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 5,
+            "hop": 3000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 39,
+            "hop": 200,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 961,
+            "hop": 10203,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 91,
+            "hop": 10202,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 497,
+            "hop": "adjacent",
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          }
+        ],
+        "birth": 3,
+        "checkpoints": 5,
+        "command_sha256": "3019b15d7a7bcaccda419297ca7f3733ead21913426a72292925f285ff66637c",
+        "commands": 522,
+        "crossings": [
+          [
+            [
+              3006,
+              20,
+              21
+            ],
+            [
+              3000,
+              90,
+              60
+            ]
+          ],
+          [
+            [
+              3000,
+              73,
+              58
+            ],
+            [
+              200,
+              587,
+              317
+            ]
+          ],
+          [
+            [
+              200,
+              174,
+              402
+            ],
+            [
+              10203,
+              31,
+              46
+            ]
+          ],
+          [
+            [
+              10203,
+              8,
+              6
+            ],
+            [
+              10202,
+              33,
+              49
+            ]
+          ]
+        ],
+        "end": [
+          10202,
+          33,
+          49
+        ],
+        "player_state_preserved": true,
+        "site": [
+          10202,
+          22,
+          28
+        ],
+        "start": [
+          3006,
+          21,
+          16
+        ],
+        "status": "DIRECTED_FRONTIER_EXHAUSTED"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 5,
+            "hop": 1000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 153,
+            "hop": 100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 3646,
+            "hop": 1100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 71,
+            "hop": 10201,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 102,
+            "hop": 10202,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 663,
+            "hop": "adjacent",
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          }
+        ],
+        "birth": 1,
+        "checkpoints": 6,
+        "command_sha256": "ac7ce93cbc5f0abc36159b4ec059112a737d7b98c073a712737242fbbb089821",
+        "commands": 471,
+        "crossings": [
+          [
+            [
+              1006,
+              10,
+              20
+            ],
+            [
+              1000,
+              98,
+              44
+            ]
+          ],
+          [
+            [
+              1000,
+              117,
+              112
+            ],
+            [
+              100,
+              706,
+              488
+            ]
+          ],
+          [
+            [
+              100,
+              474,
+              631
+            ],
+            [
+              1100,
+              67,
+              35
+            ]
+          ],
+          [
+            [
+              1100,
+              96,
+              62
+            ],
+            [
+              10201,
+              6,
+              4
+            ]
+          ],
+          [
+            [
+              10201,
+              18,
+              48
+            ],
+            [
+              10202,
+              9,
+              7
+            ]
+          ]
+        ],
+        "end": [
+          10202,
+          9,
+          7
+        ],
+        "player_state_preserved": true,
+        "site": [
+          10202,
+          22,
+          32
+        ],
+        "start": [
+          1006,
+          15,
+          22
+        ],
+        "status": "DIRECTED_FRONTIER_EXHAUSTED"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 5,
+            "hop": 3000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 39,
+            "hop": 200,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 961,
+            "hop": 10203,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 91,
+            "hop": 10202,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 79,
+            "hop": "adjacent",
+            "status": "PLANNED"
+          }
+        ],
+        "birth": 3,
+        "checkpoints": 6,
+        "command_sha256": "78c35263895a87aa474175a12aba1eea454ed75572bcbb630aba311684d31469",
+        "commands": 548,
+        "crossings": [
+          [
+            [
+              3006,
+              20,
+              21
+            ],
+            [
+              3000,
+              90,
+              60
+            ]
+          ],
+          [
+            [
+              3000,
+              73,
+              58
+            ],
+            [
+              200,
+              587,
+              317
+            ]
+          ],
+          [
+            [
+              200,
+              174,
+              402
+            ],
+            [
+              10203,
+              31,
+              46
+            ]
+          ],
+          [
+            [
+              10203,
+              8,
+              6
+            ],
+            [
+              10202,
+              33,
+              49
+            ]
+          ]
+        ],
+        "end": [
+          10202,
+          22,
+          33
+        ],
+        "player_state_preserved": true,
+        "site": [
+          10202,
+          22,
+          32
+        ],
+        "start": [
+          3006,
+          21,
+          16
+        ],
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 5,
+            "hop": 1000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 153,
+            "hop": 100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 3646,
+            "hop": 1100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 71,
+            "hop": 10201,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 102,
+            "hop": 10202,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 26,
+            "hop": "adjacent",
+            "status": "PLANNED"
+          }
+        ],
+        "birth": 1,
+        "checkpoints": 7,
+        "command_sha256": "beb138e65c34d8aab5024379024e7b2320758899ef39295eedd3d272a2c0fc2d",
+        "commands": 494,
+        "crossings": [
+          [
+            [
+              1006,
+              10,
+              20
+            ],
+            [
+              1000,
+              98,
+              44
+            ]
+          ],
+          [
+            [
+              1000,
+              117,
+              112
+            ],
+            [
+              100,
+              706,
+              488
+            ]
+          ],
+          [
+            [
+              100,
+              474,
+              631
+            ],
+            [
+              1100,
+              67,
+              35
+            ]
+          ],
+          [
+            [
+              1100,
+              96,
+              62
+            ],
+            [
+              10201,
+              6,
+              4
+            ]
+          ],
+          [
+            [
+              10201,
+              18,
+              48
+            ],
+            [
+              10202,
+              9,
+              7
+            ]
+          ]
+        ],
+        "end": [
+          10202,
+          30,
+          13
+        ],
+        "player_state_preserved": true,
+        "site": [
+          10202,
+          31,
+          13
+        ],
+        "start": [
+          1006,
+          15,
+          22
+        ],
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 5,
+            "hop": 3000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 39,
+            "hop": 200,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 961,
+            "hop": 10203,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 91,
+            "hop": 10202,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 497,
+            "hop": "adjacent",
+            "status": "DIRECTED_FRONTIER_EXHAUSTED"
+          }
+        ],
+        "birth": 3,
+        "checkpoints": 5,
+        "command_sha256": "3019b15d7a7bcaccda419297ca7f3733ead21913426a72292925f285ff66637c",
+        "commands": 522,
+        "crossings": [
+          [
+            [
+              3006,
+              20,
+              21
+            ],
+            [
+              3000,
+              90,
+              60
+            ]
+          ],
+          [
+            [
+              3000,
+              73,
+              58
+            ],
+            [
+              200,
+              587,
+              317
+            ]
+          ],
+          [
+            [
+              200,
+              174,
+              402
+            ],
+            [
+              10203,
+              31,
+              46
+            ]
+          ],
+          [
+            [
+              10203,
+              8,
+              6
+            ],
+            [
+              10202,
+              33,
+              49
+            ]
+          ]
+        ],
+        "end": [
+          10202,
+          33,
+          49
+        ],
+        "player_state_preserved": true,
+        "site": [
+          10202,
+          31,
+          13
+        ],
+        "start": [
+          3006,
+          21,
+          16
+        ],
+        "status": "DIRECTED_FRONTIER_EXHAUSTED"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 5,
+            "hop": 1000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 153,
+            "hop": 100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 3646,
+            "hop": 1100,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 147,
+            "hop": "adjacent",
+            "status": "PLANNED"
+          }
+        ],
+        "birth": 1,
+        "checkpoints": 5,
+        "command_sha256": "26adc490d1fada74e17090209f8ba0c8dbe2e1dd17aa7dfbbe9359f320c9369b",
+        "commands": 445,
+        "crossings": [
+          [
+            [
+              1006,
+              10,
+              20
+            ],
+            [
+              1000,
+              98,
+              44
+            ]
+          ],
+          [
+            [
+              1000,
+              117,
+              112
+            ],
+            [
+              100,
+              706,
+              488
+            ]
+          ],
+          [
+            [
+              100,
+              474,
+              631
+            ],
+            [
+              1100,
+              67,
+              35
+            ]
+          ]
+        ],
+        "end": [
+          1100,
+          85,
+          107
+        ],
+        "player_state_preserved": true,
+        "site": [
+          1100,
+          86,
+          107
+        ],
+        "start": [
+          1006,
+          15,
+          22
+        ],
+        "status": "ADJACENT_REACHED"
+      },
+      {
+        "attempts": [
+          {
+            "expanded": 4,
+            "hop": 4000,
+            "status": "PLANNED"
+          },
+          {
+            "expanded": 1133,
+            "hop": "adjacent",
+            "status": "PLANNED"
+          }
+        ],
+        "birth": 4,
+        "checkpoints": 3,
+        "command_sha256": "8f032f7b62d3bd406929c9550bf52f31d9a089b3af3aca8afa5bffced428849f",
+        "commands": 85,
+        "crossings": [
+          [
+            [
+              4006,
+              10,
+              20
+            ],
+            [
+              4000,
+              80,
+              90
+            ]
+          ]
+        ],
+        "end": [
+          4000,
+          98,
+          85
+        ],
+        "player_state_preserved": true,
+        "site": [
+          4000,
+          99,
+          85
+        ],
+        "start": [
+          4006,
+          14,
+          20
+        ],
+        "status": "ADJACENT_REACHED"
+      }
+    ],
+    "schema": "stoneage.map-world.10202-access-walk.r1",
+    "synthetic_placement": false,
+    "temporary_saves_only": true
+  }
+}
