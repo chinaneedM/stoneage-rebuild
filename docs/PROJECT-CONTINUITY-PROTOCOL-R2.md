@@ -1,6 +1,6 @@
 # 2026-12-17 当前生效｜全地图扩展
 
-用户明确要求先补全所有地图、再任务。MAP_WORLD唯一活动，主仓唯一写者；PET冻结ccbd19b6，NPC冻结6a7fa87c，装备商店首版冻结e66dbcac；四村历史检查点15cd0d70保留。任务、玩法锁定。见[阶段切换](continuity/STONEAGE-MAP-WORLD-EXPANSION-REACTIVATION-20261217.md)。
+用户2026-12-21明确纠正：全地图还原→NPC全量还原→任务；NPC是任务领取、提交的前置门禁。MAP_WORLD唯一活动，主仓唯一写者；PET冻结ccbd19b6，NPC冻结6a7fa87c，装备商店首版冻结e66dbcac；四村历史检查点15cd0d70保留。当前不切换模块；地图验收后仅可激活CHARACTER_NPC，NPC验收前QUEST_STORY锁定。装备商店既有首版冻结不变。见[阶段切换](continuity/STONEAGE-MAP-WORLD-EXPANSION-REACTIVATION-20261217.md)。
 
 同一游戏入口/R2存档，盘点实际拓扑，批量接入全部有据地图及传送，补缺图、碰撞及通行；观察资料不等于可运行。原版PC唯一、原UI优先、版权及版本门禁不变；不造地图连线，旧R1只读。专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，WORK按R3，CHAT核远端；保留历史及回退，不宣称完整或实机验收。
 
