@@ -51,7 +51,7 @@ def routes(graph,coordinator,start):
     return portals,len(paths)
 
 
-def run(a):
+def run(a, *, inspect_return=None):
     require(a.bundle.stat().st_size==361255180 and hash_file(a.bundle)==CARRIER_SHA,"carrier identity")
     with TemporaryDirectory(prefix="30689-portal-replay-") as folder:
         args=argparse.Namespace(saves=Path(folder),client_dat_dir=a.client,npc_dir=a.npc,
@@ -94,7 +94,8 @@ def run(a):
             results.append(dict(row,status="REACHED",commands=len(path),triggers=triggers,
                                 landing=position_row(end.player_position)))
         reached=[r for r in results if r["status"]=="REACHED"]
-        return dict(schema="stoneage.map-world.30689-runtime-component.r1",
+        extra=inspect_return(args,first,second,reached) if inspect_return is not None else None
+        report=dict(schema="stoneage.map-world.30689-runtime-component.r1",
             original_source_binding_verified=True,conditional_anchor=list(ANCHOR),
             visited_internal_positions=visited,rows=results,reached_portals=len(reached),
             reached_same_floor=sum(r["destination"][0]==FLOOR for r in reached),
@@ -103,6 +104,7 @@ def run(a):
             synthetic_initial_placement=True,condition_evaluated=False,authentic_ingress_verified=False,
             native_retrigger_verified=False,new_active_edges=0,production_topology_changed=False,
             temporary_saves_only=True)
+        return (report,extra) if inspect_return is not None else report
 
 
 if __name__=="__main__":
