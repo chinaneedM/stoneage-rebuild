@@ -30,7 +30,7 @@ def continuation(args,trial,other,rows):
         line=row["line"];slot=f"30689-arrival-{line}"
         start=first.continue_game(slot)
         require(start==second.continue_game(slot)==trial.continue_game(slot)
-                and position_row(start.player_position)==row["destination"],"accepted saved arrival")
+                and position_row(start.player_position)==list(row["destination"]),"accepted saved arrival")
         ordinary=follow(first,second,start,117)
         require(ordinary["end"]==[117,180,99],"original 117 landing")
         arrival=first.continue_game(f"leg-{start.player_position.floor_id}-117")
