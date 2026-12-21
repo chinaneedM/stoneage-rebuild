@@ -37,8 +37,9 @@ def continuation(args,base,independent,first,second,rows):
         arrivals[n]=state
     routes={}
     for n,state in arrivals.items():
+        m=graph.maps[state.player_position.floor_id]
         paths=ordinary_routes(graph,state.player_position,
-            lambda p,q: collision(first.coordinator,p,q).allowed,limit=500000)
+            lambda p,q: collision(first.coordinator,p,q).allowed,limit=m.width*m.height+1)
         routes[n]={sources[p]:path for p,path in paths.items() if p in sources}
         for nxt,path in routes[n].items():
             require(replay(first,second,state,path)==arrivals[nxt],"actual continuation drift")
