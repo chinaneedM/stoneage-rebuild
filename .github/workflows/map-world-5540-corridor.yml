@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/map-world-5540-corridor.yml'
       - 'tools/stoneage_map_world_5540_corridor.py'
+      - 'tools/stoneage_map_world_5540_boundary.py'
+      - 'tests/test_stoneage_map_world_5540_boundary.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-5540-BOUNDARY-20261221.json'
+      - 'tools/stoneage_map_world_preserved_corridors.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-TABLE-ONLY-CONTINUATION-CI-20261221.json'
 permissions:
   contents: read
@@ -21,6 +25,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
       - run: python -m unittest tests.test_stoneage_map_world_103_corridor_replay
+      - run: python -m unittest tests.test_stoneage_map_world_5540_boundary
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar
       - name: Recover verified preservation bundle
@@ -75,7 +80,7 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
-      - name: Replay seven terminal arrivals and accepted 117 paid reference
+      - name: Replay the 5540 interior and both isolated approaches through the 117 boundary
         run: |
           set -euo pipefail
           D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
@@ -86,3 +91,4 @@ jobs:
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
           python -m tools.stoneage_map_world_5540_corridor --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"
+          python -m tools.stoneage_map_world_5540_boundary --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"

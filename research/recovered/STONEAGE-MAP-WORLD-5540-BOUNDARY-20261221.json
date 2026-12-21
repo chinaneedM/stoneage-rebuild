@@ -1,0 +1,261 @@
+{
+  "result": {
+    "birth_access_verified": false,
+    "component": [
+      5540,
+      5541,
+      5542,
+      5543,
+      5570,
+      5571,
+      5572,
+      5573,
+      5574,
+      5575,
+      5576
+    ],
+    "feeders": [
+      5580,
+      5582
+    ],
+    "internal_directions": 29,
+    "journeys": [
+      {
+        "checkpoints": 37,
+        "command_sha256": "b63f472b92723cb815d20bb7fe28664f45516ec4669f271414c6142170485c28",
+        "commands_to_fork": 3216,
+        "exits": [
+          {
+            "command_sha256": "6b905923329fa75ddc266223509e2308233d02b157e959f2a7067ce9c51090b8",
+            "commands": 26,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 418
+          },
+          {
+            "command_sha256": "74fc5e6281296a317fe78321a801a242dab91aceca31603f4cefc1a175122d85",
+            "commands": 26,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 419
+          },
+          {
+            "command_sha256": "5d6529663255aab1eaaa1e8b9ede4de16dc1dc5b4862bd58462d7f6d96841081",
+            "commands": 27,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 420
+          },
+          {
+            "command_sha256": "4a4f2290c78aaf6c410f39dfd748cd94e754fb1e492d290e811b49caaf4bd55c",
+            "commands": 28,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 421
+          },
+          {
+            "command_sha256": "8d58d5577396a36d9b828a866ba75daf94fc752a9148db69a9575619362ec16b",
+            "commands": 29,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 422
+          }
+        ],
+        "fork": [
+          5576,
+          18,
+          60
+        ],
+        "order": [
+          416,
+          413,
+          411,
+          409,
+          407,
+          405,
+          402,
+          401,
+          403,
+          2917,
+          2916,
+          2921,
+          2918,
+          2922,
+          2919,
+          2923,
+          2920,
+          2927,
+          2924,
+          2928,
+          2925,
+          2929,
+          2926,
+          401,
+          404,
+          406,
+          408,
+          410,
+          412,
+          414,
+          415,
+          414
+        ],
+        "seed": [
+          5582,
+          19,
+          60
+        ]
+      },
+      {
+        "checkpoints": 37,
+        "command_sha256": "052906f41c92fcfccaafdec3854124bf40abb572a63c8ece419d0ab482537748",
+        "commands_to_fork": 3216,
+        "exits": [
+          {
+            "command_sha256": "6b905923329fa75ddc266223509e2308233d02b157e959f2a7067ce9c51090b8",
+            "commands": 26,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 418
+          },
+          {
+            "command_sha256": "74fc5e6281296a317fe78321a801a242dab91aceca31603f4cefc1a175122d85",
+            "commands": 26,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 419
+          },
+          {
+            "command_sha256": "5d6529663255aab1eaaa1e8b9ede4de16dc1dc5b4862bd58462d7f6d96841081",
+            "commands": 27,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 420
+          },
+          {
+            "command_sha256": "4a4f2290c78aaf6c410f39dfd748cd94e754fb1e492d290e811b49caaf4bd55c",
+            "commands": 28,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 421
+          },
+          {
+            "command_sha256": "8d58d5577396a36d9b828a866ba75daf94fc752a9148db69a9575619362ec16b",
+            "commands": 29,
+            "landing": [
+              117,
+              180,
+              99
+            ],
+            "line": 422
+          }
+        ],
+        "fork": [
+          5576,
+          18,
+          60
+        ],
+        "order": [
+          417,
+          413,
+          411,
+          409,
+          407,
+          405,
+          402,
+          401,
+          403,
+          2917,
+          2916,
+          2921,
+          2918,
+          2922,
+          2919,
+          2923,
+          2920,
+          2927,
+          2924,
+          2928,
+          2925,
+          2929,
+          2926,
+          401,
+          404,
+          406,
+          408,
+          410,
+          412,
+          414,
+          415,
+          414
+        ],
+        "seed": [
+          5580,
+          19,
+          60
+        ]
+      }
+    ],
+    "matched_active": 14,
+    "new_active_edges": 0,
+    "return_from_117_verified": false,
+    "schema": "stoneage.map-world.5540-boundary.r1",
+    "source_records": 2981,
+    "sources": {
+      "custom_excluded": 1,
+      "dynamic_references_ruled_out": false,
+      "files_verified": 2205,
+      "inline_matches": 14,
+      "literal_hits": [
+        [
+          5540,
+          18
+        ],
+        [
+          5541,
+          12
+        ],
+        [
+          5542,
+          25
+        ],
+        [
+          5543,
+          23
+        ]
+      ],
+      "placements": 40
+    },
+    "synthetic_initial_placement": true,
+    "temporary_edges": 22,
+    "temporary_saves_only": true
+  },
+  "runtime_sha256": "9f2d8fe99cddf7c6b1906c01b38ec1882076ffb0ed3ca9ef97ed324ba8140dec"
+}
