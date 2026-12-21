@@ -75,7 +75,7 @@ def run(a):
                     expected=graph.active_warp_at(target)
                     require(back.player_position==(expected.destination if expected else target),"reentry drift")
                     reentry.append(dict(neighbor=position_row(p),destination=position_row(back.player_position)))
-            destination=300 if target.floor_id==5106 else 100
+            destination=300
             try:
                 tail=follow(first,second,landing,destination)
             except ValueError as exc:

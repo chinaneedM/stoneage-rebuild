@@ -1,0 +1,373 @@
+{
+  "schema": "stoneage.map-world.5107-30607-replay-ci.r1",
+  "head": "eaa7bcbfb2beab91b074dcac905c34e70c95ac18",
+  "run_id": 50728449501,
+  "job_id": 156536588803,
+  "result": {
+    "actual_approaches": 9,
+    "birth_ingress_verified": false,
+    "local_direction_count": 3,
+    "native_original_runtime_verified": false,
+    "new_active_edges": 0,
+    "production_topology_changed": false,
+    "rows": [
+      {
+        "approaches": [
+          [
+            5107,
+            1,
+            6
+          ],
+          [
+            5107,
+            0,
+            5
+          ],
+          [
+            5107,
+            1,
+            7
+          ]
+        ],
+        "conflicting": false,
+        "continuation": {
+          "command_sha256": "78956490ec76bd40126f75b5e24dec6e2c64160616a6b675b0650f1dc76958ca",
+          "commands": 71,
+          "end": [
+            300,
+            498,
+            168
+          ],
+          "legs": [
+            {
+              "commands": 48,
+              "local_transfers": 0,
+              "origin": 5106,
+              "planner_expanded": 60,
+              "planner_status": "REACHED",
+              "target": 5100
+            },
+            {
+              "commands": 23,
+              "local_transfers": 0,
+              "origin": 5100,
+              "planner_expanded": 42,
+              "planner_status": "REACHED",
+              "target": 300
+            }
+          ],
+          "start": [
+            5106,
+            26,
+            4
+          ]
+        },
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "exact_plain": true,
+        "exit_neighbors": 5,
+        "landing": [
+          5106,
+          26,
+          4
+        ],
+        "line": 0,
+        "origin": [
+          5107,
+          0,
+          6
+        ],
+        "original_table_lines": [
+          2126
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              27,
+              4
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              26,
+              5
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              26,
+              3
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              27,
+              5
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              27,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "approaches": [
+          [
+            5107,
+            1,
+            7
+          ],
+          [
+            5107,
+            0,
+            8
+          ],
+          [
+            5107,
+            1,
+            6
+          ]
+        ],
+        "conflicting": false,
+        "continuation": {
+          "command_sha256": "78956490ec76bd40126f75b5e24dec6e2c64160616a6b675b0650f1dc76958ca",
+          "commands": 71,
+          "end": [
+            300,
+            498,
+            168
+          ],
+          "legs": [
+            {
+              "commands": 48,
+              "local_transfers": 0,
+              "origin": 5106,
+              "planner_expanded": 60,
+              "planner_status": "REACHED",
+              "target": 5100
+            },
+            {
+              "commands": 23,
+              "local_transfers": 0,
+              "origin": 5100,
+              "planner_expanded": 42,
+              "planner_status": "REACHED",
+              "target": 300
+            }
+          ],
+          "start": [
+            5106,
+            26,
+            4
+          ]
+        },
+        "destination": [
+          5106,
+          26,
+          4
+        ],
+        "exact_plain": true,
+        "exit_neighbors": 5,
+        "landing": [
+          5106,
+          26,
+          4
+        ],
+        "line": 1,
+        "origin": [
+          5107,
+          0,
+          7
+        ],
+        "original_table_lines": [
+          2127
+        ],
+        "reentry": [
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              27,
+              4
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              26,
+              5
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              26,
+              3
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              27,
+              5
+            ]
+          },
+          {
+            "destination": [
+              5106,
+              26,
+              4
+            ],
+            "neighbor": [
+              5106,
+              27,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "approaches": [
+          [
+            30607,
+            8,
+            24
+          ],
+          [
+            30607,
+            6,
+            24
+          ],
+          [
+            30607,
+            7,
+            23
+          ]
+        ],
+        "conflicting": false,
+        "continuation": {
+          "reason": "no baseline route to trial goal",
+          "status": "HELD"
+        },
+        "destination": [
+          30604,
+          20,
+          53
+        ],
+        "exact_plain": true,
+        "exit_neighbors": 3,
+        "landing": [
+          30604,
+          20,
+          53
+        ],
+        "line": 2,
+        "origin": [
+          30607,
+          7,
+          24
+        ],
+        "original_table_lines": [
+          817
+        ],
+        "reentry": [
+          {
+            "destination": [
+              30605,
+              7,
+              24
+            ],
+            "neighbor": [
+              30604,
+              21,
+              53
+            ]
+          },
+          {
+            "destination": [
+              30605,
+              7,
+              24
+            ],
+            "neighbor": [
+              30604,
+              20,
+              54
+            ]
+          },
+          {
+            "destination": [
+              30605,
+              7,
+              24
+            ],
+            "neighbor": [
+              30604,
+              21,
+              54
+            ]
+          }
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.5107-30607-replay.r1",
+    "source_boundary_verified": true,
+    "synthetic_initial_placement": true,
+    "temporary_saves_only": true
+  }
+}
