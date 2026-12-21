@@ -38,7 +38,7 @@ class TwoAxisGovernance(unittest.TestCase):
         self.assertEqual(modules[3]["status"],"FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE")
         self.assertTrue(all(x["status"]=="LOCKED_NOT_ACTIVE" for x in modules[4:]))
         self.assertEqual(d["architecture"]["current_active_module"],"MAP_WORLD")
-        self.assertEqual(d["architecture"]["next_frontier"],"BATCH_ALL_SOURCE_QUALIFIED_MAPS_AND_WARPS_IN_UNIFIED_WORLD_BEFORE_QUEST")
+        self.assertEqual(d["architecture"]["next_frontier"],"BATCH_ALL_SOURCE_QUALIFIED_MAPS_AND_WARPS_THEN_CHARACTER_NPC_BEFORE_QUEST")
         lock=json.loads((ROOT/"research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json").read_text(encoding="utf-8"))
         self.assertEqual(d["item_equipment_shop_stage_transition_20261215"],lock["prior_item_module_transition_20261215"])
         self.assertEqual(d["map_world_expansion_reactivation_20261217"],lock["active_module_transition"])
@@ -75,6 +75,16 @@ class TwoAxisGovernance(unittest.TestCase):
                     "map_complete","owner_explicit_next_module_approval_recorded"):
             self.assertIs(review[key],False)
         self.assertIn("单一",self.module)
+        order=d["map_npc_quest_owner_order_20261221"]
+        self.assertEqual(order["required_sequence"],["MAP_WORLD","CHARACTER_NPC","QUEST_STORY"])
+        self.assertEqual(order["active_module"],"MAP_WORLD")
+        self.assertEqual(order["next_module_after_map_acceptance"],"CHARACTER_NPC")
+        self.assertTrue(order["quest_requires_npc_acceptance"])
+        self.assertFalse(order["stage_transition_now"])
+        self.assertTrue(order["existing_item_checkpoint_unchanged"])
+        entry=(DOC/"PROJECT-CONTINUITY-PROTOCOL-R2.md").read_text(encoding="utf-8").split("<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->",1)[0]
+        self.assertIn("全地图还原→NPC全量还原→任务",entry)
+        self.assertIn("NPC验收前QUEST_STORY锁定",entry)
 
     def test_actual_restoration_gate_not_bounded_review(self):
         d=self.d
