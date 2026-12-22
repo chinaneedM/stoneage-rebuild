@@ -59,6 +59,8 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     exchanges,_=load_exchanges(npc,setup,itemset,activity,rows,admitted_keys=admitted)
     warps,_=load_warps(npc,activity,rows,admitted_keys=admitted,topology=facade.coordinator.topology)
     services,_=load_services(npc,activity,rows,admitted_keys=admitted)
+    from tools.stoneage_character_npc_recordpoint_runtime import bind_recordpoints
+    record_summary=bind_recordpoints(services,facade.coordinator.topology,itemset,shops)
     enemies={}
     if enemy_data is not None:
         enemies,_=load_enemies(npc,setup,enemy_data,activity,rows,admitted_keys=admitted)
@@ -67,6 +69,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
     for name,items in groups.items():setattr(pack,name,items)
+    summary['recordpoint_source']=record_summary
     return summary
 
 def walk_births(facade,stack,pack):
@@ -392,6 +395,64 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 sale_stale+=1
             require(sold>0 and sale_stale==sold and sale_cancelled==sale_cap==len(sellers),"sale acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"sale did not change NPC occupancy")
+            from tools.stoneage_character_npc_recordpoint_runtime import IDS,LAST
+            from tools.stoneage_singleplayer_domain import InventoryItem,ItemTemplateId
+            registered=record_cancelled=record_missing=record_revisited=record_stale=0
+            points={k:r for k,r in pack.services.items() if r.get("record_disposition")=="qualified"}
+            require(bool(points),"no qualified original record point")
+            for key,row in points.items():
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"record point neighbor fixture")
+                base=current.player_state;f=dict(base.character.fields);f.pop(IDS,None);f.pop(LAST,None)
+                empty=replace(current,player_position=q,player_state=replace(base,
+                    character=replace(base.character,fields=MappingProxyType(f)),inventory={}))
+                app.npc_visible_keys={key};app.session=empty;app.dirty=False
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirmation:
+                    app._register_original_point(key)
+                    require(not confirmation.called and app.session is empty and not app.dirty,"missing material rejected")
+                record_missing+=1
+                inv={}
+                for i,n in row["record_options"][0]:
+                    for _ in range(n):
+                        slot=InventorySlot(len(inv));inv[slot]=InventoryItem(slot,ItemTemplateId(i),row["record_items"][i])
+                supplied=replace(empty,player_state=replace(empty.player_state,inventory=inv))
+                app.session=supplied
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False):
+                    app._register_original_point(key)
+                require(app.session is supplied and not app.dirty,"cancelled record point")
+                record_cancelled+=1
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                    app._register_original_point(key)
+                updated=app.session;cfg=row["record_config"]
+                require(updated is not supplied and app.dirty and not updated.player_state.inventory
+                    and updated.player_state.character.fields[IDS]==[cfg["elder"]]
+                    and updated.player_state.character.fields[LAST]==[cfg["elder"],*cfg["target"]]
+                    and updated.player_position==q and updated.world_flags==supplied.world_flags
+                    and updated.player_state.character.fields["gold"]==f["gold"],"actual record registration")
+                registered+=1
+                save_key="npc-record-"+str(registered);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"record persistence")
+                app.dirty=False
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                    app._register_original_point(key)
+                require(app.session is updated and not app.dirty,"revisit without second charge")
+                record_revisited+=1
+                app.session=supplied;gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_record(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_record):
+                        app._register_original_point(key)
+                    require(app.session is supplied and not app.dirty,"stale record denied")
+                finally:live_registry.upsert(obj)
+                record_stale+=1
+            require(registered==record_cancelled==record_missing==record_revisited==record_stale==len(points),"record acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"record did not change NPC occupancy")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -413,6 +474,9 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     ordinary_sale_candidate_shops=len(sellers),ordinary_sale_candidate_pairs=sum(len(r['ordinary_sale_candidates']) for r in sellers.values()),
                     ordinary_sale_save_round_trips=sold,ordinary_sale_cancelled=sale_cancelled,
                     ordinary_sale_wallet_cap_denied=sale_cap,ordinary_sale_stale_denied=sale_stale,special_sale_enabled=False,
+                    recordpoint_registration_round_trips=registered,recordpoint_cancelled=record_cancelled,
+                    recordpoint_missing_material_denied=record_missing,recordpoint_free_revisits=record_revisited,
+                    recordpoint_stale_denied=record_stale,recordpoint_material_fixtures=True,recordpoint_return_enabled=False,
                     item_effects_enabled=False,combat_enabled=False,quest_unlocked=False,
                     user_save_modified=False,raw_assets_published=False)
 
