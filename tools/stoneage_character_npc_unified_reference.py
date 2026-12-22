@@ -61,6 +61,8 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     services,_=load_services(npc,activity,rows,admitted_keys=admitted)
     from tools.stoneage_character_npc_recordpoint_runtime import bind_recordpoints
     record_summary=bind_recordpoints(services,facade.coordinator.topology,itemset,shops)
+    from tools.stoneage_character_npc_petskill_learning import bind_skillshops
+    skill_summary=bind_skillshops(services,setup,enemy_data)
     enemies={}
     if enemy_data is not None:
         enemies,_=load_enemies(npc,setup,enemy_data,activity,rows,admitted_keys=admitted)
@@ -70,6 +72,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     # a partially admitted function set.
     for name,items in groups.items():setattr(pack,name,items)
     summary['recordpoint_source']=record_summary
+    summary['petskill_source']=skill_summary
     return summary
 
 def walk_births(facade,stack,pack):
@@ -453,6 +456,61 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 record_stale+=1
             require(registered==record_cancelled==record_missing==record_revisited==record_stale==len(points),"record acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"record did not change NPC occupancy")
+            from tools.stoneage_character_npc_petskill_learning import quote as skill_quote
+            from tools.stoneage_singleplayer_domain import PetActor,PetSlot,EnemyVariantId,PetTemplateId
+            trained=skill_cancelled=skill_short=skill_stale=skill_duplicate=0
+            trainers={k:r for k,r in pack.services.items() if r.get("skillshop_offers")}
+            require(bool(trainers),"actual skill table must produce qualified training offers")
+            for key,row in trainers.items():
+                i,(price,skill)=next(iter(row["skillshop_offers"].items()))
+                variant,(temp,graphic,capacity)=next(iter(row["skillshop_pet_sources"].items()))
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"trainer neighbor fixture")
+                pet=PetActor(PetSlot(0),EnemyVariantId(variant),PetTemplateId(temp),None,
+                    MappingProxyType(dict(graphic_id=graphic,max_skill_slots=capacity,hp=10,name="CI fixture")),())
+                base=current.player_state
+                def training(gold):
+                    f=dict(base.character.fields);f["gold"]=gold
+                    app.session=replace(current,player_position=q,player_state=replace(base,
+                        character=replace(base.character,fields=MappingProxyType(f)),pets={pet.slot:pet}))
+                    app.dirty=False;app.npc_visible_keys={key}
+                    return app.session
+                def train(yes=True):
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes):
+                        app._learn_original_skill(key)
+                initial=training(price)
+                require(skill_quote(initial,row,0,i)==("available",price),"actual training price")
+                train(False);require(app.session is initial and not app.dirty,"cancelled training")
+                skill_cancelled+=1
+                train();updated=app.session
+                require(updated is not initial and updated.player_state.character.fields["gold"]==0 and app.dirty
+                        and updated.player_state.pets[pet.slot].skills==(skill,)
+                        and updated.player_state.pets[pet.slot].state==pet.state and updated.world_flags==initial.world_flags,
+                        "actual skill learning")
+                trained+=1
+                save_key="npc-skill-"+str(trained);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"actual skill persistence")
+                require(skill_quote(updated,row,0,i)==("already_known",None),"duplicate skill denied");skill_duplicate+=1
+                short=training(price-1);train();require(app.session is short and not app.dirty,"insufficient training gold")
+                skill_short+=1
+                stale_session=training(price);gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_training(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_training):
+                        app._learn_original_skill(key)
+                    require(app.session is stale_session and not app.dirty,"stale trainer denied")
+                finally:live_registry.upsert(obj)
+                skill_stale+=1
+            require(trained==skill_cancelled==skill_short==skill_stale==skill_duplicate==len(trainers),"training acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"training did not change NPC occupancy")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -477,6 +535,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     recordpoint_registration_round_trips=registered,recordpoint_cancelled=record_cancelled,
                     recordpoint_missing_material_denied=record_missing,recordpoint_free_revisits=record_revisited,
                     recordpoint_stale_denied=record_stale,recordpoint_material_fixtures=True,recordpoint_return_enabled=False,
+                    petskill_learning_round_trips=trained,petskill_learning_cancelled=skill_cancelled,
+                    petskill_learning_insufficient=skill_short,petskill_learning_stale_denied=skill_stale,
+                    petskill_learning_duplicate_denied=skill_duplicate,petskill_owned_pet_fixtures=True,
+                    petskill_effects_enabled=False,pet_capture_enabled=False,
                     item_effects_enabled=False,combat_enabled=False,quest_unlocked=False,
                     user_save_modified=False,raw_assets_published=False)
 
