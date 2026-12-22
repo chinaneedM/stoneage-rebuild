@@ -945,7 +945,40 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到商店参考邻格")
             return
-        show_stock(self.root,row,buy=lambda:self._buy_original_item(key))
+        show_stock(self.root,row,buy=lambda:self._buy_original_item(key),sell=lambda:self._sell_original_item(key))
+
+    def _sell_original_item(self,key):
+        from tools.stoneage_character_npc_sale_runtime import sale_quotes,sale_quote,sell
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None:return None
+            row=self.npc_visuals.shops.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None or not row.get("ordinary_sale_candidates"):return
+        previous=self.session
+        quotes=sale_quotes(previous,row)
+        if not quotes:
+            self.status.set(self._position_label()+" | 当前没有符合原始收购条件的道具");return
+        lines=[f"第 {slot+1} 格 · {name} · {price} 石币" for slot,i,name,price in quotes]
+        slot=simpledialog.askinteger("出售一件 · 单机参考",
+            "\n".join(lines)+"\n\n请输入背包格号（1–15）：",minvalue=1,maxvalue=15,parent=self.root)
+        if slot is None or self.session is not previous or live() is not row:return
+        q=sale_quote(previous,row,slot-1)
+        if q is None:
+            self.status.set(self._position_label()+" | 道具未获得出售资格");return
+        confirmed=messagebox.askyesno("出售确认",f"出售背包中一件 {q[1]}，获得 {q[2]} 石币？",
+                                    parent=self.root,default="no")
+        if not confirmed or self.session is not previous or live() is not row:return
+        updated,reason=sell(previous,row,slot-1,confirmed=True,expected_quote=q)
+        if updated is previous:
+            self.status.set(self._position_label()+" | "+{"gold_cap":"达到石币上限","unknown_wallet":"石币上限状态未确认"}.get(reason,reason))
+            return
+        self.session=updated;self.dirty=True
+        self.summary.set(session_summary(updated))
+        self.status.set(self._position_label()+f" | 已出售一件，获得 {q[2]} 石币（尚未存档）")
+        self.canvas.focus_set()
 
     def _buy_original_item(self,key):
         from tools.stoneage_character_npc_purchase_runtime import quote,purchase

@@ -327,6 +327,71 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 buy_stale+=1
             require(bought==buy_cancelled==buy_short==buy_full==buy_stale==len(qualified),"purchase acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"purchase did not change NPC occupancy")
+            # A verified purchase adapter creates the exact owned-item fixture;
+            # the receiving shop's independent whitelist and actual controller
+            # then execute the sale, not a fabricated old item or player trip.
+            from tools.stoneage_character_npc_sale_runtime import sale_quote
+            sold=sale_cancelled=sale_cap=sale_stale=0
+            sellers={k:r for k,r in pack.shops.items() if r.get("ordinary_sale_candidates")}
+            require(bool(sellers),"no source-qualified ordinary sale")
+            for key,row in sellers.items():
+                item,(offer,price)=next(iter(row["ordinary_sale_candidates"].items()))
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"sale neighbor fixture")
+                base=current.player_state;fields=dict(base.character.fields)
+                fields.update(gold=100000000,transmigrations=0)
+                fixture=replace(current,player_position=q,player_state=replace(base,
+                    character=replace(base.character,fields=MappingProxyType(fields)),inventory={}))
+                acquired=facade.purchase_reference_offer(fixture,offer)
+                require(acquired.purchased and acquired.inventory_slot==0,"source-qualified owned fixture")
+                owned=acquired.session.player_state
+                def selling(gold):
+                    f=dict(owned.character.fields);f["gold"]=gold
+                    app.session=replace(acquired.session,player_state=replace(owned,
+                        character=replace(owned.character,fields=MappingProxyType(f))))
+                    app.npc_visible_keys={key};app.dirty=False
+                    return app.session
+                def sell_one(yes=True):
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes):
+                        app._sell_original_item(key)
+                original=selling(0)
+                require(sale_quote(original,row,0)==(item,offer.item_view["name"],price),"actual original sale quote")
+                sell_one(False);require(app.session is original and not app.dirty,"cancelled sale")
+                sale_cancelled+=1
+                if price>=1000000:
+                    # The actual wallet cap makes this particular offer
+                    # ineligible for the test; do not bypass it.
+                    sell_one();require(app.session is original and not app.dirty,"over-cap sale")
+                    sale_cap+=1
+                    continue
+                sell_one();updated=app.session
+                require(updated is not original and updated.player_state.character.fields["gold"]==price and app.dirty
+                        and not updated.player_state.inventory and updated.world_flags==original.world_flags
+                        and updated.player_position==q,"actual ordinary sale")
+                sold+=1
+                save_key="npc-sale-"+str(sold);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"actual sale persistence")
+                cap=selling(1000000-price);sell_one()
+                require(app.session is cap and not app.dirty,"exact wallet cap rejected")
+                sale_cap+=1
+                stale_session=selling(0);gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_sale(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_sale):
+                        app._sell_original_item(key)
+                    require(app.session is stale_session and not app.dirty,"stale sale denied")
+                finally:live_registry.upsert(obj)
+                sale_stale+=1
+            require(sold>0 and sale_stale==sold and sale_cancelled==sale_cap==len(sellers),"sale acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"sale did not change NPC occupancy")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -344,7 +409,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     ordinary_purchase_offers=sum(len(r['ordinary_offers']) for r in qualified.values()),
                     ordinary_purchase_save_round_trips=bought,ordinary_purchase_cancelled=buy_cancelled,
                     ordinary_purchase_insufficient=buy_short,ordinary_purchase_full_bag=buy_full,
-                    ordinary_purchase_stale_denied=buy_stale,special_purchase_enabled=False,sale_enabled=False,
+                    ordinary_purchase_stale_denied=buy_stale,special_purchase_enabled=False,sale_enabled=True,
+                    ordinary_sale_candidate_shops=len(sellers),ordinary_sale_candidate_pairs=sum(len(r['ordinary_sale_candidates']) for r in sellers.values()),
+                    ordinary_sale_save_round_trips=sold,ordinary_sale_cancelled=sale_cancelled,
+                    ordinary_sale_wallet_cap_denied=sale_cap,ordinary_sale_stale_denied=sale_stale,special_sale_enabled=False,
                     item_effects_enabled=False,combat_enabled=False,quest_unlocked=False,
                     user_save_modified=False,raw_assets_published=False)
 

@@ -53,8 +53,9 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
     table=parse_table(raw)
     from tools.stoneage_preserved_item_shop_r44 import parse_items
     from tools.stoneage_character_npc_purchase_runtime import offers_for,unknown_argument_keys
+    from tools.stoneage_character_npc_sale_runtime import qualify_sale,sale_candidates
     full_items,_=parse_items(raw)
-    buy_counts=Counter();unknown_keys=Counter()
+    buy_counts=Counter();unknown_keys=Counter();sale_counts=Counter()
     require(len(table)==13254 and sum(not x["marked"] for x in table.values())==13252,"original table extent")
     index=read(next(iter(PINS)));source=indexed(index["create_rows"])
     files={x[0]:x for x in index["source_files"]}
@@ -95,12 +96,23 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
         shops[key]=dict(row,name=label,items=items,has_list=parsed is not None)
         offers,reason=offers_for(shops[key],argraw,full_items,argsha)
         shops[key]["ordinary_offers"]=offers
+        config,disposition=qualify_sale(argraw)
+        shops[key]["ordinary_sale_config"]=config
+        sale_counts[disposition]+=1
         buy_counts[reason]+=1
         if reason=="unknown_or_special_fields":unknown_keys.update(unknown_argument_keys(argraw))
         manifest.append([ref,ordinal,floor,arg,argsha,tokens,slots])
     checksum=digest(json.dumps(sorted(manifest),separators=(",",":"),ensure_ascii=True).encode())
     require(counts=={"stock":183,"no_list":29,"DEFINED":2120,"MISSING":21,"defined_over33":2} and
             len(ids)==1059 and len(defined)==1038 and checksum==STOCK_SHA,"exact shop stock partition")
+    acquired={}
+    for row in shops.values():
+        for i,o in row['ordinary_offers'].items():
+            if i in acquired:
+                require(dict(o.item_view)==dict(acquired[i].item_view) and o.base_cost==acquired[i].base_cost,'global item source identity')
+            else:acquired[i]=o
+    for row in shops.values():
+        row['ordinary_sale_candidates']=sale_candidates(row['ordinary_sale_config'],acquired)
     return shops,dict(schema="stoneage.character-npc.itemshop-reference.r1",shops=len(shops),floors=len({v["floor"] for v in shops.values()}),
                       source_counts=dict(counts),unique_stock_ids=len(ids),defined_stock_ids=len(defined),
                       stock_manifest_sha256=checksum,original_names_published=False,
@@ -108,6 +120,9 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
                       ordinary_candidate_shops=sum(bool(v['ordinary_offers']) for v in shops.values()),
                       ordinary_candidate_offers=sum(len(v['ordinary_offers']) for v in shops.values()),
                       ordinary_candidate_dispositions=dict(buy_counts),
+                      ordinary_sale_candidate_shops=sum(bool(v['ordinary_sale_candidates']) for v in shops.values()),
+                      ordinary_sale_candidate_pairs=sum(len(v['ordinary_sale_candidates']) for v in shops.values()),
+                      ordinary_sale_dispositions=dict(sale_counts),
                       unknown_purchase_argument_keys=dict(unknown_keys.most_common(32)),
                       user_save_modified=False,quest_unlocked=False)
 
@@ -120,10 +135,10 @@ def stock_text(row):
         i=item["item_id"];s=item["source"]
         if s is None:lines.append(f"{n}. #{i} — 原表未定义或隔离")
         else:lines.append(f'{n}. {s["name"]}  (#{i})  原始基础价字段：{s["cost"]}')
-    lines.extend(["","原始购买条件、价格覆盖、出售规则未启用；此窗口不执行交易。"])
+    lines.extend(["","货单本身不执行交易；仅通过单独门禁的普通购买/出售按钮可在确认后变更游戏状态。特殊条件仍隔离。"])
     return "\n".join(lines)
 
-def show_stock(root,row,*,buy=None):
+def show_stock(root,row,*,buy=None,sell=None):
     import tkinter as tk
     from tkinter import ttk
     win=tk.Toplevel(root);win.title(row["name"]+" · 原始货单参考")
@@ -135,6 +150,8 @@ def show_stock(root,row,*,buy=None):
     text.insert("1.0",stock_text(row));text.configure(state="disabled")
     if buy is not None and row.get("ordinary_offers"):
         ttk.Button(win,text="购买一件（单机参考）",command=buy).pack(pady=4)
+    if sell is not None and row.get("ordinary_sale_candidates"):
+        ttk.Button(win,text="出售一件（单机参考）",command=sell).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,text
 
