@@ -143,12 +143,13 @@ class _PendingMove:
 
 
 class MapWorldDesktop:
-    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=(), npc_preview=None, shop=None, paid_return=None, allow_legacy=True):
+    def __init__(self, root, facade, viewport, *, radius=8, size=(960,640), classic_ui=None, npc_references=(), npc_preview=None, shop=None, paid_return=None, allow_legacy=True, npc_visuals=None):
         if not isinstance(facade,LocalApplicationFacade):
             raise TypeError("canonical application facade required")
         self.root=root
         self.facade=facade
         self.viewport=viewport
+        self.npc_visuals=npc_visuals
         self.npc_references=tuple(npc_references)
         self.npc_photo=(ImageTk.PhotoImage(load_npc_preview(npc_preview),master=root)
                         if npc_preview is not None else None)
@@ -838,6 +839,13 @@ class MapWorldDesktop:
         self.session = session
         self.photo, self.frame_receipt = photo, receipt
         self._hide_shop()
+        if getattr(self,"npc_visuals",None) is not None:
+            excluded={(n.position.floor_id,n.position.x,n.position.y) for n in self.npc_references}
+            if self.shop is not None:excluded.add((SHOP.floor_id,SHOP.x,SHOP.y))
+            keys=self.npc_visuals.draw(self.canvas,session.player_position,receipt["local_reference_rectangle"],self.size,excluded)
+            receipt["npc_original_visual_reference_count"]=len(keys)
+            receipt["npc_original_visual_reference_only"]=True
+            suffix+=" | NPC原图参考（未激活交互）"
         self._draw_npc_references()
         self._draw_shop()
         self.summary.set(summary)

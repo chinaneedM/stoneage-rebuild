@@ -1,0 +1,31 @@
+{
+  "schema": "stoneage.character-npc.original-graphics-ci-receipt.r1",
+  "source_commit": "6ada835d25a42ba598a9f8e56f07ae82672c0b74",
+  "source_tree": "e1bcb6d393f0bfdcf6fcc60535f00884cf9fd22c",
+  "merged_commit": "c3e89c211fa9114801550e359dfeeace293681bb",
+  "run_id": 50991174099,
+  "job_id": 157421851769,
+  "checks_passed": 5,
+  "artifact": {
+    "id": 17519245337,
+    "zip_bytes": 229202,
+    "zip_sha256": "330c7c4d49eccbac6b52319f37166256e5d65521ecbdcbe375d084a44445c554",
+    "report_bytes": 747591,
+    "report_sha256": "75846bbf82b0a84ca6f375725ef6c5f01c459df47cb7f50df2a08775f60f17f7",
+    "independent_local_report_readback": true
+  },
+  "result": {
+    "candidate_rows": 1789,
+    "strict_candidate_rows": 1784,
+    "static_strict": 1327,
+    "spr_action_0_strict": 457,
+    "no_same_carrier_graphic": 5,
+    "strict_candidate_floors": 393,
+    "strict_candidate_graphics": 210,
+    "strict_distinct_adrn_records": 1236,
+    "actual_npc_instances_created": 0,
+    "native_renderer_verified": false,
+    "quest_unlocked": false,
+    "raw_assets_published": false
+  }
+}
