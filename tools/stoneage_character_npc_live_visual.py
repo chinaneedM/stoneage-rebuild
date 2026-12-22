@@ -19,11 +19,17 @@ from tools.stoneage_singleplayer_domain import MapPosition
 class LiveVisualGate:
     def __init__(self,seeds,registry_provider):
         self.seeds=dict(seeds)
+        self.additions={}
+        self.source_rows=()
         require(callable(registry_provider),"live registry provider required")
         self.registry_provider=registry_provider
 
     def allows(self,key):
-        seed=self.seeds.get(tuple(key))
+        key=tuple(key)
+        obj=self.additions.get(key)
+        if obj is not None:
+            return any(current==obj for current in self.registry_provider().query(obj.position).objects)
+        seed=self.seeds.get(key)
         return seed is not None and live_source_present(self.registry_provider(),seed)
 
 def bind(pack,npc,server,registry_provider):
@@ -33,6 +39,7 @@ def bind(pack,npc,server,registry_provider):
     seeds={tuple(row[:2]):joins[tuple(row[:2])] for row in rows if row[-1]=="exact_key_existing_unique"}
     require(len(seeds)==1368,"accepted exact live visual denominator")
     pack.live_gate=LiveVisualGate(seeds,registry_provider)
+    pack.live_gate.source_rows=tuple(rows)
     return manifest
 
 def smoke(pack,npc,server):
