@@ -40,7 +40,7 @@ def single_point(value, expected):
     return result
 
 
-def replay(raw, functions, scripts):
+def replay(raw, functions, scripts, *, negative_level_cases=None):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_PROT_READ, UC_PROT_EXEC, UC_PROT_WRITE
     from unicorn.x86_const import (
         UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP, UC_X86_REG_EIP,
@@ -284,6 +284,40 @@ def replay(raw, functions, scripts):
             result.update(checks=state["checks"], slots=state["slots"], actor_reads=state["reads"],
                           level=level, items=sorted([k, v] for k, v in items.items()))
         return result
+
+    if negative_level_cases is not None:
+        require(not scripts, "do not mix the original 10202 receipt replay with the new scope")
+        results=[]
+        for key, site, script, destination, threshold in negative_level_cases:
+            # Test only the original legal level domain. LV>0 has no legal
+            # negative witness; do not invent a rejection on that domain.
+            require(threshold in (0,4,49), "unexpected pending level literal")
+            levels=sorted({1,160,threshold+1}|({threshold} if threshold else set()))
+            observed={}
+            for level in levels:
+                outcome=sample(script,level,{})
+                passed=int(level>threshold)
+                require(outcome["passed"]==passed and outcome["minus_test"]==(not passed)
+                        and outcome["window"]==[0,12 if passed else 1,271]
+                        and [w for w in outcome["work"] if w[1]==89]==([[29,89,-1]] if passed else [])
+                        and outcome["fields"]==(["free","freemsg"] if passed else ["free","paymsg","money"]),
+                        "pending original selector boundary: "+str(key))
+                observed[str(level)]=outcome
+            chosen=observed[str(threshold+1)]
+            cancel=respond(script,chosen,{},8,destination)
+            confirm=respond(script,chosen,{},4,destination)
+            require(cancel["boundary"]=="RETURN" and cancel["events"]==0
+                    and cancel["point_checks"]==0 and "requested" not in cancel,
+                    "pending cancel boundary: "+str(key))
+            require(confirm["boundary"]=="_MAP_IsValidCoordinate"
+                    and confirm["requested"]==list(destination) and confirm["literal_point"]==list(destination)
+                    and confirm["work_reads"][-1:]==[[29,89,-1]]
+                    and confirm["hits"]==["FREE","WARP"] and confirm["delitem_queried"],
+                    "pending confirm boundary: "+str(key))
+            results.append(dict(key=list(key),site=site,target=list(destination),threshold=threshold,
+                                selector=observed,cancel=cancel,confirm=confirm))
+        require(len(results)==19, "pending level scope")
+        return results
 
     rows, replies, changes = [], [], []
     for site, script in scripts:
