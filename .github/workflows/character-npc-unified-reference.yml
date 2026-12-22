@@ -10,6 +10,8 @@ on:
       - 'tools/stoneage_character_npc_recordpoint_runtime.py'
       - 'tools/stoneage_character_npc_petskill_learning.py'
       - 'tools/stoneage_character_npc_pet_sale.py'
+      - 'tools/stoneage_character_npc_pet_boarding.py'
+      - 'tests/test_stoneage_character_npc_pet_boarding.py'
       - 'tests/test_stoneage_character_npc_pet_sale.py'
       - 'tests/test_stoneage_character_npc_petskill_learning.py'
       - 'tests/test_stoneage_character_npc_recordpoint_runtime.py'
@@ -35,7 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_unified_reference tests.test_stoneage_character_npc_recovery_runtime tests.test_stoneage_healer_recovery_model tests.test_stoneage_character_npc_purchase_runtime tests.test_stoneage_character_npc_sale_runtime tests.test_stoneage_character_npc_recordpoint_runtime tests.test_stoneage_character_npc_petskill_learning tests.test_stoneage_character_npc_pet_sale tests.test_stoneage_savepoint_elder_model tests.test_stoneage_item_shop_model
+      - run: python -m unittest tests.test_stoneage_character_npc_unified_reference tests.test_stoneage_character_npc_recovery_runtime tests.test_stoneage_healer_recovery_model tests.test_stoneage_character_npc_purchase_runtime tests.test_stoneage_character_npc_sale_runtime tests.test_stoneage_character_npc_recordpoint_runtime tests.test_stoneage_character_npc_petskill_learning tests.test_stoneage_character_npc_pet_sale tests.test_stoneage_character_npc_pet_boarding tests.test_stoneage_savepoint_elder_model tests.test_stoneage_item_shop_model
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |

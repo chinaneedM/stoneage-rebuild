@@ -145,7 +145,7 @@ def service_text(row):
     lines.extend(["","原始数字字段不是实际费用或执行结果。","不改变生命、宠物、石币、物品、位置、事件状态或存档。"])
     return "\n".join(lines)
 
-def show_service(root,row,*,recover_mp=None,register_point=None,learn_skill=None,sell_pet=None):
+def show_service(root,row,*,recover_mp=None,register_point=None,learn_skill=None,sell_pet=None,board_pet=None):
     import tkinter as tk
     from tkinter import ttk
     label=row["name"] or ("（原名编码待证）" if row["name_status"]=="ENCODING_HELD" else "（原名为空）")
@@ -163,6 +163,8 @@ def show_service(root,row,*,recover_mp=None,register_point=None,learn_skill=None
         ttk.Button(win,text="学习技能（单机参考）",command=learn_skill).pack(pady=4)
     if sell_pet is not None and row.get("pet_sale_sources"):
         ttk.Button(win,text="出售宠物（单机参考）",command=sell_pet).pack(pady=4)
+    if board_pet is not None and row.get("pet_boarding_sources"):
+        ttk.Button(win,text="寄存／领回（版本参考）",command=board_pet).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,widget
 

@@ -879,7 +879,53 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到功能人物参考邻格")
             return
-        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key),learn_skill=lambda:self._learn_original_skill(key),sell_pet=lambda:self._sell_original_pet(key))
+        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key),learn_skill=lambda:self._learn_original_skill(key),sell_pet=lambda:self._sell_original_pet(key),board_pet=lambda:self._board_original_pet(key))
+
+    def _board_original_pet(self,key):
+        from tools.stoneage_character_npc_pet_boarding import (
+            policy_options,boarding_choices,deposit,retrieve,CONFIG_LITERAL,fee,
+        )
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None:return None
+            row=self.npc_visuals.services.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None:return
+        previous=self.session;options=policy_options(previous,row)
+        if not options:
+            self.status.set(self._position_label()+" | 寄存来源或既有仓库状态未确认");return
+        if len(options)==1:policy=options[0]
+        else:
+            lines=[]
+            level=previous.player_state.character.fields.get("level")
+            for n,p in enumerate(options):
+                label="原始配置费用" if p.fee_source==CONFIG_LITERAL else "后裔等级公式费用"
+                lines.append(f"{n+1}. {label} {fee(row['petshop_config'],level,p)} 石币 / 容量 {p.capacity}")
+            number=simpledialog.askinteger("选择寄存参考规则",
+                "原始部署尚未证实；必须显式选择参考规则，非空仓库不能更换。\n"+"\n".join(lines),
+                minvalue=1,maxvalue=len(options),parent=self.root)
+            if number is None or self.session is not previous or live() is not row:return
+            policy=options[number-1]
+        choices=boarding_choices(previous,row,policy)
+        if not choices:
+            self.status.set(self._position_label()+" | 无可执行寄存或领回选项（检查宠物来源、容量及余额）");return
+        number=simpledialog.askinteger("宠物寄存／领回 · 版本参考",
+            "\n".join(f"{n+1}. {c[3]}" for n,c in enumerate(choices)),
+            minvalue=1,maxvalue=len(choices),parent=self.root)
+        if number is None or self.session is not previous or live() is not row:return
+        op,index,value,label=choices[number-1]
+        ok=messagebox.askyesno("宠物寄存／领回确认",label+f"\n参考规则：{policy.fee_source} / {policy.capacity} 只。\n确认操作？",
+                               parent=self.root,default="no")
+        if not ok or self.session is not previous or live() is not row:return
+        if op=="deposit":
+            updated,reason=deposit(previous,row,index,policy=policy,confirmed=True,expected_fee=value)
+        else:
+            updated,reason=retrieve(previous,row,index,policy=policy,confirmed=True,expected_slot=value)
+        if updated is previous:return
+        self.session=updated;self.dirty=True;self.summary.set(session_summary(updated))
+        self.status.set(self._position_label()+" | 宠物寄存／领回完成（尚未存档）");self.canvas.focus_set()
 
     def _sell_original_pet(self,key):
         from tools.stoneage_character_npc_pet_sale import quote,sell

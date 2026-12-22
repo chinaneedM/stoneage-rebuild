@@ -584,6 +584,72 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 pet_stale+=1
             require(pet_sold==pet_cancelled==pet_protected==pet_unknown==pet_stale==len(petshops),"pet sale acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"pet sale did not mutate NPC registry")
+            from tools.stoneage_character_npc_pet_boarding import policy_options,fee,FIELD,boarding_choices
+            boarded=returned=boarding_cancelled=boarding_stale=0
+            boarding_shops={k:r for k,r in pack.services.items() if r.get("pet_boarding_sources")}
+            require(len(boarding_shops)==5,"actual original pool flag scope")
+            for key,row in boarding_shops.items():
+                variant,(temp,graphic,capacity)=next(iter(row["pet_boarding_sources"].items()))
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy)
+                        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"boarding neighbor fixture")
+                pet=PetActor(PetSlot(0),EnemyVariantId(variant),PetTemplateId(temp),None,
+                    MappingProxyType(dict(graphic_id=graphic,max_skill_slots=capacity,hp=10,level=10,
+                                          family_guardian=False,exp=7)),())
+                base=current.player_state
+                fields=dict(base.character.fields);fields.update(gold=3000,level=10,battle_mode=0,ride_pet_slot=-1)
+                fields.pop(FIELD,None)
+                initial=replace(current,player_position=q,player_state=replace(base,
+                    character=replace(base.character,fields=MappingProxyType(fields)),pets={pet.slot:pet},default_pet_slot=pet.slot))
+                options=policy_options(initial,row)
+                require(len(options)==4,"explicit four policy alternatives")
+                for n,policy in enumerate(options,1):
+                    charge=fee(row["petshop_config"],10,policy)
+                    app.session=initial;app.dirty=False;app.npc_visible_keys={key}
+                    def board(yes=True):
+                        with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",side_effect=(n,1)),patch(
+                                "tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes):
+                            app._board_original_pet(key)
+                    board(False);require(app.session is initial and not app.dirty,"boarding cancellation")
+                    boarding_cancelled+=1
+                    board();stored=app.session
+                    require(stored is not initial and app.dirty and not stored.player_state.pets
+                            and stored.player_state.default_pet_slot is None
+                            and stored.player_state.character.fields["gold"]==3000-charge
+                            and policy_options(stored,row)==(policy,),"actual explicit boarding")
+                    boarded+=1
+                    save_key="npc-board-"+str(boarded);facade.save_game(save_key,stored)
+                    app.session=facade.continue_game(save_key)
+                    require(app.session==stored and len(boarding_choices(app.session,row,policy))==1,"boarded snapshot persistence")
+                    app.dirty=False
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                        app._board_original_pet(key)
+                    restored=app.session
+                    require(restored.player_state.pets[pet.slot]==pet and restored.player_state.character.fields["gold"]==3000-charge
+                            and FIELD not in restored.player_state.character.fields and restored.player_state.default_pet_slot is None
+                            and restored.player_position==q and restored.world_flags==initial.world_flags and app.dirty,"actual free retrieval")
+                    returned+=1
+                    save_key="npc-return-"+str(returned);facade.save_game(save_key,restored)
+                    require(facade.continue_game(save_key)==restored,"retrieval persistence")
+                    app.session=initial;app.dirty=False
+                    gate=pack.live_gate;obj=gate.additions.get(key)
+                    if obj is None:obj=expected_object(gate.seeds[key])
+                    live_registry=facade.coordinator.occupancy_registry
+                    def remove_during_boarding(*_args,**_kwargs):
+                        live_registry.remove(obj.object_id);return True
+                    try:
+                        with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",side_effect=(n,1)),patch(
+                                "tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_boarding):
+                            app._board_original_pet(key)
+                        require(app.session is initial and not app.dirty,"stale boarding denied")
+                    finally:live_registry.upsert(obj)
+                    boarding_stale+=1
+            require(boarded==returned==boarding_cancelled==boarding_stale==20,"boarding reference acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"boarding did not mutate NPC registry")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -614,7 +680,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     petskill_effects_enabled=False,pet_capture_enabled=False,
                     pet_sale_round_trips=pet_sold,pet_sale_cancelled=pet_cancelled,pet_sale_protected_denied=pet_protected,
                     pet_sale_missing_inputs_denied=pet_unknown,pet_sale_stale_denied=pet_stale,
-                    pet_sale_explicit_state_fixtures=True,pet_boarding_enabled=False,
+                    pet_sale_explicit_state_fixtures=True,pet_boarding_enabled=True,pet_boarding_reference_only=True,
+                    pet_boarding_original_deployment_verified=False,pet_boarding_round_trips=boarded,
+                    pet_retrieval_round_trips=returned,pet_boarding_cancelled=boarding_cancelled,
+                    pet_boarding_stale_denied=boarding_stale,pet_boarding_state_fixtures=True,
                     item_effects_enabled=False,combat_enabled=False,quest_unlocked=False,
                     user_save_modified=False,raw_assets_published=False)
 
