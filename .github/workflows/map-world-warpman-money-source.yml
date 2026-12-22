@@ -128,4 +128,14 @@ jobs:
 
           python -m tools.stoneage_map_world_original_117_fee_handoff --exe "$E"
           python -m tools.stoneage_map_world_10202_predicate --npc-dir "$N" --exe "$E"
-          python -m tools.stoneage_map_world_external_ingress_sources --npc-dir "$N" --setup "$C"
+          python -m tools.stoneage_map_world_external_ingress_sources --npc-dir "$N" --setup "$C" | tee "$RUNNER_TEMP/external-ingress.json"
+          python - "$RUNNER_TEMP/external-ingress.json" <<'PY_EXTERNAL'
+          import json, sys
+          from hashlib import sha256
+          from pathlib import Path
+          prior = json.loads(Path("research/recovered/STONEAGE-MAP-WORLD-EXTERNAL-INGRESS-CI-20261222.json").read_bytes())
+          raw = Path(sys.argv[1]).read_bytes().rstrip(b"\n")
+          if json.loads(raw) != prior["result"] or sha256(raw).hexdigest() != prior["raw_json_sha256"]:
+              raise ValueError("External ingress source replay differs from the retained result")
+          print("Verified complete external ingress result and raw JSON SHA-256")
+          PY_EXTERNAL
