@@ -88,6 +88,7 @@ class NpcVisualPack:
         self.photos=[]
         self.texts={}
         self.shops={}
+        self.exchanges={}
         self.live_gate=None
         self.animation_items={}
         self.animation_photos={}
@@ -128,6 +129,9 @@ class NpcVisualPack:
             if tuple(row["key"]) in getattr(self,"shops",{}):
                 from tools.stoneage_character_npc_shop_reference import shop_tag
                 tags+=(shop_tag(row["key"]),)
+            if tuple(row["key"]) in getattr(self,"exchanges",{}):
+                from tools.stoneage_character_npc_exchange_reference import exchange_tag
+                tags+=(exchange_tag(row["key"]),)
             animated=row.get("frames")
             if animated:tags+=("npc_original_animation_preview",)
             item=canvas.create_image(x,y,anchor="nw",image=photos[i],tags=tags)

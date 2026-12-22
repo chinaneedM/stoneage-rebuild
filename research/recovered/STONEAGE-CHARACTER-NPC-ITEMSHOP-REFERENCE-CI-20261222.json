@@ -1,0 +1,26 @@
+{
+  "schema": "stoneage.character-npc.itemshop-reference-ci-receipt.r1",
+  "source_commit": "dbc2a38e93a9ee5bfe87b66f7c1cb95174af2435",
+  "source_tree": "7fcbd606432d223bf2c3fabcbae66a7dbe267bb7",
+  "merged_commit": "b7304d77d42052b169991b4f6927f0d1afc0184e",
+  "run_id": 51003762886,
+  "job_id": 157462861757,
+  "checks_passed": 21,
+  "result": {
+    "shops": 212,
+    "actual_tk_stock_windows": 212,
+    "floors": 121,
+    "stock": 183,
+    "no_list": 29,
+    "defined_occurrences": 2120,
+    "missing_occurrences": 21,
+    "defined_stock_ids": 1038,
+    "unique_stock_ids": 1059,
+    "stock_manifest_sha256": "707205893fbc4500063211864d973f52d6f099088f5a49a21a7953c4e380e15a",
+    "actual_sale_price_computed": false,
+    "native_stock_limit_verified": false,
+    "purchase_enabled": false,
+    "user_save_modified": false,
+    "quest_unlocked": false
+  }
+}

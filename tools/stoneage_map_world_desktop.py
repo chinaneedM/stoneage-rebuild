@@ -209,6 +209,11 @@ class MapWorldDesktop:
                 for key in self.npc_visuals.shops:
                     self.canvas.tag_bind(shop_tag(key),"<Button-1>",
                                          lambda _event,k=key:self._open_original_shop(k))
+            if getattr(self.npc_visuals,"exchanges",{}):
+                from tools.stoneage_character_npc_exchange_reference import exchange_tag
+                for key in self.npc_visuals.exchanges:
+                    self.canvas.tag_bind(exchange_tag(key),"<Button-1>",
+                                         lambda _event,k=key:self._open_original_exchange(k))
         self.recovery=ttk.Frame(self.canvas)
         self.retry_button=ttk.Button(self.recovery,text="重试画面",command=self._recover)
         self.back_button=ttk.Button(self.recovery,text="退回上一步",
@@ -838,6 +843,17 @@ class MapWorldDesktop:
         if row is not None:
             messagebox.showinfo("道具 · 源表参考", stock_detail_text(row, self.shop.buy_rate), parent=self.root)
             self.canvas.focus_set()
+
+    def _open_original_exchange(self,key):
+        if not self.ready or self.session is None or self.npc_visuals is None:return
+        from tools.stoneage_character_npc_text_reference import can_read
+        from tools.stoneage_character_npc_exchange_reference import show_exchange
+        row=self.npc_visuals.exchanges.get(key)
+        if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
+        if not can_read(row,self.session.player_position,self.npc_visible_keys):
+            self.status.set(self._position_label()+" | 请走到交换人物参考邻格")
+            return
+        show_exchange(self.root,row)
 
     def _open_original_shop(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
