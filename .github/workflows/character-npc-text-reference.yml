@@ -93,3 +93,4 @@ jobs:
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           test -n "$N"
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N"
+          python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N" --expanded
