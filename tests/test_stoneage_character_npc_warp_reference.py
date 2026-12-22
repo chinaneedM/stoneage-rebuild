@@ -46,6 +46,26 @@ class WarpReferenceTests(unittest.TestCase):
         self.assertEqual(reads,[s.player_position,MapPosition(11101,33,29)])
         self.assertEqual(updated.player_state,s.player_state)
         self.assertEqual(updated.world_flags,s.world_flags)
+    def test_negative_level_gate_boundary_has_no_fee(self):
+        from tools.stoneage_character_npc_warp_reference import level_quote,dispatch_level
+        from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,PersistentPlayerState
+        from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
+        row=dict(floor=10202,x=31,y=13,level_route=dict(target=(10204,2,6),operator=">",operand=29,
+                 maxlevel=160,source_kind="EXACT_10202_NEGATIVE_FREE_REFERENCE"))
+        def session(n):
+            return LocalRuntimeSessionState("fixture","recovered25",1,MapPosition(10202,31,14),
+                PersistentPlayerState(character=PlayerState(dict(level=n,gold=0))),frozenset({"existing"}))
+        s=session(29);reads=[]
+        facade=SimpleNamespace(read_viewport=lambda state,**kwargs:reads.append(state.player_position))
+        self.assertEqual(dispatch_level(facade,s,row,confirmed=True),(s,"LEVEL_DENIED"))
+        self.assertEqual(reads,[])
+        s=session(30)
+        updated,why=dispatch_level(facade,s,row,confirmed=True)
+        self.assertEqual(why,"REFERENCE_COMPLETE")
+        self.assertEqual(updated.player_position,MapPosition(10204,2,6))
+        self.assertEqual(updated.player_state,s.player_state)
+        self.assertEqual(updated.world_flags,s.world_flags)
+        self.assertEqual(level_quote(session(160),row),"AVAILABLE")
     def test_exact_1020_ordinal_correction(self):
         from tools.stoneage_character_npc_warp_reference import corrected_create_key
         row=dict(source_create_path="genout/shop_m.create",source_create_brace_ordinal=16,
