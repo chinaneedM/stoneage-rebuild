@@ -21,6 +21,17 @@ class TextReferenceTests(unittest.TestCase):
         self.assertEqual(choose_text({"text":"legacy"}),"legacy")
         with self.assertRaises(ValueError):choose_text(row,choose=lambda values:"invented")
 
+    def test_static_board_linebreaks_only(self):
+        self.assertEqual(expanded_text(b"a\\nb\\n",b"name","SignBoard",boards=True),
+                         ("linebreak_qualified",("name",("a\nb\n",))))
+        for raw in (b"a\\n%manorid:1%",b"a\\n\\q",b"a\\n|b",b"[style x]a\\n"):
+            self.assertEqual(expanded_text(raw,b"name","SignBoard",boards=True)[0],"escaped_or_dynamic")
+        self.assertEqual(expanded_text(b"a\\nb",b"name","TownPeople",boards=True)[0],"escaped_or_dynamic")
+        # CP950 multibyte character ending in 0x5c remains intact.
+        label=bytes((0xa5,0x5c)).decode("cp950")
+        raw=label.encode("cp950")+b"\\nnext"
+        self.assertEqual(expanded_text(raw,b"name","SignBoard",boards=True)[1][1],(label+"\nnext",))
+
     def test_click_requires_visible_adjacent_same_floor(self):
         row=dict(key=("a.create",0),floor=1000,x=3,y=4)
         keys={row["key"]}

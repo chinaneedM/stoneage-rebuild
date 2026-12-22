@@ -61,14 +61,14 @@ def attach(facade,pack):
 
 def smoke(stack,pack,npc,server):
     import tkinter as tk
-    from tools.stoneage_character_npc_text_reference import load_texts
+    from tools.stoneage_character_npc_text_reference import load_texts,reference_tag,choose_text
     manifest=stack.npc_initial_occupancy
     existing=load_village_npc_occupancy(npc,load_village_npc_references(npc),manifest.overability_profile)
     with TemporaryDirectory(prefix="stoneage-fixed-live-") as tmp:
         c=LocalRuntimeSessionCoordinator(stack=stack,persistence=LocalFilesystemPersistenceStore(Path(tmp)))
         f=LocalApplicationFacade(c,initial_reference_objects=existing)
         bind(pack,npc,server,lambda:c.occupancy_registry)
-        pack.texts,_=load_texts(npc,pack.rows)
+        pack.texts,_=load_texts(npc,pack.rows,expanded=True,boards=True)
         before=dict(c.occupancy_registry.objects)
         added=attach(f,pack)
         require(c.occupancy_registry.objects==before,"attach must not mutate current registry")
@@ -81,7 +81,7 @@ def smoke(stack,pack,npc,server):
             require(f.continue_game("candidate")==session and c.occupancy_registry.objects==old,
                     "fixed mode temporary save round trip")
         root=tk.Tk();canvas=tk.Canvas(root,width=960,height=640);canvas.pack()
-        counts=Counter()
+        counts=Counter();text_live=0;options_live=0;board_breaks=0
         try:
             for row in pack.rows:
                 key=tuple(row["key"]);p=MapPosition(row["floor"],row["x"],row["y"])
@@ -89,9 +89,18 @@ def smoke(stack,pack,npc,server):
                 if key in added or key in pack.live_gate.seeds:
                     require(keys==[key] and len(canvas.find_withtag("npc_original_visual_reference"))==1,"actual live Tk image")
                     counts["new" if key in added else "existing"]+=1
+                    if key in pack.texts:
+                        text_row=pack.texts[key]
+                        require(len(canvas.find_withtag(reference_tag(key)))==1,"live text source tag")
+                        text_live+=1
+                        for i,option in enumerate(text_row["options"]):
+                            require(choose_text(text_row,choose=lambda v,i=i:v[i])==option,"live original text selection")
+                            options_live+=1
+                        if text_row["role"]=="SignBoard":board_breaks+=text_row["text"].count("\n")
                 else:
                     require(not keys,"unqualified source drawn");counts["held"]+=1
             require(counts=={"new":374,"existing":1368,"held":42},"live visual partition")
+            require(text_live==511 and options_live==1001 and board_breaks==460,"exact live text and board partition")
             key,obj=next(iter(added.items()))
             c.occupancy_registry.remove(obj.object_id)
             require(not pack.source_present(key),"deleted fixed entity rejected")
@@ -102,6 +111,8 @@ def smoke(stack,pack,npc,server):
         return dict(schema="stoneage.character-npc.fixed-live.r1",partition_sha256=PARTITION_SHA,
                     actual_tk_existing=1368,actual_tk_added=374,held=42,
                     temporary_birth_save_round_trips=4,temporary_registry_objects=4228,
+                    actual_tk_live_text_tags=text_live,live_original_alternatives_checked=options_live,
+                    live_board_linebreaks_checked=board_breaks,actual_dialogue_window_verified=False,
                     attach_did_not_mutate_current_registry=True,deleted_fixed_entity_rejected=True,
                     actual_full_map_scene_and_walk_verified=False,native_callbacks_enabled=False,
                     user_save_modified=False,quest_unlocked=False,raw_assets_published=False)

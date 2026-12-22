@@ -16,6 +16,7 @@ from tools.stoneage_npc_world_graph_probe import iter_blocks
 
 MANIFEST_SHA="da2f1a0b49690b6b8d54c1700b93ba10ed36d53356fb4db8b9af57b2aab671e1"
 EXPANDED_SHA="59a7f164239ba57aa575148454e8024422b1d6c7f1d6a4714dabe92514fbfa2f"
+SIGNBOARD_SHA="cca61e00f9d9289e478671e33fc974d08cbf11b71c00bc32d85a76d89258e8f6"
 
 def require(ok,why):
     if not ok:raise ValueError(why)
@@ -37,7 +38,7 @@ def simple_text(raw,name):
     if any(ord(c)<32 for c in text+label):return "multi_or_control",None
     return "simple_text",(label,text)
 
-def expanded_text(raw,name,role):
+def expanded_text(raw,name,role,*,boards=False):
     """Stable descendant TownPeople comma alternatives, not quest branches.
 
     Restrict to printable single physical line, no escape, dynamic or pipe
@@ -50,6 +51,13 @@ def expanded_text(raw,name,role):
     if not text or not label:return "empty",None
     if any(ord(ch)<32 or ord(ch)==127 for ch in text+label):
         return "control_or_physical_line",None
+    # Descendant message-window source explicitly unescapes literal \n.
+    # Decode CP950 first so a trail byte 0x5c cannot be mistaken for an escape.
+    if boards and role=="SignBoard" and "\\n" in text:
+        remaining=text.replace("\\n","")
+        if (not any(ch in remaining for ch in ("\\","%","|")) and
+                "[style " not in text and len(text.encode("cp950"))<=900):
+            return "linebreak_qualified",(label,(text.replace("\\n","\n"),))
     if any(ch in text for ch in ("\\","%","|")):return "escaped_or_dynamic",None
     if role=="TownPeople":
         options=tuple(text.split(","))
@@ -69,7 +77,8 @@ def choose_text(row,*,choose=None):
     require(selected in options,"preview selection outside original alternatives")
     return selected
 
-def load_texts(npc_dir,visual_rows,*,index=None,expanded=False):
+def load_texts(npc_dir,visual_rows,*,index=None,expanded=False,boards=False):
+    require(not boards or expanded,"linebreak boards require expanded text mode")
     root=Path(npc_dir).resolve()
     if index is None:index=read(next(iter(PINS)))
     source=indexed(index["create_rows"])
@@ -100,7 +109,7 @@ def load_texts(npc_dir,visual_rows,*,index=None,expanded=False):
         f=file_rows[arg];arg_raw=p.read_bytes()
         require(len(arg_raw)==f[1] and digest(arg_raw)==f[2],"original argument identity")
         require([arg,"EXACT_SAME_NPC_SUBTREE_PATH",f[2]] in s[15],"original argument reference identity")
-        status,pair=(expanded_text(arg_raw,fields.get(b"name",b""),role) if expanded
+        status,pair=(expanded_text(arg_raw,fields.get(b"name",b""),role,boards=boards) if expanded
                      else simple_text(arg_raw,fields.get(b"name",b"")))
         counts[role,status]+=1
         if pair is None:continue
@@ -113,18 +122,24 @@ def load_texts(npc_dir,visual_rows,*,index=None,expanded=False):
             manifest.append(base)
     checksum=digest(json.dumps(sorted(manifest),separators=(",",":"),ensure_ascii=True).encode())
     if expanded:
-        require(len(texts)==372 and counts["TownPeople","qualified"]==344 and counts["SignBoard","qualified"]==28
-                and checksum==EXPANDED_SHA and sum(len(v["options"]) for v in texts.values())==862,
+        expected_count,expected_options,expected_sha=(513,1003,SIGNBOARD_SHA) if boards else (372,862,EXPANDED_SHA)
+        require(len(texts)==expected_count and counts["TownPeople","qualified"]==344 and counts["SignBoard","qualified"]==28
+                and checksum==expected_sha and sum(len(v["options"]) for v in texts.values())==expected_options,
                 "exact original expanded-text reference denominator")
+        if boards:
+            require(counts["SignBoard","linebreak_qualified"]==141 and counts["SignBoard","escaped_or_dynamic"]==5
+                    and sum(v["text"].count("\n") for v in texts.values() if v["role"]=="SignBoard")==460,
+                    "original static signboard linebreak coverage")
         checked=0
         for row in texts.values():
             for i,v in enumerate(row["options"]):
                 require(choose_text(row,choose=lambda values,i=i:values[i])==v,"source alternative selection")
                 checked+=1
-        return texts,dict(schema="stoneage.character-npc.expanded-text-reference.r1",
+        return texts,dict(schema=("stoneage.character-npc.signboard-linebreak-reference.r1" if boards else "stoneage.character-npc.expanded-text-reference.r1"),
                           role_counts={f"{r}/{k}":v for (r,k),v in sorted(counts.items())},
                           text_reference_rows=len(texts),floors=len({x["floor"] for x in texts.values()}),
                           original_alternative_occurrences=checked,manifest_sha256=checksum,
+                          decoded_board_linebreaks=sum(v["text"].count("\n") for v in texts.values() if v["role"]=="SignBoard"),
                           original_text_published=False,native_random_generator_verified=False,
                           actual_dialogue_window_verified=False,npc_instances_created=0,quest_unlocked=False)
     require(len(texts)==82 and counts["TownPeople","simple_text"]==54 and counts["SignBoard","simple_text"]==28
@@ -147,9 +162,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("spawn","graphics","npc"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument('--expanded',action='store_true')
+    p.add_argument('--boards',action='store_true')
     a=p.parse_args()
     rows=records(exact(a.spawn.read_bytes(),SPAWN_BYTES,SPAWN_SHA),
                  exact(a.graphics.read_bytes(),GRAPHICS_BYTES,GRAPHICS_SHA))
-    _,result=load_texts(a.npc,rows,expanded=a.expanded)
+    _,result=load_texts(a.npc,rows,expanded=a.expanded,boards=a.boards)
     print(json.dumps(result,sort_keys=True,separators=(",",":")))
 if __name__=="__main__":main()
