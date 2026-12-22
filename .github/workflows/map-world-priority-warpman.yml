@@ -3,6 +3,11 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_map_world_10202_counter_audit.py'
+      - 'tests/test_stoneage_map_world_10202_counter_audit.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-10202-COUNTER-AUDIT-R3-20261222.json'
+      - 'tools/stoneage_map_world_shop.py'
+      - 'tools/stoneage_map_world_shop_entry_smoke.py'
       - 'tools/stoneage_map_world_priority_warpman.py'
       - 'tools/stoneage_map_world_10202_access.py'
       - 'tools/stoneage_map_world_10202_access_walk.py'
@@ -29,7 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
-      - run: python -m unittest tests.test_stoneage_map_world_priority_warpman tests.test_stoneage_map_world_10202_access
+      - run: python -m unittest tests.test_stoneage_map_world_priority_warpman tests.test_stoneage_map_world_10202_access tests.test_stoneage_map_world_10202_counter_audit
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle

@@ -159,7 +159,7 @@ def verify_rays():
             "facing reference changed")
 
 
-def run(args, first, second):
+def run(args, first, second, *, on_stop=None):
     verify_rays()
     source = sources(args.npc_dir)
     require(source == pinned(REPORT, "7ef94a96b83d3f6ab0643e570f3ca5ad652c7ad9")["result"],
@@ -191,6 +191,8 @@ def run(args, first, second):
                 require(by_gate.setdefault(site, options) == options, "birth-dependent approach drift")
                 visit["mutual_step"] = len(trip.steps)
                 visit["mutual_standing"] = position_row(trip.current.player_position)
+            if on_stop is not None:
+                on_stop(trip, site)
             visits.append(visit)
         go(trip, trip.start.player_position, held)
         require(trip.current == trip.replay == trip.start and not trip.charges, "return state drift")
@@ -213,10 +215,8 @@ def compare_desktop(args, first, second, landing):
     require((len(graph.maps), len(graph.legacy_warps)) == (1067, 2814), "desktop drift")
     require(landing == pinned(LANDING, "f320798fb2378fc2cb1b5fd2b6be0127814e8758")["result"],
             "isolated landing regression")
-    prior = pinned(LOCAL, "e1f3b20851ea8777e414b7bfb36a367892178cb4")
-    result = run(args, first, second)
-    require(prior == dict(runtime_sha256=INPUT_DIGEST, maps=826, warps=2724, result=result),
-            "desktop expansion diverged from local R3")
+    from tools.stoneage_map_world_10202_counter_audit import expanded
+    expanded(args, first, second)
     print("10202 landing replay and four shop/gate/home traces match, including all facing options")
 
 
