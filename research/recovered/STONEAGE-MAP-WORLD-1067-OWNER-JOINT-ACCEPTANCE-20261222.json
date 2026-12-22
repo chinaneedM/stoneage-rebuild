@@ -1,0 +1,96 @@
+{
+  "schema": "stoneage.map-world.1067-owner-joint-acceptance-receipt.r1",
+  "source_commit": "e938e96970a1bc21900dce1c7a1d9df3e666776e",
+  "source_tree": "42c9d7a12ff92fdc52bd8817e0abed05473e1f55",
+  "source_code_files": 1831,
+  "base_code_artifact": {
+    "run_id": 50978574663,
+    "job_id": 157380900397,
+    "artifact_id": 17513463278,
+    "sha256": "ca807cad81af8952fcb5f9d23e01f05d4b2cee6d03e33e9606c956dfe649c1b9"
+  },
+  "private_transfer": {
+    "pr": 1181,
+    "commit": "1340406a3122a0d1e14dd67cfe68fa14efac9796",
+    "run_id": 50982783935,
+    "job_id": 157394616310,
+    "verified_chunks": 9,
+    "plaintext_bytes": 402802755,
+    "plaintext_sha256": "dda3af419949c00e50ff5305619a57a6fb95ff152d21137fcba054f301f65011",
+    "members": {
+      "assets/world-gap.zip": {
+        "bytes": 7140539,
+        "sha256": "c8637e47e00fb6f41ca244ca3efc49e10adcac791b3ba22d5439a4de9cfd7673"
+      },
+      "expansion/first-174.zip": {
+        "bytes": 12348636,
+        "sha256": "845831af9333034059174a97cfb87bdd34467635f6f621290b77d78c8f7fa362"
+      },
+      "expansion/residual-69.zip": {
+        "bytes": 22057888,
+        "sha256": "6479be91e9b9726a82832a2533a914e8dbb23386b66a22c3813238533fd504e0"
+      },
+      "expansion/recovered25.rar": {
+        "bytes": 361255180,
+        "sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+      }
+    },
+    "raw_assets_published": false
+  },
+  "original_encounter": {
+    "bytes": 43420,
+    "sha256": "70bbd997d98508a0587df183b5bdd48222ff42db91bf21bea632e0ed6f2fea87",
+    "archive_member_crc32": "d58f5903",
+    "missing_in_old_owner_bundle": true,
+    "private_original_extracted_and_verified": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "pillow": "12.3.0",
+    "windows_frozen_joint_run": false
+  },
+  "report": {
+    "bytes": 1267624,
+    "sha256": "cd2a8c7302c743136d7cab8b1c15305647e99fc4762c2a06153811608980ce1e",
+    "exit_code": 0,
+    "requested_floor_count": 1067,
+    "passed_floor_count": 1067,
+    "failed_floor_count": 0,
+    "runtime_warp_count": 2814,
+    "sample_frame_count": 2161,
+    "unique_images_read_verified": 13100,
+    "unique_numeric_aliases_read_verified": 7754,
+    "by_source_scope": {
+      "base": {
+        "floors": 826,
+        "frames": 1655
+      },
+      "first-174": {
+        "floors": 174,
+        "frames": 360
+      },
+      "residual-69": {
+        "floors": 67,
+        "frames": 146
+      }
+    },
+    "by_payload_kind": {
+      "CLIENT_DAT_THREE_PLANE": 937,
+      "SERVER_LS2MAP_TWO_PLANE": 130
+    },
+    "all_canonical_floors_sampled": true,
+    "full_world_rendered": false,
+    "all_floor_walkability_verified": false,
+    "original_renderer_verified": false,
+    "actual_player_walk_verified": false,
+    "held_147_default_selected": false,
+    "player_state_or_saves_modified": false,
+    "raw_assets_published": false
+  },
+  "delivery": {
+    "full_archive_durable_upload_failed": true,
+    "resource_only_archive_durable_upload_failed": true,
+    "owner_machine_accepted": false
+  },
+  "stage_transition": false
+}

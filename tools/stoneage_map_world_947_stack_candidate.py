@@ -190,6 +190,9 @@ def run(bundle,client,npc,server,setup,mapset,adrn,*,include_five=False,include_
     servers=set(SERVER_FLOORS)|extra_server
     expected=set(selected)
     npc_counts,warp_counts=_npc_floor_counts(npc,expected)
+    if owner_direct:
+        from tools.stoneage_map_world_owner_encount import read_owner_encount
+        read_owner_encount(server.parent/"encount.txt")
     _,enc,active=_encounter_floor_counts(server.parent,setup)
     rows=[]
     for f,row in sorted(selected.items()):
