@@ -185,6 +185,69 @@ ADDITIONAL_LEVEL_ROUTES=(
      "genout/wpm_20606_9_23","6936519676f71b1478d4208241cd20b3437d61af7ac1c0d7ad4780e60b2e51de"),
 )
 
+def bind_10202_negative_level(warps,npc,topology,maxlevel):
+    """One exact gate with retained original selector/response evidence.
+
+    The reference transaction retains the stricter unchanged-session check.
+    The original callback's condition recheck did not prove a denial before
+    coordinate handoff; this is not a claim of native callback equivalence.
+    """
+    from tools.stoneage_map_world_10202_predicate import accepted_cases,accepted_replies,accepted_changes
+    from tools.stoneage_map_world_gate_facing_replay import ROOT,pinned
+    from tools.stoneage_map_world_priority_warpman import key_fields
+    from tools.stoneage_transport_usage_probe import merge_file
+    key=("genout/event04n.create",0);arg="genout/wpm_10202_31_13"
+    target=(10204,2,6);site=[10202,31,13]
+    gate,=(g for g in pinned(ROOT/"STONEAGE-MAP-WORLD-10202-ACCESS-SOURCE-CI-20261221.json",
+                            "7ef94a96b83d3f6ab0643e570f3ca5ad652c7ad9")["result"]["gates"] if g["point"]==site)
+    require((gate["create"],gate["ordinal"])==key and gate["destination"]==list(target)
+            and gate["predicate"]=="LV>29" and gate["money_raw"]==-1
+            and gate["script_sha256"]=="b940ac0290b837f1cfc4e3616ded0c9cd8b329b61f24935adee4abb8fb98c3fe",
+            "10202 original source receipt")
+    original=owner_path(npc,arg)
+    require(digest(original.read_bytes())==gate["script_sha256"],"10202 original argument")
+    fields=key_fields(merge_file(original))
+    require(fields.get(b"free")==[b"LV>29"] and fields.get(b"money")==[b"-1"]
+            and fields.get(b"warp")==[b"10204,2,6"] and len(fields.get(b"freemsg",[]))==1,
+            "10202 exact free branch fields")
+    source=indexed(read(next(iter(PINS)))["create_rows"])[key]
+    require(source[4]==gate["create_slice_sha256"] and
+            digest(owner_path(npc,key[0]).read_bytes()[source[2]:source[3]])==source[4],
+            "10202 original create block")
+    cases=accepted_cases()
+    evidence,=(x for x in cases["fields"] if x["site"]==site)
+    require(evidence["script_sha256"]==gate["script_sha256"] and evidence["free"]=="LV>29"
+            and evidence["money"]=="-1" and not evidence["action_tokens"],
+            "10202 exact selector source")
+    selector,=(x["cases"] for x in cases["rows"] if x["site"]==site)
+    for n in (1,28,29,30,31,160):
+        case=selector[str(n)]
+        require(case["passed"]==int(n>29) and case["minus_test"]==(n<=29)
+                and case["window"]==[0,12 if n>29 else 1,271]
+                and [w for w in case["work"] if w[1]==89]==([[29,89,-1]] if n>29 else []),
+                "10202 original selector outcome")
+    cancel,confirm=accepted_replies()["responses"][2]
+    require(cancel["choice"]==8 and cancel["boundary"]=="RETURN" and cancel["events"]==0
+            and confirm["choice"]==4 and confirm["boundary"]=="_MAP_IsValidCoordinate"
+            and confirm["requested"]==list(target) and confirm["work_reads"][-1]==[29,89,-1],
+            "10202 original response boundary")
+    changed,=(x["cases"] for x in accepted_changes()["rows"] if x["site"]==site)
+    require(changed["29"]["checks"]==[["_NPC_ActionPassCheck",0]]
+            and changed["29"]["requested"]==list(target),
+            "10202 original callback recheck limitation")
+    row=warps[key]
+    require(maxlevel==160 and row["indexed"] and [row["floor"],row["x"],row["y"]]==site
+            and target_status(topology,target)=="COORDINATE_IN_BOUNDS_ONLY"
+            and len(row["sections"])==1 and row["sections"][0]["conditions"]==("LV",)
+            and row["sections"][0]["source_has_money"]
+            and row["sections"][0]["targets"]==[(target,"COORDINATE_IN_BOUNDS_ONLY")],
+            "10202 admitted source correspondence")
+    row["level_route"]=dict(target=target,operator=">",operand=29,maxlevel=maxlevel,
+                            allowed_level_count=131,source_kind="EXACT_10202_NEGATIVE_FREE_REFERENCE")
+    return dict(source_floor=10202,target_floor=10204,operator=">",operand=29,maxlevel=maxlevel,
+                allowed_level_count=131,denied_level_count=29,
+                source_kind="EXACT_10202_NEGATIVE_FREE_REFERENCE")
+
 def bind_level_routes(warps,npc,setup,topology):
     from tools.stoneage_map_world_priority_warpman import screen_plain,key_fields
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _configured_maxlevel,parse_free_predicates,_compare
@@ -232,7 +295,9 @@ def bind_level_routes(warps,npc,setup,topology):
         if optional:additional.append(dict(source_floor=floor,target_floor=target[0],status="BOUND"))
     require(len(additional)==2 and bound-sum(r["status"]=="BOUND" for r in additional)==2,
             "prior level route scope preserved")
-    return dict(original_level_routes=len(LEVEL_ROUTES)+len(ADDITIONAL_LEVEL_ROUTES),bound_live_npc_routes=bound,new_topology_edges=0,
+    domain_rows.append(bind_10202_negative_level(warps,npc,topology,maxlevel))
+    bound+=1
+    return dict(original_level_routes=len(LEVEL_ROUTES)+len(ADDITIONAL_LEVEL_ROUTES)+1,bound_live_npc_routes=bound,new_topology_edges=0,
                 level_domain_rows=domain_rows,additional_level_dispositions=additional,original_native_execution_verified=False)
 
 def classify_money_literal(fields,floor):
@@ -330,6 +395,8 @@ def audit_simple_frontier(warps,npc,topology,*,maxlevel):
         if row is None:disposition="NOT_LIVE_ADMITTED"
         elif key!=historical_key:disposition="CORRECTED_ORDINAL_HELD_NOT_EXECUTABLE"
         elif row.get("paid_return_site") is not None:disposition="EXISTING_FIXED_PAID_RETURN"
+        elif row.get("level_route",{}).get("source_kind")=="EXACT_10202_NEGATIVE_FREE_REFERENCE":
+            disposition="QUALIFIED_NEGATIVE_LEVEL_REFERENCE"
         elif row.get("level_route") is not None:disposition="QUALIFIED_LEVEL_REFERENCE"
         else:disposition="HELD_NOT_EXECUTABLE"
         dispositions[disposition]+=1
@@ -417,6 +484,8 @@ def warp_text(row):
     elif row.get("level_route") is not None:
         cfg=row["level_route"]
         lines.append(f'此人物另有原始等级传送参考：LV {cfg["operator"]} {cfg["operand"]}；无费用或任务状态变更。')
+        if cfg.get("source_kind")=="EXACT_10202_NEGATIVE_FREE_REFERENCE":
+            lines.append("原始 MONEY=-1；仅此已核原始选择分支的满足等级参考执行，不是负数扣费。")
     else:
         lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")
     return "\n".join(lines)

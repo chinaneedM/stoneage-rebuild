@@ -66,7 +66,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     domains={r["maxlevel"] for r in level_summary["level_domain_rows"]}
     require(len(domains)==1,"one verified level domain")
     frontier_summary=audit_simple_frontier(warps,npc,facade.coordinator.topology,maxlevel=next(iter(domains)))
-    require(frontier_summary["held_literal_windows"]==23,"held original literal window scope")
+    require(frontier_summary["held_literal_windows"]==22,"held original literal window scope")
     corrected=warps[("genout/shop_m.create",15)]
     require(("genout/shop_m.create",16) not in warps and corrected["indexed"]
             and len(corrected["sections"])==1
@@ -738,7 +738,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             from tools.stoneage_character_npc_warp_reference import level_quote
             level_done=level_cancelled=level_denied=level_stale=level_far=level_invalid=level_full_domain=0
             level_routes={k:r for k,r in pack.warps.items() if r.get("level_route") is not None}
-            require(2<=len(level_routes)<=4 and len(level_routes)==summary["level_warp_source"]["bound_live_npc_routes"],"live original level route extent")
+            require(len(level_routes)==5 and len(level_routes)==summary["level_warp_source"]["bound_live_npc_routes"],"live original level route extent")
             for key,row in level_routes.items():
                 cfg=row["level_route"];target=MapPosition(*cfg["target"])
                 p=MapPosition(row["floor"],row["x"],row["y"])
@@ -757,6 +757,14 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 yes=next(n for n in range(1,cfg["maxlevel"]+1) if level_quote(level_fixture(n),row)=="AVAILABLE")
                 no=next((n for n in range(1,cfg["maxlevel"]+1) if level_quote(level_fixture(n),row)=="LEVEL_DENIED"),None)
                 require((no is None)==(cfg["allowed_level_count"]==cfg["maxlevel"]),"original level domain classification")
+                if cfg.get("source_kind")=="EXACT_10202_NEGATIVE_FREE_REFERENCE":
+                    require(yes==30 and no==1 and level_quote(level_fixture(29),row)=="LEVEL_DENIED"
+                            and level_quote(level_fixture(160),row)=="AVAILABLE","10202 level boundary")
+                    denied_boundary=level_fixture(29)
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                        app._level_original_warp(key)
+                        require(not confirm.called and app.session is denied_boundary and not app.dirty,
+                                "10202 level29 controller denial")
                 initial=level_fixture(yes)
                 with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False),patch.object(app,"render") as render:
                     app._level_original_warp(key)
