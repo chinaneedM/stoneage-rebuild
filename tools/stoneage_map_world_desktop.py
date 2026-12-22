@@ -150,6 +150,7 @@ class MapWorldDesktop:
         self.facade=facade
         self.viewport=viewport
         self.npc_visuals=npc_visuals
+        self.npc_visible_keys=set()
         self.npc_references=tuple(npc_references)
         self.npc_photo=(ImageTk.PhotoImage(load_npc_preview(npc_preview),master=root)
                         if npc_preview is not None else None)
@@ -195,6 +196,11 @@ class MapWorldDesktop:
         for i, npc in enumerate(self.npc_references):
             self.canvas.tag_bind(f"npc_reference_{i}", "<Button-1>",
                                  lambda _event, n=npc: self._talk_npc(n))
+        if self.npc_visuals is not None:
+            from tools.stoneage_character_npc_text_reference import reference_tag
+            for key in self.npc_visuals.texts:
+                self.canvas.tag_bind(reference_tag(key),"<Button-1>",
+                                     lambda _event,k=key:self._talk_original_visual(k))
         self.recovery=ttk.Frame(self.canvas)
         self.retry_button=ttk.Button(self.recovery,text="重试画面",command=self._recover)
         self.back_button=ttk.Button(self.recovery,text="退回上一步",
@@ -799,6 +805,17 @@ class MapWorldDesktop:
             messagebox.showinfo("道具 · 源表参考", stock_detail_text(row, self.shop.buy_rate), parent=self.root)
             self.canvas.focus_set()
 
+    def _talk_original_visual(self,key):
+        if not self.ready or self.session is None or self.npc_visuals is None:return
+        from tools.stoneage_character_npc_text_reference import can_read
+        row=self.npc_visuals.texts.get(key)
+        if row is None or key not in self.npc_visible_keys:return
+        if not can_read(row,self.session.player_position,self.npc_visible_keys):
+            self.status.set(self._position_label()+" | 请走到原文参考邻格")
+            return
+        messagebox.showinfo(row["name"]+" · 原文本参考",row["text"],parent=self.root)
+        self.canvas.focus_set()
+
     def _talk_npc(self,npc):
         if not self.ready or self.session is None or self.frame_receipt is None:
             return
@@ -839,13 +856,16 @@ class MapWorldDesktop:
         self.session = session
         self.photo, self.frame_receipt = photo, receipt
         self._hide_shop()
+        self.npc_visible_keys=set()
         if getattr(self,"npc_visuals",None) is not None:
             excluded={(n.position.floor_id,n.position.x,n.position.y) for n in self.npc_references}
             if self.shop is not None:excluded.add((SHOP.floor_id,SHOP.x,SHOP.y))
             keys=self.npc_visuals.draw(self.canvas,session.player_position,receipt["local_reference_rectangle"],self.size,excluded)
+            self.npc_visible_keys=set(keys)
             receipt["npc_original_visual_reference_count"]=len(keys)
+            receipt["npc_original_text_reference_count"]=len(self.npc_visible_keys & self.npc_visuals.texts.keys())
             receipt["npc_original_visual_reference_only"]=True
-            suffix+=" | NPC原图参考（未激活交互）"
+            suffix+=" | NPC原图／原文参考（未激活实体功能）"
         self._draw_npc_references()
         self._draw_shop()
         self.summary.set(summary)

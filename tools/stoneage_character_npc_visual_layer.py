@@ -81,6 +81,7 @@ class NpcVisualPack:
         except BaseException:
             self.close();raise
         self.photos=[]
+        self.texts={}
 
     def close(self):self.archive.close()
 
@@ -106,7 +107,11 @@ class NpcVisualPack:
         for row,x,y,_,_ in self.visible(position,rectangle,size,exclude):
             i=row["index"]
             if i not in photos:photos[i]=ImageTk.PhotoImage(self.image(i),master=canvas)
-            canvas.create_image(x,y,anchor="nw",image=photos[i],tags=("npc_original_visual_reference",))
+            tags=("npc_original_visual_reference",)
+            if tuple(row["key"]) in self.texts:
+                from tools.stoneage_character_npc_text_reference import reference_tag
+                tags+=(reference_tag(row["key"]),)
+            canvas.create_image(x,y,anchor="nw",image=photos[i],tags=tags)
             keys.append(tuple(row["key"]))
         self.photos=list(photos.values())
         return keys

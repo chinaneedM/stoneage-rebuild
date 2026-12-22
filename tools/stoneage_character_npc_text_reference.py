@@ -1,0 +1,99 @@
+"""Exact owner-local simple TownPeople/SignBoard text references.
+
+No original text or names leave memory. No collision, native script execution,
+NPC state, transaction, quest or save mutation. Complex source text is held.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from tools.stoneage_character_npc_world_census import read,PINS,indexed
+from tools.stoneage_character_npc_visual_layer import exact,records,SPAWN_BYTES,SPAWN_SHA,GRAPHICS_BYTES,GRAPHICS_SHA
+from tools.stoneage_npc_world_graph_probe import iter_blocks
+
+MANIFEST_SHA="da2f1a0b49690b6b8d54c1700b93ba10ed36d53356fb4db8b9af57b2aab671e1"
+
+def require(ok,why):
+    if not ok:raise ValueError(why)
+
+def digest(raw):return sha256(raw).hexdigest()
+
+def owner_path(root,ref):
+    p=(root/ref).resolve()
+    require(p.is_relative_to(root),"source path outside NPC root")
+    return p
+
+def simple_text(raw,name):
+    try:
+        text=raw.decode("cp950","strict").rstrip("\r\n")
+        label=name.decode("cp950","strict").strip()
+    except UnicodeDecodeError:return "decode_held",None
+    if not text or not label:return "empty",None
+    if any(s in text for s in (",","\\n","\r","\n")):return "multi_or_control",None
+    if any(ord(c)<32 for c in text+label):return "multi_or_control",None
+    return "simple_text",(label,text)
+
+def load_texts(npc_dir,visual_rows,*,index=None):
+    root=Path(npc_dir).resolve()
+    if index is None:index=read(next(iter(PINS)))
+    source=indexed(index["create_rows"])
+    file_rows={x[0]:x for x in index["source_files"]}
+    cache={};texts={};counts=Counter();manifest=[]
+    for row in visual_rows:
+        role=row["role"]
+        if role not in ("TownPeople","SignBoard"):continue
+        key=tuple(row["key"]);ref,ordinal=key
+        s=source[key];counts[role,"rows"]+=1
+        require(s[5]==row["floor"] and s[6]==row["graphic"],"visual/source identity")
+        if ref not in cache:
+            p=owner_path(root,ref);raw=p.read_bytes();f=file_rows[ref]
+            require(len(raw)==f[1] and digest(raw)==f[2],"original create file identity")
+            cache[ref]=(raw,list(iter_blocks(p)))
+        raw,blocks=cache[ref]
+        require(0<=s[2]<s[3]<=len(raw) and digest(raw[s[2]:s[3]])==s[4],"original create slice identity")
+        entries=blocks[ordinal];fields=dict(entries)
+        refs=[v for k,v in entries if k==b"enemy"]
+        m=re.fullmatch(rb"[^|]+\|file:([^|]+)",refs[0]) if len(refs)==1 else None
+        if not m:counts[role,"no_exact_file_ref"]+=1;continue
+        try:arg=m[1].decode("ascii")
+        except UnicodeDecodeError:counts[role,"non_ascii_path"]+=1;continue
+        p=owner_path(root,arg)
+        if not p.is_file():
+            require(arg not in file_rows,"expected original argument missing")
+            counts[role,"missing"]+=1;continue
+        f=file_rows[arg];arg_raw=p.read_bytes()
+        require(len(arg_raw)==f[1] and digest(arg_raw)==f[2],"original argument identity")
+        require([arg,"EXACT_SAME_NPC_SUBTREE_PATH",f[2]] in s[15],"original argument reference identity")
+        status,pair=simple_text(arg_raw,fields.get(b"name",b""))
+        counts[role,status]+=1
+        if pair is None:continue
+        texts[key]=dict(row,name=pair[0],text=pair[1])
+        manifest.append([ref,ordinal,row["floor"],role,arg,digest(arg_raw)])
+    checksum=digest(json.dumps(sorted(manifest),separators=(",",":"),ensure_ascii=True).encode())
+    require(len(texts)==82 and counts["TownPeople","simple_text"]==54 and counts["SignBoard","simple_text"]==28
+            and checksum==MANIFEST_SHA,"exact original simple-text reference denominator")
+    return texts,dict(schema="stoneage.character-npc.simple-text-reference.r1",
+                      role_counts={f"{r}/{k}":v for (r,k),v in sorted(counts.items())},
+                      text_reference_rows=len(texts),floors=len({x["floor"] for x in texts.values()}),
+                      distinct_paths=len({x[4] for x in manifest}),manifest_sha256=checksum,
+                      original_text_published=False,actual_dialogue_window_verified=False,
+                      npc_instances_created=0,quest_unlocked=False)
+
+def reference_tag(key):
+    return "npc_original_text_"+digest(json.dumps(list(key),separators=(",",":")).encode())[:32]
+
+def can_read(row,position,visible_keys):
+    return (tuple(row["key"]) in visible_keys and row["floor"]==position.floor_id and
+            max(abs(row["x"]-position.x),abs(row["y"]-position.y))==1)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("spawn","graphics","npc"):p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args()
+    rows=records(exact(a.spawn.read_bytes(),SPAWN_BYTES,SPAWN_SHA),
+                 exact(a.graphics.read_bytes(),GRAPHICS_BYTES,GRAPHICS_SHA))
+    _,result=load_texts(a.npc,rows)
+    print(json.dumps(result,sort_keys=True,separators=(",",":")))
+if __name__=="__main__":main()

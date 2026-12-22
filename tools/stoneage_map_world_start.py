@@ -262,6 +262,8 @@ def main():
         if a.npc_visual_pack is not None:
             from tools.stoneage_character_npc_visual_layer import NpcVisualPack
             npc_visuals=NpcVisualPack(a.npc_visual_pack)
+            from tools.stoneage_character_npc_text_reference import load_texts
+            npc_visuals.texts,_=load_texts(a.npc_dir,npc_visuals.rows)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
