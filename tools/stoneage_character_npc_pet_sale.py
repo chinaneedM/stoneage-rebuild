@@ -45,8 +45,12 @@ def bind_petshops(services,setup,data):
         if t["PETFLG"]==1 and t["RARE"] in (0,1,2) and 1<=t["SLOT"]<=7:
             allowed[i]=(temp,t["IMGNUMBER"],t["SLOT"],t["RARE"])
     require(bool(allowed),"original pet sale variant scope")
-    for r in configs:r["pet_sale_sources"]=allowed
-    out.update(qualified_sale_shops=len(configs),qualified_pet_variants=len(allowed))
+    for r in configs:
+        r["pet_sale_sources"]=allowed
+        if r["petshop_config"]["pool_flag"]:
+            r["pet_boarding_sources"]={i:v[:3] for i,v in allowed.items()}
+    out.update(qualified_sale_shops=len(configs),qualified_pet_variants=len(allowed),
+               boarding_reference_shops=sum(bool(r.get("pet_boarding_sources")) for r in configs))
     return out
 
 def price(level,capture_level,rarity,rate_milli,fixed_charm,fixed_loyalty):

@@ -151,3 +151,36 @@ def retrieve(session,row,index,*,policy,confirmed,expected_slot):
     slot=PetSlot(target)
     state.pets[slot]=replace(pet,slot=slot)
     return replace(session,player_state=state),"retrieved"
+
+
+def policy_options(session,row):
+    """Explicit alternatives, or the already persisted nonempty vault policy."""
+    if not row.get("pet_boarding_sources") or not (row.get("petshop_config") or {}).get("pool_flag"):
+        return ()
+    state=session.player_state
+    if state.character is None:return ()
+    f=state.character.fields
+    if FIELD in f:
+        try:
+            raw=f[FIELD];p=BoardingPolicy(raw["fee_source"],raw["capacity"])
+            if not _vault(session,p):return ()
+            return (p,)
+        except (TypeError,ValueError,KeyError):return ()
+    return tuple(BoardingPolicy(source,capacity) for source in (CONFIG_LITERAL,DESCENDANT) for capacity in (10,15)
+                 if fee(row["petshop_config"],f.get("level"),BoardingPolicy(source,capacity)) is not None)
+
+def boarding_choices(session,row,policy):
+    """Return operation, slot/index, amount/target, label; no mutation."""
+    try:rows=_vault(session,policy)
+    except (TypeError,ValueError):return ()
+    out=[]
+    for i in range(5):
+        reason,amount=deposit_quote(session,row,i,policy=policy)
+        if reason=="available":
+            out.append(("deposit",i,amount,f"寄存随身宠物第 {i+1} 格，{amount} 石币"))
+    for i,raw in enumerate(rows):
+        reason,target=retrieval_quote(session,row,i,policy=policy)
+        if reason=="available":
+            pet=_unpack(raw)
+            out.append(("retrieve",i,target,f"领回寄存第 {i+1} 只（模板 #{pet.template_id.value}）至随身第 {target+1} 格，免费"))
+    return tuple(out)
