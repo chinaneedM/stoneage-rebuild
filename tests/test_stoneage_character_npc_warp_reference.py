@@ -22,4 +22,28 @@ class WarpReferenceTests(unittest.TestCase):
         row["paid_return_site"]=(1,8)
         self.assertIn("300石币",warp_text(row))
         self.assertNotIn("不执行此窗口的传送",warp_text(row))
+    def test_level_gate_requires_original_predicate(self):
+        from tools.stoneage_character_npc_warp_reference import level_quote,dispatch_level
+        from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,PersistentPlayerState
+        from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
+        row=dict(floor=100,x=2,y=3,level_route=dict(target=(11101,33,29),operator=">",operand=10,maxlevel=140))
+        def session(n):
+            return LocalRuntimeSessionState("fixture","recovered25",1,MapPosition(100,2,4),
+                PersistentPlayerState(character=PlayerState(dict(level=n,gold=7))),frozenset({"existing"}))
+        self.assertEqual(level_quote(session(10),row),"LEVEL_DENIED")
+        self.assertEqual(level_quote(session(True),row),"UNKNOWN_LEVEL")
+        self.assertEqual(level_quote(session(0),row),"UNKNOWN_LEVEL")
+        self.assertEqual(level_quote(session(141),row),"UNKNOWN_LEVEL")
+        full=dict(row,level_route=dict(row["level_route"],operand=0))
+        self.assertTrue(all(level_quote(session(n),full)=="AVAILABLE" for n in range(1,141)))
+        self.assertEqual(level_quote(session(0),full),"UNKNOWN_LEVEL")
+        s=session(11)
+        reads=[]
+        facade=SimpleNamespace(read_viewport=lambda state,**kwargs:reads.append(state.player_position))
+        self.assertEqual(dispatch_level(facade,s,row,confirmed=False),(s,"CANCELLED"))
+        updated,why=dispatch_level(facade,s,row,confirmed=True)
+        self.assertEqual(why,"REFERENCE_COMPLETE")
+        self.assertEqual(reads,[s.player_position,MapPosition(11101,33,29)])
+        self.assertEqual(updated.player_state,s.player_state)
+        self.assertEqual(updated.world_flags,s.world_flags)
 if __name__=="__main__":unittest.main()
