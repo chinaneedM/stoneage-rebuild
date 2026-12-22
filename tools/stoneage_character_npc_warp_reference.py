@@ -250,7 +250,14 @@ def audit_simple_frontier(warps,npc,topology):
         seg=ss[0];target=seg["source_warp_coordinate_triples"]
         if (seg["source_header_marker"]!="PLAIN" or len(target)!=1 or target[0][0]<=0
             or set(seg["source_condition_keywords"])-{"LV"} or set(seg["source_key_occurrences"])-allowed):continue
-        key=(src["source_create_path"],src["source_create_brace_ordinal"])
+        historical_key=(src["source_create_path"],src["source_create_brace_ordinal"])
+        key=historical_key
+        # The older index misattributes the 1020 shop WarpMan to the following
+        # signboard. Correct this one proven ordinal, not a generic fuzzy match.
+        if historical_key==("genout/shop_m.create",16):
+            require(arg=="genout/wpm_1020_18_12" and src["floor_id"]==1020,
+                    "unexpected historical shop ordinal identity")
+            key=("genout/shop_m.create",15)
         group=("lv" if seg["source_condition_keywords"] else "no_keyword")+("_money" if "MONEY" in seg["source_key_occurrences"] else "_no_money")
         groups[group]+=1
         path=owner_path(npc,arg)
@@ -259,7 +266,18 @@ def audit_simple_frontier(warps,npc,topology):
         require(digest(create.read_bytes())==src["source_create_sha256"],"simple frontier exact create SHA")
         entries=list(iter_blocks(create));block=entries[key[1]]
         refs=[v for k,v in block if k==b"enemy"]
-        require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii"),"simple frontier exact argument assignment")
+        require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii")
+                and dict(block).get(b"floorid")==str(src["floor_id"]).encode("ascii"),
+                "simple frontier exact argument assignment: "+str(key))
+        if key!=historical_key:
+            source=indexed(read(next(iter(PINS)))["create_rows"])
+            corrected=source[key];old=source[historical_key]
+            require(corrected[4]=="1f089373ac9d11099e61c22ab38c2e31eaa5ff2556064d07cd98dbf3d2869479"
+                    and digest(create.read_bytes()[corrected[2]:corrected[3]])==corrected[4]
+                    and corrected[5:7]==[1020,16065] and corrected[11]=="npcgen_warpman"
+                    and [arg,"EXACT_SAME_NPC_SUBTREE_PATH",src["original_source_script_sha256"]] in corrected[15]
+                    and any(v[0]=="genout/signb_1020_14_9" for v in old[15]),
+                    "1020 corrected ordinal crosswalk")
         fields=key_fields(merge_file(path))
         field_names=[]
         for field in fields:
@@ -271,11 +289,13 @@ def audit_simple_frontier(warps,npc,topology):
         if row is not None:live[group]+=1
         status=target_status(topology,tuple(target[0]))
         if row is None:disposition="NOT_LIVE_ADMITTED"
+        elif key!=historical_key:disposition="CORRECTED_ORDINAL_HELD_NOT_EXECUTABLE"
         elif row.get("paid_return_site") is not None:disposition="EXISTING_FIXED_PAID_RETURN"
         elif row.get("level_route") is not None:disposition="QUALIFIED_LEVEL_REFERENCE"
         else:disposition="HELD_NOT_EXECUTABLE"
         dispositions[disposition]+=1
-        rows.append(dict(source_floor=floor,target_floor=target[0],key=list(key),group=group,
+        rows.append(dict(source_floor=floor,target_floor=target[0][0],target=list(target[0]),key=list(key),
+                         historical_key=list(historical_key),ordinal_corrected=key!=historical_key,group=group,
                          actual_field_names=sorted(field_names),free_msg_present=b"freemsg" in fields,
                          pay_msg_present=b"paymsg" in fields,nomal_msg_present=b"nomalmsg" in fields or b"nomal_msg" in fields,
                          money_shape=classify_money_literal(fields,floor),target_status=status,
