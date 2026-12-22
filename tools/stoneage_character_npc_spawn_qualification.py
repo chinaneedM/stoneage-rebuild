@@ -7,6 +7,7 @@ import argparse
 from collections import Counter,defaultdict
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from tools.stoneage_character_npc_world_census import read,PINS,group,require,indexed
 from tools.stoneage_npc_world_graph_probe import iter_blocks,magic_kind,setup_values
@@ -30,6 +31,14 @@ def strict_int(fields,key):
     try:return int(fields[key])
     except ValueError:return None
 
+def source_direction(fields):
+    """Strict original CP950 integer; trim Unicode whitespace, not comments."""
+    raw=fields.get(b"dir")
+    if raw is None:return None
+    try:text=raw.decode("cp950",errors="strict").strip()
+    except UnicodeDecodeError:return None
+    return int(text) if re.fullmatch(r"[+-]?[0-9]+",text) else None
+
 def inspect_spawn(fields,definition,role,variants,ref_count):
     issues=[]
     if role=="Warp":issues.append("CLASSIC_WARP_SEPARATE")
@@ -43,7 +52,7 @@ def inspect_spawn(fields,definition,role,variants,ref_count):
     elif definition is None or not (0<=rect[0]<=rect[2]<definition.width and 0<=rect[1]<=rect[3]<definition.height):
         issues.append("BIRTH_OUTSIDE_CANONICAL_MAP")
     elif rect[:2]!=rect[2:]:issues.append("RANDOM_BIRTH_REGION")
-    cap=strict_int(fields,b"createnum");delay=strict_int(fields,b"time");direction=strict_int(fields,b"dir")
+    cap=strict_int(fields,b"createnum");delay=strict_int(fields,b"time");direction=source_direction(fields)
     graphic=strict_int(fields,b"graphicname")
     if cap!=1:issues.append("POPULATION_CAP_NOT_ONE")
     if delay is None or delay<0:issues.append("RESPAWN_UNRESOLVED_OR_DISABLED")
@@ -78,10 +87,10 @@ def audit(root,setup,topology,index,graphics):
             seen.add(key);parsed+=1
             fields=dict(entries)
             require(strict_int(fields,b"floorid")==row[5] and strict_int(fields,b"graphicname")==row[6],"original field identity")
-            require(strict_int(fields,b"dir")==row[10],"original dir field differs from retained index")
+            require(source_direction(fields)==row[10],"original dir field differs from retained index")
             direction_matches+=int(row[10] is not None)
             if key in (("genout/1000npc_m.create",19),("genout/1000npc_m.create",20)):
-                witnesses[key[1]]=(row[5],row[6],row[7],strict_int(fields,b"dir"))
+                witnesses[key[1]]=(row[5],row[6],row[7],source_direction(fields))
             refs=[v.partition(b"|")[0].strip().lower() for k,v in entries if k==b"enemy"]
             variants=templates.get(refs[0],[]) if len(refs)==1 else []
             role=joins[key][2]
@@ -96,7 +105,7 @@ def audit(root,setup,topology,index,graphics):
             except ValueError:
                 move=None;issues.append("UNPARSEABLE_MOVE")
             record=dict(source_ref=ref,ordinal=ordinal,block_sha256=row[4],floor=row[5],
-                        birth_rect=rect,graphic=row[6],direction=strict_int(fields,b"dir"),
+                        birth_rect=rect,graphic=row[6],direction=source_direction(fields),
                         role=role,template_variant_count=len(variants),issues=issues,
                         move_rect_candidate=move,population_cap=strict_int(fields,b"createnum"),
                         respawn_time=strict_int(fields,b"time"))
@@ -108,7 +117,7 @@ def audit(root,setup,topology,index,graphics):
     require(seen==source.keys() and parsed==4985,"all retained source blocks must parse exactly")
     require(witnesses=={19:(1000,16207,[97,43,97,43],6),20:(1000,16207,[97,46,97,46],6)},
             "previous actual TownPeople witnesses not reproduced")
-    require(direction_matches>1000,"original direction coverage collapsed")
+    require(direction_matches==2155,"original numeric direction coverage differs")
     # Never choose an occupant by traversal order. Multiple source blocks at
     # one point are held until native generation precedence is established.
     overlap={k for k,v in coords.items() if len(v)>1}

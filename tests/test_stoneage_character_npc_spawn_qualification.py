@@ -1,8 +1,15 @@
 import unittest
 from types import SimpleNamespace
-from tools.stoneage_character_npc_spawn_qualification import inspect_spawn
+from tools.stoneage_character_npc_spawn_qualification import inspect_spawn,source_direction
 
 class SpawnQualificationTests(unittest.TestCase):
+    def test_original_cp950_direction_whitespace_not_comments(self):
+        self.assertEqual(source_direction({b"dir":b"4\xa1@"}),4)
+        for raw in (b"6\xac\xdd\xaaO",b"4 comment",b"\xa6\x68",b"\xff",b""):
+            self.assertIsNone(source_direction({b"dir":raw}))
+        self.assertIsNone(source_direction({b"direction":b"4"}))
+        self.assertEqual(source_direction({b"dir":b"46"}),46)
+
     def test_fixed_position_and_ambiguity(self):
         fields={b"borncorner":b"2,3,2,3",b"createnum":b"1",b"time":b"0",
                 b"dir":b"4",b"graphicname":b"16207",b"name":b"fixture"}
