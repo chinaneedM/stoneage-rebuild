@@ -809,7 +809,7 @@ class MapWorldDesktop:
         if not self.ready or self.session is None or self.npc_visuals is None:return
         from tools.stoneage_character_npc_text_reference import can_read
         row=self.npc_visuals.texts.get(key)
-        if row is None or key not in self.npc_visible_keys:return
+        if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到原文参考邻格")
             return
@@ -864,8 +864,10 @@ class MapWorldDesktop:
             self.npc_visible_keys=set(keys)
             receipt["npc_original_visual_reference_count"]=len(keys)
             receipt["npc_original_text_reference_count"]=len(self.npc_visible_keys & self.npc_visuals.texts.keys())
-            receipt["npc_original_visual_reference_only"]=True
-            suffix+=" | NPC原图／原文参考（未激活实体功能）"
+            live=getattr(self.npc_visuals,"live_gate",None) is not None
+            receipt["npc_original_visual_reference_only"]=not live
+            receipt["npc_existing_live_source_bound"]=live
+            suffix+=(" | NPC既有实体原图／原文（未激活其他功能）" if live else " | NPC原图／原文参考（未激活实体功能）")
         self._draw_npc_references()
         self._draw_shop()
         self.summary.set(summary)

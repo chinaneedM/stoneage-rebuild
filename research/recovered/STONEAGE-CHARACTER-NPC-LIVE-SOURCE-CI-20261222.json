@@ -1,0 +1,32 @@
+{
+  "schema": "stoneage.character-npc.live-source-ci-receipt.r1",
+  "source_commit": "57eadade01a594243ad8ae17debee0a3a94f39f0",
+  "source_tree": "7873db78c3e6cb71453c87577c11c1475da8d030",
+  "merged_commit": "fff99554781648f3320ec400fc733628df4a93d0",
+  "run_id": 50994555597,
+  "job_id": 157432805292,
+  "checks_passed": 5,
+  "artifact": {
+    "id": 17520475574,
+    "zip_bytes": 20104,
+    "zip_sha256": "07510c18140dcb5fc08f4691dcbb3bcaca80ed60701bd8025813faa759952d5f",
+    "report_bytes": 153941,
+    "report_sha256": "1cf5852a79196d5677ce1aba0c306069192002767bc8555aecf38723137d5e60"
+  },
+  "result": {
+    "source_keys_replayed": 3856,
+    "original_blocks_verified": 4985,
+    "existing_seedable": 3852,
+    "existing_quarantined": 4,
+    "exact_key_existing_unique": 1368,
+    "exact_key_existing_with_other_occupants": 4,
+    "no_existing_key_known_role": 380,
+    "no_existing_key_unresolved_role": 32,
+    "actual_disposable_registry_unique_reads": 1368,
+    "removed_or_changed_reference_rejected": true,
+    "new_npc_instances_created": 0,
+    "actual_game_desktop_binding_verified": false,
+    "user_save_modified": false,
+    "quest_unlocked": false
+  }
+}
