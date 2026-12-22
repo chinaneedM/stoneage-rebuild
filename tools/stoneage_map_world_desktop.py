@@ -879,7 +879,37 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到功能人物参考邻格")
             return
-        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key))
+        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key),learn_skill=lambda:self._learn_original_skill(key))
+
+    def _learn_original_skill(self,key):
+        from tools.stoneage_character_npc_petskill_learning import quote,learn
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None:return None
+            row=self.npc_visuals.services.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None or not row.get("skillshop_offers"):return
+        previous=self.session
+        lines=[];choices=[]
+        for slot in range(5):
+            for i in row["skillshop_offers"]:
+                reason,price=quote(previous,row,slot,i)
+                if reason=="available":
+                    choices.append((slot,i,price));lines.append(f"{len(choices)}. 宠物第 {slot+1} 格 / 技能 #{i} / {price} 石币")
+        if not choices:
+            self.status.set(self._position_label()+" | 没有满足技能来源、空位及费用条件的宠物");return
+        number=simpledialog.askinteger("技能学习 · 单机参考","\n".join(lines)+"\n选择编号：",minvalue=1,maxvalue=len(choices),parent=self.root)
+        if number is None or self.session is not previous or live() is not row:return
+        slot,i,price=choices[number-1]
+        ok=messagebox.askyesno("技能学习确认",f"宠物第 {slot+1} 格学习技能 #{i}，花费 {price} 石币？\n仅增加技能持有记录，不执行技能效果。",parent=self.root,default="no")
+        if not ok or self.session is not previous or live() is not row:return
+        updated,reason=learn(previous,row,slot,i,confirmed=True,expected_price=price)
+        if updated is previous:
+            self.status.set(self._position_label()+" | 技能学习未完成："+reason);return
+        self.session=updated;self.dirty=True;self.summary.set(session_summary(updated))
+        self.status.set(self._position_label()+" | 技能学习完成（尚未存档）");self.canvas.focus_set()
 
     def _register_original_point(self,key):
         from tools.stoneage_character_npc_recordpoint_runtime import record_quote,register
