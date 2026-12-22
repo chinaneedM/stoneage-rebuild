@@ -156,6 +156,18 @@ LEVEL_ROUTES=(
      "genout/wpm_20604_11_53","f2d88a4178515a26aa4d270cbd28f3f67554811d4043a2fde899aa318c3ec99b"),
 )
 
+# Two more exact pure-LV records in the frozen historical census. They
+# were not part of the old ingress-only proof. Qualify separately against
+# actual admitted entities, original scripts and canonical topology.
+ADDITIONAL_LEVEL_ROUTES=(
+    (("genout/20600npc.create",4),20605,(51,4),(20606,64,3),
+     "245ab7ab71d299710b7828edfe6ee10219e6350f598b9cf9d579426e495e20b7",
+     "genout/wpm_20605_51_4","866519632592048da9f21c5497795f8783bff5eaaee4259520a94f41f12e07c5"),
+    (("genout/20600npc.create",5),20606,(9,23),(20607,7,5),
+     "245ab7ab71d299710b7828edfe6ee10219e6350f598b9cf9d579426e495e20b7",
+     "genout/wpm_20606_9_23","6936519676f71b1478d4208241cd20b3437d61af7ac1c0d7ad4780e60b2e51de"),
+)
+
 def bind_level_routes(warps,npc,setup,topology):
     from tools.stoneage_map_world_priority_warpman import screen_plain,key_fields
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _configured_maxlevel,parse_free_predicates,_compare
@@ -164,8 +176,9 @@ def bind_level_routes(warps,npc,setup,topology):
     setup_raw=Path(setup).read_bytes()
     require((len(setup_raw),digest(setup_raw))==EXPECTED["setup.cf"],"exact original level domain setup identity")
     maxlevel=_configured_maxlevel(setup)
-    bound=0;domain_rows=[]
-    for key,floor,xy,target,create_hash,arg,arg_hash in LEVEL_ROUTES:
+    bound=0;domain_rows=[];additional=[]
+    for key,floor,xy,target,create_hash,arg,arg_hash in LEVEL_ROUTES+ADDITIONAL_LEVEL_ROUTES:
+        optional=any(key==r[0] for r in ADDITIONAL_LEVEL_ROUTES)
         create=owner_path(npc,key[0]);script=owner_path(npc,arg)
         require(digest(create.read_bytes())==create_hash and digest(script.read_bytes())==arg_hash,
                 "exact level warp original source files")
@@ -174,11 +187,19 @@ def bind_level_routes(warps,npc,setup,topology):
         require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii")
                 and fields[b"floorid"]==str(floor).encode("ascii"),"exact level warp source assignment")
         merged=merge_file(script);report=screen_plain(merged,target,maxlevel)
+        if optional and not report["ready_for_level_only_gate_replay"]:
+            additional.append(dict(source_floor=floor,target_floor=target[0],status=report["status"]));continue
         require(report["ready_for_level_only_gate_replay"],"original pure level gate")
         atom=parse_free_predicates(key_fields(merged)[b"free"][0])[0][0]
         allowed=tuple(n for n in range(1,maxlevel+1) if _compare(n,atom.operator,atom.operand))
         require(bool(allowed) and len(allowed)==report["allowed_level_count"],"level route source domain witness")
         row=warps.get(key)
+        if optional:
+            if row is None:
+                additional.append(dict(source_floor=floor,target_floor=target[0],status="NOT_LIVE_ADMITTED"));continue
+            status=target_status(topology,target)
+            if status!="COORDINATE_IN_BOUNDS_ONLY":
+                additional.append(dict(source_floor=floor,target_floor=target[0],status=status));continue
         if row is None:continue
         require(row["indexed"] and row["floor"]==floor and (row["x"],row["y"])==xy
                 and target_status(topology,target)=="COORDINATE_IN_BOUNDS_ONLY","level warp live source identity")
@@ -191,8 +212,79 @@ def bind_level_routes(warps,npc,setup,topology):
         domain_rows.append(dict(source_floor=floor,target_floor=target[0],operator=atom.operator,operand=atom.operand,
                                 maxlevel=maxlevel,allowed_level_count=len(allowed),denied_level_count=maxlevel-len(allowed)))
         bound+=1
-    return dict(original_level_routes=len(LEVEL_ROUTES),bound_live_npc_routes=bound,new_topology_edges=0,
-                level_domain_rows=domain_rows,original_native_execution_verified=False)
+        if optional:additional.append(dict(source_floor=floor,target_floor=target[0],status="BOUND"))
+    require(len(additional)==2 and bound-sum(r["status"]=="BOUND" for r in additional)==2,
+            "prior level route scope preserved")
+    return dict(original_level_routes=len(LEVEL_ROUTES)+len(ADDITIONAL_LEVEL_ROUTES),bound_live_npc_routes=bound,new_topology_edges=0,
+                level_domain_rows=domain_rows,additional_level_dispositions=additional,original_native_execution_verified=False)
+
+def classify_money_literal(fields,floor):
+    """Read-only classification, not fee interpretation or admission."""
+    values=fields.get(b"money",[])
+    if not values:return "ABSENT"
+    if len(values)!=1:return "DUPLICATE_HELD"
+    if floor==117:return "FLOOR117_SPECIAL_WALLET_HELD"
+    import re
+    value=values[0]
+    if value==b"-1":return "NEGATIVE_SENTINEL_HELD"
+    if re.fullmatch(rb"[0-9]+",value):return "UNSIGNED_LITERAL_REFERENCE"
+    if re.fullmatch(rb"LV\s*\*\s*[0-9]+",value,re.I):return "LEVEL_MULTIPLIER_HELD"
+    return "OTHER_MONEY_GRAMMAR_HELD"
+
+def audit_simple_frontier(warps,npc,topology):
+    """Exact original 30 historical simple-shape records, no activation.
+
+    The historical index lists only selected keys; the original merged
+    bytes establish actual message/control field presence. Report only
+    field names/shape and counts, never original dialog text.
+    """
+    from tools.stoneage_map_world_priority_warpman import key_fields
+    from tools.stoneage_transport_usage_probe import merge_file
+    c=pinned_json(WARP);segments=defaultdict(list)
+    for seg in c["source_control_segments"]:segments[seg["script_path"]].append(seg)
+    rows=[];groups=Counter();live=Counter();dispositions=Counter()
+    allowed={"FREE","WARP","MONEY","nomal_msg","warp_msg"}
+    for src in c["source_create_references"]:
+        arg=src["original_source_script_path"];ss=segments[arg]
+        if len(ss)!=1:continue
+        seg=ss[0];target=seg["source_warp_coordinate_triples"]
+        if (seg["source_header_marker"]!="PLAIN" or len(target)!=1 or target[0][0]<=0
+            or set(seg["source_condition_keywords"])-{"LV"} or set(seg["source_key_occurrences"])-allowed):continue
+        key=(src["source_create_path"],src["source_create_brace_ordinal"])
+        group=("lv" if seg["source_condition_keywords"] else "no_keyword")+("_money" if "MONEY" in seg["source_key_occurrences"] else "_no_money")
+        groups[group]+=1
+        path=owner_path(npc,arg)
+        require(digest(path.read_bytes())==src["original_source_script_sha256"],"simple frontier exact script SHA")
+        create=owner_path(npc,key[0])
+        require(digest(create.read_bytes())==src["source_create_sha256"],"simple frontier exact create SHA")
+        entries=list(iter_blocks(create));block=entries[key[1]]
+        refs=[v for k,v in block if k==b"enemy"]
+        require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii"),"simple frontier exact argument assignment")
+        fields=key_fields(merge_file(path))
+        field_names=[]
+        for field in fields:
+            try:name=field.decode("ascii")
+            except UnicodeError:name="<nonascii>"
+            if not name.replace("_","").isalnum():name="<other>"
+            field_names.append(name[:40])
+        row=warps.get(key);floor=src["floor_id"]
+        if row is not None:live[group]+=1
+        status=target_status(topology,tuple(target[0]))
+        if row is None:disposition="NOT_LIVE_ADMITTED"
+        elif row.get("paid_return_site") is not None:disposition="EXISTING_FIXED_PAID_RETURN"
+        elif row.get("level_route") is not None:disposition="QUALIFIED_LEVEL_REFERENCE"
+        else:disposition="HELD_NOT_EXECUTABLE"
+        dispositions[disposition]+=1
+        rows.append(dict(source_floor=floor,target_floor=target[0],key=list(key),group=group,
+                         actual_field_names=sorted(field_names),free_msg_present=b"freemsg" in fields,
+                         pay_msg_present=b"paymsg" in fields,nomal_msg_present=b"nomalmsg" in fields or b"nomal_msg" in fields,
+                         money_shape=classify_money_literal(fields,floor),target_status=status,
+                         live_source=row is not None,disposition=disposition))
+    require(groups=={"lv_money":20,"lv_no_money":4,"no_keyword_money":6} and len(rows)==30,
+            "pinned simple frontier census")
+    return dict(historical_rows=len(rows),live_rows=sum(live.values()),historical_groups=dict(groups),
+                live_groups=dict(live),dispositions=dict(dispositions),rows=rows,
+                new_fee_rules_enabled=False,quest_unlocked=False)
 
 def level_quote(session,row):
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _compare

@@ -46,4 +46,15 @@ class WarpReferenceTests(unittest.TestCase):
         self.assertEqual(reads,[s.player_position,MapPosition(11101,33,29)])
         self.assertEqual(updated.player_state,s.player_state)
         self.assertEqual(updated.world_flags,s.world_flags)
+    def test_money_shapes_are_not_admission(self):
+        from tools.stoneage_character_npc_warp_reference import classify_money_literal
+        for fields,floor,expected in (
+            ({},100,"ABSENT"),({b"money":[b"-1"]},100,"NEGATIVE_SENTINEL_HELD"),
+            ({b"money":[b"1"]},117,"FLOOR117_SPECIAL_WALLET_HELD"),
+            ({b"money":[b"LV*10"]},1020,"LEVEL_MULTIPLIER_HELD"),
+            ({b"money":[b"300"]},40,"UNSIGNED_LITERAL_REFERENCE"),
+            ({b"money":[b"300",b"300"]},40,"DUPLICATE_HELD"),
+            ({b"money":[b"unknown"]},40,"OTHER_MONEY_GRAMMAR_HELD"),
+        ):
+            self.assertEqual(classify_money_literal(fields,floor),expected)
 if __name__=="__main__":unittest.main()
