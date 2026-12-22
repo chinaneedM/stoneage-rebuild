@@ -62,6 +62,8 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     paid_return_summary=bind_paid_returns(warps,npc)
     from tools.stoneage_character_npc_warp_reference import bind_level_routes
     level_summary=bind_level_routes(warps,npc,setup,facade.coordinator.topology)
+    from tools.stoneage_character_npc_warp_reference import audit_simple_frontier
+    frontier_summary=audit_simple_frontier(warps,npc,facade.coordinator.topology)
     services,_=load_services(npc,activity,rows,admitted_keys=admitted)
     from tools.stoneage_character_npc_recordpoint_runtime import bind_recordpoints
     record_summary=bind_recordpoints(services,facade.coordinator.topology,itemset,shops)
@@ -79,6 +81,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     for name,items in groups.items():setattr(pack,name,items)
     summary['paid_return_source']=paid_return_summary
     summary['level_warp_source']=level_summary
+    summary['simple_warp_frontier']=frontier_summary
     summary['recordpoint_source']=record_summary
     summary['petskill_source']=skill_summary
     summary['petshop_source']=petshop_summary
@@ -723,7 +726,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             from tools.stoneage_character_npc_warp_reference import level_quote
             level_done=level_cancelled=level_denied=level_stale=level_far=level_invalid=level_full_domain=0
             level_routes={k:r for k,r in pack.warps.items() if r.get("level_route") is not None}
-            require(0<len(level_routes)<=2,"live original level route extent")
+            require(2<=len(level_routes)<=4 and len(level_routes)==summary["level_warp_source"]["bound_live_npc_routes"],"live original level route extent")
             for key,row in level_routes.items():
                 cfg=row["level_route"];target=MapPosition(*cfg["target"])
                 p=MapPosition(row["floor"],row["x"],row["y"])
