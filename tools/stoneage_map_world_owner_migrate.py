@@ -14,7 +14,7 @@ from tools.stoneage_map_world_bundle import default_bundle, resolve_bundle
 from tools.stoneage_map_world_expansion_owner_layout import resolve_expansion_bundle
 
 BASE_DIRS=("runtime","assets")
-OPTIONAL_DIRS=("expansion","observations")
+OPTIONAL_DIRS=("expansion","observations","npc-extension")
 
 
 def ordinary(path):
@@ -39,6 +39,24 @@ def inventory(root):
     return rows
 
 
+def validate_npc_extension(root):
+    # Local import avoids a cycle: the installer uses ordinary() above.
+    from tools.stoneage_map_world_portable_npc import extension_paths,DIRECTORY,TABLES,SKILL_TABLE
+    from tools.stoneage_character_npc_visual_layer import NpcVisualPack
+    directory=Path(root)/DIRECTORY
+    ordinary(directory)
+    required={"visuals.zip","npc-activity-catalogue.json","itemset.txt",*TABLES}
+    present={x.name for x in directory.iterdir()}
+    if present not in (required,required|{SKILL_TABLE}):
+        raise ValueError("NPC扩展含未知或缺失文件，拒绝迁移")
+    paths=extension_paths(root)
+    pack=NpcVisualPack(paths["npc_visual_pack"])
+    try:
+        if len(pack.rows)!=1784 or len(pack.images)!=1236:
+            raise ValueError("NPC扩展图像范围不匹配")
+    finally:pack.close()
+
+
 def migrate(source,target):
     source=Path(source)
     target=Path(target)
@@ -56,7 +74,11 @@ def migrate(source,target):
         src=source/name
         if src.exists() or src.is_symlink():
             if not src.is_dir():raise ValueError("无效资源目录："+name)
+            ordinary(src)
             if name=="expansion":resolve_expansion_bundle(source)
+            if name=="npc-extension":
+                resolve_expansion_bundle(source)
+                validate_npc_extension(source)
             names.append(name)
     manifests={}
     for name in names:
@@ -75,6 +97,7 @@ def migrate(source,target):
                     raise ValueError("复制资源字节不一致或源目录变化："+name)
             resolve_bundle(stage)
             if "expansion" in names:resolve_expansion_bundle(stage)
+            if "npc-extension" in names:validate_npc_extension(stage)
             try:
                 for name in names:
                     dest=target/name
@@ -88,6 +111,7 @@ def migrate(source,target):
     finally:
         lock.rmdir()
     return dict(copied=names,base_paths_present=True,expansion_paths_present="expansion" in names,
+                npc_extension_verified_and_copied="npc-extension" in names,
                 copied_files=sum(v is not None for rows in manifests.values() for v in rows.values()),
                 copy_sha256_verified=True,original_bytes_qualified=False,source_modified=False,save_migrated=False)
 
@@ -116,6 +140,9 @@ def main(argv=None):
         if not result["expansion_paths_present"]:
             msg+="\n尚无扩展资源，1067层和226层入口仍需配套资源。"
         msg+="\n启动程序时仍会执行原始资源核验。"
+        if result["npc_extension_verified_and_copied"]:
+            msg+="\n已校验并复制NPC扩展；运行InstallNPC可补齐缺少的技能表。"
+        msg+="\n旧存档未复制或删除。"
         messagebox.showinfo("资源迁移",msg,parent=root)
         return 0
     finally:
