@@ -31,6 +31,18 @@ def target_status(topology,target):
         return "OUTSIDE_MAP_BOUNDS"
     return "COORDINATE_IN_BOUNDS_ONLY"
 
+def corrected_create_key(row):
+    """Only the independently proven 1020 ordinal discrepancy is corrected."""
+    key=(row["source_create_path"],row["source_create_brace_ordinal"])
+    if key==("genout/shop_m.create",16):
+        require(row["original_source_script_path"]=="genout/wpm_1020_18_12"
+                and row["original_source_script_sha256"]=="3dcfe2a47b183b1a57187864950fff5580ed214607bc737fe957315782f37dc2"
+                and row["source_create_sha256"]=="d540e9a1354a0f82839cd30ab315a6dee4a3b0299744a0f63ae5ee461c5b587b"
+                and row["floor_id"]==1020 and row["graphic_alias_numeric"]==16065,
+                "unexpected historical shop ordinal identity")
+        return ("genout/shop_m.create",15)
+    return key
+
 def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
     npc=Path(npc).resolve()
     require(len(topology.maps)==1067 and 147 not in topology.maps,"canonical map topology required")
@@ -40,7 +52,7 @@ def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
             and len(c["source_control_segments"])==313,"historical source extent")
     creates={}
     for row in c["source_create_references"]:
-        key=(row["source_create_path"],row["source_create_brace_ordinal"])
+        key=corrected_create_key(row)
         require(key not in creates,"duplicate historical create identity")
         creates[key]=row
     scripts={s["original_path"]:s for s in c["source_original_parameter_files"]}
@@ -84,6 +96,10 @@ def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
         require(archived["source_create_sha256"]==files[ref][2] and archived["original_source_script_path"]==arg
                 and archived["original_source_script_sha256"]==argsha and archived["floor_id"]==floor
                 and archived["graphic_alias_numeric"]==row["graphic"],"historical exact source correspondence")
+        if key!= (archived["source_create_path"],archived["source_create_brace_ordinal"]):
+            require(src[4]=="1f089373ac9d11099e61c22ab38c2e31eaa5ff2556064d07cd98dbf3d2869479"
+                    and src[11]=="npcgen_warpman","corrected live original source block")
+            counts["corrected_historical_ordinals"]+=1
         meta=scripts[arg]
         require(meta["source_sha256"]==argsha and meta["original_size_bytes"]==n,"historical argument file identity")
         seen_scripts.add(arg)
@@ -108,7 +124,8 @@ def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
                                targets=candidate,source_has_money="MONEY" in s["source_key_occurrences"],
                                unknown_fields=tuple(s["source_unparsed_numeric_fields"])))
         out[key]=dict(row,name=name,sections=branch_rows,indexed=True)
-    require(len(out)==179,"complete original warp reference coverage")
+    require(len(out)==179 and counts["corrected_historical_ordinals"]==1,
+            "complete original warp reference coverage and corrected ordinal")
     return out,dict(schema="stoneage.character-npc.warp-reference.r1",source_rows=len(out),
                     source_floors=len({x["floor"] for x in out.values()}),
                     indexed_create_rows=sum(x["indexed"] for x in out.values()),
@@ -251,13 +268,7 @@ def audit_simple_frontier(warps,npc,topology):
         if (seg["source_header_marker"]!="PLAIN" or len(target)!=1 or target[0][0]<=0
             or set(seg["source_condition_keywords"])-{"LV"} or set(seg["source_key_occurrences"])-allowed):continue
         historical_key=(src["source_create_path"],src["source_create_brace_ordinal"])
-        key=historical_key
-        # The older index misattributes the 1020 shop WarpMan to the following
-        # signboard. Correct this one proven ordinal, not a generic fuzzy match.
-        if historical_key==("genout/shop_m.create",16):
-            require(arg=="genout/wpm_1020_18_12" and src["floor_id"]==1020,
-                    "unexpected historical shop ordinal identity")
-            key=("genout/shop_m.create",15)
+        key=corrected_create_key(src)
         group=("lv" if seg["source_condition_keywords"] else "no_keyword")+("_money" if "MONEY" in seg["source_key_occurrences"] else "_no_money")
         groups[group]+=1
         path=owner_path(npc,arg)

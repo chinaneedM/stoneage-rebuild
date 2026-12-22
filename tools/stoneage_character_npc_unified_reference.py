@@ -64,6 +64,15 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     level_summary=bind_level_routes(warps,npc,setup,facade.coordinator.topology)
     from tools.stoneage_character_npc_warp_reference import audit_simple_frontier
     frontier_summary=audit_simple_frontier(warps,npc,facade.coordinator.topology)
+    corrected=warps[("genout/shop_m.create",15)]
+    require(("genout/shop_m.create",16) not in warps and corrected["indexed"]
+            and len(corrected["sections"])==1
+            and corrected["sections"][0]["targets"]==[((1021,400,130),"COORDINATE_IN_BOUNDS_ONLY")]
+            and corrected["sections"][0]["source_has_money"]
+            and corrected.get("level_route") is None and corrected.get("paid_return_site") is None
+            and "不执行此窗口的传送" in warp_text(corrected),
+            "corrected 1020 source reference remains read-only")
+    frontier_summary["corrected_live_reference_verified"]=True
     services,_=load_services(npc,activity,rows,admitted_keys=admitted)
     from tools.stoneage_character_npc_recordpoint_runtime import bind_recordpoints
     record_summary=bind_recordpoints(services,facade.coordinator.topology,itemset,shops)
