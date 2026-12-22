@@ -51,6 +51,10 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
     raw=Path(itemset).read_bytes()
     require((len(raw),digest(raw))==EXPECTED["data/itemset.txt"],"configured item table identity")
     table=parse_table(raw)
+    from tools.stoneage_preserved_item_shop_r44 import parse_items
+    from tools.stoneage_character_npc_purchase_runtime import offers_for,unknown_argument_keys
+    full_items,_=parse_items(raw)
+    buy_counts=Counter();unknown_keys=Counter()
     require(len(table)==13254 and sum(not x["marked"] for x in table.values())==13252,"original table extent")
     index=read(next(iter(PINS)));source=indexed(index["create_rows"])
     files={x[0]:x for x in index["source_files"]}
@@ -89,6 +93,10 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
         if sum(st=="DEFINED" for _,st in slots)>33:counts["defined_over33"]+=1
         items=[dict(item_id=i,status=st,source=table[i] if st=="DEFINED" else None) for i,st in slots]
         shops[key]=dict(row,name=label,items=items,has_list=parsed is not None)
+        offers,reason=offers_for(shops[key],argraw,full_items,argsha)
+        shops[key]["ordinary_offers"]=offers
+        buy_counts[reason]+=1
+        if reason=="unknown_or_special_fields":unknown_keys.update(unknown_argument_keys(argraw))
         manifest.append([ref,ordinal,floor,arg,argsha,tokens,slots])
     checksum=digest(json.dumps(sorted(manifest),separators=(",",":"),ensure_ascii=True).encode())
     require(counts=={"stock":183,"no_list":29,"DEFINED":2120,"MISSING":21,"defined_over33":2} and
@@ -97,6 +105,10 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
                       source_counts=dict(counts),unique_stock_ids=len(ids),defined_stock_ids=len(defined),
                       stock_manifest_sha256=checksum,original_names_published=False,
                       native_stock_limit_verified=False,actual_sale_price_computed=False,purchase_enabled=False,
+                      ordinary_candidate_shops=sum(bool(v['ordinary_offers']) for v in shops.values()),
+                      ordinary_candidate_offers=sum(len(v['ordinary_offers']) for v in shops.values()),
+                      ordinary_candidate_dispositions=dict(buy_counts),
+                      unknown_purchase_argument_keys=dict(unknown_keys.most_common(32)),
                       user_save_modified=False,quest_unlocked=False)
 
 def shop_tag(key):return "npc_shop_"+reference_tag(key)
@@ -111,7 +123,7 @@ def stock_text(row):
     lines.extend(["","原始购买条件、价格覆盖、出售规则未启用；此窗口不执行交易。"])
     return "\n".join(lines)
 
-def show_stock(root,row):
+def show_stock(root,row,*,buy=None):
     import tkinter as tk
     from tkinter import ttk
     win=tk.Toplevel(root);win.title(row["name"]+" · 原始货单参考")
@@ -121,6 +133,8 @@ def show_stock(root,row):
     bar=ttk.Scrollbar(frame,orient="vertical",command=text.yview);text.configure(yscrollcommand=bar.set)
     bar.pack(side="right",fill="y");text.pack(side="left",fill="both",expand=True)
     text.insert("1.0",stock_text(row));text.configure(state="disabled")
+    if buy is not None and row.get("ordinary_offers"):
+        ttk.Button(win,text="购买一件（单机参考）",command=buy).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,text
 

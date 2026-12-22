@@ -269,6 +269,64 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 stale+=1
             require(paid==cancelled==insufficient==stale==24,"paid recovery/negative checks extent")
             require(facade.coordinator.occupancy_registry.objects==before,"recovery did not mutate NPC occupancy")
+            # Actual original stock -> one item ownership -> save/reload.
+            # Neighbor fixtures are not whole-map travel.
+            from tools.stoneage_character_npc_purchase_runtime import quote
+            from tools.stoneage_singleplayer_domain import InventorySlot
+            bought=buy_cancelled=buy_short=buy_full=buy_stale=0
+            qualified={k:r for k,r in pack.shops.items() if r.get("ordinary_offers")}
+            require(bool(qualified),"no source-qualified ordinary shop; no fabricated transaction")
+            for key,row in qualified.items():
+                item=next(iter(row["ordinary_offers"]));price=quote(row,item)
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"shop neighbor fixture")
+                app.npc_visible_keys={key}
+                base=current.player_state
+                def shopping(gold,inventory=None):
+                    fields=dict(base.character.fields);fields["gold"]=gold
+                    app.session=replace(current,player_position=q,player_state=replace(base,
+                        character=replace(base.character,fields=MappingProxyType(fields)),
+                        inventory={} if inventory is None else inventory))
+                    app.dirty=False
+                    return app.session
+                def buy(yes=True):
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=item),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes):
+                        app._buy_original_item(key)
+                original=shopping(price)
+                buy(False);require(app.session is original and not app.dirty,"cancelled purchase")
+                buy_cancelled+=1
+                buy();updated=app.session
+                require(updated is not original and updated.player_state.character.fields["gold"]==0 and app.dirty
+                        and len(updated.player_state.inventory)==1 and updated.world_flags==original.world_flags
+                        and updated.player_position==q,"actual purchase transition")
+                owned=updated.player_state.inventory[InventorySlot(0)]
+                require(owned.template_id.value==item and dict(owned.view)==dict(row["ordinary_offers"][item].item_view),"actual owned template source")
+                bought+=1
+                save_key="npc-purchase-"+str(bought);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"actual purchase persistence")
+                short=shopping(price-1);buy();require(app.session is short and not app.dirty,"insufficient purchase")
+                buy_short+=1
+                full=shopping(price,{InventorySlot(i):replace(owned,slot=InventorySlot(i)) for i in range(15)})
+                buy();require(app.session is full and not app.dirty,"full bag purchase")
+                buy_full+=1
+                stale_session=shopping(price);gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_buy(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=item),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_buy):
+                        app._buy_original_item(key)
+                    require(app.session is stale_session and not app.dirty,"stale purchase denied")
+                finally:live_registry.upsert(obj)
+                buy_stale+=1
+            require(bought==buy_cancelled==buy_short==buy_full==buy_stale==len(qualified),"purchase acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"purchase did not change NPC occupancy")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -282,7 +340,12 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     service_execution=True,mp_recovery_paid_round_trips=paid,mp_recovery_free_transitions=free,
                     mp_recovery_cancelled=cancelled,mp_recovery_insufficient_funds=insufficient,
                     mp_recovery_stale_source_denied=stale,mp_recovery_damaged_state_fixtures=True,
-                    hp_or_pet_recovery_enabled=False,combat_enabled=False,quest_unlocked=False,
+                    hp_or_pet_recovery_enabled=False,ordinary_purchase_shops=bought,
+                    ordinary_purchase_offers=sum(len(r['ordinary_offers']) for r in qualified.values()),
+                    ordinary_purchase_save_round_trips=bought,ordinary_purchase_cancelled=buy_cancelled,
+                    ordinary_purchase_insufficient=buy_short,ordinary_purchase_full_bag=buy_full,
+                    ordinary_purchase_stale_denied=buy_stale,special_purchase_enabled=False,sale_enabled=False,
+                    item_effects_enabled=False,combat_enabled=False,quest_unlocked=False,
                     user_save_modified=False,raw_assets_published=False)
 
 def main():
