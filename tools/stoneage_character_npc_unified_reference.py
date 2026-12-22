@@ -1,0 +1,229 @@
+"""Unified fixed NPC reference interaction on the actual canonical local stack.
+
+All loaders must pass before publication to the desktop. No original callback,
+battle, trade, new warp, save migration, or original UI equivalence claim.
+Joint CI exercises actual birth/walk/save and original Tk interaction widgets.
+Per-NPC camera/neighbor fixtures are not player traversals or map render tests.
+"""
+import argparse
+from collections import Counter
+from dataclasses import replace
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+
+from tools.stoneage_character_npc_live_visual import bind
+from tools.stoneage_character_npc_fixed_live import attach
+from tools.stoneage_character_npc_text_reference import load_texts,reference_tag
+from tools.stoneage_character_npc_shop_reference import load_shops,shop_tag,stock_text
+from tools.stoneage_character_npc_exchange_reference import load_exchanges,exchange_tag,exchange_text
+from tools.stoneage_character_npc_warp_reference import load_warps,warp_tag,warp_text
+from tools.stoneage_character_npc_enemy_reference import load_enemies,enemy_text
+from tools.stoneage_character_npc_service_reference import load_services,service_tag,service_text
+from tools.stoneage_character_npc_visual_layer import NpcVisualPack
+from tools.stoneage_character_npc_live_source_binding import expected_object
+from tools.stoneage_map_world_start import facade_from_stack,apply_expansion_admissions
+from tools.stoneage_map_world_947_stack_candidate import run as stack_run
+from tools.stoneage_singleplayer_domain import MapPosition
+
+COUNTS={"shops":212,"exchanges":266,"warps":179,"enemies":248,"services":265}
+
+def require(ok,why):
+    if not ok:raise ValueError(why)
+
+def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
+
+def coverage(admitted,texts,groups,*,full):
+    admitted=set(admitted)
+    require(len(admitted)==1742,"exact fixed NPC scope")
+    text_keys=set(texts)&admitted
+    require(len(text_keys)==511,"exact live text scope")
+    seen=set(text_keys)
+    for name,n in COUNTS.items():
+        keys=set(groups[name])
+        require(len(keys)==(n if full or name!="enemies" else 0) and keys<=admitted and not seen&keys,
+                "invalid or overlapping function source partition: "+name)
+        seen.update(keys)
+    require(len(seen)==(1681 if full else 1433),"interaction source extent")
+    return dict(admitted=len(admitted),text=len(text_keys),functions=len(seen)-len(text_keys),
+                interactive=len(seen),visual_only=len(admitted-seen))
+
+def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
+    gate=pack.live_gate
+    require(gate is not None and len(gate.seeds)==1368 and len(gate.additions)==374,
+            "fixed live mode required")
+    admitted=set(gate.seeds)|set(gate.additions)
+    rows=pack.rows
+    shops,_=load_shops(npc,setup,itemset,activity,rows,admitted_keys=admitted)
+    exchanges,_=load_exchanges(npc,setup,itemset,activity,rows,admitted_keys=admitted)
+    warps,_=load_warps(npc,activity,rows,admitted_keys=admitted,topology=facade.coordinator.topology)
+    services,_=load_services(npc,activity,rows,admitted_keys=admitted)
+    enemies={}
+    if enemy_data is not None:
+        enemies,_=load_enemies(npc,setup,enemy_data,activity,rows,admitted_keys=admitted)
+    groups=dict(shops=shops,exchanges=exchanges,warps=warps,enemies=enemies,services=services)
+    summary=coverage(admitted,pack.texts,groups,full=enemy_data is not None)
+    # Atomic publication after complete validation; failed loaders cannot leave
+    # a partially admitted function set.
+    for name,items in groups.items():setattr(pack,name,items)
+    return summary
+
+def walk_births(facade,stack,pack):
+    rows=[]
+    for ordinal in range(1,5):
+        session=facade.new_game(ordinal)
+        start=session.player_position
+        require(start==stack.create_fresh_start(ordinal).position,"birth changed")
+        for dx,dy in ((1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+            if min(start.x+dx,start.y+dy)<0:continue
+            dest=MapPosition(start.floor_id,start.x+dx,start.y+dy)
+            topology=facade.coordinator.topology
+            if not topology.is_valid_position(dest) or topology.active_warp_at(dest) is not None:continue
+            walk=facade.move_one_cell(session,destination=dest)
+            if walk.resolution.moved and not walk.resolution.warp_triggered and walk.session.player_position==dest:
+                session=walk.session;break
+        else:raise ValueError("no qualified hometown local step")
+        key="npc-unified-birth-"+str(ordinal)
+        facade.save_game(key,session)
+        revision=facade.save_revision(key)
+        require(facade.continue_game(key)==session and facade.save_revision(key)==revision,"unified save round trip")
+        require(len(facade.coordinator.occupancy_registry.objects)==4228,"unified live registry extent")
+        rows.append((ordinal,key,revision,session))
+    return rows
+
+def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
+    import tkinter as tk
+    from tkinter import Toplevel,Text
+    from unittest.mock import patch
+    from tools.stoneage_map_world_desktop import MapWorldDesktop
+    from tools.stoneage_character_npc_text_reference import can_read
+
+    with TemporaryDirectory(prefix="stoneage-npc-unified-") as tmp:
+        facade=facade_from_stack(stack,SimpleNamespace(npc_dir=npc,saves=Path(tmp)))
+        bind(pack,npc,server,lambda:facade.coordinator.occupancy_registry)
+        pack.texts,_=load_texts(npc,pack.rows,expanded=True,boards=True)
+        attach(facade,pack)
+        summary=load_functions(facade,pack,npc,setup,itemset,activity,enemy_data=data)
+        births=walk_births(facade,stack,pack)
+        current=births[-1][3]
+        registry=facade.coordinator.occupancy_registry
+        before=dict(registry.objects)
+        root=tk.Tk();root.withdraw()
+        # Real desktop controller and Tk canvas/widgets. The absent map
+        # viewport is intentional: the following camera fixtures do not
+        # authenticate map pixels or pretend to travel to all NPC floors.
+        app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
+        app.ready=True
+        groups=[
+            ("shops",shop_tag,app._open_original_shop,stock_text),
+            ("exchanges",exchange_tag,app._open_original_exchange,exchange_text),
+            ("warps",warp_tag,app._open_original_warp,warp_text),
+            ("enemies",enemy_tag,app._open_original_enemy,enemy_text),
+            ("services",service_tag,app._open_original_service,service_text),
+        ]
+        by_key={}
+        for name,tag,handler,render in groups:
+            for key,row in getattr(pack,name).items():by_key[key]=(name,tag,handler,render,row)
+        actual=Counter();denied=0;held=0;visual_only=0;bound=0
+        def windows():return {w for w in root.winfo_children() if isinstance(w,Toplevel)}
+        def text_widgets(w):
+            out=[]
+            if isinstance(w,Text):out.append(w)
+            for child in w.winfo_children():out.extend(text_widgets(child))
+            return out
+        try:
+            for row in pack.rows:
+                key=tuple(row["key"]);p=MapPosition(row["floor"],row["x"],row["y"])
+                # Projection centered at the exact source cell; the adjacent
+                # session below is an isolated controller fixture only.
+                app.canvas.delete("all")
+                app.npc_visible_keys=set(pack.draw(app.canvas,p,(p.x,p.y,p.x,p.y),app.size))
+                if not pack.source_present(key):
+                    require(not app.npc_visible_keys,"held visual must not be drawn")
+                    held+=1;continue
+                require(app.npc_visible_keys=={key},"exact current visual binding")
+                bound+=1
+                if key not in by_key and key not in pack.texts:
+                    visual_only+=1;continue
+                neighbor=None
+                for dx,dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+                    if min(p.x+dx,p.y+dy)<0:continue
+                    q=MapPosition(p.floor_id,p.x+dx,p.y+dy)
+                    if facade.coordinator.topology.is_valid_position(q):neighbor=q;break
+                require(neighbor is not None,"source controller fixture lacks valid neighbor")
+                app.session=replace(current,player_position=neighbor)
+                previous=app.session
+                gate=pack.live_gate
+                obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                require(registry.objects.get(obj.object_id)==obj,"source live identity")
+                if key in by_key:
+                    name,tag,handler,render,record=by_key[key]
+                    require(can_read(record,neighbor,{key}) and len(app.canvas.find_withtag(tag(key)))==1
+                            and app.canvas.tag_bind(tag(key),"<Button-1>"),"actual registered function tag")
+                    opened=windows()
+                    handler(key)
+                    new=windows()-opened
+                    require(len(new)==1,"real desktop function handler window")
+                    win=new.pop();widgets=text_widgets(win)
+                    require(len(widgets)==1 and widgets[0].get("1.0","end-1c")==render(record)
+                            and widgets[0].cget("state")=="disabled","actual read-only controller window")
+                    win.destroy();actual[name]+=1
+                    registry.remove(obj.object_id)
+                    try:
+                        handler(key);require(windows()==opened,"removed entity must not open window")
+                    finally:registry.upsert(obj)
+                    denied+=1
+                    app.session=replace(previous,player_position=p)
+                    handler(key);require(windows()==opened,"same-cell fixture must not open window")
+                    denied+=1
+                else:
+                    record=pack.texts[key]
+                    require(len(app.canvas.find_withtag(reference_tag(key)))==1 and
+                            app.canvas.tag_bind(reference_tag(key),"<Button-1>"),"actual registered text tag")
+                    with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as modal:
+                        app._talk_original_visual(key)
+                        require(modal.call_count==1 and modal.call_args.args[1] in record["options"],"source modal payload")
+                        actual["texts"]+=1;modal.reset_mock()
+                        registry.remove(obj.object_id)
+                        try:
+                            app._talk_original_visual(key);require(not modal.called,"removed text entity rejected")
+                        finally:registry.upsert(obj)
+                        denied+=1
+                        app.session=replace(previous,player_position=p)
+                        app._talk_original_visual(key);require(not modal.called,"same-cell text fixture rejected")
+                        denied+=1
+                require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
+                        and not app.dirty,"reference must not change persistent game state")
+            require(actual=={**COUNTS,"texts":511} and denied==3362 and held==42 and bound==1742
+                    and visual_only==61 and registry.objects==before,"joint source interaction partition")
+            for ordinal,key,revision,session in births:
+                require(facade.save_revision(key)==revision,"reference modified stored save")
+            root.update_idletasks()
+        finally:
+            root.destroy()
+        return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
+                    actual_tk_function_windows=sum(actual[n] for n in COUNTS),
+                    text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
+                    actual_canvas_registered_tags=1681,removed_or_same_cell_rejections=denied,
+                    actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
+                    actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
+                    camera_position_fixtures=True,original_modal_render_verified=False,
+                    service_execution=False,combat_enabled=False,quest_unlocked=False,
+                    user_save_modified=False,raw_assets_published=False)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
+        p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args();pack=NpcVisualPack(a.pack)
+    try:
+        result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
+            include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
+            owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
+            inspect_stack=lambda s:joint_smoke(apply_expansion_admissions(s,a.server/"mapwarp.txt"),
+                pack,a.npc,a.server,a.setup,a.itemset,a.activity,a.data))
+        print(json.dumps(result["runtime_viewport"],sort_keys=True))
+    finally:pack.close()
+if __name__=="__main__":main()

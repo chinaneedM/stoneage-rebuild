@@ -236,6 +236,7 @@ def main():
     p.add_argument("--npc-fixed-reference",action="store_true",help="add 374 qualified fixed references; independent NPC save directory")
     p.add_argument("--npc-shop-itemset",type=Path,help="exact private original configured itemset.txt")
     p.add_argument("--npc-shop-catalogue",type=Path,help="exact accepted derived activity catalogue JSON")
+    p.add_argument("--npc-enemy-data",type=Path,help="private directory containing four exact original enemy tables")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
@@ -258,6 +259,8 @@ def main():
         isolated=configure_expansion(a)
         if (a.npc_shop_itemset is not None or a.npc_shop_catalogue is not None) and not (a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_shop_catalogue is not None):
             raise ValueError("原始货单参考须使用独立NPC模式与两份精确输入")
+        if a.npc_enemy_data is not None and not (a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_shop_catalogue is not None):
+            raise ValueError("统一NPC敌方参考须使用独立NPC模式、原始道具表及精确活动清单")
         if a.npc_fixed_reference and not (isolated and a.npc_live_reference and a.npc_visual_pack is not None):
             raise ValueError("NPC新增占位模式须同时指定1067隔离、实体绑定及私人原图包")
         if a.npc_live_reference and a.npc_visual_pack is None:
@@ -292,15 +295,8 @@ def main():
                     from tools.stoneage_character_npc_fixed_live import attach
                     attach(facade,npc_visuals)
                     if a.npc_shop_itemset is not None:
-                        from tools.stoneage_character_npc_shop_reference import load_shops
-                        gate=npc_visuals.live_gate
-                        npc_visuals.shops,_=load_shops(a.npc_dir,a.setup,a.npc_shop_itemset,a.npc_shop_catalogue,npc_visuals.rows,admitted_keys=set(gate.seeds)|set(gate.additions))
-                        from tools.stoneage_character_npc_exchange_reference import load_exchanges
-                        npc_visuals.exchanges,_=load_exchanges(a.npc_dir,a.setup,a.npc_shop_itemset,a.npc_shop_catalogue,npc_visuals.rows,admitted_keys=set(gate.seeds)|set(gate.additions))
-                        from tools.stoneage_character_npc_warp_reference import load_warps
-                        npc_visuals.warps,_=load_warps(a.npc_dir,a.npc_shop_catalogue,npc_visuals.rows,admitted_keys=set(gate.seeds)|set(gate.additions),topology=facade.coordinator.topology)
-                        from tools.stoneage_character_npc_service_reference import load_services
-                        npc_visuals.services,_=load_services(a.npc_dir,a.npc_shop_catalogue,npc_visuals.rows,admitted_keys=set(gate.seeds)|set(gate.additions))
+                        from tools.stoneage_character_npc_unified_reference import load_functions
+                        load_functions(facade,npc_visuals,a.npc_dir,a.setup,a.npc_shop_itemset,a.npc_shop_catalogue,enemy_data=a.npc_enemy_data)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)

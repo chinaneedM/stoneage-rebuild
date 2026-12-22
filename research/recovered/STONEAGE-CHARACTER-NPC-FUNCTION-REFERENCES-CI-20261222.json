@@ -1,0 +1,46 @@
+{
+  "schema": "stoneage.character-npc.function-references-ci.r1",
+  "enemy": {
+    "source_commit": "8782ed5cf58ae0d7b6061c097339306c4cd80df9",
+    "source_tree": "a709702540e1036baab7dc2af9b42fa00a68b60f",
+    "merged_commit": "8673523404de3fe863ed419a4a31c3c2242cebe3",
+    "run_id": 51030894522,
+    "job_id": 157554361460,
+    "checks_passed": 5,
+    "actual_tk_enemy_windows": 248,
+    "distinct_enemy_ids": 192,
+    "distinct_template_ids": 182,
+    "distinct_template_graphics": 107,
+    "distinct_verified_arguments": 245,
+    "source_floors": 31,
+    "unresolved_original_name_encoding": 4,
+    "original_table_pairs_checked": 2,
+    "active_table_setup_values": [
+      "./data/enemy.txt",
+      "./data/enemybase.txt"
+    ],
+    "combat_enabled": false,
+    "rewards_enabled": false
+  },
+  "services": {
+    "source_commit": "f7e140eb7bea46ccc0a9513bbf66ae02062a126a",
+    "source_tree": "9d26b3ff67a05dc91d0bf9a16468b1450615f6df",
+    "merged_commit": "3c7c45ef1aa768f06a45a4ba150b34629849e440",
+    "run_id": 51031464133,
+    "job_id": 157556304909,
+    "checks_passed": 24,
+    "actual_tk_service_windows": 265,
+    "distinct_exact_files": 133,
+    "source_floors": 113,
+    "source_counts": {
+      "EXACT_FILE": 134,
+      "INLINE_OR_COMPLEX": 77,
+      "NO_ARGUMENT": 54
+    },
+    "original_recognized_field_occurrences": 775,
+    "original_opaque_token_occurrences": 126,
+    "actual_service_execution": false
+  },
+  "quest_unlocked": false,
+  "user_save_modified": false
+}
