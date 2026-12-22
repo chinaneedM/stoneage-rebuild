@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/map-world-48-pair-runtime.yml'
+      - 'research/recovered/STONEAGE-MAP-WORLD-48-PAIR-RUNTIME-CI-20261222.json'
       - 'tools/stoneage_map_world_48_pair_runtime.py'
       - 'tests/test_stoneage_map_world_48_pair_runtime.py'
 permissions:
@@ -86,4 +87,14 @@ jobs:
           M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
-          python -m tools.stoneage_map_world_48_pair_runtime --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --later /tmp/sa25/later.txt
+          python -m tools.stoneage_map_world_48_pair_runtime --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --later /tmp/sa25/later.txt | tee "$RUNNER_TEMP/map48pairs.json"
+          python - "$RUNNER_TEMP/map48pairs.json" <<'PY_CHECK_48'
+          import json, sys
+          from hashlib import sha256
+          from pathlib import Path
+          prior = json.loads(Path("research/recovered/STONEAGE-MAP-WORLD-48-PAIR-RUNTIME-CI-20261222.json").read_bytes())
+          raw = Path(sys.argv[1]).read_bytes().rstrip(b"\n")
+          if json.loads(raw) != prior["result"] or sha256(raw).hexdigest() != prior["raw_json_sha256"]:
+              raise ValueError("48-pair runtime replay differs from retained receipt")
+          print("Verified complete 48-pair runtime result and raw JSON SHA-256")
+          PY_CHECK_48
