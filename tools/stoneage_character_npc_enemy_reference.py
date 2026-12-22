@@ -105,15 +105,19 @@ def load_enemies(npc,setup,data,activity,visual_rows,*,admitted_keys):
         fields=dict(blocks[ordinal]);refs=[value for k,value in blocks[ordinal] if k==b"enemy"]
         require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii"),"original argument assignment")
         require([arg,"EXACT_SAME_NPC_SUBTREE_PATH",argsha] in src[15],"original argument crosswalk")
-        name=fields.get(b"name",b"").decode("cp950","strict").strip()
-        if not name:counts["empty_original_names"]+=1
+        name_raw=fields.get(b"name",b"")
+        name=consensus_enemybase_name(name_raw)
+        if not name_raw.strip():counts["empty_original_names"]+=1
+        elif name is None:counts["unresolved_original_name_encoding"]+=1
+        else:name=name.strip()
+        name_status="EMPTY" if not name_raw.strip() else "ENCODING_HELD" if name is None else "CONSENSUS"
         if arg not in verified_args:
             pin=files[arg];require(pin[2]==argsha,"original file hash crosswalk")
             checked(owner_path(npc,arg),(pin[1],pin[2]));verified_args.add(arg)
         old=original.get(key)
         if old is None:
             counts["unindexed_create"]+=1
-            out[key]=dict(v,name=name,indexed=False,active=active)
+            out[key]=dict(v,name=name,name_status=name_status,indexed=False,active=active)
             continue
         require(old[2]==src[4] and old[3]==floor and old[4]==tref and old[5]==ti and old[7]==arg and old[8]==argsha,
                 "archived original source correspondence")
@@ -131,7 +135,7 @@ def load_enemies(npc,setup,data,activity,visual_rows,*,admitted_keys):
         counts["raw_item_slot_occurrences"]+=len(item)
         counts["gym_raw_present"]+=archived[6] is not None
         counts["newnpcenemy_marker"]+=bool(archived[13])
-        out[key]=dict(v,name=name,indexed=True,active=active,main=[rosters[n] for n in main],
+        out[key]=dict(v,name=name,name_status=name_status,indexed=True,active=active,main=[rosters[n] for n in main],
                       companion=[rosters[n] for n in companion],raw_items=list(item),
                       raw_fields=dict(zip(("gym","dieact","entype","onebattle","warpfl","warpx","warpy"),archived[6:13])),
                       newnpcenemy=bool(archived[13]))
@@ -165,7 +169,7 @@ def enemy_text(row):
 def show_enemy(root,row):
     import tkinter as tk
     from tkinter import ttk
-    win=tk.Toplevel(root);win.title((row["name"] or "（原名为空）")+" · 原始敌方参考");win.transient(root)
+    win=tk.Toplevel(root);win.title((row["name"] or ("（原名编码待证）" if row.get("name_status")=="ENCODING_HELD" else "（原名为空）"))+" · 原始敌方参考");win.transient(root)
     frame=ttk.Frame(win,padding=8);frame.pack(fill="both",expand=True)
     widget=tk.Text(frame,width=74,height=20,wrap="word")
     scroll=ttk.Scrollbar(frame,orient="vertical",command=widget.yview);widget.configure(yscrollcommand=scroll.set)
