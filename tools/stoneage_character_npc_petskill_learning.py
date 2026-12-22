@@ -32,7 +32,7 @@ def parse_skillshop(raw):
     ids=fields.get(b"pet_skill",b"")
     if not re.fullmatch(rb"[0-9]{1,2}(?:\.[0-9]{1,3})?",rate):return None
     if len(ids)>255 or not re.fullmatch(rb"[0-9]+(?:,[0-9]+)*,?",ids):return None
-    ids=tuple(map(int,ids.rstrip(b",").split(b","")))
+    ids=tuple(map(int,ids.rstrip(b",").split(b",")))
     rate=float(rate)
     if not 0<rate<=10 or len(ids)!=len(set(ids)):return None
     return rate,ids
