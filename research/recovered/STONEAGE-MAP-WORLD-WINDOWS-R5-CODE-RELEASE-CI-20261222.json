@@ -1,0 +1,74 @@
+{
+  "schema": "stoneage.map-world.windows-unified-code-release-receipt.r1",
+  "source_commit": "a7102c70df9dc17c7995e30b8571a42ac72e9ffe",
+  "source_tree": "7567c50b224d174139426a7b1296f23563c6b3c6",
+  "release_branch": "agent/map-world-portable-windows-unified-1067-20261222",
+  "run_id": 50978574663,
+  "job_id": 157380900397,
+  "artifact": {
+    "id": 17513463278,
+    "bytes": 77847260,
+    "sha256": "ca807cad81af8952fcb5f9d23e01f05d4b2cee6d03e33e9606c956dfe649c1b9",
+    "member_count": 1079,
+    "zip_crc_verified": true,
+    "metadata_files_verified": 61,
+    "exe_sha256": "48cd8c8ec2513aa4ba180e024952fcdf63e3b1492df03ef736d1d5440e5d7f6c",
+    "private_resource_roots_present": false,
+    "launchers": [
+      "ImportResources.cmd",
+      "InstallExpansion.cmd",
+      "ObserveMaps.cmd",
+      "StartExpanded.cmd",
+      "VerifyExpandedMaps.cmd",
+      "VerifyMaps.cmd"
+    ]
+  },
+  "original_source_windows_provision": {
+    "generated_layouts": 243,
+    "source_frame_replays": 660,
+    "center_frames": 226,
+    "center_frames_exact_prior": true,
+    "tk_samples": [
+      600,
+      104,
+      5580,
+      704
+    ],
+    "actual_observation_gui": true,
+    "base_preview_fixture_only": true,
+    "player_created": false,
+    "save_created": false
+  },
+  "frozen_runtime_replay": {
+    "canonical_warps": 4,
+    "frozen_runtime_server_views": 64,
+    "ordinary_verified": 193,
+    "ordinary_blocked": 30,
+    "private_pixels_loaded": false
+  },
+  "retained_base_private_r1": {
+    "bytes": 92701392,
+    "sha256": "e937303a058bbb1568387488085080feba8d2cfdc3054aa7e5719ffdf219d07e",
+    "member_count": 5998,
+    "zip_crc_verified": true,
+    "world_gap_present": false
+  },
+  "blocked_private_inputs": {
+    "r3_full_archive": "RAW_BYTE_ACCESS_UNAVAILABLE",
+    "gap1532_archive": "RAW_BYTE_ACCESS_UNAVAILABLE"
+  },
+  "evidence_pins": {
+    "source_census": "e21926c45e2d88c6a7f654698346bdcbb23563ef",
+    "isolated_1067_warp_census": "9a2485eb8907297a3b7cb40d4fa094b638024dff",
+    "unified_visual": "0bbb44b2766e7b939e0ca851a714e7eb715eb769",
+    "reciprocal_runtime": "0b470df1d005adf90cfb38da8e1970fb9b6dd58f",
+    "ordinary_blocked_frontier": "78f2562a8882ef5195fb4dfeb26b96445414032c",
+    "external_ingress": "7450009c90d722ccd92a9c4203be93f60a880aeb",
+    "source_1209": "4a1f824ef6b498773423139860c4dc5a696b7910"
+  },
+  "full_1067_joint_private_acceptance": false,
+  "owner_machine_acceptance": false,
+  "new_active_edges": 0,
+  "stage_transition": false,
+  "raw_assets_published": false
+}
