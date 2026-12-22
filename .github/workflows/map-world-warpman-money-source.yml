@@ -11,6 +11,7 @@ on:
       - 'research/recovered/STONEAGE-MAP-WORLD-10202-RECHECK-CI-20261222.json'
       - 'tools/stoneage_map_world_10202_gate_replay.py'
       - 'tools/stoneage_character_npc_negative_level_source.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-NEGATIVE-LEVEL-SOURCE-CI-20261222.json'
       - 'tools/stoneage_map_world_10202_predicate.py'
       - 'tests/test_stoneage_map_world_10202_predicate.py'
       - 'tools/stoneage_map_world_original_117_fee_handoff.py'
@@ -129,7 +130,15 @@ jobs:
 
           python -m tools.stoneage_map_world_original_117_fee_handoff --exe "$E"
           python -m tools.stoneage_map_world_10202_predicate --npc-dir "$N" --exe "$E"
-          python -m tools.stoneage_character_npc_negative_level_source --npc-dir "$N" --exe "$E"
+          python -m tools.stoneage_character_npc_negative_level_source --npc-dir "$N" --exe "$E" | tee "$RUNNER_TEMP/negative-level.json"
+          python - "$RUNNER_TEMP/negative-level.json" <<'PY_NEGATIVE'
+          import json,sys
+          from pathlib import Path
+          actual=json.loads(Path(sys.argv[1]).read_bytes())
+          expected=json.loads(Path("research/recovered/STONEAGE-CHARACTER-NPC-NEGATIVE-LEVEL-SOURCE-CI-20261222.json").read_bytes())["result"]
+          if actual!=expected:
+              raise ValueError("19 original negative-level source receipts differ")
+          PY_NEGATIVE
           python -m tools.stoneage_map_world_external_ingress_sources --npc-dir "$N" --setup "$C" | tee "$RUNNER_TEMP/external-ingress.json"
           python - "$RUNNER_TEMP/external-ingress.json" <<'PY_EXTERNAL'
           import json, sys
