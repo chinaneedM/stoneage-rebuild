@@ -82,16 +82,22 @@ class NpcVisualPack:
             self.close();raise
         self.photos=[]
         self.texts={}
+        self.live_gate=None
 
     def close(self):self.archive.close()
 
     def image(self,index):
         return pixel(self.archive.read(f"images/{index}.png"),self.images[str(index)])
 
+    def source_present(self,key):
+        gate=getattr(self,"live_gate",None)
+        return gate is None or gate.allows(key)
+
     def visible(self,position,rectangle,size,exclude=()):
         x1,y1,x2,y2=rectangle
         excluded=set(exclude);out=[]
         for row in self.by_floor.get(position.floor_id,()):
+            if not self.source_present(row["key"]):continue
             x,y=row["x"],row["y"]
             if (row["floor"],x,y) in excluded or not (x1<=x<=x2 and y1<=y<=y2):continue
             dx,dy=x-position.x,y-position.y

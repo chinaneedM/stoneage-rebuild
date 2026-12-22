@@ -221,6 +221,7 @@ def main():
     p.add_argument("--shop-preview",type=Path,help="optional owner-local SCENE14 shop archive")
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--npc-visual-pack",type=Path,help="optional private exact NPC visual reference pack; expansion only")
+    p.add_argument("--npc-live-reference",action="store_true",help="bind original visual references to exact existing live objects; requires private pack")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
@@ -241,6 +242,8 @@ def main():
         bundle=a.bundle or default_bundle()
         resolve_expansion_arguments(a,bundle)
         isolated=configure_expansion(a)
+        if a.npc_live_reference and a.npc_visual_pack is None:
+            raise ValueError("NPC实体绑定需要完整私人原图包")
         if a.npc_visual_pack is not None and not isolated:
             raise ValueError("NPC原图参考仅用于1067隔离模式")
         if bundle is not None:
@@ -264,6 +267,9 @@ def main():
             npc_visuals=NpcVisualPack(a.npc_visual_pack)
             from tools.stoneage_character_npc_text_reference import load_texts
             npc_visuals.texts,_=load_texts(a.npc_dir,npc_visuals.rows)
+            if a.npc_live_reference:
+                from tools.stoneage_character_npc_live_visual import bind
+                bind(npc_visuals,a.npc_dir,a.server_map_root,lambda:facade.coordinator.occupancy_registry)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
