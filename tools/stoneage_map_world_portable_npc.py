@@ -23,12 +23,15 @@ from tools.stoneage_character_npc_visual_layer import NpcVisualPack,export,exact
 from tools.stoneage_character_npc_shop_reference import ACTIVITY_BYTES,ACTIVITY_SHA
 from tools.stoneage_character_npc_enemy_reference import catalogue
 from tools.stoneage_preserved_item_shop_r44 import EXPECTED
+from tools.stoneage_preserved_pet_skill_r45 import EXPECTED as SKILL_EXPECTED,skill_config
 from tools.stoneage_item06_mixed25_item_pixels import ASSETS,portable_png_encoding
 
 INPUTS={"npc-spawn-report.json":(SPAWN_BYTES,SPAWN_SHA),
         "npc-graphics-report.json":(GRAPHICS_BYTES,GRAPHICS_SHA),
         "npc-activity-catalogue.json":(ACTIVITY_BYTES,ACTIVITY_SHA)}
 TABLES=("enemy.txt","enemy2.txt","enemybase.txt","enemybase2.txt")
+SKILL_TABLE="petskill.txt"
+SKILL_PIN=SKILL_EXPECTED["data/petskill.txt"]
 INPUT_ARCHIVE="NPC-derived-inputs.zip"
 DIRECTORY="npc-extension"
 ROOT=Path(__file__).resolve().parents[1]
@@ -66,6 +69,9 @@ def extension_paths(root):
     require(fingerprint(files["npc_shop_catalogue"])==INPUTS["npc-activity-catalogue.json"],"activity report identity")
     require(fingerprint(files["npc_shop_itemset"])==EXPECTED["data/itemset.txt"],"item table identity")
     for n,pin in table_pins().items():require(fingerprint(d/n)==pin,"enemy table identity: "+n)
+    skill=d/SKILL_TABLE
+    if skill.exists() or skill.is_symlink():
+        require(fingerprint(skill)==SKILL_PIN,"original pet skill table identity")
     return files
 
 def start_args(root):
@@ -112,6 +118,33 @@ def extract_exact(seven,carrier,rows,suffix,pin,target,*,multiple=False):
         target.unlink()
     raise ValueError("original member hash mismatch: "+suffix)
 
+def upgrade_skill_table(bundle,paths,expansion,*,extractor=None):
+    """Add one missing exact original table; never overwrite a present file."""
+    target=bundle/DIRECTORY/SKILL_TABLE
+    if target.exists() or target.is_symlink():
+        require(fingerprint(target)==SKILL_PIN,"original pet skill table identity")
+        return False
+    carrier=expansion["expansion_carrier"];qualify_carrier(carrier)
+    require(fingerprint(paths["setup"])==SKILL_EXPECTED["setup.cf"],"original skill setup identity")
+    skill_config(paths["setup"].read_bytes())
+    seven=Path(extractor) if extractor is not None else find_extractor()
+    ordinary(seven)
+    lock=bundle/".npc-install-lock";lock.mkdir()
+    try:
+        if target.exists() or target.is_symlink():
+            require(fingerprint(target)==SKILL_PIN,"original pet skill table identity")
+            return False
+        rows=archive_members(seven,carrier)
+        with TemporaryDirectory(prefix=".npc-skill-stage-",dir=bundle) as tmp:
+            staged=Path(tmp)/SKILL_TABLE
+            extract_exact(seven,carrier,rows,"/gmsv/data/"+SKILL_TABLE,SKILL_PIN,staged)
+            # The hard link creates an exact file atomically and refuses to
+            # replace an existing destination. Both paths share one volume.
+            os.link(staged,target)
+            require(fingerprint(target)==SKILL_PIN,"installed pet skill table readback")
+        return True
+    finally:lock.rmdir()
+
 def install(bundle,*,inputs=None,extractor=None):
     bundle=Path(bundle);ordinary(bundle);bundle=bundle.resolve(strict=True)
     paths=resolve_bundle(bundle)
@@ -119,11 +152,15 @@ def install(bundle,*,inputs=None,extractor=None):
     target=bundle/DIRECTORY
     if target.exists() or target.is_symlink():
         p=extension_paths(bundle);pack=NpcVisualPack(p["npc_visual_pack"])
-        try:return dict(schema="stoneage.character-npc.owner-increment.r1",reused=True,visuals=len(pack.rows),pngs=len(pack.images),save_modified=False)
+        try:
+            upgraded=upgrade_skill_table(bundle,paths,expansion,extractor=extractor)
+            return dict(schema="stoneage.character-npc.owner-increment.r1",reused=True,visuals=len(pack.rows),pngs=len(pack.images),
+                        skill_table_added=upgraded,skill_table_verified=True,save_modified=False)
         finally:pack.close()
     report=report_input(Path(inputs) if inputs is not None else bundle/INPUT_ARCHIVE)
     carrier=expansion["expansion_carrier"];qualify_carrier(carrier)
     require(fingerprint(paths["setup"])==EXPECTED["setup.cf"],"R5 original setup identity")
+    skill_config(paths["setup"].read_bytes())
     require(fingerprint(paths["client_adrn"])==ASSETS["adrn_15.bin"][:2],"R5 original ADRN identity")
     seven=Path(extractor) if extractor is not None else find_extractor()
     ordinary(seven)
@@ -135,7 +172,7 @@ def install(bundle,*,inputs=None,extractor=None):
             for name,data in report.items():(stage/name).write_bytes(data)
             for name,pin in {"real_15.bin":ASSETS["real_15.bin"][:2],"Palet_1.sap":ASSETS["Palet_1.sap"][:2]}.items():
                 extract_exact(seven,carrier,rows,"/"+name,pin,stage/name,multiple=name=="Palet_1.sap")
-            for name,pin in {"itemset.txt":EXPECTED["data/itemset.txt"],**table_pins()}.items():
+            for name,pin in {"itemset.txt":EXPECTED["data/itemset.txt"],**table_pins(),SKILL_TABLE:SKILL_PIN}.items():
                 extract_exact(seven,carrier,rows,"/gmsv/data/"+name,pin,output/name)
             with portable_png_encoding():
                 result=export(stage/"npc-spawn-report.json",stage/"npc-graphics-report.json",
@@ -151,7 +188,7 @@ def install(bundle,*,inputs=None,extractor=None):
             except BaseException:
                 target.rename(output);raise
         return dict(schema="stoneage.character-npc.owner-increment.r1",reused=False,visuals=1784,pngs=1236,
-                    original_tables=5,carrier_verified=True,private_extension_reopened=True,
+                    original_tables=6,skill_table_added=True,skill_table_verified=True,carrier_verified=True,private_extension_reopened=True,
                     save_modified=False,raw_assets_published=False)
     finally:lock.rmdir()
 

@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 import zipfile
 from tools.stoneage_map_world_portable_verify import acquire
-from tools.stoneage_map_world_portable_npc import INPUTS,report_input,find_extractor,archive_members,extract_exact,INPUT_ARCHIVE,extension_paths
+from tools.stoneage_map_world_portable_npc import INPUTS,report_input,find_extractor,archive_members,extract_exact,INPUT_ARCHIVE,extension_paths,SKILL_PIN,SKILL_TABLE,fingerprint
 from tools.stoneage_item06_mixed25_item_pixels import ASSETS
 from tools.stoneage_preserved_item_shop_r44 import EXPECTED
 from tools.stoneage_map_world_bundle import REQUIRED_DIRS,REQUIRED_FILES,COMBINED_FILES
@@ -45,11 +45,37 @@ def main():
         a=invoke();b=invoke()
         assert a["carrier_verified"] and a["private_extension_reopened"] and a["pngs"]==1236 and a["visuals"]==1784
         assert not a["reused"] and b["reused"] and b["pngs"]==1236 and not a["save_modified"]
+        assert a["original_tables"]==6 and a["skill_table_added"] and a["skill_table_verified"]
+        assert b["skill_table_verified"] and not b["skill_table_added"]
+        extension=owner/"npc-extension"
+        source=extension/SKILL_TABLE
+        assert fingerprint(source)==SKILL_PIN
+        unchanged={p.name:fingerprint(p) for p in extension.iterdir() if p.name!=SKILL_TABLE}
+        # Simulate the already-delivered R6 five-table extension, with
+        # original images and other files intact.
+        source.unlink()
+        upgrade=invoke()
+        assert upgrade["reused"] and upgrade["skill_table_added"] and upgrade["skill_table_verified"]
+        assert fingerprint(source)==SKILL_PIN
+        assert unchanged=={p.name:fingerprint(p) for p in extension.iterdir() if p.name!=SKILL_TABLE}
+        again=invoke()
+        assert again["reused"] and not again["skill_table_added"]
+        # Corruption must not be "repaired" by overwriting unknown bytes.
+        source.write_bytes(b"held invalid original skill table")
+        bad=subprocess.run([str(exe),"--install-npc","--bundle",str(owner),"--inputs",str(out/INPUT_ARCHIVE),"--extractor",str(seven)],
+                           capture_output=True,encoding="utf-8",cwd=work,timeout=120)
+        assert bad.returncode!=0 and source.read_bytes()==b"held invalid original skill table"
+        assert unchanged=={p.name:fingerprint(p) for p in extension.iterdir() if p.name!=SKILL_TABLE}
+        source.unlink()
+        assert invoke()["skill_table_added"] and fingerprint(source)==SKILL_PIN
         assert not (owner/".npc-install-lock").exists() and not list(owner.glob(".npc-stage-*"))
+        assert not list(owner.glob(".npc-skill-stage-*"))
         assert not (owner/"saves").exists()
         assert not (out/"npc-extension").exists()
         result=dict(frozen_windows=True,actual_original_npc_install=True,private_images_verified=1236,
-                    private_visual_source_rows=1784,original_tables=5,reopen_and_reuse=True,
+                    private_visual_source_rows=1784,original_tables=6,reopen_and_reuse=True,
+                    legacy_skill_increment_verified=True,existing_extension_files_unchanged=True,
+                    corrupt_skill_table_overwrite_denied=True,
                     actual_map_scene_verified=False,actual_npc_gameplay_verified=False,user_save_modified=False,
                     raw_assets_published=False)
         (out/"npc-install-frozen-receipt.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
