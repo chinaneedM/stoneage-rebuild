@@ -1,0 +1,216 @@
+{
+  "schema": "stoneage.map-world.1209-source-ci-receipt.r1",
+  "source_commit": "635094be7293162112f1825aa1e5d5fdd5bb1d95",
+  "source_tree": "034f2715577e35635770e3aa6183287f9521b111",
+  "base_commit": "425dfd5598a6e04c30a874a9f524e8d058461e82",
+  "run_id": 50971421384,
+  "job_id": 157357489392,
+  "artifact_ids": [],
+  "source_bundle_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "raw_json_sha256": "141282b2c127b810095c9fe3edea3b7eb90d9d6792300cdeeaf7ce0c79ffac4e",
+  "result": {
+    "actual_arrivals": [],
+    "endpoints": [
+      {
+        "bidirectional": 4,
+        "neighbors": [
+          {
+            "inward": true,
+            "outward": true,
+            "point": [
+              1200,
+              92,
+              67
+            ]
+          },
+          {
+            "inward": true,
+            "outward": true,
+            "point": [
+              1200,
+              91,
+              68
+            ]
+          },
+          {
+            "inward": true,
+            "outward": false,
+            "point": [
+              1200,
+              90,
+              67
+            ]
+          },
+          {
+            "inward": true,
+            "outward": true,
+            "point": [
+              1200,
+              91,
+              66
+            ]
+          },
+          {
+            "inward": true,
+            "outward": true,
+            "point": [
+              1200,
+              92,
+              68
+            ]
+          },
+          {
+            "inward": true,
+            "outward": false,
+            "point": [
+              1200,
+              92,
+              66
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1200,
+              90,
+              68
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1200,
+              90,
+              66
+            ]
+          }
+        ],
+        "point": [
+          1200,
+          91,
+          67
+        ]
+      },
+      {
+        "bidirectional": 0,
+        "neighbors": [
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1209,
+              31,
+              35
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1209,
+              30,
+              36
+            ]
+          },
+          {
+            "inward": false,
+            "outward": true,
+            "point": [
+              1209,
+              29,
+              35
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1209,
+              30,
+              34
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1209,
+              31,
+              36
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1209,
+              31,
+              34
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1209,
+              29,
+              36
+            ]
+          },
+          {
+            "inward": false,
+            "outward": false,
+            "point": [
+              1209,
+              29,
+              34
+            ]
+          }
+        ],
+        "point": [
+          1209,
+          30,
+          35
+        ]
+      }
+    ],
+    "later_physical_lines": [
+      5011,
+      5012
+    ],
+    "later_records": 5457,
+    "later_valid_row_ordinals": [
+      5008,
+      5009
+    ],
+    "layout": {
+      "byte_equal": false,
+      "later_geometry": [
+        1209,
+        40,
+        60
+      ],
+      "later_git_blob": "399ca4dd389941999c47e650c9af4bf94e16b8f9",
+      "later_sha256": "034fcf174b08466384cd0de77f359a76a9762f9e420d50a68eb726e74e13411d",
+      "object_differences": 1076,
+      "preserved_geometry": [
+        1209,
+        40,
+        60
+      ],
+      "preserved_sha256": "a3336c20b26fec72915705e5495553b0e27090b5fb3958b49e163698e338731e",
+      "same_geometry": true,
+      "tile_differences": 15
+    },
+    "loader_capacity_admission_verified": false,
+    "native_execution_verified": false,
+    "new_active_edges": 0,
+    "player_created": false,
+    "preserved_records": 2981,
+    "raw_assets_published": false,
+    "same_deployment_verified": false,
+    "schema": "stoneage.map-world.1209-source.r1"
+  }
+}

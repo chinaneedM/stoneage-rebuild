@@ -3,6 +3,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'research/recovered/STONEAGE-MAP-WORLD-1209-SOURCE-CI-20261222.json'
       - 'tools/stoneage_map_world_1209_source.py'
       - 'tests/test_stoneage_map_world_1209_source.py'
       - 'tools/stoneage_map_world_10202_counter_audit.py'
@@ -124,4 +125,14 @@ jobs:
           M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
-          python -m tools.stoneage_map_world_1209_source --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --later-mapwarp /tmp/sa25/later-mapwarp.txt --later-layout /tmp/sa25/later-1209
+          python -m tools.stoneage_map_world_1209_source --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --later-mapwarp /tmp/sa25/later-mapwarp.txt --later-layout /tmp/sa25/later-1209 | tee "$RUNNER_TEMP/map1209.json"
+          python - "$RUNNER_TEMP/map1209.json" <<'PY_CHECK_1209'
+          import json, sys
+          from hashlib import sha256
+          from pathlib import Path
+          prior = json.loads(Path("research/recovered/STONEAGE-MAP-WORLD-1209-SOURCE-CI-20261222.json").read_bytes())
+          raw = Path(sys.argv[1]).read_bytes().rstrip(b"\n")
+          if json.loads(raw) != prior["result"] or sha256(raw).hexdigest() != prior["raw_json_sha256"]:
+              raise ValueError("1209 source replay differs from retained receipt")
+          print("Verified complete 1209 source result and raw JSON SHA-256")
+          PY_CHECK_1209
