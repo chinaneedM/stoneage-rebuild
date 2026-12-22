@@ -185,6 +185,18 @@ def frozen_migration_selftest(receipt):
 
 
 def main():
+    if sys.argv[1:2]==["--npc-metadata-selftest"]:
+        if len(sys.argv)!=3:raise ValueError("receipt path required")
+        from tools.stoneage_map_world_portable_npc import frozen_selftest as check
+        check(sys.argv[2]);return 0
+    if sys.argv[1:2]==["--install-npc"]:
+        from tools.stoneage_map_world_portable_npc import install_main
+        return install_main(sys.argv[2:])
+    if sys.argv[1:2]==["--start-npc"]:
+        if len(sys.argv)!=2:raise ValueError("fixed owner-local entry")
+        from tools.stoneage_map_world_portable_npc import start_args
+        sys.argv[1:]=start_args(default_bundle())
+        return launch()
     if sys.argv[1:2]==["--installed-expansion-selftest"]:
         if len(sys.argv)!=4:raise ValueError("bundle and receipt required")
         assert getattr(sys,"frozen",False)

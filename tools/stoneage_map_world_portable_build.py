@@ -9,6 +9,7 @@ from tools.stoneage_map_world_expansion_desktop_metadata import desktop_runtime_
 
 from tools.stoneage_map_world_observation_metadata import observation_metadata
 from tools.stoneage_map_world_owner_provision import generation_metadata
+from tools.stoneage_map_world_portable_npc import metadata_files as npc_metadata_files
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
@@ -39,7 +40,7 @@ def main():
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
     expansion=desktop_runtime_metadata(ROOT)
-    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|{MANIFEST}):
+    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|npc_metadata_files()|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)
@@ -61,6 +62,8 @@ def main():
     (out/"ImportResources.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --import-owner-resources\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     (out/"InstallExpansion.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --provision-expansion\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"InstallFullMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --provision-full-maps\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"InstallNPC.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"StartNPC.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --start-npc\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
     assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 

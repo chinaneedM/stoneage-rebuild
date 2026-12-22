@@ -1,0 +1,25 @@
+{
+  "schema": "stoneage.character-npc.unified-reference-ci.r1",
+  "source_commit": "c3cb6b14f7f51ba0644060f86bcbbe48b0df90d4",
+  "source_tree": "a68d28895dff69f175bbfad0c9c98e03dc3d1fce",
+  "merged_commit": "353c1288d617361c699a58774a943ef43ddfa82f",
+  "run_id": 51033368420,
+  "job_id": 157562823177,
+  "checks_passed": 25,
+  "result": {
+    "actual_live_visuals": 1742,
+    "interactive": 1681,
+    "actual_tk_function_windows": 1170,
+    "text_modal_payload_checks": 511,
+    "removed_or_same_cell_rejections": 3362,
+    "actual_birth_walk_save_round_trips": 4,
+    "visual_only": 61,
+    "held": 42,
+    "actual_full_map_scene_verified": false,
+    "all_npc_walk_routes_verified": false,
+    "service_execution": false,
+    "combat_enabled": false,
+    "quest_unlocked": false,
+    "user_save_modified": false
+  }
+}
