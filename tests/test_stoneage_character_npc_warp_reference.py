@@ -46,6 +46,20 @@ class WarpReferenceTests(unittest.TestCase):
         self.assertEqual(reads,[s.player_position,MapPosition(11101,33,29)])
         self.assertEqual(updated.player_state,s.player_state)
         self.assertEqual(updated.world_flags,s.world_flags)
+    def test_exact_1020_ordinal_correction(self):
+        from tools.stoneage_character_npc_warp_reference import corrected_create_key
+        row=dict(source_create_path="genout/shop_m.create",source_create_brace_ordinal=16,
+                 source_create_sha256="d540e9a1354a0f82839cd30ab315a6dee4a3b0299744a0f63ae5ee461c5b587b",
+                 original_source_script_path="genout/wpm_1020_18_12",
+                 original_source_script_sha256="3dcfe2a47b183b1a57187864950fff5580ed214607bc737fe957315782f37dc2",
+                 floor_id=1020,graphic_alias_numeric=16065)
+        self.assertEqual(corrected_create_key(row),("genout/shop_m.create",15))
+        self.assertEqual(row["source_create_brace_ordinal"],16)
+        for field in ("source_create_sha256","original_source_script_path","original_source_script_sha256","floor_id","graphic_alias_numeric"):
+            with self.assertRaises(ValueError):
+                corrected_create_key(dict(row,**{field:"invalid"}))
+        self.assertEqual(corrected_create_key(dict(row,source_create_brace_ordinal=17)),
+                         ("genout/shop_m.create",17))
     def test_money_shapes_are_not_admission(self):
         from tools.stoneage_character_npc_warp_reference import classify_money_literal
         for fields,floor,expected in (
