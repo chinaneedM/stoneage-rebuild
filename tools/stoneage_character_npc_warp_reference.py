@@ -68,7 +68,7 @@ def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
         require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii"),"original argument assignment")
         require([arg,"EXACT_SAME_NPC_SUBTREE_PATH",argsha] in src[15],"original argument crosswalk")
         name=fields[b"name"].decode("cp950","strict").strip()
-        require(bool(name),"original NPC name")
+        if not name:counts["empty_original_names"]+=1
         if arg not in script_cache:
             script=owner_path(npc,arg).read_bytes();pin=files[arg]
             require((len(script),digest(script))==(pin[1],pin[2]) and pin[2]==argsha,"original argument identity")
@@ -142,7 +142,7 @@ def warp_text(row):
 def show_warp(root,row):
     import tkinter as tk
     from tkinter import ttk
-    win=tk.Toplevel(root);win.title(row["name"]+" · 原始传送参考");win.transient(root)
+    win=tk.Toplevel(root);win.title((row["name"] or "（原名为空）")+" · 原始传送参考");win.transient(root)
     frame=ttk.Frame(win,padding=8);frame.pack(fill="both",expand=True)
     text=tk.Text(frame,width=68,height=20,wrap="word")
     bar=ttk.Scrollbar(frame,orient="vertical",command=text.yview);text.configure(yscrollcommand=bar.set)
