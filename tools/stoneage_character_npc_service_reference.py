@@ -105,8 +105,14 @@ def load_services(npc,activity,visual_rows,*,admitted_keys):
             require(status=="INLINE_OR_COMPLEX","original recovery inline parameter")
             config=parse_window_config(data)
             require(config is not None,"original recovery parameter shape")
+        record=None;disposition=None
+        if role=="SavePoint":
+            from tools.stoneage_character_npc_recordpoint_runtime import parse_config
+            require(status=="EXACT_FILE","original record point parameter file")
+            record,disposition=parse_config(data)
         out[key]=dict(v,name=name,name_status=name_status,argument_status=status,fields=parsed,
-                      opaque_tokens=opaque,parse_status=parse_status,model=MODELS.get(role),mp_recovery_config=config)
+                      opaque_tokens=opaque,parse_status=parse_status,model=MODELS.get(role),mp_recovery_config=config,
+                      record_config=record,record_disposition=disposition)
     require(len(out)==265 and all(role_counts[k]==v for k,v in EXPECTED_ARG_COUNTS.items()),"original service role/source partition")
     return out,dict(schema="stoneage.character-npc.service-reference.r1",source_rows=len(out),
                     source_floors=len({x["floor"] for x in out.values()}),role_counts=ROLES,
@@ -129,7 +135,7 @@ def service_text(row):
     lines.extend(["","原始数字字段不是实际费用或执行结果。","不改变生命、宠物、石币、物品、位置、事件状态或存档。"])
     return "\n".join(lines)
 
-def show_service(root,row,*,recover_mp=None):
+def show_service(root,row,*,recover_mp=None,register_point=None):
     import tkinter as tk
     from tkinter import ttk
     label=row["name"] or ("（原名编码待证）" if row["name_status"]=="ENCODING_HELD" else "（原名为空）")
@@ -141,6 +147,8 @@ def show_service(root,row,*,recover_mp=None):
     widget.insert("1.0",service_text(row));widget.configure(state="disabled")
     if recover_mp is not None and row.get("mp_recovery_config") is not None:
         ttk.Button(win,text="气力恢复（单机参考）",command=recover_mp).pack(pady=4)
+    if register_point is not None and row.get("record_disposition")=="qualified":
+        ttk.Button(win,text="登记记录点（单机参考）",command=register_point).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,widget
 

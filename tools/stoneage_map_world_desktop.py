@@ -879,7 +879,34 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到功能人物参考邻格")
             return
-        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key))
+        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key))
+
+    def _register_original_point(self,key):
+        from tools.stoneage_character_npc_recordpoint_runtime import record_quote,register
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None:return None
+            row=self.npc_visuals.services.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None:return
+        previous=self.session;reason,slots=record_quote(previous,row)
+        if reason not in ("available","revisit"):
+            self.status.set(self._position_label()+" | "+{"requirements_missing":"未持有符合原始记录条件的道具","unqualified":"记录点条件尚未确认"}.get(reason,reason));return
+        cfg=row["record_config"]
+        charge="无需再交道具" if not slots else "将扣除背包："+ "、".join(str(x+1) for x in slots)+" 格的指定道具"
+        ok=messagebox.askyesno("登记记录点 · 单机参考",
+            f'记录点编号 {cfg["elder"]}，原始目标 {cfg["target"]}。\n{charge}。\n不移动角色、不触发任务；确认登记？',
+            parent=self.root,default="no")
+        if not ok or self.session is not previous or live() is not row:return
+        updated,reason=register(previous,row,confirmed=True,expected_slots=slots)
+        if updated is previous:
+            self.status.set(self._position_label()+" | "+("当前记录点已登记" if reason=="already_registered" else reason));return
+        self.session=updated;self.dirty=True
+        self.summary.set(session_summary(updated))
+        self.status.set(self._position_label()+" | 记录点已登记（尚未存档）")
+        self.canvas.focus_set()
 
     def _recover_original_mp(self,key):
         from tools.stoneage_character_npc_recovery_runtime import quote_mp,recover_mp
