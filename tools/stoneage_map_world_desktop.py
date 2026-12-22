@@ -1,6 +1,7 @@
 """Tk input/presentation adapter over one canonical local game session."""
 from __future__ import annotations
 from dataclasses import dataclass
+from time import monotonic
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
 from PIL import ImageTk
@@ -151,6 +152,8 @@ class MapWorldDesktop:
         self.viewport=viewport
         self.npc_visuals=npc_visuals
         self.npc_visible_keys=set()
+        self._npc_animation_timer=None
+        self._npc_animation_started=0.0
         self.npc_references=tuple(npc_references)
         self.npc_photo=(ImageTk.PhotoImage(load_npc_preview(npc_preview),master=root)
                         if npc_preview is not None else None)
@@ -472,8 +475,34 @@ class MapWorldDesktop:
         self.move(key)
         return "break"
 
+    def _stop_npc_animation(self):
+        timer=getattr(self,"_npc_animation_timer",None)
+        if timer is not None:
+            self.root.after_cancel(timer)
+            self._npc_animation_timer=None
+
+    def _start_npc_animation(self):
+        self._stop_npc_animation()
+        pack=getattr(self,"npc_visuals",None)
+        if pack is not None and getattr(pack,"animation_items",None):
+            self._npc_animation_started=monotonic()
+            self._npc_animation_timer=self.root.after(40,self._tick_npc_animation)
+
+    def _tick_npc_animation(self):
+        self._npc_animation_timer=None
+        if not self.ready:return
+        pack=self.npc_visuals
+        try:
+            removed=pack.advance_animation(self.canvas,int((monotonic()-self._npc_animation_started)*1000))
+            self.npc_visible_keys.difference_update(removed)
+            if pack.animation_items:self._npc_animation_timer=self.root.after(40,self._tick_npc_animation)
+        except Exception:
+            # The current accepted world remains intact; stop only the preview.
+            self.status.set(self._position_label()+" | NPC动画预览已停止")
+
     def _controls(self,enabled):
         self.ready=bool(enabled)
+        if not enabled:self._stop_npc_animation()
         self._refresh_priority(enabled)
         self._refresh_paid_return(enabled)
         for b in (self.save_button,self.details_button,self.map_button,self.inventory_button,*self.move_buttons):
@@ -849,6 +878,7 @@ class MapWorldDesktop:
         photo, receipt, summary, suffix = frame
         details = session_details(session) if self.details.get() else ""
         # Create first. A rejected image must not clear the current canvas.
+        self._stop_npc_animation()
         previous = self.canvas.find_all()
         self.canvas.create_image(0, 0, anchor="nw", image=photo)
         for item in previous:
@@ -877,6 +907,7 @@ class MapWorldDesktop:
         self._controls(True)
         self._pending_move = None
         self.status.set(self._position_label()+" | "+notice+suffix)
+        self._start_npc_animation()
 
     def render(self, notice="", *, back=False):
         if self.session is None:
@@ -1005,5 +1036,6 @@ class MapWorldDesktop:
 
     def close(self):
         if self._confirm_discard():
+            self._stop_npc_animation()
             self.viewport.close()
             self.root.destroy()

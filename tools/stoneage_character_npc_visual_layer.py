@@ -2,7 +2,7 @@
 
 Only exact qualified source PNGs and position references. No NPC lifecycle,
 collision, dialogue, battle, trade, quest or save changes. Numeric action 0
-uses its first frame only; no native action name or animation timing claim.
+supports source frame-order looping on a modern preview clock; no native timing claim.
 """
 import argparse
 from collections import defaultdict
@@ -47,9 +47,14 @@ def records(spawn,graphics):
         else:raise ValueError("unexpected material kind")
         x,y,x2,y2=row["birth_rect"]
         require((x,y)==(x2,y2) and not row["issues"],"fixed qualified source position")
-        rows.append(dict(key=(row["source_ref"],row["ordinal"]),floor=row["floor"],x=x,y=y,
-                         index=index,offset=offset,graphic=row["graphic"],direction=row["direction"],
-                         role=row["role"],kind=material["kind"]))
+        entry=dict(key=(row["source_ref"],row["ordinal"]),floor=row["floor"],x=x,y=y,
+                   index=index,offset=offset,graphic=row["graphic"],direction=row["direction"],
+                   role=row["role"],kind=material["kind"])
+        if material["kind"]=="SPR_NUMERIC_ACTION_0":
+            entry.update(frames=material["frames"],duration_raw=material["duration_raw"])
+            require(type(entry["duration_raw"]) is int and entry["duration_raw"]>0 and
+                    all(str(f["index"]) in graphics["images"] for f in entry["frames"]),"animation track extent")
+        rows.append(entry)
     require(len(rows)==1784 and len({tuple(r["key"]) for r in rows})==1784 and
             len({r["floor"] for r in rows})==393,"visual reference extent")
     return rows
@@ -83,6 +88,8 @@ class NpcVisualPack:
         self.photos=[]
         self.texts={}
         self.live_gate=None
+        self.animation_items={}
+        self.animation_photos={}
 
     def close(self):self.archive.close()
 
@@ -109,18 +116,42 @@ class NpcVisualPack:
 
     def draw(self,canvas,position,rectangle,size,exclude=()):
         from PIL import ImageTk
-        photos={};keys=[]
-        for row,x,y,_,_ in self.visible(position,rectangle,size,exclude):
+        photos={};keys=[];tracks={}
+        for row,x,y,py,px in self.visible(position,rectangle,size,exclude):
             i=row["index"]
             if i not in photos:photos[i]=ImageTk.PhotoImage(self.image(i),master=canvas)
             tags=("npc_original_visual_reference",)
             if tuple(row["key"]) in self.texts:
                 from tools.stoneage_character_npc_text_reference import reference_tag
                 tags+=(reference_tag(row["key"]),)
-            canvas.create_image(x,y,anchor="nw",image=photos[i],tags=tags)
-            keys.append(tuple(row["key"]))
+            animated=row.get("frames")
+            if animated:tags+=("npc_original_animation_preview",)
+            item=canvas.create_image(x,y,anchor="nw",image=photos[i],tags=tags)
+            key=tuple(row["key"]);keys.append(key)
+            if animated:tracks[key]=[item,row,px,py,0]
         self.photos=list(photos.values())
+        self.animation_photos=dict(photos)
+        self.animation_items=tracks
         return keys
+
+    def advance_animation(self,canvas,elapsed_ms):
+        from PIL import ImageTk
+        from tools.stoneage_character_npc_animation import frame_index
+        removed=[]
+        for key,track in list(self.animation_items.items()):
+            item,row,px,py,last=track
+            if not self.source_present(key):
+                canvas.delete(item);del self.animation_items[key];removed.append(key);continue
+            idx=frame_index(row["duration_raw"],len(row["frames"]),elapsed_ms)
+            if idx==last:continue
+            frame=row["frames"][idx];i=frame["index"]
+            if i not in self.animation_photos:
+                self.animation_photos[i]=ImageTk.PhotoImage(self.image(i),master=canvas)
+            ox,oy=frame["composed_offset"]
+            canvas.coords(item,px+ox,py+oy)
+            canvas.itemconfigure(item,image=self.animation_photos[i])
+            track[4]=idx
+        return removed
 
 def export(spawn,graphics,adrn,real,palette,out):
     sr=Path(spawn).read_bytes();gr=Path(graphics).read_bytes()
