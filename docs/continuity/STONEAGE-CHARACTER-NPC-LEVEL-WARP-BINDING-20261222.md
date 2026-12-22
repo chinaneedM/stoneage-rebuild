@@ -1,0 +1,5 @@
+# 2026-12-22｜原始等级条件传送NPC绑定候选
+
+#1214 16/16合入c8cf6c6b9ec0148e0b1c14c5163c19a7a469036f/tree 9a4aa2d0169ce9e6dc5a1970be2ebbbf14a18daf；run51062202790/job157661125052实源联合3付费返回、3保存读回、12取消/余额/非邻格/源消失拦截，真实viewport，render替身；原图像隔离42及治疗失效24未变。
+
+两原等级路线来自冻结CONDITIONAL-INGRESS-CANDIDATES-R1 blob eab7ad1528bd0e6a09630c0be8d92f96c28cf9b3；原100→11101及20604→20605对应精确CREATE/参数SHA/ordinal及单点坐标。复用既有screen_plain严格筛选及parse_free_predicates/_compare、MAXLEVEL读取；两原件SHA和原创建赋参核验、唯一LV段、目标和已验实体对应。1067扩展启动未开启旧priority profile，故在原始NPC窗口建立局部参考事务，而非改变历史bootstrap或增加拓扑边。按原谓词及明确正交邻格、确认后再验原实体与会话，实际读取当前及目标viewport，位置变更但角色、石币、任务标志不变。其余WarpMan未获执行权限。联合验收使用真实地图与已验原实体、明确等级/邻格夹具，实际保存回读、原等级拒绝、取消、同格与确认期间源移除；render替身，非全图实际走路或原生执行。通过数量以CI为准；R7及用户存档未修改。任务锁定。

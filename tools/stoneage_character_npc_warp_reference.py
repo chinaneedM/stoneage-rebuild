@@ -145,6 +145,72 @@ def bind_paid_returns(warps,npc):
     return dict(original_paid_return_routes=len(verified.qualified),bound_live_npc_routes=bound,
                 new_topology_edges=0,original_native_execution_verified=False)
 
+# Two previously audited pure-LV candidates. Pin source identities without
+# requiring the historical research index in the frozen Windows package.
+LEVEL_ROUTES=(
+    (("genout/11100npc.create",6),100,(443,127),(11101,33,29),
+     "bf0b094b588a60be6f87fc79536fc795f5f589e5dd50beb85a35ee5426ad2f85",
+     "genout/wpm_100_443_127","36f1e52fada28a08b84df5fe4d50fab58179495a425754042b9d9bfa2ae96d62"),
+    (("genout/20600npc.create",3),20604,(11,53),(20605,4,71),
+     "245ab7ab71d299710b7828edfe6ee10219e6350f598b9cf9d579426e495e20b7",
+     "genout/wpm_20604_11_53","f2d88a4178515a26aa4d270cbd28f3f67554811d4043a2fde899aa318c3ec99b"),
+)
+
+def bind_level_routes(warps,npc,setup,topology):
+    from tools.stoneage_map_world_priority_warpman import screen_plain,key_fields
+    from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _configured_maxlevel,parse_free_predicates,_compare
+    from tools.stoneage_transport_usage_probe import merge_file
+    maxlevel=_configured_maxlevel(setup)
+    bound=0
+    for key,floor,xy,target,create_hash,arg,arg_hash in LEVEL_ROUTES:
+        create=owner_path(npc,key[0]);script=owner_path(npc,arg)
+        require(digest(create.read_bytes())==create_hash and digest(script.read_bytes())==arg_hash,
+                "exact level warp original source files")
+        blocks=list(iter_blocks(create));fields=dict(blocks[key[1]])
+        refs=[x for k,x in blocks[key[1]] if k==b"enemy"]
+        require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii")
+                and fields[b"floorid"]==str(floor).encode("ascii"),"exact level warp source assignment")
+        merged=merge_file(script);report=screen_plain(merged,target,maxlevel)
+        require(report["ready_for_level_only_gate_replay"],"original pure level gate")
+        atom=parse_free_predicates(key_fields(merged)[b"free"][0])[0][0]
+        allowed=tuple(n for n in range(1,maxlevel+1) if _compare(n,atom.operator,atom.operand))
+        require(allowed and len(allowed)<maxlevel,"level route must admit and reject some levels")
+        row=warps.get(key)
+        if row is None:continue
+        require(row["indexed"] and row["floor"]==floor and (row["x"],row["y"])==xy
+                and target_status(topology,target)=="COORDINATE_IN_BOUNDS_ONLY","level warp live source identity")
+        sections=row["sections"]
+        require(len(sections)==1 and sections[0]["conditions"]==("LV",)
+                and not sections[0]["source_has_money"] and sections[0]["targets"]==[(target,"COORDINATE_IN_BOUNDS_ONLY")],
+                "level warp archived segment correspondence")
+        row["level_route"]=dict(target=target,operator=atom.operator,operand=atom.operand,maxlevel=maxlevel)
+        bound+=1
+    return dict(original_level_routes=len(LEVEL_ROUTES),bound_live_npc_routes=bound,new_topology_edges=0,
+                original_native_execution_verified=False)
+
+def level_quote(session,row):
+    from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _compare
+    config=row.get("level_route")
+    if config is None or session.world_profile!="recovered25":return "UNQUALIFIED"
+    p=session.player_position
+    if p.floor_id!=row["floor"] or abs(p.x-row["x"])+abs(p.y-row["y"])!=1:return "NOT_ADJACENT"
+    c=session.player_state.character
+    level=c.fields.get("level") if c is not None else None
+    if type(level) is not int or not 1<=level<=config["maxlevel"]:return "UNKNOWN_LEVEL"
+    if not _compare(level,config["operator"],config["operand"]):return "LEVEL_DENIED"
+    return "AVAILABLE"
+
+def dispatch_level(facade,session,row,*,confirmed):
+    from dataclasses import replace
+    reason=level_quote(session,row)
+    if reason!="AVAILABLE":return session,reason
+    if confirmed is not True:return session,"CANCELLED"
+    facade.read_viewport(session,radius=1)
+    target=MapPosition(*row["level_route"]["target"])
+    updated=replace(session,player_position=target)
+    facade.read_viewport(updated,radius=1)
+    return updated,"REFERENCE_COMPLETE"
+
 def warp_tag(key):return "npc_warp_"+reference_tag(key)
 
 def warp_text(row):
@@ -165,11 +231,14 @@ def warp_text(row):
         lines.append("")
     if row.get("paid_return_site") is not None:
         lines.append("此人物另有已验付费返回参考按钮，确认后扣除300石币并变更位置；不执行任务或事件。")
+    elif row.get("level_route") is not None:
+        cfg=row["level_route"]
+        lines.append(f'此人物另有原始等级传送参考：LV {cfg["operator"]} {cfg["operand"]}；无费用或任务状态变更。')
     else:
         lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")
     return "\n".join(lines)
 
-def show_warp(root,row,*,paid_return=None):
+def show_warp(root,row,*,paid_return=None,level_warp=None):
     import tkinter as tk
     from tkinter import ttk
     win=tk.Toplevel(root);win.title((row["name"] or "（原名为空）")+" · 原始传送参考");win.transient(root)
@@ -180,6 +249,8 @@ def show_warp(root,row,*,paid_return=None):
     text.insert("1.0",warp_text(row));text.configure(state="disabled")
     if paid_return is not None and row.get("paid_return_site") is not None:
         ttk.Button(win,text="返回 · 300石币（参考）",command=paid_return).pack(pady=4)
+    if level_warp is not None and row.get("level_route") is not None:
+        ttk.Button(win,text="等级条件传送（参考）",command=level_warp).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,text
 

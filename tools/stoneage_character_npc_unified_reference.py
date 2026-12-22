@@ -60,6 +60,8 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     warps,_=load_warps(npc,activity,rows,admitted_keys=admitted,topology=facade.coordinator.topology)
     from tools.stoneage_character_npc_warp_reference import bind_paid_returns
     paid_return_summary=bind_paid_returns(warps,npc)
+    from tools.stoneage_character_npc_warp_reference import bind_level_routes
+    level_summary=bind_level_routes(warps,npc,setup,facade.coordinator.topology)
     services,_=load_services(npc,activity,rows,admitted_keys=admitted)
     from tools.stoneage_character_npc_recordpoint_runtime import bind_recordpoints
     record_summary=bind_recordpoints(services,facade.coordinator.topology,itemset,shops)
@@ -76,6 +78,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     # a partially admitted function set.
     for name,items in groups.items():setattr(pack,name,items)
     summary['paid_return_source']=paid_return_summary
+    summary['level_warp_source']=level_summary
     summary['recordpoint_source']=record_summary
     summary['petskill_source']=skill_summary
     summary['petshop_source']=petshop_summary
@@ -717,6 +720,64 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 warp_stale+=1
             require(warp_done==warp_cancelled==warp_short==warp_stale==warp_far==len(paid_routes),"paid return acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"return did not mutate NPC registry")
+            from tools.stoneage_character_npc_warp_reference import level_quote
+            level_done=level_cancelled=level_denied=level_stale=level_far=0
+            level_routes={k:r for k,r in pack.warps.items() if r.get("level_route") is not None}
+            require(0<len(level_routes)<=2,"live original level route extent")
+            for key,row in level_routes.items():
+                cfg=row["level_route"];target=MapPosition(*cfg["target"])
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"level route neighbor fixture")
+                base=current.player_state
+                def level_fixture(level,position=q):
+                    f=dict(base.character.fields);f["level"]=level
+                    app.session=replace(current,player_position=position,player_state=replace(base,
+                        character=replace(base.character,fields=MappingProxyType(f))))
+                    app.ready=True;app.dirty=False;app.npc_visible_keys={key}
+                    app.frame_receipt={};app._pending_move=None
+                    return app.session
+                yes=next(n for n in range(1,cfg["maxlevel"]+1) if level_quote(level_fixture(n),row)=="AVAILABLE")
+                no=next(n for n in range(1,cfg["maxlevel"]+1) if level_quote(level_fixture(n),row)=="LEVEL_DENIED")
+                initial=level_fixture(yes)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False),patch.object(app,"render") as render:
+                    app._level_original_warp(key)
+                    require(not render.called and app.session is initial and not app.dirty,"level warp cancellation")
+                level_cancelled+=1
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True),patch.object(app,"render") as render:
+                    app._level_original_warp(key)
+                    updated=app.session
+                    require(render.call_count==1 and updated.player_position==target and app.dirty
+                            and updated.player_state==initial.player_state and updated.world_flags==initial.world_flags,
+                            "actual level warp dispatch")
+                level_done+=1
+                save_key="npc-level-warp-"+str(level_done);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"level warp position persistence")
+                denied_level_session=level_fixture(no)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                    app._level_original_warp(key)
+                    require(not confirm.called and app.session is denied_level_session and not app.dirty,"original level predicate denied")
+                level_denied+=1
+                far_session=level_fixture(yes,p)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                    app._level_original_warp(key)
+                    require(not confirm.called and app.session is far_session and not app.dirty,"same cell level warp denied")
+                level_far+=1
+                level_stale_session=level_fixture(yes);gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_level(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_level),patch.object(app,"render") as render:
+                        app._level_original_warp(key)
+                        require(not render.called and app.session is level_stale_session and not app.dirty,"stale level warp denied")
+                finally:live_registry.upsert(obj)
+                level_stale+=1
+            require(level_done==level_cancelled==level_denied==level_far==level_stale==len(level_routes),"level warp acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"level warp did not mutate NPC registry")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -732,6 +793,9 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     service_execution=True,paid_return_save_round_trips=warp_done,paid_return_cancelled=warp_cancelled,
                     paid_return_insufficient=warp_short,paid_return_stale_denied=warp_stale,paid_return_nonadjacent_denied=warp_far,
                     paid_return_actual_map_viewport_reads=True,paid_return_render_mocked=True,paid_return_neighbor_wallet_fixtures=True,
+                    level_warp_save_round_trips=level_done,level_warp_cancelled=level_cancelled,level_warp_predicate_denied=level_denied,
+                    level_warp_same_cell_denied=level_far,level_warp_stale_denied=level_stale,
+                    level_warp_actual_map_viewport_reads=True,level_warp_render_mocked=True,level_warp_level_neighbor_fixtures=True,
                     mp_recovery_paid_round_trips=paid,mp_recovery_free_transitions=free,
                     mp_recovery_cancelled=cancelled,mp_recovery_insufficient_funds=insufficient,
                     mp_recovery_stale_source_denied=stale,mp_recovery_damaged_state_fixtures=True,

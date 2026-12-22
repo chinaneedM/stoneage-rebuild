@@ -1073,7 +1073,37 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到传送人物参考邻格")
             return
-        show_warp(self.root,row,paid_return=lambda:self._paid_return_dialogue(npc_key=key))
+        show_warp(self.root,row,paid_return=lambda:self._paid_return_dialogue(npc_key=key),
+                  level_warp=lambda:self._level_original_warp(key))
+
+    def _level_original_warp(self,key):
+        from tools.stoneage_character_npc_warp_reference import level_quote,dispatch_level
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None or self.frame_receipt is None:return None
+            row=self.npc_visuals.warps.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None:return
+        previous=self.session
+        why=level_quote(previous,row)
+        if why!="AVAILABLE":
+            self.status.set(self._position_label()+" | 等级条件未满足或来源未确认");return
+        target=row["level_route"]["target"]
+        if not messagebox.askyesno("原始等级传送参考",f"确认传送至 {target[0]} 号地图？不扣除石币。",
+                                   parent=self.root,default="no"):return
+        if self.session is not previous or live() is not row:return
+        try:
+            updated,why=dispatch_level(self.facade,previous,row,confirmed=True)
+            if why!="REFERENCE_COMPLETE":return
+            if updated.player_state!=previous.player_state or updated.world_flags!=previous.world_flags:
+                raise ValueError("等级传送改变了其他状态")
+            self._pending_move=_PendingMove(previous,(self.pose_key,self.pose_index),self.dirty,(self.pose_key,0))
+            self.session=updated;self.dirty=True
+            self.render("等级条件传送 · 参考")
+        except Exception as exc:
+            self.status.set(self._position_label()+" | 传送未完成："+str(exc))
 
     def _open_original_exchange(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
