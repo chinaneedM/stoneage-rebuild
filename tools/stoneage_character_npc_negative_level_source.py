@@ -17,9 +17,15 @@ from tools.stoneage_map_world_10202_predicate import inventory
 from tools.stoneage_map_world_10202_gate_replay import replay
 from tools.stoneage_map_world_priority_warpman import key_fields,require
 from tools.stoneage_transport_usage_probe import merge_file,iter_blocks
-from tools.stoneage_character_npc_text_reference import owner_path
+def owner_path(root,ref):
+    # Match the existing source containment check without importing the
+    # graphics/pet archive stack into the instruction-only workflow.
+    p=(root/ref).resolve()
+    require(p.is_relative_to(root),"source path outside NPC root")
+    return p
 
 def gather(npc):
+    npc=Path(npc).resolve()
     archive=pinned_json(WARP)
     source=indexed(read(next(iter(PINS)))["create_rows"])
     segments=defaultdict(list)

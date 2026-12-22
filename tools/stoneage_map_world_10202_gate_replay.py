@@ -195,7 +195,7 @@ def replay(raw, functions, scripts, *, negative_level_cases=None):
         elif name == "_CHAR_getInt":
             require(a == PERSON and b in (4, 8), f"actor field {a} {b}")
             state["reads"].append(b)
-            result = state["level"] if b == 8 else 10202
+            result = state["level"] if b == 8 else state["floor"]
         elif name == "__CHAR_getItemIndex":
             require(c == PERSON and d < 128, f"unexpected actor or slot {c} {d}")
             state["slots"].append(d)
@@ -236,7 +236,7 @@ def replay(raw, functions, scripts, *, negative_level_cases=None):
 
     cpu.hook_add(UC_HOOK_CODE, visit)
 
-    def sample(script, level, items, override=None):
+    def sample(script, level, items, override=None, *, floor=10202):
         fields = {k: values[0] for k, values in key_fields(script).items()
                   if k in (b"free", b"money", b"freemsg", b"paymsg")}
         require(fields[b"money"] == b"-1", "unexpected original MONEY")
@@ -254,11 +254,12 @@ def replay(raw, functions, scripts, *, negative_level_cases=None):
         state.clear()
         state.update(fields_in=fields, level=level, items=items, slots=[], item_reads=[], flags=[],
                      reads=[], work=[], fields=[], visited=[], minus_test=False)
+        state["floor"]=floor
         cpu.emu_start(START, 0, count=30000)
         require("window" in state and state.get("passed") in (0, 1), "no window request or result")
-        return {k: v for k, v in state.items() if k not in ("fields_in", "items")}
+        return {k: v for k, v in state.items() if k not in ("fields_in", "items", "floor")}
 
-    def respond(script, chosen, items, choice, destination, *, level=None):
+    def respond(script, chosen, items, choice, destination, *, level=None, floor=10202):
         require(chosen["passed"] == 1 and chosen["window"] == [0, 12, 271], "non-confirming window")
         cpu.context_restore(context)
         cpu.mem_write(SCRATCH, bytes(0x11000))
@@ -269,7 +270,7 @@ def replay(raw, functions, scripts, *, negative_level_cases=None):
         result = dict(choice=choice, suppressed=[], events=0, point_checks=0, hits=[], work_reads=[])
         state.update(response=result, destination=destination, script=script, keys=[],
                      level=chosen["level"] if level is None else level,
-                     measure=level is not None, pending=[], checks=[],
+                     measure=level is not None, pending=[], checks=[], floor=floor,
                      items=items, work=chosen["work"].copy(), reads=[], item_reads=[], slots=[], visited=[])
         cpu.emu_start(response["va"], 0, count=50000)
         if "boundary" not in result:
@@ -295,7 +296,7 @@ def replay(raw, functions, scripts, *, negative_level_cases=None):
             levels=sorted({1,160,threshold+1}|({threshold} if threshold else set()))
             observed={}
             for level in levels:
-                outcome=sample(script,level,{})
+                outcome=sample(script,level,{},floor=site[0])
                 passed=int(level>threshold)
                 require(outcome["passed"]==passed and outcome["minus_test"]==(not passed)
                         and outcome["window"]==[0,12 if passed else 1,271]
@@ -304,8 +305,8 @@ def replay(raw, functions, scripts, *, negative_level_cases=None):
                         "pending original selector boundary: "+str(key))
                 observed[str(level)]=outcome
             chosen=observed[str(threshold+1)]
-            cancel=respond(script,chosen,{},8,destination)
-            confirm=respond(script,chosen,{},4,destination)
+            cancel=respond(script,chosen,{},8,destination,floor=site[0])
+            confirm=respond(script,chosen,{},4,destination,floor=site[0])
             require(cancel["boundary"]=="RETURN" and cancel["events"]==0
                     and cancel["point_checks"]==0 and "requested" not in cancel,
                     "pending cancel boundary: "+str(key))
