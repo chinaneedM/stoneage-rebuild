@@ -160,8 +160,11 @@ def bind_level_routes(warps,npc,setup,topology):
     from tools.stoneage_map_world_priority_warpman import screen_plain,key_fields
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _configured_maxlevel,parse_free_predicates,_compare
     from tools.stoneage_transport_usage_probe import merge_file
+    from tools.stoneage_preserved_item_shop_r44 import EXPECTED
+    setup_raw=Path(setup).read_bytes()
+    require((len(setup_raw),digest(setup_raw))==EXPECTED["setup.cf"],"exact original level domain setup identity")
     maxlevel=_configured_maxlevel(setup)
-    bound=0
+    bound=0;domain_rows=[]
     for key,floor,xy,target,create_hash,arg,arg_hash in LEVEL_ROUTES:
         create=owner_path(npc,key[0]);script=owner_path(npc,arg)
         require(digest(create.read_bytes())==create_hash and digest(script.read_bytes())==arg_hash,
@@ -174,7 +177,7 @@ def bind_level_routes(warps,npc,setup,topology):
         require(report["ready_for_level_only_gate_replay"],"original pure level gate")
         atom=parse_free_predicates(key_fields(merged)[b"free"][0])[0][0]
         allowed=tuple(n for n in range(1,maxlevel+1) if _compare(n,atom.operator,atom.operand))
-        require(allowed and len(allowed)<maxlevel,"level route must admit and reject some levels")
+        require(bool(allowed) and len(allowed)==report["allowed_level_count"],"level route source domain witness")
         row=warps.get(key)
         if row is None:continue
         require(row["indexed"] and row["floor"]==floor and (row["x"],row["y"])==xy
@@ -183,10 +186,13 @@ def bind_level_routes(warps,npc,setup,topology):
         require(len(sections)==1 and sections[0]["conditions"]==("LV",)
                 and not sections[0]["source_has_money"] and sections[0]["targets"]==[(target,"COORDINATE_IN_BOUNDS_ONLY")],
                 "level warp archived segment correspondence")
-        row["level_route"]=dict(target=target,operator=atom.operator,operand=atom.operand,maxlevel=maxlevel)
+        row["level_route"]=dict(target=target,operator=atom.operator,operand=atom.operand,maxlevel=maxlevel,
+                                allowed_level_count=len(allowed))
+        domain_rows.append(dict(source_floor=floor,target_floor=target[0],operator=atom.operator,operand=atom.operand,
+                                maxlevel=maxlevel,allowed_level_count=len(allowed),denied_level_count=maxlevel-len(allowed)))
         bound+=1
     return dict(original_level_routes=len(LEVEL_ROUTES),bound_live_npc_routes=bound,new_topology_edges=0,
-                original_native_execution_verified=False)
+                level_domain_rows=domain_rows,original_native_execution_verified=False)
 
 def level_quote(session,row):
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _compare

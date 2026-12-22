@@ -32,6 +32,11 @@ class WarpReferenceTests(unittest.TestCase):
                 PersistentPlayerState(character=PlayerState(dict(level=n,gold=7))),frozenset({"existing"}))
         self.assertEqual(level_quote(session(10),row),"LEVEL_DENIED")
         self.assertEqual(level_quote(session(True),row),"UNKNOWN_LEVEL")
+        self.assertEqual(level_quote(session(0),row),"UNKNOWN_LEVEL")
+        self.assertEqual(level_quote(session(141),row),"UNKNOWN_LEVEL")
+        full=dict(row,level_route=dict(row["level_route"],operand=0))
+        self.assertTrue(all(level_quote(session(n),full)=="AVAILABLE" for n in range(1,141)))
+        self.assertEqual(level_quote(session(0),full),"UNKNOWN_LEVEL")
         s=session(11)
         reads=[]
         facade=SimpleNamespace(read_viewport=lambda state,**kwargs:reads.append(state.player_position))

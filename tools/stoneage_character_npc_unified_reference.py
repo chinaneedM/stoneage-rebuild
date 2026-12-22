@@ -721,7 +721,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             require(warp_done==warp_cancelled==warp_short==warp_stale==warp_far==len(paid_routes),"paid return acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"return did not mutate NPC registry")
             from tools.stoneage_character_npc_warp_reference import level_quote
-            level_done=level_cancelled=level_denied=level_stale=level_far=0
+            level_done=level_cancelled=level_denied=level_stale=level_far=level_invalid=level_full_domain=0
             level_routes={k:r for k,r in pack.warps.items() if r.get("level_route") is not None}
             require(0<len(level_routes)<=2,"live original level route extent")
             for key,row in level_routes.items():
@@ -740,7 +740,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     app.frame_receipt={};app._pending_move=None
                     return app.session
                 yes=next(n for n in range(1,cfg["maxlevel"]+1) if level_quote(level_fixture(n),row)=="AVAILABLE")
-                no=next(n for n in range(1,cfg["maxlevel"]+1) if level_quote(level_fixture(n),row)=="LEVEL_DENIED")
+                no=next((n for n in range(1,cfg["maxlevel"]+1) if level_quote(level_fixture(n),row)=="LEVEL_DENIED"),None)
+                require((no is None)==(cfg["allowed_level_count"]==cfg["maxlevel"]),"original level domain classification")
                 initial=level_fixture(yes)
                 with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False),patch.object(app,"render") as render:
                     app._level_original_warp(key)
@@ -755,11 +756,23 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 level_done+=1
                 save_key="npc-level-warp-"+str(level_done);facade.save_game(save_key,updated)
                 require(facade.continue_game(save_key)==updated,"level warp position persistence")
-                denied_level_session=level_fixture(no)
-                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
-                    app._level_original_warp(key)
-                    require(not confirm.called and app.session is denied_level_session and not app.dirty,"original level predicate denied")
-                level_denied+=1
+                if no is not None:
+                    denied_level_session=level_fixture(no)
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                        app._level_original_warp(key)
+                        require(not confirm.called and app.session is denied_level_session and not app.dirty,"original level predicate denied")
+                    level_denied+=1
+                else:
+                    level_full_domain+=1
+                    require(all(level_quote(level_fixture(n),row)=="AVAILABLE" for n in range(1,cfg["maxlevel"]+1)),
+                            "all legal levels satisfy original predicate")
+                for invalid in (0,cfg["maxlevel"]+1,True):
+                    invalid_level_session=level_fixture(invalid)
+                    require(level_quote(invalid_level_session,row)=="UNKNOWN_LEVEL","invalid level quote denied")
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                        app._level_original_warp(key)
+                        require(not confirm.called and app.session is invalid_level_session and not app.dirty,"invalid level controller denied")
+                    level_invalid+=1
                 far_session=level_fixture(yes,p)
                 with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
                     app._level_original_warp(key)
@@ -776,7 +789,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         require(not render.called and app.session is level_stale_session and not app.dirty,"stale level warp denied")
                 finally:live_registry.upsert(obj)
                 level_stale+=1
-            require(level_done==level_cancelled==level_denied==level_far==level_stale==len(level_routes),"level warp acceptance extent")
+            require(level_done==level_cancelled==level_far==level_stale==len(level_routes) and
+                    level_denied+level_full_domain==len(level_routes) and level_invalid==3*len(level_routes),"level warp acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"level warp did not mutate NPC registry")
             root.update_idletasks()
         finally:
@@ -795,6 +809,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     paid_return_actual_map_viewport_reads=True,paid_return_render_mocked=True,paid_return_neighbor_wallet_fixtures=True,
                     level_warp_save_round_trips=level_done,level_warp_cancelled=level_cancelled,level_warp_predicate_denied=level_denied,
                     level_warp_same_cell_denied=level_far,level_warp_stale_denied=level_stale,
+                    level_warp_invalid_level_denied=level_invalid,level_warp_full_legal_domain_routes=level_full_domain,
                     level_warp_actual_map_viewport_reads=True,level_warp_render_mocked=True,level_warp_level_neighbor_fixtures=True,
                     mp_recovery_paid_round_trips=paid,mp_recovery_free_transitions=free,
                     mp_recovery_cancelled=cancelled,mp_recovery_insufficient_funds=insufficient,
