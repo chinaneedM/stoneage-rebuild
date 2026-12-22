@@ -60,6 +60,28 @@ class WarpReferenceTests(unittest.TestCase):
                 corrected_create_key(dict(row,**{field:"invalid"}))
         self.assertEqual(corrected_create_key(dict(row,source_create_brace_ordinal=17)),
                          ("genout/shop_m.create",17))
+    def test_held_simple_literals_do_not_imply_execution(self):
+        from tools.stoneage_character_npc_warp_reference import simple_literal_reference
+        a=simple_literal_reference({b"free":[b"LV>29"],b"money":[b"-1"]},10202,160)
+        self.assertEqual((a["allowed_level_count"],a["denied_level_count"]),(131,29))
+        self.assertEqual(a["money_literal"],-1)
+        self.assertEqual(a["money_shape"],"NEGATIVE_SENTINEL_HELD")
+        for bad in (b"LV>29x",b"LV>29|ITEM=1",b"LV>=29"):
+            b=simple_literal_reference({b"free":[bad],b"money":[b"LV*10"]},1020,160)
+            self.assertEqual(b["free_shape"],"UNRESOLVED")
+            self.assertEqual(b["money_level_multiplier"],10)
+        dup=simple_literal_reference({b"free":[b"LV>0",b"LV>1"],b"money":[b"1",b"2"]},100,160)
+        self.assertEqual(dup["free_shape"],"UNRESOLVED")
+        self.assertNotIn("money_literal",dup)
+        empty=simple_literal_reference({b"free":[b""],b"money":[b"1"]},117,160)
+        self.assertEqual(empty["free_shape"],"EMPTY_LITERAL_NOT_UNCONDITIONAL")
+        self.assertEqual(empty["money_shape"],"FLOOR117_SPECIAL_WALLET_HELD")
+        row=dict(indexed=True,sections=[],held_simple_literal=a)
+        text=warp_text(row)
+        self.assertIn("LV > 29",text)
+        self.assertIn("非实际扣费",text)
+        self.assertIn("不执行此窗口的传送",text)
+        self.assertNotIn("另有已验",text)
     def test_money_shapes_are_not_admission(self):
         from tools.stoneage_character_npc_warp_reference import classify_money_literal
         for fields,floor,expected in (

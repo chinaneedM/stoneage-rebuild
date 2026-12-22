@@ -248,7 +248,35 @@ def classify_money_literal(fields,floor):
     if re.fullmatch(rb"LV\s*\*\s*[0-9]+",value,re.I):return "LEVEL_MULTIPLIER_HELD"
     return "OTHER_MONEY_GRAMMAR_HELD"
 
-def audit_simple_frontier(warps,npc,topology):
+def simple_literal_reference(fields,floor,maxlevel):
+    """Expose only a proven scalar grammar, not admission or a quoted fee."""
+    import re
+    from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _compare
+    require(type(maxlevel) is int and 1<=maxlevel<=10000,"validated level domain")
+    free=fields.get(b"free",[])
+    result=dict(free_shape="UNRESOLVED",money_shape=classify_money_literal(fields,floor))
+    if len(free)==1:
+        if not free[0]:
+            result["free_shape"]="EMPTY_LITERAL_NOT_UNCONDITIONAL"
+        else:
+            m=re.fullmatch(rb"LV\s*(=|<|>)\s*([+-]?[0-9]{1,9})",free[0],re.I)
+            if m:
+                op=m[1].decode("ascii");n=int(m[2])
+                allowed=sum(_compare(v,op,n) for v in range(1,maxlevel+1))
+                result.update(free_shape="SINGLE_LEVEL_LITERAL",operator=op,operand=n,
+                              maxlevel=maxlevel,allowed_level_count=allowed,
+                              denied_level_count=maxlevel-allowed)
+    values=fields.get(b"money",[])
+    if len(values)==1:
+        val=values[0]
+        if re.fullmatch(rb"[+-]?[0-9]{1,9}",val):
+            result["money_literal"]=int(val)
+        else:
+            m=re.fullmatch(rb"LV\s*\*\s*([0-9]{1,9})",val,re.I)
+            if m:result["money_level_multiplier"]=int(m[1])
+    return result
+
+def audit_simple_frontier(warps,npc,topology,*,maxlevel):
     """Exact original 30 historical simple-shape records, no activation.
 
     The historical index lists only selected keys; the original merged
@@ -259,7 +287,7 @@ def audit_simple_frontier(warps,npc,topology):
     from tools.stoneage_transport_usage_probe import merge_file
     c=pinned_json(WARP);segments=defaultdict(list)
     for seg in c["source_control_segments"]:segments[seg["script_path"]].append(seg)
-    rows=[];groups=Counter();live=Counter();dispositions=Counter()
+    rows=[];groups=Counter();live=Counter();dispositions=Counter();literal_shapes=Counter()
     allowed={"FREE","WARP","MONEY","nomal_msg","warp_msg"}
     for src in c["source_create_references"]:
         arg=src["original_source_script_path"];ss=segments[arg]
@@ -305,16 +333,26 @@ def audit_simple_frontier(warps,npc,topology):
         elif row.get("level_route") is not None:disposition="QUALIFIED_LEVEL_REFERENCE"
         else:disposition="HELD_NOT_EXECUTABLE"
         dispositions[disposition]+=1
+        literal=simple_literal_reference(fields,floor,maxlevel)
+        literal_shapes[literal["free_shape"]]+=1
+        if row is not None and disposition in ("HELD_NOT_EXECUTABLE","CORRECTED_ORDINAL_HELD_NOT_EXECUTABLE"):
+            require(row["indexed"] and len(row["sections"])==1
+                    and row["sections"][0]["targets"]==[(tuple(target[0]),status)]
+                    and row["sections"][0]["source_has_money"]
+                    and row.get("level_route") is None and row.get("paid_return_site") is None,
+                    "held literal reference source correspondence")
+            row["held_simple_literal"]=literal
         rows.append(dict(source_floor=floor,target_floor=target[0][0],target=list(target[0]),key=list(key),
                          historical_key=list(historical_key),ordinal_corrected=key!=historical_key,group=group,
                          actual_field_names=sorted(field_names),free_msg_present=b"freemsg" in fields,
                          pay_msg_present=b"paymsg" in fields,nomal_msg_present=b"nomalmsg" in fields or b"nomal_msg" in fields,
-                         money_shape=classify_money_literal(fields,floor),target_status=status,
+                         money_shape=literal["money_shape"],literal_reference=literal,target_status=status,
                          live_source=row is not None,disposition=disposition))
     require(groups=={"lv_money":20,"lv_no_money":4,"no_keyword_money":6} and len(rows)==30,
             "pinned simple frontier census")
     return dict(historical_rows=len(rows),live_rows=sum(live.values()),historical_groups=dict(groups),
-                live_groups=dict(live),dispositions=dict(dispositions),rows=rows,
+                live_groups=dict(live),dispositions=dict(dispositions),literal_shapes=dict(literal_shapes),
+                held_literal_windows=sum("held_simple_literal" in r for r in warps.values()),rows=rows,
                 new_fee_rules_enabled=False,quest_unlocked=False)
 
 def level_quote(session,row):
@@ -357,6 +395,22 @@ def warp_text(row):
         for t,status in b["targets"]:
             lines.append(f'目标参数 {t[0]} / ({t[1]}, {t[2]}) · {labels[status]}')
         if b["source_has_money"]:lines.append("存在费用字段；未计算或扣除费用。")
+        lines.append("")
+    held=row.get("held_simple_literal")
+    if held is not None:
+        if held["free_shape"]=="SINGLE_LEVEL_LITERAL":
+            lines.append(f'原始 FREE 字段：LV {held["operator"]} {held["operand"]}（仅数值条件参考，非准入判定）')
+        elif held["free_shape"]=="EMPTY_LITERAL_NOT_UNCONDITIONAL":
+            lines.append("原始 FREE 字段为空；不表示无条件通行。")
+        else:lines.append("原始 FREE 字段语法未确认，不推测通行条件。")
+        if "money_literal" in held:
+            lines.append(f'原始 MONEY 数值：{held["money_literal"]}（非实际扣费）')
+        elif "money_level_multiplier" in held:
+            lines.append(f'原始 MONEY 字段：LV × {held["money_level_multiplier"]}（非实际扣费）')
+        if held["money_shape"]=="NEGATIVE_SENTINEL_HELD":
+            lines.append("负值标记未获执行准入，不能当作负数扣费或免费传送。")
+        elif held["money_shape"]=="FLOOR117_SPECIAL_WALLET_HELD":
+            lines.append("117 地图有专门钱包分支，不能按字段数值直接扣费。")
         lines.append("")
     if row.get("paid_return_site") is not None:
         lines.append("此人物另有已验付费返回参考按钮，确认后扣除300石币并变更位置；不执行任务或事件。")
