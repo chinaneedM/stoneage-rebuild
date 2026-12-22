@@ -248,6 +248,69 @@ def bind_10202_negative_level(warps,npc,topology,maxlevel):
                 allowed_level_count=131,denied_level_count=29,
                 source_kind="EXACT_10202_NEGATIVE_FREE_REFERENCE")
 
+def bind_pending_negative_levels(warps,npc,topology,maxlevel):
+    """Bind only the 19 original-source rows with accepted instruction receipts."""
+    from tools.stoneage_map_world_gate_facing_replay import ROOT,pinned
+    from tools.stoneage_map_world_priority_warpman import key_fields
+    from tools.stoneage_transport_usage_probe import merge_file
+    receipt=pinned(ROOT/"STONEAGE-CHARACTER-NPC-NEGATIVE-LEVEL-SOURCE-CI-20261222.json","698f549548f0321655504aa9899d4296a7dc42ad")
+    result=receipt["result"]
+    require(receipt["run_id"]==51077075942 and receipt["job_id"]==157712197251
+            and result["schema"]=="stoneage.character-npc.negative-level-source.r1"
+            and result["synthetic_actors"] and not any(result[k] for k in
+                ("native_process","actual_warp","actual_gold_debit","actual_item_mutation","quest_unlocked"))
+            and result["new_active_edges"]==0 and result["selector_cases"]==42
+            and result["response_cases"]==38 and maxlevel==160,"pending level source receipt")
+    source=indexed(read(next(iter(PINS)))["create_rows"])
+    domains=[];counts=Counter();seen=set()
+    for proof,ev in zip(result["pins"],result["rows"],strict=True):
+        key=tuple(proof["key"]);site=proof["site"];target=tuple(ev["target"]);threshold=ev["threshold"]
+        require(key not in seen and key!=("genout/event04n.create",0)
+                and ev["key"]==proof["key"] and ev["site"]==site and threshold in (0,4,49),
+                "pending level evidence identity")
+        seen.add(key);counts[threshold]+=1
+        src=source[key];create=owner_path(npc,key[0]);raw=create.read_bytes()
+        require(digest(raw)==proof["create_sha256"] and src[4]==proof["block_sha256"]
+                and digest(raw[src[2]:src[3]])==src[4] and src[5]==site[0]
+                and [proof["script"],"EXACT_SAME_NPC_SUBTREE_PATH",proof["script_sha256"]] in src[15],
+                "pending level live original source block")
+        script=owner_path(npc,proof["script"])
+        require(digest(script.read_bytes())==proof["script_sha256"],"pending level original script")
+        fields=key_fields(merge_file(script))
+        require(fields.get(b"free")==[("LV>"+str(threshold)).encode("ascii")]
+                and fields.get(b"money")==[b"-1"]
+                and fields.get(b"warp")==[b",".join(str(n).encode() for n in target)],
+                "pending level exact original fields")
+        required={1,160,threshold+1}|({threshold} if threshold else set())
+        require(set(ev["selector"])=={str(n) for n in required},"pending level legal fixture scope")
+        for n in required:
+            case=ev["selector"][str(n)];passed=int(n>threshold)
+            require(case["passed"]==passed and case["minus_test"]==(not passed)
+                    and case["window"]==[0,12 if passed else 1,271]
+                    and [v for v in case["work"] if v[1]==89]==([[29,89,-1]] if passed else []),
+                    "pending level original selector")
+        require(ev["cancel"]["boundary"]=="RETURN" and ev["cancel"]["events"]==0
+                and ev["confirm"]["boundary"]=="_MAP_IsValidCoordinate"
+                and ev["confirm"]["requested"]==list(target)
+                and ev["confirm"]["work_reads"][-1:]==[[29,89,-1]],
+                "pending level original response boundary")
+        row=warps[key]
+        require(row["indexed"] and [row["floor"],row["x"],row["y"]]==site
+                and target_status(topology,target)=="COORDINATE_IN_BOUNDS_ONLY"
+                and len(row["sections"])==1 and row["sections"][0]["conditions"]==("LV",)
+                and row["sections"][0]["source_has_money"]
+                and row["sections"][0]["targets"]==[(target,"COORDINATE_IN_BOUNDS_ONLY")]
+                and row.get("level_route") is None and row.get("paid_return_site") is None,
+                "pending level live admission")
+        row["level_route"]=dict(target=target,operator=">",operand=threshold,maxlevel=maxlevel,
+                                allowed_level_count=maxlevel-threshold,
+                                source_kind="EXACT_BATCH_NEGATIVE_FREE_REFERENCE")
+        domains.append(dict(source_floor=site[0],target_floor=target[0],operator=">",operand=threshold,
+                            maxlevel=maxlevel,allowed_level_count=maxlevel-threshold,denied_level_count=threshold,
+                            source_kind="EXACT_BATCH_NEGATIVE_FREE_REFERENCE"))
+    require(len(domains)==19 and counts=={0:17,4:1,49:1},"accepted batch extent")
+    return domains
+
 def bind_level_routes(warps,npc,setup,topology):
     from tools.stoneage_map_world_priority_warpman import screen_plain,key_fields
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _configured_maxlevel,parse_free_predicates,_compare
@@ -297,7 +360,9 @@ def bind_level_routes(warps,npc,setup,topology):
             "prior level route scope preserved")
     domain_rows.append(bind_10202_negative_level(warps,npc,topology,maxlevel))
     bound+=1
-    return dict(original_level_routes=len(LEVEL_ROUTES)+len(ADDITIONAL_LEVEL_ROUTES)+1,bound_live_npc_routes=bound,new_topology_edges=0,
+    batch=bind_pending_negative_levels(warps,npc,topology,maxlevel)
+    domain_rows.extend(batch);bound+=len(batch)
+    return dict(original_level_routes=len(LEVEL_ROUTES)+len(ADDITIONAL_LEVEL_ROUTES)+1+len(batch),bound_live_npc_routes=bound,new_topology_edges=0,
                 level_domain_rows=domain_rows,additional_level_dispositions=additional,original_native_execution_verified=False)
 
 def classify_money_literal(fields,floor):
@@ -395,7 +460,7 @@ def audit_simple_frontier(warps,npc,topology,*,maxlevel):
         if row is None:disposition="NOT_LIVE_ADMITTED"
         elif key!=historical_key:disposition="CORRECTED_ORDINAL_HELD_NOT_EXECUTABLE"
         elif row.get("paid_return_site") is not None:disposition="EXISTING_FIXED_PAID_RETURN"
-        elif row.get("level_route",{}).get("source_kind")=="EXACT_10202_NEGATIVE_FREE_REFERENCE":
+        elif row.get("level_route",{}).get("source_kind") in ("EXACT_10202_NEGATIVE_FREE_REFERENCE","EXACT_BATCH_NEGATIVE_FREE_REFERENCE"):
             disposition="QUALIFIED_NEGATIVE_LEVEL_REFERENCE"
         elif row.get("level_route") is not None:disposition="QUALIFIED_LEVEL_REFERENCE"
         else:disposition="HELD_NOT_EXECUTABLE"
@@ -484,7 +549,7 @@ def warp_text(row):
     elif row.get("level_route") is not None:
         cfg=row["level_route"]
         lines.append(f'此人物另有原始等级传送参考：LV {cfg["operator"]} {cfg["operand"]}；无费用或任务状态变更。')
-        if cfg.get("source_kind")=="EXACT_10202_NEGATIVE_FREE_REFERENCE":
+        if cfg.get("source_kind") in ("EXACT_10202_NEGATIVE_FREE_REFERENCE","EXACT_BATCH_NEGATIVE_FREE_REFERENCE"):
             lines.append("原始 MONEY=-1；仅此已核原始选择分支的满足等级参考执行，不是负数扣费。")
     else:
         lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")

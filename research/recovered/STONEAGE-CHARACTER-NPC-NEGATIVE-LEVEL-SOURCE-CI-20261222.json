@@ -1,0 +1,4506 @@
+{
+  "schema": "stoneage.character-npc.negative-level-source-ci-receipt.r1",
+  "accepted_head": "0712ba2e1e5111122f8172b5019a3648e5fd6930",
+  "accepted_main": "52d5fed214d01c8d00d4abc398215432b446a083",
+  "run_id": 51077075942,
+  "job_id": 157712197251,
+  "result": {
+    "actual_gold_debit": false,
+    "actual_item_mutation": false,
+    "actual_warp": false,
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "native_process": false,
+    "new_active_edges": 0,
+    "pins": [
+      {
+        "block_sha256": "22a1fb4bc22f0e2250ea9cfc39dcefd0b9ba9df942714a808032959e6781487a",
+        "create_sha256": "9a1213a1eeed372fd4d9d913f219b0f0a172588341b85aab06da7cc6651dc87b",
+        "key": [
+          "genout/10900npc.create",
+          14
+        ],
+        "script": "genout/wpm_10918_10_23",
+        "script_sha256": "c9d12398735bad760bd227a6f584d378975ee2c3736687ef2a04b01145c5f593",
+        "site": [
+          10918,
+          10,
+          23
+        ]
+      },
+      {
+        "block_sha256": "d6f08dbebbf4cd0b4bd11dd4ae94638f3395f08be5af9b12cb45f42af27f3f26",
+        "create_sha256": "c166b059a1d5d293f24ca950bc1cb3b9f88b68fef38211c5c0b1bce128f0ae15",
+        "key": [
+          "genout/1400npc_m.create",
+          12
+        ],
+        "script": "genout/wpm_1400_100_97",
+        "script_sha256": "609bdcb58817537497cbd931fa64aac26f28cc63791145a6dede5eedd99065a7",
+        "site": [
+          1400,
+          100,
+          97
+        ]
+      },
+      {
+        "block_sha256": "dd44ee6b12d7b7d1902a06c754ca73818491f8b927b1c0e9b178ccbfc833875d",
+        "create_sha256": "a7bfcfc57d866f887c512129f712f8382d113131d405da794fb5ed7ff73fd2ae",
+        "key": [
+          "genout/20700npc.create",
+          12
+        ],
+        "script": "genout/wpm_20710_6_3",
+        "script_sha256": "463561958e7f648c8e4055ffc4b4b49d8eb69436a0da976f9891807b945f749c",
+        "site": [
+          20710,
+          6,
+          3
+        ]
+      },
+      {
+        "block_sha256": "4c8fed3d5f87f9b58fee8d2374997d5f89483a909262f34640cb1863b31dbb7d",
+        "create_sha256": "d98e0863def90f5c99240308312c8475aba05ceb329e7efae93f42ca7e49d570",
+        "key": [
+          "genout/bait_01.create",
+          0
+        ],
+        "script": "genout/wpm_200_337_653",
+        "script_sha256": "48b353b0559c4dccfd6d555f112498b3c900447ca6b8d9b9fbb2862e292b15c6",
+        "site": [
+          200,
+          337,
+          653
+        ]
+      },
+      {
+        "block_sha256": "8042dff6923ac9cd07e8fd6451e38223339dd603f6402b6459b63bd0cce8356e",
+        "create_sha256": "541ce646794e6c0c3e2414657567cbf6cb662d18b28049f4e3cd691071304169",
+        "key": [
+          "genout/dungeon01.create",
+          250
+        ],
+        "script": "genout/wpm_21301_8_3",
+        "script_sha256": "162742bade48e07ca04fa175bd6226e8621d9d95c281d86d0483311d9b007395",
+        "site": [
+          21301,
+          8,
+          3
+        ]
+      },
+      {
+        "block_sha256": "ad6c8d9c20776a1cd6ea415d53aee77f316322b7a17d72b522e033eb46d5f374",
+        "create_sha256": "4aac9ba239351b9bdb932fb1f47d58854023afd17d371119718684103c241574",
+        "key": [
+          "genout/meiro.create",
+          16
+        ],
+        "script": "genout/wpm_120_19_15",
+        "script_sha256": "03f96263b3cbc36d3cbe54f7002d5634c4dfcb52c1e57ddb33e7dec8a9c166e1",
+        "site": [
+          120,
+          19,
+          15
+        ]
+      },
+      {
+        "block_sha256": "596fad206cd9bcac288c6633d3acdfa2373ea281be3db11e957544be71295e60",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          12
+        ],
+        "script": "genout/wpm_31604_44_58",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31604,
+          44,
+          58
+        ]
+      },
+      {
+        "block_sha256": "856c7762b0e0a3306f559339a91888178722f532b673a7966786d07c6a38c8a6",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          13
+        ],
+        "script": "genout/wpm_31604_16_25",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31604,
+          16,
+          25
+        ]
+      },
+      {
+        "block_sha256": "c915d899fcaff3e502881abfc40cf881568416c8b1b58fc862b89aa609a89e0a",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          14
+        ],
+        "script": "genout/wpm_31604_59_10",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31604,
+          59,
+          10
+        ]
+      },
+      {
+        "block_sha256": "b2562ed17a20b1305cfb45c4c6d4fd1aca4645fc04e72e486eb1c523cbbacf67",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          15
+        ],
+        "script": "genout/wpm_31604_9_57",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31604,
+          9,
+          57
+        ]
+      },
+      {
+        "block_sha256": "3129f0e113eb19e8ae29db2c11f745f441d039178c5ecf3a6d68c460cfb9fc3b",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          35
+        ],
+        "script": "genout/wpm_31607_44_58",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31607,
+          44,
+          58
+        ]
+      },
+      {
+        "block_sha256": "c6e2b54aafc1b44427599cf7db406c3816a3940ae37220986361eafbae0c272b",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          36
+        ],
+        "script": "genout/wpm_31607_16_25",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31607,
+          16,
+          25
+        ]
+      },
+      {
+        "block_sha256": "65792085a09fb4862373430149316bd3df8de984c579fd33dd0ea43ecd81a8ff",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          37
+        ],
+        "script": "genout/wpm_31607_59_10",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31607,
+          59,
+          10
+        ]
+      },
+      {
+        "block_sha256": "fa4d4e418b2b962329ac1faa9957f90c5882fecb8f9c10c7d161e3711daf4677",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          38
+        ],
+        "script": "genout/wpm_31607_9_57",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31607,
+          9,
+          57
+        ]
+      },
+      {
+        "block_sha256": "ef5a1af8fc3d93264a3c471b2ae6a1579fd6bbf8024b7578c06eb510e50c644a",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          41
+        ],
+        "script": "genout/wpm_31610_40_24",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31610,
+          40,
+          24
+        ]
+      },
+      {
+        "block_sha256": "8741097709a3456671d79b93f053b5b1039a6091b10029afc65b8e1054650a31",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          42
+        ],
+        "script": "genout/wpm_31610_25_9",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31610,
+          25,
+          9
+        ]
+      },
+      {
+        "block_sha256": "d84f953ea35d6600618b803bf977b40baf1612a4b8638f6ea10c85a585560a50",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          43
+        ],
+        "script": "genout/wpm_31610_9_24",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31610,
+          9,
+          24
+        ]
+      },
+      {
+        "block_sha256": "5611f7ee0dd119a3f0a82467f709abea53255d88015ca54c937b2b5835b2155c",
+        "create_sha256": "e8e6cc1ac076089af1a06865b61e36d456d034fc1404a7cebfa018059714845d",
+        "key": [
+          "genout/nev_1.create",
+          44
+        ],
+        "script": "genout/wpm_31610_25_39",
+        "script_sha256": "f319a60a0e280cbc02855434421735345ec58facf4c059e840c5b96b13c48ef1",
+        "site": [
+          31610,
+          25,
+          39
+        ]
+      },
+      {
+        "block_sha256": "fb8ce9f375d4df83ee2386f93b915fc0cdb6bf32fb05182a1fe755954fb61f4c",
+        "create_sha256": "a949036b3b3080591378a67e08a7c82330158020c3be48d6188a84657c6c4c59",
+        "key": [
+          "genout/nevent_03.create",
+          8
+        ],
+        "script": "genout/wpm_100_412_339",
+        "script_sha256": "3c8d9b42403ce284b3b39bac097129e420ec8bfe11eac13096be3f45c7dd92ea",
+        "site": [
+          100,
+          412,
+          339
+        ]
+      }
+    ],
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "response_cases": 38,
+    "rows": [
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            10919,
+            17,
+            14
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            10919,
+            17,
+            14
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/10900npc.create",
+          14
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          10918,
+          10,
+          23
+        ],
+        "target": [
+          10919,
+          17,
+          14
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            10402,
+            25,
+            19
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            10402,
+            25,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/1400npc_m.create",
+          12
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          1400,
+          100,
+          97
+        ],
+        "target": [
+          10402,
+          25,
+          19
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            20711,
+            4,
+            3
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            20711,
+            4,
+            3
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/20700npc.create",
+          12
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          20710,
+          6,
+          3
+        ],
+        "target": [
+          20711,
+          4,
+          3
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            20901,
+            0,
+            8
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            20901,
+            0,
+            8
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/bait_01.create",
+          0
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "paymsg",
+              "money"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                0
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                0
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": true,
+            "passed": 0,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              1,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          "4": {
+            "fields": [
+              "free",
+              "paymsg",
+              "money"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                0
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                0
+              ]
+            ],
+            "item_reads": [],
+            "level": 4,
+            "minus_test": true,
+            "passed": 0,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              1,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          "5": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 5,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          200,
+          337,
+          653
+        ],
+        "target": [
+          20901,
+          0,
+          8
+        ],
+        "threshold": 4
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            200,
+            316,
+            712
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            200,
+            316,
+            712
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/dungeon01.create",
+          250
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          21301,
+          8,
+          3
+        ],
+        "target": [
+          200,
+          316,
+          712
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            122,
+            6,
+            5
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            122,
+            6,
+            5
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/meiro.create",
+          16
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "paymsg",
+              "money"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                0
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                0
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": true,
+            "passed": 0,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              1,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          "49": {
+            "fields": [
+              "free",
+              "paymsg",
+              "money"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                0
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                0
+              ]
+            ],
+            "item_reads": [],
+            "level": 49,
+            "minus_test": true,
+            "passed": 0,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              1,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          "50": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 50,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          120,
+          19,
+          15
+        ],
+        "target": [
+          122,
+          6,
+          5
+        ],
+        "threshold": 49
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          12
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31604,
+          44,
+          58
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          13
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31604,
+          16,
+          25
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          14
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31604,
+          59,
+          10
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          15
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31604,
+          9,
+          57
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          35
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31607,
+          44,
+          58
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          36
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31607,
+          16,
+          25
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          37
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31607,
+          59,
+          10
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          38
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31607,
+          9,
+          57
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          41
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31610,
+          40,
+          24
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          42
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31610,
+          25,
+          9
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          43
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31610,
+          9,
+          24
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            300,
+            232,
+            271
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            300,
+            232,
+            271
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nev_1.create",
+          44
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          31610,
+          25,
+          39
+        ],
+        "target": [
+          300,
+          232,
+          271
+        ],
+        "threshold": 0
+      },
+      {
+        "cancel": {
+          "boundary": "RETURN",
+          "choice": 8,
+          "delitem_queried": false,
+          "events": 0,
+          "field_queries": 0,
+          "hits": [],
+          "item_reads": [],
+          "point_checks": 0,
+          "point_keys": [],
+          "suppressed": [],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              87,
+              -1
+            ]
+          ]
+        },
+        "confirm": {
+          "boundary": "_MAP_IsValidCoordinate",
+          "choice": 4,
+          "delitem_queried": true,
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "WARP"
+          ],
+          "item_reads": [],
+          "literal_point": [
+            10601,
+            28,
+            49
+          ],
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "requested": [
+            10601,
+            28,
+            49
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        "key": [
+          "genout/nevent_03.create",
+          8
+        ],
+        "selector": {
+          "1": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 1,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          },
+          "160": {
+            "fields": [
+              "free",
+              "freemsg"
+            ],
+            "flags": [
+              [
+                "_CONNECT_set_pass",
+                1
+              ],
+              [
+                "_CONNECT_set_first_warp",
+                1
+              ]
+            ],
+            "item_reads": [],
+            "level": 160,
+            "minus_test": false,
+            "passed": 1,
+            "reads": [
+              8
+            ],
+            "slots": [],
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "window": [
+              0,
+              12,
+              271
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                89,
+                -1
+              ],
+              [
+                29,
+                87,
+                2
+              ]
+            ]
+          }
+        },
+        "site": [
+          100,
+          412,
+          339
+        ],
+        "target": [
+          10601,
+          28,
+          49
+        ],
+        "threshold": 0
+      }
+    ],
+    "schema": "stoneage.character-npc.negative-level-source.r1",
+    "selector_cases": 42,
+    "synthetic_actors": true
+  }
+}
