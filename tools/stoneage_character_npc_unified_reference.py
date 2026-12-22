@@ -495,7 +495,21 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 save_key="npc-skill-"+str(trained);facade.save_game(save_key,updated)
                 require(facade.continue_game(save_key)==updated,"actual skill persistence")
                 require(skill_quote(updated,row,0,i)==("already_known",None),"duplicate skill denied");skill_duplicate+=1
-                short=training(price-1);train();require(app.session is short and not app.dirty,"insufficient training gold")
+                # The selector omits unaffordable offers. A different cheaper
+                # skill may legitimately remain selectable at price-1.
+                # Test the selected offer's quote and a wallet below every
+                # positive offer, then assert no dialog can be opened.
+                selected_short=training(price-1)
+                require(skill_quote(selected_short,row,0,i)==("not_enough_gold",price),"selected skill affordability")
+                cheapest=min(p for p,_ in row["skillshop_offers"].values())
+                short=training(cheapest-1)
+                require(all(skill_quote(short,row,0,sid)==("not_enough_gold",cost)
+                            for sid,(cost,_) in row["skillshop_offers"].items()),"all offers unaffordable")
+                with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger") as selector,patch(
+                        "tools.stoneage_map_world_desktop.messagebox.askyesno") as confirmation:
+                    app._learn_original_skill(key)
+                    require(not selector.called and not confirmation.called and app.session is short and not app.dirty,
+                            "insufficient training gold")
                 skill_short+=1
                 stale_session=training(price);gate=pack.live_gate;obj=gate.additions.get(key)
                 if obj is None:obj=expected_object(gate.seeds[key])
