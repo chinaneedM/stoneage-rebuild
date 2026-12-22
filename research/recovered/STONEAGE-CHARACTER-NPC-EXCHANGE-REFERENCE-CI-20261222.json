@@ -1,0 +1,29 @@
+{
+  "schema": "stoneage.character-npc.exchange-reference-ci-receipt.r1",
+  "source_commit": "7ed2bd5ea8e90b7860f2191223d2982c203765ee",
+  "source_tree": "5c2e5933b702309a2cdec89f6204f1eac1eb829e",
+  "merged_commit": "2beefcfcbe06db3954ee7131c375444e68a2f540",
+  "run_id": 51027645976,
+  "job_id": 157543274332,
+  "checks_passed": 22,
+  "result": {
+    "actual_tk_exchange_windows": 266,
+    "indexed_create_rows": 264,
+    "distinct_indexed_scripts": 250,
+    "source_floors": 131,
+    "source_rows": 266,
+    "distinct_literal_item_ids": 706,
+    "undefined_or_marked_item_ids": 19,
+    "section_class_counts": {
+      "COMPLEX_ACCEPT_SOURCE_BRANCH": 409,
+      "ITEM_ONLY_ACCEPT_REVIEW": 50,
+      "NON_ACCEPT_SOURCE_BRANCH": 737,
+      "OTHER_ACCEPT_SOURCE_BRANCH": 30,
+      "unindexed_create": 2
+    },
+    "condition_execution": false,
+    "exchange_mutation": false,
+    "quest_unlocked": false,
+    "user_save_modified": false
+  }
+}
