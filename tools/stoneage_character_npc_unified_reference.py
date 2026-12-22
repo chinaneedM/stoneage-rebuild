@@ -63,7 +63,10 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     from tools.stoneage_character_npc_warp_reference import bind_level_routes
     level_summary=bind_level_routes(warps,npc,setup,facade.coordinator.topology)
     from tools.stoneage_character_npc_warp_reference import audit_simple_frontier
-    frontier_summary=audit_simple_frontier(warps,npc,facade.coordinator.topology)
+    domains={r["maxlevel"] for r in level_summary["level_domain_rows"]}
+    require(len(domains)==1,"one verified level domain")
+    frontier_summary=audit_simple_frontier(warps,npc,facade.coordinator.topology,maxlevel=next(iter(domains)))
+    require(frontier_summary["held_literal_windows"]==23,"held original literal window scope")
     corrected=warps[("genout/shop_m.create",15)]
     require(("genout/shop_m.create",16) not in warps and corrected["indexed"]
             and len(corrected["sections"])==1
