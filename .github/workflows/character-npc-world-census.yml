@@ -1,0 +1,23 @@
+name: CHARACTER_NPC 1067 map source placement census
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_character_npc_world_census.py'
+      - 'tests/test_stoneage_character_npc_world_census.py'
+      - '.github/workflows/character-npc-world-census.yml'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-04-SAME-CARRIER-GRAPHIC-FUNCTION-JOIN-R1.json'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest tests.test_stoneage_character_npc_world_census
+      - name: Exact retained source join (derived only)
+        run: python -m tools.stoneage_character_npc_world_census
