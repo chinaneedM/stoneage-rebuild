@@ -6,6 +6,7 @@ import shutil
 from tempfile import TemporaryDirectory
 from tools.stoneage_map_world_bundle import default_bundle, resolve_bundle
 from tools.stoneage_map_world_owner_migrate import ordinary
+from tools.stoneage_map_world_owner_encount import select_owner_encount, read_owner_encount
 from tools.stoneage_map_world_owner_provision import configure_output, generation_metadata
 from tools.stoneage_map_world_base_gap_reprovision import build_gap, inspect_complete
 from tools.stoneage_map_world_gap_assets import LATE_REPORT, late_visual_records
@@ -36,7 +37,7 @@ def expansion_check(root,client,server):
         require(bridge.first.verify_all()==2893 and bridge.residual.verify_all()==5244,"complete expansion image readback")
         return replay(bridge)
 
-def provision(bundle,carrier,real,palette,tw85):
+def provision(bundle,carrier,real,palette,tw85,*,encount=None):
     require(all(p is not None for p in (bundle,carrier,real,palette,tw85)),"complete owner-local originals required")
     bundle=Path(bundle)
     ordinary(bundle)
@@ -54,6 +55,7 @@ def provision(bundle,carrier,real,palette,tw85):
     lock=bundle/".expansion-install-lock"
     lock.mkdir()
     try:
+        encounter_target,encounter_raw=select_owner_encount(server,encount)
         have_gap=gap.exists() or gap.is_symlink()
         have_exp=exp.exists() or exp.is_symlink()
         if have_gap:ordinary(gap)
@@ -69,8 +71,13 @@ def provision(bundle,carrier,real,palette,tw85):
                     install_packs(stage,carrier,bridge.first.archive.filename,bridge.residual.archive.filename,client,server)
                 extended=expansion_check(stage,client,server)
             # Do not expose either newly generated group before both passed.
-            gap_created=False;exp_moved=False
+            gap_created=False;exp_moved=False;encounter_created=False
             try:
+                if encounter_raw is not None:
+                    with encounter_target.open("xb") as target:
+                        encounter_created=True
+                        target.write(encounter_raw)
+                    require(read_owner_encount(encounter_target)==encounter_raw,"installed encounter identity")
                 if not have_gap:
                     with gap.open("xb") as target:
                         gap_created=True
@@ -84,11 +91,12 @@ def provision(bundle,carrier,real,palette,tw85):
             except BaseException:
                 if exp_moved:exp.rename(stage/"expansion")
                 if gap_created:gap.unlink()
+                if encounter_created:encounter_target.unlink()
                 raise
         return dict(schema="stoneage.map-world.full-offline-provision.r1",
                     base_gap=base,expansion=extended,
                     reused_complete_base_gap=have_gap,reused_complete_expansion=have_exp,
-                    base_gap_installed=True,expansion_installed=True,save_modified=False,
+                    base_gap_installed=True,expansion_installed=True,original_encounter_verified=True,save_modified=False,
                     full_1067_joint_private_acceptance=False,raw_assets_published=False)
     finally:
         lock.rmdir()
@@ -98,7 +106,7 @@ def main(argv=None):
     configure_output(sys.stdout)
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bundle",type=Path,default=default_bundle())
-    for name in ("carrier","real","palette","tw85-client-root"):p.add_argument("--"+name,type=Path)
+    for name in ("carrier","real","palette","tw85-client-root","encount"):p.add_argument("--"+name,type=Path)
     a=p.parse_args(argv)
     if a.bundle is None:p.error("specify --bundle")
     vals=(a.carrier,a.real,a.palette,a.tw85_client_root)
@@ -115,7 +123,12 @@ def main(argv=None):
             v=filedialog.askdirectory(title="选择已解压的完整台湾8.5客户端（含map目录）",parent=root)
             if not v:return 0
             vals.append(Path(v))
+            target=resolve_bundle(a.bundle)["server_map_root"].parent/"encount.txt"
+            if not target.exists():
+                v=filedialog.askopenfilename(title="选择原始2.5服务端 data/encount.txt",parent=root)
+                if not v:return 0
+                a.encount=Path(v)
         finally:root.destroy()
-    print(json.dumps(provision(a.bundle,*vals),sort_keys=True),flush=True)
+    print(json.dumps(provision(a.bundle,*vals,encount=a.encount),sort_keys=True),flush=True)
     print("基础补图及扩展资源已核验。可运行 VerifyExpandedMaps.cmd 进行联合验收。",flush=True)
     return 0
