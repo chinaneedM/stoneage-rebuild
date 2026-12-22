@@ -836,13 +836,13 @@ class MapWorldDesktop:
 
     def _talk_original_visual(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
-        from tools.stoneage_character_npc_text_reference import can_read
+        from tools.stoneage_character_npc_text_reference import can_read,choose_text
         row=self.npc_visuals.texts.get(key)
         if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到原文参考邻格")
             return
-        messagebox.showinfo(row["name"]+" · 原文本参考",row["text"],parent=self.root)
+        messagebox.showinfo(row["name"]+" · 原文本参考",choose_text(row),parent=self.root)
         self.canvas.focus_set()
 
     def _talk_npc(self,npc):
