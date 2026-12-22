@@ -1,0 +1,4315 @@
+{
+  "schema": "stoneage.map-world.48-pair-runtime-ci-receipt.r1",
+  "source_commit": "e2f84c42935c2abc39742e19dcffe692f0785fd8",
+  "source_tree": "8cbab7e6aa44774c4e7b6bae8e269fb68a31c614",
+  "base_commit": "944868cf28c9ea7bd073672314403aacc114588d",
+  "run_id": 50973116743,
+  "job_id": 157363070486,
+  "artifact_ids": [],
+  "source_bundle_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "raw_json_sha256": "34d7eb0f4988d8ccf093691d567e08870b4cc712c69198546390a65ee20be31c",
+  "result": {
+    "actual_arrivals": [],
+    "commands_per_replay": 288,
+    "endpoints": [
+      {
+        "counts": [
+          8,
+          3,
+          3
+        ],
+        "line": 785,
+        "neighbor": [
+          60032,
+          20,
+          6
+        ],
+        "point": [
+          60032,
+          20,
+          5
+        ]
+      },
+      {
+        "counts": [
+          8,
+          5,
+          5
+        ],
+        "line": 786,
+        "neighbor": [
+          60033,
+          20,
+          6
+        ],
+        "point": [
+          60033,
+          20,
+          5
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 911,
+        "neighbor": [
+          7105,
+          22,
+          3
+        ],
+        "point": [
+          7105,
+          22,
+          2
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 912,
+        "neighbor": [
+          7106,
+          5,
+          18
+        ],
+        "point": [
+          7106,
+          5,
+          19
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 913,
+        "neighbor": [
+          7105,
+          23,
+          3
+        ],
+        "point": [
+          7105,
+          23,
+          2
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 914,
+        "neighbor": [
+          7106,
+          6,
+          18
+        ],
+        "point": [
+          7106,
+          6,
+          19
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 915,
+        "neighbor": [
+          7106,
+          1,
+          13
+        ],
+        "point": [
+          7106,
+          0,
+          13
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 916,
+        "neighbor": [
+          7112,
+          27,
+          16
+        ],
+        "point": [
+          7112,
+          28,
+          16
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 917,
+        "neighbor": [
+          7106,
+          1,
+          14
+        ],
+        "point": [
+          7106,
+          0,
+          14
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 918,
+        "neighbor": [
+          7112,
+          27,
+          17
+        ],
+        "point": [
+          7112,
+          28,
+          17
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 919,
+        "neighbor": [
+          7106,
+          3,
+          2
+        ],
+        "point": [
+          7106,
+          3,
+          1
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 920,
+        "neighbor": [
+          7107,
+          12,
+          28
+        ],
+        "point": [
+          7107,
+          12,
+          29
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 921,
+        "neighbor": [
+          7106,
+          4,
+          2
+        ],
+        "point": [
+          7106,
+          4,
+          1
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 922,
+        "neighbor": [
+          7107,
+          13,
+          28
+        ],
+        "point": [
+          7107,
+          13,
+          29
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 923,
+        "neighbor": [
+          7107,
+          1,
+          14
+        ],
+        "point": [
+          7107,
+          0,
+          14
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 924,
+        "neighbor": [
+          7108,
+          22,
+          7
+        ],
+        "point": [
+          7108,
+          23,
+          7
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 925,
+        "neighbor": [
+          7107,
+          1,
+          15
+        ],
+        "point": [
+          7107,
+          0,
+          15
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 926,
+        "neighbor": [
+          7108,
+          22,
+          8
+        ],
+        "point": [
+          7108,
+          23,
+          8
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 927,
+        "neighbor": [
+          7108,
+          13,
+          13
+        ],
+        "point": [
+          7108,
+          13,
+          14
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 928,
+        "neighbor": [
+          7112,
+          12,
+          2
+        ],
+        "point": [
+          7112,
+          12,
+          1
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 929,
+        "neighbor": [
+          7108,
+          14,
+          13
+        ],
+        "point": [
+          7108,
+          14,
+          14
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 930,
+        "neighbor": [
+          7112,
+          13,
+          2
+        ],
+        "point": [
+          7112,
+          13,
+          1
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 931,
+        "neighbor": [
+          7108,
+          1,
+          7
+        ],
+        "point": [
+          7108,
+          0,
+          7
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 932,
+        "neighbor": [
+          7109,
+          27,
+          16
+        ],
+        "point": [
+          7109,
+          28,
+          16
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 933,
+        "neighbor": [
+          7108,
+          1,
+          8
+        ],
+        "point": [
+          7108,
+          0,
+          8
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 934,
+        "neighbor": [
+          7109,
+          27,
+          17
+        ],
+        "point": [
+          7109,
+          28,
+          17
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 935,
+        "neighbor": [
+          7109,
+          11,
+          28
+        ],
+        "point": [
+          7109,
+          11,
+          29
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 936,
+        "neighbor": [
+          7110,
+          4,
+          2
+        ],
+        "point": [
+          7110,
+          4,
+          1
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 937,
+        "neighbor": [
+          7109,
+          12,
+          28
+        ],
+        "point": [
+          7109,
+          12,
+          29
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 938,
+        "neighbor": [
+          7110,
+          5,
+          2
+        ],
+        "point": [
+          7110,
+          5,
+          1
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 939,
+        "neighbor": [
+          7110,
+          7,
+          10
+        ],
+        "point": [
+          7110,
+          8,
+          10
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 940,
+        "neighbor": [
+          7112,
+          1,
+          13
+        ],
+        "point": [
+          7112,
+          0,
+          13
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 941,
+        "neighbor": [
+          7110,
+          7,
+          11
+        ],
+        "point": [
+          7110,
+          8,
+          11
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 942,
+        "neighbor": [
+          7112,
+          1,
+          14
+        ],
+        "point": [
+          7112,
+          0,
+          14
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 943,
+        "neighbor": [
+          7110,
+          5,
+          18
+        ],
+        "point": [
+          7110,
+          5,
+          19
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 944,
+        "neighbor": [
+          7111,
+          16,
+          2
+        ],
+        "point": [
+          7111,
+          16,
+          1
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 945,
+        "neighbor": [
+          7110,
+          6,
+          18
+        ],
+        "point": [
+          7110,
+          6,
+          19
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 946,
+        "neighbor": [
+          7111,
+          17,
+          2
+        ],
+        "point": [
+          7111,
+          17,
+          1
+        ]
+      },
+      {
+        "counts": [
+          7,
+          4,
+          4
+        ],
+        "line": 971,
+        "neighbor": [
+          7107,
+          7,
+          22
+        ],
+        "point": [
+          7107,
+          7,
+          21
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 972,
+        "neighbor": [
+          7122,
+          4,
+          13
+        ],
+        "point": [
+          7122,
+          4,
+          14
+        ]
+      },
+      {
+        "counts": [
+          7,
+          4,
+          4
+        ],
+        "line": 973,
+        "neighbor": [
+          7107,
+          9,
+          21
+        ],
+        "point": [
+          7107,
+          8,
+          21
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 974,
+        "neighbor": [
+          7122,
+          5,
+          13
+        ],
+        "point": [
+          7122,
+          5,
+          14
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3,
+          3
+        ],
+        "line": 975,
+        "neighbor": [
+          7107,
+          16,
+          9
+        ],
+        "point": [
+          7107,
+          17,
+          9
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 976,
+        "neighbor": [
+          7124,
+          1,
+          8
+        ],
+        "point": [
+          7124,
+          0,
+          8
+        ]
+      },
+      {
+        "counts": [
+          7,
+          4,
+          4
+        ],
+        "line": 977,
+        "neighbor": [
+          7107,
+          17,
+          11
+        ],
+        "point": [
+          7107,
+          17,
+          10
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 978,
+        "neighbor": [
+          7124,
+          1,
+          9
+        ],
+        "point": [
+          7124,
+          0,
+          9
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 979,
+        "neighbor": [
+          7107,
+          19,
+          23
+        ],
+        "point": [
+          7107,
+          20,
+          23
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 980,
+        "neighbor": [
+          7123,
+          1,
+          5
+        ],
+        "point": [
+          7123,
+          0,
+          5
+        ]
+      },
+      {
+        "counts": [
+          7,
+          1,
+          1
+        ],
+        "line": 981,
+        "neighbor": [
+          7107,
+          19,
+          23
+        ],
+        "point": [
+          7107,
+          20,
+          24
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 982,
+        "neighbor": [
+          7123,
+          1,
+          6
+        ],
+        "point": [
+          7123,
+          0,
+          6
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3,
+          3
+        ],
+        "line": 983,
+        "neighbor": [
+          7109,
+          14,
+          20
+        ],
+        "point": [
+          7109,
+          15,
+          20
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 984,
+        "neighbor": [
+          7125,
+          1,
+          6
+        ],
+        "point": [
+          7125,
+          0,
+          6
+        ]
+      },
+      {
+        "counts": [
+          7,
+          4,
+          4
+        ],
+        "line": 985,
+        "neighbor": [
+          7109,
+          15,
+          22
+        ],
+        "point": [
+          7109,
+          15,
+          21
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 986,
+        "neighbor": [
+          7125,
+          1,
+          7
+        ],
+        "point": [
+          7125,
+          0,
+          7
+        ]
+      },
+      {
+        "counts": [
+          7,
+          4,
+          4
+        ],
+        "line": 987,
+        "neighbor": [
+          7109,
+          11,
+          9
+        ],
+        "point": [
+          7109,
+          11,
+          8
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 988,
+        "neighbor": [
+          7126,
+          6,
+          8
+        ],
+        "point": [
+          7126,
+          6,
+          9
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3,
+          3
+        ],
+        "line": 989,
+        "neighbor": [
+          7109,
+          12,
+          9
+        ],
+        "point": [
+          7109,
+          12,
+          8
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 990,
+        "neighbor": [
+          7126,
+          7,
+          8
+        ],
+        "point": [
+          7126,
+          7,
+          9
+        ]
+      },
+      {
+        "counts": [
+          7,
+          4,
+          4
+        ],
+        "line": 991,
+        "neighbor": [
+          7109,
+          4,
+          9
+        ],
+        "point": [
+          7109,
+          4,
+          8
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 992,
+        "neighbor": [
+          7127,
+          5,
+          10
+        ],
+        "point": [
+          7127,
+          5,
+          11
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3,
+          3
+        ],
+        "line": 993,
+        "neighbor": [
+          7109,
+          5,
+          9
+        ],
+        "point": [
+          7109,
+          5,
+          8
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 994,
+        "neighbor": [
+          7127,
+          6,
+          10
+        ],
+        "point": [
+          7127,
+          6,
+          11
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 1296,
+        "neighbor": [
+          3015,
+          27,
+          5
+        ],
+        "point": [
+          3015,
+          28,
+          5
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 1297,
+        "neighbor": [
+          3016,
+          1,
+          50
+        ],
+        "point": [
+          3016,
+          0,
+          50
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 1298,
+        "neighbor": [
+          3015,
+          27,
+          6
+        ],
+        "point": [
+          3015,
+          28,
+          6
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 1299,
+        "neighbor": [
+          3016,
+          1,
+          51
+        ],
+        "point": [
+          3016,
+          0,
+          51
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 1423,
+        "neighbor": [
+          60063,
+          1,
+          28
+        ],
+        "point": [
+          60063,
+          0,
+          28
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 1424,
+        "neighbor": [
+          60064,
+          56,
+          19
+        ],
+        "point": [
+          60064,
+          57,
+          19
+        ]
+      },
+      {
+        "counts": [
+          4,
+          2,
+          2
+        ],
+        "line": 1425,
+        "neighbor": [
+          60063,
+          1,
+          29
+        ],
+        "point": [
+          60063,
+          0,
+          29
+        ]
+      },
+      {
+        "counts": [
+          7,
+          2,
+          2
+        ],
+        "line": 1426,
+        "neighbor": [
+          60064,
+          56,
+          20
+        ],
+        "point": [
+          60064,
+          57,
+          20
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1431,
+        "neighbor": [
+          60066,
+          42,
+          35
+        ],
+        "point": [
+          60066,
+          41,
+          35
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1432,
+        "neighbor": [
+          60067,
+          94,
+          51
+        ],
+        "point": [
+          60067,
+          93,
+          51
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1433,
+        "neighbor": [
+          60066,
+          52,
+          36
+        ],
+        "point": [
+          60066,
+          51,
+          36
+        ]
+      },
+      {
+        "counts": [
+          8,
+          5,
+          5
+        ],
+        "line": 1434,
+        "neighbor": [
+          60067,
+          104,
+          51
+        ],
+        "point": [
+          60067,
+          104,
+          50
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1435,
+        "neighbor": [
+          60066,
+          42,
+          29
+        ],
+        "point": [
+          60066,
+          41,
+          29
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1436,
+        "neighbor": [
+          60067,
+          94,
+          38
+        ],
+        "point": [
+          60067,
+          93,
+          38
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1437,
+        "neighbor": [
+          60066,
+          52,
+          29
+        ],
+        "point": [
+          60066,
+          51,
+          29
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1438,
+        "neighbor": [
+          60067,
+          104,
+          36
+        ],
+        "point": [
+          60067,
+          103,
+          36
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1439,
+        "neighbor": [
+          60066,
+          31,
+          7
+        ],
+        "point": [
+          60066,
+          30,
+          7
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1440,
+        "neighbor": [
+          60067,
+          46,
+          23
+        ],
+        "point": [
+          60067,
+          45,
+          23
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1441,
+        "neighbor": [
+          60066,
+          38,
+          7
+        ],
+        "point": [
+          60066,
+          37,
+          7
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1442,
+        "neighbor": [
+          60067,
+          57,
+          23
+        ],
+        "point": [
+          60067,
+          56,
+          23
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1443,
+        "neighbor": [
+          60066,
+          31,
+          17
+        ],
+        "point": [
+          60066,
+          30,
+          17
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1444,
+        "neighbor": [
+          60067,
+          46,
+          34
+        ],
+        "point": [
+          60067,
+          45,
+          34
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1445,
+        "neighbor": [
+          60066,
+          38,
+          17
+        ],
+        "point": [
+          60066,
+          37,
+          17
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1446,
+        "neighbor": [
+          60067,
+          57,
+          33
+        ],
+        "point": [
+          60067,
+          56,
+          33
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1447,
+        "neighbor": [
+          60066,
+          9,
+          29
+        ],
+        "point": [
+          60066,
+          8,
+          29
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1448,
+        "neighbor": [
+          60067,
+          30,
+          48
+        ],
+        "point": [
+          60067,
+          29,
+          48
+        ]
+      },
+      {
+        "counts": [
+          8,
+          5,
+          5
+        ],
+        "line": 1449,
+        "neighbor": [
+          60066,
+          9,
+          35
+        ],
+        "point": [
+          60066,
+          8,
+          35
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1450,
+        "neighbor": [
+          60067,
+          28,
+          60
+        ],
+        "point": [
+          60067,
+          27,
+          60
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1451,
+        "neighbor": [
+          60066,
+          20,
+          29
+        ],
+        "point": [
+          60066,
+          19,
+          29
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1452,
+        "neighbor": [
+          60067,
+          41,
+          49
+        ],
+        "point": [
+          60067,
+          40,
+          49
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1453,
+        "neighbor": [
+          60066,
+          20,
+          35
+        ],
+        "point": [
+          60066,
+          19,
+          35
+        ]
+      },
+      {
+        "counts": [
+          8,
+          8,
+          8
+        ],
+        "line": 1454,
+        "neighbor": [
+          60067,
+          40,
+          60
+        ],
+        "point": [
+          60067,
+          39,
+          60
+        ]
+      },
+      {
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "line": 1791,
+        "neighbor": [
+          8038,
+          10,
+          18
+        ],
+        "point": [
+          8038,
+          10,
+          19
+        ]
+      },
+      {
+        "counts": [
+          8,
+          3,
+          3
+        ],
+        "line": 1792,
+        "neighbor": [
+          8030,
+          38,
+          27
+        ],
+        "point": [
+          8030,
+          38,
+          26
+        ]
+      }
+    ],
+    "floors": [
+      3015,
+      3016,
+      7105,
+      7106,
+      7107,
+      7108,
+      7109,
+      7110,
+      7111,
+      7112,
+      7122,
+      7123,
+      7124,
+      7125,
+      7126,
+      7127,
+      8030,
+      8038,
+      60032,
+      60033,
+      60063,
+      60064,
+      60066,
+      60067
+    ],
+    "held_layout_lines": [
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      959,
+      960,
+      961,
+      962,
+      1021,
+      1022,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1040,
+      1041
+    ],
+    "legitimate_external_ingress_verified": false,
+    "new_active_edges": 0,
+    "original_deployment_verified": false,
+    "pairs": 48,
+    "production_topology_changed": false,
+    "raw_assets_published": false,
+    "review_blob": "017a77d335d1bcc0371765c43b9cb52528a03890",
+    "roundtrips": 96,
+    "rows": [
+      {
+        "destination": [
+          60033,
+          20,
+          5
+        ],
+        "independent_return_replay": true,
+        "line": 785,
+        "origin": [
+          60032,
+          20,
+          5
+        ],
+        "seed": [
+          60032,
+          20,
+          6
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60033,
+          20,
+          6
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60032,
+          20,
+          5
+        ],
+        "independent_return_replay": true,
+        "line": 786,
+        "origin": [
+          60033,
+          20,
+          5
+        ],
+        "seed": [
+          60033,
+          20,
+          6
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60032,
+          20,
+          6
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7106,
+          5,
+          19
+        ],
+        "independent_return_replay": true,
+        "line": 911,
+        "origin": [
+          7105,
+          22,
+          2
+        ],
+        "seed": [
+          7105,
+          22,
+          3
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7106,
+          5,
+          18
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          22,
+          2
+        ],
+        "independent_return_replay": true,
+        "line": 912,
+        "origin": [
+          7106,
+          5,
+          19
+        ],
+        "seed": [
+          7106,
+          5,
+          18
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          22,
+          3
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7106,
+          6,
+          19
+        ],
+        "independent_return_replay": true,
+        "line": 913,
+        "origin": [
+          7105,
+          23,
+          2
+        ],
+        "seed": [
+          7105,
+          23,
+          3
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7106,
+          6,
+          18
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7105,
+          23,
+          2
+        ],
+        "independent_return_replay": true,
+        "line": 914,
+        "origin": [
+          7106,
+          6,
+          19
+        ],
+        "seed": [
+          7106,
+          6,
+          18
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7105,
+          23,
+          3
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7112,
+          28,
+          16
+        ],
+        "independent_return_replay": true,
+        "line": 915,
+        "origin": [
+          7106,
+          0,
+          13
+        ],
+        "seed": [
+          7106,
+          1,
+          13
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7112,
+          27,
+          16
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7106,
+          0,
+          13
+        ],
+        "independent_return_replay": true,
+        "line": 916,
+        "origin": [
+          7112,
+          28,
+          16
+        ],
+        "seed": [
+          7112,
+          27,
+          16
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7106,
+          1,
+          13
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7112,
+          28,
+          17
+        ],
+        "independent_return_replay": true,
+        "line": 917,
+        "origin": [
+          7106,
+          0,
+          14
+        ],
+        "seed": [
+          7106,
+          1,
+          14
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7112,
+          27,
+          17
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7106,
+          0,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 918,
+        "origin": [
+          7112,
+          28,
+          17
+        ],
+        "seed": [
+          7112,
+          27,
+          17
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7106,
+          1,
+          14
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          12,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 919,
+        "origin": [
+          7106,
+          3,
+          1
+        ],
+        "seed": [
+          7106,
+          3,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          12,
+          28
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7106,
+          3,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 920,
+        "origin": [
+          7107,
+          12,
+          29
+        ],
+        "seed": [
+          7107,
+          12,
+          28
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7106,
+          3,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          13,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 921,
+        "origin": [
+          7106,
+          4,
+          1
+        ],
+        "seed": [
+          7106,
+          4,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          13,
+          28
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7106,
+          4,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 922,
+        "origin": [
+          7107,
+          13,
+          29
+        ],
+        "seed": [
+          7107,
+          13,
+          28
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7106,
+          4,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7108,
+          23,
+          7
+        ],
+        "independent_return_replay": true,
+        "line": 923,
+        "origin": [
+          7107,
+          0,
+          14
+        ],
+        "seed": [
+          7107,
+          1,
+          14
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7108,
+          22,
+          7
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          0,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 924,
+        "origin": [
+          7108,
+          23,
+          7
+        ],
+        "seed": [
+          7108,
+          22,
+          7
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          1,
+          14
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7108,
+          23,
+          8
+        ],
+        "independent_return_replay": true,
+        "line": 925,
+        "origin": [
+          7107,
+          0,
+          15
+        ],
+        "seed": [
+          7107,
+          1,
+          15
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7108,
+          22,
+          8
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          0,
+          15
+        ],
+        "independent_return_replay": true,
+        "line": 926,
+        "origin": [
+          7108,
+          23,
+          8
+        ],
+        "seed": [
+          7108,
+          22,
+          8
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          1,
+          15
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7112,
+          12,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 927,
+        "origin": [
+          7108,
+          13,
+          14
+        ],
+        "seed": [
+          7108,
+          13,
+          13
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7112,
+          12,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7108,
+          13,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 928,
+        "origin": [
+          7112,
+          12,
+          1
+        ],
+        "seed": [
+          7112,
+          12,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7108,
+          13,
+          13
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7112,
+          13,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 929,
+        "origin": [
+          7108,
+          14,
+          14
+        ],
+        "seed": [
+          7108,
+          14,
+          13
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7112,
+          13,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7108,
+          14,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 930,
+        "origin": [
+          7112,
+          13,
+          1
+        ],
+        "seed": [
+          7112,
+          13,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7108,
+          14,
+          13
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          28,
+          16
+        ],
+        "independent_return_replay": true,
+        "line": 931,
+        "origin": [
+          7108,
+          0,
+          7
+        ],
+        "seed": [
+          7108,
+          1,
+          7
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          27,
+          16
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7108,
+          0,
+          7
+        ],
+        "independent_return_replay": true,
+        "line": 932,
+        "origin": [
+          7109,
+          28,
+          16
+        ],
+        "seed": [
+          7109,
+          27,
+          16
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7108,
+          1,
+          7
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          28,
+          17
+        ],
+        "independent_return_replay": true,
+        "line": 933,
+        "origin": [
+          7108,
+          0,
+          8
+        ],
+        "seed": [
+          7108,
+          1,
+          8
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          27,
+          17
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7108,
+          0,
+          8
+        ],
+        "independent_return_replay": true,
+        "line": 934,
+        "origin": [
+          7109,
+          28,
+          17
+        ],
+        "seed": [
+          7109,
+          27,
+          17
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7108,
+          1,
+          8
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7110,
+          4,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 935,
+        "origin": [
+          7109,
+          11,
+          29
+        ],
+        "seed": [
+          7109,
+          11,
+          28
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7110,
+          4,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          11,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 936,
+        "origin": [
+          7110,
+          4,
+          1
+        ],
+        "seed": [
+          7110,
+          4,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          11,
+          28
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7110,
+          5,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 937,
+        "origin": [
+          7109,
+          12,
+          29
+        ],
+        "seed": [
+          7109,
+          12,
+          28
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7110,
+          5,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          12,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 938,
+        "origin": [
+          7110,
+          5,
+          1
+        ],
+        "seed": [
+          7110,
+          5,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          12,
+          28
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7112,
+          0,
+          13
+        ],
+        "independent_return_replay": true,
+        "line": 939,
+        "origin": [
+          7110,
+          8,
+          10
+        ],
+        "seed": [
+          7110,
+          7,
+          10
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7112,
+          1,
+          13
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7110,
+          8,
+          10
+        ],
+        "independent_return_replay": true,
+        "line": 940,
+        "origin": [
+          7112,
+          0,
+          13
+        ],
+        "seed": [
+          7112,
+          1,
+          13
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7110,
+          7,
+          10
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7112,
+          0,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 941,
+        "origin": [
+          7110,
+          8,
+          11
+        ],
+        "seed": [
+          7110,
+          7,
+          11
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7112,
+          1,
+          14
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7110,
+          8,
+          11
+        ],
+        "independent_return_replay": true,
+        "line": 942,
+        "origin": [
+          7112,
+          0,
+          14
+        ],
+        "seed": [
+          7112,
+          1,
+          14
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7110,
+          7,
+          11
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          16,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 943,
+        "origin": [
+          7110,
+          5,
+          19
+        ],
+        "seed": [
+          7110,
+          5,
+          18
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          16,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7110,
+          5,
+          19
+        ],
+        "independent_return_replay": true,
+        "line": 944,
+        "origin": [
+          7111,
+          16,
+          1
+        ],
+        "seed": [
+          7111,
+          16,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7110,
+          5,
+          18
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7111,
+          17,
+          1
+        ],
+        "independent_return_replay": true,
+        "line": 945,
+        "origin": [
+          7110,
+          6,
+          19
+        ],
+        "seed": [
+          7110,
+          6,
+          18
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7111,
+          17,
+          2
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7110,
+          6,
+          19
+        ],
+        "independent_return_replay": true,
+        "line": 946,
+        "origin": [
+          7111,
+          17,
+          1
+        ],
+        "seed": [
+          7111,
+          17,
+          2
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7110,
+          6,
+          18
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7122,
+          4,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 971,
+        "origin": [
+          7107,
+          7,
+          21
+        ],
+        "seed": [
+          7107,
+          7,
+          22
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7122,
+          4,
+          13
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          7,
+          21
+        ],
+        "independent_return_replay": true,
+        "line": 972,
+        "origin": [
+          7122,
+          4,
+          14
+        ],
+        "seed": [
+          7122,
+          4,
+          13
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          7,
+          22
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7122,
+          5,
+          14
+        ],
+        "independent_return_replay": true,
+        "line": 973,
+        "origin": [
+          7107,
+          8,
+          21
+        ],
+        "seed": [
+          7107,
+          9,
+          21
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7122,
+          5,
+          13
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          8,
+          21
+        ],
+        "independent_return_replay": true,
+        "line": 974,
+        "origin": [
+          7122,
+          5,
+          14
+        ],
+        "seed": [
+          7122,
+          5,
+          13
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          9,
+          21
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7124,
+          0,
+          8
+        ],
+        "independent_return_replay": true,
+        "line": 975,
+        "origin": [
+          7107,
+          17,
+          9
+        ],
+        "seed": [
+          7107,
+          16,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7124,
+          1,
+          8
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          17,
+          9
+        ],
+        "independent_return_replay": true,
+        "line": 976,
+        "origin": [
+          7124,
+          0,
+          8
+        ],
+        "seed": [
+          7124,
+          1,
+          8
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          16,
+          9
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7124,
+          0,
+          9
+        ],
+        "independent_return_replay": true,
+        "line": 977,
+        "origin": [
+          7107,
+          17,
+          10
+        ],
+        "seed": [
+          7107,
+          17,
+          11
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7124,
+          1,
+          9
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          17,
+          10
+        ],
+        "independent_return_replay": true,
+        "line": 978,
+        "origin": [
+          7124,
+          0,
+          9
+        ],
+        "seed": [
+          7124,
+          1,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          17,
+          11
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7123,
+          0,
+          5
+        ],
+        "independent_return_replay": true,
+        "line": 979,
+        "origin": [
+          7107,
+          20,
+          23
+        ],
+        "seed": [
+          7107,
+          19,
+          23
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7123,
+          1,
+          5
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          20,
+          23
+        ],
+        "independent_return_replay": true,
+        "line": 980,
+        "origin": [
+          7123,
+          0,
+          5
+        ],
+        "seed": [
+          7123,
+          1,
+          5
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          19,
+          23
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7123,
+          0,
+          6
+        ],
+        "independent_return_replay": true,
+        "line": 981,
+        "origin": [
+          7107,
+          20,
+          24
+        ],
+        "seed": [
+          7107,
+          19,
+          23
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7123,
+          1,
+          6
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7107,
+          20,
+          24
+        ],
+        "independent_return_replay": true,
+        "line": 982,
+        "origin": [
+          7123,
+          0,
+          6
+        ],
+        "seed": [
+          7123,
+          1,
+          6
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7107,
+          19,
+          23
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7125,
+          0,
+          6
+        ],
+        "independent_return_replay": true,
+        "line": 983,
+        "origin": [
+          7109,
+          15,
+          20
+        ],
+        "seed": [
+          7109,
+          14,
+          20
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7125,
+          1,
+          6
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          15,
+          20
+        ],
+        "independent_return_replay": true,
+        "line": 984,
+        "origin": [
+          7125,
+          0,
+          6
+        ],
+        "seed": [
+          7125,
+          1,
+          6
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          14,
+          20
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7125,
+          0,
+          7
+        ],
+        "independent_return_replay": true,
+        "line": 985,
+        "origin": [
+          7109,
+          15,
+          21
+        ],
+        "seed": [
+          7109,
+          15,
+          22
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7125,
+          1,
+          7
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          15,
+          21
+        ],
+        "independent_return_replay": true,
+        "line": 986,
+        "origin": [
+          7125,
+          0,
+          7
+        ],
+        "seed": [
+          7125,
+          1,
+          7
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          15,
+          22
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7126,
+          6,
+          9
+        ],
+        "independent_return_replay": true,
+        "line": 987,
+        "origin": [
+          7109,
+          11,
+          8
+        ],
+        "seed": [
+          7109,
+          11,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7126,
+          6,
+          8
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          11,
+          8
+        ],
+        "independent_return_replay": true,
+        "line": 988,
+        "origin": [
+          7126,
+          6,
+          9
+        ],
+        "seed": [
+          7126,
+          6,
+          8
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          11,
+          9
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7126,
+          7,
+          9
+        ],
+        "independent_return_replay": true,
+        "line": 989,
+        "origin": [
+          7109,
+          12,
+          8
+        ],
+        "seed": [
+          7109,
+          12,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7126,
+          7,
+          8
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          12,
+          8
+        ],
+        "independent_return_replay": true,
+        "line": 990,
+        "origin": [
+          7126,
+          7,
+          9
+        ],
+        "seed": [
+          7126,
+          7,
+          8
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          12,
+          9
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7127,
+          5,
+          11
+        ],
+        "independent_return_replay": true,
+        "line": 991,
+        "origin": [
+          7109,
+          4,
+          8
+        ],
+        "seed": [
+          7109,
+          4,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7127,
+          5,
+          10
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          4,
+          8
+        ],
+        "independent_return_replay": true,
+        "line": 992,
+        "origin": [
+          7127,
+          5,
+          11
+        ],
+        "seed": [
+          7127,
+          5,
+          10
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          4,
+          9
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7127,
+          6,
+          11
+        ],
+        "independent_return_replay": true,
+        "line": 993,
+        "origin": [
+          7109,
+          5,
+          8
+        ],
+        "seed": [
+          7109,
+          5,
+          9
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7127,
+          6,
+          10
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          7109,
+          5,
+          8
+        ],
+        "independent_return_replay": true,
+        "line": 994,
+        "origin": [
+          7127,
+          6,
+          11
+        ],
+        "seed": [
+          7127,
+          6,
+          10
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          7109,
+          5,
+          9
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          3016,
+          0,
+          50
+        ],
+        "independent_return_replay": true,
+        "line": 1296,
+        "origin": [
+          3015,
+          28,
+          5
+        ],
+        "seed": [
+          3015,
+          27,
+          5
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          3016,
+          1,
+          50
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          3015,
+          28,
+          5
+        ],
+        "independent_return_replay": true,
+        "line": 1297,
+        "origin": [
+          3016,
+          0,
+          50
+        ],
+        "seed": [
+          3016,
+          1,
+          50
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          3015,
+          27,
+          5
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          3016,
+          0,
+          51
+        ],
+        "independent_return_replay": true,
+        "line": 1298,
+        "origin": [
+          3015,
+          28,
+          6
+        ],
+        "seed": [
+          3015,
+          27,
+          6
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          3016,
+          1,
+          51
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          3015,
+          28,
+          6
+        ],
+        "independent_return_replay": true,
+        "line": 1299,
+        "origin": [
+          3016,
+          0,
+          51
+        ],
+        "seed": [
+          3016,
+          1,
+          51
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          3015,
+          27,
+          6
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60064,
+          57,
+          19
+        ],
+        "independent_return_replay": true,
+        "line": 1423,
+        "origin": [
+          60063,
+          0,
+          28
+        ],
+        "seed": [
+          60063,
+          1,
+          28
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60064,
+          56,
+          19
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60063,
+          0,
+          28
+        ],
+        "independent_return_replay": true,
+        "line": 1424,
+        "origin": [
+          60064,
+          57,
+          19
+        ],
+        "seed": [
+          60064,
+          56,
+          19
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60063,
+          1,
+          28
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60064,
+          57,
+          20
+        ],
+        "independent_return_replay": true,
+        "line": 1425,
+        "origin": [
+          60063,
+          0,
+          29
+        ],
+        "seed": [
+          60063,
+          1,
+          29
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60064,
+          56,
+          20
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60063,
+          0,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 1426,
+        "origin": [
+          60064,
+          57,
+          20
+        ],
+        "seed": [
+          60064,
+          56,
+          20
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60063,
+          1,
+          29
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          93,
+          51
+        ],
+        "independent_return_replay": true,
+        "line": 1431,
+        "origin": [
+          60066,
+          41,
+          35
+        ],
+        "seed": [
+          60066,
+          42,
+          35
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          94,
+          51
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          41,
+          35
+        ],
+        "independent_return_replay": true,
+        "line": 1432,
+        "origin": [
+          60067,
+          93,
+          51
+        ],
+        "seed": [
+          60067,
+          94,
+          51
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          42,
+          35
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          104,
+          50
+        ],
+        "independent_return_replay": true,
+        "line": 1433,
+        "origin": [
+          60066,
+          51,
+          36
+        ],
+        "seed": [
+          60066,
+          52,
+          36
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          104,
+          51
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          51,
+          36
+        ],
+        "independent_return_replay": true,
+        "line": 1434,
+        "origin": [
+          60067,
+          104,
+          50
+        ],
+        "seed": [
+          60067,
+          104,
+          51
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          52,
+          36
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          93,
+          38
+        ],
+        "independent_return_replay": true,
+        "line": 1435,
+        "origin": [
+          60066,
+          41,
+          29
+        ],
+        "seed": [
+          60066,
+          42,
+          29
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          94,
+          38
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          41,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 1436,
+        "origin": [
+          60067,
+          93,
+          38
+        ],
+        "seed": [
+          60067,
+          94,
+          38
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          42,
+          29
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          103,
+          36
+        ],
+        "independent_return_replay": true,
+        "line": 1437,
+        "origin": [
+          60066,
+          51,
+          29
+        ],
+        "seed": [
+          60066,
+          52,
+          29
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          104,
+          36
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          51,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 1438,
+        "origin": [
+          60067,
+          103,
+          36
+        ],
+        "seed": [
+          60067,
+          104,
+          36
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          52,
+          29
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          45,
+          23
+        ],
+        "independent_return_replay": true,
+        "line": 1439,
+        "origin": [
+          60066,
+          30,
+          7
+        ],
+        "seed": [
+          60066,
+          31,
+          7
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          46,
+          23
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          30,
+          7
+        ],
+        "independent_return_replay": true,
+        "line": 1440,
+        "origin": [
+          60067,
+          45,
+          23
+        ],
+        "seed": [
+          60067,
+          46,
+          23
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          31,
+          7
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          56,
+          23
+        ],
+        "independent_return_replay": true,
+        "line": 1441,
+        "origin": [
+          60066,
+          37,
+          7
+        ],
+        "seed": [
+          60066,
+          38,
+          7
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          57,
+          23
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          37,
+          7
+        ],
+        "independent_return_replay": true,
+        "line": 1442,
+        "origin": [
+          60067,
+          56,
+          23
+        ],
+        "seed": [
+          60067,
+          57,
+          23
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          38,
+          7
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          45,
+          34
+        ],
+        "independent_return_replay": true,
+        "line": 1443,
+        "origin": [
+          60066,
+          30,
+          17
+        ],
+        "seed": [
+          60066,
+          31,
+          17
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          46,
+          34
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          30,
+          17
+        ],
+        "independent_return_replay": true,
+        "line": 1444,
+        "origin": [
+          60067,
+          45,
+          34
+        ],
+        "seed": [
+          60067,
+          46,
+          34
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          31,
+          17
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          56,
+          33
+        ],
+        "independent_return_replay": true,
+        "line": 1445,
+        "origin": [
+          60066,
+          37,
+          17
+        ],
+        "seed": [
+          60066,
+          38,
+          17
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          57,
+          33
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          37,
+          17
+        ],
+        "independent_return_replay": true,
+        "line": 1446,
+        "origin": [
+          60067,
+          56,
+          33
+        ],
+        "seed": [
+          60067,
+          57,
+          33
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          38,
+          17
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          29,
+          48
+        ],
+        "independent_return_replay": true,
+        "line": 1447,
+        "origin": [
+          60066,
+          8,
+          29
+        ],
+        "seed": [
+          60066,
+          9,
+          29
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          30,
+          48
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          8,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 1448,
+        "origin": [
+          60067,
+          29,
+          48
+        ],
+        "seed": [
+          60067,
+          30,
+          48
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          9,
+          29
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          27,
+          60
+        ],
+        "independent_return_replay": true,
+        "line": 1449,
+        "origin": [
+          60066,
+          8,
+          35
+        ],
+        "seed": [
+          60066,
+          9,
+          35
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          28,
+          60
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          8,
+          35
+        ],
+        "independent_return_replay": true,
+        "line": 1450,
+        "origin": [
+          60067,
+          27,
+          60
+        ],
+        "seed": [
+          60067,
+          28,
+          60
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          9,
+          35
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          40,
+          49
+        ],
+        "independent_return_replay": true,
+        "line": 1451,
+        "origin": [
+          60066,
+          19,
+          29
+        ],
+        "seed": [
+          60066,
+          20,
+          29
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          41,
+          49
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          19,
+          29
+        ],
+        "independent_return_replay": true,
+        "line": 1452,
+        "origin": [
+          60067,
+          40,
+          49
+        ],
+        "seed": [
+          60067,
+          41,
+          49
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          20,
+          29
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60067,
+          39,
+          60
+        ],
+        "independent_return_replay": true,
+        "line": 1453,
+        "origin": [
+          60066,
+          19,
+          35
+        ],
+        "seed": [
+          60066,
+          20,
+          35
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60067,
+          40,
+          60
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          60066,
+          19,
+          35
+        ],
+        "independent_return_replay": true,
+        "line": 1454,
+        "origin": [
+          60067,
+          39,
+          60
+        ],
+        "seed": [
+          60067,
+          40,
+          60
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          60066,
+          20,
+          35
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          8030,
+          38,
+          26
+        ],
+        "independent_return_replay": true,
+        "line": 1791,
+        "origin": [
+          8038,
+          10,
+          19
+        ],
+        "seed": [
+          8038,
+          10,
+          18
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          8030,
+          38,
+          27
+        ],
+        "temporary_save_reopened": true
+      },
+      {
+        "destination": [
+          8038,
+          10,
+          19
+        ],
+        "independent_return_replay": true,
+        "line": 1792,
+        "origin": [
+          8030,
+          38,
+          26
+        ],
+        "seed": [
+          8030,
+          38,
+          27
+        ],
+        "status": "ISOLATED_ROUNDTRIP",
+        "step_off": [
+          8038,
+          10,
+          18
+        ],
+        "temporary_save_reopened": true
+      }
+    ],
+    "schema": "stoneage.map-world.48-pair-runtime.r1",
+    "synthetic_test_origins": true,
+    "temporary_save_reopens": 192,
+    "temporary_saves_only": true
+  }
+}
