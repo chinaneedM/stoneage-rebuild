@@ -1,11 +1,22 @@
+# 2026-12-22 当前生效｜NPC全量还原
+
+用户2026-12-21明确：全地图还原→NPC全量还原→任务；NPC验收前QUEST_STORY锁定。地图1067/1067私人联合资源及画面验收通过、#1182八项CI合入，地图阶段冻结caad1a60，PET冻结ccbd19b6，装备商店冻结e66dbcac。用户在明确接续NPC后回复继续，本门禁合入后CHARACTER_NPC唯一活动，主仓唯一写者。历史NPC首版6a7fa87c重启，优先按地图/原服务端NPC位置、模板、图号、方向、原对白及功能批量盘点并接入同一运行栈；先真实可见、可接近、可交谈，后细节。不虚构人物/对白/任务，不启动任务或战斗。原版PC唯一，原UI优先。见[阶段切换](continuity/STONEAGE-CHARACTER-NPC-FULL-REACTIVATION-20261222.md)。
+
+地图147双布局、未证入口/通行、跨版本及原生行为、用户本机与冻结Windows完整私人联合验收留待最终整体验收；不宣称地图或游戏最终完成，不重复已验资源。PET及装备冻结，任务保持锁定。专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，WORK按R3，CHAT核远端；版权及存档门禁不变。
+
+<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+
+## 前一地图全量扩展活动入口（历史）
+
 # 2026-12-17 当前生效｜全地图扩展
 
 用户2026-12-21明确纠正：全地图还原→NPC全量还原→任务；NPC是任务领取、提交的前置门禁。MAP_WORLD唯一活动，主仓唯一写者；PET冻结ccbd19b6，NPC冻结6a7fa87c，装备商店首版冻结e66dbcac；四村历史检查点15cd0d70保留。当前不切换模块；地图验收后仅可激活CHARACTER_NPC，NPC验收前QUEST_STORY锁定。装备商店既有首版冻结不变。见[阶段切换](continuity/STONEAGE-MAP-WORLD-EXPANSION-REACTIVATION-20261217.md)。
 
 同一游戏入口/R2存档，盘点实际拓扑，批量接入全部有据地图及传送，补缺图、碰撞及通行；观察资料不等于可运行。原版PC唯一、原UI优先、版权及版本门禁不变；不造地图连线，旧R1只读。专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，WORK按R3，CHAT核远端；保留历史及回退，不宣称完整或实机验收。
 
-<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
-<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+<!-- HISTORICAL-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- HISTORICAL-ENTRY-END -->
 
 ## 前一装备商店活动入口（历史）
 
