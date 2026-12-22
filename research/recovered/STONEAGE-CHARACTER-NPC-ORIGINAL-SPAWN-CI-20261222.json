@@ -1,0 +1,43 @@
+{
+  "schema": "stoneage.character-npc.original-spawn-ci-receipt.r1",
+  "source_commit": "bbbd8453bd19607d19674ca93fb7329189aaa283",
+  "source_tree": "db3ad1880939f0afda76b528b0736b396e87d5a3",
+  "merged_commit": "97c38712f2343343e7c3a3ba136987645de0dcc0",
+  "run_id": 50990155039,
+  "job_id": 157418550799,
+  "checks_passed": 5,
+  "artifact": {
+    "id": 17517398770,
+    "zip_bytes": 259720,
+    "zip_sha256": "6ea2b06a20ea1dfa013d8521156d132b476883519d491b892b42b76a166f4253",
+    "report_bytes": 1885351,
+    "report_sha256": "edf1426e769da0cb3f1158988b198d2b19d827562ecf287af7004d47ec76ac10",
+    "independent_local_report_readback": true
+  },
+  "result": {
+    "source_files_verified": 2205,
+    "source_blocks_verified": 4985,
+    "magic_create_files": 187,
+    "magic_template_files": 49,
+    "template_blocks": 131,
+    "template_duplicate_names": 8,
+    "original_numeric_dir_matches": 2155,
+    "structural_candidates": 1789,
+    "structural_candidate_floors": 393,
+    "structural_candidate_graphics": 215,
+    "npc_enemy": 251,
+    "other_function": 1538,
+    "held_blocks": 3196,
+    "overlap_points": 10,
+    "actual_native_loader_order_verified": false,
+    "npc_instances_created": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false
+  },
+  "private_adrn_crosscheck": {
+    "unique_static_aliases": 133,
+    "source_candidate_rows": 1327,
+    "missing_static_aliases": 82,
+    "strict_original_pixels_verified": false
+  }
+}
