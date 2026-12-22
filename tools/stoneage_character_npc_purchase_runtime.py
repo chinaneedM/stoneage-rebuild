@@ -16,7 +16,11 @@ from tools.stoneage_map_world_shop import CARRIED_SLOTS
 ALLOWED={"itemlist","buy_rate","sell_rate","limititemno","limititemtype",
          "buy_main","buy_msg","sell_main","sell_msg","main_msg","other_msg",
          "hint_msg","what_msg","level_msg","realy_msg","exrealy_msg",
-         "itemfull_msg","stone_msg","special_item","special_rate"}
+         "itemfull_msg","stone_msg","special_item","special_rate","sellonly_msg"}
+
+def unknown_argument_keys(raw):
+    try:return sorted(set(arg_fields(raw))-ALLOWED)
+    except (ValueError,UnicodeError):return []
 
 def qualify_buy(raw,items):
     if any(marker in raw for marker in (b"LIMITSHOP",b"EVENT",b"EXPRESS")):

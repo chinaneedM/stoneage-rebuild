@@ -7,8 +7,9 @@ class PurchaseRuntimeTests(unittest.TestCase):
         raw=b"ItemList: 42\nbuy_msg:buy\nbuy_rate:1.5"
         items=[dict(item_id=42,status="DEFINED")]
         self.assertEqual(qualify_buy(raw,items),(1.5,"ordinary"))
-        for suffix in (b"\nCostFame:1",b"\nChangeItemCost:1",b"\n#EVENT",b"\nUnknown:1",b"\nsellonly_msg:x"):
+        for suffix in (b"\nCostFame:1",b"\nChangeItemCost:1",b"\n#EVENT",b"\nUnknown:1"):
             self.assertIsNone(qualify_buy(raw+suffix,items)[0])
+        self.assertEqual(qualify_buy(raw+b"\nsellonly_msg:x",items),(1.5,"ordinary"))
         self.assertIsNone(qualify_buy(raw,items*2)[0])
         self.assertIsNone(qualify_buy(raw,[dict(item_id=42,status="MISSING")])[0])
     def test_no_init_callback_and_no_undefined_price(self):

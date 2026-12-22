@@ -52,9 +52,9 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
     require((len(raw),digest(raw))==EXPECTED["data/itemset.txt"],"configured item table identity")
     table=parse_table(raw)
     from tools.stoneage_preserved_item_shop_r44 import parse_items
-    from tools.stoneage_character_npc_purchase_runtime import offers_for
+    from tools.stoneage_character_npc_purchase_runtime import offers_for,unknown_argument_keys
     full_items,_=parse_items(raw)
-    buy_counts=Counter()
+    buy_counts=Counter();unknown_keys=Counter()
     require(len(table)==13254 and sum(not x["marked"] for x in table.values())==13252,"original table extent")
     index=read(next(iter(PINS)));source=indexed(index["create_rows"])
     files={x[0]:x for x in index["source_files"]}
@@ -96,6 +96,7 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
         offers,reason=offers_for(shops[key],argraw,full_items,argsha)
         shops[key]["ordinary_offers"]=offers
         buy_counts[reason]+=1
+        if reason=="unknown_or_special_fields":unknown_keys.update(unknown_argument_keys(argraw))
         manifest.append([ref,ordinal,floor,arg,argsha,tokens,slots])
     checksum=digest(json.dumps(sorted(manifest),separators=(",",":"),ensure_ascii=True).encode())
     require(counts=={"stock":183,"no_list":29,"DEFINED":2120,"MISSING":21,"defined_over33":2} and
@@ -107,6 +108,7 @@ def load_shops(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
                       ordinary_candidate_shops=sum(bool(v['ordinary_offers']) for v in shops.values()),
                       ordinary_candidate_offers=sum(len(v['ordinary_offers']) for v in shops.values()),
                       ordinary_candidate_dispositions=dict(buy_counts),
+                      unknown_purchase_argument_keys=dict(unknown_keys.most_common(32)),
                       user_save_modified=False,quest_unlocked=False)
 
 def shop_tag(key):return "npc_shop_"+reference_tag(key)
