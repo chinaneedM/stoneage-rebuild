@@ -3,6 +3,9 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'research/recovered/STONEAGE-MAP-WORLD-1209-SOURCE-CI-20261222.json'
+      - 'tools/stoneage_map_world_1209_source.py'
+      - 'tests/test_stoneage_map_world_1209_source.py'
       - 'tools/stoneage_map_world_10202_counter_audit.py'
       - 'tests/test_stoneage_map_world_10202_counter_audit.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-10202-COUNTER-AUDIT-R3-20261222.json'
@@ -34,7 +37,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3
-      - run: python -m unittest tests.test_stoneage_map_world_priority_warpman tests.test_stoneage_map_world_10202_access tests.test_stoneage_map_world_10202_counter_audit
+      - run: python -m unittest tests.test_stoneage_map_world_priority_warpman tests.test_stoneage_map_world_10202_access tests.test_stoneage_map_world_10202_counter_audit tests.test_stoneage_map_world_1209_source
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar xvfb xauth binutils
       - name: Recover verified preservation bundle
@@ -108,3 +111,28 @@ jobs:
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
           python -m tools.stoneage_map_world_10202_access_walk --roundtrips --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"
+
+      - name: Compare 1209 later source layout and preserved collision endpoints
+        run: |
+          set -euo pipefail
+          BASE=https://raw.githubusercontent.com/gavinlinasd/StoneAge/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/data/map
+          curl --fail --location --retry 3 --max-time 120 "$BASE/mapwarp.txt" -o /tmp/sa25/later-mapwarp.txt
+          curl --fail --location --retry 3 --max-time 120 "$BASE/sainasu/kuruku/1209" -o /tmp/sa25/later-1209
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
+          M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
+          A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
+          test -n "$D"; test -n "$N"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
+          python -m tools.stoneage_map_world_1209_source --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --later-mapwarp /tmp/sa25/later-mapwarp.txt --later-layout /tmp/sa25/later-1209 | tee "$RUNNER_TEMP/map1209.json"
+          python - "$RUNNER_TEMP/map1209.json" <<'PY_CHECK_1209'
+          import json, sys
+          from hashlib import sha256
+          from pathlib import Path
+          prior = json.loads(Path("research/recovered/STONEAGE-MAP-WORLD-1209-SOURCE-CI-20261222.json").read_bytes())
+          raw = Path(sys.argv[1]).read_bytes().rstrip(b"\n")
+          if json.loads(raw) != prior["result"] or sha256(raw).hexdigest() != prior["raw_json_sha256"]:
+              raise ValueError("1209 source replay differs from retained receipt")
+          print("Verified complete 1209 source result and raw JSON SHA-256")
+          PY_CHECK_1209
