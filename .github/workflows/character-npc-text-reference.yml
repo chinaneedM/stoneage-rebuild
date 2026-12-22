@@ -94,3 +94,4 @@ jobs:
           test -n "$N"
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N"
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N" --expanded
+          python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N" --expanded --boards

@@ -280,7 +280,7 @@ def main():
             from tools.stoneage_character_npc_visual_layer import NpcVisualPack
             npc_visuals=NpcVisualPack(a.npc_visual_pack)
             from tools.stoneage_character_npc_text_reference import load_texts
-            npc_visuals.texts,_=load_texts(a.npc_dir,npc_visuals.rows,expanded=a.npc_fixed_reference)
+            npc_visuals.texts,_=load_texts(a.npc_dir,npc_visuals.rows,expanded=a.npc_fixed_reference,boards=a.npc_fixed_reference)
             if a.npc_live_reference:
                 from tools.stoneage_character_npc_live_visual import bind
                 bind(npc_visuals,a.npc_dir,a.server_map_root,lambda:facade.coordinator.occupancy_registry)
