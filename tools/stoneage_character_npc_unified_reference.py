@@ -704,7 +704,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     app._paid_return_dialogue(npc_key=key)
                     require(not confirmation.called and app.session is far and not app.dirty,"nonadjacent return denied")
                 warp_far+=1
-                stale=return_fixture(FEE);gate=pack.live_gate;obj=gate.additions.get(key)
+                warp_stale_session=return_fixture(FEE);gate=pack.live_gate;obj=gate.additions.get(key)
                 if obj is None:obj=expected_object(gate.seeds[key])
                 live_registry=facade.coordinator.occupancy_registry
                 def remove_during_return(*_args,**_kwargs):
@@ -712,7 +712,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 try:
                     with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_return),patch.object(app,"render") as render:
                         app._paid_return_dialogue(npc_key=key)
-                        require(not render.called and app.session is stale and not app.dirty,"stale paid return denied")
+                        require(not render.called and app.session is warp_stale_session and not app.dirty,"stale paid return denied")
                 finally:live_registry.upsert(obj)
                 warp_stale+=1
             require(warp_done==warp_cancelled==warp_short==warp_stale==warp_far==len(paid_routes),"paid return acceptance extent")
@@ -720,6 +720,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             root.update_idletasks()
         finally:
             root.destroy()
+        require(type(stale) is int and stale==24 and type(held) is int and held==42,
+                "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
