@@ -1,0 +1,38 @@
+{
+  "schema": "stoneage.character-npc.fixed-occupancy-ci-receipt.r1",
+  "source_commit": "ca86131274aac73c3bb4ef1301432ced8e66f697",
+  "source_tree": "f99b01d930980b98d6a6164f6d7a8d7a05cfd8ef",
+  "merged_commit": "56467d96924250d425f37fb438035f482398d224",
+  "run_id": 50996318115,
+  "job_id": 157438559593,
+  "checks_passed": 5,
+  "artifact": {
+    "id": 17520736515,
+    "zip_bytes": 20034,
+    "zip_sha256": "927712c1051a3beb69b0c0463f1741e87dbfd8d7d9fa12ce81eb25ebcb270300",
+    "report_bytes": 87413,
+    "report_sha256": "2bb6244b6fe2a8f53dea3c060d765a04a2aec9629ef06f214e02706487ffa1e4",
+    "independent_local_report_readback": true,
+    "partition_sha256": "84100b825df479eced128e607a303d3c06ea941fdd8231bce37d28ce5a556a15"
+  },
+  "result": {
+    "requested": 380,
+    "qualified": 374,
+    "qualified_floors": 63,
+    "held": 6,
+    "reason_counts": {
+      "ACTIVE_WARP_CELL": 2,
+      "NO_QUALIFIED_NEIGHBOR_ENTRY": 2,
+      "RESERVED_EXISTING_REFERENCE_OR_BIRTH": 2,
+      "QUALIFIED_TEMPORARY_ADDITION": 374
+    },
+    "all_qualified_overable": true,
+    "baseline_objects": 3854,
+    "temporary_live_objects": 4228,
+    "actual_unique_occupancy_reads": 1496,
+    "actual_birth_and_save_round_trips": 4,
+    "production_admission": false,
+    "user_save_modified": false,
+    "quest_unlocked": false
+  }
+}

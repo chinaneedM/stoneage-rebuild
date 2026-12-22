@@ -47,6 +47,15 @@ def expansion_saves():
     return default_saves().with_name("map-expansion-1067-r2")
 
 
+def fixed_npc_saves():
+    return default_saves().with_name("npc-fixed-1067-r1")
+
+
+def overlapping_paths(a,b):
+    a,b=Path(a).resolve(),Path(b).resolve()
+    return a.is_relative_to(b) or b.is_relative_to(a)
+
+
 def resolve_expansion_arguments(a,bundle):
     if not getattr(a,"expansion_1067",False):
         return
@@ -70,15 +79,17 @@ def configure_expansion(a):
             raise ValueError("1067隔离模式需要本地原始RAR及两份可信扩展资源ZIP")
         if a.saves is not None or a.priority_ingress is True:
             raise ValueError("1067隔离模式固定独立存档，不混用正式入口选项")
-        a.saves=expansion_saves()
-        if a.saves.resolve().is_relative_to(default_saves().resolve()) or default_saves().resolve().is_relative_to(a.saves.resolve()):
+        fixed=bool(getattr(a,"npc_fixed_reference",False))
+        a.saves=fixed_npc_saves() if fixed else expansion_saves()
+        other=expansion_saves() if fixed else fixed_npc_saves()
+        if overlapping_paths(a.saves,default_saves()) or overlapping_paths(a.saves,other):
             raise ValueError("隔离存档目录与正式目录重叠")
         a.priority_ingress=False
     else:
         if any(p is not None for p in resources):
             raise ValueError("扩展资源须显式指定 --expansion-1067")
         a.saves=a.saves or default_saves()
-        if Path(a.saves).resolve().is_relative_to(expansion_saves().resolve()) or expansion_saves().resolve().is_relative_to(Path(a.saves).resolve()):
+        if overlapping_paths(a.saves,expansion_saves()) or overlapping_paths(a.saves,fixed_npc_saves()):
             raise ValueError("正式存档目录与隔离目录重叠")
         if a.priority_ingress is None:a.priority_ingress=True
     return selected
@@ -222,6 +233,7 @@ def main():
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--npc-visual-pack",type=Path,help="optional private exact NPC visual reference pack; expansion only")
     p.add_argument("--npc-live-reference",action="store_true",help="bind original visual references to exact existing live objects; requires private pack")
+    p.add_argument("--npc-fixed-reference",action="store_true",help="add 374 qualified fixed references; independent NPC save directory")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
@@ -242,6 +254,8 @@ def main():
         bundle=a.bundle or default_bundle()
         resolve_expansion_arguments(a,bundle)
         isolated=configure_expansion(a)
+        if a.npc_fixed_reference and not (isolated and a.npc_live_reference and a.npc_visual_pack is not None):
+            raise ValueError("NPC新增占位模式须同时指定1067隔离、实体绑定及私人原图包")
         if a.npc_live_reference and a.npc_visual_pack is None:
             raise ValueError("NPC实体绑定需要完整私人原图包")
         if a.npc_visual_pack is not None and not isolated:
@@ -270,11 +284,14 @@ def main():
             if a.npc_live_reference:
                 from tools.stoneage_character_npc_live_visual import bind
                 bind(npc_visuals,a.npc_dir,a.server_map_root,lambda:facade.coordinator.occupancy_registry)
+                if a.npc_fixed_reference:
+                    from tools.stoneage_character_npc_fixed_live import attach
+                    attach(facade,npc_visuals)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
         if isolated:
-            root.title("石器时代 · 1067地图隔离候选 R2"+(" · NPC原图参考" if npc_visuals is not None else ""))
+            root.title("石器时代 · 1067地图隔离候选 R2"+(" · NPC独立占位" if a.npc_fixed_reference else " · NPC原图参考" if npc_visuals is not None else ""))
             app.legacy_button.configure(state="disabled")
         root.deiconify()
         root.mainloop()
