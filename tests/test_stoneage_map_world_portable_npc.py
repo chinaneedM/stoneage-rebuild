@@ -14,5 +14,17 @@ class NPCIncrementTests(unittest.TestCase):
             with zipfile.ZipFile(p,"w") as z:z.writestr("unexpected","not source")
             with self.assertRaises(ValueError):report_input(p)
     def test_metadata(self):
-        self.assertEqual(len(metadata_files()),7)
+        import os
+        original=Path.cwd()
+        expected=metadata_files()
+        self.assertEqual(len(expected),7)
+        with TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                self.assertEqual(metadata_files(),expected)
+                from tools.stoneage_map_world_regional_transport_frontier import WARP,pinned_json
+                self.assertTrue(WARP.is_absolute())
+                self.assertEqual(len(pinned_json(WARP)["source_create_references"]),202)
+            finally:
+                os.chdir(original)
 if __name__=="__main__":unittest.main()
