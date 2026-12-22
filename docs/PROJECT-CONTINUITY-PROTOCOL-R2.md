@@ -2,7 +2,7 @@
 
 用户2026-12-21明确：全地图还原→NPC全量还原→任务；NPC验收前QUEST_STORY锁定。地图1067/1067私人联合资源及画面验收通过、#1182八项CI合入，地图阶段冻结caad1a60，PET冻结ccbd19b6，装备商店冻结e66dbcac。用户在明确接续NPC后回复继续，本门禁合入后CHARACTER_NPC唯一活动，主仓唯一写者。历史NPC首版6a7fa87c重启，优先按地图/原服务端NPC位置、模板、图号、方向、原对白及功能批量盘点并接入同一运行栈；先真实可见、可接近、可交谈，后细节。不虚构人物/对白/任务，不启动任务或战斗。原版PC唯一，原UI优先。见[阶段切换](continuity/STONEAGE-CHARACTER-NPC-FULL-REACTIVATION-20261222.md)。
 
-地图147双布局、未证入口/通行、跨版本及原生行为、用户本机与冻结Windows完整私人联合验收留待最终整体验收；不宣称地图或游戏最终完成，不重复已验资源。PET及装备冻结，任务保持锁定。专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，WORK按R3，CHAT核远端；版权及存档门禁不变。
+地图147双布局、未证入口/通行、跨版本及原生行为、用户本机与冻结Windows完整私人联合验收留待最终整体验收；不宣称地图或游戏最终完成，不重复已验资源。PET及装备冻结，任务保持锁定。专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，WORK按R3，CHAT核远端；版权及存档门禁不变。保留历史与回退检查点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

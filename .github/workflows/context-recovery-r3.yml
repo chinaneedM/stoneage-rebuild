@@ -26,7 +26,7 @@ jobs:
       - name: Verify active restoration scope at exact HEAD
         run: |
           python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope restoration > "$RUNNER_TEMP/stone-restoration.json"
-          python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; r=json.load(open(sys.argv[2])); assert g["mode"]=="RESTORATION_ALLOWED" and g["restoration_allowed"] is True and g["requested_scope"]=="governance"; assert r["work_gate"]["restoration_allowed"] is True and r["work_gate"]["requested_scope"]=="restoration" and r["verification"]["npc_locked"] is True and r["verification"]["pet_writer"]=="chinaneedM/stoneage-pet" and r["verification"]["active_module"]=="MAP_WORLD" and r["verification"]["active_writer"]=="chinaneedM/stoneage-rebuild"' "$RUNNER_TEMP/stone-startup.json" "$RUNNER_TEMP/stone-restoration.json"
+          python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; r=json.load(open(sys.argv[2])); assert g["mode"]=="RESTORATION_ALLOWED" and g["restoration_allowed"] is True and g["requested_scope"]=="governance"; assert r["work_gate"]["restoration_allowed"] is True and r["work_gate"]["requested_scope"]=="restoration" and r["verification"]["npc_locked"] is False and r["verification"]["pet_writer"]=="chinaneedM/stoneage-pet" and r["verification"]["active_module"]=="CHARACTER_NPC" and r["verification"]["active_writer"]=="chinaneedM/stoneage-rebuild"' "$RUNNER_TEMP/stone-startup.json" "$RUNNER_TEMP/stone-restoration.json"
       - name: Verify live PET origin, tree and pin ancestry with the bounded startup
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

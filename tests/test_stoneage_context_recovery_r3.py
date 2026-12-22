@@ -144,6 +144,7 @@ class Recovery(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         lock = json.loads((root / r.LOCK).read_text(encoding="utf-8"))
         lock["active_module_transition"]=lock["prior_item_module_transition_20261215"]
+        lock["npc_locked"]=True
         stage = lock["active_module_transition"]
         self.assertEqual(r.module_authority(lock),
                          ("ITEM_EQUIPMENT_SHOP", r.MAIN, r.pin(stage["pet_checkpoint"], r.PET)))
@@ -177,6 +178,8 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root=Path(__file__).resolve().parents[1]
         lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        lock["active_module_transition"]=lock["prior_map_world_expansion_transition_20261217"]
+        lock["npc_locked"]=True
         stage=lock["active_module_transition"]
         self.assertEqual(r.module_authority(lock),("MAP_WORLD",r.MAIN,r.pin(stage["pet_checkpoint"],r.PET)))
         for key,value in (("owner_authorization_kind",""),("quest_locked",False),
@@ -191,6 +194,26 @@ class Recovery(unittest.TestCase):
         del bad["prior_item_module_transition_20261215"]
         with self.assertRaises(ValueError):
             r.module_authority(bad)
+
+    def test_full_npc_reactivation_preserves_map_scope_and_quest_lock(self):
+        from copy import deepcopy
+        root=Path(__file__).resolve().parents[1]
+        lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        stage=lock["active_module_transition"]
+        self.assertEqual(r.module_authority(lock),("CHARACTER_NPC",r.MAIN,r.pin(stage["pet_checkpoint"],r.PET)))
+        for field,bad in (("quest_locked",False),("quest_requires_npc_acceptance",False),
+                          ("full_1067_joint_private_acceptance",False),("source_qualified_maps",1068),
+                          ("actual_all_map_walkability_verified",True),("map_complete",True),
+                          ("npc_complete",True),("item_complete",True),("held_map_147_default_selected",True),
+                          ("current_private_windows_joint_verified",True),("user_local_latest_launch_verified",True),
+                          ("prepared_review_commit","0"*40),("map_resource_receipt","wrong.json")):
+            mutated=deepcopy(lock);mutated["active_module_transition"][field]=bad
+            with self.subTest(field=field),self.assertRaises(ValueError):r.module_authority(mutated)
+        for key in ("map_checkpoint","npc_checkpoint","item_checkpoint","pet_checkpoint"):
+            mutated=deepcopy(lock);mutated["active_module_transition"][key]["commit"]="0"*40
+            with self.subTest(key=key),self.assertRaises(ValueError):r.module_authority(mutated)
+        mutated=deepcopy(lock);del mutated["prior_map_world_expansion_transition_20261217"]
+        with self.assertRaises(ValueError):r.module_authority(mutated)
 
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:

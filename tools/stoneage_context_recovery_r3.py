@@ -123,7 +123,35 @@ def module_authority(lock):
         pin(prepared["map_checkpoint"], MAIN)
         require(pin(prepared["pet_checkpoint"], PET) == pin(stage["pet_checkpoint"], PET),
                 "prepared stage PET checkpoint differs")
-    if module in ("CHARACTER_NPC", "ITEM_EQUIPMENT_SHOP"):
+    full_npc = (module == "CHARACTER_NPC" and
+                stage.get("owner_authorization_kind") == "EXPLICIT_OWNER_SEQUENCE_AND_CONTEXTUAL_CONTINUE")
+    if full_npc:
+        prior=lock.get("prior_map_world_expansion_transition_20261217")
+        require(prior is not None and prior["active_module"]=="MAP_WORLD" and
+                prior["map_expansion"] is True and bool(stage["owner_authorization"]) and
+                stage["map_stage_resource_acceptance"] is True and
+                stage["full_1067_joint_private_acceptance"] is True and
+                stage["source_qualified_maps"]==1067 and
+                stage["map_resource_receipt"]=="research/recovered/STONEAGE-MAP-WORLD-1067-OWNER-JOINT-ACCEPTANCE-20261222.json" and
+                stage["quest_locked"] is True and stage["quest_requires_npc_acceptance"] is True and
+                stage["map_expansion"] is False and stage["map_complete"] is False and
+                stage["npc_complete"] is False and stage["item_complete"] is False and
+                stage["actual_all_map_walkability_verified"] is False and
+                stage["held_map_147_default_selected"] is False and
+                stage["current_private_windows_joint_verified"] is False and
+                stage["user_local_latest_launch_verified"] is False and
+                stage["map_checkpoint"]["status"]=="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE" and
+                stage["npc_checkpoint"]["status"]=="HISTORICAL_FIRST_STAGE_CHECKPOINT_REOPENED" and
+                pin(stage["pet_checkpoint"],PET)==pin(prior["pet_checkpoint"],PET) and
+                pin(stage["npc_checkpoint"],MAIN)==pin(prior["npc_checkpoint"],MAIN) and
+                stage["item_checkpoint"]==prior["item_checkpoint"],
+                "full NPC activation lacks accepted map-stage scope or promotes final acceptance")
+        pin(stage["map_checkpoint"],MAIN)
+        require(stage["map_checkpoint"]["commit"]==sha(stage["prepared_review_commit"]) and
+                stage["map_checkpoint"]["tree"]==sha(stage["prepared_review_tree"]),
+                "full NPC map checkpoint differs")
+        module_authority(dict(lock,active_module_transition=prior,npc_locked=True))
+    elif module in ("CHARACTER_NPC", "ITEM_EQUIPMENT_SHOP"):
         require(prepared is not None and
                 stage["owner_authorization_kind"] == "CONTEXTUAL_CONTINUE_AFTER_STAGE_PROPOSAL" and
                 bool(stage["owner_authorization"]) and
@@ -175,7 +203,7 @@ def module_authority(lock):
                 "map expansion item checkpoint differs")
         # Validate the historical transition using the original strict gate.
         module_authority(dict(lock,active_module_transition=prior))
-    else:
+    elif not full_npc:
         require(item_review is None, "item stage review cannot change active module")
     checkpoint = stage["pet_checkpoint"]
     require(checkpoint["status"] == "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED",
@@ -196,6 +224,16 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
     pp = pin(lock["pet"], PET)
     ap = pin(lock["assets"], ASSETS)
     module, writer, frozen_pet = module_authority(lock)
+    stage=lock.get("active_module_transition",{})
+    if module=="CHARACTER_NPC" and stage.get("full_1067_joint_private_acceptance") is True:
+        evidence=json.loads(git(root,"cat-file","blob",blob(root,head,stage["map_resource_receipt"])))
+        report=evidence["report"]
+        require(evidence["schema"]=="stoneage.map-world.1067-owner-joint-acceptance-receipt.r1" and
+                report["requested_floor_count"]==report["passed_floor_count"]==1067 and
+                report["failed_floor_count"]==0 and report["all_canonical_floors_sampled"] is True and
+                report["all_floor_walkability_verified"] is False and report["held_147_default_selected"] is False and
+                report["player_state_or_saves_modified"] is False,
+                "full NPC activation map acceptance receipt mismatch")
     result = {"schema": "STONEAGE-R3-GOVERNANCE-RECOVERY-V1",
               "head": head, "tree": t, "bindings": bindings,
               "archive_bytes": archive_size, "archive_identity": "PASS",
