@@ -1,0 +1,591 @@
+{
+  "control": {
+    "checkpoints": 4,
+    "command_sha256": "6370dee8e4838056498b997ac43d81984c99c5b1ae82e8ed51ce298a76eb41c0",
+    "steps": 68
+  },
+  "gates_activated": false,
+  "new_active_edges": 0,
+  "observations": [
+    {
+      "birth": 1,
+      "counter_visible": true,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          2613,
+          "ItemShop"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        1001,
+        17,
+        13
+      ],
+      "standing": [
+        1001,
+        15,
+        13
+      ]
+    },
+    {
+      "birth": 1,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          2643,
+          "ItemShop"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        1100,
+        86,
+        107
+      ],
+      "standing": [
+        1100,
+        85,
+        107
+      ]
+    },
+    {
+      "birth": 1,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          780,
+          "WarpMan"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        10202,
+        22,
+        28
+      ],
+      "standing": [
+        10202,
+        21,
+        28
+      ]
+    },
+    {
+      "birth": 1,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          1748,
+          "WarpMan"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        10202,
+        31,
+        13
+      ],
+      "standing": [
+        10202,
+        30,
+        14
+      ]
+    },
+    {
+      "birth": 2,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          2643,
+          "ItemShop"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        1100,
+        86,
+        107
+      ],
+      "standing": [
+        1100,
+        85,
+        107
+      ]
+    },
+    {
+      "birth": 2,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          780,
+          "WarpMan"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        10202,
+        22,
+        28
+      ],
+      "standing": [
+        10202,
+        21,
+        28
+      ]
+    },
+    {
+      "birth": 2,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          1748,
+          "WarpMan"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        10202,
+        31,
+        13
+      ],
+      "standing": [
+        10202,
+        30,
+        14
+      ]
+    },
+    {
+      "birth": 3,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        4000,
+        99,
+        85
+      ],
+      "standing": [
+        4000,
+        98,
+        85
+      ]
+    },
+    {
+      "birth": 3,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          781,
+          "WarpMan"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        10202,
+        22,
+        32
+      ],
+      "standing": [
+        10202,
+        21,
+        32
+      ]
+    },
+    {
+      "birth": 4,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        4000,
+        99,
+        85
+      ],
+      "standing": [
+        4000,
+        98,
+        85
+      ]
+    },
+    {
+      "birth": 4,
+      "counter_visible": false,
+      "has_2422_detail": false,
+      "inventory_count": 0,
+      "level": 1,
+      "live": [
+        [
+          781,
+          "WarpMan"
+        ]
+      ],
+      "offers_by_direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site": [
+        10202,
+        22,
+        32
+      ],
+      "standing": [
+        10202,
+        21,
+        32
+      ]
+    }
+  ],
+  "original_ui_verified": false,
+  "placement_scope": {
+    "checked_files": 205,
+    "floors": 101,
+    "floors_without_placements": [
+      100,
+      117,
+      1000,
+      1040,
+      2000,
+      2030,
+      3000,
+      3009,
+      3030,
+      4000,
+      4030
+    ],
+    "groups": {
+      "excluded_custom": [
+        185,
+        186,
+        187
+      ],
+      "no_initial_placements_on_floor": [
+        4,
+        9,
+        14,
+        19,
+        31,
+        34,
+        38,
+        40,
+        103,
+        134,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        145,
+        168,
+        169,
+        170,
+        171
+      ],
+      "non_point": [
+        188,
+        189,
+        190
+      ],
+      "outside_maps": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "repeated_cell": [
+        94,
+        95,
+        152,
+        154
+      ],
+      "single_matching_shop_seed": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        32,
+        33,
+        35,
+        36,
+        37,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        135,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        153,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184
+      ]
+    },
+    "rows": 191
+  },
+  "purchase_attempted": false,
+  "schema": "stoneage.map-world.10202-counter.r1",
+  "stock_source": "INDEX_ONLY"
+}
