@@ -205,6 +205,9 @@ def main():
         assert getattr(sys,"frozen",False)
         Path(sys.argv[2]).write_text(json.dumps(metadata_selftest(),sort_keys=True),encoding="utf-8")
         return 0
+    if sys.argv[1:2]==["--provision-full-maps"]:
+        from tools.stoneage_map_world_full_provision import main as provision_full
+        return provision_full(sys.argv[2:])
     if sys.argv[1:2]==["--provision-expansion"]:
         from tools.stoneage_map_world_owner_provision import main as provision
         return provision(sys.argv[2:])
