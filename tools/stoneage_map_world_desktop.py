@@ -543,8 +543,25 @@ class MapWorldDesktop:
             return ()
         p=self.session.player_position
         if p.floor_id!=40:return ()
-        return tuple(xy for xy in self.paid_return.qualified
-                     if abs(p.x-xy[0])+abs(p.y-xy[1])==1)
+        sites=tuple(xy for xy in self.paid_return.qualified
+                    if abs(p.x-xy[0])+abs(p.y-xy[1])==1)
+        # The old map-only mode retains its existing admission. Once the
+        # unified NPC references are installed, require the live source.
+        if self.npc_visuals is not None and getattr(self.npc_visuals,"warps",{}):
+            sites=tuple(xy for xy in sites if any(self._bound_paid_return_site(k)==xy
+                        for k in self.npc_visible_keys if k in self.npc_visuals.warps))
+        return sites
+
+    def _bound_paid_return_site(self,key):
+        from tools.stoneage_character_npc_text_reference import can_read
+        if not self.ready or self.session is None or self.npc_visuals is None or self.paid_return is None:return None
+        row=self.npc_visuals.warps.get(key)
+        if row is None or not self.npc_visuals.source_present(key):return None
+        xy=row.get("paid_return_site")
+        p=self.session.player_position
+        if xy not in self.paid_return.qualified or p.floor_id!=40:return None
+        if abs(p.x-xy[0])+abs(p.y-xy[1])!=1:return None
+        return xy if can_read(row,p,self.npc_visible_keys) else None
 
     def _refresh_paid_return(self,enabled):
         rows=self._paid_return_sites() if enabled else ()
@@ -556,17 +573,19 @@ class MapWorldDesktop:
             self.paid_return_button.configure(state="disabled")
             self.paid_return_button.pack_forget()
 
-    def _paid_return_dialogue(self):
+    def _paid_return_dialogue(self,*,npc_key=None):
         if not self.ready or self.session is None or self.frame_receipt is None:return
         rows=self._paid_return_sites()
         if len(rows)!=1:return
         xy=rows[0]
+        if npc_key is not None and self._bound_paid_return_site(npc_key)!=xy:return
         previous=self.session
         from tools.stoneage_map_world_floor40_paid_return import RETURN_SITES, DESTINATIONS, FEE
         target=DESTINATIONS[RETURN_SITES.index(xy)]
         if not messagebox.askyesno("返回传送 · 原始费用参考",f"支付{FEE}石币，返回{target[0]}号地图？",
                                     default="no",parent=self.root):return
         if not self.ready or self.session is not previous or self._paid_return_sites()!=(xy,):return
+        if npc_key is not None and self._bound_paid_return_site(npc_key)!=xy:return
         p=previous.player_position
         # Explicit dialogue selects the adjacent original NPC and faces it.
         facing=(xy[0]-p.x,xy[1]-p.y)
@@ -1054,7 +1073,7 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到传送人物参考邻格")
             return
-        show_warp(self.root,row)
+        show_warp(self.root,row,paid_return=lambda:self._paid_return_dialogue(npc_key=key))
 
     def _open_original_exchange(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return

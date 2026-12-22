@@ -118,6 +118,33 @@ def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
                     new_edges_admitted=0,native_condition_execution=False,fee_debit_enabled=False,
                     actual_warp_executed=False,user_save_modified=False,quest_unlocked=False,raw_assets_published=False)
 
+def bind_paid_returns(warps,npc):
+    """Bind only original floor40 paid-return entities already admitted.
+    
+    The existing reference verifies the exact CREATE, argument files and
+    prior map ingress/return evidence. No new edge or free warp is added.
+    """
+    from tools.stoneage_map_world_floor40_paid_return import PaidReturnReference,RETURN_SITES,DESTINATIONS,FEE
+    verified=PaidReturnReference.from_original(npc)
+    bound=0
+    for ordinal,(xy,target) in enumerate(zip(RETURN_SITES,DESTINATIONS)):
+        key=("genout/40npc.create",ordinal)
+        row=warps.get(key)
+        if row is None:continue
+        require(row["indexed"] and row["floor"]==40 and (row["x"],row["y"])==xy
+                and xy in verified.qualified,"paid return exact source placement")
+        sections=row["sections"]
+        require(len(sections)==1 and sections[0]["source_has_money"] and
+                not sections[0]["conditions"] and
+                sections[0]["targets"]==[(target,"COORDINATE_IN_BOUNDS_ONLY")],
+                "paid return original branch correspondence")
+        row["paid_return_site"]=xy
+        row["paid_return_target"]=target
+        row["paid_return_fee"]=FEE
+        bound+=1
+    return dict(original_paid_return_routes=len(verified.qualified),bound_live_npc_routes=bound,
+                new_topology_edges=0,original_native_execution_verified=False)
+
 def warp_tag(key):return "npc_warp_"+reference_tag(key)
 
 def warp_text(row):
@@ -136,10 +163,13 @@ def warp_text(row):
             lines.append(f'目标参数 {t[0]} / ({t[1]}, {t[2]}) · {labels[status]}')
         if b["source_has_money"]:lines.append("存在费用字段；未计算或扣除费用。")
         lines.append("")
-    lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")
+    if row.get("paid_return_site") is not None:
+        lines.append("此人物另有已验付费返回参考按钮，确认后扣除300石币并变更位置；不执行任务或事件。")
+    else:
+        lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")
     return "\n".join(lines)
 
-def show_warp(root,row):
+def show_warp(root,row,*,paid_return=None):
     import tkinter as tk
     from tkinter import ttk
     win=tk.Toplevel(root);win.title((row["name"] or "（原名为空）")+" · 原始传送参考");win.transient(root)
@@ -148,6 +178,8 @@ def show_warp(root,row):
     bar=ttk.Scrollbar(frame,orient="vertical",command=text.yview);text.configure(yscrollcommand=bar.set)
     bar.pack(side="right",fill="y");text.pack(side="left",fill="both",expand=True)
     text.insert("1.0",warp_text(row));text.configure(state="disabled")
+    if paid_return is not None and row.get("paid_return_site") is not None:
+        ttk.Button(win,text="返回 · 300石币（参考）",command=paid_return).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,text
 

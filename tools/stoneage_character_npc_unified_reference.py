@@ -58,6 +58,8 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     shops,_=load_shops(npc,setup,itemset,activity,rows,admitted_keys=admitted)
     exchanges,_=load_exchanges(npc,setup,itemset,activity,rows,admitted_keys=admitted)
     warps,_=load_warps(npc,activity,rows,admitted_keys=admitted,topology=facade.coordinator.topology)
+    from tools.stoneage_character_npc_warp_reference import bind_paid_returns
+    paid_return_summary=bind_paid_returns(warps,npc)
     services,_=load_services(npc,activity,rows,admitted_keys=admitted)
     from tools.stoneage_character_npc_recordpoint_runtime import bind_recordpoints
     record_summary=bind_recordpoints(services,facade.coordinator.topology,itemset,shops)
@@ -73,6 +75,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
     for name,items in groups.items():setattr(pack,name,items)
+    summary['paid_return_source']=paid_return_summary
     summary['recordpoint_source']=record_summary
     summary['petskill_source']=skill_summary
     summary['petshop_source']=petshop_summary
@@ -650,6 +653,70 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     boarding_stale+=1
             require(boarded==returned==boarding_cancelled==boarding_stale==20,"boarding reference acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"boarding did not mutate NPC registry")
+            from tools.stoneage_map_world_floor40_paid_return import PaidReturnReference,FEE
+            app.paid_return=PaidReturnReference.from_original(npc)
+            paid_routes={k:r for k,r in pack.warps.items() if r.get("paid_return_site") is not None}
+            require(0<len(paid_routes)<=3,"original live paid return binding extent")
+            warp_done=warp_cancelled=warp_short=warp_stale=warp_far=0
+            # Actual dispatch reads the real source and destination map
+            # viewport data. The isolated neighbor and wallet are fixtures;
+            # render is mocked because this joint smoke has no map renderer.
+            for key,row in paid_routes.items():
+                xy=row["paid_return_site"];target=MapPosition(*row["paid_return_target"])
+                q=next((MapPosition(40,xy[0]+dx,xy[1]+dy)
+                        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(xy[0]+dx,xy[1]+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(40,xy[0]+dx,xy[1]+dy))),None)
+                require(q is not None,"paid return neighbor fixture")
+                base=current.player_state
+                def return_fixture(gold,position=q):
+                    f=dict(base.character.fields);f["gold"]=gold
+                    app.session=replace(current,player_position=position,player_state=replace(base,
+                        character=replace(base.character,fields=MappingProxyType(f))))
+                    app.dirty=False;app.ready=True;app.npc_visible_keys={key}
+                    app.frame_receipt={};app._pending_move=None
+                    return app.session
+                initial=return_fixture(FEE)
+                require(app._bound_paid_return_site(key)==xy,"actual source-qualified return")
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False),patch.object(app,"render") as render:
+                    app._paid_return_dialogue(npc_key=key)
+                    require(not render.called and app.session is initial and not app.dirty,"cancelled return")
+                warp_cancelled+=1
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True),patch.object(app,"render",return_value=True) as render:
+                    app._paid_return_dialogue(npc_key=key)
+                    updated=app.session
+                    require(render.call_count==1 and updated is not initial and app.dirty and
+                            updated.player_position==target and updated.player_state.character.fields["gold"]==0
+                            and updated.world_flags==initial.world_flags,"actual source-bound paid return")
+                expected_fields=dict(initial.player_state.character.fields);expected_fields["gold"]=0
+                require(updated.player_state==replace(initial.player_state,character=replace(
+                    initial.player_state.character,fields=MappingProxyType(expected_fields))),"return other state unchanged")
+                warp_done+=1
+                save_key="npc-paid-return-"+str(warp_done);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"return position and wallet persistence")
+                short=return_fixture(FEE-1)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True),patch.object(app,"render") as render:
+                    app._paid_return_dialogue(npc_key=key)
+                    require(not render.called and app.session is short and not app.dirty,"short funds return denied")
+                warp_short+=1
+                far=return_fixture(FEE,current.player_position)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirmation:
+                    app._paid_return_dialogue(npc_key=key)
+                    require(not confirmation.called and app.session is far and not app.dirty,"nonadjacent return denied")
+                warp_far+=1
+                stale=return_fixture(FEE);gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_return(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_return),patch.object(app,"render") as render:
+                        app._paid_return_dialogue(npc_key=key)
+                        require(not render.called and app.session is stale and not app.dirty,"stale paid return denied")
+                finally:live_registry.upsert(obj)
+                warp_stale+=1
+            require(warp_done==warp_cancelled==warp_short==warp_stale==warp_far==len(paid_routes),"paid return acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"return did not mutate NPC registry")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -660,7 +727,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
                     camera_position_fixtures=True,original_modal_render_verified=False,
-                    service_execution=True,mp_recovery_paid_round_trips=paid,mp_recovery_free_transitions=free,
+                    service_execution=True,paid_return_save_round_trips=warp_done,paid_return_cancelled=warp_cancelled,
+                    paid_return_insufficient=warp_short,paid_return_stale_denied=warp_stale,paid_return_nonadjacent_denied=warp_far,
+                    paid_return_actual_map_viewport_reads=True,paid_return_render_mocked=True,paid_return_neighbor_wallet_fixtures=True,
+                    mp_recovery_paid_round_trips=paid,mp_recovery_free_transitions=free,
                     mp_recovery_cancelled=cancelled,mp_recovery_insufficient_funds=insufficient,
                     mp_recovery_stale_source_denied=stale,mp_recovery_damaged_state_fixtures=True,
                     hp_or_pet_recovery_enabled=False,ordinary_purchase_shops=bought,
