@@ -1,0 +1,33 @@
+{
+  "schema": "stoneage.character-npc.signboard-linebreak-ci-receipt.r1",
+  "source_commit": "688d1499d5313760b70b1b09e967d25137c506e8",
+  "source_tree": "ff3dfb09256c2842da15d2341567ee12389098eb",
+  "merged_commit": "9c55265ff1e67e8dbac13cfe4fecf5c4a3966e62",
+  "checks_passed": 19,
+  "source_text": {
+    "run_id": 51001371777,
+    "job_id": 157455043877,
+    "rows": 513,
+    "alternatives": 1003,
+    "floors": 157,
+    "boards_with_linebreaks": 141,
+    "decoded_linebreaks": 460,
+    "manifest_sha256": "cca61e00f9d9289e478671e33fc974d08cbf11b71c00bc32d85a76d89258e8f6"
+  },
+  "live": {
+    "run_id": 51001371762,
+    "job_id": 157455043212,
+    "actual_tk_existing": 1368,
+    "actual_tk_added": 374,
+    "actual_tk_live_text_tags": 511,
+    "live_original_alternatives_checked": 1001,
+    "live_board_linebreaks_checked": 460,
+    "temporary_birth_save_round_trips": 4,
+    "temporary_registry_objects": 4228,
+    "actual_dialogue_window_verified": false,
+    "actual_full_map_scene_and_walk_verified": false,
+    "native_callbacks_enabled": false,
+    "user_save_modified": false,
+    "quest_unlocked": false
+  }
+}
