@@ -63,6 +63,8 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     record_summary=bind_recordpoints(services,facade.coordinator.topology,itemset,shops)
     from tools.stoneage_character_npc_petskill_learning import bind_skillshops
     skill_summary=bind_skillshops(services,setup,enemy_data)
+    from tools.stoneage_character_npc_pet_sale import bind_petshops
+    petshop_summary=bind_petshops(services,setup,enemy_data)
     enemies={}
     if enemy_data is not None:
         enemies,_=load_enemies(npc,setup,enemy_data,activity,rows,admitted_keys=admitted)
@@ -73,6 +75,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     for name,items in groups.items():setattr(pack,name,items)
     summary['recordpoint_source']=record_summary
     summary['petskill_source']=skill_summary
+    summary['petshop_source']=petshop_summary
     return summary
 
 def walk_births(facade,stack,pack):
@@ -525,6 +528,62 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 skill_stale+=1
             require(trained==skill_cancelled==skill_short==skill_stale==skill_duplicate==len(trainers),"training acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"training did not change NPC occupancy")
+            from tools.stoneage_character_npc_pet_sale import quote as pet_quote
+            pet_sold=pet_cancelled=pet_protected=pet_unknown=pet_stale=0
+            petshops={k:r for k,r in pack.services.items() if r.get("pet_sale_sources")}
+            require(bool(petshops),"actual pet shop source matches")
+            for key,row in petshops.items():
+                variant,(temp,graphic,capacity,rare)=next(iter(row["pet_sale_sources"].items()))
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"pet shop neighbor fixture")
+                pet=PetActor(PetSlot(0),EnemyVariantId(variant),PetTemplateId(temp),None,
+                    MappingProxyType(dict(graphic_id=graphic,max_skill_slots=capacity,hp=10,level=10,capture_level=5,
+                                          fixed_loyalty=60,family_guardian=False,transmigrations=0)),())
+                base=current.player_state
+                fields=dict(base.character.fields);fields.update(gold=0,transmigrations=0,fixed_charm=40,battle_mode=0,ride_pet_slot=-1)
+                initial=replace(current,player_position=q,player_state=replace(base,
+                    character=replace(base.character,fields=MappingProxyType(fields)),pets={pet.slot:pet},default_pet_slot=pet.slot))
+                app.session=initial;app.dirty=False;app.npc_visible_keys={key}
+                reason,amount=pet_quote(initial,row,0);require(reason=="available","pet sale fixture quote")
+                def sell_one(yes=True):
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes):
+                        app._sell_original_pet(key)
+                sell_one(False);require(app.session is initial and not app.dirty,"pet sale cancelled");pet_cancelled+=1
+                sell_one();updated=app.session
+                require(updated is not initial and app.dirty and not updated.player_state.pets
+                        and updated.player_state.default_pet_slot is None
+                        and updated.player_state.character.fields["gold"]==amount
+                        and updated.world_flags==initial.world_flags and updated.player_position==q,"actual pet sale")
+                pet_sold+=1
+                save_key="npc-pet-sale-"+str(pet_sold);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"actual pet sale persistence")
+                for changed,reason in ((dict(family_guardian=True),"protected_pet"),(dict(capture_level=None),"unknown_price_inputs")):
+                    held_session=replace(initial,player_state=replace(initial.player_state,pets={pet.slot:replace(pet,state={**pet.state,**changed})}))
+                    app.session=held_session;app.dirty=False
+                    require(pet_quote(held_session,row,0)[0]==reason,"explicit protected or missing state")
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger") as selector:
+                        app._sell_original_pet(key)
+                        require(not selector.called and app.session is held_session and not app.dirty,"held pet sale")
+                    if reason=="protected_pet":pet_protected+=1
+                    else:pet_unknown+=1
+                app.session=initial;gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_pet_sale(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger",return_value=1),patch(
+                            "tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_pet_sale):
+                        app._sell_original_pet(key)
+                    require(app.session is initial and not app.dirty,"stale pet sale")
+                finally:live_registry.upsert(obj)
+                pet_stale+=1
+            require(pet_sold==pet_cancelled==pet_protected==pet_unknown==pet_stale==len(petshops),"pet sale acceptance extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"pet sale did not mutate NPC registry")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -553,6 +612,9 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     petskill_learning_insufficient=skill_short,petskill_learning_stale_denied=skill_stale,
                     petskill_learning_duplicate_denied=skill_duplicate,petskill_owned_pet_fixtures=True,
                     petskill_effects_enabled=False,pet_capture_enabled=False,
+                    pet_sale_round_trips=pet_sold,pet_sale_cancelled=pet_cancelled,pet_sale_protected_denied=pet_protected,
+                    pet_sale_missing_inputs_denied=pet_unknown,pet_sale_stale_denied=pet_stale,
+                    pet_sale_explicit_state_fixtures=True,pet_boarding_enabled=False,
                     item_effects_enabled=False,combat_enabled=False,quest_unlocked=False,
                     user_save_modified=False,raw_assets_published=False)
 

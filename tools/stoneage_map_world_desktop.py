@@ -879,7 +879,35 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到功能人物参考邻格")
             return
-        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key),learn_skill=lambda:self._learn_original_skill(key))
+        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key),learn_skill=lambda:self._learn_original_skill(key),sell_pet=lambda:self._sell_original_pet(key))
+
+    def _sell_original_pet(self,key):
+        from tools.stoneage_character_npc_pet_sale import quote,sell
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None:return None
+            row=self.npc_visuals.services.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None:return
+        previous=self.session
+        choices=[]
+        for slot in range(5):
+            reason,amount=quote(previous,row,slot)
+            if reason=="available":choices.append((slot,amount))
+        if not choices:
+            self.status.set(self._position_label()+" | 无满足原始估价及保护条件的宠物");return
+        lines=[f"{n+1}. 宠物第 {slot+1} 格 / {amount} 石币" for n,(slot,amount) in enumerate(choices)]
+        number=simpledialog.askinteger("出售宠物 · 单机参考","\n".join(lines)+"\n选择编号：",minvalue=1,maxvalue=len(choices),parent=self.root)
+        if number is None or self.session is not previous or live() is not row:return
+        slot,amount=choices[number-1]
+        ok=messagebox.askyesno("出售宠物确认",f"永久移除宠物第 {slot+1} 格，获得 {amount} 石币？\n按后裔源码参考估价，不代表原版实服成交价。",parent=self.root,default="no")
+        if not ok or self.session is not previous or live() is not row:return
+        updated,reason=sell(previous,row,slot,confirmed=True,expected_price=amount)
+        if updated is previous:return
+        self.session=updated;self.dirty=True;self.summary.set(session_summary(updated))
+        self.status.set(self._position_label()+" | 已出售宠物（尚未存档）");self.canvas.focus_set()
 
     def _learn_original_skill(self,key):
         from tools.stoneage_character_npc_petskill_learning import quote,learn
