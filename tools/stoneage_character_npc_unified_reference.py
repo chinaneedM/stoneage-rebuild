@@ -200,6 +200,75 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     and visual_only==61 and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
+            # Execute the new service through the real desktop controller,
+            # using explicit damaged MP fixtures and a confirmation test double.
+            # This is not a real arrival at all 24 healer locations.
+            from tools.stoneage_character_npc_recovery_runtime import quote_mp
+            from types import MappingProxyType
+            paid=free=cancelled=insufficient=stale=0
+            healers={k:v for k,v in pack.services.items() if v["role"]=="WindowHealer"}
+            require(len(healers)==24,"exact source healer extent")
+            for key,row in healers.items():
+                cfg=row["mp_recovery_config"];require(cfg is not None,"qualified healer parameters")
+                p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy)
+                        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"healer neighbor fixture")
+                app.npc_visible_keys={key}
+                base=current.player_state
+                require(base.character is not None and not base.pets,"standalone player fixture")
+                def set_fixture(level,gold):
+                    fields=dict(base.character.fields)
+                    fields.update(level=level,mp=17,max_mp=100,gold=gold)
+                    app.session=replace(current,player_position=q,player_state=replace(base,
+                        character=replace(base.character,fields=MappingProxyType(fields))))
+                    app.dirty=False
+                    return app.session
+                before_paid=set_fixture(cfg[0],100000)
+                reason,cost=quote_mp(before_paid,row);require(reason=="available" and cost>0,"paid quote")
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False):
+                    app._recover_original_mp(key)
+                require(app.session is before_paid and not app.dirty,"cancelled recovery")
+                cancelled+=1
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                    app._recover_original_mp(key)
+                updated=app.session
+                require(updated.player_state.character.fields["mp"]==100 and
+                        updated.player_state.character.fields["gold"]==100000-cost and app.dirty and
+                        updated.world_flags==before_paid.world_flags and updated.player_position==q,
+                        "actual paid service transition")
+                paid+=1
+                save_key="npc-recovery-paid-"+str(paid)
+                facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"actual recovery persistence")
+                before_short=set_fixture(cfg[0],0)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirmation:
+                    app._recover_original_mp(key)
+                    require(not confirmation.called and app.session is before_short and not app.dirty,"insufficient funds")
+                insufficient+=1
+                if cfg[0]>1:
+                    before_free=set_fixture(cfg[0]-1,0)
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True):
+                        app._recover_original_mp(key)
+                    require(app.session.player_state.character.fields["mp"]==100 and
+                            app.session.player_state.character.fields["gold"]==0,"actual free service transition")
+                    free+=1
+                before_stale=set_fixture(cfg[0],100000)
+                gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                live_registry=facade.coordinator.occupancy_registry
+                def remove_during_confirmation(*_args,**_kwargs):
+                    live_registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_confirmation):
+                        app._recover_original_mp(key)
+                    require(app.session is before_stale and not app.dirty,"stale source denied")
+                finally:live_registry.upsert(obj)
+                stale+=1
+            require(paid==cancelled==insufficient==stale==24,"paid recovery/negative checks extent")
+            require(facade.coordinator.occupancy_registry.objects==before,"recovery did not mutate NPC occupancy")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -210,7 +279,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
                     camera_position_fixtures=True,original_modal_render_verified=False,
-                    service_execution=False,combat_enabled=False,quest_unlocked=False,
+                    service_execution=True,mp_recovery_paid_round_trips=paid,mp_recovery_free_transitions=free,
+                    mp_recovery_cancelled=cancelled,mp_recovery_insufficient_funds=insufficient,
+                    mp_recovery_stale_source_denied=stale,mp_recovery_damaged_state_fixtures=True,
+                    hp_or_pet_recovery_enabled=False,combat_enabled=False,quest_unlocked=False,
                     user_save_modified=False,raw_assets_published=False)
 
 def main():

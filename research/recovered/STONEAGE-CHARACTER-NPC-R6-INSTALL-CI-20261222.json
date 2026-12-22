@@ -1,0 +1,24 @@
+{
+  "schema": "stoneage.character-npc.r6-install-ci.r1",
+  "source_commit": "14e3d23a5516613dcc73a8c4f1dab90a677177ec",
+  "source_tree": "27347daaac2023c17196bb03d634f2532075c435",
+  "merged_commit": "fc6146edb4473e539ec21ac0a8c9800d73ee5cb3",
+  "run_id": 51037338269,
+  "job_id": 157576405707,
+  "checks_passed": 6,
+  "artifact_id": 17536469505,
+  "artifact_bytes": 79509455,
+  "artifact_sha256": "322b1be124e3d10e8bbb0949593ecc8fa48bbbfb9506c976570eece02c0f4b78",
+  "result": {
+    "actual_original_npc_install": true,
+    "frozen_windows": true,
+    "original_tables": 5,
+    "private_images_verified": 1236,
+    "private_visual_source_rows": 1784,
+    "reopen_and_reuse": true,
+    "actual_map_scene_verified": false,
+    "actual_npc_gameplay_verified": false,
+    "user_save_modified": false,
+    "raw_assets_published": false
+  }
+}
