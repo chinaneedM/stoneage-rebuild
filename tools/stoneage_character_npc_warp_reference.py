@@ -1,0 +1,184 @@
+"""Original WarpMan source references on the actual canonical map topology.
+
+Coordinates and original condition families are reference evidence only.
+No new edge, native callback, fee debit, event state or automatic warp.
+"""
+import argparse
+from collections import Counter,defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+from tools.stoneage_character_npc_world_census import read,PINS,indexed
+from tools.stoneage_character_npc_visual_layer import exact,records,SPAWN_BYTES,SPAWN_SHA,GRAPHICS_BYTES,GRAPHICS_SHA
+from tools.stoneage_character_npc_shop_reference import ACTIVITY_BYTES,ACTIVITY_SHA
+from tools.stoneage_character_npc_text_reference import owner_path,reference_tag
+from tools.stoneage_npc_world_graph_probe import iter_blocks
+from tools.stoneage_map_world_regional_transport_frontier import WARP,pinned_json
+from tools.stoneage_singleplayer_domain import MapPosition
+
+def require(ok,why):
+    if not ok:raise ValueError(why)
+
+def digest(raw):return sha256(raw).hexdigest()
+
+def target_status(topology,target):
+    require(len(target)==3 and all(type(v) is int for v in target),"original integer coordinate triple")
+    f,x,y=target
+    if (f,x,y)==(0,0,0):return "ZERO_SENTINEL_HELD"
+    if f==147:return "AMBIGUOUS_FLOOR_147_HELD"
+    if f not in topology.maps:return "OUTSIDE_CANONICAL_MAPS"
+    if min(x,y)<0 or not topology.is_valid_position(MapPosition(f,x,y)):
+        return "OUTSIDE_MAP_BOUNDS"
+    return "COORDINATE_IN_BOUNDS_ONLY"
+
+def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
+    npc=Path(npc).resolve()
+    require(len(topology.maps)==1067 and 147 not in topology.maps,"canonical map topology required")
+    a=exact(Path(activity).read_bytes(),ACTIVITY_BYTES,ACTIVITY_SHA)
+    c=pinned_json(WARP)
+    require(len(c["source_create_references"])==202 and len(c["source_original_parameter_files"])==188
+            and len(c["source_control_segments"])==313,"historical source extent")
+    creates={}
+    for row in c["source_create_references"]:
+        key=(row["source_create_path"],row["source_create_brace_ordinal"])
+        require(key not in creates,"duplicate historical create identity")
+        creates[key]=row
+    scripts={s["original_path"]:s for s in c["source_original_parameter_files"]}
+    require(len(scripts)==188,"historical script extent")
+    sections=defaultdict(list)
+    for s in c["source_control_segments"]:sections[s["script_path"]].append(s)
+    index=read(next(iter(PINS)));source=indexed(index["create_rows"])
+    files={x[0]:x for x in index["source_files"]}
+    visuals={tuple(x["key"]):x for x in visual_rows}
+    functions=[x for x in a["function_rows"] if x[3]=="WarpMan"]
+    require(len(functions)==179 and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"warp source admission extent")
+    out={};cache={};script_cache={};counts=Counter();markers=Counter();targets=Counter();seen_scripts=set();target_floors=set()
+    for ref,ordinal,floor,role,area,status,arg,argsha,tref,ti in functions:
+        key=(ref,ordinal);row=visuals[key];src=source[key]
+        require(status=="EXACT_FILE" and row["role"]==role and row["floor"]==floor and src[5]==floor
+                and src[6]==row["graphic"],"original visual source identity")
+        require(topology.is_valid_position(MapPosition(floor,row["x"],row["y"])),"admitted source coordinate")
+        if ref not in cache:
+            p=owner_path(npc,ref);raw=p.read_bytes();pin=files[ref]
+            require((len(raw),digest(raw))==(pin[1],pin[2]),"original create file identity")
+            cache[ref]=(raw,list(iter_blocks(p)))
+        raw,entries=cache[ref]
+        require(digest(raw[src[2]:src[3]])==src[4],"original create block identity")
+        fields=dict(entries[ordinal]);refs=[v for k,v in entries[ordinal] if k==b"enemy"]
+        require(len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii"),"original argument assignment")
+        require([arg,"EXACT_SAME_NPC_SUBTREE_PATH",argsha] in src[15],"original argument crosswalk")
+        name=fields[b"name"].decode("cp950","strict").strip()
+        if not name:counts["empty_original_names"]+=1
+        if arg not in script_cache:
+            script=owner_path(npc,arg).read_bytes();pin=files[arg]
+            require((len(script),digest(script))==(pin[1],pin[2]) and pin[2]==argsha,"original argument identity")
+            script.decode("cp950","strict")
+            script_cache[arg]=(len(script),argsha)
+        n,sh=script_cache[arg]
+        require(sh==argsha,"shared argument identity")
+        archived=creates.get(key)
+        if archived is None:
+            counts["unindexed_create"]+=1
+            out[key]=dict(row,name=name,sections=[],indexed=False)
+            continue
+        require(archived["source_create_sha256"]==files[ref][2] and archived["original_source_script_path"]==arg
+                and archived["original_source_script_sha256"]==argsha and archived["floor_id"]==floor
+                and archived["graphic_alias_numeric"]==row["graphic"],"historical exact source correspondence")
+        meta=scripts[arg]
+        require(meta["source_sha256"]==argsha and meta["original_size_bytes"]==n,"historical argument file identity")
+        seen_scripts.add(arg)
+        branch_rows=[]
+        ordered=sorted(sections[arg],key=lambda s:s["source_segment_ordinal"])
+        require(len(ordered)==meta["segment_count"] and [s["source_segment_ordinal"] for s in ordered]==list(range(len(ordered))),
+                "original control segment order")
+        for s in ordered:
+            require(s["original_file_sha256"]==argsha,"original segment file identity")
+            source_marker=s["source_header_marker"];markers[source_marker]+=1
+            counts["indexed_segments"]+=1
+            if s["source_condition_keywords"]:counts["condition_segments"]+=1
+            if "MONEY" in s["source_key_occurrences"]:counts["money_segments"]+=1
+            candidate=[]
+            for t in s["source_warp_coordinate_triples"]:
+                disposition=target_status(topology,t);targets[disposition]+=1
+                if disposition=="COORDINATE_IN_BOUNDS_ONLY":target_floors.add(t[0])
+                candidate.append((tuple(t),disposition))
+            branch_rows.append(dict(number=s["source_segment_ordinal"]+1,marker=source_marker,
+                               conditions=tuple(sorted(s["source_condition_keywords"])),
+                               fields=tuple(sorted(s["source_key_occurrences"])),
+                               targets=candidate,source_has_money="MONEY" in s["source_key_occurrences"],
+                               unknown_fields=tuple(s["source_unparsed_numeric_fields"])))
+        out[key]=dict(row,name=name,sections=branch_rows,indexed=True)
+    require(len(out)==179,"complete original warp reference coverage")
+    return out,dict(schema="stoneage.character-npc.warp-reference.r1",source_rows=len(out),
+                    source_floors=len({x["floor"] for x in out.values()}),
+                    indexed_create_rows=sum(x["indexed"] for x in out.values()),
+                    distinct_indexed_scripts=len(seen_scripts),source_counts=dict(counts),
+                    segment_markers=dict(markers),target_status_counts=dict(targets),
+                    in_bounds_target_floors=len(target_floors),topology_floors=len(topology.maps),
+                    new_edges_admitted=0,native_condition_execution=False,fee_debit_enabled=False,
+                    actual_warp_executed=False,user_save_modified=False,quest_unlocked=False,raw_assets_published=False)
+
+def warp_tag(key):return "npc_warp_"+reference_tag(key)
+
+def warp_text(row):
+    labels={"ZERO_SENTINEL_HELD":"零值占位，隔离",
+            "AMBIGUOUS_FLOOR_147_HELD":"双布局未决，隔离",
+            "OUTSIDE_CANONICAL_MAPS":"当前地图范围之外",
+            "OUTSIDE_MAP_BOUNDS":"超出当前地图坐标范围",
+            "COORDINATE_IN_BOUNDS_ONLY":"坐标在范围内，通行未证"}
+    lines=["原始传送参数参考（不是可通行路线或任务提示）",""]
+    if not row["indexed"]:lines.append("原件身份已核对；缺少对应历史源块索引，不推测目标。")
+    for b in row["sections"]:
+        lines.append(f'源段 {b["number"]} · {b["marker"]}')
+        lines.append("条件类别："+("、".join(b["conditions"]) or "未记录；不代表无条件"))
+        lines.append("原始字段："+("、".join(b["fields"]) or "未记录"))
+        for t,status in b["targets"]:
+            lines.append(f'目标参数 {t[0]} / ({t[1]}, {t[2]}) · {labels[status]}')
+        if b["source_has_money"]:lines.append("存在费用字段；未计算或扣除费用。")
+        lines.append("")
+    lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")
+    return "\n".join(lines)
+
+def show_warp(root,row):
+    import tkinter as tk
+    from tkinter import ttk
+    win=tk.Toplevel(root);win.title((row["name"] or "（原名为空）")+" · 原始传送参考");win.transient(root)
+    frame=ttk.Frame(win,padding=8);frame.pack(fill="both",expand=True)
+    text=tk.Text(frame,width=68,height=20,wrap="word")
+    bar=ttk.Scrollbar(frame,orient="vertical",command=text.yview);text.configure(yscrollcommand=bar.set)
+    bar.pack(side="right",fill="y");text.pack(side="left",fill="both",expand=True)
+    text.insert("1.0",warp_text(row));text.configure(state="disabled")
+    ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
+    return win,text
+
+def main():
+    from tools.stoneage_map_world_947_stack_candidate import run as stack_run
+    from tools.stoneage_map_world_start import apply_expansion_admissions
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("bundle","client","npc","server","setup","mapset","adrn","activity","spawn","graphics"):
+        p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--tk-smoke",action="store_true");a=p.parse_args()
+    rows=records(exact(a.spawn.read_bytes(),SPAWN_BYTES,SPAWN_SHA),exact(a.graphics.read_bytes(),GRAPHICS_BYTES,GRAPHICS_SHA))
+    cat=exact(a.activity.read_bytes(),ACTIVITY_BYTES,ACTIVITY_SHA)
+    def inspect(stack):
+        stack=apply_expansion_admissions(stack,a.server/"mapwarp.txt")
+        warps,result=load_warps(a.npc,a.activity,rows,admitted_keys={tuple(x[:2]) for x in cat["function_rows"]},
+                                 topology=stack.world_adapter.topology)
+        if a.tk_smoke:
+            import tkinter as tk
+            root=tk.Tk();root.withdraw();checked=0
+            try:
+                for row in warps.values():
+                    win,widget=show_warp(root,row)
+                    require(widget.get("1.0","end-1c")==warp_text(row) and widget.cget("state")=="disabled","actual read-only warp window")
+                    win.destroy();checked+=1
+                require(checked==179,"actual reference window extent")
+            finally:root.destroy()
+            result["actual_tk_warp_windows"]=checked
+        return result
+    result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
+                     include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
+                     owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
+                     inspect_stack=inspect)["runtime_viewport"]
+    print(json.dumps(result,sort_keys=True))
+if __name__=="__main__":main()
