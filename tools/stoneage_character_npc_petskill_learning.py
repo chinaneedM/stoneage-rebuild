@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 from tools.stoneage_preserved_pet_skill_r45 import EXPECTED,skill_config
-from tools.stoneage_recovered25_petskill_runtime import load_recovered25_petskill_runtime
+from tools.stoneage_recovered25_petskill_runtime import Recovered25PetSkillRuntime,Recovered25PetSkillEntry
 from tools.stoneage_character_npc_enemy_reference import catalogue,tables
 from tools.stoneage_singleplayer_domain import PetSlot,PetActor,PlayerState
 from tools.stoneage_singleplayer_persistence import encode_persistent_state,decode_persistent_state
@@ -37,6 +37,37 @@ def parse_skillshop(raw):
     if not 0<rate<=10 or len(ids)!=len(set(ids)):return None
     return rate,ids
 
+def learning_table(raw):
+    """Six text columns, ID/FIELD/TARGET/USETYPE/COST/ILLEGAL.
+
+    This is the _CFREE_petskill + _PETSKILL2_TXT descendant interpretation,
+    not proof of the mixed25 original binary's actual macro set. Preserve
+    the legacy runtime loader unchanged; only this training service uses
+    the independently supported column layout. Original C loader atoi()
+    maps a trailing PETSKILL_* identifier to zero; other unverified
+    trailing grammars stay held rather than being treated as legal.
+    """
+    entries={};counts=Counter()
+    for raw_line in raw.splitlines():
+        line=raw_line.strip()
+        if not line or line.startswith(b"#"):continue
+        f=[v.strip() for v in line.replace(b"\t",b" ").split(b",")]
+        require(len(f)==12,"original extended skill row width")
+        require(all(re.fullmatch(rb"-?[0-9]+",v) for v in f[6:11]),"original extended skill numeric layout")
+        i,field,target,use_type,cost=map(int,f[6:11])
+        require(i>=0 and i not in entries and use_type in (1,2,3),"original extended skill identity/use type")
+        tail=f[11]
+        if re.fullmatch(rb"[0-9]+",tail):
+            illegal=int(tail);counts["numeric_tail"]+=1
+        elif re.fullmatch(rb"PETSKILL_[A-Za-z0-9_]+",tail):
+            illegal=0;counts["identifier_atoi_zero"]+=1
+        else:
+            illegal=-1;counts["unresolved_tail_held"]+=1
+        callback=f[2].decode("ascii","strict")
+        entries[i]=Recovered25PetSkillEntry(i,field,target,cost,illegal,callback,f[3])
+    require(bool(entries),"original extended skill table empty")
+    return Recovered25PetSkillRuntime(entries,"petskill.txt"),dict(counts)
+
 def bind_skillshops(services,setup,data):
     shops=[r for r in services.values() if r["role"]=="PetSkillShop"]
     require(len(shops)==21 and all(r.get("skillshop_config") is not None for r in shops),"exact source skillshop scope")
@@ -50,7 +81,8 @@ def bind_skillshops(services,setup,data):
         raw=path.read_bytes()
         require((len(raw),sha256(raw).hexdigest())==EXPECTED[key],"original skill table identity")
     skill_config(setup.read_bytes())
-    runtime=load_recovered25_petskill_runtime(data_dir=data,setup=setup)
+    runtime,tail_counts=learning_table((data/"petskill.txt").read_bytes())
+    require(len(runtime.skills)==147,"original extended skill table extent")
     active,pairs=tables(data,setup,catalogue())
     require(tuple(active)==("./data/enemy.txt","./data/enemybase.txt"),"active pet source table choice")
     _,_,instances,bases=pairs[0]
@@ -77,7 +109,9 @@ def bind_skillshops(services,setup,data):
         row["skillshop_offers"]=offers
         row["skillshop_pet_sources"]=allowed
         row["skillshop_existing_views"]=runtime
-    report.update(source_table_present=True,qualified_shops=sum(bool(r["skillshop_offers"]) for r in shops),
+    report.update(source_table_present=True,source_layout="DESCENDANT_CFREE6_PETSKILL2_TXT",
+                  original_binary_macro_verified=False,source_tail_counts=tail_counts,
+                  qualified_shops=sum(bool(r["skillshop_offers"]) for r in shops),
                   qualified_offers=counts["qualified"],offer_dispositions=dict(counts),qualified_pet_variants=len(allowed))
     return report
 
