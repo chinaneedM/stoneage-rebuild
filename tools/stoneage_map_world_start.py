@@ -295,6 +295,8 @@ def main():
                         from tools.stoneage_character_npc_shop_reference import load_shops
                         gate=npc_visuals.live_gate
                         npc_visuals.shops,_=load_shops(a.npc_dir,a.setup,a.npc_shop_itemset,a.npc_shop_catalogue,npc_visuals.rows,admitted_keys=set(gate.seeds)|set(gate.additions))
+                        from tools.stoneage_character_npc_exchange_reference import load_exchanges
+                        npc_visuals.exchanges,_=load_exchanges(a.npc_dir,a.setup,a.npc_shop_itemset,a.npc_shop_catalogue,npc_visuals.rows,admitted_keys=set(gate.seeds)|set(gate.additions))
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
