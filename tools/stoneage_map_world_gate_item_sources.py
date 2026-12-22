@@ -90,7 +90,7 @@ def event_sources(npc):
     return dict(sections=result, indexed_noncustom_getitem=grants, shortcut_scripts_used=False)
 
 
-def positive_sources(enemies, groups, areas):
+def positive_sources(enemies, groups, areas, *, items=ITEMS):
     """Keep zero-weight candidates separate. Respect first-record identity."""
     def first(rows):
         table = {}
@@ -100,7 +100,7 @@ def positive_sources(enemies, groups, areas):
 
     primary, formation = first(enemies), first(groups)
     result = []
-    for item in ITEMS:
+    for item in items:
         slots = [(r["id"], n, value) for r in primary.values()
                  for n, (key, value) in enumerate(zip(r["itemids"], r["itemprobs"], strict=True))
                  if key == item]
@@ -121,7 +121,7 @@ def positive_sources(enemies, groups, areas):
     return result
 
 
-def inspect(npc, setup):
+def active_tables(npc, setup):
     from tools.stoneage_encount_chain_probe import setup_values, parse_encount, parse_group, parse_enemy
 
     original = (ROOT/"STONEAGE-25-ENCOUNT-CHAIN-R1.txt").read_bytes()
@@ -140,6 +140,11 @@ def inspect(npc, setup):
         raw, rows[k], bad, *_ = parse(path)
         require(not bad and len(raw) == len(rows[k]) > 0, "incomplete active records")
         identity[k] = dict(name=name, sha256=digest, parsed=len(raw))
+    return rows, identity
+
+
+def inspect(npc, setup):
+    rows, identity = active_tables(npc, setup)
     return dict(schema="stoneage.map-world.gate-item-sources.r1", inputs=identity,
                 encounter_references=positive_sources(rows["enemy"], rows["group"], rows["encount"]),
                 **event_sources(npc), drops_executed=False, event_selection_verified=False,
