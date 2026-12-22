@@ -35,7 +35,7 @@ def inspect_complete(path):
     finally:
         reader.close()
 
-def build_gap(adrn,real,palette,tw85,output):
+def build_gap(adrn,real,palette,tw85,output,*,refs=None):
     output=Path(output).resolve()
     require(output!=ROOT and ROOT not in output.parents and not output.exists(),
             "new owner-local output outside repository required")
@@ -47,7 +47,7 @@ def build_gap(adrn,real,palette,tw85,output):
         with TemporaryDirectory(prefix=".base-gap-",dir=output.parent) as tmp:
             stage=Path(tmp); base=stage/"base.zip"; later=stage/"later.zip"; full=stage/"full.zip"
             export(Path(adrn),Path(real),Path(palette),base,include_equivalent=True)
-            export_private(Path(tw85),later,pinned_refs())
+            export_private(Path(tw85),later,pinned_refs() if refs is None else refs)
             combine_private(base,later,full)
             expected=inspect_complete(full)
             with output.open("xb") as target:

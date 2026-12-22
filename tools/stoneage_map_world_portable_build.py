@@ -60,6 +60,7 @@ def main():
     (out/"ObserveMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --observe-maps\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     (out/"ImportResources.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --import-owner-resources\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     (out/"InstallExpansion.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --provision-expansion\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"InstallFullMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --provision-full-maps\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
     assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 
