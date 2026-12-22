@@ -145,28 +145,28 @@ jobs:
         if: github.event_name == 'push' || (github.event_name == 'pull_request' && (github.head_ref == 'agent/map-world-offline-provision-20261220' || github.head_ref == 'agent/map-world-residual-named-observer-20261220'))
         run: python -m tools.stoneage_map_world_windows_provision_replay
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-owner-increment-20261222'
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-petskill-table-increment-20261222'
         with:
           name: npc-spawn-derived-qualification
           run-id: 50990155039
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-spawn-accepted
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-owner-increment-20261222'
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-petskill-table-increment-20261222'
         with:
           name: npc-graphics-derived-qualification
           run-id: 50991174099
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-graphics-accepted
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-owner-increment-20261222'
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-petskill-table-increment-20261222'
         with:
           name: npc-activity-function-derived
           run-id: 51002776554
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-activity-accepted
       - name: Assemble exact derived NPC input and test actual frozen offline install
-        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-owner-increment-20261222'
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-petskill-table-increment-20261222'
         shell: pwsh
         run: |
           python -c "import os,zipfile,pathlib; from tools.stoneage_map_world_portable_npc import report_input; r=pathlib.Path(os.environ['RUNNER_TEMP']); p=pathlib.Path('dist/StoneAgeMap/NPC-derived-inputs.zip'); z=zipfile.ZipFile(p,'x',compression=zipfile.ZIP_DEFLATED); [z.write(r/d/n,n) for d,n in [('npc-spawn-accepted','npc-spawn-report.json'),('npc-graphics-accepted','npc-graphics-report.json'),('npc-activity-accepted','npc-activity-catalogue.json')]]; z.close(); report_input(p)"
@@ -174,9 +174,9 @@ jobs:
           python -m tools.stoneage_map_world_portable_npc_ci
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-owner-increment-20261222'
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-r6-petskill-table-increment-20261222'
         with:
-          name: stoneage-npc-r6-windows-code
+          name: stoneage-npc-skill-increment-windows-candidate
           path: dist/StoneAgeMap/
           if-no-files-found: error
           retention-days: 3
