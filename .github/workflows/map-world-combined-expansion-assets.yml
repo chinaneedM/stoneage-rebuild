@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/stoneage_map_world_combined_expansion_assets.py'
       - 'tools/stoneage_map_world_runtime_expansion_viewport.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-UNIFIED-VISUAL-CI-20261222.json'
       - 'tools/stoneage_map_world_owner_visual_acceptance.py'
       - 'tools/stoneage_map_world_expansion_desktop_metadata.py'
       - 'tools/stoneage_map_world_*admission.py'
@@ -100,4 +101,14 @@ jobs:
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           test -n "$N"; test -n "$C"
-          python -m tools.stoneage_map_world_runtime_expansion_viewport --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --real "$R" --palette "$P" --verify-expanded-all
+          python -m tools.stoneage_map_world_runtime_expansion_viewport --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --real "$R" --palette "$P" --verify-expanded-all | tee "$RUNNER_TEMP/map-unified.json"
+          python - "$RUNNER_TEMP/map-unified.json" <<'PY_CHECK_UNIFIED'
+          import json, sys
+          from hashlib import sha256
+          from pathlib import Path
+          prior = json.loads(Path("research/recovered/STONEAGE-MAP-WORLD-UNIFIED-VISUAL-CI-20261222.json").read_bytes())
+          raw = Path(sys.argv[1]).read_bytes().rstrip(b"\n")
+          if json.loads(raw) != prior["result"] or len(raw) != prior["raw_json_bytes"] or sha256(raw).hexdigest() != prior["raw_json_sha256"]:
+              raise ValueError("unified visual replay differs from retained receipt")
+          print("Verified complete unified visual result and raw JSON SHA-256")
+          PY_CHECK_UNIFIED
