@@ -36,9 +36,8 @@ PREDICATES = {
 
 
 SELECTOR = REPORT.with_name("STONEAGE-MAP-WORLD-10202-CONDITIONS-CI-20261222.json")
-
-
 RESPONSE = REPORT.with_name("STONEAGE-MAP-WORLD-10202-RESPONSE-CI-20261222.json")
+RECHECK = REPORT.with_name("STONEAGE-MAP-WORLD-10202-RECHECK-CI-20261222.json")
 
 
 def _accepted(path, digest):
@@ -57,6 +56,10 @@ def accepted_replies():
     return _accepted(RESPONSE, "2758fb6a5877b9b1a2078755bb64ae51bd452cf4")
 
 
+def accepted_changes():
+    return _accepted(RECHECK, "fe7274ce130d68800ef4da2c7a27bbb4db697580")
+
+
 def check_replies(pairs):
     """Check the cancellation and coordinate request separately for each gate."""
     for (cancel, confirm), (_, site, target, _) in zip(pairs, GATES, strict=True):
@@ -72,6 +75,29 @@ def check_replies(pairs):
                 and confirm["work_reads"][-1:] == [[29, 89, -1]]
                 and confirm["suppressed"] == ["__CHAR_complianceParameter", "_CHAR_send_P_StatusString"],
                 "response field drift")
+
+
+def check_changes(rows):
+    """A condition result and a coordinate request are distinct observations."""
+    for row, (_, site, target, _) in zip(rows, GATES, strict=True):
+        item = site[0] == 22
+        labels = ("empty", "moved") if item else ("29", "31")
+        require(row["site"] == [10202, *site] and set(row["cases"]) == set(labels),
+                "confirmation control coverage")
+        for expected, label in enumerate(labels):
+            outcome = row["cases"][label]
+            require(outcome["level"] == (1 if item else int(label))
+                    and outcome["items"] == ([[19, 2422]] if label == "moved" else [])
+                    and outcome["item_reads"] == ([19] if label == "moved" else [])
+                    and outcome["slots"] == (list(range(5, 20)) if item else [])
+                    and outcome["actor_reads"] == ([] if item else [8]), "changed input drift")
+            require(outcome["checks"] == [[PASS, expected]]
+                    and outcome["work_writes"] == [[29, 96, expected], [29, 96, 0]],
+                    "confirmation condition result drift")
+            require(outcome["choice"] == 4 and outcome["boundary"] == "_MAP_IsValidCoordinate"
+                    and outcome["requested"] == outcome["literal_point"] == list(target)
+                    and outcome["hits"] == ["FREE", "WARP"] and outcome["delitem_queried"]
+                    and outcome["work_reads"][-1:] == [[29, 89, -1]], "control boundary drift")
 
 
 def check_cases(rows):
@@ -174,12 +200,15 @@ def verify(exe, npc):
     check_cases(rows)
     require(prior == accepted_cases(), "19 selector fixtures changed")
     actual = dict(schema="stoneage.map-world.10202-response.r1", selector_replayed=True,
-                native_process=False, real_actor=False, new_active_edges=0, **confirmations)
+                  native_process=False, real_actor=False, new_active_edges=0, **confirmations)
     check_replies(actual["responses"])
     require(actual == accepted_replies(), "six response fixtures changed")
-    return dict(schema="stoneage.map-world.10202-recheck.r1", selector_replayed=True,
-                responses_replayed=True, native_process=False, real_actor=False,
-                new_active_edges=0, rows=changes)
+    report = dict(schema="stoneage.map-world.10202-recheck.r1", selector_replayed=True,
+                  responses_replayed=True, native_process=False, real_actor=False,
+                  new_active_edges=0, rows=changes)
+    check_changes(changes)
+    require(report == accepted_changes(), "six confirmation controls changed")
+    return report
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/recovered/STONEAGE-MAP-WORLD-10202-CONDITIONS-CI-20261222.json'
       - 'research/recovered/STONEAGE-MAP-WORLD-10202-RESPONSE-CI-20261222.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-10202-RECHECK-CI-20261222.json'
       - 'tools/stoneage_map_world_10202_gate_replay.py'
       - 'tools/stoneage_map_world_10202_predicate.py'
       - 'tests/test_stoneage_map_world_10202_predicate.py'

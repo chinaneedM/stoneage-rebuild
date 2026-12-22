@@ -2,6 +2,7 @@ import unittest
 from tools.stoneage_map_world_10202_gate_replay import single_point, split_one
 from tools.stoneage_map_world_10202_predicate import (
     gate_fields, accepted_cases, check_cases, accepted_replies, check_replies,
+    accepted_changes, check_changes,
 )
 
 
@@ -56,3 +57,19 @@ class GateFieldTest(unittest.TestCase):
                 rows[gate][choice][key] = value
                 with self.assertRaises(ValueError):
                     check_replies(rows)
+
+    def test_recheck_and_coordinate_request_are_independent(self):
+        check_changes(accepted_changes()["rows"])
+        for gate, label, key, value in (
+                (0, "empty", "checks", [["_NPC_ActionPassCheck", 1]]),
+                (0, "empty", "boundary", "RETURN"), (1, "moved", "item_reads", [5]),
+                (1, "moved", "items", []), (2, "29", "actor_reads", []),
+                (2, "29", "level", 30), (2, "31", "requested", [10202, 21, 27])):
+            with self.subTest(gate=gate, label=label, key=key):
+                rows = accepted_changes()["rows"]
+                rows[gate]["cases"][label][key] = value
+                with self.assertRaises(ValueError):
+                    check_changes(rows)
+        for rows in (accepted_changes()["rows"][:-1], accepted_changes()["rows"][::-1]):
+            with self.assertRaises(ValueError):
+                check_changes(rows)
