@@ -38,8 +38,8 @@ def main():
         receipt=work/"metadata.json"
         subprocess.run([str(exe),"--npc-metadata-selftest",str(receipt)],check=True,cwd=work,timeout=120)
         assert json.loads(receipt.read_bytes())==dict(frozen=True,npc_metadata_files=7,original_private_inputs_loaded=False)
-        def invoke():
-            p=subprocess.run([str(exe),"--install-npc","--bundle",str(owner),"--inputs",str(out/INPUT_ARCHIVE),"--extractor",str(seven)],
+        def invoke(bundle=owner):
+            p=subprocess.run([str(exe),"--install-npc","--bundle",str(bundle),"--inputs",str(out/INPUT_ARCHIVE),"--extractor",str(seven)],
                              capture_output=True,encoding="utf-8",check=True,cwd=work,timeout=1800)
             return json.loads(p.stdout.splitlines()[-1])
         a=invoke();b=invoke()
@@ -71,11 +71,37 @@ def main():
         assert not (owner/".npc-install-lock").exists() and not list(owner.glob(".npc-stage-*"))
         assert not list(owner.glob(".npc-skill-stage-*"))
         assert not (owner/"saves").exists()
+        # Real old-R6 to new-code import. Exact legacy five-table extension,
+        # same images and original tables, no private saves copied.
+        source.unlink()
+        from tools.stoneage_map_world_owner_migrate import inventory
+        previous=inventory(owner)
+        (owner/"saves").mkdir();(owner/"saves/private.json").write_bytes(b"private CI fixture")
+        previous=inventory(owner)
+        new=work/"new";new.mkdir()
+        (new/"StoneAgeMap.exe").write_bytes(b"target layout fixture")
+        (new/"_internal").mkdir()
+        args=[str(exe),"--import-owner-resources","--source",str(owner),"--bundle",str(new)]
+        migration=subprocess.run(args,capture_output=True,encoding="utf-8",check=True,cwd=work,timeout=600)
+        migrated=json.loads(migration.stdout)
+        assert migrated["npc_extension_verified_and_copied"] and migrated["copy_sha256_verified"] and not migrated["save_migrated"]
+        assert inventory(new/"npc-extension")==inventory(extension)
+        assert not (new/"saves").exists() and inventory(owner)==previous
+        # Installation only adds the missing skill table in the new directory.
+        new_install=invoke(new)
+        assert new_install["reused"] and new_install["skill_table_added"] and new_install["skill_table_verified"]
+        assert fingerprint(new/"npc-extension"/SKILL_TABLE)==SKILL_PIN
+        assert unchanged=={p.name:fingerprint(p) for p in (new/"npc-extension").iterdir() if p.name!=SKILL_TABLE}
+        assert inventory(owner)==previous and not (new/"saves").exists()
+        assert subprocess.run(args,capture_output=True,timeout=90,cwd=work).returncode!=0
+        assert inventory(owner)==previous
         assert not (out/"npc-extension").exists()
         result=dict(frozen_windows=True,actual_original_npc_install=True,private_images_verified=1236,
                     private_visual_source_rows=1784,original_tables=6,reopen_and_reuse=True,
                     legacy_skill_increment_verified=True,existing_extension_files_unchanged=True,
                     corrupt_skill_table_overwrite_denied=True,
+                    actual_r6_npc_extension_migration=True,migrated_legacy_skill_increment=True,
+                    source_owner_bytes_unchanged=True,save_migration_excluded=True,
                     actual_map_scene_verified=False,actual_npc_gameplay_verified=False,user_save_modified=False,
                     raw_assets_published=False)
         (out/"npc-install-frozen-receipt.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")

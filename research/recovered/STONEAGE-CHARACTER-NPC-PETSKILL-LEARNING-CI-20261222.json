@@ -1,0 +1,40 @@
+{
+  "schema": "stoneage.character-npc.petskill-learning-ci.r1",
+  "source_commit": "ec46e1f22a3a2f3acadd1d85501249ac108d0e16",
+  "source_tree": "c9696ddcd5d5db7bd31f20bd4c64f5159bfabf4f",
+  "merged_commit": "bb2d1412b7d454b7c28489140e623e0d5f360c8d",
+  "run_id": 51051789189,
+  "job_id": 157625515846,
+  "checks_passed": 16,
+  "result": {
+    "qualified_shops": 21,
+    "qualified_offers": 136,
+    "source_occurrences": 150,
+    "distinct_source_ids": 23,
+    "held_skill": 14,
+    "qualified_pet_variants": 1466,
+    "source_layout": "DESCENDANT_CFREE6_PETSKILL2_TXT",
+    "original_binary_macro_verified": false,
+    "actual_learning_save_round_trips": 21,
+    "cancelled": 21,
+    "duplicate_denied": 21,
+    "insufficient": 21,
+    "stale_denied": 21,
+    "owned_pet_fixtures": true,
+    "pet_capture_enabled": false,
+    "petskill_effects_enabled": false,
+    "quest_unlocked": false,
+    "user_save_modified": false
+  },
+  "skill_install": {
+    "merged_commit": "4a2ccfe873ca4493997b22a6c5ec1499e7a624b1",
+    "source_commit": "5bcf7ca52597f32396cf551bc00cf19d21935047",
+    "run_id": 51050417503,
+    "job_id": 157620836868,
+    "checks_passed": 5,
+    "legacy_skill_increment_verified": true,
+    "existing_extension_files_unchanged": true,
+    "corrupt_skill_table_overwrite_denied": true,
+    "original_tables": 6
+  }
+}

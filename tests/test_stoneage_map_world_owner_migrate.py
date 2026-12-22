@@ -64,3 +64,32 @@ class OwnerMigrationTests(TestCase):
             self.assertFalse((t/"assets").exists())
             self.assertFalse((t/".owner-migrate-lock").exists())
             self.assertEqual((s/"runtime/setup.cf").read_bytes(),b"fixture")
+
+    def test_npc_extension_copied_without_saves(self):
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            s,t=fixture(Path(tmp))
+            (s/"expansion").mkdir()
+            for name in EXPANSION_FILES.values():(s/"expansion"/name).write_bytes(b"fixture")
+            (s/"npc-extension").mkdir()
+            (s/"npc-extension/visuals.zip").write_bytes(b"fixture")
+            (s/"saves").mkdir();(s/"saves/local.json").write_bytes(b"private save")
+            with patch("tools.stoneage_map_world_owner_migrate.validate_npc_extension") as validate:
+                result=migrate(s,t)
+                self.assertEqual(validate.call_count,2)
+                self.assertEqual(validate.call_args_list[0].args,(s,))
+            self.assertTrue(result["npc_extension_verified_and_copied"])
+            self.assertEqual((t/"npc-extension/visuals.zip").read_bytes(),b"fixture")
+            self.assertFalse((t/"saves").exists())
+            self.assertEqual((s/"saves/local.json").read_bytes(),b"private save")
+    def test_unknown_npc_extension_refused_before_copy(self):
+        with TemporaryDirectory() as tmp:
+            s,t=fixture(Path(tmp))
+            (s/"expansion").mkdir()
+            for name in EXPANSION_FILES.values():(s/"expansion"/name).write_bytes(b"fixture")
+            (s/"npc-extension").mkdir()
+            (s/"npc-extension/unknown.txt").write_bytes(b"not permitted")
+            with self.assertRaisesRegex(ValueError,"未知或缺失"):migrate(s,t)
+            self.assertFalse((t/"runtime").exists())
+            self.assertFalse((t/"npc-extension").exists())
+            self.assertFalse((t/".owner-migrate-lock").exists())
