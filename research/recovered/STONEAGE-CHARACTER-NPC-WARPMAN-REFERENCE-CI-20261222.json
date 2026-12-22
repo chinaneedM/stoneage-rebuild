@@ -1,0 +1,32 @@
+{
+  "schema": "stoneage.character-npc.warp-reference-ci-receipt.r1",
+  "source_commit": "18bead49cb62dd72026db2c48d03d9efe267d302",
+  "source_tree": "b5fda3c8bd324a0725e5cec06de933fb0325d8a7",
+  "merged_commit": "3377b050025d52ad1cc3165b61a165fa84e0c075",
+  "run_id": 51029480537,
+  "job_id": 157549522374,
+  "checks_passed": 23,
+  "result": {
+    "actual_tk_warp_windows": 179,
+    "indexed_create_rows": 178,
+    "distinct_indexed_scripts": 174,
+    "source_floors": 109,
+    "source_counts": {
+      "condition_segments": 282,
+      "empty_original_names": 1,
+      "indexed_segments": 287,
+      "money_segments": 137,
+      "unindexed_create": 1
+    },
+    "target_status_counts": {
+      "COORDINATE_IN_BOUNDS_ONLY": 199,
+      "ZERO_SENTINEL_HELD": 20
+    },
+    "in_bounds_target_floors": 96,
+    "topology_floors": 1067,
+    "new_edges_admitted": 0,
+    "actual_warp_executed": false,
+    "quest_unlocked": false,
+    "user_save_modified": false
+  }
+}
