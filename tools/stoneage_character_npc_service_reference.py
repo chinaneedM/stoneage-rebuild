@@ -99,8 +99,14 @@ def load_services(npc,activity,visual_rows,*,admitted_keys):
         counts[status]+=1;role_counts[role][status]+=1;parse_counts[parse_status]+=1
         field_counts.update(k for k,_ in parsed)
         if role in MODELS:model_refs[role]+=1
+        config=None
+        if role=="WindowHealer":
+            from tools.stoneage_character_npc_recovery_runtime import parse_window_config
+            require(status=="INLINE_OR_COMPLEX","original recovery inline parameter")
+            config=parse_window_config(data)
+            require(config is not None,"original recovery parameter shape")
         out[key]=dict(v,name=name,name_status=name_status,argument_status=status,fields=parsed,
-                      opaque_tokens=opaque,parse_status=parse_status,model=MODELS.get(role))
+                      opaque_tokens=opaque,parse_status=parse_status,model=MODELS.get(role),mp_recovery_config=config)
     require(len(out)==265 and all(role_counts[k]==v for k,v in EXPECTED_ARG_COUNTS.items()),"original service role/source partition")
     return out,dict(schema="stoneage.character-npc.service-reference.r1",source_rows=len(out),
                     source_floors=len({x["floor"] for x in out.values()}),role_counts=ROLES,
@@ -123,7 +129,7 @@ def service_text(row):
     lines.extend(["","原始数字字段不是实际费用或执行结果。","不改变生命、宠物、石币、物品、位置、事件状态或存档。"])
     return "\n".join(lines)
 
-def show_service(root,row):
+def show_service(root,row,*,recover_mp=None):
     import tkinter as tk
     from tkinter import ttk
     label=row["name"] or ("（原名编码待证）" if row["name_status"]=="ENCODING_HELD" else "（原名为空）")
@@ -133,6 +139,8 @@ def show_service(root,row):
     scroll=ttk.Scrollbar(frame,orient="vertical",command=widget.yview);widget.configure(yscrollcommand=scroll.set)
     scroll.pack(side="right",fill="y");widget.pack(side="left",fill="both",expand=True)
     widget.insert("1.0",service_text(row));widget.configure(state="disabled")
+    if recover_mp is not None and row.get("mp_recovery_config") is not None:
+        ttk.Button(win,text="气力恢复（单机参考）",command=recover_mp).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,widget
 

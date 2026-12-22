@@ -879,7 +879,40 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到功能人物参考邻格")
             return
-        show_service(self.root,row)
+        show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key))
+
+    def _recover_original_mp(self,key):
+        from tools.stoneage_character_npc_recovery_runtime import quote_mp,recover_mp
+        from tools.stoneage_character_npc_text_reference import can_read
+        def current_row():
+            if not self.ready or self.session is None or self.npc_visuals is None:return None
+            row=self.npc_visuals.services.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=current_row()
+        if row is None:return
+        previous=self.session
+        reason,charge=quote_mp(previous,row)
+        if reason!="available":
+            labels={"already_full":"气力已满，无需恢复","not_enough_gold":"石币不足",
+                    "unsupported_roster":"携带宠物的联合治疗尚未接入","unknown_state":"气力或石币状态未完整确认",
+                    "unsupported_state":"当前状态不支持此参考服务","unqualified":"该原始人物没有已验气力恢复参数"}
+            self.status.set(self._position_label()+" | "+labels.get(reason,reason))
+            return
+        confirmed=messagebox.askyesno("气力恢复 · 单机参考",
+            f"恢复当前角色气力至已记录上限，费用 {charge} 石币。\n不改变耐久、宠物或任务状态。确认恢复？",
+            parent=self.root,default="no")
+        if not confirmed or self.session is not previous or current_row() is not row:return
+        updated,reason=recover_mp(previous,row,confirmed=True,expected_charge=charge)
+        if updated is previous:return
+        self.session=updated
+        self.dirty=True
+        self.summary.set(session_summary(updated))
+        if self.details.get():
+            self.details.set(session_details(updated))
+            self._refresh_details_art()
+        self.status.set(self._position_label()+f" | 气力恢复完成，费用 {charge} 石币（尚未存档）")
+        self.canvas.focus_set()
 
     def _open_original_warp(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
