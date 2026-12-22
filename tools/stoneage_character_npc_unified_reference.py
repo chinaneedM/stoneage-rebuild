@@ -562,12 +562,12 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 save_key="npc-pet-sale-"+str(pet_sold);facade.save_game(save_key,updated)
                 require(facade.continue_game(save_key)==updated,"actual pet sale persistence")
                 for changed,reason in ((dict(family_guardian=True),"protected_pet"),(dict(capture_level=None),"unknown_price_inputs")):
-                    held=replace(initial,player_state=replace(initial.player_state,pets={pet.slot:replace(pet,state={**pet.state,**changed})}))
-                    app.session=held;app.dirty=False
-                    require(pet_quote(held,row,0)[0]==reason,"explicit protected or missing state")
+                    held_session=replace(initial,player_state=replace(initial.player_state,pets={pet.slot:replace(pet,state={**pet.state,**changed})}))
+                    app.session=held_session;app.dirty=False
+                    require(pet_quote(held_session,row,0)[0]==reason,"explicit protected or missing state")
                     with patch("tools.stoneage_map_world_desktop.simpledialog.askinteger") as selector:
                         app._sell_original_pet(key)
-                        require(not selector.called and app.session is held and not app.dirty,"held pet sale")
+                        require(not selector.called and app.session is held_session and not app.dirty,"held pet sale")
                     if reason=="protected_pet":pet_protected+=1
                     else:pet_unknown+=1
                 app.session=initial;gate=pack.live_gate;obj=gate.additions.get(key)
