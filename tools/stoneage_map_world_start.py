@@ -220,6 +220,7 @@ def main():
     p.add_argument("--classic-ui",type=Path,help="qualified private TW1 classic UI ZIP")
     p.add_argument("--shop-preview",type=Path,help="optional owner-local SCENE14 shop archive")
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
+    p.add_argument("--npc-visual-pack",type=Path,help="optional private exact NPC visual reference pack; expansion only")
     p.add_argument("--village-exit-preview",type=Path,help="qualified partial village viewport supplement")
     p.add_argument("--village1000-preview",type=Path,help="qualified 1000 client-reference image supplement")
     p.add_argument("--village3000-preview",type=Path,help="qualified 3000 original image supplement")
@@ -235,10 +236,13 @@ def main():
     root=tk.Tk();root.withdraw()
     viewport=None
     expansion=None
+    npc_visuals=None
     try:
         bundle=a.bundle or default_bundle()
         resolve_expansion_arguments(a,bundle)
         isolated=configure_expansion(a)
+        if a.npc_visual_pack is not None and not isolated:
+            raise ValueError("NPC原图参考仅用于1067隔离模式")
         if bundle is not None:
             if any(getattr(a,k) is not None for k in (*REQUIRED_DIRS,*REQUIRED_FILES,*LEGACY_FILES,*COMBINED_FILES,*OPTIONAL_FILES)):
                 raise ValueError("运行包模式不能同时指定独立资源路径")
@@ -255,11 +259,14 @@ def main():
         if sources is None:
             return 0
         facade, npc_references, shop, paid = sources
+        if a.npc_visual_pack is not None:
+            from tools.stoneage_character_npc_visual_layer import NpcVisualPack
+            npc_visuals=NpcVisualPack(a.npc_visual_pack)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
-                            paid_return=paid,allow_legacy=not isolated)
+                            paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
         if isolated:
-            root.title("石器时代 · 1067地图隔离候选 R2")
+            root.title("石器时代 · 1067地图隔离候选 R2"+(" · NPC原图参考" if npc_visuals is not None else ""))
             app.legacy_button.configure(state="disabled")
         root.deiconify()
         root.mainloop()
@@ -268,6 +275,7 @@ def main():
         messagebox.showerror("石器时代 · 地图启动失败",str(exc),parent=root)
         return 2
     finally:
+        if npc_visuals is not None:npc_visuals.close()
         if viewport is not None:viewport.close()
         if expansion is not None:expansion.close()
         try:root.destroy()

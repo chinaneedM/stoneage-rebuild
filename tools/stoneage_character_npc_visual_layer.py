@@ -1,0 +1,178 @@
+"""Owner-local original NPC visual reference layer in the existing map desktop.
+
+Only exact qualified source PNGs and position references. No NPC lifecycle,
+collision, dialogue, battle, trade, quest or save changes. Numeric action 0
+uses its first frame only; no native action name or animation timing claim.
+"""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import struct
+import zipfile
+from PIL import Image
+from tools.stoneage_character_npc_graphic_qualification import SPAWN_SHA, SPAWN_BYTES
+from tools.stoneage_item06_mixed25_item_pixels import ASSETS,source_pin,render_bitmap
+from tools.stoneage_tw10_palette import initial_rgb
+
+GRAPHICS_SHA="75846bbf82b0a84ca6f375725ef6c5f01c459df47cb7f50df2a08775f60f17f7"
+GRAPHICS_BYTES=747591
+
+def require(ok,reason):
+    if not ok:raise ValueError(reason)
+
+def digest(raw):return sha256(raw).hexdigest()
+
+def exact(raw,n,h):
+    require(len(raw)==n and digest(raw)==h,"accepted derived report identity")
+    return json.loads(raw)
+
+def records(spawn,graphics):
+    require(graphics["spawn_report_sha256"]==SPAWN_SHA,"source crosswalk identity")
+    pairs={(x["graphic"],x["direction"]):x for x in graphics["rows"]}
+    require(len(pairs)==len(graphics["rows"])==321,"graphic pair extent")
+    rows=[]
+    for row in spawn["candidates"]:
+        g=pairs[row["graphic"],row["direction"]]
+        material=g["material"]
+        if material is None:continue
+        if material["kind"]=="STATIC_ADRN":
+            index=material["index"];offset=graphics["images"][str(index)]["offset"]
+        elif material["kind"]=="SPR_NUMERIC_ACTION_0":
+            require(material["direction"]==row["direction"] and material["action"]==0 and material["frames"],
+                    "exact numeric action source")
+            frame=material["frames"][0];index=frame["index"];offset=frame["composed_offset"]
+        else:raise ValueError("unexpected material kind")
+        x,y,x2,y2=row["birth_rect"]
+        require((x,y)==(x2,y2) and not row["issues"],"fixed qualified source position")
+        rows.append(dict(key=(row["source_ref"],row["ordinal"]),floor=row["floor"],x=x,y=y,
+                         index=index,offset=offset,graphic=row["graphic"],direction=row["direction"],
+                         role=row["role"],kind=material["kind"]))
+    require(len(rows)==1784 and len({tuple(r["key"]) for r in rows})==1784 and
+            len({r["floor"] for r in rows})==393,"visual reference extent")
+    return rows
+
+def pixel(raw,row):
+    require(digest(raw)==row["png_sha256"],"original derived PNG identity")
+    with Image.open(BytesIO(raw)) as im:
+        require(im.format=="PNG" and im.mode=="P" and list(im.size)==row["size"],"source PNG geometry")
+        indices=im.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes()
+        require(digest(indices)==row["indices_sha256"],"original indices identity")
+        return im.convert("RGBA")
+
+class NpcVisualPack:
+    def __init__(self,path):
+        self.archive=zipfile.ZipFile(path)
+        try:
+            z=self.archive
+            spawn=exact(z.read("npc-spawn-report.json"),SPAWN_BYTES,SPAWN_SHA)
+            graphics=exact(z.read("npc-graphics-report.json"),GRAPHICS_BYTES,GRAPHICS_SHA)
+            self.rows=records(spawn,graphics)
+            self.images=graphics["images"]
+            require(len(self.images)==1236,"ADRN decoded record extent")
+            names=["npc-spawn-report.json","npc-graphics-report.json"]+[f"images/{k}.png" for k in self.images]
+            require(len(z.namelist())==len(names) and set(z.namelist())==set(names),"private pack inventory")
+            self.by_floor=defaultdict(list)
+            for row in self.rows:self.by_floor[row["floor"]].append(row)
+            # Independently re-open all images before any user-visible draw.
+            for k in self.images:self.image(int(k))
+        except BaseException:
+            self.close();raise
+        self.photos=[]
+
+    def close(self):self.archive.close()
+
+    def image(self,index):
+        return pixel(self.archive.read(f"images/{index}.png"),self.images[str(index)])
+
+    def visible(self,position,rectangle,size,exclude=()):
+        x1,y1,x2,y2=rectangle
+        excluded=set(exclude);out=[]
+        for row in self.by_floor.get(position.floor_id,()):
+            x,y=row["x"],row["y"]
+            if (row["floor"],x,y) in excluded or not (x1<=x<=x2 and y1<=y<=y2):continue
+            dx,dy=x-position.x,y-position.y
+            px=size[0]//2+(dx+dy)*32;py=size[1]//2+(dy-dx)*24
+            ox,oy=row["offset"];w,h=self.images[str(row["index"])]["size"]
+            if px+ox+w<=0 or py+oy+h<=0 or px+ox>=size[0] or py+oy>=size[1]:continue
+            out.append((row,px+ox,py+oy,py,px))
+        return sorted(out,key=lambda a:(a[3],a[4],a[0]["key"]))
+
+    def draw(self,canvas,position,rectangle,size,exclude=()):
+        from PIL import ImageTk
+        photos={};keys=[]
+        for row,x,y,_,_ in self.visible(position,rectangle,size,exclude):
+            i=row["index"]
+            if i not in photos:photos[i]=ImageTk.PhotoImage(self.image(i),master=canvas)
+            canvas.create_image(x,y,anchor="nw",image=photos[i],tags=("npc_original_visual_reference",))
+            keys.append(tuple(row["key"]))
+        self.photos=list(photos.values())
+        return keys
+
+def export(spawn,graphics,adrn,real,palette,out):
+    sr=Path(spawn).read_bytes();gr=Path(graphics).read_bytes()
+    source=exact(sr,SPAWN_BYTES,SPAWN_SHA);material=exact(gr,GRAPHICS_BYTES,GRAPHICS_SHA)
+    records(source,material)
+    for p,name in ((adrn,"adrn_15.bin"),(real,"real_15.bin"),(palette,"Palet_1.sap")):
+        source_pin(Path(p),ASSETS[name])
+    adrn=Path(adrn).read_bytes();rgb=initial_rgb(Path(palette).read_bytes())
+    out=Path(out).resolve();root=Path(__file__).resolve().parents[1]
+    require(not out.exists() and not out.is_relative_to(root),"new private archive outside repository")
+    created=False
+    try:
+        with zipfile.ZipFile(out,"x",compression=zipfile.ZIP_DEFLATED) as z,Path(real).open("rb") as f:
+            created=True
+            z.writestr("npc-spawn-report.json",sr);z.writestr("npc-graphics-report.json",gr)
+            for key,row in material["images"].items():
+                i=int(key);rec=adrn[80*i:80*(i+1)]
+                require(len(rec)==80 and digest(rec)==row["adrn_sha256"],"original ADRN identity")
+                bmp,start,n,x,y,w,h=struct.unpack_from("<IIIiiii",rec)
+                require(bmp==row["bitmap"] and [x,y]==row["offset"] and [w,h]==row["size"] and
+                        16<=n<=1000000 and start+n<=ASSETS["real_15.bin"][0],"original record extent")
+                f.seek(start);rd=f.read(n)
+                require(len(rd)==n and digest(rd)==row["rd_sha256"],"original RD identity")
+                status,_,indices,png=render_bitmap(rd,w,h,rgb)
+                require(status=="strict" and digest(indices)==row["indices_sha256"],"strict original indices")
+                pixel(png,row);z.writestr(f"images/{key}.png",png)
+        pack=NpcVisualPack(out)
+        try:return {"visual_reference_rows":len(pack.rows),"floors":len(pack.by_floor),"pngs_verified":len(pack.images)}
+        finally:pack.close()
+    except BaseException:
+        if created:out.unlink(missing_ok=True)
+        raise
+
+def tk_smoke(pack):
+    import tkinter as tk
+    from tools.stoneage_singleplayer_domain import MapPosition
+    root=tk.Tk();canvas=tk.Canvas(root,width=960,height=640);canvas.pack()
+    seen=set()
+    try:
+        # Center a reference camera on each source position; this is not a
+        # player move or map arrival. Actual Tk images, no separate game state.
+        for row in pack.rows:
+            p=MapPosition(row["floor"],row["x"],row["y"])
+            canvas.delete("all")
+            keys=pack.draw(canvas,p,(p.x,p.y,p.x,p.y),(960,640))
+            require(len(keys)==1 and keys[0]==tuple(row["key"]),"exact visual placement draw")
+            require(len(canvas.find_withtag("npc_original_visual_reference"))==1,"actual canvas image")
+            seen.update(keys)
+        root.update_idletasks()
+    finally:root.destroy()
+    return dict(actual_tk_visual_references=len(seen),native_map_scene_render_verified=False,
+                player_moves=0,npc_instances_created=0,quest_unlocked=False,raw_assets_published=False)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("spawn","graphics","adrn","real","palette","output"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--tk-smoke",action="store_true")
+    a=p.parse_args()
+    r=export(a.spawn,a.graphics,a.adrn,a.real,a.palette,a.output)
+    if a.tk_smoke:
+        pack=NpcVisualPack(a.output)
+        try:r.update(tk_smoke(pack))
+        finally:pack.close()
+    print(json.dumps(r,sort_keys=True))
+
+if __name__=="__main__":main()
