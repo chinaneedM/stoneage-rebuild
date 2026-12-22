@@ -19,4 +19,7 @@ class WarpReferenceTests(unittest.TestCase):
         self.assertIn("通行未证",s)
         self.assertIn("不执行此窗口的传送",s)
         self.assertNotEqual(warp_tag(("a",0)),warp_tag(("a",1)))
+        row["paid_return_site"]=(1,8)
+        self.assertIn("300石币",warp_text(row))
+        self.assertNotIn("不执行此窗口的传送",warp_text(row))
 if __name__=="__main__":unittest.main()
