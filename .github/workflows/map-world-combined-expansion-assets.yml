@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/stoneage_map_world_combined_expansion_assets.py'
       - 'tools/stoneage_map_world_runtime_expansion_viewport.py'
+      - 'tools/stoneage_map_world_owner_visual_acceptance.py'
       - 'tools/stoneage_map_world_expansion_desktop_metadata.py'
       - 'tools/stoneage_map_world_*admission.py'
       - 'tools/stoneage_map_world_start.py'
@@ -99,4 +100,4 @@ jobs:
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           test -n "$N"; test -n "$C"
-          python -m tools.stoneage_map_world_runtime_expansion_viewport --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --real "$R" --palette "$P"
+          python -m tools.stoneage_map_world_runtime_expansion_viewport --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --real "$R" --palette "$P" --verify-expanded-all

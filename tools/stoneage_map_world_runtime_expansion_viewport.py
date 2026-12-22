@@ -51,7 +51,7 @@ def metadata_rows(root,paths):
     return rows
 
 
-def inspect_owner(stack,bridge,npc):
+def inspect_owner(stack,bridge,npc,*,verify_expanded_all=False):
     result=replay(bridge,stack=stack)
     from tools.stoneage_map_world_floor40_first_ingress import SITES,REGIONAL_SITE
     from tools.stoneage_map_world_floor40_paid_return import PaidReturnReference
@@ -80,18 +80,27 @@ def inspect_owner(stack,bridge,npc):
             if region.request.floor_id!=restored.player_position.floor_id:
                 raise ValueError("isolated R2 restored region drift")
             births+=1
+    if verify_expanded_all:
+        from tools.stoneage_map_world_owner_visual_acceptance import sweep
+        floors=set(bridge.by_floor)-{147}
+        viewport=SimpleNamespace(expansion=bridge,frame=bridge.render_runtime_frame,images={},records={})
+        checked=sweep(stack.region_provider,stack.world_adapter.topology,viewport,"recovered25",floors=floors)
+        if checked["passed_floor_count"]!=241 or checked["failed"]:
+            raise ValueError("expanded inventory sweep failure: "+str(checked["failed"][:5]))
+        result["expanded_inventory_sweep"]={k:v for k,v in checked.items() if k not in ("passed","failed")}
+        result["expanded_inventory_floor_ids"]=[r["floor_id"] for r in checked["passed"]]
     result.update(owner_direct_client_verified=True,desktop_facade_birth_save_restore=births,
                   windows_gui_verified=False)
     return result
 
 
-def run(bundle,client,npc,server,setup,mapset,adrn,real,palette,*,tw85_client_root=None):
+def run(bundle,client,npc,server,setup,mapset,adrn,real,palette,*,tw85_client_root=None,verify_expanded_all=False):
     with open_bridge(client,server,adrn,real,palette,tw85_client_root=tw85_client_root) as bridge:
         root=Path(__file__).resolve().parents[1]
         args=SimpleNamespace(expansion_carrier=bundle,client_dat_dir=client,npc_dir=npc,
                              server_map_root=server,setup=setup,mapset=mapset,client_adrn=adrn)
         with trace_runtime_metadata(root) as paths:
-            result=run_expansion_stack(args,lambda stack:inspect_owner(stack,bridge,npc))
+            result=run_expansion_stack(args,lambda stack:inspect_owner(stack,bridge,npc,verify_expanded_all=verify_expanded_all))
         # Only compare the manifest after tracing. Reading it inside the
         # trace would hide unused entries or skipped admission stages.
         result["desktop_runtime_metadata_reads"]=metadata_rows(root,paths)
@@ -108,6 +117,7 @@ if __name__=="__main__":
     for k in ("bundle","client","npc","server","setup","mapset","adrn","real","palette"):
         p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--tw85-client-root",type=Path)
+    p.add_argument("--verify-expanded-all",action="store_true")
     a=p.parse_args()
     print(json.dumps(run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,a.real,a.palette,
-                         tw85_client_root=a.tw85_client_root),sort_keys=True))
+                         tw85_client_root=a.tw85_client_root,verify_expanded_all=a.verify_expanded_all),sort_keys=True))

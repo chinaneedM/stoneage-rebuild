@@ -39,6 +39,36 @@ class OwnerVisualAcceptanceTest(unittest.TestCase):
         self.assertFalse(result["full_world_rendered"])
         self.assertFalse(result["player_state_or_saves_modified"])
         self.assertTrue(sweep(provider,topology,viewport,"fixture",floors=[1])["passed_floor_count"]==1)
+    def test_expanded_inventory_uses_distinct_pack_identity_and_checks_full_payload(self):
+        d="a"*64
+        m=N(width=2,height=2,provenance=N(payload_sha256=d))
+        graph=N(maps={1:m,2:m,3:m})
+        tile=(101,0,0,0);obj=(0,0,0,0);event=(0,)*4
+        provider=N(_full_payload=lambda floor:(2,2,tile,obj,event,d,CLIENT_DAT_THREE_PLANE,"EVENT"),
+                   materialize_region=lambda q:N(request=q))
+        calls=[]
+        def load(label):
+            def read(key, batch):
+                calls.append((label,key,batch))
+                return ({k:object() for k in batch},{k:{} for k in batch})
+            return read
+        layouts={f"DAT/{i}":dict(source_sha256=d,geometry=[2,2],aliases=[101]) for i in (1,2,3)}
+        bridge=N(has_floor=lambda f:True,layout_key=lambda f:f"DAT/{f}",layouts=layouts,
+                 first=N(layouts={"DAT/1":layouts["DAT/1"]},load=load("first")),
+                 residual=N(layouts={k:v for k,v in layouts.items() if k!="DAT/1"},load=load("residual")),
+                 original=lambda k:(2,2,tile,obj,event) if k!="DAT/3" else (2,2,obj,obj,event))
+        def frame(region,p,*,size):
+            q=region.request
+            return Image.new("RGB",size),dict(floor=q.floor_id,payload_sha256=d,
+                rectangle=(q.x1,q.y1,q.x2,q.y2),exact_runtime_DAT_planes_verified=True,
+                exact_runtime_LS2MAP_planes_verified=False,drawn_positions=1)
+        viewport=N(expansion=bridge,frame=frame,images={},records={})
+        result=sweep(provider,graph,viewport,"fixture")
+        self.assertEqual(calls,[("first","DAT/1",{101}),("residual","DAT/2",{101})])
+        self.assertEqual(result["unique_images_read_verified"],2)
+        self.assertEqual(result["unique_numeric_aliases_read_verified"],1)
+        self.assertEqual(result["passed_floor_count"],2)
+        self.assertEqual(result["failed"][0]["floor_id"],3)
     def test_portable_verify_dispatch_and_default_report_path(self):
         import tempfile
         from pathlib import Path
@@ -55,4 +85,6 @@ class OwnerVisualAcceptanceTest(unittest.TestCase):
                 self.assertEqual(floors,[100])
                 self.assertTrue(output.parent.is_dir())
                 self.assertFalse(output.exists())
+                self.assertEqual(verify_maps(["--bundle",d,"--expansion-1067"]),2)
+                self.assertEqual(run.call_args.kwargs,{"expansion_1067":True})
 if __name__=="__main__":unittest.main()
