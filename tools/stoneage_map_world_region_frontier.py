@@ -4,7 +4,7 @@ from hashlib import sha1
 from pathlib import Path
 import json,re
 
-ROOT=Path("research/recovered")
+ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
 GEOMETRY=ROOT/"STONEAGE-25-MATERIALIZABLE-WORLD-WARP-GEOMETRY-R1.txt"
 COVERAGE=ROOT/"STONEAGE-MAP-WORLD-DIRECTED-COVERAGE-R7.json"
 PINS={GEOMETRY:"41d900714e2b302e4563ed7399fa7b20d7ad9a7b",COVERAGE:"cbfa9bb0ab1ee34349dbcea2da0ec579b0a112b6"}
