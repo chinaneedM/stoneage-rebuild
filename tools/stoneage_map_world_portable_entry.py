@@ -140,6 +140,7 @@ def verify_maps(argv):
     parser.add_argument("--bundle",type=Path,default=default_bundle())
     parser.add_argument("--output",type=Path)
     parser.add_argument("--floor",type=int,action="append")
+    parser.add_argument("--expansion-1067",action="store_true",help="verify the explicit isolated 1067-map runtime")
     a=parser.parse_args(argv)
     if a.bundle is None:parser.error("specify --bundle when running from source")
     bundle=a.bundle.resolve(strict=True)
@@ -153,7 +154,7 @@ def verify_maps(argv):
     else:
         output=a.output
     print("Map acceptance report:",output,flush=True)
-    return run(bundle,output,a.floor)
+    return run(bundle,output,a.floor,expansion_1067=True) if a.expansion_1067 else run(bundle,output,a.floor)
 
 def frozen_migration_selftest(receipt):
     import subprocess

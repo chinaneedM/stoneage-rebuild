@@ -55,6 +55,7 @@ def main():
     (out/"public-metadata-manifest.json").write_text(json.dumps(metadata,sort_keys=True),encoding="utf-8")
     # Owner-local verifier uses the same frozen application and private input.
     (out/"VerifyMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --verify-maps\r\nset "RESULT=%ERRORLEVEL%"\r\necho Map acceptance exit code: %RESULT%\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"VerifyExpandedMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --verify-maps --expansion-1067\r\nset "RESULT=%ERRORLEVEL%"\r\necho Map acceptance exit code: %RESULT%\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"StartExpanded.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --expansion-1067\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     (out/"ObserveMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --observe-maps\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     (out/"ImportResources.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --import-owner-resources\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')

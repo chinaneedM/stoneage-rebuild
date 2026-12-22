@@ -66,6 +66,7 @@ def verify_portable_metadata(out):
     assert expansion["frozen"] and expansion["preserved_corridor_records"]==42
     assert expansion["admission_metadata_files"]==8 and expansion["admission_metadata_bytes"]==146752
     assert (out/"StartExpanded.cmd").is_file()
+    assert b"--verify-maps --expansion-1067" in (out/"VerifyExpandedMaps.cmd").read_bytes()
     # A release must retain the newly accepted frozen observation entry.
     observation=json.loads((out/"observation-frozen-receipt.json").read_bytes())
     assert observation["frozen"] and observation["residual_map_tokens"]==226
