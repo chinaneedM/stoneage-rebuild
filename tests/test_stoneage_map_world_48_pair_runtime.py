@@ -5,8 +5,8 @@ from tools.stoneage_map_world_mapwarp_frontier import PLAIN
 class ReciprocalSelectionTest(unittest.TestCase):
     def test_scope_and_conflict(self):
         a,b=(1,2,3),(2,3,4)
-        rows=[dict(line=5,origin=a,destination=b,flags=PLAIN),
-              dict(line=6,origin=b,destination=a,flags=PLAIN)]
+        rows=[dict(line=5,origin=a,destination=b,flags=list(PLAIN)),
+              dict(line=6,origin=b,destination=a,flags=list(PLAIN))]
         prior=dict(matched_pairs=[[5,6]],usable_pairs=[[5,6]])
         self.assertEqual(set(verify_selection(rows,prior,set())),{a,b})
         with self.assertRaises(ValueError):

@@ -5,7 +5,6 @@ Every run starts at an explicitly synthetic adjacent cell and uses temporary sav
 """
 import argparse
 from dataclasses import replace
-from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -31,7 +30,7 @@ def verify_selection(records, prior, old_sources):
     for p, row in points.items():
         q = tuple(row["destination"])
         require(p[0] != q[0] and q in points and tuple(points[q]["destination"]) == p
-                and row["flags"] == PLAIN and p not in old_sources, "not an isolated plain reciprocal pair")
+                and tuple(row["flags"]) == PLAIN and p not in old_sources, "not an isolated plain reciprocal pair")
         if row["line"] < points[q]["line"]:
             pairs.append([row["line"], points[q]["line"]])
     require(sorted(pairs) == prior["matched_pairs"] == prior["usable_pairs"], "prior pair scope")
