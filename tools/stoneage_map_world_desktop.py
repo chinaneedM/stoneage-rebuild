@@ -945,7 +945,40 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到商店参考邻格")
             return
-        show_stock(self.root,row)
+        show_stock(self.root,row,buy=lambda:self._buy_original_item(key))
+
+    def _buy_original_item(self,key):
+        from tools.stoneage_character_npc_purchase_runtime import quote,purchase
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None:return None
+            row=self.npc_visuals.shops.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None or not row.get("ordinary_offers"):return
+        previous=self.session
+        lines=[f'{i} · {o.item_view["name"]} · {quote(row,i)} 石币' for i,o in row["ordinary_offers"].items()]
+        item=simpledialog.askinteger("购买一件 · 单机参考",
+            "\n".join(lines)+"\n\n请输入商品编号：",minvalue=1,parent=self.root)
+        if item is None or self.session is not previous or live() is not row:return
+        price=quote(row,item)
+        if price is None:
+            self.status.set(self._position_label()+" | 商品未获得购买资格");return
+        confirmed=messagebox.askyesno("购买确认",f"购买一件商品，花费 {price} 石币？\n仅原始道具持有参考，不执行装备/使用效果。",
+                                    parent=self.root,default="no")
+        if not confirmed or self.session is not previous or live() is not row:return
+        try:out=purchase(self.facade,previous,row,item,confirmed=True,expected_price=price)
+        except (ValueError,TypeError) as exc:
+            self.status.set(self._position_label()+" | 购买未完成："+str(exc));return
+        if out is None:return
+        if not out.purchased:
+            self.status.set(self._position_label()+" | "+{"not_enough_gold":"石币不足","no_capacity_or_invalid_quantity":"背包已满"}.get(out.reason,out.reason))
+            return
+        self.session=out.session;self.dirty=True
+        self.summary.set(session_summary(self.session))
+        self.status.set(self._position_label()+f" | 已购买一件，背包第 {out.inventory_slot+1} 格（尚未存档）")
+        self.canvas.focus_set()
 
     def _talk_original_visual(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
