@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.repository_dependency_lock.r1",
-  "status": "OPERATIONAL_MAP_WORLD_EXPANSION_ACTIVE_PET_NPC_ITEM_STAGE_FROZEN_PENDING_FINAL_ACCEPTANCE",
+  "status": "OPERATIONAL_CHARACTER_NPC_FULL_ACTIVE_PET_MAP_ITEM_STAGE_FROZEN_PENDING_FINAL_ACCEPTANCE",
   "governance": {
     "repository": "chinaneedM/stoneage-rebuild",
     "main_commit": "def74cf76f612c430378b9372c2a51c868e8e809",
@@ -462,7 +462,7 @@
     "coverage": "R122_R124_R24_R25_AND_STORAGE_PILOT; NOT_FULL_RETROSPECTIVE_INDEX"
   },
   "pet_active": false,
-  "npc_locked": true,
+  "npc_locked": false,
   "library_cleanup_performed": false,
   "active_blockers": [
     {
@@ -509,7 +509,7 @@
   },
   "active_module_transition": {
     "schema": "stoneage.module_stage_transition.r1",
-    "active_module": "MAP_WORLD",
+    "active_module": "CHARACTER_NPC",
     "active_writer": "chinaneedM/stoneage-rebuild",
     "pet_checkpoint": {
       "repository": "chinaneedM/stoneage-pet",
@@ -519,26 +519,26 @@
     },
     "map_checkpoint": {
       "repository": "chinaneedM/stoneage-rebuild",
-      "commit": "15cd0d70a78b0f029c8291dc03868a89eaa518cd",
-      "tree": "7550e1ed8d5cf45c93b2824388e07f42fe49cade",
-      "status": "HISTORICAL_FIRST_STAGE_CHECKPOINT_REOPENED"
+      "commit": "caad1a6007c69997d62ffbb6153c7d7efa5a843f",
+      "tree": "048cfa92206046f5d1ee348405d6e13ea6cd17a9",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
     },
-    "npc_locked": true,
+    "npc_locked": false,
     "private_pet_runtime_verified": false,
     "pet_complete": false,
     "map_complete": false,
     "current_private_windows_joint_verified": false,
     "user_local_latest_launch_verified": false,
-    "owner_authorization_kind": "EXPLICIT_OWNER_MAP_EXPANSION_BEFORE_QUEST",
-    "owner_authorization": "2026-12-17 用户明确纠正：不是应该补全所有地图工作了嘛。全地图扩展优先于任务；非最终验收。",
-    "prepared_review_commit": "e66dbcac4330133632b52b2cc7ffcc48b0ae1d7e",
-    "prepared_review_tree": "8934f1a74fc8be032d95ae9b676198f0e67f7a96",
-    "receipt": "docs/continuity/STONEAGE-MAP-WORLD-EXPANSION-REACTIVATION-20261217.md",
+    "owner_authorization_kind": "EXPLICIT_OWNER_SEQUENCE_AND_CONTEXTUAL_CONTINUE",
+    "owner_authorization": "2026-12-21 用户明确要求全地图后NPC、NPC后任务；2026-12-22 已交付联合验收地图包，明确下一阶段后用户回复继续。按接续施工授权，不作为用户本机或最终验收签字。",
+    "prepared_review_commit": "caad1a6007c69997d62ffbb6153c7d7efa5a843f",
+    "prepared_review_tree": "048cfa92206046f5d1ee348405d6e13ea6cd17a9",
+    "receipt": "docs/continuity/STONEAGE-CHARACTER-NPC-FULL-REACTIVATION-20261222.md",
     "npc_checkpoint": {
       "repository": "chinaneedM/stoneage-rebuild",
       "commit": "6a7fa87c6946e0ac93420a88c1a2f16a8583dfd9",
       "tree": "c8b3a0586229566970f37ae6530c5d6d82599289",
-      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+      "status": "HISTORICAL_FIRST_STAGE_CHECKPOINT_REOPENED"
     },
     "npc_complete": false,
     "item_checkpoint": {
@@ -548,8 +548,15 @@
       "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
     },
     "item_complete": false,
-    "map_expansion": true,
-    "quest_locked": true
+    "map_expansion": false,
+    "quest_locked": true,
+    "map_stage_resource_acceptance": true,
+    "map_resource_receipt": "research/recovered/STONEAGE-MAP-WORLD-1067-OWNER-JOINT-ACCEPTANCE-20261222.json",
+    "full_1067_joint_private_acceptance": true,
+    "source_qualified_maps": 1067,
+    "held_map_147_default_selected": false,
+    "actual_all_map_walkability_verified": false,
+    "quest_requires_npc_acceptance": true
   },
   "prepared_next_module_transition": {
     "schema": "stoneage.module_stage_review.r1",
@@ -639,5 +646,49 @@
       "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
     },
     "npc_complete": false
+  },
+  "prior_map_world_expansion_transition_20261217": {
+    "schema": "stoneage.module_stage_transition.r1",
+    "active_module": "MAP_WORLD",
+    "active_writer": "chinaneedM/stoneage-rebuild",
+    "pet_checkpoint": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "ccbd19b689853c7dbc06610f518d127c1ce936cc",
+      "tree": "e09bf4cd136b5ff5fc29cf4d5906debd25905025",
+      "status": "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED"
+    },
+    "map_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "15cd0d70a78b0f029c8291dc03868a89eaa518cd",
+      "tree": "7550e1ed8d5cf45c93b2824388e07f42fe49cade",
+      "status": "HISTORICAL_FIRST_STAGE_CHECKPOINT_REOPENED"
+    },
+    "npc_locked": true,
+    "private_pet_runtime_verified": false,
+    "pet_complete": false,
+    "map_complete": false,
+    "current_private_windows_joint_verified": false,
+    "user_local_latest_launch_verified": false,
+    "owner_authorization_kind": "EXPLICIT_OWNER_MAP_EXPANSION_BEFORE_QUEST",
+    "owner_authorization": "2026-12-17 用户明确纠正：不是应该补全所有地图工作了嘛。全地图扩展优先于任务；非最终验收。",
+    "prepared_review_commit": "e66dbcac4330133632b52b2cc7ffcc48b0ae1d7e",
+    "prepared_review_tree": "8934f1a74fc8be032d95ae9b676198f0e67f7a96",
+    "receipt": "docs/continuity/STONEAGE-MAP-WORLD-EXPANSION-REACTIVATION-20261217.md",
+    "npc_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "6a7fa87c6946e0ac93420a88c1a2f16a8583dfd9",
+      "tree": "c8b3a0586229566970f37ae6530c5d6d82599289",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "npc_complete": false,
+    "item_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "e66dbcac4330133632b52b2cc7ffcc48b0ae1d7e",
+      "tree": "8934f1a74fc8be032d95ae9b676198f0e67f7a96",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "item_complete": false,
+    "map_expansion": true,
+    "quest_locked": true
   }
 }

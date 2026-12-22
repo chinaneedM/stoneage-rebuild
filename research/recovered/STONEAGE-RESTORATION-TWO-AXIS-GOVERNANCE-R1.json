@@ -13,8 +13,8 @@
     "independence": "MODULE_SEQUENCE_IS_NOT_YEAR_SEQUENCE; each later module restarts its own earliest year, reusing verified common version identifiers rather than rewriting history",
     "provenance_axis": "QUALIFIED_SOURCE_FACTS_AND_CANDIDATES_WITH_SOURCE_PINS_AND_EXPLICIT_NEGATIVE_BOUNDARIES",
     "shared_lookup_goal": "A year/version can list historical qualified pets, maps, NPC, items, quests and gameplay as separately proven modules",
-    "current_active_module": "MAP_WORLD",
-    "next_frontier": "BATCH_ALL_SOURCE_QUALIFIED_MAPS_AND_WARPS_THEN_CHARACTER_NPC_BEFORE_QUEST",
+    "current_active_module": "CHARACTER_NPC",
+    "next_frontier": "BATCH_ALL_SOURCE_QUALIFIED_NPC_PLACEMENTS_VISUALS_AND_DIALOGUE_BEFORE_QUEST",
     "current_research_frontier_year_provisional": 1999,
     "current_project_phase": "STAGE_A_HISTORICAL_RESTORATION",
     "future_single_player_design": "DESIGN_FUTURE_SEPARATE_NOT_ACTIVE"
@@ -86,7 +86,7 @@
     {
       "module": "MAP_WORLD",
       "label": "地图/世界",
-      "status": "ACTIVE",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE",
       "content": [
         "岛屿/村镇/区域",
         "原图层与传送关系",
@@ -96,7 +96,7 @@
     {
       "module": "CHARACTER_NPC",
       "label": "角色/NPC",
-      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE",
+      "status": "ACTIVE",
       "content": [
         "玩家人物/动作",
         "NPC名称与位置/对白/功能",
@@ -420,5 +420,56 @@
     "stage_transition_now": false,
     "existing_item_checkpoint_unchanged": true,
     "receipt": "docs/continuity/STONEAGE-MAP-NPC-QUEST-ORDER-20261221.md"
+  },
+  "character_npc_full_reactivation_20261222": {
+    "schema": "stoneage.module_stage_transition.r1",
+    "active_module": "CHARACTER_NPC",
+    "active_writer": "chinaneedM/stoneage-rebuild",
+    "pet_checkpoint": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "ccbd19b689853c7dbc06610f518d127c1ce936cc",
+      "tree": "e09bf4cd136b5ff5fc29cf4d5906debd25905025",
+      "status": "FROZEN_STAGE_REFERENCE_PRIVATE_ACCEPTANCE_DEFERRED"
+    },
+    "map_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "caad1a6007c69997d62ffbb6153c7d7efa5a843f",
+      "tree": "048cfa92206046f5d1ee348405d6e13ea6cd17a9",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "npc_locked": false,
+    "private_pet_runtime_verified": false,
+    "pet_complete": false,
+    "map_complete": false,
+    "current_private_windows_joint_verified": false,
+    "user_local_latest_launch_verified": false,
+    "owner_authorization_kind": "EXPLICIT_OWNER_SEQUENCE_AND_CONTEXTUAL_CONTINUE",
+    "owner_authorization": "2026-12-21 用户明确要求全地图后NPC、NPC后任务；2026-12-22 已交付联合验收地图包，明确下一阶段后用户回复继续。按接续施工授权，不作为用户本机或最终验收签字。",
+    "prepared_review_commit": "caad1a6007c69997d62ffbb6153c7d7efa5a843f",
+    "prepared_review_tree": "048cfa92206046f5d1ee348405d6e13ea6cd17a9",
+    "receipt": "docs/continuity/STONEAGE-CHARACTER-NPC-FULL-REACTIVATION-20261222.md",
+    "npc_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "6a7fa87c6946e0ac93420a88c1a2f16a8583dfd9",
+      "tree": "c8b3a0586229566970f37ae6530c5d6d82599289",
+      "status": "HISTORICAL_FIRST_STAGE_CHECKPOINT_REOPENED"
+    },
+    "npc_complete": false,
+    "item_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "e66dbcac4330133632b52b2cc7ffcc48b0ae1d7e",
+      "tree": "8934f1a74fc8be032d95ae9b676198f0e67f7a96",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "item_complete": false,
+    "map_expansion": false,
+    "quest_locked": true,
+    "map_stage_resource_acceptance": true,
+    "map_resource_receipt": "research/recovered/STONEAGE-MAP-WORLD-1067-OWNER-JOINT-ACCEPTANCE-20261222.json",
+    "full_1067_joint_private_acceptance": true,
+    "source_qualified_maps": 1067,
+    "held_map_147_default_selected": false,
+    "actual_all_map_walkability_verified": false,
+    "quest_requires_npc_acceptance": true
   }
 }
