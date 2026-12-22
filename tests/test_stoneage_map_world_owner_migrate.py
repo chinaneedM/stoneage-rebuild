@@ -77,7 +77,12 @@ class OwnerMigrationTests(TestCase):
             with patch("tools.stoneage_map_world_owner_migrate.validate_npc_extension") as validate:
                 result=migrate(s,t)
                 self.assertEqual(validate.call_count,2)
-                self.assertEqual(validate.call_args_list[0].args,(s,))
+                # Windows TEMP can use an 8.3 alias; migrate resolves the
+                # owner path before validation. Compare the canonical path.
+                self.assertEqual(validate.call_args_list[0].args,(s.resolve(strict=True),))
+                staged=validate.call_args_list[1].args[0]
+                self.assertEqual(staged.parent,t.resolve(strict=True))
+                self.assertTrue(staged.name.startswith(".owner-migrate-"))
             self.assertTrue(result["npc_extension_verified_and_copied"])
             self.assertEqual((t/"npc-extension/visuals.zip").read_bytes(),b"fixture")
             self.assertFalse((t/"saves").exists())
