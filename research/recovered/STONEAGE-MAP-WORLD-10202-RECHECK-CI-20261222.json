@@ -1,0 +1,579 @@
+{
+  "schema": "stoneage.map-world.10202-recheck-receipt.r1",
+  "pr": 1172,
+  "head": "73bfb2330169fcc1c4a3aaa949fc293f629829a5",
+  "tree": "90aafa369d1f7b4d21fea3197a4489cb524342ea",
+  "run_id": 50885875156,
+  "job_id": 157069220887,
+  "checks_passed": 5,
+  "raw_json_sha256": "89d701843183bd6aabc41c0d7d7adeab4cbe14a41ab69c1716e8b60e7e49cd4e",
+  "result": {
+    "native_process": false,
+    "new_active_edges": 0,
+    "real_actor": false,
+    "responses_replayed": true,
+    "rows": [
+      {
+        "cases": {
+          "empty": {
+            "actor_reads": [],
+            "boundary": "_MAP_IsValidCoordinate",
+            "checks": [
+              [
+                "_NPC_ActionPassCheck",
+                0
+              ]
+            ],
+            "choice": 4,
+            "delitem_queried": true,
+            "events": 1,
+            "field_queries": 24,
+            "hits": [
+              "FREE",
+              "WARP"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "literal_point": [
+              10202,
+              21,
+              33
+            ],
+            "point_checks": 1,
+            "point_keys": [
+              "NPC_POINT",
+              "WARPPOINT"
+            ],
+            "requested": [
+              10202,
+              21,
+              33
+            ],
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "suppressed": [
+              "__CHAR_complianceParameter",
+              "_CHAR_send_P_StatusString"
+            ],
+            "work_reads": [
+              [
+                29,
+                87,
+                2
+              ],
+              [
+                29,
+                63,
+                0
+              ],
+              [
+                29,
+                0,
+                0
+              ],
+              [
+                29,
+                89,
+                -1
+              ]
+            ],
+            "work_writes": [
+              [
+                29,
+                96,
+                0
+              ],
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          "moved": {
+            "actor_reads": [],
+            "boundary": "_MAP_IsValidCoordinate",
+            "checks": [
+              [
+                "_NPC_ActionPassCheck",
+                1
+              ]
+            ],
+            "choice": 4,
+            "delitem_queried": true,
+            "events": 1,
+            "field_queries": 24,
+            "hits": [
+              "FREE",
+              "WARP"
+            ],
+            "item_reads": [
+              19
+            ],
+            "items": [
+              [
+                19,
+                2422
+              ]
+            ],
+            "level": 1,
+            "literal_point": [
+              10202,
+              21,
+              33
+            ],
+            "point_checks": 1,
+            "point_keys": [
+              "NPC_POINT",
+              "WARPPOINT"
+            ],
+            "requested": [
+              10202,
+              21,
+              33
+            ],
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "suppressed": [
+              "__CHAR_complianceParameter",
+              "_CHAR_send_P_StatusString"
+            ],
+            "work_reads": [
+              [
+                29,
+                87,
+                2
+              ],
+              [
+                29,
+                63,
+                0
+              ],
+              [
+                29,
+                0,
+                0
+              ],
+              [
+                29,
+                89,
+                -1
+              ]
+            ],
+            "work_writes": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          }
+        },
+        "site": [
+          10202,
+          22,
+          28
+        ]
+      },
+      {
+        "cases": {
+          "empty": {
+            "actor_reads": [],
+            "boundary": "_MAP_IsValidCoordinate",
+            "checks": [
+              [
+                "_NPC_ActionPassCheck",
+                0
+              ]
+            ],
+            "choice": 4,
+            "delitem_queried": true,
+            "events": 1,
+            "field_queries": 24,
+            "hits": [
+              "FREE",
+              "WARP"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "literal_point": [
+              10202,
+              21,
+              27
+            ],
+            "point_checks": 1,
+            "point_keys": [
+              "NPC_POINT",
+              "WARPPOINT"
+            ],
+            "requested": [
+              10202,
+              21,
+              27
+            ],
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "suppressed": [
+              "__CHAR_complianceParameter",
+              "_CHAR_send_P_StatusString"
+            ],
+            "work_reads": [
+              [
+                29,
+                87,
+                2
+              ],
+              [
+                29,
+                63,
+                0
+              ],
+              [
+                29,
+                0,
+                0
+              ],
+              [
+                29,
+                89,
+                -1
+              ]
+            ],
+            "work_writes": [
+              [
+                29,
+                96,
+                0
+              ],
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          "moved": {
+            "actor_reads": [],
+            "boundary": "_MAP_IsValidCoordinate",
+            "checks": [
+              [
+                "_NPC_ActionPassCheck",
+                1
+              ]
+            ],
+            "choice": 4,
+            "delitem_queried": true,
+            "events": 1,
+            "field_queries": 24,
+            "hits": [
+              "FREE",
+              "WARP"
+            ],
+            "item_reads": [
+              19
+            ],
+            "items": [
+              [
+                19,
+                2422
+              ]
+            ],
+            "level": 1,
+            "literal_point": [
+              10202,
+              21,
+              27
+            ],
+            "point_checks": 1,
+            "point_keys": [
+              "NPC_POINT",
+              "WARPPOINT"
+            ],
+            "requested": [
+              10202,
+              21,
+              27
+            ],
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "suppressed": [
+              "__CHAR_complianceParameter",
+              "_CHAR_send_P_StatusString"
+            ],
+            "work_reads": [
+              [
+                29,
+                87,
+                2
+              ],
+              [
+                29,
+                63,
+                0
+              ],
+              [
+                29,
+                0,
+                0
+              ],
+              [
+                29,
+                89,
+                -1
+              ]
+            ],
+            "work_writes": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          }
+        },
+        "site": [
+          10202,
+          22,
+          32
+        ]
+      },
+      {
+        "cases": {
+          "29": {
+            "actor_reads": [
+              8
+            ],
+            "boundary": "_MAP_IsValidCoordinate",
+            "checks": [
+              [
+                "_NPC_ActionPassCheck",
+                0
+              ]
+            ],
+            "choice": 4,
+            "delitem_queried": true,
+            "events": 1,
+            "field_queries": 24,
+            "hits": [
+              "FREE",
+              "WARP"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 29,
+            "literal_point": [
+              10204,
+              2,
+              6
+            ],
+            "point_checks": 1,
+            "point_keys": [
+              "NPC_POINT",
+              "WARPPOINT"
+            ],
+            "requested": [
+              10204,
+              2,
+              6
+            ],
+            "slots": [],
+            "suppressed": [
+              "__CHAR_complianceParameter",
+              "_CHAR_send_P_StatusString"
+            ],
+            "work_reads": [
+              [
+                29,
+                87,
+                2
+              ],
+              [
+                29,
+                63,
+                0
+              ],
+              [
+                29,
+                0,
+                0
+              ],
+              [
+                29,
+                89,
+                -1
+              ]
+            ],
+            "work_writes": [
+              [
+                29,
+                96,
+                0
+              ],
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          "31": {
+            "actor_reads": [
+              8
+            ],
+            "boundary": "_MAP_IsValidCoordinate",
+            "checks": [
+              [
+                "_NPC_ActionPassCheck",
+                1
+              ]
+            ],
+            "choice": 4,
+            "delitem_queried": true,
+            "events": 1,
+            "field_queries": 24,
+            "hits": [
+              "FREE",
+              "WARP"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 31,
+            "literal_point": [
+              10204,
+              2,
+              6
+            ],
+            "point_checks": 1,
+            "point_keys": [
+              "NPC_POINT",
+              "WARPPOINT"
+            ],
+            "requested": [
+              10204,
+              2,
+              6
+            ],
+            "slots": [],
+            "suppressed": [
+              "__CHAR_complianceParameter",
+              "_CHAR_send_P_StatusString"
+            ],
+            "work_reads": [
+              [
+                29,
+                87,
+                2
+              ],
+              [
+                29,
+                63,
+                0
+              ],
+              [
+                29,
+                0,
+                0
+              ],
+              [
+                29,
+                89,
+                -1
+              ]
+            ],
+            "work_writes": [
+              [
+                29,
+                96,
+                1
+              ],
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          }
+        },
+        "site": [
+          10202,
+          31,
+          13
+        ]
+      }
+    ],
+    "schema": "stoneage.map-world.10202-recheck.r1",
+    "selector_replayed": true
+  }
+}
