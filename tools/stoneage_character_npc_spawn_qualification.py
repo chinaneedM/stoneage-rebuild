@@ -43,7 +43,7 @@ def inspect_spawn(fields,definition,role,variants,ref_count):
     elif definition is None or not (0<=rect[0]<=rect[2]<definition.width and 0<=rect[1]<=rect[3]<definition.height):
         issues.append("BIRTH_OUTSIDE_CANONICAL_MAP")
     elif rect[:2]!=rect[2:]:issues.append("RANDOM_BIRTH_REGION")
-    cap=strict_int(fields,b"createnum");delay=strict_int(fields,b"time");direction=strict_int(fields,b"direction")
+    cap=strict_int(fields,b"createnum");delay=strict_int(fields,b"time");direction=strict_int(fields,b"dir")
     graphic=strict_int(fields,b"graphicname")
     if cap!=1:issues.append("POPULATION_CAP_NOT_ONE")
     if delay is None or delay<0:issues.append("RESPAWN_UNRESOLVED_OR_DISABLED")
@@ -66,6 +66,8 @@ def audit(root,setup,topology,index,graphics):
                 if name:templates[name].append((ref,ordinal,fields.get(b"functionset",b"")))
     counts=Counter();roles=defaultdict(Counter);ready=[];held=[];coords=defaultdict(list);seen=set()
     parsed=0
+    witnesses={}
+    direction_matches=0
     for ref,p in sorted(actual.items()):
         if magic_kind(p)!="create":continue
         raw=p.read_bytes()
@@ -76,6 +78,10 @@ def audit(root,setup,topology,index,graphics):
             seen.add(key);parsed+=1
             fields=dict(entries)
             require(strict_int(fields,b"floorid")==row[5] and strict_int(fields,b"graphicname")==row[6],"original field identity")
+            require(strict_int(fields,b"dir")==row[10],"original dir field differs from retained index")
+            direction_matches+=int(row[10] is not None)
+            if key in (("genout/1000npc_m.create",19),("genout/1000npc_m.create",20)):
+                witnesses[key[1]]=(row[5],row[6],row[7],strict_int(fields,b"dir"))
             refs=[v.partition(b"|")[0].strip().lower() for k,v in entries if k==b"enemy"]
             variants=templates.get(refs[0],[]) if len(refs)==1 else []
             role=joins[key][2]
@@ -85,15 +91,24 @@ def audit(root,setup,topology,index,graphics):
             try:rect,issues=inspect_spawn(fields,topology.maps.get(row[5]),role,variants,len(refs))
             except ValueError:rect=None;issues=["UNPARSEABLE_BIRTH"]
             label=group(role);roles[label]["source_rows"]+=1
+            try:
+                move=_rect_from_fields(fields,center_key=b"movecenter",corner_key=b"movecorner")
+            except ValueError:
+                move=None;issues.append("UNPARSEABLE_MOVE")
             record=dict(source_ref=ref,ordinal=ordinal,block_sha256=row[4],floor=row[5],
-                        birth_rect=rect,graphic=row[6],direction=strict_int(fields,b"direction"),
-                        role=role,template_variant_count=len(variants),issues=issues)
+                        birth_rect=rect,graphic=row[6],direction=strict_int(fields,b"dir"),
+                        role=role,template_variant_count=len(variants),issues=issues,
+                        move_rect_candidate=move,population_cap=strict_int(fields,b"createnum"),
+                        respawn_time=strict_int(fields,b"time"))
             if issues:
                 counts.update(issues);held.append(record)
             else:
                 ready.append(record);coords[(row[5],rect[0],rect[1])].append(record)
-                roles[label]["structural_candidates"]+=1
+                roles[label]["pre_overlap_candidates"]+=1
     require(seen==source.keys() and parsed==4985,"all retained source blocks must parse exactly")
+    require(witnesses=={19:(1000,16207,[97,43,97,43],6),20:(1000,16207,[97,46,97,46],6)},
+            "previous actual TownPeople witnesses not reproduced")
+    require(direction_matches>1000,"original direction coverage collapsed")
     # Never choose an occupant by traversal order. Multiple source blocks at
     # one point are held until native generation precedence is established.
     overlap={k for k,v in coords.items() if len(v)>1}
@@ -102,12 +117,16 @@ def audit(root,setup,topology,index,graphics):
         rect=row["birth_rect"]
         if (row["floor"],rect[0],rect[1]) in overlap:
             row["issues"]=["MULTIPLE_SOURCE_BLOCKS_AT_POINT"];held.append(row);counts.update(row["issues"])
-        else:candidates.append(row)
+        else:
+            candidates.append(row)
+            roles[group(row["role"])]["structural_candidates"]+=1
     require(len(candidates)+len(held)==4985,"candidate partition")
+    require(len(candidates)>100,"nontrivial structural candidate coverage collapsed")
     return dict(schema="stoneage.character-npc.original-spawn-qualification.r1",
                 source_files_verified=len(actual),magic_files=dict(kinds),template_blocks=sum(map(len,templates.values())),
                 template_duplicate_names=sum(len(v)>1 for v in templates.values()),source_blocks_verified=parsed,
-                setup_controls=setup_values(setup),structural_candidates=len(candidates),
+                setup_controls=setup_values(setup),original_numeric_dir_matches=direction_matches,
+                prior_two_townpeople_direction_witnesses_verified=True,structural_candidates=len(candidates),
                 structural_candidate_floors=len({r["floor"] for r in candidates}),
                 structural_candidate_graphics=len({r["graphic"] for r in candidates}),
                 held_blocks=len(held),overlap_points=len(overlap),reason_counts=dict(counts),
@@ -118,6 +137,7 @@ def audit(root,setup,topology,index,graphics):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--output",type=Path,required=True,help="new derived report outside repository")
     a=p.parse_args()
     index,graphics=(read(k) for k in list(PINS)[:2])
     r=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
@@ -125,5 +145,9 @@ def main():
                 inspect_stack=lambda stack:audit(a.npc,a.setup,stack.world_adapter.topology,index,graphics))
     result=r["runtime_viewport"]
     # Only derived configuration identity/geometry is emitted; no original text.
-    print(json.dumps(result,sort_keys=True,separators=(",",":")))
+    raw=json.dumps(result,sort_keys=True,separators=(",",":")).encode()
+    with a.output.open("xb") as f:f.write(raw)
+    summary={k:v for k,v in result.items() if k not in ("candidates","held")}
+    summary.update(report_bytes=len(raw),report_sha256=sha256(raw).hexdigest())
+    print(json.dumps(summary,sort_keys=True,separators=(",",":")))
 if __name__=="__main__":main()

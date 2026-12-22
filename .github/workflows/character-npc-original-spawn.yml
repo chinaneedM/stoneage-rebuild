@@ -93,4 +93,10 @@ jobs:
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           test -n "$N"; test -n "$C"
-          python -m tools.stoneage_character_npc_spawn_qualification --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A"
+          python -m tools.stoneage_character_npc_spawn_qualification --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --output "$RUNNER_TEMP/npc-spawn-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npc-spawn-derived-qualification
+          path: ${{ runner.temp }}/npc-spawn-report.json
+          if-no-files-found: error
+          retention-days: 3
