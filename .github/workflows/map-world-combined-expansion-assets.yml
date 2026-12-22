@@ -107,7 +107,11 @@ jobs:
           from hashlib import sha256
           from pathlib import Path
           prior = json.loads(Path("research/recovered/STONEAGE-MAP-WORLD-UNIFIED-VISUAL-CI-20261222.json").read_bytes())
-          raw = Path(sys.argv[1]).read_bytes().rstrip(b"\n")
+          lines = Path(sys.argv[1]).read_bytes().splitlines()
+          results = [line for line in lines if line.startswith(b"{")]
+          if len(results) != 1:
+              raise ValueError("expected exactly one runtime JSON result")
+          raw = results[0]
           if json.loads(raw) != prior["result"] or len(raw) != prior["raw_json_bytes"] or sha256(raw).hexdigest() != prior["raw_json_sha256"]:
               raise ValueError("unified visual replay differs from retained receipt")
           print("Verified complete unified visual result and raw JSON SHA-256")
