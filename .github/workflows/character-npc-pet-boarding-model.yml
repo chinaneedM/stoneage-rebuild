@@ -1,0 +1,19 @@
+name: CHARACTER_NPC pet boarding transaction model
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_character_npc_pet_boarding.py'
+      - 'tests/test_stoneage_character_npc_pet_boarding.py'
+      - '.github/workflows/character-npc-pet-boarding-model.yml'
+permissions:
+  contents: read
+jobs:
+  boarding-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m unittest tests.test_stoneage_character_npc_pet_boarding
