@@ -34,7 +34,7 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False,generation_services=False):
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
             and type(reused_villages) is int and reused_villages in (0,2)
@@ -47,6 +47,9 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reus
     require(type(generation_functions) is bool and (not generation_functions or generation_visuals in (54,117)),"exact generation function mode")
     from tools.stoneage_character_npc_generation_functions import expected_counts
     extra=expected_counts(generation_visuals==117,full) if generation_functions else {}
+    require(type(generation_services) is bool and (not generation_services or generation_functions),"generation service scope")
+    if generation_services:
+        extra.update(shops=3 if generation_visuals==117 else 2,services=4 if generation_visuals==117 else 0)
     seen=set(text_keys)
     for name,n in COUNTS.items():
         n+=extra.get(name,0)
@@ -141,8 +144,15 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     for name,items in extra_groups.items():
         require(set(items)<=generation_keys and not set(items)&set(groups[name]) and not set(items)&set(text_candidates),"disjoint generation functional scope")
         groups[name]={**groups[name],**items}
+    from tools.stoneage_character_npc_generation_remaining_services import prepare_references
+    service_groups,generation_service_summary=prepare_references(npc,setup,itemset,list(generation_rows.values()))
+    for name,items in service_groups.items():
+        require(set(items)<=generation_keys and not set(items)&set(text_candidates)
+                and all(not set(items)&set(group) for group in groups.values()),"disjoint generation service scope")
+        groups[name]={**groups[name],**items}
     summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys,text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True)
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True,generation_services=True)
+    summary["generation_service_source"]=generation_service_summary
     summary["generation_function_source"]=function_summary
     summary["generation_new_text_source"]=new_text_summary
     summary["generation_new_visual_source"]=new_summary
@@ -316,11 +326,11 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
             expanded=pack.generation_graphics is not None
-            require(actual=={**COUNTS,"services":290,"texts":556+(31 if expanded else 0),
+            require(actual=={**COUNTS,"services":290+(4 if expanded else 0),"shops":212+(3 if expanded else 2),"texts":556+(31 if expanded else 0),
                              "exchanges":266+(38 if expanded else 22),"warps":179+(5 if expanded else 1),
                              "enemies":248+(27 if expanded else 20)}
-                    and denied==2*(1852 if expanded else 1794) and held==15 and bound==1823+(63 if expanded else 0)
-                    and visual_only==(34 if expanded else 29) and generation_denied==len(pack.generation_visual_keys) and registry.objects==before,"joint source interaction partition")
+                    and denied==2*(1859 if expanded else 1796) and held==15 and bound==1823+(63 if expanded else 0)
+                    and visual_only==27 and generation_denied==len(pack.generation_visual_keys) and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -329,7 +339,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             from tools.stoneage_character_npc_recovery_runtime import quote_mp
             from types import MappingProxyType
             paid=free=cancelled=insufficient=stale=0
-            healers={k:v for k,v in pack.services.items() if v["role"]=="WindowHealer"}
+            healers={k:v for k,v in pack.services.items() if v["role"]=="WindowHealer" and not v.get("generation_readonly")}
             require(len(healers)==24,"exact source healer extent")
             for key,row in healers.items():
                 cfg=row["mp_recovery_config"];require(cfg is not None,"qualified healer parameters")
@@ -1047,7 +1057,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
-                    actual_canvas_registered_tags=1852 if pack.generation_graphics is not None else 1794,removed_or_same_cell_rejections=denied,
+                    actual_canvas_registered_tags=1859 if pack.generation_graphics is not None else 1796,removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     generation_removed_visual_rejections=generation_denied,
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,

@@ -1,0 +1,132 @@
+{
+  "schema": "stoneage.character-npc.generation-remaining-services-ci-receipt.r1",
+  "accepted_head": "dd9b6e32319c858ffae7a68839ba4a9448faff41",
+  "run_id": 51308815636,
+  "job_id": 158502331307,
+  "result": {
+    "combat_enabled": false,
+    "new_live_interactions": 0,
+    "qualified_healer_grammar": 3,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "argument_sha256": "2f095ef051e0d889d9362cf01e535ac8d70345e5e1b7ec6e2549f8c96e248fa3",
+        "floor": 5500,
+        "has_source_list": true,
+        "key": [
+          "poru/poru01.create",
+          18
+        ],
+        "purchase_enabled": false,
+        "role": "ItemShop",
+        "sale_enabled": false,
+        "source_stock_sha256": "9148072ae6b1b9cc46911d05cee4130c22bd3ad71f5d0901fc81771ef076b850",
+        "stock_slot_counts": {
+          "DEFINED": 3
+        },
+        "unique_stock_ids": 3
+      },
+      {
+        "argument_sha256": "8b9a6a6a3ae9724dd1e4611f6a6683ccdd2ae3dbe053fe3e2f02a8fe40191921",
+        "floor": 5500,
+        "has_source_list": true,
+        "key": [
+          "poru/poru01.create",
+          31
+        ],
+        "purchase_enabled": false,
+        "role": "ItemShop",
+        "sale_enabled": false,
+        "source_stock_sha256": "8dd8bbcdc370ffc867d6ae3b06506c41318017aee2f594b584767a730d2439c4",
+        "stock_slot_counts": {
+          "DEFINED": 12
+        },
+        "unique_stock_ids": 12
+      },
+      {
+        "argument_sha256": "47691f54829ab1b75cd5f5ed55dce9e626c8a1a006f3ab2dea3f8d98e4a1c49e",
+        "floor": 32014,
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          6
+        ],
+        "parameter_grammar": "QUALIFIED",
+        "parsed_config": [
+          1,
+          4000,
+          6000,
+          1
+        ],
+        "role": "WindowHealer",
+        "service_execution_enabled": false
+      },
+      {
+        "argument_sha256": "47691f54829ab1b75cd5f5ed55dce9e626c8a1a006f3ab2dea3f8d98e4a1c49e",
+        "floor": 32007,
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          7
+        ],
+        "parameter_grammar": "QUALIFIED",
+        "parsed_config": [
+          1,
+          4000,
+          6000,
+          1
+        ],
+        "role": "WindowHealer",
+        "service_execution_enabled": false
+      },
+      {
+        "argument_sha256": "40db0604fc1076c19e2dc19af3545e10e351ec26f41810b12d4856a3d173ef4d",
+        "floor": 5500,
+        "has_source_list": false,
+        "key": [
+          "poru/poru01.create",
+          17
+        ],
+        "purchase_enabled": false,
+        "role": "ItemShop",
+        "sale_enabled": false,
+        "source_stock_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "stock_slot_counts": {},
+        "unique_stock_ids": 0
+      },
+      {
+        "argument_sha256": "47691f54829ab1b75cd5f5ed55dce9e626c8a1a006f3ab2dea3f8d98e4a1c49e",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          30
+        ],
+        "parameter_grammar": "QUALIFIED",
+        "parsed_config": [
+          1,
+          4000,
+          6000,
+          1
+        ],
+        "role": "WindowHealer",
+        "service_execution_enabled": false
+      },
+      {
+        "argument_sha256": "f2ae42c6e29efd1a70bd15e4c87ad738b88d37b69ec2feb76ea22551995a6948",
+        "floor": 5500,
+        "item_identity_counts": {},
+        "key": [
+          "poru/save.create",
+          0
+        ],
+        "parameter_disposition": "noncanonical_getitem_held",
+        "registration_enabled": false,
+        "role": "SavePoint",
+        "source_config": null
+      }
+    ],
+    "schema": "stoneage.character-npc.generation-remaining-services.r1",
+    "service_execution_enabled": false,
+    "source_rows": 7,
+    "source_stock_lists": 2
+  }
+}
