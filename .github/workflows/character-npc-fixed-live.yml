@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_character_npc_fixed_live.py'
+      - 'tools/stoneage_character_npc_generation_new_visual_candidate.py'
+      - 'tests/test_stoneage_character_npc_generation_new_visual_candidate.py'
       - 'tools/stoneage_character_npc_generation_reuse_candidate.py'
       - 'tests/test_stoneage_character_npc_generation_reuse_candidate.py'
       - 'tools/stoneage_character_npc_position_gap.py'
@@ -27,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_fixed_live tests.test_stoneage_character_npc_fixed_role_candidate tests.test_stoneage_character_npc_position_gap tests.test_stoneage_character_npc_generation_reuse_candidate
+      - run: python -m unittest tests.test_stoneage_character_npc_fixed_live tests.test_stoneage_character_npc_fixed_role_candidate tests.test_stoneage_character_npc_position_gap tests.test_stoneage_character_npc_generation_reuse_candidate tests.test_stoneage_character_npc_generation_new_visual_candidate
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -99,6 +101,12 @@ jobs:
           run-id: 51297014643
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-generation-loader-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-generation-graphics-derived
+          run-id: 51301763215
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-generation-graphics-accepted
       - name: Verify additive fixed live visuals and isolated temporary saves (no upload)
         run: |
           set -euo pipefail
@@ -118,5 +126,5 @@ jobs:
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
           test -n "$M"; test -n "$C"; test -n "$D"
-          xvfb-run -a python -m tools.stoneage_character_npc_fixed_live --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --role-gap --position-gap --generation-frontier "$RUNNER_TEMP/npc-generation-loader-accepted/npc-generation-loader-frontier.json"
+          xvfb-run -a python -m tools.stoneage_character_npc_fixed_live --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --role-gap --position-gap --generation-frontier "$RUNNER_TEMP/npc-generation-loader-accepted/npc-generation-loader-frontier.json" --new-graphics "$RUNNER_TEMP/npc-generation-graphics-accepted/npc-generation-graphics.json" "$A" "$R" "$P"
           rm "$RUNNER_TEMP/npc-private-visuals.zip"
