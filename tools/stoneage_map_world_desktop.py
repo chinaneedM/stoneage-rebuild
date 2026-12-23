@@ -154,8 +154,10 @@ class MapWorldDesktop:
         self.npc_visible_keys=set()
         self._npc_animation_timer=None
         self._npc_animation_started=0.0
-        from tools.stoneage_character_npc_position_gap import suppress_reused_village_references
-        self.npc_references=suppress_reused_village_references(npc_references,npc_visuals)
+        self.npc_references=tuple(npc_references)
+        if getattr(npc_visuals,"reused_village_references",()):
+            from tools.stoneage_character_npc_position_gap import suppress_reused_village_references
+            self.npc_references=suppress_reused_village_references(self.npc_references,npc_visuals)
         self.npc_photo=(ImageTk.PhotoImage(load_npc_preview(npc_preview),master=root)
                         if npc_preview is not None else None)
         self.shop = shop
