@@ -1,0 +1,62 @@
+{
+  "schema": "stoneage.character-npc.nonfixed-frontier-ci-receipt.r1",
+  "accepted_head": "8c232c714320a2ee6334094193b8bcebdd5d1f4c",
+  "run_id": 51290150841,
+  "job_id": 158439007881,
+  "result": {
+    "classic_warp_configurations_separate": 2904,
+    "combat_enabled": false,
+    "fixed_structural_candidates": 1789,
+    "held_group_counts": {
+      "npc_enemy": 28,
+      "other_function": 177,
+      "unresolved": 87
+    },
+    "issue_counts": {
+      "BIRTH_OUTSIDE_CANONICAL_MAP": 2,
+      "DIRECTION_UNRESOLVED": 8,
+      "MULTIPLE_SOURCE_BLOCKS_AT_POINT": 20,
+      "NAME_MISSING": 30,
+      "RANDOM_BIRTH_REGION": 1,
+      "RESPAWN_UNRESOLVED_OR_DISABLED": 147,
+      "ROLE_UNRESOLVED": 87,
+      "TEMPLATE_VARIANT_UNRESOLVED": 30
+    },
+    "lane_counts": {
+      "GENERATION_LIFECYCLE_EVIDENCE": 148,
+      "PLACEMENT_EVIDENCE": 21,
+      "PRESENTATION_SOURCE_EVIDENCE": 7,
+      "TEMPLATE_ROLE_EVIDENCE": 116
+    },
+    "lane_issue_counts": {
+      "GENERATION_LIFECYCLE_EVIDENCE": {
+        "DIRECTION_UNRESOLVED": 1,
+        "RANDOM_BIRTH_REGION": 1,
+        "RESPAWN_UNRESOLVED_OR_DISABLED": 147
+      },
+      "PLACEMENT_EVIDENCE": {
+        "BIRTH_OUTSIDE_CANONICAL_MAP": 1,
+        "MULTIPLE_SOURCE_BLOCKS_AT_POINT": 20
+      },
+      "PRESENTATION_SOURCE_EVIDENCE": {
+        "DIRECTION_UNRESOLVED": 7,
+        "NAME_MISSING": 2
+      },
+      "TEMPLATE_ROLE_EVIDENCE": {
+        "BIRTH_OUTSIDE_CANONICAL_MAP": 1,
+        "NAME_MISSING": 28,
+        "ROLE_UNRESOLVED": 87,
+        "TEMPLATE_VARIANT_UNRESOLVED": 30
+      }
+    },
+    "native_generation_verified": false,
+    "new_runtime_admissions": 0,
+    "nonfixed_held_source_blocks": 292,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "report_bytes": 117481,
+    "report_sha256": "e5ef9684dceaf865884d2259fd44a1fcc8f42574423ee4dbf876918534319155",
+    "schema": "stoneage.character-npc.nonfixed-frontier.r1",
+    "source_config_blocks": 4985
+  }
+}
