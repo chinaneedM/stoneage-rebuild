@@ -34,11 +34,12 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0):
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
             and type(reused_villages) is int and reused_villages in (0,2)
-            and len(admitted)==1742+additional_roles+reused_villages,"exact fixed NPC scope")
+            and type(generation_visuals) is int and generation_visuals in (0,54)
+            and len(admitted)==1742+additional_roles+reused_villages+generation_visuals,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
     require(type(direct_count) is int and direct_count in (0,34) and len(text_keys)==511+direct_count+reused_villages,
             "exact live text scope")
@@ -107,12 +108,22 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     reused,legacy_refs,village_summary=prepare_village_reuse(facade,pack,npc)
     require(not set(reused)&(admitted|set(new_roles)) and set(reused)<=set(text_candidates),
             "disjoint existing village source keys")
-    summary=coverage(admitted|set(new_roles)|set(reused),text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2)
+    from tools.stoneage_character_npc_generation_unified_visual import prepare as prepare_generation
+    generation_rows,generation_new,generation_reused,generation_summary=prepare_generation(facade,pack,npc,new_roles,reused)
+    generation_keys=set(generation_rows)
+    require(generation_keys==set(generation_new)|set(generation_reused)
+            and not generation_keys&(admitted|set(new_roles)|set(reused)|set(text_candidates))
+            and all(not generation_keys&set(items) for items in groups.values()),"generation visual-only scope")
+    summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys,text_candidates,groups,full=enemy_data is not None,
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=54)
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
-    facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())
-    gate.additions={**gate.additions,**new_roles,**reused}
+    facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())+tuple(generation_new.values())
+    gate.additions={**gate.additions,**new_roles,**reused,**generation_new,**generation_reused}
+    pack.rows=list(pack.rows)+list(generation_rows.values())
+    for row in generation_rows.values():pack.by_floor[row["floor"]].append(row)
+    pack.generation_visual_keys=frozenset(generation_keys)
+    summary["generation_visual_source"]=generation_summary
     pack.reused_village_references=legacy_refs
     summary["village_reuse_source"]=village_summary
     for name,items in groups.items():setattr(pack,name,items)
@@ -148,7 +159,7 @@ def walk_births(facade,stack,pack):
         facade.save_game(key,session)
         revision=facade.save_revision(key)
         require(facade.continue_game(key)==session and facade.save_revision(key)==revision,"unified save round trip")
-        require(len(facade.coordinator.occupancy_registry.objects)==4253,"unified live registry extent")
+        require(len(facade.coordinator.occupancy_registry.objects)==4264,"unified live registry extent")
         rows.append((ordinal,key,revision,session))
     return rows
 
@@ -190,7 +201,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
         by_key={}
         for name,tag,handler,render in groups:
             for key,row in getattr(pack,name).items():by_key[key]=(name,tag,handler,render,row)
-        actual=Counter();denied=0;held=0;visual_only=0;bound=0
+        actual=Counter();denied=0;held=0;visual_only=0;bound=0;generation_denied=0
         def windows():return {w for w in root.winfo_children() if isinstance(w,Toplevel)}
         def text_widgets(w):
             out=[]
@@ -210,7 +221,18 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 require(app.npc_visible_keys=={key},"exact current visual binding")
                 bound+=1
                 if key not in by_key and key not in pack.texts:
-                    visual_only+=1;continue
+                    visual_only+=1
+                    if key in pack.generation_visual_keys:
+                        obj=pack.live_gate.additions[key]
+                        require(registry.objects.get(obj.object_id)==obj,"exact generation reference occupancy")
+                        registry.remove(obj.object_id)
+                        try:
+                            require(not pack.source_present(key),"removed generation reference rejected")
+                            app.canvas.delete("all")
+                            require(not pack.draw(app.canvas,p,(p.x,p.y,p.x,p.y),app.size),"removed generation reference not drawn")
+                        finally:registry.upsert(obj)
+                        generation_denied+=1
+                    continue
                 neighbor=None
                 for dx,dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
                     if min(p.x+dx,p.y+dy)<0:continue
@@ -261,8 +283,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         denied+=1
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
-            require(actual=={**COUNTS,"services":290,"texts":547} and denied==3484 and held==15 and bound==1769
-                    and visual_only==27 and registry.objects==before,"joint source interaction partition")
+            require(actual=={**COUNTS,"services":290,"texts":547} and denied==3484 and held==15 and bound==1823
+                    and visual_only==81 and generation_denied==54 and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -991,6 +1013,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
                     actual_canvas_registered_tags=1742,removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
+                    generation_removed_visual_rejections=generation_denied,
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
                     camera_position_fixtures=True,original_modal_render_verified=False,
                     service_execution=True,paid_return_save_round_trips=warp_done,paid_return_cancelled=warp_cancelled,
