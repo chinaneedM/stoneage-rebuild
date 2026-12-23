@@ -12,7 +12,7 @@ from tools.stoneage_character_npc_world_census import ROOT,read,PINS,indexed,req
 from tools.stoneage_map_world_gate_facing_replay import pinned
 from tools.stoneage_character_npc_generation_new_unified import accepted
 from tools.stoneage_character_npc_generation_interactions import inspect_argument
-from tools.stoneage_character_npc_text_reference import owner_path
+from tools.stoneage_character_npc_text_reference import owner_path,expanded_text
 from tools.stoneage_npc_world_graph_probe import iter_blocks
 
 ROLES={"NPCEnemy":7,"WindowHealer":3,"ExChangeMan":16,"TownPeople":31,
@@ -70,3 +70,34 @@ def audit(npc):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--npc",type=Path,required=True)
     print(json.dumps(audit(p.parse_args().npc),sort_keys=True))
+
+def bind_new_generation_texts(npc,visual_rows):
+    if not visual_rows:
+        return {},dict(added_live_texts=0,original_alternatives=0,private_extension_present=False,quest_unlocked=False)
+    proof=pinned(ROOT/"STONEAGE-CHARACTER-NPC-GENERATION-NEW-INTERACTIONS-CI-20261223.json","c8128e0e80fc9fd571d8c73fa942d82c90c710bb")
+    require(proof["run_id"]==51306734181 and proof["job_id"]==158495206185,"accepted original interaction receipt")
+    result=audit(npc)
+    require(result==proof["result"] and result["qualified_texts"]==31 and result["original_alternatives"]==56,
+            "accepted 63 exact source audit")
+    visuals={tuple(r["key"]):r for r in visual_rows}
+    require(len(visuals)==len(visual_rows)==63 and set(visuals)=={tuple(r["key"]) for r in result["rows"]},"exact expanded visual extent")
+    index=read(next(iter(PINS)));source=indexed(index["create_rows"]);files={r[0]:r for r in index["source_files"]}
+    root=Path(npc).resolve();texts={}
+    for row in result["rows"]:
+        if row["role"]!="TownPeople":continue
+        key=tuple(row["key"]);v=visuals[key];ref,ordinal=key;s=source[key]
+        require(v["role"]=="TownPeople" and v["floor"]==row["floor"]==s[5] and v["graphic"]==s[6],"exact original dialogue identity")
+        p=owner_path(root,ref);raw=p.read_bytes();f=files[ref]
+        require((len(raw),digest(raw))==(f[1],f[2]) and digest(raw[s[2]:s[3]])==row["block_sha256"],"exact original create file")
+        entries=list(iter_blocks(p))[ordinal]
+        refs=[value for field,value in entries if field==b"enemy"]
+        arg=row["argument_ref"]
+        require(row["argument_kind"]=="EXACT_FILE" and len(refs)==1 and refs[0].partition(b"|")[2]==b"file:"+arg.encode("ascii"),"exact original argument")
+        data=owner_path(root,arg).read_bytes()
+        require(digest(data)==row["argument_sha256"],"exact live dialogue file")
+        status,pair=expanded_text(data,dict(entries).get(b"name",b""),"TownPeople",boards=True)
+        require(status==row["disposition"]=="qualified" and pair is not None and len(pair[1])==row["options"],"exact original alternatives")
+        texts[key]=dict(v,name=pair[0],text=pair[1][0],options=pair[1])
+    require(len(texts)==31 and sum(len(r["options"]) for r in texts.values())==56,"exact 31/56 dialogue scope")
+    return texts,dict(added_live_texts=31,original_alternatives=56,private_extension_present=True,
+                      remaining_new_generation_visual_only=32,native_callback_verified=False,quest_unlocked=False)
