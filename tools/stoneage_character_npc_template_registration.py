@@ -81,7 +81,7 @@ def trace(fn):
 def run(exe,report):
     prior=exact(Path(report).read_bytes(),NATIVE_BYTES,NATIVE_SHA)
     require(prior["source_rows"]==116 and prior["structural_eligible_rows"]==87 and
-            len(prior["compiled_symbols"])==36 and prior["data_pointer_candidates"]==4,"accepted native screen identity")
+            len(prior["compiled_symbols"])==37 and prior["data_pointer_candidates"]==4,"accepted native screen identity")
     raw=Path(exe).read_bytes()
     require((len(raw),digest(raw))==(EXE_BYTES,EXE_EXPECTED_SHA),"exact original executable")
     base,pieces=sections(raw)
