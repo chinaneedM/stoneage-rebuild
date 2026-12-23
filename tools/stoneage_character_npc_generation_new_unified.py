@@ -28,7 +28,7 @@ def prepare(facade,pack,npc,roles,villages,prior_rows,prior_new,prior_reused):
     src=pinned(ROOT/"STONEAGE-CHARACTER-NPC-GENERATION-SOURCE-CI-20261223.json","65ea22a70bad6d12b6f57e3d27950962f8ec6076")
     source={tuple(r["key"]):r for r in src["result"]["source_rows"] if r["time_status"]=="MISSING"}
     wanted=material_rows(report,source)
-    require(len(source)==147 and len(pack.images)==1427,"exact expanded private image scope")
+    require(len(source)==147 and len(pack.images)==(1714 if getattr(pack,"template_graphics",None) is not None else 1427),"exact expanded private image scope")
     stack=facade.coordinator.stack;manifest=stack.npc_initial_occupancy
     npc=Path(npc).resolve();joins=replay_source_keys(npc,npc.parent/"map",manifest,read(next(iter(PINS))))
     registry=RuntimeDynamicOccupancyRegistry();manifest.populate_registry(registry)

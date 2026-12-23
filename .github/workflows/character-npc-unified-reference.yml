@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_character_npc_unified_reference.py'
+      - 'tools/stoneage_character_npc_template_unified_visual.py'
+      - 'tests/test_stoneage_character_npc_template_unified_visual.py'
       - 'tools/stoneage_character_npc_generation_remaining_services.py'
       - 'tests/test_stoneage_character_npc_generation_remaining_services.py'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-REMAINING-SERVICES-CI-20261223.json'
@@ -64,7 +66,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_unified_reference tests.test_stoneage_character_npc_generation_remaining_services tests.test_stoneage_character_npc_generation_functions tests.test_stoneage_character_npc_generation_new_unified tests.test_stoneage_character_npc_generation_unified_visual tests.test_stoneage_character_npc_position_gap tests.test_stoneage_character_npc_fixed_role_candidate tests.test_stoneage_character_npc_remaining_text tests.test_stoneage_character_npc_recovery_runtime tests.test_stoneage_healer_recovery_model tests.test_stoneage_character_npc_purchase_runtime tests.test_stoneage_character_npc_sale_runtime tests.test_stoneage_character_npc_recordpoint_runtime tests.test_stoneage_character_npc_petskill_learning tests.test_stoneage_character_npc_pet_sale tests.test_stoneage_character_npc_pet_boarding tests.test_stoneage_savepoint_elder_model tests.test_stoneage_item_shop_model
+      - run: python -m unittest tests.test_stoneage_character_npc_unified_reference tests.test_stoneage_character_npc_template_unified_visual tests.test_stoneage_character_npc_generation_remaining_services tests.test_stoneage_character_npc_generation_functions tests.test_stoneage_character_npc_generation_new_unified tests.test_stoneage_character_npc_generation_unified_visual tests.test_stoneage_character_npc_position_gap tests.test_stoneage_character_npc_fixed_role_candidate tests.test_stoneage_character_npc_remaining_text tests.test_stoneage_character_npc_recovery_runtime tests.test_stoneage_healer_recovery_model tests.test_stoneage_character_npc_purchase_runtime tests.test_stoneage_character_npc_sale_runtime tests.test_stoneage_character_npc_recordpoint_runtime tests.test_stoneage_character_npc_petskill_learning tests.test_stoneage_character_npc_pet_sale tests.test_stoneage_character_npc_pet_boarding tests.test_stoneage_savepoint_elder_model tests.test_stoneage_item_shop_model
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -142,6 +144,18 @@ jobs:
           run-id: 51301763215
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-generation-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-template-graphics-derived
+          run-id: 51321755779
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-template-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-template-placement-derived
+          run-id: 51328979251
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-template-seed-accepted
       - name: Verify unified source windows, live tags and temporary birth walks (no upload)
         run: |
           set -euo pipefail
@@ -153,7 +167,7 @@ jobs:
             if test "$(sha256sum "$f" | awk '{print $1}')" = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"; then P="$f"; break; fi
           done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
           test -n "$R"; test -n "$P"
-          xvfb-run -a python -m tools.stoneage_character_npc_visual_layer --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --adrn "$A" --real "$R" --palette "$P" --output "$RUNNER_TEMP/npc-private-visuals.zip" --generation-graphics "$RUNNER_TEMP/npc-generation-graphics-accepted/npc-generation-graphics.json"
+          xvfb-run -a python -m tools.stoneage_character_npc_visual_layer --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --adrn "$A" --real "$R" --palette "$P" --output "$RUNNER_TEMP/npc-private-visuals.zip" --generation-graphics "$RUNNER_TEMP/npc-generation-graphics-accepted/npc-generation-graphics.json" --template-graphics "$RUNNER_TEMP/npc-template-graphics-accepted/npc-template-graphics.json" --template-placement "$RUNNER_TEMP/npc-template-seed-accepted/npc-template-placement.json"
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
           test -n "$N"; test -n "$S"

@@ -22,6 +22,18 @@ GRAPHICS_BYTES=747591
 GENERATION_GRAPHICS_BYTES=170619
 GENERATION_GRAPHICS_SHA="d0abf464e52c6af899e17bf76df5f5c5357eb6f7e7545070f417ed2f3a69a711"
 GENERATION_GRAPHICS_NAME="npc-generation-graphics.json"
+TEMPLATE_GRAPHICS_NAME="npc-template-graphics.json"
+TEMPLATE_PLACEMENT_NAME="npc-template-placement.json"
+
+def template_extension(graphic_raw,placement_raw,old):
+    report=exact(graphic_raw,297915,"2c6dcb9baf1ceda973e5309763df6b92e70d5b3cf3ee94bfeba31e07176ba0ca")
+    placement=exact(placement_raw,91403,"af140588982f6fd9ab942e4f3e145cabcde4056ca45fdadd8e6a14732856be78")
+    require(len(old)==1427 and report["strict_graphic_rows"]==116 and
+            placement["seed_visual_candidate"]["candidate_visuals"]==86,"exact accepted template extension")
+    require(all(old[k]==row for k,row in report["images"].items() if k in old),"previous image records unchanged")
+    images={**old,**report["images"]}
+    require(len(images)==1714,"exact template private images")
+    return report,placement,images
 
 def extension_images(raw,old):
     report=exact(raw,GENERATION_GRAPHICS_BYTES,GENERATION_GRAPHICS_SHA)
@@ -95,6 +107,11 @@ class NpcVisualPack:
             if GENERATION_GRAPHICS_NAME in z.namelist():
                 self.generation_graphics,self.images=extension_images(z.read(GENERATION_GRAPHICS_NAME),self.images)
                 names.append(GENERATION_GRAPHICS_NAME)
+            self.template_graphics=None;self.template_placement=None
+            if TEMPLATE_GRAPHICS_NAME in z.namelist() or TEMPLATE_PLACEMENT_NAME in z.namelist():
+                require(self.generation_graphics is not None and all(k in z.namelist() for k in (TEMPLATE_GRAPHICS_NAME,TEMPLATE_PLACEMENT_NAME)),"complete optional template extension")
+                self.template_graphics,self.template_placement,self.images=template_extension(z.read(TEMPLATE_GRAPHICS_NAME),z.read(TEMPLATE_PLACEMENT_NAME),self.images)
+                names.extend((TEMPLATE_GRAPHICS_NAME,TEMPLATE_PLACEMENT_NAME))
             names += [f"images/{k}.png" for k in self.images]
             require(len(z.namelist())==len(names) and set(z.namelist())==set(names),"private pack inventory")
             self.by_floor=defaultdict(list)
@@ -191,7 +208,7 @@ class NpcVisualPack:
             track[4]=idx
         return removed
 
-def export(spawn,graphics,adrn,real,palette,out,*,generation_graphics=None):
+def export(spawn,graphics,adrn,real,palette,out,*,generation_graphics=None,template_graphics=None,template_placement=None):
     sr=Path(spawn).read_bytes();gr=Path(graphics).read_bytes()
     source=exact(sr,SPAWN_BYTES,SPAWN_SHA);material=exact(gr,GRAPHICS_BYTES,GRAPHICS_SHA)
     records(source,material)
@@ -199,6 +216,11 @@ def export(spawn,graphics,adrn,real,palette,out,*,generation_graphics=None):
     if generation_graphics is not None:
         extension_raw=Path(generation_graphics).read_bytes()
         _,images=extension_images(extension_raw,images)
+    template_raw=placement_raw=None
+    if template_graphics is not None or template_placement is not None:
+        require(generation_graphics is not None and template_graphics is not None and template_placement is not None,"complete optional template extension")
+        template_raw=Path(template_graphics).read_bytes();placement_raw=Path(template_placement).read_bytes()
+        _,_,images=template_extension(template_raw,placement_raw,images)
     for p,name in ((adrn,"adrn_15.bin"),(real,"real_15.bin"),(palette,"Palet_1.sap")):
         source_pin(Path(p),ASSETS[name])
     adrn=Path(adrn).read_bytes();rgb=initial_rgb(Path(palette).read_bytes())
@@ -210,6 +232,8 @@ def export(spawn,graphics,adrn,real,palette,out,*,generation_graphics=None):
             created=True
             z.writestr("npc-spawn-report.json",sr);z.writestr("npc-graphics-report.json",gr)
             if extension_raw is not None:z.writestr(GENERATION_GRAPHICS_NAME,extension_raw)
+            if template_raw is not None:
+                z.writestr(TEMPLATE_GRAPHICS_NAME,template_raw);z.writestr(TEMPLATE_PLACEMENT_NAME,placement_raw)
             for key,row in images.items():
                 i=int(key);rec=adrn[80*i:80*(i+1)]
                 require(len(rec)==80 and digest(rec)==row["adrn_sha256"],"original ADRN identity")
@@ -253,8 +277,10 @@ def main():
     for k in ("spawn","graphics","adrn","real","palette","output"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--tk-smoke",action="store_true")
     p.add_argument("--generation-graphics",type=Path,help="optional exact additional derived graphics report")
+    p.add_argument("--template-graphics",type=Path)
+    p.add_argument("--template-placement",type=Path)
     a=p.parse_args()
-    r=export(a.spawn,a.graphics,a.adrn,a.real,a.palette,a.output,generation_graphics=a.generation_graphics)
+    r=export(a.spawn,a.graphics,a.adrn,a.real,a.palette,a.output,generation_graphics=a.generation_graphics,template_graphics=a.template_graphics,template_placement=a.template_placement)
     if a.tk_smoke:
         pack=NpcVisualPack(a.output)
         try:r.update(tk_smoke(pack))
