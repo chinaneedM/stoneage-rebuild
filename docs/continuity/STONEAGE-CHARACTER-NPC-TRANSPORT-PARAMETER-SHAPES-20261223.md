@@ -1,0 +1,2 @@
+# 2026-12-23｜12交通与1随机源参数细分
+#1254七项通过合入 f49922bb007822b250b1783fb049d0563d83a1b9/tree 152f54e6a5210cd5b02ce65e6740e8920550c45f，run51336352387/job158596163494：原dir解析strcasecmp/atoi及写入，默认属性复制和2个flag访问函数；未证方向归一或碰撞。#1256首轮五项通过run51336768265/job158597554205，13源13文件12 CP950，chatroom/bus.create3 原bus2.arg全文件编码待证。回执 research/recovered/STONEAGE-CHARACTER-NPC-TRANSPORT-SOURCE-CI-20261223.json blob c3c3f1e0cc7e92e23837310d0e87de7de01f4466。同步主线并逐字段核验原始字节哈希/严格编码/完整整数，提取交通票价、等待、路由、限制原字段形态，未解码部分隔离，不补文本、不推断路由语义。随机源保留原矩形，零新增准入、交通执行、任务战斗。待复验CI。
