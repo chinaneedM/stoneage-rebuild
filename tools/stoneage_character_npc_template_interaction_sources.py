@@ -13,6 +13,8 @@ from tools.stoneage_character_npc_visual_layer import exact
 from tools.stoneage_character_npc_template_placement_preflight import source_shape
 from tools.stoneage_character_npc_text_reference import owner_path
 from tools.stoneage_npc_world_graph_probe import iter_blocks,DIRECT_FUNC_KEYS
+from tools.stoneage_character_npc_template_frontier import template_shape
+from tools.stoneage_character_npc_spawn_qualification import inventory
 from tools.stoneage_character_npc_service_reference import parameter_summary
 
 ROLES={"npcgen_quiz":"Quiz","npc_transmigration":"Transmigration","transman":"TranserMan"}
@@ -36,6 +38,19 @@ def run(npc,placement,registration):
     require(proof["run_id"]==51330718850 and proof["job_id"]==158576933123 and added["candidate_visuals"]==29 and added["production_admissions"]==0,"exact accepted provisional geometry evidence")
     source=indexed(read(next(iter(PINS)))["create_rows"]);ix=read(next(iter(PINS)));files={r[0]:r for r in ix["source_files"]}
     npc=Path(npc).resolve();cache={};out=[]
+    actual,kinds=inventory(npc,ix)
+    require(len(actual)==2205 and kinds=={"create":187,"template":49},"complete original template inventory")
+    template_proof=pinned(ROOT/"STONEAGE-CHARACTER-NPC-TEMPLATE-FRONTIER-CI-20261223.json","caf1b8744c803b6f92081ddaee3753595f51fd94")
+    accepted=template_proof["result"]["templates"]
+    from tools.stoneage_npc_world_graph_probe import magic_kind
+    variants_by_token={k:[] for k in ROLES}
+    for ref,p in sorted(actual.items()):
+        if magic_kind(p)!="template":continue
+        for ordinal,entries in enumerate(iter_blocks(p)):
+            name=dict(entries).get(b"templatename",b"").lower().decode("ascii","replace")
+            if name in variants_by_token:
+                variants_by_token[name].append(dict(key=[ref,ordinal],file_sha256=files[ref][2],**template_shape(entries)))
+    require(all(variants_by_token[k]==accepted[k]["variants"] for k in ROLES),"exact global magic template variants")
     rows=[r for r in source_report["rows"] if r["template_token"] in ROLES]
     require(len(rows)==30 and Counter(ROLES[r["template_token"]] for r in rows)==COUNTS,"exact role-bearing source partition")
     live={tuple(r["key"]) for r in source_report["seed_visual_candidate"]["rows"] if r["status"]=="EXACT_SEED_VISUAL_CANDIDATE"}
@@ -58,11 +73,10 @@ def run(npc,placement,registration):
         arg,kind,sha=s[15][0]
         require(kind=="EXACT_SAME_NPC_SUBTREE_PATH" and payload==b"file:"+arg.encode("ascii"),"original parameter identity")
         _,data=rawfile(arg);require(digest(data)==sha,"exact original parameter SHA")
-        role=ROLES[row["template_token"]];variants=s[13]
-        require(len(variants) in (2,3,4),"exact original duplicate template membership")
-        for tref,ti in variants:
-            tp,_=rawfile(tref);tf=dict(list(iter_blocks(tp))[ti])
-            require(tf.get(b"functionset",b"").decode("ascii").lower()==role.lower() and not any(tf.get(k) for k in DIRECT_FUNC_KEYS),"exact registered role and absent direct overrides")
+        role=ROLES[row["template_token"]];variants=variants_by_token[row["template_token"]]
+        require(len(variants) in (2,3,4) and {tuple(k) for k in s[13]}<={tuple(v["key"]) for v in variants}
+                and len({v["parsed_fields_sha256"] for v in variants})==1,"exact global variants and indexed subset")
+        require(all(v["functionset"].lower()==role.lower() and not v["direct_callback_hashes"] for v in variants),"exact registered role and absent direct overrides")
         status="EXISTING_VISUAL" if key in live else "TEMPORARY_VISUAL_ONLY" if key in temporary else "OUTSIDE_TOPOLOGY"
         out.append(dict(key=list(key),floor=row["floor"],role=role,block_sha256=s[4],argument_ref=arg,
                         argument_sha256=sha,argument_bytes=len(data),visual_disposition=status,**inspect_argument(data)))
