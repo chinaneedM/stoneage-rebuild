@@ -34,12 +34,13 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0):
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
-            and len(admitted)==1742+additional_roles,"exact fixed NPC scope")
+            and type(reused_villages) is int and reused_villages in (0,2)
+            and len(admitted)==1742+additional_roles+reused_villages,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
-    require(type(direct_count) is int and direct_count in (0,34) and len(text_keys)==511+direct_count,
+    require(type(direct_count) is int and direct_count in (0,34) and len(text_keys)==511+direct_count+reused_villages,
             "exact live text scope")
     seen=set(text_keys)
     for name,n in COUNTS.items():
@@ -48,7 +49,7 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0):
         require(len(keys)==(n if full or name!="enemies" else 0) and keys<=admitted and not seen&keys,
                 "invalid or overlapping function source partition: "+name)
         seen.update(keys)
-    require(len(seen)==(1681 if full else 1433)+direct_count+additional_roles,"interaction source extent")
+    require(len(seen)==(1681 if full else 1433)+direct_count+additional_roles+reused_villages,"interaction source extent")
     return dict(admitted=len(admitted),text=len(text_keys),functions=len(seen)-len(text_keys),
                 interactive=len(seen),visual_only=len(admitted-seen))
 
@@ -102,12 +103,18 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     require(not set(new_roles)&admitted and set(new_roles)==set(role_services)
             and not set(role_services)&set(services),"disjoint additional source roles")
     groups["services"]={**services,**role_services}
-    summary=coverage(admitted|set(new_roles),text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25)
+    from tools.stoneage_character_npc_position_gap import prepare_village_reuse
+    reused,legacy_refs,village_summary=prepare_village_reuse(facade,pack,npc)
+    require(not set(reused)&(admitted|set(new_roles)) and set(reused)<=set(text_candidates),
+            "disjoint existing village source keys")
+    summary=coverage(admitted|set(new_roles)|set(reused),text_candidates,groups,full=enemy_data is not None,
+                     direct_count=34,additional_roles=25,reused_villages=2)
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
     facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())
-    gate.additions={**gate.additions,**new_roles}
+    gate.additions={**gate.additions,**new_roles,**reused}
+    pack.reused_village_references=legacy_refs
+    summary["village_reuse_source"]=village_summary
     for name,items in groups.items():setattr(pack,name,items)
     summary["additional_role_source"]=role_summary
     pack.texts=text_candidates
@@ -166,7 +173,12 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
         # Real desktop controller and Tk canvas/widgets. The absent map
         # viewport is intentional: the following camera fixtures do not
         # authenticate map pixels or pretend to travel to all NPC floors.
-        app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
+        from tools.stoneage_village_npc_reference import load_village_npc_references
+        legacy_refs=load_village_npc_references(npc)
+        app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False,npc_references=legacy_refs)
+        require(len(legacy_refs)==2 and app.npc_references==(),"legacy duplicate drawing suppressed")
+        require(all(facade.reference_present(r.object_id,r.position) for r in legacy_refs),
+                "legacy entities preserved in same runtime")
         app.ready=True
         groups=[
             ("shops",shop_tag,app._open_original_shop,stock_text),
@@ -249,7 +261,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         denied+=1
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
-            require(actual=={**COUNTS,"services":290,"texts":545} and denied==3480 and held==17 and bound==1767
+            require(actual=={**COUNTS,"services":290,"texts":547} and denied==3484 and held==15 and bound==1769
                     and visual_only==27 and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
@@ -972,12 +984,12 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             root.update_idletasks()
         finally:
             root.destroy()
-        require(type(stale) is int and stale==24 and type(held) is int and held==17,
+        require(type(stale) is int and stale==24 and type(held) is int and held==15,
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
-                    actual_canvas_registered_tags=1740,removed_or_same_cell_rejections=denied,
+                    actual_canvas_registered_tags=1742,removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
                     camera_position_fixtures=True,original_modal_render_verified=False,

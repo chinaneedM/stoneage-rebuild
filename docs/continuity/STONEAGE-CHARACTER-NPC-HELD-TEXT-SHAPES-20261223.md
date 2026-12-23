@@ -2,3 +2,5 @@
 基线 a99dfa390f9a01c1e6df1163ece17256664503a6/tree 7d49d210d460dae2d7957cda75e0aca2b8eb4fdf。#1231另行验收；旧候选17/18检查成功，真实出生因新增无条件导入rarfile失败，已提交c5b2ac77131fdebf88aacd9b4c3f9f20be87b04b修正。不得提前合入。
 
 27文本缺口按#1225原实源回执：15源文件缺失、5原参数为空、7有源文件（5动态或转义、1空、1空或长选段）。原2205文件目录中15缺件均无同basename大小写变体，不从相邻人物借用。BismarckDD/Stoneage@2f736808ff4361f5429ee919b718c88fabb60346 server/gmsv/npc/npc_signboard.c blob aa67b06fa58cad19f592516bdef682906997efa1 提供%manorid动态替换线索；TownPeople源blob b8d88a7dfbffbce747be6f90b250624216287ee9 提供逗号随机选段线索。后裔代码不证明原2.5行为。新增窄范围7源文件严格SHA、CP950、控制语法与长度、庄园参数编号形态检查，不输出原文本。复用既有文本实源CI载体。实际控制类型待CI；不虚构对白、不执行庄园或任务、不开放新交互。其余20位置/图形/角色缺口按最新已验边界保留。
+
+实源五项通过run51289376805/job158436401248，完整派生回执 research/recovered/STONEAGE-CHARACTER-NPC-HELD-TEXT-SHAPES-CI-20261223.json blob d2218cb1789c94f3c2db43df36351c8bc9db8b5a；四庄园动态参数1..4，一个额外反斜线、一个3选段含空、一个空白原文件；15缺件无同basename，5无参。已合入#1231主线 627e3d00ae175a09b36eef436b5f4f91d2cad731 后同步复验，不增加对白。

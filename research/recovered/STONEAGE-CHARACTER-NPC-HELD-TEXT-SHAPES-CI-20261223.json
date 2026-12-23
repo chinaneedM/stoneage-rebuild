@@ -1,0 +1,425 @@
+{
+  "schema": "stoneage.character-npc.held-text-shapes-ci-receipt.r1",
+  "accepted_head": "9db6852a980213c895fc2ad8e897f315e6c28e60",
+  "run_id": 51289376805,
+  "job_id": 158436401248,
+  "result": {
+    "dynamic_manor_execution": false,
+    "empty_arguments": 5,
+    "exact_files_analyzed": 7,
+    "missing_files": 15,
+    "new_live_bindings": 0,
+    "original_dialogue_published": false,
+    "quest_unlocked": false,
+    "rows": [
+      {
+        "argument_ref": "genout/msg_10912_21_21",
+        "argument_sha256": "dfa735d5bd692aed7a6bdff5f6ea4266f1fcbd33699c443bfaf40ee0be2d3191",
+        "floor": 10912,
+        "key": [
+          "genout/10900npc.create",
+          2
+        ],
+        "role": "TownPeople",
+        "shape": {
+          "bytes": 97,
+          "control_count": 0,
+          "decode": "CP950_STRICT",
+          "empty_segments": 1,
+          "empty_text": false,
+          "escaped_newlines": 0,
+          "longest_segment_bytes": 48,
+          "manor_ids": [],
+          "other_backslashes": 0,
+          "physical_breaks": 0,
+          "pipe_count": 0,
+          "remaining_percent": 0,
+          "segment_count": 3,
+          "style_marker_count": 0
+        },
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_1200_37_38",
+        "floor": 1200,
+        "key": [
+          "genout/1200npc_m.create",
+          1
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_1200_43_39",
+        "floor": 1200,
+        "key": [
+          "genout/1200npc_m.create",
+          4
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_1300_40_69",
+        "floor": 1300,
+        "key": [
+          "genout/1300npc_m.create",
+          7
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_1300_40_71",
+        "floor": 1300,
+        "key": [
+          "genout/1300npc_m.create",
+          9
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_1400_81_93",
+        "floor": 1400,
+        "key": [
+          "genout/1400npc_m.create",
+          2
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_1400_78_85",
+        "floor": 1400,
+        "key": [
+          "genout/1400npc_m.create",
+          4
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3100_41_82",
+        "floor": 3100,
+        "key": [
+          "genout/3100.create",
+          4
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3100_62_75",
+        "floor": 3100,
+        "key": [
+          "genout/3100.create",
+          7
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3200_61_51",
+        "floor": 3200,
+        "key": [
+          "genout/3200npc_m.create",
+          1
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3200_54_71",
+        "floor": 3200,
+        "key": [
+          "genout/3200npc_m.create",
+          2
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3200_53_45",
+        "floor": 3200,
+        "key": [
+          "genout/3200npc_m.create",
+          3
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3300_51_69",
+        "floor": 3300,
+        "key": [
+          "genout/3300npc_m.create",
+          3
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3300_64_67",
+        "floor": 3300,
+        "key": [
+          "genout/3300npc_m.create",
+          4
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3300_54_69",
+        "floor": 3300,
+        "key": [
+          "genout/3300npc_m.create",
+          5
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_ref": "genout/msg_3400_50_81",
+        "floor": 3400,
+        "key": [
+          "genout/3400npc_m.create",
+          1
+        ],
+        "role": "TownPeople",
+        "same_basename_candidates": [],
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          29
+        ],
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          30
+        ],
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          31
+        ],
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          34
+        ],
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          35
+        ],
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "argument_ref": "genout/signb_31701_43_9",
+        "argument_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "floor": 31701,
+        "key": [
+          "genout/ev28.create",
+          4
+        ],
+        "role": "SignBoard",
+        "shape": {
+          "bytes": 1,
+          "control_count": 0,
+          "decode": "CP950_STRICT",
+          "empty_segments": 1,
+          "empty_text": true,
+          "escaped_newlines": 0,
+          "longest_segment_bytes": 0,
+          "manor_ids": [],
+          "other_backslashes": 0,
+          "physical_breaks": 0,
+          "pipe_count": 0,
+          "remaining_percent": 0,
+          "segment_count": 1,
+          "style_marker_count": 0
+        },
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_ref": "genout/signb_1040_28_43",
+        "argument_sha256": "f25b1699199743cf51e1c36693ca6bf0fe32509aa2ce69812a73a71f4b37fd29",
+        "floor": 1040,
+        "key": [
+          "genout/family.create",
+          4
+        ],
+        "role": "SignBoard",
+        "shape": {
+          "bytes": 52,
+          "control_count": 0,
+          "decode": "CP950_STRICT",
+          "empty_segments": 0,
+          "empty_text": false,
+          "escaped_newlines": 2,
+          "longest_segment_bytes": 51,
+          "manor_ids": [
+            1
+          ],
+          "other_backslashes": 0,
+          "physical_breaks": 0,
+          "pipe_count": 0,
+          "remaining_percent": 0,
+          "segment_count": 1,
+          "style_marker_count": 0
+        },
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_ref": "genout/signb_2030_62_61",
+        "argument_sha256": "5afd008eb01960daa0e797c28ff5efc27d3bed062c759574e29da741f09f7d8d",
+        "floor": 2030,
+        "key": [
+          "genout/family.create",
+          10
+        ],
+        "role": "SignBoard",
+        "shape": {
+          "bytes": 52,
+          "control_count": 0,
+          "decode": "CP950_STRICT",
+          "empty_segments": 0,
+          "empty_text": false,
+          "escaped_newlines": 2,
+          "longest_segment_bytes": 51,
+          "manor_ids": [
+            2
+          ],
+          "other_backslashes": 0,
+          "physical_breaks": 0,
+          "pipe_count": 0,
+          "remaining_percent": 0,
+          "segment_count": 1,
+          "style_marker_count": 0
+        },
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_ref": "genout/signb_3030_17_44",
+        "argument_sha256": "076354d3aeb79cbaf4e04abd9df55b4ca3e52dc67ebbf82564013fdfc875347e",
+        "floor": 3030,
+        "key": [
+          "genout/family.create",
+          16
+        ],
+        "role": "SignBoard",
+        "shape": {
+          "bytes": 48,
+          "control_count": 0,
+          "decode": "CP950_STRICT",
+          "empty_segments": 0,
+          "empty_text": false,
+          "escaped_newlines": 2,
+          "longest_segment_bytes": 47,
+          "manor_ids": [
+            3
+          ],
+          "other_backslashes": 0,
+          "physical_breaks": 0,
+          "pipe_count": 0,
+          "remaining_percent": 0,
+          "segment_count": 1,
+          "style_marker_count": 0
+        },
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_ref": "genout/signb_4030_52_33",
+        "argument_sha256": "b457c5f4b0d8c835b0b6c8b3dd33848de4616ac935d73ff2df3fdf0bb492067e",
+        "floor": 4030,
+        "key": [
+          "genout/family.create",
+          22
+        ],
+        "role": "SignBoard",
+        "shape": {
+          "bytes": 52,
+          "control_count": 0,
+          "decode": "CP950_STRICT",
+          "empty_segments": 0,
+          "empty_text": false,
+          "escaped_newlines": 2,
+          "longest_segment_bytes": 51,
+          "manor_ids": [
+            4
+          ],
+          "other_backslashes": 0,
+          "physical_breaks": 0,
+          "pipe_count": 0,
+          "remaining_percent": 0,
+          "segment_count": 1,
+          "style_marker_count": 0
+        },
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_ref": "genout/signb_10703_40_44",
+        "argument_sha256": "b20b812c4c49128413f1398c3017bfedd3ff83c660e048b0690a196862074650",
+        "floor": 10703,
+        "key": [
+          "genout/oev2.create",
+          4
+        ],
+        "role": "SignBoard",
+        "shape": {
+          "bytes": 65,
+          "control_count": 0,
+          "decode": "CP950_STRICT",
+          "empty_segments": 0,
+          "empty_text": false,
+          "escaped_newlines": 2,
+          "longest_segment_bytes": 64,
+          "manor_ids": [],
+          "other_backslashes": 1,
+          "physical_breaks": 0,
+          "pipe_count": 0,
+          "remaining_percent": 0,
+          "segment_count": 1,
+          "style_marker_count": 0
+        },
+        "source_kind": "EXACT_FILE"
+      }
+    ],
+    "schema": "stoneage.character-npc.held-text-shapes.r1"
+  }
+}

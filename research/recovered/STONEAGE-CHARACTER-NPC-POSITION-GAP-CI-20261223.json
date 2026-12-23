@@ -1,0 +1,376 @@
+{
+  "schema": "stoneage.character-npc.position-gap-ci-receipt.r1",
+  "accepted_head": "f60a04c3bdd432eead62e3a567d9c96cc190e44a",
+  "accepted_main": "a99dfa390f9a01c1e6df1163ece17256664503a6",
+  "run_id": 51287790662,
+  "job_id": 158431069399,
+  "result": {
+    "existing_village_reuse_fixtures": 2,
+    "native_callbacks_enabled": false,
+    "new_entities_created": 0,
+    "original_position_holds": 10,
+    "production_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "remaining_nonvillage_holds": 8,
+    "rows": [
+      {
+        "exact_existing_seed": "npc-placement:32",
+        "floor": 20607,
+        "key": [
+          "200/sb_jan.create",
+          0
+        ],
+        "occupants": [
+          {
+            "object_id": "npc-placement:32",
+            "overable": true
+          },
+          {
+            "object_id": "npc-placement:945",
+            "overable": true
+          }
+        ],
+        "point": [
+          29,
+          31
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "reused_existing": false
+      },
+      {
+        "exact_existing_seed": "npc-placement:33",
+        "floor": 20607,
+        "key": [
+          "200/sb_jan.create",
+          1
+        ],
+        "occupants": [
+          {
+            "object_id": "npc-placement:33",
+            "overable": true
+          },
+          {
+            "object_id": "npc-placement:946",
+            "overable": true
+          }
+        ],
+        "point": [
+          29,
+          32
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "reused_existing": false
+      },
+      {
+        "exact_existing_seed": "npc-placement:34",
+        "floor": 20607,
+        "key": [
+          "200/sb_jan.create",
+          2
+        ],
+        "occupants": [
+          {
+            "object_id": "npc-placement:34",
+            "overable": true
+          },
+          {
+            "object_id": "npc-placement:944",
+            "overable": true
+          }
+        ],
+        "point": [
+          29,
+          30
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "reused_existing": false
+      },
+      {
+        "exact_existing_seed": "npc-placement:681",
+        "floor": 122,
+        "key": [
+          "extra/event/marju.create",
+          7
+        ],
+        "occupants": [
+          {
+            "object_id": "npc-placement:10",
+            "overable": true
+          },
+          {
+            "object_id": "npc-placement:681",
+            "overable": true
+          }
+        ],
+        "point": [
+          162,
+          12
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "reused_existing": false
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "genout/1000npc_m.create",
+          19
+        ],
+        "occupants": [
+          {
+            "object_id": "npc-village-reference:1000:97:43",
+            "overable": true
+          }
+        ],
+        "point": [
+          97,
+          43
+        ],
+        "reason": "RESERVED_EXISTING_REFERENCE_OR_BIRTH",
+        "reused_existing": true
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "genout/1000npc_m.create",
+          20
+        ],
+        "occupants": [
+          {
+            "object_id": "npc-village-reference:1000:97:46",
+            "overable": true
+          }
+        ],
+        "point": [
+          97,
+          46
+        ],
+        "reason": "RESERVED_EXISTING_REFERENCE_OR_BIRTH",
+        "reused_existing": true
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "genout/1000npc_m.create",
+          24
+        ],
+        "neighbors": [
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              94,
+              66
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": true,
+            "point": [
+              92,
+              66
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": true,
+            "point": [
+              93,
+              67
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              93,
+              65
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              94,
+              67
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              94,
+              65
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": true,
+            "point": [
+              92,
+              67
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              92,
+              65
+            ],
+            "valid": true
+          }
+        ],
+        "occupants": [],
+        "point": [
+          93,
+          66
+        ],
+        "reason": "NO_QUALIFIED_NEIGHBOR_ENTRY",
+        "reused_existing": false
+      },
+      {
+        "floor": 2000,
+        "key": [
+          "genout/2000npc_m.create",
+          14
+        ],
+        "neighbors": [
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              74,
+              69
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              72,
+              69
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              73,
+              70
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              73,
+              68
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              74,
+              70
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              74,
+              68
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              72,
+              70
+            ],
+            "valid": true
+          },
+          {
+            "incoming": false,
+            "occupied": false,
+            "outgoing": false,
+            "point": [
+              72,
+              68
+            ],
+            "valid": true
+          }
+        ],
+        "occupants": [],
+        "point": [
+          73,
+          69
+        ],
+        "reason": "NO_QUALIFIED_NEIGHBOR_ENTRY",
+        "reused_existing": false
+      },
+      {
+        "active_warp_count": 1,
+        "floor": 300,
+        "key": [
+          "genout/dungeon01.create",
+          255
+        ],
+        "occupants": [],
+        "point": [
+          247,
+          222
+        ],
+        "reason": "ACTIVE_WARP_CELL",
+        "reused_existing": false
+      },
+      {
+        "active_warp_count": 1,
+        "floor": 300,
+        "key": [
+          "genout/dungeon01.create",
+          256
+        ],
+        "occupants": [],
+        "point": [
+          182,
+          162
+        ],
+        "reason": "ACTIVE_WARP_CELL",
+        "reused_existing": false
+      }
+    ],
+    "schema": "stoneage.character-npc.position-gap.r1"
+  }
+}
