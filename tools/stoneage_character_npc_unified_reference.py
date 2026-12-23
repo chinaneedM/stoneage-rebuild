@@ -65,16 +65,19 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     from tools.stoneage_character_npc_warp_reference import audit_simple_frontier
     domains={r["maxlevel"] for r in level_summary["level_domain_rows"]}
     require(len(domains)==1,"one verified level domain")
+    from tools.stoneage_character_npc_warp_reference import bind_multiplier_routes
+    multiplier_summary=bind_multiplier_routes(warps,npc,facade.coordinator.topology,next(iter(domains)))
     frontier_summary=audit_simple_frontier(warps,npc,facade.coordinator.topology,maxlevel=next(iter(domains)))
-    require(frontier_summary["held_literal_windows"]==3,"held original literal window scope")
+    require(frontier_summary["held_literal_windows"]==1,"held original literal window scope")
     corrected=warps[("genout/shop_m.create",15)]
     require(("genout/shop_m.create",16) not in warps and corrected["indexed"]
             and len(corrected["sections"])==1
             and corrected["sections"][0]["targets"]==[((1021,400,130),"COORDINATE_IN_BOUNDS_ONLY")]
             and corrected["sections"][0]["source_has_money"]
             and corrected.get("level_route") is None and corrected.get("paid_return_site") is None
-            and "不执行此窗口的传送" in warp_text(corrected),
-            "corrected 1020 source reference remains read-only")
+            and corrected["multiplier_route"]["target"]==(1021,400,130)
+            and "等级 × 5 石币" in warp_text(corrected),
+            "corrected 1020 exact multiplier reference")
     frontier_summary["corrected_live_reference_verified"]=True
     services,_=load_services(npc,activity,rows,admitted_keys=admitted)
     from tools.stoneage_character_npc_recordpoint_runtime import bind_recordpoints
@@ -93,6 +96,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     for name,items in groups.items():setattr(pack,name,items)
     summary['paid_return_source']=paid_return_summary
     summary['level_warp_source']=level_summary
+    summary['multiplier_warp_source']=multiplier_summary
     summary['simple_warp_frontier']=frontier_summary
     summary['recordpoint_source']=record_summary
     summary['petskill_source']=skill_summary
@@ -819,6 +823,71 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             require(level_done==level_cancelled==level_far==level_stale==len(level_routes) and
                     level_denied+level_full_domain==len(level_routes) and level_invalid==3*len(level_routes),"level warp acceptance extent")
             require(facade.coordinator.occupancy_registry.objects==before,"level warp did not mutate NPC registry")
+            from tools.stoneage_character_npc_warp_reference import multiplier_quote,dispatch_multiplier
+            mult_done=mult_cancelled=mult_short=mult_stale=mult_far=mult_invalid=0
+            mult={k:r for k,r in pack.warps.items() if r.get("multiplier_route") is not None}
+            require(len(mult)==2,"multiplier live extent")
+            for key,row in mult.items():
+                cfg=row["multiplier_route"];p=MapPosition(row["floor"],row["x"],row["y"])
+                q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                        if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                            MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+                require(q is not None,"multiplier neighbor fixture")
+                base=current.player_state
+                def mult_fixture(n,gold,position=q):
+                    fields=dict(base.character.fields);fields.update(level=n,gold=gold)
+                    app.session=replace(current,player_position=position,player_state=replace(base,
+                        character=replace(base.character,fields=MappingProxyType(fields))))
+                    app.ready=True;app.dirty=False;app.npc_visible_keys={key};app.frame_receipt={};app._pending_move=None
+                    return app.session
+                for n in (1,80,160):
+                    fee=n*5;initial=mult_fixture(n,fee)
+                    require(multiplier_quote(initial,row)==("AVAILABLE",fee),"original fee quote")
+                    require(dispatch_multiplier(facade,initial,row,confirmed=True,expected_fee=fee+1)==
+                            (initial,"QUOTE_CHANGED",0),"changed quote rejected")
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False),patch.object(app,"render") as render:
+                        app._multiplier_original_warp(key)
+                        require(not render.called and app.session is initial and not app.dirty,"multiplier cancelled")
+                    mult_cancelled+=1
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True),patch.object(app,"render") as render:
+                        app._multiplier_original_warp(key);updated=app.session
+                        fields=dict(initial.player_state.character.fields);fields["gold"]=0
+                        require(render.call_count==1 and app.dirty and updated.player_position==MapPosition(*cfg["target"])
+                                and updated.player_state==replace(initial.player_state,character=replace(
+                                    initial.player_state.character,fields=MappingProxyType(fields)))
+                                and updated.world_flags==initial.world_flags,"multiplier paid transaction")
+                    mult_done+=1
+                    save_key="npc-multiplier-"+str(mult_done);facade.save_game(save_key,updated)
+                    require(facade.continue_game(save_key)==updated,"multiplier save readback")
+                    short=mult_fixture(n,fee-1)
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                        app._multiplier_original_warp(key)
+                        require(not confirm.called and app.session is short and not app.dirty,"multiplier insufficient")
+                    mult_short+=1
+                for n,g in ((0,800),(161,800),(True,800),(1,-1),(1,True)):
+                    invalid=mult_fixture(n,g)
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                        app._multiplier_original_warp(key)
+                        require(not confirm.called and app.session is invalid and not app.dirty,"invalid multiplier state")
+                    mult_invalid+=1
+                far=mult_fixture(1,5,p)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                    app._multiplier_original_warp(key)
+                    require(not confirm.called and app.session is far and not app.dirty,"multiplier same cell")
+                mult_far+=1
+                initial=mult_fixture(1,5);gate=pack.live_gate;obj=gate.additions.get(key)
+                if obj is None:obj=expected_object(gate.seeds[key])
+                registry=facade.coordinator.occupancy_registry
+                def remove_during_multiplier(*_args,**_kwargs):
+                    registry.remove(obj.object_id);return True
+                try:
+                    with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_multiplier),patch.object(app,"render") as render:
+                        app._multiplier_original_warp(key)
+                        require(not render.called and app.session is initial and not app.dirty,"multiplier stale source")
+                finally:registry.upsert(obj)
+                mult_stale+=1
+            require(mult_done==mult_cancelled==mult_short==6 and mult_invalid==10 and mult_far==mult_stale==2
+                    and facade.coordinator.occupancy_registry.objects==before,"multiplier acceptance extent")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -834,6 +903,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     service_execution=True,paid_return_save_round_trips=warp_done,paid_return_cancelled=warp_cancelled,
                     paid_return_insufficient=warp_short,paid_return_stale_denied=warp_stale,paid_return_nonadjacent_denied=warp_far,
                     paid_return_actual_map_viewport_reads=True,paid_return_render_mocked=True,paid_return_neighbor_wallet_fixtures=True,
+                    multiplier_warp_save_round_trips=mult_done,multiplier_warp_cancelled=mult_cancelled,
+                    multiplier_warp_insufficient=mult_short,multiplier_warp_invalid_state=mult_invalid,
+                    multiplier_warp_stale_denied=mult_stale,multiplier_warp_same_cell_denied=mult_far,
+                    multiplier_warp_render_mocked=True,multiplier_warp_actual_map_viewport_reads=True,
                     level_warp_save_round_trips=level_done,level_warp_cancelled=level_cancelled,level_warp_predicate_denied=level_denied,
                     level_warp_same_cell_denied=level_far,level_warp_stale_denied=level_stale,
                     level_warp_invalid_level_denied=level_invalid,level_warp_full_legal_domain_routes=level_full_domain,
