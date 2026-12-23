@@ -1,0 +1,2 @@
+# 2026-12-23｜两个已可见模板角色只读功能接入
+基线 e9e5d758cde8a0dd1c226f65eb74ec360bd70622/tree 55ad606c4ee406756e5fe0650893726066905e86；#1251六项通过run51333065394/job158584961544：30源26原文件、30 CP950。回执 research/recovered/STONEAGE-CHARACTER-NPC-TEMPLATE-INTERACTION-SOURCES-CI-20261223.json blob 1bc7f1931f54cbbf20925316d0e55364b17aa057。限定已可见原始Quiz genout/quizman.create21 floor812及Transmigration giiru/event/sikkoku/sikkoku.create5 floor32021，原create/参数哈希、原图几何、原始字段形态复验，接入现有只读功能窗口。无问答执行、奖励、转生、传送、任务战斗；27临时角色仍隔离。候选1972可见1861交互、111仅显示、3722交互负控、4271占位不变，旧包无新增。待实际联合CI，不预增正式数量。
