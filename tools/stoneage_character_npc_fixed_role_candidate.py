@@ -133,3 +133,71 @@ def smoke(facade,pack,stack,npc,canvas):
                 removed_source_rejections=denied,rows=report,production_admissions=0,
                 source_role_evidence="THREE_PINNED_DESCENDANTS_NOT_NATIVE_BINARY",
                 native_callbacks_enabled=False,quest_unlocked=False,raw_assets_published=False)
+
+def prepare_unified_roles(facade,pack,npc):
+    """Prepare 25 accepted additive entities and read-only service records.
+
+    No current registry or facade mutation until the caller has validated
+    all other function loaders and the complete combined partition.
+    """
+    from tools.stoneage_map_world_gate_facing_replay import ROOT,pinned
+    from tools.stoneage_runtime_occupancy_registry import RuntimeDynamicOccupancyRegistry
+    from tools.stoneage_character_npc_service_reference import parameter_summary
+    from tools.stoneage_recovered25_enemybase_runtime import consensus_enemybase_name
+    proof=pinned(ROOT/"STONEAGE-CHARACTER-NPC-FIXED-ROLE-CANDIDATE-CI-20261223.json","a5488108993c13a2ab3a804248b2d490e603230e")
+    accepted=proof["result"]
+    require(proof["run_id"]==51283952690 and proof["job_id"]==158418167506
+            and accepted["candidate_visuals"]==25 and accepted["held"]==0
+            and accepted["temporary_birth_save_round_trips"]==4
+            and accepted["removed_source_rejections"]==25
+            and accepted["production_admissions"]==0 and not accepted["quest_unlocked"],
+            "accepted additional-role fixture")
+    rows=exact_candidates(npc,pack)
+    stack=facade.coordinator.stack;registry=RuntimeDynamicOccupancyRegistry()
+    stack.npc_initial_occupancy.populate_registry(registry)
+    existing=tuple(facade.initial_reference_objects)
+    for obj in existing:
+        require(obj.object_id not in registry.objects,"duplicate initial reference object")
+        registry.upsert(obj)
+    require(len(registry.objects)==4228,"exact existing occupancy baseline")
+    reserved={SHOP,*(stack.create_fresh_start(i).position for i in range(1,5)),*(o.position for o in existing)}
+    profile=SimpleNamespace(rule_for_functionset=role_rule)
+    index=read(next(iter(PINS)));files={r[0]:r for r in index["source_files"]}
+    source=indexed(index["create_rows"]);npc=Path(npc).resolve()
+    additions={};services={};report=[];cache={}
+    for row in rows:
+        key=tuple(row["key"])
+        status,obj=qualification(row,facade.coordinator.topology,registry,stack.collision_router,reserved,profile)
+        report.append(dict(key=list(key),role=row["role"],floor=row["floor"],point=[row["x"],row["y"]],status=status))
+        require(obj is not None and obj.overable and obj.object_id not in registry.objects,"accepted role source occupancy")
+        reserved.add(obj.position);registry.upsert(obj);additions[key]=obj
+        ref,ordinal=key
+        if ref not in cache:cache[ref]=list(iter_blocks(owner_path(npc,ref)))
+        entries=cache[ref][ordinal];fields=dict(entries)
+        refs=[val for k,val in entries if k==b"enemy"]
+        require(len(refs)==1,"exact service argument")
+        payload=refs[0].partition(b"|")[2]
+        data=payload;argument_status="INLINE_OR_COMPLEX" if payload else "NO_ARGUMENT"
+        if payload.startswith(b"file:") and b"|" not in payload:
+            try:arg=payload[5:].decode("ascii")
+            except UnicodeDecodeError:arg=None
+            if arg is None:argument_status="NON_ASCII_FILE";data=b""
+            elif arg not in files:
+                require(not owner_path(npc,arg).exists(),"unindexed argument exists")
+                argument_status="MISSING_FILE";data=b""
+            else:
+                p=owner_path(npc,arg);data=p.read_bytes();pin=files[arg]
+                require((len(data),sha256(data).hexdigest())==(pin[1],pin[2])
+                        and [arg,"EXACT_SAME_NPC_SUBTREE_PATH",pin[2]] in source[key][15],
+                        "exact original additional service parameter")
+                argument_status="EXACT_FILE"
+        parsed,opaque,parse_status=parameter_summary(data)
+        raw_name=fields.get(b"name",b"");name=consensus_enemybase_name(raw_name)
+        name_status="EMPTY" if not raw_name.strip() else "ENCODING_HELD" if name is None else "CONSENSUS"
+        services[key]=dict(row,name=name,name_status=name_status,argument_status=argument_status,
+                           fields=parsed,opaque_tokens=opaque,parse_status=parse_status,model=None)
+    require(report==accepted["rows"] and len(additions)==len(services)==25
+            and len(registry.objects)==4253,"additional role reference replay differs")
+    return additions,services,dict(added_live_visuals=25,added_readonly_services=25,
+                                   source_role_counts=ROLES,vipshop_held=7,quest_unlocked=False,
+                                   original_native_callbacks_enabled=False)
