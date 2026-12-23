@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_character_npc_text_reference.py'
+      - 'tools/stoneage_character_npc_remaining_text.py'
+      - 'tests/test_stoneage_character_npc_remaining_text.py'
       - 'tests/test_stoneage_character_npc_text_reference.py'
       - '.github/workflows/character-npc-text-reference.yml'
       - 'tools/stoneage_character_npc_visual_layer.py'
@@ -21,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_text_reference
+      - run: python -m unittest tests.test_stoneage_character_npc_text_reference tests.test_stoneage_character_npc_remaining_text
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -87,6 +89,12 @@ jobs:
           run-id: 50991174099
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-activity-function-derived
+          run-id: 51002776554
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-activity-accepted
       - name: Verify original source text qualification (derived counts only)
         run: |
           set -euo pipefail
@@ -95,3 +103,4 @@ jobs:
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N"
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N" --expanded
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N" --expanded --boards
+          python -m tools.stoneage_character_npc_remaining_text --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --npc "$N"
