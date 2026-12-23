@@ -1,0 +1,5836 @@
+{
+  "schema": "stoneage.character-npc.generation-source-ci-receipt.r1",
+  "accepted_head": "69f1b3f28e8751fedd804ec7e3dfeaa117fef6e1",
+  "accepted_main": "9ba0afa950d0cc6d1bafe29360a2dbf153abdeec",
+  "run_id": 51294306735,
+  "job_id": 158453096231,
+  "result": {
+    "combat_enabled": false,
+    "compiled_functions": [
+      {
+        "calls": [
+          {
+            "target": "___chkstk",
+            "va": 4759131
+          },
+          {
+            "target": "_NPC_getCreateInt",
+            "va": 4759281
+          },
+          {
+            "target": "_NPC_createCheckGenerateFromTime",
+            "va": 4759309
+          },
+          {
+            "target": "_NPC_createInitTime",
+            "va": 4759414
+          },
+          {
+            "target": "_NPC_CHECKCREATEINDEX",
+            "va": 4759433
+          },
+          {
+            "target": "_NPC_CHECKTEMPLATEINDEX",
+            "va": 4759509
+          },
+          {
+            "target": "_rand",
+            "va": 4759698
+          },
+          {
+            "target": "__MAP_getTopObj",
+            "va": 4760012
+          },
+          {
+            "target": "_OBJECT_getType",
+            "va": 4760037
+          },
+          {
+            "target": "_MAP_walkAbleFromPoint",
+            "va": 4760175
+          },
+          {
+            "target": "_CHAR_getDefaultChar",
+            "va": 4760246
+          },
+          {
+            "target": "_strcpysafe",
+            "va": 4760388
+          },
+          {
+            "target": "_NPC_copyFunctionSetToChar",
+            "va": 4760451
+          },
+          {
+            "target": "_strcpysafe",
+            "va": 4760531
+          },
+          {
+            "target": "__MAP_getTopObj",
+            "va": 4760682
+          },
+          {
+            "target": "_OBJECT_getType",
+            "va": 4760709
+          },
+          {
+            "target": "_CHAR_isInvincibleArea",
+            "va": 4760843
+          },
+          {
+            "target": "_OBJECT_getIndex",
+            "va": 4760867
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4760884
+          },
+          {
+            "target": "_OBJECT_getIndex",
+            "va": 4760916
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4760933
+          },
+          {
+            "target": "_rand",
+            "va": 4761076
+          },
+          {
+            "target": "_rand",
+            "va": 4761272
+          },
+          {
+            "target": "_rand",
+            "va": 4761398
+          },
+          {
+            "target": "_CHAR_initCharOneArray",
+            "va": 4761548
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4761618
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4761636
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4761659
+          },
+          {
+            "target": "__initObjectOne",
+            "va": 4761696
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4761750
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4761767
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4761805
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4761836
+          },
+          {
+            "target": "_CHAR_sendWatchEvent",
+            "va": 4761867
+          },
+          {
+            "target": "__CHAR_complianceParameter",
+            "va": 4761893
+          },
+          {
+            "target": "_NPC_createIncreaseEnemynum",
+            "va": 4761907
+          },
+          {
+            "target": "_ITEM_makeItemAndRegist",
+            "va": 4761923
+          },
+          {
+            "target": "_strcpysafe",
+            "va": 4761961
+          },
+          {
+            "target": "_strcpysafe",
+            "va": 4761998
+          },
+          {
+            "target": "_CHAR_endCharOneArray",
+            "va": 4762011
+          }
+        ],
+        "entry": 4759120,
+        "instruction_count": 679,
+        "instructions": null,
+        "symbol": "_NPC_generateLoop",
+        "trace_sha256": "7690a7d9d09110365a87a985d2d7db8f5254506575b42cccc98b3693e4ff26ab"
+      },
+      {
+        "calls": [],
+        "entry": 4772336,
+        "instruction_count": 46,
+        "instructions": [
+          [
+            4772336,
+            "push   ebp"
+          ],
+          [
+            4772337,
+            "xor    edx,edx"
+          ],
+          [
+            4772339,
+            "mov    ebp,esp"
+          ],
+          [
+            4772341,
+            "sub    esp,0x10"
+          ],
+          [
+            4772344,
+            "mov    ecx,DWORD PTR [ebp+0x8]"
+          ],
+          [
+            4772347,
+            "cmp    DWORD PTR ds:0x1ff6900,ecx"
+          ],
+          [
+            4772353,
+            "mov    DWORD PTR [ebp-0xc],ebx"
+          ],
+          [
+            4772356,
+            "mov    eax,ecx"
+          ],
+          [
+            4772358,
+            "mov    DWORD PTR [ebp-0x8],esi"
+          ],
+          [
+            4772361,
+            "setle  dl"
+          ],
+          [
+            4772364,
+            "shr    eax,0x1f"
+          ],
+          [
+            4772367,
+            "mov    DWORD PTR [ebp-0x4],edi"
+          ],
+          [
+            4772370,
+            "or     edx,eax"
+          ],
+          [
+            4772372,
+            "mov    DWORD PTR [ebp-0x10],0x0"
+          ],
+          [
+            4772379,
+            "jne    48d280 <_NPC_createCheckGenerateFromTime+0x90>"
+          ],
+          [
+            4772381,
+            "imul   edx,ecx,0x2bc"
+          ],
+          [
+            4772387,
+            "mov    ebx,DWORD PTR ds:0x1ff6910"
+          ],
+          [
+            4772393,
+            "mov    esi,DWORD PTR [edx+ebx*1+0x98]"
+          ],
+          [
+            4772400,
+            "test   esi,esi"
+          ],
+          [
+            4772402,
+            "jne    48d280 <_NPC_createCheckGenerateFromTime+0x90>"
+          ],
+          [
+            4772404,
+            "mov    ecx,DWORD PTR [edx+ebx*1+0x8c]"
+          ],
+          [
+            4772411,
+            "cmp    DWORD PTR [edx+ebx*1+0x30],ecx"
+          ],
+          [
+            4772415,
+            "jle    48d280 <_NPC_createCheckGenerateFromTime+0x90>"
+          ],
+          [
+            4772417,
+            "mov    ecx,DWORD PTR [edx+ebx*1+0x2c]"
+          ],
+          [
+            4772421,
+            "test   ecx,ecx"
+          ],
+          [
+            4772423,
+            "js     48d280 <_NPC_createCheckGenerateFromTime+0x90>"
+          ],
+          [
+            4772425,
+            "mov    edi,DWORD PTR [edx+ebx*1+0x90]"
+          ],
+          [
+            4772432,
+            "mov    eax,DWORD PTR [edx+ebx*1+0x94]"
+          ],
+          [
+            4772439,
+            "mov    ebx,DWORD PTR ds:0x6bf390"
+          ],
+          [
+            4772445,
+            "mov    esi,DWORD PTR ds:0x6bf394"
+          ],
+          [
+            4772451,
+            "sub    ebx,edi"
+          ],
+          [
+            4772453,
+            "imul   edx,ebx,0xf4240"
+          ],
+          [
+            4772459,
+            "imul   edi,ecx,0x3e8"
+          ],
+          [
+            4772465,
+            "sub    esi,eax"
+          ],
+          [
+            4772467,
+            "add    edx,esi"
+          ],
+          [
+            4772469,
+            "cmp    edx,edi"
+          ],
+          [
+            4772471,
+            "seta   al"
+          ],
+          [
+            4772474,
+            "movzx  ebx,al"
+          ],
+          [
+            4772477,
+            "mov    DWORD PTR [ebp-0x10],ebx"
+          ],
+          [
+            4772480,
+            "mov    eax,DWORD PTR [ebp-0x10]"
+          ],
+          [
+            4772483,
+            "mov    ebx,DWORD PTR [ebp-0xc]"
+          ],
+          [
+            4772486,
+            "mov    esi,DWORD PTR [ebp-0x8]"
+          ],
+          [
+            4772489,
+            "mov    edi,DWORD PTR [ebp-0x4]"
+          ],
+          [
+            4772492,
+            "mov    esp,ebp"
+          ],
+          [
+            4772494,
+            "pop    ebp"
+          ],
+          [
+            4772495,
+            "ret"
+          ]
+        ],
+        "symbol": "_NPC_createCheckGenerateFromTime",
+        "trace_sha256": "ca10a297489c163527d9be52924f5573892bd2865a9e02e286562d73aa6aec2f"
+      },
+      {
+        "calls": [],
+        "entry": 4772496,
+        "instruction_count": 11,
+        "instructions": null,
+        "symbol": "_NPC_createInitTime",
+        "trace_sha256": "531a8b1204bf91ad18f3b157420100c523c114171cde01299d7901cc3d9345ad"
+      },
+      {
+        "calls": [],
+        "entry": 4772544,
+        "instruction_count": 16,
+        "instructions": null,
+        "symbol": "_NPC_createIncreaseEnemynum",
+        "trace_sha256": "48b49a7a1cb6f07e628b66299db22cfdb844bb6529a2cd58d083628bcd9b506a"
+      },
+      {
+        "calls": [],
+        "entry": 4772592,
+        "instruction_count": 16,
+        "instructions": null,
+        "symbol": "_NPC_createDecreaseEnemynum",
+        "trace_sha256": "2c7a05a95991af710f3ccc3a2818a8c6a3a81602891e4a7b1f74b753194e069e"
+      },
+      {
+        "calls": [],
+        "entry": 4772640,
+        "instruction_count": 23,
+        "instructions": null,
+        "symbol": "_NPC_createCheckMaxEnemynum",
+        "trace_sha256": "e9dd88575ac6dfd172e6b7d773660f1d6156866d87a8716ce12062dbf53cffc4"
+      }
+    ],
+    "explicit_time_values": {
+      "0": 1
+    },
+    "floor_count": 51,
+    "native_loader_default_verified": false,
+    "new_runtime_admissions": 0,
+    "original_exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "original_gate_execution_verified": false,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "role_counts": {
+      "Airplane": 5,
+      "Bus": 7,
+      "ExChangeMan": 44,
+      "ItemShop": 3,
+      "NPCEnemy": 28,
+      "SavePoint": 1,
+      "TownPeople": 40,
+      "WarpMan": 17,
+      "WindowHealer": 3
+    },
+    "schema": "stoneage.character-npc.generation-source.r1",
+    "source_rows": [
+      {
+        "birth_rect": [
+          344,
+          355,
+          344,
+          355
+        ],
+        "block_sha256": "d3e3ecb23c4554dc305f8ce01f90684dfb4c8c7fddff51769c1ad41d285e11ad",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 3,
+        "floor": 100,
+        "graphic": 100432,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_dpd.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          344,
+          356,
+          344,
+          356
+        ],
+        "block_sha256": "81d132412b1d70e3bac518d5adbfb42e743dba630d392920e978bf1611a1b058",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 2,
+        "floor": 100,
+        "graphic": 100436,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_dpd.create",
+          1
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          344,
+          357,
+          344,
+          357
+        ],
+        "block_sha256": "27a052ddcaf1c9dfffcb9a526d1b5b46fd269939c92681fba40430405d6e3689",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 1,
+        "floor": 100,
+        "graphic": 100434,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_dpd.create",
+          2
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          472,
+          297,
+          472,
+          297
+        ],
+        "block_sha256": "c213037ab79c758443de5881a60b1f7a307ae9a20ed52b6ac9cd6ff69c144bca",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 100,
+        "graphic": 100401,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_ganzo.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          78,
+          102,
+          78,
+          102
+        ],
+        "block_sha256": "9258d1a248c76d4c5467da6b6ab3f6ed62100f606327f0693c956be73ce12dab",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 122,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          78,
+          96,
+          78,
+          96
+        ],
+        "block_sha256": "582cc1cf93af2137ed4042bafff4c11a0a9cecdc4cf90ea43a0f625baeb07120",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 122,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          1
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          93,
+          152,
+          93,
+          152
+        ],
+        "block_sha256": "558d01b8df55d9c98e57502b3440a5665b0d28c5d2c2a061102a2246ebeb2be1",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 122,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          2
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          45,
+          152,
+          45,
+          152
+        ],
+        "block_sha256": "08cc453f1dd0a341862f96c01b1fa6a16d65989c89aca82785a95f12d6be7876",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 122,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          3
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          120,
+          145,
+          120,
+          145
+        ],
+        "block_sha256": "0bdb8f780186bfdf99e2a1909a615b749051e0ea1e9dd15058944bd8f991c1d3",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 122,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          4
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          162,
+          12,
+          162,
+          12
+        ],
+        "block_sha256": "a8badce3a1e735e1f9bf162c5e61de3b4c1ac5c70c9f56fbf39c8ecfb6c53ad8",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 122,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          5
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          75,
+          9,
+          75,
+          9
+        ],
+        "block_sha256": "ded9e31f9d8e29956a2fbb5ce2aa7c8d54f21295a226e576ecc625dd64d8ed3e",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 118,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          6
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          129,
+          165,
+          129,
+          165
+        ],
+        "block_sha256": "b95147eee3c32ca5c811edd0101baa515fc914cdbe1441664d122ae6282d324b",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 118,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          7
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          207,
+          99,
+          207,
+          99
+        ],
+        "block_sha256": "658962a1d7056b7b8950890ff536df1a9cf18b59987dd7b157ce0c9f184fe84d",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 118,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          8
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          189,
+          69,
+          189,
+          69
+        ],
+        "block_sha256": "ab1e5a05873d2f0555232d9a564159d9d2b1a4386b1463fe3b7b90a2490fe57a",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 118,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          9
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          99,
+          15,
+          99,
+          15
+        ],
+        "block_sha256": "1ad8d17e47df27325299e96916df20f17da1e1a795bbdaf6b6aa3ceb99905221",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 118,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          10
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          81,
+          15,
+          81,
+          15
+        ],
+        "block_sha256": "16d49904916d411fc49939dbd8cc7ede19acec9b5b0f905336783ec6b0d83188",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 118,
+        "graphic": 16073,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_mimi.create",
+          11
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          23,
+          51,
+          23,
+          51
+        ],
+        "block_sha256": "de7aaaf4514bf4616e5bb13912a4794a4b2742b66f3bd790b894bf0f2aadd6aa",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 10701,
+        "graphic": 100405,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_nusu.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          6,
+          63,
+          6,
+          63
+        ],
+        "block_sha256": "812f4bcb76546b3f37da36839ebe3e77f386bf8ac2ef5e825deef5f1f074db93",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 10703,
+        "graphic": 100436,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_nusu.create",
+          1
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          44,
+          41,
+          44,
+          41
+        ],
+        "block_sha256": "ac99be209cc60da7b2339a063eac580cfe693394fa3058f86614b5cb580b128c",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 10705,
+        "graphic": 100230,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_nusu.create",
+          2
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          42,
+          24,
+          42,
+          24
+        ],
+        "block_sha256": "1ae46d492aa64d34aab665b2f9f48f25df0e3855a09779b6fc35496c1dff9c22",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 10603,
+        "graphic": 100471,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "100/sb_raku.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          17,
+          16,
+          17,
+          16
+        ],
+        "block_sha256": "bd22922320da60a94446de2fe0dac5cde972e0412657033df57ffc96a3fa83f9",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 20309,
+        "graphic": 100370,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "200/sb_fusi.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          31,
+          32,
+          31,
+          32
+        ],
+        "block_sha256": "ba842c412d242d0bb2393f1347d67d02634b7e65849cc310fe00ee9047c18b54",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 20309,
+        "graphic": 100370,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "200/sb_fusi.create",
+          1
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          43,
+          48,
+          43,
+          48
+        ],
+        "block_sha256": "3e6bd46744045897dc4d4eb3d69788665235f5fdf147f5e0c341960e7499aafe",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 20309,
+        "graphic": 100370,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "200/sb_fusi.create",
+          2
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          54,
+          52,
+          54,
+          52
+        ],
+        "block_sha256": "fe52578d4c667af65145eddec950df487b4f43c0ad376e9149d502fae4abd5ac",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 20309,
+        "graphic": 100370,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "200/sb_fusi.create",
+          3
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          479,
+          507,
+          479,
+          507
+        ],
+        "block_sha256": "c548785adadd3c407cb2d51013eaf0e39e707293cd7ba8bc0e3abd08eaf15462",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 0,
+        "floor": 200,
+        "graphic": 100407,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "200/sb_kinzo.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          26,
+          23,
+          26,
+          23
+        ],
+        "block_sha256": "a9131ce63efe1ddd3d71010f27588dbba0c471ad3c623aae42d6925706a04fe7",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 31805,
+        "graphic": 100401,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "300/sb_bac.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          44,
+          27,
+          44,
+          27
+        ],
+        "block_sha256": "3f7aa8543a2bf89063d1547aade4e5123d241a68ce54bae4c36629e4c600ba64",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 2,
+        "floor": 31204,
+        "graphic": 100329,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "300/sb_hag.create",
+          0
+        ],
+        "move_rect": [
+          -30,
+          -30,
+          70,
+          70
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          105,
+          87,
+          105,
+          87
+        ],
+        "block_sha256": "b58b8d450c96e56fbb6c054ba94e2fa9079550895899035679354ea4c4b30f45",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 2000,
+        "graphic": 100259,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/airplane.create",
+          0
+        ],
+        "move_rect": [
+          53,
+          44,
+          157,
+          130
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Airplane",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          92,
+          72,
+          92,
+          72
+        ],
+        "block_sha256": "40f29c6c838f8e45db9110f4d021d6248d4107415a8b0e927a221cec4e57ae48",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 4000,
+        "graphic": 100259,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/airplane.create",
+          1
+        ],
+        "move_rect": [
+          46,
+          36,
+          138,
+          108
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Airplane",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          43,
+          37,
+          43,
+          37
+        ],
+        "block_sha256": "2000ef73f22c7f73cc36505e935c28e587b3f78b5ff66d89d9f0d4e279f73e3e",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 2,
+        "floor": 5100,
+        "graphic": 100259,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/airplane.create",
+          2
+        ],
+        "move_rect": [
+          22,
+          19,
+          64,
+          55
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Airplane",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          43,
+          59,
+          43,
+          59
+        ],
+        "block_sha256": "d7712fea513fa746ae290d62d83e7a94792e8aff86d09526a391a9a41661ca3d",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5000,
+        "graphic": 100259,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/airplane.create",
+          3
+        ],
+        "move_rect": [
+          22,
+          30,
+          64,
+          88
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Airplane",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          45,
+          60,
+          45,
+          60
+        ],
+        "block_sha256": "4a586fbcaded60c846402365106e5ae1abfc56d201a309877080b7af1d20f15e",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5000,
+        "graphic": 100259,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/airplane.create",
+          4
+        ],
+        "move_rect": [
+          23,
+          30,
+          67,
+          90
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Airplane",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          627,
+          485,
+          627,
+          485
+        ],
+        "block_sha256": "bd19ab44ab4ddb47b05dead644f68e49822ae3dacf4ba9738ccc9ae947f5b207",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 100,
+        "graphic": 100355,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/bus.create",
+          0
+        ],
+        "move_rect": [
+          314,
+          243,
+          940,
+          727
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Bus",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          631,
+          485,
+          631,
+          485
+        ],
+        "block_sha256": "8cd8b45fa7f2fde48eb05bd8e4412161d8a062c879a8dbc28780017319c32caf",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 100,
+        "graphic": 100355,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/bus.create",
+          1
+        ],
+        "move_rect": [
+          316,
+          243,
+          946,
+          727
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Bus",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          120,
+          654,
+          120,
+          654
+        ],
+        "block_sha256": "2f6f79fafc632a5977c46dea9d23fd032beed73678fa426bc5ecf4d55aa46e27",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 100,
+        "graphic": 100355,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/bus.create",
+          2
+        ],
+        "move_rect": [
+          60,
+          327,
+          180,
+          981
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Bus",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          566,
+          386,
+          566,
+          386
+        ],
+        "block_sha256": "c4a582d7f7b0dfb4a68be24e92035af891ce6f62cfa0ee037a1013eea01e5eed",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 200,
+        "graphic": 100355,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/bus.create",
+          3
+        ],
+        "move_rect": [
+          283,
+          193,
+          849,
+          579
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Bus",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          566,
+          389,
+          566,
+          389
+        ],
+        "block_sha256": "588839939cbf61d74c4afaa0717a911efa7f8e3ebb89d4030876afc897ff6c15",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 200,
+        "graphic": 100355,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/bus.create",
+          4
+        ],
+        "move_rect": [
+          283,
+          195,
+          849,
+          583
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Bus",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          311,
+          602,
+          311,
+          602
+        ],
+        "block_sha256": "60981f3db2f740afb91b347ae2f7b10ceabce92d628f8ea9c7638f63108dd6fb",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 200,
+        "graphic": 100355,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "chatroom/bus.create",
+          5
+        ],
+        "move_rect": [
+          156,
+          301,
+          466,
+          903
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Bus",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          14,
+          20,
+          14,
+          20
+        ],
+        "block_sha256": "b61f5a37f44df7b5c1899cb3476142a8ff17a5aee099d87dd501ec71c27ba187",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 1014,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "genout/newbie2.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "block_sha256": "7b0ce830c7f89586cddecf97407c7bbc2a5f4bc809db829dca61377b14e35660",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 2014,
+        "graphic": 16092,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "genout/newbie2.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "block_sha256": "3d61e7a2273ad6e4767daa93dc1eafaaa9c6686390f76c53964a1e2e5d1352a0",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 3014,
+        "graphic": 16092,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "genout/newbie2.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          19,
+          16,
+          19,
+          16
+        ],
+        "block_sha256": "09501f8514635f4aaa57b83b5b267ce4acb4e9e947a325dfe5eb8b41d6f14f90",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 4014,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "genout/newbie2.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          51,
+          11,
+          51,
+          11
+        ],
+        "block_sha256": "ccb63135b6320c088350186c0b76d8103b6d11feec23ea5b2b7ad328819611a2",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 32014,
+        "graphic": 16059,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          6
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WindowHealer",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          27,
+          54,
+          27,
+          54
+        ],
+        "block_sha256": "b9843beb6b940f89f1ae8f2dab67b7896ee7323c9fba98b3ba04794bcef18d7f",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 32007,
+        "graphic": 16059,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          7
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WindowHealer",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          394,
+          340,
+          394,
+          340
+        ],
+        "block_sha256": "7e0f9dea4b1486e512d7bf724b4521844c534b9e5ef86f85f3dbda8b51d559fd",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 300,
+        "graphic": 100461,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "giiru/event/sink/sink.create",
+          0
+        ],
+        "move_rect": [
+          197,
+          170,
+          591,
+          510
+        ],
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "Bus",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          17,
+          12,
+          17,
+          12
+        ],
+        "block_sha256": "c27f167dfcdc0f9966b1c6e892526955c6cace8caf61d4ce0eb84d3ef69525f2",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5511,
+        "graphic": 100373,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          18,
+          10,
+          18,
+          10
+        ],
+        "block_sha256": "038d6d31020a0579f56f108150999a7a4672a5dfb95912154be262e1b5d3da37",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5511,
+        "graphic": 100371,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          19,
+          11,
+          19,
+          11
+        ],
+        "block_sha256": "acfade5a6ee80860949bffecb86f48c045919dd3e6944d0e6eb94b056d7bda66",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5511,
+        "graphic": 100371,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "block_sha256": "62258a57e4ba42639ba9f5be694ff76882b8244bc51d4cc646159ecacbe00067",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 3,
+        "floor": 5511,
+        "graphic": 100396,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          9,
+          13,
+          9,
+          13
+        ],
+        "block_sha256": "bc94ba492a15df672a03e878ac775c4ad8b7bc6b98e78cd462a5cd59c21bd1f7",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 3,
+        "floor": 5511,
+        "graphic": 100396,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          4
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          17,
+          18,
+          17,
+          18
+        ],
+        "block_sha256": "97ef822c91dcc9704be580f7a9ac7de8d8f7ca73b09bc95c6ad433bfe3f6dcde",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 5511,
+        "graphic": 100396,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          5
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          19,
+          16,
+          19
+        ],
+        "block_sha256": "e0b280bb7e55437d80efd9ebe483716ee225ca4bfd9bb472a377f74f4bacc2fb",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 5511,
+        "graphic": 100396,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          6
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          8,
+          13,
+          8,
+          13
+        ],
+        "block_sha256": "dd131d8b895e39f1bc2079fff32db952bad35405338388ac0f2deecc091353ce",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 3,
+        "floor": 5511,
+        "graphic": 100354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          7
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          20,
+          16,
+          20
+        ],
+        "block_sha256": "330e650243ec5663cad879ea4978099f6ec79086e3a211901191c12df54db262",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 5511,
+        "graphic": 100354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          8
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          7,
+          14,
+          7,
+          14
+        ],
+        "block_sha256": "c07bfac6e79af9652c1adb7b56c852ffa9919b154dc914abdf78335c8ab58f4c",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 3,
+        "floor": 5511,
+        "graphic": 100354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          9
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          15,
+          21,
+          15,
+          21
+        ],
+        "block_sha256": "2f155b7394544db6013bb7dd4d8916e77f334d005ad7004b4326d6791f82fbc2",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 5511,
+        "graphic": 100354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          10
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          12,
+          9,
+          12,
+          9
+        ],
+        "block_sha256": "449b3adb76d555888502e23c9d1809f8ee61a80c5b0acdcf1080a5a8c5c413fc",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5511,
+        "graphic": 100353,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          11
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          14,
+          9,
+          14,
+          9
+        ],
+        "block_sha256": "30506ef838af6c7c2cedbc63a833a39bb285287466c145b3657a9f3f45d94b18",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5511,
+        "graphic": 100353,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          12
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          9,
+          16,
+          9
+        ],
+        "block_sha256": "d128650d7002f9baca6a08f0335b0b8d26ce4f22ca2cee612b61208351cb036e",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5511,
+        "graphic": 100353,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          13
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          20,
+          13,
+          20,
+          13
+        ],
+        "block_sha256": "803911f08f14d9d86b1ea183a573118ff2d9abc51f9be88ccc37527c57326344",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 100353,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          14
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          20,
+          15,
+          20,
+          15
+        ],
+        "block_sha256": "f4a6e72442c69df0b54077dbaba527097450aa3bed5329da16e0d383e42f7ac3",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 100353,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          15
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          20,
+          17,
+          20,
+          17
+        ],
+        "block_sha256": "6c8b766f3d4e0293a098105bcb559ad5e069e10f017d638a4b2e2358061cb0d6",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 100353,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          16
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          21,
+          14,
+          21,
+          14
+        ],
+        "block_sha256": "34e55339204fd16432cf716bc4a5aa0620daf8e3826649ab367852caae4d4e37",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 100351,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          17
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          21,
+          16,
+          21,
+          16
+        ],
+        "block_sha256": "7470c11eb9614f198e33c439290481ecf272f2f1cf667a1ce047e10bc262335b",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 100351,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          18
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          21,
+          18,
+          21,
+          18
+        ],
+        "block_sha256": "9c8339f831213a58ab92c2590024eb8d74868c0acd06acd216c4b88a2ed4ceb1",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 100351,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          19
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          15,
+          8,
+          15,
+          8
+        ],
+        "block_sha256": "758317fba5d3f0f3940ca5cfd5d09ef9d15dd0ab11062eff0ea092674b61a76f",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5511,
+        "graphic": 100351,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          20
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          13,
+          8,
+          13,
+          8
+        ],
+        "block_sha256": "fc77d37137f94e87772bd83e0f0c4f097526d3c20943ef9b4da6e4981a1580cd",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5511,
+        "graphic": 100351,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          21
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          11,
+          8,
+          11,
+          8
+        ],
+        "block_sha256": "8c5e30a1cb52d5716d48b316ffb2f277a5077f29b810569d3299eec24d871c35",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5511,
+        "graphic": 100351,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          22
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          53,
+          17,
+          53,
+          17
+        ],
+        "block_sha256": "38ac50bf0a97d49eb7e341038c5611cc5265d6ef6223ade4b36dc0b977b68f4a",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5510,
+        "graphic": 100373,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/boss.create",
+          23
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "NPCEnemy",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          43,
+          5,
+          43,
+          5
+        ],
+        "block_sha256": "6a3fd2a0c5e4ed94998642eed857d064c148bfa9733237d58ebf5488c0bae21b",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5501,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/hero.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          3,
+          18,
+          3,
+          18
+        ],
+        "block_sha256": "9a19675837bbe8c04180b79a3056b28f24e9ea154441fc8fe062b410862bb31f",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16056,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          12,
+          18,
+          12,
+          18
+        ],
+        "block_sha256": "9a40ac014719dfef010e9a51a89e809cbf4502916be0d78cfce33efe448ae753",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16025,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          18,
+          8,
+          18,
+          8
+        ],
+        "block_sha256": "a5f7cf1b2b662c7b210ab4c8820895d4306d53d0e6528dd6b3b4972bb0506b32",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16048,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          20,
+          10,
+          20,
+          10
+        ],
+        "block_sha256": "8c5a666e9b4de600160c407d3d131c864f53f4e808585d209505b7acf3a91a28",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16046,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          20,
+          8,
+          20,
+          8
+        ],
+        "block_sha256": "76820ee033413893881e5f7fed70375ff0600dec5604a13fdaf60ba972a89d48",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16044,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          4
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          29,
+          17,
+          29,
+          17
+        ],
+        "block_sha256": "1c4b041041039ac0a43640556e4c1999b6d2fd53d1eaaf11d6930dd4a018eb2e",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16064,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          5
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          32,
+          22,
+          32,
+          22
+        ],
+        "block_sha256": "2a90e44afb689d2aeb90699f66f1f46e536edf1275b418acc374ab3e5bc58b10",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16000,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          6
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          28,
+          13,
+          28,
+          13
+        ],
+        "block_sha256": "dd2ed7dab02a75816de3a17bd3a5fd8e241fe585ff2de261a7a7f97bb00fb46c",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16009,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          7
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          27,
+          11,
+          27,
+          11
+        ],
+        "block_sha256": "50cbaa0beb881129134261f47c6339fe03b271388caf089f08b90f4415a7162f",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16035,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          8
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          21,
+          13,
+          21,
+          13
+        ],
+        "block_sha256": "1cc429493073b3d73be61c53ff177eb417f381b28ea6eb1e92ca883e6550fb19",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16011,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          9
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          23,
+          15,
+          23,
+          15
+        ],
+        "block_sha256": "8c95c118092876fa9c718f9824f446add8437719b9c93da80dda8a2229d7685f",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16010,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          10
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          24,
+          12,
+          24,
+          12
+        ],
+        "block_sha256": "c48495db82e3a70aa031d7306dafae5d9d823689ada2f4b343860f82b3e607d3",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16007,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          11
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          24,
+          20,
+          24,
+          20
+        ],
+        "block_sha256": "d31638c565e50dd3c1da003e6f04e2305806f1b44d93a6e3bb73e88449192b42",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16017,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          12
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          35,
+          5,
+          35,
+          5
+        ],
+        "block_sha256": "c964eaf924038907c7f43243f934854ca6ad1bd113e9b383b7b126827031df75",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16300,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          13
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          31,
+          7,
+          31,
+          7
+        ],
+        "block_sha256": "439175c5a01aa4722b86da70486539bbd1af25c69742c705741bb2be2fc701a9",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16039,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          14
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          275,
+          369,
+          275,
+          369
+        ],
+        "block_sha256": "83649b9c951c37732e075a1fd8105e09a7a1a7e8bf06aff329b69f878d2c33c2",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 500,
+        "graphic": 100388,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          15
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          18,
+          20,
+          18,
+          20
+        ],
+        "block_sha256": "a0afa6186f53127da871a6e39e5891f2b02302f37a2202e5ec53663ae2a5a9d7",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16065,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          16
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          35,
+          12,
+          35,
+          12
+        ],
+        "block_sha256": "ec762e551747fc96ddb436144cc324f3cfa744f1baed5593214fcdf1a5d8e7f3",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          17
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ItemShop",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          35,
+          8,
+          35,
+          8
+        ],
+        "block_sha256": "c4b128885873d77a99b8666f4bfc8eeb8c5889a1f59b8d44721e128283d09b06",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16034,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          18
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ItemShop",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          278,
+          363,
+          278,
+          363
+        ],
+        "block_sha256": "5b745c8f23b232b19d940165db9386fe695c711a1777f762369e4ba91c5f23a9",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 500,
+        "graphic": 16008,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          19
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          277,
+          361,
+          277,
+          361
+        ],
+        "block_sha256": "052cb6d6469f148d0162e39aaa6f50f6d76a115ef24f899c56c505e437be5f29",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 500,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          20
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          296,
+          380,
+          296,
+          380
+        ],
+        "block_sha256": "b81d2c2457aecf50c956ee24d2788d5e45ad98070593c4c1b0d877f4f96ee37d",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 500,
+        "graphic": 16056,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          22
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          597,
+          471,
+          597,
+          471
+        ],
+        "block_sha256": "57d94414621076688c5b943fafd1e1c6beb90017a706d84df8ed43c92c7d900a",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 0,
+        "floor": 500,
+        "graphic": 100388,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          23
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          172,
+          358,
+          172,
+          358
+        ],
+        "block_sha256": "b6d6100864bfb0e0eeee74879a7dd4c35e692d66d17b1186ff4fc3f7dd276cf1",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 500,
+        "graphic": 16041,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          24
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          17,
+          13,
+          17,
+          13
+        ],
+        "block_sha256": "507bcd95fc64adcda8d34dcef9c15ad6e805af0b3550993b52d6dd7f9e28ed93",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16022,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          25
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          24,
+          4,
+          24,
+          4
+        ],
+        "block_sha256": "6a8de497afeb601189c1a503e06b94c24715603a122cea5dabffee289314354c",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5500,
+        "graphic": 16053,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          26
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          50,
+          16,
+          50
+        ],
+        "block_sha256": "b61d2970f03a6abd93cb9a7a096b2494c524070fbf64e1690503a9c5bb0a65ea",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 0,
+        "floor": 5510,
+        "graphic": 100388,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          27
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          12,
+          21,
+          12,
+          21
+        ],
+        "block_sha256": "dbf8c9dffb59dd2d7ae672dc960724c89c34e97e76755c1840d4f50663a4906b",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 16009,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          28
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          12,
+          20,
+          12,
+          20
+        ],
+        "block_sha256": "0b93d373c75b085da2832c589441da9b1fd9e5770bc39d21b6c8a9ccfc214837",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5511,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          29
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          35,
+          16,
+          35,
+          16
+        ],
+        "block_sha256": "f7a5900a5b10cc29b816d49b681a160df7f06c6387501fab8788c3605ca8e101",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 16058,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          30
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WindowHealer",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          35,
+          14,
+          35,
+          14
+        ],
+        "block_sha256": "a800cc67ec593b599bf7d256053e823fcd1d6f55340c4ee8674b731319d14555",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5500,
+        "graphic": 16059,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru01.create",
+          31
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ItemShop",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          438,
+          407,
+          438,
+          407
+        ],
+        "block_sha256": "06ab19318abd849becd778f13605650c76279966245968ae91836a33602ac49f",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 500,
+        "graphic": 100432,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          31,
+          13,
+          31,
+          13
+        ],
+        "block_sha256": "f4596cb570fe27ebc4791c8afe374fa88c87ebb7fd33486877933f302ed1c368",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5532,
+        "graphic": 100111,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          4,
+          5,
+          4,
+          5
+        ],
+        "block_sha256": "0f1344e844e7491f77c9296d57261a9f4add668a992b31754ec99060b25f828a",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5537,
+        "graphic": 100201,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          4,
+          7,
+          4,
+          7
+        ],
+        "block_sha256": "adac745d046ee28d353a5a9647288953524cda43ff5893e6a21f650964f5b068",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5535,
+        "graphic": 100457,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          31,
+          6,
+          31,
+          6
+        ],
+        "block_sha256": "d1087c291920c9c40780a66877bd396c59b937d1288547430012e2446c04f601",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5530,
+        "graphic": 100185,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          4
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          28,
+          8,
+          28,
+          8
+        ],
+        "block_sha256": "0f367401a3c59147db054d4637ba243c8e99923484c11503e8dc2322a24101dc",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5530,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          5
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          306,
+          316,
+          306,
+          316
+        ],
+        "block_sha256": "907bff4a91c64149261f0f0224b6fe8eff26c5deea3c0c6edeacbec83d9a2c85",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 500,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          6
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          434,
+          407,
+          434,
+          407
+        ],
+        "block_sha256": "1742206fed0b22ec2b1398f3b1dfdf383cc64b20c9eb9df99e48ec6398291470",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 500,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          7
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          28,
+          8,
+          28,
+          8
+        ],
+        "block_sha256": "cff8cc9ff3a919c1fcac9636bca5435e79989fd623a4ae4ec0ed23522bc893f1",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5532,
+        "graphic": 100432,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          8
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          38,
+          41,
+          38,
+          41
+        ],
+        "block_sha256": "8464dbd143727b013c97c31b555c5a9695552f9d7ee75ceda20be7e2f08778d2",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 8,
+        "floor": 5533,
+        "graphic": 100406,
+        "issues": [
+          "DIRECTION_UNRESOLVED",
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          9
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          7,
+          9,
+          7,
+          9
+        ],
+        "block_sha256": "a6beb220b43f7490c680601eafc07fd3da71df4f688f1af9fa9c05b83a090f09",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5538,
+        "graphic": 100401,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          10
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          36,
+          18,
+          36,
+          18
+        ],
+        "block_sha256": "245c9137e85f302b57d887a6413c3c69e8ae50ae580c8231b6b5fc48febc3be6",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5543,
+        "graphic": 16019,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          11
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          41,
+          28,
+          41,
+          28
+        ],
+        "block_sha256": "5897971dffddc09a0d14a480d84e2bbb68c8bfd1de09aab9ec720da4f665281b",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5542,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          12
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          32,
+          38,
+          32,
+          38
+        ],
+        "block_sha256": "89a3cb24cab54548ca5c5818e5353c88881dbb95327d4f471944e3e099b03c6e",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5542,
+        "graphic": 100457,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          13
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          13,
+          7,
+          13,
+          7
+        ],
+        "block_sha256": "cee9b2dd9588ba9a615e692203a710e59fb8a13e4a2c2aef611c414cdd3e5016",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5541,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          14
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          44,
+          7,
+          44,
+          7
+        ],
+        "block_sha256": "9a3be8053b8eff900544a43fedec5553ed4d10bb4d058f9fcf108e5bad598ee7",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5541,
+        "graphic": 16001,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          15
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          30,
+          32,
+          30,
+          32
+        ],
+        "block_sha256": "935311e95bd5747a8e0838d7d9b44580ba02cd71e9464b38c89945d6b5b13356",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5532,
+        "graphic": 100432,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          16
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          32,
+          16,
+          32,
+          16
+        ],
+        "block_sha256": "29251a02aa595e494a75ce1a94b3f958ca5b21e0c3a98e556ad86d5a8751a0c3",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5532,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          17
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          8,
+          9,
+          8,
+          9
+        ],
+        "block_sha256": "d5080f93447e37974cc424f2881c9649bef6091a1d8d47b58861df1a9b570a52",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 5535,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          18
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          2,
+          4,
+          2,
+          4
+        ],
+        "block_sha256": "6a865b05bd4c6bf45703ca51a7b31db64801b073c7f8e2230d1ab7fed170c96f",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 5537,
+        "graphic": 100036,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/poru02.create",
+          19
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          93,
+          72,
+          93,
+          72
+        ],
+        "block_sha256": "54d8c5447fab9a1428589e44e3644387a4676a98f2dfbc25a30da8f14d012733",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 1000,
+        "graphic": 16039,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/samugiru01.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          97,
+          32,
+          97,
+          32
+        ],
+        "block_sha256": "0395b05d4d4a5d34737728785a8f557ef898f3f8f880576cd607bf44cca17065",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 1000,
+        "graphic": 16028,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/samugiru01.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          50,
+          106,
+          50,
+          106
+        ],
+        "block_sha256": "40ceb45ad4da7f1928b58e34740874d9edc823de9bbfe1963b32ac22703b683a",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 1000,
+        "graphic": 16019,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/samugiru01.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "TownPeople",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          14,
+          16,
+          14,
+          16
+        ],
+        "block_sha256": "229844d158868f8a80fbf428747a13d1b33a40623d5d1e82646c9bd30dd8cb47",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 1013,
+        "graphic": 16009,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/samugiru01.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          72,
+          48,
+          72,
+          48
+        ],
+        "block_sha256": "2dc4b23ce9d163c98e8316f17aa8d0ccd7f23ca01ad154725ddb642c409179d7",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 1000,
+        "graphic": 16001,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/samugiru_grandfather.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          35,
+          19,
+          35,
+          19
+        ],
+        "block_sha256": "cf9bae2ac3818730a08fc8f0152e122a6f045176e7e7d5538f6e2f250ed3656d",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 5,
+        "floor": 5500,
+        "graphic": 10048,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "poru/save.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "SavePoint",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          48,
+          62,
+          48,
+          62
+        ],
+        "block_sha256": "3445cfae9816025c24ce9ffbb609bb83f3dff5fabd6b7e60b5ce7e6f1a63a32a",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 1000,
+        "graphic": 16496,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          89,
+          79,
+          89,
+          79
+        ],
+        "block_sha256": "d774139345ba14c969643e12b96be2e1cb0c524b0f576bedb61b0481401bd6e6",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 2000,
+        "graphic": 16496,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          97,
+          86,
+          97,
+          86
+        ],
+        "block_sha256": "a58f4181b0b1836ab1351d52cedda66dbbd68ef6066d93f251f5f30f640df9ab",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 3000,
+        "graphic": 16496,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          86,
+          61,
+          86,
+          61
+        ],
+        "block_sha256": "56eefb7ad7a6617a5773ae1c8215ad34c1a81f769df2a94a0bc5d6ea59fdc871",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 6,
+        "floor": 4000,
+        "graphic": 16496,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          19,
+          15,
+          19,
+          15
+        ],
+        "block_sha256": "bb7b3af1435f5747d867916fbafb12a94ce76470cbc64dd76688dfd9f4692ea9",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 1003,
+        "graphic": 16122,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          4
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          11,
+          12,
+          11,
+          12
+        ],
+        "block_sha256": "92733c3bc3a2296045777f8c7a0af0b810754f0cd867d10f1ce70580613d459b",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 2003,
+        "graphic": 16127,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          5
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          19,
+          16,
+          19
+        ],
+        "block_sha256": "3e0249444221f2507cee170f7190db3ed6a00717159ca7b3ddc419d3995ad32b",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 3003,
+        "graphic": 16122,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          6
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          14,
+          17,
+          14,
+          17
+        ],
+        "block_sha256": "f3c9b1363c66ceea08ec1a5332db826d6e1b4d96603f811da134be5c89c4a341",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 4003,
+        "graphic": 16122,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie.create",
+          7
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          14,
+          20,
+          14,
+          20
+        ],
+        "block_sha256": "c5b99147781cf22988945a8f0d2f6dd588716db83c28bdb0f340e1b5b10c4967",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 1014,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          14,
+          20,
+          14,
+          20
+        ],
+        "block_sha256": "4503f4499ebaed5b0ed82e4abf09dcbbf6ddfa1a507db29de377e3cc1c03c932",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 1011,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "block_sha256": "70ba232e4d88d1d4ae466ccf966d20b1d7d0a6df3138306797cab7be09977da3",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 2014,
+        "graphic": 16092,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "block_sha256": "31d7e85474e9d118658b9bd4ea51d8c270f0378dbdb945bd394e5dcac81ef888",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 2011,
+        "graphic": 16092,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "block_sha256": "9ae600db6d4fe72184aa6149eedbaa8b01b82bea502c0f684ae0da4af1b1ed47",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 3014,
+        "graphic": 16092,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          4
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "block_sha256": "b122044c1e6b30d6b8e6f00d6e17c8958803890679619a852f5a5a69981d8831",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 3011,
+        "graphic": 16092,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          5
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          19,
+          16,
+          19,
+          16
+        ],
+        "block_sha256": "27c2005c980b94011fe4e37f1ecbd44d83f1f7b0f00018cd4143a572ddf50694",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 4014,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          6
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          19,
+          16,
+          19,
+          16
+        ],
+        "block_sha256": "6b03017d590b94993565187e90b5358d240818fd1b43f3af565255701e5d9019",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 7,
+        "floor": 4011,
+        "graphic": 16018,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/newbie2.create",
+          7
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          61,
+          43,
+          61,
+          43
+        ],
+        "block_sha256": "d93b805dc89b1a3e5bc58073124d62f9a6da3b79894ff91760958b79f2a915b0",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          },
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "DUPLICATE",
+        "direction": 6,
+        "floor": 1040,
+        "graphic": 16354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/tiger.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": null,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          58,
+          16,
+          58,
+          16
+        ],
+        "block_sha256": "a60e1f1c4357ca357f723be95eb173d17a18abd18002f0ce32b79033a71b3677",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          },
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "DUPLICATE",
+        "direction": 6,
+        "floor": 2030,
+        "graphic": 16354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/tiger.create",
+          1
+        ],
+        "move_rect": null,
+        "population_cap": null,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          52,
+          22,
+          52,
+          22
+        ],
+        "block_sha256": "42e7900b94a695d79d06ace152a1e5b3e903c5015f4a2ab183b5d7256a527ace",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          },
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "DUPLICATE",
+        "direction": 6,
+        "floor": 3030,
+        "graphic": 16354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/tiger.create",
+          2
+        ],
+        "move_rect": null,
+        "population_cap": null,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          16,
+          32,
+          16,
+          32
+        ],
+        "block_sha256": "0438ae6af3b001493ae90653746a64f8ba7627eec211474896f5965d2a9f7b5a",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          },
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "DUPLICATE",
+        "direction": 6,
+        "floor": 4030,
+        "graphic": 16354,
+        "issues": [
+          "RESPAWN_UNRESOLVED_OR_DISABLED"
+        ],
+        "key": [
+          "sa60/newbie/tiger.create",
+          3
+        ],
+        "move_rect": null,
+        "population_cap": null,
+        "retained_cap_projection": 1,
+        "retained_time_projection": null,
+        "role": "WarpMan",
+        "time_field_occurrences": [],
+        "time_status": "MISSING",
+        "time_value": null
+      },
+      {
+        "birth_rect": [
+          230,
+          180,
+          525,
+          200
+        ],
+        "block_sha256": "9b745670a7bd8fd849d0a84daace3ec50fd08b032cc3b62a54ba536338a27197",
+        "cap_field_occurrences": [
+          {
+            "numeric": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "shape": "POSITIVE"
+          }
+        ],
+        "cap_status": "POSITIVE",
+        "direction": 4,
+        "floor": 100,
+        "graphic": 16033,
+        "issues": [
+          "RANDOM_BIRTH_REGION"
+        ],
+        "key": [
+          "seimu/event/event02_n.create",
+          0
+        ],
+        "move_rect": null,
+        "population_cap": 1,
+        "retained_cap_projection": 1,
+        "retained_time_projection": 0,
+        "role": "ExChangeMan",
+        "time_field_occurrences": [
+          {
+            "numeric": 0,
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+            "shape": "ZERO"
+          }
+        ],
+        "time_status": "ZERO",
+        "time_value": 0
+      }
+    ],
+    "source_time_counts": {
+      "MISSING": 147,
+      "ZERO": 1
+    }
+  }
+}
