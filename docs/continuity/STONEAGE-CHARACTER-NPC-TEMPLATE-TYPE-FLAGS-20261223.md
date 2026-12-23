@@ -1,0 +1,2 @@
+# 2026-12-23｜原模板type与原默认标志表交叉核验
+#1257五项通过合入 2ea993aeabd78053adf974d48e520881f8c43073/tree 1c2121803500596e691f079de7e405a316c1ebb0，run51338187580/job158602436214：原CHAR_getDefaultChar查找0..52、0x10 stride、表0x570a60，flag复制0x4bc三字节；getFlg原位掩码0x569b24。派生16034 bytes SHA a1cae8860eaa71ddd6bf2dbca8ac240c8d852797dbc8513988cf0da5b5963b8f。后继npcgen.c表明type不是graphicname，默认属性以模板type取得，原创建图号可覆盖；后继char_base.h enum bit3=CHAR_ISOVERED，仅线索。原EXE核验53表项及默认指针、实际掩码和bit3状态，读取116条对应4模板全部变体的原type字段（缺省/符号/数值分流），提取原生成默认调用窗口及地图flag3调用证据；不擅自将图号作type，不宣称原生碰撞已闭合。29临时新增仍待准入，正式1972/1861不变。待CI，任务战斗锁定。
