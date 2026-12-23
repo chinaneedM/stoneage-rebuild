@@ -36,6 +36,10 @@ class UnifiedReferenceTests(unittest.TestCase):
             dict(admitted=1823,text=556,functions=1195,interactive=1751,visual_only=72))
         with self.assertRaises(ValueError):coverage(admitted|extra|villages|generated,texts|direct|villages,extended,
             full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=54,generation_texts=9)
+        expanded_generated=generated|set(range(2000,2063))
+        self.assertEqual(coverage(admitted|extra|villages|expanded_generated,texts|direct|villages|generation_texts,extended,
+            full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=117,generation_texts=9),
+            dict(admitted=1886,text=556,functions=1195,interactive=1751,visual_only=135))
         groups["enemies"]=set()
         self.assertEqual(coverage(admitted,texts,groups,full=False)["interactive"],1433)
         groups["warps"].remove(next(iter(groups["warps"])))

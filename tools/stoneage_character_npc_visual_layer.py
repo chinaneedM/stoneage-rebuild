@@ -19,6 +19,19 @@ from tools.stoneage_tw10_palette import initial_rgb
 
 GRAPHICS_SHA="75846bbf82b0a84ca6f375725ef6c5f01c459df47cb7f50df2a08775f60f17f7"
 GRAPHICS_BYTES=747591
+GENERATION_GRAPHICS_BYTES=170619
+GENERATION_GRAPHICS_SHA="d0abf464e52c6af899e17bf76df5f5c5357eb6f7e7545070f417ed2f3a69a711"
+GENERATION_GRAPHICS_NAME="npc-generation-graphics.json"
+
+def extension_images(raw,old):
+    report=exact(raw,GENERATION_GRAPHICS_BYTES,GENERATION_GRAPHICS_SHA)
+    require(report["strict_rows"]==82 and report["held_rows"]==8 and len(report["images"])==211,
+            "exact private extension scope")
+    require(sum(k in old for k in report["images"])==20 and
+            all(old[k]==row for k,row in report["images"].items() if k in old),"old private images unchanged")
+    images={**old,**report["images"]}
+    require(len(images)==1427,"exact extended image count")
+    return report,images
 
 def require(ok,reason):
     if not ok:raise ValueError(reason)
@@ -77,7 +90,12 @@ class NpcVisualPack:
             self.rows=records(spawn,graphics)
             self.images=graphics["images"]
             require(len(self.images)==1236,"ADRN decoded record extent")
-            names=["npc-spawn-report.json","npc-graphics-report.json"]+[f"images/{k}.png" for k in self.images]
+            names=["npc-spawn-report.json","npc-graphics-report.json"]
+            self.generation_graphics=None
+            if GENERATION_GRAPHICS_NAME in z.namelist():
+                self.generation_graphics,self.images=extension_images(z.read(GENERATION_GRAPHICS_NAME),self.images)
+                names.append(GENERATION_GRAPHICS_NAME)
+            names += [f"images/{k}.png" for k in self.images]
             require(len(z.namelist())==len(names) and set(z.namelist())==set(names),"private pack inventory")
             self.by_floor=defaultdict(list)
             for row in self.rows:self.by_floor[row["floor"]].append(row)
@@ -173,10 +191,14 @@ class NpcVisualPack:
             track[4]=idx
         return removed
 
-def export(spawn,graphics,adrn,real,palette,out):
+def export(spawn,graphics,adrn,real,palette,out,*,generation_graphics=None):
     sr=Path(spawn).read_bytes();gr=Path(graphics).read_bytes()
     source=exact(sr,SPAWN_BYTES,SPAWN_SHA);material=exact(gr,GRAPHICS_BYTES,GRAPHICS_SHA)
     records(source,material)
+    extension_raw=None;images=material["images"]
+    if generation_graphics is not None:
+        extension_raw=Path(generation_graphics).read_bytes()
+        _,images=extension_images(extension_raw,images)
     for p,name in ((adrn,"adrn_15.bin"),(real,"real_15.bin"),(palette,"Palet_1.sap")):
         source_pin(Path(p),ASSETS[name])
     adrn=Path(adrn).read_bytes();rgb=initial_rgb(Path(palette).read_bytes())
@@ -187,7 +209,8 @@ def export(spawn,graphics,adrn,real,palette,out):
         with zipfile.ZipFile(out,"x",compression=zipfile.ZIP_DEFLATED) as z,Path(real).open("rb") as f:
             created=True
             z.writestr("npc-spawn-report.json",sr);z.writestr("npc-graphics-report.json",gr)
-            for key,row in material["images"].items():
+            if extension_raw is not None:z.writestr(GENERATION_GRAPHICS_NAME,extension_raw)
+            for key,row in images.items():
                 i=int(key);rec=adrn[80*i:80*(i+1)]
                 require(len(rec)==80 and digest(rec)==row["adrn_sha256"],"original ADRN identity")
                 bmp,start,n,x,y,w,h=struct.unpack_from("<IIIiiii",rec)
@@ -229,8 +252,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("spawn","graphics","adrn","real","palette","output"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--tk-smoke",action="store_true")
+    p.add_argument("--generation-graphics",type=Path,help="optional exact additional derived graphics report")
     a=p.parse_args()
-    r=export(a.spawn,a.graphics,a.adrn,a.real,a.palette,a.output)
+    r=export(a.spawn,a.graphics,a.adrn,a.real,a.palette,a.output,generation_graphics=a.generation_graphics)
     if a.tk_smoke:
         pack=NpcVisualPack(a.output)
         try:r.update(tk_smoke(pack))
