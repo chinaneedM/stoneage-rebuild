@@ -64,8 +64,8 @@ def decode_record(rec,real,real_size,palette):
                 adrn_sha256=sha256(row).hexdigest(),rd_sha256=sha256(block).hexdigest(),
                 indices_sha256=sha256(indices).hexdigest(),png_sha256=sha256(png).hexdigest())
 
-def run(spawn,adrn,real,palette,spr_index,spr):
-    rows=load_spawn(spawn)
+def decode_pairs(rows,adrn,real,palette,spr_index,spr):
+    """Decode an explicit source-qualified row set, preserving namespaces."""
     for p,name in ((adrn,"adrn_15.bin"),(real,"real_15.bin"),(palette,"Palet_1.sap")):
         source_pin(Path(p),ASSETS[name])
     i,b=Path(spr_index).read_bytes(),Path(spr).read_bytes()
@@ -74,7 +74,7 @@ def run(spawn,adrn,real,palette,spr_index,spr):
     wanted=defaultdict(set)
     for row in rows:wanted[row["graphic"]].add(row["direction"])
     aliases,bitmaps=index_adrn(Path(adrn).read_bytes(),wanted)
-    require(len([k for k in wanted if len(aliases[k])==1])==133,"independent ADRN alias audit differs")
+    unique_static_aliases=len([k for k in wanted if len(aliases[k])==1])
     spr_counts=Counter(struct.unpack_from("<I",i,off)[0] for off in range(0,len(i),12))
     materials={};statuses={};image_records={};sprite_groups={};cache={}
     rgb=initial_rgb(Path(palette).read_bytes())
@@ -122,6 +122,12 @@ def run(spawn,adrn,real,palette,spr_index,spr):
                 statuses[g,d]="SPR_ACTION_0_STRICT" if ok else "SPR_FRAME_RD_OR_BITMAP_HELD"
                 if ok:materials[g,d]=dict(kind="SPR_NUMERIC_ACTION_0",group_index=group["group_index"],
                        direction=d,action=0,duration_raw=a["duration"],frames=frames)
+    return materials,statuses,image_records,sprite_groups,unique_static_aliases
+
+def run(spawn,adrn,real,palette,spr_index,spr):
+    rows=load_spawn(spawn)
+    materials,statuses,image_records,sprite_groups,unique_static_aliases=decode_pairs(rows,adrn,real,palette,spr_index,spr)
+    require(unique_static_aliases==133,"independent ADRN alias audit differs")
     candidate_status=Counter(statuses[x["graphic"],x["direction"]] for x in rows)
     passed=[x for x in rows if (x["graphic"],x["direction"]) in materials]
     require(sum(candidate_status.values())==1789 and len(passed)>0,"NPC graphic coverage collapsed")
