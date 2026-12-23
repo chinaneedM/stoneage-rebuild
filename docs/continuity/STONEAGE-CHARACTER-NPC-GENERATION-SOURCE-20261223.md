@@ -1,0 +1,5 @@
+# 2026-12-23｜148生成生命周期原始配置与程序门禁
+
+#1233五项通过合入85bc32dc7e0590b8ad003cc3ae117f3e77dea2a8/tree 3fd47b20fa0a167780b7a430a6944aa8a885afb1。原实源run51290150841/job158439007881，292非固定前沿精确分流148生命周期/116模板角色/21位置/7表现层，2904传统Warp独立。完整派生报告117481 bytes SHA e5ef9684dceaf865884d2259fd44a1fcc8f42574423ee4dbf876918534319155，合入回执blob 8e404c54d69cf7d0991a5c79df423858fad08c24。当前固定1769可见、1742交互。#1232独立同步复验，未合入。
+
+原148条逐项严格SHA读取create块，分清明确负数、缺参、空参、非整数、零、正数，原坐标/方向/数量原样保留，不将负数或缺省自动转成生成。已有VersionedNpcSpawnPlacement生成门禁基于固定后裔（population_cap>0、delay>=0），BismarckDD/Stoneage@2f736808ff4361f5429ee919b718c88fabb60346 server/gmsv/npc/npccreate.c blob b4b746cb58d7b761205d5f682a02c1f2afe1def1：初始化time=0（74行），解析time atoi（342-343），NPC_createCheckGenerateFromTime（495起）拒绝nevermake、达到cap、负time及未过延迟。npcgen.c blob 7bf54c743e1928a2ea51fc39de96681108c8b28c 370-374检查后生成、计时和计数。此为后裔证据，不等于当前原程序。独立真实载体EXE SHA固定，检查对应编译符号及有界门禁指令；尚不运行原生或生成任何人物。实源CI待验，之后对确切原门禁分支进行复验。任务/战斗继续锁定，不发布商业资源。
