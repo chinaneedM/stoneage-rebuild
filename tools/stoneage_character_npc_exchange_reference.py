@@ -50,7 +50,32 @@ def classify_block(block):
         return "ITEM_ONLY_ACCEPT_REVIEW"
     return "OTHER_ACCEPT_SOURCE_BRANCH"
 
-def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
+# Exact historical parser ordinal drift, independently crosschecked against
+# immutable original source slices, floor, graphic, birth and parameter SHA.
+PORU_CORRECTIONS = [
+    [14,"cee9b2dd9588ba9a615e692203a710e59fb8a13e4a2c2aef611c414cdd3e5016",5541,16018,[13,7,1,1],"poru/mary11","ce3482dffc872543cc8b1d213eeb6d18b7f2d05aedf5c8e284b5dd68beb7d998"],
+    [15,"9a3be8053b8eff900544a43fedec5553ed4d10bb4d058f9fcf108e5bad598ee7",5541,16001,[44,7,1,1],"poru/mary12","49ba6c89253683ed84bfc0d1118c79c9f9ec62a6010ee93e35f8645ed493be30"],
+    [16,"935311e95bd5747a8e0838d7d9b44580ba02cd71e9464b38c89945d6b5b13356",5532,100432,[30,32,1,1],"poru/mary13","be9503d3ada4d75de2708618c14d1e9a1dbca377c81a01d6f3c89bee43278b7a"],
+    [17,"29251a02aa595e494a75ce1a94b3f958ca5b21e0c3a98e556ad86d5a8751a0c3",5532,100036,[32,16,1,1],"poru/mary14","ca99f0e24e6490781cfce163b8cb27f91fa8d8cb90dedf50688a4f7ee7f2d8ba"],
+    [18,"d5080f93447e37974cc424f2881c9649bef6091a1d8d47b58861df1a9b570a52",5535,100036,[8,9,1,1],"poru/mary15","740ffacaea663243e7e736981fc51feeb3a2fea9f1c2c4c4e4d7df3ba08dcde1"],
+    [19,"6a865b05bd4c6bf45703ca51a7b31db64801b073c7f8e2230d1ab7fed170c96f",5537,100036,[2,4,1,1],"poru/mary16","f0326c0a036751206f7982b9b34475a1205ca876e6c6f99b7dc2d61aa588f403"],
+]
+PORU_CREATE_SHA="a4d45f6d6c153cb545e8a278374ad92a556822085d17ad13c811ef7832de469c"
+
+def corrected_additional_create(creates,key,src,file_sha,arg,argsha):
+    if key[0]!="poru/poru02.create" or key[1] not in range(14,20):
+        return creates.get(key),False
+    ordinal,block,floor,graphic,born,path,sha=PORU_CORRECTIONS[key[1]-14]
+    require(key[1]==ordinal and src[4]==block and src[5]==floor and src[6]==graphic and src[8]==born
+            and file_sha==PORU_CREATE_SHA and (arg,argsha)==(path,sha),"exact original corrected exchange source")
+    archived=creates[(key[0],ordinal+1)]
+    require(archived["create_source_sha"]==file_sha and archived["floorid"]==floor
+            and archived["graphic_alias_numeric"]==graphic and archived["borncenter_numeric"]==born
+            and archived["original_script_path"]==path and archived["original_script_sha"]==sha,
+            "exact historical shifted exchange correspondence")
+    return archived,True
+
+def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys,extra_functions=None):
     npc=Path(npc).resolve()
     a=exact(Path(activity).read_bytes(),ACTIVITY_BYTES,ACTIVITY_SHA)
     for path,k in ((setup,"setup.cf"),(itemset,"data/itemset.txt")):
@@ -72,7 +97,12 @@ def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
     files={x[0]:x for x in index["source_files"]}
     visuals={tuple(x["key"]):x for x in visual_rows}
     functions=[x for x in a["function_rows"] if x[3]=="ExChangeMan"]
-    require(len(functions)==266 and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"exchange admitted source denominator")
+    if extra_functions is not None:
+        require(len(extra_functions) in (22,38) and all(len(x)==10 and x[3]=="ExChangeMan" for x in extra_functions)
+                and len({tuple(x[:2]) for x in extra_functions})==len(extra_functions)
+                and not {tuple(x[:2]) for x in extra_functions}&{tuple(x[:2]) for x in functions},"disjoint exact additive function scope")
+        functions=list(extra_functions)
+    require(len(functions)==(266 if extra_functions is None else len(extra_functions)) and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"exchange admitted source denominator")
     out={};counts=Counter();types=Counter();ids=set();missing=set();seen_scripts=set();cache={};script_cache={}
     for ref,ordinal,floor,role,area,status,arg,argsha,tref,ti in functions:
         key=(ref,ordinal);row=visuals[key];src=source[key]
@@ -95,7 +125,11 @@ def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
             script_cache[arg]=(script,argsha)
         script,sh=script_cache[arg]
         require(sh==argsha,"shared script identity")
-        archived=creates.get(key)
+        if extra_functions is None:
+            archived=creates.get(key)
+        else:
+            archived,corrected=corrected_additional_create(creates,key,src,files[ref][2],arg,argsha)
+            if corrected:counts["corrected_historical_ordinals"]+=1
         if archived is None:
             # Original file is known, but no archived section indexing may be
             # borrowed from another create row merely because the path agrees.
@@ -134,7 +168,9 @@ def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
                                  operation_keys=tuple(sorted(b["source_operations"])),literal=literal))
         require(bool(sections),"archived script has no TYPE sections")
         out[key]=dict(row,name=label,sections=sections,indexed=True)
-    require(len(out)==266,"complete source references")
+    require(len(out)==len(functions),"complete source references")
+    if extra_functions is not None:
+        require(all(x["indexed"] for x in out.values()) and counts["corrected_historical_ordinals"]==(6 if len(out)==38 else 4),"exact additional archive coverage")
     return out,dict(schema="stoneage.character-npc.exchange-reference.r1",
                     source_rows=len(out),source_floors=len({x["floor"] for x in out.values()}),
                     indexed_create_rows=sum(x["indexed"] for x in out.values()),
