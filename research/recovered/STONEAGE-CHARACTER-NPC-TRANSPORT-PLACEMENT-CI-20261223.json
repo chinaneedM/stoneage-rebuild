@@ -1,0 +1,273 @@
+{
+  "schema": "stoneage.character-npc.transport-placement-preflight-ci-receipt.r1",
+  "accepted_head": "a343b185392a92f5d8c88d77d2ced464477928b9",
+  "run_id": 51339620052,
+  "job_id": 158607227378,
+  "result": {
+    "baseline_interactions": 1861,
+    "baseline_occupancy": 4271,
+    "baseline_visible": 1972,
+    "combat_enabled": false,
+    "exact_seed_reuse_candidates": 0,
+    "fixed_source_rows": 12,
+    "native_random_generation_verified": false,
+    "native_transport_execution_verified": false,
+    "new_runtime_admissions": 0,
+    "occupancy_counts": {
+      "GEOMETRY_CLEAR_ROLE_PENDING": 12
+    },
+    "quest_unlocked": false,
+    "random_region": {
+      "birth_rect": [
+        230,
+        180,
+        525,
+        200
+      ],
+      "floor": 100,
+      "geometry_counts": {
+        "GEOMETRY_CLEAR_ROLE_PENDING": 6216
+      },
+      "key": [
+        "seimu/event/event02_n.create",
+        0
+      ],
+      "other_source_keys": [],
+      "runtime_admitted": false,
+      "selected_spawn": null,
+      "source_cells": 6216
+    },
+    "raw_assets_published": false,
+    "rows": [
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 2000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          0
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          105,
+          87
+        ],
+        "qualified_neighbor_count": 7,
+        "role": "Airplane",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 4000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          1
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          92,
+          72
+        ],
+        "qualified_neighbor_count": 7,
+        "role": "Airplane",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 2,
+        "exact_seed_reuse_candidate": false,
+        "floor": 5100,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          2
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          43,
+          37
+        ],
+        "qualified_neighbor_count": 7,
+        "role": "Airplane",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 5000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          3
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          43,
+          59
+        ],
+        "qualified_neighbor_count": 7,
+        "role": "Airplane",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 5000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          4
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          45,
+          60
+        ],
+        "qualified_neighbor_count": 7,
+        "role": "Airplane",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 100,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          0
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          627,
+          485
+        ],
+        "qualified_neighbor_count": 6,
+        "role": "Bus",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 100,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          1
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          631,
+          485
+        ],
+        "qualified_neighbor_count": 6,
+        "role": "Bus",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 100,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          2
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          120,
+          654
+        ],
+        "qualified_neighbor_count": 6,
+        "role": "Bus",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 6,
+        "exact_seed_reuse_candidate": false,
+        "floor": 200,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          3
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          566,
+          386
+        ],
+        "qualified_neighbor_count": 6,
+        "role": "Bus",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 6,
+        "exact_seed_reuse_candidate": false,
+        "floor": 200,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          4
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          566,
+          389
+        ],
+        "qualified_neighbor_count": 6,
+        "role": "Bus",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 4,
+        "exact_seed_reuse_candidate": false,
+        "floor": 200,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          5
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          311,
+          602
+        ],
+        "qualified_neighbor_count": 6,
+        "role": "Bus",
+        "runtime_admitted": false
+      },
+      {
+        "direction": 6,
+        "exact_seed_reuse_candidate": false,
+        "floor": 300,
+        "graphic": 100461,
+        "key": [
+          "giiru/event/sink/sink.create",
+          0
+        ],
+        "occupancy_status": "GEOMETRY_CLEAR_ROLE_PENDING",
+        "other_source_keys": [],
+        "point": [
+          394,
+          340
+        ],
+        "qualified_neighbor_count": 7,
+        "role": "Bus",
+        "runtime_admitted": false
+      }
+    ],
+    "schema": "stoneage.character-npc.transport-placement-preflight.r1"
+  }
+}
