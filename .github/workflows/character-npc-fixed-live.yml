@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_character_npc_fixed_live.py'
+      - 'tools/stoneage_character_npc_position_gap.py'
+      - 'tests/test_stoneage_character_npc_position_gap.py'
       - 'tools/stoneage_character_npc_fixed_role_candidate.py'
       - 'tests/test_stoneage_character_npc_fixed_role_candidate.py'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-FIXED-GAP-CI-20261223.json'
@@ -23,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_fixed_live tests.test_stoneage_character_npc_fixed_role_candidate
+      - run: python -m unittest tests.test_stoneage_character_npc_fixed_live tests.test_stoneage_character_npc_fixed_role_candidate tests.test_stoneage_character_npc_position_gap
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -108,5 +110,5 @@ jobs:
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
           D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
           test -n "$M"; test -n "$C"; test -n "$D"
-          xvfb-run -a python -m tools.stoneage_character_npc_fixed_live --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --role-gap
+          xvfb-run -a python -m tools.stoneage_character_npc_fixed_live --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --role-gap --position-gap
           rm "$RUNNER_TEMP/npc-private-visuals.zip"
