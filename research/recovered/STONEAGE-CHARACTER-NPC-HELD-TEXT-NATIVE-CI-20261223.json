@@ -1,0 +1,77 @@
+{
+  "schema": "stoneage.character-npc.held-text-native-ci-receipt.r1",
+  "accepted_head": "56543db104cc5f694f4f00be7f16385ed9c10852",
+  "run_id": 51340132168,
+  "job_id": 158608990223,
+  "result": {
+    "combat_enabled": false,
+    "compiled_symbols": [
+      "_getStringFromIndexWithDelim_body",
+      "_NPC_TownPeopleTalked",
+      "_NPC_TownPeopleInit",
+      "_NPC_SignBoardInit",
+      "_NPC_SignBoardLooked",
+      "_NPC_SignBoardWindowTalked"
+    ],
+    "exact_file_roles": {
+      "SignBoard": 6,
+      "TownPeople": 1
+    },
+    "literal_counts": {
+      "%manorid:": 1,
+      ",": 51,
+      "SignBoard": 1,
+      "TownPeople": 1,
+      "\\n": 0,
+      "manorid": 1,
+      "manorid:": 0
+    },
+    "native_manor_substitution_verified": false,
+    "native_text_selection_verified": false,
+    "new_live_bindings": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "report_bytes": 20812,
+    "report_sha256": "b483053bd286ef960a796e9cf8d766c3b896f149acb7de3e61ed6e6d77da6e63",
+    "schema": "stoneage.character-npc.held-text-native.r1",
+    "source_rows": 27,
+    "trace_summaries": [
+      {
+        "entry": 4223120,
+        "instruction_count": 228,
+        "symbol": "_getStringFromIndexWithDelim_body",
+        "trace_sha256": "d58958b5fd5757301bd532a19746875de20e0d36c8e336cb18e9a3ea7e662de1"
+      },
+      {
+        "entry": 4788912,
+        "instruction_count": 73,
+        "symbol": "_NPC_TownPeopleTalked",
+        "trace_sha256": "563f921e7953dfbcd044ebde77200c8ced7b4dc7c293d056551079f83b4ff784"
+      },
+      {
+        "entry": 4789168,
+        "instruction_count": 21,
+        "symbol": "_NPC_TownPeopleInit",
+        "trace_sha256": "c0ba573d6d1eddd2eae49be8cdd2b9cbcedcf00cb8bc6ab9c08db0e26510180a"
+      },
+      {
+        "entry": 4867536,
+        "instruction_count": 48,
+        "symbol": "_NPC_SignBoardInit",
+        "trace_sha256": "953e0bfbc2b92540fff61ed75691ebe47d1ca0a48403c2a807fd3d8f7f090b67"
+      },
+      {
+        "entry": 4867712,
+        "instruction_count": 175,
+        "symbol": "_NPC_SignBoardLooked",
+        "trace_sha256": "f54de1686333218d1e0caffb4185539fd8b3a107d6820ab733e280666bbe656e"
+      },
+      {
+        "entry": 4868384,
+        "instruction_count": 16,
+        "symbol": "_NPC_SignBoardWindowTalked",
+        "trace_sha256": "ac21af8a24da2659b0869621a90dec3de9baa33e41d3dfbadb7e46c62111dc94"
+      }
+    ]
+  }
+}
