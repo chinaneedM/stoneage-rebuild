@@ -70,6 +70,11 @@ class UnifiedReferenceTests(unittest.TestCase):
             full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=117,generation_texts=40,
             generation_functions=True,generation_services=True,template_visuals=86,template_services=2,additive_visuals=41),
             dict(admitted=2013,text=587,functions=1274,interactive=1861,visual_only=152))
+        self.assertEqual(coverage(admitted|extra|villages|expanded_generated|set(range(3000,3127)),texts|direct|villages|expanded_texts,
+            {**added,"shops":added["shops"]|{1947,1948,1949},"services":added["services"]|set(range(1950,1954))|{3000,3001}|set(range(3086,3125))},
+            full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=117,generation_texts=40,
+            generation_functions=True,generation_services=True,template_visuals=86,template_services=2,additive_visuals=41,additive_services=39),
+            dict(admitted=2013,text=587,functions=1313,interactive=1900,visual_only=113))
         groups["enemies"]=set()
         self.assertEqual(coverage(admitted,texts,groups,full=False)["interactive"],1433)
         groups["warps"].remove(next(iter(groups["warps"])))
