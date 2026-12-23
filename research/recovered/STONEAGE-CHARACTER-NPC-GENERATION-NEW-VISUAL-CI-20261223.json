@@ -1,0 +1,1098 @@
+{
+  "schema": "stoneage.character-npc.generation-new-visual-ci-receipt.r1",
+  "accepted_head": "1f2003874005cc216c10e1fa542902344c52dd70",
+  "accepted_main": "a7555febc23ce97e333cfbb1a04fe6c2eed5cd17",
+  "run_id": 51304429523,
+  "job_id": 158487386762,
+  "result": {
+    "candidate_visuals": 63,
+    "combat_enabled": false,
+    "current_baseline_occupancy": 4264,
+    "disposition_counts": {
+      "QUALIFIED_TEMPORARY_ADDITION": 7,
+      "REUSED_EXISTING_SEED": 56,
+      "ROLE_NOT_CLOSED": 11,
+      "SOURCE_CELL_OVERLAP": 8
+    },
+    "held": 19,
+    "isolated_birth_save_round_trips": 4,
+    "native_generation_verified": false,
+    "private_new_images_verified": 191,
+    "production_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "removed_source_rejections": 63,
+    "requested": 82,
+    "reused_existing": 56,
+    "rows": [
+      {
+        "floor": 100,
+        "key": [
+          "100/sb_dpd.create",
+          1
+        ],
+        "point": [
+          344,
+          356
+        ],
+        "role": "NPCEnemy",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 100,
+        "key": [
+          "100/sb_dpd.create",
+          2
+        ],
+        "point": [
+          344,
+          357
+        ],
+        "role": "NPCEnemy",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 10701,
+        "key": [
+          "100/sb_nusu.create",
+          0
+        ],
+        "point": [
+          23,
+          51
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 10603,
+        "key": [
+          "100/sb_raku.create",
+          0
+        ],
+        "point": [
+          42,
+          24
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 200,
+        "key": [
+          "200/sb_kinzo.create",
+          0
+        ],
+        "point": [
+          479,
+          507
+        ],
+        "role": "NPCEnemy",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 31204,
+        "key": [
+          "300/sb_hag.create",
+          0
+        ],
+        "point": [
+          44,
+          27
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 2000,
+        "key": [
+          "chatroom/airplane.create",
+          0
+        ],
+        "point": [
+          105,
+          87
+        ],
+        "role": "Airplane",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 4000,
+        "key": [
+          "chatroom/airplane.create",
+          1
+        ],
+        "point": [
+          92,
+          72
+        ],
+        "role": "Airplane",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 5000,
+        "key": [
+          "chatroom/airplane.create",
+          3
+        ],
+        "point": [
+          43,
+          59
+        ],
+        "role": "Airplane",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 5000,
+        "key": [
+          "chatroom/airplane.create",
+          4
+        ],
+        "point": [
+          45,
+          60
+        ],
+        "role": "Airplane",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 100,
+        "key": [
+          "chatroom/bus.create",
+          0
+        ],
+        "point": [
+          627,
+          485
+        ],
+        "role": "Bus",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 100,
+        "key": [
+          "chatroom/bus.create",
+          1
+        ],
+        "point": [
+          631,
+          485
+        ],
+        "role": "Bus",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 100,
+        "key": [
+          "chatroom/bus.create",
+          2
+        ],
+        "point": [
+          120,
+          654
+        ],
+        "role": "Bus",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 200,
+        "key": [
+          "chatroom/bus.create",
+          3
+        ],
+        "point": [
+          566,
+          386
+        ],
+        "role": "Bus",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 200,
+        "key": [
+          "chatroom/bus.create",
+          4
+        ],
+        "point": [
+          566,
+          389
+        ],
+        "role": "Bus",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 200,
+        "key": [
+          "chatroom/bus.create",
+          5
+        ],
+        "point": [
+          311,
+          602
+        ],
+        "role": "Bus",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 1014,
+        "key": [
+          "genout/newbie2.create",
+          0
+        ],
+        "point": [
+          14,
+          20
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 2014,
+        "key": [
+          "genout/newbie2.create",
+          1
+        ],
+        "point": [
+          16,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 3014,
+        "key": [
+          "genout/newbie2.create",
+          2
+        ],
+        "point": [
+          16,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 4014,
+        "key": [
+          "genout/newbie2.create",
+          3
+        ],
+        "point": [
+          19,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 32014,
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          6
+        ],
+        "point": [
+          51,
+          11
+        ],
+        "role": "WindowHealer",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 32007,
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          7
+        ],
+        "point": [
+          27,
+          54
+        ],
+        "role": "WindowHealer",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 300,
+        "key": [
+          "giiru/event/sink/sink.create",
+          0
+        ],
+        "point": [
+          394,
+          340
+        ],
+        "role": "Bus",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          0
+        ],
+        "point": [
+          17,
+          12
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          1
+        ],
+        "point": [
+          18,
+          10
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          2
+        ],
+        "point": [
+          19,
+          11
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          3
+        ],
+        "point": [
+          10,
+          12
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          4
+        ],
+        "point": [
+          9,
+          13
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          5
+        ],
+        "point": [
+          17,
+          18
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          6
+        ],
+        "point": [
+          16,
+          19
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          7
+        ],
+        "point": [
+          8,
+          13
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          8
+        ],
+        "point": [
+          16,
+          20
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          9
+        ],
+        "point": [
+          7,
+          14
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          10
+        ],
+        "point": [
+          15,
+          21
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          11
+        ],
+        "point": [
+          12,
+          9
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          12
+        ],
+        "point": [
+          14,
+          9
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          13
+        ],
+        "point": [
+          16,
+          9
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          14
+        ],
+        "point": [
+          20,
+          13
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          15
+        ],
+        "point": [
+          20,
+          15
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          16
+        ],
+        "point": [
+          20,
+          17
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          17
+        ],
+        "point": [
+          21,
+          14
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          18
+        ],
+        "point": [
+          21,
+          16
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          19
+        ],
+        "point": [
+          21,
+          18
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5510,
+        "key": [
+          "poru/boss.create",
+          23
+        ],
+        "point": [
+          53,
+          17
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5501,
+        "key": [
+          "poru/hero.create",
+          0
+        ],
+        "point": [
+          43,
+          5
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          0
+        ],
+        "point": [
+          3,
+          18
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          1
+        ],
+        "point": [
+          12,
+          18
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          2
+        ],
+        "point": [
+          18,
+          8
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          3
+        ],
+        "point": [
+          20,
+          10
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          5
+        ],
+        "point": [
+          29,
+          17
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          6
+        ],
+        "point": [
+          32,
+          22
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          7
+        ],
+        "point": [
+          28,
+          13
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          8
+        ],
+        "point": [
+          27,
+          11
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          9
+        ],
+        "point": [
+          21,
+          13
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          10
+        ],
+        "point": [
+          23,
+          15
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          11
+        ],
+        "point": [
+          24,
+          12
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          13
+        ],
+        "point": [
+          35,
+          5
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          16
+        ],
+        "point": [
+          18,
+          20
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          17
+        ],
+        "point": [
+          35,
+          12
+        ],
+        "role": "ItemShop",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          19
+        ],
+        "point": [
+          278,
+          363
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          23
+        ],
+        "point": [
+          597,
+          471
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          25
+        ],
+        "point": [
+          17,
+          13
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5510,
+        "key": [
+          "poru/poru01.create",
+          27
+        ],
+        "point": [
+          16,
+          50
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/poru01.create",
+          29
+        ],
+        "point": [
+          12,
+          20
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          30
+        ],
+        "point": [
+          35,
+          16
+        ],
+        "role": "WindowHealer",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          1
+        ],
+        "point": [
+          31,
+          13
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5537,
+        "key": [
+          "poru/poru02.create",
+          2
+        ],
+        "point": [
+          4,
+          5
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5535,
+        "key": [
+          "poru/poru02.create",
+          3
+        ],
+        "point": [
+          4,
+          7
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru02.create",
+          6
+        ],
+        "point": [
+          306,
+          316
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 5542,
+        "key": [
+          "poru/poru02.create",
+          13
+        ],
+        "point": [
+          32,
+          38
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          17
+        ],
+        "point": [
+          32,
+          16
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5535,
+        "key": [
+          "poru/poru02.create",
+          18
+        ],
+        "point": [
+          8,
+          9
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "poru/samugiru01.create",
+          2
+        ],
+        "point": [
+          50,
+          106
+        ],
+        "role": "TownPeople",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/save.create",
+          0
+        ],
+        "point": [
+          35,
+          19
+        ],
+        "role": "SavePoint",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 1014,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          0
+        ],
+        "point": [
+          14,
+          20
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 1011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          1
+        ],
+        "point": [
+          14,
+          20
+        ],
+        "role": "WarpMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 2014,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          2
+        ],
+        "point": [
+          16,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 2011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          3
+        ],
+        "point": [
+          16,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 3014,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          4
+        ],
+        "point": [
+          16,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 3011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          5
+        ],
+        "point": [
+          16,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 4014,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          6
+        ],
+        "point": [
+          19,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 4011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          7
+        ],
+        "point": [
+          19,
+          16
+        ],
+        "role": "WarpMan",
+        "status": "REUSED_EXISTING_SEED"
+      }
+    ],
+    "schema": "stoneage.character-npc.generation-new-visual-candidate.r1",
+    "temporary_additions": 7
+  }
+}

@@ -38,7 +38,7 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reus
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
             and type(reused_villages) is int and reused_villages in (0,2)
-            and type(generation_visuals) is int and generation_visuals in (0,54)
+            and type(generation_visuals) is int and generation_visuals in (0,54,117)
             and len(admitted)==1742+additional_roles+reused_villages+generation_visuals,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
     require(type(direct_count) is int and direct_count in (0,34) and type(generation_texts) is int and generation_texts in (0,9)
@@ -119,8 +119,18 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     generated_texts,generation_text_summary=bind_generation_texts(npc,list(generation_rows.values()))
     require(set(generated_texts)<=generation_keys and not set(generated_texts)&set(text_candidates),"disjoint generation text keys")
     text_candidates={**text_candidates,**generated_texts}
+    from tools.stoneage_character_npc_generation_new_unified import prepare as prepare_new_generation
+    new_rows,new_objects,new_reused,new_summary=prepare_new_generation(facade,pack,npc,new_roles,reused,generation_rows,generation_new,generation_reused)
+    new_keys=set(new_rows)
+    require(new_keys==set(new_objects)|set(new_reused) and not new_keys&(admitted|set(new_roles)|set(reused)|generation_keys|set(text_candidates))
+            and all(not new_keys&set(items) for items in groups.values()),"disjoint expanded visual-only scope")
+    generation_keys|=new_keys
+    generation_rows={**generation_rows,**new_rows}
+    generation_new={**generation_new,**new_objects}
+    generation_reused={**generation_reused,**new_reused}
     summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys,text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=54,generation_texts=9)
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9)
+    summary["generation_new_visual_source"]=new_summary
     summary["generation_text_source"]=generation_text_summary
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
@@ -165,7 +175,7 @@ def walk_births(facade,stack,pack):
         facade.save_game(key,session)
         revision=facade.save_revision(key)
         require(facade.continue_game(key)==session and facade.save_revision(key)==revision,"unified save round trip")
-        require(len(facade.coordinator.occupancy_registry.objects)==4264,"unified live registry extent")
+        require(len(facade.coordinator.occupancy_registry.objects)==4264+(7 if getattr(pack,"generation_graphics",None) is not None else 0),"unified live registry extent")
         rows.append((ordinal,key,revision,session))
     return rows
 
@@ -299,8 +309,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         denied+=1
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
-            require(actual=={**COUNTS,"services":290,"texts":556} and denied==3502 and held==15 and bound==1823
-                    and visual_only==72 and generation_denied==54 and registry.objects==before,"joint source interaction partition")
+            require(actual=={**COUNTS,"services":290,"texts":556} and denied==3502 and held==15 and bound==1823+(63 if pack.generation_graphics is not None else 0)
+                    and visual_only==72+(63 if pack.generation_graphics is not None else 0) and generation_denied==len(pack.generation_visual_keys) and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
