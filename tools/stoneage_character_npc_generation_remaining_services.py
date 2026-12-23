@@ -87,3 +87,64 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("npc","setup","itemset"):p.add_argument("--"+k,type=Path,required=True)
     a=p.parse_args();print(json.dumps(run(a.npc,a.setup,a.itemset),sort_keys=True))
+
+def prepare_references(npc,setup,itemset,visual_rows):
+    from tools.stoneage_character_npc_service_reference import parameter_summary,MODELS
+    from tools.stoneage_recovered25_enemybase_runtime import consensus_enemybase_name
+    proof=pinned(ROOT/"STONEAGE-CHARACTER-NPC-GENERATION-REMAINING-SERVICES-CI-20261223.json","ed37b1b1309e0a73802ddc46725fd5d13d913817")
+    require(proof["run_id"]==51308815636 and proof["job_id"]==158502331307,"accepted seven source receipt")
+    actual=run(npc,setup,itemset)
+    # JSON receipt canonicalizes tuples in configuration data to lists.
+    require(json.loads(json.dumps(actual))==proof["result"],"exact accepted seven source audit")
+    visuals={tuple(v["key"]):v for v in visual_rows}
+    require(len(visuals)==len(visual_rows) and len(visuals) in (54,117),"exact generation visual scope")
+    expanded=len(visuals)==117
+    index=read(next(iter(PINS)));source=indexed(index["create_rows"]);files={r[0]:r for r in index["source_files"]}
+    root=Path(npc).resolve();table=parse_table(Path(itemset).read_bytes())
+    shops={};services={}
+    for row in actual["rows"]:
+        key=tuple(row["key"])
+        if key not in visuals:continue
+        ref,ordinal=key;v=visuals[key];s=source[key]
+        require(v["role"]==row["role"] and v["floor"]==row["floor"]==s[5] and v["graphic"]==s[6],"exact live service identity")
+        p=owner_path(root,ref);raw=p.read_bytes();f=files[ref]
+        require((len(raw),digest(raw))==(f[1],f[2]) and digest(raw[s[2]:s[3]])==s[4],"exact original create file")
+        entries=list(iter_blocks(p))[ordinal];fields=dict(entries)
+        args=[value for field,value in entries if field==b"enemy"]
+        require(len(args)==1,"exact original parameter")
+        payload=args[0].partition(b"|")[2]
+        if row["role"]=="WindowHealer":
+            require(not s[15],"original inline healer");data=payload;status="INLINE_OR_COMPLEX"
+        else:
+            require(len(s[15])==1,"exact original file")
+            arg,kind,sh=s[15][0]
+            require(kind=="EXACT_SAME_NPC_SUBTREE_PATH" and payload==b"file:"+arg.encode("ascii"),"exact argument assignment")
+            data=owner_path(root,arg).read_bytes()
+            require((len(data),digest(data))==(files[arg][1],files[arg][2]) and sh==row["argument_sha256"],"exact original parameter file")
+            status="EXACT_FILE"
+        require(digest(data)==row["argument_sha256"],"accepted argument SHA")
+        detail=inspect(row["role"],data,table)
+        require(all(detail[k]==row[k] for k in detail),"exact role-specific source interpretation")
+        name_raw=fields.get(b"name",b"")
+        if row["role"]=="ItemShop":
+            name=name_raw.decode("cp950","strict").strip();require(bool(name),"exact original shop name")
+            parsed=parse_argument(data);tokens=[] if parsed is None else [[v,v] if type(v) is int else v for v in parsed["tokens"]]
+            slots=stock_rows(tokens,table)
+            shops[key]=dict(v,name=name,has_list=parsed is not None,
+                            items=[dict(item_id=i,status=st,source=table[i] if st=="DEFINED" else None) for i,st in slots],
+                            ordinary_offers={},ordinary_sale_candidates={},generation_readonly=True)
+        else:
+            name=consensus_enemybase_name(name_raw)
+            name_status="EMPTY" if not name_raw.strip() else "ENCODING_HELD" if name is None else "CONSENSUS"
+            parsed,opaque,parse_status=parameter_summary(data)
+            # Retain verified source grammar separately from executable config.
+            # No call to ordinary service binders; no button or direct handler quote.
+            services[key]=dict(v,name=name,name_status=name_status,argument_status=status,
+                               fields=parsed,opaque_tokens=opaque,parse_status=parse_status,model=MODELS.get(row["role"]),
+                               mp_recovery_config=None,record_config=None,
+                               record_disposition="generation_readonly_held",generation_readonly=True,
+                               source_parameter_reference=detail)
+    require(len(shops)==(3 if expanded else 2) and len(services)==(4 if expanded else 0),"exact seven read-only window scope")
+    return dict(shops=shops,services=services),dict(added_readonly_services=len(shops)+len(services),
+                   shops=len(shops),services=len(services),expanded_private_pack=expanded,
+                   new_purchase_enabled=False,new_healing_enabled=False,new_registration_enabled=False,quest_unlocked=False)

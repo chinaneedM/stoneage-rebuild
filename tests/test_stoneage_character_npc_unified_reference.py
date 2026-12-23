@@ -44,6 +44,17 @@ class UnifiedReferenceTests(unittest.TestCase):
         self.assertEqual(coverage(admitted|extra|villages|expanded_generated,texts|direct|villages|expanded_texts,extended,
             full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=117,generation_texts=40),
             dict(admitted=1886,text=587,functions=1195,interactive=1782,visual_only=104))
+        added={**extended,"exchanges":extended["exchanges"]|set(range(2031,2063))|set(range(1909,1915)),
+               "warps":extended["warps"]|set(range(1915,1920)),
+               "enemies":extended["enemies"]|set(range(1920,1947))}
+        self.assertEqual(coverage(admitted|extra|villages|expanded_generated,texts|direct|villages|expanded_texts,added,
+            full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=117,generation_texts=40,generation_functions=True),
+            dict(admitted=1886,text=587,functions=1265,interactive=1852,visual_only=34))
+        self.assertEqual(coverage(admitted|extra|villages|expanded_generated,texts|direct|villages|expanded_texts,
+            {**added,"shops":added["shops"]|{1947,1948,1949},"services":added["services"]|set(range(1950,1954))},
+            full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=117,generation_texts=40,
+            generation_functions=True,generation_services=True),
+            dict(admitted=1886,text=587,functions=1272,interactive=1859,visual_only=27))
         groups["enemies"]=set()
         self.assertEqual(coverage(admitted,texts,groups,full=False)["interactive"],1433)
         groups["warps"].remove(next(iter(groups["warps"])))
