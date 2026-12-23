@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/stoneage_character_npc_text_reference.py'
       - 'tools/stoneage_character_npc_remaining_text.py'
+      - 'tools/stoneage_character_npc_held_text_shapes.py'
+      - 'tests/test_stoneage_character_npc_held_text_shapes.py'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-REMAINING-TEXT-CI-20261223.json'
       - 'tests/test_stoneage_character_npc_remaining_text.py'
       - 'tests/test_stoneage_character_npc_text_reference.py'
@@ -24,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_text_reference tests.test_stoneage_character_npc_remaining_text
+      - run: python -m unittest tests.test_stoneage_character_npc_text_reference tests.test_stoneage_character_npc_remaining_text tests.test_stoneage_character_npc_held_text_shapes
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -113,3 +115,4 @@ jobs:
           if actual!=expected:
               raise ValueError("original remaining dialogue receipt differs")
           PY_TEXT
+          python -m tools.stoneage_character_npc_held_text_shapes --npc "$N"
