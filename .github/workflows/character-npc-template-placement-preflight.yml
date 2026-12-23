@@ -1,0 +1,142 @@
+name: CHARACTER_NPC template placement preflight on current world
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_character_npc_template_placement_preflight.py'
+      - 'tools/stoneage_character_npc_template_seed_visual.py'
+      - 'tests/test_stoneage_character_npc_template_seed_visual.py'
+      - 'tests/test_stoneage_character_npc_template_placement_preflight.py'
+      - '.github/workflows/character-npc-template-placement-preflight.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  template-placement-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
+      - run: python -m unittest tests.test_stoneage_character_npc_template_placement_preflight tests.test_stoneage_character_npc_template_seed_visual
+      - run: sudo apt-get update && sudo apt-get install -y unar xvfb python3-tk
+      - name: Recover verified preservation bundle
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sa25
+          python3 - <<'PY'
+          import hashlib,html,json,re,http.cookiejar,urllib.parse,urllib.request
+          from pathlib import Path
+          ua='Mozilla/5.0'
+          expected={
+            'ev7l29fw77891go':'7cb7acdecd56617132e6f284c468158917c91d542cad5b2e7b3c7774fb5630d5',
+            'ytaa168o5jih0lx':'567e1ec0aeff9ea6a9ada791a339aa8f8bb8ffba83cf762e4b445fc0f1cb16bb',
+          }
+          op=urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+          )
+          def get(key,suffix):
+            data=urllib.parse.urlencode({'quick_key':key,'response_format':'json'}).encode()
+            req=urllib.request.Request(
+              'https://www.mediafire.com/api/1.5/file/get_info.php',
+              data=data,headers={'User-Agent':ua}
+            )
+            with op.open(req,timeout=60) as r:
+              info=json.load(r)['response']['file_info']
+            if str(info.get('hash','')).lower()!=expected[key]:
+              raise SystemExit('metadata hash changed')
+            with op.open(
+              urllib.request.Request(info['links']['normal_download'],headers={'User-Agent':ua}),
+              timeout=60
+            ) as r:
+              page=r.read().decode('utf-8','replace'); ref=r.geturl()
+            m=re.search(r'id="downloadButton"[^>]*href="([^"]+)"',page,re.I|re.S) or re.search(r'(https://download\d+\.mediafire\.com/[^"\'<> ]+)',page,re.I)
+            if not m:
+              raise SystemExit('no direct link')
+            path=Path('/tmp/sa25')/('part.'+suffix); h=hashlib.sha256()
+            request=urllib.request.Request(
+              html.unescape(m.group(1)),headers={'User-Agent':ua,'Referer':ref}
+            )
+            with op.open(request,timeout=300) as r,path.open('wb') as out:
+              while True:
+                block=r.read(1048576)
+                if not block: break
+                out.write(block); h.update(block)
+            if h.hexdigest()!=expected[key]:
+              raise SystemExit('hash mismatch')
+          get('ev7l29fw77891go','001')
+          get('ytaa168o5jih0lx','002')
+          PY
+          cat /tmp/sa25/part.001 /tmp/sa25/part.002 >/tmp/sa25/bundle.rar
+          test "$(sha256sum /tmp/sa25/bundle.rar|awk '{print $1}')" = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+          mkdir -p /tmp/sa25/out
+          ulimit -c 0
+          unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-spawn-derived-qualification
+          run-id: 50990155039
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-spawn-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-graphics-derived-qualification
+          run-id: 50991174099
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-activity-function-derived
+          run-id: 51002776554
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-activity-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-generation-graphics-derived
+          run-id: 51301763215
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-generation-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-template-graphics-derived
+          run-id: 51321755779
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-template-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-template-placement-derived
+          run-id: 51327696259
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-template-placement-accepted
+      - name: Verify unified source windows, live tags and temporary birth walks (no upload)
+        run: |
+          set -euo pipefail
+          A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
+          test -n "$A"
+          R="$(find "$(dirname "$A")" -maxdepth 1 -type f -iname 'real_15.bin' -print -quit)"
+          P=""
+          while IFS= read -r -d '' f; do
+            if test "$(sha256sum "$f" | awk '{print $1}')" = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"; then P="$f"; break; fi
+          done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
+          test -n "$R"; test -n "$P"
+          xvfb-run -a python -m tools.stoneage_character_npc_visual_layer --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --adrn "$A" --real "$R" --palette "$P" --output "$RUNNER_TEMP/npc-private-visuals.zip" --generation-graphics "$RUNNER_TEMP/npc-generation-graphics-accepted/npc-generation-graphics.json"
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
+          test -n "$N"; test -n "$S"
+          M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          test -n "$M"; test -n "$C"; test -n "$D"
+          T="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/itemset.txt' -print -quit)"
+          test -n "$T"
+          xvfb-run -a python -m tools.stoneage_character_npc_template_placement_preflight --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --report "$RUNNER_TEMP/npc-template-graphics-accepted/npc-template-graphics.json" --output "$RUNNER_TEMP/npc-template-placement.json" --seed-visual "$RUNNER_TEMP/npc-template-placement-accepted/npc-template-placement.json" "$A" "$R" "$P"
+          rm "$RUNNER_TEMP/npc-private-visuals.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npc-template-placement-derived
+          path: ${{ runner.temp }}/npc-template-placement.json
+          if-no-files-found: error
+          retention-days: 14
