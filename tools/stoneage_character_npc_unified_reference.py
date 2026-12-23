@@ -67,8 +67,10 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     require(len(domains)==1,"one verified level domain")
     from tools.stoneage_character_npc_warp_reference import bind_multiplier_routes
     multiplier_summary=bind_multiplier_routes(warps,npc,facade.coordinator.topology,next(iter(domains)))
+    from tools.stoneage_character_npc_warp_reference import bind_wallet117
+    wallet117_summary=bind_wallet117(warps,npc,facade.coordinator.topology)
     frontier_summary=audit_simple_frontier(warps,npc,facade.coordinator.topology,maxlevel=next(iter(domains)))
-    require(frontier_summary["held_literal_windows"]==1,"held original literal window scope")
+    require(frontier_summary["held_literal_windows"]==0,"all simple source references bound")
     corrected=warps[("genout/shop_m.create",15)]
     require(("genout/shop_m.create",16) not in warps and corrected["indexed"]
             and len(corrected["sections"])==1
@@ -97,6 +99,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     summary['paid_return_source']=paid_return_summary
     summary['level_warp_source']=level_summary
     summary['multiplier_warp_source']=multiplier_summary
+    summary['wallet117_warp_source']=wallet117_summary
     summary['simple_warp_frontier']=frontier_summary
     summary['recordpoint_source']=record_summary
     summary['petskill_source']=skill_summary
@@ -888,6 +891,68 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 mult_stale+=1
             require(mult_done==mult_cancelled==mult_short==6 and mult_invalid==10 and mult_far==mult_stale==2
                     and facade.coordinator.occupancy_registry.objects==before,"multiplier acceptance extent")
+            from tools.stoneage_character_npc_wallet117_reference import wallet117_quote,dispatch_wallet117
+            wallets={k:r for k,r in pack.warps.items() if r.get("wallet117_reference") is True}
+            require(len(wallets)==1,"wallet117 live extent")
+            key,row=next(iter(wallets.items()));p=MapPosition(row["floor"],row["x"],row["y"])
+            q=next((MapPosition(p.floor_id,p.x+dx,p.y+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))
+                    if min(p.x+dx,p.y+dy)>=0 and facade.coordinator.topology.is_valid_position(
+                        MapPosition(p.floor_id,p.x+dx,p.y+dy))),None)
+            require(q is not None,"wallet117 neighbor fixture")
+            base=current.player_state
+            def wallet_fixture(gold,trans=0,position=q):
+                fields=dict(base.character.fields);fields.update(gold=gold,transmigrations=trans)
+                app.session=replace(current,player_position=position,player_state=replace(base,
+                    character=replace(base.character,fields=MappingProxyType(fields))))
+                app.ready=True;app.dirty=False;app.npc_visible_keys={key};app.frame_receipt={};app._pending_move=None
+                return app.session
+            wallet_done=wallet_cancelled=wallet_invalid=wallet_far=wallet_stale=0
+            for gold,trans in ((0,0),(1,0),(9,0),(10,0),(11,0),(100,0),(1000000,0),(10000000,5)):
+                initial=wallet_fixture(gold,trans)
+                fee=gold if gold<10 else gold*9//10
+                target=(117,225,13) if not gold else (110,23,27)
+                terms=(fee,target)
+                require(wallet117_quote(initial,row)==("AVAILABLE",terms),"wallet117 exact quote")
+                require(dispatch_wallet117(facade,initial,row,confirmed=True,expected_terms=(fee+1,target))==
+                        (initial,"QUOTE_CHANGED",0),"wallet117 changed quote")
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False),patch.object(app,"render") as render:
+                    app._wallet117_original_warp(key)
+                    require(not render.called and app.session is initial and not app.dirty,"wallet117 cancelled")
+                wallet_cancelled+=1
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True),patch.object(app,"render") as render:
+                    app._wallet117_original_warp(key);updated=app.session
+                    fields=dict(initial.player_state.character.fields);fields["gold"]=gold-fee
+                    require(render.call_count==1 and app.dirty and updated.player_position==MapPosition(*target)
+                            and updated.player_state==replace(initial.player_state,character=replace(
+                                initial.player_state.character,fields=MappingProxyType(fields)))
+                            and updated.world_flags==initial.world_flags,"wallet117 transaction")
+                wallet_done+=1
+                save_key="npc-wallet117-"+str(wallet_done);facade.save_game(save_key,updated)
+                require(facade.continue_game(save_key)==updated,"wallet117 save readback")
+            for gold,trans in ((True,0),(-1,0),(1000001,0),(1,None),(1,6)):
+                invalid=wallet_fixture(gold,trans)
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                    app._wallet117_original_warp(key)
+                    require(not confirm.called and app.session is invalid and not app.dirty,"wallet117 invalid state")
+                wallet_invalid+=1
+            far=wallet_fixture(1,0,p)
+            with patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as confirm:
+                app._wallet117_original_warp(key)
+                require(not confirm.called and app.session is far and not app.dirty,"wallet117 same cell")
+            wallet_far+=1
+            initial=wallet_fixture(10);gate=pack.live_gate;obj=gate.additions.get(key)
+            if obj is None:obj=expected_object(gate.seeds[key])
+            registry=facade.coordinator.occupancy_registry
+            def remove_during_wallet(*_args,**_kwargs):
+                registry.remove(obj.object_id);return True
+            try:
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=remove_during_wallet),patch.object(app,"render") as render:
+                    app._wallet117_original_warp(key)
+                    require(not render.called and app.session is initial and not app.dirty,"wallet117 stale source")
+            finally:registry.upsert(obj)
+            wallet_stale+=1
+            require(wallet_done==wallet_cancelled==8 and wallet_invalid==5 and wallet_far==wallet_stale==1
+                    and facade.coordinator.occupancy_registry.objects==before,"wallet117 acceptance extent")
             root.update_idletasks()
         finally:
             root.destroy()
@@ -903,6 +968,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     service_execution=True,paid_return_save_round_trips=warp_done,paid_return_cancelled=warp_cancelled,
                     paid_return_insufficient=warp_short,paid_return_stale_denied=warp_stale,paid_return_nonadjacent_denied=warp_far,
                     paid_return_actual_map_viewport_reads=True,paid_return_render_mocked=True,paid_return_neighbor_wallet_fixtures=True,
+                    wallet117_warp_save_round_trips=wallet_done,wallet117_warp_cancelled=wallet_cancelled,
+                    wallet117_warp_invalid_state=wallet_invalid,wallet117_warp_same_cell_denied=wallet_far,
+                    wallet117_warp_stale_denied=wallet_stale,wallet117_warp_render_mocked=True,
+                    wallet117_warp_actual_map_viewport_reads=True,
                     multiplier_warp_save_round_trips=mult_done,multiplier_warp_cancelled=mult_cancelled,
                     multiplier_warp_insufficient=mult_short,multiplier_warp_invalid_state=mult_invalid,
                     multiplier_warp_stale_denied=mult_stale,multiplier_warp_same_cell_denied=mult_far,

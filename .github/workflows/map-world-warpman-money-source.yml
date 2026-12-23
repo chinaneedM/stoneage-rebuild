@@ -19,6 +19,8 @@ on:
       - 'tools/stoneage_map_world_original_117_fee_handoff.py'
       - 'research/recovered/STONEAGE-MAP-WORLD-ORIGINAL-117-FEE-EXECUTION-CI-20261221.json'
       - 'tools/stoneage_map_world_original_117_fee_execution.py'
+      - 'tools/stoneage_character_npc_wallet117_reference.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-WALLET117-DOMAIN-CI-20261223.json'
       - 'tools/stoneage_map_world_original_117_fee_probe.py'
       - 'tests/test_stoneage_map_world_original_117_fee_probe.py'
       - 'tools/stoneage_map_world_gate_item_sources.py'
@@ -128,7 +130,18 @@ jobs:
 
           python -m tools.stoneage_map_world_original_117_fee_probe --npc-dir "$N" --exe "$E"
 
-          python -m tools.stoneage_map_world_original_117_fee_execution --exe "$E"
+          python - "$E" <<'PY_WALLET117'
+          import json,sys
+          from pathlib import Path
+          from tools.stoneage_map_world_original_117_fee_execution import verify
+          extra={}
+          original=verify(Path(sys.argv[1]),wallet_domain_report=extra)
+          expected=json.loads(Path("research/recovered/STONEAGE-CHARACTER-NPC-WALLET117-DOMAIN-CI-20261223.json").read_bytes())["result"]
+          if extra!=expected:
+              raise ValueError("wallet117 original domain receipt differs")
+          print(json.dumps(original,sort_keys=True))
+          print(json.dumps(extra,sort_keys=True))
+          PY_WALLET117
 
           python -m tools.stoneage_map_world_original_117_fee_handoff --exe "$E"
           python -m tools.stoneage_character_npc_multiplier_fee_source --npc-dir "$N" --exe "$E" | tee "$RUNNER_TEMP/multiplier-fee.json"

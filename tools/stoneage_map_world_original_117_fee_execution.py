@@ -26,7 +26,17 @@ FRAME_LOCAL=0x3aac
 BALANCES=(0,1,2,9,10,11,19,20,99,100,101,999,1000,99999)
 
 
-def verify(exe):
+def wallet_domain_balances():
+    # The local reference wallet caps are not claims about the native cap.
+    from tools.stoneage_character_npc_wallet117_reference import CAPS
+    points=set(range(101))
+    for cap in CAPS:
+        points.update(range(cap-20,cap+1))
+    for base in (100,1000,10000,100000,500000,1000000,2800000,4600000,6400000,8200000,9999990):
+        points.update(range(base,base+10))
+    return tuple(sorted(points))
+
+def verify(exe, *, wallet_domain_report=None):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
     from unicorn import UC_PROT_READ, UC_PROT_EXEC, UC_PROT_WRITE
     from unicorn.x86_const import (
@@ -129,6 +139,25 @@ def verify(exe):
                     "fee calculation differs: "+str(r))
     require(all(r["outcome"]=="PRE_WORK_WRITE" and r["fee"]==1 and not r["reads"]
                 for r in controls),"non-special control differs")
+    if wallet_domain_report is not None:
+        from tools.stoneage_character_npc_wallet117_reference import CAPS,wallet_terms
+        extra=[]
+        for balance in wallet_domain_balances():
+            sample_row=sample(117,balance)
+            cap=next(c for c in CAPS if balance<=c)
+            fee,target=wallet_terms(balance,cap)
+            require(sample_row["reads"]==[9],"wallet field changed")
+            if not balance:
+                require(sample_row["outcome"]=="PRE_WARP_CALL" and sample_row["target"]==list(target),
+                        "zero wallet destination")
+            else:
+                require(sample_row["outcome"]=="PRE_WORK_WRITE" and sample_row["fee"]==fee,
+                        "wallet domain calculation differs: "+str(balance))
+            extra.append(dict(balance=balance,fee=fee,target=list(target),outcome=sample_row["outcome"]))
+        wallet_domain_report.update(schema="stoneage.character-npc.wallet117-domain-source.r1",
+            exe_sha256=EXE_EXPECTED_SHA,local_caps=list(CAPS),rows=extra,
+            synthetic_actor=True,actual_gold_debit=False,actual_warp=False,
+            full_native_callback_verified=False,new_active_edges=0,quest_unlocked=False)
     return dict(schema="stoneage.map-world.original-117-fee-isolated.r1",
                 exe_sha256=EXE_EXPECTED_SHA,entry=ENTRY,read_field=list(next(iter(fields))),
                 branch_trace_sha256=sha256(json.dumps(branch,separators=(",",":")).encode()).hexdigest(),
@@ -140,4 +169,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--exe",type=Path,required=True)
     a=p.parse_args()
-    print(json.dumps(verify(a.exe),sort_keys=True))
+    extra={}
+    print(json.dumps(verify(a.exe,wallet_domain_report=extra),sort_keys=True))
+    # Keep the accepted historical stdout receipt exactly unchanged.
+    import sys
+    print(json.dumps(extra,sort_keys=True),file=sys.stderr)

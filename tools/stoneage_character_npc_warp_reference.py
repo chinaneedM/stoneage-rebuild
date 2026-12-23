@@ -365,6 +365,60 @@ def bind_level_routes(warps,npc,setup,topology):
     return dict(original_level_routes=len(LEVEL_ROUTES)+len(ADDITIONAL_LEVEL_ROUTES)+1+len(batch),bound_live_npc_routes=bound,new_topology_edges=0,
                 level_domain_rows=domain_rows,additional_level_dispositions=additional,original_native_execution_verified=False)
 
+def bind_wallet117(warps,npc,topology):
+    """One exact original wallet source and its independently observed zero destination."""
+    from tools.stoneage_map_world_gate_facing_replay import ROOT,pinned
+    from tools.stoneage_map_world_priority_warpman import key_fields
+    from tools.stoneage_transport_usage_probe import merge_file
+    from tools.stoneage_character_npc_wallet117_reference import SITE,PAID_TARGET,ZERO_TARGET,CAPS,wallet_terms
+    proof=pinned(ROOT/"STONEAGE-CHARACTER-NPC-WALLET117-DOMAIN-CI-20261223.json","ddecddb30577619200853aebf2472e2d1cde156f")
+    result=proof["result"]
+    require(proof["run_id"]==51279871210 and proof["job_id"]==158404656829
+            and result["schema"]=="stoneage.character-npc.wallet117-domain-source.r1"
+            and result["synthetic_actor"] and not result["actual_gold_debit"]
+            and not result["actual_warp"] and not result["quest_unlocked"]
+            and result["local_caps"]==list(CAPS) and len(result["rows"])==321,
+            "wallet117 source domain receipt")
+    balances=[r["balance"] for r in result["rows"]]
+    require(balances==sorted(set(balances)) and set(range(101))<=set(balances)
+            and set(CAPS)<=set(balances),"wallet117 boundary coverage")
+    for r in result["rows"]:
+        terms=wallet_terms(r["balance"],CAPS[-1])
+        require(terms==(r["fee"],tuple(r["target"])) and
+                r["outcome"]==("PRE_WARP_CALL" if not r["balance"] else "PRE_WORK_WRITE"),
+                "wallet117 original balance branch")
+    old=pinned(ROOT/"STONEAGE-MAP-WORLD-ORIGINAL-117-FEE-HANDOFF-CI-20261221.json",
+               "ae1b04a332ea229131cc60b898858ea4558affc9")["result"]
+    require(old["synthetic_work_handoff"] and not old["actual_gold_debit"] and not old["actual_warp"]
+            and all(r["write"]==[29,89,r["fee"]] and r["read"]==[29,89]
+                    and r["debit"]==[29,r["fee"]] for r in old["rows"]),
+            "wallet117 original fee handoff")
+    key=("genout/manmoshall.create",18);arg="genout/wpm_117_6_5"
+    src=indexed(read(next(iter(PINS)))["create_rows"])[key]
+    raw=owner_path(npc,key[0]).read_bytes()
+    arg_hash="1e53e423f6de50cb5065b84b01cba1f589712c2a3cced224b7368df0a1626458"
+    require(digest(raw)=="d09462b9627049b9efb6cb1c05a640c841bd1a15f4e62aceda79efaec41cd40b"
+            and src[4]=="7cd964262a05598ec5e2231ecc83bd08ba0f07daf52066bb81f606c734c233ec"
+            and digest(raw[src[2]:src[3]])==src[4] and src[5]==117 and src[7]==[6,5,6,5]
+            and [arg,"EXACT_SAME_NPC_SUBTREE_PATH",arg_hash] in src[15],
+            "wallet117 original create identity")
+    script=owner_path(npc,arg)
+    require(digest(script.read_bytes())==arg_hash,"wallet117 original argument identity")
+    fields=key_fields(merge_file(script))
+    require(fields.get(b"free")==[b""] and fields.get(b"money")==[b"1"]
+            and fields.get(b"warp")==[b"110,23,27"],"wallet117 original fields")
+    row=warps[key]
+    require(row["indexed"] and (row["floor"],row["x"],row["y"])==SITE
+            and all(target_status(topology,t)=="COORDINATE_IN_BOUNDS_ONLY" for t in (PAID_TARGET,ZERO_TARGET))
+            and len(row["sections"])==1 and not row["sections"][0]["conditions"]
+            and row["sections"][0]["source_has_money"]
+            and row["sections"][0]["targets"]==[(PAID_TARGET,"COORDINATE_IN_BOUNDS_ONLY")]
+            and not any(row.get(k) for k in ("level_route","paid_return_site","multiplier_route")),
+            "wallet117 live identity and two target bounds")
+    row["wallet117_reference"]=True
+    return dict(bound_live_npc_routes=1,original_balance_cases=321,zero_target=ZERO_TARGET,
+                paid_target=PAID_TARGET,original_native_execution_verified=False,new_topology_edges=0)
+
 def bind_multiplier_routes(warps,npc,topology,maxlevel):
     """Only two original multiplier sources with accepted full-domain calculation."""
     from tools.stoneage_map_world_gate_facing_replay import ROOT,pinned
@@ -515,6 +569,7 @@ def audit_simple_frontier(warps,npc,topology,*,maxlevel):
         if row is not None:live[group]+=1
         status=target_status(topology,tuple(target[0]))
         if row is None:disposition="NOT_LIVE_ADMITTED"
+        elif row.get("wallet117_reference") is True:disposition="QUALIFIED_WALLET117_REFERENCE"
         elif row.get("multiplier_route") is not None:disposition="QUALIFIED_MULTIPLIER_REFERENCE"
         elif key!=historical_key:disposition="CORRECTED_ORDINAL_HELD_NOT_EXECUTABLE"
         elif row.get("paid_return_site") is not None:disposition="EXISTING_FIXED_PAID_RETURN"
@@ -604,6 +659,8 @@ def warp_text(row):
         lines.append("")
     if row.get("paid_return_site") is not None:
         lines.append("此人物另有已验付费返回参考按钮，确认后扣除300石币并变更位置；不执行任务或事件。")
+    elif row.get("wallet117_reference") is True:
+        lines.append("此人物另有特殊钱包参考按钮：余额为0去117(225,13)，1–9扣全部，10以上扣90%向下取整去110(23,27)；须确认，不执行任务。")
     elif row.get("multiplier_route") is not None:
         lines.append("此人物另有等级乘数付费参考按钮：等级 × 5 石币，确认并核验余额后变更位置；不执行任务或事件。")
     elif row.get("level_route") is not None:
@@ -615,7 +672,7 @@ def warp_text(row):
         lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")
     return "\n".join(lines)
 
-def show_warp(root,row,*,paid_return=None,level_warp=None,multiplier_warp=None):
+def show_warp(root,row,*,paid_return=None,level_warp=None,multiplier_warp=None,wallet117_warp=None):
     import tkinter as tk
     from tkinter import ttk
     win=tk.Toplevel(root);win.title((row["name"] or "（原名为空）")+" · 原始传送参考");win.transient(root)
@@ -630,6 +687,8 @@ def show_warp(root,row,*,paid_return=None,level_warp=None,multiplier_warp=None):
         ttk.Button(win,text="等级条件传送（参考）",command=level_warp).pack(pady=4)
     if multiplier_warp is not None and row.get("multiplier_route") is not None:
         ttk.Button(win,text="等级 × 5 石币（参考）",command=multiplier_warp).pack(pady=4)
+    if wallet117_warp is not None and row.get("wallet117_reference") is True:
+        ttk.Button(win,text="特殊钱包传送（参考）",command=wallet117_warp).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,text
 
