@@ -1,0 +1,179 @@
+{
+  "schema": "stoneage.character-npc.template-frontier-ci-receipt.r1",
+  "accepted_head": "c5e51a8d7fe63c80ff0de6faa47f8b7acecb5120",
+  "run_id": 51294803266,
+  "job_id": 158454748810,
+  "result": {
+    "classification_counts": {
+      "DUPLICATE_IDENTICAL_PARSED_FIELDS": 30,
+      "EMPTY_ROLE_WITHOUT_DIRECT_CALLBACK": 86
+    },
+    "combat_enabled": false,
+    "native_template_lookup_verified": false,
+    "new_runtime_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "report_bytes": 41627,
+    "report_sha256": "f94104fa903b88cf84dab3e37821dd16b119616dd0ceb48123acd8e601aca657",
+    "schema": "stoneage.character-npc.template-frontier.r1",
+    "source_blocks": 116,
+    "source_template_counts": {
+      "npc_transmigration": 1,
+      "npcgen_mugon": 86,
+      "npcgen_quiz": 22,
+      "transman": 7
+    },
+    "templates": {
+      "npc_transmigration": {
+        "classification": "DUPLICATE_IDENTICAL_PARSED_FIELDS",
+        "variants": [
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "2feb489896df38fa3f1821aaccb5f600d13f800062544b73e71f56a1c7ec5f2d",
+            "functionset": "transmigration",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "777.old/allnpc.template",
+              0
+            ],
+            "parsed_fields_sha256": "41e8240bab8178efcdcaa850caab7b55fc9ba6479597289e7a0ffa7367f02773",
+            "template_graphic_numeric": null,
+            "template_name_present": false
+          },
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "ac9a26db80ed4e66abe2d61c4e7979034dcf23e509f287899112b4e9c878764f",
+            "functionset": "transmigration",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "777/allnpc.template",
+              5
+            ],
+            "parsed_fields_sha256": "41e8240bab8178efcdcaa850caab7b55fc9ba6479597289e7a0ffa7367f02773",
+            "template_graphic_numeric": null,
+            "template_name_present": false
+          },
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "5bf68ffa6916fb9235273bc569be3befe979c7a1fd3ca0ff7833cf64e489bc50",
+            "functionset": "transmigration",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "giiru/event/sikkoku/allnpc.templete",
+              5
+            ],
+            "parsed_fields_sha256": "41e8240bab8178efcdcaa850caab7b55fc9ba6479597289e7a0ffa7367f02773",
+            "template_graphic_numeric": null,
+            "template_name_present": false
+          }
+        ]
+      },
+      "npcgen_mugon": {
+        "classification": "EMPTY_ROLE_WITHOUT_DIRECT_CALLBACK",
+        "variants": [
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "0c5a58d5e31cafd3b58ccc1fa88fee7d1f95d12c0b87b04db9f06fea3b2a4df3",
+            "functionset": null,
+            "functionset_status": "EMPTY",
+            "key": [
+              "genout/npcgen.template",
+              40
+            ],
+            "parsed_fields_sha256": "9375b1525bd8aba56afcaa4302cfac6f653454f185733fb277b8721e955b5309",
+            "template_graphic_numeric": 0,
+            "template_name_present": false
+          }
+        ]
+      },
+      "npcgen_quiz": {
+        "classification": "DUPLICATE_IDENTICAL_PARSED_FIELDS",
+        "variants": [
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "857c9e8de7a02dbb33e58e7d09275c9d4eba1f35f9b905a14ddce5f7e2b1d5da",
+            "functionset": "Quiz",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "777.old/allnpc.templete",
+              3
+            ],
+            "parsed_fields_sha256": "0ed674f0d98e2ea434f49b5515eb7a7f18b56a0ac0e3f0b28f0bd54ad5309a54",
+            "template_graphic_numeric": null,
+            "template_name_present": false
+          },
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "ac9a26db80ed4e66abe2d61c4e7979034dcf23e509f287899112b4e9c878764f",
+            "functionset": "Quiz",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "777/allnpc.template",
+              3
+            ],
+            "parsed_fields_sha256": "0ed674f0d98e2ea434f49b5515eb7a7f18b56a0ac0e3f0b28f0bd54ad5309a54",
+            "template_graphic_numeric": null,
+            "template_name_present": false
+          },
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "0c5a58d5e31cafd3b58ccc1fa88fee7d1f95d12c0b87b04db9f06fea3b2a4df3",
+            "functionset": "Quiz",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "genout/npcgen.template",
+              16
+            ],
+            "parsed_fields_sha256": "0ed674f0d98e2ea434f49b5515eb7a7f18b56a0ac0e3f0b28f0bd54ad5309a54",
+            "template_graphic_numeric": null,
+            "template_name_present": false
+          },
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "5bf68ffa6916fb9235273bc569be3befe979c7a1fd3ca0ff7833cf64e489bc50",
+            "functionset": "Quiz",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "giiru/event/sikkoku/allnpc.templete",
+              3
+            ],
+            "parsed_fields_sha256": "0ed674f0d98e2ea434f49b5515eb7a7f18b56a0ac0e3f0b28f0bd54ad5309a54",
+            "template_graphic_numeric": null,
+            "template_name_present": false
+          }
+        ]
+      },
+      "transman": {
+        "classification": "DUPLICATE_IDENTICAL_PARSED_FIELDS",
+        "variants": [
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "6e047facf0760077fbb44e9e43965d6859164ec3f51c22f19bc4a9fad8cf23f2",
+            "functionset": "TranserMan",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "my/tiancai/transfer.template",
+              0
+            ],
+            "parsed_fields_sha256": "ba44b4f7e4fda3d381c16c6a73bde5d955d08c7a9cee7c887cab66448ae5995e",
+            "template_graphic_numeric": 16130,
+            "template_name_present": false
+          },
+          {
+            "direct_callback_hashes": {},
+            "file_sha256": "6e047facf0760077fbb44e9e43965d6859164ec3f51c22f19bc4a9fad8cf23f2",
+            "functionset": "TranserMan",
+            "functionset_status": "EXPLICIT",
+            "key": [
+              "my/vipshop/transfer.template",
+              0
+            ],
+            "parsed_fields_sha256": "ba44b4f7e4fda3d381c16c6a73bde5d955d08c7a9cee7c887cab66448ae5995e",
+            "template_graphic_numeric": 16130,
+            "template_name_present": false
+          }
+        ]
+      }
+    }
+  }
+}
