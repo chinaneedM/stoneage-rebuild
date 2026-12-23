@@ -1,0 +1,1393 @@
+{
+  "schema": "stoneage.character-npc.generation-new-interactions-ci-receipt.r1",
+  "accepted_head": "a18c2cb939c32a555db4b7cebe66235f40b760ed",
+  "accepted_main": "d323ef8f32c17868fcf69b8be5d0d254e001fd9e",
+  "run_id": 51306734181,
+  "job_id": 158495206185,
+  "result": {
+    "argument_kind_counts": {
+      "EXACT_FILE": 60,
+      "INLINE": 3
+    },
+    "combat_enabled": false,
+    "disposition_counts": {
+      "ExChangeMan/CP950_STRICT": 16,
+      "ItemShop/CP950_STRICT": 1,
+      "NPCEnemy/CP950_STRICT": 7,
+      "SavePoint/CP950_STRICT": 1,
+      "TownPeople/qualified": 31,
+      "WarpMan/CP950_STRICT": 4,
+      "WindowHealer/CP950_STRICT": 3
+    },
+    "new_live_interactions": 0,
+    "original_alternatives": 56,
+    "qualified_texts": 31,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "role_counts": {
+      "ExChangeMan": 16,
+      "ItemShop": 1,
+      "NPCEnemy": 7,
+      "SavePoint": 1,
+      "TownPeople": 31,
+      "WarpMan": 4,
+      "WindowHealer": 3
+    },
+    "rows": [
+      {
+        "argument_bytes": 298,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "100/sb_dpd.arg",
+        "argument_sha256": "d2b5ce8a6a53866ffdf079077fdac02a006932371cbe0c431fb2696cdac79a79",
+        "block_sha256": "81d132412b1d70e3bac518d5adbfb42e743dba630d392920e978bf1611a1b058",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "askbattlemsg4": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "startmsg": 1
+        },
+        "floor": 100,
+        "key": [
+          "100/sb_dpd.create",
+          1
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_bytes": 298,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "100/sb_dpd.arg",
+        "argument_sha256": "d2b5ce8a6a53866ffdf079077fdac02a006932371cbe0c431fb2696cdac79a79",
+        "block_sha256": "27a052ddcaf1c9dfffcb9a526d1b5b46fd269939c92681fba40430405d6e3689",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "askbattlemsg4": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "startmsg": 1
+        },
+        "floor": 100,
+        "key": [
+          "100/sb_dpd.create",
+          2
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_bytes": 277,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "100/sb_nusu1.arg",
+        "argument_sha256": "83cca29b9d9c9d29c64e6f50409acf9da372f8a8d336e5c62e400352bfdb3bdc",
+        "block_sha256": "de7aaaf4514bf4616e5bb13912a4794a4b2742b66f3bd790b894bf0f2aadd6aa",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 10701,
+        "key": [
+          "100/sb_nusu.create",
+          0
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_bytes": 186,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "100/sb_raku.arg",
+        "argument_sha256": "49221f14c31e91ec7a35d0269e95ac055ccfe2894e4b49a9d168763b8293a0d0",
+        "block_sha256": "1ae46d492aa64d34aab665b2f9f48f25df0e3855a09779b6fc35496c1dff9c22",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "alreadymsg": 1,
+          "askbattlemsg1": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "onebattle": 1,
+          "time": 1
+        },
+        "floor": 10603,
+        "key": [
+          "100/sb_raku.create",
+          0
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_bytes": 174,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "200/sb_kinzo.arg",
+        "argument_sha256": "6eac047f73266d73fd09bb9f709ee71ed01198720b16b1614f362cfd312a73be",
+        "block_sha256": "c548785adadd3c407cb2d51013eaf0e39e707293cd7ba8bc0e3abd08eaf15462",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "startmsg": 1
+        },
+        "floor": 200,
+        "key": [
+          "200/sb_kinzo.create",
+          0
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_bytes": 191,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "300/sb_hag.arg",
+        "argument_sha256": "2e9b5f0ef5da9ae75b592d9b13276070f5dba36cab50f3aebb6560ad3e038217",
+        "block_sha256": "3f7aa8543a2bf89063d1547aade4e5123d241a68ce54bae4c36629e4c600ba64",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "time": 1
+        },
+        "floor": 31204,
+        "key": [
+          "300/sb_hag.create",
+          0
+        ],
+        "numeric_fields": 4,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_bytes": 11,
+        "argument_kind": "INLINE",
+        "argument_ref": null,
+        "argument_sha256": "47691f54829ab1b75cd5f5ed55dce9e626c8a1a006f3ab2dea3f8d98e4a1c49e",
+        "block_sha256": "ccb63135b6320c088350186c0b76d8103b6d11feec23ea5b2b7ad328819611a2",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {},
+        "floor": 32014,
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          6
+        ],
+        "numeric_fields": 0,
+        "opaque_tokens": 4,
+        "options": 0,
+        "role": "WindowHealer"
+      },
+      {
+        "argument_bytes": 11,
+        "argument_kind": "INLINE",
+        "argument_ref": null,
+        "argument_sha256": "47691f54829ab1b75cd5f5ed55dce9e626c8a1a006f3ab2dea3f8d98e4a1c49e",
+        "block_sha256": "b9843beb6b940f89f1ae8f2dab67b7896ee7323c9fba98b3ba04794bcef18d7f",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {},
+        "floor": 32007,
+        "key": [
+          "giiru/event/sikkoku/sikkoku.create",
+          7
+        ],
+        "numeric_fields": 0,
+        "opaque_tokens": 4,
+        "options": 0,
+        "role": "WindowHealer"
+      },
+      {
+        "argument_bytes": 866,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/boy04",
+        "argument_sha256": "a945359e2375c513f056178d752b9777ec62214eaade9130f3661f40c0ca4e24",
+        "block_sha256": "c27f167dfcdc0f9966b1c6e892526955c6cace8caf61d4ce0eb84d3ef69525f2",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "EVENT": 2,
+          "EndSetFlg": 1,
+          "EventNo": 2,
+          "GetItem": 1,
+          "GetPet": 1,
+          "ItemFullMsg": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "PetFullMsg": 1,
+          "TYPE": 2,
+          "ThanksMsg1": 1,
+          "ThanksMsg2": 1,
+          "ThanksMsg3": 1,
+          "ThanksMsg4": 1
+        },
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          0
+        ],
+        "numeric_fields": 4,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_17_18",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "038d6d31020a0579f56f108150999a7a4672a5dfb95912154be262e1b5d3da37",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          1
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_17_16",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "acfade5a6ee80860949bffecb86f48c045919dd3e6944d0e6eb94b056d7bda66",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          2
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "62258a57e4ba42639ba9f5be694ff76882b8244bc51d4cc646159ecacbe00067",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          3
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "bc94ba492a15df672a03e878ac775c4ad8b7bc6b98e78cd462a5cd59c21bd1f7",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          4
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "97ef822c91dcc9704be580f7a9ac7de8d8f7ca73b09bc95c6ad433bfe3f6dcde",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          5
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "e0b280bb7e55437d80efd9ebe483716ee225ca4bfd9bb472a377f74f4bacc2fb",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          6
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "dd131d8b895e39f1bc2079fff32db952bad35405338388ac0f2deecc091353ce",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          7
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "330e650243ec5663cad879ea4978099f6ec79086e3a211901191c12df54db262",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          8
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "c07bfac6e79af9652c1adb7b56c852ffa9919b154dc914abdf78335c8ab58f4c",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          9
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "2f155b7394544db6013bb7dd4d8916e77f334d005ad7004b4326d6791f82fbc2",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          10
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "449b3adb76d555888502e23c9d1809f8ee61a80c5b0acdcf1080a5a8c5c413fc",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          11
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "30506ef838af6c7c2cedbc63a833a39bb285287466c145b3657a9f3f45d94b18",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          12
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "d128650d7002f9baca6a08f0335b0b8d26ce4f22ca2cee612b61208351cb036e",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          13
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "803911f08f14d9d86b1ea183a573118ff2d9abc51f9be88ccc37527c57326344",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          14
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "f4a6e72442c69df0b54077dbaba527097450aa3bed5329da16e0d383e42f7ac3",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          15
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "6c8b766f3d4e0293a098105bcb559ad5e069e10f017d638a4b2e2358061cb0d6",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          16
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "34e55339204fd16432cf716bc4a5aa0620daf8e3826649ab367852caae4d4e37",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          17
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "7470c11eb9614f198e33c439290481ecf272f2f1cf667a1ce047e10bc262335b",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          18
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 13,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "9c8339f831213a58ab92c2590024eb8d74868c0acd06acd216c4b88a2ed4ceb1",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          19
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 177,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/boss.arg",
+        "argument_sha256": "783dc96dd201bbede74049d375dbf776d62ab9b5aecc6a2b257e448fdb4f5f3f",
+        "block_sha256": "38ac50bf0a97d49eb7e341038c5611cc5265d6ef6223ade4b36dc0b977b68f4a",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "startmsg": 1,
+          "warpfl": 1,
+          "warpx": 1,
+          "warpy": 1
+        },
+        "floor": 5510,
+        "key": [
+          "poru/boss.create",
+          23
+        ],
+        "numeric_fields": 6,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_bytes": 3913,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/samugiru",
+        "argument_sha256": "90437c0b1e165d441ab677f21d605681bc39ce8f0c417e1c0f2788450455fb7c",
+        "block_sha256": "6a3fd2a0c5e4ed94998642eed857d064c148bfa9733237d58ebf5488c0bae21b",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 5,
+          "DelItem": 5,
+          "EVENT": 10,
+          "EndStopMsg": 5,
+          "EventNo": 10,
+          "GetItem": 5,
+          "ItemFullMsg": 5,
+          "NoStopMsg": 5,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "NpcWarp": 5,
+          "StopMsg": 5,
+          "TYPE": 10,
+          "ThanksMsg": 5
+        },
+        "floor": 5501,
+        "key": [
+          "poru/hero.create",
+          0
+        ],
+        "numeric_fields": 15,
+        "opaque_tokens": 10,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 42,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru_5500_1_18",
+        "argument_sha256": "82292408bd2d8e8d0064b84df3a9c67c1cd1884eb799e8d073bec9d42d682c4f",
+        "block_sha256": "9a19675837bbe8c04180b79a3056b28f24e9ea154441fc8fe062b410862bb31f",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          0
+        ],
+        "options": 2,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 963,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/boy02",
+        "argument_sha256": "d525e36a7a5f526cae9830fe5a91481ea54ed48cdf49eea9b4fe1529d4cbab87",
+        "block_sha256": "9a40ac014719dfef010e9a51a89e809cbf4502916be0d78cfce33efe448ae753",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 4,
+          "EndStopMsg": 1,
+          "EventNo": 4,
+          "NoStopMsg": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 3,
+          "RequestMsg": 1,
+          "StopMsg": 1,
+          "TYPE": 4,
+          "ThanksMsg": 1
+        },
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          1
+        ],
+        "numeric_fields": 4,
+        "opaque_tokens": 4,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 143,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_19_9",
+        "argument_sha256": "84e884f5f5dd9da7a1a3c0af34d1a06c4dc8dd4a83eff77d744c3889838229d3",
+        "block_sha256": "a5f7cf1b2b662c7b210ab4c8820895d4306d53d0e6528dd6b3b4972bb0506b32",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          2
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 146,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_20_10",
+        "argument_sha256": "52bfc711ed1d598ef473da59a7e6ebb0d310817f8c976851e9c3f309af0758cc",
+        "block_sha256": "8c5a666e9b4de600160c407d3d131c864f53f4e808585d209505b7acf3a91a28",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          3
+        ],
+        "options": 2,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 1585,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/boy07",
+        "argument_sha256": "e5db835bbdddc50fe936a4691ceb8e27614eb18c97a3bcf5682cc8192904e875",
+        "block_sha256": "1c4b041041039ac0a43640556e4c1999b6d2fd53d1eaaf11d6930dd4a018eb2e",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "EVENT": 5,
+          "EndStopMsg": 1,
+          "EventNo": 5,
+          "NoStopMsg": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 4,
+          "StopMsg": 1,
+          "TYPE": 5,
+          "ThanksMsg1": 1,
+          "ThanksMsg2": 1
+        },
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          5
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 314,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_32_22",
+        "argument_sha256": "2df9ef8b2ae33c65c216b40372bbe5ce1c1286e43272e7a5dc051f5c9852c095",
+        "block_sha256": "2a90e44afb689d2aeb90699f66f1f46e536edf1275b418acc374ab3e5bc58b10",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          6
+        ],
+        "options": 4,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 102,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_28_13",
+        "argument_sha256": "3ebaed729cc5cf9fbd82868ff5197a99ed3c7df08dd91f094f9c93c3445b8d78",
+        "block_sha256": "dd2ed7dab02a75816de3a17bd3a5fd8e241fe585ff2de261a7a7f97bb00fb46c",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          7
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 47,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_27_12",
+        "argument_sha256": "c233889dab9953b4e2309c558327df9ca44047ad7e52fda2778e2aba6d2b9ddc",
+        "block_sha256": "50cbaa0beb881129134261f47c6339fe03b271388caf089f08b90f4415a7162f",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          8
+        ],
+        "options": 2,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 66,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_22_13",
+        "argument_sha256": "fd2b3e89a0bcb170dbc1e714702872e9b99e5bb5d366b3037edee6a7050d9881",
+        "block_sha256": "1cc429493073b3d73be61c53ff177eb417f381b28ea6eb1e92ca883e6550fb19",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          9
+        ],
+        "options": 2,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 155,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_24_14",
+        "argument_sha256": "882d59d03b61204b030f7371f1e7ab2b3ea41abf62daf432547a534558e9087c",
+        "block_sha256": "8c95c118092876fa9c718f9824f446add8437719b9c93da80dda8a2229d7685f",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          10
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 152,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_23_13",
+        "argument_sha256": "ab83b01cc36eb20b68200a394eaaf7eedfeffcc8de59111584e11356b0e97af4",
+        "block_sha256": "c48495db82e3a70aa031d7306dafae5d9d823689ada2f4b343860f82b3e607d3",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          11
+        ],
+        "options": 4,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 250,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_34_5",
+        "argument_sha256": "165040748773256adde19d51887311f34df59152891f513b4129d4e4c29fb168",
+        "block_sha256": "c964eaf924038907c7f43243f934854ca6ad1bd113e9b383b7b126827031df75",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          13
+        ],
+        "options": 6,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 145,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/poru5500_18_20",
+        "argument_sha256": "91ca9efc7860939893c1fb35a531d9f2128b184e37125a9d978bd3119138ea72",
+        "block_sha256": "a0afa6186f53127da871a6e39e5891f2b02302f37a2202e5ec53663ae2a5a9d7",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          16
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 450,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/ss_5500_35_14",
+        "argument_sha256": "40db0604fc1076c19e2dc19af3545e10e351ec26f41810b12d4856a3d173ef4d",
+        "block_sha256": "ec762e551747fc96ddb436144cc324f3cfa744f1baed5593214fcdf1a5d8e7f3",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "LimitItemNo": 1,
+          "buy_msg": 1,
+          "hint_msg": 1,
+          "itemfull_msg": 1,
+          "main_msg": 1,
+          "other_msg": 1,
+          "realy_msg": 1,
+          "sell_main": 1,
+          "sell_msg": 1,
+          "sell_rate": 1,
+          "sellonly_msg": 1,
+          "special_rate": 1,
+          "stone_msg": 1
+        },
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          17
+        ],
+        "numeric_fields": 0,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ItemShop"
+      },
+      {
+        "argument_bytes": 524,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/boy",
+        "argument_sha256": "79d4670d283d37c5295286651890bc0eb5eebaccbbbcc0179b1ab058e79b9940",
+        "block_sha256": "5b745c8f23b232b19d940165db9386fe695c711a1777f762369e4ba91c5f23a9",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 4,
+          "EventNo": 4,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 4,
+          "TYPE": 4
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          19
+        ],
+        "numeric_fields": 4,
+        "opaque_tokens": 4,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 663,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/boy03",
+        "argument_sha256": "31e094da251d7dc387a450b583a4e2f9c5db6cf98cb03bf987ece57960a2d281",
+        "block_sha256": "57d94414621076688c5b943fafd1e1c6beb90017a706d84df8ed43c92c7d900a",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 5,
+          "EventNo": 5,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "TYPE": 5
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          23
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 355,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/boy06",
+        "argument_sha256": "d83b52da31778965d1ec04ca85a94395bceb724251bb4349cd39fe556080f0a8",
+        "block_sha256": "507bcd95fc64adcda8d34dcef9c15ad6e805af0b3550993b52d6dd7f9e28ed93",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 2,
+          "EventNo": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 2,
+          "TYPE": 2
+        },
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          25
+        ],
+        "numeric_fields": 2,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 161,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/wpm_5510_16_50",
+        "argument_sha256": "89fa59b93ecd6d4037caeec166b84baac3ded62deb1c98f9a5bbe36996a1143b",
+        "block_sha256": "b61d2970f03a6abd93cb9a7a096b2494c524070fbf64e1690503a9c5bb0a65ea",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "TYPE": 1
+        },
+        "floor": 5510,
+        "key": [
+          "poru/poru01.create",
+          27
+        ],
+        "numeric_fields": 1,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 748,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/samugiru01",
+        "argument_sha256": "1f8e1c4552cc745a2777d3e24e62f8e5edd2cff7ea1f8566bbb6924c9c6086cd",
+        "block_sha256": "0b93d373c75b085da2832c589441da9b1fd9e5770bc39d21b6c8a9ccfc214837",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 5,
+          "EventNo": 5,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "TYPE": 5
+        },
+        "floor": 5511,
+        "key": [
+          "poru/poru01.create",
+          29
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 11,
+        "argument_kind": "INLINE",
+        "argument_ref": null,
+        "argument_sha256": "47691f54829ab1b75cd5f5ed55dce9e626c8a1a006f3ab2dea3f8d98e4a1c49e",
+        "block_sha256": "f7a5900a5b10cc29b816d49b681a160df7f06c6387501fab8788c3605ca8e101",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {},
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          30
+        ],
+        "numeric_fields": 0,
+        "opaque_tokens": 4,
+        "options": 0,
+        "role": "WindowHealer"
+      },
+      {
+        "argument_bytes": 2387,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/team01",
+        "argument_sha256": "110f3bc1c364c22dde1c4f223b47efd68baca7405289777e81334ca4b9609ec7",
+        "block_sha256": "f4596cb570fe27ebc4791c8afe374fa88c87ebb7fd33486877933f302ed1c368",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "DelPet": 1,
+          "EVENT": 9,
+          "EndSetFlg": 1,
+          "EventNo": 9,
+          "GetItem": 4,
+          "ItemFullMsg": 4,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 7,
+          "RequestMsg": 1,
+          "TYPE": 9,
+          "ThanksMsg": 1,
+          "ThanksMsg1": 1,
+          "ThanksMsg2": 1
+        },
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          1
+        ],
+        "numeric_fields": 15,
+        "opaque_tokens": 9,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 1810,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/team02",
+        "argument_sha256": "4e191900895ca2b9968bd57eca40a491c6c67c93639bb7ece90107bef21e2a8d",
+        "block_sha256": "0f1344e844e7491f77c9296d57261a9f4add668a992b31754ec99060b25f828a",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "DelPet": 1,
+          "EVENT": 7,
+          "EndSetFlg": 1,
+          "EventNo": 7,
+          "GetItem": 2,
+          "ItemFullMsg": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "RequestMsg": 1,
+          "TYPE": 7,
+          "ThanksMsg": 2
+        },
+        "floor": 5537,
+        "key": [
+          "poru/poru02.create",
+          2
+        ],
+        "numeric_fields": 11,
+        "opaque_tokens": 7,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 1947,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/team03",
+        "argument_sha256": "9d9d8714cf8c9b86f22df3e626398bf0912e05dbcc6849ef46f4913d36af25c7",
+        "block_sha256": "adac745d046ee28d353a5a9647288953524cda43ff5893e6a21f650964f5b068",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "DelPet": 1,
+          "EVENT": 7,
+          "EndSetFlg": 1,
+          "EventNo": 7,
+          "GetItem": 2,
+          "GetPet": 1,
+          "ItemFullMsg": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "PetFullMsg": 1,
+          "RequestMsg": 1,
+          "TYPE": 7,
+          "ThanksMsg": 2
+        },
+        "floor": 5535,
+        "key": [
+          "poru/poru02.create",
+          3
+        ],
+        "numeric_fields": 12,
+        "opaque_tokens": 7,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 1026,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/mary02",
+        "argument_sha256": "2771e4bce2b83e0db1b60245eb2d53ae226bebb8074fc648c33b137e25552bda",
+        "block_sha256": "907bff4a91c64149261f0f0224b6fe8eff26c5deea3c0c6edeacbec83d9a2c85",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 2,
+          "EVENT": 4,
+          "EventNo": 4,
+          "GetItem": 2,
+          "ItemFullMsg": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 2,
+          "NpcWarp": 2,
+          "TYPE": 4,
+          "ThanksMsg": 2
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru02.create",
+          6
+        ],
+        "numeric_fields": 6,
+        "opaque_tokens": 4,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 413,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/mary09",
+        "argument_sha256": "f5d8e536b96c7b921e1e2203e64ff68b5fa878d28aa7ce67bd981a6faa08d75a",
+        "block_sha256": "89a3cb24cab54548ca5c5818e5353c88881dbb95327d4f471944e3e099b03c6e",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "EVENT": 2,
+          "EventNo": 2,
+          "GetStone": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "StoneFullMsg": 1,
+          "TYPE": 2,
+          "ThanksMsg": 1
+        },
+        "floor": 5542,
+        "key": [
+          "poru/poru02.create",
+          13
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 1454,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/mary14",
+        "argument_sha256": "ca99f0e24e6490781cfce163b8cb27f91fa8d8cb90dedf50688a4f7ee7f2d8ba",
+        "block_sha256": "29251a02aa595e494a75ce1a94b3f958ca5b21e0c3a98e556ad86d5a8751a0c3",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 9,
+          "EventNo": 9,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 9,
+          "TYPE": 9
+        },
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          17
+        ],
+        "numeric_fields": 9,
+        "opaque_tokens": 9,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 858,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/mary15",
+        "argument_sha256": "740ffacaea663243e7e736981fc51feeb3a2fea9f1c2c4c4e4d7df3ba08dcde1",
+        "block_sha256": "d5080f93447e37974cc424f2881c9649bef6091a1d8d47b58861df1a9b570a52",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 6,
+          "EventNo": 6,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 6,
+          "TYPE": 6
+        },
+        "floor": 5535,
+        "key": [
+          "poru/poru02.create",
+          18
+        ],
+        "numeric_fields": 6,
+        "opaque_tokens": 6,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_bytes": 134,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/samugiru03",
+        "argument_sha256": "85c705d5bbd1f6f2697d0990525d539ddedb01eff76e5a0e45bd98afb57d851d",
+        "block_sha256": "40ceb45ad4da7f1928b58e34740874d9edc823de9bbfe1963b32ac22703b683a",
+        "disposition": "qualified",
+        "floor": 1000,
+        "key": [
+          "poru/samugiru01.create",
+          2
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_bytes": 251,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "poru/sp_5500_35_19",
+        "argument_sha256": "f2ae42c6e29efd1a70bd15e4c87ad738b88d37b69ec2feb76ea22551995a6948",
+        "block_sha256": "cf9bae2ac3818730a08fc8f0152e122a6f045176e7e7d5538f6e2f250ed3656d",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "Born": 1,
+          "GetItem": 1,
+          "ID": 1,
+          "NomalMsg": 1,
+          "OkMsg": 1,
+          "RealyMsg": 1,
+          "RequestMsg": 1
+        },
+        "floor": 5500,
+        "key": [
+          "poru/save.create",
+          0
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "SavePoint"
+      },
+      {
+        "argument_bytes": 1923,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "sa60/newbie/worksell_1014.conf",
+        "argument_sha256": "d5139cb534128f4c4eb5551cd0bd3d4660a09b54a81a48911440b8d68fcea69b",
+        "block_sha256": "4503f4499ebaed5b0ed82e4abf09dcbbf6ddfa1a507db29de377e3cc1c03c932",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AddExps": 3,
+          "AddGold": 3,
+          "DelItem": 2,
+          "FREE": 7,
+          "FreeMsg": 6,
+          "NomalMsg": 1
+        },
+        "floor": 1011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          1
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 15,
+        "options": 0,
+        "role": "WarpMan"
+      },
+      {
+        "argument_bytes": 1885,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "sa60/newbie/worksell_2014.conf",
+        "argument_sha256": "d9ad7e5f15a448238f9d7eec1339adee6cc8fbfb60525ab2f221d10d99d3f522",
+        "block_sha256": "31d7e85474e9d118658b9bd4ea51d8c270f0378dbdb945bd394e5dcac81ef888",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AddExps": 3,
+          "AddGold": 3,
+          "DelItem": 2,
+          "FREE": 7,
+          "FreeMsg": 6,
+          "NomalMsg": 1
+        },
+        "floor": 2011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          3
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 15,
+        "options": 0,
+        "role": "WarpMan"
+      },
+      {
+        "argument_bytes": 1899,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "sa60/newbie/worksell_3014.conf",
+        "argument_sha256": "eda96a3d8ce3d02e6235edf2425746aa8ddec3ce64ac72fde8351abab64410a0",
+        "block_sha256": "b122044c1e6b30d6b8e6f00d6e17c8958803890679619a852f5a5a69981d8831",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AddExps": 3,
+          "AddGold": 3,
+          "DelItem": 2,
+          "FREE": 7,
+          "FreeMsg": 6,
+          "NomalMsg": 1
+        },
+        "floor": 3011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          5
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 15,
+        "options": 0,
+        "role": "WarpMan"
+      },
+      {
+        "argument_bytes": 1937,
+        "argument_kind": "EXACT_FILE",
+        "argument_ref": "sa60/newbie/worksell_4014.conf",
+        "argument_sha256": "6ac7689410fa7af8ca75a1a25997217214fa32cb3861f00ccb90ec98c3c8298e",
+        "block_sha256": "6b03017d590b94993565187e90b5358d240818fd1b43f3af565255701e5d9019",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AddExps": 3,
+          "AddGold": 3,
+          "DelItem": 2,
+          "FREE": 7,
+          "FreeMsg": 6,
+          "NomalMsg": 1
+        },
+        "floor": 4011,
+        "key": [
+          "sa60/newbie/newbie2.create",
+          7
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 15,
+        "options": 0,
+        "role": "WarpMan"
+      }
+    ],
+    "schema": "stoneage.character-npc.generation-new-interactions.r1",
+    "source_rows": 63
+  }
+}

@@ -41,7 +41,7 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reus
             and type(generation_visuals) is int and generation_visuals in (0,54,117)
             and len(admitted)==1742+additional_roles+reused_villages+generation_visuals,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
-    require(type(direct_count) is int and direct_count in (0,34) and type(generation_texts) is int and generation_texts in (0,9)
+    require(type(direct_count) is int and direct_count in (0,34) and type(generation_texts) is int and generation_texts in (0,9,40)
             and generation_texts<=generation_visuals and len(text_keys)==511+direct_count+reused_villages+generation_texts,
             "exact live text scope")
     seen=set(text_keys)
@@ -124,12 +124,17 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     new_keys=set(new_rows)
     require(new_keys==set(new_objects)|set(new_reused) and not new_keys&(admitted|set(new_roles)|set(reused)|generation_keys|set(text_candidates))
             and all(not new_keys&set(items) for items in groups.values()),"disjoint expanded visual-only scope")
+    from tools.stoneage_character_npc_generation_new_interactions import bind_new_generation_texts
+    new_texts,new_text_summary=bind_new_generation_texts(npc,list(new_rows.values()))
+    require(set(new_texts)<=new_keys and not set(new_texts)&set(text_candidates),"disjoint expanded dialogue keys")
+    text_candidates={**text_candidates,**new_texts}
     generation_keys|=new_keys
     generation_rows={**generation_rows,**new_rows}
     generation_new={**generation_new,**new_objects}
     generation_reused={**generation_reused,**new_reused}
     summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys,text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9)
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts))
+    summary["generation_new_text_source"]=new_text_summary
     summary["generation_new_visual_source"]=new_summary
     summary["generation_text_source"]=generation_text_summary
     # Atomic publication after complete validation; failed loaders cannot leave
@@ -309,8 +314,10 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         denied+=1
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
-            require(actual=={**COUNTS,"services":290,"texts":556} and denied==3502 and held==15 and bound==1823+(63 if pack.generation_graphics is not None else 0)
-                    and visual_only==72+(63 if pack.generation_graphics is not None else 0) and generation_denied==len(pack.generation_visual_keys) and registry.objects==before,"joint source interaction partition")
+            expanded=pack.generation_graphics is not None
+            require(actual=={**COUNTS,"services":290,"texts":556+(31 if expanded else 0)}
+                    and denied==3502+(62 if expanded else 0) and held==15 and bound==1823+(63 if expanded else 0)
+                    and visual_only==72+(32 if expanded else 0) and generation_denied==len(pack.generation_visual_keys) and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -1037,7 +1044,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
-                    actual_canvas_registered_tags=1751,removed_or_same_cell_rejections=denied,
+                    actual_canvas_registered_tags=1751+(31 if pack.generation_graphics is not None else 0),removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     generation_removed_visual_rejections=generation_denied,
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,

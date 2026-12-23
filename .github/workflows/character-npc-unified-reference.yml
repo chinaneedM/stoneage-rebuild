@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_character_npc_unified_reference.py'
+      - 'tools/stoneage_character_npc_generation_new_interactions.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-NEW-INTERACTIONS-CI-20261223.json'
       - 'tools/stoneage_character_npc_generation_new_unified.py'
       - 'tests/test_stoneage_character_npc_generation_new_unified.py'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-NEW-VISUAL-CI-20261223.json'
