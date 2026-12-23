@@ -1,0 +1,669 @@
+{
+  "schema": "stoneage.character-npc.transport-source-ci-receipt.r1",
+  "accepted_head": "ee3a8c05e84cbbb2cc4e13394ea9a5b0e3be99fc",
+  "run_id": 51336768265,
+  "job_id": 158597554205,
+  "result": {
+    "combat_enabled": false,
+    "fixed_transport_rows": 12,
+    "native_random_generation_verified": false,
+    "native_transport_execution_verified": false,
+    "new_runtime_admissions": 0,
+    "parse_counts": {
+      "CP950_STRICT": 12,
+      "ENCODING_HELD": 1
+    },
+    "quest_unlocked": false,
+    "random_region_rows": 1,
+    "raw_assets_published": false,
+    "role_counts": {
+      "Airplane": 5,
+      "Bus": 7,
+      "ExChangeMan": 1
+    },
+    "rows": [
+      {
+        "argument_bytes": 583,
+        "argument_ref": "chatroom/airplane.arg",
+        "argument_sha256": "6f433c230b7831ae3e479f5906a27be001a7a3676b4c6f1ff1fef5b696aab742",
+        "birth_rect": [
+          105,
+          87,
+          105,
+          87
+        ],
+        "block_sha256": "b58b8d450c96e56fbb6c054ba94e2fa9079550895899035679354ea4c4b30f45",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 2000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          0
+        ],
+        "nonempty_lines": 14,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Airplane",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/airplane.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 593,
+        "argument_ref": "chatroom/airplane2.arg",
+        "argument_sha256": "c476f4196dd6aea0383b6c35c37af829385a65d06418ae2e2713afc660029b88",
+        "birth_rect": [
+          92,
+          72,
+          92,
+          72
+        ],
+        "block_sha256": "40f29c6c838f8e45db9110f4d021d6248d4107415a8b0e927a221cec4e57ae48",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 4000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          1
+        ],
+        "nonempty_lines": 14,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Airplane",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/airplane.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 605,
+        "argument_ref": "chatroom/airplane3.arg",
+        "argument_sha256": "37f05434f802c3aff6d6491d339b5bcfda8bed1915ab0c9697d09208cd950f49",
+        "birth_rect": [
+          43,
+          37,
+          43,
+          37
+        ],
+        "block_sha256": "2000ef73f22c7f73cc36505e935c28e587b3f78b5ff66d89d9f0d4e279f73e3e",
+        "direction": 2,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 5100,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          2
+        ],
+        "nonempty_lines": 14,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Airplane",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/airplane.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 607,
+        "argument_ref": "chatroom/airplane5.arg",
+        "argument_sha256": "2d637cc0cf0b7189045d1165eeb74fdf52968644b2c8e2de53e8cca5e266d3d1",
+        "birth_rect": [
+          43,
+          59,
+          43,
+          59
+        ],
+        "block_sha256": "d7712fea513fa746ae290d62d83e7a94792e8aff86d09526a391a9a41661ca3d",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "pickupitem": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 5000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          3
+        ],
+        "nonempty_lines": 15,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "pickupitem": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Airplane",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/airplane.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 611,
+        "argument_ref": "chatroom/airplane4.arg",
+        "argument_sha256": "85090c5f032b7aefc0b54875f22474d1ab0318a4692b3b39869f7d23bce94470",
+        "birth_rect": [
+          45,
+          60,
+          45,
+          60
+        ],
+        "block_sha256": "4a586fbcaded60c846402365106e5ae1abfc56d201a309877080b7af1d20f15e",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "pickupitem": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 5000,
+        "graphic": 100259,
+        "key": [
+          "chatroom/airplane.create",
+          4
+        ],
+        "nonempty_lines": 15,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "oneway": 1,
+          "pickupitem": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Airplane",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/airplane.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 988,
+        "argument_ref": "chatroom/bus.arg",
+        "argument_sha256": "13ec83e0c95168f45f4590866cb3e0ee520dc1b54c9fe9fbd15d6168ea0c86d0",
+        "birth_rect": [
+          627,
+          485,
+          627,
+          485
+        ],
+        "block_sha256": "bd19ab44ab4ddb47b05dead644f68e49822ae3dacf4ba9738ccc9ae947f5b207",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 100,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          0
+        ],
+        "nonempty_lines": 15,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Bus",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/bus.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 525,
+        "argument_ref": "chatroom/bus3.arg",
+        "argument_sha256": "ba31fef92a4d16a9631fc68fd7563b82b4b829555f3c06ecb1d3e135cff959bf",
+        "birth_rect": [
+          631,
+          485,
+          631,
+          485
+        ],
+        "block_sha256": "8cd8b45fa7f2fde48eb05bd8e4412161d8a062c879a8dbc28780017319c32caf",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 100,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          1
+        ],
+        "nonempty_lines": 14,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Bus",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/bus.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 565,
+        "argument_ref": "chatroom/bus4.arg",
+        "argument_sha256": "917a36992d9c45d6b70547dc23396bbf5f65448c558853ea10f64f17c159bf56",
+        "birth_rect": [
+          120,
+          654,
+          120,
+          654
+        ],
+        "block_sha256": "2f6f79fafc632a5977c46dea9d23fd032beed73678fa426bc5ecf4d55aa46e27",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 100,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          2
+        ],
+        "nonempty_lines": 14,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Bus",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/bus.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 824,
+        "argument_ref": "chatroom/bus2.arg",
+        "argument_sha256": "febf184fb8674de6ee8a677b7815a0e10442c207a6e8604c80049a9cd9b22481",
+        "birth_rect": [
+          566,
+          386,
+          566,
+          386
+        ],
+        "block_sha256": "c4a582d7f7b0dfb4a68be24e92035af891ce6f62cfa0ee037a1013eea01e5eed",
+        "direction": 6,
+        "field_counts": {},
+        "floor": 200,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          3
+        ],
+        "nonempty_lines": 0,
+        "numeric_field_counts": {},
+        "opaque_tokens": 0,
+        "parse_status": "ENCODING_HELD",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Bus",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/bus.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 900,
+        "argument_ref": "chatroom/bus5.arg",
+        "argument_sha256": "59d0973ca5801b0ba4bbafe6d10ab5479e536db8cdd44f7b3fa59e2c67740500",
+        "birth_rect": [
+          566,
+          389,
+          566,
+          389
+        ],
+        "block_sha256": "588839939cbf61d74c4afaa0717a911efa7f8e3ebb89d4030876afc897ff6c15",
+        "direction": 6,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 200,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          4
+        ],
+        "nonempty_lines": 15,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Bus",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/bus.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 1328,
+        "argument_ref": "chatroom/bus6.arg",
+        "argument_sha256": "1acc8bf412bcc3df565cf2a1015804c96a46eac344130eeb5da52c53ef180308",
+        "birth_rect": [
+          311,
+          602,
+          311,
+          602
+        ],
+        "block_sha256": "60981f3db2f740afb91b347ae2f7b10ceabce92d628f8ea9c7638f63108dd6fb",
+        "direction": 4,
+        "field_counts": {
+          "denieditem": 1,
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "waittime": 1
+        },
+        "floor": 200,
+        "graphic": 100355,
+        "key": [
+          "chatroom/bus.create",
+          5
+        ],
+        "nonempty_lines": 15,
+        "numeric_field_counts": {
+          "denieditem": 1,
+          "needstone": 1,
+          "routenum": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Bus",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/bus.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 452,
+        "argument_ref": "giiru/banam.arg",
+        "argument_sha256": "e75eeefb6d90663c2b2e7a73ddbd49d587e89ccc26cd9b717d780aff7e735ee3",
+        "birth_rect": [
+          394,
+          340,
+          394,
+          340
+        ],
+        "block_sha256": "7e0f9dea4b1486e512d7bf724b4521844c534b9e5ef86f85f3dbda8b51d559fd",
+        "direction": 6,
+        "field_counts": {
+          "msg_denieditem": 1,
+          "msg_end": 1,
+          "msg_gettingon": 1,
+          "msg_notparty": 1,
+          "msg_overparty": 1,
+          "msg_start": 1,
+          "msg_stone": 1,
+          "needstone": 1,
+          "routename1": 1,
+          "routenum": 1,
+          "routeto1": 1,
+          "seflg": 1,
+          "waittime": 1
+        },
+        "floor": 300,
+        "graphic": 100461,
+        "key": [
+          "giiru/event/sink/sink.create",
+          0
+        ],
+        "nonempty_lines": 13,
+        "numeric_field_counts": {
+          "needstone": 1,
+          "routenum": 1,
+          "seflg": 1,
+          "waittime": 1
+        },
+        "opaque_tokens": 0,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 1,
+        "role": "Bus",
+        "template_ordinal": 0,
+        "template_ref": "chatroom/bus.template",
+        "time_status": "MISSING"
+      },
+      {
+        "argument_bytes": 3451,
+        "argument_ref": "seimu/event/event02_1",
+        "argument_sha256": "63712fde0c36778b6b65af560a4c396ce8a04877243a05da41f63dd0359b8c34",
+        "birth_rect": [
+          230,
+          180,
+          525,
+          200
+        ],
+        "block_sha256": "9b745670a7bd8fd849d0a84daace3ec50fd08b032cc3b62a54ba536338a27197",
+        "direction": 4,
+        "field_counts": {
+          "AcceptMsg": 5,
+          "AcceptMsg2": 1,
+          "DelItem": 2,
+          "DelPet": 4,
+          "EVENT": 8,
+          "EndSetFlg": 1,
+          "EndStopMsg": 2,
+          "EventNo": 8,
+          "GetItem": 2,
+          "GetPet": 2,
+          "ItemFullMsg": 2,
+          "NoStopMsg": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 2,
+          "PetFullMsg": 2,
+          "RequestMsg": 1,
+          "RequestMsg2": 1,
+          "StopMsg": 2,
+          "TYPE": 8,
+          "ThanksMsg": 6
+        },
+        "floor": 100,
+        "graphic": 16033,
+        "key": [
+          "seimu/event/event02_n.create",
+          0
+        ],
+        "nonempty_lines": 70,
+        "numeric_field_counts": {
+          "DelItem": 2,
+          "EndSetFlg": 1,
+          "EventNo": 8,
+          "GetItem": 2,
+          "GetPet": 2
+        },
+        "opaque_tokens": 8,
+        "parse_status": "CP950_STRICT",
+        "pipe_count": 0,
+        "region_extent": 6216,
+        "role": "ExChangeMan",
+        "template_ordinal": 0,
+        "template_ref": "jaruga/event/event.template",
+        "time_status": "ZERO"
+      }
+    ],
+    "schema": "stoneage.character-npc.transport-source.r1",
+    "source_rows": 13
+  }
+}

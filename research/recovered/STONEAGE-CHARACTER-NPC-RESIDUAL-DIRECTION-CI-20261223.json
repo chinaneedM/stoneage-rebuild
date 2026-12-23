@@ -1,0 +1,370 @@
+{
+  "schema": "stoneage.character-npc.residual-direction-ci-receipt.r1",
+  "accepted_head": "322b0af928c5f5c3c82b417884a833a2ed1e990b",
+  "run_id": 51334278692,
+  "job_id": 158589086743,
+  "result": {
+    "combat_enabled": false,
+    "direction_rows": [
+      {
+        "direction": 8,
+        "field_status": "PRESENT",
+        "floor": 500,
+        "graphic": 100401,
+        "key": [
+          "genout/500npc_m.create",
+          19
+        ],
+        "occurrences": [
+          {
+            "bytes": 1,
+            "complete_integer": true,
+            "cp950_decoded": true,
+            "numeric_prefix": 8,
+            "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+          }
+        ]
+      },
+      {
+        "direction": 8,
+        "field_status": "PRESENT",
+        "floor": 500,
+        "graphic": 100406,
+        "key": [
+          "genout/500npc_m.create",
+          36
+        ],
+        "occurrences": [
+          {
+            "bytes": 1,
+            "complete_integer": true,
+            "cp950_decoded": true,
+            "numeric_prefix": 8,
+            "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+          }
+        ]
+      },
+      {
+        "direction": null,
+        "field_status": "PRESENT",
+        "floor": 31702,
+        "graphic": 10062,
+        "key": [
+          "genout/ev28.create",
+          8
+        ],
+        "occurrences": [
+          {
+            "bytes": 5,
+            "complete_integer": false,
+            "cp950_decoded": true,
+            "numeric_prefix": 6,
+            "sha256": "aa31cc2825a82f35f5d63638b49425ade05be0dd95d7685352e75d9549bad15e"
+          }
+        ]
+      },
+      {
+        "direction": null,
+        "field_status": "PRESENT",
+        "floor": 31702,
+        "graphic": 10062,
+        "key": [
+          "genout/ev28.create",
+          10
+        ],
+        "occurrences": [
+          {
+            "bytes": 5,
+            "complete_integer": false,
+            "cp950_decoded": true,
+            "numeric_prefix": 6,
+            "sha256": "aa31cc2825a82f35f5d63638b49425ade05be0dd95d7685352e75d9549bad15e"
+          }
+        ]
+      },
+      {
+        "direction": null,
+        "field_status": "PRESENT",
+        "floor": 31703,
+        "graphic": 10063,
+        "key": [
+          "genout/ev28.create",
+          17
+        ],
+        "occurrences": [
+          {
+            "bytes": 23,
+            "complete_integer": false,
+            "cp950_decoded": true,
+            "numeric_prefix": 4,
+            "sha256": "50c69eabbf0fbf82bf04931413777ba187cddd3af28d391dd20e44ada9910134"
+          }
+        ]
+      },
+      {
+        "direction": 46,
+        "field_status": "PRESENT",
+        "floor": 21009,
+        "graphic": 10063,
+        "key": [
+          "genout/ruri.create",
+          53
+        ],
+        "occurrences": [
+          {
+            "bytes": 2,
+            "complete_integer": true,
+            "cp950_decoded": true,
+            "numeric_prefix": 46,
+            "sha256": "25fc0e7096fc653718202dc30b0c580b8ab87eac11a700cba03a7c021bc35b0c"
+          }
+        ]
+      },
+      {
+        "direction": null,
+        "field_status": "PRESENT",
+        "floor": 3000,
+        "graphic": 10062,
+        "key": [
+          "genout/shop_m2.create",
+          52
+        ],
+        "occurrences": [
+          {
+            "bytes": 12,
+            "complete_integer": false,
+            "cp950_decoded": true,
+            "numeric_prefix": null,
+            "sha256": "ebe36cca0daaf26b96a2750caac26740880f3e65bca5e9a0e3d809e0334cdf74"
+          }
+        ]
+      },
+      {
+        "direction": 8,
+        "field_status": "PRESENT",
+        "floor": 5533,
+        "graphic": 100406,
+        "key": [
+          "poru/poru02.create",
+          9
+        ],
+        "occurrences": [
+          {
+            "bytes": 1,
+            "complete_integer": true,
+            "cp950_decoded": true,
+            "numeric_prefix": 8,
+            "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+          }
+        ]
+      }
+    ],
+    "native_direction_behavior_verified": false,
+    "new_runtime_admissions": 0,
+    "normalized_directions": 0,
+    "overlap_cells": [
+      {
+        "cell": [
+          1040,
+          23,
+          20
+        ],
+        "source_keys": [
+          [
+            "family/rider.create",
+            0
+          ],
+          [
+            "sa60/rider.create",
+            0
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1300,
+          37,
+          26
+        ],
+        "source_keys": [
+          [
+            "genout/1300npc_m.create",
+            4
+          ],
+          [
+            "genout/1300npc_m.create",
+            6
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1300,
+          70,
+          51
+        ],
+        "source_keys": [
+          [
+            "extra/event/marju.create",
+            0
+          ],
+          [
+            "genout/1300npc_m.create",
+            1
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1302,
+          12,
+          15
+        ],
+        "source_keys": [
+          [
+            "genout/shop_m.create",
+            106
+          ],
+          [
+            "genout/shop_m2.create",
+            118
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1402,
+          14,
+          13
+        ],
+        "source_keys": [
+          [
+            "genout/shop_m.create",
+            107
+          ],
+          [
+            "genout/shop_m2.create",
+            120
+          ]
+        ]
+      },
+      {
+        "cell": [
+          2000,
+          87,
+          78
+        ],
+        "source_keys": [
+          [
+            "chatroom/chatroom.create",
+            10
+          ],
+          [
+            "genout/shop_m.create",
+            95
+          ]
+        ]
+      },
+      {
+        "cell": [
+          3000,
+          95,
+          86
+        ],
+        "source_keys": [
+          [
+            "chatroom/chatroom.create",
+            11
+          ],
+          [
+            "genout/shop_m2.create",
+            16
+          ]
+        ]
+      },
+      {
+        "cell": [
+          3008,
+          19,
+          13
+        ],
+        "source_keys": [
+          [
+            "genout/shop_m2.create",
+            17
+          ],
+          [
+            "genout/shop_m2.create",
+            26
+          ]
+        ]
+      },
+      {
+        "cell": [
+          5533,
+          34,
+          47
+        ],
+        "source_keys": [
+          [
+            "genout/500npc_m.create",
+            32
+          ],
+          [
+            "genout/500npc_m.create",
+            33
+          ]
+        ]
+      },
+      {
+        "cell": [
+          11107,
+          44,
+          37
+        ],
+        "source_keys": [
+          [
+            "genout/shop_event.create",
+            10
+          ],
+          [
+            "genout/shop_event.create",
+            13
+          ]
+        ]
+      }
+    ],
+    "overlap_precedence_verified": false,
+    "overlap_source_rows": 20,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "raw_direction_counts": {
+      "8": 3,
+      "46": 1,
+      "None": 4
+    },
+    "report_bytes": 35737,
+    "report_sha256": "1f147bd170159b5d81f7e86822f510571d1708952ad3c419dc7aa8ad63a3c809",
+    "schema": "stoneage.character-npc.residual-direction.r1",
+    "trace_summary": {
+      "_NPC_generateLoop": {
+        "entry": 4759120,
+        "instruction_count": 679,
+        "symbol": "_NPC_generateLoop",
+        "trace_sha256": "7690a7d9d09110365a87a985d2d7db8f5254506575b42cccc98b3693e4ff26ab"
+      },
+      "_NPC_readNPCCreateFiles": {
+        "entry": 4767664,
+        "instruction_count": 1036,
+        "symbol": "_NPC_readNPCCreateFiles",
+        "trace_sha256": "f8698b65128b4ae0ae3b74ab81308837bfdc04a10871e1a08d91ded13fd33c33"
+      },
+      "_NPC_setDefaultNPCCreate": {
+        "entry": 4767248,
+        "instruction_count": 45,
+        "symbol": "_NPC_setDefaultNPCCreate",
+        "trace_sha256": "03f7aa225ff3aa341f59e9b822dde71c077e8f7bbd655476b9195eba1bb5077d"
+      }
+    }
+  }
+}
