@@ -50,13 +50,25 @@ def source_rows(npc,spawn):
         raw,blocks=cache[ref];entries=blocks[ordinal]
         require(digest(raw[s[2]:s[3]])==s[4]==row["block_sha256"],"exact original source block")
         status,value=scalar_shape(entries,b"time");cap_status,cap=scalar_shape(entries,b"createnum")
-        require(status!="DUPLICATE" and cap_status!="DUPLICATE" and value==row["respawn_time"]
-                and cap==row["population_cap"],"exact raw numeric source correspondence")
+        # The retained spawn audit used dict(entries): preserve its final
+        # occurrence projection without erasing duplicate source fields.
+        fields=dict(entries)
+        def final_int(field):
+            try:return int(fields[field])
+            except (KeyError,ValueError):return None
+        projected_time=final_int(b"time");projected_cap=final_int(b"createnum")
+        require(projected_time==row["respawn_time"] and projected_cap==row["population_cap"],
+                "exact retained last-occurrence numeric projection")
+        require((status=="DUPLICATE" or value==projected_time) and
+                (cap_status=="DUPLICATE" or cap==projected_cap),"exact raw numeric source correspondence")
         flagged="RESPAWN_UNRESOLVED_OR_DISABLED" in row["issues"]
-        require(flagged==(value is None or value<0),"accepted delay issue correspondence")
+        require(flagged==(projected_time is None or projected_time<0),"accepted delay issue correspondence")
         rows.append(dict(key=list(key),floor=row["floor"],role=row["source_role"],
                          block_sha256=s[4],time_status=status,time_value=value,
                          cap_status=cap_status,population_cap=cap,
+                         retained_time_projection=projected_time,retained_cap_projection=projected_cap,
+                         time_field_occurrences=[dict(shape=scalar_shape([(k,v)],k)[0],numeric=scalar_shape([(k,v)],k)[1],sha256=digest(v)) for k,v in entries if k==b"time"],
+                         cap_field_occurrences=[dict(shape=scalar_shape([(k,v)],k)[0],numeric=scalar_shape([(k,v)],k)[1],sha256=digest(v)) for k,v in entries if k==b"createnum"],
                          birth_rect=row["birth_rect"],move_rect=row["move_rect"],
                          graphic=row["graphic"],direction=row["direction"],issues=row["issues"]))
     require(sum("RESPAWN_UNRESOLVED_OR_DISABLED" in r["issues"] for r in rows)==147
