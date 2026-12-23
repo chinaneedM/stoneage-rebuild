@@ -59,7 +59,7 @@ def attach(facade,pack):
     gate.additions=additions
     return additions
 
-def smoke(stack,pack,npc,server):
+def smoke(stack,pack,npc,server,*,role_gap=False):
     import tkinter as tk
     from tools.stoneage_character_npc_text_reference import load_texts,reference_tag,choose_text
     manifest=stack.npc_initial_occupancy
@@ -107,8 +107,12 @@ def smoke(stack,pack,npc,server):
             c.occupancy_registry.upsert(obj)
             require(pack.source_present(key),"restored fixed entity")
             root.update_idletasks()
+            role_result=None
+            if role_gap:
+                from tools.stoneage_character_npc_fixed_role_candidate import smoke as role_smoke
+                role_result=role_smoke(f,pack,stack,npc,canvas)
         finally:root.destroy()
-        return dict(schema="stoneage.character-npc.fixed-live.r1",partition_sha256=PARTITION_SHA,
+        result=dict(schema="stoneage.character-npc.fixed-live.r1",partition_sha256=PARTITION_SHA,
                     actual_tk_existing=1368,actual_tk_added=374,held=42,
                     temporary_birth_save_round_trips=4,temporary_registry_objects=4228,
                     actual_tk_live_text_tags=text_live,live_original_alternatives_checked=options_live,
@@ -116,17 +120,20 @@ def smoke(stack,pack,npc,server):
                     attach_did_not_mutate_current_registry=True,deleted_fixed_entity_rejected=True,
                     actual_full_map_scene_and_walk_verified=False,native_callbacks_enabled=False,
                     user_save_modified=False,quest_unlocked=False,raw_assets_published=False)
+        if role_gap:result["additional_role_candidate"]=role_result
+        return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--role-gap",action="store_true")
     a=p.parse_args();pack=NpcVisualPack(a.pack)
     try:
         r=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
-            inspect_stack=lambda s:smoke(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a.npc,a.server))
+            inspect_stack=lambda s:smoke(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a.npc,a.server,role_gap=a.role_gap))
         print(json.dumps(r["runtime_viewport"],sort_keys=True))
     finally:pack.close()
 if __name__=="__main__":main()

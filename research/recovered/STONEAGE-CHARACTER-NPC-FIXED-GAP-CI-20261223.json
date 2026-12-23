@@ -1,0 +1,933 @@
+{
+  "schema": "stoneage.character-npc.fixed-gap-ci-receipt.r1",
+  "accepted_main": "96a363636e16f072400650e1ce6b977ae79a6fef",
+  "run_id": 51282385859,
+  "job_id": 158412972584,
+  "result": {
+    "gap_rows": 47,
+    "graphic_missing_ids": [
+      1440,
+      13052,
+      16139,
+      16170,
+      16171
+    ],
+    "live_fixed": 1742,
+    "new_runtime_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "reason_counts": {
+      "ACTIVE_WARP_CELL": 2,
+      "EXISTING_CELL_OVERLAP": 4,
+      "GRAPHIC_NOT_QUALIFIED": 5,
+      "NO_QUALIFIED_NEIGHBOR_ENTRY": 2,
+      "RESERVED_EXISTING_REFERENCE_OR_BIRTH": 2,
+      "ROLE_NOT_CLOSED": 32
+    },
+    "role_not_closed_counts": {
+      "Duelranking": 8,
+      "Janken": 9,
+      "ManorSman": 4,
+      "Riderman": 4,
+      "VipShop": 7
+    },
+    "rows": [
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "be7869ecd54bfd802b069ec596a48fcfb27facde9f41d2ad226133acb045c140",
+        "direction": 6,
+        "floor": 20607,
+        "graphic": 100234,
+        "has_exact_graphic": true,
+        "key": [
+          "200/sb_jan.create",
+          0
+        ],
+        "point": [
+          29,
+          31
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "role": "NPCEnemy"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "788bd7a37cca8283fb19c2daa26fab0a4de69cae35c9fbeeb2c8cdb9cf2f88d9",
+        "direction": 6,
+        "floor": 20607,
+        "graphic": 100437,
+        "has_exact_graphic": true,
+        "key": [
+          "200/sb_jan.create",
+          1
+        ],
+        "point": [
+          29,
+          32
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "role": "NPCEnemy"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "71c37b65c65ffd53dfc6bb61f589ca98f799c92d375e7c70ebb6be73847381b1",
+        "direction": 6,
+        "floor": 20607,
+        "graphic": 100065,
+        "has_exact_graphic": true,
+        "key": [
+          "200/sb_jan.create",
+          2
+        ],
+        "point": [
+          29,
+          30
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "role": "NPCEnemy"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "e8db26c0e771eb8d39b8d66adafc737bdee1e4a537f038eb30b3566efcea4ae2",
+        "direction": 4,
+        "floor": 130,
+        "graphic": 10070,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          0
+        ],
+        "point": [
+          40,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "400dd681c96218128ad36f3c6ab6d45b0eec0f4522263cbb0df85ac7c8cf5b98",
+        "direction": 4,
+        "floor": 130,
+        "graphic": 10069,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          1
+        ],
+        "point": [
+          22,
+          58
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "492e0097b5ff520cc4f825b2a15ce66d95e9cb1f0f66d5c8029eae2aa8967b6a",
+        "direction": 4,
+        "floor": 1000,
+        "graphic": 10070,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          2
+        ],
+        "point": [
+          60,
+          61
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "283e9558e0374ca3296490782bcca2eeefc63844fe2e2ee368c101befd6bfec3",
+        "direction": 6,
+        "floor": 1000,
+        "graphic": 10069,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          3
+        ],
+        "point": [
+          88,
+          105
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "4da19713bff63cce4b1a6d3f274d67ed0eff76cd58b2234cde376a4869c01d47",
+        "direction": 6,
+        "floor": 2000,
+        "graphic": 10069,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          4
+        ],
+        "point": [
+          63,
+          55
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "6b88a1f39c4a9f12d6c3f8cfd8be1fccf6294c289856877b8f2c6fbeea2ab8ce",
+        "direction": 4,
+        "floor": 2000,
+        "graphic": 10070,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          5
+        ],
+        "point": [
+          81,
+          78
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "fb6226a49e5987a90defe4a70811c94accdddbe0e60ddb5d1359da5e7e35da4a",
+        "direction": 6,
+        "floor": 3000,
+        "graphic": 10069,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          6
+        ],
+        "point": [
+          108,
+          84
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "72af5116a91ba3d8f35d6523000213bbd30749d25d76e693d82f8d92f47066d9",
+        "direction": 6,
+        "floor": 4000,
+        "graphic": 10069,
+        "has_exact_graphic": true,
+        "key": [
+          "chatroom/duelranking.create",
+          7
+        ],
+        "point": [
+          83,
+          59
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Duelranking"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "5fca060d9496138083b96e5efa3571b3095c56a41a4b3dada4fbca19b25cac27",
+        "direction": 6,
+        "floor": 122,
+        "graphic": 16073,
+        "has_exact_graphic": true,
+        "key": [
+          "extra/event/marju.create",
+          7
+        ],
+        "point": [
+          162,
+          12
+        ],
+        "reason": "EXISTING_CELL_OVERLAP",
+        "role": "ExChangeMan"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "dbfdaef8c0a9aed0a4a046cedf7f7924af224694fa889f366fae86671485e70f",
+        "direction": 6,
+        "floor": 1040,
+        "graphic": 16017,
+        "has_exact_graphic": true,
+        "key": [
+          "family/riderman.create",
+          0
+        ],
+        "point": [
+          61,
+          45
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Riderman"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "69c389be801fac85a07a54f88552d0f9d395e3ed7f398249ea27be46e9975712",
+        "direction": 4,
+        "floor": 2030,
+        "graphic": 16002,
+        "has_exact_graphic": true,
+        "key": [
+          "family/riderman.create",
+          1
+        ],
+        "point": [
+          55,
+          16
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Riderman"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "bf8dbb01603f1b8f2e2de83de76971e280ed2043d99ee5c0da32ba2372ec43e9",
+        "direction": 4,
+        "floor": 3030,
+        "graphic": 16002,
+        "has_exact_graphic": true,
+        "key": [
+          "family/riderman.create",
+          2
+        ],
+        "point": [
+          50,
+          21
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Riderman"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "5734a70a8e68fa24f636133d1d34ebe82f6208d04483a982e96ea7ecd92b7e73",
+        "direction": 4,
+        "floor": 4030,
+        "graphic": 16002,
+        "has_exact_graphic": true,
+        "key": [
+          "family/riderman.create",
+          3
+        ],
+        "point": [
+          16,
+          35
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Riderman"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "d2a827fc262b874908d169c6e111e77b2a1f1a216c6800047b9770ba9a708e6c",
+        "direction": 6,
+        "floor": 1040,
+        "graphic": 16061,
+        "has_exact_graphic": true,
+        "key": [
+          "family/scheduleman.create",
+          0
+        ],
+        "point": [
+          47,
+          29
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "ManorSman"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "ced6252b0161fa1a7e519757fd74a365a710bd16f3957b9b958e80e462f15f48",
+        "direction": 6,
+        "floor": 2030,
+        "graphic": 16061,
+        "has_exact_graphic": true,
+        "key": [
+          "family/scheduleman.create",
+          1
+        ],
+        "point": [
+          60,
+          41
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "ManorSman"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "15969b5eed6cafce8c3ac83574bfd5baff8b9c160afe8142524b020799b7c5ed",
+        "direction": 4,
+        "floor": 3030,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "family/scheduleman.create",
+          2
+        ],
+        "point": [
+          59,
+          35
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "ManorSman"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "959763754f14786ba94ab332f3c1fe0b3738d3865354de60e4bca97be3916c64",
+        "direction": 4,
+        "floor": 4030,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "family/scheduleman.create",
+          3
+        ],
+        "point": [
+          29,
+          17
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "ManorSman"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "01094a0f2e8a96739567695f8766bb892434696f02cfb2aa3160320750c20b7a",
+        "direction": 6,
+        "floor": 1000,
+        "graphic": 16207,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/1000npc_m.create",
+          19
+        ],
+        "point": [
+          97,
+          43
+        ],
+        "reason": "RESERVED_EXISTING_REFERENCE_OR_BIRTH",
+        "role": "TownPeople"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "eb92acc10f6b05ea67fda3e6c60616cee0928f6667c4e14238570e596c8fb433",
+        "direction": 6,
+        "floor": 1000,
+        "graphic": 16207,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/1000npc_m.create",
+          20
+        ],
+        "point": [
+          97,
+          46
+        ],
+        "reason": "RESERVED_EXISTING_REFERENCE_OR_BIRTH",
+        "role": "TownPeople"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "814a3067a80387165f53a9af5cc702bb9977a0edb98cb6387db601721388459a",
+        "direction": 6,
+        "floor": 1000,
+        "graphic": 10062,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/1000npc_m.create",
+          24
+        ],
+        "point": [
+          93,
+          66
+        ],
+        "reason": "NO_QUALIFIED_NEIGHBOR_ENTRY",
+        "role": "Dengon"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "03ecfb89fc73df3778b2e3ef92bccc2301228ccdabd6c3e1097d7dce9e3789aa",
+        "direction": 6,
+        "floor": 2000,
+        "graphic": 10062,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/2000npc_m.create",
+          14
+        ],
+        "point": [
+          73,
+          69
+        ],
+        "reason": "NO_QUALIFIED_NEIGHBOR_ENTRY",
+        "role": "Dengon"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "b96495e4a9a276a83a5af9150d147935661732b5325c615f2fa52b203ff29af0",
+        "direction": 6,
+        "floor": 3110,
+        "graphic": 1440,
+        "has_exact_graphic": false,
+        "key": [
+          "genout/3100.create",
+          2
+        ],
+        "point": [
+          14,
+          13
+        ],
+        "reason": "GRAPHIC_NOT_QUALIFIED",
+        "role": "TownPeople"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "5cf6f2071ad23939f46672d15178f3b09d428a66245cf44bcf2d6d86a89a86f4",
+        "direction": 4,
+        "floor": 300,
+        "graphic": 16201,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/dungeon01.create",
+          255
+        ],
+        "point": [
+          247,
+          222
+        ],
+        "reason": "ACTIVE_WARP_CELL",
+        "role": "WarpMan"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "def454c9db97c5f04e990802bb9fe58ad4883f6aeac8d0e98234408ded9751bb",
+        "direction": 6,
+        "floor": 300,
+        "graphic": 16208,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/dungeon01.create",
+          256
+        ],
+        "point": [
+          182,
+          162
+        ],
+        "reason": "ACTIVE_WARP_CELL",
+        "role": "WarpMan"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "d2ba90a580b1cf213ce86cd6c5d43781663e444c23439d9a19b9acedb2308573",
+        "direction": 6,
+        "floor": 31805,
+        "graphic": 13052,
+        "has_exact_graphic": false,
+        "key": [
+          "genout/giruev2.create",
+          17
+        ],
+        "point": [
+          41,
+          27
+        ],
+        "reason": "GRAPHIC_NOT_QUALIFIED",
+        "role": "TownPeople"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "64818df07b895275780b6aec6e8cb9fb40199c20e4c20114ad2b220ffeeed0a3",
+        "direction": 4,
+        "floor": 802,
+        "graphic": 100120,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          0
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "523472e5de88371b352f9a04e56c37d5b93eca8d94395a9d626dc67885616343",
+        "direction": 4,
+        "floor": 804,
+        "graphic": 100125,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          1
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "5cd4dd3c6356b39707f908e9263d8299215b12bf0a5b12933031cd24a4ba9e41",
+        "direction": 4,
+        "floor": 807,
+        "graphic": 100130,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          2
+        ],
+        "point": [
+          18,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "ad97220ebef7fb6046d2f3d7101574c234479eab8511b558bb7ba0d2bea15c81",
+        "direction": 4,
+        "floor": 822,
+        "graphic": 100120,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          3
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "7a51a3b053f192199645c4c04326c92029b26c9f2cca2c564ed73c662ebcb3af",
+        "direction": 4,
+        "floor": 824,
+        "graphic": 100125,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          4
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "bbd3233772c5f375959afc8c507c881e07c6ffd7d7ae1f08983e8668295f69d8",
+        "direction": 4,
+        "floor": 827,
+        "graphic": 100130,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          5
+        ],
+        "point": [
+          18,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "1787c3cb8ffc61dcabfb169c8424a0a45a411403e7ab9ae84644bac6470b9c7c",
+        "direction": 4,
+        "floor": 842,
+        "graphic": 100120,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          6
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "6dabca9efc7e134cf71b8025d642ac52e2f447e0fb74aab4fad205c5c198e7f2",
+        "direction": 4,
+        "floor": 844,
+        "graphic": 100125,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          7
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "8b1ac2951d6cdf2368413484d1c470957f3e41e2ee22b8ba3af13e9bb56e8fb2",
+        "direction": 4,
+        "floor": 847,
+        "graphic": 100130,
+        "has_exact_graphic": true,
+        "key": [
+          "genout/janken.create",
+          8
+        ],
+        "point": [
+          18,
+          19
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "Janken"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "59ca8f8f6115433f5ab1d7e3ea969e0fabc666ecf40702f75c94baac1fccbd57",
+        "direction": 3,
+        "floor": 9003,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "my/vipshop/vipshop.create",
+          2
+        ],
+        "point": [
+          11,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "VipShop"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "cc6fc2676f843a101d01ee35afb3941682865339e5debe1948daf4188d5053a1",
+        "direction": 3,
+        "floor": 9003,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "my/vipshop/vipshop.create",
+          3
+        ],
+        "point": [
+          13,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "VipShop"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "166d9fac504b06b467e1ebd6650627aa03b07af9d5aef5a1f0c84995ccdcb813",
+        "direction": 3,
+        "floor": 9003,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "my/vipshop/vipshop.create",
+          4
+        ],
+        "point": [
+          15,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "VipShop"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "eb2fe2ca8eb36def08af9a4a4c44367027db90c205b21f17c8c071a065295c37",
+        "direction": 3,
+        "floor": 9003,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "my/vipshop/vipshop.create",
+          5
+        ],
+        "point": [
+          17,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "VipShop"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "6d3384fa2754307477e6eaf7c24d96ea0122af689e8350d3a2fd2c4ef21b9060",
+        "direction": 3,
+        "floor": 9003,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "my/vipshop/vipshop.create",
+          6
+        ],
+        "point": [
+          19,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "VipShop"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "da9ccbcd592b802661dbfb61e4c0ab36a0ec7db91e2dc1bf30460e126cb89f38",
+        "direction": 3,
+        "floor": 9003,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "my/vipshop/vipshop.create",
+          7
+        ],
+        "point": [
+          21,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "VipShop"
+      },
+      {
+        "baseline_initial_overable": null,
+        "baseline_rule": null,
+        "block_sha256": "692905e0d46b116d01f776c48ebde70d64475f3ac42778ed09dedb542719d9db",
+        "direction": 3,
+        "floor": 9003,
+        "graphic": 16060,
+        "has_exact_graphic": true,
+        "key": [
+          "my/vipshop/vipshop.create",
+          8
+        ],
+        "point": [
+          23,
+          13
+        ],
+        "reason": "ROLE_NOT_CLOSED",
+        "role": "VipShop"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "ddb57dfa755e8eef2c68ae422205946dc3aa47dd013ff00c0b226967036c60ca",
+        "direction": 6,
+        "floor": 32021,
+        "graphic": 16139,
+        "has_exact_graphic": false,
+        "key": [
+          "my/zhuansheng/zhuans.create",
+          5
+        ],
+        "point": [
+          33,
+          33
+        ],
+        "reason": "GRAPHIC_NOT_QUALIFIED",
+        "role": "PetShop"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "720d274b161245891da85ecf5d03d482a21a1ec4b8ff16f50d9c80e2e5fa95a0",
+        "direction": 6,
+        "floor": 3206,
+        "graphic": 16171,
+        "has_exact_graphic": false,
+        "key": [
+          "race2/second.create",
+          0
+        ],
+        "point": [
+          15,
+          19
+        ],
+        "reason": "GRAPHIC_NOT_QUALIFIED",
+        "role": "Raceman"
+      },
+      {
+        "baseline_initial_overable": true,
+        "baseline_rule": "INHERITED_DEFAULT_OVERABLE",
+        "block_sha256": "42b47730e9124b4a4df44c4c8a0202aec1589717de7939ef5ed5345d1a89d087",
+        "direction": 4,
+        "floor": 10007,
+        "graphic": 16170,
+        "has_exact_graphic": false,
+        "key": [
+          "sainasu/event/event.create",
+          1
+        ],
+        "point": [
+          26,
+          23
+        ],
+        "reason": "GRAPHIC_NOT_QUALIFIED",
+        "role": "ExChangeMan"
+      }
+    ],
+    "schema": "stoneage.character-npc.fixed-gap.r1",
+    "strict_visuals": 1784,
+    "structural_candidates": 1789
+  }
+}

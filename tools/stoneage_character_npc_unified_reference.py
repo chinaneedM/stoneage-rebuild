@@ -34,19 +34,21 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0):
     admitted=set(admitted)
-    require(len(admitted)==1742,"exact fixed NPC scope")
+    require(type(additional_roles) is int and additional_roles in (0,25)
+            and len(admitted)==1742+additional_roles,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
     require(type(direct_count) is int and direct_count in (0,34) and len(text_keys)==511+direct_count,
             "exact live text scope")
     seen=set(text_keys)
     for name,n in COUNTS.items():
+        if name=="services":n+=additional_roles
         keys=set(groups[name])
         require(len(keys)==(n if full or name!="enemies" else 0) and keys<=admitted and not seen&keys,
                 "invalid or overlapping function source partition: "+name)
         seen.update(keys)
-    require(len(seen)==(1681 if full else 1433)+direct_count,"interaction source extent")
+    require(len(seen)==(1681 if full else 1433)+direct_count+additional_roles,"interaction source extent")
     return dict(admitted=len(admitted),text=len(text_keys),functions=len(seen)-len(text_keys),
                 interactive=len(seen),visual_only=len(admitted-seen))
 
@@ -95,10 +97,19 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     groups=dict(shops=shops,exchanges=exchanges,warps=warps,enemies=enemies,services=services)
     from tools.stoneage_character_npc_remaining_text import bind_direct_texts
     text_candidates,direct_summary=bind_direct_texts(npc,rows,activity,admitted,pack.texts)
-    summary=coverage(admitted,text_candidates,groups,full=enemy_data is not None,direct_count=34)
+    from tools.stoneage_character_npc_fixed_role_candidate import prepare_unified_roles
+    new_roles,role_services,role_summary=prepare_unified_roles(facade,pack,npc)
+    require(not set(new_roles)&admitted and set(new_roles)==set(role_services)
+            and not set(role_services)&set(services),"disjoint additional source roles")
+    groups["services"]={**services,**role_services}
+    summary=coverage(admitted|set(new_roles),text_candidates,groups,full=enemy_data is not None,
+                     direct_count=34,additional_roles=25)
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
+    facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())
+    gate.additions={**gate.additions,**new_roles}
     for name,items in groups.items():setattr(pack,name,items)
+    summary["additional_role_source"]=role_summary
     pack.texts=text_candidates
     summary["direct_text_source"]=direct_summary
     summary['paid_return_source']=paid_return_summary
@@ -130,7 +141,7 @@ def walk_births(facade,stack,pack):
         facade.save_game(key,session)
         revision=facade.save_revision(key)
         require(facade.continue_game(key)==session and facade.save_revision(key)==revision,"unified save round trip")
-        require(len(facade.coordinator.occupancy_registry.objects)==4228,"unified live registry extent")
+        require(len(facade.coordinator.occupancy_registry.objects)==4253,"unified live registry extent")
         rows.append((ordinal,key,revision,session))
     return rows
 
@@ -238,7 +249,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         denied+=1
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
-            require(actual=={**COUNTS,"texts":545} and denied==3430 and held==42 and bound==1742
+            require(actual=={**COUNTS,"services":290,"texts":545} and denied==3480 and held==17 and bound==1767
                     and visual_only==27 and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
@@ -961,12 +972,12 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             root.update_idletasks()
         finally:
             root.destroy()
-        require(type(stale) is int and stale==24 and type(held) is int and held==42,
+        require(type(stale) is int and stale==24 and type(held) is int and held==17,
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
-                    actual_canvas_registered_tags=1715,removed_or_same_cell_rejections=denied,
+                    actual_canvas_registered_tags=1740,removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
                     camera_position_fixtures=True,original_modal_render_verified=False,

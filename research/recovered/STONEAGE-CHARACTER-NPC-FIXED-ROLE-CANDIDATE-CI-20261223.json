@@ -1,0 +1,347 @@
+{
+  "schema": "stoneage.character-npc.fixed-role-candidate-ci-receipt.r1",
+  "accepted_head": "8cc0d6222517cd2d4f399123827f47905f6bb466",
+  "run_id": 51283952690,
+  "job_id": 158418167506,
+  "result": {
+    "candidate_visuals": 25,
+    "held": 0,
+    "native_callbacks_enabled": false,
+    "production_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "removed_source_rejections": 25,
+    "requested": 25,
+    "rows": [
+      {
+        "floor": 130,
+        "key": [
+          "chatroom/duelranking.create",
+          0
+        ],
+        "point": [
+          40,
+          13
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 130,
+        "key": [
+          "chatroom/duelranking.create",
+          1
+        ],
+        "point": [
+          22,
+          58
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "chatroom/duelranking.create",
+          2
+        ],
+        "point": [
+          60,
+          61
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "chatroom/duelranking.create",
+          3
+        ],
+        "point": [
+          88,
+          105
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 2000,
+        "key": [
+          "chatroom/duelranking.create",
+          4
+        ],
+        "point": [
+          63,
+          55
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 2000,
+        "key": [
+          "chatroom/duelranking.create",
+          5
+        ],
+        "point": [
+          81,
+          78
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 3000,
+        "key": [
+          "chatroom/duelranking.create",
+          6
+        ],
+        "point": [
+          108,
+          84
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 4000,
+        "key": [
+          "chatroom/duelranking.create",
+          7
+        ],
+        "point": [
+          83,
+          59
+        ],
+        "role": "Duelranking",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 1040,
+        "key": [
+          "family/riderman.create",
+          0
+        ],
+        "point": [
+          61,
+          45
+        ],
+        "role": "Riderman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 2030,
+        "key": [
+          "family/riderman.create",
+          1
+        ],
+        "point": [
+          55,
+          16
+        ],
+        "role": "Riderman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 3030,
+        "key": [
+          "family/riderman.create",
+          2
+        ],
+        "point": [
+          50,
+          21
+        ],
+        "role": "Riderman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 4030,
+        "key": [
+          "family/riderman.create",
+          3
+        ],
+        "point": [
+          16,
+          35
+        ],
+        "role": "Riderman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 1040,
+        "key": [
+          "family/scheduleman.create",
+          0
+        ],
+        "point": [
+          47,
+          29
+        ],
+        "role": "ManorSman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 2030,
+        "key": [
+          "family/scheduleman.create",
+          1
+        ],
+        "point": [
+          60,
+          41
+        ],
+        "role": "ManorSman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 3030,
+        "key": [
+          "family/scheduleman.create",
+          2
+        ],
+        "point": [
+          59,
+          35
+        ],
+        "role": "ManorSman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 4030,
+        "key": [
+          "family/scheduleman.create",
+          3
+        ],
+        "point": [
+          29,
+          17
+        ],
+        "role": "ManorSman",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 802,
+        "key": [
+          "genout/janken.create",
+          0
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 804,
+        "key": [
+          "genout/janken.create",
+          1
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 807,
+        "key": [
+          "genout/janken.create",
+          2
+        ],
+        "point": [
+          18,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 822,
+        "key": [
+          "genout/janken.create",
+          3
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 824,
+        "key": [
+          "genout/janken.create",
+          4
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 827,
+        "key": [
+          "genout/janken.create",
+          5
+        ],
+        "point": [
+          18,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 842,
+        "key": [
+          "genout/janken.create",
+          6
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 844,
+        "key": [
+          "genout/janken.create",
+          7
+        ],
+        "point": [
+          29,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 847,
+        "key": [
+          "genout/janken.create",
+          8
+        ],
+        "point": [
+          18,
+          19
+        ],
+        "role": "Janken",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      }
+    ],
+    "schema": "stoneage.character-npc.fixed-role-candidate.r1",
+    "source_role_evidence": "THREE_PINNED_DESCENDANTS_NOT_NATIVE_BINARY",
+    "temporary_birth_save_round_trips": 4,
+    "vipshop_held": 7
+  }
+}
