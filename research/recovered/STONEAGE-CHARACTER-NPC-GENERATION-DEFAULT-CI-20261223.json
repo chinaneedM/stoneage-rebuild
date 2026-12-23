@@ -1,0 +1,547 @@
+{
+  "schema": "stoneage.character-npc.generation-default-ci-receipt.r1",
+  "accepted_head": "6a27b0acf652c4df016cabba6fb27bec227f90f6",
+  "accepted_main": "151aac0b0457ccfdf33de4f9d49844f06b71902c",
+  "run_id": 51295762151,
+  "job_id": 158457965216,
+  "result": {
+    "call_sites": [],
+    "combat_enabled": false,
+    "explicit_zero_random_region_rows": 1,
+    "initializer": {
+      "entry": 4767248,
+      "instruction_count": 45,
+      "instructions": [
+        [
+          4767248,
+          "push   ebp"
+        ],
+        [
+          4767249,
+          "mov    ebp,esp"
+        ],
+        [
+          4767251,
+          "mov    ecx,DWORD PTR [ebp+0x8]"
+        ],
+        [
+          4767254,
+          "test   ecx,ecx"
+        ],
+        [
+          4767256,
+          "je     48bee7 <_NPC_setDefaultNPCCreate+0xd7>"
+        ],
+        [
+          4767262,
+          "mov    DWORD PTR [ecx],0x0"
+        ],
+        [
+          4767268,
+          "xor    edx,edx"
+        ],
+        [
+          4767270,
+          "xor    eax,eax"
+        ],
+        [
+          4767272,
+          "mov    DWORD PTR [ecx+0x8c],edx"
+        ],
+        [
+          4767278,
+          "xor    edx,edx"
+        ],
+        [
+          4767280,
+          "mov    DWORD PTR [ecx+0x90],eax"
+        ],
+        [
+          4767286,
+          "xor    eax,eax"
+        ],
+        [
+          4767288,
+          "mov    DWORD PTR [ecx+0x94],edx"
+        ],
+        [
+          4767294,
+          "xor    edx,edx"
+        ],
+        [
+          4767296,
+          "mov    DWORD PTR [ecx+0x98],eax"
+        ],
+        [
+          4767302,
+          "lea    eax,[ecx+0xbc]"
+        ],
+        [
+          4767308,
+          "mov    DWORD PTR [ecx+0x4],0x0"
+        ],
+        [
+          4767315,
+          "mov    DWORD PTR [ecx+0x8],0x0"
+        ],
+        [
+          4767322,
+          "mov    DWORD PTR [ecx+0xc],0x0"
+        ],
+        [
+          4767329,
+          "mov    DWORD PTR [ecx+0x10],0x0"
+        ],
+        [
+          4767336,
+          "mov    DWORD PTR [ecx+0x14],0x0"
+        ],
+        [
+          4767343,
+          "mov    DWORD PTR [ecx+0x18],0x0"
+        ],
+        [
+          4767350,
+          "mov    DWORD PTR [ecx+0x1c],0x0"
+        ],
+        [
+          4767357,
+          "mov    DWORD PTR [ecx+0x20],0x0"
+        ],
+        [
+          4767364,
+          "mov    DWORD PTR [ecx+0x24],0x0"
+        ],
+        [
+          4767371,
+          "mov    DWORD PTR [ecx+0x48],0x0"
+        ],
+        [
+          4767378,
+          "mov    DWORD PTR [ecx+0x28],0xffffffff"
+        ],
+        [
+          4767385,
+          "mov    DWORD PTR [ecx+0x2c],0x0"
+        ],
+        [
+          4767392,
+          "mov    DWORD PTR [ecx+0x30],0x0"
+        ],
+        [
+          4767399,
+          "mov    DWORD PTR [ecx+0x34],0x0"
+        ],
+        [
+          4767406,
+          "mov    DWORD PTR [ecx+0x38],0x1"
+        ],
+        [
+          4767413,
+          "mov    DWORD PTR [ecx+0x40],0x0"
+        ],
+        [
+          4767420,
+          "mov    DWORD PTR [ecx+0x3c],0x0"
+        ],
+        [
+          4767427,
+          "mov    DWORD PTR [ecx+0x44],0x0"
+        ],
+        [
+          4767434,
+          "mov    BYTE PTR [ecx+0x4c],0x0"
+        ],
+        [
+          4767438,
+          "xchg   ax,ax"
+        ],
+        [
+          4767440,
+          "mov    DWORD PTR [ecx+edx*4+0x9c],0xffffffff"
+        ],
+        [
+          4767451,
+          "inc    edx"
+        ],
+        [
+          4767452,
+          "mov    BYTE PTR [eax],0x0"
+        ],
+        [
+          4767455,
+          "add    eax,0x40"
+        ],
+        [
+          4767458,
+          "cmp    edx,0x7"
+        ],
+        [
+          4767461,
+          "jbe    48bed0 <_NPC_setDefaultNPCCreate+0xc0>"
+        ],
+        [
+          4767463,
+          "pop    ebp"
+        ],
+        [
+          4767464,
+          "ret"
+        ],
+        [
+          4767465,
+          "lea    esi,[esi+eiz*1+0x0]"
+        ]
+      ],
+      "offset_2c_store_candidates": [
+        {
+          "instruction": "mov    DWORD PTR [ecx+0x2c],0x0",
+          "va": 4767385,
+          "window": [
+            [
+              4767329,
+              "mov    DWORD PTR [ecx+0x10],0x0"
+            ],
+            [
+              4767336,
+              "mov    DWORD PTR [ecx+0x14],0x0"
+            ],
+            [
+              4767343,
+              "mov    DWORD PTR [ecx+0x18],0x0"
+            ],
+            [
+              4767350,
+              "mov    DWORD PTR [ecx+0x1c],0x0"
+            ],
+            [
+              4767357,
+              "mov    DWORD PTR [ecx+0x20],0x0"
+            ],
+            [
+              4767364,
+              "mov    DWORD PTR [ecx+0x24],0x0"
+            ],
+            [
+              4767371,
+              "mov    DWORD PTR [ecx+0x48],0x0"
+            ],
+            [
+              4767378,
+              "mov    DWORD PTR [ecx+0x28],0xffffffff"
+            ],
+            [
+              4767385,
+              "mov    DWORD PTR [ecx+0x2c],0x0"
+            ],
+            [
+              4767392,
+              "mov    DWORD PTR [ecx+0x30],0x0"
+            ],
+            [
+              4767399,
+              "mov    DWORD PTR [ecx+0x34],0x0"
+            ]
+          ]
+        }
+      ],
+      "symbol": "_NPC_setDefaultNPCCreate",
+      "trace_sha256": "03f7aa225ff3aa341f59e9b822dde71c077e8f7bbd655476b9195eba1bb5077d"
+    },
+    "loader_candidates": [
+      {
+        "calls": [
+          {
+            "target": "_allocateMemory",
+            "va": 4767161
+          },
+          {
+            "target": "___getreent",
+            "va": 4767171
+          },
+          {
+            "target": "_fprintf",
+            "va": 4767204
+          }
+        ],
+        "entry": 4767136,
+        "instruction_count": 32,
+        "symbol": "_NPC_initCreateArray",
+        "trace_sha256": "a48d0c34b25b8bf20048606df1d414cdc90a97ec453511632a32be06328b0418"
+      },
+      {
+        "calls": [
+          {
+            "target": "_getFilesearchnum",
+            "va": 4767679
+          },
+          {
+            "target": "_allocateMemory",
+            "va": 4767690
+          },
+          {
+            "target": "_getFilesearchnum",
+            "va": 4767709
+          },
+          {
+            "target": "_rgetFileName",
+            "va": 4767734
+          },
+          {
+            "target": "_getFilesearchnum",
+            "va": 4767752
+          },
+          {
+            "target": "_getFilesearchnum",
+            "va": 4767765
+          },
+          {
+            "target": "___getreent",
+            "va": 4767772
+          },
+          {
+            "target": "_fprintf",
+            "va": 4767796
+          },
+          {
+            "target": "_allocateMemory",
+            "va": 4767823
+          },
+          {
+            "target": "___getreent",
+            "va": 4767833
+          },
+          {
+            "target": "_fprintf",
+            "va": 4767866
+          },
+          {
+            "target": "___getreent",
+            "va": 4767885
+          },
+          {
+            "target": "_fprintf",
+            "va": 4767923
+          },
+          {
+            "target": "_freeMemory",
+            "va": 4767937
+          },
+          {
+            "target": "___getreent",
+            "va": 4767955
+          },
+          {
+            "target": "_fwrite",
+            "va": 4767992
+          },
+          {
+            "target": "_freeMemory",
+            "va": 4768008
+          },
+          {
+            "target": "___getreent",
+            "va": 4768030
+          },
+          {
+            "target": "_fwrite",
+            "va": 4768062
+          },
+          {
+            "target": "_NPC_IsNPCCreateFile",
+            "va": 4768100
+          },
+          {
+            "target": "_fopen",
+            "va": 4768479
+          },
+          {
+            "target": "_fgets",
+            "va": 4768520
+          },
+          {
+            "target": "_fgets",
+            "va": 4768599
+          },
+          {
+            "target": "_dchop",
+            "va": 4768646
+          },
+          {
+            "target": "_getStringFromIndexWithDelim_body",
+            "va": 4768740
+          },
+          {
+            "target": "_getStringFromIndexWithDelim_body",
+            "va": 4768813
+          },
+          {
+            "target": "___getreent",
+            "va": 4768826
+          },
+          {
+            "target": "_fprintf",
+            "va": 4768860
+          },
+          {
+            "target": "___getreent",
+            "va": 4768870
+          },
+          {
+            "target": "_fwrite",
+            "va": 4768907
+          },
+          {
+            "target": "_fclose",
+            "va": 4768921
+          },
+          {
+            "target": "___getreent",
+            "va": 4768946
+          },
+          {
+            "target": "_fprintf",
+            "va": 4768976
+          },
+          {
+            "target": "_freeMemory",
+            "va": 4769002
+          },
+          {
+            "target": "___getreent",
+            "va": 4769017
+          },
+          {
+            "target": "_fwrite",
+            "va": 4769059
+          },
+          {
+            "target": "___getreent",
+            "va": 4769064
+          },
+          {
+            "target": "_fprintf",
+            "va": 4769089
+          },
+          {
+            "target": "___getreent",
+            "va": 4769094
+          },
+          {
+            "target": "_fprintf",
+            "va": 4769124
+          },
+          {
+            "target": "___getreent",
+            "va": 4769426
+          },
+          {
+            "target": "_fprintf",
+            "va": 4769460
+          },
+          {
+            "target": "_MAP_IsThereSpecificFloorid",
+            "va": 4769761
+          },
+          {
+            "target": "_memcpy",
+            "va": 4770034
+          },
+          {
+            "target": "___getreent",
+            "va": 4770064
+          },
+          {
+            "target": "_fwrite",
+            "va": 4770106
+          },
+          {
+            "target": "___getreent",
+            "va": 4770111
+          },
+          {
+            "target": "_fprintf",
+            "va": 4770136
+          },
+          {
+            "target": "___getreent",
+            "va": 4770141
+          },
+          {
+            "target": "_fprintf",
+            "va": 4770171
+          },
+          {
+            "target": "_strcasecmp",
+            "va": 4770198
+          },
+          {
+            "target": "_atoi",
+            "va": 4770220
+          },
+          {
+            "target": "_strcasecmp",
+            "va": 4770383
+          },
+          {
+            "target": "_getFourIntsFromString",
+            "va": 4770445
+          },
+          {
+            "target": "___getreent",
+            "va": 4770549
+          },
+          {
+            "target": "___getreent",
+            "va": 4770578
+          },
+          {
+            "target": "_fprintf",
+            "va": 4770622
+          },
+          {
+            "target": "_strcasecmp",
+            "va": 4770649
+          },
+          {
+            "target": "_getFourIntsFromString",
+            "va": 4770707
+          },
+          {
+            "target": "_strcasecmp",
+            "va": 4770756
+          }
+        ],
+        "entry": 4767664,
+        "instruction_count": 1036,
+        "symbol": "_NPC_readNPCCreateFiles",
+        "trace_sha256": "f8698b65128b4ae0ae3b74ab81308837bfdc04a10871e1a08d91ded13fd33c33"
+      },
+      {
+        "calls": [],
+        "entry": 4772496,
+        "instruction_count": 11,
+        "symbol": "_NPC_createInitTime",
+        "trace_sha256": "531a8b1204bf91ad18f3b157420100c523c114171cde01299d7901cc3d9345ad"
+      }
+    ],
+    "missing_time_direction_counts": {
+      "0": 3,
+      "1": 1,
+      "2": 3,
+      "3": 5,
+      "4": 43,
+      "5": 35,
+      "6": 46,
+      "7": 10,
+      "8": 1
+    },
+    "missing_time_fixed_rows": 147,
+    "native_default_proven": false,
+    "native_loader_path_proven": false,
+    "new_runtime_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "schema": "stoneage.character-npc.generation-default-screen.r1"
+  }
+}
