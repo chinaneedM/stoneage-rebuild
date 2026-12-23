@@ -41,7 +41,7 @@ def classify_cell(valid,reserved,occupied,active_warp,other_sources,neighbors):
     if not neighbors:return "NO_QUALIFIED_NEIGHBOR_ENTRY"
     return "GEOMETRY_CLEAR_ROLE_PENDING"
 
-def inspect_stack(stack,pack,npc,server,setup,itemset,activity,data,report,spawn):
+def inspect_stack(stack,pack,npc,server,setup,itemset,activity,data,report,spawn,*,seed_visual=None):
     ix=read(next(iter(PINS)));source=indexed(ix["create_rows"]);files={r[0]:r for r in ix["source_files"]}
     require(len(report["rows"])==116 and report["strict_graphic_rows"]==116,"exact accepted template graphics")
     cells=defaultdict(list)
@@ -95,7 +95,11 @@ def inspect_stack(stack,pack,npc,server,setup,itemset,activity,data,report,spawn
         require(len(out)==116 and registry.objects==before,"exact source scope and unchanged occupancy")
         facade.save_game("template-preflight",session)
         require(facade.continue_game("template-preflight")==session and facade.coordinator.occupancy_registry.objects==before,"isolated unchanged save readback")
-    return dict(schema="stoneage.character-npc.template-placement-preflight.r1",source_rows=116,
+        visual_result=None
+        if seed_visual is not None:
+            from tools.stoneage_character_npc_template_seed_visual import smoke
+            visual_result=smoke(facade,pack,report,*seed_visual[:1],joins,*seed_visual[1:])
+    result=dict(schema="stoneage.character-npc.template-placement-preflight.r1",source_rows=116,
                 occupancy_counts=dict(Counter(r["occupancy_status"] for r in out)),
                 role_geometry_counts=dict(Counter(r["template_token"]+"/"+r["occupancy_status"] for r in out)),
                 name_status_counts=dict(Counter(r["name_status"] for r in out)),
@@ -104,11 +108,14 @@ def inspect_stack(stack,pack,npc,server,setup,itemset,activity,data,report,spawn
                 baseline_occupancy=4271,baseline_visible=1886,rows=out,
                 native_role_verified=False,new_runtime_admissions=0,quest_unlocked=False,
                 combat_enabled=False,raw_assets_published=False)
+    if visual_result is not None:result["seed_visual_candidate"]=visual_result
+    return result
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data","report","spawn","output"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--seed-visual",nargs=4,type=Path,metavar=("PLACEMENT","ADRN","REAL","PALETTE"))
     a=p.parse_args();report=exact(a.report.read_bytes(),REPORT_BYTES,REPORT_SHA)
     spawn=exact(a.spawn.read_bytes(),SPAWN_BYTES,SPAWN_SHA)
     pack=NpcVisualPack(a.pack)
@@ -116,8 +123,10 @@ if __name__=="__main__":
         result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
-            inspect_stack=lambda s:inspect_stack(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a.npc,a.server,a.setup,a.itemset,a.activity,a.data,report,spawn))["runtime_viewport"]
+            inspect_stack=lambda s:inspect_stack(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a.npc,a.server,a.setup,a.itemset,a.activity,a.data,report,spawn,seed_visual=a.seed_visual))["runtime_viewport"]
         raw=json.dumps(result,sort_keys=True,separators=(",",":")).encode()
         with a.output.open("xb") as f:f.write(raw)
-        print(json.dumps({**{k:v for k,v in result.items() if k!="rows"},"report_bytes":len(raw),"report_sha256":digest(raw)},sort_keys=True))
+        print(json.dumps({**{k:v for k,v in result.items() if k not in ("rows","seed_visual_candidate")},
+                      **({"seed_visual_candidate":{k:v for k,v in result["seed_visual_candidate"].items() if k!="rows"}} if "seed_visual_candidate" in result else {}),
+                      "report_bytes":len(raw),"report_sha256":digest(raw)},sort_keys=True))
     finally:pack.close()

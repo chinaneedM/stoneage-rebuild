@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_character_npc_template_placement_preflight.py'
+      - 'tools/stoneage_character_npc_template_seed_visual.py'
+      - 'tests/test_stoneage_character_npc_template_seed_visual.py'
       - 'tests/test_stoneage_character_npc_template_placement_preflight.py'
       - '.github/workflows/character-npc-template-placement-preflight.yml'
 permissions:
@@ -19,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_template_placement_preflight
+      - run: python -m unittest tests.test_stoneage_character_npc_template_placement_preflight tests.test_stoneage_character_npc_template_seed_visual
       - run: sudo apt-get update && sudo apt-get install -y unar xvfb python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -103,6 +105,12 @@ jobs:
           run-id: 51321755779
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-template-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-template-placement-derived
+          run-id: 51327696259
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-template-placement-accepted
       - name: Verify unified source windows, live tags and temporary birth walks (no upload)
         run: |
           set -euo pipefail
@@ -124,7 +132,7 @@ jobs:
           test -n "$M"; test -n "$C"; test -n "$D"
           T="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/itemset.txt' -print -quit)"
           test -n "$T"
-          xvfb-run -a python -m tools.stoneage_character_npc_template_placement_preflight --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --report "$RUNNER_TEMP/npc-template-graphics-accepted/npc-template-graphics.json" --output "$RUNNER_TEMP/npc-template-placement.json"
+          xvfb-run -a python -m tools.stoneage_character_npc_template_placement_preflight --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --report "$RUNNER_TEMP/npc-template-graphics-accepted/npc-template-graphics.json" --output "$RUNNER_TEMP/npc-template-placement.json" --seed-visual "$RUNNER_TEMP/npc-template-placement-accepted/npc-template-placement.json" "$A" "$R" "$P"
           rm "$RUNNER_TEMP/npc-private-visuals.zip"
       - uses: actions/upload-artifact@v4
         with:
