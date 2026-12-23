@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/stoneage_character_npc_text_reference.py'
       - 'tools/stoneage_character_npc_remaining_text.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-REMAINING-TEXT-CI-20261223.json'
       - 'tests/test_stoneage_character_npc_remaining_text.py'
       - 'tests/test_stoneage_character_npc_text_reference.py'
       - '.github/workflows/character-npc-text-reference.yml'
@@ -103,4 +104,12 @@ jobs:
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N"
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N" --expanded
           python -m tools.stoneage_character_npc_text_reference --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --npc "$N" --expanded --boards
-          python -m tools.stoneage_character_npc_remaining_text --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --npc "$N"
+          python -m tools.stoneage_character_npc_remaining_text --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --npc "$N" | tee "$RUNNER_TEMP/remaining-text.json"
+          python - "$RUNNER_TEMP/remaining-text.json" <<'PY_TEXT'
+          import json,sys
+          from pathlib import Path
+          actual=json.loads(Path(sys.argv[1]).read_bytes())
+          expected=json.loads(Path("research/recovered/STONEAGE-CHARACTER-NPC-REMAINING-TEXT-CI-20261223.json").read_bytes())["result"]
+          if actual!=expected:
+              raise ValueError("original remaining dialogue receipt differs")
+          PY_TEXT

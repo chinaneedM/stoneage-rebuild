@@ -9,6 +9,10 @@ class UnifiedReferenceTests(unittest.TestCase):
             groups[name]=set(range(start,start+n));start+=n
         self.assertEqual(coverage(admitted,texts,groups,full=True),
             dict(admitted=1742,text=511,functions=1170,interactive=1681,visual_only=61))
+        direct=set(range(start,start+34))
+        self.assertEqual(coverage(admitted,texts|direct,groups,full=True,direct_count=34),
+            dict(admitted=1742,text=545,functions=1170,interactive=1715,visual_only=27))
+        with self.assertRaises(ValueError):coverage(admitted,texts|direct,groups,full=True)
         groups["enemies"]=set()
         self.assertEqual(coverage(admitted,texts,groups,full=False)["interactive"],1433)
         groups["warps"].remove(next(iter(groups["warps"])))

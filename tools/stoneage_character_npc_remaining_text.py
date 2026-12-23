@@ -103,6 +103,18 @@ def audit(npc,visual_rows,activity):
                       remaining_held=len(gaps)-len(ready),rows=records_out,
                       native_callback_verified=False,new_live_bindings=0,quest_unlocked=False,raw_assets_published=False)
 
+def bind_direct_texts(npc,visual_rows,activity,admitted,texts):
+    from tools.stoneage_map_world_gate_facing_replay import ROOT,pinned
+    proof=pinned(ROOT/"STONEAGE-CHARACTER-NPC-REMAINING-TEXT-CI-20261223.json","d26fe50eb6e8ddbc63dedba942b2acf6199b4d41")
+    require(proof["run_id"]==51281880422 and proof["job_id"]==158411289498,"accepted dialogue receipt")
+    ready,result=audit(npc,visual_rows,activity)
+    require(result==proof["result"] and len(ready)==34 and result["remaining_held"]==27,
+            "accepted original inline dialogue source differs")
+    require(len(set(texts)&set(admitted))==511 and not set(ready)&set(texts)
+            and set(ready)<=set(admitted),"exact additive text admission")
+    return {**texts,**ready},dict(added_live_texts=34,original_inline_options=34,
+                                 remaining_held=27,native_callback_verified=False,quest_unlocked=False)
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("npc","spawn","graphics","activity"):p.add_argument("--"+k,type=Path,required=True)

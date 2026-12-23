@@ -1075,7 +1075,35 @@ class MapWorldDesktop:
             return
         show_warp(self.root,row,paid_return=lambda:self._paid_return_dialogue(npc_key=key),
                   level_warp=lambda:self._level_original_warp(key),
-                  multiplier_warp=lambda:self._multiplier_original_warp(key))
+                  multiplier_warp=lambda:self._multiplier_original_warp(key),
+                  wallet117_warp=lambda:self._wallet117_original_warp(key))
+
+    def _wallet117_original_warp(self,key):
+        from tools.stoneage_character_npc_wallet117_reference import wallet117_quote,dispatch_wallet117
+        from tools.stoneage_character_npc_text_reference import can_read
+        def live():
+            if not self.ready or self.session is None or self.npc_visuals is None or self.frame_receipt is None:return None
+            row=self.npc_visuals.warps.get(key)
+            if row is None or not self.npc_visuals.source_present(key):return None
+            return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
+        row=live()
+        if row is None:return
+        previous=self.session;why,terms=wallet117_quote(previous,row)
+        if why!="AVAILABLE":
+            self.status.set(self._position_label()+" | 钱包条件未确认");return
+        fee,target=terms
+        if not messagebox.askyesno("原始特殊钱包参考",f"支付{fee}石币，传送至{target[0]}号地图({target[1]},{target[2]})？",
+                                   default="no",parent=self.root):return
+        if self.session is not previous or live() is not row:return
+        try:
+            updated,why,charged=dispatch_wallet117(self.facade,previous,row,confirmed=True,expected_terms=terms)
+            if why!="REFERENCE_COMPLETE":return
+            if charged!=fee or updated.world_flags!=previous.world_flags:raise ValueError("钱包传送状态异常")
+            self._pending_move=_PendingMove(previous,(self.pose_key,self.pose_index),self.dirty,(self.pose_key,0))
+            self.session=updated;self.dirty=True
+            self.render("特殊钱包传送 · 参考")
+        except Exception as exc:
+            self.status.set(self._position_label()+" | 传送未完成："+str(exc))
 
     def _multiplier_original_warp(self,key):
         from tools.stoneage_character_npc_warp_reference import multiplier_quote,dispatch_multiplier
