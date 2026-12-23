@@ -1,0 +1,327 @@
+{
+  "schema": "stoneage.character-npc.template-type-flags-ci-receipt.r1",
+  "accepted_head": "a9f9ca57c3b8f8fa690c5a2bda181efd57315a0a",
+  "run_id": 51338940550,
+  "job_id": 158604942885,
+  "result": {
+    "combat_enabled": false,
+    "fallback": {
+      "bit3": true,
+      "default_pointer": 5705152,
+      "flag_bytes": "3f8000"
+    },
+    "flag3_map_site_count": 0,
+    "flag_byte_counts": {
+      "3f8000": 53
+    },
+    "mask_bytes": "0102040810204080",
+    "native_overability_verified": false,
+    "native_type_resolution_verified": false,
+    "new_runtime_admissions": 0,
+    "original_generation_default_calls": [
+      {
+        "instructions": [
+          [
+            4760175,
+            "call   4f5c80 <_MAP_walkAbleFromPoint>"
+          ],
+          [
+            4760180,
+            "dec    eax"
+          ],
+          [
+            4760181,
+            "je     48a9d5 <_NPC_generateLoop+0xb85>"
+          ],
+          [
+            4760187,
+            "inc    DWORD PTR [ebp-0x264c]"
+          ],
+          [
+            4760193,
+            "mov    ebx,DWORD PTR [ebp-0x264c]"
+          ],
+          [
+            4760199,
+            "test   ebx,ebx"
+          ],
+          [
+            4760201,
+            "jle    48a092 <_NPC_generateLoop+0x242>"
+          ],
+          [
+            4760207,
+            "mov    edi,DWORD PTR [ebp-0x2650]"
+          ],
+          [
+            4760213,
+            "test   edi,edi"
+          ],
+          [
+            4760215,
+            "je     489f15 <_NPC_generateLoop+0xc5>"
+          ],
+          [
+            4760221,
+            "mov    esi,DWORD PTR [ebp-0x2628]"
+          ],
+          [
+            4760227,
+            "lea    ecx,[ebp-0x24c8]"
+          ],
+          [
+            4760233,
+            "mov    edx,DWORD PTR [esi+0x54c]"
+          ],
+          [
+            4760239,
+            "mov    DWORD PTR [esp],ecx"
+          ],
+          [
+            4760242,
+            "mov    DWORD PTR [esp+0x4],edx"
+          ],
+          [
+            4760246,
+            "call   448df0 <_CHAR_getDefaultChar>"
+          ],
+          [
+            4760251,
+            "test   eax,eax"
+          ],
+          [
+            4760253,
+            "je     489f15 <_NPC_generateLoop+0xc5>"
+          ],
+          [
+            4760259,
+            "mov    ebx,DWORD PTR [ebp-0x24d4]"
+          ],
+          [
+            4760265,
+            "mov    eax,DWORD PTR [ebp-0x24d8]"
+          ],
+          [
+            4760271,
+            "mov    edx,DWORD PTR [ebp-0x24d0]"
+          ],
+          [
+            4760277,
+            "mov    DWORD PTR [ebp-0x24b0],ebx"
+          ],
+          [
+            4760283,
+            "mov    ebx,DWORD PTR [ebp-0x262c]"
+          ],
+          [
+            4760289,
+            "mov    DWORD PTR [ebp-0x24b4],eax"
+          ],
+          [
+            4760295,
+            "mov    DWORD PTR [ebp-0x24ac],edx"
+          ],
+          [
+            4760301,
+            "mov    ecx,DWORD PTR [ebx+0x24]"
+          ],
+          [
+            4760304,
+            "mov    DWORD PTR [ebp-0x24a8],ecx"
+          ],
+          [
+            4760310,
+            "mov    edi,DWORD PTR [ebx+0x48]"
+          ],
+          [
+            4760313,
+            "mov    DWORD PTR [ebp-0x2308],edi"
+          ],
+          [
+            4760319,
+            "mov    eax,DWORD PTR [esi+0x548]"
+          ],
+          [
+            4760325,
+            "mov    DWORD PTR [ebp-0x24c0],eax"
+          ],
+          [
+            4760331,
+            "mov    DWORD PTR [ebp-0x24bc],eax"
+          ],
+          [
+            4760337,
+            "mov    eax,DWORD PTR [ebx+0x28]"
+          ],
+          [
+            4760340,
+            "cmp    eax,0xffffffff"
+          ],
+          [
+            4760343,
+            "je     48a325 <_NPC_generateLoop+0x4d5>"
+          ],
+          [
+            4760345,
+            "mov    DWORD PTR [ebp-0x24c0],eax"
+          ],
+          [
+            4760351,
+            "mov    DWORD PTR [ebp-0x24bc],eax"
+          ],
+          [
+            4760357,
+            "mov    edi,DWORD PTR [ebp-0x2628]"
+          ],
+          [
+            4760363,
+            "mov    esi,0x40"
+          ],
+          [
+            4760368,
+            "lea    ebx,[ebp-0x22cc]"
+          ]
+        ],
+        "va": 4760246
+      }
+    ],
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "report_bytes": 10205,
+    "report_sha256": "e83526bd6df117637c2fbf769f446d3ecaca886c3bbdfa11ee710cc90975b411",
+    "schema": "stoneage.character-npc.template-type-flags.r1",
+    "source_rows": 116,
+    "table_record_count": 53,
+    "template_variant_count": 10,
+    "templates": {
+      "npc_transmigration": [
+        {
+          "key": [
+            "777.old/allnpc.template",
+            0
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        },
+        {
+          "key": [
+            "777/allnpc.template",
+            5
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        },
+        {
+          "key": [
+            "giiru/event/sikkoku/allnpc.templete",
+            5
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        }
+      ],
+      "npcgen_mugon": [
+        {
+          "key": [
+            "genout/npcgen.template",
+            40
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        }
+      ],
+      "npcgen_quiz": [
+        {
+          "key": [
+            "777.old/allnpc.templete",
+            3
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        },
+        {
+          "key": [
+            "777/allnpc.template",
+            3
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        },
+        {
+          "key": [
+            "genout/npcgen.template",
+            16
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        },
+        {
+          "key": [
+            "giiru/event/sikkoku/allnpc.templete",
+            3
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        }
+      ],
+      "transman": [
+        {
+          "key": [
+            "my/tiancai/transfer.template",
+            0
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        },
+        {
+          "key": [
+            "my/vipshop/transfer.template",
+            0
+          ],
+          "missing_type_fallback_not_assumed": true,
+          "source_type_kind": "MISSING",
+          "source_type_numeric": null,
+          "source_type_sha256": null,
+          "source_type_token": null,
+          "table_matches": []
+        }
+      ]
+    }
+  }
+}
