@@ -34,7 +34,7 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False,generation_services=False,template_visuals=0,template_services=0,additive_visuals=0,additive_services=0):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False,generation_services=False,template_visuals=0,template_services=0,additive_visuals=0,additive_services=0,held_text_previews=0):
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
             and type(reused_villages) is int and reused_villages in (0,2)
@@ -44,9 +44,10 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reus
             and type(additive_visuals) is int and additive_visuals in (0,41)
             and (not additive_visuals or template_visuals==86)
             and len(admitted)==1742+additional_roles+reused_villages+generation_visuals+template_visuals+additive_visuals,"exact fixed NPC scope")
+    require(type(held_text_previews) is int and held_text_previews in (0,6),"exact held source preview scope")
     text_keys=set(texts)&admitted
     require(type(direct_count) is int and direct_count in (0,34) and type(generation_texts) is int and generation_texts in (0,9,40)
-            and generation_texts<=generation_visuals and len(text_keys)==511+direct_count+reused_villages+generation_texts,
+            and generation_texts<=generation_visuals and len(text_keys)==511+direct_count+reused_villages+generation_texts+held_text_previews,
             "exact live text scope")
     require(type(generation_functions) is bool and (not generation_functions or generation_visuals in (54,117)),"exact generation function mode")
     from tools.stoneage_character_npc_generation_functions import expected_counts
@@ -66,7 +67,7 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reus
         require(len(keys)==(n if full or name!="enemies" else 0) and keys<=admitted and not seen&keys,
                 "invalid or overlapping function source partition: "+name)
         seen.update(keys)
-    require(len(seen)==(1681 if full else 1433)+direct_count+additional_roles+reused_villages+generation_texts+sum(extra.values()),"interaction source extent")
+    require(len(seen)==(1681 if full else 1433)+direct_count+additional_roles+reused_villages+generation_texts+held_text_previews+sum(extra.values()),"interaction source extent")
     return dict(admitted=len(admitted),text=len(text_keys),functions=len(seen)-len(text_keys),
                 interactive=len(seen),visual_only=len(admitted-seen))
 
@@ -115,6 +116,9 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     groups=dict(shops=shops,exchanges=exchanges,warps=warps,enemies=enemies,services=services)
     from tools.stoneage_character_npc_remaining_text import bind_direct_texts
     text_candidates,direct_summary=bind_direct_texts(npc,rows,activity,admitted,pack.texts)
+    from tools.stoneage_character_npc_held_text_preview import prepare as prepare_held_previews
+    previews,preview_summary=prepare_held_previews(npc,rows,admitted,text_candidates)
+    text_candidates={**text_candidates,**previews}
     from tools.stoneage_character_npc_fixed_role_candidate import prepare_unified_roles
     new_roles,role_services,role_summary=prepare_unified_roles(facade,pack,npc)
     require(not set(new_roles)&admitted and set(new_roles)==set(role_services)
@@ -174,7 +178,10 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     require(set(additive_services)<=set(additive_rows) and all(not set(additive_services)&set(group) for group in groups.values()),"disjoint additive service scope")
     groups["services"]={**groups["services"],**additive_services}
     summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys|set(template_rows)|set(additive_rows),text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True,generation_services=True,template_visuals=len(template_rows),template_services=len(template_services),additive_visuals=len(additive_rows),additive_services=len(additive_services))
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True,generation_services=True,template_visuals=len(template_rows),template_services=len(template_services),additive_visuals=len(additive_rows),additive_services=len(additive_services),held_text_previews=len(previews))
+    summary["held_text_preview_source"]=preview_summary
+    summary["ordinary_text_entries"]=summary["text"]-len(previews)
+    summary["ordinary_interaction_entries"]=summary["interactive"]-len(previews)
     summary["additive_service_source"]=additive_service_summary
     summary["additive_visual_source"]=additive_summary
     summary["template_service_source"]=template_service_summary
@@ -194,6 +201,7 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     pack.template_visual_keys=frozenset(template_rows)
     pack.additive_visual_keys=frozenset(additive_rows)
     pack.additive_service_keys=frozenset(additive_services)
+    pack.held_text_preview_keys=frozenset(previews)
     summary["generation_visual_source"]=generation_summary
     pack.reused_village_references=legacy_refs
     summary["village_reuse_source"]=village_summary
@@ -356,11 +364,11 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
             expanded=pack.generation_graphics is not None
-            require(actual=={**COUNTS,"services":290+(4 if expanded else 0)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys),"shops":212+(3 if expanded else 2),"texts":556+(31 if expanded else 0),
+            require(actual=={**COUNTS,"services":290+(4 if expanded else 0)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys),"shops":212+(3 if expanded else 2),"texts":556+(31 if expanded else 0)+len(pack.held_text_preview_keys),
                              "exchanges":266+(38 if expanded else 22),"warps":179+(5 if expanded else 1),
                              "enemies":248+(27 if expanded else 20)}
-                    and denied==2*((1859 if expanded else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys)) and held==15 and bound==1823+(63 if expanded else 0)+len(pack.template_visual_keys)+len(pack.additive_visual_keys)
-                    and visual_only==27+len(pack.template_visual_keys)+len(pack.additive_visual_keys)-(2 if pack.template_visual_keys else 0)-len(pack.additive_service_keys) and generation_denied==len(pack.generation_visual_keys)+len(pack.template_visual_keys)+len(pack.additive_visual_keys) and registry.objects==before,"joint source interaction partition")
+                    and denied==2*((1859 if expanded else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys)+len(pack.held_text_preview_keys)) and held==15 and bound==1823+(63 if expanded else 0)+len(pack.template_visual_keys)+len(pack.additive_visual_keys)
+                    and visual_only==27+len(pack.template_visual_keys)+len(pack.additive_visual_keys)-(2 if pack.template_visual_keys else 0)-len(pack.additive_service_keys)-len(pack.held_text_preview_keys) and generation_denied==len(pack.generation_visual_keys)+len(pack.template_visual_keys)+len(pack.additive_visual_keys) and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -1086,8 +1094,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
-                    text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
-                    actual_canvas_registered_tags=(1859 if pack.generation_graphics is not None else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys),removed_or_same_cell_rejections=denied,
+                    text_modal_payload_checks=actual["texts"],held_text_preview_modal_checks=len(pack.held_text_preview_keys),interaction_counts=dict(actual),
+                    actual_canvas_registered_tags=(1859 if pack.generation_graphics is not None else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys)+len(pack.held_text_preview_keys),removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     generation_removed_visual_rejections=generation_denied-len(pack.template_visual_keys)-len(pack.additive_visual_keys),
                     additive_removed_visual_rejections=len(pack.additive_visual_keys),

@@ -75,6 +75,9 @@ class UnifiedReferenceTests(unittest.TestCase):
             full=True,direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=117,generation_texts=40,
             generation_functions=True,generation_services=True,template_visuals=86,template_services=2,additive_visuals=41,additive_services=39),
             dict(admitted=2013,text=587,functions=1313,interactive=1900,visual_only=113))
+        self.assertEqual(coverage(admitted,texts|direct|set(range(start+34,start+40)),groups,full=True,direct_count=34,held_text_previews=6),
+            dict(admitted=1742,text=551,functions=1170,interactive=1721,visual_only=21))
+        with self.assertRaises(ValueError):coverage(admitted,texts|direct,groups,full=True,direct_count=34,held_text_previews=6)
         groups["enemies"]=set()
         self.assertEqual(coverage(admitted,texts,groups,full=False)["interactive"],1433)
         groups["warps"].remove(next(iter(groups["warps"])))
