@@ -10,3 +10,14 @@ class GenerationFunctionTests(unittest.TestCase):
         v=dict(role="ExChangeMan",floor=1,graphic=7)
         self.assertEqual(functions_for([row],{key:s},{key:v},"ExChangeMan")[0][-2:],["a.template",0])
         with self.assertRaises(ValueError):functions_for([dict(row,argument_sha256="bad")],{key:s},{key:v},"ExChangeMan")
+
+    def test_exact_shifted_archive(self):
+        from tools.stoneage_character_npc_exchange_reference import corrected_additional_create,PORU_CORRECTIONS,PORU_CREATE_SHA
+        for ordinal,block,floor,graphic,born,arg,sha in PORU_CORRECTIONS:
+            key=("poru/poru02.create",ordinal)
+            src=[None]*16;src[4]=block;src[5]=floor;src[6]=graphic;src[8]=born
+            a=dict(create_source_sha=PORU_CREATE_SHA,floorid=floor,graphic_alias_numeric=graphic,
+                   borncenter_numeric=born,original_script_path=arg,original_script_sha=sha)
+            rows={(key[0],ordinal+1):a}
+            self.assertEqual(corrected_additional_create(rows,key,src,PORU_CREATE_SHA,arg,sha),(a,True))
+            with self.assertRaises(ValueError):corrected_additional_create(rows,key,src,PORU_CREATE_SHA,arg,"bad")
