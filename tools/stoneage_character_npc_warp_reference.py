@@ -365,6 +365,63 @@ def bind_level_routes(warps,npc,setup,topology):
     return dict(original_level_routes=len(LEVEL_ROUTES)+len(ADDITIONAL_LEVEL_ROUTES)+1+len(batch),bound_live_npc_routes=bound,new_topology_edges=0,
                 level_domain_rows=domain_rows,additional_level_dispositions=additional,original_native_execution_verified=False)
 
+def bind_multiplier_routes(warps,npc,topology,maxlevel):
+    """Only two original multiplier sources with accepted full-domain calculation."""
+    from tools.stoneage_map_world_gate_facing_replay import ROOT,pinned
+    from tools.stoneage_character_npc_multiplier_fee_source import gather
+    receipt=pinned(ROOT/"STONEAGE-CHARACTER-NPC-MULTIPLIER-FEE-SOURCE-CI-20261223.json","8c21d228de84e612ffdb3d0851051c6341888244")
+    result=receipt["result"]
+    require(receipt["run_id"]==51079711307 and receipt["job_id"]==157721321360
+            and result["schema"]=="stoneage.character-npc.multiplier-fee-source.r1"
+            and result["synthetic_actors"] and not result["actual_gold_debit"] and not result["actual_warp"]
+            and not result["quest_unlocked"] and maxlevel==160,"multiplier original receipt")
+    sources=gather(npc)
+    require(sources==result["sources"] and len(sources)==2
+            and result["rows"]==[dict(floor=s["site"][0],level=n,fee=n*5)
+                                 for s in sources for n in range(1,maxlevel+1)],
+            "multiplier exact source and fee domain")
+    for s in sources:
+        row=warps[tuple(s["key"])];target=tuple(s["target"])
+        require(row["indexed"] and [row["floor"],row["x"],row["y"]]==s["site"]
+                and target_status(topology,target)=="COORDINATE_IN_BOUNDS_ONLY"
+                and len(row["sections"])==1 and not row["sections"][0]["conditions"]
+                and row["sections"][0]["source_has_money"]
+                and row["sections"][0]["targets"]==[(target,"COORDINATE_IN_BOUNDS_ONLY")]
+                and row.get("level_route") is None and row.get("paid_return_site") is None,
+                "multiplier exact live source")
+        row["multiplier_route"]=dict(target=target,multiplier=5,maxlevel=maxlevel)
+    return dict(bound_live_npc_routes=2,original_fee_calculation_cases=320,
+                original_full_selector_verified=False,original_native_execution_verified=False,new_topology_edges=0)
+
+def multiplier_quote(session,row):
+    cfg=row.get("multiplier_route")
+    if cfg is None or session.world_profile!="recovered25":return "UNQUALIFIED",0
+    p=session.player_position
+    if p.floor_id!=row["floor"] or abs(p.x-row["x"])+abs(p.y-row["y"])!=1:return "NOT_ADJACENT",0
+    c=session.player_state.character
+    level=c.fields.get("level") if c is not None else None
+    gold=c.fields.get("gold") if c is not None else None
+    if type(level) is not int or not 1<=level<=cfg["maxlevel"]:return "UNKNOWN_LEVEL",0
+    if type(gold) is not int or gold<0:return "UNKNOWN_STONE",0
+    fee=level*cfg["multiplier"]
+    return ("AVAILABLE",fee) if gold>=fee else ("INSUFFICIENT_STONE",fee)
+
+def dispatch_multiplier(facade,session,row,*,confirmed,expected_fee):
+    from dataclasses import replace
+    from types import MappingProxyType
+    why,fee=multiplier_quote(session,row)
+    if why!="AVAILABLE":return session,why,0
+    if confirmed is not True:return session,"CANCELLED",0
+    if type(expected_fee) is not int or expected_fee!=fee:return session,"QUOTE_CHANGED",0
+    facade.read_viewport(session,radius=1)
+    target=MapPosition(*row["multiplier_route"]["target"])
+    facade.read_viewport(replace(session,player_position=target),radius=1)
+    state=session.player_state
+    fields=dict(state.character.fields);fields["gold"]-=fee
+    updated=replace(session,player_position=target,player_state=replace(state,
+                    character=replace(state.character,fields=MappingProxyType(fields))))
+    return updated,"REFERENCE_COMPLETE",fee
+
 def classify_money_literal(fields,floor):
     """Read-only classification, not fee interpretation or admission."""
     values=fields.get(b"money",[])
@@ -458,6 +515,7 @@ def audit_simple_frontier(warps,npc,topology,*,maxlevel):
         if row is not None:live[group]+=1
         status=target_status(topology,tuple(target[0]))
         if row is None:disposition="NOT_LIVE_ADMITTED"
+        elif row.get("multiplier_route") is not None:disposition="QUALIFIED_MULTIPLIER_REFERENCE"
         elif key!=historical_key:disposition="CORRECTED_ORDINAL_HELD_NOT_EXECUTABLE"
         elif row.get("paid_return_site") is not None:disposition="EXISTING_FIXED_PAID_RETURN"
         elif row.get("level_route",{}).get("source_kind") in ("EXACT_10202_NEGATIVE_FREE_REFERENCE","EXACT_BATCH_NEGATIVE_FREE_REFERENCE"):
@@ -485,7 +543,7 @@ def audit_simple_frontier(warps,npc,topology,*,maxlevel):
     return dict(historical_rows=len(rows),live_rows=sum(live.values()),historical_groups=dict(groups),
                 live_groups=dict(live),dispositions=dict(dispositions),literal_shapes=dict(literal_shapes),
                 held_literal_windows=sum("held_simple_literal" in r for r in warps.values()),rows=rows,
-                new_fee_rules_enabled=False,quest_unlocked=False)
+                new_fee_rules_enabled=bool(dispositions["QUALIFIED_MULTIPLIER_REFERENCE"]),quest_unlocked=False)
 
 def level_quote(session,row):
     from tools.stoneage_shadowed_branch_warpman_satisfiability_probe import _compare
@@ -546,6 +604,8 @@ def warp_text(row):
         lines.append("")
     if row.get("paid_return_site") is not None:
         lines.append("此人物另有已验付费返回参考按钮，确认后扣除300石币并变更位置；不执行任务或事件。")
+    elif row.get("multiplier_route") is not None:
+        lines.append("此人物另有等级乘数付费参考按钮：等级 × 5 石币，确认并核验余额后变更位置；不执行任务或事件。")
     elif row.get("level_route") is not None:
         cfg=row["level_route"]
         lines.append(f'此人物另有原始等级传送参考：LV {cfg["operator"]} {cfg["operand"]}；无费用或任务状态变更。')
@@ -555,7 +615,7 @@ def warp_text(row):
         lines.append("不执行此窗口的传送、付费、物品变更或事件标志。既有已验传送入口不变。")
     return "\n".join(lines)
 
-def show_warp(root,row,*,paid_return=None,level_warp=None):
+def show_warp(root,row,*,paid_return=None,level_warp=None,multiplier_warp=None):
     import tkinter as tk
     from tkinter import ttk
     win=tk.Toplevel(root);win.title((row["name"] or "（原名为空）")+" · 原始传送参考");win.transient(root)
@@ -568,6 +628,8 @@ def show_warp(root,row,*,paid_return=None,level_warp=None):
         ttk.Button(win,text="返回 · 300石币（参考）",command=paid_return).pack(pady=4)
     if level_warp is not None and row.get("level_route") is not None:
         ttk.Button(win,text="等级条件传送（参考）",command=level_warp).pack(pady=4)
+    if multiplier_warp is not None and row.get("multiplier_route") is not None:
+        ttk.Button(win,text="等级 × 5 石币（参考）",command=multiplier_warp).pack(pady=4)
     ttk.Button(win,text="确定",command=win.destroy).pack(pady=6)
     return win,text
 
