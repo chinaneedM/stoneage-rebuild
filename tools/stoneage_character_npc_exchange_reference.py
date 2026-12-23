@@ -50,7 +50,7 @@ def classify_block(block):
         return "ITEM_ONLY_ACCEPT_REVIEW"
     return "OTHER_ACCEPT_SOURCE_BRANCH"
 
-def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
+def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys,extra_functions=None):
     npc=Path(npc).resolve()
     a=exact(Path(activity).read_bytes(),ACTIVITY_BYTES,ACTIVITY_SHA)
     for path,k in ((setup,"setup.cf"),(itemset,"data/itemset.txt")):
@@ -72,7 +72,12 @@ def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
     files={x[0]:x for x in index["source_files"]}
     visuals={tuple(x["key"]):x for x in visual_rows}
     functions=[x for x in a["function_rows"] if x[3]=="ExChangeMan"]
-    require(len(functions)==266 and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"exchange admitted source denominator")
+    if extra_functions is not None:
+        require(len(extra_functions) in (22,38) and all(len(x)==10 and x[3]=="ExChangeMan" for x in extra_functions)
+                and len({tuple(x[:2]) for x in extra_functions})==len(extra_functions)
+                and not {tuple(x[:2]) for x in extra_functions}&{tuple(x[:2]) for x in functions},"disjoint exact additive function scope")
+        functions=list(extra_functions)
+    require(len(functions)==(266 if extra_functions is None else len(extra_functions)) and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"exchange admitted source denominator")
     out={};counts=Counter();types=Counter();ids=set();missing=set();seen_scripts=set();cache={};script_cache={}
     for ref,ordinal,floor,role,area,status,arg,argsha,tref,ti in functions:
         key=(ref,ordinal);row=visuals[key];src=source[key]
@@ -134,7 +139,9 @@ def load_exchanges(npc,setup,itemset,activity,visual_rows,*,admitted_keys):
                                  operation_keys=tuple(sorted(b["source_operations"])),literal=literal))
         require(bool(sections),"archived script has no TYPE sections")
         out[key]=dict(row,name=label,sections=sections,indexed=True)
-    require(len(out)==266,"complete source references")
+    require(len(out)==len(functions),"complete source references")
+    if extra_functions is not None:
+        require(sum(x["indexed"] for x in out.values())==len(out)-(1 if len(out)==38 else 0),"exact additional archive coverage")
     return out,dict(schema="stoneage.character-npc.exchange-reference.r1",
                     source_rows=len(out),source_floors=len({x["floor"] for x in out.values()}),
                     indexed_create_rows=sum(x["indexed"] for x in out.values()),

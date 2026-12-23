@@ -43,7 +43,7 @@ def corrected_create_key(row):
         return ("genout/shop_m.create",15)
     return key
 
-def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
+def load_warps(npc,activity,visual_rows,*,admitted_keys,topology,extra_functions=None):
     npc=Path(npc).resolve()
     require(len(topology.maps)==1067 and 147 not in topology.maps,"canonical map topology required")
     a=exact(Path(activity).read_bytes(),ACTIVITY_BYTES,ACTIVITY_SHA)
@@ -63,7 +63,12 @@ def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
     files={x[0]:x for x in index["source_files"]}
     visuals={tuple(x["key"]):x for x in visual_rows}
     functions=[x for x in a["function_rows"] if x[3]=="WarpMan"]
-    require(len(functions)==179 and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"warp source admission extent")
+    if extra_functions is not None:
+        require(len(extra_functions) in (1,5) and all(len(x)==10 and x[3]=="WarpMan" for x in extra_functions)
+                and len({tuple(x[:2]) for x in extra_functions})==len(extra_functions)
+                and not {tuple(x[:2]) for x in extra_functions}&{tuple(x[:2]) for x in functions},"disjoint exact additive function scope")
+        functions=list(extra_functions)
+    require(len(functions)==(179 if extra_functions is None else len(extra_functions)) and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"warp source admission extent")
     out={};cache={};script_cache={};counts=Counter();markers=Counter();targets=Counter();seen_scripts=set();target_floors=set()
     for ref,ordinal,floor,role,area,status,arg,argsha,tref,ti in functions:
         key=(ref,ordinal);row=visuals[key];src=source[key]
@@ -124,8 +129,10 @@ def load_warps(npc,activity,visual_rows,*,admitted_keys,topology):
                                targets=candidate,source_has_money="MONEY" in s["source_key_occurrences"],
                                unknown_fields=tuple(s["source_unparsed_numeric_fields"])))
         out[key]=dict(row,name=name,sections=branch_rows,indexed=True)
-    require(len(out)==179 and counts["corrected_historical_ordinals"]==1,
+    require(len(out)==len(functions) and counts["corrected_historical_ordinals"]==(1 if extra_functions is None else 0),
             "complete original warp reference coverage and corrected ordinal")
+    if extra_functions is not None:
+        require(all(x["indexed"] for x in out.values()),"all additional warp sources indexed")
     return out,dict(schema="stoneage.character-npc.warp-reference.r1",source_rows=len(out),
                     source_floors=len({x["floor"] for x in out.values()}),
                     indexed_create_rows=sum(x["indexed"] for x in out.values()),

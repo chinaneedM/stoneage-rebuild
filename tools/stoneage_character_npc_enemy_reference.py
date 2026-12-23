@@ -81,7 +81,7 @@ def verify_roster(bridge,pairs):
                         raw_levels=(e["LV_MIN"],e["LV_MAX"]),raw_creation_limits=(e["CREATE_MIN"],e["CREATE_MAX"])))
     return dict(enemy_id=number,template_id=temp,graphic=graphic,template_petflag=petflag,pairs=out)
 
-def load_enemies(npc,setup,data,activity,visual_rows,*,admitted_keys):
+def load_enemies(npc,setup,data,activity,visual_rows,*,admitted_keys,extra_functions=None):
     npc=Path(npc).resolve()
     a=exact(Path(activity).read_bytes(),ACTIVITY_BYTES,ACTIVITY_SHA)
     c=catalogue();active,pairs=tables(data,setup,c)
@@ -91,7 +91,12 @@ def load_enemies(npc,setup,data,activity,visual_rows,*,admitted_keys):
     index=read(next(iter(PINS)));source=indexed(index["create_rows"]);files={x[0]:x for x in index["source_files"]}
     visuals={tuple(x["key"]):x for x in visual_rows}
     functions=[x for x in a["function_rows"] if x[3]=="NPCEnemy"]
-    require(len(functions)==248 and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"NPCEnemy admitted denominator")
+    if extra_functions is not None:
+        require(len(extra_functions) in (20,27) and all(len(x)==10 and x[3]=="NPCEnemy" for x in extra_functions)
+                and len({tuple(x[:2]) for x in extra_functions})==len(extra_functions)
+                and not {tuple(x[:2]) for x in extra_functions}&{tuple(x[:2]) for x in functions},"disjoint exact additive function scope")
+        functions=list(extra_functions)
+    require(len(functions)==(248 if extra_functions is None else len(extra_functions)) and {tuple(x[:2]) for x in functions}<=set(admitted_keys),"NPCEnemy admitted denominator")
     out={};cache={};verified_args=set();rosters={};counts=Counter();templates=set();graphics=set()
     for ref,ordinal,floor,role,area,status,arg,argsha,tref,ti in functions:
         key=(ref,ordinal);v=visuals[key];src=source[key]
@@ -139,7 +144,9 @@ def load_enemies(npc,setup,data,activity,visual_rows,*,admitted_keys):
                       companion=[rosters[n] for n in companion],raw_items=list(item),
                       raw_fields=dict(zip(("gym","dieact","entype","onebattle","warpfl","warpx","warpy"),archived[6:13])),
                       newnpcenemy=bool(archived[13]))
-    require(len(out)==248 and counts["indexed_create"]+counts["unindexed_create"]==248,"complete source partition")
+    require(len(out)==len(functions) and counts["indexed_create"]+counts["unindexed_create"]==len(functions),"complete source partition")
+    if extra_functions is not None:
+        require(counts["indexed_create"]==len(out),"all additional original roster sources indexed")
     return out,dict(schema="stoneage.character-npc.enemy-reference.r1",source_rows=len(out),
                     source_floors=len({v["floor"] for v in out.values()}),source_counts=dict(counts),
                     distinct_verified_arguments=len(verified_args),distinct_enemy_ids=len(rosters),
