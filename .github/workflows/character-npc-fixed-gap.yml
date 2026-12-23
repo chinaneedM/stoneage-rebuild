@@ -1,0 +1,49 @@
+name: CHARACTER_NPC fixed visual gap source qualification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_character_npc_fixed_gap.py'
+      - 'tests/test_stoneage_character_npc_fixed_gap.py'
+      - '.github/workflows/character-npc-fixed-gap.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixed-gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
+      - run: python -m unittest tests.test_stoneage_character_npc_fixed_gap
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-spawn-derived-qualification
+          run-id: 50990155039
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-spawn-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-graphics-derived-qualification
+          run-id: 50991174099
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-graphics-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-live-source-binding-derived
+          run-id: 50994555597
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-binding-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-fixed-occupancy-derived
+          run-id: 50996318115
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-fixed-accepted
+      - name: Verify exact remaining structural source identities (derived metadata only)
+        run: |
+          set -euo pipefail
+          python -m tools.stoneage_character_npc_fixed_gap --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --graphics "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json" --binding "$RUNNER_TEMP/npc-binding-accepted/npc-live-binding-report.json" --fixed "$RUNNER_TEMP/npc-fixed-accepted/npc-fixed-occupancy-report.json"
