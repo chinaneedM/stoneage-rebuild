@@ -1,0 +1,1865 @@
+{
+  "schema": "stoneage.character-npc.generation-reuse-ci-receipt.r1",
+  "accepted_head": "2e569baf9901fc8f5d1f64b81287d80b38b85bf4",
+  "accepted_main": "6a01b70927c5b504f54ff5cf5e2d93050f44f532",
+  "run_id": 51298733893,
+  "job_id": 158468041172,
+  "result": {
+    "candidate_visuals": 54,
+    "combat_enabled": false,
+    "disposition_counts": {
+      "QUALIFIED_TEMPORARY_ADDITION": 11,
+      "REUSED_EXISTING_SEED": 43,
+      "ROLE_NOT_CLOSED": 1,
+      "SOURCE_CELL_OVERLAP": 1
+    },
+    "held": 2,
+    "isolated_birth_save_round_trips": 4,
+    "loader_followup": {
+      "loader_entry": 4767664,
+      "native_loader_path_proven": false,
+      "sites": [
+        {
+          "instruction": "imul   eax,ebx,0x2bc",
+          "va": 4767814,
+          "window": [
+            [
+              4767796,
+              "call   55af50 <_fprintf>"
+            ],
+            [
+              4767801,
+              "jmp    48c039 <_NPC_readNPCCreateFiles+0x89>"
+            ],
+            [
+              4767803,
+              "nop"
+            ],
+            [
+              4767804,
+              "lea    esi,[esi+eiz*1+0x0]"
+            ],
+            [
+              4767808,
+              "mov    DWORD PTR ds:0x1ff6900,ebx"
+            ],
+            [
+              4767814,
+              "imul   eax,ebx,0x2bc"
+            ],
+            [
+              4767820,
+              "mov    DWORD PTR [esp],eax"
+            ],
+            [
+              4767823,
+              "call   40ec00 <_allocateMemory>"
+            ],
+            [
+              4767828,
+              "mov    ds:0x1ff6910,eax"
+            ],
+            [
+              4767833,
+              "call   55ad30 <___getreent>"
+            ],
+            [
+              4767838,
+              "mov    DWORD PTR [esp+0xc],ebx"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    edx,0x2bc",
+          "va": 4767842,
+          "window": [
+            [
+              4767820,
+              "mov    DWORD PTR [esp],eax"
+            ],
+            [
+              4767823,
+              "call   40ec00 <_allocateMemory>"
+            ],
+            [
+              4767828,
+              "mov    ds:0x1ff6910,eax"
+            ],
+            [
+              4767833,
+              "call   55ad30 <___getreent>"
+            ],
+            [
+              4767838,
+              "mov    DWORD PTR [esp+0xc],ebx"
+            ],
+            [
+              4767842,
+              "mov    edx,0x2bc"
+            ],
+            [
+              4767847,
+              "mov    ebx,0x59b568"
+            ],
+            [
+              4767852,
+              "mov    DWORD PTR [esp+0x8],edx"
+            ],
+            [
+              4767856,
+              "mov    DWORD PTR [esp+0x4],ebx"
+            ],
+            [
+              4767860,
+              "mov    edi,DWORD PTR [eax+0xc]"
+            ],
+            [
+              4767863,
+              "mov    DWORD PTR [esp],edi"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4d8],eax",
+          "va": 4768238,
+          "window": [
+            [
+              4768215,
+              "mov    DWORD PTR [ebp-0x78c],ecx"
+            ],
+            [
+              4768221,
+              "jge    48c4f9 <_NPC_readNPCCreateFiles+0x549>"
+            ],
+            [
+              4768227,
+              "mov    BYTE PTR [ebp-0x48c],0x0"
+            ],
+            [
+              4768234,
+              "xor    eax,eax"
+            ],
+            [
+              4768236,
+              "xor    ecx,ecx"
+            ],
+            [
+              4768238,
+              "mov    DWORD PTR [ebp-0x4d8],eax"
+            ],
+            [
+              4768244,
+              "xor    esi,esi"
+            ],
+            [
+              4768246,
+              "xor    eax,eax"
+            ],
+            [
+              4768248,
+              "mov    DWORD PTR [ebp-0x4d4],ecx"
+            ],
+            [
+              4768254,
+              "xor    edx,edx"
+            ],
+            [
+              4768256,
+              "xor    edi,edi"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4ac],esi",
+          "va": 4768346,
+          "window": [
+            [
+              4768328,
+              "xor    edx,edx"
+            ],
+            [
+              4768330,
+              "mov    DWORD PTR [ebp-0x4b4],edi"
+            ],
+            [
+              4768336,
+              "xor    edi,edi"
+            ],
+            [
+              4768338,
+              "mov    DWORD PTR [ebp-0x4b0],ecx"
+            ],
+            [
+              4768344,
+              "xor    ecx,ecx"
+            ],
+            [
+              4768346,
+              "mov    DWORD PTR [ebp-0x4ac],esi"
+            ],
+            [
+              4768352,
+              "xor    esi,esi"
+            ],
+            [
+              4768354,
+              "mov    DWORD PTR [ebp-0x4a0],eax"
+            ],
+            [
+              4768360,
+              "xor    eax,eax"
+            ],
+            [
+              4768362,
+              "mov    DWORD PTR [ebp-0x4a8],edx"
+            ],
+            [
+              4768368,
+              "xor    edx,edx"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4a8],edx",
+          "va": 4768362,
+          "window": [
+            [
+              4768344,
+              "xor    ecx,ecx"
+            ],
+            [
+              4768346,
+              "mov    DWORD PTR [ebp-0x4ac],esi"
+            ],
+            [
+              4768352,
+              "xor    esi,esi"
+            ],
+            [
+              4768354,
+              "mov    DWORD PTR [ebp-0x4a0],eax"
+            ],
+            [
+              4768360,
+              "xor    eax,eax"
+            ],
+            [
+              4768362,
+              "mov    DWORD PTR [ebp-0x4a8],edx"
+            ],
+            [
+              4768368,
+              "xor    edx,edx"
+            ],
+            [
+              4768370,
+              "mov    DWORD PTR [ebp-0x4a4],edi"
+            ],
+            [
+              4768376,
+              "xor    edi,edi"
+            ],
+            [
+              4768378,
+              "mov    DWORD PTR [ebp-0x498],ecx"
+            ],
+            [
+              4768384,
+              "xor    ecx,ecx"
+            ]
+          ]
+        },
+        {
+          "instruction": "lea    eax,[ebp-0x4d8]",
+          "va": 4768400,
+          "window": [
+            [
+              4768378,
+              "mov    DWORD PTR [ebp-0x498],ecx"
+            ],
+            [
+              4768384,
+              "xor    ecx,ecx"
+            ],
+            [
+              4768386,
+              "mov    DWORD PTR [ebp-0x49c],esi"
+            ],
+            [
+              4768392,
+              "xor    esi,esi"
+            ],
+            [
+              4768394,
+              "mov    DWORD PTR [ebp-0x448],eax"
+            ],
+            [
+              4768400,
+              "lea    eax,[ebp-0x4d8]"
+            ],
+            [
+              4768406,
+              "add    eax,0xbc"
+            ],
+            [
+              4768411,
+              "mov    DWORD PTR [ebp-0x494],edx"
+            ],
+            [
+              4768417,
+              "xor    edx,edx"
+            ],
+            [
+              4768419,
+              "mov    DWORD PTR [ebp-0x44c],edi"
+            ],
+            [
+              4768425,
+              "mov    DWORD PTR [ebp-0x444],ecx"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4d8],ecx",
+          "va": 4769160,
+          "window": [
+            [
+              4769136,
+              "cmp    DWORD PTR [ebp-0x76c],0x1"
+            ],
+            [
+              4769143,
+              "je     48d0c5 <_NPC_readNPCCreateFiles+0x1115>"
+            ],
+            [
+              4769149,
+              "mov    BYTE PTR [ebp-0x48c],0x0"
+            ],
+            [
+              4769156,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769158,
+              "xor    edi,edi"
+            ],
+            [
+              4769160,
+              "mov    DWORD PTR [ebp-0x4d8],ecx"
+            ],
+            [
+              4769166,
+              "xor    edx,edx"
+            ],
+            [
+              4769168,
+              "xor    eax,eax"
+            ],
+            [
+              4769170,
+              "mov    DWORD PTR [ebp-0x4d4],edi"
+            ],
+            [
+              4769176,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769178,
+              "xor    edi,edi"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4ac],ecx",
+          "va": 4769266,
+          "window": [
+            [
+              4769245,
+              "xor    edi,edi"
+            ],
+            [
+              4769247,
+              "mov    DWORD PTR [ebp-0x490],edx"
+            ],
+            [
+              4769253,
+              "xor    edx,edx"
+            ],
+            [
+              4769255,
+              "mov    DWORD PTR [ebp-0x4b0],eax"
+            ],
+            [
+              4769261,
+              "mov    eax,0x1"
+            ],
+            [
+              4769266,
+              "mov    DWORD PTR [ebp-0x4ac],ecx"
+            ],
+            [
+              4769272,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769274,
+              "mov    DWORD PTR [ebp-0x4a8],edi"
+            ],
+            [
+              4769280,
+              "xor    edi,edi"
+            ],
+            [
+              4769282,
+              "mov    DWORD PTR [ebp-0x4a4],edx"
+            ],
+            [
+              4769288,
+              "xor    edx,edx"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4a8],edi",
+          "va": 4769274,
+          "window": [
+            [
+              4769253,
+              "xor    edx,edx"
+            ],
+            [
+              4769255,
+              "mov    DWORD PTR [ebp-0x4b0],eax"
+            ],
+            [
+              4769261,
+              "mov    eax,0x1"
+            ],
+            [
+              4769266,
+              "mov    DWORD PTR [ebp-0x4ac],ecx"
+            ],
+            [
+              4769272,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769274,
+              "mov    DWORD PTR [ebp-0x4a8],edi"
+            ],
+            [
+              4769280,
+              "xor    edi,edi"
+            ],
+            [
+              4769282,
+              "mov    DWORD PTR [ebp-0x4a4],edx"
+            ],
+            [
+              4769288,
+              "xor    edx,edx"
+            ],
+            [
+              4769290,
+              "mov    DWORD PTR [ebp-0x4a0],eax"
+            ],
+            [
+              4769296,
+              "xor    eax,eax"
+            ]
+          ]
+        },
+        {
+          "instruction": "lea    eax,[ebp-0x4d8]",
+          "va": 4769328,
+          "window": [
+            [
+              4769306,
+              "mov    DWORD PTR [ebp-0x49c],edi"
+            ],
+            [
+              4769312,
+              "xor    edi,edi"
+            ],
+            [
+              4769314,
+              "mov    DWORD PTR [ebp-0x494],edx"
+            ],
+            [
+              4769320,
+              "xor    edx,edx"
+            ],
+            [
+              4769322,
+              "mov    DWORD PTR [ebp-0x44c],eax"
+            ],
+            [
+              4769328,
+              "lea    eax,[ebp-0x4d8]"
+            ],
+            [
+              4769334,
+              "add    eax,0xbc"
+            ],
+            [
+              4769339,
+              "mov    DWORD PTR [ebp-0x440],edx"
+            ],
+            [
+              4769345,
+              "xor    edx,edx"
+            ],
+            [
+              4769347,
+              "mov    DWORD PTR [ebp-0x448],ecx"
+            ],
+            [
+              4769353,
+              "mov    DWORD PTR [ebp-0x444],edi"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4d8],ecx",
+          "va": 4769486,
+          "window": [
+            [
+              4769472,
+              "xor    eax,eax"
+            ],
+            [
+              4769474,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769476,
+              "mov    DWORD PTR [ebp-0x4d0],eax"
+            ],
+            [
+              4769482,
+              "xor    edx,edx"
+            ],
+            [
+              4769484,
+              "xor    eax,eax"
+            ],
+            [
+              4769486,
+              "mov    DWORD PTR [ebp-0x4d8],ecx"
+            ],
+            [
+              4769492,
+              "xor    edi,edi"
+            ],
+            [
+              4769494,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769496,
+              "mov    DWORD PTR [ebp-0x4d4],edx"
+            ],
+            [
+              4769502,
+              "xor    edx,edx"
+            ],
+            [
+              4769504,
+              "mov    DWORD PTR [ebp-0x4c0],eax"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4ac],ecx",
+          "va": 4769590,
+          "window": [
+            [
+              4769569,
+              "xor    edx,edx"
+            ],
+            [
+              4769571,
+              "mov    DWORD PTR [ebp-0x4a4],eax"
+            ],
+            [
+              4769577,
+              "xor    eax,eax"
+            ],
+            [
+              4769579,
+              "mov    DWORD PTR [ebp-0x4b0],edi"
+            ],
+            [
+              4769585,
+              "mov    edi,0x1"
+            ],
+            [
+              4769590,
+              "mov    DWORD PTR [ebp-0x4ac],ecx"
+            ],
+            [
+              4769596,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769598,
+              "mov    DWORD PTR [ebp-0x4a8],edx"
+            ],
+            [
+              4769604,
+              "xor    edx,edx"
+            ],
+            [
+              4769606,
+              "mov    DWORD PTR [ebp-0x494],eax"
+            ],
+            [
+              4769612,
+              "xor    eax,eax"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4a8],edx",
+          "va": 4769598,
+          "window": [
+            [
+              4769577,
+              "xor    eax,eax"
+            ],
+            [
+              4769579,
+              "mov    DWORD PTR [ebp-0x4b0],edi"
+            ],
+            [
+              4769585,
+              "mov    edi,0x1"
+            ],
+            [
+              4769590,
+              "mov    DWORD PTR [ebp-0x4ac],ecx"
+            ],
+            [
+              4769596,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769598,
+              "mov    DWORD PTR [ebp-0x4a8],edx"
+            ],
+            [
+              4769604,
+              "xor    edx,edx"
+            ],
+            [
+              4769606,
+              "mov    DWORD PTR [ebp-0x494],eax"
+            ],
+            [
+              4769612,
+              "xor    eax,eax"
+            ],
+            [
+              4769614,
+              "mov    DWORD PTR [ebp-0x4a0],edi"
+            ],
+            [
+              4769620,
+              "xor    edi,edi"
+            ]
+          ]
+        },
+        {
+          "instruction": "lea    eax,[ebp-0x4d8]",
+          "va": 4769644,
+          "window": [
+            [
+              4769622,
+              "mov    DWORD PTR [ebp-0x498],ecx"
+            ],
+            [
+              4769628,
+              "xor    ecx,ecx"
+            ],
+            [
+              4769630,
+              "mov    DWORD PTR [ebp-0x49c],edx"
+            ],
+            [
+              4769636,
+              "xor    edx,edx"
+            ],
+            [
+              4769638,
+              "mov    DWORD PTR [ebp-0x440],eax"
+            ],
+            [
+              4769644,
+              "lea    eax,[ebp-0x4d8]"
+            ],
+            [
+              4769650,
+              "add    eax,0xbc"
+            ],
+            [
+              4769655,
+              "mov    DWORD PTR [ebp-0x444],edx"
+            ],
+            [
+              4769661,
+              "xor    edx,edx"
+            ],
+            [
+              4769663,
+              "mov    DWORD PTR [ebp-0x44c],edi"
+            ],
+            [
+              4769669,
+              "mov    DWORD PTR [ebp-0x448],ecx"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    edi,DWORD PTR [ebp-0x4d8]",
+          "va": 4769752,
+          "window": [
+            [
+              4769723,
+              "mov    DWORD PTR [ebp-0x784],edi"
+            ],
+            [
+              4769729,
+              "mov    DWORD PTR [ebp-0x790],ecx"
+            ],
+            [
+              4769735,
+              "mov    DWORD PTR [ebp-0x78c],edx"
+            ],
+            [
+              4769741,
+              "mov    DWORD PTR [ebp-0x76c],eax"
+            ],
+            [
+              4769747,
+              "jmp    48c33b <_NPC_readNPCCreateFiles+0x38b>"
+            ],
+            [
+              4769752,
+              "mov    edi,DWORD PTR [ebp-0x4d8]"
+            ],
+            [
+              4769758,
+              "mov    DWORD PTR [esp],edi"
+            ],
+            [
+              4769761,
+              "call   4f4e60 <_MAP_IsThereSpecificFloorid>"
+            ],
+            [
+              4769766,
+              "test   eax,eax"
+            ],
+            [
+              4769768,
+              "je     48cb12 <_NPC_readNPCCreateFiles+0xb62>"
+            ],
+            [
+              4769774,
+              "mov    eax,DWORD PTR [ebp-0x780]"
+            ]
+          ]
+        },
+        {
+          "instruction": "imul   eax,DWORD PTR ds:0x1ff68f0,0x2bc",
+          "va": 4769994,
+          "window": [
+            [
+              4769976,
+              "mov    DWORD PTR [ebp-0x4c0],ecx"
+            ],
+            [
+              4769982,
+              "cmp    edx,eax"
+            ],
+            [
+              4769984,
+              "jl     48c8c4 <_NPC_readNPCCreateFiles+0x914>"
+            ],
+            [
+              4769986,
+              "mov    eax,edx"
+            ],
+            [
+              4769988,
+              "mov    DWORD PTR [ebp-0x4b8],eax"
+            ],
+            [
+              4769994,
+              "imul   eax,DWORD PTR ds:0x1ff68f0,0x2bc"
+            ],
+            [
+              4770004,
+              "mov    ecx,0x2bc"
+            ],
+            [
+              4770009,
+              "mov    edi,DWORD PTR ds:0x1ff6910"
+            ],
+            [
+              4770015,
+              "mov    DWORD PTR [esp+0x8],ecx"
+            ],
+            [
+              4770019,
+              "lea    edx,[ebp-0x4d8]"
+            ],
+            [
+              4770025,
+              "mov    DWORD PTR [esp+0x4],edx"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    ecx,0x2bc",
+          "va": 4770004,
+          "window": [
+            [
+              4769982,
+              "cmp    edx,eax"
+            ],
+            [
+              4769984,
+              "jl     48c8c4 <_NPC_readNPCCreateFiles+0x914>"
+            ],
+            [
+              4769986,
+              "mov    eax,edx"
+            ],
+            [
+              4769988,
+              "mov    DWORD PTR [ebp-0x4b8],eax"
+            ],
+            [
+              4769994,
+              "imul   eax,DWORD PTR ds:0x1ff68f0,0x2bc"
+            ],
+            [
+              4770004,
+              "mov    ecx,0x2bc"
+            ],
+            [
+              4770009,
+              "mov    edi,DWORD PTR ds:0x1ff6910"
+            ],
+            [
+              4770015,
+              "mov    DWORD PTR [esp+0x8],ecx"
+            ],
+            [
+              4770019,
+              "lea    edx,[ebp-0x4d8]"
+            ],
+            [
+              4770025,
+              "mov    DWORD PTR [esp+0x4],edx"
+            ],
+            [
+              4770029,
+              "add    eax,edi"
+            ]
+          ]
+        },
+        {
+          "instruction": "lea    edx,[ebp-0x4d8]",
+          "va": 4770019,
+          "window": [
+            [
+              4769988,
+              "mov    DWORD PTR [ebp-0x4b8],eax"
+            ],
+            [
+              4769994,
+              "imul   eax,DWORD PTR ds:0x1ff68f0,0x2bc"
+            ],
+            [
+              4770004,
+              "mov    ecx,0x2bc"
+            ],
+            [
+              4770009,
+              "mov    edi,DWORD PTR ds:0x1ff6910"
+            ],
+            [
+              4770015,
+              "mov    DWORD PTR [esp+0x8],ecx"
+            ],
+            [
+              4770019,
+              "lea    edx,[ebp-0x4d8]"
+            ],
+            [
+              4770025,
+              "mov    DWORD PTR [esp+0x4],edx"
+            ],
+            [
+              4770029,
+              "add    eax,edi"
+            ],
+            [
+              4770031,
+              "mov    DWORD PTR [esp],eax"
+            ],
+            [
+              4770034,
+              "call   55b150 <_memcpy>"
+            ],
+            [
+              4770039,
+              "mov    edi,DWORD PTR ds:0x1ff68f0"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4d8],eax",
+          "va": 4770225,
+          "window": [
+            [
+              4770203,
+              "test   eax,eax"
+            ],
+            [
+              4770205,
+              "jne    48ca3e <_NPC_readNPCCreateFiles+0xa8e>"
+            ],
+            [
+              4770211,
+              "lea    edi,[ebp-0x718]"
+            ],
+            [
+              4770217,
+              "mov    DWORD PTR [esp],edi"
+            ],
+            [
+              4770220,
+              "call   55afe0 <_atoi>"
+            ],
+            [
+              4770225,
+              "mov    DWORD PTR [ebp-0x4d8],eax"
+            ],
+            [
+              4770231,
+              "jmp    48c33b <_NPC_readNPCCreateFiles+0x38b>"
+            ],
+            [
+              4770236,
+              "mov    eax,DWORD PTR [ebp-0x4cc]"
+            ],
+            [
+              4770242,
+              "mov    ecx,DWORD PTR [ebp-0x4d4]"
+            ],
+            [
+              4770248,
+              "mov    edx,DWORD PTR [ebp-0x4d0]"
+            ],
+            [
+              4770254,
+              "mov    DWORD PTR [ebp-0x4bc],eax"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    edi,DWORD PTR [ebp-0x4d8]",
+          "va": 4770587,
+          "window": [
+            [
+              4770564,
+              "mov    DWORD PTR [esp+0x8],edx"
+            ],
+            [
+              4770568,
+              "mov    edx,0x59b6d1"
+            ],
+            [
+              4770573,
+              "jmp    48c6aa <_NPC_readNPCCreateFiles+0x6fa>"
+            ],
+            [
+              4770578,
+              "call   55ad30 <___getreent>"
+            ],
+            [
+              4770583,
+              "mov    DWORD PTR [esp+0xc],esi"
+            ],
+            [
+              4770587,
+              "mov    edi,DWORD PTR [ebp-0x4d8]"
+            ],
+            [
+              4770593,
+              "mov    edx,0x59b6ec"
+            ],
+            [
+              4770598,
+              "mov    DWORD PTR [esp+0x4],edx"
+            ],
+            [
+              4770602,
+              "mov    ecx,DWORD PTR [ebp-0x794]"
+            ],
+            [
+              4770608,
+              "mov    DWORD PTR [esp+0x10],edi"
+            ],
+            [
+              4770612,
+              "mov    DWORD PTR [esp+0x8],ecx"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4ac],eax",
+          "va": 4771148,
+          "window": [
+            [
+              4771130,
+              "test   eax,eax"
+            ],
+            [
+              4771132,
+              "jne    48cd57 <_NPC_readNPCCreateFiles+0xda7>"
+            ],
+            [
+              4771134,
+              "lea    edi,[ebp-0x718]"
+            ],
+            [
+              4771140,
+              "mov    DWORD PTR [esp],edi"
+            ],
+            [
+              4771143,
+              "call   55afe0 <_atoi>"
+            ],
+            [
+              4771148,
+              "mov    DWORD PTR [ebp-0x4ac],eax"
+            ],
+            [
+              4771154,
+              "jmp    48c33b <_NPC_readNPCCreateFiles+0x38b>"
+            ],
+            [
+              4771159,
+              "mov    DWORD PTR [esp],0x59b746"
+            ],
+            [
+              4771166,
+              "lea    edx,[ebp-0x618]"
+            ],
+            [
+              4771172,
+              "mov    DWORD PTR [esp+0x4],edx"
+            ],
+            [
+              4771176,
+              "call   55b040 <_strcasecmp>"
+            ]
+          ]
+        },
+        {
+          "instruction": "mov    DWORD PTR [ebp-0x4a8],eax",
+          "va": 4771250,
+          "window": [
+            [
+              4771232,
+              "test   eax,eax"
+            ],
+            [
+              4771234,
+              "jne    48cdbd <_NPC_readNPCCreateFiles+0xe0d>"
+            ],
+            [
+              4771236,
+              "lea    edi,[ebp-0x718]"
+            ],
+            [
+              4771242,
+              "mov    DWORD PTR [esp],edi"
+            ],
+            [
+              4771245,
+              "call   55afe0 <_atoi>"
+            ],
+            [
+              4771250,
+              "mov    DWORD PTR [ebp-0x4a8],eax"
+            ],
+            [
+              4771256,
+              "jmp    48c33b <_NPC_readNPCCreateFiles+0x38b>"
+            ],
+            [
+              4771261,
+              "mov    DWORD PTR [esp],0x59b755"
+            ],
+            [
+              4771268,
+              "lea    edx,[ebp-0x618]"
+            ],
+            [
+              4771274,
+              "mov    DWORD PTR [esp+0x4],edx"
+            ],
+            [
+              4771278,
+              "call   55b040 <_strcasecmp>"
+            ]
+          ]
+        }
+      ],
+      "trace_sha256": "f8698b65128b4ae0ae3b74ab81308837bfdc04a10871e1a08d91ded13fd33c33"
+    },
+    "native_generation_verified": false,
+    "production_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "removed_source_rejections": 54,
+    "requested": 56,
+    "reused_existing": 43,
+    "rows": [
+      {
+        "floor": 100,
+        "key": [
+          "100/sb_dpd.create",
+          0
+        ],
+        "point": [
+          344,
+          355
+        ],
+        "role": "NPCEnemy",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 100,
+        "key": [
+          "100/sb_ganzo.create",
+          0
+        ],
+        "point": [
+          472,
+          297
+        ],
+        "role": "NPCEnemy",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          0
+        ],
+        "point": [
+          78,
+          102
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          1
+        ],
+        "point": [
+          78,
+          96
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          2
+        ],
+        "point": [
+          93,
+          152
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          3
+        ],
+        "point": [
+          45,
+          152
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          4
+        ],
+        "point": [
+          120,
+          145
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          5
+        ],
+        "point": [
+          162,
+          12
+        ],
+        "role": "NPCEnemy",
+        "status": "SOURCE_CELL_OVERLAP"
+      },
+      {
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          6
+        ],
+        "point": [
+          75,
+          9
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          7
+        ],
+        "point": [
+          129,
+          165
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          8
+        ],
+        "point": [
+          207,
+          99
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          9
+        ],
+        "point": [
+          189,
+          69
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          10
+        ],
+        "point": [
+          99,
+          15
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          11
+        ],
+        "point": [
+          81,
+          15
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 10703,
+        "key": [
+          "100/sb_nusu.create",
+          1
+        ],
+        "point": [
+          6,
+          63
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 10705,
+        "key": [
+          "100/sb_nusu.create",
+          2
+        ],
+        "point": [
+          44,
+          41
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          0
+        ],
+        "point": [
+          17,
+          16
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          1
+        ],
+        "point": [
+          31,
+          32
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          2
+        ],
+        "point": [
+          43,
+          48
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          3
+        ],
+        "point": [
+          54,
+          52
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 31805,
+        "key": [
+          "300/sb_bac.create",
+          0
+        ],
+        "point": [
+          26,
+          23
+        ],
+        "role": "NPCEnemy",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5100,
+        "key": [
+          "chatroom/airplane.create",
+          2
+        ],
+        "point": [
+          43,
+          37
+        ],
+        "role": "Airplane",
+        "status": "ROLE_NOT_CLOSED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          20
+        ],
+        "point": [
+          15,
+          8
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          21
+        ],
+        "point": [
+          13,
+          8
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          22
+        ],
+        "point": [
+          11,
+          8
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          4
+        ],
+        "point": [
+          20,
+          8
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          12
+        ],
+        "point": [
+          24,
+          20
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          14
+        ],
+        "point": [
+          31,
+          7
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          15
+        ],
+        "point": [
+          275,
+          369
+        ],
+        "role": "WarpMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          18
+        ],
+        "point": [
+          35,
+          8
+        ],
+        "role": "ItemShop",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          20
+        ],
+        "point": [
+          277,
+          361
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          22
+        ],
+        "point": [
+          296,
+          380
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          24
+        ],
+        "point": [
+          172,
+          358
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          26
+        ],
+        "point": [
+          24,
+          4
+        ],
+        "role": "TownPeople",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5511,
+        "key": [
+          "poru/poru01.create",
+          28
+        ],
+        "point": [
+          12,
+          21
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          31
+        ],
+        "point": [
+          35,
+          14
+        ],
+        "role": "ItemShop",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru02.create",
+          0
+        ],
+        "point": [
+          438,
+          407
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 5530,
+        "key": [
+          "poru/poru02.create",
+          4
+        ],
+        "point": [
+          31,
+          6
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5530,
+        "key": [
+          "poru/poru02.create",
+          5
+        ],
+        "point": [
+          28,
+          8
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 500,
+        "key": [
+          "poru/poru02.create",
+          7
+        ],
+        "point": [
+          434,
+          407
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          8
+        ],
+        "point": [
+          28,
+          8
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5538,
+        "key": [
+          "poru/poru02.create",
+          10
+        ],
+        "point": [
+          7,
+          9
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5543,
+        "key": [
+          "poru/poru02.create",
+          11
+        ],
+        "point": [
+          36,
+          18
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5542,
+        "key": [
+          "poru/poru02.create",
+          12
+        ],
+        "point": [
+          41,
+          28
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5541,
+        "key": [
+          "poru/poru02.create",
+          14
+        ],
+        "point": [
+          13,
+          7
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5541,
+        "key": [
+          "poru/poru02.create",
+          15
+        ],
+        "point": [
+          44,
+          7
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          16
+        ],
+        "point": [
+          30,
+          32
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 5537,
+        "key": [
+          "poru/poru02.create",
+          19
+        ],
+        "point": [
+          2,
+          4
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "poru/samugiru01.create",
+          0
+        ],
+        "point": [
+          93,
+          72
+        ],
+        "role": "TownPeople",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "poru/samugiru01.create",
+          1
+        ],
+        "point": [
+          97,
+          32
+        ],
+        "role": "TownPeople",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 1013,
+        "key": [
+          "poru/samugiru01.create",
+          3
+        ],
+        "point": [
+          14,
+          16
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 1000,
+        "key": [
+          "poru/samugiru_grandfather.create",
+          0
+        ],
+        "point": [
+          72,
+          48
+        ],
+        "role": "ExChangeMan",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "floor": 1003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          4
+        ],
+        "point": [
+          19,
+          15
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 2003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          5
+        ],
+        "point": [
+          11,
+          12
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 3003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          6
+        ],
+        "point": [
+          16,
+          19
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      },
+      {
+        "floor": 4003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          7
+        ],
+        "point": [
+          14,
+          17
+        ],
+        "role": "ExChangeMan",
+        "status": "REUSED_EXISTING_SEED"
+      }
+    ],
+    "schema": "stoneage.character-npc.generation-reuse-candidate.r1",
+    "temporary_additions": 11
+  }
+}
