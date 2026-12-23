@@ -34,18 +34,19 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full):
+def coverage(admitted,texts,groups,*,full,direct_count=0):
     admitted=set(admitted)
     require(len(admitted)==1742,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
-    require(len(text_keys)==511,"exact live text scope")
+    require(type(direct_count) is int and direct_count in (0,34) and len(text_keys)==511+direct_count,
+            "exact live text scope")
     seen=set(text_keys)
     for name,n in COUNTS.items():
         keys=set(groups[name])
         require(len(keys)==(n if full or name!="enemies" else 0) and keys<=admitted and not seen&keys,
                 "invalid or overlapping function source partition: "+name)
         seen.update(keys)
-    require(len(seen)==(1681 if full else 1433),"interaction source extent")
+    require(len(seen)==(1681 if full else 1433)+direct_count,"interaction source extent")
     return dict(admitted=len(admitted),text=len(text_keys),functions=len(seen)-len(text_keys),
                 interactive=len(seen),visual_only=len(admitted-seen))
 
@@ -92,10 +93,14 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     if enemy_data is not None:
         enemies,_=load_enemies(npc,setup,enemy_data,activity,rows,admitted_keys=admitted)
     groups=dict(shops=shops,exchanges=exchanges,warps=warps,enemies=enemies,services=services)
-    summary=coverage(admitted,pack.texts,groups,full=enemy_data is not None)
+    from tools.stoneage_character_npc_remaining_text import bind_direct_texts
+    text_candidates,direct_summary=bind_direct_texts(npc,rows,activity,admitted,pack.texts)
+    summary=coverage(admitted,text_candidates,groups,full=enemy_data is not None,direct_count=34)
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
     for name,items in groups.items():setattr(pack,name,items)
+    pack.texts=text_candidates
+    summary["direct_text_source"]=direct_summary
     summary['paid_return_source']=paid_return_summary
     summary['level_warp_source']=level_summary
     summary['multiplier_warp_source']=multiplier_summary
@@ -233,8 +238,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         denied+=1
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
-            require(actual=={**COUNTS,"texts":511} and denied==3362 and held==42 and bound==1742
-                    and visual_only==61 and registry.objects==before,"joint source interaction partition")
+            require(actual=={**COUNTS,"texts":545} and denied==3430 and held==42 and bound==1742
+                    and visual_only==27 and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -961,7 +966,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
-                    actual_canvas_registered_tags=1681,removed_or_same_cell_rejections=denied,
+                    actual_canvas_registered_tags=1715,removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
                     camera_position_fixtures=True,original_modal_render_verified=False,

@@ -1,0 +1,893 @@
+{
+  "schema": "stoneage.character-npc.remaining-text-ci-receipt.r1",
+  "accepted_head": "cd975e9a589063d0548decd84560d526aa8b84f4",
+  "run_id": 51281880422,
+  "job_id": 158411289498,
+  "result": {
+    "disposition_counts": {
+      "empty": 1,
+      "empty_or_long_token": 1,
+      "empty_original_argument": 5,
+      "escaped_or_dynamic": 5,
+      "missing_original_file": 15,
+      "qualified": 34
+    },
+    "gap_role_counts": {
+      "SignBoard": 6,
+      "TownPeople": 55
+    },
+    "live_text_role_rows": 572,
+    "native_callback_verified": false,
+    "new_live_bindings": 0,
+    "prior_live_texts": 511,
+    "qualified_direct_options": 34,
+    "qualified_direct_rows": 34,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "remaining_held": 27,
+    "remaining_rows": 61,
+    "rows": [
+      {
+        "argument_sha256": "b2bce68055b9c1c57a66ab778e9c24688d3cac57dd37cce393b224b473685808",
+        "block_sha256": "f06c9868ee95f4ba21ad2c0cabe5515a0c5ad7f1dc72b8e1ba96f4f53fd470cf",
+        "disposition": "qualified",
+        "floor": 1000,
+        "key": [
+          "genout/1000npc_m.create",
+          0
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "c1271330b2aafcfa8684d9a45feee54aa87b7ed63dbeb9da550d52bc27bd2c18",
+        "block_sha256": "d1c6bac20e0a55509887ced85e7672e9f119d2f8457c8a76502fb163cdae0c27",
+        "disposition": "qualified",
+        "floor": 1000,
+        "key": [
+          "genout/1000npc_m.create",
+          3
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "9aaea9972ab49c0732c1df1ebc08b3a823bd4315cd764b6bd09a4d92fddb7fca",
+        "block_sha256": "894e55e8f0f895c8196569ee53697d6fd4a2b77e7c714940365c26e0a1bb1110",
+        "disposition": "qualified",
+        "floor": 1000,
+        "key": [
+          "genout/1000npc_m.create",
+          4
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "a5ac57140c64283228748d62173d6d23fc28d1b228df6961ef85da5f35cb40e6",
+        "block_sha256": "3d598ca88b2a3c57cdf07af47a251676bc7252457c3dbb6af7616044c1096104",
+        "disposition": "empty_or_long_token",
+        "floor": 10912,
+        "key": [
+          "genout/10900npc.create",
+          2
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_sha256": "85a1ca5134d5193f7be3d5cb395d6f0bee5337f9372f40767528f07692ce35db",
+        "block_sha256": "3b3e353ec65d9b74af4c222e911208da037e590bf22ce8def6cd49934382637b",
+        "disposition": "qualified",
+        "floor": 1100,
+        "key": [
+          "genout/1100npc_m.create",
+          3
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "233809ac38d9ec09f1e534b54ea8f88ffe9ceaf62750c2373b09753af6925724",
+        "block_sha256": "fd5242965b6d4ecb10b100e1d14b5ed342dc9b19439db529ad1b489667a4d727",
+        "disposition": "missing_original_file",
+        "floor": 1200,
+        "key": [
+          "genout/1200npc_m.create",
+          1
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "19f96d29aea4d2f756e5ad349fdb3d193782311960c045d89f0d6a4c78d6bdf5",
+        "block_sha256": "f4f4b9d41f10f23b65fd1c24ca9b4b6586ff43ed3fabf3e9543652fa58764ac4",
+        "disposition": "missing_original_file",
+        "floor": 1200,
+        "key": [
+          "genout/1200npc_m.create",
+          4
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "e3f1f70a42ee2ac256d67108d73bb8f229fcae8208e029f3a4c7d0c874e59861",
+        "block_sha256": "d786e3c9b685c7f630968f354eca557a3b83877a9c76565459524754439655e3",
+        "disposition": "qualified",
+        "floor": 1200,
+        "key": [
+          "genout/1200npc_m.create",
+          5
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "13b5d1dc4a3449c59097af954787bc457bfb17a5205046a3e786cb13bdb804ee",
+        "block_sha256": "41f88b96dd9476d0d8807785dc984c99c295e99505b24943d1116fda84667697",
+        "disposition": "missing_original_file",
+        "floor": 1300,
+        "key": [
+          "genout/1300npc_m.create",
+          7
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "b06113004a2d43fde33dd17324b249d896af5175a61c48705bf9bc6722bbeda0",
+        "block_sha256": "f1b51280362a3fe329aa11fa1e1e090ac6e5495e851281466e3b14939f1b580f",
+        "disposition": "missing_original_file",
+        "floor": 1300,
+        "key": [
+          "genout/1300npc_m.create",
+          9
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "ba4719b01a5c892504c05c93d9724f70620706e6a52038e2323d074379b63614",
+        "block_sha256": "d68ca59650849d432e2b2a9bce5900bed90da3f1b91f7728cda4b1ae01b3a13c",
+        "disposition": "missing_original_file",
+        "floor": 1400,
+        "key": [
+          "genout/1400npc_m.create",
+          2
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "8f76b043c11e6bddbb5ce262005a9a46af50a132c1ed1153d4efe98155096ebd",
+        "block_sha256": "edbb901fc1f825fbd4f29672af8f76e5c7c17602b7d7381b2fa3b3f33684b2bd",
+        "disposition": "missing_original_file",
+        "floor": 1400,
+        "key": [
+          "genout/1400npc_m.create",
+          4
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "dd0b68c67767b1f93090b2168f6916c319a215cd8b89c181f20ca572930635d0",
+        "block_sha256": "cc0c2f05b001d9b82af9900f4e6673269164abfa7cfbc9182b3cfbdafcd4c092",
+        "disposition": "qualified",
+        "floor": 2000,
+        "key": [
+          "genout/2000npc_m.create",
+          12
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "a63dfba8dc7a19c529806c06454b133cf07b837419b5a95f79cc8979e1cb6b97",
+        "block_sha256": "ac0009031dfbccdbc7afff14ddbb5f379a92b022cc7df81eabf9774c0b77bd1b",
+        "disposition": "missing_original_file",
+        "floor": 3100,
+        "key": [
+          "genout/3100.create",
+          4
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "204e0af74de8705439bcb77367bb57b87b72b3a636c4abe1658b7b61c06ad0c6",
+        "block_sha256": "037cce7526fab6056849aeb500ae180716ac52abee356cd77f39b890db078273",
+        "disposition": "qualified",
+        "floor": 3100,
+        "key": [
+          "genout/3100.create",
+          6
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "839f162127701834c8342766309d586148b9ba72c95d68db303da597682d52f9",
+        "block_sha256": "a2191f42eb020a6802697abdf79b05f05a76e70e4c9421ec43812e6c314086a7",
+        "disposition": "missing_original_file",
+        "floor": 3100,
+        "key": [
+          "genout/3100.create",
+          7
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "c3846e93a94776a0e0eec37059fe23b2773fca8d460b9d405d4958112d843508",
+        "block_sha256": "506c548461c89df2862c040eaa54c24080b6ef2d6b8985c4c887e9a03d2d8a83",
+        "disposition": "missing_original_file",
+        "floor": 3200,
+        "key": [
+          "genout/3200npc_m.create",
+          1
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "966282512d01d504ce8ed65ab8fe208799bc29f4ec6ccf54291fcbd2f978fa63",
+        "block_sha256": "34082dd4578991b1655388cc3422227883beac052a8e2cae50e2b61c7d113df8",
+        "disposition": "missing_original_file",
+        "floor": 3200,
+        "key": [
+          "genout/3200npc_m.create",
+          2
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "44ba472a2403594cf9f4afc9a2c713ac0036f85c42e77f419efbd85b949c5356",
+        "block_sha256": "5d0fa1bccb940d1f721b4276ff084ce754954e75d212471ff94b7fa93451b815",
+        "disposition": "missing_original_file",
+        "floor": 3200,
+        "key": [
+          "genout/3200npc_m.create",
+          3
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "4caebef79d030be19d6f0066beeb556e77dc6a2c7e8004a418b351d937f1bb4b",
+        "block_sha256": "2343b4330da53a06ef45dfb8fdc429574cf001f265ab7012bebf2456571ae059",
+        "disposition": "missing_original_file",
+        "floor": 3300,
+        "key": [
+          "genout/3300npc_m.create",
+          3
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "005ac7ff1e48e4503b3d2683170a55e0fed62596561e7fa387c410560eaf2ce8",
+        "block_sha256": "086ee648dedeabb603877a7f76c1122b4ed67ae0b42ec9053d8b9261e812bdcb",
+        "disposition": "missing_original_file",
+        "floor": 3300,
+        "key": [
+          "genout/3300npc_m.create",
+          4
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "0ca8c11e905f8cb0c5d413856a8b2007e74dc2353d6ed003965fd07cd637ad7c",
+        "block_sha256": "f72af9c7094815789da3c38353adc26eb353249831aca47ecb9ce82723faba43",
+        "disposition": "missing_original_file",
+        "floor": 3300,
+        "key": [
+          "genout/3300npc_m.create",
+          5
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "f59a56cc74dcbda1bac1c80446a13a4a45e564177c17c0f34b2228ca32cf7de9",
+        "block_sha256": "a67d80a403a6e986855f6c6d289e579344e4cd03865a5d15a21df7b649ded028",
+        "disposition": "missing_original_file",
+        "floor": 3400,
+        "key": [
+          "genout/3400npc_m.create",
+          1
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "MISSING_FILE"
+      },
+      {
+        "argument_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "block_sha256": "6d648a812a51ca5af5ef0d1247d674b78ae8ab5c2d3efea3ff4857668299eb39",
+        "disposition": "empty_original_argument",
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          29
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "argument_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "block_sha256": "a747bb0667159a158637da34677ad5b2a08a73ae7f029707f64d3b6071e3f1ca",
+        "disposition": "empty_original_argument",
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          30
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "argument_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "block_sha256": "a121ab9059c3ec4d825680f29fabbaaa008d2eb86ba1d584edc427cf1b04d5b8",
+        "disposition": "empty_original_argument",
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          31
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "argument_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "block_sha256": "8fa1d66dc313f2bbfb34caf1318c671a15fb9947284b8c1fd09c1f9db59fa863",
+        "disposition": "empty_original_argument",
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          34
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "argument_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "block_sha256": "b1c4a4005ed68d10f7ce3f6b2b607bcd6c7fa8e72a327482eb6211c83c140a4d",
+        "disposition": "empty_original_argument",
+        "floor": 5533,
+        "key": [
+          "genout/500npc_m.create",
+          35
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "TownPeople",
+        "source_kind": "NO_ARGUMENT"
+      },
+      {
+        "argument_sha256": "fc235823b23e28a7fee261d68faaaced3fa06eb8ba467e030ea76005a3f32fe7",
+        "block_sha256": "9a140264a0a832706310ac55a6dd03c2fd062ed4fc9edcf8fafa0df027bba956",
+        "disposition": "qualified",
+        "floor": 5530,
+        "key": [
+          "genout/500npc_m.create",
+          37
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "fc235823b23e28a7fee261d68faaaced3fa06eb8ba467e030ea76005a3f32fe7",
+        "block_sha256": "3569b3901bdf8ded377fbb64d8e2de0d169ded6080be1bf63609ec4f2034f1ed",
+        "disposition": "qualified",
+        "floor": 5530,
+        "key": [
+          "genout/500npc_m.create",
+          38
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "b4259971b9a5c7e96c15ac35d95e74f871d225ed4a87cb26b0fe59cf21f15745",
+        "block_sha256": "1659d853b707b8be129b93890cd57ef3ed1ba63916973e20c8131a3a5d03c09d",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          13
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "b4259971b9a5c7e96c15ac35d95e74f871d225ed4a87cb26b0fe59cf21f15745",
+        "block_sha256": "260aa553baf3dba047aba0d3e7861d98318bbe908794d3cf99f714780911a2e8",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          14
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "097cd48b969bb451263ed7ab7c9891ed066c343962ec556d69103717e1bb7d10",
+        "block_sha256": "32f2287f43332f64357c243261a3a9b18b27db3696335b5beff905f6c8c9b722",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          15
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "097cd48b969bb451263ed7ab7c9891ed066c343962ec556d69103717e1bb7d10",
+        "block_sha256": "ed54d0c87be9e23f25eccd2316236922c4ebfc7ac3a6c585c6cbd0514fadc3a2",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          16
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "097cd48b969bb451263ed7ab7c9891ed066c343962ec556d69103717e1bb7d10",
+        "block_sha256": "b174d6d9dea0efb7ec9e0746f85ff052b9bd35f645ebcd7e68a8c12a867a8046",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          17
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "14ad9d19db9d86f93f5172cf6db198bcef5c74633db347bc8b52da7812f60a77",
+        "block_sha256": "a954cbbcdd4c468ab3503224a35a577f8794beb0f1309f363799446c3a92cd2f",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          18
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "14ad9d19db9d86f93f5172cf6db198bcef5c74633db347bc8b52da7812f60a77",
+        "block_sha256": "82a72d3875905a518bff7a77d23997754ea3c91d7825e682d41a55f53673c4eb",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          19
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "14ad9d19db9d86f93f5172cf6db198bcef5c74633db347bc8b52da7812f60a77",
+        "block_sha256": "1e87532af3ff9d006fc14a1b6cbfc2072a7bc1a2c9290f5166f1980e3a899d76",
+        "disposition": "qualified",
+        "floor": 200,
+        "key": [
+          "genout/bait_01.create",
+          20
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "e5b98696603bce0543d418f1681c9dc9e3525922a67478aa78912416a2b02256",
+        "block_sha256": "618e8b8b322b19029d9a1cb4358e29f3f42309617239418f7b1d09d88e374550",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          21
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "c61b37badfca70cac8dbbe18d0f823d266254ad8dbbe908a1c64a4116919269b",
+        "block_sha256": "40cab9a1bf09274b2ec7564e6c75145b2c07e19fe963d19ec9622869053783f4",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          22
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "022d10679c69d0216a5bc589faa36e022f2a4549d9c8d01cd5b3b9f19b3fa898",
+        "block_sha256": "f0917e1fcf47b5be96919f1cf55e896b3e4ac1380890b75983486fd76d772f5e",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          23
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "022d10679c69d0216a5bc589faa36e022f2a4549d9c8d01cd5b3b9f19b3fa898",
+        "block_sha256": "ba0b3458b0b57de8a5f12ec69b62513a11bb968daeb05196d784fa2682f065b0",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          24
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "e5b98696603bce0543d418f1681c9dc9e3525922a67478aa78912416a2b02256",
+        "block_sha256": "c8467368304afb0ba9e1e3ea05fa4ff99a9998211d5f970034c2097d938318c4",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          25
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "5748dc834b123d754f1ac93b9eb8954d9ce04e7cee8719bea3e3ab88d6d883d4",
+        "block_sha256": "ac2080b80de3c84135996c1ef2749a45c1106174290c33d776091d1343f00551",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          26
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "f6bd8aa08e0bfbe797ad8bde6166b29fd034edf479dddb96c197df620cd69b9d",
+        "block_sha256": "8916a0b0d1df0e51741a75307e5ea5bd0182d1e1677a2d2cb2d379ac35974c31",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          27
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "fd7419c19bd9d3d8773ab7448406ca620ac72959415696c24fff5ce882bcadd7",
+        "block_sha256": "2db759ecfa15cf4a003708d18be4f43a45f71534340dfb3797de996996b1998c",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          28
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "fd7419c19bd9d3d8773ab7448406ca620ac72959415696c24fff5ce882bcadd7",
+        "block_sha256": "3d303e7011fb3feb27ba013a4ff9b6cc45ffd9c288cbe85ebb23369085bf8ec7",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          29
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "f6bd8aa08e0bfbe797ad8bde6166b29fd034edf479dddb96c197df620cd69b9d",
+        "block_sha256": "3d3773d4de5d21655a7a7a188286b29a8bb4163aa50b6f16d08839ff14fc0d7f",
+        "disposition": "qualified",
+        "floor": 201,
+        "key": [
+          "genout/bait_01.create",
+          30
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "11e57169f6e2ce534543dded7df8523d41676cd217c3f6e46f107b203fbcd05f",
+        "block_sha256": "be8b1df2ff4851253ab6eb70edad6dead944e2bcf76bf0a21963e7f20aa3fabd",
+        "disposition": "empty",
+        "floor": 31701,
+        "key": [
+          "genout/ev28.create",
+          4
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "SignBoard",
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_sha256": "0715931445fd344cd0beb5abe20dc93e16c1b0080b0ff2ca4a9444c66aeadcb7",
+        "block_sha256": "38e8c0d54ef5495f949a46faa9ad3eebe26b2bd448fb4b804826f0eb72a1fb8a",
+        "disposition": "escaped_or_dynamic",
+        "floor": 1040,
+        "key": [
+          "genout/family.create",
+          4
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "SignBoard",
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_sha256": "225d9714f013055d456c6cf2519ee1c460ed3954d66beaa41e71b60ab8ffa608",
+        "block_sha256": "e3fdac277ce0455b294cd7ea9199a8743d9b1d1ca2b02d11dae60a20a55f1621",
+        "disposition": "escaped_or_dynamic",
+        "floor": 2030,
+        "key": [
+          "genout/family.create",
+          10
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "SignBoard",
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_sha256": "19c0da8d29a850bbe1a38c5875f1bde9110346f9c7bddbaa12fb1aab05f2a3b0",
+        "block_sha256": "20a7e76f45f5551524929c49495e78774fa9c43ee7024403fe77406881397653",
+        "disposition": "escaped_or_dynamic",
+        "floor": 3030,
+        "key": [
+          "genout/family.create",
+          16
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "SignBoard",
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_sha256": "cc1ef1cd5b98593c51ddb533fe591ec27cc343a9bea1d6f29637e00b52d9848a",
+        "block_sha256": "e3c5727a01cf7f04b0ae557479f45a7dfa100886295d9492c33dcb52aa4e3651",
+        "disposition": "escaped_or_dynamic",
+        "floor": 4030,
+        "key": [
+          "genout/family.create",
+          22
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "SignBoard",
+        "source_kind": "EXACT_FILE"
+      },
+      {
+        "argument_sha256": "817fe26ebd39194bfa62d409faff8086c0334ff63fea9eed46da53f0040b2962",
+        "block_sha256": "b38b7037724f827858e3d3c3ab57061fb69e4036aafbbc3e648f9a2a26ead42d",
+        "disposition": "qualified",
+        "floor": 31102,
+        "key": [
+          "genout/garunaev1.create",
+          13
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "04a9ae75c1b539864b35aede712d2b7b4b223f12b17b5efb2df6cd6b4ae95acd",
+        "block_sha256": "ff9321e42b44006cad115ab7a52d20067e0e96fa106221e9c7a292031bca1464",
+        "disposition": "qualified",
+        "floor": 1212,
+        "key": [
+          "genout/nevent_03.create",
+          14
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "2be976a6c3e7616997ccfb4fff93ceca906f832af4a26b2ccddd31bd347dcd38",
+        "block_sha256": "4d38b24eaa777027a3abbb63590113bb739ad31fb1c8c1cdc4650c82bcbf838b",
+        "disposition": "qualified",
+        "floor": 1212,
+        "key": [
+          "genout/nevent_03.create",
+          15
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "eee3865a316744a17d2202b9fb42c39c0c69e8bf3d9c4065b08ceaf8ffa80e9e",
+        "block_sha256": "68f72fe4e0bace10764860516d23e52d578ce2daf66127cf36f12b64997db49e",
+        "disposition": "qualified",
+        "floor": 1212,
+        "key": [
+          "genout/nevent_03.create",
+          16
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "733490b098de76513fd6a33d1899d7e49321cbb63c91a18d57277912ee65aae7",
+        "block_sha256": "d02d6f7829676f09571aa2a6f2574ad2d809bfad01468bda0c27d67d26ee4c46",
+        "disposition": "qualified",
+        "floor": 1212,
+        "key": [
+          "genout/nevent_03.create",
+          17
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "e263f723c6cd08e9ef2a79f7f57c2fe483307cbe1caa1302660405b199aa3d36",
+        "block_sha256": "9a2cbda8b54047fc512e74afa006b7507af4c4337234eb5526afdf379eeb8ed8",
+        "disposition": "qualified",
+        "floor": 10604,
+        "key": [
+          "genout/nevent_03.create",
+          43
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "7c50d64f7bd4cadc65c4c0c60275312de0b30895338cef040ea6342717020c28",
+        "block_sha256": "704574d30c380b234d8a828aea08e0763e11b0399617c95afeba31f0267f2e0f",
+        "disposition": "qualified",
+        "floor": 10604,
+        "key": [
+          "genout/nevent_03.create",
+          46
+        ],
+        "options": 1,
+        "qualified_direct": true,
+        "role": "TownPeople",
+        "source_kind": "INLINE_OR_COMPLEX"
+      },
+      {
+        "argument_sha256": "15514554bc8679f38a75c2ce3554973181c4e447d73e272bf6b63391678bcd9c",
+        "block_sha256": "de2c68539ac262cc9e4fcfd3c78e62186a6034acf139e85a4e02f47571d066f8",
+        "disposition": "escaped_or_dynamic",
+        "floor": 10703,
+        "key": [
+          "genout/oev2.create",
+          4
+        ],
+        "options": 0,
+        "qualified_direct": false,
+        "role": "SignBoard",
+        "source_kind": "EXACT_FILE"
+      }
+    ],
+    "schema": "stoneage.character-npc.remaining-text-source.r1",
+    "source_kind_counts": {
+      "EXACT_FILE": 7,
+      "INLINE_OR_COMPLEX": 34,
+      "MISSING_FILE": 15,
+      "NO_ARGUMENT": 5
+    }
+  }
+}
