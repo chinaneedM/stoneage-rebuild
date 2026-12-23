@@ -28,7 +28,7 @@ ACTOR=29
 SLOT=0x59
 
 
-def verify(exe):
+def verify(exe, *, multiplier_rows=None):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
     from unicorn import UC_PROT_READ, UC_PROT_EXEC, UC_PROT_WRITE
     from unicorn.x86_const import (
@@ -113,7 +113,12 @@ def verify(exe):
         cpu.emu_start(entry,0,count=100)
 
     rows=[]
-    for sample in fees["rows"]+fees["controls"]:
+    samples=fees["rows"]+fees["controls"]
+    if multiplier_rows is not None:
+        require(multiplier_rows==[dict(floor=floor,level=n,fee=n*5) for floor in (1020,3020)
+                                 for n in range(1,161)],"exact multiplier handoff domain")
+        samples=[dict(r,outcome="PRE_WORK_WRITE",balance=None) for r in multiplier_rows]
+    for sample in samples:
         if sample["outcome"]!="PRE_WORK_WRITE":
             require(sample["balance"]==0 and sample["target"]==[117,225,13],
                     "unexpected excluded row")
@@ -128,6 +133,11 @@ def verify(exe):
         require(state.get("debit")==[ACTOR,fee],"fee handoff differs")
         rows.append(dict(floor=sample["floor"],balance=sample["balance"],fee=fee,
                          write=state["write"],read=state["read"],debit=state["debit"]))
+    if multiplier_rows is not None:
+        require(len(rows)==320,"multiplier handoff coverage")
+        return dict(schema="stoneage.character-npc.multiplier-fee-handoff.r1",rows=rows,
+                    synthetic_work_handoff=True,actual_gold_debit=False,actual_warp=False,
+                    full_callback_entry=False,new_active_edges=0)
     require(len(rows)==19,"fee handoff coverage")
     return dict(schema="stoneage.map-world.original-117-fee-handoff.r1",
                 exe_sha256=EXE_EXPECTED_SHA,fee_calculation_replay_equal=True,
