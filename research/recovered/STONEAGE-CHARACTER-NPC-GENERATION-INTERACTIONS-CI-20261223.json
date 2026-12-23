@@ -1,0 +1,1377 @@
+{
+  "schema": "stoneage.character-npc.generation-interactions-ci-receipt.r1",
+  "accepted_head": "e86be989bc35e81fe6e5ef6942ea8cd40e67ea2f",
+  "run_id": 51302131177,
+  "job_id": 158479592242,
+  "result": {
+    "combat_enabled": false,
+    "disposition_counts": {
+      "ExChangeMan/CP950_STRICT": 22,
+      "ItemShop/CP950_STRICT": 2,
+      "NPCEnemy/CP950_STRICT": 20,
+      "TownPeople/qualified": 9,
+      "WarpMan/CP950_STRICT": 1
+    },
+    "exact_file_rows": 54,
+    "new_live_interactions": 0,
+    "qualified_texts": 9,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "role_counts": {
+      "ExChangeMan": 22,
+      "ItemShop": 2,
+      "NPCEnemy": 20,
+      "TownPeople": 9,
+      "WarpMan": 1
+    },
+    "rows": [
+      {
+        "argument_ref": "100/sb_dpd.arg",
+        "argument_sha256": "d2b5ce8a6a53866ffdf079077fdac02a006932371cbe0c431fb2696cdac79a79",
+        "block_sha256": "d3e3ecb23c4554dc305f8ce01f90684dfb4c8c7fddff51769c1ad41d285e11ad",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "askbattlemsg4": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "startmsg": 1
+        },
+        "floor": 100,
+        "key": [
+          "100/sb_dpd.create",
+          0
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_ganzo.arg",
+        "argument_sha256": "2044b2167ce4826ab949d88effcf4294004da866950c4f81d97241da03779426",
+        "block_sha256": "c213037ab79c758443de5881a60b1f7a307ae9a20ed52b6ac9cd6ff69c144bca",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "startmsg": 1
+        },
+        "floor": 100,
+        "key": [
+          "100/sb_ganzo.create",
+          0
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "9258d1a248c76d4c5467da6b6ab3f6ed62100f606327f0693c956be73ce12dab",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          0
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "582cc1cf93af2137ed4042bafff4c11a0a9cecdc4cf90ea43a0f625baeb07120",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          1
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "558d01b8df55d9c98e57502b3440a5665b0d28c5d2c2a061102a2246ebeb2be1",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          2
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "08cc453f1dd0a341862f96c01b1fa6a16d65989c89aca82785a95f12d6be7876",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          3
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "0bdb8f780186bfdf99e2a1909a615b749051e0ea1e9dd15058944bd8f991c1d3",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 122,
+        "key": [
+          "100/sb_mimi.create",
+          4
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "ded9e31f9d8e29956a2fbb5ce2aa7c8d54f21295a226e576ecc625dd64d8ed3e",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          6
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "b95147eee3c32ca5c811edd0101baa515fc914cdbe1441664d122ae6282d324b",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          7
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "658962a1d7056b7b8950890ff536df1a9cf18b59987dd7b157ce0c9f184fe84d",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          8
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "ab1e5a05873d2f0555232d9a564159d9d2b1a4386b1463fe3b7b90a2490fe57a",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          9
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "1ad8d17e47df27325299e96916df20f17da1e1a795bbdaf6b6aa3ceb99905221",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          10
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_mimi.arg",
+        "argument_sha256": "f41f262b765f9236c02e6636a1e993df36b6a4bfe3e981541ed37877971a3e8c",
+        "block_sha256": "16d49904916d411fc49939dbd8cc7ede19acec9b5b0f905336783ec6b0d83188",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 118,
+        "key": [
+          "100/sb_mimi.create",
+          11
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_nusu2.arg",
+        "argument_sha256": "106ad384c3146d4dffb0e8ad45b1ecd9abb4eae8476d9cfd86589e296268b7fe",
+        "block_sha256": "812f4bcb76546b3f37da36839ebe3e77f386bf8ac2ef5e825deef5f1f074db93",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 10703,
+        "key": [
+          "100/sb_nusu.create",
+          1
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "100/sb_nusu3.arg",
+        "argument_sha256": "dd40e5765adf71a298112e4bd3e39ab7fab58178f67ddd9b29c4511c9e542501",
+        "block_sha256": "ac99be209cc60da7b2339a063eac580cfe693394fa3058f86614b5cb580b128c",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "time": 1
+        },
+        "floor": 10705,
+        "key": [
+          "100/sb_nusu.create",
+          2
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "200/sb_fusi.arg",
+        "argument_sha256": "b90d7af314c55da114186a78a6e90e3fa3344ef88dfcd867235344c9dcafe685",
+        "block_sha256": "bd22922320da60a94446de2fe0dac5cde972e0412657033df57ffc96a3fa83f9",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1
+        },
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          0
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 3,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "200/sb_fusi.arg",
+        "argument_sha256": "b90d7af314c55da114186a78a6e90e3fa3344ef88dfcd867235344c9dcafe685",
+        "block_sha256": "ba842c412d242d0bb2393f1347d67d02634b7e65849cc310fe00ee9047c18b54",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1
+        },
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          1
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 3,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "200/sb_fusi.arg",
+        "argument_sha256": "b90d7af314c55da114186a78a6e90e3fa3344ef88dfcd867235344c9dcafe685",
+        "block_sha256": "3e6bd46744045897dc4d4eb3d69788665235f5fdf147f5e0c341960e7499aafe",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1
+        },
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          2
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 3,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "200/sb_fusi.arg",
+        "argument_sha256": "b90d7af314c55da114186a78a6e90e3fa3344ef88dfcd867235344c9dcafe685",
+        "block_sha256": "fe52578d4c667af65145eddec950df487b4f43c0ad376e9149d502fae4abd5ac",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "askbattlemsg3": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1
+        },
+        "floor": 20309,
+        "key": [
+          "200/sb_fusi.create",
+          3
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 3,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "300/sb_bac.arg",
+        "argument_sha256": "93b2893ee9cf5b0229072a9283f8fbb703004cbc2ec3829fb35af71ebdf1bc30",
+        "block_sha256": "a9131ce63efe1ddd3d71010f27588dbba0c471ad3c623aae42d6925706a04fe7",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "askbattlemsg1": 1,
+          "askbattlemsg2": 1,
+          "deniedmsg": 1,
+          "dieact": 1,
+          "enemyno": 1,
+          "entype": 1,
+          "item": 1,
+          "startmsg": 1,
+          "steal": 1,
+          "time": 1
+        },
+        "floor": 31805,
+        "key": [
+          "300/sb_bac.create",
+          0
+        ],
+        "numeric_fields": 6,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "NPCEnemy"
+      },
+      {
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "758317fba5d3f0f3940ca5cfd5d09ef9d15dd0ab11062eff0ea092674b61a76f",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          20
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "fc77d37137f94e87772bd83e0f0c4f097526d3c20943ef9b4da6e4981a1580cd",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          21
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/poru5511_10_12",
+        "argument_sha256": "1f0198812249359e9148f7bea25e52ddac1b2281d0a48cb408c0a6c709c7696a",
+        "block_sha256": "8c5e30a1cb52d5716d48b316ffb2f277a5077f29b810569d3299eec24d871c35",
+        "disposition": "qualified",
+        "floor": 5511,
+        "key": [
+          "poru/boss.create",
+          22
+        ],
+        "options": 1,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/poru5500_20_8",
+        "argument_sha256": "7ca2e4bfa378677ade610d08197ef5715021eb6ef92b58e789e7c816fe780144",
+        "block_sha256": "76820ee033413893881e5f7fed70375ff0600dec5604a13fdaf60ba972a89d48",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          4
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/poru5500_24_20",
+        "argument_sha256": "48f3bc6ac1051c84bb9bc66ebefe4c240e1712923466692d4dde87de26dad5df",
+        "block_sha256": "d31638c565e50dd3c1da003e6f04e2305806f1b44d93a6e3bb73e88449192b42",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          12
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/poru5500_31_7",
+        "argument_sha256": "1bcd6f57e6698dee18eabb0412257f7249ad60d756a4c38859ff9b87b30db1a9",
+        "block_sha256": "439175c5a01aa4722b86da70486539bbd1af25c69742c705741bb2be2fc701a9",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          14
+        ],
+        "options": 4,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/wpm_1000_71_49",
+        "argument_sha256": "0d16fec7a530a0abdd0bbbd4cf847de95c559b46a1707a87573901e3d699047c",
+        "block_sha256": "83649b9c951c37732e075a1fd8105e09a7a1a7e8bf06aff329b69f878d2c33c2",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "FREE": 1,
+          "FreeMsg": 1,
+          "MONEY": 1,
+          "PartyMsg": 1,
+          "PayMsg": 1,
+          "WARP": 1
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          15
+        ],
+        "numeric_fields": 2,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "WarpMan"
+      },
+      {
+        "argument_ref": "poru/ss_5500_35_8",
+        "argument_sha256": "2f095ef051e0d889d9362cf01e535ac8d70345e5e1b7ec6e2549f8c96e248fa3",
+        "block_sha256": "c4b128885873d77a99b8666f4bfc8eeb8c5889a1f59b8d44721e128283d09b06",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "ItemList": 1,
+          "buy_main": 1,
+          "buy_msg": 1,
+          "buy_rate": 1,
+          "hint_msg": 1,
+          "itemfull_msg": 1,
+          "level_msg": 1,
+          "main_msg": 1,
+          "other_msg": 1,
+          "realy_msg": 1,
+          "sell_main": 1,
+          "sell_rate": 1,
+          "sellonly_msg": 1,
+          "special_rate": 1,
+          "stone_msg": 1,
+          "what_msg": 1
+        },
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          18
+        ],
+        "numeric_fields": 1,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ItemShop"
+      },
+      {
+        "argument_ref": "poru/boy01",
+        "argument_sha256": "52d60ee60e1a8b6fa32db59b6232738fc9bc43ba911c58b4b615b46a8f9111f1",
+        "block_sha256": "052cb6d6469f148d0162e39aaa6f50f6d76a115ef24f899c56c505e437be5f29",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 5,
+          "EventNo": 5,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "TYPE": 5
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          20
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/poruman",
+        "argument_sha256": "93c98948425a502e47edc79c3d246c84ee559733bb1e70c9dce21c27b30a728e",
+        "block_sha256": "b81d2c2457aecf50c956ee24d2788d5e45ad98070593c4c1b0d877f4f96ee37d",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 2,
+          "EventNo": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 2,
+          "TYPE": 2
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          22
+        ],
+        "numeric_fields": 2,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/boy05",
+        "argument_sha256": "00ffca4dc6f57db94fa5799f8e17986cff7b3929aedccafc43d301f8223c0d9a",
+        "block_sha256": "b6d6100864bfb0e0eeee74879a7dd4c35e692d66d17b1186ff4fc3f7dd276cf1",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "EVENT": 1,
+          "EndStopMsg": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "ItemFullMsg": 1,
+          "NoStopMsg": 1,
+          "NomalMainMsg": 1,
+          "StopMsg": 1,
+          "TYPE": 1,
+          "ThanksMsg1": 1
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru01.create",
+          24
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/poru5500_24_4",
+        "argument_sha256": "261c842ebefe7aeb4360b627ac43381780ebf95cb49ea27003c7dc73061f25c3",
+        "block_sha256": "6a8de497afeb601189c1a503e06b94c24715603a122cea5dabffee289314354c",
+        "disposition": "qualified",
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          26
+        ],
+        "options": 4,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/girl01",
+        "argument_sha256": "d3d96d610468003675b229ec5685971dbd95ae83062c2b8ea308a1c11a2d00ac",
+        "block_sha256": "dbf8c9dffb59dd2d7ae672dc960724c89c34e97e76755c1840d4f50663a4906b",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 3,
+          "EventNo": 3,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 3,
+          "TYPE": 3
+        },
+        "floor": 5511,
+        "key": [
+          "poru/poru01.create",
+          28
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 3,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/ss_5500_35_15",
+        "argument_sha256": "8b9a6a6a3ae9724dd1e4611f6a6683ccdd2ae3dbe053fe3e2f02a8fe40191921",
+        "block_sha256": "a800cc67ec593b599bf7d256053e823fcd1d6f55340c4ee8674b731319d14555",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "ItemList": 1,
+          "LimitItemNo": 1,
+          "buy_main": 1,
+          "buy_msg": 1,
+          "buy_rate": 1,
+          "hint_msg": 1,
+          "itemfull_msg": 1,
+          "level_msg": 1,
+          "main_msg": 1,
+          "other_msg": 1,
+          "realy_msg": 1,
+          "sell_main": 1,
+          "sell_msg": 1,
+          "sell_rate": 1,
+          "sellonly_msg": 1,
+          "special_rate": 1,
+          "stone_msg": 1,
+          "what_msg": 1
+        },
+        "floor": 5500,
+        "key": [
+          "poru/poru01.create",
+          31
+        ],
+        "numeric_fields": 1,
+        "opaque_tokens": 0,
+        "options": 0,
+        "role": "ItemShop"
+      },
+      {
+        "argument_ref": "poru/titan",
+        "argument_sha256": "89491099e6a4075165cf07c754e6c7c1df92c56a9627ff1c786370ae7230ad89",
+        "block_sha256": "06ab19318abd849becd778f13605650c76279966245968ae91836a33602ac49f",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "EVENT": 8,
+          "EndSetFlg": 1,
+          "EventNo": 8,
+          "GetItem": 2,
+          "ItemFullMsg": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 6,
+          "RequestMsg": 1,
+          "TYPE": 8,
+          "ThanksMsg": 2
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru02.create",
+          0
+        ],
+        "numeric_fields": 12,
+        "opaque_tokens": 8,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary",
+        "argument_sha256": "7206ccf1c8a0d2d39c7dcf0ae913ef8c6317fbf705aa2b42210e22076894b238",
+        "block_sha256": "d1087c291920c9c40780a66877bd396c59b937d1288547430012e2446c04f601",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 7,
+          "EventNo": 7,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 6,
+          "RequestMsg": 1,
+          "TYPE": 7,
+          "ThanksMsg1": 1,
+          "ThanksMsg2": 1,
+          "ThanksMsg3": 1
+        },
+        "floor": 5530,
+        "key": [
+          "poru/poru02.create",
+          4
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 7,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary01",
+        "argument_sha256": "0c5c5fdd64ec72831cb473baf5aa39b05322dd80848aa024e0c6e9494e9b36cb",
+        "block_sha256": "0f367401a3c59147db054d4637ba243c8e99923484c11503e8dc2322a24101dc",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "EVENT": 5,
+          "EndSetFlg": 1,
+          "EventNo": 5,
+          "GetPet": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 4,
+          "PetFullMsg": 1,
+          "TYPE": 5,
+          "ThanksMsg": 1
+        },
+        "floor": 5530,
+        "key": [
+          "poru/poru02.create",
+          5
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary03",
+        "argument_sha256": "68ff186cda04c6cd80f088d09164cfaf49bfa023e66ac488eecbdca03f24d516",
+        "block_sha256": "1742206fed0b22ec2b1398f3b1dfdf383cc64b20c9eb9df99e48ec6398291470",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 5,
+          "EventNo": 5,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "TYPE": 5
+        },
+        "floor": 500,
+        "key": [
+          "poru/poru02.create",
+          7
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary04",
+        "argument_sha256": "7d92e123a9983f8f043b1619be60238948ffc9185dee7b52403fa807f137c156",
+        "block_sha256": "cff8cc9ff3a919c1fcac9636bca5435e79989fd623a4ae4ec0ed23522bc893f1",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "EVENT": 5,
+          "EndSetFlg": 1,
+          "EventNo": 5,
+          "GetPet": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 4,
+          "PetFullMsg": 1,
+          "TYPE": 5,
+          "ThanksMsg": 1
+        },
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          8
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary06",
+        "argument_sha256": "1fb426d776a18595cb539c28a496d97b77ed08ec19a8993d3d2ed31bbcd5923c",
+        "block_sha256": "a6beb220b43f7490c680601eafc07fd3da71df4f688f1af9fa9c05b83a090f09",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "EVENT": 5,
+          "EndSetFlg": 1,
+          "EventNo": 5,
+          "GetPet": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 4,
+          "PetFullMsg": 1,
+          "TYPE": 5,
+          "ThanksMsg": 1
+        },
+        "floor": 5538,
+        "key": [
+          "poru/poru02.create",
+          10
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary07",
+        "argument_sha256": "e3822b32fe66f9ec8ef3c1b3f7d2b42b2da130a31145062ff81f2ae4e5e9cc00",
+        "block_sha256": "245c9137e85f302b57d887a6413c3c69e8ae50ae580c8231b6b5fc48febc3be6",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "EVENT": 2,
+          "EventNo": 2,
+          "GetStone": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "StoneFullMsg": 1,
+          "TYPE": 2,
+          "ThanksMsg": 1
+        },
+        "floor": 5543,
+        "key": [
+          "poru/poru02.create",
+          11
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary08",
+        "argument_sha256": "cfeb2a8e4214694ae73df5fddc519eec6dee628ba57f535b0ed0af52d8f2e376",
+        "block_sha256": "5897971dffddc09a0d14a480d84e2bbb68c8bfd1de09aab9ec720da4f665281b",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelItem": 1,
+          "EVENT": 2,
+          "EventNo": 2,
+          "GetStone": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "StoneFullMsg": 1,
+          "TYPE": 2,
+          "ThanksMsg": 1
+        },
+        "floor": 5542,
+        "key": [
+          "poru/poru02.create",
+          12
+        ],
+        "numeric_fields": 3,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary11",
+        "argument_sha256": "ce3482dffc872543cc8b1d213eeb6d18b7f2d05aedf5c8e284b5dd68beb7d998",
+        "block_sha256": "cee9b2dd9588ba9a615e692203a710e59fb8a13e4a2c2aef611c414cdd3e5016",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 1,
+          "DelStone": 1,
+          "EVENT": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "ItemFullMsg": 1,
+          "NomalMainMsg": 1,
+          "StoneLessMsg": 1,
+          "TYPE": 1,
+          "ThanksMsg": 1
+        },
+        "floor": 5541,
+        "key": [
+          "poru/poru02.create",
+          14
+        ],
+        "numeric_fields": 2,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary12",
+        "argument_sha256": "49ba6c89253683ed84bfc0d1118c79c9f9ec62a6010ee93e35f8645ed493be30",
+        "block_sha256": "9a3be8053b8eff900544a43fedec5553ed4d10bb4d058f9fcf108e5bad598ee7",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 2,
+          "DelItem": 2,
+          "EVENT": 2,
+          "EventNo": 2,
+          "GetItem": 2,
+          "ItemFullMsg": 2,
+          "NomalMainMsg": 1,
+          "TYPE": 2,
+          "ThanksMsg": 2
+        },
+        "floor": 5541,
+        "key": [
+          "poru/poru02.create",
+          15
+        ],
+        "numeric_fields": 4,
+        "opaque_tokens": 2,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary13",
+        "argument_sha256": "be9503d3ada4d75de2708618c14d1e9a1dbca377c81a01d6f3c89bee43278b7a",
+        "block_sha256": "935311e95bd5747a8e0838d7d9b44580ba02cd71e9464b38c89945d6b5b13356",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 2,
+          "DelItem": 2,
+          "EVENT": 5,
+          "EventNo": 5,
+          "GetItem": 2,
+          "ItemFullMsg": 2,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 3,
+          "TYPE": 5,
+          "ThanksMsg": 2
+        },
+        "floor": 5532,
+        "key": [
+          "poru/poru02.create",
+          16
+        ],
+        "numeric_fields": 7,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/mary16",
+        "argument_sha256": "f0326c0a036751206f7982b9b34475a1205ca876e6c6f99b7dc2d61aa588f403",
+        "block_sha256": "6a865b05bd4c6bf45703ca51a7b31db64801b073c7f8e2230d1ab7fed170c96f",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 6,
+          "EventNo": 6,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 6,
+          "TYPE": 6
+        },
+        "floor": 5537,
+        "key": [
+          "poru/poru02.create",
+          19
+        ],
+        "numeric_fields": 6,
+        "opaque_tokens": 6,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/samugiru02",
+        "argument_sha256": "0f9483ee77e3f77869e820cdaf7fde48b349674fdb57dcf3b5086f0aec5bba37",
+        "block_sha256": "54d8c5447fab9a1428589e44e3644387a4676a98f2dfbc25a30da8f14d012733",
+        "disposition": "qualified",
+        "floor": 1000,
+        "key": [
+          "poru/samugiru01.create",
+          0
+        ],
+        "options": 3,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/samugiru2",
+        "argument_sha256": "88652068e44b5fcd644bdb9f0808f5a6bcc98b8728d5d40040019c6453237d60",
+        "block_sha256": "0395b05d4d4a5d34737728785a8f557ef898f3f8f880576cd607bf44cca17065",
+        "disposition": "qualified",
+        "floor": 1000,
+        "key": [
+          "poru/samugiru01.create",
+          1
+        ],
+        "options": 2,
+        "role": "TownPeople"
+      },
+      {
+        "argument_ref": "poru/girl",
+        "argument_sha256": "5d3d7a1338369cb30686574cb2fe6fefd4ea219653ed3d45b2ea02a19b893e8a",
+        "block_sha256": "229844d158868f8a80fbf428747a13d1b33a40623d5d1e82646c9bd30dd8cb47",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "AcceptMsg": 6,
+          "DelItem": 6,
+          "EVENT": 7,
+          "EventNo": 7,
+          "GetItem": 6,
+          "ItemFullMsg": 6,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "TYPE": 7,
+          "ThanksMsg1": 6,
+          "ThanksMsg2": 6,
+          "ThanksMsg3": 1
+        },
+        "floor": 1013,
+        "key": [
+          "poru/samugiru01.create",
+          3
+        ],
+        "numeric_fields": 18,
+        "opaque_tokens": 7,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "poru/samugiru04",
+        "argument_sha256": "23c647c7613284fa5e6a717a08a16eaa70fa754e8d418bbd1acd950aebd52593",
+        "block_sha256": "2dc4b23ce9d163c98e8316f17aa8d0ccd7f23ca01ad154725ddb642c409179d7",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 5,
+          "EventNo": 5,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 5,
+          "TYPE": 5
+        },
+        "floor": 1000,
+        "key": [
+          "poru/samugiru_grandfather.create",
+          0
+        ],
+        "numeric_fields": 5,
+        "opaque_tokens": 5,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "sa60/newbie/petmaster",
+        "argument_sha256": "04ba49ba514eb469b4c12085c6733cd73c281c6ca682c813c2e35748ab6ac1db",
+        "block_sha256": "bb7b3af1435f5747d867916fbafb12a94ce76470cbc64dd76688dfd9f4692ea9",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "NomalWindowMsg1": 1,
+          "NomalWindowMsg2": 1,
+          "NomalWindowMsg3": 1,
+          "NomalWindowMsg4": 1,
+          "NomalWindowMsg5": 1,
+          "NomalWindowMsg6": 1,
+          "NomalWindowMsg7": 1,
+          "NomalWindowMsg8": 1,
+          "TYPE": 1
+        },
+        "floor": 1003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          4
+        ],
+        "numeric_fields": 1,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "sa60/newbie/petmaster",
+        "argument_sha256": "04ba49ba514eb469b4c12085c6733cd73c281c6ca682c813c2e35748ab6ac1db",
+        "block_sha256": "92733c3bc3a2296045777f8c7a0af0b810754f0cd867d10f1ce70580613d459b",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "NomalWindowMsg1": 1,
+          "NomalWindowMsg2": 1,
+          "NomalWindowMsg3": 1,
+          "NomalWindowMsg4": 1,
+          "NomalWindowMsg5": 1,
+          "NomalWindowMsg6": 1,
+          "NomalWindowMsg7": 1,
+          "NomalWindowMsg8": 1,
+          "TYPE": 1
+        },
+        "floor": 2003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          5
+        ],
+        "numeric_fields": 1,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "sa60/newbie/petmaster",
+        "argument_sha256": "04ba49ba514eb469b4c12085c6733cd73c281c6ca682c813c2e35748ab6ac1db",
+        "block_sha256": "3e0249444221f2507cee170f7190db3ed6a00717159ca7b3ddc419d3995ad32b",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "NomalWindowMsg1": 1,
+          "NomalWindowMsg2": 1,
+          "NomalWindowMsg3": 1,
+          "NomalWindowMsg4": 1,
+          "NomalWindowMsg5": 1,
+          "NomalWindowMsg6": 1,
+          "NomalWindowMsg7": 1,
+          "NomalWindowMsg8": 1,
+          "TYPE": 1
+        },
+        "floor": 3003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          6
+        ],
+        "numeric_fields": 1,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ExChangeMan"
+      },
+      {
+        "argument_ref": "sa60/newbie/petmaster",
+        "argument_sha256": "04ba49ba514eb469b4c12085c6733cd73c281c6ca682c813c2e35748ab6ac1db",
+        "block_sha256": "f3c9b1363c66ceea08ec1a5332db826d6e1b4d96603f811da134be5c89c4a341",
+        "callback_execution_verified": false,
+        "disposition": "CP950_STRICT",
+        "field_keys": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "NomalMainMsg": 1,
+          "NomalWindowMsg": 1,
+          "NomalWindowMsg1": 1,
+          "NomalWindowMsg2": 1,
+          "NomalWindowMsg3": 1,
+          "NomalWindowMsg4": 1,
+          "NomalWindowMsg5": 1,
+          "NomalWindowMsg6": 1,
+          "NomalWindowMsg7": 1,
+          "NomalWindowMsg8": 1,
+          "TYPE": 1
+        },
+        "floor": 4003,
+        "key": [
+          "sa60/newbie/newbie.create",
+          7
+        ],
+        "numeric_fields": 1,
+        "opaque_tokens": 1,
+        "options": 0,
+        "role": "ExChangeMan"
+      }
+    ],
+    "schema": "stoneage.character-npc.generation-interactions.r1",
+    "source_rows": 54
+  }
+}

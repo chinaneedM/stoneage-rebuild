@@ -34,14 +34,15 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0):
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
             and type(reused_villages) is int and reused_villages in (0,2)
             and type(generation_visuals) is int and generation_visuals in (0,54)
             and len(admitted)==1742+additional_roles+reused_villages+generation_visuals,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
-    require(type(direct_count) is int and direct_count in (0,34) and len(text_keys)==511+direct_count+reused_villages,
+    require(type(direct_count) is int and direct_count in (0,34) and type(generation_texts) is int and generation_texts in (0,9)
+            and generation_texts<=generation_visuals and len(text_keys)==511+direct_count+reused_villages+generation_texts,
             "exact live text scope")
     seen=set(text_keys)
     for name,n in COUNTS.items():
@@ -50,7 +51,7 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reus
         require(len(keys)==(n if full or name!="enemies" else 0) and keys<=admitted and not seen&keys,
                 "invalid or overlapping function source partition: "+name)
         seen.update(keys)
-    require(len(seen)==(1681 if full else 1433)+direct_count+additional_roles+reused_villages,"interaction source extent")
+    require(len(seen)==(1681 if full else 1433)+direct_count+additional_roles+reused_villages+generation_texts,"interaction source extent")
     return dict(admitted=len(admitted),text=len(text_keys),functions=len(seen)-len(text_keys),
                 interactive=len(seen),visual_only=len(admitted-seen))
 
@@ -114,8 +115,13 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     require(generation_keys==set(generation_new)|set(generation_reused)
             and not generation_keys&(admitted|set(new_roles)|set(reused)|set(text_candidates))
             and all(not generation_keys&set(items) for items in groups.values()),"generation visual-only scope")
+    from tools.stoneage_character_npc_generation_interactions import bind_generation_texts
+    generated_texts,generation_text_summary=bind_generation_texts(npc,list(generation_rows.values()))
+    require(set(generated_texts)<=generation_keys and not set(generated_texts)&set(text_candidates),"disjoint generation text keys")
+    text_candidates={**text_candidates,**generated_texts}
     summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys,text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=54)
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=54,generation_texts=9)
+    summary["generation_text_source"]=generation_text_summary
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
     facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())+tuple(generation_new.values())
@@ -267,6 +273,16 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     denied+=1
                 else:
                     record=pack.texts[key]
+                    if key in pack.generation_visual_keys:
+                        registry.remove(obj.object_id)
+                        try:
+                            require(not pack.source_present(key),"removed generation text visual rejected")
+                            app.canvas.delete("all")
+                            require(not pack.draw(app.canvas,p,(p.x,p.y,p.x,p.y),app.size),"removed generation text not drawn")
+                        finally:registry.upsert(obj)
+                        generation_denied+=1
+                        app.canvas.delete("all")
+                        app.npc_visible_keys=set(pack.draw(app.canvas,p,(p.x,p.y,p.x,p.y),app.size))
                     require(len(app.canvas.find_withtag(reference_tag(key)))==1 and
                             app.canvas.tag_bind(reference_tag(key),"<Button-1>"),"actual registered text tag")
                     with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as modal:
@@ -283,8 +299,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                         denied+=1
                 require(app.session.player_state==current.player_state and app.session.world_flags==current.world_flags
                         and not app.dirty,"reference must not change persistent game state")
-            require(actual=={**COUNTS,"services":290,"texts":547} and denied==3484 and held==15 and bound==1823
-                    and visual_only==81 and generation_denied==54 and registry.objects==before,"joint source interaction partition")
+            require(actual=={**COUNTS,"services":290,"texts":556} and denied==3502 and held==15 and bound==1823
+                    and visual_only==72 and generation_denied==54 and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -1011,7 +1027,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
-                    actual_canvas_registered_tags=1742,removed_or_same_cell_rejections=denied,
+                    actual_canvas_registered_tags=1751,removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
                     generation_removed_visual_rejections=generation_denied,
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
