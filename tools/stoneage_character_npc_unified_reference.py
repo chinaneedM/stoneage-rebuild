@@ -34,14 +34,15 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False,generation_services=False,template_visuals=0,template_services=0):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False,generation_services=False,template_visuals=0,template_services=0,additive_visuals=0):
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
             and type(reused_villages) is int and reused_villages in (0,2)
             and type(generation_visuals) is int and generation_visuals in (0,54,117)
             and type(template_visuals) is int and template_visuals in (0,86)
             and (not template_visuals or generation_visuals==117)
-            and len(admitted)==1742+additional_roles+reused_villages+generation_visuals+template_visuals,"exact fixed NPC scope")
+            and type(additive_visuals) is int and additive_visuals in (0,41) and (not additive_visuals or template_visuals==86)
+            and len(admitted)==1742+additional_roles+reused_villages+generation_visuals+template_visuals+additive_visuals,"exact fixed NPC scope")
     text_keys=set(texts)&admitted
     require(type(direct_count) is int and direct_count in (0,34) and type(generation_texts) is int and generation_texts in (0,9,40)
             and generation_texts<=generation_visuals and len(text_keys)==511+direct_count+reused_villages+generation_texts,
@@ -162,8 +163,13 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     template_services,template_service_summary=prepare_template_services(npc,template_rows)
     require(set(template_services)<=set(template_rows) and all(not set(template_services)&set(group) for group in groups.values()),"disjoint template service scope")
     groups["services"]={**groups["services"],**template_services}
-    summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys|set(template_rows),text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True,generation_services=True,template_visuals=len(template_rows),template_services=len(template_services))
+    from tools.stoneage_character_npc_additive_unified_candidate import prepare as prepare_additive
+    additive_rows,additive_objects,additive_summary=prepare_additive(facade,pack,npc,new_roles,reused,generation_rows,generation_new,generation_reused,template_rows,template_reused)
+    require(set(additive_rows)==set(additive_objects) and not set(additive_rows)&(admitted|set(new_roles)|set(reused)|generation_keys|set(template_rows)|set(text_candidates))
+            and all(not set(additive_rows)&set(group) for group in groups.values()),"disjoint additive visual scope")
+    summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys|set(template_rows)|set(additive_rows),text_candidates,groups,full=enemy_data is not None,
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True,generation_services=True,template_visuals=len(template_rows),template_services=len(template_services),additive_visuals=len(additive_rows))
+    summary["additive_visual_source"]=additive_summary
     summary["template_service_source"]=template_service_summary
     summary["template_visual_source"]=template_summary
     summary["generation_service_source"]=generation_service_summary
@@ -173,10 +179,11 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     summary["generation_text_source"]=generation_text_summary
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
-    facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())+tuple(generation_new.values())
-    gate.additions={**gate.additions,**new_roles,**reused,**generation_new,**generation_reused,**template_reused}
-    pack.rows=list(pack.rows)+list(generation_rows.values())+list(template_rows.values())
-    for row in (*generation_rows.values(),*template_rows.values()):pack.by_floor[row["floor"]].append(row)
+    facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())+tuple(generation_new.values())+tuple(additive_objects.values())
+    gate.additions={**gate.additions,**new_roles,**reused,**generation_new,**generation_reused,**template_reused,**additive_objects}
+    pack.rows=list(pack.rows)+list(generation_rows.values())+list(template_rows.values())+list(additive_rows.values())
+    for row in (*generation_rows.values(),*template_rows.values(),*additive_rows.values()):pack.by_floor[row["floor"]].append(row)
+    pack.additive_visual_keys=frozenset(additive_rows)
     pack.generation_visual_keys=frozenset(generation_keys)
     pack.template_visual_keys=frozenset(template_rows)
     summary["generation_visual_source"]=generation_summary
@@ -215,7 +222,7 @@ def walk_births(facade,stack,pack):
         facade.save_game(key,session)
         revision=facade.save_revision(key)
         require(facade.continue_game(key)==session and facade.save_revision(key)==revision,"unified save round trip")
-        require(len(facade.coordinator.occupancy_registry.objects)==4264+(7 if getattr(pack,"generation_graphics",None) is not None else 0),"unified live registry extent")
+        require(len(facade.coordinator.occupancy_registry.objects)==4264+(7 if getattr(pack,"generation_graphics",None) is not None else 0)+len(pack.additive_visual_keys),"unified live registry extent")
         rows.append((ordinal,key,revision,session))
     return rows
 
@@ -276,7 +283,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     held+=1;continue
                 require(app.npc_visible_keys=={key},"exact current visual binding")
                 bound+=1
-                if key in pack.generation_visual_keys or key in pack.template_visual_keys:
+                if key in pack.generation_visual_keys or key in pack.template_visual_keys or key in pack.additive_visual_keys:
                     obj=pack.live_gate.additions[key]
                     require(registry.objects.get(obj.object_id)==obj,"exact generation reference occupancy")
                     registry.remove(obj.object_id)
@@ -344,8 +351,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             require(actual=={**COUNTS,"services":290+(4 if expanded else 0)+(2 if pack.template_visual_keys else 0),"shops":212+(3 if expanded else 2),"texts":556+(31 if expanded else 0),
                              "exchanges":266+(38 if expanded else 22),"warps":179+(5 if expanded else 1),
                              "enemies":248+(27 if expanded else 20)}
-                    and denied==2*((1859 if expanded else 1796)+(2 if pack.template_visual_keys else 0)) and held==15 and bound==1823+(63 if expanded else 0)+len(pack.template_visual_keys)
-                    and visual_only==27+len(pack.template_visual_keys)-(2 if pack.template_visual_keys else 0) and generation_denied==len(pack.generation_visual_keys)+len(pack.template_visual_keys) and registry.objects==before,"joint source interaction partition")
+                    and denied==2*((1859 if expanded else 1796)+(2 if pack.template_visual_keys else 0)) and held==15 and bound==1823+(63 if expanded else 0)+len(pack.template_visual_keys)+len(pack.additive_visual_keys)
+                    and visual_only==27+len(pack.template_visual_keys)-(2 if pack.template_visual_keys else 0)+len(pack.additive_visual_keys) and generation_denied==len(pack.generation_visual_keys)+len(pack.template_visual_keys)+len(pack.additive_visual_keys) and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -1074,7 +1081,8 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     text_modal_payload_checks=actual["texts"],interaction_counts=dict(actual),
                     actual_canvas_registered_tags=(1859 if pack.generation_graphics is not None else 1796)+(2 if pack.template_visual_keys else 0),removed_or_same_cell_rejections=denied,
                     actual_live_visuals=bound,held=held,actual_birth_walk_save_round_trips=len(births),
-                    generation_removed_visual_rejections=generation_denied-len(pack.template_visual_keys),
+                    generation_removed_visual_rejections=generation_denied-len(pack.template_visual_keys)-len(pack.additive_visual_keys),
+                    additive_removed_visual_rejections=len(pack.additive_visual_keys),
                     template_removed_visual_rejections=len(pack.template_visual_keys),
                     actual_full_map_scene_verified=False,all_npc_walk_routes_verified=False,
                     camera_position_fixtures=True,original_modal_render_verified=False,
@@ -1124,8 +1132,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--collision-replay",nargs=3,type=Path,metavar=("EXE","BRANCH_REPORT","TYPE_REPORT"))
     a=p.parse_args();pack=NpcVisualPack(a.pack)
     try:
+        if a.collision_replay:
+            from tools.stoneage_character_npc_walk_object_flag_replay import run
+            from tools.stoneage_character_npc_additive_unified_candidate import validate_replay
+            proof=run(*a.collision_replay);validate_replay(proof)
+            pack.additive_collision_replay=proof
         result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
