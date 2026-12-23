@@ -59,7 +59,7 @@ def attach(facade,pack):
     gate.additions=additions
     return additions
 
-def smoke(stack,pack,npc,server,*,role_gap=False,position_gap=False):
+def smoke(stack,pack,npc,server,*,role_gap=False,position_gap=False,generation_frontier=None):
     import tkinter as tk
     from tools.stoneage_character_npc_text_reference import load_texts,reference_tag,choose_text
     manifest=stack.npc_initial_occupancy
@@ -115,6 +115,10 @@ def smoke(stack,pack,npc,server,*,role_gap=False,position_gap=False):
             if position_gap:
                 from tools.stoneage_character_npc_position_gap import smoke as position_smoke
                 position_result=position_smoke(f,pack,stack,npc,server,canvas)
+            generation_result=None
+            if generation_frontier is not None:
+                from tools.stoneage_character_npc_generation_reuse_candidate import smoke as generation_smoke
+                generation_result=generation_smoke(f,pack,stack,npc,server,canvas,generation_frontier)
         finally:root.destroy()
         result=dict(schema="stoneage.character-npc.fixed-live.r1",partition_sha256=PARTITION_SHA,
                     actual_tk_existing=1368,actual_tk_added=374,held=42,
@@ -126,6 +130,7 @@ def smoke(stack,pack,npc,server,*,role_gap=False,position_gap=False):
                     user_save_modified=False,quest_unlocked=False,raw_assets_published=False)
         if role_gap:result["additional_role_candidate"]=role_result
         if position_gap:result["position_gap_candidate"]=position_result
+        if generation_frontier is not None:result["generation_reuse_candidate"]=generation_result
         return result
 
 def main():
@@ -134,12 +139,13 @@ def main():
         p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--role-gap",action="store_true")
     p.add_argument("--position-gap",action="store_true")
+    p.add_argument("--generation-frontier",type=Path)
     a=p.parse_args();pack=NpcVisualPack(a.pack)
     try:
         r=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
-            inspect_stack=lambda s:smoke(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a.npc,a.server,role_gap=a.role_gap,position_gap=a.position_gap))
+            inspect_stack=lambda s:smoke(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a.npc,a.server,role_gap=a.role_gap,position_gap=a.position_gap,generation_frontier=a.generation_frontier))
         print(json.dumps(r["runtime_viewport"],sort_keys=True))
     finally:pack.close()
 if __name__=="__main__":main()
