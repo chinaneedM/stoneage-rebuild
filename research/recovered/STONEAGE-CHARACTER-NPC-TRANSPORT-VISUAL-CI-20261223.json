@@ -1,0 +1,125 @@
+{
+  "schema": "stoneage.character-npc.transport-visual-candidate-ci-receipt.r1",
+  "accepted_head": "5f9845d3d7041436fbc48067f9e32a1004240965",
+  "run_id": 51340871089,
+  "job_id": 158611496189,
+  "result": {
+    "baseline_occupancy": 4271,
+    "baseline_visible": 1972,
+    "candidate_visuals": 12,
+    "collision_policy": "PROVISIONAL_OVERABLE_FIXTURE_ONLY",
+    "combat_enabled": false,
+    "disposition_counts": {
+      "QUALIFIED_TEMPORARY_ADDITION": 12
+    },
+    "held": 0,
+    "isolated_birth_save_round_trips": 4,
+    "native_overability_verified": false,
+    "new_interactions": 0,
+    "production_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "removed_source_rejections": 12,
+    "requested": 12,
+    "rows": [
+      {
+        "key": [
+          "chatroom/airplane.create",
+          0
+        ],
+        "role": "Airplane",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/airplane.create",
+          1
+        ],
+        "role": "Airplane",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/airplane.create",
+          2
+        ],
+        "role": "Airplane",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/airplane.create",
+          3
+        ],
+        "role": "Airplane",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/airplane.create",
+          4
+        ],
+        "role": "Airplane",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/bus.create",
+          0
+        ],
+        "role": "Bus",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/bus.create",
+          1
+        ],
+        "role": "Bus",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/bus.create",
+          2
+        ],
+        "role": "Bus",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/bus.create",
+          3
+        ],
+        "role": "Bus",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/bus.create",
+          4
+        ],
+        "role": "Bus",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "chatroom/bus.create",
+          5
+        ],
+        "role": "Bus",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      },
+      {
+        "key": [
+          "giiru/event/sink/sink.create",
+          0
+        ],
+        "role": "Bus",
+        "status": "QUALIFIED_TEMPORARY_ADDITION"
+      }
+    ],
+    "schema": "stoneage.character-npc.transport-visual-candidate.r1",
+    "temporary_additions": 12
+  }
+}
