@@ -1,0 +1,831 @@
+{
+  "schema": "stoneage.character-npc.transport-parameter-shapes-ci-receipt.r1",
+  "accepted_head": "0d4b438c3af5b1f87f5534ddd02307df2348fb3c",
+  "run_id": 51337337815,
+  "job_id": 158599496951,
+  "result": {
+    "combat_enabled": false,
+    "new_runtime_admissions": 0,
+    "original_route_execution_verified": false,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "role_counts": {
+      "Airplane": 5,
+      "Bus": 7,
+      "ExChangeMan": 1
+    },
+    "rows": [
+      {
+        "argument_ref": "chatroom/airplane.arg",
+        "argument_sha256": "6f433c230b7831ae3e479f5906a27be001a7a3676b4c6f1ff1fef5b696aab742",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 14
+        },
+        "key": [
+          "chatroom/airplane.create",
+          0
+        ],
+        "role": "Airplane",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 0,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 1,
+            "numeric": null,
+            "value_bytes": 146,
+            "value_sha256": "7a43a3c8dac461be202ea78d80388befc9276bd81906de7c47d1fffde7c208fc"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 3,
+            "numeric": null,
+            "value_bytes": 58,
+            "value_sha256": "e492b7881a25874d21082566a9fa42ae0267e46718cd984f31f1b7ccd1fca5ae"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 4,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 5,
+            "numeric": 1000,
+            "value_bytes": 4,
+            "value_sha256": "40510175845988f13f6162ed8526f0b09f73384467fa855e1e79b44a56562a58"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "oneway",
+            "line": 13,
+            "numeric": 0,
+            "value_bytes": 1,
+            "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/airplane2.arg",
+        "argument_sha256": "c476f4196dd6aea0383b6c35c37af829385a65d06418ae2e2713afc660029b88",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 14
+        },
+        "key": [
+          "chatroom/airplane.create",
+          1
+        ],
+        "role": "Airplane",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 0,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 1,
+            "numeric": null,
+            "value_bytes": 156,
+            "value_sha256": "76e9dbdb9f0b03d02a2271a716e07e9395516a5b261d74bda680f1cffb7c8725"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 3,
+            "numeric": null,
+            "value_bytes": 58,
+            "value_sha256": "e492b7881a25874d21082566a9fa42ae0267e46718cd984f31f1b7ccd1fca5ae"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 4,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 5,
+            "numeric": 1000,
+            "value_bytes": 4,
+            "value_sha256": "40510175845988f13f6162ed8526f0b09f73384467fa855e1e79b44a56562a58"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "oneway",
+            "line": 13,
+            "numeric": 0,
+            "value_bytes": 1,
+            "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/airplane3.arg",
+        "argument_sha256": "37f05434f802c3aff6d6491d339b5bcfda8bed1915ab0c9697d09208cd950f49",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 14
+        },
+        "key": [
+          "chatroom/airplane.create",
+          2
+        ],
+        "role": "Airplane",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 0,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 1,
+            "numeric": null,
+            "value_bytes": 172,
+            "value_sha256": "fcd2a516bde7b59a1f77c3c7b28168bc6f520e168e22311d2e26b122e14e9ace"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 3,
+            "numeric": null,
+            "value_bytes": 58,
+            "value_sha256": "e492b7881a25874d21082566a9fa42ae0267e46718cd984f31f1b7ccd1fca5ae"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 4,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 5,
+            "numeric": 1000,
+            "value_bytes": 4,
+            "value_sha256": "40510175845988f13f6162ed8526f0b09f73384467fa855e1e79b44a56562a58"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "oneway",
+            "line": 13,
+            "numeric": 0,
+            "value_bytes": 1,
+            "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/airplane5.arg",
+        "argument_sha256": "2d637cc0cf0b7189045d1165eeb74fdf52968644b2c8e2de53e8cca5e266d3d1",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 15
+        },
+        "key": [
+          "chatroom/airplane.create",
+          3
+        ],
+        "role": "Airplane",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 0,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 1,
+            "numeric": null,
+            "value_bytes": 99,
+            "value_sha256": "3b562f1e83dee5f1faaeee76833c99bff443df5af36094218008d6bf8ed634fb"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 3,
+            "numeric": null,
+            "value_bytes": 58,
+            "value_sha256": "e492b7881a25874d21082566a9fa42ae0267e46718cd984f31f1b7ccd1fca5ae"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 4,
+            "numeric": 3000,
+            "value_bytes": 4,
+            "value_sha256": "a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "pickupitem",
+            "line": 5,
+            "numeric": 0,
+            "value_bytes": 1,
+            "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 6,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "oneway",
+            "line": 14,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/airplane4.arg",
+        "argument_sha256": "85090c5f032b7aefc0b54875f22474d1ab0318a4692b3b39869f7d23bce94470",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 15
+        },
+        "key": [
+          "chatroom/airplane.create",
+          4
+        ],
+        "role": "Airplane",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 0,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 1,
+            "numeric": null,
+            "value_bytes": 103,
+            "value_sha256": "bc4db75470477774a24d73891a71e3364018aaedd2c60b60beca4f8e1a7651e4"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 3,
+            "numeric": null,
+            "value_bytes": 59,
+            "value_sha256": "3854bd964361a937e8e9cf4377b26e9507ed55e3326c0de7b2b72774b38ec521"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 4,
+            "numeric": 3000,
+            "value_bytes": 4,
+            "value_sha256": "a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "pickupitem",
+            "line": 5,
+            "numeric": 0,
+            "value_bytes": 1,
+            "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 6,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "oneway",
+            "line": 14,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/bus.arg",
+        "argument_sha256": "13ec83e0c95168f45f4590866cb3e0ee520dc1b54c9fe9fbd15d6168ea0c86d0",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 13
+        },
+        "key": [
+          "chatroom/bus.create",
+          0
+        ],
+        "role": "Bus",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 1,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 2,
+            "numeric": null,
+            "value_bytes": 527,
+            "value_sha256": "28221c566b110efe4729889f6215692d355e94d24701b01d3acc62c8f8c87840"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 4,
+            "numeric": null,
+            "value_bytes": 58,
+            "value_sha256": "e492b7881a25874d21082566a9fa42ae0267e46718cd984f31f1b7ccd1fca5ae"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 5,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 6,
+            "numeric": 50,
+            "value_bytes": 2,
+            "value_sha256": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/bus3.arg",
+        "argument_sha256": "ba31fef92a4d16a9631fc68fd7563b82b4b829555f3c06ecb1d3e135cff959bf",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 13
+        },
+        "key": [
+          "chatroom/bus.create",
+          1
+        ],
+        "role": "Bus",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 1,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 2,
+            "numeric": null,
+            "value_bytes": 79,
+            "value_sha256": "863465d40c650e8df70c21d922afc3f616efa2c83609efe0366ef09e0a80dcaa"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 4,
+            "numeric": null,
+            "value_bytes": 59,
+            "value_sha256": "3854bd964361a937e8e9cf4377b26e9507ed55e3326c0de7b2b72774b38ec521"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 5,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 6,
+            "numeric": 25,
+            "value_bytes": 2,
+            "value_sha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/bus4.arg",
+        "argument_sha256": "917a36992d9c45d6b70547dc23396bbf5f65448c558853ea10f64f17c159bf56",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 13
+        },
+        "key": [
+          "chatroom/bus.create",
+          2
+        ],
+        "role": "Bus",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 1,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 2,
+            "numeric": null,
+            "value_bytes": 119,
+            "value_sha256": "cf85e20b5a3adcc4c6dee54b7a8b3bf6bdc69d18f372ae64c77d3f2e13b78d16"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 4,
+            "numeric": null,
+            "value_bytes": 59,
+            "value_sha256": "3854bd964361a937e8e9cf4377b26e9507ed55e3326c0de7b2b72774b38ec521"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 5,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 6,
+            "numeric": 30,
+            "value_bytes": 2,
+            "value_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/bus2.arg",
+        "argument_sha256": "febf184fb8674de6ee8a677b7815a0e10442c207a6e8604c80049a9cd9b22481",
+        "encoding_held_fields": [
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "routename1",
+            "line": 3,
+            "numeric": null,
+            "value_bytes": 17,
+            "value_sha256": "7c0556e446231e1072f737cb5a0a232c87a92106af9c8ecc361eeb59d46d73ff"
+          },
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "msg_gettingon",
+            "line": 7,
+            "numeric": null,
+            "value_bytes": 33,
+            "value_sha256": "1783c0d0b95711d1ba0f62874c131cb7e92202f3ec5bb178120bc6d240874aea"
+          },
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "msg_notparty",
+            "line": 8,
+            "numeric": null,
+            "value_bytes": 25,
+            "value_sha256": "a149c89bace9acb1ba76fccfb1ff407d908c0d2d4c63fda222b18a76d002be70"
+          },
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "msg_overparty",
+            "line": 9,
+            "numeric": null,
+            "value_bytes": 24,
+            "value_sha256": "fa2e8467f412ba4e107f6dc515ff057d42f3393224b1eb26b6409e97843a9d21"
+          },
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "msg_denieditem",
+            "line": 10,
+            "numeric": null,
+            "value_bytes": 34,
+            "value_sha256": "944e3a9a6d68454f4bd594ace832889f60d868daab3f06c199f4a6a2b18cf8b1"
+          },
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "msg_stone",
+            "line": 11,
+            "numeric": null,
+            "value_bytes": 18,
+            "value_sha256": "31ee4dda964aeaaa9dc6a41587044c07fa12be84c905e50776ee543d2101d026"
+          },
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "msg_start",
+            "line": 12,
+            "numeric": null,
+            "value_bytes": 28,
+            "value_sha256": "60ed7335b944d3ef9a3c4138fd1dab05a5ce2dd67b8ede9aa28f4413f31da787"
+          },
+          {
+            "encoding_status": "ENCODING_HELD",
+            "key": "msg_end",
+            "line": 13,
+            "numeric": null,
+            "value_bytes": 20,
+            "value_sha256": "3e171e61039af6f7295dac1fd1684442166f12a87b007d1632ee9e74adba67d3"
+          }
+        ],
+        "field_encoding_counts": {
+          "CP950_STRICT": 5,
+          "ENCODING_HELD": 8
+        },
+        "key": [
+          "chatroom/bus.create",
+          3
+        ],
+        "role": "Bus",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 1,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 2,
+            "numeric": null,
+            "value_bytes": 359,
+            "value_sha256": "5593736799eff476364d84815c37664008ae3d9e8df1d5155ae351d2e5a8817d"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 4,
+            "numeric": null,
+            "value_bytes": 59,
+            "value_sha256": "3854bd964361a937e8e9cf4377b26e9507ed55e3326c0de7b2b72774b38ec521"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 5,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 6,
+            "numeric": 50,
+            "value_bytes": 2,
+            "value_sha256": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb"
+          }
+        ],
+        "whole_file_status": "ENCODING_HELD"
+      },
+      {
+        "argument_ref": "chatroom/bus5.arg",
+        "argument_sha256": "59d0973ca5801b0ba4bbafe6d10ab5479e536db8cdd44f7b3fa59e2c67740500",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 13
+        },
+        "key": [
+          "chatroom/bus.create",
+          4
+        ],
+        "role": "Bus",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 1,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 2,
+            "numeric": null,
+            "value_bytes": 439,
+            "value_sha256": "9dac11c04bff7fcd6d664a7fe4ef1fb1fc11bd2288d268f1653baf8ba370cac1"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 4,
+            "numeric": null,
+            "value_bytes": 59,
+            "value_sha256": "3854bd964361a937e8e9cf4377b26e9507ed55e3326c0de7b2b72774b38ec521"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 5,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 6,
+            "numeric": 20,
+            "value_bytes": 2,
+            "value_sha256": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "chatroom/bus6.arg",
+        "argument_sha256": "1acc8bf412bcc3df565cf2a1015804c96a46eac344130eeb5da52c53ef180308",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 13
+        },
+        "key": [
+          "chatroom/bus.create",
+          5
+        ],
+        "role": "Bus",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 1,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 2,
+            "numeric": null,
+            "value_bytes": 864,
+            "value_sha256": "39f0657148667c347f032867790f43f44758c4cfe5f3295baf27fea7b8967d8c"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "denieditem",
+            "line": 4,
+            "numeric": null,
+            "value_bytes": 59,
+            "value_sha256": "3854bd964361a937e8e9cf4377b26e9507ed55e3326c0de7b2b72774b38ec521"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 5,
+            "numeric": 180,
+            "value_bytes": 3,
+            "value_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 6,
+            "numeric": 40,
+            "value_bytes": 2,
+            "value_sha256": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "giiru/banam.arg",
+        "argument_sha256": "e75eeefb6d90663c2b2e7a73ddbd49d587e89ccc26cd9b717d780aff7e735ee3",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 13
+        },
+        "key": [
+          "giiru/event/sink/sink.create",
+          0
+        ],
+        "role": "Bus",
+        "transport_numeric_candidates": [
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routenum",
+            "line": 0,
+            "numeric": 1,
+            "value_bytes": 1,
+            "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "routeto1",
+            "line": 1,
+            "numeric": null,
+            "value_bytes": 87,
+            "value_sha256": "5c52d7029cd3f77155d372bbdd63cbd108886f57ba033eb41285c69b7ef969ff"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "needstone",
+            "line": 3,
+            "numeric": 0,
+            "value_bytes": 1,
+            "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "waittime",
+            "line": 4,
+            "numeric": 120,
+            "value_bytes": 3,
+            "value_sha256": "2abaca4911e68fa9bfbf3482ee797fd5b9045b841fdff7253557c5fe15de6477"
+          },
+          {
+            "encoding_status": "CP950_STRICT",
+            "key": "seflg",
+            "line": 12,
+            "numeric": 0,
+            "value_bytes": 1,
+            "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        ],
+        "whole_file_status": "CP950_STRICT"
+      },
+      {
+        "argument_ref": "seimu/event/event02_1",
+        "argument_sha256": "63712fde0c36778b6b65af560a4c396ce8a04877243a05da41f63dd0359b8c34",
+        "encoding_held_fields": [],
+        "field_encoding_counts": {
+          "CP950_STRICT": 62
+        },
+        "key": [
+          "seimu/event/event02_n.create",
+          0
+        ],
+        "role": "ExChangeMan",
+        "transport_numeric_candidates": [],
+        "whole_file_status": "CP950_STRICT"
+      }
+    ],
+    "schema": "stoneage.character-npc.transport-parameter-shapes.r1",
+    "source_rows": 13
+  }
+}
