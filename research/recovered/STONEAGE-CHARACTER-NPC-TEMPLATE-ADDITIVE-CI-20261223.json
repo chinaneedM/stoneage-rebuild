@@ -1,0 +1,291 @@
+{
+  "schema": "stoneage.character-npc.template-additive-ci-receipt.r1",
+  "accepted_head": "e75e6cb907821443026e2c51dd601124747afcc7",
+  "accepted_main": "9ca891358038bbfdb27f64ff5837fb443f7b2ea9",
+  "run_id": 51330718850,
+  "job_id": 158576933123,
+  "result": {
+    "baseline_occupancy": 4271,
+    "baseline_visible": 1972,
+    "candidate_visuals": 29,
+    "collision_policy": "PROVISIONAL_OVERABLE_FIXTURE_ONLY",
+    "combat_enabled": false,
+    "disposition_counts": {
+      "QUALIFIED_TEMPORARY_ADDITION": 29
+    },
+    "held": 0,
+    "isolated_birth_save_round_trips": 4,
+    "native_overability_verified": false,
+    "new_interactions": 0,
+    "production_admissions": 0,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "removed_source_rejections": 29,
+    "requested": 29,
+    "rows": [
+      {
+        "key": [
+          "genout/3000npc_m.create",
+          8
+        ],
+        "name_status": "EMPTY",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_mugon"
+      },
+      {
+        "key": [
+          "genout/duelroom.create",
+          22
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_mugon"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          0
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          1
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          2
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          3
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          4
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          5
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          6
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          7
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          8
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          9
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          10
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          11
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          12
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          13
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          14
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          15
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          16
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          17
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          18
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          19
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "genout/quizman.create",
+          20
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "npcgen_quiz"
+      },
+      {
+        "key": [
+          "my/tiancai/transfer.create",
+          0
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "transman"
+      },
+      {
+        "key": [
+          "my/tiancai/transfer.create",
+          1
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "transman"
+      },
+      {
+        "key": [
+          "my/tiancai/transfer.create",
+          2
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "transman"
+      },
+      {
+        "key": [
+          "my/tiancai/transfer.create",
+          3
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "transman"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          0
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "transman"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          1
+        ],
+        "name_status": "NAMED",
+        "status": "QUALIFIED_TEMPORARY_ADDITION",
+        "template_token": "transman"
+      }
+    ],
+    "schema": "stoneage.character-npc.template-additive-candidate.r1",
+    "temporary_additions": 29
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "stoneage.character-npc.template-init-flags-ci-receipt.r1",
+  "accepted_head": "2940e996e6ccc0951b7486215abda3fc695bd3f5",
+  "run_id": 51329471756,
+  "job_id": 158572685331,
+  "result": {
+    "combat_enabled": false,
+    "default_symbols": [
+      "_CHAR_getDefaultChar",
+      "_CHAR_initCharOneArray",
+      "_NPC_setDefaultNPCTemplate",
+      "_NPC_copyFunctionSetToChar",
+      "_NPC_generateLoop",
+      "_NPC_searchFunctionSet"
+    ],
+    "helper_counts": {
+      "Airplane": 9,
+      "Bus": 9,
+      "Quiz": 6,
+      "TranserMan": 3,
+      "Transmigration": 1
+    },
+    "native_initialization_executed": false,
+    "native_overability_verified": false,
+    "new_runtime_admissions": 0,
+    "original_template_rows": 116,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "registered_roles": 5,
+    "report_bytes": 133210,
+    "report_sha256": "f49c9b682d8f9f6fe30c4b133d76f4f36ed54d2d1b3a29c610116469c2c4c537",
+    "role_summary": {
+      "Airplane": {
+        "direct_call_targets": {
+          "_CHAR_sendCToArroundCharacter": 1,
+          "_NPC_AirSetPoint": 1,
+          "_NPC_Util_GetArgStr": 1,
+          "_NPC_Util_GetNumFromStrWithDelim": 5,
+          "_NPC_Util_GetStrFromStrWithDelim": 4,
+          "__CHAR_getWorkInt": 4,
+          "__CHAR_setChar": 1,
+          "__CHAR_setInt": 2,
+          "__CHAR_setWorkInt": 14,
+          "___chkstk": 1,
+          "___getreent": 4,
+          "_atoi": 1,
+          "_fwrite": 2,
+          "_getStringFromIndexWithDelim_body": 1,
+          "_rand": 1,
+          "_snprintf": 3
+        },
+        "entry": 5044352,
+        "flag_calls": [],
+        "indirect_calls": [],
+        "instruction_count": 441,
+        "symbol": "_NPC_AirInit",
+        "trace_sha256": "740e2c451d05f38d25836a44b95bf3127d28623aad0713c3440b7f854399143f"
+      },
+      "Bus": {
+        "direct_call_targets": {
+          "_CHAR_sendCToArroundCharacter": 1,
+          "_NPC_BusSetPoint": 1,
+          "_NPC_Util_GetArgStr": 1,
+          "_NPC_Util_GetNumFromStrWithDelim": 4,
+          "_NPC_Util_GetStrFromStrWithDelim": 3,
+          "__CHAR_getWorkInt": 4,
+          "__CHAR_setChar": 1,
+          "__CHAR_setInt": 2,
+          "__CHAR_setWorkInt": 12,
+          "___chkstk": 1,
+          "___getreent": 4,
+          "_fwrite": 2,
+          "_getStringFromIndexWithDelim_body": 1,
+          "_rand": 1,
+          "_snprintf": 3
+        },
+        "entry": 4937680,
+        "flag_calls": [],
+        "indirect_calls": [],
+        "instruction_count": 393,
+        "symbol": "_NPC_BusInit",
+        "trace_sha256": "80b64b1b98bde64df0afe2d822e69b5b648a407af7057d9c83d37f546ee7b251"
+      },
+      "Quiz": {
+        "direct_call_targets": {
+          "_NPC_GetQuestion": 1,
+          "_NPC_Util_GetArgStr": 1,
+          "_NPC_Util_GetStrFromStrWithDelim": 2,
+          "__CHAR_getChar": 3,
+          "__CHAR_getWorkInt": 2,
+          "__CHAR_setWorkInt": 2,
+          "___chkstk": 1,
+          "___getreent": 3,
+          "_atoi": 1,
+          "_fprintf": 2
+        },
+        "entry": 4948192,
+        "flag_calls": [],
+        "indirect_calls": [],
+        "instruction_count": 141,
+        "symbol": "_NPC_QuizInit",
+        "trace_sha256": "23de89be5dcd7028ca270b48fea93cc8f449f2dede4f93cac077cc2d5d1f57b4"
+      },
+      "TranserMan": {
+        "direct_call_targets": {
+          "_NPC_Util_GetArgStr": 1,
+          "__CHAR_setInt": 1,
+          "__CHAR_setWorkInt": 1,
+          "___chkstk": 1,
+          "___getreent": 1,
+          "_fwrite": 1
+        },
+        "entry": 5178768,
+        "flag_calls": [],
+        "indirect_calls": [],
+        "instruction_count": 52,
+        "symbol": "_NPC_TranserManInit",
+        "trace_sha256": "ac41fc5ac40b093a8ef15af07795d97d348fae275b21dc36df46966ed40a04f9"
+      },
+      "Transmigration": {
+        "direct_call_targets": {
+          "__CHAR_setInt": 1
+        },
+        "entry": 4975984,
+        "flag_calls": [],
+        "indirect_calls": [],
+        "instruction_count": 18,
+        "symbol": "_NPC_TransmigrationInit",
+        "trace_sha256": "e23a1cac3c179355f93ab80163494d5c30b708c9823227ffad91ca91020e37cb"
+      }
+    },
+    "schema": "stoneage.character-npc.template-init-flags.r1"
+  }
+}

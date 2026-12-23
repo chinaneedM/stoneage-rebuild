@@ -1,0 +1,45 @@
+{
+  "schema": "stoneage.character-npc.residual-placement-graphics-ci-receipt.r1",
+  "accepted_head": "ade4fe6b877f5550ee25aca926223ba80429b61e",
+  "run_id": 51333422262,
+  "job_id": 158586174265,
+  "result": {
+    "combat_enabled": false,
+    "exact_pairs": 11,
+    "graphic_status_counts": {
+      "RAW_DIRECTION_HELD": 7,
+      "SPR_ACTION_0_STRICT": 4,
+      "STATIC_STRICT": 17
+    },
+    "lane_counts": {
+      "PLACEMENT_EVIDENCE": 21,
+      "PRESENTATION_SOURCE_EVIDENCE": 7
+    },
+    "new_image_records": 0,
+    "new_runtime_admissions": 0,
+    "overlap_rows": 20,
+    "quest_unlocked": false,
+    "raw_assets_published": false,
+    "raw_direction_counts": {
+      "4": 14,
+      "6": 7,
+      "8": 2,
+      "46": 1,
+      "None": 4
+    },
+    "report_bytes": 36573,
+    "report_sha256": "7c884544890f7ae38c59a7d2f7f3f5deb7d89ab2b6a45499f45a488c377402e8",
+    "role_counts": {
+      "Dengon": 3,
+      "ExChangeMan": 3,
+      "ItemShop": 6,
+      "SignBoard": 6,
+      "TimeMan": 2,
+      "TownPeople": 4,
+      "WarpMan": 4
+    },
+    "schema": "stoneage.character-npc.residual-placement-graphics.r1",
+    "source_rows": 28,
+    "strict_graphic_rows": 21
+  }
+}
