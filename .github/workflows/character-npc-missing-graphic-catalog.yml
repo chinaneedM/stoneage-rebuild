@@ -1,0 +1,23 @@
+name: CHARACTER_NPC five missing graphics cross-version metadata
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_character_npc_missing_graphic_catalog.py'
+      - 'tests/test_stoneage_character_npc_missing_graphic_catalog.py'
+      - '.github/workflows/character-npc-missing-graphic-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  npc-missing-graphic-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest tests.test_stoneage_character_npc_missing_graphic_catalog
+      - run: python -m tools.stoneage_character_npc_missing_graphic_catalog
