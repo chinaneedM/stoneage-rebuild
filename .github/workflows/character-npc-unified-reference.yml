@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/stoneage_character_npc_unified_reference.py'
       - 'tools/stoneage_character_npc_overlap_shared_visual.py'
+      - 'tools/stoneage_character_npc_live_visual.py'
       - 'tests/test_stoneage_character_npc_overlap_shared_visual.py'
       - 'tools/stoneage_character_npc_generation_overlap_source.py'
       - 'tools/stoneage_character_npc_held_text_preview.py'

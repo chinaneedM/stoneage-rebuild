@@ -34,7 +34,7 @@ def require(ok,why):
 
 def enemy_tag(key):return "npc_enemy_"+reference_tag(key)
 
-def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False,generation_services=False,template_visuals=0,template_services=0,additive_visuals=0,additive_services=0,held_text_previews=0):
+def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reused_villages=0,generation_visuals=0,generation_texts=0,generation_functions=False,generation_services=False,template_visuals=0,template_services=0,additive_visuals=0,additive_services=0,held_text_previews=0,shared_visuals=0):
     admitted=set(admitted)
     require(type(additional_roles) is int and additional_roles in (0,25)
             and type(reused_villages) is int and reused_villages in (0,2)
@@ -43,7 +43,9 @@ def coverage(admitted,texts,groups,*,full,direct_count=0,additional_roles=0,reus
             and (not template_visuals or generation_visuals==117)
             and type(additive_visuals) is int and additive_visuals in (0,41)
             and (not additive_visuals or template_visuals==86)
-            and len(admitted)==1742+additional_roles+reused_villages+generation_visuals+template_visuals+additive_visuals,"exact fixed NPC scope")
+            and type(shared_visuals) is int and shared_visuals in (0,4)
+            and (not shared_visuals or generation_visuals==117)
+            and len(admitted)==1742+additional_roles+reused_villages+generation_visuals+template_visuals+additive_visuals+shared_visuals,"exact fixed NPC scope")
     require(type(held_text_previews) is int and held_text_previews in (0,6),"exact held source preview scope")
     text_keys=set(texts)&admitted
     require(type(direct_count) is int and direct_count in (0,34) and type(generation_texts) is int and generation_texts in (0,9,40)
@@ -177,8 +179,16 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     additive_services,additive_service_summary=prepare_additive_services(npc,additive_rows)
     require(set(additive_services)<=set(additive_rows) and all(not set(additive_services)&set(group) for group in groups.values()),"disjoint additive service scope")
     groups["services"]={**groups["services"],**additive_services}
-    summary=coverage(admitted|set(new_roles)|set(reused)|generation_keys|set(template_rows)|set(additive_rows),text_candidates,groups,full=enemy_data is not None,
-                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True,generation_services=True,template_visuals=len(template_rows),template_services=len(template_services),additive_visuals=len(additive_rows),additive_services=len(additive_services),held_text_previews=len(previews))
+    admitted_keys=admitted|set(new_roles)|set(reused)|generation_keys|set(template_rows)|set(additive_rows)
+    initial_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())+tuple(generation_new.values())+tuple(additive_new.values())
+    final_rows=list(pack.rows)+list(generation_rows.values())+list(template_rows.values())+list(additive_rows.values())
+    from tools.stoneage_character_npc_overlap_shared_visual import prepare as prepare_shared
+    shared_rows,shared_groups=prepare_shared(facade,pack,npc,final_rows,initial_objects,admitted_keys)
+    require(not set(shared_rows)&(admitted_keys|set(text_candidates)) and all(not set(shared_rows)&set(items) for items in groups.values()),"shared appearance has no interaction")
+    summary=coverage(admitted_keys|set(shared_rows),text_candidates,groups,full=enemy_data is not None,
+                     direct_count=34,additional_roles=25,reused_villages=2,generation_visuals=len(generation_keys),generation_texts=9+len(new_texts),generation_functions=True,generation_services=True,template_visuals=len(template_rows),template_services=len(template_services),additive_visuals=len(additive_rows),additive_services=len(additive_services),held_text_previews=len(previews),shared_visuals=len(shared_rows))
+    summary["shared_appearance_source"]=dict(shared_visual_references=len(shared_rows),represented_source_configs=2*len(shared_rows),new_runtime_entities=0,new_interactions=0,native_precedence_verified=False)
+    summary["single_source_visual_references"]=len(admitted_keys)
     summary["held_text_preview_source"]=preview_summary
     summary["ordinary_text_entries"]=summary["text"]-len(previews)
     summary["ordinary_interaction_entries"]=summary["interactive"]-len(previews)
@@ -193,10 +203,12 @@ def load_functions(facade,pack,npc,setup,itemset,activity,*,enemy_data=None):
     summary["generation_text_source"]=generation_text_summary
     # Atomic publication after complete validation; failed loaders cannot leave
     # a partially admitted function set.
-    facade.initial_reference_objects=tuple(facade.initial_reference_objects)+tuple(new_roles.values())+tuple(generation_new.values())+tuple(additive_new.values())
+    facade.initial_reference_objects=initial_objects
+    gate.shared_appearances=shared_groups
     gate.additions={**gate.additions,**new_roles,**reused,**generation_new,**generation_reused,**template_reused,**additive_new}
-    pack.rows=list(pack.rows)+list(generation_rows.values())+list(template_rows.values())+list(additive_rows.values())
-    for row in (*generation_rows.values(),*template_rows.values(),*additive_rows.values()):pack.by_floor[row["floor"]].append(row)
+    pack.rows=final_rows+list(shared_rows.values())
+    for row in (*generation_rows.values(),*template_rows.values(),*additive_rows.values(),*shared_rows.values()):pack.by_floor[row["floor"]].append(row)
+    pack.shared_visual_keys=frozenset(shared_rows)
     pack.generation_visual_keys=frozenset(generation_keys)
     pack.template_visual_keys=frozenset(template_rows)
     pack.additive_visual_keys=frozenset(additive_rows)
@@ -280,7 +292,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
         by_key={}
         for name,tag,handler,render in groups:
             for key,row in getattr(pack,name).items():by_key[key]=(name,tag,handler,render,row)
-        actual=Counter();denied=0;held=0;visual_only=0;bound=0;generation_denied=0
+        actual=Counter();denied=0;held=0;visual_only=0;bound=0;generation_denied=0;shared_denied=0;shared_drawn=0
         def windows():return {w for w in root.winfo_children() if isinstance(w,Toplevel)}
         def text_widgets(w):
             out=[]
@@ -299,6 +311,20 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     held+=1;continue
                 require(app.npc_visible_keys=={key},"exact current visual binding")
                 bound+=1
+                if key in pack.shared_visual_keys:
+                    group_pos,objects=pack.live_gate.shared_appearances[key]
+                    require(group_pos==p and len(objects)==2,"exact shared appearance source group")
+                    items=app.canvas.find_withtag("npc_original_visual_reference")
+                    require(len(items)==1 and set(app.canvas.gettags(items[0]))<={"npc_original_visual_reference","npc_original_animation_preview"},"shared visual has no interaction tag")
+                    for obj in objects:
+                        registry.remove(obj.object_id)
+                        try:
+                            app.canvas.delete("all")
+                            require(not pack.source_present(key) and not pack.draw(app.canvas,p,(p.x,p.y,p.x,p.y),app.size),"missing source rejects shared visual")
+                        finally:registry.upsert(obj)
+                        shared_denied+=1
+                    require(pack.source_present(key),"restored shared source presence")
+                    shared_drawn+=1
                 if key in pack.generation_visual_keys or key in pack.template_visual_keys or key in pack.additive_visual_keys:
                     obj=pack.live_gate.additions[key]
                     require(registry.objects.get(obj.object_id)==obj,"exact generation reference occupancy")
@@ -367,8 +393,9 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             require(actual=={**COUNTS,"services":290+(4 if expanded else 0)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys),"shops":212+(3 if expanded else 2),"texts":556+(31 if expanded else 0)+len(pack.held_text_preview_keys),
                              "exchanges":266+(38 if expanded else 22),"warps":179+(5 if expanded else 1),
                              "enemies":248+(27 if expanded else 20)}
-                    and denied==2*((1859 if expanded else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys)+len(pack.held_text_preview_keys)) and held==15 and bound==1823+(63 if expanded else 0)+len(pack.template_visual_keys)+len(pack.additive_visual_keys)
-                    and visual_only==27+len(pack.template_visual_keys)+len(pack.additive_visual_keys)-(2 if pack.template_visual_keys else 0)-len(pack.additive_service_keys)-len(pack.held_text_preview_keys) and generation_denied==len(pack.generation_visual_keys)+len(pack.template_visual_keys)+len(pack.additive_visual_keys) and registry.objects==before,"joint source interaction partition")
+                    and denied==2*((1859 if expanded else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys)+len(pack.held_text_preview_keys)) and held==15 and bound==1823+(63 if expanded else 0)+len(pack.template_visual_keys)+len(pack.additive_visual_keys)+len(pack.shared_visual_keys)
+                    and shared_drawn==len(pack.shared_visual_keys) and shared_denied==2*shared_drawn
+                    and visual_only==27+len(pack.template_visual_keys)+len(pack.additive_visual_keys)+len(pack.shared_visual_keys)-(2 if pack.template_visual_keys else 0)-len(pack.additive_service_keys)-len(pack.held_text_preview_keys) and generation_denied==len(pack.generation_visual_keys)+len(pack.template_visual_keys)+len(pack.additive_visual_keys) and registry.objects==before,"joint source interaction partition")
             for ordinal,key,revision,session in births:
                 require(facade.save_revision(key)==revision,"reference modified stored save")
             # Execute the new service through the real desktop controller,
@@ -1087,15 +1114,13 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             wallet_stale+=1
             require(wallet_done==wallet_cancelled==8 and wallet_invalid==5 and wallet_far==wallet_stale==1
                     and facade.coordinator.occupancy_registry.objects==before,"wallet117 acceptance extent")
-            from tools.stoneage_character_npc_overlap_shared_visual import smoke as shared_appearance_smoke
-            overlap_appearance=shared_appearance_smoke(facade,pack,npc,server,app.canvas,app.size)
             root.update_idletasks()
         finally:
             root.destroy()
         require(type(stale) is int and stale==24 and type(held) is int and held==15,
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
-                    isolated_overlap_appearance=overlap_appearance,
+                    actual_shared_appearance_visuals=shared_drawn,shared_appearance_removed_source_rejections=shared_denied,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],held_text_preview_modal_checks=len(pack.held_text_preview_keys),interaction_counts=dict(actual),
                     actual_canvas_registered_tags=(1859 if pack.generation_graphics is not None else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys)+len(pack.held_text_preview_keys),removed_or_same_cell_rejections=denied,
