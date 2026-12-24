@@ -1,0 +1,148 @@
+"""Qualify four original static NPC images at their original source cells.
+
+The parsed direction is conditional evidence, not final native orientation.
+No choosing a source winner, no callbacks, no production or save mutation.
+"""
+import argparse,json,struct
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from collections import defaultdict,Counter
+from dataclasses import replace
+from unittest.mock import patch
+from tools.stoneage_character_npc_unified_reference import (
+    facade_from_stack,bind,attach,load_functions,stack_run,apply_expansion_admissions,NpcVisualPack,
+)
+from tools.stoneage_character_npc_text_reference import load_texts
+from tools.stoneage_character_npc_visual_layer import (
+    exact,require,SPAWN_BYTES,SPAWN_SHA,ASSETS,source_pin,initial_rgb,render_bitmap,pixel,digest,
+)
+from tools.stoneage_character_npc_generation_reuse_candidate import visual_row
+from tools.stoneage_character_npc_fixed_occupancy import qualification
+from tools.stoneage_character_npc_live_source_binding import replay_source_keys,expected_object
+from tools.stoneage_character_npc_world_census import ROOT,PINS,read
+from tools.stoneage_map_world_gate_facing_replay import pinned
+from tools.stoneage_character_npc_direction_parser_replay import originals
+from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_map_world_shop import SHOP
+
+REPORT_BYTES=2692
+REPORT_SHA="c4d8c5f4f6c50baab8c3d8fe6aa32a8c7c7d83c54c42b668848ba53475859cfc"
+KEYS=(("genout/ev28.create",8),("genout/ev28.create",10),("genout/ev28.create",17),("genout/shop_m2.create",52))
+
+def fixed_cell(row):
+    r=row["birth_rect"]
+    return (row["floor"],r[0],r[1]) if r is not None and len(r)==4 and r[:2]==r[2:] else None
+
+def material(report,adrn,real,palette):
+    for p,name in ((adrn,"adrn_15.bin"),(real,"real_15.bin"),(palette,"Palet_1.sap")):
+        source_pin(Path(p),ASSETS[name])
+    require(set(report["images"])=={"4766","4767"},"exact strict original image scope")
+    rgb=initial_rgb(Path(palette).read_bytes());out={}
+    with Path(adrn).open("rb") as a,Path(real).open("rb") as f:
+        for key,row in report["images"].items():
+            i=int(key);a.seek(80*i);rec=a.read(80)
+            require(len(rec)==80 and digest(rec)==row["adrn_sha256"],"exact ADRN")
+            bmp,start,n,x,y,w,h=struct.unpack_from("<IIIiiii",rec)
+            require(bmp==row["bitmap"] and [x,y]==row["offset"] and [w,h]==row["size"] and 16<=n<=1000000 and start+n<=ASSETS["real_15.bin"][0],"exact RD extent")
+            f.seek(start);rd=f.read(n);require(len(rd)==n and digest(rd)==row["rd_sha256"],"exact RD")
+            status,_,indices,png=render_bitmap(rd,w,h,rgb)
+            require(status=="strict" and digest(indices)==row["indices_sha256"],"strict original indices")
+            out[i]=pixel(png,row)
+    return out
+
+def audit(stack,pack,a):
+    import tkinter as tk
+    report=exact(a.direction_report.read_bytes(),REPORT_BYTES,REPORT_SHA)
+    require(report["strict_conditional_rows"]==4 and tuple(tuple(r["key"]) for r in report["conditional_graphic_rows"])==KEYS,"exact prior conditional report")
+    proof=pinned(ROOT/"STONEAGE-CHARACTER-NPC-RESIDUAL-DIRECTION-CI-20261223.json","8b620364d9113dfcd098aee8bcf285a6d0adf518")
+    require((proof["run_id"],proof["job_id"])==(51334278692,158589086743),"exact source receipt")
+    originals(a.npc,proof["result"])
+    spawn=exact(pack.archive.read("npc-spawn-report.json"),SPAWN_BYTES,SPAWN_SHA)
+    rows=spawn["candidates"]+spawn["held"]
+    ix={(r["source_ref"],r["ordinal"]):r for r in rows}
+    require(len(ix)==4985,"complete source position scope")
+    peers=defaultdict(list)
+    for k,r in ix.items():
+        if (c:=fixed_cell(r)) is not None:peers[c].append(k)
+    pixels=material(report,a.adrn,a.real,a.palette)
+    for k,m in report["images"].items():
+        if k in pack.images:require(m==pack.images[k] and pack.image(int(k)).tobytes()==pixels[int(k)].tobytes(),"existing image identity")
+    with TemporaryDirectory(prefix="stoneage-conditional-direction-") as tmp:
+        facade=facade_from_stack(stack,SimpleNamespace(npc_dir=a.npc,saves=Path(tmp)))
+        bind(pack,a.npc,a.server,lambda:facade.coordinator.occupancy_registry)
+        pack.texts,_=load_texts(a.npc,pack.rows,expanded=True,boards=True)
+        attach(facade,pack)
+        load_functions(facade,pack,a.npc,a.setup,a.itemset,a.activity,enemy_data=a.data)
+        facade.new_game(1)
+        registry=facade.coordinator.occupancy_registry;before=dict(registry.objects)
+        require(len(before)==4312,"exact formal baseline")
+        gate=pack.live_gate;old_add=dict(gate.additions);old_images=pack.images
+        old_method=pack.image
+        joins=replay_source_keys(a.npc,a.server,stack.npc_initial_occupancy,read(next(iter(PINS))))
+        reserved={SHOP,*(stack.create_fresh_start(i).position for i in range(1,5))}
+        known={tuple(r["key"]) for r in pack.rows}
+        result=[];root=tk.Tk();root.withdraw();canvas=tk.Canvas(root,width=960,height=640)
+        pack.images={**old_images,**report["images"]}
+        try:
+            with patch.object(pack,"image",side_effect=lambda i:pixels[i].copy() if i in pixels else old_method(i)):
+                for r in report["conditional_graphic_rows"]:
+                    k=tuple(r["key"]);s=ix[k];cell=fixed_cell(s)
+                    require((r["floor"],r["graphic"],r["raw_direction"])==(s["floor"],s["graphic"],s["direction"]) and k not in known and k not in gate.additions and k not in gate.seeds,"disjoint original source")
+                    status="NOT_FIXED";obj=None;v=None;new=False
+                    if cell is not None:
+                        p=MapPosition(*cell)
+                        if len(peers[cell])!=1:status="SOURCE_CELL_OVERLAP"
+                        elif s["role"] not in stack.npc_initial_occupancy.overability_profile.rules:status="ROLE_NOT_CLOSED"
+                        else:
+                            v=visual_row(dict(key=k,floor=p.floor_id,point=[p.x,p.y],graphic=r["graphic"],direction=r["direction"],role=s["role"],graphic_status="PAIR_REUSABLE_STRICT"),r,pack.images)
+                            if k in joins:
+                                seed=joins[k];candidate=expected_object(seed)
+                                if seed.spawn_integrity_eligible and candidate.position==p and registry.query(p).objects==(candidate,) and p not in reserved and facade.coordinator.topology.active_warp_at(p) is None:
+                                    status="EXISTING_EXACT_SEED";obj=candidate
+                                else:status="EXISTING_SEED_HELD"
+                            else:
+                                status,obj=qualification(v,facade.coordinator.topology,registry,stack.collision_router,reserved,stack.npc_initial_occupancy.overability_profile)
+                                new=obj is not None
+                    if obj is not None:
+                        if new:
+                            obj=replace(obj,provenance="CONDITIONAL_STATIC_IMAGE_FIXTURE_NOT_NATIVE_DIRECTION")
+                            registry.upsert(obj)
+                        gate.additions[k]=obj;pack.by_floor[p.floor_id].append(v);rect=(p.x,p.y,p.x,p.y)
+                        try:
+                            canvas.delete("all")
+                            require(pack.draw(canvas,p,rect,(960,640))==[k],"actual original conditional image")
+                            items=canvas.find_withtag("npc_original_visual_reference")
+                            require(len(items)==1 and canvas.gettags(items[0])==("npc_original_visual_reference",),"noninteractive fixture")
+                            registry.remove(obj.object_id);canvas.delete("all")
+                            require(not pack.source_present(k) and not pack.draw(canvas,p,rect,(960,640)),"removed source rejects image")
+                            registry.upsert(obj)
+                        finally:
+                            gate.additions.pop(k,None);pack.by_floor[p.floor_id].remove(v)
+                            if new:registry.remove(obj.object_id)
+                            else:registry.upsert(obj)
+                            canvas.delete("all")
+                    require(registry.objects==before and gate.additions==old_add,"restored exact formal registry")
+                    result.append(dict(key=list(k),cell=list(cell) if cell else None,role=s["role"],source_issues=s["issues"],
+                                       peer_count=len(peers[cell]) if cell else 0,disposition=status,actual_fixture_draw=obj is not None))
+        finally:
+            pack.images=old_images;root.destroy()
+        return dict(schema="stoneage.character-npc.conditional-direction-position.r1",source_rows=4,rows=result,
+                    dispositions=dict(Counter(r["disposition"] for r in result)),
+                    actual_conditional_visuals=sum(r["actual_fixture_draw"] for r in result),
+                    native_final_direction_verified=False,new_runtime_admissions=0,new_interactions=0,
+                    raw_assets_published=False,quest_unlocked=False,combat_enabled=False)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data","direction-report","real","palette"):
+        p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args();pack=NpcVisualPack(a.pack)
+    try:
+        result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
+            include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
+            owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
+            inspect_stack=lambda s:audit(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a))
+        print(json.dumps(result["runtime_viewport"],sort_keys=True))
+    finally:pack.close()
+if __name__=="__main__":main()
