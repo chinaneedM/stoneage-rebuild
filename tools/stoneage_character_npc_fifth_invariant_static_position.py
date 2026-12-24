@@ -36,6 +36,12 @@ def select(report):
     require((r["floor"],r["graphic"],r["raw_direction"],r["accepted_parser_value"],r["static_index"],r["status"])==(21009,10063,46,46,4767,"DIRECTION_INDEPENDENT_STATIC"),"preserve original direction46 and static image")
     return r
 
+def seed_gate(eligible,position_matches,exact_unique,reserved,active_warp):
+    flags=dict(spawn_integrity_eligible=eligible,position_matches=position_matches,exact_unique_occupant=exact_unique,reserved=reserved,active_warp=active_warp)
+    blockers=[name for name in ('spawn_integrity_eligible','position_matches','exact_unique_occupant') if not flags[name]]
+    blockers.extend(name for name in ('reserved','active_warp') if flags[name])
+    return flags,blockers
+
 def fixed_cell(row):
     r=row["birth_rect"]
     return (row["floor"],r[0],r[1]) if r is not None and len(r)==4 and r[:2]==r[2:] else None
@@ -95,7 +101,7 @@ def audit(stack,pack,a):
                 for r in (wanted,):
                     k=tuple(r["key"]);s=ix[k];cell=fixed_cell(s)
                     require((r["floor"],r["graphic"],r["raw_direction"])==(s["floor"],s["graphic"],s["direction"]) and k not in known and k not in gate.additions and k not in gate.seeds,"disjoint original source")
-                    status="NOT_FIXED";obj=None;v=None;new=False
+                    status="NOT_FIXED";obj=None;v=None;new=False;seed_evidence=None
                     if cell is not None:
                         p=MapPosition(*cell)
                         if len(peers[cell])!=1:status="SOURCE_CELL_OVERLAP"
@@ -105,7 +111,20 @@ def audit(stack,pack,a):
                             v=dict(key=k,floor=p.floor_id,x=p.x,y=p.y,graphic=r["graphic"],direction=r["raw_direction"],role=s["role"],kind="STATIC_ADRN",index=i,offset=pack.images[str(i)]["offset"],direction_independent_static=True)
                             if k in joins:
                                 seed=joins[k];candidate=expected_object(seed)
-                                if seed.spawn_integrity_eligible and candidate.position==p and registry.query(p).objects==(candidate,) and p not in reserved and facade.coordinator.topology.active_warp_at(p) is None:
+                                occupants=registry.query(p).objects
+                                warp=facade.coordinator.topology.active_warp_at(p)
+                                flags,blockers=seed_gate(seed.spawn_integrity_eligible,candidate.position==p,occupants==(candidate,),p in reserved,warp is not None)
+                                reverse={v.placement_id:list(key) for key,v in joins.items()}
+                                manifest=stack.npc_initial_occupancy
+                                peers_by_id={v.object_id:v for v in manifest.rows}
+                                seed_evidence=dict(placement_id=seed.placement_id,seed_position=[candidate.position.floor_id,candidate.position.x,candidate.position.y],
+                                                   seed_role=seed.functionset,flags=flags,blockers=blockers,
+                                                   seed_present=registry.objects.get(candidate.object_id)==candidate,
+                                                   occupants=[dict(object_id=o.object_id,overable=o.overable,kind=o.kind,
+                                                                   source_key=reverse.get(peers_by_id[o.object_id].placement_id) if o.object_id in peers_by_id else None)
+                                                              for o in occupants],
+                                                   warp_target=[warp.target.floor_id,warp.target.x,warp.target.y] if warp is not None and hasattr(warp,"target") and isinstance(warp.target,MapPosition) else None)
+                                if not blockers:
                                     status="EXISTING_EXACT_SEED";obj=candidate
                                 else:status="EXISTING_SEED_HELD"
                             else:
@@ -131,7 +150,7 @@ def audit(stack,pack,a):
                             canvas.delete("all")
                     require(registry.objects==before and gate.additions==old_add,"restored exact formal registry")
                     result.append(dict(key=list(k),cell=list(cell) if cell else None,role=s["role"],source_issues=s["issues"],
-                                       peer_count=len(peers[cell]) if cell else 0,disposition=status,actual_fixture_draw=obj is not None))
+                                       peer_count=len(peers[cell]) if cell else 0,disposition=status,actual_fixture_draw=obj is not None,seed_evidence=seed_evidence))
         finally:
             pack.images=old_images;root.destroy()
         return dict(schema="stoneage.character-npc.fifth-invariant-static-position.r1",source_rows=1,rows=result,
