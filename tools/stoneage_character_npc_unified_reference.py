@@ -1087,12 +1087,15 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             wallet_stale+=1
             require(wallet_done==wallet_cancelled==8 and wallet_invalid==5 and wallet_far==wallet_stale==1
                     and facade.coordinator.occupancy_registry.objects==before,"wallet117 acceptance extent")
+            from tools.stoneage_character_npc_overlap_shared_visual import smoke as shared_appearance_smoke
+            overlap_appearance=shared_appearance_smoke(facade,pack,npc,server,app.canvas,app.size)
             root.update_idletasks()
         finally:
             root.destroy()
         require(type(stale) is int and stale==24 and type(held) is int and held==15,
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
+                    isolated_overlap_appearance=overlap_appearance,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],held_text_preview_modal_checks=len(pack.held_text_preview_keys),interaction_counts=dict(actual),
                     actual_canvas_registered_tags=(1859 if pack.generation_graphics is not None else 1796)+(2 if pack.template_visual_keys else 0)+len(pack.additive_service_keys)+len(pack.held_text_preview_keys),removed_or_same_cell_rejections=denied,
