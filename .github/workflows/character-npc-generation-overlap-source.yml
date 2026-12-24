@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow==12.3.0
+      - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
       - run: python -m unittest tests.test_stoneage_character_npc_generation_overlap_source
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar
