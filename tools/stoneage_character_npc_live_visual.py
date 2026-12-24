@@ -20,12 +20,17 @@ class LiveVisualGate:
     def __init__(self,seeds,registry_provider):
         self.seeds=dict(seeds)
         self.additions={}
+        self.shared_appearances={}
         self.source_rows=()
         require(callable(registry_provider),"live registry provider required")
         self.registry_provider=registry_provider
 
     def allows(self,key):
         key=tuple(key)
+        if key in self.shared_appearances:
+            from tools.stoneage_character_npc_overlap_shared_visual import exact_occupants
+            p,expected=self.shared_appearances[key]
+            return exact_occupants(self.registry_provider().query(p).objects,expected)
         obj=self.additions.get(key)
         if obj is not None:
             return any(current==obj for current in self.registry_provider().query(obj.position).objects)
