@@ -232,6 +232,9 @@ def main():
     p.add_argument("--shop-preview",type=Path,help="optional owner-local SCENE14 shop archive")
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--npc-visual-pack",type=Path,help="optional private exact NPC visual reference pack; expansion only")
+    p.add_argument("--npc-static-direction-report",type=Path,help="opt-in four original direction-independent static reference visuals")
+    p.add_argument("--npc-static-direction-real",type=Path)
+    p.add_argument("--npc-static-direction-palette",type=Path)
     p.add_argument("--npc-random-reference-report",type=Path,help="opt-in stable original random-region reference; not native spawn")
     p.add_argument("--npc-random-reference-real",type=Path)
     p.add_argument("--npc-random-reference-palette",type=Path)
@@ -286,6 +289,9 @@ def main():
         if sources is None:
             return 0
         facade, npc_references, shop, paid = sources
+        static_assets=(a.npc_static_direction_report,a.npc_static_direction_real,a.npc_static_direction_palette)
+        if any(static_assets) and not (all(static_assets) and a.npc_visual_pack is not None and a.npc_live_reference and a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_enemy_data is not None):
+            raise ValueError("静态方向参考需要完整NPC统一模式及三个私人原资源参数")
         random_assets=(a.npc_random_reference_report,a.npc_random_reference_real,a.npc_random_reference_palette)
         if any(random_assets) and not (all(random_assets) and a.npc_visual_pack is not None and a.npc_live_reference and a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_enemy_data is not None):
             raise ValueError("随机区域参考需要完整NPC统一模式及三个私人原资源参数")
@@ -306,6 +312,9 @@ def main():
                         if all(random_assets):
                             from tools.stoneage_character_npc_random_region_stable_reference import attach_reference
                             attach_reference(facade,npc_visuals,a.npc_dir,a.npc_random_reference_report,a.client_adrn,a.npc_random_reference_real,a.npc_random_reference_palette)
+                        if all(static_assets):
+                            from tools.stoneage_character_npc_static_direction_reference import attach_static
+                            attach_static(facade,npc_visuals,a.npc_dir,a.server_map_root,a.npc_static_direction_report,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
