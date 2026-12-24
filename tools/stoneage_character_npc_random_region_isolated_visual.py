@@ -11,7 +11,7 @@ from unittest.mock import patch
 from tools.stoneage_character_npc_visual_layer import exact,pixel,digest,ASSETS,source_pin,render_bitmap,initial_rgb,require
 from tools.stoneage_character_npc_generation_reuse_candidate import visual_row
 from tools.stoneage_character_npc_random_region_map_gate import classify
-from tools.stoneage_character_npc_random_region_index_replay import index_arithmetic,ROLL_LIMIT
+from tools.stoneage_character_npc_random_region_index_replay import index_arithmetic,ROLL_LIMIT,boundary_rolls
 from tools.stoneage_character_npc_fixed_occupancy import qualification
 from tools.stoneage_map_world_shop import SHOP
 from tools.stoneage_singleplayer_domain import MapPosition
@@ -20,7 +20,7 @@ REPORT_BYTES=2132
 REPORT_SHA="117a96b68add2d7fabe091505a373102001ffefe35e3fb72f0120e642a2e98e8"
 KEY=("seimu/event/event02_n.create",0)
 RECT=(230,180,525,200)
-ROLLS=(0,345477,690953)
+ROLLS=boundary_rolls(RECT)[:3]
 
 def positions():
     return tuple(MapPosition(100,RECT[0]+col,y) for _,y,col in
