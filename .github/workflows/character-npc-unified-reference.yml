@@ -7,6 +7,8 @@ on:
       - 'tools/stoneage_character_npc_random_region_map_gate.py'
       - 'tools/stoneage_character_npc_random_region_isolated_visual.py'
       - 'tools/stoneage_character_npc_random_region_stable_reference.py'
+      - 'tools/stoneage_character_npc_static_direction_reference.py'
+      - 'tests/test_stoneage_character_npc_static_direction_reference.py'
       - 'tests/test_stoneage_character_npc_random_region_stable_reference.py'
       - 'tests/test_stoneage_character_npc_random_region_isolated_visual.py'
       - 'tests/test_stoneage_character_npc_random_region_map_gate.py'
@@ -90,7 +92,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2
-      - run: python -m unittest tests.test_stoneage_character_npc_random_region_stable_reference tests.test_stoneage_character_npc_random_region_isolated_visual tests.test_stoneage_character_npc_random_region_map_gate tests.test_stoneage_character_npc_overlap_shared_visual tests.test_stoneage_character_npc_unified_reference tests.test_stoneage_character_npc_held_text_preview tests.test_stoneage_character_npc_additive_service_reference tests.test_stoneage_character_npc_additive_unified_visual tests.test_stoneage_character_npc_template_service_reference tests.test_stoneage_character_npc_template_unified_visual tests.test_stoneage_character_npc_generation_remaining_services tests.test_stoneage_character_npc_generation_functions tests.test_stoneage_character_npc_generation_new_unified tests.test_stoneage_character_npc_generation_unified_visual tests.test_stoneage_character_npc_position_gap tests.test_stoneage_character_npc_fixed_role_candidate tests.test_stoneage_character_npc_remaining_text tests.test_stoneage_character_npc_recovery_runtime tests.test_stoneage_healer_recovery_model tests.test_stoneage_character_npc_purchase_runtime tests.test_stoneage_character_npc_sale_runtime tests.test_stoneage_character_npc_recordpoint_runtime tests.test_stoneage_character_npc_petskill_learning tests.test_stoneage_character_npc_pet_sale tests.test_stoneage_character_npc_pet_boarding tests.test_stoneage_savepoint_elder_model tests.test_stoneage_item_shop_model
+      - run: python -m unittest tests.test_stoneage_character_npc_static_direction_reference tests.test_stoneage_character_npc_random_region_stable_reference tests.test_stoneage_character_npc_random_region_isolated_visual tests.test_stoneage_character_npc_random_region_map_gate tests.test_stoneage_character_npc_overlap_shared_visual tests.test_stoneage_character_npc_unified_reference tests.test_stoneage_character_npc_held_text_preview tests.test_stoneage_character_npc_additive_service_reference tests.test_stoneage_character_npc_additive_unified_visual tests.test_stoneage_character_npc_template_service_reference tests.test_stoneage_character_npc_template_unified_visual tests.test_stoneage_character_npc_generation_remaining_services tests.test_stoneage_character_npc_generation_functions tests.test_stoneage_character_npc_generation_new_unified tests.test_stoneage_character_npc_generation_unified_visual tests.test_stoneage_character_npc_position_gap tests.test_stoneage_character_npc_fixed_role_candidate tests.test_stoneage_character_npc_remaining_text tests.test_stoneage_character_npc_recovery_runtime tests.test_stoneage_healer_recovery_model tests.test_stoneage_character_npc_purchase_runtime tests.test_stoneage_character_npc_sale_runtime tests.test_stoneage_character_npc_recordpoint_runtime tests.test_stoneage_character_npc_petskill_learning tests.test_stoneage_character_npc_pet_sale tests.test_stoneage_character_npc_pet_boarding tests.test_stoneage_savepoint_elder_model tests.test_stoneage_item_shop_model
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -186,6 +188,12 @@ jobs:
           run-id: 51618869547
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-random-region-accepted
+      - uses: actions/download-artifact@v4
+        with:
+          name: npc-direction-independent-appearance-derived
+          run-id: 51623841050
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-static-direction-accepted
       - name: Verify unified source windows, live tags and temporary birth walks (no upload)
         run: |
           set -euo pipefail
@@ -207,5 +215,5 @@ jobs:
           test -n "$M"; test -n "$C"; test -n "$D"
           T="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/itemset.txt' -print -quit)"
           test -n "$T"
-          xvfb-run -a python -m tools.stoneage_character_npc_unified_reference --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --random-graphic-report "$RUNNER_TEMP/npc-random-region-accepted/npc-random-region-graphic.json" --random-real "$R" --random-palette "$P"
+          xvfb-run -a python -m tools.stoneage_character_npc_unified_reference --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --random-graphic-report "$RUNNER_TEMP/npc-random-region-accepted/npc-random-region-graphic.json" --random-real "$R" --random-palette "$P" --static-direction-report "$RUNNER_TEMP/npc-static-direction-accepted/npc-direction-independent-appearance.json"
           rm "$RUNNER_TEMP/npc-private-visuals.zip"
