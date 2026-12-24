@@ -232,7 +232,7 @@ def main():
     p.add_argument("--shop-preview",type=Path,help="optional owner-local SCENE14 shop archive")
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--npc-visual-pack",type=Path,help="optional private exact NPC visual reference pack; expansion only")
-    p.add_argument("--npc-static-direction-report",type=Path,help="opt-in four original direction-independent static reference visuals")
+    p.add_argument("--npc-static-direction-report",type=Path,help="opt-in five original direction-independent static reference visuals")
     p.add_argument("--npc-static-direction-real",type=Path)
     p.add_argument("--npc-static-direction-palette",type=Path)
     p.add_argument("--npc-random-reference-report",type=Path,help="opt-in stable original random-region reference; not native spawn")
