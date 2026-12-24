@@ -232,6 +232,9 @@ def main():
     p.add_argument("--shop-preview",type=Path,help="optional owner-local SCENE14 shop archive")
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--npc-visual-pack",type=Path,help="optional private exact NPC visual reference pack; expansion only")
+    p.add_argument("--npc-random-reference-report",type=Path,help="opt-in stable original random-region reference; not native spawn")
+    p.add_argument("--npc-random-reference-real",type=Path)
+    p.add_argument("--npc-random-reference-palette",type=Path)
     p.add_argument("--npc-live-reference",action="store_true",help="bind original visual references to exact existing live objects; requires private pack")
     p.add_argument("--npc-fixed-reference",action="store_true",help="add 374 qualified fixed references; independent NPC save directory")
     p.add_argument("--npc-shop-itemset",type=Path,help="exact private original configured itemset.txt")
@@ -283,6 +286,9 @@ def main():
         if sources is None:
             return 0
         facade, npc_references, shop, paid = sources
+        random_assets=(a.npc_random_reference_report,a.npc_random_reference_real,a.npc_random_reference_palette)
+        if any(random_assets) and not (all(random_assets) and a.npc_visual_pack is not None and a.npc_live_reference and a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_enemy_data is not None):
+            raise ValueError("随机区域参考需要完整NPC统一模式及三个私人原资源参数")
         if a.npc_visual_pack is not None:
             from tools.stoneage_character_npc_visual_layer import NpcVisualPack
             npc_visuals=NpcVisualPack(a.npc_visual_pack)
@@ -297,6 +303,9 @@ def main():
                     if a.npc_shop_itemset is not None:
                         from tools.stoneage_character_npc_unified_reference import load_functions
                         load_functions(facade,npc_visuals,a.npc_dir,a.setup,a.npc_shop_itemset,a.npc_shop_catalogue,enemy_data=a.npc_enemy_data)
+                        if all(random_assets):
+                            from tools.stoneage_character_npc_random_region_stable_reference import attach_reference
+                            attach_reference(facade,npc_visuals,a.npc_dir,a.npc_random_reference_report,a.client_adrn,a.npc_random_reference_real,a.npc_random_reference_palette)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)

@@ -134,6 +134,8 @@ class NpcVisualPack:
     def close(self):self.archive.close()
 
     def image(self,index):
+        extra=getattr(self,"private_extra_images",{})
+        if index in extra:return extra[index].copy()
         return pixel(self.archive.read(f"images/{index}.png"),self.images[str(index)])
 
     def source_present(self,key):
