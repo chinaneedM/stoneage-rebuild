@@ -42,6 +42,15 @@ def seed_gate(eligible,position_matches,exact_unique,reserved,active_warp):
     blockers.extend(name for name in ('reserved','active_warp') if flags[name])
     return flags,blockers
 
+def visual_only_eligible(issues,flags,occupants,seed_present):
+    # Keep the general spawn quarantine intact. The only special fixture
+    # supported here is an original static appearance with direction as the
+    # sole spawn-integrity issue, an exact empty source cell and no warp.
+    return (tuple(issues)==("NON_OCTANT_RAW_DIRECTION",) and not flags["spawn_integrity_eligible"]
+            and flags["position_matches"] and not flags["exact_unique_occupant"]
+            and not flags["reserved"] and not flags["active_warp"]
+            and not occupants and not seed_present)
+
 def fixed_cell(row):
     r=row["birth_rect"]
     return (row["floor"],r[0],r[1]) if r is not None and len(r)==4 and r[:2]==r[2:] else None
@@ -124,8 +133,20 @@ def audit(stack,pack,a):
                                                                    source_key=reverse.get(peers_by_id[o.object_id].placement_id) if o.object_id in peers_by_id else None)
                                                               for o in occupants],
                                                    warp_target=[warp.target.floor_id,warp.target.x,warp.target.y] if warp is not None and hasattr(warp,"target") and isinstance(warp.target,MapPosition) else None)
+                                intent=manifest.projection.by_placement[seed.placement_id]
+                                issues=tuple(intent.spawn_integrity_issues)
+                                seed_evidence["spawn_integrity_issues"]=list(issues)
+                                seed_evidence["intent_raw_direction"]=intent.raw_direction
                                 if not blockers:
                                     status="EXISTING_EXACT_SEED";obj=candidate
+                                elif visual_only_eligible(issues,flags,occupants,seed_evidence["seed_present"]):
+                                    require((seed.placement_id,intent.raw_direction,seed.functionset)==(2566,46,"SignBoard"),"exact isolated exceptional source")
+                                    outcome,qualified=qualification(v,facade.coordinator.topology,registry,stack.collision_router,reserved,manifest.overability_profile)
+                                    seed_evidence["isolated_local_qualification"]=outcome
+                                    if qualified is not None:
+                                        require(qualified.object_id!=candidate.object_id and qualified.object_id not in registry.objects,"separate temporary visual identity")
+                                        status="QUALIFIED_ISOLATED_STATIC_REFERENCE";obj=qualified;new=True
+                                    else:status="EXISTING_SEED_HELD"
                                 else:status="EXISTING_SEED_HELD"
                             else:
                                 status,obj=qualification(v,facade.coordinator.topology,registry,stack.collision_router,reserved,stack.npc_initial_occupancy.overability_profile)
@@ -156,7 +177,7 @@ def audit(stack,pack,a):
         return dict(schema="stoneage.character-npc.fifth-invariant-static-position.r1",source_rows=1,rows=result,
                     dispositions=dict(Counter(r["disposition"] for r in result)),
                     actual_invariant_visuals=sum(r["actual_fixture_draw"] for r in result),raw_direction_preserved=46,
-                    native_final_direction_verified=False,new_runtime_admissions=0,new_interactions=0,
+                    native_final_direction_verified=False,original_quarantine_retained=True,new_runtime_admissions=0,new_interactions=0,
                     raw_assets_published=False,quest_unlocked=False,combat_enabled=False)
 
 def main():

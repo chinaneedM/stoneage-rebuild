@@ -1,5 +1,5 @@
 import unittest
-from tools.stoneage_character_npc_fifth_invariant_static_position import select,seed_gate
+from tools.stoneage_character_npc_fifth_invariant_static_position import select,seed_gate,visual_only_eligible
 
 class FifthInvariantTests(unittest.TestCase):
     def test_raw_direction_never_normalized(self):
@@ -14,3 +14,12 @@ class FifthInvariantTests(unittest.TestCase):
         self.assertEqual(seed_gate(True,True,True,False,False)[1],[])
         self.assertEqual(seed_gate(True,True,False,False,True)[1],["exact_unique_occupant","active_warp"])
         self.assertEqual(seed_gate(False,False,False,True,False)[1],["spawn_integrity_eligible","position_matches","exact_unique_occupant","reserved"])
+
+    def test_only_direction_quarantine_empty_cell(self):
+        flags,_=seed_gate(False,True,False,False,False)
+        self.assertTrue(visual_only_eligible(["NON_OCTANT_RAW_DIRECTION"],flags,(),False))
+        self.assertFalse(visual_only_eligible(["NON_OCTANT_RAW_DIRECTION","GENERATION_DISABLED"],flags,(),False))
+        self.assertFalse(visual_only_eligible(["NON_OCTANT_RAW_DIRECTION"],flags,(object(),),False))
+        self.assertFalse(visual_only_eligible(["NON_OCTANT_RAW_DIRECTION"],flags,(),True))
+        for key in ("reserved","active_warp"):
+            self.assertFalse(visual_only_eligible(["NON_OCTANT_RAW_DIRECTION"],dict(flags,**{key:True}),(),False))
