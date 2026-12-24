@@ -254,7 +254,7 @@ def walk_births(facade,stack,pack):
         rows.append((ordinal,key,revision,session))
     return rows
 
-def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data,*,random_assets=None):
+def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data,*,random_assets=None,static_assets=None):
     import tkinter as tk
     from tkinter import Toplevel,Text
     from unittest.mock import patch
@@ -1122,13 +1122,17 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data,*,random_asset
                 region_visual=region_smoke(facade,pack,app.canvas,app.size,region_report,*random_assets)
                 from tools.stoneage_character_npc_random_region_stable_reference import smoke_reference
                 stable_region_reference=smoke_reference(facade,pack,app.canvas,app.size,npc,random_assets)
+            static_reference=None
+            if static_assets is not None:
+                from tools.stoneage_character_npc_static_direction_reference import smoke_static
+                static_reference=smoke_static(facade,pack,app.canvas,app.size,npc,server,static_assets,random_assets)
             root.update_idletasks()
         finally:
             root.destroy()
         require(type(stale) is int and stale==24 and type(held) is int and held==15,
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
-                    random_region_map_gate=region_report,random_region_isolated_visual=region_visual,random_region_stable_reference=stable_region_reference,
+                    random_region_map_gate=region_report,random_region_isolated_visual=region_visual,random_region_stable_reference=stable_region_reference,static_direction_reference=static_reference,
                     actual_shared_appearance_visuals=shared_drawn,shared_appearance_removed_source_rejections=shared_denied,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],held_text_preview_modal_checks=len(pack.held_text_preview_keys),interaction_counts=dict(actual),
@@ -1186,16 +1190,19 @@ def main():
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
         p.add_argument("--"+k,type=Path,required=True)
     for k in ('random-graphic-report','random-real','random-palette'):p.add_argument('--'+k,type=Path)
+    p.add_argument('--static-direction-report',type=Path)
     a=p.parse_args();pack=NpcVisualPack(a.pack)
     optional=(a.random_graphic_report,a.random_real,a.random_palette)
     require(all(v is None for v in optional) or all(v is not None for v in optional),'complete random visual fixture assets')
     random_assets=(a.random_graphic_report,a.adrn,a.random_real,a.random_palette) if all(optional) else None
+    require(a.static_direction_report is None or random_assets is not None,'complete private static reference assets')
+    static_assets=(a.static_direction_report,a.adrn,a.random_real,a.random_palette) if a.static_direction_report else None
     try:
         result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
             inspect_stack=lambda s:joint_smoke(apply_expansion_admissions(s,a.server/"mapwarp.txt"),
-                pack,a.npc,a.server,a.setup,a.itemset,a.activity,a.data,random_assets=random_assets))
+                pack,a.npc,a.server,a.setup,a.itemset,a.activity,a.data,random_assets=random_assets,static_assets=static_assets))
         print(json.dumps(result["runtime_viewport"],sort_keys=True))
     finally:pack.close()
 if __name__=="__main__":main()
