@@ -1114,12 +1114,15 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
             wallet_stale+=1
             require(wallet_done==wallet_cancelled==8 and wallet_invalid==5 and wallet_far==wallet_stale==1
                     and facade.coordinator.occupancy_registry.objects==before,"wallet117 acceptance extent")
+            from tools.stoneage_character_npc_random_region_map_gate import audit as region_audit
+            region_report=region_audit(facade,pack,npc)
             root.update_idletasks()
         finally:
             root.destroy()
         require(type(stale) is int and stale==24 and type(held) is int and held==15,
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
+                    random_region_map_gate=region_report,
                     actual_shared_appearance_visuals=shared_drawn,shared_appearance_removed_source_rejections=shared_denied,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],held_text_preview_modal_checks=len(pack.held_text_preview_keys),interaction_counts=dict(actual),
