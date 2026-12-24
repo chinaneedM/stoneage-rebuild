@@ -254,7 +254,7 @@ def walk_births(facade,stack,pack):
         rows.append((ordinal,key,revision,session))
     return rows
 
-def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
+def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data,*,random_assets=None):
     import tkinter as tk
     from tkinter import Toplevel,Text
     from unittest.mock import patch
@@ -1116,13 +1116,17 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data):
                     and facade.coordinator.occupancy_registry.objects==before,"wallet117 acceptance extent")
             from tools.stoneage_character_npc_random_region_map_gate import audit as region_audit
             region_report=region_audit(facade,pack,npc)
+            region_visual=None
+            if random_assets is not None:
+                from tools.stoneage_character_npc_random_region_isolated_visual import smoke as region_smoke
+                region_visual=region_smoke(facade,pack,app.canvas,app.size,region_report,*random_assets)
             root.update_idletasks()
         finally:
             root.destroy()
         require(type(stale) is int and stale==24 and type(held) is int and held==15,
                 "prior module report counters must remain original integer counts")
         return dict(schema="stoneage.character-npc.unified-reference.r1",**summary,
-                    random_region_map_gate=region_report,
+                    random_region_map_gate=region_report,random_region_isolated_visual=region_visual,
                     actual_shared_appearance_visuals=shared_drawn,shared_appearance_removed_source_rejections=shared_denied,
                     actual_tk_function_windows=sum(actual[n] for n in COUNTS),
                     text_modal_payload_checks=actual["texts"],held_text_preview_modal_checks=len(pack.held_text_preview_keys),interaction_counts=dict(actual),
@@ -1179,13 +1183,17 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
         p.add_argument("--"+k,type=Path,required=True)
+    for k in ('random-graphic-report','random-real','random-palette'):p.add_argument('--'+k,type=Path)
     a=p.parse_args();pack=NpcVisualPack(a.pack)
+    optional=(a.random_graphic_report,a.random_real,a.random_palette)
+    require(all(v is None for v in optional) or all(v is not None for v in optional),'complete random visual fixture assets')
+    random_assets=(a.random_graphic_report,a.adrn,a.random_real,a.random_palette) if all(optional) else None
     try:
         result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
             inspect_stack=lambda s:joint_smoke(apply_expansion_admissions(s,a.server/"mapwarp.txt"),
-                pack,a.npc,a.server,a.setup,a.itemset,a.activity,a.data))
+                pack,a.npc,a.server,a.setup,a.itemset,a.activity,a.data,random_assets=random_assets))
         print(json.dumps(result["runtime_viewport"],sort_keys=True))
     finally:pack.close()
 if __name__=="__main__":main()
