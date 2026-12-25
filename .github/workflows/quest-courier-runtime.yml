@@ -150,7 +150,8 @@ jobs:
             tests.test_stoneage_quest_request_first tests.test_stoneage_quest_request_first_walk tests.test_stoneage_quest_request_first_birth tests.test_stoneage_quest_request_first_home tests.test_stoneage_quest_request_first_lab \
             tests.test_stoneage_quest_request_ruri tests.test_stoneage_quest_request_ruri_walk tests.test_stoneage_quest_request_ruri_gate tests.test_stoneage_quest_request_ruri_conditions tests.test_stoneage_quest_request_ruri_lab \
             tests.test_stoneage_quest_request_sink tests.test_stoneage_quest_request_sink_walk tests.test_stoneage_quest_request_sink_gate tests.test_stoneage_quest_request_sink_lab tests.test_stoneage_quest_request_parallel \
-            tests.test_stoneage_quest_request_quartet tests.test_stoneage_quest_request_quartet_walk tests.test_stoneage_quest_request_quartet_gate tests.test_stoneage_quest_request_quartet_lab
+            tests.test_stoneage_quest_request_quartet tests.test_stoneage_quest_request_quartet_walk tests.test_stoneage_quest_request_quartet_gate tests.test_stoneage_quest_request_quartet_lab \
+            tests.test_stoneage_quest_request_collections tests.test_stoneage_quest_request_collections_lab tests.test_stoneage_quest_request_collection_walk tests.test_stoneage_quest_request_collection_sources tests.test_stoneage_quest_request_roster tests.test_stoneage_quest_request_fixed_coverage
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -242,3 +243,9 @@ jobs:
           python -m tools.stoneage_quest_request_quartet_walk
           python -m tools.stoneage_quest_request_quartet_gate
           python -m tools.stoneage_quest_request_quartet_lab
+          python -m tools.stoneage_quest_request_collections
+          python -m tools.stoneage_quest_request_collections_lab
+          python -m tools.stoneage_quest_request_collection_walk
+          python -m tools.stoneage_quest_request_collection_sources
+          python -m tools.stoneage_quest_request_roster
+          python -m tools.stoneage_quest_request_fixed_coverage
