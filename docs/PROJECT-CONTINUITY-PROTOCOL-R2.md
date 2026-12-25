@@ -1,13 +1,18 @@
-# 2026-12-25 当前生效｜任务剧情模块启动
+# 2026-12-25 当前生效｜任务剧情与完整工作包
 
-用户明确授权「启动任务模块，继续」。QUEST_STORY 唯一活跃，主仓唯一写者；PET、地图、装备、NPC保持阶段冻结，NPC冻结收据不改，战斗玩法锁定。先复用QUEST01–32源数据及跨模块关联，按原资料批量还原任务NPC、原文、条件、物品/宠物、奖励、旗标与存档；先四村信件交接，再扩展其他有据任务，不凭名称或数字合并，不虚构原版规则。仅PC原版参考，后续Windows真实联合验收及用户本机/原生行为/全地图暂缓至最终验收。专项日常观察，精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，保留历史、版权与回退门禁。
+QUEST_STORY 唯一活跃，主仓唯一写者；PET、地图、装备、NPC阶段冻结，战斗锁定。普通「继续」按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)持续推进至交付验收或真实阻碍；检查、修复、保存、提交和合入是内部节点。删除旧数量配额及固定时长解释，阶段保存后继续，勿为凑时长重复工作。
+
+业务从[四村任务已验事务与下一包](continuity/STONEAGE-QUEST-COURIER-WORK-PACKAGE-20261225.md)续接，批量推进有据任务条件、交换、NPC绑定与存档验收；真实通路和经济依赖保留，不虚构原版规则。仅PC原版参考，私人素材与存档门禁不变。专项仅日常观察，未证原生行为、全地图及用户实机暂缓至对应验收。精确核对双仓HEAD/tree/适用CI，冻结CURRENT验身份，按需读历史，保留回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
 
+> 以下旧阶段入口保留历史事实；模块、写者和本轮执行方式以顶部活动入口、依赖锁解析结果及工作包规范为准，旧 NEXT 和旧暂停状态不自动重新生效。
+
+
 ## 前一NPC阶段冻结入口（历史）
 
-# 2026-12-25 当前生效｜NPC阶段冻结、任务待授权
+# 2026-12-25 历史入口｜NPC阶段冻结、任务待授权
 
 用户要求后续步骤一起解决，直接到NPC板块冻结。#1316精确候选27/27、Windows真实原资料联合运行及同构建私人安装/代码交付通过，NPC阶段冻结于480c7dca3c55/tree9a4e75189168。默认2017外观、完整2031外观/4318实体、1906交互及原文预览、1313实际功能窗口、312动画帧、四出生及存读档。代码包artifact17834716576；完整回执见[冻结收据](../research/recovered/STONEAGE-CHARACTER-NPC-STAGE-FREEZE-RECEIPT-20261225.json)。PET ccbd19b6、地图 caad1a60（1067资源）、装备 e66dbcac 均保持冻结。仅阶段参考，原生行为、地图147双布局/全路径、跨版及用户本机最终验收暂缓；未证资料见残余台账，不虚构、不重做。NPC锁定，QUEST_STORY锁定，下一模块需明确接续授权，本轮仅治理专项监控；不启动任务或战斗。原版PC、原UI、私人版权/存档门禁不变。精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，保留历史及回退检查点，WORK按R3、CHAT核远端。
 
@@ -16,7 +21,7 @@
 
 ## 前一NPC全量还原活动入口（历史）
 
-# 2026-12-22 当前生效｜NPC全量还原
+# 2026-12-22 历史入口｜NPC全量还原
 
 用户2026-12-21明确：全地图还原→NPC全量还原→任务；NPC验收前QUEST_STORY锁定。地图1067/1067私人联合资源及画面验收通过、#1182八项CI合入，地图阶段冻结caad1a60，PET冻结ccbd19b6，装备商店冻结e66dbcac。用户在明确接续NPC后回复继续，本门禁合入后CHARACTER_NPC唯一活动，主仓唯一写者。历史NPC首版6a7fa87c重启，优先按地图/原服务端NPC位置、模板、图号、方向、原对白及功能批量盘点并接入同一运行栈；先真实可见、可接近、可交谈，后细节。不虚构人物/对白/任务，不启动任务或战斗。原版PC唯一，原UI优先。见[阶段切换](continuity/STONEAGE-CHARACTER-NPC-FULL-REACTIVATION-20261222.md)。
 
@@ -27,7 +32,7 @@
 
 ## 前一地图全量扩展活动入口（历史）
 
-# 2026-12-17 当前生效｜全地图扩展
+# 2026-12-17 历史入口｜全地图扩展
 
 用户2026-12-21明确纠正：全地图还原→NPC全量还原→任务；NPC是任务领取、提交的前置门禁。MAP_WORLD唯一活动，主仓唯一写者；PET冻结ccbd19b6，NPC冻结6a7fa87c，装备商店首版冻结e66dbcac；四村历史检查点15cd0d70保留。当前不切换模块；地图验收后仅可激活CHARACTER_NPC，NPC验收前QUEST_STORY锁定。装备商店既有首版冻结不变。见[阶段切换](continuity/STONEAGE-MAP-WORLD-EXPANSION-REACTIVATION-20261217.md)。
 
@@ -38,7 +43,7 @@
 
 ## 前一装备商店活动入口（历史）
 
-# 2026-12-15 当前生效｜装备、道具及商店首版
+# 2026-12-15 历史入口｜装备、道具及商店首版
 
 依据用户既有弹性推进授权及上轮明确下一阶段后的“继续”，本治理候选通过并合入后激活 ITEM_EQUIPMENT_SHOP。主仓唯一活动写者；PET冻结 ccbd19b6，地图冻结 15cd0d70，NPC首版冻结 6a7fa87c（两NPC真实Linux Tk点击/对白传递、四村路线、20视口已验；非全量或Windows最终验收）。保留原始材料、历史差异、缺口与回退；任务、玩法及最终整体验收仍锁定。见[阶段切换](continuity/STONEAGE-ITEM-EQUIPMENT-SHOP-STAGE-TRANSITION-20261215.md).
 
@@ -51,7 +56,7 @@
 
 ## 前一NPC活动入口（历史，已被上文取代）
 
-# 2026-12-15 当前生效｜人物/NPC 可运行首版
+# 2026-12-15 历史入口｜人物/NPC 可运行首版
 
 依据用户先整体运行、后细节及阶段冻结提议后的两次“继续”，激活 CHARACTER_NPC（仅本治理候选通过并合入后）。主仓唯一活动写者。PET冻结 ccbd19b6；地图阶段冻结 15cd0d70/tree 7550e1ed，仍供同一游戏运行。原始资料、后续整体联测缺口和回退路径保留；不宣称PET/地图完整。装备、任务、玩法等锁定。详见 [阶段切换](continuity/STONEAGE-CHARACTER-NPC-STAGE-TRANSITION-20261215.md)。
 
@@ -68,7 +73,7 @@
 
 ## 2026-12-15 前一地图活动入口（历史，已被上文取代）
 
-# 2026-12-15 当前生效｜地图可运行首版
+# 2026-12-15 历史入口｜地图可运行首版
 
 用户授权按最优思路推进；明确采用阶段验收与最终整体验收分离。MAP_WORLD唯一活跃，stoneage-rebuild唯一地图写者；PET冻结在ccbd19b6，stoneage-pet保留历史所有权而非活跃写者；NPC及其余锁定。PET已通过公开冻结程序及试养等检查，私人原图联合验收未通过实测，登记至整体验收，不阻塞地图。不得宣称PET完整恢复。详见docs/continuity/STONEAGE-MAP-WORLD-STAGE-TRANSITION-20261215.md。
 
@@ -87,7 +92,7 @@
 
 ## 2026-12-15 前一活动入口（历史，已由上文取代）
 
-# 2026-12-15 当前生效｜先跑通原版参考，再逐步精修
+# 2026-12-15 历史入口｜先跑通原版参考，再逐步精修
 
 用户已解除专项暂缓。PET仍唯一活跃，stoneage-pet唯一写者，地图、NPC等未解锁。A/B治理日常观察，三次可比样本未验收。精确核对双仓HEAD/tree/适用CI；冻结CURRENT仅验身份。历史pin、旧NEXT不是现行游标；保留历史及回退路径。
 
@@ -102,7 +107,7 @@ WORK按原R3 --startup --work-scope restoration 双仓精确身份恢复；CHAT�
 
 ## 2026-12-15｜完整现行指令与前一活动入口（上述简明入口优先）
 
-# 2026-12-14 当前生效｜用户明确恢复宠物模块正常工作
+# 2026-12-14 历史入口｜用户明确恢复宠物模块正常工作
 
 用户明确指令：“恢复正常工作研究 推进宠物模块还原”。原两项专项暂缓实质复原的指令已解除；PET仍为唯一活跃复原模块，stoneage-pet为唯一PET写者，NPC及后续模块锁定。A上下文治理与B长期持续优化转为日常质量管理及真实使用观察，不再阻塞实质复原；三次可比新对话样本尚未验收，不宣称平台容量修复。历史、版权、版本、证据和发布门禁不变。
 
@@ -126,65 +131,42 @@ WORK用 `python3 tools/stoneage_context_recovery_r3.py --head <主仓SHA> --pet-
 
 5. **R2.2 bounded retrieval and receipt reuse (2026-12-06).** Keep a compact per-repository recovery record in the tool layer only: repository, exact HEAD/tree, policy/dependency lock/archive blob identities, active module and writer, substantive receipt path/blob, current source scope, unresolved blockers, NEXT, and applicable exact-head CI/PR receipts. When a branch changes, compare paths/blob identities and reopen changed evidence or dependencies; when it does not, reuse only still-available verified content. Resolve current evidence against the active PET tree, not its historical activation pin. Never treat a missing main-merge workflow run as a pass: where applicable, separately verify the accepted PR head's actual checks, merge commit/parents and content identity; report exact-main CI as unavailable if absent. Do not infer main acceptance from branch-only runs.
 6. **Bound outputs before returning them.** Filter large tool responses inside the tool layer before returning; default per-call target 3000 characters, including bounded tree/path/commit lists rather than full diffs, directory listings or historical archives. Full actual evidence and mandatory validation remain available on demand. For a long NEXT (over 800 Unicode codepoints), a display-only preview may show first 320 and last 480 codepoints, explicit PREVIEW ONLY, original repository/commit/path/field, full codepoint/UTF-8 byte count and SHA-256. Before deciding the next task, reread and verify the original complete text. Never use preview text as an authoritative task or drop unresolved items. If the connector cannot return the complete object, use bounded exact-blob reads or existing validated checkout/CI receipts; otherwise mark the affected scope blocked. Do not create a competing state file or copy large proprietary assets into public Git to solve context pressure.
-7. **Preserve the operational boundary.** For accepted historical archives use the already verified immutable blob identity under R1 §28; do not reread the entire archive unless an affected historical dependency requires it. Validate unchanged historical pins without duplicating module evidence. Governance updates follow the existing candidate PR and integration checks; PET remains sole active module and its own sole writer for PET-owned evidence/code, NPC remains locked. New restoration evidence, completeness, official species counts, Windows acceptance and custody status are unaffected by this protocol-only update. Resume from the last substantive PET checkpoint, not this document edit. Reuse the existing source/evidence inventories and test gates; only introduce additional recovery tooling or lossless sharding if measured need warrants it. No change to the original restart wording.
+7. **Preserve the operational boundary.** For accepted historical archives use the already verified immutable blob identity under R1 §28; do not reread the entire archive unless an affected historical dependency requires it. Validate unchanged historical pins without duplicating module evidence. Governance updates follow the existing candidate PR and integration checks. Resolve the current active module, frozen checkpoints and writer from the marked entry and dependency lock; old PET-only clauses are historical phase descriptions. New restoration evidence, completeness, official species counts, Windows acceptance and custody status are unaffected by this protocol-only update. Resume from the latest substantive checkpoint of the currently active module, not this document edit. Reuse the existing source/evidence inventories and test gates; only introduce additional recovery tooling or lossless sharding if measured need warrants it. No change to the original restart wording.
 
 8. **Owner directive: mechanism-first restoration and playable original baseline (2026-12-06).** This is a project-wide work-priority clarification, including the active PET module and every later content module.
    - Recover shared engine rules once per materially distinct version or rule family, extract source-backed configuration in batches, and test representative cases plus genuine exceptions. Do not reverse-engineer each entity independently when it is generated by a common mechanism. Distinguish a shared algorithm from per-template, per-map, per-group and per-instance parameters; do not assume equal values across entities or versions.
    - PET growth: prioritize original initialization, species parameters, persistent individual variation, level-up and exceptional transformation rules. Use dated player observations only to discriminate mechanisms, resolve a material conflict or validate a representative case. Stop repetitive individual growth searches once they add no rule-level evidence. PET encounters: prioritize common trigger, region/priority, group/weight, level selection and capture rules; bulk extract actual configured rectangles, level ranges and gates. Do not repeat individual geometry or route checks already covered by a validated batch unless a new source, defect or material exception changes playable behavior.
    - Before each unit ask whether its output supplies a missing original rule, source-backed configuration, resource dependency, material defect correction or runnable integration/acceptance. If not, stop or defer it. Reuse completed evidence and tests. Do not pad work with redundant per-entity receipts, repeated bounded searches or theoretical refinements that do not change restoration or runtime. Unknowns and version conflicts remain explicitly recorded; do not invent historical data to meet a deadline.
-   - The original-restoration objective is a faithful, actually runnable and playable offline reference of original StoneAge, not an indefinitely expanding catalogue or a research-only report. Use authenticated original PC evidence, preserve historical version boundaries, and progressively integrate recovered mechanisms, data and resources into the reference; demonstrate real play loops and state transitions, not only static viewers or synthetic unit tests. Distinguish a reconstructed offline reference from execution of an original historical binary or official server. No claim of either until demonstrated. The existing module order, PET-only active lock, rights/custody boundaries, and acceptance gates remain; implementation needed for faithful restoration is not modernization.
+   - The original-restoration objective is a faithful, actually runnable and playable offline reference of original StoneAge, not an indefinitely expanding catalogue or a research-only report. Use authenticated original PC evidence, preserve historical version boundaries, and progressively integrate recovered mechanisms, data and resources into the reference; demonstrate real play loops and state transitions, not only static viewers or synthetic unit tests. Distinguish a reconstructed offline reference from execution of an original historical binary or official server. No claim of either until demonstrated. The current module order and authority, rights/custody boundaries, and acceptance gates remain; implementation needed for faithful restoration is not modernization.
    - Only after original-reference acceptance and an explicit owner transition may the separate New StoneAge design phase choose which mechanisms to retain, improve, replace or remove. Discuss those design decisions jointly with the owner before adopting them; historical rules are reference material, not mandatory future design constraints. Keep original evidence and reference behavior independently reproducible; do not silently overwrite original rules with new design choices.
 
 9. **Owner directive: integrated module results and delegated technical execution (2026-12-08).** The owner clarified that pet data and underlying mechanisms must validate each other and constitute one runnable module, and delegated ordinary technical decisions, investigative methods, corrections and improvements to the assistant. Apply this principle to later modules as well.
    - Treat source-backed catalogue/configuration, shared mechanisms, resource bindings and actual game behavior as one deliverable, not independently completed workstreams. Separate extracted configuration, calculated values and observed individual outcomes. Use source-qualified data to test mechanisms; use verified mechanisms to derive explicitly labeled theoretical values and identify data conflicts. Never relabel derived values as original extracted facts or assume equal per-entity parameters.
    - Reuse batch extraction and shared rule tests, then demonstrate representative end-to-end flows and genuine exceptions; verify all admitted data/resource bindings by batch where feasible. For PET, integrate starter grant, encounter, acquisition, roster, battle/skill use, growth, loyalty, transformation and persistence as applicable to the source version. Record exact missing dependencies rather than fabricate them. A static catalogue, isolated code replay or passing unit tests alone cannot establish module acceptance.
    - Autonomously investigate material gaps, correct defects and choose simpler reliable approaches within the established restoration scope and existing publication authorization. Escalate changes to overall project direction, major future gameplay decisions, payments or irreversible operations. Do not require routine technical approval; keep historical restoration and future redesign separate.
-   - Report results primarily as recovered content, demonstrated runnable behavior, remaining material blockers and actual acceptance status. Do not invent overall percentages or use commit/test counts as completion. Preserve the active PET writer, NPC lock, rights/custody boundaries, version provenance and existing acceptance gates. This is a governance clarification, not evidence of a new completed historical feature.
+   - Report results primarily as recovered content, demonstrated runnable behavior, remaining material blockers and actual acceptance status. Do not invent overall percentages or use commit/test counts as completion. Preserve the current active writer, frozen module checkpoints, rights/custody boundaries, version provenance and existing acceptance gates. This is a governance clarification, not evidence of a new completed historical feature.
 
-10. **R2.3 owner-approved elastic work batches (2026-12-08).** Adopt the common three-project work-management framework locally, with StoneAge-specific complexity and acceptance boundaries. Effective for the next conversation/work-batch boundary after this governance PR is accepted. This is not a platform time-limit change or an authorization to modify the other projects. Do not edit their repositories/protocols or interrupt their in-flight work; each project adopts its own parameters at its own batch boundary.
-   - Select the batch target by the actual task mix: routine research, functional restoration, development and cross-validation **15 effective units**; low-complexity, independently batchable data extraction, resource classification and table/catalogue verification **20–25 units**; high-complexity original-binary analysis, conflicting-source adjudication, shared-algorithm differential or difficult runtime integration **5–10 units**. Mixed batches adjust dynamically to dependency complexity, remaining material work, available context and execution constraints. Targets are planning ranges, not quotas, time promises or acceptance criteria.
-   - Before execution, identify a small set of independent material workstreams and their dependency/acceptance boundaries; parallelize only where safe, respecting the operational single-writer lock and exact-head review. When a remote check is running, continue a genuinely independent evidence, implementation, defect correction or verification unit rather than merely poll. If blocked, select another useful unit within the active module; never invent work, expand into locked modules, duplicate work or weaken gates to fill a target. A batch is not ended solely because one PR or work unit completes.
-   - An effective unit has a distinct material output: a source-backed configuration/evidence closure or bounded negative result, a shared rule or runtime integration, a meaningful defect correction, a distinct acceptance test/differential with recorded result, or a substantive verified archive/checkpoint. Count each once; multiple tool calls, commits, formatting edits, retries, repeated reads, status polls or unchanged report copies do not independently count. A candidate implementation and a later independent acceptance may be separate units only when both produce separately identifiable material outputs; do not double-count the same result. Use compact per-batch labels and evidence pointers, classify units as accepted/verified, implemented-awaiting-acceptance, or blocked/incomplete, and distinguish work completed from module completion.
-   - Save each coherent group of substantive results and its exact source/receipt/NEXT to the existing authoritative repository paths at material boundaries, without waiting for the final summary. Preserve in-flight candidate branches, exact-head checks, immutable evidence, source and dependency fingerprints; do not merge unverified code or promote a pending result. Resume from durable checkpoints after interruptions, not chat recollection. Continue R2.2 bounded retrieval and avoid duplicating large reports or creating a competing state ledger.
-   - Consolidate owner-facing results at the end of a meaningful batch rather than ending the turn after each unit. Brief progress notifications may identify material findings/blockers during work; report actual effective unit count (or explicitly labeled estimate if exact count unavailable), accepted/verified and pending counts, meaningful results, current PR/head/evidence pointers, principal blockers, and next substantive step. Do not inflate counts with tool calls or use them as a completion percentage. Adjust the next batch using observed throughput, error/rework rate, context pressure and owner feedback. If the available execution budget or lack of independent work prevents the target, save useful partial results and report the limitation; no fabricated elapsed time, guaranteed duration, or claim of background continuation.
-   - StoneAge applies mechanism-first, source-first, runnable integrated restoration in §§8–9. PET remains the only active content module and stoneage-pet remains the sole writer for new PET evidence/code. NPC and subsequent modules remain locked until PET acceptance; no alteration to historical source qualification, prior evidence, private asset custody, Windows acceptance, original-playable versus new-design boundaries, or the restart wording. The protocol-only change is not a PET feature or historical acceptance unit and does not change in-flight PET test dependencies.
+10. **完整工作包是默认执行单位（2026-12-25，替换旧 R2.3 数量规则）。** 用户授权将石器时代持续工作方式推广至四个长期项目。读取 [完整工作包执行规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)：普通「继续」自动续接既有目标，先明确交付物、验收、依赖和真实停止条件，再同轮完成研究、实现、验证、修复、保存及获准集成。一个小项、报告、提交、CI 或 PR 完成不构成提前终点。当前包内仍有必要且可执行的工作就继续。
 
-11. **Project-specific adaptive batch calibration (项目独立批次自适应校准, 2026-12-08).** The owner confirmed a common three-project framework, not identical batch sizes. Each project's actual complexity and unit scale differ; the assistant autonomously monitors and adjusts each project during its own work batches. Section 10's 15 / 20–25 / 5–10 targets are initial references only.
-   - In existing batch summaries, substantive receipts and NEXT, record actual effective units (verified/awaiting acceptance/blocked separately), task class and complexity, reliably available round duration, accepted output, context/interruption pressure, external-check waiting and rework. Attribute owner-observed duration to the owner; distinguish elapsed and effective execution time where measurable, otherwise mark unknown. No duplicate authoritative ledger; no counting calls, waits or commits as outcomes.
-   - Compare the most recent 3–5 comparable batches within this project (explicitly limited sample if fewer). Reassess at startup and material boundaries. Gradually expand when stable with independent material work available; reduce when complexity, errors, rework or context pressure increases, and prioritize defect correction. Do not convert another project's unit count or minutes into this project's target, repeat work to fill quotas, or optimize elapsed time at the expense of validated output. Aim to reduce repeated owner “continue” messages.
-   - StoneAge separately calibrates batch extraction/classification, common-mechanism restoration, original-binary differential and runtime integration. Measure real configuration/mechanism cross-validation, end-to-end game behavior, source/CI evidence gates and repeated retrieval cost. Preserve PET sole writer, NPC lock, original-restoration/new-design separation and custody rules.
-   - Save coherent results at existing publication gates and report accepted/pending/blocked outputs, limitations and next batch target. Apply only at this project's next batch boundary after acceptance; do not interrupt other projects' active work. No fixed duration, background work or out-of-chat monitoring promise. Existing authority, acceptance, restart wording and research frontier remain unchanged.
+11. **检查点服务于成果。** 旧 15 / 20–25 / 5–10 单元目标和固定最低分钟数退役。约 15 分钟可以提示检查进展与保存，不能触发自动收尾，也不要求凑满时间。必要验证充分后停止可选检查；以成果质量、实际返工和恢复完整性观察效果，不设跨项目统一数量、强制多节点计时或先凑样本才能工作的新门槛。
 
-12. **Autonomous deviation correction and preventive self-review (主动发现、纠偏、验证, 2026-12-08).** The owner delegates continuous process diagnosis and ordinary corrective execution within existing authority; do not require the owner to identify routine inefficiencies or suggest fixes.
-   - At startup and each material boundary, compare accepted/pending effective units with the planned complexity-specific range, remaining dependencies and observable execution constraints. Treat a projected or actual below-range batch as a process deviation requiring action, not merely an explanation at final reporting. Also actively screen for material data/engineering errors, duplicated source retrieval, redundant per-entity research, test failures, excessive context output and avoidable serial waits.
-   - Diagnose with actual evidence (e.g. changed paths, task dependency graph, observed failed gate, measured retrieval volume or real check status); distinguish confirmed cause from hypothesis and platform restrictions from controllable inefficiency. Implement the smallest material correction in the current batch if feasible: queue independent PET tasks before external checks, combine source work sharing the same exact dependency, reuse verified fingerprints and bounded reads, isolate failures, split only independently valuable outcomes, and continue unblocked work. If external execution or context is genuinely exhausted, checkpoint verified results and exact pending work without weakening gates.
-   - Before voluntary batch closure below target, explicitly check for useful independent unfinished work, carry out feasible corrective action, and reassess. When a defect is discovered, prioritize reproduction, correction and validation against the failing input; when a process issue is discovered, verify observable outcome on the current or next comparable batch. Do not claim a successful fix before evidence. Record the deviation, cause confidence, correction, verification and residual constraint compactly in the existing receipt/NEXT or batch summary; use no duplicate ledger, count no status polls, retries, or policy wording as PET restoration.
-   - Calibrate on comparable StoneAge batches under §11; avoid lowering the target merely to conceal underperformance, inflating units, adding arbitrary work, or promising fixed elapsed time/background monitoring. Useful improvements can become shared proposals for the other projects, each adopted at its own boundary without modifying their active repositories. Escalate only changes of project direction, major future gameplay decisions, payments or irreversible actions; routine technical/process corrections remain delegated. Preserve the PET single writer, NPC lock, source and acceptance boundaries.
+12. **实际阻碍与自主纠正。** 优先修复有证据的缺陷、重复读取、遗漏依赖和无效等待。独立工作可并行，依赖和发布顺序保持；外部检查期间推进包内独立必要工作，遇暂时故障先诊断。非阻塞缺口记录后继续。只有工作包验收完成、用户改变指令、关键外部条件确实缺失或真实执行限制才结束或暂停；保存准确断点和恢复条件，不要求用户逐小项补发继续。
 
-13. **Quality-first invariant for elastic batches (质量优先、思考深度不可压缩, 2026-12-08).** The owner requires higher effective unit counts only when accuracy and analytical depth remain protected. This overrides any interpretation of §§10–12 that treats throughput or shorter elapsed time as a reason to weaken evidence or validation.
-   - Accuracy, adequate analysis and evidence/implementation/verification completeness are hard constraints; unit count and efficiency are subordinate planning metrics. Shorter elapsed or displayed thinking time is not proof of unchanged quality, nor is longer time proof of quality. Do not infer internal reasoning depth from timing or promise control of platform thinking time. Remove redundant retrieval, duplicated work and avoidable serial waits, not necessary analysis.
-   - For original binary/rule recovery, conflicting sources and integrated PET behavior, identify competing explanations, material assumptions and counterexamples; exercise representative, boundary, negative and genuine exceptional cases as applicable. Distinguish original execution, controlled dependencies, static inference, derived configuration and historical deployment. Require exact source fingerprints and actual relevant acceptance evidence; never label an unexecuted check as passed. If independent artifact readback is required, verify actual bytes, CRC/digests and report identity before making that claim.
-   - Compare comparable batches using accepted outcomes, material defects, missed cases, regressions and rework, not count or time alone. If quality degrades or evidence is insufficient, stop the affected lane, investigate, correct and rerun the relevant gate; reduce scope or split into independently meaningful outcomes rather than skip necessary reasoning or tests. Lower throughput is acceptable when complexity or evidence genuinely requires it; do not manufacture work or downgrade gates. Report remaining uncertainty explicitly.
-   - Keep the existing single-writer, source, custody, NPC lock and original-reference acceptance rules. Apply to this project only after accepted governance integration; shared adoption in other projects occurs at their own work boundaries. This policy change is not a PET restoration unit.
+13. **质量与权限保持。** 来源资格、版本差异、代表性及真实边界/负例验证、原生执行与现代参考的区别、私人素材和存档边界、单写者及阶段冻结、精确候选与集成验收继续执行。不以时长或数量推断质量，不以政策改动计作历史复原进展。新规范在各仓库独立接入，本仓仍按当前活动入口和依赖锁确定模块权限；不将旧 PET-only 描述当作今天的活动游标。
 
 <!-- STONEAGE-RESUME-ENTRY-END -->
 
 14. **Owner-approved ongoing retrospective review and iteration R1 (持续复审与迭代, 2026-12-09).** Applies at the next accepted batch boundary, using the common four-project principle independently in StoneAge.
    - Screen for new evidence, known defects or material changes in available model/tool/method capabilities at restart. Perform scoped reviews at meaningful module, integration and release milestones; periodically select prior high-risk, disputed, limited or repeatedly reworked results during ordinary quality audits. A model upgrade is a reason to consider review, not evidence that a new interpretation is correct; no promise of automatic upgrade detection or out-of-chat execution. Prioritize actual material improvement; avoid blanket rework, repeated low-value review and disruption of the active module.
    - Review original-source provenance, data/mechanism consistency, algorithms, implementation, playable behavior, text/visual design, UI and process. Record previous version/evidence, trigger, actual reviewed scope, material differences, counterevidence and validation, and separate retained, corrected, supplemented, candidate/blocked and unchanged results. Reuse existing receipts/issues, preserve original data/assets, history and failed checks, and verify affected dependencies with representative and exceptional cases and existing acceptance gates. No silent replacement, no claim of progress from aesthetic changes alone, no competing authority or inflated unit count.
-   - The assistant leads coherent visual/UI/documentation design and reproducible graphics when needed, with clear labels and source/rights/accuracy checks; retain source assets separately from redraws, and keep native historical presentation distinct from reconstructed or future redesign. Academic manuscript/paper rules are not adopted for this game project. Restore a playable original reference first; future design choices remain subject to the existing owner transition and discussion. Preserve PET sole operational writer, NPC lock, original evidence/custody, governance PR gates, module acceptance, dependency pins, frozen archive and current substantive NEXT. This is policy only, not PET progress or a change of scope.
+   - The assistant leads coherent visual/UI/documentation design and reproducible graphics when needed, with clear labels and source/rights/accuracy checks; retain source assets separately from redraws, and keep native historical presentation distinct from reconstructed or future redesign. Academic manuscript/paper rules are not adopted for this game project. Restore a playable original reference first; future design choices remain subject to the existing owner transition and discussion. Preserve the currently authorized module and writer, frozen modules, original evidence/custody, governance PR gates, module acceptance, dependency pins, frozen archive and current substantive NEXT. This is policy only, not PET progress or a change of scope.
 
 
-## 2026-12-11｜长轮次执行复现实验与跨项目推广（用户要求）
+## 2026-12-11｜长轮次实验的历史观察及现行处理
 
-用户观察《大六壬》上一轮超过30分钟；远端相邻提交066dab3→8d0c615间隔39分25秒，后段工具墙钟记录847139ms（14分07秒）。前段未完整采时，平台调度、预算、终止机制不可见；这不是单轮纯思考时长证明，也不证明已突破平台限制。只推广已知可执行的工作组织方式，不宣称原因已确定。
+历史观察保留：用户观察《大六壬》上一轮超过30分钟；远端相邻提交066dab3→8d0c615间隔39分25秒，后段工具墙钟记录847139ms（14分07秒）。前段未完整采时；提交间隔和用户观察不能证明纯思考时长、平台预算或唯一原因。
 
-- 在各项目下一合法工作边界，先采真实UTC t0，再恢复精确HEAD、范围、质量门禁及独立任务队列。按依赖顺序完成一组实质成果，及时留下可恢复的证据和NEXT；在当前轮仍可有效推进时，从已核准的队列继续下一组，发现有实质影响的缺陷优先纠错及验证；不以单元数或一个提交完成为主动结束条件，也不以凑够30分钟为目标。互不冲突的取数并行、独立验证、阶段性保存、适量上下文输出；禁止人为延时、无效轮询、扩大授权范围、绕过门禁或后台承诺。
-- 记录首工具t0、恢复结束、实质检查点、研究封存及远端读回时间；注明缺测、跨环境时钟限制、网络/等待/重试，用户端观察与提交间隔单列，不能冒充纯推理时间。记录真实独立单元、验收/待验收/受阻、证据和返工。近期至少3个同类批次比较，只有质量稳定且有效产出改善才采用扩量；对比时不把各项目单位或复杂度强行等同。若无法延长、遇限制或材料不足，保存成果、如实汇报原因置信度；未知仍记未知。不保证每轮30分钟。
-- 保持各仓库、研究/工程边界和既有质量、隐私、来源、零付费及验收门禁；不修改实质NEXT，不计政策文字为研究或功能成果。此次是可回退的复现实验，不是已验证的运行时长解决方案。
-
-
-StoneAge adaptation: governance-only candidate; effective after existing PR integration checks. Preserve PET sole writer in stoneage-pet, NPC lock, current authoritative PET NEXT, dependency pins, original PC evidence, custody and runnable acceptance. Do not change active module artifacts or claim new restoration work. No in-flight work interruption.
+2026-12-25 已由工作包规范替换该实验的执行要求：删除强制 t0/恢复/检查点/封存/读回全套计时、至少三个样本后才扩量及等待下一批次才采用的门槛。可靠耗时和样本比较仅在实际诊断需要时使用；未知不补数。继续保留依赖规划、独立并行、阶段保存、复用证据和限幅输出；不保证每轮达到30分钟，不承诺离线后台工作。历史全文保存在修订前提交，无需复制另一份执行账本。
 
 ## 2026-12-12｜日常推进和深度复审的配合
 
