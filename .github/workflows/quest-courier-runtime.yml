@@ -1,0 +1,24 @@
+name: QUEST_STORY courier atomic runtime transaction
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/quest-courier-runtime.yml'
+      - 'tools/stoneage_quest_courier_runtime.py'
+      - 'tests/test_stoneage_quest_courier_runtime.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest tests.test_stoneage_quest_courier_runtime
