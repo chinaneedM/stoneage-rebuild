@@ -141,8 +141,8 @@ def main():
                 assert all(after_ref.get(k)==v for k,v in before_ref.items())
                 preflight=invoke_ref([*args_ref,"--preflight"])
                 opts=preflight["full_reference_args"]
-                assert not preflight["actual_gameplay_verified"] and opts[opts.index("--npc-visual-pack")+1]==str(new/DIRECTORY/"visuals.zip")
-                assert opts[opts.index("--npc-raw8-client")+1]==str(new/REF_DIR/"stoneage2.5")
+                assert not preflight["actual_gameplay_verified"] and Path(opts[opts.index("--npc-visual-pack")+1])==(new/DIRECTORY/"visuals.zip").resolve(strict=True)
+                assert Path(opts[opts.index("--npc-raw8-client")+1])==(new/REF_DIR/"stoneage2.5").resolve(strict=True)
                 marker=new/REF_DIR/"unknown";marker.write_bytes(b"preserve")
                 assert subprocess.run(args_ref,capture_output=True,cwd=work,timeout=120).returncode!=0
                 assert marker.read_bytes()==b"preserve";marker.unlink()
