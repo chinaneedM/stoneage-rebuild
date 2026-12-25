@@ -60,6 +60,9 @@ def run_joint(stack,pack,a):
         load_functions(facade,pack,a.npc,a.setup,a.itemset,a.activity,enemy_data=a.data)
         bound=bind(pack,a.npc,ROOT/INDEX);require(bound["reference_count"]==4 and bound["held_overlap_count"]==4,"courier source bind")
         require(bind_runtime(pack,ROOT/INDEX)==4,"runtime bind")
+        from tools.stoneage_quest_courier_grant import bind as bind_grants
+        grant_receipt=bind_grants(pack,a.npc,a.itemset,ROOT)
+        require(grant_receipt==dict(bound=4,qualified=4,held=4),"grant source qualification")
         root=tk.Tk();root.withdraw()
         app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
         app.ready=True
@@ -115,12 +118,165 @@ def run_joint(stack,pack,a):
                     app.session=final;totals["save_roundtrips"]+=1
                     click();require(app.session is final and not app.dirty and quote(pack,key,final,{key}).status=="completed","repeat refusal after reload")
                     totals["repeat_denied"]+=1
+            grants=verify_grant_delivery(app,facade,pack)
+            fixture=verify_grant_delivery_fixture(app,facade,pack)
         finally:
             root.destroy()
         require(totals==dict(npc_tags=4,accepted=12,completed=12,save_roundtrips=24,cancelled=24,repeat_denied=12,missing_denied=12,stale_denied=12,held_overlap=4),"joint acceptance extent")
-        return dict(schema="stoneage.quest.courier.joint-runtime.r1",**totals,actual_tk=True,actual_file_saves=True,
+        return dict(schema="stoneage.quest.courier.joint-runtime.r2",**totals,actual_tk=True,actual_file_saves=True,
                     source_bound_items_and_pet_templates=True,fixture_positions_and_inventory=True,legitimate_acquisition_verified=False,
+                    first_stage_grant_delivery=grants,source_bound_grant_delivery_fixture=fixture,
                     native_callback=False,experience_awarded=False,combat_enabled=False,user_save_modified=False,raw_assets_published=False)
+
+def verify_grant_delivery(app,facade,pack):
+    from tools.stoneage_quest_courier_grant import quote as grant_quote
+    from tools.stoneage_character_npc_warp_reference import warp_tag
+    from tools.stoneage_map_world_priority_ingress_walk import floor_route,planned_walk
+    topology=facade.coordinator.topology
+    reports=[]
+    def visible(key,row):
+        p=MapPosition(row["floor"],row["x"],row["y"])
+        app.canvas.delete("all")
+        app.npc_visible_keys=set(pack.draw(app.canvas,p,(p.x,p.y,p.x,p.y),app.size))
+        require(key in app.npc_visible_keys,"exact grant/delivery visible")
+    def click(key,grant=False,yes=True):
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes),patch("tools.stoneage_map_world_desktop.messagebox.showinfo"):
+            (app._open_original_warp if grant else app._open_quest_courier_reference)(key)
+    def adjacent(session,row):
+        p=MapPosition(row["floor"],row["x"],row["y"])
+        # Try actual canonical movement into an adjacent cell, never onto NPC.
+        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,1),(1,-1),(-1,-1)):
+            x,y=p.x+dx,p.y+dy
+            if min(x,y)<0 or not topology.is_valid_position(MapPosition(p.floor_id,x,y)):continue
+            result,commands,_,status,_=planned_walk(facade,session,rect=(x,y,x,y),limit=2048)
+            if result is not None:return result,len(commands)
+        return None,0
+    def travel(session,row):
+        route=floor_route(topology,session.player_position.floor_id,row["floor"])
+        if route is None:return None,0,"NO_ACTIVE_FLOOR_ROUTE"
+        if len(route)>12:return None,0,"HELD_LONG_ROUTE"
+        count=0
+        for floor in route:
+            result,commands,_,status,_=planned_walk(facade,session,target_floor=floor,limit=4096)
+            if result is None:return None,count,status
+            session=result;count+=len(commands)
+        result,n=adjacent(session,row)
+        return result,count+n,"REACHED" if result is not None else "HELD_ADJACENCY"
+    for ordinal,(key,row) in enumerate(sorted(pack.quest_grants.items(),key=lambda p:p[1]["floor"]),1):
+        base=facade.new_game(ordinal)
+        recipient_key,recipient=next((k,v) for k,v in pack.quest_references.items() if v["stages"][0]["source_required_ITEM"]==row["item"])
+        # First attempt from an actual new character; if topology stops us,
+        # preserve failure and use explicit adjacent fixture ONLY to test
+        # grant + delivery, not as a movement witness.
+        reached,steps,reason=travel(base,row)
+        if reached is None:
+            p=MapPosition(row["floor"],row["x"],row["y"])
+            reached=replace(base,player_position=MapPosition(p.floor_id,p.x+1,p.y))
+        app.session=reached;app.dirty=False;app.revision=facade.save_revision(SAVE_KEY)
+        visible(key,row);require(app.canvas.find_withtag(warp_tag(key)),"actual grant warp tag")
+        require(grant_quote(pack,key,reached,app.npc_visible_keys).status=="available","new character grant available")
+        click(key,True,False);require(app.session is reached and not app.dirty,"grant cancel")
+        click(key,True);issued=app.session
+        require(issued is not reached and app.dirty and len(issued.player_state.inventory)==len(reached.player_state.inventory)+1 and issued.player_state.character==reached.player_state.character,"actual grant transaction")
+        require(grant_quote(pack,key,issued,app.npc_visible_keys).status=="already_holds_item","repeat issue refusal")
+        app.save();require(not app.dirty and facade.continue_game(SAVE_KEY)==issued,"grant file roundtrip")
+        arrived,moves,delivery_reason=travel(issued,recipient)
+        if arrived is None:
+            arrived=replace(issued,player_position=MapPosition(recipient["floor"],recipient["x"]+1,recipient["y"]))
+        app.session=arrived;app.dirty=False
+        visible(recipient_key,recipient)
+        before=quote(pack,recipient_key,arrived,app.npc_visible_keys)
+        fields=arrived.player_state.character.fields
+        diagnostic=dict(item=row["item"],recipient=recipient["floor"],birth_route=reason,delivery_route=delivery_reason,
+                        initial_level=base.player_state.character.fields.get("level"),current_level=fields.get("level"),
+                        current_trans=fields.get("transmigrations"),gold_within_cap=type(fields.get("gold")) is int and 0<=fields["gold"]<=1000000,
+                        gold_reward_fits=type(fields.get("gold")) is int and fields["gold"]+recipient["stages"][0]["AddGold_literal"]<=1000000,
+                        item_present=any(v.template_id.value==row["item"] for v in arrived.player_state.inventory.values()),
+                        visible=recipient_key in app.npc_visible_keys,live=pack.source_present(recipient_key),
+                        position=[arrived.player_position.floor_id,arrived.player_position.x,arrived.player_position.y],
+                        pre_status=None if before is None else before.status)
+        # A genuine source wallet-cap boundary must not be "fixed" by
+        # silently changing the new character. Record it and leave the
+        # granted item/accepted flag intact; the prior 12 stage fixture
+        # acceptance still covers settlement with a valid wallet.
+        if before is None and not diagnostic["gold_within_cap"]:
+            reports.append(dict(**diagnostic,grant_completed=True,delivery_completed=False,actual_full_walk=False,
+                                birth_steps=steps,delivery_steps=moves,settlement_boundary="SOURCE_WALLET_OUTSIDE_LOCAL_CAP",save_roundtrips=1))
+            continue
+        require(before is not None and before.status=="available","grant precondition: "+json.dumps(diagnostic,sort_keys=True))
+        click(recipient_key);accepted=app.session
+        after=quote(pack,recipient_key,accepted,app.npc_visible_keys)
+        diagnostic.update(post_status=None if after is None else after.status,accepted_changed=accepted is not arrived)
+        if after is not None and after.status=="wallet_cap" and accepted is not arrived:
+            app.save();require(not app.dirty and facade.continue_game(SAVE_KEY)==accepted,"wallet-cap accepted save")
+            reports.append(dict(**diagnostic,grant_completed=True,delivery_completed=False,actual_full_walk=False,
+                                birth_steps=steps,delivery_steps=moves,settlement_boundary="WALLET_CAP_REFUSAL",save_roundtrips=2))
+            continue
+        require(accepted is not arrived and after is not None and after.status=="ready","grant item accepted: "+json.dumps(diagnostic,sort_keys=True))
+        click(recipient_key);done=app.session
+        require(done is not accepted and len(done.player_state.inventory)==len(base.player_state.inventory) and
+                done.player_state.character.fields["gold"]==base.player_state.character.fields["gold"]+recipient["stages"][0]["AddGold_literal"],"actual first stage delivery")
+        app.save();require(not app.dirty and facade.continue_game(SAVE_KEY)==done,"delivery file roundtrip")
+        reports.append(dict(item=row["item"],source_floor=row["floor"],recipient_floor=recipient["floor"],birth_route=reason,birth_steps=steps,
+                            delivery_route=delivery_reason,delivery_steps=moves,grant_completed=True,delivery_completed=True,
+                            actual_full_walk=reason==delivery_reason=="REACHED",save_roundtrips=2))
+    return reports
+
+def verify_grant_delivery_fixture(app,facade,pack):
+    """Separate nonhistorical wallet/position fixtures, no preloaded task items.
+
+    Actual source NPC grant creates the carried item. Actual canonical save
+    and reload retain it. Recipient consumes that same item. The fresh-start
+    10M source wallet and unresolved timed map routes remain unchanged/held.
+    """
+    from tools.stoneage_quest_courier_grant import quote as grant_quote,IDS
+    from tools.stoneage_character_npc_warp_reference import warp_tag
+    result=[]
+    def focus(key,row,session):
+        p=MapPosition(row["floor"],row["x"],row["y"])
+        app.session=replace(session,player_position=MapPosition(p.floor_id,p.x+1,p.y))
+        app.canvas.delete("all")
+        app.npc_visible_keys=set(pack.draw(app.canvas,p,(p.x,p.y,p.x,p.y),app.size))
+        require(key in app.npc_visible_keys,"fixture exact live NPC visibility")
+        app.dirty=False;app.revision=facade.save_revision(SAVE_KEY)
+    def click(key,grant=False,yes=True):
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes),patch("tools.stoneage_map_world_desktop.messagebox.showinfo"):
+            (app._open_original_warp if grant else app._open_quest_courier_reference)(key)
+    for ordinal,(key,row) in enumerate(sorted(pack.quest_grants.items(),key=lambda p:p[1]["floor"]),1):
+        birth=facade.new_game(ordinal)
+        # Explicit synthetic wallet, no modifications to the actual fresh-start
+        # snapshot or item inventory; never count this as a birth route.
+        state=replace(birth.player_state,character=PlayerState({**birth.player_state.character.fields,"gold":100}))
+        fixture=replace(birth,player_state=state)
+        require(not any(v.template_id.value in IDS for v in fixture.player_state.inventory.values()),"fixture starts without courier items")
+        focus(key,row,fixture);before=app.session
+        require(app.canvas.find_withtag(warp_tag(key)) and grant_quote(pack,key,before,app.npc_visible_keys).status=="available","fixture source grant")
+        click(key,True);issued=app.session
+        require(issued is not before and app.dirty,"fixture grant completed")
+        item_slots=[k for k,v in issued.player_state.inventory.items() if v.template_id.value==row["item"]]
+        require(len(item_slots)==1,"actual issued item identity")
+        app.save();require(not app.dirty,"fixture grant save")
+        reloaded=facade.continue_game(SAVE_KEY);require(reloaded==issued,"fixture grant reload")
+        recipient_key,recipient=next((k,v) for k,v in pack.quest_references.items() if v["stages"][0]["source_required_ITEM"]==row["item"])
+        focus(recipient_key,recipient,reloaded);arrived=app.session
+        require(quote(pack,recipient_key,arrived,app.npc_visible_keys).status=="available","fixture delivery available")
+        click(recipient_key);accepted=app.session
+        require(accepted is not arrived and quote(pack,recipient_key,accepted,app.npc_visible_keys).status=="ready","fixture accept with actual grant")
+        click(recipient_key);done=app.session
+        reward=recipient["stages"][0]["AddGold_literal"]
+        require(done is not accepted and done.player_state.inventory==before.player_state.inventory and
+                done.player_state.character.fields["gold"]==100+reward and
+                done.player_state.character.fields["exp"]==before.player_state.character.fields["exp"],"fixture exact item debit and reward")
+        app.save();require(not app.dirty,"fixture delivery save")
+        final=facade.continue_game(SAVE_KEY);require(final==done,"fixture delivery reload")
+        app.session=final;click(recipient_key)
+        require(app.session is final and not app.dirty,"fixture repeat after reload rejected")
+        require(birth.player_state.character.fields["gold"]!=100 and not any(v.template_id.value in IDS for v in birth.player_state.inventory.values()),"actual source birth unchanged")
+        result.append(dict(item=row["item"],source_floor=row["floor"],recipient_floor=recipient["floor"],
+                           item_preloaded=False,source_grant_completed=True,delivery_completed=True,actual_gold_credited=reward,
+                           fixture_wallet=True,fixture_positions=True,actual_full_walk=False,save_roundtrips=2,repeat_denied=True))
+    require(len(result)==4,"fixture extent")
+    return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
