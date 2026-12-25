@@ -74,24 +74,6 @@ jobs:
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
       - uses: actions/download-artifact@v4
         with:
-          name: npc-spawn-derived-qualification
-          run-id: 50990155039
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-spawn-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-graphics-derived-qualification
-          run-id: 50991174099
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-graphics-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-activity-function-derived
-          run-id: 51002776554
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-activity-accepted
-      - uses: actions/download-artifact@v4
-        with:
           name: npc-generation-graphics-derived
           run-id: 51301763215
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -119,12 +101,23 @@ jobs:
             if test "$(sha256sum "$f" | awk '{print $1}')" = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"; then P="$f"; break; fi
           done < <(find /tmp/sa25/out -type f -iname 'palet_1.sap' -print0)
           test -n "$R"; test -n "$P"
+          I="$(find "$(dirname "$A")" -maxdepth 1 -type f -iname 'spradrn_5.bin' -print -quit)"
+          B="$(find "$(dirname "$A")" -maxdepth 1 -type f -iname 'spr_4.bin' -print -quit)"
+          S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
+          M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          test -n "$I"; test -n "$B"; test -n "$S"; test -n "$M"; test -n "$D"; test -n "$N"; test -n "$C"
+          mkdir -p "$RUNNER_TEMP/npc-spawn-accepted" "$RUNNER_TEMP/npc-graphics-accepted"
+          python -m tools.stoneage_character_npc_spawn_qualification --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --output "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json"
+          python -m tools.stoneage_character_npc_graphic_qualification --spawn "$RUNNER_TEMP/npc-spawn-accepted/npc-spawn-report.json" --adrn "$A" --real "$R" --palette "$P" --spr-index "$I" --spr "$B" --output "$RUNNER_TEMP/npc-graphics-accepted/npc-graphics-report.json"
           export A R P
           python - <<'PY'
-          import os, json, tempfile
+          import os, json, tempfile, zipfile
           from pathlib import Path
           from tools.stoneage_character_npc_visual_layer import export
-          from tools.stoneage_map_world_npc_full_visual_provision import publish,INPUTS,DIRECTORY
+          from tools.stoneage_map_world_npc_full_visual_provision import publish,INPUTS,DIRECTORY,report_input,ARCHIVE
           from tools.stoneage_map_world_portable_npc import fingerprint
           r=Path(os.environ["RUNNER_TEMP"])
           files={n:r/d/n for n,d in zip(INPUTS,("npc-spawn-accepted","npc-graphics-accepted","npc-generation-graphics-accepted","npc-template-graphics-accepted","npc-template-seed-accepted"))}
@@ -144,4 +137,15 @@ jobs:
               else:raise AssertionError("unrecognized target accepted")
               assert (target/"unexpected").read_bytes()==b"preserve" and fingerprint(legacy)==before
               print(json.dumps(dict(first=first,reuse=second,legacy_private_images=1236,unknown_target_rejected=True,save_fixture_unchanged=True,windows_frozen_verified=False,raw_assets_published=False),sort_keys=True))
+          # Derived reports only: retain a validated, portable input archive.
+          derived=r/ARCHIVE
+          with zipfile.ZipFile(derived,"x",compression=zipfile.ZIP_DEFLATED) as z:
+              for n,p in files.items():z.write(p,n)
+          report_input(derived)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npc-full-visual-derived-inputs
+          path: ${{ runner.temp }}/NPC-full-visual-derived-inputs.zip
+          if-no-files-found: error
+          retention-days: 90
