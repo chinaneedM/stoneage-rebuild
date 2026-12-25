@@ -1073,6 +1073,21 @@ class MapWorldDesktop:
 
     def _open_original_warp(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
+        if getattr(self.npc_visuals,"quest_runtime_enabled",False) and key in getattr(self.npc_visuals,"quest_grants",{}):
+            from tools.stoneage_quest_courier_grant import quote,receive,describe
+            previous=self.session;q=quote(self.npc_visuals,key,previous,self.npc_visible_keys)
+            if q is None:return
+            if q.status!="available":
+                messagebox.showinfo("新人委托 · 物品发放",describe(self.npc_visuals,q),parent=self.root);return
+            yes=messagebox.askyesno("领取新人委托物品",describe(self.npc_visuals,q)+"\n确认领取？",parent=self.root,default="no")
+            if self.session is not previous or not self.ready:return
+            try:updated,reason=receive(self.npc_visuals,key,previous,self.npc_visible_keys,confirmed=yes,expected=q)
+            except (ValueError,TypeError,KeyError) as exc:
+                self.status.set(self._position_label()+" | 领取未完成："+str(exc));return
+            if updated is not previous:
+                self.session=updated;self.dirty=True;self.summary.set(session_summary(updated))
+                self.status.set(self._position_label()+" | 已领取任务物品（尚未存档）")
+            self.canvas.focus_set();return
         from tools.stoneage_character_npc_text_reference import can_read
         from tools.stoneage_character_npc_warp_reference import show_warp
         row=self.npc_visuals.warps.get(key)

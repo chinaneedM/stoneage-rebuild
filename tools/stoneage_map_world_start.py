@@ -376,6 +376,8 @@ def main():
             if a.quest_runtime:
                 from tools.stoneage_quest_courier_runtime import bind_runtime
                 bind_runtime(npc_visuals,a.quest_reference)
+                from tools.stoneage_quest_courier_grant import bind as bind_grants
+                bind_grants(npc_visuals,a.npc_dir,a.npc_shop_itemset,a.quest_reference.parent)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
