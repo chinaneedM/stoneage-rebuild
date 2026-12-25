@@ -1,11 +1,20 @@
+# 2026-12-25 当前生效｜NPC阶段冻结、任务待授权
+
+用户要求后续步骤一起解决，直接到NPC板块冻结。#1316精确候选27/27、Windows真实原资料联合运行及同构建私人安装/代码交付通过，NPC阶段冻结于480c7dca3c55/tree9a4e75189168。默认2017外观、完整2031外观/4318实体、1906交互及原文预览、1313实际功能窗口、312动画帧、四出生及存读档。代码包artifact17834716576；完整回执见[冻结收据](../research/recovered/STONEAGE-CHARACTER-NPC-STAGE-FREEZE-RECEIPT-20261225.json)。PET ccbd19b6、地图 caad1a60（1067资源）、装备 e66dbcac 均保持冻结。仅阶段参考，原生行为、地图147双布局/全路径、跨版及用户本机最终验收暂缓；未证资料见残余台账，不虚构、不重做。NPC锁定，QUEST_STORY锁定，下一模块需明确接续授权，本轮仅治理专项监控；不启动任务或战斗。原版PC、原UI、私人版权/存档门禁不变。精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，保留历史及回退检查点，WORK按R3、CHAT核远端。
+
+<!-- STONEAGE-WORK-MODE: GOVERNANCE_ONLY -->
+<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+
+## 前一NPC全量还原活动入口（历史）
+
 # 2026-12-22 当前生效｜NPC全量还原
 
 用户2026-12-21明确：全地图还原→NPC全量还原→任务；NPC验收前QUEST_STORY锁定。地图1067/1067私人联合资源及画面验收通过、#1182八项CI合入，地图阶段冻结caad1a60，PET冻结ccbd19b6，装备商店冻结e66dbcac。用户在明确接续NPC后回复继续，本门禁合入后CHARACTER_NPC唯一活动，主仓唯一写者。历史NPC首版6a7fa87c重启，优先按地图/原服务端NPC位置、模板、图号、方向、原对白及功能批量盘点并接入同一运行栈；先真实可见、可接近、可交谈，后细节。不虚构人物/对白/任务，不启动任务或战斗。原版PC唯一，原UI优先。见[阶段切换](continuity/STONEAGE-CHARACTER-NPC-FULL-REACTIVATION-20261222.md)。
 
 地图147双布局、未证入口/通行、跨版本及原生行为、用户本机与冻结Windows完整私人联合验收留待最终整体验收；不宣称地图或游戏最终完成，不重复已验资源。PET及装备冻结，任务保持锁定。专项暂缓已解除，A/B日常观察；精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，WORK按R3，CHAT核远端；版权及存档门禁不变。保留历史与回退检查点。
 
-<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
-<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+<!-- STONEAGE-HISTORICAL-WORK-MODE: RESTORATION_ALLOWED -->
+
 
 ## 前一地图全量扩展活动入口（历史）
 
@@ -214,3 +223,4 @@ StoneAge adaptation: governance-only candidate; effective after existing PR inte
 ## 2026-12-14｜明确恢复正常PET复原
 
 用户明确指令：“恢复正常工作研究 推进宠物模块还原”。本次仅解除专项临时暂停，保留此前#842/#843的反例、观察和稳定性未验收结论；旧R1末段通过R2活动入口解析现行模式。旧活动入口完整保留于 `9af207a383c46306bda926e4c02fa24b526f68bf`。主仓与PET原有写入边界不变，不解锁NPC。采用两种严格独立模式标记，原暂停拒绝负例继续测试。后续按最新PET证据而非旧NEXT继续实质复原；本次模式切换本身不是宠物成果。
+

@@ -31,6 +31,26 @@ class TwoAxisGovernance(unittest.TestCase):
         self.assertEqual(len(modules),7)
         self.assertEqual([x["module"] for x in modules],
                 ["PET","MAP_WORLD","CHARACTER_NPC","ITEM_EQUIPMENT_SHOP","QUEST_STORY","GAMEPLAY_SYSTEM","CROSS_MODULE_REVIEW"])
+        lock=json.loads((ROOT/"research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json").read_text(encoding="utf-8"))
+        freeze=lock.get("npc_stage_freeze")
+        if freeze is not None:
+            from tools.stoneage_context_recovery_r3 import module_authority,MAIN
+            from tools.stoneage_npc_stage_freeze_gate import validate
+            self.assertEqual([x["status"] for x in modules].count("ACTIVE"),0)
+            self.assertTrue(all(x["status"]=="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE" for x in modules[:4]))
+            self.assertTrue(all(x["status"]=="LOCKED_NOT_ACTIVE" for x in modules[4:]))
+            self.assertEqual(d["architecture"]["current_active_module"],"NPC_STAGE_FROZEN")
+            self.assertEqual(d["architecture"]["next_frontier"],"AWAIT_EXPLICIT_QUEST_STAGE_ACTIVATION")
+            self.assertEqual(d["character_npc_stage_freeze_20261225"],freeze)
+            self.assertEqual(d["character_npc_full_reactivation_20261222"],lock["active_module_transition"])
+            self.assertEqual(module_authority(lock)[:2],("NPC_STAGE_FROZEN",MAIN))
+            receipt=json.loads((ROOT/freeze["receipt_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(validate(receipt),{k:v for k,v in freeze["npc_checkpoint"].items() if k!="status"})
+            self.assertFalse(lock["pet_active"]);self.assertTrue(lock["npc_locked"])
+            self.assertEqual(d["map_npc_quest_owner_order_20261221"]["required_sequence"],["MAP_WORLD","CHARACTER_NPC","QUEST_STORY"])
+            entry=(DOC/"PROJECT-CONTINUITY-PROTOCOL-R2.md").read_text(encoding="utf-8").split("<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->",1)[0]
+            self.assertIn("GOVERNANCE_ONLY",entry);self.assertIn("QUEST_STORY锁定",entry)
+            return
         self.assertEqual([x["status"] for x in modules].count("ACTIVE"),1)
         self.assertEqual(modules[0]["status"],"FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE")
         self.assertEqual(modules[1]["status"],"FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE")

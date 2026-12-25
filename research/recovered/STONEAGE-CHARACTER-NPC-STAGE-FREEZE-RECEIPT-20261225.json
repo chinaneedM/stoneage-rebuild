@@ -1,0 +1,210 @@
+{
+  "schema": "stoneage.character-npc.stage-freeze-receipt.r1",
+  "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE",
+  "module": "CHARACTER_NPC",
+  "owner_authorized_stage_freeze": true,
+  "quest_locked": true,
+  "npc_complete": false,
+  "actual_user_pc_verified": false,
+  "actual_full_map_scene_verified": false,
+  "all_npc_walk_routes_verified": false,
+  "checkpoint": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "480c7dca3c5595d47cc249281a51ec78f2c48b2a",
+    "tree": "9a4e751891682681ab9512b82cdef158a46f7fd5"
+  },
+  "candidate_head": "28fbe48eb959d9a28e32509cab593c0861aa0fad",
+  "candidate_tree": "9a4e751891682681ab9512b82cdef158a46f7fd5",
+  "pull_request": 1316,
+  "all_candidate_checks_passed": true,
+  "ci_run_count": 27,
+  "ci_runs": [
+    {
+      "id": 51750010452,
+      "name": "MAP World 30607 safe admission",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010426,
+      "name": "MAP World active source difference",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010270,
+      "name": "Verify StoneAge O12 original compiled sound-number namespace (derived only)",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010222,
+      "name": "Verify StoneAge bounded governance recovery",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010294,
+      "name": "Verify StoneAge O11 native source animation and bounded sound-word candidates",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010287,
+      "name": "PET governance write authority",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010303,
+      "name": "CHARACTER_NPC original visual reference layer",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010209,
+      "name": "CHARACTER_NPC original ItemShop stock reference",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010203,
+      "name": "CHARACTER_NPC exact existing live visuals and text clicks",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010268,
+      "name": "CHARACTER_NPC original ExChangeMan source reference",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010328,
+      "name": "MAP World 103 corridor admission",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010229,
+      "name": "CHARACTER_NPC remaining original service references",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010258,
+      "name": "CHARACTER_NPC sa2903 raw8 original selector replay",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010283,
+      "name": "MAP World desktop R2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010198,
+      "name": "MAP World preserved safe expansion admission",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010207,
+      "name": "MAP World 5107 safe admission",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010345,
+      "name": "CHARACTER_NPC raw8 fallback exact frame census",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010200,
+      "name": "CHARACTER_NPC original WarpMan target reference",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010236,
+      "name": "CHARACTER_NPC additive fixed live visuals",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010282,
+      "name": "CHARACTER_NPC raw8 complete isolated fallback visual",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010241,
+      "name": "MAP World priority ingress actual walk",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010254,
+      "name": "MAP World six table-only admission",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010341,
+      "name": "MAP World combined expansion asset and 1067 runtime viewport",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010226,
+      "name": "CHARACTER_NPC simple original text reference",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010202,
+      "name": "MAP World actual recovered25 start",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010285,
+      "name": "CHARACTER_NPC unified original interactions",
+      "conclusion": "success"
+    },
+    {
+      "id": 51750010194,
+      "name": "MAP World Windows portable",
+      "conclusion": "success"
+    }
+  ],
+  "windows": {
+    "run_id": 51750010194,
+    "job_id": 159980496056,
+    "joint": {
+      "actual_animation_frames": 312,
+      "actual_birth_walk_save_round_trips": 4,
+      "actual_canvas_registered_tags": 1906,
+      "actual_combined_birth_save_round_trips": 4,
+      "actual_full_map_scene_verified": false,
+      "actual_live_visuals": 2017,
+      "actual_preview_wraps": 12,
+      "actual_private_source_joint_reference": true,
+      "actual_shared_draws": 20,
+      "actual_tk_function_windows": 1313,
+      "all_npc_walk_routes_verified": false,
+      "combat_enabled": false,
+      "combined_reference_entities": 4318,
+      "combined_reference_visuals": 2031,
+      "frozen_windows": true,
+      "original_client_launched": false,
+      "quest_unlocked": false,
+      "raw_assets_published": false
+    },
+    "install": {
+      "all_three_stages_verified": true,
+      "complete_owner_install_reuse": true,
+      "frozen_windows": true,
+      "missing_input_rejected": true,
+      "old_resources_and_saves_unchanged": true,
+      "raw_assets_published": false
+    },
+    "delivery": {
+      "actual_full_map_scene_verified": false,
+      "actual_user_pc_verified": false,
+      "code_and_derived_only": true,
+      "combined_reference_visuals": 2031,
+      "full_install_reuse_verified": true,
+      "private_source_joint_verified": true,
+      "quest_unlocked": false,
+      "raw_assets_published": false,
+      "schema": "stoneage.character-npc.owner-delivery.r1"
+    },
+    "artifact": {
+      "name": "stoneage-npc-full-owner-windows-code",
+      "id": 17834716576,
+      "size_in_bytes": 100186925,
+      "run_id": 51750010194,
+      "expired": false,
+      "expires_at": "2027-01-24T07:53:39Z"
+    }
+  },
+  "deferred_gap_ledger": "research/recovered/STONEAGE-CHARACTER-NPC-RESIDUAL-CLOSURE-LEDGER-20261225.json"
+}
