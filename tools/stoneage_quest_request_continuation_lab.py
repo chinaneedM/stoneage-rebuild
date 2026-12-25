@@ -5,7 +5,7 @@ can advance the slot. The controlled balance and explicit local confirmation
 do not establish live transport, actor presence or a source of funds.
 """
 from dataclasses import dataclass, replace
-from functools import cache
+from functools import cache, lru_cache
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,6 +16,7 @@ from tools import stoneage_quest_request_fare_lab as fare
 from tools import stoneage_quest_request_ingress as ingress
 from tools import stoneage_quest_request_postfare as postfare
 from tools import stoneage_quest_request_sequence_lab as sequence
+from tools import stoneage_quest_request_walk as evidence
 from tools import stoneage_quest_request_walk_lab as walk
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import decode_local_runtime_save, encode_local_runtime_save as encode
@@ -42,12 +43,46 @@ class _Crossing:
     proof: str
 
 
-def _bind_crossings(rows):
-    # The alternate 1824 landing has its own walk evidence. Never splice it
-    # into the primary five interactions that start one cell to its east.
-    selected = [r for r in rows if r["placement"] in (2142, 1822)]
+def _entry(placement):
+    require(type(placement) is int and placement in (1822, 1824), "unknown 20401 entrance")
+    return evidence.ENTRY if placement == 1822 else evidence.OTHER
+
+
+@cache
+def _secondary():
+    """Share the callback identities. Read every movement from the pinned secondary path."""
+    report = evidence.load_report()
+    evidence.verify(report)
+    paths = report["observation"]["paths"]
+    visits = []
+    previous = MapPosition(*_entry(1824))
+    for i, (row, primary, shared) in enumerate(zip(paths["secondary"], paths["primary"],
+                                                   walk._visits(), strict=True)):
+        visit = walk._Visit(i, shared.site, shared.effect, MapPosition(*row["start"]), MapPosition(*row["stand"]),
+                            row["facing"], row["steps"], tuple(row["warps"]), row["walk_sha256"])
+        require(visit.start == previous and walk._faces(visit.stand, visit.facing, visit.site)
+                and visit.stand == shared.stand, "secondary walk discontinuity")
+        if i == 0:
+            require(visit.start != shared.start and visit.digest != shared.digest, "reused primary arrival")
+        else:
+            require(digest(row) == digest(primary), "unexpected divergence after first visit")
+        visits.append(visit)
+        previous = visit.stand
+    require(len(visits) == 5 and sum(v.steps for v in visits) == 536, "secondary walk extent")
+    return tuple(visits)
+
+
+def _geometry(entry):
+    _entry(entry)
+    return walk._visits() if entry == 1822 else _secondary()
+
+
+def _bind_crossings(rows, entry=1822):
+    landing = _entry(entry)
+    selected = [r for r in rows if r["placement"] in (2142, entry)]
+    x, steps = (98, 577) if entry == 1822 else (99, 575)
     expected = ((2142, [31501, 32, 2], [31501, 6, 112], [200, 470, 127], 118),
-                (1822, [200, 470, 127], [200, 98, 425], [20401, 29, 49], 577))
+                (entry, [200, 470, 127], [200, x, 425], list(landing), steps))
     legs = []
     for row, values in zip(selected, expected, strict=True):
         require(digest([row[k] for k in ("placement", "start", "trigger", "landing", "steps")]) == digest(values)
@@ -55,18 +90,18 @@ def _bind_crossings(rows):
                 "unexpected post-fare segment")
         legs.append(_Crossing(row["placement"], MapPosition(*row["start"]), MapPosition(*row["landing"]),
                               row["steps"], row["walk_sha256"]))
-    require(legs[0].proof != legs[1].proof and legs[1].landing == walk._visits()[0].start,
-            "unmatched primary entrance")
+    require(legs[0].proof != legs[1].proof and legs[1].landing == _geometry(entry)[0].start,
+            "unmatched entrance")
     return tuple(legs)
 
 
-@cache
-def _crossings():
-    return _bind_crossings(postfare.source_scope()["segments"])
+@lru_cache(maxsize=None, typed=True)
+def _crossings(entry=1822):
+    return _bind_crossings(postfare.source_scope()["segments"], entry)
 
 
-@cache
-def _visits(name):
+@lru_cache(maxsize=None, typed=True)
+def _visits(name, entry=1822):
     require(name in NAMES, "unknown origin")
     first, *legs = sequence._legs(name)
     origin = first.event
@@ -79,7 +114,7 @@ def _visits(name):
     # Keep the verified geometry. Replace only the dialogue context with
     # the independently witnessed level-31 sequence for this origin.
     visits = []
-    for leg, visit in zip(legs, walk._visits(), strict=True):
+    for leg, visit in zip(legs, _geometry(entry), strict=True):
         original = visit.effect
         require(leg == replace(original, before=carried(original.before), after=carried(original.after)),
                 "different context or window")
@@ -110,7 +145,7 @@ def _sources():
     return ingress.source_scope()["origins"], approach.source_scope()["approaches"]
 
 
-def _upstream(case, row, desk):
+def _upstream(case, row, desk, entry=1822):
     n = int(case.name[-2:])
     floor, steps = (31103, 423) if n == 23 else (31003, 366)
     owner, _ = paired_sites(n)
@@ -126,26 +161,27 @@ def _upstream(case, row, desk):
                 site=[40, 12, 18], stand=[40, 12, 17], facing=4, offset=[0, 1], east_usable=False,
                 steps=16, walk_sha256=approach.SAMPLES[2183][2])
     require(digest({k: desk.get(k) for k in paid}) == digest(paid)
-            and case.target == _crossings()[0].start, "unverified payment approach")
+            and case.target == _crossings(entry)[0].start, "unverified payment approach")
     start = _Place(MapPosition(*row["start"]), origin, row["facing"])
-    entry = _Place(MapPosition(*row["landing"]), digest=row["walk_sha256"])
+    arrival = _Place(MapPosition(*row["landing"]), digest=row["walk_sha256"])
     counter = _Place(MapPosition(*desk["stand"]), case.site, desk["facing"], desk["walk_sha256"])
     require(all(walk._faces(p.stand, p.facing, p.site) for p in (start, counter)), "wrong facing")
-    return start, entry, counter
+    return start, arrival, counter
 
 
-def _profile(case):
-    return "isolated-continuation-" + case.name
+def _profile(case, entry=1822):
+    _entry(entry)
+    return "isolated-continuation-" + case.name + ("" if entry == 1822 else "-1824")
 
 
-def _plan(case, balance):
+def _plan(case, balance, entry=1822):
     """Derive immutable expected images independently of the trial's writes."""
     first = sequence._legs(case.name)[0]
     origins, desks = _sources()
     row = origins[str(first.event)]
     desk, = [r for r in desks if r["ingress"] == 2183]
-    start, entry, counter = _upstream(case, row, desk)
-    visits = _visits(case.name)
+    start, arrival40, counter = _upstream(case, row, desk, entry)
+    visits = _visits(case.name, entry)
     actors = _population({start.site, case.site, *(v.site for v in visits)})
 
     def expected(place, state, slots, gold):
@@ -157,7 +193,7 @@ def _plan(case, balance):
         if place.digest is not None:
             fields["walk_sha256"] = place.digest
         player.character = PlayerState(fields)
-        session = replace(snapshot.session, world_profile=_profile(case), player_position=place.stand)
+        session = replace(snapshot.session, world_profile=_profile(case, entry), player_position=place.stand)
         return encode(replace(snapshot, session=session, occupancy=actors))
 
     def carried(point, gold):
@@ -165,7 +201,7 @@ def _plan(case, balance):
 
     yield _Action("start", None, start, expected(start, first.before, first.slots, balance))
     yield _Action("talk", first.path, start, carried(start, balance), leg=first)
-    yield _Action("move", tuple(row["placements"]), entry, carried(entry, balance), row["steps"])
+    yield _Action("move", tuple(row["placements"]), arrival40, carried(arrival40, balance), row["steps"])
     yield _Action("move", case.site.key, counter, carried(counter, balance), desk["steps"])
     # The local debit changes only gold and position. Keep the last input
     # facing until the next measured segment, without inferring a landing direction.
@@ -174,7 +210,7 @@ def _plan(case, balance):
     yield _Action("pay", case.site.key, arrival, carried(arrival, left) if left >= 0 else None)
     if left < 0:
         return
-    for link in _crossings():
+    for link in _crossings(entry):
         landing = _Place(link.landing, digest=link.proof)
         yield _Action("move", link.placement, landing, carried(landing, left), link.steps)
     for visit in visits:
@@ -186,13 +222,15 @@ def _plan(case, balance):
 
 class _Trial:
     """A single temporary slot. Reopen drops any pending page or fare offer."""
-    def __init__(self, name, balance):
+    def __init__(self, name, balance, *, entry=1822):
         require(type(name) is str and name in NAMES and type(balance) is int and balance in fare.BALANCES,
                 "unsupported continuation")
+        _entry(entry)
+        self.entry = entry
         self.case = fare._cases()[NAMES.index(name)]
         require(self.case.name == name, "origin switch")
         self.balance = balance
-        self.plan = tuple(_plan(self.case, balance))
+        self.plan = tuple(_plan(self.case, balance, entry))
         self.index = 0
         self.__dir = TemporaryDirectory(prefix="quest-continuation-")
         try:
@@ -213,7 +251,7 @@ class _Trial:
 
     def _decode(self, payload):
         return decode_local_runtime_save(payload, expected_contract_id=CONTRACT,
-                                         expected_world_profile=_profile(self.case))
+                                         expected_world_profile=_profile(self.case, self.entry))
 
     def reload(self):
         self.__pending = None
@@ -331,8 +369,8 @@ def _state(session):
             numbers("NOWEV"), numbers("ENDEV"), fields["level"], fields["field17"]]
 
 
-def _exercise(name, balance):
-    with _Trial(name, balance) as trial:
+def _exercise(name, balance, entry=1822):
+    with _Trial(name, balance, entry=entry) as trial:
         steps = 0
         observed, boundary = [], None
         for action in trial.plan[1:]:
@@ -377,8 +415,10 @@ def _exercise(name, balance):
         fields = player.character.fields
         n = int(name[-2:])
         short = balance < fare.FEE
-        length = {23: (439, 1670), 24: (382, 1613)}[n]
-        require(steps == length[0 if short else 1], "unexpected journey length")
+        length = {23: 439, 24: 382}[n]
+        if not short:
+            length += 1231 if entry == 1822 else 1229
+        require(steps == length, "unexpected journey length")
         terminal = _state(trial.snapshot.session)
         if short:
             require(terminal == boundary and observed == [balance], "unexpected progress without funds")
@@ -392,17 +432,26 @@ def _exercise(name, balance):
                     level=level, field17=field, slots=slots, now=now, end=end)
 
 
-def lab_report():
-    rows = [_exercise(name, balance) for name in NAMES for balance in fare.BALANCES]
+def _report(entry):
+    rows = [_exercise(name, balance, entry) for name in NAMES for balance in fare.BALANCES]
     paid = sum(not row["insufficient"] for row in rows)
     dialogues = len(rows) + paid * 5
     return dict(schema="stoneage.quest.request.continuation-lab.r1", cases=rows, paid=paid,
-                insufficient=len(rows) - paid, postfare_steps=sum(r.steps for r in _crossings()),
-                transfer_steps=sum(r.steps for r in walk._visits()), arrivals_reopened=len(rows) * 2 + paid * 7,
+                insufficient=len(rows) - paid, postfare_steps=sum(r.steps for r in _crossings(entry)),
+                transfer_steps=sum(r.steps for r in _geometry(entry)), arrivals_reopened=len(rows) * 2 + paid * 7,
                 dialogues_reopened=dialogues, cancelled=dialogues, stale_after_reload=dialogues,
                 fare_cancelled=len(rows), stale_fare_after_reload=len(rows), balance_windows_checked=paid * 6,
                 limits=dict(supplied_balance=True, aggregate_moves=True, native_payment=False,
                             actual_presence=False, live_route=False, topology_changed=False, player_write=False))
+
+
+def lab_report():
+    return _report(1822)
+
+
+def alternate_report():
+    return dict(_report(1824), schema="stoneage.quest.request.alternate-lab.r1", placement=1824,
+                entry=list(_entry(1824)), distinct_first_receipt=True, shared_following_segments=4)
 
 
 if __name__ == "__main__":
