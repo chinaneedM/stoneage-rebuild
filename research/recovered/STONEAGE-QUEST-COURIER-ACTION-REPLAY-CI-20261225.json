@@ -1,0 +1,683 @@
+{
+  "schema": "stoneage.quest.courier.accepted-action-replay.r1",
+  "head": "a48d67c942a58595d692a11403cb075accea0f0c",
+  "main": "538b82f9955dc0e1d172165820ca95c1ca5ef2c2",
+  "run_id": 51761511961,
+  "job_id": 160017583981,
+  "result": {
+    "actual_callback_executed": false,
+    "actual_exp_added": false,
+    "actual_gold_added": false,
+    "actual_item_deleted": false,
+    "allowed": [
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S1:E4:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S1:E5:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 5100
+          }
+        ],
+        "label": "S1:E6:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S2:E4:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S2:E5:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 5100
+          }
+        ],
+        "label": "S2:E6:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S3:E4:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S3:E5:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 5100
+          }
+        ],
+        "label": "S3:E6:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S4:E4:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S4:E5:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 5100
+          }
+        ],
+        "label": "S4:E6:ALLOW",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      }
+    ],
+    "discovery_rounds": [
+      {
+        "counts": {
+          "UNKNOWN_ACTOR_FIELD:9": 12
+        },
+        "fields": []
+      },
+      {
+        "counts": {
+          "UNSUPPORTED_CALL:_CHAR_send_P_StatusString": 12
+        },
+        "fields": [
+          9
+        ]
+      }
+    ],
+    "failed_deletion": [
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S1:E4:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S1:E5:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S2:E4:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S2:E5:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S3:E4:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S3:E5:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1100
+          }
+        ],
+        "label": "S4:E4:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_send_P_StatusString",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 2100
+          }
+        ],
+        "label": "S4:E5:DELETE_FAIL",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": [
+          29
+        ]
+      }
+    ],
+    "observed_actor_fields": [
+      9
+    ],
+    "original_dispatcher_replayed": true,
+    "predicate_stubbed": true,
+    "refused": [
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S1:E4:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S1:E5:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S1:E6:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S2:E4:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S2:E5:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S2:E6:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S3:E4:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S3:E5:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S3:E6:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S4:E4:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S4:E5:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:9",
+        "condition_calls": 1,
+        "effects": [],
+        "label": "S4:E6:REJECT",
+        "queries": [
+          "FREE",
+          "AddGold"
+        ],
+        "return_value": null,
+        "wallet_cap_calls": []
+      }
+    ],
+    "save_modified": false,
+    "schema": "stoneage.quest.courier.action-replay.r1",
+    "source_stages": 12
+  }
+}
