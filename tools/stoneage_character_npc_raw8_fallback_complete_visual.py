@@ -24,7 +24,7 @@ def digest(b):return sha256(b).hexdigest()
 def terminal_ok(bitmap,row):
     return bitmap in PINS and row.get("candidate_pixels_verified") is True and row.get("render_status")=="bounded_terminal_zero" and tuple(row.get(k) for k in ("adrn_sha256","rd_sha256","indices_sha256","png_sha256"))==PINS[bitmap]
 
-def run(client,npc,adrn,real,palette,spr_index,spr):
+def prepare(client,npc,adrn,real,palette,spr_index,spr):
     prior=census(client,adrn,real,palette,spr_index,spr)
     packed=json.dumps(prior,sort_keys=True,separators=(",",":")).encode()
     require((len(packed),digest(packed))==(21680,CENSUS_SHA),"accepted full frame census identity")
@@ -48,6 +48,10 @@ def run(client,npc,adrn,real,palette,spr_index,spr):
                     require(row["status"]=="RD_HELD" and terminal_ok(key,inspect(block,raw,rgb)) and tuple(evidence.values())==PINS[key],"exact isolated terminal witness")
                 images[key]=png;meta[key]=dict(offset=[x,y],size=[w,h],status=status,**evidence)
     require(len(images)==16 and {k for k,v in meta.items() if v["status"]!="strict"}==set(PINS),"complete 16 distinct source bitmaps")
+    return prior,sources,images,meta
+
+def run(client,npc,adrn,real,palette,spr_index,spr):
+    prior,sources,images,meta=prepare(client,npc,adrn,real,palette,spr_index,spr)
     import tkinter as tk
     root=tk.Tk();canvas=tk.Canvas(root,width=480,height=320);canvas.pack()
     drawn=0;terminal=0;wraps=0;negative=0;groups=[]
