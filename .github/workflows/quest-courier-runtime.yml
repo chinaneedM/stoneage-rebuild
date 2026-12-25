@@ -11,6 +11,10 @@ on:
       - 'tools/stoneage_quest_exchange_*.py'
       - 'tests/test_stoneage_quest_exchange.py'
       - 'tests/test_stoneage_quest_exchange_*.py'
+      - 'tools/stoneage_quest_request_*.py'
+      - 'tests/test_stoneage_quest_request_*.py'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-04-SAME-CARRIER-GRAPHIC-FUNCTION-JOIN-R1.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-BOUNDARIES-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-WINDOWS-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-SITE-CHECKS-*.json'
@@ -75,7 +79,9 @@ jobs:
             tests.test_stoneage_quest_exchange_failure_guard tests.test_stoneage_quest_exchange_ticket_sources \
             tests.test_stoneage_quest_exchange_ticket tests.test_stoneage_quest_exchange_ticket_lab \
             tests.test_stoneage_quest_exchange_pending_sources tests.test_stoneage_quest_exchange_pending_birth \
-            tests.test_stoneage_quest_exchange_pending tests.test_stoneage_quest_exchange_presence_lab
+            tests.test_stoneage_quest_exchange_pending tests.test_stoneage_quest_exchange_presence_lab \
+            tests.test_stoneage_quest_request_index tests.test_stoneage_quest_request_sites \
+            tests.test_stoneage_quest_request_chain tests.test_stoneage_quest_request_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -87,3 +93,7 @@ jobs:
           python -m tools.stoneage_quest_exchange_ticket_lab
           python -m tools.stoneage_quest_exchange_pending
           python -m tools.stoneage_quest_exchange_presence_lab
+          python -m tools.stoneage_quest_request_index
+          python -m tools.stoneage_quest_request_sites
+          python -m tools.stoneage_quest_request_chain
+          python -m tools.stoneage_quest_request_lab
