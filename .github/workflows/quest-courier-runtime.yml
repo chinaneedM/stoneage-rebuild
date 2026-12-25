@@ -23,6 +23,9 @@ on:
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-DEBIT-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-TICKET-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-PENDING-*.json'
+      - 'tools/stoneage_quest_courier_reference.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-NEW-VISUAL-CI-20261223.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-NEW-INTERACTIONS-CI-20261223.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-SOURCE-CI-20261223.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-DEFAULT-CI-20261223.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-REUSE-CI-20261223.json'
@@ -135,7 +138,8 @@ jobs:
             tests.test_stoneage_quest_request_villages tests.test_stoneage_quest_request_villages_lab \
             tests.test_stoneage_quest_request_crossing tests.test_stoneage_quest_request_hometown tests.test_stoneage_quest_request_hometown_lab \
             tests.test_stoneage_quest_request_presence tests.test_stoneage_quest_request_frontier tests.test_stoneage_quest_request_garuna \
-            tests.test_stoneage_quest_request_garuna_walk tests.test_stoneage_quest_request_garuna_cost
+            tests.test_stoneage_quest_request_garuna_walk tests.test_stoneage_quest_request_garuna_cost \
+            tests.test_stoneage_quest_request_garuna_barrier tests.test_stoneage_quest_request_garuna_shops tests.test_stoneage_quest_request_garuna_lab tests.test_stoneage_quest_request_garuna_receipts
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -195,3 +199,7 @@ jobs:
           python -m tools.stoneage_quest_request_garuna
           python -m tools.stoneage_quest_request_garuna_walk
           python -m tools.stoneage_quest_request_garuna_cost
+          python -m tools.stoneage_quest_request_garuna_barrier
+          python -m tools.stoneage_quest_request_garuna_shops
+          python -m tools.stoneage_quest_request_garuna_lab
+          python -m tools.stoneage_quest_request_garuna_receipts
