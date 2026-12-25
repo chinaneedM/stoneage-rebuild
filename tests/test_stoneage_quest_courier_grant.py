@@ -1,11 +1,47 @@
 import unittest
+from unittest.mock import patch
 from dataclasses import replace
 from types import SimpleNamespace
-from tools.stoneage_quest_courier_grant import source_contract,quote,receive,IDS
+from tools.stoneage_quest_courier_grant import source_contract,quote,receive,describe,IDS
 from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,PersistentPlayerState,InventorySlot,InventoryItem,ItemTemplateId
+from tools.stoneage_singleplayer_domain import PetSlot,PetActor,PetTemplateId,EnemyVariantId,RuntimeObjectId
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState,encode_local_runtime_session,decode_local_runtime_session
 
 class CourierGrant(unittest.TestCase):
+    def test_view_snapshot_and_live_bindings(self):
+        key=("fixture",1)
+        view={"name":"shown","source_row_sha256":"a"*64}
+        row=dict(floor=100,x=3,y=4,item=min(IDS),item_view=view)
+        pack=SimpleNamespace(quest_runtime_enabled=True,source_present=lambda k:True,quest_grants={key:row})
+        slot=PetSlot(3)
+        pet=PetActor(slot,EnemyVariantId(99),PetTemplateId(1),RuntimeObjectId(7),{"level":2},())
+        player=PersistentPlayerState(character=PlayerState({"level":1,"transmigrations":0,"gold":100}),
+                                     pets={slot:pet},default_pet_slot=slot)
+        session=LocalRuntimeSessionState("fixture","recovered25",1,MapPosition(100,2,4),player)
+        before=encode_local_runtime_session(session)
+        q=quote(pack,key,session,{key})
+        for field,value in (("name","swapped"),("source_row_sha256","b"*64),
+                            ("nonfinite",float("nan")),("lossy",{7:"bad key"})):
+            with self.subTest(field=field),patch.dict(view,{field:value}):
+                self.assertIn("shown",describe(pack,q))
+                if field in ("nonfinite","lossy"):
+                    self.assertIsNone(quote(pack,key,session,{key}))
+                same,status=receive(pack,key,session,{key},confirmed=True,expected=q)
+                self.assertIs(same,session)
+                self.assertEqual(status,"stale_or_unavailable")
+        player.pets[slot]=replace(pet,runtime_object_id=None)
+        self.assertIs(receive(pack,key,session,{key},confirmed=True,expected=q)[0],session)
+        player.pets[slot]=pet
+        done,status=receive(pack,key,session,{key},confirmed=True,expected=q)
+        self.assertEqual(status,"received")
+        self.assertEqual(done.player_state.pets[slot],pet)
+        self.assertEqual(encode_local_runtime_session(session),before)
+        view["name"]="after"
+        self.assertEqual(done.player_state.inventory[InventorySlot(q.slot)].view["name"],"shown")
+        restored=decode_local_runtime_session(encode_local_runtime_session(done))
+        self.assertIsNone(restored.player_state.pets[slot].runtime_object_id)
+        self.assertEqual(restored.player_state.default_pet_slot,slot)
+
     def test_source_and_all_four_grants(self):
         rows,held=source_contract();self.assertEqual(len(held),4)
         self.assertEqual({v["item"] for v in rows.values()},IDS)
