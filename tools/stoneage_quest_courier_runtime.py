@@ -35,7 +35,21 @@ def bind_runtime(pack,index_path):
     return len(ready)
 
 def revision(session):
-    return sha256(encode_local_runtime_session(session).encode("utf-8")).hexdigest()
+    # Runtime bindings participate in live confirmations only. The canonical
+    # save codec deliberately omits them and must keep doing so on disk.
+    digest=sha256(encode_local_runtime_session(session).encode("utf-8"))
+    for slot,pet in sorted(session.player_state.pets.items()):
+        if pet.runtime_object_id is not None:
+            digest.update(f"\0{slot.value}:{pet.runtime_object_id.value}".encode("ascii"))
+    return digest.hexdigest()
+
+def clone_transaction_state(player):
+    """Isolate nested save data while retaining each live pet binding."""
+    state=decode_persistent_state(encode_persistent_state(player))
+    for slot,pet in player.pets.items():
+        if pet.runtime_object_id is not None:
+            state.pets[slot]=replace(state.pets[slot],runtime_object_id=pet.runtime_object_id)
+    return state
 
 def _flag(row,stage):
     # Unique per source script/stage, not per overlapping NPC appearance.
@@ -85,7 +99,7 @@ def submit(pack,key,session,visible,*,confirmed,expected):
     if current is None or current!=expected:return session,"stale_or_unavailable"
     if current.status!="ready":return session,current.status
     # Clone, validate and stage every mutation before publishing a new session.
-    state=decode_persistent_state(encode_persistent_state(session.player_state))
+    state=clone_transaction_state(session.player_state)
     if current.required_item is not None:
         k=InventorySlot(current.carried_slot)
         if state.inventory[k].template_id.value!=current.required_item:return session,"stale_item"

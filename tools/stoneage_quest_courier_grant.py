@@ -5,13 +5,13 @@ scripts and original predicate evidence. The local item template insertion is
 a modern reference, not native factory execution. Unknown init callbacks hold.
 No new NPC, combat, teleport, source EXP, or unverified second-stage grant.
 """
+from collections.abc import Mapping
 from dataclasses import dataclass,replace
 from hashlib import sha1,sha256
 import json
 from pathlib import Path
-from tools.stoneage_quest_courier_runtime import revision
+from tools.stoneage_quest_courier_runtime import revision,clone_transaction_state
 from tools.stoneage_singleplayer_domain import InventorySlot,InventoryItem,ItemTemplateId
-from tools.stoneage_singleplayer_persistence import encode_persistent_state,decode_persistent_state
 from tools.stoneage_local_runtime_core import encode_local_runtime_session
 
 ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
@@ -101,6 +101,7 @@ class GrantQuote:
     slot:int|None
     status:str
     revision:str
+    item_view_json:str|None
 
 def quote(pack,key,session,visible):
     key=tuple(key);row=getattr(pack,"quest_grants",{}).get(key)
@@ -113,29 +114,39 @@ def quote(pack,key,session,visible):
     if type(lv) is not int or type(trans) is not int or f.get("dead",False) or f.get("battle_mode",0)!=0:return None
     if any(not isinstance(k,InventorySlot) or not isinstance(v,InventoryItem) or v.slot!=k or not 0<=k.value<15 for k,v in s.inventory.items()):return None
     slot=next((i for i in range(15) if InventorySlot(i) not in s.inventory),None)
-    if row["item_view"] is None:status="held_init"
+    # Bind the displayed and granted fields to one immutable snapshot.
+    view=row["item_view"]
+    if view is not None and not isinstance(view,Mapping):return None
+    try:
+        snapshot=None if view is None else json.dumps(dict(view),sort_keys=True,ensure_ascii=False,allow_nan=False)
+        # Reject lossy conversions such as non-string JSON object keys.
+        if snapshot is not None and json.loads(snapshot)!=view:return None
+    except (TypeError,ValueError,RecursionError):
+        return None
+    if view is None:status="held_init"
     elif not 1<=lv<=9 or trans!=0:status="level_or_trans"
     elif any(v.template_id.value in IDS for v in s.inventory.values()):status="already_holds_item"
     elif slot is None:status="full"
     else:status="available"
-    return GrantQuote(key,row["item"],slot,status,revision(session))
+    return GrantQuote(key,row["item"],slot,status,revision(session),snapshot)
 
 def receive(pack,key,session,visible,*,confirmed,expected):
     q=quote(pack,key,session,visible)
     if not confirmed:return session,"cancelled"
     if q is None or q!=expected:return session,"stale_or_unavailable"
     if q.status!="available":return session,q.status
-    state=decode_persistent_state(encode_persistent_state(session.player_state))
+    state=clone_transaction_state(session.player_state)
     k=InventorySlot(q.slot)
     require(k not in state.inventory,"grant slot already occupied")
-    view=dict(pack.quest_grants[q.key]["item_view"])
+    view=json.loads(q.item_view_json)
     state.inventory[k]=InventoryItem(k,ItemTemplateId(q.item),view)
     updated=replace(session,player_state=state)
     encode_local_runtime_session(updated)
     return updated,"received"
 
 def describe(pack,q):
-    name=(pack.quest_grants[q.key]["item_view"] or {}).get("name","物品 ID "+str(q.item))
+    view={} if q.item_view_json is None else json.loads(q.item_view_json)
+    name=view.get("name","物品 ID "+str(q.item))
     statuses={"held_init":"原始物品初始化未验证","level_or_trans":"只允许1–9级、未转生",
               "already_holds_item":"已持有四种交接物品之一","full":"背包已满","available":"可以领取"}
     return f"{name} · {statuses[q.status]}\n原始新人委托发放条件；单机参考领取一件，不扣石币。"

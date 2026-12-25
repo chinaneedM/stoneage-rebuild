@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from tools.stoneage_quest_courier_reference import contract,INDEX
 from tools.stoneage_quest_courier_runtime import bind_runtime,quote,accept,submit
 from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,PersistentPlayerState,InventoryItem,InventorySlot,ItemTemplateId,PetSlot,PetActor,PetTemplateId,EnemyVariantId
+from tools.stoneage_singleplayer_domain import RuntimeObjectId
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState,encode_local_runtime_session,decode_local_runtime_session
 ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
 
@@ -21,6 +22,34 @@ def fixture(row,stage):
     return LocalRuntimeSessionState("fixture","recovered25",1,MapPosition(row["floor"],row["x"]+1,row["y"]),state)
 
 class CourierRuntime(unittest.TestCase):
+    def test_submit_checks_live_pet_binding_but_does_not_persist_it(self):
+        ready,_=contract(ROOT/INDEX)
+        key,row=next(iter(ready.items()))
+        pack=SimpleNamespace(quest_references=ready,source_present=lambda k:True,live_gate=object())
+        bind_runtime(pack,ROOT/INDEX)
+        s=fixture(row,row["stages"][0])
+        slot=PetSlot(3)
+        pet=PetActor(slot,EnemyVariantId(99),PetTemplateId(1),RuntimeObjectId(0),{"level":2},())
+        s.player_state.pets[slot]=pet
+        accepted,status=accept(pack,key,s,{key},confirmed=True,expected=quote(pack,key,s,{key}))
+        self.assertEqual(status,"accepted")
+        q=quote(pack,key,accepted,{key})
+        before=encode_local_runtime_session(accepted)
+        accepted.player_state.pets[slot]=replace(pet,runtime_object_id=RuntimeObjectId(8))
+        self.assertEqual(encode_local_runtime_session(accepted),before)
+        same,status=submit(pack,key,accepted,{key},confirmed=True,expected=q)
+        self.assertIs(same,accepted)
+        self.assertEqual(status,"stale_or_unavailable")
+        accepted.player_state.pets[slot]=pet
+        done,status=submit(pack,key,accepted,{key},confirmed=True,expected=q)
+        self.assertEqual(status,"completed")
+        self.assertEqual(encode_local_runtime_session(accepted),before)
+        self.assertEqual(done.player_state.pets[slot],pet)
+        self.assertIsNot(done.player_state.pets,accepted.player_state.pets)
+        restored=decode_local_runtime_session(encode_local_runtime_session(done))
+        self.assertIsNone(restored.player_state.pets[slot].runtime_object_id)
+        self.assertEqual(quote(pack,key,restored,{key}).status,"completed")
+
     def test_all_twelve_atomic_stage_roundtrips(self):
         ready,_=contract(ROOT/INDEX)
         pack=SimpleNamespace(quest_references=ready,source_present=lambda k:True,live_gate=object())
