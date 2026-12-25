@@ -1,0 +1,173 @@
+{
+  "schema": "stoneage.quest.courier.accepted-later-acquisition-sources.r1",
+  "head": "e47e91d7bf3bb72d5e0d6d3f8f4f794fe9907f25",
+  "run_id": 51766637029,
+  "job_id": 160034047417,
+  "result": {
+    "atom_values_are_proven_recipe_quantities": false,
+    "capture_executed": false,
+    "combat_unlocked": false,
+    "craft_executed": false,
+    "items": [
+      {
+        "has_init": false,
+        "has_use": false,
+        "item": 4212,
+        "name": "合成槍 1 [水]",
+        "source_atom_vector": [
+          {
+            "atom": "木",
+            "item_rows_with_atom": 2880,
+            "source_atom_flag": "0",
+            "source_value": 10
+          },
+          {
+            "atom": "石",
+            "item_rows_with_atom": 5299,
+            "source_atom_flag": "0",
+            "source_value": 10
+          },
+          {
+            "atom": "水",
+            "item_rows_with_atom": 1874,
+            "source_atom_flag": "1",
+            "source_value": 10
+          }
+        ],
+        "source_row_sha256": "8716efcd363c0e690a2cb52dbea51dd4a60528d2dc87ba8a83224ebdba769e94"
+      },
+      {
+        "has_init": false,
+        "has_use": false,
+        "item": 4224,
+        "name": "合成槍 1 [風]",
+        "source_atom_vector": [
+          {
+            "atom": "木",
+            "item_rows_with_atom": 2880,
+            "source_atom_flag": "0",
+            "source_value": 10
+          },
+          {
+            "atom": "石",
+            "item_rows_with_atom": 5299,
+            "source_atom_flag": "0",
+            "source_value": 10
+          },
+          {
+            "atom": "風",
+            "item_rows_with_atom": 1842,
+            "source_atom_flag": "1",
+            "source_value": 10
+          }
+        ],
+        "source_row_sha256": "5fcb927b35767ba944adf4134130ce047358c58cfea874b02cfef3b8e6d47775"
+      },
+      {
+        "has_init": false,
+        "has_use": true,
+        "item": 12874,
+        "name": "蘋果醬汁牛排",
+        "source_atom_vector": [
+          {
+            "atom": "肉",
+            "item_rows_with_atom": 348,
+            "source_atom_flag": "0",
+            "source_value": 69
+          },
+          {
+            "atom": "碳火",
+            "item_rows_with_atom": 169,
+            "source_atom_flag": "0",
+            "source_value": 69
+          },
+          {
+            "atom": "蘋果",
+            "item_rows_with_atom": 17,
+            "source_atom_flag": "0",
+            "source_value": 69
+          }
+        ],
+        "source_row_sha256": "cf20293661d54f02240d8695211bfef32b4ca6cfeeb104894ca5d97475f121d3"
+      },
+      {
+        "has_init": false,
+        "has_use": true,
+        "item": 12879,
+        "name": "櫻桃醬汁牛排",
+        "source_atom_vector": [
+          {
+            "atom": "肉",
+            "item_rows_with_atom": 348,
+            "source_atom_flag": "0",
+            "source_value": 69
+          },
+          {
+            "atom": "碳火",
+            "item_rows_with_atom": 169,
+            "source_atom_flag": "0",
+            "source_value": 69
+          },
+          {
+            "atom": "櫻桃",
+            "item_rows_with_atom": 19,
+            "source_atom_flag": "0",
+            "source_value": 69
+          }
+        ],
+        "source_row_sha256": "458ee6eae7b3d813659d206203e86aaeacd61683a0f0df864e9995621587786f"
+      }
+    ],
+    "original_source_rows_published": false,
+    "pet_habitats": [
+      {
+        "area": 38,
+        "area_group_weight_literal": "1",
+        "enemy": 160,
+        "floor": 100,
+        "group": 124,
+        "group_enemy_weight_literal": "1",
+        "group_item_conditions": [
+          "-1",
+          "-1"
+        ],
+        "rectangle": [
+          547,
+          115,
+          699,
+          241
+        ],
+        "source_level": [
+          "1",
+          "1"
+        ],
+        "template": 13
+      },
+      {
+        "area": 138,
+        "area_group_weight_literal": "1",
+        "enemy": 398,
+        "floor": 200,
+        "group": 282,
+        "group_enemy_weight_literal": "1",
+        "group_item_conditions": [
+          "-1",
+          "-1"
+        ],
+        "rectangle": [
+          602,
+          616,
+          695,
+          722
+        ],
+        "source_level": [
+          "1",
+          "1"
+        ],
+        "template": 292
+      }
+    ],
+    "save_modified": false,
+    "schema": "stoneage.quest.courier.later-acquisition-sources.r1"
+  }
+}
