@@ -490,3 +490,14 @@ Start with [the compact continuation entry](PROJECT-CONTINUITY-PROTOCOL-R2.md) f
 ## 2026-12-14｜两项专项最高优先（用户明确指令）
 
 当前实质复原与功能开发暂缓，保留全部断点与门禁，用户明确决定后恢复。每次启动首先读[现行R2专项入口](PROJECT-CONTINUITY-PROTOCOL-R2.md)至独立标记 STONEAGE-ACTIVE-GOVERNANCE-END；原R1历史前缀及全部约束不变。先完成上下文治理及长期持续优化机制，石器主仓与PET子仓独立定位和验收。
+
+
+## 49. Complete work-package execution supersedes time/count pacing — 2026-12-25
+
+The owner explicitly authorized adopting StoneAge's sustained milestone execution across all four long-term projects and correcting the previous plans. The current execution policy is [PROJECT-WORK-PACKAGE-EXECUTION-R1.md](PROJECT-WORK-PACKAGE-EXECUTION-R1.md); the marked current entry in [R2](PROJECT-CONTINUITY-PROTOCOL-R2.md) links it and the substantive QUEST_STORY continuation.
+
+A normal “继续” resumes and completes a defined work package through analysis, implementation, appropriate verification, corrections, checkpointing and authorized integration. A saved checkpoint, one small task, report, commit, CI run or PR merge is not a reason to stop while required work in that package remains executable. End at package acceptance, a user-directed change, a genuine external prerequisite/authority boundary, or an actual execution/context limit, preserving an accurate resumption point.
+
+This expressly retires §11's minimum-minute interpretation and related time clauses, R2's former 15 / 20–25 / 5–10 unit targets and below-target correction rules, and mandatory multi-stage timing/sample-count expansion prerequisites. Time is an optional internal progress/checkpoint reference, never a stop alarm or quota. Do not manufacture work, repeat sufficient tests or wait merely to lengthen a turn. The active R2 rules were edited directly; this protected R1 prefix and the immutable CURRENT archive retain historical evidence only where superseded. Historical PET-only priorities and the earlier governance pause do not override today's marked entry and dependency lock.
+
+Scope, source qualification, PC-only evidence, frozen modules, private asset/save protection and relevant publication gates remain effective. This is an execution-policy correction, not new gameplay acceptance or proof of increased platform limits. Resume the latest substantive task after this governance package; do not create a recurring governance-only task or require extra owner prompts.
