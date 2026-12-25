@@ -1,0 +1,5046 @@
+{
+  "schema": "stoneage.quest.courier.accepted-action-frontier.r1",
+  "accepted_head": "8e76b4a21f29181bcbb06df26df1ec51f4a7f5dc",
+  "accepted_main": "7b0bb9ad0bb3e32a77b9b1fb167ad1cecccca182",
+  "run_id": 51759867519,
+  "job_id": 160012306844,
+  "result": {
+    "actual_callback_executed": false,
+    "delitem_executed": false,
+    "experience_executed": false,
+    "experience_symbols": [
+      {
+        "entry": 4405072,
+        "instruction_count": 41,
+        "symbol": "_CHAR_setMaxExpFromLevel"
+      },
+      {
+        "entry": 4405200,
+        "instruction_count": 25,
+        "symbol": "_CHAR_setMaxExp"
+      },
+      {
+        "entry": 4498816,
+        "instruction_count": 152,
+        "symbol": "_CHAR_LevelUpCheck"
+      },
+      {
+        "entry": 4499728,
+        "instruction_count": 406,
+        "symbol": "_CHAR_PetLevelUp"
+      },
+      {
+        "entry": 4501392,
+        "instruction_count": 50,
+        "symbol": "_CHAR_PetTakeLevelUp"
+      },
+      {
+        "entry": 4505728,
+        "instruction_count": 20,
+        "symbol": "_SKILL_levelup"
+      },
+      {
+        "entry": 4574080,
+        "instruction_count": 563,
+        "symbol": "_CHAR_CHAT_DEBUG_petlevelup"
+      },
+      {
+        "entry": 4586064,
+        "instruction_count": 149,
+        "symbol": "_CHAR_CHAT_DEBUG_itemaddexp"
+      },
+      {
+        "entry": 5264912,
+        "instruction_count": 32,
+        "symbol": "_ITEM_Addexp"
+      },
+      {
+        "entry": 5381872,
+        "instruction_count": 672,
+        "symbol": "_BATTLE_AddExpItem"
+      },
+      {
+        "entry": 5612032,
+        "instruction_count": 161,
+        "symbol": "_ITEM_useAddexp_Effect"
+      }
+    ],
+    "functions": {
+      "_Action_RunDoEventAction": {
+        "calls": [
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5160766,
+            "window": [
+              [
+                5160748,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5160752,
+                "mov    edx,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5160755,
+                "mov    DWORD PTR [esp+0x8],ecx"
+              ],
+              [
+                5160759,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5160763,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                5160766,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5160771,
+                "test   eax,eax"
+              ],
+              [
+                5160773,
+                "je     4ebf70 <_Action_RunDoEventAction+0x60>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionPassCheck",
+            "va": 5160798,
+            "window": [
+              [
+                5160778,
+                "lea    edx,[ebp-0x508]"
+              ],
+              [
+                5160784,
+                "mov    esi,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5160787,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5160791,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5160795,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5160798,
+                "call   4ebd60 <_NPC_ActionPassCheck>"
+              ],
+              [
+                5160803,
+                "test   eax,eax"
+              ],
+              [
+                5160805,
+                "je     4ec133 <_Action_RunDoEventAction+0x223>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5160850,
+            "window": [
+              [
+                5160829,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5160833,
+                "lea    edi,[ebp-0x508]"
+              ],
+              [
+                5160839,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5160843,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5160847,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5160850,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5160855,
+                "test   eax,eax"
+              ],
+              [
+                5160857,
+                "jne    4ecb90 <_Action_RunDoEventAction+0xc80>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5160897,
+            "window": [
+              [
+                5160877,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5160881,
+                "mov    esi,0x5a32f6"
+              ],
+              [
+                5160886,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5160890,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5160894,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5160897,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5160902,
+                "test   eax,eax"
+              ],
+              [
+                5160904,
+                "je     4ec0ab <_Action_RunDoEventAction+0x19b>"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5160941,
+            "window": [
+              [
+                5160924,
+                "mov    edx,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5160927,
+                "mov    edi,eax"
+              ],
+              [
+                5160929,
+                "mov    eax,0x9"
+              ],
+              [
+                5160934,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5160938,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                5160941,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5160946,
+                "cmp    eax,edi"
+              ],
+              [
+                5160948,
+                "mov    esi,eax"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setInt",
+            "va": 5161111,
+            "window": [
+              [
+                5161087,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5161091,
+                "mov    esi,0x1ca"
+              ],
+              [
+                5161096,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161100,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5161104,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5161111,
+                "call   42dcf0 <__CHAR_setInt>"
+              ],
+              [
+                5161116,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5161120,
+                "mov    eax,DWORD PTR [ebp+0xc]"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5161165,
+            "window": [
+              [
+                5161145,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161149,
+                "mov    esi,0x5a32fe"
+              ],
+              [
+                5161154,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5161158,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161162,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5161165,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5161170,
+                "test   eax,eax"
+              ],
+              [
+                5161172,
+                "je     4ec2a0 <_Action_RunDoEventAction+0x390>"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5161209,
+            "window": [
+              [
+                5161192,
+                "mov    ecx,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161195,
+                "mov    edx,0x42"
+              ],
+              [
+                5161200,
+                "mov    edi,eax"
+              ],
+              [
+                5161202,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5161206,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5161209,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5161214,
+                "cmp    eax,edi"
+              ],
+              [
+                5161216,
+                "mov    esi,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5161300,
+            "window": [
+              [
+                5161280,
+                "mov    ecx,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161283,
+                "mov    ebx,0x6"
+              ],
+              [
+                5161288,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5161292,
+                "mov    ebx,0x2"
+              ],
+              [
+                5161297,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5161300,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5161305,
+                "mov    DWORD PTR [ebp-0x64c],eax"
+              ],
+              [
+                5161311,
+                "mov    edi,DWORD PTR [ebp+0xc]"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5161326,
+            "window": [
+              [
+                5161305,
+                "mov    DWORD PTR [ebp-0x64c],eax"
+              ],
+              [
+                5161311,
+                "mov    edi,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161314,
+                "mov    eax,0x5"
+              ],
+              [
+                5161319,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5161323,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5161326,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5161331,
+                "mov    esi,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161334,
+                "mov    edx,0x4"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5161348,
+            "window": [
+              [
+                5161331,
+                "mov    esi,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161334,
+                "mov    edx,0x4"
+              ],
+              [
+                5161339,
+                "mov    edi,eax"
+              ],
+              [
+                5161341,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5161345,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5161348,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5161353,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161357,
+                "mov    ecx,DWORD PTR [ebp+0xc]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setInt",
+            "va": 5161599,
+            "window": [
+              [
+                5161575,
+                "mov    esi,0x1de"
+              ],
+              [
+                5161580,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161584,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5161588,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161592,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5161599,
+                "call   42dcf0 <__CHAR_setInt>"
+              ],
+              [
+                5161604,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5161608,
+                "mov    edx,DWORD PTR [ebp+0xc]"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5161666,
+            "window": [
+              [
+                5161646,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161650,
+                "mov    esi,0x5a332f"
+              ],
+              [
+                5161655,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161659,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161663,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5161666,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5161671,
+                "test   eax,eax"
+              ],
+              [
+                5161673,
+                "je     4ec2ea <_Action_RunDoEventAction+0x3da>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionDelItem",
+            "va": 5161691,
+            "window": [
+              [
+                5161673,
+                "je     4ec2ea <_Action_RunDoEventAction+0x3da>"
+              ],
+              [
+                5161675,
+                "mov    eax,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161678,
+                "lea    ecx,[ebp-0x508]"
+              ],
+              [
+                5161684,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5161688,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5161691,
+                "call   4e7ea0 <_NPC_ActionDelItem>"
+              ],
+              [
+                5161696,
+                "xor    edx,edx"
+              ],
+              [
+                5161698,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5161740,
+            "window": [
+              [
+                5161720,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161724,
+                "mov    esi,0x5a3337"
+              ],
+              [
+                5161729,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161733,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161737,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5161740,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5161745,
+                "test   eax,eax"
+              ],
+              [
+                5161747,
+                "je     4ec334 <_Action_RunDoEventAction+0x424>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionAddItem",
+            "va": 5161765,
+            "window": [
+              [
+                5161747,
+                "je     4ec334 <_Action_RunDoEventAction+0x424>"
+              ],
+              [
+                5161749,
+                "mov    eax,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161752,
+                "lea    ecx,[ebp-0x508]"
+              ],
+              [
+                5161758,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5161762,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5161765,
+                "call   4e8b00 <_NPC_ActionAddItem>"
+              ],
+              [
+                5161770,
+                "xor    edx,edx"
+              ],
+              [
+                5161772,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5161814,
+            "window": [
+              [
+                5161794,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161798,
+                "mov    esi,0x5a333f"
+              ],
+              [
+                5161803,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161807,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161811,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5161814,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5161819,
+                "test   eax,eax"
+              ],
+              [
+                5161821,
+                "jne    4ecc10 <_Action_RunDoEventAction+0xd00>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5161861,
+            "window": [
+              [
+                5161841,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161845,
+                "mov    esi,0x5a3346"
+              ],
+              [
+                5161850,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161854,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161858,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5161861,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5161866,
+                "test   eax,eax"
+              ],
+              [
+                5161868,
+                "je     4ec3b0 <_Action_RunDoEventAction+0x4a0>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionDelPet",
+            "va": 5161886,
+            "window": [
+              [
+                5161868,
+                "je     4ec3b0 <_Action_RunDoEventAction+0x4a0>"
+              ],
+              [
+                5161870,
+                "mov    eax,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161873,
+                "lea    ecx,[ebp-0x508]"
+              ],
+              [
+                5161879,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5161883,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5161886,
+                "call   4e7010 <_NPC_ActionDelPet>"
+              ],
+              [
+                5161891,
+                "xor    edx,edx"
+              ],
+              [
+                5161893,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5161938,
+            "window": [
+              [
+                5161918,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161922,
+                "mov    esi,0x5a334d"
+              ],
+              [
+                5161927,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161931,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161935,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5161938,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5161943,
+                "test   eax,eax"
+              ],
+              [
+                5161945,
+                "je     4ec3fa <_Action_RunDoEventAction+0x4ea>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionNewDelPet",
+            "va": 5161963,
+            "window": [
+              [
+                5161945,
+                "je     4ec3fa <_Action_RunDoEventAction+0x4ea>"
+              ],
+              [
+                5161947,
+                "mov    eax,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5161950,
+                "lea    ecx,[ebp-0x508]"
+              ],
+              [
+                5161956,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5161960,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5161963,
+                "call   4e7280 <_NPC_ActionNewDelPet>"
+              ],
+              [
+                5161968,
+                "xor    edx,edx"
+              ],
+              [
+                5161970,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162012,
+            "window": [
+              [
+                5161992,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161996,
+                "mov    esi,0x5a3357"
+              ],
+              [
+                5162001,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5162005,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5162009,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5162012,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162017,
+                "test   eax,eax"
+              ],
+              [
+                5162019,
+                "je     4ec444 <_Action_RunDoEventAction+0x534>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionAddPet",
+            "va": 5162037,
+            "window": [
+              [
+                5162019,
+                "je     4ec444 <_Action_RunDoEventAction+0x534>"
+              ],
+              [
+                5162021,
+                "mov    eax,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5162024,
+                "lea    ecx,[ebp-0x508]"
+              ],
+              [
+                5162030,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5162034,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5162037,
+                "call   4e7990 <_NPC_ActionAddPet>"
+              ],
+              [
+                5162042,
+                "xor    edx,edx"
+              ],
+              [
+                5162044,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162086,
+            "window": [
+              [
+                5162066,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5162070,
+                "mov    esi,0x5a335e"
+              ],
+              [
+                5162075,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5162079,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5162083,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5162086,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162091,
+                "test   eax,eax"
+              ],
+              [
+                5162093,
+                "jne    4ecc34 <_Action_RunDoEventAction+0xd24>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162133,
+            "window": [
+              [
+                5162113,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5162117,
+                "mov    esi,0x5a3364"
+              ],
+              [
+                5162122,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5162126,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5162130,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5162133,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162138,
+                "test   eax,eax"
+              ],
+              [
+                5162140,
+                "je     4ec512 <_Action_RunDoEventAction+0x602>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162292,
+            "window": [
+              [
+                5162272,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5162276,
+                "mov    esi,0x5a336a"
+              ],
+              [
+                5162281,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5162285,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5162289,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5162292,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162297,
+                "test   eax,eax"
+              ],
+              [
+                5162299,
+                "je     4ec5b2 <_Action_RunDoEventAction+0x6a2>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162452,
+            "window": [
+              [
+                5162432,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                5162436,
+                "mov    esi,0x5a3374"
+              ],
+              [
+                5162441,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5162445,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5162449,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5162452,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162457,
+                "test   eax,eax"
+              ],
+              [
+                5162459,
+                "je     4ec652 <_Action_RunDoEventAction+0x742>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162612,
+            "window": [
+              [
+                5162592,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5162596,
+                "mov    esi,0x5a337e"
+              ],
+              [
+                5162601,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5162605,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5162609,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5162612,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162617,
+                "test   eax,eax"
+              ],
+              [
+                5162619,
+                "je     4ec6f2 <_Action_RunDoEventAction+0x7e2>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162772,
+            "window": [
+              [
+                5162752,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5162756,
+                "mov    esi,0x5a3384"
+              ],
+              [
+                5162761,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5162765,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5162769,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5162772,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162777,
+                "test   eax,eax"
+              ],
+              [
+                5162779,
+                "je     4ec743 <_Action_RunDoEventAction+0x833>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionChangePlayerBBI",
+            "va": 5162804,
+            "window": [
+              [
+                5162784,
+                "lea    edi,[ebp-0x508]"
+              ],
+              [
+                5162790,
+                "mov    ecx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5162793,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5162797,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5162801,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5162804,
+                "call   4e9b30 <_NPC_ActionChangePlayerBBI>"
+              ],
+              [
+                5162809,
+                "xor    edx,edx"
+              ],
+              [
+                5162811,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162853,
+            "window": [
+              [
+                5162833,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5162837,
+                "mov    ebx,0x5a338e"
+              ],
+              [
+                5162842,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5162846,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5162850,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5162853,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162858,
+                "test   eax,eax"
+              ],
+              [
+                5162860,
+                "jne    4ecd6e <_Action_RunDoEventAction+0xe5e>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162900,
+            "window": [
+              [
+                5162880,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5162884,
+                "mov    edi,0x4e8"
+              ],
+              [
+                5162889,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                5162893,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5162897,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5162900,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162905,
+                "test   eax,eax"
+              ],
+              [
+                5162907,
+                "jne    4eccae <_Action_RunDoEventAction+0xd9e>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5162947,
+            "window": [
+              [
+                5162926,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5162930,
+                "lea    ebx,[ebp-0x508]"
+              ],
+              [
+                5162936,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5162940,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5162944,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5162947,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5162952,
+                "test   eax,eax"
+              ],
+              [
+                5162954,
+                "je     4ec840 <_Action_RunDoEventAction+0x930>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionTreasureRandItemGet",
+            "va": 5163067,
+            "window": [
+              [
+                5163047,
+                "lea    ebx,[ebp-0x508]"
+              ],
+              [
+                5163053,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5163057,
+                "mov    esi,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5163060,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5163063,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5163067,
+                "call   4e8840 <_NPC_ActionTreasureRandItemGet>"
+              ],
+              [
+                5163072,
+                "mov    ecx,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5163075,
+                "lea    eax,[ebp-0x508]"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5163106,
+            "window": [
+              [
+                5163086,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5163090,
+                "mov    edi,0x4e8"
+              ],
+              [
+                5163095,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                5163099,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5163103,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5163106,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5163111,
+                "test   eax,eax"
+              ],
+              [
+                5163113,
+                "je     4ec9f5 <_Action_RunDoEventAction+0xae5>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5163184,
+            "window": [
+              [
+                5163164,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5163168,
+                "mov    edi,0x4e8"
+              ],
+              [
+                5163173,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                5163177,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5163181,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5163184,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5163189,
+                "xor    edx,edx"
+              ],
+              [
+                5163191,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 5163251,
+            "window": [
+              [
+                5163228,
+                "mov    DWORD PTR [esp+0x10],edi"
+              ],
+              [
+                5163232,
+                "lea    ebx,[ebp-0x508]"
+              ],
+              [
+                5163238,
+                "mov    edi,0x59"
+              ],
+              [
+                5163243,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5163247,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5163251,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                5163256,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                5163259,
+                "call   55afe0 <_atoi>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 5163313,
+            "window": [
+              [
+                5163295,
+                "add    eax,esi"
+              ],
+              [
+                5163297,
+                "mov    esi,0x162"
+              ],
+              [
+                5163302,
+                "mov    DWORD PTR [esp+0x10],eax"
+              ],
+              [
+                5163306,
+                "mov    eax,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5163309,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5163313,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                5163318,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5163322,
+                "mov    ebx,DWORD PTR [ebp+0x8]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5163350,
+            "window": [
+              [
+                5163325,
+                "mov    ecx,0x5a"
+              ],
+              [
+                5163330,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5163334,
+                "mov    esi,0x165"
+              ],
+              [
+                5163339,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5163346,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5163350,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5163355,
+                "mov    DWORD PTR [esp+0x10],eax"
+              ],
+              [
+                5163359,
+                "mov    eax,DWORD PTR [ebp+0x8]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setInt",
+            "va": 5163391,
+            "window": [
+              [
+                5163367,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5163371,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                5163375,
+                "mov    edi,0x1"
+              ],
+              [
+                5163380,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5163384,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5163391,
+                "call   42dcf0 <__CHAR_setInt>"
+              ],
+              [
+                5163396,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5163400,
+                "mov    ebx,DWORD PTR [ebp+0x8]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5163428,
+            "window": [
+              [
+                5163403,
+                "mov    ecx,0x5a"
+              ],
+              [
+                5163408,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5163412,
+                "mov    esi,0x166"
+              ],
+              [
+                5163417,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5163424,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5163428,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5163433,
+                "mov    DWORD PTR [esp+0x10],eax"
+              ],
+              [
+                5163437,
+                "mov    eax,DWORD PTR [ebp+0x8]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setInt",
+            "va": 5163464,
+            "window": [
+              [
+                5163440,
+                "mov    edx,0x165"
+              ],
+              [
+                5163445,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5163449,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                5163453,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5163457,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5163464,
+                "call   42dcf0 <__CHAR_setInt>"
+              ],
+              [
+                5163469,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5163473,
+                "mov    ebx,DWORD PTR [ebp+0x8]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5163496,
+            "window": [
+              [
+                5163473,
+                "mov    ebx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5163476,
+                "mov    ecx,0x46"
+              ],
+              [
+                5163481,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5163485,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5163492,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5163496,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5163501,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5163504,
+                "call   43af80 <_CHAR_sendCToArroundCharacter>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5163543,
+            "window": [
+              [
+                5163523,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                5163527,
+                "mov    ebx,0x5a33d8"
+              ],
+              [
+                5163532,
+                "mov    DWORD PTR [esp+0x8],ecx"
+              ],
+              [
+                5163536,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5163540,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5163543,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5163548,
+                "test   eax,eax"
+              ],
+              [
+                5163550,
+                "je     4ecb67 <_Action_RunDoEventAction+0xc57>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5163604,
+            "window": [
+              [
+                5163581,
+                "mov    DWORD PTR [ebp-0x654],ebx"
+              ],
+              [
+                5163587,
+                "mov    esi,0x3f"
+              ],
+              [
+                5163592,
+                "mov    DWORD PTR [esp+0xc],esi"
+              ],
+              [
+                5163596,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5163600,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5163604,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5163609,
+                "test   eax,eax"
+              ],
+              [
+                5163611,
+                "jne    4ecdaa <_Action_RunDoEventAction+0xe9a>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5163856,
+            "window": [
+              [
+                5163832,
+                "mov    BYTE PTR [ebp+ecx*1-0x627],al"
+              ],
+              [
+                5163839,
+                "lea    ebx,[ebp-0x508]"
+              ],
+              [
+                5163845,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                5163849,
+                "mov    DWORD PTR [esp+0x8],esi"
+              ],
+              [
+                5163853,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                5163856,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5163861,
+                "test   eax,eax"
+              ],
+              [
+                5163863,
+                "je     4ecb67 <_Action_RunDoEventAction+0xc57>"
+              ]
+            ]
+          },
+          {
+            "target": "_ActionNpc_WarpPoint",
+            "va": 5163899,
+            "window": [
+              [
+                5163882,
+                "mov    edi,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5163885,
+                "mov    esi,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5163888,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5163892,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5163896,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5163899,
+                "call   4e6700 <_ActionNpc_WarpPoint>"
+              ],
+              [
+                5163904,
+                "mov    edx,0x1"
+              ],
+              [
+                5163909,
+                "jmp    4ec020 <_Action_RunDoEventAction+0x110>"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5163951,
+            "window": [
+              [
+                5163934,
+                "call   55afe0 <_atoi>"
+              ],
+              [
+                5163939,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5163943,
+                "mov    edx,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5163946,
+                "mov    esi,eax"
+              ],
+              [
+                5163948,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                5163951,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5163956,
+                "mov    ecx,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5163959,
+                "mov    ebx,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getMaxHaveGold",
+            "va": 5163964,
+            "window": [
+              [
+                5163948,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                5163951,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5163956,
+                "mov    ecx,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5163959,
+                "mov    ebx,eax"
+              ],
+              [
+                5163961,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5163964,
+                "call   433c40 <_CHAR_getMaxHaveGold>"
+              ],
+              [
+                5163969,
+                "mov    edx,eax"
+              ],
+              [
+                5163971,
+                "lea    eax,[ebx+esi*1]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setInt",
+            "va": 5164021,
+            "window": [
+              [
+                5163996,
+                "mov    edi,0x9"
+              ],
+              [
+                5164001,
+                "mov    ebx,0x200000"
+              ],
+              [
+                5164006,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                5164010,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5164014,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5164021,
+                "call   42dcf0 <__CHAR_setInt>"
+              ],
+              [
+                5164026,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5164030,
+                "mov    esi,DWORD PTR [ebp+0xc]"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionTrans7",
+            "va": 5164064,
+            "window": [
+              [
+                5164046,
+                "xchg   ax,ax"
+              ],
+              [
+                5164048,
+                "mov    eax,DWORD PTR [ebp+0xc]"
+              ],
+              [
+                5164051,
+                "lea    ecx,[ebp-0x508]"
+              ],
+              [
+                5164057,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5164061,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5164064,
+                "call   4e85d0 <_NPC_ActionTrans7>"
+              ],
+              [
+                5164069,
+                "xor    edx,edx"
+              ],
+              [
+                5164071,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 5164316,
+            "window": [
+              [
+                5164294,
+                "mov    ecx,0x99"
+              ],
+              [
+                5164299,
+                "mov    eax,0x13f"
+              ],
+              [
+                5164304,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5164308,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5164312,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5164316,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                5164321,
+                "mov    DWORD PTR [esp+0xc],esi"
+              ],
+              [
+                5164325,
+                "mov    ecx,DWORD PTR [ebp+0x10]"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5164344,
+            "window": [
+              [
+                5164325,
+                "mov    ecx,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5164328,
+                "mov    edx,0x5a33e8"
+              ],
+              [
+                5164333,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5164337,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5164341,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5164344,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5164349,
+                "test   eax,eax"
+              ],
+              [
+                5164351,
+                "je     4ec7a1 <_Action_RunDoEventAction+0x891>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setInt",
+            "va": 5164448,
+            "window": [
+              [
+                5164424,
+                "mov    edx,0x137"
+              ],
+              [
+                5164429,
+                "mov    DWORD PTR [esp+0xc],esi"
+              ],
+              [
+                5164433,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5164437,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5164441,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5164448,
+                "call   42dcf0 <__CHAR_setInt>"
+              ],
+              [
+                5164453,
+                "jmp    4ec772 <_Action_RunDoEventAction+0x862>"
+              ],
+              [
+                5164458,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5164490,
+            "window": [
+              [
+                5164468,
+                "mov    edx,0x175"
+              ],
+              [
+                5164473,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5164477,
+                "mov    edi,0x3f"
+              ],
+              [
+                5164482,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                5164486,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5164490,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5164495,
+                "cmp    eax,0x2"
+              ],
+              [
+                5164498,
+                "jne    4eca61 <_Action_RunDoEventAction+0xb51>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5164541,
+            "window": [
+              [
+                5164519,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5164523,
+                "mov    esi,0x176"
+              ],
+              [
+                5164528,
+                "mov    ebx,0x178"
+              ],
+              [
+                5164533,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5164537,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5164541,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5164546,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5164550,
+                "mov    ecx,0x3f"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5164572,
+            "window": [
+              [
+                5164550,
+                "mov    ecx,0x3f"
+              ],
+              [
+                5164555,
+                "mov    esi,eax"
+              ],
+              [
+                5164557,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5164561,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5164565,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5164572,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5164577,
+                "dec    eax"
+              ],
+              [
+                5164578,
+                "jne    4eca61 <_Action_RunDoEventAction+0xb51>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 5164618,
+            "window": [
+              [
+                5164593,
+                "mov    ecx,0x17b"
+              ],
+              [
+                5164598,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                5164602,
+                "mov    edi,0x17c"
+              ],
+              [
+                5164607,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                5164611,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5164618,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                5164623,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5164627,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 5164772,
+            "window": [
+              [
+                5164749,
+                "mov    DWORD PTR [esp+0xc],esi"
+              ],
+              [
+                5164753,
+                "lea    esi,[ebp-0x508]"
+              ],
+              [
+                5164759,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5164763,
+                "mov    edi,0x5a33f6"
+              ],
+              [
+                5164768,
+                "mov    DWORD PTR [esp+0x10],eax"
+              ],
+              [
+                5164772,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                5164777,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                5164780,
+                "xor    ecx,ecx"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 5164814,
+            "window": [
+              [
+                5164795,
+                "mov    edx,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5164798,
+                "mov    eax,0x4e8"
+              ],
+              [
+                5164803,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5164807,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5164811,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                5164814,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                5164819,
+                "test   eax,eax"
+              ],
+              [
+                5164821,
+                "je     4ec7a1 <_Action_RunDoEventAction+0x891>"
+              ]
+            ]
+          }
+        ],
+        "entry": 5160720,
+        "references": [
+          {
+            "keys": [
+              "AddGold"
+            ],
+            "va": 5160824,
+            "window": [
+              [
+                5160805,
+                "je     4ec133 <_Action_RunDoEventAction+0x223>"
+              ],
+              [
+                5160811,
+                "nop"
+              ],
+              [
+                5160812,
+                "lea    esi,[esi+eiz*1+0x0]"
+              ],
+              [
+                5160816,
+                "mov    esi,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5160819,
+                "mov    eax,0x4e8"
+              ],
+              [
+                5160824,
+                "mov    edx,0x5a32ee"
+              ],
+              [
+                5160829,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5160833,
+                "lea    edi,[ebp-0x508]"
+              ],
+              [
+                5160839,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ]
+            ]
+          },
+          {
+            "keys": [
+              "DelItem"
+            ],
+            "va": 5161650,
+            "window": [
+              [
+                5161625,
+                "lea    edi,[edi+eiz*1+0x0]"
+              ],
+              [
+                5161632,
+                "mov    edi,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5161635,
+                "lea    edx,[ebp-0x508]"
+              ],
+              [
+                5161641,
+                "mov    ebx,0x4e8"
+              ],
+              [
+                5161646,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161650,
+                "mov    esi,0x5a332f"
+              ],
+              [
+                5161655,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161659,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161663,
+                "mov    DWORD PTR [esp],edi"
+              ]
+            ]
+          },
+          {
+            "keys": [
+              "DelPet"
+            ],
+            "va": 5161845,
+            "window": [
+              [
+                5161821,
+                "jne    4ecc10 <_Action_RunDoEventAction+0xd00>"
+              ],
+              [
+                5161827,
+                "mov    edi,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5161830,
+                "lea    edx,[ebp-0x508]"
+              ],
+              [
+                5161836,
+                "mov    ebx,0x4e8"
+              ],
+              [
+                5161841,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161845,
+                "mov    esi,0x5a3346"
+              ],
+              [
+                5161850,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161854,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161858,
+                "mov    DWORD PTR [esp],edi"
+              ]
+            ]
+          },
+          {
+            "keys": [
+              "DelPet"
+            ],
+            "va": 5161922,
+            "window": [
+              [
+                5161901,
+                "lea    esi,[esi+0x0]"
+              ],
+              [
+                5161904,
+                "mov    edi,DWORD PTR [ebp+0x10]"
+              ],
+              [
+                5161907,
+                "lea    edx,[ebp-0x508]"
+              ],
+              [
+                5161913,
+                "mov    ebx,0x4e8"
+              ],
+              [
+                5161918,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                5161922,
+                "mov    esi,0x5a334d"
+              ],
+              [
+                5161927,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5161931,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5161935,
+                "mov    DWORD PTR [esp],edi"
+              ]
+            ]
+          }
+        ],
+        "sha256": "43d6b2d9f8a3884812b6bfb8463314bb30c8a1781cf2373692f37e2bc617bc7d"
+      },
+      "_NPC_ActionDelItem": {
+        "calls": [
+          {
+            "target": "__CHAR_getItemIndex",
+            "va": 5144658,
+            "window": [
+              [
+                5144635,
+                "mov    ebx,0x375"
+              ],
+              [
+                5144640,
+                "mov    edx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5144643,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5144647,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5144654,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5144658,
+                "call   42e2e0 <__CHAR_getItemIndex>"
+              ],
+              [
+                5144663,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5144667,
+                "mov    ecx,0x376"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setItemIndex",
+            "va": 5144908,
+            "window": [
+              [
+                5144886,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                5144890,
+                "mov    ebx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5144893,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5144897,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5144904,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5144908,
+                "call   4323e0 <__CHAR_setItemIndex>"
+              ],
+              [
+                5144913,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5144916,
+                "mov    ecx,0x38c"
+              ]
+            ]
+          },
+          {
+            "target": "__ITEM_endExistItemsOne",
+            "va": 5144934,
+            "window": [
+              [
+                5144913,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                5144916,
+                "mov    ecx,0x38c"
+              ],
+              [
+                5144921,
+                "mov    eax,0x5a2fde"
+              ],
+              [
+                5144926,
+                "mov    DWORD PTR [esp+0x8],ecx"
+              ],
+              [
+                5144930,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5144934,
+                "call   4f72a0 <__ITEM_endExistItemsOne>"
+              ],
+              [
+                5144939,
+                "mov    edx,DWORD PTR [ebp-0x294]"
+              ],
+              [
+                5144945,
+                "mov    ebx,DWORD PTR [ebp+edx*8-0x258]"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_sendItemDataOne",
+            "va": 5144969,
+            "window": [
+              [
+                5144952,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5144956,
+                "mov    esi,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5144959,
+                "xor    ebx,ebx"
+              ],
+              [
+                5144961,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5144964,
+                "mov    esi,0x6"
+              ],
+              [
+                5144969,
+                "call   473740 <_CHAR_sendItemDataOne>"
+              ],
+              [
+                5144974,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5144978,
+                "xor    ecx,ecx"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5145062,
+            "window": [
+              [
+                5145041,
+                "call   4f76e0 <_ITEM_getChar>"
+              ],
+              [
+                5145046,
+                "mov    DWORD PTR [ebp-0x274],eax"
+              ],
+              [
+                5145052,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5145056,
+                "mov    ecx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5145059,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5145062,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5145067,
+                "mov    DWORD PTR [ebp-0x278],eax"
+              ],
+              [
+                5145073,
+                "mov    eax,0x5"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5145093,
+            "window": [
+              [
+                5145073,
+                "mov    eax,0x5"
+              ],
+              [
+                5145078,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5145082,
+                "mov    ebx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5145085,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                5145088,
+                "mov    ebx,0x38f"
+              ],
+              [
+                5145093,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5145098,
+                "mov    DWORD PTR [ebp-0x27c],eax"
+              ],
+              [
+                5145104,
+                "mov    edx,0x4"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5145119,
+            "window": [
+              [
+                5145098,
+                "mov    DWORD PTR [ebp-0x27c],eax"
+              ],
+              [
+                5145104,
+                "mov    edx,0x4"
+              ],
+              [
+                5145109,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5145113,
+                "mov    esi,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5145116,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5145119,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5145124,
+                "mov    ecx,0x2"
+              ],
+              [
+                5145129,
+                "mov    esi,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_LogItem",
+            "va": 5145268,
+            "window": [
+              [
+                5145249,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5145253,
+                "mov    DWORD PTR [esp+0x14],edx"
+              ],
+              [
+                5145257,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                5145261,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5145265,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5145268,
+                "call   417f40 <_LogItem>"
+              ],
+              [
+                5145273,
+                "inc    DWORD PTR [ebp-0x294]"
+              ],
+              [
+                5145279,
+                "cmp    DWORD PTR [ebp-0x294],0x13"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getItemIndex",
+            "va": 5145466,
+            "window": [
+              [
+                5145444,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                5145448,
+                "mov    eax,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5145451,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                5145455,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5145462,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                5145466,
+                "call   42e2e0 <__CHAR_getItemIndex>"
+              ],
+              [
+                5145471,
+                "mov    DWORD PTR [ebp-0x298],eax"
+              ],
+              [
+                5145477,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5145685,
+            "window": [
+              [
+                5145664,
+                "mov    DWORD PTR [ebp-0x288],eax"
+              ],
+              [
+                5145670,
+                "mov    eax,0x6"
+              ],
+              [
+                5145675,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                5145679,
+                "mov    edx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5145682,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                5145685,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5145690,
+                "mov    DWORD PTR [ebp-0x28c],eax"
+              ],
+              [
+                5145696,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5145711,
+            "window": [
+              [
+                5145690,
+                "mov    DWORD PTR [ebp-0x28c],eax"
+              ],
+              [
+                5145696,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5145700,
+                "mov    esi,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5145703,
+                "mov    ebx,0x3a3"
+              ],
+              [
+                5145708,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                5145711,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5145716,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5145720,
+                "mov    esi,eax"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 5145730,
+            "window": [
+              [
+                5145716,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                5145720,
+                "mov    esi,eax"
+              ],
+              [
+                5145722,
+                "mov    ecx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5145725,
+                "xor    edi,edi"
+              ],
+              [
+                5145727,
+                "mov    DWORD PTR [esp],ecx"
+              ],
+              [
+                5145730,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                5145735,
+                "mov    DWORD PTR [ebp-0x290],eax"
+              ],
+              [
+                5145741,
+                "mov    eax,0x2"
+              ]
+            ]
+          },
+          {
+            "target": "_LogItem",
+            "va": 5145898,
+            "window": [
+              [
+                5145876,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                5145880,
+                "mov    edi,0x5a3057"
+              ],
+              [
+                5145885,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                5145888,
+                "lea    ebx,[ebp-0x1b8]"
+              ],
+              [
+                5145894,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                5145898,
+                "call   417f40 <_LogItem>"
+              ],
+              [
+                5145903,
+                "xor    eax,eax"
+              ],
+              [
+                5145905,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_DelItem",
+            "va": 5146023,
+            "window": [
+              [
+                5146001,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5146005,
+                "mov    ebx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                5146008,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                5146012,
+                "mov    DWORD PTR [esp],0x5a2fde"
+              ],
+              [
+                5146019,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                5146023,
+                "call   433ab0 <__CHAR_DelItem>"
+              ],
+              [
+                5146028,
+                "jmp    4e8341 <_NPC_ActionDelItem+0x4a1>"
+              ],
+              [
+                5146033,
+                "add    esp,0x2bc"
+              ]
+            ]
+          }
+        ],
+        "entry": 5144224,
+        "references": [
+          {
+            "keys": [
+              "DelItem"
+            ],
+            "va": 5145240,
+            "window": [
+              [
+                5145214,
+                "mov    edx,DWORD PTR [ebp-0x274]"
+              ],
+              [
+                5145220,
+                "mov    DWORD PTR [esp+0x1c],edx"
+              ],
+              [
+                5145224,
+                "mov    ecx,DWORD PTR [ebp-0x278]"
+              ],
+              [
+                5145230,
+                "mov    DWORD PTR [esp+0x18],ecx"
+              ],
+              [
+                5145234,
+                "mov    edx,DWORD PTR [ebp-0x27c]"
+              ],
+              [
+                5145240,
+                "mov    ecx,0x5a30a3"
+              ],
+              [
+                5145245,
+                "mov    DWORD PTR [esp+0x10],esi"
+              ],
+              [
+                5145249,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                5145253,
+                "mov    DWORD PTR [esp+0x14],edx"
+              ]
+            ]
+          },
+          {
+            "keys": [
+              "DelItem"
+            ],
+            "va": 5145847,
+            "window": [
+              [
+                5145823,
+                "mov    DWORD PTR [esp+0x20],edi"
+              ],
+              [
+                5145827,
+                "mov    ecx,DWORD PTR [ebp-0x288]"
+              ],
+              [
+                5145833,
+                "mov    DWORD PTR [esp+0x1c],ecx"
+              ],
+              [
+                5145837,
+                "mov    edx,DWORD PTR [ebp-0x28c]"
+              ],
+              [
+                5145843,
+                "mov    DWORD PTR [esp+0x14],esi"
+              ],
+              [
+                5145847,
+                "mov    ecx,0x5a30a3"
+              ],
+              [
+                5145852,
+                "mov    DWORD PTR [esp+0x18],edx"
+              ],
+              [
+                5145856,
+                "mov    edi,DWORD PTR [ebp-0x290]"
+              ],
+              [
+                5145862,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ]
+            ]
+          }
+        ],
+        "sha256": "ff73d9fc374a60864ac6abbd14635a8712ac0c48ef0647e13436c2172be83202"
+      },
+      "_NPC_WarpManTalked": {
+        "calls": [
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4875964,
+            "window": [
+              [
+                4875942,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                4875946,
+                "mov    DWORD PTR [ebp-0x4],edi"
+              ],
+              [
+                4875949,
+                "mov    DWORD PTR [esp+0x10],ebx"
+              ],
+              [
+                4875953,
+                "mov    DWORD PTR [esp+0x8],esi"
+              ],
+              [
+                4875957,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4875964,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4875969,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                4875972,
+                "mov    eax,0x36"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4875981,
+            "window": [
+              [
+                4875957,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4875964,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4875969,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                4875972,
+                "mov    eax,0x36"
+              ],
+              [
+                4875977,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4875981,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                4875986,
+                "dec    eax"
+              ],
+              [
+                4875987,
+                "je     4a66e2 <_NPC_WarpManTalked+0x62>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4876153,
+            "window": [
+              [
+                4876131,
+                "mov    eax,0x58"
+              ],
+              [
+                4876136,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                4876140,
+                "mov    ecx,0x9f"
+              ],
+              [
+                4876145,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4876149,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                4876153,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4876158,
+                "dec    eax"
+              ],
+              [
+                4876159,
+                "je     4a66d5 <_NPC_WarpManTalked+0x55>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4876318,
+            "window": [
+              [
+                4876297,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                4876301,
+                "lea    ebx,[ebp-0x6118]"
+              ],
+              [
+                4876307,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                4876311,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4876315,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                4876318,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4876323,
+                "test   eax,eax"
+              ],
+              [
+                4876325,
+                "jne    4a6bd6 <_NPC_WarpManTalked+0x556>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4876548,
+            "window": [
+              [
+                4876525,
+                "lea    edx,[ebp-0x6518]"
+              ],
+              [
+                4876531,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                4876535,
+                "mov    eax,0x59dcb9"
+              ],
+              [
+                4876540,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                4876544,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4876548,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4876553,
+                "test   eax,eax"
+              ],
+              [
+                4876555,
+                "je     4a6d52 <_NPC_WarpManTalked+0x6d2>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_ActionPassCheck",
+            "va": 4876581,
+            "window": [
+              [
+                4876561,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                4876565,
+                "mov    eax,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                4876568,
+                "lea    edx,[ebp-0x6518]"
+              ],
+              [
+                4876574,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                4876578,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                4876581,
+                "call   4ebd60 <_NPC_ActionPassCheck>"
+              ],
+              [
+                4876586,
+                "dec    eax"
+              ],
+              [
+                4876587,
+                "je     4a6948 <_NPC_WarpManTalked+0x2c8>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4876657,
+            "window": [
+              [
+                4876632,
+                "mov    edi,0x57"
+              ],
+              [
+                4876637,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                4876641,
+                "mov    edi,0x59dcc6"
+              ],
+              [
+                4876646,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4876650,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4876657,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4876662,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                4876666,
+                "mov    ecx,0x400"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4876688,
+            "window": [
+              [
+                4876666,
+                "mov    ecx,0x400"
+              ],
+              [
+                4876671,
+                "lea    edx,[ebp-0x6518]"
+              ],
+              [
+                4876677,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                4876681,
+                "mov    DWORD PTR [esp+0x8],edx"
+              ],
+              [
+                4876685,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                4876688,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4876693,
+                "test   eax,eax"
+              ],
+              [
+                4876695,
+                "je     4a66d5 <_NPC_WarpManTalked+0x55>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4876813,
+            "window": [
+              [
+                4876788,
+                "mov    DWORD PTR [ebp-0x971c],edx"
+              ],
+              [
+                4876794,
+                "mov    DWORD PTR [esp+0x10],edi"
+              ],
+              [
+                4876798,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                4876802,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                4876806,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4876813,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4876818,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4876825,
+                "mov    esi,DWORD PTR [ebp+0x8]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4876850,
+            "window": [
+              [
+                4876828,
+                "mov    edx,0x46"
+              ],
+              [
+                4876833,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4876837,
+                "mov    edi,0x31a"
+              ],
+              [
+                4876842,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                4876846,
+                "mov    DWORD PTR [esp+0x8],esi"
+              ],
+              [
+                4876850,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4876855,
+                "mov    DWORD PTR [esp+0x10],eax"
+              ],
+              [
+                4876859,
+                "mov    ecx,DWORD PTR [ebp-0x971c]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4876937,
+            "window": [
+              [
+                4876912,
+                "mov    eax,0x3f"
+              ],
+              [
+                4876917,
+                "mov    ecx,0x232"
+              ],
+              [
+                4876922,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                4876926,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4876930,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4876937,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4876942,
+                "test   eax,eax"
+              ],
+              [
+                4876944,
+                "je     4a6b75 <_NPC_WarpManTalked+0x4f5>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4877130,
+            "window": [
+              [
+                4877107,
+                "lea    eax,[ebp-0x6118]"
+              ],
+              [
+                4877113,
+                "lea    ebx,[ebp-0x6518]"
+              ],
+              [
+                4877119,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                4877123,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                4877127,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                4877130,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4877135,
+                "test   eax,eax"
+              ],
+              [
+                4877137,
+                "je     4a6a12 <_NPC_WarpManTalked+0x392>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4877245,
+            "window": [
+              [
+                4877222,
+                "mov    eax,0x59dda3"
+              ],
+              [
+                4877227,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                4877231,
+                "lea    edi,[ebp-0x3118]"
+              ],
+              [
+                4877237,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                4877241,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4877245,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4877250,
+                "test   eax,eax"
+              ],
+              [
+                4877252,
+                "je     4a66d5 <_NPC_WarpManTalked+0x55>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4877302,
+            "window": [
+              [
+                4877280,
+                "mov    edx,0x56"
+              ],
+              [
+                4877285,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4877289,
+                "mov    ebx,0x2dc"
+              ],
+              [
+                4877294,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                4877298,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                4877302,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4877307,
+                "test   eax,eax"
+              ],
+              [
+                4877309,
+                "jg     4a682b <_NPC_WarpManTalked+0x1ab>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4877352,
+            "window": [
+              [
+                4877331,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                4877335,
+                "lea    ebx,[ebp-0x6518]"
+              ],
+              [
+                4877341,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                4877345,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4877349,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                4877352,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4877357,
+                "test   eax,eax"
+              ],
+              [
+                4877359,
+                "je     4a66d5 <_NPC_WarpManTalked+0x55>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4877419,
+            "window": [
+              [
+                4877394,
+                "mov    eax,0x57"
+              ],
+              [
+                4877399,
+                "mov    DWORD PTR [esp+0x10],edi"
+              ],
+              [
+                4877403,
+                "mov    edi,0x59"
+              ],
+              [
+                4877408,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                4877412,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4877419,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4877424,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                4877428,
+                "xor    edx,edx"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4877454,
+            "window": [
+              [
+                4877430,
+                "mov    eax,0xc8"
+              ],
+              [
+                4877435,
+                "mov    DWORD PTR [esp+0x10],edx"
+              ],
+              [
+                4877439,
+                "mov    DWORD PTR [esp+0x8],esi"
+              ],
+              [
+                4877443,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4877447,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4877454,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4877459,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                4877462,
+                "mov    ecx,0x59ddb6"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4877522,
+            "window": [
+              [
+                4877498,
+                "mov    DWORD PTR [esp+0x10],ecx"
+              ],
+              [
+                4877502,
+                "mov    ebx,0xca"
+              ],
+              [
+                4877507,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4877511,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                4877515,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4877522,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4877527,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                4877530,
+                "call   40ad90 <_getFdidFromCharaIndex>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4877605,
+            "window": [
+              [
+                4877582,
+                "mov    ecx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                4877585,
+                "mov    edx,0x216"
+              ],
+              [
+                4877590,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                4877594,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4877601,
+                "mov    DWORD PTR [esp+0x8],ecx"
+              ],
+              [
+                4877605,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4877610,
+                "mov    DWORD PTR [esp+0x10],eax"
+              ],
+              [
+                4877614,
+                "mov    esi,DWORD PTR ds:0x6bf370"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_WarpMan_selectWindow",
+            "va": 4877718,
+            "window": [
+              [
+                4877697,
+                "mov    DWORD PTR [esp],0x0"
+              ],
+              [
+                4877704,
+                "mov    eax,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                4877707,
+                "mov    ecx,0xffffffff"
+              ],
+              [
+                4877712,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4877716,
+                "mov    edx,esi"
+              ],
+              [
+                4877718,
+                "call   4a52b0 <_NPC_WarpMan_selectWindow>"
+              ],
+              [
+                4877723,
+                "jmp    4a66d5 <_NPC_WarpManTalked+0x55>"
+              ]
+            ]
+          }
+        ],
+        "entry": 4875904,
+        "references": [
+          {
+            "keys": [
+              "NEWWARPMAN"
+            ],
+            "va": 4876099,
+            "window": [
+              [
+                4876080,
+                "mov    DWORD PTR [esp],eax"
+              ],
+              [
+                4876083,
+                "call   48f160 <_NPC_Util_GetArgStr>"
+              ],
+              [
+                4876088,
+                "test   eax,eax"
+              ],
+              [
+                4876090,
+                "je     4a67ca <_NPC_WarpManTalked+0x14a>"
+              ],
+              [
+                4876096,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                4876099,
+                "mov    edx,0x59db6d"
+              ],
+              [
+                4876104,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                4876108,
+                "call   55b130 <_strstr>"
+              ],
+              [
+                4876113,
+                "test   eax,eax"
+              ]
+            ]
+          },
+          {
+            "keys": [
+              "NOFREE"
+            ],
+            "va": 4877053,
+            "window": [
+              [
+                4877034,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                4877037,
+                "call   407090 <_getStringFromIndexWithDelim_body>"
+              ],
+              [
+                4877042,
+                "test   eax,eax"
+              ],
+              [
+                4877044,
+                "je     4a66d5 <_NPC_WarpManTalked+0x55>"
+              ],
+              [
+                4877050,
+                "mov    DWORD PTR [esp],ebx"
+              ],
+              [
+                4877053,
+                "mov    ecx,0x59dd9c"
+              ],
+              [
+                4877058,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4877062,
+                "call   55b130 <_strstr>"
+              ],
+              [
+                4877067,
+                "test   eax,eax"
+              ]
+            ]
+          }
+        ],
+        "sha256": "c95a46051a155fa3ca07a6f28a160c663e51d47a8dad906fb7451f8f1e89a02b"
+      },
+      "_NPC_WarpManWindowTalked": {
+        "calls": [
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4877871,
+            "window": [
+              [
+                4877846,
+                "mov    ecx,0x57"
+              ],
+              [
+                4877851,
+                "mov    edx,0x16d"
+              ],
+              [
+                4877856,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                4877860,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                4877864,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4877871,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4877876,
+                "test   eax,eax"
+              ],
+              [
+                4877878,
+                "jle    4a7043 <_NPC_WarpManWindowTalked+0x2a3>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4877937,
+            "window": [
+              [
+                4877913,
+                "mov    DWORD PTR [esp+0x10],eax"
+              ],
+              [
+                4877917,
+                "mov    eax,0x18a"
+              ],
+              [
+                4877922,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                4877926,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4877930,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4877937,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4877942,
+                "mov    ebx,DWORD PTR [ebp-0xc]"
+              ],
+              [
+                4877945,
+                "mov    esi,DWORD PTR [ebp-0x8]"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4878039,
+            "window": [
+              [
+                4878014,
+                "mov    edx,0x232"
+              ],
+              [
+                4878019,
+                "mov    edi,0x3f"
+              ],
+              [
+                4878024,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                4878028,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                4878032,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878039,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4878044,
+                "test   eax,eax"
+              ],
+              [
+                4878046,
+                "jne    4a7099 <_NPC_WarpManWindowTalked+0x2f9>"
+              ]
+            ]
+          },
+          {
+            "target": "_Action_RunDoEventAction",
+            "va": 4878090,
+            "window": [
+              [
+                4878070,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ],
+              [
+                4878074,
+                "lea    edi,[ebp-0x3018]"
+              ],
+              [
+                4878080,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                4878084,
+                "mov    edx,DWORD PTR [ebp+0x8]"
+              ],
+              [
+                4878087,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                4878090,
+                "call   4ebf10 <_Action_RunDoEventAction>"
+              ],
+              [
+                4878095,
+                "test   eax,eax"
+              ],
+              [
+                4878097,
+                "jne    4a7150 <_NPC_WarpManWindowTalked+0x3b0>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4878164,
+            "window": [
+              [
+                4878139,
+                "mov    eax,0x175"
+              ],
+              [
+                4878144,
+                "mov    ebx,0x57"
+              ],
+              [
+                4878149,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                4878153,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4878157,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878164,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4878169,
+                "mov    BYTE PTR [ebp-0x6412],0x0"
+              ],
+              [
+                4878176,
+                "mov    ecx,0x52464f4e"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4878271,
+            "window": [
+              [
+                4878245,
+                "mov    eax,0x17a"
+              ],
+              [
+                4878250,
+                "lea    ebx,[ebp-0x6018]"
+              ],
+              [
+                4878256,
+                "mov    DWORD PTR [esp+0x10],edx"
+              ],
+              [
+                4878260,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4878264,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878271,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4878276,
+                "jmp    4a6fe1 <_NPC_WarpManWindowTalked+0x241>"
+              ],
+              [
+                4878278,
+                "mov    DWORD PTR [esp],ebx"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4878476,
+            "window": [
+              [
+                4878451,
+                "mov    ecx,0x3f"
+              ],
+              [
+                4878456,
+                "mov    ebx,0x232"
+              ],
+              [
+                4878461,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                4878465,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                4878469,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878476,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4878481,
+                "test   eax,eax"
+              ],
+              [
+                4878483,
+                "je     4a6ef6 <_NPC_WarpManWindowTalked+0x156>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4878595,
+            "window": [
+              [
+                4878569,
+                "mov    ebx,0x100"
+              ],
+              [
+                4878574,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4878578,
+                "lea    edi,[ebp-0x3018]"
+              ],
+              [
+                4878584,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4878588,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878595,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4878600,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                4878604,
+                "mov    ecx,0x59ddcc"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4878626,
+            "window": [
+              [
+                4878604,
+                "mov    ecx,0x59ddcc"
+              ],
+              [
+                4878609,
+                "lea    ebx,[ebp-0x6518]"
+              ],
+              [
+                4878615,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                4878619,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4878623,
+                "mov    DWORD PTR [esp],edi"
+              ],
+              [
+                4878626,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4878631,
+                "test   eax,eax"
+              ],
+              [
+                4878633,
+                "je     4a6de3 <_NPC_WarpManWindowTalked+0x43>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4878755,
+            "window": [
+              [
+                4878733,
+                "xor    edx,edx"
+              ],
+              [
+                4878735,
+                "mov    eax,0x1cf"
+              ],
+              [
+                4878740,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4878744,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4878748,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878755,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4878760,
+                "test   eax,eax"
+              ],
+              [
+                4878762,
+                "jne    4a6de3 <_NPC_WarpManWindowTalked+0x43>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4878797,
+            "window": [
+              [
+                4878772,
+                "mov    edx,0x1d2"
+              ],
+              [
+                4878777,
+                "mov    edi,0x59"
+              ],
+              [
+                4878782,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                4878786,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                4878790,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878797,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4878802,
+                "test   eax,eax"
+              ],
+              [
+                4878804,
+                "jle    4a7437 <_NPC_WarpManWindowTalked+0x697>"
+              ]
+            ]
+          },
+          {
+            "target": "_CHAR_getInt",
+            "va": 4878822,
+            "window": [
+              [
+                4878802,
+                "test   eax,eax"
+              ],
+              [
+                4878804,
+                "jle    4a7437 <_NPC_WarpManWindowTalked+0x697>"
+              ],
+              [
+                4878810,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                4878813,
+                "mov    ebx,0x9"
+              ],
+              [
+                4878818,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                4878822,
+                "call   42db90 <_CHAR_getInt>"
+              ],
+              [
+                4878827,
+                "mov    DWORD PTR [esp+0x8],esi"
+              ],
+              [
+                4878831,
+                "mov    edi,eax"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4878858,
+            "window": [
+              [
+                4878833,
+                "mov    edx,0x59"
+              ],
+              [
+                4878838,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4878842,
+                "mov    eax,0x1de"
+              ],
+              [
+                4878847,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4878851,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878858,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4878863,
+                "cmp    edi,eax"
+              ],
+              [
+                4878865,
+                "jge    4a72ce <_NPC_WarpManWindowTalked+0x52e>"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4878922,
+            "window": [
+              [
+                4878901,
+                "mov    DWORD PTR [esp+0xc],ebx"
+              ],
+              [
+                4878905,
+                "lea    ebx,[ebp-0x6518]"
+              ],
+              [
+                4878911,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                4878915,
+                "mov    DWORD PTR [esp+0x4],edi"
+              ],
+              [
+                4878919,
+                "mov    DWORD PTR [esp],edx"
+              ],
+              [
+                4878922,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4878927,
+                "test   eax,eax"
+              ],
+              [
+                4878929,
+                "je     4a726c <_NPC_WarpManWindowTalked+0x4cc>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4878985,
+            "window": [
+              [
+                4878960,
+                "mov    edx,0x3f"
+              ],
+              [
+                4878965,
+                "mov    eax,0x232"
+              ],
+              [
+                4878970,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4878974,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4878978,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4878985,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4878990,
+                "test   eax,eax"
+              ],
+              [
+                4878992,
+                "je     4a6ef6 <_NPC_WarpManWindowTalked+0x156>"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_getWorkInt",
+            "va": 4879088,
+            "window": [
+              [
+                4879063,
+                "mov    ebx,0x1e2"
+              ],
+              [
+                4879068,
+                "mov    DWORD PTR [esp+0xc],ecx"
+              ],
+              [
+                4879072,
+                "mov    edi,0x60"
+              ],
+              [
+                4879077,
+                "mov    DWORD PTR [esp+0x4],ebx"
+              ],
+              [
+                4879081,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4879088,
+                "call   42ddc0 <__CHAR_getWorkInt>"
+              ],
+              [
+                4879093,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                4879097,
+                "mov    edx,0x1e2"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_DelGold",
+            "va": 4879117,
+            "window": [
+              [
+                4879093,
+                "mov    DWORD PTR [esp+0xc],eax"
+              ],
+              [
+                4879097,
+                "mov    edx,0x1e2"
+              ],
+              [
+                4879102,
+                "mov    DWORD PTR [esp+0x8],esi"
+              ],
+              [
+                4879106,
+                "mov    DWORD PTR [esp+0x4],edx"
+              ],
+              [
+                4879110,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4879117,
+                "call   434020 <__CHAR_DelGold>"
+              ],
+              [
+                4879122,
+                "mov    DWORD PTR [esp+0xc],edi"
+              ],
+              [
+                4879126,
+                "xor    eax,eax"
+              ]
+            ]
+          },
+          {
+            "target": "__CHAR_setWorkInt",
+            "va": 4879160,
+            "window": [
+              [
+                4879137,
+                "mov    DWORD PTR [esp+0x8],esi"
+              ],
+              [
+                4879141,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4879145,
+                "lea    edi,[ebp-0x3018]"
+              ],
+              [
+                4879151,
+                "xor    ebx,ebx"
+              ],
+              [
+                4879153,
+                "mov    DWORD PTR [esp],0x59db78"
+              ],
+              [
+                4879160,
+                "call   42de30 <__CHAR_setWorkInt>"
+              ],
+              [
+                4879165,
+                "mov    DWORD PTR [esp+0x8],edi"
+              ],
+              [
+                4879169,
+                "mov    DWORD PTR [esp+0x4],esi"
+              ]
+            ]
+          },
+          {
+            "target": "_NPC_Util_GetStrFromStrWithDelim",
+            "va": 4879279,
+            "window": [
+              [
+                4879258,
+                "mov    DWORD PTR [esp+0xc],edx"
+              ],
+              [
+                4879262,
+                "lea    esi,[ebp-0x3018]"
+              ],
+              [
+                4879268,
+                "mov    DWORD PTR [esp+0x8],ebx"
+              ],
+              [
+                4879272,
+                "mov    DWORD PTR [esp+0x4],eax"
+              ],
+              [
+                4879276,
+                "mov    DWORD PTR [esp],esi"
+              ],
+              [
+                4879279,
+                "call   48f3c0 <_NPC_Util_GetStrFromStrWithDelim>"
+              ],
+              [
+                4879284,
+                "test   eax,eax"
+              ],
+              [
+                4879286,
+                "je     4a6de3 <_NPC_WarpManWindowTalked+0x43>"
+              ]
+            ]
+          }
+        ],
+        "entry": 4877728,
+        "references": [
+          {
+            "keys": [
+              "TALKEVENT"
+            ],
+            "va": 4878207,
+            "window": [
+              [
+                4878186,
+                "mov    DWORD PTR [ebp-0x6418],ecx"
+              ],
+              [
+                4878192,
+                "test   eax,eax"
+              ],
+              [
+                4878194,
+                "mov    WORD PTR [ebp-0x6414],dx"
+              ],
+              [
+                4878201,
+                "js     4a6f96 <_NPC_WarpManWindowTalked+0x1f6>"
+              ],
+              [
+                4878203,
+                "mov    DWORD PTR [esp+0x8],eax"
+              ],
+              [
+                4878207,
+                "mov    ecx,0x59ddc0"
+              ],
+              [
+                4878212,
+                "lea    edx,[ebp-0x6418]"
+              ],
+              [
+                4878218,
+                "mov    DWORD PTR [esp+0x4],ecx"
+              ],
+              [
+                4878222,
+                "mov    DWORD PTR [esp],edx"
+              ]
+            ]
+          }
+        ],
+        "sha256": "2f3d849fdead2a1eb7236ffe1547d8f32d74e9696a8189f0aa35844e26cf122a"
+      }
+    },
+    "gold_executed": false,
+    "literals": {
+      "AddExp": [
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "990086887b1f2616de38a08512aabb6873e32ad4d72ed1e72f2e6f75db4ae529",
+          "string_va": 5630360,
+          "va": 5630365
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "25bd3801ef3b0f0b3037f03c6d7ae156da4accfa46e5b47119cadf484168ce4f",
+          "string_va": 5866713,
+          "va": 5866717
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "4f518643b59482043552f5541a6f6a4b7e3cf1097ac4b215989815d1be9d2a14",
+          "string_va": 5921240,
+          "va": 5921240
+        }
+      ],
+      "AddExps": [],
+      "AddGold": [
+        {
+          "case_exact": true,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "8d3d2b65df536e8e62f96ec68b5bb5f2ca0f1ff6d697edfcdcf1e8a2377702e7",
+          "string_va": 5911278,
+          "va": 5911278
+        }
+      ],
+      "DelItem": [
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "6052e1e2d9e84644dd640d8642ac2fad9df3bc41106e78e9c83c5bef65f5e9e7",
+          "string_va": 5626336,
+          "va": 5626336
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "e9c29037248283b71bbe2dad14f4b3cd045b515aca0da04eba7457acd8fea579",
+          "string_va": 5626384,
+          "va": 5626384
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "a8713215aeaf4953dabbbb2b8cebb5d3dd20d378b6349d8890ca16faeda18f6c",
+          "string_va": 5626432,
+          "va": 5626432
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "561457893428957b1a5bd733cdbe32a3d43adab3aec3666eca6a44de8ed831a1",
+          "string_va": 5626480,
+          "va": 5626480
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "4a0978b1634dbf0aed8681a0e15628aa57788ccd36a55c0de5edd95e46d5e0a6",
+          "string_va": 5626528,
+          "va": 5626528
+        },
+        {
+          "case_exact": false,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "7de59ff0062cca08fdcd7208552d977fd2d1c27a05ebba804d8b5d733f0cbc0e",
+          "string_va": 5866396,
+          "va": 5866396
+        },
+        {
+          "case_exact": true,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "061ce7577af0cc1756ed30bba42dc7d83093f38f7808ce6a21068c6e94eaf0ed",
+          "string_va": 5890113,
+          "va": 5890113
+        },
+        {
+          "case_exact": true,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "4778502957e7fd73272b9ec392739bf90d7c138f5b4dfaaf5971dbb88613835f",
+          "string_va": 5896374,
+          "va": 5896381
+        },
+        {
+          "case_exact": true,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "4778502957e7fd73272b9ec392739bf90d7c138f5b4dfaaf5971dbb88613835f",
+          "string_va": 5910691,
+          "va": 5910698
+        },
+        {
+          "case_exact": true,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "061ce7577af0cc1756ed30bba42dc7d83093f38f7808ce6a21068c6e94eaf0ed",
+          "string_va": 5911343,
+          "va": 5911343
+        },
+        {
+          "case_exact": true,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "4778502957e7fd73272b9ec392739bf90d7c138f5b4dfaaf5971dbb88613835f",
+          "string_va": 5921609,
+          "va": 5921616
+        }
+      ],
+      "DelPet": [
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "cbd5e015bb8f0036fd1846ffb759f20f8d856dd8386d9f579542b786fff82703",
+          "string_va": 5626576,
+          "va": 5626576
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "4ee3875e213700def25c5cfad568fb223b1bcced4b8421232cd562bde0f17e9b",
+          "string_va": 5626624,
+          "va": 5626624
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "c6968cfc30494093389436060097787ad4383e653814cbf035f9c7a32787947d",
+          "string_va": 5626672,
+          "va": 5626672
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "e1d7d33d06b8f43f6c33123ad20c858862e94f08256e3ac954139c414548476c",
+          "string_va": 5626720,
+          "va": 5626720
+        },
+        {
+          "case_exact": false,
+          "exact": false,
+          "section": ".data",
+          "string_sha256": "3eeb185f6554efcd78cf5643e235987126524854020f7e7035a1b2ca51aaa062",
+          "string_va": 5626768,
+          "va": 5626768
+        },
+        {
+          "case_exact": false,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "9ea24fe115b189ddc9a7f9498506b0fc6f140e49e938411220d6c7d5dcd6d838",
+          "string_va": 5866413,
+          "va": 5866413
+        },
+        {
+          "case_exact": true,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "49cb76b9f24b4e5bac8fd80739cc5045f976dce5cb115da4a2e35b9ce6e332ae",
+          "string_va": 5890385,
+          "va": 5890391
+        },
+        {
+          "case_exact": true,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "679fdf28e166d291fa9ca4867cd26e0089f566e6d391db7539fe787055df9f55",
+          "string_va": 5890654,
+          "va": 5890654
+        },
+        {
+          "case_exact": true,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "679fdf28e166d291fa9ca4867cd26e0089f566e6d391db7539fe787055df9f55",
+          "string_va": 5911366,
+          "va": 5911366
+        },
+        {
+          "case_exact": true,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "ac960da100a5dd8d81a8408d43243cf3b75499cc2cc9fcbffdc3550c206d84ba",
+          "string_va": 5911373,
+          "va": 5911376
+        }
+      ],
+      "NEWWARPMAN": [
+        {
+          "case_exact": true,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "87554b04e3fbf083d3f7e9de3fb46587746565a154a8f4891a84a83fcca4eac1",
+          "string_va": 5888877,
+          "va": 5888877
+        }
+      ],
+      "NOFREE": [
+        {
+          "case_exact": true,
+          "exact": true,
+          "section": ".rdata",
+          "string_sha256": "dfbf0d25f6ead4cf4571ca526259ddd2601191248e868ba97234507d12eeb883",
+          "string_va": 5889436,
+          "va": 5889436
+        }
+      ],
+      "TALKEVENT": [
+        {
+          "case_exact": true,
+          "exact": false,
+          "section": ".rdata",
+          "string_sha256": "4ff97c639b5f5ed37eeb631e7239b978635bd4ab34269b604b59b809092bb2e7",
+          "string_va": 5889472,
+          "va": 5889472
+        }
+      ]
+    },
+    "private": {
+      "level_alternatives": 116,
+      "native_branch_selection": false,
+      "pet_condition_executed": false,
+      "raw_source_published": false,
+      "reward_stages": 12,
+      "rewards_executed": false,
+      "save_modified": false,
+      "schema": "stoneage.quest.courier.literal-private-audit.r1",
+      "scripts": 4,
+      "sections": 28
+    },
+    "raw_source_published": false,
+    "save_modified": false,
+    "schema": "stoneage.quest.courier.action-frontier.r1"
+  }
+}
