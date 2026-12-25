@@ -1,0 +1,5 @@
+# 2026-12-25｜七VipShop最终参考资格候选
+
+基线 08b61d468fc363fad02b9ef04d038ed62c1b6b9f/tree 360a44682785311534532202da4231b4e099b339，#1309专项run51736276846/job159936550982通过，通用O11尚未完成，独立候选未合并。原13缺图源7图号alias/SPR全无；额外15均调色板，不重复查同一载体。此次复用#1228已验原create/模板/7独立参数与原图，明确原注册未证，实际4312基准registry，七坐标原seed、同格源、8邻格路由及角色初始碰撞门禁独立核验。角色未闭合不增加参考实体或交易；不使用后裔代码冒充原版。待CI；如#1309先合并则精确同步主线重新验收。下一步阶段收口与用户Windows验收缺口清单，任务仍锁定。
+
+首轮run51737110808/job159939214252在正式profile.rule_for_functionset("VipShop")触发KeyError；明确原profile不存在该条目，而非已有条目initial_overable=None。改为分别记录ROLE_RULE_ABSENT/ROLE_RULE_UNRESOLVED；缺规则仅按原qualification几何优先次序报告ROLE_NOT_CLOSED，不创建替代规则，不改变正式profile或碰撞；新增缺失、未闭合、意外闭合三反例。待新头CI。
