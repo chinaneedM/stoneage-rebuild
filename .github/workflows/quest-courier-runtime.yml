@@ -47,6 +47,26 @@ on:
       - 'research/recovered/STONEAGE-QUEST[0-3][0-9]-*.json'
       - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-*.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-25-MATERIALIZABLE-WORLD-WARP-GEOMETRY-R1.txt'
+      - 'research/recovered/STONEAGE-25-AMBIGUOUS-WARP-CREATE-ORDER-R1.txt'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-1067-*.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-FLOOR40-INGRESS-WARPMAN-*.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-FACING-PROBE-*.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-PRESERVED-CORRIDORS-*.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-103-CORRIDOR-*.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-5107-30607-*.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-30607-RETURN-*.json'
+      - 'research/recovered/STONEAGE-MAP-WORLD-TABLE-ONLY-*.json'
+      - 'tools/stoneage_server_static_map.py'
+      - 'tools/stoneage_map_collision_model.py'
+      - 'tools/stoneage_map_world_chatroom_approach.py'
+      - 'tools/stoneage_materializable_world_topology.py'
+      - 'tools/stoneage_ordered_runtime_world_topology.py'
+      - 'tools/stoneage_singleplayer_world.py'
+      - 'tools/stoneage_supplemental_world_manifest.py'
+      - 'tools/stoneage_versioned_world_manifest.py'
+      - 'tools/stoneage_world_map_library.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -86,7 +106,8 @@ jobs:
             tests.test_stoneage_quest_request_transfer tests.test_stoneage_quest_request_interlock \
             tests.test_stoneage_quest_request_routes tests.test_stoneage_quest_request_routes_lab \
             tests.test_stoneage_quest_request_entrance tests.test_stoneage_quest_request_origin \
-            tests.test_stoneage_quest_request_sequence tests.test_stoneage_quest_request_sequence_lab
+            tests.test_stoneage_quest_request_sequence tests.test_stoneage_quest_request_sequence_lab \
+            tests.test_stoneage_quest_request_access tests.test_stoneage_quest_request_walk tests.test_stoneage_quest_request_walk_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -108,3 +129,6 @@ jobs:
           python -m tools.stoneage_quest_request_routes_lab
           python -m tools.stoneage_quest_request_sequence
           python -m tools.stoneage_quest_request_sequence_lab
+          python -m tools.stoneage_quest_request_access
+          python -m tools.stoneage_quest_request_walk
+          python -m tools.stoneage_quest_request_walk_lab
