@@ -85,7 +85,7 @@ def compiled_scope(raw,functions):
     require(0<len(scopes)<=100,"unexpected compiled scope")
     return dict(literal_counts={k:len(v) for k,v in literals.items()},functions=scopes)
 
-def replay(raw,functions,cases):
+def replay(raw,functions,cases,*,field79_enabled=False):
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_PROT_READ,UC_PROT_EXEC,UC_PROT_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EDX,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP
     # Reuse the exact previous function identity and caller boundary proof.
@@ -144,8 +144,13 @@ def replay(raw,functions,cases):
         elif name=="_CHAR_getInt":
             require(a==PERSON,"unexpected actor identity")
             state["actor_fields"].append(b)
-            if b not in (4,8):stop("UNKNOWN_ACTOR_FIELD:"+str(b));return
-            result=state["level"] if b==8 else state["floor"]
+            if b==79 and field79_enabled:
+                # Synthetic differential input, not yet a runtime field binding.
+                result=state["field79"]
+            elif b in (4,8):
+                result=state["level"] if b==8 else state["floor"]
+            else:
+                stop("UNKNOWN_ACTOR_FIELD:"+str(b));return
         elif name=="__CHAR_setWorkInt":
             # Existing 10202 receipt records this synthetic work-state call
             # (slot 96) before the old selector's predicate-return boundary.
@@ -167,13 +172,17 @@ def replay(raw,functions,cases):
         uc.reg_write(UC_X86_REG_ESP,sp+4);uc.reg_write(UC_X86_REG_EIP,ret)
     cpu.hook_add(UC_HOOK_CODE,visit)
     outcomes=[]
-    for label,expr,level,items,floor in cases:
+    for case in cases:
+        require(len(case) in (5,6),"unexpected fixture shape")
+        label,expr,level,items,floor=case[:5]
+        field79=case[5] if len(case)==6 else 0
+        require(type(field79) is int and field79 in (0,1),"bounded field79 fixture")
         cpu.context_restore(saved);cpu.mem_write(SCRATCH,bytes(0x11000))
         cpu.mem_write(FRAME-0x3aa4,struct.pack("<I",NPC));cpu.mem_write(FRAME-0x3ab0,struct.pack("<I",FD))
         copy(BUF,b"FREE:"+expr+b"|MONEY:-1|",0x3000)
         for reg,value in ((UC_X86_REG_EDX,0x400),(UC_X86_REG_EDI,PERSON),(UC_X86_REG_EBP,FRAME),(UC_X86_REG_ESP,STACK)):
             cpu.reg_write(reg,value)
-        state.clear();state.update(free=expr,level=level,items=items,floor=floor,actor_fields=[],slots=[],work=[])
+        state.clear();state.update(free=expr,level=level,items=items,floor=floor,field79=field79,actor_fields=[],slots=[],work=[])
         cpu.emu_start(START,0,count=50000)
         require("boundary" in state,"predicate did not terminate")
         if state["boundary"]=="PREDICATE_RETURN":require(state["passed"] in (0,1),"invalid original predicate return")
@@ -202,7 +211,35 @@ def audit(exe,npc):
     require(len(cases)==116,"native fixture extent")
     outcomes=replay(raw,functions,cases)
     summary=Counter((x["boundary"],x["passed"]) for x in outcomes)
-    return dict(schema="stoneage.quest.courier.native-predicate-boundary.r1",compiled_scope=static,controls=observed,
+    # First reproduce the old boundary unchanged. Then vary the one new field.
+    require(summary==Counter({("UNKNOWN_ACTOR_FIELD:79",None):116}),"accepted unknown field frontier drift")
+    trans=[x for x in static["functions"] if x["symbol"]=="_NPC_ActionCheckTrans"]
+    require(len(trans)==1 and trans[0]["sha256"]=="e4df029bdf45ff7b5bdc7120d4ef337e68caced047e11f9e5341b7c21871026b"
+            and trans[0]["calls"]=={"_CHAR_getInt":1},"original CheckTrans fingerprint")
+    # The actual predicate uses FreeIfCheck, not necessarily CheckTrans itself.
+    # These exact controls distinguish TRANS from LV and other actor fields.
+    field_controls=[("TRANS_EQ0_F0",b"TRANS=0",1,{},10202,0),
+                    ("TRANS_EQ0_F1",b"TRANS=0",1,{},10202,1),
+                    ("TRANS_EQ1_F0",b"TRANS=1",1,{},10202,0),
+                    ("TRANS_EQ1_F1",b"TRANS=1",1,{},10202,1)]
+    field_observed=replay(raw,functions,field_controls,field79_enabled=True)
+    require([(x["boundary"],x["passed"]) for x in field_observed]==[
+        ("PREDICATE_RETURN",1),("PREDICATE_RETURN",0),("PREDICATE_RETURN",0),("PREDICATE_RETURN",1)],
+        "field79 differential controls failed: "+json.dumps(field_observed,sort_keys=True))
+    require(all(x["actor_fields"]==[79] for x in field_observed),"unexpected TRANS actor field")
+    varied=[]
+    for label,expr,level,bag,floor in cases:
+        varied.extend([(label+":F0",expr,level,bag,floor,0),(label+":F1",expr,level,bag,floor,1)])
+        if bag:
+            varied.append((label+":EMPTY",expr,level,{},floor,0))
+            varied.append((label+":WRONG",expr,level,{9:999999},floor,0))
+    measured=replay(raw,functions,varied,field79_enabled=True)
+    groups=Counter((x["label"].rsplit(":",1)[1],x["boundary"],x["passed"]) for x in measured)
+    require(len(measured)==384,"differential fixture extent")
+    return dict(schema="stoneage.quest.courier.native-predicate-boundary.r2",compiled_scope=static,controls=observed,
+                field79_controls=field_observed,differential_fixtures=len(measured),
+                differential_counts=[dict(variant=k[0],boundary=k[1],passed=k[2],count=v) for k,v in sorted(groups.items(),key=lambda x:str(x[0]))],
+                differential_examples=[next(x for x in measured if (x["label"].rsplit(":",1)[1],x["boundary"],x["passed"])==k) for k in groups],
                 fixtures=len(outcomes),boundary_counts=[dict(boundary=k[0],passed=k[1],count=v) for k,v in sorted(summary.items(),key=lambda x:str(x[0]))],
                 actor_fields=sorted({f for x in outcomes for f in x["actor_fields"]}),
                 examples=[next(x for x in outcomes if (x["boundary"],x["passed"])==k) for k in summary],
