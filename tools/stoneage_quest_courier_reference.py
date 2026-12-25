@@ -103,9 +103,12 @@ def tag(key):
     return "npc_quest_courier_"+hashlib.sha256(json.dumps(list(key),separators=(",",":")).encode()).hexdigest()[:32]
 
 def eligible(pack,key,position,visible):
-    from tools.stoneage_character_npc_text_reference import can_read
-    row=getattr(pack,"quest_references",{}).get(tuple(key))
-    if row is None or not pack.source_present(key) or not can_read(row,position,visible):return None
+    # Same adjacent-cell rule as the NPC text reference, without importing
+    # its image/GUI stack into the source-metadata gate.
+    key=tuple(key)
+    row=getattr(pack,"quest_references",{}).get(key)
+    if row is None or key not in visible or not pack.source_present(key):return None
+    if row["floor"]!=position.floor_id or max(abs(row["x"]-position.x),abs(row["y"]-position.y))!=1:return None
     return row
 
 def reference_text(row):
