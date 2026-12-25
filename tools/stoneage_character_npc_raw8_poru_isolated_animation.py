@@ -34,7 +34,11 @@ def choose(report):
 def audit(stack,pack,a,materials):
     import tkinter as tk
     prior,sources,pngs,meta=materials
-    r=choose(gate_audit(stack,pack,a))
+    # The gate audit binds and expands its pack. Use a separate pristine pack
+    # so the subsequent fixture never binds an already-expanded manifest.
+    gate_pack=NpcVisualPack(a.pack)
+    try:r=choose(gate_audit(stack,gate_pack,a))
+    finally:gate_pack.close()
     group,=[g for g in prior["rows"] if g["graphic"]==100406]
     frames=[]
     for row in group["frames"]:
