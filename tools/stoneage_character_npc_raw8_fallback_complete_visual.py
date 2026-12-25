@@ -24,8 +24,8 @@ def digest(b):return sha256(b).hexdigest()
 def terminal_ok(bitmap,row):
     return bitmap in PINS and row.get("candidate_pixels_verified") is True and row.get("render_status")=="bounded_terminal_zero" and tuple(row.get(k) for k in ("adrn_sha256","rd_sha256","indices_sha256","png_sha256"))==PINS[bitmap]
 
-def prepare(client,npc,adrn,real,palette,spr_index,spr):
-    prior=census(client,adrn,real,palette,spr_index,spr)
+def prepare(client,npc,adrn,real,palette,spr_index,spr,*,execute_selector=True):
+    prior=census(client,adrn,real,palette,spr_index,spr,execute_selector=execute_selector)
     packed=json.dumps(prior,sort_keys=True,separators=(",",":")).encode()
     require((len(packed),digest(packed))==(21680,CENSUS_SHA),"accepted full frame census identity")
     sources=source_rows(npc);_,bitmap_rows=index_adrn(Path(adrn).read_bytes(),set())

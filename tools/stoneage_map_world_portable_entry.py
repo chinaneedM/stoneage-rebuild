@@ -189,6 +189,9 @@ def main():
         if not getattr(sys,"frozen",False):raise ValueError("frozen application required")
         from tools.stoneage_character_npc_unified_reference import main as joint
         from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding
+        import faulthandler
+        faulthandler.enable()
+        print("NPC_JOINT: frozen entry",flush=True)
         del sys.argv[1]
         with portable_png_encoding():
             joint()

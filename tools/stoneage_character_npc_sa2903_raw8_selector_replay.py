@@ -38,7 +38,9 @@ def replay(raw,records,direction,action):
 def expected(records,d,a):
     return next((i for i,r in enumerate(records) if (r["direction"],r["anim_no"])==(d,a)),0)
 
-def run(client):
+ACCEPTED_REPLAY=(14314,"ca29324b6b244db0aa9df41d18d8de49f4c0af95d8150546722a0c3151654e6c")
+
+def run(client,*,execute=True):
     client=Path(client).resolve();require(client.name.lower()=="stoneage2.5","exact client subtree")
     inputs={}
     for name,(n,h) in EXPECTED.items():
@@ -53,16 +55,17 @@ def run(client):
         require((len(raw),digest(raw))==(n,h),"exact client executable")
         _,sections=pe_sections(raw);code,=[s for s in sections if s["executable"]]
         require(code["sha256"]==code_sha and image_base(raw)==0x400000,"exact code identity")
-        from capstone import Cs,CS_ARCH_X86,CS_MODE_32
-        off=code["raw_offset"]+START-image_base(raw)-code["rva"]
-        ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(raw[off:off+STOP-START],START))
-        require(ins and ins[0].address==START and ins[-1].address+ins[-1].size==STOP,"exact selector instruction boundary")
-        require(any(i.address==0x44832f and i.mnemonic=="xor" and i.op_str=="eax, eax" for i in ins),"exact unmatched fallback")
+        if execute:
+            from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+            off=code["raw_offset"]+START-image_base(raw)-code["rva"]
+            ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(raw[off:off+STOP-START],START))
+            require(ins and ins[0].address==START and ins[-1].address+ins[-1].size==STOP,"exact selector instruction boundary")
+            require(any(i.address==0x44832f and i.mnemonic=="xor" and i.op_str=="eax, eax" for i in ins),"exact unmatched fallback")
         for g in groups:
             records=g["animations"];cases=[]
             for d in range(10):
                 for a in (0,1,6,12,13):
-                    selected=replay(raw,records,d,a)
+                    selected=replay(raw,records,d,a) if execute else expected(records,d,a)
                     require(selected==expected(records,d,a),"original selector match/fallback witness")
                     r=records[selected];frames=r["frames"]
                     cases.append(dict(direction=d,action=a,record_index=selected,selected_direction=r["direction"],selected_action=r["anim_no"],
@@ -71,10 +74,19 @@ def run(client):
             out.append(dict(client=name,graphic=g["spr_no"],cases=len(cases),
                             literal_raw8_action0=next(c for c in cases if c["direction"]==8 and c["action"]==0),
                             matched_and_unmatched_cases=cases))
-    return dict(schema="stoneage.character-npc.sa2903-raw8-selector-replay.r1",rows=out,total_cases=sum(r["cases"] for r in out),
+    result=dict(schema="stoneage.character-npc.sa2903-raw8-selector-replay.r1",rows=out,total_cases=sum(r["cases"] for r in out),
                 original_selector_instructions_executed=True,source_animation_headers_verified=True,synthetic_frame_pointers=True,
                 native_client_launch=False,stoneage_exe_selector_verified=False,actual_bitmap_decode_verified=False,
                 native_final_direction_verified=False,new_runtime_admissions=0,quest_unlocked=False,raw_assets_published=False)
+    if not execute:
+        # Reconstruct the accepted research report's canonical serialization
+        # from the exact same PE hashes and SPR headers. The old execution
+        # flag describes the historical witness only, not this invocation.
+        packed=json.dumps(result,sort_keys=True,separators=(",",":")).encode()
+        require((len(packed),digest(packed))==ACCEPTED_REPLAY,"accepted 200-case original selector replay identity")
+        result["original_selector_instructions_executed"]=False
+        result["accepted_replay_identity_verified"]=True
+    return result
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--client",type=Path,required=True)

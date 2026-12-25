@@ -63,6 +63,7 @@ def main():
         proc=subprocess.run(command,cwd=work,capture_output=True,encoding="utf-8",errors="replace",timeout=2400)
         if proc.returncode:
             print(proc.stdout[-5000:],flush=True);print(proc.stderr[-8000:],file=sys.stderr,flush=True);proc.check_returncode()
+        print("\n".join(proc.stdout.strip().splitlines()[:-1]),flush=True)
         result=json.loads(proc.stdout.strip().splitlines()[-1]);combined=result["raw8_combined_reference"]
         assert result["actual_live_visuals"]==2017 and result["actual_canvas_registered_tags"]==1906
         assert result["actual_tk_function_windows"]==1313 and result["actual_birth_walk_save_round_trips"]==4
