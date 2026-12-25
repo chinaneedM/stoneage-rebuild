@@ -1,0 +1,3 @@
+# 2026-12-25｜两张原回退位图RD末尾透明像素证据核验
+
+#1294精确修复候选五CI通过run51718785938/job159880151517，合入 f1bbb611d458032a9e225db5227c010606701a2b/tree 16310c8717b6c2d33761a9d88cb26f944b9b6959；52帧38严格14held，仅82729/84257各7重复，16独立bitmap，唯一ADRN均在；报告21680/SHA456ddd70ffc6facffcff39c19b42d6a7974db295e9e221f5340fc9ad3088b417。已有独立rd_indices仅容许精确末尾C2透明run多1，render_bitmap标bounded_terminal_zero不等于strict。此次两图逐独立重放、原头/几何/末尾run/原严格异常/索引像素和PNG哈希；仅候选像素，无全局放宽、无原生解码或动画接入。待CI。
