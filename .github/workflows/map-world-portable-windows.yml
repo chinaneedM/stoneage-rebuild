@@ -265,7 +265,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Verify full NPC frozen metadata, selector libraries and save separation
-        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-desktop-entry-20261225'
+        if: github.event_name == 'pull_request' && (github.head_ref == 'agent/npc-full-desktop-entry-20261225' || github.head_ref == 'agent/npc-full-frozen-joint-runtime-20261225')
         shell: pwsh
         run: |
           python -m unittest tests.test_stoneage_map_world_npc_full_desktop tests.test_stoneage_character_npc_raw8_desktop_reference
@@ -273,7 +273,7 @@ jobs:
           $receipt=Join-Path $env:RUNNER_TEMP "npc-full-desktop-frozen-receipt.json"
           & "dist/StoneAgeMap/StoneAgeMap.exe" --npc-full-desktop-selftest $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['frozen'] and r['additional_derived_metadata_files']==26 and r['full_save_isolated'] and r['legacy_save_paths_unchanged'] and not r['actual_gameplay_verified']" $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['frozen'] and r['additional_derived_metadata_files']==30 and r['full_save_isolated'] and r['legacy_save_paths_unchanged'] and not r['actual_gameplay_verified']" $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Content $receipt
           if (-not (Test-Path "dist/StoneAgeMap/StartNPCFull.cmd")) { exit 1 }
