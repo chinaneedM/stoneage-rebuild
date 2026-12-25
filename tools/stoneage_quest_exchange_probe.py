@@ -66,6 +66,8 @@ def symbols(raw):
 
 
 class Probe:
+    native_functions = frozenset(FUNCTIONS)
+
     def __init__(self, raw, functions):
         from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_BLOCK, UC_PROT_READ, UC_PROT_WRITE, UC_PROT_EXEC
         from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_ESP, UC_X86_REG_EIP
@@ -80,11 +82,11 @@ class Probe:
                 cpu.mem_write(base + rva, raw[offset:offset+n])
         cpu.mem_map(RAM, SIZE, UC_PROT_READ | UC_PROT_WRITE)
         self.names = {f["va"]: f["symbol"] for f in functions}
-        self.entry = {f["symbol"]: f["va"] for f in functions if f["symbol"] in FUNCTIONS}
-        require(set(self.entry) == FUNCTIONS
-                and sum(f["symbol"] in FUNCTIONS for f in functions) == len(FUNCTIONS),
+        self.entry = {f["symbol"]: f["va"] for f in functions if f["symbol"] in self.native_functions}
+        require(set(self.entry) == self.native_functions
+                and sum(f["symbol"] in self.native_functions for f in functions) == len(self.native_functions),
                 "function inventory")
-        self.allowed = {pc for f in functions if f["symbol"] in FUNCTIONS for pc, _ in f["instructions"]}
+        self.allowed = {pc for f in functions if f["symbol"] in self.native_functions for pc, _ in f["instructions"]}
         self.saved = cpu.context_save()
         cpu.hook_add(UC_HOOK_BLOCK, self.visit)
 
@@ -223,13 +225,12 @@ class Probe:
         cpu.reg_write(self.sp, sp + 4)
         cpu.reg_write(self.ip, ret)
 
-    def run(self, script, bag, *, failure=None, accept=False):
+    def reset(self, script, bag, failure=None):
         cpu = self.cpu
-        require(failure in (None, "factory", "insert") and (accept or failure is None),
+        require(failure in (None, "factory", "insert"),
                 "invalid injection")
         require(all(0 <= slot < 20 and item > 0 and 0 <= field <= 15
                     for slot, (item, field) in bag.items()), "synthetic inventory domain")
-        cpu.context_restore(self.saved)
         cpu.mem_write(RAM, bytes(SIZE))
         self.items = {1000 + i: v for i, v in bag.items()}
         self.slots = {i: 1000 + i for i in bag}
@@ -242,14 +243,23 @@ class Probe:
         self.pending, self.breaks = {}, []
         self.results = {"_NPC_" + name: [] for name in
                         ("ExChangeManEventCheck", "ItemFullCheck", "EventFile", "EventDelItem", "EventAddItem")}
-        cpu.mem_write(STACK, struct.pack("<IIII", END, NPC, PERSON, 0 if accept else RAM + 128))
+
+    def invoke(self, entry, *args):
+        cpu = self.cpu
+        cpu.context_restore(self.saved)
+        cpu.mem_write(STACK, struct.pack("<" + "I" * (len(args) + 1), END, *args))
         cpu.reg_write(self.sp, STACK)
-        entry = "_NPC_AcceptDel" if accept else "_NPC_TypeCheck"
         cpu.emu_start(self.entry[entry], END, count=3000000)
         if self.boundary is None:
             require(cpu.reg_read(self.ip) == END, "incomplete CPU replay")
             self.boundary = "return"
         require(not self.pending, "unobserved helper return")
+
+    def run(self, script, bag, *, failure=None, accept=False):
+        require(accept or failure is None, "invalid injection")
+        self.reset(script, bag, failure)
+        entry = "_NPC_AcceptDel" if accept else "_NPC_TypeCheck"
+        self.invoke(entry, NPC, PERSON, 0 if accept else RAM + 128)
         return dict(read_counts=[len(self.reads[k]) for k in (0, 8)],
                     checked=self.checked, boundary=self.boundary, message=self.message,
                     returns={k[5:]: v for k, v in self.results.items() if v},
