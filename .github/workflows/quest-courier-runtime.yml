@@ -29,6 +29,7 @@ on:
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-INTERACTIONS-CI-20261223.json'
       - 'tools/stoneage_character_npc_generation_time_gate_replay.py'
       - 'tools/stoneage_npc_world_graph_probe.py'
+      - 'tools/stoneage_character_npc_world_census.py'
       - 'tools/stoneage_versioned_world_geometry_probe.py'
       - 'tools/stoneage_local_filesystem_persistence.py'
       - 'tools/stoneage_local_runtime_core.py'
@@ -107,7 +108,9 @@ jobs:
             tests.test_stoneage_quest_request_routes tests.test_stoneage_quest_request_routes_lab \
             tests.test_stoneage_quest_request_entrance tests.test_stoneage_quest_request_origin \
             tests.test_stoneage_quest_request_sequence tests.test_stoneage_quest_request_sequence_lab \
-            tests.test_stoneage_quest_request_access tests.test_stoneage_quest_request_walk tests.test_stoneage_quest_request_walk_lab
+            tests.test_stoneage_quest_request_access tests.test_stoneage_quest_request_walk tests.test_stoneage_quest_request_walk_lab \
+            tests.test_stoneage_quest_request_conditions tests.test_stoneage_quest_request_gate \
+            tests.test_stoneage_quest_request_levels tests.test_stoneage_quest_request_corridor
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -132,3 +135,7 @@ jobs:
           python -m tools.stoneage_quest_request_access
           python -m tools.stoneage_quest_request_walk
           python -m tools.stoneage_quest_request_walk_lab
+          python -m tools.stoneage_quest_request_conditions
+          python -m tools.stoneage_quest_request_gate
+          python -m tools.stoneage_quest_request_levels
+          python -m tools.stoneage_quest_request_corridor
