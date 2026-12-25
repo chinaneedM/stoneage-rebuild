@@ -152,52 +152,12 @@ jobs:
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
       - uses: actions/download-artifact@v4
         with:
-          name: npc-spawn-derived-qualification
-          run-id: 50990155039
+          name: npc-complete-reference-derived-inputs
+          run-id: 51743747466
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-spawn-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-graphics-derived-qualification
-          run-id: 50991174099
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-graphics-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-activity-function-derived
-          run-id: 51002776554
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-activity-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-generation-graphics-derived
-          run-id: 51301763215
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-generation-graphics-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-template-graphics-derived
-          run-id: 51321755779
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-template-graphics-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-template-placement-derived
-          run-id: 51328979251
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-template-seed-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-random-region-graphic-derived
-          run-id: 51618869547
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-random-region-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-direction-independent-appearance-derived
-          run-id: 51623841050
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-static-direction-accepted
+          path: ${{ runner.temp }}/npc-complete-derived
+      - name: Reopen exact accepted derived NPC inputs
+        run: python -m tools.stoneage_character_npc_ci_derived_inputs --source "$RUNNER_TEMP/npc-complete-derived" --target "$RUNNER_TEMP"
       - name: Verify unified source windows, live tags and temporary birth walks (no upload)
         run: |
           set -euo pipefail

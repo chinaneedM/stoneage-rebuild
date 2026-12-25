@@ -10,6 +10,7 @@ from tools.stoneage_map_world_expansion_desktop_metadata import desktop_runtime_
 from tools.stoneage_map_world_observation_metadata import observation_metadata
 from tools.stoneage_map_world_owner_provision import generation_metadata
 from tools.stoneage_map_world_portable_npc import metadata_files as npc_metadata_files
+from tools.stoneage_map_world_npc_full_desktop import metadata_files as full_npc_metadata_files
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
@@ -40,13 +41,14 @@ def main():
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
     expansion=desktop_runtime_metadata(ROOT)
-    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|npc_metadata_files()|{MANIFEST}):
+    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|npc_metadata_files()|full_npc_metadata_files()|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)
         assert raw==blob,"Windows checkout byte drift: "+name
         metadata[name]={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
         args.extend(["--add-data",name+":"+Path(name).parent.as_posix()])
+    args.extend(["--collect-all","capstone","--collect-all","unicorn"])
     args.append("tools/stoneage_map_world_portable_entry.py")
     PyInstaller.__main__.run(args)
     out=ROOT/"dist/StoneAgeMap"
@@ -64,6 +66,9 @@ def main():
     (out/"InstallFullMaps.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --provision-full-maps\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"InstallNPC.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"StartNPC.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --start-npc\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
+    (out/"InstallNPCFullVisuals.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc-full-visuals\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"InstallNPCReferenceMaterials.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc-reference-materials\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"StartNPCFull.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --start-npc-full\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
     assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 
