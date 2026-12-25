@@ -141,11 +141,13 @@ class ItemProbe(Probe):
         require(cpu.reg_read(self.ip) == END, "incomplete initialization")
         return cpu.reg_read(self.ax)
 
-    def measure(self, ids):
+    def measure(self, ids, *, array_size=24):
+        require(type(array_size) is int and array_size in (24, 25), "unreviewed item array")
+        self.registration_slots = []
         require(self.invoke(LOADER, RAM + 100) == 1 and self.hooks["_fseek"] == 1
                 and self.hooks["_fgets"] == 2 * (len(self.lines) + 1)
                 and self.hooks["_fclose"] == 1, "item read passes")
-        require(self.invoke(ARRAY, 24) == 1, "item array initialization")
+        require(self.invoke(ARRAY, array_size) == 1, "item array initialization")
         used, records = set(), []
         for item in ids:
             table = [self.invoke(TABLE, item, j) for j in FIELDS]
@@ -154,7 +156,8 @@ class ItemProbe(Probe):
                 self.roll, self.before = roll, None
                 slot = self.invoke(FACTORY, item)
                 self.roll = None
-                require(slot < 24 and slot not in used and self.before is not None, "registration")
+                self.registration_slots.append(slot)
+                require(slot < array_size and slot not in used and self.before is not None, "registration")
                 used.add(slot)
                 after = [self.invoke(READBACK, 0, 0, slot, j) for j in FIELDS]
                 trials.append([self.before, after])

@@ -1,0 +1,7300 @@
+{
+ "columns": [
+  "tag",
+  "scans",
+  "masks",
+  "stop",
+  "declined",
+  "deletion_flags",
+  "cleared",
+  "requested",
+  "inserted",
+  "grant",
+  "outer",
+  "post"
+ ],
+ "items": {
+  "actor_inventory": false,
+  "array_checks": [
+   {
+    "complete": false,
+    "returned": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     1,
+     4294967295
+    ],
+    "size": 24
+   },
+   {
+    "complete": true,
+    "records_sha256": "f0512548993b3a001b54d756beab8dfcb2b09b7b3e15a67e5f3b567271f32139",
+    "returned": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     1
+    ],
+    "size": 25
+   }
+  ],
+  "batches": [
+   [
+    1264,
+    1982,
+    1983,
+    1984,
+    2414,
+    2463,
+    2464,
+    2503,
+    2504,
+    2506
+   ],
+   [
+    2446,
+    2449
+   ]
+  ],
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "fields": [
+   0,
+   8,
+   9
+  ],
+  "fresh_array_per_batch": true,
+  "full_table_loaded": false,
+  "item_callbacks_bound": false,
+  "itemset_sha256": "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688",
+  "legal_stack_limit_verified": false,
+  "originals": [
+   [
+    1264,
+    [
+     1264,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       1264,
+       1,
+       0
+      ],
+      [
+       1264,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       1264,
+       1,
+       0
+      ],
+      [
+       1264,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    1982,
+    [
+     1982,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       1982,
+       1,
+       0
+      ],
+      [
+       1982,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       1982,
+       1,
+       0
+      ],
+      [
+       1982,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    1983,
+    [
+     1983,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       1983,
+       1,
+       0
+      ],
+      [
+       1983,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       1983,
+       1,
+       0
+      ],
+      [
+       1983,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    1984,
+    [
+     1984,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       1984,
+       1,
+       0
+      ],
+      [
+       1984,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       1984,
+       1,
+       0
+      ],
+      [
+       1984,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2414,
+    [
+     2414,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2414,
+       1,
+       0
+      ],
+      [
+       2414,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2414,
+       1,
+       0
+      ],
+      [
+       2414,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2463,
+    [
+     2463,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2463,
+       1,
+       0
+      ],
+      [
+       2463,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2463,
+       1,
+       0
+      ],
+      [
+       2463,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2464,
+    [
+     2464,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2464,
+       1,
+       0
+      ],
+      [
+       2464,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2464,
+       1,
+       0
+      ],
+      [
+       2464,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2503,
+    [
+     2503,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2503,
+       1,
+       0
+      ],
+      [
+       2503,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2503,
+       1,
+       0
+      ],
+      [
+       2503,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2504,
+    [
+     2504,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2504,
+       1,
+       0
+      ],
+      [
+       2504,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2504,
+       1,
+       0
+      ],
+      [
+       2504,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2506,
+    [
+     2506,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2506,
+       1,
+       0
+      ],
+      [
+       2506,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2506,
+       1,
+       0
+      ],
+      [
+       2506,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2446,
+    [
+     2446,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2446,
+       1,
+       0
+      ],
+      [
+       2446,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2446,
+       1,
+       0
+      ],
+      [
+       2446,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2449,
+    [
+     2449,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2449,
+       1,
+       0
+      ],
+      [
+       2449,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2449,
+       1,
+       0
+      ],
+      [
+       2449,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  ],
+  "previous_blob": "a6ff4eac7a46b3353953d50b690956581073e43a",
+  "random_stubs": [
+   0,
+   32767
+  ],
+  "row": [
+   "id",
+   "table",
+   "trials"
+  ],
+  "schema": "stoneage.quest.exchange.handoff.items.r1",
+  "trial": [
+   "before_registration",
+   "registered_readback"
+  ]
+ },
+ "limits": {
+  "completion": false,
+  "downstream_replay": false,
+  "live_presence": false,
+  "native_flags": false,
+  "native_inventory": false,
+  "player_write": false,
+  "route": false
+ },
+ "links": [
+  {
+   "count": 10,
+   "downstream": [
+    "downstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [],
+    [
+     1264
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ],
+     [
+      6,
+      1264
+     ]
+    ]
+   ],
+   "reopen": 0,
+   "sha256": "afef66359504cf679efe61da59577b130384e8caa3555b78662f531eb4f8c173",
+   "upstream": [
+    "upstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ]
+    ]
+   ]
+  },
+  {
+   "count": 11,
+   "downstream": [
+    "downstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [],
+    [
+     1264
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ],
+     [
+      6,
+      1264
+     ]
+    ]
+   ],
+   "reopen": 0,
+   "sha256": "c54f8f0a83de90ffc6eedd0125127f0418572d86a37dbaaa57269fc3af675319",
+   "upstream": [
+    "upstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ]
+    ]
+   ]
+  },
+  {
+   "count": 12,
+   "downstream": [
+    "downstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [],
+    [
+     1264
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ],
+     [
+      6,
+      1264
+     ]
+    ]
+   ],
+   "reopen": 0,
+   "sha256": "b72c2a49a7049a257967109859af5bf4d96fd341d51eb5d8c865c8cb1ada5931",
+   "upstream": [
+    "upstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ]
+    ]
+   ]
+  },
+  {
+   "count": 13,
+   "downstream": [
+    "downstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [],
+    [
+     1264
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ],
+     [
+      6,
+      1264
+     ]
+    ]
+   ],
+   "reopen": 0,
+   "sha256": "5c6f85d7b78c1504d90dce2abbf4a574b1a8b658bc0c316eba4e315dc1244b1f",
+   "upstream": [
+    "upstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ]
+    ]
+   ]
+  },
+  {
+   "count": 14,
+   "downstream": [
+    "downstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [],
+    [
+     1264
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ],
+     [
+      6,
+      1264
+     ]
+    ]
+   ],
+   "reopen": 0,
+   "sha256": "67587f45e89b928e6e6612377271da6027daef8d32a74cdd553292f54f5dca11",
+   "upstream": [
+    "upstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ]
+    ]
+   ]
+  },
+  {
+   "count": 15,
+   "downstream": [
+    "downstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [],
+    [
+     1264
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ],
+     [
+      6,
+      1264
+     ]
+    ]
+   ],
+   "reopen": 0,
+   "sha256": "965f3c2f49ed5d5f63d08268227be04cbf4ff33c4ee6c53475a63a83cb5dfc6a",
+   "upstream": [
+    "upstream",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     0
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2449
+     ]
+    ]
+   ]
+  }
+ ],
+ "schema": "stoneage.quest.exchange.handoff.r1",
+ "sources": {
+  "carrier_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "item_rows": [
+   {
+    "id": 1264,
+    "image": 24208,
+    "role": "target",
+    "sha256": "a040de887b0451a22130c291ac15a5a9685c004c7811520b0aca56f7db67d0a2"
+   },
+   {
+    "id": 1982,
+    "image": 22265,
+    "role": "target",
+    "sha256": "acd5eacfeeb8710da688eb01398988e0deac350e7b69c32561e19a970e8a5daa"
+   },
+   {
+    "id": 1983,
+    "image": 23024,
+    "role": "target",
+    "sha256": "d65d98149a7c6a924e017a35bfa43c2f97de765a79ee4a371d681abf99d7c3d5"
+   },
+   {
+    "id": 1984,
+    "image": 22410,
+    "role": "target",
+    "sha256": "a5e18365671684c7a0f3947ccc5a2886dc45128faec01640f6d6b59a42dfda9e"
+   },
+   {
+    "id": 2401,
+    "image": 23030,
+    "role": "earlier_message",
+    "sha256": "1ef42e337e5cfe26b566ede23ceb96ca7de70c7387bc8ea658d573516da6be49"
+   },
+   {
+    "id": 2414,
+    "image": 24130,
+    "role": "target",
+    "sha256": "4618977dbec344a77f7a307dc996d2f1774bef4967b0c345910d5f0fd498eb96"
+   },
+   {
+    "id": 2446,
+    "image": 24108,
+    "role": "upstream_input",
+    "sha256": "667a8ad521e5361c69dce823613821aa3aaeb6a77ebd51e5a214450be0cb1027"
+   },
+   {
+    "id": 2449,
+    "image": 24189,
+    "role": "target",
+    "sha256": "fd7552f33715de5e9aa9d98b3dd16e38c118efb4fb5ef64a127965a385165caa"
+   },
+   {
+    "id": 2463,
+    "image": 23010,
+    "role": "target",
+    "sha256": "fdbdc8a0b3b14bb9fad8b2b3f4d131d7900c075cf17952fba3c81a83ae138584"
+   },
+   {
+    "id": 2464,
+    "image": 23010,
+    "role": "target",
+    "sha256": "a756adabb0399c985c6b258db7e7ec01c24b25d7afd6b8fb0da303ea523ca0b8"
+   },
+   {
+    "id": 2503,
+    "image": 24119,
+    "role": "target",
+    "sha256": "dd8aabc892463831040fafcbcd8fbf07d544fbaa2d1cf5ec9bcec7ba4e37c334"
+   },
+   {
+    "id": 2504,
+    "image": 24118,
+    "role": "target",
+    "sha256": "e0bae3a6ca43300da8c51bd106594b8226adcbcfc9c7d1504539f81a3e6cad21"
+   },
+   {
+    "id": 2506,
+    "image": 24122,
+    "role": "target",
+    "sha256": "1a7dec083164cecda53a9622043cdf2cd0ce0355edae13d38fcf9681cdfa8afe"
+   }
+  ],
+  "itemset_sha256": "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688",
+  "limits": {
+   "condition_only_retention_verified": false,
+   "live_presence_verified": false,
+   "native_chain_verified": false,
+   "production_write": false,
+   "route_verified": false,
+   "target_windows_in_prior_receipt": false
+  },
+  "prior_blob": "fc8465c351ead5bd136c7268e22025d6d13e13f2",
+  "q28_pairs": [
+   {
+    "downstream_key": [
+     "sainasu/event/nevent02.create",
+     0
+    ],
+    "downstream_xy": [
+     15,
+     14
+    ],
+    "floor": 3305,
+    "upstream_key": [
+     "sainasu/event/nevent02.create",
+     1
+    ],
+    "upstream_xy": [
+     12,
+     14
+    ]
+   },
+   {
+    "downstream_key": [
+     "sainasu/event/nevent02.create",
+     2
+    ],
+    "downstream_xy": [
+     12,
+     18
+    ],
+    "floor": 3105,
+    "upstream_key": [
+     "sainasu/event/nevent02.create",
+     3
+    ],
+    "upstream_xy": [
+     14,
+     15
+    ]
+   }
+  ],
+  "schema": "stoneage.quest.exchange.handoff-sources.r1",
+  "sections": [
+   {
+    "condition_only": [
+     2414
+    ],
+    "context": {
+     "earlier_message_items": [],
+     "later_accept_ordinals": [
+      4
+     ],
+     "later_flag_writes": [
+      4
+     ],
+     "later_grants": [],
+     "missing_event_numbers": [],
+     "type_sections": 13
+    },
+    "credit": [
+     2506,
+     1
+    ],
+    "debit": [
+     [
+      2503,
+      1
+     ],
+     [
+      2504,
+      1
+     ]
+    ],
+    "level_gt": null,
+    "ordinal": 0,
+    "path": "giiru/event/garunaev3",
+    "predicate_order": [
+     2503,
+     2504,
+     2414
+    ],
+    "report": "11",
+    "required": [
+     [
+      2414,
+      1
+     ],
+     [
+      2503,
+      1
+     ],
+     [
+      2504,
+      1
+     ]
+    ],
+    "script_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+    "section_sha256": "6cd41cbaae27b667506c11e56491de85d57b0aeb6e3b5db47778ca856bd49312",
+    "sites": [
+     {
+      "block_sha256": "24fe33973fc4475c1c6b05945097b6a5b866efb5b02f7ec21a00d6dc82daceb2",
+      "direction": 6,
+      "file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+      "floor": 31205,
+      "graphic": 100250,
+      "key": [
+       "giiru/event/garunaev1.create",
+       2
+      ],
+      "population_cap": 1,
+      "time": 0,
+      "x": 12,
+      "y": 11
+     }
+    ],
+    "source_credit_quantity": null
+   },
+   {
+    "condition_only": [
+     2414
+    ],
+    "context": {
+     "earlier_message_items": [],
+     "later_accept_ordinals": [
+      6
+     ],
+     "later_flag_writes": [
+      6
+     ],
+     "later_grants": [
+      4
+     ],
+     "missing_event_numbers": [
+      3
+     ],
+     "type_sections": 15
+    },
+    "credit": [
+     2506,
+     1
+    ],
+    "debit": [
+     [
+      2503,
+      1
+     ],
+     [
+      2504,
+      1
+     ]
+    ],
+    "level_gt": null,
+    "ordinal": 0,
+    "path": "giiru/event/garunaev6",
+    "predicate_order": [
+     2503,
+     2504,
+     2414
+    ],
+    "report": "11",
+    "required": [
+     [
+      2414,
+      1
+     ],
+     [
+      2503,
+      1
+     ],
+     [
+      2504,
+      1
+     ]
+    ],
+    "script_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+    "section_sha256": "e6004a21b9b086f097efb0cd84506e95e7c6e80929075f819f4d5151dde7a7ee",
+    "sites": [
+     {
+      "block_sha256": "0f42a7d77ae0ad605f72e1fb82f2d07f3cc3b5a88dfdc7b1c9548cb9d46ea6e6",
+      "direction": 6,
+      "file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+      "floor": 31205,
+      "graphic": 100252,
+      "key": [
+       "giiru/event/garunaev1.create",
+       5
+      ],
+      "population_cap": 1,
+      "time": 0,
+      "x": 12,
+      "y": 12
+     }
+    ],
+    "source_credit_quantity": null
+   },
+   {
+    "condition_only": [],
+    "context": {
+     "earlier_message_items": [
+      [
+       2464
+      ]
+     ],
+     "later_accept_ordinals": [],
+     "later_flag_writes": [],
+     "later_grants": [],
+     "missing_event_numbers": [],
+     "type_sections": 2
+    },
+    "credit": [
+     2464,
+     1
+    ],
+    "debit": [
+     [
+      2463,
+      1
+     ]
+    ],
+    "level_gt": null,
+    "ordinal": 1,
+    "path": "jaruga/event/20501ev2",
+    "predicate_order": [
+     2463
+    ],
+    "report": "16",
+    "required": [
+     [
+      2463,
+      1
+     ]
+    ],
+    "script_sha256": "bc50fb7bca84b764b180e39a2109c7c3d85aa8ae05d64d84531f6714c74dd994",
+    "section_sha256": "b141263b8928ab602e4b485427eff3c4874bfb29582636f1063ddcf2f5044b0e",
+    "sites": [
+     {
+      "block_sha256": "5aa569c65534e8dd17edecf748f2db36eeddf802a656afbbd31cec7f33584d26",
+      "direction": 6,
+      "file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+      "floor": 20507,
+      "graphic": 16207,
+      "key": [
+       "jaruga/event/20501ev.create",
+       1
+      ],
+      "population_cap": 1,
+      "time": 0,
+      "x": 32,
+      "y": 29
+     }
+    ],
+    "source_credit_quantity": 1
+   },
+   {
+    "condition_only": [
+     1982
+    ],
+    "context": {
+     "earlier_message_items": [
+      [
+       2401
+      ],
+      [
+       1984
+      ]
+     ],
+     "later_accept_ordinals": [
+      3
+     ],
+     "later_flag_writes": [],
+     "later_grants": [
+      3
+     ],
+     "missing_event_numbers": [],
+     "type_sections": 4
+    },
+    "credit": [
+     1984,
+     1
+    ],
+    "debit": [
+     [
+      1983,
+      1
+     ]
+    ],
+    "level_gt": 0,
+    "ordinal": 2,
+    "path": "jaruga/event/event01_2",
+    "predicate_order": [
+     1983,
+     1982
+    ],
+    "report": "28",
+    "required": [
+     [
+      1982,
+      1
+     ],
+     [
+      1983,
+      1
+     ]
+    ],
+    "script_sha256": "a174c20ddfb90c327255058dbc4f73090593180cc05139c3a06cecbacad0d7c0",
+    "section_sha256": "8160f6ec14ae2a61d2ef483076dd00f98a04563602235dd58b5ffa6ec0059ddf",
+    "sites": [
+     {
+      "block_sha256": "c10111a52bfedd0b11afa0835f4b22a65f81144306f0521398be061141cff7de",
+      "direction": 6,
+      "file_sha256": "ef033da9cd7a7f51a89cdac065dddb64deed9ca01c39a17953cb21de76b80737",
+      "floor": 20105,
+      "graphic": 16024,
+      "key": [
+       "jaruga/event/event.create",
+       1
+      ],
+      "population_cap": 1,
+      "time": 0,
+      "x": 16,
+      "y": 20
+     }
+    ],
+    "source_credit_quantity": null
+   },
+   {
+    "condition_only": [],
+    "context": {
+     "earlier_message_items": [],
+     "later_accept_ordinals": [],
+     "later_flag_writes": [],
+     "later_grants": [],
+     "missing_event_numbers": [],
+     "type_sections": 2
+    },
+    "credit": [
+     1264,
+     1
+    ],
+    "debit": [
+     [
+      2449,
+      1
+     ]
+    ],
+    "level_gt": 0,
+    "ordinal": 0,
+    "path": "sainasu/event/nevent02_3",
+    "predicate_order": [
+     2449
+    ],
+    "report": "28",
+    "required": [
+     [
+      2449,
+      1
+     ]
+    ],
+    "script_sha256": "c90ce74c2beff952a8c73849c8e2543bc33054443858b4469418ca7ab068bdf5",
+    "section_sha256": "77b87587dcc24d841bcc2278a8b7a03bfe7fcaa6f835b47a42edcc1118a9c910",
+    "sites": [
+     {
+      "block_sha256": "9d5f06811db94f342907ed23ccdd29cf99cd10fd1d22f7f6209726a7523fe802",
+      "direction": 6,
+      "file_sha256": "7ada47a84e3b7390e5056c726062f439ce2466e72bd476abd604bcd9f33a6f50",
+      "floor": 3305,
+      "graphic": 16016,
+      "key": [
+       "sainasu/event/nevent02.create",
+       0
+      ],
+      "population_cap": 1,
+      "time": 0,
+      "x": 15,
+      "y": 14
+     },
+     {
+      "block_sha256": "d06f1ab1ebf4af4a75ac1208ab688cbdd6418ceddf43541192e278d1c1fd7d0d",
+      "direction": 6,
+      "file_sha256": "7ada47a84e3b7390e5056c726062f439ce2466e72bd476abd604bcd9f33a6f50",
+      "floor": 3105,
+      "graphic": 16017,
+      "key": [
+       "sainasu/event/nevent02.create",
+       2
+      ],
+      "population_cap": 1,
+      "time": 0,
+      "x": 12,
+      "y": 18
+     }
+    ],
+    "source_credit_quantity": null
+   }
+  ],
+  "upstream": {
+   "input_id": 2446,
+   "observed_counts": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "observed_credit": [
+    2449,
+    1
+   ],
+   "ordinal": 0,
+   "path": "sainasu/event/nevent02_2",
+   "script_sha256": "7626e4c433f063979115bcb297f2587c7eadaa2826a15a2891bb8a9ce2c2a38a",
+   "section_sha256": "13cdbd0463ac60a1b1b8dd94a5f312a4e4ae7869b72200db59a682a130dcfe80",
+   "sites": [
+    {
+     "block_sha256": "5bcfb0cd45c73c09a49925a4a384e9fd8e556f025dc117c40922e4e0204648d7",
+     "direction": 4,
+     "file_sha256": "7ada47a84e3b7390e5056c726062f439ce2466e72bd476abd604bcd9f33a6f50",
+     "floor": 3305,
+     "graphic": 16215,
+     "key": [
+      "sainasu/event/nevent02.create",
+      1
+     ],
+     "population_cap": 1,
+     "time": 0,
+     "x": 12,
+     "y": 14
+    },
+    {
+     "block_sha256": "280d98617ed0d61193018198ebe5288bc1031e00e2ffa1344c5b3132bfa1f147",
+     "direction": 4,
+     "file_sha256": "7ada47a84e3b7390e5056c726062f439ce2466e72bd476abd604bcd9f33a6f50",
+     "floor": 3105,
+     "graphic": 16057,
+     "key": [
+      "sainasu/event/nevent02.create",
+      3
+     ],
+     "population_cap": 1,
+     "time": 0,
+     "x": 14,
+     "y": 15
+    }
+   ]
+  }
+ },
+ "summary": {
+  "cleared": 0,
+  "configurations": 6,
+  "controls": 5,
+  "decline_forks": 81,
+  "failed_grant_with_outer_one": 15,
+  "inherited": 6,
+  "inserted": 37,
+  "original": 104,
+  "overlay": {
+   "changes": [
+    {
+     "decision": "debit_conflict",
+     "ordinal": 0,
+     "path": "giiru/event/garunaev3",
+     "sites": [
+      [
+       "giiru/event/garunaev1.create",
+       2
+      ]
+     ]
+    },
+    {
+     "decision": "debit_conflict",
+     "ordinal": 0,
+     "path": "giiru/event/garunaev6",
+     "sites": [
+      [
+       "giiru/event/garunaev1.create",
+       5
+      ]
+     ]
+    },
+    {
+     "decision": "debit_conflict",
+     "ordinal": 1,
+     "path": "jaruga/event/20501ev2",
+     "sites": [
+      [
+       "jaruga/event/20501ev.create",
+       1
+      ]
+     ]
+    },
+    {
+     "decision": "debit_conflict",
+     "ordinal": 2,
+     "path": "jaruga/event/event01_2",
+     "sites": [
+      [
+       "jaruga/event/event.create",
+       1
+      ]
+     ]
+    },
+    {
+     "decision": "debit_conflict",
+     "ordinal": 0,
+     "path": "sainasu/event/nevent02_3",
+     "sites": [
+      [
+       "sainasu/event/nevent02.create",
+       0
+      ],
+      [
+       "sainasu/event/nevent02.create",
+       2
+      ]
+     ]
+    }
+   ],
+   "counts": {
+    "ack_only": 3,
+    "debit_conflict": 18,
+    "no_accept": 1,
+    "no_window_evidence": 24,
+    "observed_bag_only": 5
+   }
+  },
+  "reloads": 12,
+  "removed_before_response": 26,
+  "requests": 52
+ },
+ "windows": [
+  {
+   "baseline": {
+    "decline": {
+     "before_add": null,
+     "checks": [],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": null,
+     "inserted": [],
+     "modes": [],
+     "requested": [],
+     "response": 8,
+     "retired": [],
+     "returns": {},
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      202
+     ],
+     "zero_flags": 0
+    },
+    "phases": [
+     {
+      "before_add": null,
+      "checks": [
+       0,
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": [
+       0,
+       32,
+       235
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        6
+       ]
+      ],
+      "requested": [],
+      "response": null,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        1,
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       201
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": null,
+      "checks": [],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 2,
+      "header": [
+       0,
+       12,
+       235
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        66
+       ]
+      ],
+      "requested": [],
+      "response": 32,
+      "retired": [],
+      "returns": {},
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       202
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": null,
+      "checks": [
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 1,
+      "header": [
+       0,
+       1,
+       430
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        81
+       ]
+      ],
+      "requested": [],
+      "response": 4,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       0
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": 0,
+      "checks": [
+       0,
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [
+       0
+      ],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": null,
+      "inserted": [
+       8
+      ],
+      "modes": [
+       [
+        "MsgDisp",
+        8
+       ],
+       [
+        "AcceptDel",
+        0
+       ]
+      ],
+      "requested": [
+       2506
+      ],
+      "response": 1,
+      "retired": [],
+      "returns": {
+       "AcceptDel": [
+        1
+       ],
+       "EventAddItem": [
+        1
+       ],
+       "EventDelItem": [
+        1
+       ],
+       "EventFile": [
+        1
+       ],
+       "ExChangeManEventCheck": [
+        1,
+        1
+       ],
+       "ItemFullCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       201
+      ],
+      "zero_flags": 0
+     }
+    ],
+    "post": [
+     [
+      5,
+      2414
+     ],
+     [
+      6,
+      2503
+     ],
+     [
+      7,
+      2504
+     ],
+     [
+      8,
+      2506
+     ]
+    ],
+    "reopen": {
+     "before_add": null,
+     "checks": [
+      0,
+      0
+     ],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": [
+      0,
+      32,
+      235
+     ],
+     "inserted": [],
+     "modes": [
+      [
+       "MsgDisp",
+       6
+      ]
+     ],
+     "requested": [],
+     "response": null,
+     "retired": [],
+     "returns": {
+      "ExChangeManEventCheck": [
+       1,
+       1
+      ]
+     },
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      201
+     ],
+     "zero_flags": 0
+    }
+   },
+   "break_control": [
+    "control",
+    [
+     0,
+     null,
+     0,
+     0
+    ],
+    [
+     32,
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     1
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     2506
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2414
+     ],
+     [
+      6,
+      2506
+     ]
+    ]
+   ],
+   "control_sha256": "bb527b4b3e07492e985775c32357d549d3d242e169b687602aace11e33ec6739",
+   "ordinal": 0,
+   "original": [
+    [
+     "arrive-2506",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "baseline",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "capacity-14",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      19
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2414
+      ],
+      [
+       9,
+       2503
+      ],
+      [
+       10,
+       2504
+      ],
+      [
+       11,
+       2414
+      ],
+      [
+       12,
+       2503
+      ],
+      [
+       13,
+       2504
+      ],
+      [
+       14,
+       2414
+      ],
+      [
+       15,
+       2503
+      ],
+      [
+       16,
+       2504
+      ],
+      [
+       17,
+       2414
+      ],
+      [
+       18,
+       2503
+      ],
+      [
+       19,
+       2506
+      ]
+     ]
+    ],
+    [
+     "capacity-15",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2414
+      ],
+      [
+       9,
+       2503
+      ],
+      [
+       10,
+       2504
+      ],
+      [
+       11,
+       2414
+      ],
+      [
+       12,
+       2503
+      ],
+      [
+       13,
+       2504
+      ],
+      [
+       14,
+       2414
+      ],
+      [
+       15,
+       2503
+      ],
+      [
+       16,
+       2504
+      ],
+      [
+       17,
+       2414
+      ],
+      [
+       18,
+       2503
+      ],
+      [
+       19,
+       2504
+      ]
+     ]
+    ],
+    [
+     "duplicate-2414",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2414
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "duplicate-2503",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2503
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "duplicate-2504",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2504
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "factory",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "insert",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "order-1",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2504
+      ],
+      [
+       7,
+       2503
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-2",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2503
+      ],
+      [
+       6,
+       2414
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-3",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2503
+      ],
+      [
+       6,
+       2504
+      ],
+      [
+       7,
+       2414
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-4",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2504
+      ],
+      [
+       6,
+       2414
+      ],
+      [
+       7,
+       2503
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-5",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2504
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2414
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "present-2506",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "remove-2414-at-1",
+     [
+      0,
+      null,
+      0,
+      1
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2414-at-32",
+     [
+      0,
+      null,
+      1,
+      1
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2414-at-4",
+     [
+      0,
+      null,
+      1,
+      1
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2503-at-1",
+     [
+      0,
+      null,
+      0,
+      12
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2503-at-32",
+     [
+      0,
+      null,
+      12,
+      12
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2503-at-4",
+     [
+      0,
+      null,
+      12,
+      12
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2504-at-1",
+     [
+      0,
+      null,
+      0,
+      12
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "remove-2504-at-32",
+     [
+      0,
+      null,
+      12,
+      12
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "remove-2504-at-4",
+     [
+      0,
+      null,
+      12,
+      12
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "subset-0-0",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ],
+    [
+     "subset-1-0",
+     [
+      12,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ]
+     ]
+    ],
+    [
+     "subset-1-1",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2503
+      ]
+     ]
+    ],
+    [
+     "subset-1-2",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2504
+      ]
+     ]
+    ],
+    [
+     "subset-2-0",
+     [
+      12,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "subset-2-1",
+     [
+      12,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2504
+      ]
+     ]
+    ],
+    [
+     "subset-2-2",
+     [
+      1,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2503
+      ],
+      [
+       6,
+       2504
+      ]
+     ]
+    ]
+   ],
+   "original_sha256": "a8e88a8bd118fdbb26317472ebb4ee26bfff9e3dfe1e7312eb314845fbe3037b",
+   "path": "giiru/event/garunaev3",
+   "section_sha256": "6cd41cbaae27b667506c11e56491de85d57b0aeb6e3b5db47778ca856bd49312",
+   "zeroed_flag_queries": [
+    [
+     "EventCheckFlg",
+     23
+    ],
+    [
+     "EventCheckFlg",
+     24
+    ],
+    [
+     "EventCheckFlg",
+     25
+    ],
+    [
+     "EventCheckFlg",
+     26
+    ],
+    [
+     "NowEventCheckFlg",
+     23
+    ],
+    [
+     "NowEventCheckFlg",
+     24
+    ]
+   ]
+  },
+  {
+   "baseline": {
+    "decline": {
+     "before_add": null,
+     "checks": [],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": null,
+     "inserted": [],
+     "modes": [],
+     "requested": [],
+     "response": 8,
+     "retired": [],
+     "returns": {},
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      202
+     ],
+     "zero_flags": 0
+    },
+    "phases": [
+     {
+      "before_add": null,
+      "checks": [
+       0,
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": [
+       0,
+       32,
+       235
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        6
+       ]
+      ],
+      "requested": [],
+      "response": null,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        1,
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       201
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": null,
+      "checks": [],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 2,
+      "header": [
+       0,
+       12,
+       235
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        66
+       ]
+      ],
+      "requested": [],
+      "response": 32,
+      "retired": [],
+      "returns": {},
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       202
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": null,
+      "checks": [
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 1,
+      "header": [
+       0,
+       1,
+       430
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        81
+       ]
+      ],
+      "requested": [],
+      "response": 4,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       0
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": 0,
+      "checks": [
+       0,
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [
+       0
+      ],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": null,
+      "inserted": [
+       8
+      ],
+      "modes": [
+       [
+        "MsgDisp",
+        8
+       ],
+       [
+        "AcceptDel",
+        0
+       ]
+      ],
+      "requested": [
+       2506
+      ],
+      "response": 1,
+      "retired": [],
+      "returns": {
+       "AcceptDel": [
+        1
+       ],
+       "EventAddItem": [
+        1
+       ],
+       "EventDelItem": [
+        1
+       ],
+       "EventFile": [
+        1
+       ],
+       "ExChangeManEventCheck": [
+        1,
+        1
+       ],
+       "ItemFullCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       201
+      ],
+      "zero_flags": 0
+     }
+    ],
+    "post": [
+     [
+      5,
+      2414
+     ],
+     [
+      6,
+      2503
+     ],
+     [
+      7,
+      2504
+     ],
+     [
+      8,
+      2506
+     ]
+    ],
+    "reopen": {
+     "before_add": null,
+     "checks": [
+      0,
+      0
+     ],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": [
+      0,
+      32,
+      235
+     ],
+     "inserted": [],
+     "modes": [
+      [
+       "MsgDisp",
+       6
+      ]
+     ],
+     "requested": [],
+     "response": null,
+     "retired": [],
+     "returns": {
+      "ExChangeManEventCheck": [
+       1,
+       1
+      ]
+     },
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      201
+     ],
+     "zero_flags": 0
+    }
+   },
+   "break_control": [
+    "control",
+    [
+     0,
+     null,
+     0,
+     0
+    ],
+    [
+     32,
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     1
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     2506
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2414
+     ],
+     [
+      6,
+      2506
+     ]
+    ]
+   ],
+   "control_sha256": "bb527b4b3e07492e985775c32357d549d3d242e169b687602aace11e33ec6739",
+   "ordinal": 0,
+   "original": [
+    [
+     "arrive-2506",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "baseline",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "capacity-14",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      19
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2414
+      ],
+      [
+       9,
+       2503
+      ],
+      [
+       10,
+       2504
+      ],
+      [
+       11,
+       2414
+      ],
+      [
+       12,
+       2503
+      ],
+      [
+       13,
+       2504
+      ],
+      [
+       14,
+       2414
+      ],
+      [
+       15,
+       2503
+      ],
+      [
+       16,
+       2504
+      ],
+      [
+       17,
+       2414
+      ],
+      [
+       18,
+       2503
+      ],
+      [
+       19,
+       2506
+      ]
+     ]
+    ],
+    [
+     "capacity-15",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2414
+      ],
+      [
+       9,
+       2503
+      ],
+      [
+       10,
+       2504
+      ],
+      [
+       11,
+       2414
+      ],
+      [
+       12,
+       2503
+      ],
+      [
+       13,
+       2504
+      ],
+      [
+       14,
+       2414
+      ],
+      [
+       15,
+       2503
+      ],
+      [
+       16,
+       2504
+      ],
+      [
+       17,
+       2414
+      ],
+      [
+       18,
+       2503
+      ],
+      [
+       19,
+       2504
+      ]
+     ]
+    ],
+    [
+     "duplicate-2414",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2414
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "duplicate-2503",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2503
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "duplicate-2504",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2504
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "factory",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "insert",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "order-1",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2504
+      ],
+      [
+       7,
+       2503
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-2",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2503
+      ],
+      [
+       6,
+       2414
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-3",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2503
+      ],
+      [
+       6,
+       2504
+      ],
+      [
+       7,
+       2414
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-4",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2504
+      ],
+      [
+       6,
+       2414
+      ],
+      [
+       7,
+       2503
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "order-5",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2504
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2414
+      ],
+      [
+       8,
+       2506
+      ]
+     ]
+    ],
+    [
+     "present-2506",
+     [
+      0,
+      null,
+      0,
+      0
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2506
+     ],
+     [
+      9
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ],
+      [
+       8,
+       2506
+      ],
+      [
+       9,
+       2506
+      ]
+     ]
+    ],
+    [
+     "remove-2414-at-1",
+     [
+      0,
+      null,
+      0,
+      1
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2414-at-32",
+     [
+      0,
+      null,
+      1,
+      1
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2414-at-4",
+     [
+      0,
+      null,
+      1,
+      1
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       2503
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2503-at-1",
+     [
+      0,
+      null,
+      0,
+      14
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2503-at-32",
+     [
+      0,
+      null,
+      14,
+      14
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2503-at-4",
+     [
+      0,
+      null,
+      14,
+      14
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       7,
+       2504
+      ]
+     ]
+    ],
+    [
+     "remove-2504-at-1",
+     [
+      0,
+      null,
+      0,
+      14
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "remove-2504-at-32",
+     [
+      0,
+      null,
+      14,
+      14
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "remove-2504-at-4",
+     [
+      0,
+      null,
+      14,
+      14
+     ],
+     [
+      32,
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "subset-0-0",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ],
+    [
+     "subset-1-0",
+     [
+      14,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ]
+     ]
+    ],
+    [
+     "subset-1-1",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2503
+      ]
+     ]
+    ],
+    [
+     "subset-1-2",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2504
+      ]
+     ]
+    ],
+    [
+     "subset-2-0",
+     [
+      14,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2503
+      ]
+     ]
+    ],
+    [
+     "subset-2-1",
+     [
+      14,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2414
+      ],
+      [
+       6,
+       2504
+      ]
+     ]
+    ],
+    [
+     "subset-2-2",
+     [
+      1,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2503
+      ],
+      [
+       6,
+       2504
+      ]
+     ]
+    ]
+   ],
+   "original_sha256": "41c45988cd87429018b39bd289a523834b55ec5f479aa6dd418be7d644c17fe9",
+   "path": "giiru/event/garunaev6",
+   "section_sha256": "e6004a21b9b086f097efb0cd84506e95e7c6e80929075f819f4d5151dde7a7ee",
+   "zeroed_flag_queries": [
+    [
+     "EventCheckFlg",
+     23
+    ],
+    [
+     "EventCheckFlg",
+     24
+    ],
+    [
+     "EventCheckFlg",
+     25
+    ],
+    [
+     "EventCheckFlg",
+     26
+    ],
+    [
+     "NowEventCheckFlg",
+     23
+    ],
+    [
+     "NowEventCheckFlg",
+     24
+    ]
+   ]
+  },
+  {
+   "baseline": {
+    "decline": {
+     "before_add": null,
+     "checks": [],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": null,
+     "inserted": [],
+     "modes": [],
+     "requested": [],
+     "response": 8,
+     "retired": [],
+     "returns": {},
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      301
+     ],
+     "zero_flags": 0
+    },
+    "phases": [
+     {
+      "before_add": null,
+      "checks": [
+       0,
+       1,
+       0,
+       1
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": [
+       0,
+       12,
+       235
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        6
+       ]
+      ],
+      "requested": [],
+      "response": null,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        -1,
+        1,
+        -1,
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       301
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": null,
+      "checks": [
+       0,
+       1
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 1,
+      "header": [
+       0,
+       1,
+       430
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        81
+       ]
+      ],
+      "requested": [],
+      "response": 4,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        -1,
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       0
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": 0,
+      "checks": [
+       0,
+       1,
+       0,
+       1
+      ],
+      "cleared": [],
+      "deletion_flags": [
+       0
+      ],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": null,
+      "inserted": [
+       6
+      ],
+      "modes": [
+       [
+        "MsgDisp",
+        8
+       ],
+       [
+        "AcceptDel",
+        0
+       ]
+      ],
+      "requested": [
+       2464
+      ],
+      "response": 1,
+      "retired": [],
+      "returns": {
+       "AcceptDel": [
+        1
+       ],
+       "EventAddItem": [
+        1
+       ],
+       "EventDelItem": [
+        1
+       ],
+       "EventFile": [
+        1
+       ],
+       "ExChangeManEventCheck": [
+        -1,
+        1,
+        -1,
+        1
+       ],
+       "ItemFullCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       301
+      ],
+      "zero_flags": 0
+     }
+    ],
+    "post": [
+     [
+      5,
+      2463
+     ],
+     [
+      6,
+      2464
+     ]
+    ],
+    "reopen": {
+     "before_add": null,
+     "checks": [
+      0,
+      0
+     ],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": [
+      0,
+      4,
+      231
+     ],
+     "inserted": [],
+     "modes": [
+      [
+       "AcceptDel",
+       0
+      ]
+     ],
+     "requested": [],
+     "response": null,
+     "retired": [],
+     "returns": {
+      "AcceptDel": [
+       1
+      ],
+      "EventFile": [
+       1
+      ],
+      "ExChangeManEventCheck": [
+       1,
+       1
+      ],
+      "ItemFullCheck": [
+       1
+      ]
+     },
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      0
+     ],
+     "zero_flags": 0
+    }
+   },
+   "break_control": [
+    "control",
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     1
+    ],
+    [
+     5
+    ],
+    [
+     2464
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      2464
+     ]
+    ]
+   ],
+   "control_sha256": "4c5dba5250d3f24d646bfd752ded639b740f35d80674b68f53f25fe8164a86e5",
+   "ordinal": 1,
+   "original": [
+    [
+     "arrive-2464",
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2463
+      ],
+      [
+       6,
+       2464
+      ]
+     ]
+    ],
+    [
+     "baseline",
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2464
+     ],
+     [
+      6
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2463
+      ],
+      [
+       6,
+       2464
+      ]
+     ]
+    ],
+    [
+     "capacity-14",
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2464
+     ],
+     [
+      19
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2463
+      ],
+      [
+       6,
+       2463
+      ],
+      [
+       7,
+       2463
+      ],
+      [
+       8,
+       2463
+      ],
+      [
+       9,
+       2463
+      ],
+      [
+       10,
+       2463
+      ],
+      [
+       11,
+       2463
+      ],
+      [
+       12,
+       2463
+      ],
+      [
+       13,
+       2463
+      ],
+      [
+       14,
+       2463
+      ],
+      [
+       15,
+       2463
+      ],
+      [
+       16,
+       2463
+      ],
+      [
+       17,
+       2463
+      ],
+      [
+       18,
+       2463
+      ],
+      [
+       19,
+       2464
+      ]
+     ]
+    ],
+    [
+     "capacity-15",
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2464
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2463
+      ],
+      [
+       6,
+       2463
+      ],
+      [
+       7,
+       2463
+      ],
+      [
+       8,
+       2463
+      ],
+      [
+       9,
+       2463
+      ],
+      [
+       10,
+       2463
+      ],
+      [
+       11,
+       2463
+      ],
+      [
+       12,
+       2463
+      ],
+      [
+       13,
+       2463
+      ],
+      [
+       14,
+       2463
+      ],
+      [
+       15,
+       2463
+      ],
+      [
+       16,
+       2463
+      ],
+      [
+       17,
+       2463
+      ],
+      [
+       18,
+       2463
+      ],
+      [
+       19,
+       2463
+      ]
+     ]
+    ],
+    [
+     "duplicate-2463",
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2464
+     ],
+     [
+      7
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2463
+      ],
+      [
+       6,
+       2463
+      ],
+      [
+       7,
+       2464
+      ]
+     ]
+    ],
+    [
+     "factory",
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2464
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2463
+      ]
+     ]
+    ],
+    [
+     "insert",
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      2464
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2463
+      ]
+     ]
+    ],
+    [
+     "present-2464",
+     [
+      0,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       2463
+      ],
+      [
+       6,
+       2464
+      ]
+     ]
+    ],
+    [
+     "remove-2463-at-1",
+     [
+      1,
+      1,
+      -1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ],
+    [
+     "remove-2463-at-4",
+     [
+      1,
+      -1,
+      -1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ],
+    [
+     "subset-0-0",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ]
+   ],
+   "original_sha256": "dbb4c953322cc1d94c85a51f70eaea5865e408f615b4f3212ccbd1bbb09520d4",
+   "path": "jaruga/event/20501ev2",
+   "section_sha256": "b141263b8928ab602e4b485427eff3c4874bfb29582636f1063ddcf2f5044b0e",
+   "zeroed_flag_queries": []
+  },
+  {
+   "baseline": {
+    "decline": {
+     "before_add": null,
+     "checks": [],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": null,
+     "inserted": [],
+     "modes": [],
+     "requested": [],
+     "response": 8,
+     "retired": [],
+     "returns": {},
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      401
+     ],
+     "zero_flags": 0
+    },
+    "phases": [
+     {
+      "before_add": null,
+      "checks": [
+       0,
+       1,
+       2,
+       0,
+       1,
+       2
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": [
+       0,
+       12,
+       235
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        6
+       ]
+      ],
+      "requested": [],
+      "response": null,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       401
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": null,
+      "checks": [
+       0,
+       1,
+       2
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 2,
+      "header": [
+       0,
+       1,
+       430
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        81
+       ]
+      ],
+      "requested": [],
+      "response": 4,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        -1,
+        -1,
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       0
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": 0,
+      "checks": [
+       0,
+       1,
+       2,
+       0,
+       1,
+       2
+      ],
+      "cleared": [],
+      "deletion_flags": [
+       0
+      ],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": null,
+      "inserted": [
+       7
+      ],
+      "modes": [
+       [
+        "MsgDisp",
+        8
+       ],
+       [
+        "AcceptDel",
+        0
+       ]
+      ],
+      "requested": [
+       1984
+      ],
+      "response": 1,
+      "retired": [],
+      "returns": {
+       "AcceptDel": [
+        1
+       ],
+       "EventAddItem": [
+        1
+       ],
+       "EventDelItem": [
+        1
+       ],
+       "EventFile": [
+        1
+       ],
+       "ExChangeManEventCheck": [
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+       ],
+       "ItemFullCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       401
+      ],
+      "zero_flags": 0
+     }
+    ],
+    "post": [
+     [
+      5,
+      1982
+     ],
+     [
+      6,
+      1983
+     ],
+     [
+      7,
+      1984
+     ]
+    ],
+    "reopen": {
+     "before_add": null,
+     "checks": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": [
+      0,
+      4,
+      231
+     ],
+     "inserted": [],
+     "modes": [
+      [
+       "AcceptDel",
+       0
+      ]
+     ],
+     "requested": [],
+     "response": null,
+     "retired": [],
+     "returns": {
+      "AcceptDel": [
+       1
+      ],
+      "EventFile": [
+       1
+      ],
+      "ExChangeManEventCheck": [
+       -1,
+       1,
+       -1,
+       1
+      ],
+      "ItemFullCheck": [
+       1
+      ]
+     },
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      0
+     ],
+     "zero_flags": 0
+    }
+   },
+   "break_control": [
+    "control",
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     1
+    ],
+    [
+     6
+    ],
+    [
+     1984
+    ],
+    [
+     6
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      1982
+     ],
+     [
+      6,
+      1984
+     ]
+    ]
+   ],
+   "control_sha256": "328eb7879b089d1418b24114d3a875395a47172ef9a2e236d57434b7790fe377",
+   "ordinal": 2,
+   "original": [
+    [
+     "arrive-1984",
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1984
+      ]
+     ]
+    ],
+    [
+     "arrive-2401",
+     [
+      2,
+      2,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       2401
+      ]
+     ]
+    ],
+    [
+     "baseline",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [
+      7
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1984
+      ]
+     ]
+    ],
+    [
+     "both-earlier",
+     [
+      0,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1984
+      ],
+      [
+       8,
+       2401
+      ]
+     ]
+    ],
+    [
+     "capacity-14",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [
+      19
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1982
+      ],
+      [
+       8,
+       1983
+      ],
+      [
+       9,
+       1982
+      ],
+      [
+       10,
+       1983
+      ],
+      [
+       11,
+       1982
+      ],
+      [
+       12,
+       1983
+      ],
+      [
+       13,
+       1982
+      ],
+      [
+       14,
+       1983
+      ],
+      [
+       15,
+       1982
+      ],
+      [
+       16,
+       1983
+      ],
+      [
+       17,
+       1982
+      ],
+      [
+       18,
+       1983
+      ],
+      [
+       19,
+       1984
+      ]
+     ]
+    ],
+    [
+     "capacity-15",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1982
+      ],
+      [
+       8,
+       1983
+      ],
+      [
+       9,
+       1982
+      ],
+      [
+       10,
+       1983
+      ],
+      [
+       11,
+       1982
+      ],
+      [
+       12,
+       1983
+      ],
+      [
+       13,
+       1982
+      ],
+      [
+       14,
+       1983
+      ],
+      [
+       15,
+       1982
+      ],
+      [
+       16,
+       1983
+      ],
+      [
+       17,
+       1982
+      ],
+      [
+       18,
+       1983
+      ],
+      [
+       19,
+       1982
+      ]
+     ]
+    ],
+    [
+     "duplicate-1982",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1982
+      ],
+      [
+       8,
+       1984
+      ]
+     ]
+    ],
+    [
+     "duplicate-1983",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [
+      8
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1983
+      ],
+      [
+       8,
+       1984
+      ]
+     ]
+    ],
+    [
+     "factory",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ]
+     ]
+    ],
+    [
+     "insert",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ]
+     ]
+    ],
+    [
+     "order-1",
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1984
+     ],
+     [
+      7
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       1983
+      ],
+      [
+       6,
+       1982
+      ],
+      [
+       7,
+       1984
+      ]
+     ]
+    ],
+    [
+     "present-1984",
+     [
+      1,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       1984
+      ]
+     ]
+    ],
+    [
+     "present-2401",
+     [
+      0,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ],
+      [
+       6,
+       1983
+      ],
+      [
+       7,
+       2401
+      ]
+     ]
+    ],
+    [
+     "remove-1982-at-1",
+     [
+      2,
+      2,
+      -1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       1983
+      ]
+     ]
+    ],
+    [
+     "remove-1982-at-4",
+     [
+      2,
+      -1,
+      -1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       6,
+       1983
+      ]
+     ]
+    ],
+    [
+     "remove-1983-at-1",
+     [
+      2,
+      2,
+      -1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ]
+     ]
+    ],
+    [
+     "remove-1983-at-4",
+     [
+      2,
+      -1,
+      -1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ]
+     ]
+    ],
+    [
+     "subset-0-0",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ],
+    [
+     "subset-1-0",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1982
+      ]
+     ]
+    ],
+    [
+     "subset-1-1",
+     [
+      -1
+     ],
+     [],
+     "_rand",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     [
+      [
+       5,
+       1983
+      ]
+     ]
+    ]
+   ],
+   "original_sha256": "e5f5fde6f9630b293544490622b0524f2b5fcbfc6b03d77886d4b871dcb93191",
+   "path": "jaruga/event/event01_2",
+   "section_sha256": "8160f6ec14ae2a61d2ef483076dd00f98a04563602235dd58b5ffa6ec0059ddf",
+   "zeroed_flag_queries": [
+    [
+     "EventCheckFlg",
+     87
+    ],
+    [
+     "NowEventCheckFlg",
+     1
+    ],
+    [
+     "NowEventCheckFlg",
+     87
+    ]
+   ]
+  },
+  {
+   "baseline": {
+    "decline": {
+     "before_add": null,
+     "checks": [],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": null,
+     "inserted": [],
+     "modes": [],
+     "requested": [],
+     "response": 8,
+     "retired": [],
+     "returns": {},
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      201
+     ],
+     "zero_flags": 0
+    },
+    "phases": [
+     {
+      "before_add": null,
+      "checks": [
+       0,
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": [
+       0,
+       12,
+       235
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        6
+       ]
+      ],
+      "requested": [],
+      "response": null,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        1,
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       201
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": null,
+      "checks": [
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 1,
+      "header": [
+       0,
+       1,
+       430
+      ],
+      "inserted": [],
+      "modes": [
+       [
+        "MsgDisp",
+        81
+       ]
+      ],
+      "requested": [],
+      "response": 4,
+      "retired": [],
+      "returns": {
+       "ExChangeManEventCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       0
+      ],
+      "zero_flags": 0
+     },
+     {
+      "before_add": 0,
+      "checks": [
+       0,
+       0
+      ],
+      "cleared": [],
+      "deletion_flags": [
+       0
+      ],
+      "empty_numbers": 0,
+      "flags": [],
+      "formatted_keys": 0,
+      "header": null,
+      "inserted": [
+       6
+      ],
+      "modes": [
+       [
+        "MsgDisp",
+        8
+       ],
+       [
+        "AcceptDel",
+        0
+       ]
+      ],
+      "requested": [
+       1264
+      ],
+      "response": 1,
+      "retired": [],
+      "returns": {
+       "AcceptDel": [
+        1
+       ],
+       "EventAddItem": [
+        1
+       ],
+       "EventDelItem": [
+        1
+       ],
+       "EventFile": [
+        1
+       ],
+       "ExChangeManEventCheck": [
+        1,
+        1
+       ],
+       "ItemFullCheck": [
+        1
+       ]
+      },
+      "stop": "return",
+      "work": [
+       0,
+       0,
+       201
+      ],
+      "zero_flags": 0
+     }
+    ],
+    "post": [
+     [
+      5,
+      2449
+     ],
+     [
+      6,
+      1264
+     ]
+    ],
+    "reopen": {
+     "before_add": null,
+     "checks": [
+      0,
+      0
+     ],
+     "cleared": [],
+     "deletion_flags": [],
+     "empty_numbers": 0,
+     "flags": [],
+     "formatted_keys": 0,
+     "header": [
+      0,
+      12,
+      235
+     ],
+     "inserted": [],
+     "modes": [
+      [
+       "MsgDisp",
+       6
+      ]
+     ],
+     "requested": [],
+     "response": null,
+     "retired": [],
+     "returns": {
+      "ExChangeManEventCheck": [
+       1,
+       1
+      ]
+     },
+     "stop": "return",
+     "work": [
+      0,
+      0,
+      201
+     ],
+     "zero_flags": 0
+    }
+   },
+   "break_control": [
+    "control",
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    "return",
+    true,
+    [
+     1
+    ],
+    [
+     5
+    ],
+    [
+     1264
+    ],
+    [
+     5
+    ],
+    1,
+    1,
+    [
+     [
+      5,
+      1264
+     ]
+    ]
+   ],
+   "control_sha256": "0922de43103640105486795815d64d1ead8ea66176b0a66af7a2121cb12da913",
+   "ordinal": 0,
+   "original": [
+    [
+     "arrive-1264",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [
+      7
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2449
+      ],
+      [
+       6,
+       1264
+      ],
+      [
+       7,
+       1264
+      ]
+     ]
+    ],
+    [
+     "baseline",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [
+      6
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2449
+      ],
+      [
+       6,
+       1264
+      ]
+     ]
+    ],
+    [
+     "capacity-14",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [
+      19
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2449
+      ],
+      [
+       6,
+       2449
+      ],
+      [
+       7,
+       2449
+      ],
+      [
+       8,
+       2449
+      ],
+      [
+       9,
+       2449
+      ],
+      [
+       10,
+       2449
+      ],
+      [
+       11,
+       2449
+      ],
+      [
+       12,
+       2449
+      ],
+      [
+       13,
+       2449
+      ],
+      [
+       14,
+       2449
+      ],
+      [
+       15,
+       2449
+      ],
+      [
+       16,
+       2449
+      ],
+      [
+       17,
+       2449
+      ],
+      [
+       18,
+       2449
+      ],
+      [
+       19,
+       1264
+      ]
+     ]
+    ],
+    [
+     "capacity-15",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2449
+      ],
+      [
+       6,
+       2449
+      ],
+      [
+       7,
+       2449
+      ],
+      [
+       8,
+       2449
+      ],
+      [
+       9,
+       2449
+      ],
+      [
+       10,
+       2449
+      ],
+      [
+       11,
+       2449
+      ],
+      [
+       12,
+       2449
+      ],
+      [
+       13,
+       2449
+      ],
+      [
+       14,
+       2449
+      ],
+      [
+       15,
+       2449
+      ],
+      [
+       16,
+       2449
+      ],
+      [
+       17,
+       2449
+      ],
+      [
+       18,
+       2449
+      ],
+      [
+       19,
+       2449
+      ]
+     ]
+    ],
+    [
+     "duplicate-2449",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [
+      7
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2449
+      ],
+      [
+       6,
+       2449
+      ],
+      [
+       7,
+       1264
+      ]
+     ]
+    ],
+    [
+     "factory",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2449
+      ]
+     ]
+    ],
+    [
+     "insert",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [],
+     0,
+     1,
+     [
+      [
+       5,
+       2449
+      ]
+     ]
+    ],
+    [
+     "present-1264",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [
+      0
+     ],
+     [],
+     [
+      1264
+     ],
+     [
+      7
+     ],
+     1,
+     1,
+     [
+      [
+       5,
+       2449
+      ],
+      [
+       6,
+       1264
+      ],
+      [
+       7,
+       1264
+      ]
+     ]
+    ],
+    [
+     "remove-2449-at-1",
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ],
+    [
+     "remove-2449-at-4",
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     "return",
+     true,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ],
+    [
+     "subset-0-0",
+     [
+      1,
+      null
+     ],
+     [
+      4
+     ],
+     "return",
+     false,
+     [],
+     [],
+     [],
+     [],
+     null,
+     null,
+     []
+    ]
+   ],
+   "original_sha256": "b33779378ca25754f830682366f7cb5eb402b6a574ec0ab5ff35d05350c2a092",
+   "path": "sainasu/event/nevent02_3",
+   "section_sha256": "77b87587dcc24d841bcc2278a8b7a03bfe7fcaa6f835b47a42edcc1118a9c910",
+   "zeroed_flag_queries": []
+  }
+ ]
+}

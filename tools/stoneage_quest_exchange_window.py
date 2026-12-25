@@ -18,6 +18,8 @@ from tools.stoneage_quest_exchange_probe import (
 
 
 class WindowProbe(Probe):
+    responses = frozenset((1, 4, 8))
+    terminals = frozenset(("return",))
     native_functions = Probe.native_functions | {
         "_NPC_ExChangeManTalked", "_NPC_ExChangeManWindowTalked", "_NPC_MsgDisp", "_NPC_EventAdd",
     }
@@ -87,11 +89,11 @@ class WindowProbe(Probe):
             require(work is None and header is None, "unexpected state at talk")
             self.invoke("_NPC_ExChangeManTalked", NPC, PERSON, RAM + 128, 0)
         else:
-            require(work and header and response in (1, 4, 8) and response & header[1],
+            require(work and header and type(response) is int and response in self.responses and response & header[1],
                     "response outside the observed window")
             self.work = dict(work)
             self.invoke("_NPC_ExChangeManWindowTalked", NPC, PERSON, header[2], response, RAM + 128)
-        require(self.boundary == "return", "callback did not return")
+        require(self.boundary in self.terminals, "callback did not return")
         require(len(self.windows) <= 1, "multiple sends in one callback")
         require(all(who == PERSON and field in (87, 88, 89) for who, field in self.work),
                 "unexpected work field")

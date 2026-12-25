@@ -14,6 +14,7 @@ on:
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-BOUNDARIES-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-WINDOWS-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-SITE-CHECKS-*.json'
+      - 'research/recovered/STONEAGE-QUEST-EXCHANGE-HANDOFF-*.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-SOURCE-CI-20261223.json'
       - 'tools/stoneage_local_filesystem_persistence.py'
       - 'tools/stoneage_local_runtime_core.py'
@@ -23,6 +24,7 @@ on:
       - 'tools/stoneage_singleplayer_domain.py'
       - 'research/recovered/STONEAGE-25-ITEMSET-SCHEMA-R1.txt'
       - 'research/recovered/item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-02-R1.json'
+      - 'research/recovered/item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-01-R1.json'
       - 'tools/stoneage_exchangeman_*_model.py'
       - 'tools/stoneage_character_npc_exchange_reference.py'
       - 'tools/stoneage_quest32_module_audit.py'
@@ -53,8 +55,10 @@ jobs:
             tests.test_stoneage_quest_exchange_initialization tests.test_stoneage_quest_exchange_factory_probe \
             tests.test_stoneage_quest_exchange_window tests.test_stoneage_quest_exchange_outcomes \
             tests.test_stoneage_quest_exchange_sites tests.test_stoneage_quest_exchange_reconcile \
-            tests.test_stoneage_quest_exchange_lab
+            tests.test_stoneage_quest_exchange_lab tests.test_stoneage_quest_exchange_handoff_sources \
+            tests.test_stoneage_quest_exchange_handoff_items tests.test_stoneage_quest_exchange_handoff
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
           python -m tools.stoneage_quest_exchange_fixture
+          python -m tools.stoneage_quest_exchange_handoff
