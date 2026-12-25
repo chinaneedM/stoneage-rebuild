@@ -214,6 +214,18 @@ def load_with_status(root, build):
     return None if cancelled else result.result()
 
 
+def raw8_reference_assets(a):
+    """Require explicit complete private inputs; no implicit expansion."""
+    assets=(a.npc_raw8_client,a.npc_raw8_spr_index,a.npc_raw8_spr)
+    if not any(assets):return None
+    if not (all(assets) and a.npc_visual_pack is not None and a.npc_live_reference and a.npc_fixed_reference
+            and a.npc_shop_itemset is not None and a.npc_shop_catalogue is not None and a.npc_enemy_data is not None
+            and all((a.npc_static_direction_report,a.npc_static_direction_real,a.npc_static_direction_palette,
+                     a.npc_random_reference_report,a.npc_random_reference_real,a.npc_random_reference_palette))):
+        raise ValueError("方向8动画参考需要完整NPC联合参考模式及三个私人原客户端资源参数")
+    return assets
+
+
 def main():
     # Explicit observation submode; ordinary game bootstrap and saves stay untouched.
     import sys
@@ -232,6 +244,9 @@ def main():
     p.add_argument("--shop-preview",type=Path,help="optional owner-local SCENE14 shop archive")
     p.add_argument("--npc-preview",type=Path,help="qualified private TW1 NPC static image")
     p.add_argument("--npc-visual-pack",type=Path,help="optional private exact NPC visual reference pack; expansion only")
+    p.add_argument("--npc-raw8-client",type=Path,help="opt-in three original raw8 animation references; exact private client root, not native generation")
+    p.add_argument("--npc-raw8-spr-index",type=Path,help="exact private spradrn_5.bin")
+    p.add_argument("--npc-raw8-spr",type=Path,help="exact private spr_4.bin")
     p.add_argument("--npc-static-direction-report",type=Path,help="opt-in five original direction-independent static reference visuals")
     p.add_argument("--npc-static-direction-real",type=Path)
     p.add_argument("--npc-static-direction-palette",type=Path)
@@ -295,6 +310,7 @@ def main():
         random_assets=(a.npc_random_reference_report,a.npc_random_reference_real,a.npc_random_reference_palette)
         if any(random_assets) and not (all(random_assets) and a.npc_visual_pack is not None and a.npc_live_reference and a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_enemy_data is not None):
             raise ValueError("随机区域参考需要完整NPC统一模式及三个私人原资源参数")
+        raw8_assets=raw8_reference_assets(a)
         if a.npc_visual_pack is not None:
             from tools.stoneage_character_npc_visual_layer import NpcVisualPack
             npc_visuals=NpcVisualPack(a.npc_visual_pack)
@@ -315,6 +331,11 @@ def main():
                         if all(static_assets):
                             from tools.stoneage_character_npc_static_direction_reference import attach_static
                             attach_static(facade,npc_visuals,a.npc_dir,a.server_map_root,a.npc_static_direction_report,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette)
+                        if raw8_assets is not None:
+                            from tools.stoneage_character_npc_raw8_fallback_complete_visual import prepare
+                            from tools.stoneage_character_npc_raw8_combined_reference import attach_raw8
+                            materials=prepare(raw8_assets[0],a.npc_dir,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette,raw8_assets[1],raw8_assets[2])
+                            attach_raw8(facade,npc_visuals,a.npc_dir,a.server_map_root,a.client_dat_dir,materials)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
