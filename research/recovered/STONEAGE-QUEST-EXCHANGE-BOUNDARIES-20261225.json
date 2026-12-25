@@ -1,0 +1,5937 @@
+{
+ "base_counts": {
+  "cleared_slots": 165,
+  "direct": 429,
+  "direct_checks": 2934,
+  "display": 22,
+  "explicit": 411,
+  "explicit_with_clear": 0,
+  "factory_requests": 459,
+  "fallback": 21,
+  "grant_zero": 57,
+  "implicit": 18,
+  "implicit_with_clear": 18,
+  "inserted_by_stub": 402,
+  "outer_one": 429,
+  "partial": 6,
+  "selector_checks": 3210,
+  "states": 472
+ },
+ "controls": {
+  "Q08_10_original": {
+   "direct": {
+    "added": [
+     15,
+     16
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0,
+     1,
+     2
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": 0,
+    "requested": [
+     2474,
+     2474
+    ],
+    "result": 1,
+    "retired": [],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 2,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0,
+     1,
+     2
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "Q08_10_synthetic_0": {
+   "direct": {
+    "added": [
+     5,
+     6
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0,
+     1,
+     2
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "removed_before_grant": 8,
+    "requested": [
+     2474,
+     2474
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 2,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0,
+     1,
+     2
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "Q08_10_synthetic_1": {
+   "direct": {
+    "added": [
+     5,
+     6
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0,
+     1,
+     2
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "removed_before_grant": 8,
+    "requested": [
+     2474,
+     2474
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 2,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0,
+     1,
+     2
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "Q08_14_original": {
+   "direct": {
+    "added": [
+     19
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     15,
+     14
+    ],
+    "removed": [],
+    "removed_before_grant": 0,
+    "requested": [
+     2472,
+     2472
+    ],
+    "result": 1,
+    "retired": [
+     2002
+    ],
+    "returns": {
+     "EventAddItem": [
+      0
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     14,
+     14
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q08_14_synthetic_0": {
+   "direct": {
+    "added": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     18,
+     14
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "removed_before_grant": 14,
+    "requested": [
+     2472,
+     2472,
+     2472,
+     2472
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     14,
+     14
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q08_14_synthetic_1": {
+   "direct": {
+    "added": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     18,
+     14
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "removed_before_grant": 14,
+    "requested": [
+     2472,
+     2472,
+     2472,
+     2472
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     14,
+     14
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q08_field14": {
+   "direct": {
+    "added": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     5,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": 0,
+    "requested": [
+     2472,
+     2472,
+     2472,
+     2472
+    ],
+    "result": 1,
+    "retired": [],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     1,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q17_overlap_original": {
+   "direct": {
+    "added": [
+     9
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": null,
+    "read_counts": [
+     3,
+     2
+    ],
+    "removed": [],
+    "removed_before_grant": 0,
+    "requested": [
+     2592
+    ],
+    "result": 1,
+    "retired": [],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 6,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": 6,
+    "read_counts": [
+     2,
+     2
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "Q17_overlap_synthetic_0": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": null,
+    "read_counts": [
+     3,
+     2
+    ],
+    "removed": [
+     5,
+     6
+    ],
+    "removed_before_grant": 2,
+    "requested": [
+     2592
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 6,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": 6,
+    "read_counts": [
+     2,
+     2
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "Q17_overlap_synthetic_1": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": null,
+    "read_counts": [
+     3,
+     2
+    ],
+    "removed": [
+     5,
+     6
+    ],
+    "removed_before_grant": 2,
+    "requested": [
+     2592
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 6,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": 6,
+    "read_counts": [
+     2,
+     2
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "Q28_11_original": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_11_synthetic_0": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_11_synthetic_1": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     1
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_factory": {
+   "direct": {
+    "added": [],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     11,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    "returns": {
+     "EventAddItem": [
+      0
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_field10": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     2,
+     1
+    ],
+    "removed": [
+     5
+    ],
+    "removed_before_grant": 1,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     1,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_field11": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     2,
+     1
+    ],
+    "removed": [
+     5
+    ],
+    "removed_before_grant": 1,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     1,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_field9": {
+   "direct": null,
+   "section": 1,
+   "selector": {
+    "added": [],
+    "boundary": "_getfdFromCharaIndex",
+    "breaks": [],
+    "checked": [
+     0,
+     1
+    ],
+    "message": null,
+    "read_counts": [
+     1,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "Q28_full_carried": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     16,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_full_mixed": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     21,
+     10
+    ],
+    "removed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_full_slot0": {
+   "direct": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 4,
+    "read_counts": [
+     16,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      0
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     1,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_insert": {
+   "direct": {
+    "added": [],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     11,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     2001
+    ],
+    "returns": {
+     "EventAddItem": [
+      0
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_mixed": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_slot0": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     2,
+     1
+    ],
+    "removed": [
+     0
+    ],
+    "removed_before_grant": 1,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1000
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     1,
+     1
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  },
+  "Q28_spread": {
+   "direct": {
+    "added": [
+     5
+    ],
+    "boundary": "return",
+    "breaks": [
+     0
+    ],
+    "checked": [
+     0
+    ],
+    "message": null,
+    "read_counts": [
+     12,
+     10
+    ],
+    "removed": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "removed_before_grant": 11,
+    "requested": [
+     2449
+    ],
+    "result": 1,
+    "retired": [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    "returns": {
+     "EventAddItem": [
+      1
+     ],
+     "EventDelItem": [
+      1
+     ],
+     "EventFile": [
+      1
+     ],
+     "ExChangeManEventCheck": [
+      1
+     ],
+     "ItemFullCheck": [
+      1
+     ]
+    }
+   },
+   "section": 0,
+   "selector": {
+    "added": [],
+    "boundary": "_NPC_MsgDisp",
+    "breaks": [],
+    "checked": [
+     0
+    ],
+    "message": 6,
+    "read_counts": [
+     10,
+     10
+    ],
+    "removed": [],
+    "removed_before_grant": null,
+    "requested": [],
+    "result": null,
+    "retired": [],
+    "returns": {
+     "ExChangeManEventCheck": [
+      1
+     ]
+    }
+   }
+  }
+ },
+ "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+ "inputs": {
+  "carrier_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "files": [
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2597,
+        null
+       ]
+      ],
+      "extra_condition_keys": [
+       "DR"
+      ],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "aec1053bf2a8244863e922ebf28cd6b04d14637dbbcb446e3b1b596847c80890",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2597,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [
+       "DelStone"
+      ],
+      "ordinal": 2,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "8e77a78ad18c8ce30931a99d27e1b5a126dc98b9fcbc9a82289fe67469878484",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "2391d7d2151da1599c2dfca53a34fc2a2f8e8fdf81f5d11df58aecb3479d34fd"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2521,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "3d9b8053f3e91923b5a6df31296b4b3811782a24944750f8dd726d4c6cd42404",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "bea28a8d292d1d19c6e42bb4fda549c417da1014462c99118fb3aa2b695762be"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2601,
+        null
+       ]
+      ],
+      "extra_condition_keys": [
+       "DR"
+      ],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "fa7b1650f0a2b21c4f63fa43ddd496310fa6245ccb0acd858ab0e2a1a052ef60",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "fa2ac98303803de3b9c994619ac28abc062b6db7cc0ad14e5e8708ac723b5f09"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2598,
+        null
+       ]
+      ],
+      "extra_condition_keys": [
+       "DR"
+      ],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "b4dfe7cd65a58cbef7de8864a39c706189926e1b8ee1e0d84cd56492e478bd01",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2598,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [
+       "DelStone"
+      ],
+      "ordinal": 2,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "a3cdebd770938495bed9d176df4de9d924df07c9e9ba6ec8ede7dead326e50ea",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "ec541e0f7f56ebf015ab978a0c99fe40dcfba38c36e5d18085a49c5ae90324b4"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2522,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "a26b7c2a3f3b61a58055f16fdd3c1b281344d240abd103e4ab5f915b55241dc7",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "7c9ab5110098a53a372c5e37edd98f33c78e2c2509526093c959c33e6ed91c78"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2599,
+        null
+       ]
+      ],
+      "extra_condition_keys": [
+       "DR"
+      ],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "7737d4547aa46776e06b6233815f12754da184d33aa8aed5e1e98c287a4717fe",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2599,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [
+       "DelStone"
+      ],
+      "ordinal": 2,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "cb24c2f1d83e1e00d38350c8b4144ef272a7bee82f9ea6e9f10dd9aedfd2da49",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "2894ce935ee2ea53165ee6611efe61539d2996a52ebd99c4afa6c383c0ec4c12"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2523,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "7255c811bb02054eb37ee7f64641fcbef3595e985b325dd226a9dae386a0e940",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "3cbe67519fc92a668394fabcdc28860c4e26cde2b48b6a95297e779472c77bbd"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2600,
+        null
+       ]
+      ],
+      "extra_condition_keys": [
+       "DR"
+      ],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "810617bcc91660541ff67a4e120c056aa927ac9456c1bf375c4b5b94b853ad20",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2524,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2600,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [
+       "DelStone"
+      ],
+      "ordinal": 2,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "49f58564cfa83747129746388b53d0d86910f1f5817ea53e2fa87dc13c58b53d",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "d76233e6d9ef3ee641cda28bc25d9d7e85bcdefc3d6dd7ec2f919ec849188286"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2521,
+        null
+       ],
+       [
+        2522,
+        null
+       ],
+       [
+        2523,
+        null
+       ],
+       [
+        2597,
+        null
+       ],
+       [
+        2598,
+        null
+       ],
+       [
+        2599,
+        null
+       ],
+       [
+        2600,
+        null
+       ],
+       [
+        2601,
+        null
+       ],
+       [
+        2602,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2524,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [],
+      "prior": "missing_detail",
+      "section_sha256": "b756ac75b32c6841576484acbdf8eebe51f61228aacb348bc64f85bd5a8eaae3",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "d5084197bc6f83f7044eae19ccc8f2914498e98dc560b54de42e9ef22838cd3d"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2503,
+        1
+       ],
+       [
+        2504,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2506,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2503,
+        null,
+        false
+       ],
+       [
+        1,
+        2504,
+        null,
+        false
+       ],
+       [
+        1,
+        2414,
+        null,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "6cd41cbaae27b667506c11e56491de85d57b0aeb6e3b5db47778ca856bd49312",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2503,
+        1
+       ],
+       [
+        2504,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2506,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2503,
+        null,
+        false
+       ],
+       [
+        1,
+        2504,
+        null,
+        false
+       ],
+       [
+        1,
+        2414,
+        null,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "e6004a21b9b086f097efb0cd84506e95e7c6e80929075f819f4d5151dde7a7ee",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2708,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2709,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [
+       "KeyWord"
+      ],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2708,
+        null,
+        false
+       ],
+       [
+        1,
+        2709,
+        null,
+        true
+       ],
+       [
+        1,
+        2710,
+        null,
+        true
+       ],
+       [
+        1,
+        2711,
+        null,
+        true
+       ],
+       [
+        1,
+        2712,
+        null,
+        true
+       ],
+       [
+        1,
+        2713,
+        null,
+        true
+       ],
+       [
+        1,
+        2714,
+        null,
+        true
+       ],
+       [
+        1,
+        2715,
+        null,
+        true
+       ],
+       [
+        1,
+        2716,
+        null,
+        true
+       ],
+       [
+        1,
+        2717,
+        null,
+        true
+       ],
+       [
+        1,
+        2718,
+        null,
+        true
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "8929f1c579945464677461b654b057940a5f528d641bc0192204021945cdb069",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2708,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2710,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [
+       "KeyWord"
+      ],
+      "ordinal": 2,
+      "predicate_ITEM": [
+       [
+        1,
+        2708,
+        null,
+        false
+       ],
+       [
+        1,
+        2709,
+        null,
+        true
+       ],
+       [
+        1,
+        2710,
+        null,
+        true
+       ],
+       [
+        1,
+        2711,
+        null,
+        true
+       ],
+       [
+        1,
+        2712,
+        null,
+        true
+       ],
+       [
+        1,
+        2713,
+        null,
+        true
+       ],
+       [
+        1,
+        2714,
+        null,
+        true
+       ],
+       [
+        1,
+        2715,
+        null,
+        true
+       ],
+       [
+        1,
+        2716,
+        null,
+        true
+       ],
+       [
+        1,
+        2717,
+        null,
+        true
+       ],
+       [
+        1,
+        2718,
+        null,
+        true
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "a09d657d4ca2df33898b7bdbebdc3d358fa73e752d446c74bfabd90d4eb8deb1",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2708,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2711,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [
+       "KeyWord"
+      ],
+      "ordinal": 3,
+      "predicate_ITEM": [
+       [
+        1,
+        2708,
+        null,
+        false
+       ],
+       [
+        1,
+        2709,
+        null,
+        true
+       ],
+       [
+        1,
+        2710,
+        null,
+        true
+       ],
+       [
+        1,
+        2711,
+        null,
+        true
+       ],
+       [
+        1,
+        2712,
+        null,
+        true
+       ],
+       [
+        1,
+        2713,
+        null,
+        true
+       ],
+       [
+        1,
+        2714,
+        null,
+        true
+       ],
+       [
+        1,
+        2715,
+        null,
+        true
+       ],
+       [
+        1,
+        2716,
+        null,
+        true
+       ],
+       [
+        1,
+        2717,
+        null,
+        true
+       ],
+       [
+        1,
+        2718,
+        null,
+        true
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "4c8e1209561694ca7ef0e551c6cbe704edd42e03582428cec8383ef8d573bff6",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "0584b51b9d49aca7ef053a4d16fc9524a093f0045288b91ad5bf86c0f44e4a78"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2463,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2464,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2463,
+        null,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "b141263b8928ab602e4b485427eff3c4874bfb29582636f1063ddcf2f5044b0e",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "bc50fb7bca84b764b180e39a2109c7c3d85aa8ae05d64d84531f6714c74dd994"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2479,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2480,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2480,
+        null,
+        true
+       ],
+       [
+        1,
+        2479,
+        null,
+        false
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "7faab4594e2dd411acae4135b5d234e30950cd218185fcdc55a1f6861a40011d",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "4bc14047b8730c6991811f4d3de3ebe7d0bc1261bc6c6a25f374a5b1d4002a02"
+   },
+   {
+    "focus": "17",
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2591,
+        2
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 6,
+      "predicate_ITEM": [
+       [
+        1,
+        2591,
+        2,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "be8872adf2bd1604e29261a472ba5282b022560b8a5e7cb241d6975c3b71ef16",
+      "unparsed_lines": 1
+     },
+     {
+      "DelItem": [
+       [
+        2590,
+        2
+       ],
+       [
+        2591,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 7,
+      "predicate_ITEM": [
+       [
+        1,
+        2591,
+        1,
+        false
+       ],
+       [
+        1,
+        2590,
+        2,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "c419f956706dd9464a19efb7942c8fd20fbf21020748218612cada0662bf19d0",
+      "unparsed_lines": 1
+     },
+     {
+      "DelItem": [
+       [
+        2590,
+        4
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 8,
+      "predicate_ITEM": [
+       [
+        1,
+        2590,
+        4,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "304647454f44ce918a84faedace0dc3cf427cc2eb49f6bd6950861c4f7f9c0e4",
+      "unparsed_lines": 1
+     }
+    ],
+    "sha256": "84808a5fc6b8fa4852696266fce5208df4c314a9877df19fcbbb039c3c477fe8"
+   },
+   {
+    "focus": "17",
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2591,
+        2
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 6,
+      "predicate_ITEM": [
+       [
+        1,
+        2591,
+        2,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "be8872adf2bd1604e29261a472ba5282b022560b8a5e7cb241d6975c3b71ef16",
+      "unparsed_lines": 1
+     },
+     {
+      "DelItem": [
+       [
+        2590,
+        2
+       ],
+       [
+        2591,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 7,
+      "predicate_ITEM": [
+       [
+        1,
+        2591,
+        1,
+        false
+       ],
+       [
+        1,
+        2590,
+        2,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "b184dc8c8052ed72b9fd432b1f19efbbcfa80f2d6d2ba8534a0fd5c1a58cf1f8",
+      "unparsed_lines": 2
+     },
+     {
+      "DelItem": [
+       [
+        2590,
+        4
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 8,
+      "predicate_ITEM": [
+       [
+        1,
+        2590,
+        4,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "7f2e9df1d0d8aec981a7e3a92300922c77fea5ea3790224446176a44b336068e",
+      "unparsed_lines": 1
+     }
+    ],
+    "sha256": "022182a33c2eeb11fe85a7b6e619e2d4ab62597090d25c0c942a94cc47264d1b"
+   },
+   {
+    "focus": "17",
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2591,
+        2
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 6,
+      "predicate_ITEM": [
+       [
+        1,
+        2591,
+        2,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "da3edad7c8488366a9340bef63a17eff95726aa04c3914afca5da75c15bfa7f4",
+      "unparsed_lines": 2
+     },
+     {
+      "DelItem": [
+       [
+        2590,
+        2
+       ],
+       [
+        2591,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 7,
+      "predicate_ITEM": [
+       [
+        1,
+        2591,
+        1,
+        false
+       ],
+       [
+        1,
+        2590,
+        2,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "2dbe9eff3a3d4afefdbe8d2c8462c59262f28845895330238a3e9ee896c35893",
+      "unparsed_lines": 2
+     },
+     {
+      "DelItem": [
+       [
+        2590,
+        4
+       ]
+      ],
+      "GetItem": [
+       [
+        2592,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 8,
+      "predicate_ITEM": [
+       [
+        1,
+        2590,
+        4,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "dd2171861c9bb166c757699a6cee388ce632b262ecc5c4657980f36b3b9dd9f8",
+      "unparsed_lines": 2
+     }
+    ],
+    "sha256": "b21c6664c41d3ecad62021101c0f44f6183a5d57c68b908b8c8b851660546f10"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        1983,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        1984,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 2,
+      "predicate_ITEM": [
+       [
+        1,
+        1983,
+        null,
+        false
+       ],
+       [
+        1,
+        1982,
+        null,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "8160f6ec14ae2a61d2ef483076dd00f98a04563602235dd58b5ffa6ec0059ddf",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "a174c20ddfb90c327255058dbc4f73090593180cc05139c3a06cecbacad0d7c0"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2248,
+        null
+       ],
+       [
+        2249,
+        null
+       ],
+       [
+        2250,
+        null
+       ],
+       [
+        2251,
+        null
+       ],
+       [
+        2252,
+        null
+       ],
+       [
+        2253,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2414,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2248,
+        null,
+        false
+       ],
+       [
+        2,
+        2249,
+        null,
+        false
+       ],
+       [
+        3,
+        2250,
+        null,
+        false
+       ],
+       [
+        4,
+        2251,
+        null,
+        false
+       ],
+       [
+        5,
+        2252,
+        null,
+        false
+       ],
+       [
+        6,
+        2253,
+        null,
+        false
+       ]
+      ],
+      "prior": "mixed_alternatives",
+      "section_sha256": "9b81bcb5ddb68283af89e102d7085f839d69ea021cffff5020855e38813a0672",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "00ffca4dc6f57db94fa5799f8e17986cff7b3929aedccafc43d301f8223c0d9a"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        18562,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        18558,
+        2
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        18562,
+        null,
+        false
+       ]
+      ],
+      "prior": "implicit_or_complex_deletion",
+      "section_sha256": "391d2a305a9101886d13c829fcdfe9b4a583123c9d4e10d7660fb096ae867219",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        18561,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        18558,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        18561,
+        null,
+        false
+       ]
+      ],
+      "prior": "implicit_or_complex_deletion",
+      "section_sha256": "c975f04e2933f040547818693c2056df204c835d52ccab121696bcac55b770ef",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "49ba6c89253683ed84bfc0d1118c79c9f9ec62a6010ee93e35f8645ed493be30"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2480,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2479,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2479,
+        null,
+        true
+       ],
+       [
+        1,
+        2480,
+        null,
+        false
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "4fb24c6899ff86efc30e24c2e31857cfea309557f14e2b243a6c92a6fe28e214",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "4aefec08ad6009f5fc948f9352201eeab8715b42840ceb4036d8d3d34de99bd5"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2434,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2437,
+        null
+       ],
+       [
+        11872,
+        2
+       ],
+       [
+        11863,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2434,
+        null,
+        false
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "922e84e94a2e2241c79ca4cf63cb74fc44d4c566ac832fdc3621d45358d1f518",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2433,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2436,
+        null
+       ],
+       [
+        11873,
+        null
+       ],
+       [
+        11863,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2433,
+        null,
+        false
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "ae51c5373b09f823a68b1201d3a78f7323e910f4839a51dc11c8e2a431a74c43",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2432,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        2435,
+        null
+       ],
+       [
+        11874,
+        null
+       ],
+       [
+        11863,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 2,
+      "predicate_ITEM": [
+       [
+        1,
+        2432,
+        null,
+        false
+       ]
+      ],
+      "prior": "missing_detail",
+      "section_sha256": "52dee4bc7564c4c4fab7cf7e3476c0672fd346ce9d1fd0d69a877078029a23c6",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "d3808f36ddb8192289be007954b606139c8442ac78cc86d7449944445f2ed5a4"
+   },
+   {
+    "focus": "28",
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2446,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2449,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2446,
+        10,
+        false
+       ]
+      ],
+      "prior": "implicit_or_complex_deletion",
+      "section_sha256": "13cdbd0463ac60a1b1b8dd94a5f312a4e4ae7869b72200db59a682a130dcfe80",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "7626e4c433f063979115bcb297f2587c7eadaa2826a15a2891bb8a9ce2c2a38a"
+   },
+   {
+    "focus": null,
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2449,
+        1
+       ]
+      ],
+      "GetItem": [
+       [
+        1264,
+        null
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2449,
+        null,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "77b87587dcc24d841bcc2278a8b7a03bfe7fcaa6f835b47a42edcc1118a9c910",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "c90ce74c2beff952a8c73849c8e2543bc33054443858b4469418ca7ab068bdf5"
+   },
+   {
+    "focus": "08",
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2469,
+        14
+       ]
+      ],
+      "GetItem": [
+       [
+        2472,
+        4
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2469,
+        14,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "db5307a4cb254ede627169b889b94e449d0806dbb9fc157374bc91169694d6ac",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2469,
+        11
+       ]
+      ],
+      "GetItem": [
+       [
+        2472,
+        3
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2469,
+        11,
+        false
+       ],
+       [
+        2,
+        2469,
+        12,
+        false
+       ],
+       [
+        3,
+        2469,
+        13,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "44d84e3df985a729b2dbc7f34d004d2f54c3eb82c8bf46619b9cbc7750b41be9",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2469,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2472,
+        2
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 2,
+      "predicate_ITEM": [
+       [
+        1,
+        2469,
+        9,
+        false
+       ],
+       [
+        2,
+        2469,
+        8,
+        false
+       ],
+       [
+        3,
+        2469,
+        10,
+        false
+       ]
+      ],
+      "prior": "implicit_or_complex_deletion",
+      "section_sha256": "87e0b2f53da243544fbead9abde6041a5cb27248992f0305187bebfdcae087fc",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2469,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2472,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 3,
+      "predicate_ITEM": [
+       [
+        1,
+        2469,
+        7,
+        false
+       ],
+       [
+        2,
+        2469,
+        6,
+        false
+       ],
+       [
+        3,
+        2469,
+        5,
+        false
+       ]
+      ],
+      "prior": "implicit_or_complex_deletion",
+      "section_sha256": "21901a70577a4d99350069e32021fcebd6bb20ce3a7c47e78248f3dd7eeba257",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "0a513b89e868413f6f808ea0a789c4caaa50c43c3a89cd6d7f5839eb09ac490a"
+   },
+   {
+    "focus": "08",
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2470,
+        14
+       ]
+      ],
+      "GetItem": [
+       [
+        2473,
+        4
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2470,
+        14,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "b93825c6f998f2c2932ed9366a03b68e8de4a551db59af497fc820f018c2e19e",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2470,
+        11
+       ]
+      ],
+      "GetItem": [
+       [
+        2473,
+        3
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2470,
+        11,
+        false
+       ],
+       [
+        2,
+        2470,
+        12,
+        false
+       ],
+       [
+        3,
+        2470,
+        13,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "e3b1a0cf213f15136256c5f6caf5afe781a424994ec832ccc4dc908a61247e96",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2470,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2473,
+        2
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 2,
+      "predicate_ITEM": [
+       [
+        1,
+        2470,
+        9,
+        false
+       ],
+       [
+        2,
+        2470,
+        8,
+        false
+       ],
+       [
+        3,
+        2470,
+        10,
+        false
+       ]
+      ],
+      "prior": "implicit_or_complex_deletion",
+      "section_sha256": "514d56985ff1842285bb34da21b8e0af773cc69953a17f15694052defb9b8005",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2470,
+        null
+       ]
+      ],
+      "GetItem": [
+       [
+        2473,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 3,
+      "predicate_ITEM": [
+       [
+        1,
+        2470,
+        7,
+        false
+       ],
+       [
+        2,
+        2470,
+        6,
+        false
+       ],
+       [
+        3,
+        2470,
+        5,
+        false
+       ]
+      ],
+      "prior": "implicit_or_complex_deletion",
+      "section_sha256": "92f2c2ab0b8cae66071d2184cce4b2cd7390343f7164966a751599e6ecaeecf6",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "88da1dfacc0b4560abf6b43ba3a2196a60148036bcf50a1f1388a6b45f2e6397"
+   },
+   {
+    "focus": "08",
+    "sections": [
+     {
+      "DelItem": [
+       [
+        2471,
+        14
+       ]
+      ],
+      "GetItem": [
+       [
+        2474,
+        4
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 0,
+      "predicate_ITEM": [
+       [
+        1,
+        2471,
+        14,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "07b315c33c2bc6400eefdf29b68fdf0f54e20cf7820c3ce72e08ec3e3b4537fd",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2471,
+        11
+       ]
+      ],
+      "GetItem": [
+       [
+        2474,
+        3
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 1,
+      "predicate_ITEM": [
+       [
+        1,
+        2471,
+        11,
+        false
+       ],
+       [
+        2,
+        2471,
+        12,
+        false
+       ],
+       [
+        3,
+        2471,
+        13,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "d781e1f4d76cca433a11ca6b84c282ae53baa3cdef2e622da85ab4414c77412a",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2471,
+        8
+       ]
+      ],
+      "GetItem": [
+       [
+        2474,
+        2
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 2,
+      "predicate_ITEM": [
+       [
+        1,
+        2471,
+        9,
+        false
+       ],
+       [
+        2,
+        2471,
+        8,
+        false
+       ],
+       [
+        3,
+        2471,
+        10,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "232c1d8f8bbed98fce4e0f01118afe1596bfac5fccb79645df2241fd4c75fdca",
+      "unparsed_lines": 0
+     },
+     {
+      "DelItem": [
+       [
+        2471,
+        5
+       ]
+      ],
+      "GetItem": [
+       [
+        2474,
+        1
+       ]
+      ],
+      "extra_condition_keys": [],
+      "extra_fields": [],
+      "ordinal": 3,
+      "predicate_ITEM": [
+       [
+        1,
+        2471,
+        7,
+        false
+       ],
+       [
+        2,
+        2471,
+        6,
+        false
+       ],
+       [
+        3,
+        2471,
+        5,
+        false
+       ]
+      ],
+      "prior": "fixture",
+      "section_sha256": "a2db198f19896ab5e89390b596b80d9d0bc3403ceffeed2489a8ab6d1285c756",
+      "unparsed_lines": 0
+     }
+    ],
+    "sha256": "d1ed5ace3fd2a150070244d44ce94cf1f51c94f94ccceb411783c83814fa0d3d"
+   }
+  ],
+  "focus_item_ids": {
+   "08": [
+    2469,
+    2470,
+    2471,
+    2472,
+    2473,
+    2474
+   ],
+   "17": [
+    2590,
+    2591,
+    2592
+   ],
+   "28": [
+    2446,
+    2449
+   ]
+  },
+  "itemset_sha256": "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688",
+  "limits": {
+   "implicit_quantity_is_null": true,
+   "item_initialization_verified": false,
+   "original_payload_exported": false,
+   "original_runtime_executed": false,
+   "section_priority_verified": false,
+   "stacking_verified": false
+  },
+  "operand_columns": {
+   "DelItem": [
+    "id",
+    "quantity"
+   ],
+   "GetItem": [
+    "id",
+    "quantity"
+   ],
+   "predicate_ITEM": [
+    "alternative_1_based",
+    "id",
+    "quantity",
+    "negated"
+   ]
+  },
+  "schema": "stoneage.quest.exchange.inputs.r1",
+  "setup_sha256": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d",
+  "summary": {
+   "additional_condition_sections": {
+    "DR": 5
+   },
+   "additional_fields": {
+    "DelStone": 4,
+    "KeyWord": 3
+   },
+   "distinct_ids_by_role": {
+    "DelItem": 35,
+    "GetItem": 32,
+    "predicate_ITEM": 37
+   },
+   "implicit_deletion_sections": 26,
+   "scripts": 27,
+   "sections": 51,
+   "unique_items": 63,
+   "unparsed_lines": 13
+  },
+  "table": {
+   "columns_one_based": {
+    "campile": 26,
+    "initfunc": 7,
+    "upinums": 25
+   },
+   "items": [
+    {
+     "campile": null,
+     "cost": 1200,
+     "id": 1264,
+     "imagenumber": 24208,
+     "initfunc_present": false,
+     "level": 30,
+     "line": 1259,
+     "sha256": "a040de887b0451a22130c291ac15a5a9685c004c7811520b0aca56f7db67d0a2",
+     "type": 9,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 1982,
+     "imagenumber": 22265,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1784,
+     "sha256": "acd5eacfeeb8710da688eb01398988e0deac350e7b69c32561e19a970e8a5daa",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 1983,
+     "imagenumber": 23024,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1785,
+     "sha256": "d65d98149a7c6a924e017a35bfa43c2f97de765a79ee4a371d681abf99d7c3d5",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 1984,
+     "imagenumber": 22410,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1786,
+     "sha256": "a5e18365671684c7a0f3947ccc5a2886dc45128faec01640f6d6b59a42dfda9e",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 15,
+     "id": 2248,
+     "imagenumber": 24006,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1919,
+     "sha256": "b5df93e59e04e55bf73706866d0d45b3cc8d042652ce4be71b5b594edbd69c9d",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 30,
+     "id": 2249,
+     "imagenumber": 24033,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1920,
+     "sha256": "490b0a6f4388c22915183936e63c129a45760902e7b50e2795adcc80331f88b3",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 50,
+     "id": 2250,
+     "imagenumber": 24015,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1921,
+     "sha256": "094218aa3fe5252b2e9499d6cfb9a0cb6df72d4828a8dd35f699e198fdd59da6",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 75,
+     "id": 2251,
+     "imagenumber": 24024,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1922,
+     "sha256": "823ee102c9ca4087424b50c65dd4aea43cbde5decd2acbd2e92baecf6dc636e8",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 105,
+     "id": 2252,
+     "imagenumber": 24042,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1923,
+     "sha256": "806b063ba1136bdd335e1c19dda8a398bd55058b5d56eb4ed1f2b42a4a5f5e35",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 140,
+     "id": 2253,
+     "imagenumber": 24042,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1924,
+     "sha256": "b6d2ecc6b00ab0f0e0427e42b61dd3aabc4479303c083ee938c989134c123102",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 80,
+     "id": 2414,
+     "imagenumber": 24130,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 1997,
+     "sha256": "4618977dbec344a77f7a307dc996d2f1774bef4967b0c345910d5f0fd498eb96",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 1000,
+     "id": 2432,
+     "imagenumber": 24123,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2015,
+     "sha256": "80f01083e51e36710c01aac78f18b6162b89dbcb6edc6be94e46b6bbe91385ca",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 800,
+     "id": 2433,
+     "imagenumber": 24123,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2016,
+     "sha256": "2e794c59bf6765c9f1b25fd9bcf6159424840d1cd186e32c49422c31f41b5d4d",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 600,
+     "id": 2434,
+     "imagenumber": 24123,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2017,
+     "sha256": "6e367ae72d42bc297d44bdaa403f6e2bd844f84b45ea2c35ac7d56b17d589813",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 30,
+     "id": 2435,
+     "imagenumber": 24088,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2018,
+     "sha256": "a370947d3cb5a2c0aec47ae4e181fdc4e8d66bf9ffd9a1ab3a7efa1c752ad2ac",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 20,
+     "id": 2436,
+     "imagenumber": 24091,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2019,
+     "sha256": "9f12230a2de9dfeaeb8c0489fabcaf62ca3dcf0f5fca2090bdea639576e0eba5",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 10,
+     "id": 2437,
+     "imagenumber": 24089,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2020,
+     "sha256": "9c38f4ef09bfec5073d77106ad44aa599a657f1f9c3b56e976352326f3485ed8",
+     "type": 20,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 50,
+     "id": 2446,
+     "imagenumber": 24108,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2029,
+     "sha256": "667a8ad521e5361c69dce823613821aa3aaeb6a77ebd51e5a214450be0cb1027",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 250,
+     "id": 2449,
+     "imagenumber": 24189,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2032,
+     "sha256": "fd7552f33715de5e9aa9d98b3dd16e38c118efb4fb5ef64a127965a385165caa",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 10,
+     "id": 2463,
+     "imagenumber": 23010,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2046,
+     "sha256": "fdbdc8a0b3b14bb9fad8b2b3f4d131d7900c075cf17952fba3c81a83ae138584",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 10,
+     "id": 2464,
+     "imagenumber": 23010,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2047,
+     "sha256": "a756adabb0399c985c6b258db7e7ec01c24b25d7afd6b8fb0da303ea523ca0b8",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 100,
+     "id": 2469,
+     "imagenumber": 14659,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2052,
+     "sha256": "b3cb2c957ecfdf9ac716d219c9e12f0c32cba47d53caa51289efb0c2879a9dc1",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 230,
+     "id": 2470,
+     "imagenumber": 14607,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2053,
+     "sha256": "c36ccd547b3f6e66992270ee1b12bce25b64276d46bfb2b1ba0653b807a2b3bd",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 350,
+     "id": 2471,
+     "imagenumber": 13443,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2054,
+     "sha256": "2f4a8624ccd9b198067cc9e84627e93109d3371988585421ca1e5fa5ab8f070d",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 2000,
+     "id": 2472,
+     "imagenumber": 24222,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2055,
+     "sha256": "338353aab364c7c7c8ca973c25dd7340be40a21baa9e80ad1bed87cd36b8530e",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 3500,
+     "id": 2473,
+     "imagenumber": 24222,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2056,
+     "sha256": "c0a385d826f6f8d088149444c7bb09d9801813a77cc7e446bcee4b3d306263cf",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 5500,
+     "id": 2474,
+     "imagenumber": 24222,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2057,
+     "sha256": "0391d8655a2662bb0976b469cb072aff10dbf795c78f7871a809a493da6e80d7",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 10,
+     "id": 2479,
+     "imagenumber": 22014,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2062,
+     "sha256": "4ef9eac80883ec5253e512d60fe959daddc9baa621adceb5f12d11d0cc5e7a86",
+     "type": 10,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 10,
+     "id": 2480,
+     "imagenumber": 22013,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2063,
+     "sha256": "0ccef8ebf42eae1642684467f09d2a4b4dac8dae3a10a2e9f48d577f1d7627b3",
+     "type": 10,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 3000,
+     "id": 2503,
+     "imagenumber": 24119,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2086,
+     "sha256": "dd8aabc892463831040fafcbcd8fbf07d544fbaa2d1cf5ec9bcec7ba4e37c334",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 3000,
+     "id": 2504,
+     "imagenumber": 24118,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2087,
+     "sha256": "e0bae3a6ca43300da8c51bd106594b8226adcbcfc9c7d1504539f81a3e6cad21",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 10,
+     "id": 2506,
+     "imagenumber": 24122,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2089,
+     "sha256": "1a7dec083164cecda53a9622043cdf2cd0ce0355edae13d38fcf9681cdfa8afe",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2521,
+     "imagenumber": 24176,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2104,
+     "sha256": "7c2ece6ed065e61a4395e04e9d560be0f232b9fa38e58086841a975c8e1c7457",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2522,
+     "imagenumber": 24176,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2105,
+     "sha256": "30af396217a160c7e13e3f03fb8523812052ac39478a18914f6132ac83d4c32c",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2523,
+     "imagenumber": 24176,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2106,
+     "sha256": "644820214bc5c88671b98365221e633ff3c359e39593ed7b751031916d260f57",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2524,
+     "imagenumber": 24176,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2107,
+     "sha256": "5bd20cae9c2737b1e5b4e9f8a248783c0723418a90d66f3602d51e072c46ab09",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 700,
+     "id": 2590,
+     "imagenumber": 24222,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2173,
+     "sha256": "162d34e65e40585fa5cca5c97d0e73180c55a5aac66100aec4d1d3202c771609",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 1500,
+     "id": 2591,
+     "imagenumber": 24222,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2174,
+     "sha256": "c559a9a169c458e68c1e4d2086cb7a4cdcb8572e5d9e80402ea40589ee4c9d3f",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 3600,
+     "id": 2592,
+     "imagenumber": 24222,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2175,
+     "sha256": "6294537c8a8cf74349bbf579ceb784659af969ca317a40a94308a69a01122e48",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2597,
+     "imagenumber": 24177,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2180,
+     "sha256": "3e8027e57c6e9ce878b586850fa8cd147b9c53281e41f686fdc6dd920011f2b2",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2598,
+     "imagenumber": 24177,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2181,
+     "sha256": "ccf7a4ba673fc6caa1df64bbea12691acd85fcfec33583dfbfa0b92afa0513fe",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2599,
+     "imagenumber": 24177,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2182,
+     "sha256": "c0f635ca5cbdb6eece268cd8579ba11c5133ce962eed8225dfefb9d3978c5290",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2600,
+     "imagenumber": 24177,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2183,
+     "sha256": "92d196db665eb1f283af8c3f0babbcc79f72a37bd0fd263459064db8d467923b",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2601,
+     "imagenumber": 24177,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2184,
+     "sha256": "72ac977860cf589db82393ac47145dfd704a09fe48c1887d6f4535c7d5501909",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 2602,
+     "imagenumber": 24176,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2185,
+     "sha256": "b63db8555959cd0709735ec161f6e91274921813b31948e3d5ac13e0b6f38292",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2708,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2230,
+     "sha256": "e43e03226ce8bf5840faa5460aa88e75652c63cf521bcb3759d605a817eb625e",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2709,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2231,
+     "sha256": "9e74d1b4b73914dec4d90ba1dd0cb73a3efb5ee5030a38d21366c0d9d3e13e52",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2710,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2232,
+     "sha256": "66365915bdfe4ad03c47d1b0f086d59ba00e228feecbca66c029c6211f818f15",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2711,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2233,
+     "sha256": "62e79f84f1558d70e132980df3650e33090daf02b58612ffd92fcd08bb67c388",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2712,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2234,
+     "sha256": "c80afa1fa990ef1c5ac91f7f00b1230c5a6029ce661ae02eeeb2890d9edbbfc9",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2713,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2235,
+     "sha256": "de838ec73bd744468c8fb2ad66b8ea48a2bf90796e736bb85945bd092698f90e",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2714,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2236,
+     "sha256": "70ce553ceb1b49c46ee8fd5b028f05d3a4d9f3de257a1ce746da16d4f6fda53a",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2715,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2237,
+     "sha256": "8e9c36dc692c23e5c52b4c9062f491584d43be577659b449e903ea5846dd8a05",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2716,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2238,
+     "sha256": "926b9583f7d40884852f6f9913c567220de876a6ca1880358cc0b44d3684fb5c",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2717,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2239,
+     "sha256": "58bbaf4a3e2a715270bb93ebe4cff466c85cd3c2a3ab75903bfd6c9621501c5b",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 500,
+     "id": 2718,
+     "imagenumber": 12924,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 2240,
+     "sha256": "054c33d1fff6d287f021f1edc70731a7fbbd6d8c65c4aab1dd1ebd450e711240",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": 1,
+     "cost": 1368,
+     "id": 11863,
+     "imagenumber": 24131,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 6872,
+     "sha256": "b108577ab25d5e33b9f30c90d005b2c0c0a4f63bec00468ee44a023a622f938f",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": 1,
+     "cost": 468,
+     "id": 11872,
+     "imagenumber": 24150,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 6881,
+     "sha256": "eb2abeca9b782821aa773e1aa7500a8605a053ff3e4817d6562de2ac4cea857f",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": 1,
+     "cost": 1368,
+     "id": 11873,
+     "imagenumber": 24149,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 6882,
+     "sha256": "586aa9e93452bab67962a37d3b11dd6b265aa23ca362861129b617568908dd2d",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": 1,
+     "cost": 2700,
+     "id": 11874,
+     "imagenumber": 24149,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 6883,
+     "sha256": "b0ec6f7fd2fdd2d3555870d94a5e73cebd300b4fc765414d8e5942b81fdbeab9",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": 1,
+     "cost": 0,
+     "id": 18558,
+     "imagenumber": 24053,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 12303,
+     "sha256": "0c3d11e19c65ed4c1333cb6cdf0c549b4267b25e11e0320dc1285fed0176a124",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 18561,
+     "imagenumber": 24112,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 12306,
+     "sha256": "72d868a394f4b9ce04fca89ae6e76516062588db42c6d5f147200ecab1be5929",
+     "type": 16,
+     "upinums": null
+    },
+    {
+     "campile": null,
+     "cost": 0,
+     "id": 18562,
+     "imagenumber": 24112,
+     "initfunc_present": false,
+     "level": 0,
+     "line": 12307,
+     "sha256": "0c5d6dab607b85787a32d20025226edad06578671b7cafc088316e8741ddf0ca",
+     "type": 16,
+     "upinums": null
+    }
+   ],
+   "marked_ids": [
+    13031,
+    19549
+   ],
+   "physical": 13254,
+   "physical_counts": {
+    "campile": {
+     "1": 564,
+     "blank": 12690
+    },
+    "initfunc": {
+     "blank": 13254
+    },
+    "upinums": {
+     "blank": 13254
+    }
+   },
+   "unmarked": 13252
+  }
+ },
+ "limits": {
+  "actual_callback": false,
+  "authentic_rollback_verified": false,
+  "item_factory": false,
+  "legal_equipment_or_stacks": false,
+  "official_deployment": false,
+  "persistent_effects": false,
+  "server_started": false,
+  "user_data": false
+ },
+ "model": {
+  "Q17_extended": {
+   "by_hit_count": [
+    540,
+    1080,
+    867,
+    525,
+    249,
+    147,
+    174,
+    207,
+    144,
+    90,
+    27
+   ],
+   "by_ordinal": [
+    540,
+    675,
+    450,
+    675,
+    900,
+    1125,
+    1350,
+    1620,
+    810,
+    2700
+   ],
+   "states": 4050
+  },
+  "base": {
+   "groups": {
+    "accept": {
+     "any_states": 429,
+     "checks": 3880,
+     "multi_states": 291,
+     "true": 906
+    },
+    "all": {
+     "any_states": 451,
+     "checks": 4368,
+     "multi_states": 315,
+     "true": 982
+    },
+    "explicit_item": {
+     "any_states": 411,
+     "checks": 1352,
+     "multi_states": 279,
+     "true": 862
+    },
+    "message": {
+     "any_states": 61,
+     "checks": 488,
+     "multi_states": 15,
+     "true": 76
+    },
+    "omitted_item": {
+     "any_states": 28,
+     "checks": 80,
+     "multi_states": 16,
+     "true": 44
+    }
+   },
+   "reports": {
+    "Q08": {
+     "by_ordinal": [
+      6,
+      15,
+      24,
+      33,
+      45
+     ],
+     "first_branch_counts": [
+      105,
+      9,
+      6,
+      3
+     ],
+     "hit_sets": {
+      "0,1,2,3,4": 6,
+      "1,2,3,4": 9,
+      "2,3,4": 9,
+      "3,4": 9,
+      "4": 12,
+      "none": 3
+     },
+     "states": 48
+    },
+    "Q17": {
+     "by_ordinal": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      315,
+      273,
+      234,
+      0
+     ],
+     "first_branch_counts": [
+      822
+     ],
+     "hit_sets": {
+      "6": 81,
+      "6,7": 69,
+      "6,7,8": 165,
+      "7": 6,
+      "7,8": 33,
+      "8": 36,
+      "none": 18
+     },
+     "states": 408
+    },
+    "Q28": {
+     "by_ordinal": [
+      6,
+      15,
+      16
+     ],
+     "first_branch_counts": [
+      37
+     ],
+     "hit_sets": {
+      "0,1,2": 6,
+      "1,2": 9,
+      "2": 1
+     },
+     "states": 16
+    }
+   },
+   "states": 472
+  },
+  "counterexamples": {
+   "Q28_eleven_units": {
+    "noncarried": {
+     "allowed": false,
+     "branches": [
+      1,
+      -1,
+      1
+     ],
+     "net_slots": 1
+    },
+    "single_units": {
+     "allowed": true,
+     "branches": [
+      1,
+      1,
+      1
+     ],
+     "net_slots": -10
+    },
+    "stack": {
+     "allowed": true,
+     "branches": [
+      1,
+      1,
+      1
+     ],
+     "net_slots": 0
+    }
+   },
+   "hypothetical_remaining": {
+    "all": 0,
+    "one": 10,
+    "threshold": 1
+   },
+   "traces": {
+    "Q08_one_freed_slot": {
+     "reason": "post_delete_item_full",
+     "steps": [
+      "item_capacity_preflight",
+      "delete_delitem_ignored_return",
+      "post_delete_item_capacity_check"
+     ],
+     "success": false
+    },
+    "Q28_accept_del": {
+     "reason": "ok",
+     "steps": [
+      "item_capacity_preflight",
+      "delete_delitem_ignored_return",
+      "grant_getitem_ignored_return",
+      "recompute_player_parameters"
+     ],
+     "success": true
+    },
+    "Q28_event_add": {
+     "reason": "add_item_failed",
+     "steps": [
+      "item_capacity_preflight",
+      "delete_delitem_ignored_return",
+      "post_delete_item_capacity_check",
+      "grant_getitem_checked_return"
+     ],
+     "success": false
+    }
+   }
+  },
+  "scope": "descendant_models_synthetic_only",
+  "unresolved": [
+   "native_section_priority",
+   "native_callback",
+   "implicit_debit_quantity",
+   "actual_delivery",
+   "rollback",
+   "official_deployment"
+  ]
+ },
+ "observations": [
+  {
+   "counts": {
+    "cleared_slots": 45,
+    "direct": 11,
+    "direct_checks": 29,
+    "display": 4,
+    "explicit": 5,
+    "explicit_with_clear": 0,
+    "factory_requests": 21,
+    "fallback": 1,
+    "grant_zero": 3,
+    "implicit": 6,
+    "implicit_with_clear": 6,
+    "inserted_by_stub": 18,
+    "outer_one": 11,
+    "partial": 2,
+    "selector_checks": 54,
+    "states": 16
+   },
+   "effects_sha256": "111db3bec66d182b1e6dd517289ea9bb24f2a1520d82e3f8627324645485d276",
+   "group": "08",
+   "parameter_sha256": "5613d995937af6bb18ddeb91b865907048aa7b52c4f78ee9ceb15372e040fb00",
+   "script_index": 0,
+   "script_sha256": "0a513b89e868413f6f808ea0a789c4caaa50c43c3a89cd6d7f5839eb09ac490a",
+   "selected_branch_states": [
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     3
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     2,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     1,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     4,
+     3,
+     1
+    ],
+    [
+     4,
+     4,
+     1
+    ]
+   ],
+   "trace_sha256": "ed035402bacb4166c43c1e64b4985e607ed8b8a488060dc2dc7c4cce9cac8bfe"
+  },
+  {
+   "counts": {
+    "cleared_slots": 45,
+    "direct": 11,
+    "direct_checks": 29,
+    "display": 4,
+    "explicit": 5,
+    "explicit_with_clear": 0,
+    "factory_requests": 21,
+    "fallback": 1,
+    "grant_zero": 3,
+    "implicit": 6,
+    "implicit_with_clear": 6,
+    "inserted_by_stub": 18,
+    "outer_one": 11,
+    "partial": 2,
+    "selector_checks": 54,
+    "states": 16
+   },
+   "effects_sha256": "3d6ab935e899edd5bb51a90a727cf16dc330ebe4a29db5de886e1ab63feb52ea",
+   "group": "08",
+   "parameter_sha256": "a0f381b0d44e5246703ad61cb463f85b301197129a1075b6c2a1795103582180",
+   "script_index": 1,
+   "script_sha256": "88da1dfacc0b4560abf6b43ba3a2196a60148036bcf50a1f1388a6b45f2e6397",
+   "selected_branch_states": [
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     3
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     2,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     1,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     4,
+     3,
+     1
+    ],
+    [
+     4,
+     4,
+     1
+    ]
+   ],
+   "trace_sha256": "eb474d1719327d64be9bce050149655599e32f37feea77f4e625fe5cf025d6ec"
+  },
+  {
+   "counts": {
+    "cleared_slots": 0,
+    "direct": 11,
+    "direct_checks": 29,
+    "display": 4,
+    "explicit": 11,
+    "explicit_with_clear": 0,
+    "factory_requests": 21,
+    "fallback": 1,
+    "grant_zero": 3,
+    "inserted_by_stub": 18,
+    "outer_one": 11,
+    "partial": 2,
+    "selector_checks": 54,
+    "states": 16
+   },
+   "effects_sha256": "5f445ab28a62e686216f86ed5fa664b41d8dd86448fff8243dfc26a3bc506d13",
+   "group": "08",
+   "parameter_sha256": "95d4d1124620914ec9a1c62bebc9ef942c4026080ee345aa84a76a1cc64136c8",
+   "script_index": 2,
+   "script_sha256": "d1ed5ace3fd2a150070244d44ce94cf1f51c94f94ccceb411783c83814fa0d3d",
+   "selected_branch_states": [
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     3
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     2,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     1,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     4,
+     3,
+     1
+    ],
+    [
+     4,
+     4,
+     1
+    ]
+   ],
+   "trace_sha256": "66cb889bc02127c90de350a470c1fbf0be43a90be1dd8bb38f80de3d2052f514"
+  },
+  {
+   "counts": {
+    "cleared_slots": 0,
+    "direct": 130,
+    "direct_checks": 947,
+    "explicit": 130,
+    "explicit_with_clear": 0,
+    "factory_requests": 130,
+    "fallback": 6,
+    "grant_zero": 16,
+    "inserted_by_stub": 114,
+    "outer_one": 130,
+    "partial": 0,
+    "selector_checks": 1007,
+    "states": 136
+   },
+   "effects_sha256": "3ca6f3e96131e583e1f5c36dc1b325bdd2bd23d6e64a70ffbaa62aed66d72636",
+   "group": "17",
+   "parameter_sha256": "3116534d95f5223b1c2005dcef9a749f4141b1db799851a5fc24db9b76fd2a9a",
+   "script_index": 0,
+   "script_sha256": "84808a5fc6b8fa4852696266fce5208df4c314a9877df19fcbbb039c3c477fe8",
+   "selected_branch_states": [
+    [
+     -1,
+     -1,
+     6
+    ],
+    [
+     6,
+     1,
+     105
+    ],
+    [
+     7,
+     1,
+     13
+    ],
+    [
+     8,
+     1,
+     12
+    ]
+   ],
+   "trace_sha256": "181774efdfb0de4a5356537c6f92f794da0b7955f94587294aadff58c206ff20"
+  },
+  {
+   "counts": {
+    "cleared_slots": 0,
+    "direct": 130,
+    "direct_checks": 947,
+    "explicit": 130,
+    "explicit_with_clear": 0,
+    "factory_requests": 130,
+    "fallback": 6,
+    "grant_zero": 16,
+    "inserted_by_stub": 114,
+    "outer_one": 130,
+    "partial": 0,
+    "selector_checks": 1007,
+    "states": 136
+   },
+   "effects_sha256": "3ca6f3e96131e583e1f5c36dc1b325bdd2bd23d6e64a70ffbaa62aed66d72636",
+   "group": "17",
+   "parameter_sha256": "473fcddada461f562c470d10530b266cdd7ce973cff8da6fc66c6935b5393cab",
+   "script_index": 1,
+   "script_sha256": "022182a33c2eeb11fe85a7b6e619e2d4ab62597090d25c0c942a94cc47264d1b",
+   "selected_branch_states": [
+    [
+     -1,
+     -1,
+     6
+    ],
+    [
+     6,
+     1,
+     105
+    ],
+    [
+     7,
+     1,
+     13
+    ],
+    [
+     8,
+     1,
+     12
+    ]
+   ],
+   "trace_sha256": "181774efdfb0de4a5356537c6f92f794da0b7955f94587294aadff58c206ff20"
+  },
+  {
+   "counts": {
+    "cleared_slots": 0,
+    "direct": 130,
+    "direct_checks": 947,
+    "explicit": 130,
+    "explicit_with_clear": 0,
+    "factory_requests": 130,
+    "fallback": 6,
+    "grant_zero": 16,
+    "inserted_by_stub": 114,
+    "outer_one": 130,
+    "partial": 0,
+    "selector_checks": 1007,
+    "states": 136
+   },
+   "effects_sha256": "3ca6f3e96131e583e1f5c36dc1b325bdd2bd23d6e64a70ffbaa62aed66d72636",
+   "group": "17",
+   "parameter_sha256": "edf4165dbb10b667098966c1b418acc9703e1b2bd0644da3c70b8df8f893ca15",
+   "script_index": 2,
+   "script_sha256": "b21c6664c41d3ecad62021101c0f44f6183a5d57c68b908b8c8b851660546f10",
+   "selected_branch_states": [
+    [
+     -1,
+     -1,
+     6
+    ],
+    [
+     6,
+     1,
+     105
+    ],
+    [
+     7,
+     1,
+     13
+    ],
+    [
+     8,
+     1,
+     12
+    ]
+   ],
+   "trace_sha256": "181774efdfb0de4a5356537c6f92f794da0b7955f94587294aadff58c206ff20"
+  },
+  {
+   "counts": {
+    "cleared_slots": 75,
+    "direct": 6,
+    "direct_checks": 6,
+    "display": 10,
+    "factory_requests": 6,
+    "implicit": 6,
+    "implicit_with_clear": 6,
+    "inserted_by_stub": 6,
+    "outer_one": 6,
+    "selector_checks": 27,
+    "states": 16
+   },
+   "effects_sha256": "4f9148c47701ae5080c55951706175d0f619b0d80506b113c9ee44407dcb9a64",
+   "group": "28",
+   "parameter_sha256": "036746eab8d55c302bcdf2f7aa2f0d3c4b91d1b605ff09bf3cf9d958c9f7a49e",
+   "script_index": 0,
+   "script_sha256": "7626e4c433f063979115bcb297f2587c7eadaa2826a15a2891bb8a9ce2c2a38a",
+   "selected_branch_states": [
+    [
+     0,
+     1,
+     6
+    ],
+    [
+     1,
+     1,
+     9
+    ],
+    [
+     2,
+     1,
+     1
+    ]
+   ],
+   "trace_sha256": "4880db5f55fa2aa2faa17bc9918b837588c2291694b3b43a230900c0c94ac872"
+  }
+ ],
+ "protocol": {
+  "accept_mode": 0,
+  "field8_values_with_identical_traces": [
+   0,
+   1
+  ],
+  "injected_Break_suffixes": [
+   "_synthetic_0",
+   "_synthetic_1"
+  ],
+  "level": 1,
+  "matched_branches": "one_based",
+  "no_match": -1,
+  "original_parameter_control_suffix": "_original",
+  "parameter_assembly": "merge_file",
+  "per_field_counts": true,
+  "pets": 0,
+  "read_counts_fields": [
+   0,
+   8
+  ],
+  "script_and_section_indices": "zero_based",
+  "slot_insertion": "first_free_or_20",
+  "slot_range": [
+   5,
+   19
+  ]
+ },
+ "schema": "stoneage.quest.exchange.boundaries.r1"
+}
