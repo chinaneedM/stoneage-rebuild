@@ -181,6 +181,9 @@ class NpcVisualPack:
             if tuple(row["key"]) in getattr(self,"enemies",{}):
                 from tools.stoneage_character_npc_unified_reference import enemy_tag
                 tags+=(enemy_tag(row["key"]),)
+            if tuple(row["key"]) in getattr(self,"quest_references",{}):
+                from tools.stoneage_quest_courier_reference import tag
+                tags+=(tag(row["key"]),)
             animated=row.get("frames")
             if animated:tags+=("npc_original_animation_preview",)
             item=canvas.create_image(x,y,anchor="nw",image=photos[i],tags=tags)

@@ -232,6 +232,10 @@ class MapWorldDesktop:
                 for key in self.npc_visuals.enemies:
                     self.canvas.tag_bind(enemy_tag(key),"<Button-1>",
                                          lambda _event,k=key:self._open_original_enemy(k))
+            if getattr(self.npc_visuals,"quest_references",{}):
+                from tools.stoneage_quest_courier_reference import tag
+                for key in self.npc_visuals.quest_references:
+                    self.canvas.tag_bind(tag(key),"<Button-1>",lambda _event,k=key:self._open_quest_courier_reference(k))
         self.recovery=ttk.Frame(self.canvas)
         self.retry_button=ttk.Button(self.recovery,text="重试画面",command=self._recover)
         self.back_button=ttk.Button(self.recovery,text="退回上一步",
@@ -1250,6 +1254,14 @@ class MapWorldDesktop:
         self.session=out.session;self.dirty=True
         self.summary.set(session_summary(self.session))
         self.status.set(self._position_label()+f" | 已购买一件，背包第 {out.inventory_slot+1} 格（尚未存档）")
+        self.canvas.focus_set()
+
+    def _open_quest_courier_reference(self,key):
+        if not self.ready or self.session is None or self.npc_visuals is None:return
+        from tools.stoneage_quest_courier_reference import eligible,reference_text
+        row=eligible(self.npc_visuals,key,self.session.player_position,self.npc_visible_keys)
+        if row is None:return
+        messagebox.showinfo("新人委托 · 原始条件参考",reference_text(row),parent=self.root)
         self.canvas.focus_set()
 
     def _talk_original_visual(self,key):
