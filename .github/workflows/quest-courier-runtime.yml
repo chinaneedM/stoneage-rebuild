@@ -1,11 +1,21 @@
-name: QUEST_STORY courier atomic runtime transaction
+name: QUEST_STORY courier transactions and isolated exchange checks
 on:
   pull_request:
     branches: [main]
     paths:
       - '.github/workflows/quest-courier-runtime.yml'
       - 'tools/stoneage_quest_courier_runtime.py'
+      - 'tools/stoneage_quest_courier_grant.py'
       - 'tests/test_stoneage_quest_courier_runtime.py'
+      - 'tests/test_stoneage_quest_courier_grant.py'
+      - 'tools/stoneage_quest_exchange_*.py'
+      - 'tests/test_stoneage_quest_exchange.py'
+      - 'tools/stoneage_exchangeman_*_model.py'
+      - 'tools/stoneage_character_npc_exchange_reference.py'
+      - 'tools/stoneage_quest32_module_audit.py'
+      - 'research/recovered/STONEAGE-QUEST[0-3][0-9]-*.json'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-*.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,5 +30,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest tests.test_stoneage_quest_courier_runtime
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
+      - name: Verify transaction isolation and source joins
+        run: |
+          python -m unittest tests.test_stoneage_quest_courier_runtime tests.test_stoneage_quest_courier_grant \
+            tests.test_stoneage_exchangeman_condition_model tests.test_stoneage_exchangeman_mutation_model \
+            tests.test_stoneage_quest_exchange
+      - name: Reconcile the catalogue and replay the isolated section fixtures
+        run: |
+          python -m tools.stoneage_quest_exchange_audit
+          python -m tools.stoneage_quest_exchange_fixture

@@ -2,7 +2,7 @@
 
 QUEST_STORY 唯一活跃，主仓唯一写者；PET、地图、装备、NPC阶段冻结，战斗锁定。普通「继续」按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)持续推进至交付验收或真实阻碍；检查、修复、保存、提交和合入是内部节点。删除旧数量配额及固定时长解释，阶段保存后继续，勿为凑时长重复工作。
 
-业务从[四村任务已验事务与下一包](continuity/STONEAGE-QUEST-COURIER-WORK-PACKAGE-20261225.md)续接，批量推进有据任务条件、交换、NPC绑定与存档验收；真实通路和经济依赖保留，不虚构原版规则。仅PC原版参考，私人素材与存档门禁不变。专项仅日常观察，未证原生行为、全地图及用户实机暂缓至对应验收。精确核对双仓HEAD/tree/适用CI，冻结CURRENT验身份，按需读历史，保留回退。
+业务从[物品交换分段核验与下一包](continuity/STONEAGE-QUEST-EXCHANGE-WORK-PACKAGE-20261225.md)续接。22段、23组独立测试，未接入正式角色。下一包核多段选择、无数量扣除与堆叠边界。保留四村通路与资金依赖。仅PC原版参考，私人素材与存档门禁不变。专项仅日常观察，未证原生行为、全地图及用户实机暂缓至对应验收。精确核对双仓HEAD/tree/适用CI，冻结CURRENT验身份，按需读历史，保留回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
