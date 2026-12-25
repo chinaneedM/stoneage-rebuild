@@ -77,6 +77,7 @@ on:
       - 'tools/stoneage_dat_probe.py'
       - 'tools/stoneage_client_hitmap_core.py'
       - 'tools/stoneage_recovered25_client_collision_provider.py'
+      - 'tools/stoneage_transport_usage_probe.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -124,7 +125,10 @@ jobs:
             tests.test_stoneage_quest_request_mugen tests.test_stoneage_quest_request_passage \
             tests.test_stoneage_quest_request_ingress tests.test_stoneage_quest_request_fare_approach \
             tests.test_stoneage_quest_request_postfare tests.test_stoneage_quest_request_balance \
-            tests.test_stoneage_quest_request_journey tests.test_stoneage_quest_request_continuation_lab
+            tests.test_stoneage_quest_request_journey tests.test_stoneage_quest_request_continuation_lab \
+            tests.test_stoneage_quest_request_alternate tests.test_stoneage_quest_request_warp_owners \
+            tests.test_stoneage_quest_request_funding tests.test_stoneage_quest_request_income \
+            tests.test_stoneage_quest_request_credit tests.test_stoneage_quest_request_materials tests.test_stoneage_quest_request_affordability
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -164,3 +168,9 @@ jobs:
           python -m tools.stoneage_quest_request_balance
           python -m tools.stoneage_quest_request_journey
           python -m tools.stoneage_quest_request_continuation_lab
+          python -m tools.stoneage_quest_request_warp_owners
+          python -m tools.stoneage_quest_request_funding
+          python -m tools.stoneage_quest_request_income
+          python -m tools.stoneage_quest_request_credit
+          python -m tools.stoneage_quest_request_materials
+          python -m tools.stoneage_quest_request_affordability
