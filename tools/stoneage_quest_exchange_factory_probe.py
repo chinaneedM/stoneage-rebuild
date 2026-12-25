@@ -142,7 +142,7 @@ class ItemProbe(Probe):
         return cpu.reg_read(self.ax)
 
     def measure(self, ids, *, array_size=24):
-        require(type(array_size) is int and array_size in (24, 25), "unreviewed item array")
+        require(type(array_size) is int and array_size in (4, 24, 25), "unreviewed item array")
         self.registration_slots = []
         require(self.invoke(LOADER, RAM + 100) == 1 and self.hooks["_fseek"] == 1
                 and self.hooks["_fgets"] == 2 * (len(self.lines) + 1)
