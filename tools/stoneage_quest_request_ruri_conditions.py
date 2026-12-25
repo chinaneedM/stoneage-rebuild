@@ -61,16 +61,25 @@ def _rows(doc, q, npc, root):
 
 def _match(groups, state):
     """Identify literal matches only. No call, route selection, fee or admission."""
-    require(type(state.level) is int and state.level >= 0 and not set(state.now) & set(state.end),
-            "invalid comparison")
+    require(type(state.level) is int and state.level >= 0 and
+            all(type(items) is tuple and all(type(k) is int and k > 0 for k in items)
+                for items in (state.ids, state.now, state.end))
+            and not set(state.now) & set(state.end), "invalid comparison")
+    require(type(groups) is list and groups and all(type(g) is list and g for g in groups), "empty condition")
+
     def term(row):
+        require(type(row) is list and len(row) == 5, "condition width")
         key, op, value, interval, count = row
-        require(interval is count is None and (key, op) in
+        require(type(key) is str and type(op) is str and type(value) is int and value >= 0
+                and interval is count is None and (key, op) in
                 {("LV", ">"), ("ITEM", "="), ("NOWEV", "="), ("ENDEV", "=")}, "unsupported expression")
         if key == "LV":
             return state.level > value
         return value in {"NOWEV": state.now, "ENDEV": state.end, "ITEM": state.ids}[key]
-    return [i for i, group in enumerate(groups, 1) if all(term(r) for r in group)]
+
+    # Validate every term even when an earlier one already ruled out the group.
+    checks = [[term(row) for row in group] for group in groups]
+    return [i for i, group in enumerate(checks, 1) if all(group)]
 
 
 def _retained(observed):
