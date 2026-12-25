@@ -184,8 +184,34 @@ def verify_grant_delivery(app,facade,pack):
             arrived=replace(issued,player_position=MapPosition(recipient["floor"],recipient["x"]+1,recipient["y"]))
         app.session=arrived;app.dirty=False
         visible(recipient_key,recipient)
+        before=quote(pack,recipient_key,arrived,app.npc_visible_keys)
+        fields=arrived.player_state.character.fields
+        diagnostic=dict(item=row["item"],recipient=recipient["floor"],birth_route=reason,delivery_route=delivery_reason,
+                        initial_level=base.player_state.character.fields.get("level"),current_level=fields.get("level"),
+                        current_trans=fields.get("transmigrations"),gold_within_cap=type(fields.get("gold")) is int and 0<=fields["gold"]<=1000000,
+                        gold_reward_fits=type(fields.get("gold")) is int and fields["gold"]+recipient["stages"][0]["AddGold_literal"]<=1000000,
+                        item_present=any(v.template_id.value==row["item"] for v in arrived.player_state.inventory.values()),
+                        visible=recipient_key in app.npc_visible_keys,live=pack.source_present(recipient_key),
+                        position=[arrived.player_position.floor_id,arrived.player_position.x,arrived.player_position.y],
+                        pre_status=None if before is None else before.status)
+        # A genuine source wallet-cap boundary must not be "fixed" by
+        # silently changing the new character. Record it and leave the
+        # granted item/accepted flag intact; the prior 12 stage fixture
+        # acceptance still covers settlement with a valid wallet.
+        if before is None and not diagnostic["gold_within_cap"]:
+            reports.append(dict(**diagnostic,grant_completed=True,delivery_completed=False,actual_full_walk=False,
+                                birth_steps=steps,delivery_steps=moves,settlement_boundary="SOURCE_WALLET_OUTSIDE_LOCAL_CAP",save_roundtrips=1))
+            continue
+        require(before is not None and before.status=="available","grant precondition: "+json.dumps(diagnostic,sort_keys=True))
         click(recipient_key);accepted=app.session
-        require(accepted is not arrived and quote(pack,recipient_key,accepted,app.npc_visible_keys).status=="ready","grant item accepted")
+        after=quote(pack,recipient_key,accepted,app.npc_visible_keys)
+        diagnostic.update(post_status=None if after is None else after.status,accepted_changed=accepted is not arrived)
+        if after is not None and after.status=="wallet_cap" and accepted is not arrived:
+            app.save();require(not app.dirty and facade.continue_game(SAVE_KEY)==accepted,"wallet-cap accepted save")
+            reports.append(dict(**diagnostic,grant_completed=True,delivery_completed=False,actual_full_walk=False,
+                                birth_steps=steps,delivery_steps=moves,settlement_boundary="WALLET_CAP_REFUSAL",save_roundtrips=2))
+            continue
+        require(accepted is not arrived and after is not None and after.status=="ready","grant item accepted: "+json.dumps(diagnostic,sort_keys=True))
         click(recipient_key);done=app.session
         require(done is not accepted and len(done.player_state.inventory)==len(base.player_state.inventory) and
                 done.player_state.character.fields["gold"]==base.player_state.character.fields["gold"]+recipient["stages"][0]["AddGold_literal"],"actual first stage delivery")
