@@ -17,6 +17,7 @@ on:
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-HANDOFF-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-REMAINING-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-DEBIT-*.json'
+      - 'research/recovered/STONEAGE-QUEST-EXCHANGE-TICKET-*.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-SOURCE-CI-20261223.json'
       - 'tools/stoneage_local_filesystem_persistence.py'
       - 'tools/stoneage_local_runtime_core.py'
@@ -64,7 +65,8 @@ jobs:
             tests.test_stoneage_quest_exchange_remaining_sources tests.test_stoneage_quest_exchange_remaining_items \
             tests.test_stoneage_quest_exchange_remaining tests.test_stoneage_quest_exchange_remaining_lab \
             tests.test_stoneage_quest_exchange_debit_sources tests.test_stoneage_quest_exchange_debit \
-            tests.test_stoneage_quest_exchange_failure_guard
+            tests.test_stoneage_quest_exchange_failure_guard tests.test_stoneage_quest_exchange_ticket_sources \
+            tests.test_stoneage_quest_exchange_ticket tests.test_stoneage_quest_exchange_ticket_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -72,3 +74,5 @@ jobs:
           python -m tools.stoneage_quest_exchange_handoff
           python -m tools.stoneage_quest_exchange_remaining
           python -m tools.stoneage_quest_exchange_debit
+          python -m tools.stoneage_quest_exchange_ticket
+          python -m tools.stoneage_quest_exchange_ticket_lab
