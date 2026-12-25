@@ -93,15 +93,17 @@ def smoke_raw8(facade,pack,canvas,size,npc,server,client_map,materials,static_as
     from tools.stoneage_character_npc_random_region_stable_reference import attach_reference
     from tools.stoneage_character_npc_static_direction_reference import attach_static
     initial=facade.initial_reference_objects;old_rows=pack.rows;old_images=pack.images;extra=getattr(pack,"private_extra_images",{})
-    gate=pack.live_gate;adds=gate.additions;floors={k:list(v) for k,v in pack.by_floor.items()}
+    gate=pack.live_gate;adds=gate.additions;shared_before=gate.shared_appearances;floors={k:list(v) for k,v in pack.by_floor.items()}
     before=dict(facade.coordinator.occupancy_registry.objects)
     require(len(before)==4312 and len(old_rows)>=2017,"formal baseline")
-    count=wraps=negatives=saves=other_draws=0
+    count=wraps=negatives=saves=other_draws=shared_draws=shared_removed=0
     try:
         random_obj=attach_reference(facade,pack,npc,*random_assets)
         static_objects=attach_static(facade,pack,npc,server,*static_assets)
         objects=attach_raw8(facade,pack,npc,server,client_map,materials)
-        require(len(pack.rows)==len(old_rows)+9,"exact combined visual extension")
+        from tools.stoneage_character_npc_residual_shared_combined_reference import attach_residual_shared
+        shared=attach_residual_shared(facade,pack,npc,server)
+        require(len(pack.rows)==len(old_rows)+14,"exact combined visual extension")
         for ordinal in range(1,5):
             session=facade.new_game(ordinal);reg=facade.coordinator.occupancy_registry
             require(len(reg.objects)==4318 and all(reg.objects.get(k)==v for k,v in before.items()),"preserved baseline plus six optional entities")
@@ -126,17 +128,28 @@ def smoke_raw8(facade,pack,canvas,size,npc,server,client_map,materials,static_as
                 p=obj.position;canvas.delete("all")
                 require(len(pack.draw(canvas,p,(p.x,p.y,p.x,p.y),size))==1,"existing optional reference retained")
                 other_draws+=1
+            for key,(p,occupants) in shared.items():
+                rect=(p.x,p.y,p.x,p.y);canvas.delete("all")
+                require(pack.draw(canvas,p,rect,size)==[key],"actual residual shared draw")
+                item,=canvas.find_withtag("npc_original_visual_reference")
+                require(set(canvas.gettags(item))<={"npc_original_visual_reference","npc_original_animation_preview"},"noninteractive shared appearance");shared_draws+=1
+                for obj in occupants:
+                    reg.remove(obj.object_id)
+                    try:
+                        canvas.delete("all")
+                        require(not pack.source_present(key) and not pack.draw(canvas,p,rect,size),"removed source rejects shared visual");shared_removed+=1
+                    finally:reg.upsert(obj)
             k="npc-raw8-combined-fixture-"+str(ordinal);facade.save_game(k,session);revision=facade.save_revision(k)
             require(facade.continue_game(k)==session and facade.save_revision(k)==revision,"same save state")
             require(all(facade.coordinator.occupancy_registry.query(o.position).objects==(o,) for o in objects.values()),"reference state restored");saves+=1
-        require((count,wraps,negatives,saves,other_draws)==(312,12,24,4,24),"complete combined acceptance")
-        return dict(schema="stoneage.character-npc.raw8-combined-reference.r1",added_raw8_visuals=3,combined_reference_visuals=2026,
+        require((count,wraps,negatives,saves,other_draws,shared_draws,shared_removed)==(312,12,24,4,24,20,40),"complete combined acceptance")
+        return dict(schema="stoneage.character-npc.raw8-combined-reference.r1",added_raw8_visuals=3,combined_reference_visuals=2031,added_residual_shared_visuals=5,represented_residual_source_configs=10,actual_residual_shared_draws=shared_draws,actual_residual_shared_removed_rejections=shared_removed,
             actual_map_animation_frames=count,actual_preview_wraps=wraps,actual_removal_checks=negatives,actual_birth_save_round_trips=saves,
             existing_optional_reference_draws=other_draws,combined_reference_entities=4318,raw_direction_preserved=True,
             global_floor500_equivalence=False,new_interactions=0,quest_unlocked=False,combat_enabled=False)
     finally:
         facade.initial_reference_objects=initial;pack.rows=old_rows;pack.images=old_images;pack.private_extra_images=extra
-        gate.additions=adds;pack.by_floor.clear();pack.by_floor.update(floors)
+        gate.additions=adds;gate.shared_appearances=shared_before;pack.by_floor.clear();pack.by_floor.update(floors)
         reg=facade.coordinator.occupancy_registry
         for k in set(reg.objects)-set(before):reg.remove(k)
         require(reg.objects==before,"restore formal baseline");canvas.delete("all")

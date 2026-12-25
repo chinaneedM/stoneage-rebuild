@@ -336,6 +336,8 @@ def main():
                             from tools.stoneage_character_npc_raw8_combined_reference import attach_raw8
                             materials=prepare(raw8_assets[0],a.npc_dir,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette,raw8_assets[1],raw8_assets[2])
                             attach_raw8(facade,npc_visuals,a.npc_dir,a.server_map_root,a.client_dat_dir,materials)
+                            from tools.stoneage_character_npc_residual_shared_combined_reference import attach_residual_shared
+                            attach_residual_shared(facade,npc_visuals,a.npc_dir,a.server_map_root)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
