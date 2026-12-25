@@ -41,7 +41,7 @@ def source_cases(npc):
     require(len(out)==12,"source stage extent")
     return out
 
-def replay(raw,functions,cases):
+def replay(raw,functions,cases,*,record_additem=False):
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_PROT_READ,UC_PROT_EXEC,UC_PROT_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ESP,UC_X86_REG_EIP
     base,pieces=sections(raw);cpu=Uc(UC_ARCH_X86,UC_MODE_32)
@@ -122,6 +122,12 @@ def replay(raw,functions,cases):
             operand=string(b).decode("ascii","strict")
             require(operand==state["fields"].get("delitem",b"").decode("ascii"),"unexpected item operand")
             state["effects"].append(dict(kind="DEL_ITEM_REQUEST",operand=operand))
+            result=state["deletion_result"]
+        elif name=="_NPC_ActionAddItem" and record_additem:
+            require(a==PERSON,"item grant actor")
+            operand=string(b).decode("ascii","strict")
+            require(operand==state["fields"].get("additem",b"").decode("ascii"),"unexpected grant operand")
+            state["effects"].append(dict(kind="ADD_ITEM_REQUEST",operand=operand))
             result=state["deletion_result"]
         elif name in ("_NPC_ActionDelPet","_NPC_ActionNewDelPet","_NPC_ActionAddPet","_NPC_ActionAddItem"):
             stop("UNEXPECTED_ACTION:"+name);return

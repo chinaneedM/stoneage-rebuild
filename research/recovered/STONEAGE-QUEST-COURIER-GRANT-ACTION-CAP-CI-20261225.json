@@ -1,0 +1,3113 @@
+{
+  "schema": "stoneage.quest.courier.accepted-grant-action-cap.r1",
+  "head": "c4a6fd2e0706a3c248f09a52f56b8b66b81c1c27",
+  "run_id": 51766777799,
+  "job_id": 160034512088,
+  "result": {
+    "actual_item_created": false,
+    "actual_wallet_changed": false,
+    "grants": [
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "ITEM2622:P1:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "ITEM2622:P1:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "ITEM2622:P0:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "ITEM2622:P0:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "ITEM2623:P1:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "ITEM2623:P1:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "ITEM2623:P0:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "ITEM2623:P0:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "ITEM2624:P1:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "ITEM2624:P1:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "ITEM2624:P0:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "ITEM2624:P0:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "ITEM2625:P1:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "ITEM2625:P1:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "ITEM2625:P0:H1",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": []
+      },
+      {
+        "actor_reads": [],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "kind": "ADD_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "ITEM2625:P0:H0",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem"
+        ],
+        "return_value": 0,
+        "status_requests": [],
+        "suppressed_helpers": [],
+        "wallet_cap_calls": []
+      }
+    ],
+    "native_callback": false,
+    "save_modified": false,
+    "schema": "stoneage.quest.courier.grant-action-cap.r1",
+    "wallet_cap": [
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "S1:E4:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "S1:E4:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "S1:E4:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2623"
+          }
+        ],
+        "label": "S1:E4:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12879*1"
+          }
+        ],
+        "label": "S1:E5:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12879*1"
+          }
+        ],
+        "label": "S1:E5:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12879*1"
+          }
+        ],
+        "label": "S1:E5:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12879*1"
+          }
+        ],
+        "label": "S1:E5:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S1:E6:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S1:E6:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S1:E6:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S1:E6:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "S2:E4:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "S2:E4:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "S2:E4:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2622"
+          }
+        ],
+        "label": "S2:E4:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4224*1"
+          }
+        ],
+        "label": "S2:E5:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4224*1"
+          }
+        ],
+        "label": "S2:E5:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4224*1"
+          }
+        ],
+        "label": "S2:E5:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4224*1"
+          }
+        ],
+        "label": "S2:E5:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S2:E6:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S2:E6:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S2:E6:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S2:E6:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "S3:E4:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "S3:E4:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "S3:E4:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2625"
+          }
+        ],
+        "label": "S3:E4:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4212*1"
+          }
+        ],
+        "label": "S3:E5:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4212*1"
+          }
+        ],
+        "label": "S3:E5:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4212*1"
+          }
+        ],
+        "label": "S3:E5:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "4212*1"
+          }
+        ],
+        "label": "S3:E5:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S3:E6:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S3:E6:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S3:E6:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S3:E6:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "S4:E4:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "S4:E4:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "S4:E4:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "2624"
+          }
+        ],
+        "label": "S4:E4:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12874*1"
+          }
+        ],
+        "label": "S4:E5:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12874*1"
+          }
+        ],
+        "label": "S4:E5:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12874*1"
+          }
+        ],
+        "label": "S4:E5:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          },
+          {
+            "kind": "DEL_ITEM_REQUEST",
+            "operand": "12874*1"
+          }
+        ],
+        "label": "S4:E5:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S4:E6:EXACT",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S4:E6:OVER",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S4:E6:FULL",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      },
+      {
+        "actor_reads": [
+          9
+        ],
+        "boundary": "DISPATCH_RETURN",
+        "condition_calls": 1,
+        "effects": [
+          {
+            "field": 9,
+            "kind": "SET_INT_REQUEST",
+            "value": 1000000
+          }
+        ],
+        "label": "S4:E6:ABOVE",
+        "queries": [
+          "FREE",
+          "AddGold",
+          "DelGold",
+          "DelDP",
+          "DelItem",
+          "AddItem",
+          "TRANS7",
+          "DelPet",
+          "NewDelPet",
+          "AddPet",
+          "EvEnd",
+          "EvNow",
+          "Event_End",
+          "Event_Now",
+          "EvClr",
+          "CHANGEBBI",
+          "SetLastTalkelder",
+          "TOXICATION",
+          "GetRandItem",
+          "TREASURE_EVENT",
+          "PartyCount"
+        ],
+        "return_value": 1,
+        "status_requests": [
+          [
+            29,
+            2097152
+          ]
+        ],
+        "suppressed_helpers": [
+          "_ActionNpc_WarpPoint"
+        ],
+        "wallet_cap_calls": [
+          29
+        ]
+      }
+    ]
+  }
+}
