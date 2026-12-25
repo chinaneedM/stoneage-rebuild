@@ -117,7 +117,8 @@ jobs:
             tests.test_stoneage_quest_request_access tests.test_stoneage_quest_request_walk tests.test_stoneage_quest_request_walk_lab \
             tests.test_stoneage_quest_request_conditions tests.test_stoneage_quest_request_gate \
             tests.test_stoneage_quest_request_levels tests.test_stoneage_quest_request_corridor \
-            tests.test_stoneage_quest_request_timed tests.test_stoneage_quest_request_clock tests.test_stoneage_quest_request_fare_lab
+            tests.test_stoneage_quest_request_timed tests.test_stoneage_quest_request_clock tests.test_stoneage_quest_request_fare_lab \
+            tests.test_stoneage_quest_request_mugen tests.test_stoneage_quest_request_passage
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -149,3 +150,5 @@ jobs:
           python -m tools.stoneage_quest_request_timed
           python -m tools.stoneage_quest_request_clock
           python -m tools.stoneage_quest_request_fare_lab
+          python -m tools.stoneage_quest_request_mugen
+          python -m tools.stoneage_quest_request_passage
