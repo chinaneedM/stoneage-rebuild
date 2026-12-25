@@ -152,7 +152,8 @@ jobs:
             tests.test_stoneage_quest_request_sink tests.test_stoneage_quest_request_sink_walk tests.test_stoneage_quest_request_sink_gate tests.test_stoneage_quest_request_sink_lab tests.test_stoneage_quest_request_parallel \
             tests.test_stoneage_quest_request_quartet tests.test_stoneage_quest_request_quartet_walk tests.test_stoneage_quest_request_quartet_gate tests.test_stoneage_quest_request_quartet_lab \
             tests.test_stoneage_quest_request_collections tests.test_stoneage_quest_request_collections_lab tests.test_stoneage_quest_request_collection_walk tests.test_stoneage_quest_request_collection_sources tests.test_stoneage_quest_request_roster tests.test_stoneage_quest_request_fixed_coverage \
-            tests.test_stoneage_quest_request_quiz tests.test_stoneage_quest_request_quiz_walk tests.test_stoneage_quest_request_quiz_lab tests.test_stoneage_quest_request_uncertain tests.test_stoneage_quest_request_poru tests.test_stoneage_quest_request_other_lab tests.test_stoneage_quest_request_pair_coverage
+            tests.test_stoneage_quest_request_quiz tests.test_stoneage_quest_request_quiz_walk tests.test_stoneage_quest_request_quiz_lab tests.test_stoneage_quest_request_uncertain tests.test_stoneage_quest_request_poru tests.test_stoneage_quest_request_other_lab tests.test_stoneage_quest_request_pair_coverage \
+            tests.test_stoneage_quest_request_branching tests.test_stoneage_quest_request_divergent tests.test_stoneage_quest_request_stations tests.test_stoneage_quest_request_unpaired tests.test_stoneage_quest_request_unpaired_lab tests.test_stoneage_quest_request_unnumbered tests.test_stoneage_quest_request_section_coverage tests.test_stoneage_quest_request_section_saves
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -257,3 +258,11 @@ jobs:
           python -m tools.stoneage_quest_request_poru
           python -m tools.stoneage_quest_request_other_lab
           python -m tools.stoneage_quest_request_pair_coverage
+          python -m tools.stoneage_quest_request_branching
+          python -m tools.stoneage_quest_request_divergent
+          python -m tools.stoneage_quest_request_stations
+          python -m tools.stoneage_quest_request_unpaired
+          python -m tools.stoneage_quest_request_unpaired_lab
+          python -m tools.stoneage_quest_request_unnumbered
+          python -m tools.stoneage_quest_request_section_coverage
+          python -m tools.stoneage_quest_request_section_saves

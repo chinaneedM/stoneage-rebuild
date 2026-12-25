@@ -8,6 +8,7 @@ from functools import cache
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import MappingProxyType
 
 from tools import stoneage_quest_request_garuna_lab as travel
 from tools import stoneage_quest_request_poru as p
@@ -67,16 +68,22 @@ def _image(name, state):
 @cache
 def _verified():
     raw = _plans(u.load_report()["observations"], p.load_report()["observations"])
-    return {key: (state, tuple((serialize(row), post) for row,post in plan))
-            for key,(state,plan) in raw.items()}
+    return MappingProxyType({
+        key: (state, tuple((serialize(row), post) for row,post in plan))
+        for key,(state,plan) in raw.items()
+    })
 
 
 class _Trial:
+    profiles = staticmethod(_verified)
+    classify = staticmethod(_classify)
+    prefix = ""
+
     def __init__(self, name):
-        require(type(name) is str and name in _verified(), "unknown trial")
-        self.state, self.plan = _verified()[name]
-        self.name, self.index = name, 0
-        self.last = travel.encode(_image(name, self.state))
+        require(type(name) is str and name in self.profiles(), "unknown trial")
+        self.state, self.plan = self.profiles()[name]
+        self.name, self.index = self.prefix + name, 0
+        self.last = travel.encode(_image(self.name, self.state))
         self.temp = TemporaryDirectory(prefix="isolated-windows-")
         try:
             self.store = travel.LocalFilesystemPersistenceStore(Path(self.temp.name))
@@ -93,6 +100,10 @@ class _Trial:
     def __exit__(self, *exc):
         self.temp.cleanup()
 
+    def reopen(self):
+        self.store = travel.LocalFilesystemPersistenceStore(Path(self.temp.name))
+        self.reload()
+
     def reload(self):
         payload = self.store.load(SLOT)
         require(payload == self.last == travel.encode(_image(self.name, self.state)), "stale or foreign")
@@ -105,7 +116,7 @@ class _Trial:
         text, goal = self.plan[self.index]
         if serialize(record) != text:
             return "unexpected"
-        outcome = _classify(record, self.state)
+        outcome = self.classify(record, self.state)
         if type(goal) is str:
             require(goal == outcome, "unreviewed transition")
         else:
