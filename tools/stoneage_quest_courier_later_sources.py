@@ -40,10 +40,10 @@ def habitat_candidates(h):
     out=[]
     for a in h["source_areas"]:
         for slot,gid,prob,status in a["group_slots"]:
-            if gid not in groups or int(prob)<=0 or status!="GROUP_FOUND":continue
+            if gid not in groups or int(prob or 0)<=0 or status!="GROUP_FOUND":continue
             g=groups[gid]
             for es,eid,weight,es_status in g["enemy_slots"]:
-                if eid not in enemies or int(weight)<=0 or es_status!="INSTANCE_FOUND":continue
+                if eid not in enemies or int(weight or 0)<=0 or es_status!="INSTANCE_FOUND":continue
                 e=enemies[eid]
                 out.append(dict(template=e["template"],enemy=eid,group=gid,area=a["id"],floor=a["floor"],
                                 rectangle=a["raw_rectangle"],area_group_weight_literal=prob,group_enemy_weight_literal=weight,
@@ -74,7 +74,7 @@ def audit(data,setup,root=ROOT):
         entries=[]
         for atom,value in vector:
             require(atom in atoms,"unknown source atom")
-            count=sum(1 for v in items.values() if any(k==atom for k,_ in atom_vector(v[3])))
+            count=sum(1 for v in items.values() if any(v[3][INDEX["ingname"+str(i)]].strip()==atom for i in range(5)))
             entries.append(dict(atom=atom.decode("cp950","strict"),source_value=value,
                                 source_atom_flag=atoms[atom].decode("ascii","strict"),item_rows_with_atom=count))
         result.append(dict(item=iid,name=cols[INDEX["name"]].decode("cp950","strict"),
