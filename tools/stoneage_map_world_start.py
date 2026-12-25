@@ -51,6 +51,14 @@ def fixed_npc_saves():
     return default_saves().with_name("npc-fixed-1067-r1")
 
 
+def full_npc_saves():
+    return default_saves().with_name("npc-full-reference-1067-r1")
+
+
+def full_reference_requested(a):
+    return any(getattr(a,k,None) is not None for k in ("npc_raw8_client","npc_raw8_spr_index","npc_raw8_spr"))
+
+
 def overlapping_paths(a,b):
     a,b=Path(a).resolve(),Path(b).resolve()
     return a.is_relative_to(b) or b.is_relative_to(a)
@@ -80,16 +88,20 @@ def configure_expansion(a):
         if a.saves is not None or a.priority_ingress is True:
             raise ValueError("1067隔离模式固定独立存档，不混用正式入口选项")
         fixed=bool(getattr(a,"npc_fixed_reference",False))
-        a.saves=fixed_npc_saves() if fixed else expansion_saves()
-        other=expansion_saves() if fixed else fixed_npc_saves()
-        if overlapping_paths(a.saves,default_saves()) or overlapping_paths(a.saves,other):
+        full=full_reference_requested(a)
+        if full and not fixed:
+            raise ValueError("完整NPC参考须使用独立NPC占位模式")
+        selected_path=full_npc_saves() if full else fixed_npc_saves() if fixed else expansion_saves()
+        others=(default_saves(),expansion_saves(),fixed_npc_saves(),full_npc_saves())
+        a.saves=selected_path
+        if any(overlapping_paths(a.saves,p) for p in others if p!=selected_path):
             raise ValueError("隔离存档目录与正式目录重叠")
         a.priority_ingress=False
     else:
         if any(p is not None for p in resources):
             raise ValueError("扩展资源须显式指定 --expansion-1067")
         a.saves=a.saves or default_saves()
-        if overlapping_paths(a.saves,expansion_saves()) or overlapping_paths(a.saves,fixed_npc_saves()):
+        if any(overlapping_paths(a.saves,p) for p in (expansion_saves(),fixed_npc_saves(),full_npc_saves())):
             raise ValueError("正式存档目录与隔离目录重叠")
         if a.priority_ingress is None:a.priority_ingress=True
     return selected
@@ -277,6 +289,7 @@ def main():
     try:
         bundle=a.bundle or default_bundle()
         resolve_expansion_arguments(a,bundle)
+        raw8_assets=raw8_reference_assets(a)
         isolated=configure_expansion(a)
         if (a.npc_shop_itemset is not None or a.npc_shop_catalogue is not None) and not (a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_shop_catalogue is not None):
             raise ValueError("原始货单参考须使用独立NPC模式与两份精确输入")
@@ -310,7 +323,6 @@ def main():
         random_assets=(a.npc_random_reference_report,a.npc_random_reference_real,a.npc_random_reference_palette)
         if any(random_assets) and not (all(random_assets) and a.npc_visual_pack is not None and a.npc_live_reference and a.npc_fixed_reference and a.npc_shop_itemset is not None and a.npc_enemy_data is not None):
             raise ValueError("随机区域参考需要完整NPC统一模式及三个私人原资源参数")
-        raw8_assets=raw8_reference_assets(a)
         if a.npc_visual_pack is not None:
             from tools.stoneage_character_npc_visual_layer import NpcVisualPack
             npc_visuals=NpcVisualPack(a.npc_visual_pack)
@@ -325,24 +337,29 @@ def main():
                     if a.npc_shop_itemset is not None:
                         from tools.stoneage_character_npc_unified_reference import load_functions
                         load_functions(facade,npc_visuals,a.npc_dir,a.setup,a.npc_shop_itemset,a.npc_shop_catalogue,enemy_data=a.npc_enemy_data)
-                        if all(random_assets):
-                            from tools.stoneage_character_npc_random_region_stable_reference import attach_reference
-                            attach_reference(facade,npc_visuals,a.npc_dir,a.npc_random_reference_report,a.client_adrn,a.npc_random_reference_real,a.npc_random_reference_palette)
-                        if all(static_assets):
-                            from tools.stoneage_character_npc_static_direction_reference import attach_static
-                            attach_static(facade,npc_visuals,a.npc_dir,a.server_map_root,a.npc_static_direction_report,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette)
-                        if raw8_assets is not None:
-                            from tools.stoneage_character_npc_raw8_fallback_complete_visual import prepare
-                            from tools.stoneage_character_npc_raw8_combined_reference import attach_raw8
-                            materials=prepare(raw8_assets[0],a.npc_dir,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette,raw8_assets[1],raw8_assets[2])
-                            attach_raw8(facade,npc_visuals,a.npc_dir,a.server_map_root,a.client_dat_dir,materials)
-                            from tools.stoneage_character_npc_residual_shared_combined_reference import attach_residual_shared
-                            attach_residual_shared(facade,npc_visuals,a.npc_dir,a.server_map_root)
+                        from contextlib import nullcontext
+                        from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding
+                        import sys
+                        # Frozen Windows uses the pinned ordinary-zlib PNG bytes.
+                        with portable_png_encoding() if sys.platform=="win32" and raw8_assets is not None else nullcontext():
+                            if all(random_assets):
+                                from tools.stoneage_character_npc_random_region_stable_reference import attach_reference
+                                attach_reference(facade,npc_visuals,a.npc_dir,a.npc_random_reference_report,a.client_adrn,a.npc_random_reference_real,a.npc_random_reference_palette)
+                            if all(static_assets):
+                                from tools.stoneage_character_npc_static_direction_reference import attach_static
+                                attach_static(facade,npc_visuals,a.npc_dir,a.server_map_root,a.npc_static_direction_report,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette)
+                            if raw8_assets is not None:
+                                from tools.stoneage_character_npc_raw8_fallback_complete_visual import prepare
+                                from tools.stoneage_character_npc_raw8_combined_reference import attach_raw8
+                                materials=prepare(raw8_assets[0],a.npc_dir,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette,raw8_assets[1],raw8_assets[2])
+                                attach_raw8(facade,npc_visuals,a.npc_dir,a.server_map_root,a.client_dat_dir,materials)
+                                from tools.stoneage_character_npc_residual_shared_combined_reference import attach_residual_shared
+                                attach_residual_shared(facade,npc_visuals,a.npc_dir,a.server_map_root)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
         if isolated:
-            root.title("石器时代 · 1067地图隔离候选 R2"+(" · NPC独立占位" if a.npc_fixed_reference else " · NPC原图参考" if npc_visuals is not None else ""))
+            root.title("石器时代 · 1067地图隔离候选 R2"+(" · 完整NPC参考" if raw8_assets is not None else " · NPC独立占位" if a.npc_fixed_reference else " · NPC原图参考" if npc_visuals is not None else ""))
             app.legacy_button.configure(state="disabled")
         root.deiconify()
         root.mainloop()

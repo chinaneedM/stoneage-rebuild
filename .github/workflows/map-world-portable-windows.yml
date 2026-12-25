@@ -62,7 +62,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow==12.3.0 pyinstaller==6.16.0 rarfile==4.2 libarchive-c==5.3
+      - run: python -m pip install Pillow==12.3.0 pyinstaller==6.16.0 rarfile==4.2 libarchive-c==5.3 capstone==5.0.6 unicorn==2.1.4
       - name: Verify equivalent connectivity and independent floor masks
         run: python -m unittest tests.test_stoneage_shadowed_branch_fresh_start_coordinate_probe tests.test_stoneage_shadowed_branch_fresh_start_dialogue_warp_bridge_probe
       - name: Verify runtime metadata from unrelated working directory
@@ -264,6 +264,19 @@ jobs:
             dist/StoneAgeMap/NPC-reference-derived-inputs.zip
           if-no-files-found: error
           retention-days: 90
+      - name: Verify full NPC frozen metadata, selector libraries and save separation
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-desktop-entry-20261225'
+        shell: pwsh
+        run: |
+          python -m unittest tests.test_stoneage_map_world_npc_full_desktop tests.test_stoneage_character_npc_raw8_desktop_reference
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $receipt=Join-Path $env:RUNNER_TEMP "npc-full-desktop-frozen-receipt.json"
+          & "dist/StoneAgeMap/StoneAgeMap.exe" --npc-full-desktop-selftest $receipt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['frozen'] and r['additional_derived_metadata_files']==26 and r['full_save_isolated'] and r['legacy_save_paths_unchanged'] and not r['actual_gameplay_verified']" $receipt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content $receipt
+          if (-not (Test-Path "dist/StoneAgeMap/StartNPCFull.cmd")) { exit 1 }
       # The existing release push retains its full replay before any upload.
       # Other PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay
