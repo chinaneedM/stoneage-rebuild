@@ -23,6 +23,11 @@ on:
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-DEBIT-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-TICKET-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-PENDING-*.json'
+      - 'tools/stoneage_item05_shop_stock.py'
+      - 'tools/stoneage_preserved_item_shop_r44.py'
+      - 'tools/stoneage_native_album_source_r36.py'
+      - 'tools/stoneage_itemset_schema_probe.py'
+      - 'research/recovered/STONEAGE-ITEM05-MIXED25-SHOP-STOCK-AND-ITEMSET-RECONCILIATION-R1.json'
       - 'tools/stoneage_quest_courier_reference.py'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-NEW-VISUAL-CI-20261223.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-NEW-INTERACTIONS-CI-20261223.json'
@@ -140,7 +145,8 @@ jobs:
             tests.test_stoneage_quest_request_presence tests.test_stoneage_quest_request_frontier tests.test_stoneage_quest_request_garuna \
             tests.test_stoneage_quest_request_garuna_walk tests.test_stoneage_quest_request_garuna_cost \
             tests.test_stoneage_quest_request_garuna_barrier tests.test_stoneage_quest_request_garuna_shops tests.test_stoneage_quest_request_garuna_lab tests.test_stoneage_quest_request_garuna_receipts \
-            tests.test_stoneage_quest_request_jaruga tests.test_stoneage_quest_request_jaruga_walk tests.test_stoneage_quest_request_jaruga_lab tests.test_stoneage_quest_request_jaruga_follow tests.test_stoneage_quest_request_jaruga_return tests.test_stoneage_quest_request_jaruga_trip
+            tests.test_stoneage_quest_request_jaruga tests.test_stoneage_quest_request_jaruga_walk tests.test_stoneage_quest_request_jaruga_lab tests.test_stoneage_quest_request_jaruga_follow tests.test_stoneage_quest_request_jaruga_return tests.test_stoneage_quest_request_jaruga_trip \
+            tests.test_stoneage_quest_request_jaruga_material tests.test_stoneage_quest_request_jaruga_sources tests.test_stoneage_quest_request_jaruga_settlement
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -210,3 +216,6 @@ jobs:
           python -m tools.stoneage_quest_request_jaruga_follow
           python -m tools.stoneage_quest_request_jaruga_return
           python -m tools.stoneage_quest_request_jaruga_trip
+          python -m tools.stoneage_quest_request_jaruga_material
+          python -m tools.stoneage_quest_request_jaruga_sources
+          python -m tools.stoneage_quest_request_jaruga_settlement
