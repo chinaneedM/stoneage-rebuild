@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from tools.stoneage_map_world_portable_npc import (extension_paths,archive_members,extract_exact,find_extractor,
     fingerprint,ordinary,require)
-from tools.stoneage_map_world_bundle import resolve_bundle
+from tools.stoneage_map_world_bundle import resolve_bundle,default_bundle
 from tools.stoneage_map_world_expansion_owner_layout import resolve_expansion_bundle
 from tools.stoneage_private_scene_source_r2 import qualify_carrier
 from tools.stoneage_item06_mixed25_item_pixels import ASSETS,portable_png_encoding
@@ -96,6 +96,8 @@ def install(bundle,inputs=None,extractor=None):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--bundle",type=Path,required=True);p.add_argument("--inputs",type=Path);p.add_argument("--extractor",type=Path)
-    a=p.parse_args(argv);print(json.dumps(install(a.bundle,a.inputs,a.extractor),sort_keys=True));return 0
+    p.add_argument("--bundle",type=Path,default=default_bundle());p.add_argument("--inputs",type=Path);p.add_argument("--extractor",type=Path)
+    a=p.parse_args(argv)
+    if a.bundle is None:p.error("specify --bundle")
+    print(json.dumps(install(a.bundle,a.inputs,a.extractor),sort_keys=True));return 0
 if __name__=="__main__":main()

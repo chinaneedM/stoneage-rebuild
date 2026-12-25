@@ -1,0 +1,3 @@
+# 2026-12-25｜完整NPC图像Windows冻结安装入口候选
+
+#1312五CI通过run51740596968/job159950350425，合入bf94ca5fb478e50b03888f81989a97fb06aac981/tree 3200a9c48abfe5fbe8e8fab1895aa617e742f7d3；真实1236旧图逐字节保留、1714全图、重复及未知目录拒绝、测试存档不变。派生5报告artifact17829594695保留至2027-03-25。此批冻结exe增加--install-npc-full-visuals及InstallNPCFullVisuals.cmd，默认同exe目录，原StartNPC不改；复用R7真实原RAR及Windows冻结安装回放，在迁移后独立目录实际安装1714、旧目录及存档逐字节保持、重复及未知目录拒绝。以新派生ZIP和仍有效activity工件拼合R7输入，另保留两派生ZIP90天；activity到期风险仍存在，若失败需重新生成或利用已有验收报告。仅安装器交付候选，2031完整启动及raw8/static/random额外材料、完整冻结元数据和用户电脑验收仍未完成；不发布原资产，不解锁任务。

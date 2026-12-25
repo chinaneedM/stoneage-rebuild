@@ -180,6 +180,46 @@ jobs:
           path: dist/StoneAgeMap/
           if-no-files-found: error
           retention-days: 3
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-visual-windows-install-20261225'
+        with:
+          name: npc-full-visual-derived-inputs
+          run-id: 51740596968
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-full-derived
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-visual-windows-install-20261225'
+        with:
+          name: npc-activity-function-derived
+          run-id: 51002776554
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-activity-accepted
+      - name: Actual frozen Windows full visual installation and legacy preservation
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-visual-windows-install-20261225'
+        shell: pwsh
+        run: |
+          Copy-Item "$env:RUNNER_TEMP/npc-full-derived/NPC-full-visual-derived-inputs.zip" "dist/StoneAgeMap/"
+          python -c "import os,zipfile,pathlib; from tools.stoneage_map_world_npc_full_visual_provision import report_input; from tools.stoneage_map_world_portable_npc import report_input as legacy; r=pathlib.Path(os.environ['RUNNER_TEMP']); d=pathlib.Path('dist/StoneAgeMap'); a=report_input(d/'NPC-full-visual-derived-inputs.zip'); z=zipfile.ZipFile(d/'NPC-derived-inputs.zip','x',compression=zipfile.ZIP_DEFLATED); [z.writestr(n,a[n]) for n in ('npc-spawn-report.json','npc-graphics-report.json')]; z.write(r/'npc-activity-accepted/npc-activity-catalogue.json','npc-activity-catalogue.json'); z.close(); legacy(d/'NPC-derived-inputs.zip')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m tools.stoneage_map_world_portable_npc_ci --full-visuals
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "dist/StoneAgeMap/InstallNPCFullVisuals.cmd")) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-visual-windows-install-20261225'
+        with:
+          name: stoneage-npc-full-visual-windows-install-candidate
+          path: dist/StoneAgeMap/
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-visual-windows-install-20261225'
+        with:
+          name: npc-legacy-and-full-derived-inputs
+          path: |
+            dist/StoneAgeMap/NPC-derived-inputs.zip
+            dist/StoneAgeMap/NPC-full-visual-derived-inputs.zip
+          if-no-files-found: error
+          retention-days: 90
       # The existing release push retains its full replay before any upload.
       # Other PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay
