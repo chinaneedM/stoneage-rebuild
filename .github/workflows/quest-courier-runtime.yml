@@ -154,7 +154,8 @@ jobs:
             tests.test_stoneage_quest_request_collections tests.test_stoneage_quest_request_collections_lab tests.test_stoneage_quest_request_collection_walk tests.test_stoneage_quest_request_collection_sources tests.test_stoneage_quest_request_roster tests.test_stoneage_quest_request_fixed_coverage \
             tests.test_stoneage_quest_request_quiz tests.test_stoneage_quest_request_quiz_walk tests.test_stoneage_quest_request_quiz_lab tests.test_stoneage_quest_request_uncertain tests.test_stoneage_quest_request_poru tests.test_stoneage_quest_request_other_lab tests.test_stoneage_quest_request_pair_coverage \
             tests.test_stoneage_quest_request_branching tests.test_stoneage_quest_request_divergent tests.test_stoneage_quest_request_stations tests.test_stoneage_quest_request_unpaired tests.test_stoneage_quest_request_unpaired_lab tests.test_stoneage_quest_request_unnumbered tests.test_stoneage_quest_request_section_coverage tests.test_stoneage_quest_request_section_saves \
-            tests.test_stoneage_quest_request_condition_coverage tests.test_stoneage_quest_request_condition_coverage_lab
+            tests.test_stoneage_quest_request_condition_coverage tests.test_stoneage_quest_request_condition_coverage_lab \
+            tests.test_stoneage_quest_request_message_debits tests.test_stoneage_quest_request_message_debits_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -269,3 +270,5 @@ jobs:
           python -m tools.stoneage_quest_request_section_saves
           python -m tools.stoneage_quest_request_condition_coverage
           python -m tools.stoneage_quest_request_condition_coverage_lab
+          python -m tools.stoneage_quest_request_message_debits
+          python -m tools.stoneage_quest_request_message_debits_lab
