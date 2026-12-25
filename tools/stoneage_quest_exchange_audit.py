@@ -1,0 +1,321 @@
+"""Reconcile retained PC exchange metadata. No archive, native callback or player save.
+
+A case is one independently inspectable section. It says nothing about which
+section would win in a full NPC conversation. Use --details for the disposition
+of every ITEM_ONLY_ACCEPT_REVIEW section, including the unresolved ones.
+"""
+import argparse
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+import re
+
+from tools.stoneage_character_npc_exchange_reference import (
+    classify_block, corrected_additional_create, frozen_catalogue,
+)
+from tools.stoneage_character_npc_world_census import CARRIER, indexed, read, require
+from tools.stoneage_quest32_module_audit import REC, ROOT, SPECS, git_blob, source_sha
+
+NPC = "STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json"
+# The catalogue hashes the condition, but does not encode all command operands.
+# Pin the independent reports as well, including the earlier byte-block format.
+REPORTS = {
+    "08": "df08a4d4eb5fafee227748d91ec7dffb4b888077",
+    "09": "6e4606c26256f93875362326d2005cfa68a8d68e",
+    "10": "2c8ecb15f68b931e3578897c92ab552313ae1e65",
+    "11": "d1248d3a1976332f57eab46d7a09d854075c3805",
+    "12": "95631cbaeea40260bfc14f7c37039950b495e000",
+    "13": "660a9fb36e0ee5bb83d57e191c797c689b77314b",
+    "14": "7df2db9dd475ece5497bcd58e7486347532799bf",
+    "15": "e18743c702ee979cc96f009bed4d4f62a27f5bbc",
+    "16": "b72c208b02c07e9d8f98cd2fda0248a4b975cd8e",
+    "17": "20bae57956e9b3a25df94a71f47fff0641b81b4d",
+    "18": "3924e900e265a957429aff2fbc7d51ac3dd5d937",
+    "19": "ea0dc007016e4857550b76a1073cdbbd7975f00c",
+    "20": "b7f4c7309bf4ae173994ee3ef8b7bd8301081d34",
+    "21": "c5c3fb2901f496a6f6bbf826d2ba74262cb87092",
+    "22": "b68107f63acd624f6c07b8eb490ab64961a8afed",
+    "23": "303bafb317e5d5911c4a9bc23ac4ab90066b9b80",
+    "24": "c7150d08cace8da3d6b5411036818e1baacb46dc",
+    "25": "a52b4e5519912ac7e46e1f892cc01515861cf2e8",
+    "26": "c106547ab9228c9505d84f69d8198743a6c2c17c",
+    "27": "0054d4d716f99f56d58fc1a1729d70275b823e44",
+    "28": "0cdd6b8f63c9620e47259d8f0b74649e1efb25b0",
+    "29": "97edf42813e4457efcae3f28b58d15dead8aff03",
+    "30": "22315fb6b4363aaafc98375a4fcda9498b608246",
+    "31": "0a17857fc55fd5884963d1c00ffeb292ebc9f59b",
+}
+
+
+@dataclass(frozen=True)
+class Site:
+    key: tuple[str, int]
+    file_sha: str
+    block_sha: str
+    floor: int
+    x: int
+    y: int
+    graphic: int
+
+
+@dataclass(frozen=True)
+class Case:
+    path: str
+    ordinal: int
+    report: str
+    section_sha: str
+    condition: str
+    required: tuple[tuple[int, int], ...]
+    debit: tuple[tuple[int, int], ...]
+    credit: tuple[int, int]
+    args: str
+    sites: tuple[Site, ...]
+
+
+def bindings(catalogue, npc):
+    """Use both ordinal systems. Never fall back to a nearest row or a name."""
+    source = catalogue["source"]
+    require(source["original_RAR_sha256"] == npc["original_rar_sha256"] == CARRIER,
+            "different carriers")
+    rows = indexed(npc["create_rows"])
+    files = {r[0]: r for r in npc["source_files"]}
+    templates = indexed(npc["template_rows"])
+    creates = {(r["create_source_path"], r["create_brace_ordinal"]): r
+               for r in catalogue["source_creation_references"]}
+    require(len(creates) == len(catalogue["source_creation_references"]) == 315,
+            "duplicate or missing reference")
+    sites = defaultdict(list)
+    seen, counts = set(), Counter()
+    for key, row in rows.items():
+        if row[11] != "changeevent":
+            continue
+        require(len(row[13]) == len(row[15]) == 1, "ambiguous NPC source")
+        template = tuple(row[13][0])
+        require(templates[template][3:5] == ["changeevent", "ExChangeMan"]
+                and files[template[0]][2] == source["qualifying_template_source_sha256"],
+                "template mismatch")
+        path, resolution, digest = row[15][0]
+        require(resolution == "EXACT_SAME_NPC_SUBTREE_PATH" and files[path][2] == digest,
+                "parameter identity")
+        file_sha = files[key[0]][2]
+        ref, corrected = corrected_additional_create(creates, key, row, file_sha, path, digest)
+        if ref is None:
+            counts["unindexed"] += 1
+            continue
+        identity = (ref["create_source_path"], ref["create_brace_ordinal"])
+        require(identity not in seen and ref["create_source_sha"] == file_sha
+                and (ref["original_script_path"], ref["original_script_sha"]) == (path, digest)
+                and (ref["floorid"], ref["graphic_alias_numeric"]) == (row[5], row[6]),
+                "NPC reference mismatch")
+        seen.add(identity)
+        counts["corrected" if corrected else "direct"] += 1
+        center = ref["borncenter_numeric"]
+        if center and len(center) == 2:
+            require(row[8] is None, "unexpected center representation")
+            counts["short_center"] += 1
+            continue
+        require(row[8] == center, "center mismatch")
+        rect = row[7]
+        if rect and rect[:2] == rect[2:] and row[9] == 1:
+            sites[path].append(Site(key, file_sha, row[4], row[5], *rect[:2], row[6]))
+    pending = sorted(set(creates) - seen)
+    require(counts["unindexed"] == len(pending), "unbalanced NPC references")
+    return sites, dict(counts), pending
+
+
+def detail_index(blocks, scripts):
+    """Match earlier byte blocks and later normalized sections without equating hashes."""
+    index, counts, extra = {}, Counter(), Counter()
+    for q, name, field in SPECS:
+        raw = (ROOT / REC / f"STONEAGE-QUEST{q}-{name}-R1.json").read_bytes()
+        require(git_blob(raw) == REPORTS[q], "review changed report Q" + q)
+        report = json.loads(raw)
+        group = report[field]
+        for script in [group] if isinstance(group, dict) else group:
+            path = script["path"]
+            if path not in scripts:
+                counts["outside_paths"] += 1
+                continue
+            require(source_sha(script) == scripts[path], "source script changed")
+            if "events" not in script:
+                counts["aggregate_paths"] += 1
+                continue
+            for event in script["events"]:
+                key = (path, event["ordinal"])
+                b = blocks[key]
+                condition = next(event[k] for k in ("condition_literal", "predicate", "event", "raw_condition")
+                                 if k in event)
+                digest = sha256(condition.encode()).hexdigest()
+                require(digest == b["condition_expression_decoded_cp950_UTF8_sha256"]
+                        and event.get("event_number", event.get("event_no")) == b["event_number"]
+                        and event["type"] == b["raw_type"], "section identity")
+                if "section_sha256" in event:
+                    require(event["section_sha256"] == b["source_section_decoded_cp950_normalized_UTF8_sha256"]
+                            and event.get("condition_sha256", event.get("predicate_sha256")) == digest,
+                            "normalized section mismatch")
+                    commands = next(event[k] for k in ("commands", "actions", "controls") if k in event)
+                    extra.update(k for k, v in commands.items() if v and k not in b["source_operations"])
+                    counts["normalized"] += 1
+                else:
+                    start = event.get("start_line", event.get("source_start_line"))
+                    require(start == b["source_eventno_line"] or b["source_eventno_line"] is None,
+                            "byte block header")
+                    counts["byte_blocks"] += 1
+                if key in index:
+                    require((index[key][0], q, path) == ("10", "29", "king/event69_1"),
+                            "unexpected repeated section")
+                    counts["repeated"] += 1
+                index[key] = q, event, condition, report
+    return index, dict(counts), dict(extra)
+
+
+def operands(q, event):
+    if q in ("08", "11"):
+        pairs = []
+        for cmd in event["commands"]:
+            if q == "08":
+                qty = cmd["explicit_quantity"]
+                value = str(cmd["item_id"]) + (f"*{qty}" if qty is not None else "")
+            else:
+                value = cmd["raw_operand"]
+            pairs.append((cmd["name"], value))
+        require(len(pairs) == len(dict(pairs)), "repeated command")
+        return dict(pairs)
+    raw = event["controls"] if q == "16" else event["commands"]
+    require(all(len(values) == 1 for values in raw.values()), "action cardinality")
+    return {name: values[0] for name, values in raw.items()}
+
+
+def item_ids(q, report):
+    if q == "08":
+        return {r[0] for r in report["prior_item01_numeric_rows_2469_to_2474"]}
+    key = {"11": "source_item_evidence", "16": "items"}.get(q, "source_items")
+    ids = set()
+    for item in report[key]:
+        rows = item.get("source_rows", item.get("source_row_reconstructions"))
+        if any(r["table"] == "itemset.txt" and re.fullmatch("[0-9a-f]{64}", r["sha256"])
+               for r in rows):
+            ids.add(item.get("item_id", item.get("item_ID")))
+    return ids
+
+
+def amounts(tokens, *, explicit=False):
+    out = {}
+    for token in tokens:
+        match = re.fullmatch(r"([1-9][0-9]*)(?:\*([1-9][0-9]*))?", token)
+        if not match or (explicit and not match[2]):
+            return ()
+        number = int(match[1])
+        if number in out:
+            return ()
+        out[number] = int(match[2] or "1")
+    return tuple(sorted(out.items()))
+
+
+def verify_site(q, report, site, path):
+    # Two older parsers cut CREATE at different boundaries. Never compare
+    # their brace-slice hashes to the NPC index as if the ranges were equal.
+    if q in ("16", "17"):
+        files = report["source_files" if q == "16" else "source_manifest"]
+        require([v["sha256"] for v in files if v["path"] == site.key[0]] == [site.file_sha],
+                "CREATE file mismatch")
+        rows = [v for v in report["source_creates"] if v["script_ref"] == path]
+    else:
+        field = "source_block_sha256" if q == "08" else "block_sha256"
+        rows = [v for v in report["source_creates"] if v[field] == site.block_sha]
+    require(len(rows) == 1, "missing or ambiguous CREATE evidence")
+    r = rows[0]
+    ordinal = r.get("ordinal", r.get("source_block_ordinal", r.get("create_ordinal")))
+    corner = r.get("borncorner", r.get("borncorner_raw"))
+    require((r["floor"], r["graphic_alias"], ordinal) == (site.floor, site.graphic, site.key[1])
+            and corner == [site.x, site.y] * 2, "CREATE placement mismatch")
+    if q == "08":
+        require((r["source_file"], r["parameter_file"]) == (site.key[0], path), "Q08 placement")
+    if q == "11":
+        require(r["file"] == site.key[0] and [a[0] for a in r["parameter_references"]] == [path],
+                "Q11 placement")
+    if q == "28":
+        require((r["create_path"], r["script_path"]) == (site.key[0], path), "Q28 placement")
+
+
+def qualify(block, detail, sites):
+    if detail is None:
+        return "missing_detail"
+    q, event, condition, report = detail
+    if not block["source_End_found"] or block["source_eventno_line"] is None or any(
+            event.get(k) for k in ("bare_Break_lines", "malformed_EventEnd_prefix_lines",
+                                   "other_numeric_controls", "extra_controls")):
+        return "control"
+    actions = operands(q, event)
+    if (set(actions) != {"DelItem", "GetItem"} or block["source_operations"] !=
+            {"TYPE": 1, "EventNo": 1, "EVENT": 1, "DelItem": 1, "GetItem": 1}):
+        return "other_action"
+    if "," in condition:
+        # Only the same-item threshold lists can share one fixture with
+        # an explicit debit. Preserve source order for first-match testing.
+        branches = [re.fullmatch(r"ITEM=([1-9][0-9]*)\*([1-9][0-9]*)", t)
+                    for t in condition.split(",")]
+        if not all(branches) or len({m[1] for m in branches}) != 1:
+            return "mixed_alternatives"
+        needed = ((int(branches[0][1]), min(int(m[2]) for m in branches)),)
+    else:
+        terms = condition.split("&")
+        if terms[0] == "LV>0":
+            terms = terms[1:]
+        if not terms or any(not t.startswith("ITEM=") for t in terms):
+            return "condition"
+        needed = amounts(t[5:] for t in terms)
+    debit = amounts(actions["DelItem"].split(","), explicit=True)
+    credit = amounts(actions["GetItem"].split(","))
+    if not debit:
+        return "implicit_or_complex_deletion"
+    if not needed or len(credit) != 1 or not set(debit) <= set(needed):
+        return "unmatched_amount"
+    refs = block["item_numeric_refs"]
+    for name, pairs in (("predicate_ITEM", needed), ("DelItem", debit), ("GetItem", credit)):
+        require(sorted(refs[name]) == [k for k, _ in pairs], "catalogue item disagreement")
+    require({i for i, _ in needed + credit} <= item_ids(q, report), "missing report item")
+    if not sites:
+        return "no_fixed_site"
+    for site in sites:
+        verify_site(q, report, site, block["script_path"])
+    args = f"EVENT:{condition}|DelItem:{actions['DelItem']}|GetItem:{actions['GetItem']}"
+    return Case(block["script_path"], block["script_block_ordinal"], q,
+                block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                condition, needed, debit, credit[0], args, tuple(sites))
+
+
+def audit():
+    cat = frozen_catalogue()
+    scripts = {r["path"]: r["original_sha256"] for r in cat["source_scripts"]}
+    blocks = {(b["script_path"], b["script_block_ordinal"]): b for b in cat["source_event_blocks"]}
+    require(len(scripts) == 295 and len(blocks) == 1349 and
+            all(scripts[p] == b["source_file_sha"] for (p, _), b in blocks.items()) and
+            all(scripts[r["original_script_path"]] == r["original_script_sha"]
+                for r in cat["source_creation_references"]), "catalogue keys")
+    sites, joins, pending = bindings(cat, read(NPC))
+    index, coverage, extra = detail_index(blocks, scripts)
+    candidates = {key: qualify(b, index.get(key), sites[key[0]]) for key, b in blocks.items()
+                  if classify_block(b) == "ITEM_ONLY_ACCEPT_REVIEW"}
+    cases = [c for c in candidates.values() if isinstance(c, Case)]
+    report = dict(scope="PC_MIXED25_SECTION_FIXTURES_ONLY", scripts=len(scripts), sections=len(blocks),
+                  npc=joins, unmatched_catalogue_keys=pending, report_sections=coverage,
+                  unique_matched_sections=len(index), additional_commands=extra,
+                  candidates=len(candidates), holds=dict(Counter(c for c in candidates.values() if isinstance(c, str))),
+                  fixture_sections=len(cases), fixture_scripts=len({c.path for c in cases}),
+                  fixture_sites=len({s.key for c in cases for s in c.sites}),
+                  section_site_pairs=sum(len(c.sites) for c in cases))
+    return report, candidates
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--details", action="store_true")
+    summary, review = audit()
+    if parser.parse_args().details:
+        summary["review"] = [
+            dict(script=p, section=i, disposition=c if isinstance(c, str) else "fixture",
+                 sites=[] if isinstance(c, str) else [s.key for s in c.sites])
+            for (p, i), c in sorted(review.items())]
+    print(json.dumps(summary, indent=2, sort_keys=True))
