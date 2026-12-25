@@ -99,8 +99,8 @@ class NoPath(ValueError):
         self.reachable_sha256 = digest(sorted(cells))
 
 
-def _search(maps, warps, occupied, start, site, *, diagonal=True):
-    """Find one segment. Arrival on a warp does not trigger another move."""
+def _search(maps, warps, occupied, start, site, *, diagonal=True, no_entry=()):
+    """A blocked trigger cannot be entered on foot, but may be a landing."""
     f, x, y = site
     goals = {(f, x - a, y - b): d for d, (a, b) in enumerate(DIRECTIONS)}
     queue = deque([start])
@@ -121,6 +121,8 @@ def _search(maps, warps, occupied, start, site, *, diagonal=True):
             if not diagonal and dx and dy:
                 continue
             trigger = (floor, x + dx, y + dy)
+            if trigger in no_entry:
+                continue
             placement, dest = warps.get(trigger, (None, trigger))
             if dest in parent or dest[0] not in maps or trigger in occupied or dest in occupied:
                 continue
@@ -145,7 +147,7 @@ def _facing():
                 for d, delta in enumerate(DIRECTIONS)), "direction mismatch")
 
 
-def _replay(maps, warps, occupied, start, site, stand, facing, moves, diagonal):
+def _replay(maps, warps, occupied, start, site, stand, facing, moves, diagonal, *, no_entry=()):
     """Verify each move independently of BFS and its parent table."""
     pos = start
     require(pos not in occupied and _point(maps, pos), "invalid landing")
@@ -154,7 +156,8 @@ def _replay(maps, warps, occupied, start, site, stand, facing, moves, diagonal):
                 and (diagonal or direction % 2 == 0), "move origin or direction")
         f, x, y = pos
         tx, ty = front_cell(dict(xy=(x, y), direction=direction), 1)
-        require(trigger == (f, tx, ty) and trigger not in occupied and _point(maps, trigger),
+        require(trigger == (f, tx, ty) and trigger not in no_entry
+                and trigger not in occupied and _point(maps, trigger),
                 "invalid walking target")
         if x != tx and y != ty:
             require(_point(maps, (f, x, ty)) and _point(maps, (f, tx, y)), "cutting a corner")
