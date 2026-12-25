@@ -1,13 +1,14 @@
-"""Opt-in four original static reference visuals; raw direction retained.
+"""Opt-in five original static reference visuals; raw direction retained.
 
 The exact static image is identical in all eight legal direction queries.
 This is a local reference appearance, not a corrected native direction.
-The fifth invariant source remains held until its placement is qualified.
+The fifth reference is independently qualified; its native seed stays quarantined.
 """
 from pathlib import Path
 from dataclasses import replace
 from collections import Counter
 from tools.stoneage_character_npc_conditional_direction_position import KEYS,fixed_cell,material
+from tools.stoneage_character_npc_fifth_invariant_static_position import KEY as FIFTH_KEY,select,seed_gate,visual_only_eligible
 from tools.stoneage_character_npc_direction_parser_replay import originals
 from tools.stoneage_character_npc_visual_layer import exact,require,SPAWN_BYTES,SPAWN_SHA
 from tools.stoneage_character_npc_live_source_binding import replay_source_keys,expected_object
@@ -20,7 +21,7 @@ from tools.stoneage_map_world_shop import SHOP
 
 BYTES=5308
 SHA="2edc081210dd877106bebb87cbf73aeba5ece8b9f3930d5ce24c9a15f1a0267f"
-EXPECTED=((31702,24,18),(31702,20,43),(31703,16,21),(3000,50,62))
+EXPECTED=((31702,24,18),(31702,20,43),(31703,16,21),(3000,50,62),(21009,46,43))
 
 def static_rows(report):
     require(report["strict_invariant_rows"]==5 and report["strict_invariant_out_of_range"]==1 and report["probed_pairs"]==32,"exact static invariant scope")
@@ -28,7 +29,7 @@ def static_rows(report):
     result=[rows[k] for k in KEYS]
     require([r["static_index"] for r in result]==[4766,4766,4767,4766]
             and all(r["status"]=="DIRECTION_INDEPENDENT_STATIC" and r["raw_direction"] is None for r in result),"four accepted static references")
-    return result
+    return [*result,select(report)]
 
 def attach_static(facade,pack,npc,server,report_path,adrn,real,palette):
     report=exact(Path(report_path).read_bytes(),BYTES,SHA)
@@ -64,7 +65,19 @@ def attach_static(facade,pack,npc,server,report_path,adrn,real,palette):
         i=r["static_index"];v=dict(key=k,floor=p.floor_id,x=p.x,y=p.y,graphic=r["graphic"],direction=r["raw_direction"],
                 parsed_direction=r["accepted_parser_value"],direction_independent_static=True,role=s["role"],kind="STATIC_ADRN",
                 index=i,offset=images[str(i)]["offset"])
-        if k in joins:
+        if k==FIFTH_KEY:
+            seed=joins[k];candidate=expected_object(seed);intent=manifest.projection.by_placement[seed.placement_id]
+            occupants=reg.query(p).objects
+            flags,_=seed_gate(seed.spawn_integrity_eligible,candidate.position==p,occupants==(candidate,),p in reserved,topology.active_warp_at(p) is not None)
+            require((seed.placement_id,intent.raw_direction,seed.functionset)==(2566,46,"SignBoard")
+                    and visual_only_eligible(intent.spawn_integrity_issues,flags,occupants,candidate.object_id in reg.objects),
+                    "exact direction-only native quarantine remains intact")
+            status,obj=qualification(v,topology,reg,stack.collision_router,reserved,manifest.overability_profile)
+            require(status=="QUALIFIED_TEMPORARY_ADDITION" and obj is not None,"exact independently qualified static reference")
+            obj=replace(obj,provenance="RECOVERED25_DIRECTION46_STATIC_REFERENCE_NATIVE_SEED_QUARANTINED")
+            require(obj.object_id!=candidate.object_id and obj.object_id not in reg.objects,"separate reference identity")
+            reg.upsert(obj);new.append(obj)
+        elif k in joins:
             seed=joins[k];obj=expected_object(seed)
             require(seed.spawn_integrity_eligible and obj.position==p and reg.query(p).objects==(obj,) and p not in reserved
                     and topology.active_warp_at(p) is None,"exact existing source occupant")
@@ -74,7 +87,7 @@ def attach_static(facade,pack,npc,server,report_path,adrn,real,palette):
             obj=replace(obj,provenance="RECOVERED25_DIRECTION_INDEPENDENT_STATIC_REFERENCE")
             require(obj.object_id not in reg.objects,"new local reference identity");reg.upsert(obj);new.append(obj)
         prepared.append(v);objects[k]=obj
-    require(len(new)==1 and len(objects)==4,"three reused, one new reference")
+    require(len(new)==2 and len(objects)==5 and "npc-placement:2566" not in reg.objects,"three reused, two new references, original quarantine intact")
     pack.images=images;pack.private_extra_images={**getattr(pack,"private_extra_images",{}),**pixels}
     pack.rows=[*pack.rows,*prepared]
     for row in prepared:pack.by_floor[row["floor"]].append(row)
@@ -97,7 +110,7 @@ def smoke_static(facade,pack,canvas,size,npc,server,assets,random_assets):
         objects=attach_static(facade,pack,npc,server,*assets)
         for ordinal in range(1,5):
             session=facade.new_game(ordinal);reg=facade.coordinator.occupancy_registry
-            require(len(reg.objects)==4313+int(random_obj is not None) and all(reg.objects.get(k)==v for k,v in before.items()),"preserve all baseline entities")
+            require(len(reg.objects)==4314+int(random_obj is not None) and "npc-placement:2566" not in reg.objects and all(reg.objects.get(k)==v for k,v in before.items()),"preserve all baseline entities")
             for key,obj in objects.items():
                 p=obj.position;rect=(p.x,p.y,p.x,p.y)
                 require(reg.query(p).objects==(obj,),"exact current source occupant")
@@ -114,11 +127,11 @@ def smoke_static(facade,pack,canvas,size,npc,server,assets,random_assets):
                 random_draws+=1
             k="npc-static-reference-fixture-"+str(ordinal);facade.save_game(k,session);revision=facade.save_revision(k)
             require(facade.continue_game(k)==session and facade.save_revision(k)==revision,"same save state")
-            require(all(facade.coordinator.occupancy_registry.query(o.position).objects==(o,) for o in objects.values()),"reference state restored")
+            require(all(facade.coordinator.occupancy_registry.query(o.position).objects==(o,) for o in objects.values()) and "npc-placement:2566" not in facade.coordinator.occupancy_registry.objects,"reference state restored; native seed still quarantined")
             saves+=1
-        return dict(schema="stoneage.character-npc.static-direction-reference.r1",added_reference_visuals=4,new_reference_entities=1,reused_entities=3,
+        return dict(schema="stoneage.character-npc.static-direction-reference.r1",added_reference_visuals=5,new_reference_entities=2,reused_entities=3,
                     actual_draws=draws,source_removal_rejections=negatives,actual_birth_save_round_trips=saves,combined_random_draws=random_draws,
-                    combined_reference_visuals=2017+4+int(random_obj is not None),original_raw_direction_preserved=True,
+                    combined_reference_visuals=2017+5+int(random_obj is not None),original_raw_direction_preserved=True,original_quarantine_retained=True,
                     native_final_direction_verified=False,new_interactions=0,quest_unlocked=False,combat_enabled=False)
     finally:
         facade.initial_reference_objects=initial;pack.rows=old_rows;pack.images=old_images;pack.private_extra_images=extra
