@@ -1,0 +1,780 @@
+{
+  "schema": "stoneage.quest.courier.accepted-trans-item.r1",
+  "accepted_head": "25cf603b2a63bcc0a3fb1e12cfa65af49c1289b3",
+  "accepted_main": "1527afc1f4f3157b5701c3b2e0a1c0b8a1aa0674",
+  "run_id": 51758540536,
+  "job_id": 160008010099,
+  "result": {
+    "actions_executed": false,
+    "actor_fields": [
+      8,
+      79
+    ],
+    "actual_new_warpman_selector": false,
+    "boundary_counts": [
+      {
+        "boundary": "UNKNOWN_ACTOR_FIELD:79",
+        "count": 116,
+        "passed": null
+      }
+    ],
+    "compiled_scope": {
+      "functions": [
+        {
+          "calls": {
+            "__CHAR_getItemIndex": 1,
+            "__ITEM_CHECKINDEX": 1,
+            "__ITEM_getInt": 1
+          },
+          "entry": 4649968,
+          "instructions": 99,
+          "literal_references": {},
+          "sha256": "d04c26810fdc305d87e2232a08fc4344059cb2976b3c28fd38f13f8e675cba5f",
+          "symbol": "_PetTalk_WarpManReduce"
+        },
+        {
+          "calls": {
+            "__CHAR_getItemIndex": 1,
+            "__ITEM_CHECKINDEX": 1,
+            "__ITEM_getInt": 1
+          },
+          "entry": 4801408,
+          "instructions": 99,
+          "literal_references": {},
+          "sha256": "9a6f9df70f740978cd0f65bd3bb205f316ec75a4f85d3a9b9000a8c45b8dd65c",
+          "symbol": "_NPCEnemy_WarpManReduce"
+        },
+        {
+          "calls": {
+            "_NPC_Util_GetStrFromStrWithDelim": 5,
+            "__CHAR_setInt": 2
+          },
+          "entry": 4868416,
+          "instructions": 280,
+          "literal_references": {
+            "NEWWARPMAN": 1
+          },
+          "sha256": "28f75968c29869513fa2f368aa289790f7f531cad3dc8bc41fdb3df8999666ff",
+          "symbol": "_NPC_WarpManInit"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 5,
+            "_NPC_ActionPassCheck": 1,
+            "_NPC_Util_GetStrFromStrWithDelim": 9
+          },
+          "entry": 4870832,
+          "instructions": 622,
+          "literal_references": {},
+          "sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+          "symbol": "_NPC_WarpMan_selectWindow"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1,
+            "_NPC_ActionPassCheck": 1,
+            "_NPC_Util_GetStrFromStrWithDelim": 6,
+            "_NPC_WarpMan_selectWindow": 1
+          },
+          "entry": 4875904,
+          "instructions": 427,
+          "literal_references": {
+            "NEWWARPMAN": 1
+          },
+          "sha256": "c95a46051a155fa3ca07a6f28a160c663e51d47a8dad906fb7451f8f1e89a02b",
+          "symbol": "_NPC_WarpManTalked"
+        },
+        {
+          "calls": {
+            "_Action_RunDoEventAction": 1,
+            "_CHAR_getInt": 1,
+            "_NPC_Util_GetStrFromStrWithDelim": 3,
+            "__CHAR_DelGold": 1
+          },
+          "entry": 4877728,
+          "instructions": 415,
+          "literal_references": {},
+          "sha256": "2f3d849fdead2a1eb7236ffe1547d8f32d74e9696a8189f0aa35844e26cf122a",
+          "symbol": "_NPC_WarpManWindowTalked"
+        },
+        {
+          "calls": {},
+          "entry": 4879520,
+          "instructions": 75,
+          "literal_references": {
+            "NEWWARPMAN": 1
+          },
+          "sha256": "e37aedcafa4d0c37b8a19b44bca9d69c91963ccb031ccdd6d6916d3a1b2a9e40",
+          "symbol": "_NPC_WarpManLoop"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1,
+            "__CHAR_setInt": 2
+          },
+          "entry": 4880368,
+          "instructions": 168,
+          "literal_references": {
+            "NEWWARPMAN": 1
+          },
+          "sha256": "70add9cbd1f7015ff3480eeb8d2c6eb1a56d3cd956150e7065c357903132aaf0",
+          "symbol": "_NPC_WarpManWatch"
+        },
+        {
+          "calls": {
+            "_NPC_Util_GetStrFromStrWithDelim": 2,
+            "__CHAR_setInt": 2
+          },
+          "entry": 5013984,
+          "instructions": 328,
+          "literal_references": {},
+          "sha256": "dbc75aad5f2a60699b1a1841ff2851dff5704235213ad9b54fbd82e413a16fb1",
+          "symbol": "_NPC_FMWarpManInit"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1,
+            "_NPC_Util_GetStrFromStrWithDelim": 2,
+            "__CHAR_DelGold": 1
+          },
+          "entry": 5016016,
+          "instructions": 461,
+          "literal_references": {},
+          "sha256": "db79095de8f15969388fc189928292fd42d6e8a042f799a06797d8d4ba7d37e4",
+          "symbol": "_NPC_FMWarpManWindowTalked"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 12,
+            "_NPC_Util_GetStrFromStrWithDelim": 8
+          },
+          "entry": 5019824,
+          "instructions": 1288,
+          "literal_references": {},
+          "sha256": "a313ac3b31a37ab7be27e49d3a4dfec2bbdd17cf2f3915b2659384f67e0ed7fa",
+          "symbol": "_NPC_FMWarpManTalked"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 21,
+            "__CHAR_setInt": 6
+          },
+          "entry": 5027312,
+          "instructions": 1379,
+          "literal_references": {},
+          "sha256": "8b613acab41386a1046f1d40e1b3a8a3eab3673fd4c51c56d76b32547191b747",
+          "symbol": "_NPC_FMWarpManLoop"
+        },
+        {
+          "calls": {
+            "__CHAR_AddGold": 1
+          },
+          "entry": 5139744,
+          "instructions": 14,
+          "literal_references": {},
+          "sha256": "a3dcc511d9a7341659a3d3be84f08a01966a2c16951987b4586d60d82c162806",
+          "symbol": "_NPC_ActionAddGold"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1,
+            "__CHAR_setInt": 1
+          },
+          "entry": 5140064,
+          "instructions": 74,
+          "literal_references": {},
+          "sha256": "e58a91f59b4fc63400fec02fb4ef45aea22869f90e8b1840168e8d9512ffb5ec",
+          "symbol": "_NPC_ActionDelGold"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1,
+            "_CHAR_getMaxHaveGold": 1,
+            "__CHAR_setInt": 1
+          },
+          "entry": 5140336,
+          "instructions": 48,
+          "literal_references": {},
+          "sha256": "3d30672d0103b50624d561fc147a62593c8a06f91982cfddcb45dc4a964f6084",
+          "symbol": "_NPC_ActionAddGold2"
+        },
+        {
+          "calls": {},
+          "entry": 5140496,
+          "instructions": 155,
+          "literal_references": {},
+          "sha256": "24356d373c9c5fd652081e371e0f808a680f9e1ee2e3d999db7404a9b964528f",
+          "symbol": "_NPC_ActionDelPet"
+        },
+        {
+          "calls": {
+            "_CHAR_getCharPet": 1,
+            "_CHAR_getInt": 8,
+            "_CHAR_setCharPet": 1,
+            "_LogPet": 1,
+            "__CHAR_setInt": 2
+          },
+          "entry": 5141120,
+          "instructions": 423,
+          "literal_references": {},
+          "sha256": "7eb9c676bd8cba1eac0b39992e5d83e25d36e2b00b562efc5acbea9dd68891f2",
+          "symbol": "_NPC_ActionNewDelPet"
+        },
+        {
+          "calls": {
+            "_CHAR_getCharPet": 4,
+            "_CHAR_getInt": 5,
+            "_CHAR_setMaxExpFromLevel": 1,
+            "_ENEMY_createPetFromEnemyIndex": 1,
+            "_ENEMY_getInt": 1,
+            "_LogPet": 1,
+            "__CHAR_setInt": 2
+          },
+          "entry": 5142928,
+          "instructions": 324,
+          "literal_references": {},
+          "sha256": "96e0ce1e71927f41af1510602f6d6a280d5abd745598849d3092a7f20d3dd74c",
+          "symbol": "_NPC_ActionAddPet"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 6,
+            "_CHAR_sendItemDataOne": 1,
+            "_ITEM_getChar": 6,
+            "_LogItem": 2,
+            "__CHAR_DelItem": 1,
+            "__CHAR_getItemIndex": 2,
+            "__CHAR_setItemIndex": 1,
+            "__ITEM_CHECKINDEX": 3,
+            "__ITEM_endExistItemsOne": 1,
+            "__ITEM_getInt": 4
+          },
+          "entry": 5144224,
+          "instructions": 423,
+          "literal_references": {},
+          "sha256": "ff73d9fc374a60864ac6abbd14635a8712ac0c48ef0647e13436c2172be83202",
+          "symbol": "_NPC_ActionDelItem"
+        },
+        {
+          "calls": {
+            "_CHAR_addItemSpecificItemIndex": 1,
+            "_CHAR_getInt": 3,
+            "_CHAR_sendItemDataOne": 1,
+            "_ITEM_getChar": 3,
+            "_ITEM_makeItemAndRegist": 1,
+            "_LogItem": 1,
+            "__ITEM_endExistItemsOne": 1,
+            "__ITEM_getInt": 1
+          },
+          "entry": 5146688,
+          "instructions": 179,
+          "literal_references": {},
+          "sha256": "b37faf16d45d9dbe476d5398b29b11b0724f5ffe2f6516d2347eb90c4ace8b29",
+          "symbol": "_NPC_ActionTreasureRandItemGet"
+        },
+        {
+          "calls": {
+            "_CHAR_addItemSpecificItemIndex": 1,
+            "_CHAR_sendItemDataOne": 1,
+            "_ITEM_getChar": 1,
+            "_ITEM_makeItemAndRegist": 1,
+            "__CHAR_getItemIndex": 1,
+            "__ITEM_endExistItemsOne": 1
+          },
+          "entry": 5147392,
+          "instructions": 188,
+          "literal_references": {},
+          "sha256": "ef5dfdb769942e40ac1eabcac8e0f6fc595c3e179c00c177ad532d9123ae1ce3",
+          "symbol": "_NPC_ActionAddItem"
+        },
+        {
+          "calls": {
+            "__CHAR_getItemIndex": 1,
+            "__ITEM_CHECKINDEX": 1,
+            "__ITEM_getInt": 1
+          },
+          "entry": 5148480,
+          "instructions": 99,
+          "literal_references": {},
+          "sha256": "6f69c4c889658667334c7e2666a2c499ceb1ea0ae67faf189936e0fd773ca4a2",
+          "symbol": "_NPC_ActionWarpManReduce"
+        },
+        {
+          "calls": {
+            "__CHAR_getItemIndex": 1,
+            "__ITEM_CHECKINDEX": 1,
+            "__ITEM_getInt": 2
+          },
+          "entry": 5148864,
+          "instructions": 109,
+          "literal_references": {},
+          "sha256": "185b9613104192dd724d9018284f557cf1c3704764b4c46abf0e0599f38e4d46",
+          "symbol": "_NPC_ActionWarpManReduce2"
+        },
+        {
+          "calls": {},
+          "entry": 5149296,
+          "instructions": 28,
+          "literal_references": {},
+          "sha256": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "symbol": "_NPC_ActionBigSmallLastCheck"
+        },
+        {
+          "calls": {},
+          "entry": 5149360,
+          "instructions": 53,
+          "literal_references": {},
+          "sha256": "40fbe1d518d119a4092484e7fa8dcb03227cbb1eaef7890bd06365e75f850200",
+          "symbol": "_NPC_ActionPartyCountCheck"
+        },
+        {
+          "calls": {},
+          "entry": 5149488,
+          "instructions": 31,
+          "literal_references": {},
+          "sha256": "58a93b6d2a74a2aa4b35b46fdc6f0be25bdd5e6078d0a29f0578430010eb5ed6",
+          "symbol": "_NPC_ActionTreasureTypeCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1
+          },
+          "entry": 5149568,
+          "instructions": 43,
+          "literal_references": {},
+          "sha256": "6c27adbada45de0647bbfe1f14bfe7d58d16ab7735dc772cf7166559163b78ca",
+          "symbol": "_NPC_ActionDuelPointCheck"
+        },
+        {
+          "calls": {},
+          "entry": 5149680,
+          "instructions": 47,
+          "literal_references": {},
+          "sha256": "c81d88980246addb12cc36198fc038c6bb7600de5100915648849ba6497fbd09",
+          "symbol": "_NPC_ActionDuelRankCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1
+          },
+          "entry": 5149968,
+          "instructions": 43,
+          "literal_references": {},
+          "sha256": "d4b1fc4c5f582f8396ee940e693faefd868d58567b4a0380b75aa339fd9f424a",
+          "symbol": "_NPC_ActionGoldCheck"
+        },
+        {
+          "calls": {},
+          "entry": 5150080,
+          "instructions": 101,
+          "literal_references": {},
+          "sha256": "f734cdc8bca0642557758fd349450b65534f796a41b5ec0824bf6306224d2bed",
+          "symbol": "_NPC_ActionPartyCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1
+          },
+          "entry": 5150448,
+          "instructions": 43,
+          "literal_references": {},
+          "sha256": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "symbol": "_NPC_ActionLevelCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1
+          },
+          "entry": 5150560,
+          "instructions": 43,
+          "literal_references": {},
+          "sha256": "274955dd6354b9a18288bf0a3a940a2ba080913cc8bd676a2507ad0d23fb101a",
+          "symbol": "_NPC_ActionVipCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_getInt": 1
+          },
+          "entry": 5150672,
+          "instructions": 43,
+          "literal_references": {},
+          "sha256": "e4df029bdf45ff7b5bdc7120d4ef337e68caced047e11f9e5341b7c21871026b",
+          "symbol": "_NPC_ActionCheckTrans"
+        },
+        {
+          "calls": {
+            "__CHAR_getItemIndex": 1,
+            "__ITEM_CHECKINDEX": 1,
+            "__ITEM_getInt": 1
+          },
+          "entry": 5150944,
+          "instructions": 64,
+          "literal_references": {},
+          "sha256": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "symbol": "_NPC_ActionItemCheck"
+        },
+        {
+          "calls": {
+            "__CHAR_getItemIndex": 1,
+            "__ITEM_CHECKINDEX": 1,
+            "__ITEM_getInt": 1
+          },
+          "entry": 5151152,
+          "instructions": 63,
+          "literal_references": {},
+          "sha256": "c1dd54cce4e897e8bad42e661a38eeb11dcbac56b36b3bd4c37b5cc2a7f144d9",
+          "symbol": "_NPC_ActioneEquitCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_findSurplusItemBox": 1
+          },
+          "entry": 5151344,
+          "instructions": 40,
+          "literal_references": {},
+          "sha256": "7243dcc3b2fdeb45eb4a4894a84d72660ae6ce966ae9d534f018c853ec2baf79",
+          "symbol": "_NPC_ActionReItemCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_findSurplusPetBox": 1
+          },
+          "entry": 5151440,
+          "instructions": 40,
+          "literal_references": {},
+          "sha256": "ff305d0713c435a4e443d13d9e476385ea11c850e753f67ee45151df1097d82f",
+          "symbol": "_NPC_ActionRePetCheck"
+        },
+        {
+          "calls": {},
+          "entry": 5155568,
+          "instructions": 91,
+          "literal_references": {},
+          "sha256": "074739c02d87581011291f7a3cb820fc0a9d63f9f35d70af6df91f5536133398",
+          "symbol": "_NPC_ActionManCountCheck"
+        },
+        {
+          "calls": {},
+          "entry": 5155856,
+          "instructions": 91,
+          "literal_references": {},
+          "sha256": "285ec404157a01f61ce4fcfd94efbd2f0a0e7e7b89377006e7c1a316796af4b4",
+          "symbol": "_NPC_ActionWomanCountCheck"
+        },
+        {
+          "calls": {
+            "_CHAR_findSurplusItemBox": 1,
+            "_CHAR_findSurplusPetBox": 1,
+            "_CHAR_getCharPet": 1,
+            "_CHAR_getInt": 10,
+            "_NPC_ActionManCountCheck": 1,
+            "_NPC_ActionPartyCheck": 1,
+            "_NPC_ActionWomanCountCheck": 1,
+            "__CHAR_getItemIndex": 2,
+            "__ITEM_CHECKINDEX": 2,
+            "__ITEM_getInt": 2
+          },
+          "entry": 5156144,
+          "instructions": 758,
+          "literal_references": {
+            "PET": 1,
+            "TRANS": 1
+          },
+          "sha256": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "symbol": "_NPC_ActionFreeIfCheck"
+        },
+        {
+          "calls": {
+            "_NPC_ActionFreeIfCheck": 2,
+            "_NPC_ActionWarpManReduce": 1,
+            "_NPC_ActionWarpManReduce2": 1
+          },
+          "entry": 5159120,
+          "instructions": 289,
+          "literal_references": {},
+          "sha256": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "symbol": "_NPC_ActionBigSmallCheck"
+        },
+        {
+          "calls": {
+            "_NPC_ActionBigSmallCheck": 2
+          },
+          "entry": 5160288,
+          "instructions": 113,
+          "literal_references": {},
+          "sha256": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038",
+          "symbol": "_NPC_ActionPassCheck"
+        },
+        {
+          "calls": {
+            "_ActionNpc_WarpPoint": 1,
+            "_CHAR_getInt": 6,
+            "_CHAR_getMaxHaveGold": 1,
+            "_NPC_ActionAddItem": 1,
+            "_NPC_ActionAddPet": 1,
+            "_NPC_ActionChangePlayerBBI": 1,
+            "_NPC_ActionDelItem": 1,
+            "_NPC_ActionDelPet": 1,
+            "_NPC_ActionNewDelPet": 1,
+            "_NPC_ActionPassCheck": 1,
+            "_NPC_ActionTrans7": 1,
+            "_NPC_ActionTreasureRandItemGet": 1,
+            "_NPC_Util_GetStrFromStrWithDelim": 25,
+            "__CHAR_setInt": 6
+          },
+          "entry": 5160720,
+          "instructions": 1069,
+          "literal_references": {
+            "AddGold": 1,
+            "DelItem": 1,
+            "DelPet": 1
+          },
+          "sha256": "43d6b2d9f8a3884812b6bfb8463314bb30c8a1781cf2373692f37e2bc617bc7d",
+          "symbol": "_Action_RunDoEventAction"
+        }
+      ],
+      "literal_counts": {
+        "AddExps": 0,
+        "AddGold": 1,
+        "DelItem": 2,
+        "DelPet": 2,
+        "NEWWARPMAN": 1,
+        "PET": 4,
+        "TALKEVENT": 0,
+        "TRANS": 4
+      }
+    },
+    "controls": [
+      {
+        "actor_fields": [
+          8
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "LV_POSITIVE",
+        "passed": 1,
+        "slot_count": 0,
+        "work": [
+          [
+            29,
+            96,
+            1
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          8
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "LV_NEGATIVE",
+        "passed": 0,
+        "slot_count": 0,
+        "work": [
+          [
+            29,
+            96,
+            0
+          ]
+        ]
+      }
+    ],
+    "differential_counts": [
+      {
+        "boundary": "PREDICATE_RETURN",
+        "count": 76,
+        "passed": 0,
+        "variant": "EMPTY"
+      },
+      {
+        "boundary": "PREDICATE_RETURN",
+        "count": 76,
+        "passed": 1,
+        "variant": "F0"
+      },
+      {
+        "boundary": "UNSUPPORTED_CALL:_CHAR_getCharPet",
+        "count": 40,
+        "passed": null,
+        "variant": "F0"
+      },
+      {
+        "boundary": "PREDICATE_RETURN",
+        "count": 116,
+        "passed": 0,
+        "variant": "F1"
+      },
+      {
+        "boundary": "PREDICATE_RETURN",
+        "count": 76,
+        "passed": 0,
+        "variant": "WRONG"
+      }
+    ],
+    "differential_examples": [
+      {
+        "actor_fields": [
+          8,
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "S1:E4:L1:F0",
+        "passed": 1,
+        "slot_count": 5,
+        "work": [
+          [
+            29,
+            96,
+            1
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          8,
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "S1:E4:L1:F1",
+        "passed": 0,
+        "slot_count": 0,
+        "work": [
+          [
+            29,
+            96,
+            0
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          8,
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "S1:E4:L1:EMPTY",
+        "passed": 0,
+        "slot_count": 15,
+        "work": [
+          [
+            29,
+            96,
+            0
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          8,
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "S1:E4:L1:WRONG",
+        "passed": 0,
+        "slot_count": 15,
+        "work": [
+          [
+            29,
+            96,
+            0
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          8,
+          79
+        ],
+        "boundary": "UNSUPPORTED_CALL:_CHAR_getCharPet",
+        "label": "S1:E6:L20:F0",
+        "passed": null,
+        "slot_count": 0,
+        "work": []
+      }
+    ],
+    "differential_fixtures": 384,
+    "examples": [
+      {
+        "actor_fields": [
+          8,
+          79
+        ],
+        "boundary": "UNKNOWN_ACTOR_FIELD:79",
+        "label": "S1:E4:L1",
+        "passed": null,
+        "slot_count": 0,
+        "work": []
+      }
+    ],
+    "field79_controls": [
+      {
+        "actor_fields": [
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "TRANS_EQ0_F0",
+        "passed": 1,
+        "slot_count": 0,
+        "work": [
+          [
+            29,
+            96,
+            1
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "TRANS_EQ0_F1",
+        "passed": 0,
+        "slot_count": 0,
+        "work": [
+          [
+            29,
+            96,
+            0
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "TRANS_EQ1_F0",
+        "passed": 0,
+        "slot_count": 0,
+        "work": [
+          [
+            29,
+            96,
+            0
+          ]
+        ]
+      },
+      {
+        "actor_fields": [
+          79
+        ],
+        "boundary": "PREDICATE_RETURN",
+        "label": "TRANS_EQ1_F1",
+        "passed": 1,
+        "slot_count": 0,
+        "work": [
+          [
+            29,
+            96,
+            1
+          ]
+        ]
+      }
+    ],
+    "fixtures": 116,
+    "original_source_published": false,
+    "pet_semantics_verified": false,
+    "save_modified": false,
+    "schema": "stoneage.quest.courier.native-predicate-boundary.r2"
+  }
+}
