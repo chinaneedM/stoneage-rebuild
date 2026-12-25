@@ -185,6 +185,9 @@ def frozen_migration_selftest(receipt):
 
 
 def main():
+    if sys.argv[1:2]==["--install-npc-reference-materials"]:
+        from tools.stoneage_map_world_npc_reference_materials import main as install_materials
+        return install_materials(sys.argv[2:])
     if sys.argv[1:2]==["--install-npc-full-visuals"]:
         from tools.stoneage_map_world_npc_full_visual_provision import main as install_full
         return install_full(sys.argv[2:])
