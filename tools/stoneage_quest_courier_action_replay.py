@@ -111,6 +111,12 @@ def replay(raw,functions,cases):
         elif name=="_CHAR_send_P_StatusString":
             if a!=PERSON:stop("UNKNOWN_STATUS_ACTOR:"+str(a));return
             state["status_requests"].append([a,b]);result=1
+        elif name=="_ActionNpc_WarpPoint":
+            # Explicitly suppress the warp helper only for these source
+            # sections: no WARP, WARPPOINT or NPC_POINT exists.
+            if any(k in state["fields"] for k in ("warp","warppoint","npc_point")):
+                stop("UNSUPPORTED_WARP_FIELD");return
+            state["suppressed_helpers"].append(name);result=0
         elif name=="_NPC_ActionDelItem":
             require(a==PERSON,"item deletion actor")
             operand=string(b).decode("ascii","strict")
@@ -132,12 +138,12 @@ def replay(raw,functions,cases):
         cpu.mem_write(STACK,struct.pack("<4I",SENTINEL,NPC,PERSON,SCRIPT))
         cpu.reg_write(UC_X86_REG_ESP,STACK)
         state.clear();state.update(fields=normalized,passes=passes,deletion_result=deletion,actor=dict(actor),
-                                  queries=[],effects=[],reads=[],wallet_cap_calls=[],condition_calls=0,status_requests=[])
+                                  queries=[],effects=[],reads=[],wallet_cap_calls=[],condition_calls=0,status_requests=[],suppressed_helpers=[])
         cpu.emu_start(fn["va"],0,count=100000)
         require("boundary" in state,"dispatcher did not terminate")
         out.append(dict(label=label,boundary=state["boundary"],return_value=state.get("return"),
             condition_calls=state["condition_calls"],queries=state["queries"],effects=state["effects"],
-            actor_reads=state["reads"],wallet_cap_calls=state["wallet_cap_calls"],status_requests=state["status_requests"]))
+            actor_reads=state["reads"],wallet_cap_calls=state["wallet_cap_calls"],status_requests=state["status_requests"],suppressed_helpers=state["suppressed_helpers"]))
     return out
 
 def audit(exe,npc):
@@ -158,7 +164,7 @@ def audit(exe,npc):
         discovered|=new
         if len(discovered)>4:break
     fail=replay(raw,functions,[(n+":DELETE_FAIL",f,1,0,{k:100 for k in discovered}) for n,f in cases if "DelItem" in f])
-    return dict(schema="stoneage.quest.courier.action-replay.r2",source_stages=len(cases),refused=refused,
+    return dict(schema="stoneage.quest.courier.action-replay.r3",source_stages=len(cases),refused=refused,
                 discovery_rounds=rounds,observed_actor_fields=sorted(discovered),allowed=result,failed_deletion=fail,
                 original_dispatcher_replayed=True,predicate_stubbed=True,actual_callback_executed=False,
                 actual_item_deleted=False,actual_gold_added=False,actual_exp_added=False,save_modified=False)
