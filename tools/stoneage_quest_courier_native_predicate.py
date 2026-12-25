@@ -85,7 +85,7 @@ def compiled_scope(raw,functions):
     require(0<len(scopes)<=100,"unexpected compiled scope")
     return dict(literal_counts={k:len(v) for k,v in literals.items()},functions=scopes)
 
-def replay(raw,functions,cases,*,field79_enabled=False):
+def replay(raw,functions,cases,*,field79_enabled=False,pet_enabled=False):
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_PROT_READ,UC_PROT_EXEC,UC_PROT_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EDX,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP
     # Reuse the exact previous function identity and caller boundary proof.
@@ -142,6 +142,14 @@ def replay(raw,functions,cases,*,field79_enabled=False):
         elif name=="_strcpy":
             copy(a,string(b),2048);result=a
         elif name=="_CHAR_getInt":
+            if pet_enabled and a-2000 in state["pets"]:
+                state["pet_reads"].append([a-2000,b])
+                if b not in state["pets"][a-2000]:
+                    stop("UNKNOWN_PET_FIELD:"+str(b));return
+                result=state["pets"][a-2000][b]
+                uc.reg_write(UC_X86_REG_EAX,result&0xffffffff)
+                uc.reg_write(UC_X86_REG_ESP,sp+4);uc.reg_write(UC_X86_REG_EIP,ret)
+                return
             require(a==PERSON,"unexpected actor identity")
             state["actor_fields"].append(b)
             if b==79 and field79_enabled:
@@ -151,6 +159,11 @@ def replay(raw,functions,cases,*,field79_enabled=False):
                 result=state["level"] if b==8 else state["floor"]
             else:
                 stop("UNKNOWN_ACTOR_FIELD:"+str(b));return
+        elif name=="_CHAR_getCharPet" and pet_enabled:
+            state["pet_slots"].append([a,b])
+            if a!=PERSON or not 0<=b<5:
+                stop("UNSUPPORTED_PET_SLOT_CALL:"+str(a)+":"+str(b));return
+            result=2000+b if b in state["pets"] else -1
         elif name=="__CHAR_setWorkInt":
             # Existing 10202 receipt records this synthetic work-state call
             # (slot 96) before the old selector's predicate-return boundary.
@@ -173,21 +186,62 @@ def replay(raw,functions,cases,*,field79_enabled=False):
     cpu.hook_add(UC_HOOK_CODE,visit)
     outcomes=[]
     for case in cases:
-        require(len(case) in (5,6),"unexpected fixture shape")
+        require(len(case) in (5,6,7),"unexpected fixture shape")
         label,expr,level,items,floor=case[:5]
-        field79=case[5] if len(case)==6 else 0
+        field79=case[5] if len(case)>=6 else 0
+        pets=case[6] if len(case)==7 else {}
+        require(all(type(k) is int and 0<=k<5 and all(type(i) is int and 0<=i<256 and type(v) is int and 0<=v<=999999 for i,v in fields.items()) for k,fields in pets.items()),"bounded synthetic pet fields")
         require(type(field79) is int and field79 in (0,1),"bounded field79 fixture")
         cpu.context_restore(saved);cpu.mem_write(SCRATCH,bytes(0x11000))
         cpu.mem_write(FRAME-0x3aa4,struct.pack("<I",NPC));cpu.mem_write(FRAME-0x3ab0,struct.pack("<I",FD))
         copy(BUF,b"FREE:"+expr+b"|MONEY:-1|",0x3000)
         for reg,value in ((UC_X86_REG_EDX,0x400),(UC_X86_REG_EDI,PERSON),(UC_X86_REG_EBP,FRAME),(UC_X86_REG_ESP,STACK)):
             cpu.reg_write(reg,value)
-        state.clear();state.update(free=expr,level=level,items=items,floor=floor,field79=field79,actor_fields=[],slots=[],work=[])
+        state.clear();state.update(free=expr,level=level,items=items,floor=floor,field79=field79,actor_fields=[],slots=[],work=[],pets=pets,pet_slots=[],pet_reads=[])
         cpu.emu_start(START,0,count=50000)
         require("boundary" in state,"predicate did not terminate")
         if state["boundary"]=="PREDICATE_RETURN":require(state["passed"] in (0,1),"invalid original predicate return")
-        outcomes.append(dict(label=label,boundary=state["boundary"],passed=state.get("passed"),actor_fields=sorted(set(state["actor_fields"])),slot_count=len(state["slots"]),work=state["work"]))
+        row=dict(label=label,boundary=state["boundary"],passed=state.get("passed"),actor_fields=sorted(set(state["actor_fields"])),slot_count=len(state["slots"]),work=state["work"])
+        if pet_enabled:row.update(pet_slots=state["pet_slots"],pet_reads=state["pet_reads"])
+        outcomes.append(row)
     return outcomes
+
+def pet_frontier(raw,functions,cases):
+    # Discover the fields from original predicate reads, not from guessed
+    # names. Explore only observed field numbers with bounded numeric fixtures.
+    from itertools import product
+    empty=[("PET13_EMPTY",b"PET=1-13",20,{},10202,0,{}),
+           ("PET292_EMPTY",b"PET=1-292",20,{},10202,0,{})]
+    empty_result=replay(raw,functions,empty,field79_enabled=True,pet_enabled=True)
+    discovered=set();rounds=[];probes=[]
+    for _ in range(4):
+        fields=sorted(discovered)
+        require(len(fields)<=3,"pet field frontier exceeds bounded scope")
+        probes=[(f"PET13:{','.join(map(str,values))}",b"PET=1-13",20,{},10202,0,{0:dict(zip(fields,values))})
+                for values in product((0,1,13,292),repeat=len(fields))]
+        result=replay(raw,functions,probes,field79_enabled=True,pet_enabled=True)
+        newly={int(x["boundary"].split(":")[1]) for x in result if x["boundary"].startswith("UNKNOWN_PET_FIELD:")}
+        rounds.append(dict(fields=fields,fixtures=len(result),boundaries=dict(Counter(x["boundary"] for x in result)),
+                           examples=[next(x for x in result if x["boundary"]==b) for b in sorted({x["boundary"] for x in result})]))
+        if not newly-discovered:break
+        discovered|=newly
+        if len(discovered)>3:break
+    matched=[(case[-1][0],out) for case,out in zip(probes,result,strict=True) if out["boundary"]=="PREDICATE_RETURN" and out["passed"]==1]
+    direct=[];stages=[]
+    if matched:
+        for target in (13,292):
+            candidates=[(f"PET{target}:{','.join(map(str,values))}",f"PET=1-{target}".encode(),20,{},10202,0,{0:dict(zip(fields,values))})
+                        for values in product((0,1,13,292),repeat=len(fields))]
+            answers=replay(raw,functions,candidates,field79_enabled=True,pet_enabled=True)
+            positive=[case[-1][0] for case,out in zip(candidates,answers,strict=True) if out["boundary"]=="PREDICATE_RETURN" and out["passed"]==1]
+            direct.append(dict(target=target,positive_maps=positive,counts=[dict(boundary=k[0],passed=k[1],count=v) for k,v in Counter((x["boundary"],x["passed"]) for x in answers).items()]))
+            if positive:
+                chosen=positive[0]
+                selected=[(label+":PET"+str(target),expr,level,bag,floor,0,{0:chosen}) for label,expr,level,bag,floor in cases if not bag and f"PET=1-{target}".encode() in expr]
+                stages.extend(replay(raw,functions,selected,field79_enabled=True,pet_enabled=True))
+    return dict(empty=empty_result,discovery_rounds=rounds,observed_fields=sorted(discovered),direct=direct,
+                stage_fixtures=len(stages),stage_counts=[dict(boundary=k[0],passed=k[1],count=v) for k,v in Counter((x["boundary"],x["passed"]) for x in stages).items()],
+                stage_examples=[next(x for x in stages if (x["boundary"],x["passed"])==k) for k in {(x["boundary"],x["passed"]) for x in stages}])
 
 def audit(exe,npc):
     raw=Path(exe).read_bytes()
@@ -236,7 +290,11 @@ def audit(exe,npc):
     measured=replay(raw,functions,varied,field79_enabled=True)
     groups=Counter((x["label"].rsplit(":",1)[1],x["boundary"],x["passed"]) for x in measured)
     require(len(measured)==384,"differential fixture extent")
-    return dict(schema="stoneage.quest.courier.native-predicate-boundary.r2",compiled_scope=static,controls=observed,
+    require(groups==Counter({("F0","PREDICATE_RETURN",1):76,("F1","PREDICATE_RETURN",0):116,
+                             ("EMPTY","PREDICATE_RETURN",0):76,("WRONG","PREDICATE_RETURN",0):76,
+                             ("F0","UNSUPPORTED_CALL:_CHAR_getCharPet",None):40}),"accepted differential frontier changed")
+    pet=pet_frontier(raw,functions,cases)
+    return dict(schema="stoneage.quest.courier.native-predicate-boundary.r3",compiled_scope=static,controls=observed,pet_frontier=pet,
                 field79_controls=field_observed,differential_fixtures=len(measured),
                 differential_counts=[dict(variant=k[0],boundary=k[1],passed=k[2],count=v) for k,v in sorted(groups.items(),key=lambda x:str(x[0]))],
                 differential_examples=[next(x for x in measured if (x["label"].rsplit(":",1)[1],x["boundary"],x["passed"])==k) for k in groups],
