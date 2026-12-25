@@ -133,7 +133,9 @@ jobs:
             tests.test_stoneage_quest_request_capacity tests.test_stoneage_quest_request_quantity \
             tests.test_stoneage_quest_request_fullbag_lab tests.test_stoneage_quest_request_fullbag \
             tests.test_stoneage_quest_request_villages tests.test_stoneage_quest_request_villages_lab \
-            tests.test_stoneage_quest_request_crossing tests.test_stoneage_quest_request_hometown tests.test_stoneage_quest_request_hometown_lab
+            tests.test_stoneage_quest_request_crossing tests.test_stoneage_quest_request_hometown tests.test_stoneage_quest_request_hometown_lab \
+            tests.test_stoneage_quest_request_presence tests.test_stoneage_quest_request_frontier tests.test_stoneage_quest_request_garuna \
+            tests.test_stoneage_quest_request_garuna_walk tests.test_stoneage_quest_request_garuna_cost
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -188,3 +190,8 @@ jobs:
           python -m tools.stoneage_quest_request_crossing
           python -m tools.stoneage_quest_request_hometown
           python -m tools.stoneage_quest_request_villages_lab --hometown
+          python -m tools.stoneage_quest_request_presence
+          python -m tools.stoneage_quest_request_frontier
+          python -m tools.stoneage_quest_request_garuna
+          python -m tools.stoneage_quest_request_garuna_walk
+          python -m tools.stoneage_quest_request_garuna_cost
