@@ -37,7 +37,7 @@ def draw_at(stack,pack,a,materials,key,cell,graphic,role,provenance):
     group,=[g for g in prior["rows"] if g["graphic"]==graphic]
     frames=[]
     for row in group["frames"]:
-        key=row["bitmap"];x,y=meta[key]["offset"];dx,dy=row["frame_offset"]
+        bitmap=row["bitmap"];x,y=meta[bitmap]["offset"];dx,dy=row["frame_offset"]
         frames.append(dict(index=row["adrn_indices"][0],composed_offset=[x+dx,y+dy]))
     p=MapPosition(*cell);v=dict(key=key,floor=p.floor_id,x=p.x,y=p.y,graphic=graphic,direction=8,selected_direction=0,role=role,kind="SPR_NUMERIC_ACTION_0",index=frames[0]["index"],offset=frames[0]["composed_offset"],duration_raw=group["duration_raw"],frames=frames)
     with TemporaryDirectory(prefix="stoneage-raw8-map-fixture-") as tmp:
