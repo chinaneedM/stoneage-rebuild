@@ -126,7 +126,7 @@ def replay(raw,functions,cases):
             copy(c,state["free"],d);result=c
         elif name=="_getStringFromIndexWithDelim_body":
             delimiter=string(b)
-            if delimiter not in (b",",b"&",b"=",b">",b"<",b"-",b"*",b"^",b"!") or not 1<=c<=3:
+            if delimiter not in (b",",b"&",b"=",b">",b"<",b"-",b"*",b"^",b"!") or not 1<=c<=16:
                 stop("UNSUPPORTED_TOKEN_PRIMITIVE");return
             parts=string(a).split(delimiter);part=parts[c-1] if c<=len(parts) else None
             copy(d,part or b"",e);result=int(part is not None)
@@ -146,6 +146,12 @@ def replay(raw,functions,cases):
             state["actor_fields"].append(b)
             if b not in (4,8):stop("UNKNOWN_ACTOR_FIELD:"+str(b));return
             result=state["level"] if b==8 else state["floor"]
+        elif name=="__CHAR_setWorkInt":
+            # Existing 10202 receipt records this synthetic work-state call
+            # (slot 96) before the old selector's predicate-return boundary.
+            if c not in (PERSON,NPC) or d!=96:stop("UNKNOWN_WORK_WRITE:"+str(d));return
+            state["work"].append([c,d,e if e<0x80000000 else e-0x100000000])
+            result=1
         elif name=="__CHAR_getItemIndex":
             require(c==PERSON and d<128,"unexpected inventory slot")
             state["slots"].append(d);result=1000+d if d in state["items"] else -1
@@ -167,11 +173,11 @@ def replay(raw,functions,cases):
         copy(BUF,b"FREE:"+expr+b"|MONEY:-1|",0x3000)
         for reg,value in ((UC_X86_REG_EDX,0x400),(UC_X86_REG_EDI,PERSON),(UC_X86_REG_EBP,FRAME),(UC_X86_REG_ESP,STACK)):
             cpu.reg_write(reg,value)
-        state.clear();state.update(free=expr,level=level,items=items,floor=floor,actor_fields=[],slots=[])
+        state.clear();state.update(free=expr,level=level,items=items,floor=floor,actor_fields=[],slots=[],work=[])
         cpu.emu_start(START,0,count=50000)
         require("boundary" in state,"predicate did not terminate")
         if state["boundary"]=="PREDICATE_RETURN":require(state["passed"] in (0,1),"invalid original predicate return")
-        outcomes.append(dict(label=label,boundary=state["boundary"],passed=state.get("passed"),actor_fields=sorted(set(state["actor_fields"])),slot_count=len(state["slots"])))
+        outcomes.append(dict(label=label,boundary=state["boundary"],passed=state.get("passed"),actor_fields=sorted(set(state["actor_fields"])),slot_count=len(state["slots"]),work=state["work"]))
     return outcomes
 
 def audit(exe,npc):
@@ -182,7 +188,8 @@ def audit(exe,npc):
     # Known LV control before any courier-specific interpretation.
     controls=[("LV_POSITIVE",b"LV>29",30,{},10202),("LV_NEGATIVE",b"LV>29",29,{},10202)]
     observed=replay(raw,functions,controls)
-    require([(x["boundary"],x["passed"]) for x in observed]==[("PREDICATE_RETURN",1),("PREDICATE_RETURN",0)],"original predicate controls failed")
+    require([(x["boundary"],x["passed"]) for x in observed]==[("PREDICATE_RETURN",1),("PREDICATE_RETURN",0)],
+            "original predicate controls failed: "+json.dumps(observed,sort_keys=True))
     cases=[]
     for i,(row,free) in enumerate(source_rows(npc)):
         floor=row["linked_CREATE_floor_ids"][0]

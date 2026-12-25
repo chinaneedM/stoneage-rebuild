@@ -24,7 +24,7 @@ jobs:
       - name: Validate the bounded current entry without replaying the archive
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope governance > "$RUNNER_TEMP/stone-startup.json"
       - name: Verify quest entry source joins
-        run: python3 -m unittest tests.test_stoneage_quest_story_entry
+        run: python3 -m unittest tests.test_stoneage_quest_story_entry tests.test_stoneage_quest_courier_reference
       - name: Validate stage freeze receipt controls
         run: python3 -m unittest tests.test_stoneage_npc_stage_freeze_gate
       - name: Verify exact-head restoration scope or owner-authorized stage freeze

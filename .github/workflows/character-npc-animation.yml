@@ -76,16 +76,12 @@ jobs:
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
       - uses: actions/download-artifact@v4
         with:
-          name: npc-spawn-derived-qualification
-          run-id: 50990155039
+          name: npc-complete-reference-derived-inputs
+          run-id: 51743747466
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-spawn-accepted
-      - uses: actions/download-artifact@v4
-        with:
-          name: npc-graphics-derived-qualification
-          run-id: 50991174099
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/npc-graphics-accepted
+          path: ${{ runner.temp }}/npc-complete-derived
+      - name: Reopen exact accepted derived NPC inputs
+        run: python -m tools.stoneage_character_npc_ci_derived_inputs --source "$RUNNER_TEMP/npc-complete-derived" --target "$RUNNER_TEMP"
       - name: Verify all original direction tracks and frame order in actual Tk (no upload)
         run: |
           set -euo pipefail
