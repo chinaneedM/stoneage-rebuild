@@ -143,6 +143,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root = Path(__file__).resolve().parents[1]
         lock = json.loads((root / r.LOCK).read_text(encoding="utf-8"))
+        lock.pop("npc_stage_freeze",None)
         lock["active_module_transition"]=lock["prior_item_module_transition_20261215"]
         lock["npc_locked"]=True
         stage = lock["active_module_transition"]
@@ -178,6 +179,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root=Path(__file__).resolve().parents[1]
         lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        lock.pop("npc_stage_freeze",None)
         lock["active_module_transition"]=lock["prior_map_world_expansion_transition_20261217"]
         lock["npc_locked"]=True
         stage=lock["active_module_transition"]
@@ -199,6 +201,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root=Path(__file__).resolve().parents[1]
         lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        lock.pop("npc_stage_freeze",None);lock["npc_locked"]=False
         stage=lock["active_module_transition"]
         self.assertEqual(r.module_authority(lock),("CHARACTER_NPC",r.MAIN,r.pin(stage["pet_checkpoint"],r.PET)))
         for field,bad in (("quest_locked",False),("quest_requires_npc_acceptance",False),
@@ -213,6 +216,28 @@ class Recovery(unittest.TestCase):
             mutated=deepcopy(lock);mutated["active_module_transition"][key]["commit"]="0"*40
             with self.subTest(key=key),self.assertRaises(ValueError):r.module_authority(mutated)
         mutated=deepcopy(lock);del mutated["prior_map_world_expansion_transition_20261217"]
+        with self.assertRaises(ValueError):r.module_authority(mutated)
+
+    def test_npc_freeze_hold_rejects_content_activation(self):
+        from copy import deepcopy
+        root=Path(__file__).resolve().parents[1]
+        lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        stage=lock["active_module_transition"]
+        self.assertEqual(stage["active_module"],"CHARACTER_NPC")
+        lock["npc_locked"]=True
+        lock["npc_stage_freeze"]=dict(schema="stoneage.npc_stage_freeze_hold.r1",
+            status="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE",active_module="NPC_STAGE_FROZEN",active_writer=r.MAIN,
+            owner_authorization_kind="EXPLICIT_OWNER_FREEZE_WITHOUT_QUEST_ACTIVATION",owner_authorization="fixture",
+            next_module="QUEST_STORY",npc_locked=True,quest_locked=True,allow_content_writes=False,npc_complete=False,
+            actual_user_pc_verified=False,actual_full_map_scene_verified=False,
+            receipt_path="research/recovered/STONEAGE-CHARACTER-NPC-STAGE-FREEZE-RECEIPT-20261225.json",receipt_blob="a"*40,
+            npc_checkpoint=dict(repository=r.MAIN,commit="b"*40,tree="c"*40,status="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"))
+        self.assertEqual(r.module_authority(lock),("NPC_STAGE_FROZEN",r.MAIN,r.pin(stage["pet_checkpoint"],r.PET)))
+        for key,bad in (("quest_locked",False),("allow_content_writes",True),("npc_complete",True),("actual_user_pc_verified",True),
+                        ("active_module","QUEST_STORY"),("receipt_blob","short"),("owner_authorization","")):
+            mutated=deepcopy(lock);mutated["npc_stage_freeze"][key]=bad
+            with self.subTest(key=key),self.assertRaises(ValueError):r.module_authority(mutated)
+        mutated=deepcopy(lock);mutated["npc_locked"]=False
         with self.assertRaises(ValueError):r.module_authority(mutated)
 
     def test_distinct_pet_pin_and_live_commit(self):

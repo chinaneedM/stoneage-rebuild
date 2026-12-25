@@ -23,10 +23,21 @@ jobs:
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA"
       - name: Validate the bounded current entry without replaying the archive
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope governance > "$RUNNER_TEMP/stone-startup.json"
-      - name: Verify active restoration scope at exact HEAD
+      - name: Validate stage freeze receipt controls
+        run: python3 -m unittest tests.test_stoneage_npc_stage_freeze_gate
+      - name: Verify exact-head restoration scope or owner-authorized stage freeze
         run: |
-          python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope restoration > "$RUNNER_TEMP/stone-restoration.json"
-          python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; r=json.load(open(sys.argv[2])); assert g["mode"]=="RESTORATION_ALLOWED" and g["restoration_allowed"] is True and g["requested_scope"]=="governance"; assert r["work_gate"]["restoration_allowed"] is True and r["work_gate"]["requested_scope"]=="restoration" and r["verification"]["npc_locked"] is False and r["verification"]["pet_writer"]=="chinaneedM/stoneage-pet" and r["verification"]["active_module"]=="CHARACTER_NPC" and r["verification"]["active_writer"]=="chinaneedM/stoneage-rebuild"' "$RUNNER_TEMP/stone-startup.json" "$RUNNER_TEMP/stone-restoration.json"
+          set -euo pipefail
+          mode=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["work_gate"]["mode"])' "$RUNNER_TEMP/stone-startup.json")
+          if [[ "$mode" == GOVERNANCE_ONLY ]]; then
+            python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); v=a["verification"]; assert not a["work_gate"]["restoration_allowed"] and v["npc_locked"] is True and v["active_module"]=="NPC_STAGE_FROZEN" and v["active_writer"]=="chinaneedM/stoneage-rebuild"' "$RUNNER_TEMP/stone-startup.json"
+            if python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope restoration; then
+              echo "Frozen stage unexpectedly permits content restoration"; exit 1
+            fi
+          else
+            python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope restoration > "$RUNNER_TEMP/stone-restoration.json"
+            python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; r=json.load(open(sys.argv[2])); assert g["mode"]=="RESTORATION_ALLOWED" and g["restoration_allowed"] is True and g["requested_scope"]=="governance"; assert r["work_gate"]["restoration_allowed"] is True and r["work_gate"]["requested_scope"]=="restoration" and r["verification"]["npc_locked"] is False and r["verification"]["pet_writer"]=="chinaneedM/stoneage-pet" and r["verification"]["active_module"]=="CHARACTER_NPC" and r["verification"]["active_writer"]=="chinaneedM/stoneage-rebuild"' "$RUNNER_TEMP/stone-startup.json" "$RUNNER_TEMP/stone-restoration.json"
+          fi
       - name: Verify live PET origin, tree and pin ancestry with the bounded startup
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -54,7 +65,8 @@ jobs:
           PY
           }
           # A future resume must not require restoration on a previously paused base.
+          scope=$(python3 -c 'import json,sys; print("restoration" if json.load(open(sys.argv[1]))["work_gate"]["restoration_allowed"] else "governance")' "$RUNNER_TEMP/stone-startup.json")
           if [[ -n "$BASE_SHA" ]] && git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- docs/PROJECT-CONTINUITY-PROTOCOL-R2.md; then
-            check_pair "$BASE_SHA" restoration
+            check_pair "$BASE_SHA" "$scope"
           fi
-          check_pair "$GITHUB_SHA" restoration
+          check_pair "$GITHUB_SHA" "$scope"

@@ -95,6 +95,25 @@ def module_authority(lock):
     require(tr["state"] == "ACTIVE" and
             tr["current_writer"] == PET, "authority or module gate differs: reconcile before resume")
     stage = lock.get("active_module_transition")
+    freeze = lock.get("npc_stage_freeze")
+    if freeze is not None:
+        require(freeze["schema"]=="stoneage.npc_stage_freeze_hold.r1" and
+                freeze["status"]=="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE" and
+                freeze["active_module"]=="NPC_STAGE_FROZEN" and freeze["active_writer"]==MAIN and
+                freeze["owner_authorization_kind"]=="EXPLICIT_OWNER_FREEZE_WITHOUT_QUEST_ACTIVATION" and
+                bool(freeze["owner_authorization"]) and freeze["next_module"]=="QUEST_STORY" and
+                lock["npc_locked"] is True and freeze["npc_locked"] is True and freeze["quest_locked"] is True and
+                freeze["allow_content_writes"] is False and freeze["npc_complete"] is False and
+                freeze["actual_user_pc_verified"] is False and freeze["actual_full_map_scene_verified"] is False and
+                freeze["receipt_path"]=="research/recovered/STONEAGE-CHARACTER-NPC-STAGE-FREEZE-RECEIPT-20261225.json" and
+                stage["active_module"]=="CHARACTER_NPC" and stage["npc_locked"] is False,
+                "NPC freeze hold lacks explicit stage authorization or promotes completion")
+        require(freeze["npc_checkpoint"]["status"]=="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE","NPC freeze checkpoint scope")
+        pin(freeze["npc_checkpoint"],MAIN);sha(freeze["receipt_blob"])
+        historical=dict(lock,npc_locked=False);del historical["npc_stage_freeze"]
+        previous,writer,checkpoint=module_authority(historical)
+        require(previous=="CHARACTER_NPC" and writer==MAIN,"invalid prior active NPC transition")
+        return "NPC_STAGE_FROZEN",MAIN,checkpoint
     if stage is None:
         require(lock["pet_active"] is True and lock["npc_locked"] is True, "module gate: missing active module transition")
         return "PET", PET, None
@@ -225,7 +244,7 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
     ap = pin(lock["assets"], ASSETS)
     module, writer, frozen_pet = module_authority(lock)
     stage=lock.get("active_module_transition",{})
-    if module=="CHARACTER_NPC" and stage.get("full_1067_joint_private_acceptance") is True:
+    if module in ("CHARACTER_NPC","NPC_STAGE_FROZEN") and stage.get("full_1067_joint_private_acceptance") is True:
         evidence=json.loads(git(root,"cat-file","blob",blob(root,head,stage["map_resource_receipt"])))
         report=evidence["report"]
         require(evidence["schema"]=="stoneage.map-world.1067-owner-joint-acceptance-receipt.r1" and
@@ -234,6 +253,19 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
                 report["all_floor_walkability_verified"] is False and report["held_147_default_selected"] is False and
                 report["player_state_or_saves_modified"] is False,
                 "full NPC activation map acceptance receipt mismatch")
+    if module=="NPC_STAGE_FROZEN":
+        freeze=lock["npc_stage_freeze"]
+        require(blob(root,head,freeze["receipt_path"])==freeze["receipt_blob"],"NPC stage receipt identity mismatch")
+        proof=json.loads(git(root,"cat-file","blob",freeze["receipt_blob"]))
+        try:
+            from tools.stoneage_npc_stage_freeze_gate import validate
+        except ModuleNotFoundError as exc:
+            if exc.name!="tools":raise
+            from stoneage_npc_stage_freeze_gate import validate
+        checkpoint=validate(proof)
+        require(pin(checkpoint,MAIN)==pin(freeze["npc_checkpoint"],MAIN),"NPC stage receipt checkpoint mismatch")
+        require(work_gate(active_entry(git(root,"cat-file","blob",bindings[R2])))["mode"]=="GOVERNANCE_ONLY",
+                "frozen NPC stage must disable restoration")
     result = {"schema": "STONEAGE-R3-GOVERNANCE-RECOVERY-V1",
               "head": head, "tree": t, "bindings": bindings,
               "archive_bytes": archive_size, "archive_identity": "PASS",
