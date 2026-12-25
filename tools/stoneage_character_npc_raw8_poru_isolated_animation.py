@@ -31,21 +31,16 @@ def choose(report):
     require(r["seed_evidence"]["placement_id"]==3771 and r["seed_evidence"]["spawn_integrity_issues"]==["NON_OCTANT_RAW_DIRECTION"] and not r["seed_evidence"]["seed_present"],"native seed remains quarantined")
     return r
 
-def audit(stack,pack,a,materials):
+def draw_at(stack,pack,a,materials,key,cell,graphic,role,provenance):
     import tkinter as tk
     prior,sources,pngs,meta=materials
-    # The gate audit binds and expands its pack. Use a separate pristine pack
-    # so the subsequent fixture never binds an already-expanded manifest.
-    gate_pack=NpcVisualPack(a.pack)
-    try:r=choose(gate_audit(stack,gate_pack,a))
-    finally:gate_pack.close()
-    group,=[g for g in prior["rows"] if g["graphic"]==100406]
+    group,=[g for g in prior["rows"] if g["graphic"]==graphic]
     frames=[]
     for row in group["frames"]:
-        key=row["bitmap"];x,y=meta[key]["offset"];dx,dy=row["frame_offset"]
+        bitmap=row["bitmap"];x,y=meta[bitmap]["offset"];dx,dy=row["frame_offset"]
         frames.append(dict(index=row["adrn_indices"][0],composed_offset=[x+dx,y+dy]))
-    p=MapPosition(*CELL);v=dict(key=KEY,floor=p.floor_id,x=p.x,y=p.y,graphic=100406,direction=8,selected_direction=0,role=r["role"],kind="SPR_NUMERIC_ACTION_0",index=frames[0]["index"],offset=frames[0]["composed_offset"],duration_raw=group["duration_raw"],frames=frames)
-    with TemporaryDirectory(prefix="stoneage-raw8-poru-") as tmp:
+    p=MapPosition(*cell);v=dict(key=key,floor=p.floor_id,x=p.x,y=p.y,graphic=graphic,direction=8,selected_direction=0,role=role,kind="SPR_NUMERIC_ACTION_0",index=frames[0]["index"],offset=frames[0]["composed_offset"],duration_raw=group["duration_raw"],frames=frames)
+    with TemporaryDirectory(prefix="stoneage-raw8-map-fixture-") as tmp:
         facade=facade_from_stack(stack,SimpleNamespace(npc_dir=a.npc,saves=Path(tmp)))
         bind(pack,a.npc,a.server,lambda:facade.coordinator.occupancy_registry)
         pack.texts,_=load_texts(a.npc,pack.rows,expanded=True,boards=True)
@@ -53,11 +48,11 @@ def audit(stack,pack,a,materials):
         load_functions(facade,pack,a.npc,a.setup,a.itemset,a.activity,enemy_data=a.data)
         facade.new_game(1);reg=facade.coordinator.occupancy_registry
         baseline=dict(reg.objects);gate=pack.live_gate;old_add=dict(gate.additions)
-        require(len(baseline)==4312 and KEY not in gate.additions and KEY not in gate.seeds and all(KEY not in getattr(pack,k,{}) for k in ("texts","shops","warps","exchanges","services","enemies")),"no existing entity or interaction")
+        require(len(baseline)==4312 and key not in gate.additions and key not in gate.seeds and all(key not in getattr(pack,k,{}) for k in ("texts","shops","warps","exchanges","services","enemies")),"no existing entity or interaction")
         reserved={SHOP,*(stack.create_fresh_start(i).position for i in range(1,5))}
         status,obj=qualification(v,facade.coordinator.topology,reg,stack.collision_router,reserved,stack.npc_initial_occupancy.overability_profile)
         require(status=="QUALIFIED_TEMPORARY_ADDITION" and obj is not None and obj.object_id not in baseline,"exact isolated qualified object")
-        obj=replace(obj,provenance="RECOVERED25_RAW8_SA2903_FALLBACK_REFERENCE_NATIVE_SEED_QUARANTINED")
+        obj=replace(obj,provenance=provenance)
         old_images=pack.images;old_extra=getattr(pack,"private_extra_images",{})
         new_images=dict(old_images);extra=dict(old_extra)
         for row in group["frames"]:
@@ -70,8 +65,8 @@ def audit(stack,pack,a,materials):
         count=0
         try:
             pack.images=new_images;pack.private_extra_images=extra
-            reg.upsert(obj);gate.additions[KEY]=obj;pack.by_floor[p.floor_id].append(v)
-            require(reg.query(p).objects==(obj,) and pack.draw(canvas,p,rect,size)==[KEY],"actual source-gated map animation")
+            reg.upsert(obj);gate.additions[key]=obj;pack.by_floor[p.floor_id].append(v)
+            require(reg.query(p).objects==(obj,) and pack.draw(canvas,p,rect,size)==[key],"actual source-gated map animation")
             item,=canvas.find_withtag("npc_original_animation_preview")
             require(set(canvas.gettags(item))=={"npc_original_visual_reference","npc_original_animation_preview"},"noninteractive original appearance")
             for i,fr in enumerate(frames):
@@ -83,12 +78,23 @@ def audit(stack,pack,a,materials):
             pack.advance_animation(canvas,v["duration_raw"])
             require(canvas.itemcget(item,"image")==str(pack.animation_photos[frames[0]["index"]]),"actual cycle wrap")
             reg.remove(obj.object_id)
-            require(pack.advance_animation(canvas,0)==[KEY] and not canvas.find_all() and not pack.source_present(KEY),"actual removal stops animation")
+            require(pack.advance_animation(canvas,0)==[key] and not canvas.find_all() and not pack.source_present(key),"actual removal stops animation")
             require(not pack.draw(canvas,p,rect,size),"absent source rejects redraw")
         finally:
-            reg.remove(obj.object_id);gate.additions.pop(KEY,None);pack.by_floor[p.floor_id].remove(v)
+            reg.remove(obj.object_id);gate.additions.pop(key,None);pack.by_floor[p.floor_id].remove(v)
             pack.images=old_images;pack.private_extra_images=old_extra;root.destroy()
         require(reg.objects==baseline and gate.additions==old_add and count==26,"exact baseline restoration")
+    return count
+
+def audit(stack,pack,a,materials):
+    import tkinter as tk
+    prior,sources,pngs,meta=materials
+    # The gate audit binds and expands its pack. Use a separate pristine pack
+    # so the subsequent fixture never binds an already-expanded manifest.
+    gate_pack=NpcVisualPack(a.pack)
+    try:r=choose(gate_audit(stack,gate_pack,a))
+    finally:gate_pack.close()
+    count=draw_at(stack,pack,a,materials,KEY,CELL,100406,r["role"],"RECOVERED25_RAW8_SA2903_FALLBACK_REFERENCE_NATIVE_SEED_QUARANTINED")
     return dict(schema="stoneage.character-npc.raw8-poru-isolated-animation.r1",cell=list(CELL),key=list(KEY),
                 actual_map_animation_frames=count,actual_preview_wraps=1,actual_removal_checks=2,raw_direction=8,selected_direction=0,
                 baseline_objects=4312,original_quarantine_retained=True,new_runtime_admissions=0,new_interactions=0,
