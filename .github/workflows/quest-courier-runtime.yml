@@ -68,6 +68,12 @@ on:
       - 'tools/stoneage_supplemental_world_manifest.py'
       - 'tools/stoneage_versioned_world_manifest.py'
       - 'tools/stoneage_world_map_library.py'
+      - 'tools/stoneage_recovered25_clock_phase_replay.py'
+      - 'tools/stoneage_recovered25_timed_warp_screen.py'
+      - 'tools/stoneage_recovered25_carried_slot_screen.py'
+      - 'tools/stoneage_recovered25_enemy_exp_binary_preflight.py'
+      - 'tools/stoneage_recovered25_shop_price_binary_screen.py'
+      - 'tools/stoneage_world37_capture_required_table.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -110,7 +116,8 @@ jobs:
             tests.test_stoneage_quest_request_sequence tests.test_stoneage_quest_request_sequence_lab \
             tests.test_stoneage_quest_request_access tests.test_stoneage_quest_request_walk tests.test_stoneage_quest_request_walk_lab \
             tests.test_stoneage_quest_request_conditions tests.test_stoneage_quest_request_gate \
-            tests.test_stoneage_quest_request_levels tests.test_stoneage_quest_request_corridor
+            tests.test_stoneage_quest_request_levels tests.test_stoneage_quest_request_corridor \
+            tests.test_stoneage_quest_request_timed tests.test_stoneage_quest_request_clock tests.test_stoneage_quest_request_fare_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -139,3 +146,6 @@ jobs:
           python -m tools.stoneage_quest_request_gate
           python -m tools.stoneage_quest_request_levels
           python -m tools.stoneage_quest_request_corridor
+          python -m tools.stoneage_quest_request_timed
+          python -m tools.stoneage_quest_request_clock
+          python -m tools.stoneage_quest_request_fare_lab
