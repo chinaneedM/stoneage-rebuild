@@ -26,6 +26,12 @@ def classify(valid,reserved,warp,occupants,neighbor_count,role_known):
     if not role_known:return "ROLE_UNVERIFIED"
     return "REFERENCE_REVIEW_ONLY"
 
+def role_evidence(profile):
+    # Absent rule and an explicit unresolved rule are different evidence.
+    rule=profile.rules.get("VipShop")
+    require(rule is None or rule.initial_overable is None,"unverified role must not be silently normalized")
+    return "ROLE_RULE_ABSENT" if rule is None else "ROLE_RULE_UNRESOLVED"
+
 def audit(stack,pack,a):
     source=gather(a.npc)
     spawn=exact(pack.archive.read("npc-spawn-report.json"),SPAWN_BYTES,SPAWN_SHA)
@@ -42,8 +48,7 @@ def audit(stack,pack,a):
         topo=facade.coordinator.topology;manifest=stack.npc_initial_occupancy
         joins=replay_source_keys(a.npc,a.server,manifest,read(next(iter(PINS))))
         reserved={SHOP,*(stack.create_fresh_start(i).position for i in range(1,5))}
-        rule=manifest.overability_profile.rule_for_functionset("VipShop")
-        require(rule.initial_overable is None,"unverified role must not be silently normalized")
+        role_status=role_evidence(manifest.overability_profile)
         out=[]
         for s in source:
             k=tuple(s["key"]);r=records[k];v=visual[k];cell=tuple(s["point"]);p=MapPosition(*cell)
@@ -61,16 +66,24 @@ def audit(stack,pack,a):
                     q=MapPosition(p.floor_id,p.x+dx,p.y+dy)
                     if topo.is_valid_position(q) and not reg.query(q).objects and stack.collision_router.routed_step_verdict(origin=q,destination=p).decision.allowed:
                         neighbors.append([q.x,q.y])
-            status,obj=qualification(v,topo,reg,stack.collision_router,reserved,manifest.overability_profile)
-            require(obj is None,"no original role qualification")
+            if role_status=="ROLE_RULE_ABSENT":
+                # Same geometry precedence as qualification, but do not
+                # manufacture a missing rule or mutate the real profile.
+                status=("OUTSIDE_TOPOLOGY" if not valid else
+                        "RESERVED_EXISTING_REFERENCE_OR_BIRTH" if p in reserved else
+                        "EXISTING_OCCUPANT" if occ else
+                        "ACTIVE_WARP_CELL" if warp else "ROLE_NOT_CLOSED")
+            else:
+                status,obj=qualification(v,topo,reg,stack.collision_router,reserved,manifest.overability_profile)
+                require(obj is None,"no original role qualification")
             seed=joins.get(k)
             out.append(dict(**s,raw_direction=r["direction"],kind=v["kind"],original_image_indices=ids,valid=valid,reserved=p in reserved,
                             active_warp=warp,occupants=[o.object_id for o in occ],same_cell_source_keys=peers,
                             local_entry_neighbors=neighbors,seed_id=seed.object_id if seed else None,
-                            runtime_qualification=status,disposition=classify(valid,p in reserved,warp,len(occ),len(neighbors),False),
+                            runtime_qualification=status,role_rule_evidence=role_status,disposition=classify(valid,p in reserved,warp,len(occ),len(neighbors),False),
                             visible=False,interactive=False))
         require(len(out)==7 and reg.objects==before,"complete read-only role gate")
-    return dict(schema="stoneage.character-npc.vipshop-final-reference-gate.r1",source_rows=out,strict_visual_sources=7,
+    return dict(schema="stoneage.character-npc.vipshop-final-reference-gate.r1",source_rows=out,strict_visual_sources=7,role_rule_evidence=role_status,
                 original_role_registration_verified=False,initial_overability_verified=False,native_trade_verified=False,
                 baseline_objects=4312,registry_unchanged=True,new_runtime_admissions=0,new_interactions=0,
                 quest_unlocked=False,raw_assets_published=False)
