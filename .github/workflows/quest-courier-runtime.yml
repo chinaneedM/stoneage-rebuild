@@ -74,6 +74,9 @@ on:
       - 'tools/stoneage_recovered25_enemy_exp_binary_preflight.py'
       - 'tools/stoneage_recovered25_shop_price_binary_screen.py'
       - 'tools/stoneage_world37_capture_required_table.py'
+      - 'tools/stoneage_dat_probe.py'
+      - 'tools/stoneage_client_hitmap_core.py'
+      - 'tools/stoneage_recovered25_client_collision_provider.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -118,7 +121,10 @@ jobs:
             tests.test_stoneage_quest_request_conditions tests.test_stoneage_quest_request_gate \
             tests.test_stoneage_quest_request_levels tests.test_stoneage_quest_request_corridor \
             tests.test_stoneage_quest_request_timed tests.test_stoneage_quest_request_clock tests.test_stoneage_quest_request_fare_lab \
-            tests.test_stoneage_quest_request_mugen tests.test_stoneage_quest_request_passage
+            tests.test_stoneage_quest_request_mugen tests.test_stoneage_quest_request_passage \
+            tests.test_stoneage_quest_request_ingress tests.test_stoneage_quest_request_fare_approach \
+            tests.test_stoneage_quest_request_postfare tests.test_stoneage_quest_request_balance \
+            tests.test_stoneage_quest_request_journey tests.test_stoneage_quest_request_continuation_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -152,3 +158,9 @@ jobs:
           python -m tools.stoneage_quest_request_fare_lab
           python -m tools.stoneage_quest_request_mugen
           python -m tools.stoneage_quest_request_passage
+          python -m tools.stoneage_quest_request_ingress
+          python -m tools.stoneage_quest_request_fare_approach
+          python -m tools.stoneage_quest_request_postfare
+          python -m tools.stoneage_quest_request_balance
+          python -m tools.stoneage_quest_request_journey
+          python -m tools.stoneage_quest_request_continuation_lab

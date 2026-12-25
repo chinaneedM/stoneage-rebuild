@@ -62,9 +62,10 @@ class RequestProbe(RemainingProbe):
     native_functions = RemainingProbe.native_functions | {"_NPC_RequestMain", "_NPC_AcceptMain"}
     word = b""
     allowed_flags = FOCUS
+    fixture_gold = 99
 
     def start(self, state):
-        self.level, self.gold, self.field17 = state.level, 99, state.field17
+        self.level, self.gold, self.field17 = state.level, self.fixture_gold, state.field17
         self.now, self.end = set(state.now), set(state.end)
         require(not self.now & self.end and self.now | self.end <= self.allowed_flags, "invalid flag input")
         return inventory(state.ids), {}
@@ -122,7 +123,7 @@ class RequestProbe(RemainingProbe):
     def stage(self, script, bag, work, header=None, reply=None, fault=None):
         before = self.state(bag)
         row, post, work = self.step(script, bag, work, header, reply, fault)
-        require(not row["writes"] and not row["prices"] and self.gold == 99, "wallet effect")
+        require(not row["writes"] and not row["prices"] and self.gold == self.fixture_gold, "wallet effect")
         if header is None or reply in (8, 32) or header[2] in (231, 238) or header[1:] == [12, 235]:
             require(not self.ops and self.state(post) == before, "unexpected early mutation")
         require(row["stop"] == "return" or (header is None and row["stop"] == "_rand"
