@@ -185,6 +185,9 @@ def frozen_migration_selftest(receipt):
 
 
 def main():
+    if sys.argv[1:2]==["--install-npc-complete"]:
+        from tools.stoneage_map_world_npc_complete_install import main as install_complete
+        return install_complete(sys.argv[2:])
     if sys.argv[1:2]==["--npc-full-joint-runtime-selftest"]:
         if not getattr(sys,"frozen",False):raise ValueError("frozen application required")
         from tools.stoneage_character_npc_unified_reference import main as joint

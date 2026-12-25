@@ -152,6 +152,27 @@ def main():
                     unknown_target_rejected=True,original_client_launched=False,actual_gameplay_verified=False,raw_assets_published=False)
                 (out/"npc-reference-materials-frozen-receipt.json").write_text(json.dumps(result_ref,sort_keys=True),encoding="utf-8")
                 print(json.dumps(result_ref,sort_keys=True))
+                # The single-click upgrade must also work on the exact
+                # already-installed owner, and not touch any existing bytes.
+                if "--complete-install" in sys.argv[1:]:
+                    complete=[str(exe),"--install-npc-complete","--bundle",str(new),"--inputs-dir",str(out),"--extractor",str(seven)]
+                    snapshot=inventory(new)
+                    proc=subprocess.run(complete,capture_output=True,encoding="utf-8",check=True,cwd=work,timeout=1800)
+                    result_complete=json.loads(proc.stdout.splitlines()[-1])
+                    assert result_complete["legacy"]["reused"] and result_complete["full_visuals"]["reused"] and result_complete["reference_materials"]["reused"]
+                    assert result_complete["full_start_args_verified"] and not result_complete["save_modified"]
+                    assert inventory(new)==snapshot
+                    # Independently prove the combined command stops before
+                    # private writes when any input archive is absent.
+                    missing=work/"missing-derived";missing.mkdir()
+                    rejected=[str(exe),"--install-npc-complete","--bundle",str(new),"--inputs-dir",str(missing),"--extractor",str(seven)]
+                    assert subprocess.run(rejected,capture_output=True,cwd=work,timeout=120).returncode!=0
+                    assert inventory(new)==snapshot
+                    receipt_complete=dict(frozen_windows=True,complete_owner_install_reuse=True,all_three_stages_verified=True,
+                        missing_input_rejected=True,old_resources_and_saves_unchanged=True,raw_assets_published=False)
+                    (out/"npc-complete-install-frozen-receipt.json").write_text(json.dumps(receipt_complete,sort_keys=True),encoding="utf-8")
+                    print(json.dumps(receipt_complete,sort_keys=True))
+
 
         result=dict(frozen_windows=True,actual_original_npc_install=True,private_images_verified=1236,
                     private_visual_source_rows=1784,original_tables=6,reopen_and_reuse=True,

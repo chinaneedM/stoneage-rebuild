@@ -287,6 +287,24 @@ jobs:
       - name: Actual frozen Windows full NPC joint reference replay
         if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-frozen-joint-runtime-20261225'
         run: python -m tools.stoneage_map_world_portable_npc_joint_ci
+      - name: Same-build full private installer and owner delivery gate
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-frozen-joint-runtime-20261225'
+        shell: pwsh
+        run: |
+          Copy-Item "$env:RUNNER_TEMP/npc-joint-derived/NPC-derived-inputs.zip" "dist/StoneAgeMap/"
+          Copy-Item "$env:RUNNER_TEMP/npc-joint-derived/NPC-full-visual-derived-inputs.zip" "dist/StoneAgeMap/"
+          Copy-Item "$env:RUNNER_TEMP/npc-joint-derived/NPC-reference-derived-inputs.zip" "dist/StoneAgeMap/"
+          python -m tools.stoneage_map_world_portable_npc_ci --full-visuals --reference-materials --complete-install
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m tools.stoneage_map_world_portable_npc_owner_delivery
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-frozen-joint-runtime-20261225'
+        with:
+          name: stoneage-npc-full-owner-windows-code
+          path: dist/StoneAgeMap/
+          if-no-files-found: error
+          retention-days: 30
       # The existing release push retains its full replay before any upload.
       # Other PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay

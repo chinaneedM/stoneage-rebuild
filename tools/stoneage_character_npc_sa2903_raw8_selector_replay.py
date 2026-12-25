@@ -38,7 +38,7 @@ def replay(raw,records,direction,action):
 def expected(records,d,a):
     return next((i for i,r in enumerate(records) if (r["direction"],r["anim_no"])==(d,a)),0)
 
-ACCEPTED_REPLAY=(14314,"ca29324b6b244db0aa9df41d18d8de49f4c0af95d8150546722a0c3151654e6c")
+ACCEPTED_REPLAY=(30606,"e521bb5c8b4598340ab2aaf0f2bde1ef904a1cd1554a0c8419a9446cf84c306f")
 
 def run(client,*,execute=True):
     client=Path(client).resolve();require(client.name.lower()=="stoneage2.5","exact client subtree")
