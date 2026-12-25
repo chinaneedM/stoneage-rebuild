@@ -1,0 +1,523 @@
+{
+  "schema": "stoneage.character-npc.residual-closure-ledger.r1",
+  "as_of_main": "a149ef61b5c21adf804598861ce9bab84420777c",
+  "as_of_tree": "333456cb1c2d56e0636840a64b24a2d112cd3e04",
+  "source_receipts": {
+    "fixed": "858984adefb2f066a4adb958f1c6dfd89cb89df5",
+    "position": "20b43871b2460ed770f9e8758d1131682e11d99b",
+    "nonfixed": "8e404c54d69cf7d0991a5c79df423858fad08c24",
+    "direction": "8b620364d9113dfcd098aee8bcf285a6d0adf518",
+    "template": "caf1b8744c803b6f92081ddaee3753595f51fd94"
+  },
+  "accepted": {
+    "map_count": 1067,
+    "default_visuals": 2017,
+    "combined_opt_in_visuals": 2026,
+    "interaction_tags": 1906,
+    "default_registry": 4312,
+    "combined_opt_in_registry": 4318,
+    "raw8_map_frames": 78,
+    "raw8_combined_frames": 312,
+    "desktop_entry_pr": 1303,
+    "desktop_checks": 24
+  },
+  "fixed": {
+    "historical_candidates": 1789,
+    "historical_gap": 47,
+    "role_reference_closed": 25,
+    "village_reuse_closed": 2,
+    "remaining": 20,
+    "rows": [
+      {
+        "key": [
+          "200/sb_jan.create",
+          0
+        ],
+        "floor": 20607,
+        "point": [
+          29,
+          31
+        ],
+        "graphic": 100234,
+        "role": "NPCEnemy",
+        "reason": "EXISTING_CELL_OVERLAP"
+      },
+      {
+        "key": [
+          "200/sb_jan.create",
+          1
+        ],
+        "floor": 20607,
+        "point": [
+          29,
+          32
+        ],
+        "graphic": 100437,
+        "role": "NPCEnemy",
+        "reason": "EXISTING_CELL_OVERLAP"
+      },
+      {
+        "key": [
+          "200/sb_jan.create",
+          2
+        ],
+        "floor": 20607,
+        "point": [
+          29,
+          30
+        ],
+        "graphic": 100065,
+        "role": "NPCEnemy",
+        "reason": "EXISTING_CELL_OVERLAP"
+      },
+      {
+        "key": [
+          "extra/event/marju.create",
+          7
+        ],
+        "floor": 122,
+        "point": [
+          162,
+          12
+        ],
+        "graphic": 16073,
+        "role": "ExChangeMan",
+        "reason": "EXISTING_CELL_OVERLAP"
+      },
+      {
+        "key": [
+          "genout/1000npc_m.create",
+          24
+        ],
+        "floor": 1000,
+        "point": [
+          93,
+          66
+        ],
+        "graphic": 10062,
+        "role": "Dengon",
+        "reason": "NO_QUALIFIED_NEIGHBOR_ENTRY"
+      },
+      {
+        "key": [
+          "genout/2000npc_m.create",
+          14
+        ],
+        "floor": 2000,
+        "point": [
+          73,
+          69
+        ],
+        "graphic": 10062,
+        "role": "Dengon",
+        "reason": "NO_QUALIFIED_NEIGHBOR_ENTRY"
+      },
+      {
+        "key": [
+          "genout/3100.create",
+          2
+        ],
+        "floor": 3110,
+        "point": [
+          14,
+          13
+        ],
+        "graphic": 1440,
+        "role": "TownPeople",
+        "reason": "GRAPHIC_NOT_QUALIFIED"
+      },
+      {
+        "key": [
+          "genout/dungeon01.create",
+          255
+        ],
+        "floor": 300,
+        "point": [
+          247,
+          222
+        ],
+        "graphic": 16201,
+        "role": "WarpMan",
+        "reason": "ACTIVE_WARP_CELL"
+      },
+      {
+        "key": [
+          "genout/dungeon01.create",
+          256
+        ],
+        "floor": 300,
+        "point": [
+          182,
+          162
+        ],
+        "graphic": 16208,
+        "role": "WarpMan",
+        "reason": "ACTIVE_WARP_CELL"
+      },
+      {
+        "key": [
+          "genout/giruev2.create",
+          17
+        ],
+        "floor": 31805,
+        "point": [
+          41,
+          27
+        ],
+        "graphic": 13052,
+        "role": "TownPeople",
+        "reason": "GRAPHIC_NOT_QUALIFIED"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          2
+        ],
+        "floor": 9003,
+        "point": [
+          11,
+          13
+        ],
+        "graphic": 16060,
+        "role": "VipShop",
+        "reason": "ROLE_NOT_CLOSED"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          3
+        ],
+        "floor": 9003,
+        "point": [
+          13,
+          13
+        ],
+        "graphic": 16060,
+        "role": "VipShop",
+        "reason": "ROLE_NOT_CLOSED"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          4
+        ],
+        "floor": 9003,
+        "point": [
+          15,
+          13
+        ],
+        "graphic": 16060,
+        "role": "VipShop",
+        "reason": "ROLE_NOT_CLOSED"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          5
+        ],
+        "floor": 9003,
+        "point": [
+          17,
+          13
+        ],
+        "graphic": 16060,
+        "role": "VipShop",
+        "reason": "ROLE_NOT_CLOSED"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          6
+        ],
+        "floor": 9003,
+        "point": [
+          19,
+          13
+        ],
+        "graphic": 16060,
+        "role": "VipShop",
+        "reason": "ROLE_NOT_CLOSED"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          7
+        ],
+        "floor": 9003,
+        "point": [
+          21,
+          13
+        ],
+        "graphic": 16060,
+        "role": "VipShop",
+        "reason": "ROLE_NOT_CLOSED"
+      },
+      {
+        "key": [
+          "my/vipshop/vipshop.create",
+          8
+        ],
+        "floor": 9003,
+        "point": [
+          23,
+          13
+        ],
+        "graphic": 16060,
+        "role": "VipShop",
+        "reason": "ROLE_NOT_CLOSED"
+      },
+      {
+        "key": [
+          "my/zhuansheng/zhuans.create",
+          5
+        ],
+        "floor": 32021,
+        "point": [
+          33,
+          33
+        ],
+        "graphic": 16139,
+        "role": "PetShop",
+        "reason": "GRAPHIC_NOT_QUALIFIED"
+      },
+      {
+        "key": [
+          "race2/second.create",
+          0
+        ],
+        "floor": 3206,
+        "point": [
+          15,
+          19
+        ],
+        "graphic": 16171,
+        "role": "Raceman",
+        "reason": "GRAPHIC_NOT_QUALIFIED"
+      },
+      {
+        "key": [
+          "sainasu/event/event.create",
+          1
+        ],
+        "floor": 10007,
+        "point": [
+          26,
+          23
+        ],
+        "graphic": 16170,
+        "role": "ExChangeMan",
+        "reason": "GRAPHIC_NOT_QUALIFIED"
+      }
+    ]
+  },
+  "nonfixed_historical": {
+    "total": 292,
+    "lanes": {
+      "GENERATION_LIFECYCLE_EVIDENCE": 148,
+      "PLACEMENT_EVIDENCE": 21,
+      "PRESENTATION_SOURCE_EVIDENCE": 7,
+      "TEMPLATE_ROLE_EVIDENCE": 116
+    },
+    "overlap_cells": [
+      {
+        "cell": [
+          1040,
+          23,
+          20
+        ],
+        "source_keys": [
+          [
+            "family/rider.create",
+            0
+          ],
+          [
+            "sa60/rider.create",
+            0
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1300,
+          37,
+          26
+        ],
+        "source_keys": [
+          [
+            "genout/1300npc_m.create",
+            4
+          ],
+          [
+            "genout/1300npc_m.create",
+            6
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1300,
+          70,
+          51
+        ],
+        "source_keys": [
+          [
+            "extra/event/marju.create",
+            0
+          ],
+          [
+            "genout/1300npc_m.create",
+            1
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1302,
+          12,
+          15
+        ],
+        "source_keys": [
+          [
+            "genout/shop_m.create",
+            106
+          ],
+          [
+            "genout/shop_m2.create",
+            118
+          ]
+        ]
+      },
+      {
+        "cell": [
+          1402,
+          14,
+          13
+        ],
+        "source_keys": [
+          [
+            "genout/shop_m.create",
+            107
+          ],
+          [
+            "genout/shop_m2.create",
+            120
+          ]
+        ]
+      },
+      {
+        "cell": [
+          2000,
+          87,
+          78
+        ],
+        "source_keys": [
+          [
+            "chatroom/chatroom.create",
+            10
+          ],
+          [
+            "genout/shop_m.create",
+            95
+          ]
+        ]
+      },
+      {
+        "cell": [
+          3000,
+          95,
+          86
+        ],
+        "source_keys": [
+          [
+            "chatroom/chatroom.create",
+            11
+          ],
+          [
+            "genout/shop_m2.create",
+            16
+          ]
+        ]
+      },
+      {
+        "cell": [
+          3008,
+          19,
+          13
+        ],
+        "source_keys": [
+          [
+            "genout/shop_m2.create",
+            17
+          ],
+          [
+            "genout/shop_m2.create",
+            26
+          ]
+        ]
+      },
+      {
+        "cell": [
+          5533,
+          34,
+          47
+        ],
+        "source_keys": [
+          [
+            "genout/500npc_m.create",
+            32
+          ],
+          [
+            "genout/500npc_m.create",
+            33
+          ]
+        ]
+      },
+      {
+        "cell": [
+          11107,
+          44,
+          37
+        ],
+        "source_keys": [
+          [
+            "genout/shop_event.create",
+            10
+          ],
+          [
+            "genout/shop_event.create",
+            13
+          ]
+        ]
+      }
+    ],
+    "generation_reference_source_coverage": {
+      "default": 137,
+      "combined_opt_in": 139,
+      "total": 148,
+      "held": 9,
+      "method": "129 individual plus 8 sources represented by 4 shared visuals; opt-in random and Poru each +1. Source configurations, not visual count."
+    },
+    "presentation_reference_source_coverage": {
+      "combined_opt_in": 7,
+      "total": 7,
+      "method": "5 static plus 2 floor500 raw8; no native direction closure."
+    },
+    "template_reference_source_coverage": {
+      "reference": 115,
+      "total": 116,
+      "held": 1,
+      "method": "86 reused plus 29 additive, remaining outside topology."
+    },
+    "placement": "Reconcile exact source keys/occupants and local gates; no inferred overlap winner."
+  },
+  "priority": [
+    "Reconcile fixed 8 position holds and nonfixed 21 placement sources by exact source key and cell; distinguish fixed and nonfixed sets, compare existing same-carrier graphical material, shared-appearance eligibility, and source conflicts.",
+    "Recheck 13 missing graphic source configurations (5 fixed plus 8 generation), using existing original asset inventories first; preserve unresolved same-carrier gaps.",
+    "Preserve 7 VipShop role holds and all native interaction/respawn uncertainties; explicit deferred list, no guessed behavior.",
+    "Audit remaining original text/service shapes and native-vs-reference boundaries; create final NPC stage acceptance candidate with user Windows full-stack gate."
+  ],
+  "quest_unlocked": false,
+  "native_generation_closed": false,
+  "user_windows_acceptance": false,
+  "notes": "Historical denominators are distinct from display totals; do not sum source keys across lanes or use 2026 as a coverage denominator."
+}
