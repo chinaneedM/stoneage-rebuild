@@ -146,7 +146,8 @@ jobs:
             tests.test_stoneage_quest_request_garuna_walk tests.test_stoneage_quest_request_garuna_cost \
             tests.test_stoneage_quest_request_garuna_barrier tests.test_stoneage_quest_request_garuna_shops tests.test_stoneage_quest_request_garuna_lab tests.test_stoneage_quest_request_garuna_receipts \
             tests.test_stoneage_quest_request_jaruga tests.test_stoneage_quest_request_jaruga_walk tests.test_stoneage_quest_request_jaruga_lab tests.test_stoneage_quest_request_jaruga_follow tests.test_stoneage_quest_request_jaruga_return tests.test_stoneage_quest_request_jaruga_trip \
-            tests.test_stoneage_quest_request_jaruga_material tests.test_stoneage_quest_request_jaruga_sources tests.test_stoneage_quest_request_jaruga_settlement
+            tests.test_stoneage_quest_request_jaruga_material tests.test_stoneage_quest_request_jaruga_sources tests.test_stoneage_quest_request_jaruga_settlement \
+            tests.test_stoneage_quest_request_first tests.test_stoneage_quest_request_first_walk tests.test_stoneage_quest_request_first_birth tests.test_stoneage_quest_request_first_home tests.test_stoneage_quest_request_first_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -219,3 +220,8 @@ jobs:
           python -m tools.stoneage_quest_request_jaruga_material
           python -m tools.stoneage_quest_request_jaruga_sources
           python -m tools.stoneage_quest_request_jaruga_settlement
+          python -m tools.stoneage_quest_request_first
+          python -m tools.stoneage_quest_request_first_walk
+          python -m tools.stoneage_quest_request_first_birth
+          python -m tools.stoneage_quest_request_first_home
+          python -m tools.stoneage_quest_request_first_lab
