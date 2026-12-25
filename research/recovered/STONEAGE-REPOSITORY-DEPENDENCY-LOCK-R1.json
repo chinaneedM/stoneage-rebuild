@@ -713,5 +713,29 @@
       "tree": "9a4e751891682681ab9512b82cdef158a46f7fd5",
       "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
     }
+  },
+  "quest_story_activation": {
+    "schema": "stoneage.quest_story.stage_activation.r1",
+    "active_module": "QUEST_STORY",
+    "active_writer": "chinaneedM/stoneage-rebuild",
+    "owner_authorization_kind": "EXPLICIT_OWNER_QUEST_ACTIVATION",
+    "owner_authorization": "2026-12-25 用户：启动任务模块，继续",
+    "prior_main_commit": "7d55fb4e92d2c7708ee21e8234b21c36140570a5",
+    "prior_main_tree": "a2c766b57e842548b6e09f263dbdd170d2ee306d",
+    "npc_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "480c7dca3c5595d47cc249281a51ec78f2c48b2a",
+      "tree": "9a4e751891682681ab9512b82cdef158a46f7fd5",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "npc_freeze_receipt_blob": "bb2723796ac1e783e63ca19bb20b2efadb259728",
+    "npc_locked": true,
+    "quest_locked": false,
+    "allow_content_writes": true,
+    "combat_locked": true,
+    "quest_complete": false,
+    "npc_complete": false,
+    "actual_user_pc_verified": false,
+    "actual_full_map_scene_verified": false
   }
 }

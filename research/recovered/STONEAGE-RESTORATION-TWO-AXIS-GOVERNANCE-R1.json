@@ -13,8 +13,8 @@
     "independence": "MODULE_SEQUENCE_IS_NOT_YEAR_SEQUENCE; each later module restarts its own earliest year, reusing verified common version identifiers rather than rewriting history",
     "provenance_axis": "QUALIFIED_SOURCE_FACTS_AND_CANDIDATES_WITH_SOURCE_PINS_AND_EXPLICIT_NEGATIVE_BOUNDARIES",
     "shared_lookup_goal": "A year/version can list historical qualified pets, maps, NPC, items, quests and gameplay as separately proven modules",
-    "current_active_module": "NPC_STAGE_FROZEN",
-    "next_frontier": "AWAIT_EXPLICIT_QUEST_STAGE_ACTIVATION",
+    "current_active_module": "QUEST_STORY",
+    "next_frontier": "SOURCE_FIRST_QUEST_NPC_ITEM_MAP_BINDINGS_AND_RUNTIME",
     "current_research_frontier_year_provisional": 1999,
     "current_project_phase": "STAGE_A_HISTORICAL_RESTORATION",
     "future_single_player_design": "DESIGN_FUTURE_SEPARATE_NOT_ACTIVE"
@@ -116,7 +116,7 @@
     {
       "module": "QUEST_STORY",
       "label": "任务/剧情",
-      "status": "LOCKED_NOT_ACTIVE",
+      "status": "ACTIVE",
       "content": [
         "任务条件/阶段/奖励",
         "版本限定及节日活动",
@@ -494,5 +494,29 @@
       "tree": "9a4e751891682681ab9512b82cdef158a46f7fd5",
       "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
     }
+  },
+  "quest_story_activation_20261225": {
+    "schema": "stoneage.quest_story.stage_activation.r1",
+    "active_module": "QUEST_STORY",
+    "active_writer": "chinaneedM/stoneage-rebuild",
+    "owner_authorization_kind": "EXPLICIT_OWNER_QUEST_ACTIVATION",
+    "owner_authorization": "2026-12-25 用户：启动任务模块，继续",
+    "prior_main_commit": "7d55fb4e92d2c7708ee21e8234b21c36140570a5",
+    "prior_main_tree": "a2c766b57e842548b6e09f263dbdd170d2ee306d",
+    "npc_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "480c7dca3c5595d47cc249281a51ec78f2c48b2a",
+      "tree": "9a4e751891682681ab9512b82cdef158a46f7fd5",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    },
+    "npc_freeze_receipt_blob": "bb2723796ac1e783e63ca19bb20b2efadb259728",
+    "npc_locked": true,
+    "quest_locked": false,
+    "allow_content_writes": true,
+    "combat_locked": true,
+    "quest_complete": false,
+    "npc_complete": false,
+    "actual_user_pc_verified": false,
+    "actual_full_map_scene_verified": false
   }
 }

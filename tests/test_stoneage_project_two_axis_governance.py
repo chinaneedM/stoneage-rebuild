@@ -33,6 +33,21 @@ class TwoAxisGovernance(unittest.TestCase):
                 ["PET","MAP_WORLD","CHARACTER_NPC","ITEM_EQUIPMENT_SHOP","QUEST_STORY","GAMEPLAY_SYSTEM","CROSS_MODULE_REVIEW"])
         lock=json.loads((ROOT/"research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json").read_text(encoding="utf-8"))
         freeze=lock.get("npc_stage_freeze")
+        quest=lock.get("quest_story_activation")
+        if quest is not None:
+            from tools.stoneage_context_recovery_r3 import module_authority,MAIN
+            from tools.stoneage_npc_stage_freeze_gate import validate
+            self.assertEqual([x["status"] for x in modules],["FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"]*4+["ACTIVE","LOCKED_NOT_ACTIVE","LOCKED_NOT_ACTIVE"])
+            self.assertEqual(d["architecture"]["current_active_module"],"QUEST_STORY")
+            self.assertEqual(d["quest_story_activation_20261225"],quest)
+            self.assertEqual(d["character_npc_stage_freeze_20261225"],freeze)
+            self.assertEqual(d["character_npc_full_reactivation_20261222"],lock["active_module_transition"])
+            self.assertEqual(module_authority(lock)[:2],("QUEST_STORY",MAIN))
+            receipt=json.loads((ROOT/freeze["receipt_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(validate(receipt),{k:v for k,v in freeze["npc_checkpoint"].items() if k!="status"})
+            entry=(DOC/"PROJECT-CONTINUITY-PROTOCOL-R2.md").read_text(encoding="utf-8").split("<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->",1)[0]
+            self.assertIn("RESTORATION_ALLOWED",entry);self.assertIn("QUEST_STORY 唯一活跃",entry)
+            return
         if freeze is not None:
             from tools.stoneage_context_recovery_r3 import module_authority,MAIN
             from tools.stoneage_npc_stage_freeze_gate import validate

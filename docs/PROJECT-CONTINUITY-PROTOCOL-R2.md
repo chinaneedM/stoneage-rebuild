@@ -1,9 +1,18 @@
+# 2026-12-25 当前生效｜任务剧情模块启动
+
+用户明确授权「启动任务模块，继续」。QUEST_STORY 唯一活跃，主仓唯一写者；PET、地图、装备、NPC保持阶段冻结，NPC冻结收据不改，战斗玩法锁定。先复用QUEST01–32源数据及跨模块关联，按原资料批量还原任务NPC、原文、条件、物品/宠物、奖励、旗标与存档；先四村信件交接，再扩展其他有据任务，不凭名称或数字合并，不虚构原版规则。仅PC原版参考，后续Windows真实联合验收及用户本机/原生行为/全地图仍待最终验收。专项日常观察，精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，保留历史、版权与回退门禁。
+
+<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
+<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+
+## 前一NPC阶段冻结入口（历史）
+
 # 2026-12-25 当前生效｜NPC阶段冻结、任务待授权
 
 用户要求后续步骤一起解决，直接到NPC板块冻结。#1316精确候选27/27、Windows真实原资料联合运行及同构建私人安装/代码交付通过，NPC阶段冻结于480c7dca3c55/tree9a4e75189168。默认2017外观、完整2031外观/4318实体、1906交互及原文预览、1313实际功能窗口、312动画帧、四出生及存读档。代码包artifact17834716576；完整回执见[冻结收据](../research/recovered/STONEAGE-CHARACTER-NPC-STAGE-FREEZE-RECEIPT-20261225.json)。PET ccbd19b6、地图 caad1a60（1067资源）、装备 e66dbcac 均保持冻结。仅阶段参考，原生行为、地图147双布局/全路径、跨版及用户本机最终验收暂缓；未证资料见残余台账，不虚构、不重做。NPC锁定，QUEST_STORY锁定，下一模块需明确接续授权，本轮仅治理专项监控；不启动任务或战斗。原版PC、原UI、私人版权/存档门禁不变。精确核对双仓HEAD/tree/CI，冻结CURRENT验身份，保留历史及回退检查点，WORK按R3、CHAT核远端。
 
 <!-- STONEAGE-WORK-MODE: GOVERNANCE_ONLY -->
-<!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
+<!-- STONEAGE-HISTORICAL-GOVERNANCE-END -->
 
 ## 前一NPC全量还原活动入口（历史）
 
