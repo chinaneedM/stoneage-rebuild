@@ -96,6 +96,24 @@ def module_authority(lock):
             tr["current_writer"] == PET, "authority or module gate differs: reconcile before resume")
     stage = lock.get("active_module_transition")
     freeze = lock.get("npc_stage_freeze")
+    quest = lock.get("quest_story_activation")
+    if quest is not None:
+        require(freeze is not None, "quest requires frozen NPC receipt")
+        previous=dict(lock); del previous["quest_story_activation"]
+        prior,writer,checkpoint=module_authority(previous)
+        require(prior=="NPC_STAGE_FROZEN" and writer==MAIN and
+                quest["schema"]=="stoneage.quest_story.stage_activation.r1" and
+                quest["active_module"]=="QUEST_STORY" and quest["active_writer"]==MAIN and
+                quest["owner_authorization_kind"]=="EXPLICIT_OWNER_QUEST_ACTIVATION" and
+                bool(quest["owner_authorization"]) and quest["npc_locked"] is True and
+                quest["quest_locked"] is False and quest["allow_content_writes"] is True and
+                quest["combat_locked"] is True and quest["quest_complete"] is False and
+                quest["npc_complete"] is False and quest["actual_user_pc_verified"] is False and
+                quest["actual_full_map_scene_verified"] is False and
+                quest["npc_checkpoint"]==freeze["npc_checkpoint"] and
+                quest["npc_freeze_receipt_blob"]==freeze["receipt_blob"], "invalid quest activation or promoted acceptance")
+        sha(quest["prior_main_commit"]); sha(quest["prior_main_tree"])
+        return "QUEST_STORY", MAIN, checkpoint
     if freeze is not None:
         require(freeze["schema"]=="stoneage.npc_stage_freeze_hold.r1" and
                 freeze["status"]=="FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE" and
@@ -244,7 +262,7 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
     ap = pin(lock["assets"], ASSETS)
     module, writer, frozen_pet = module_authority(lock)
     stage=lock.get("active_module_transition",{})
-    if module in ("CHARACTER_NPC","NPC_STAGE_FROZEN") and stage.get("full_1067_joint_private_acceptance") is True:
+    if module in ("CHARACTER_NPC","NPC_STAGE_FROZEN","QUEST_STORY") and stage.get("full_1067_joint_private_acceptance") is True:
         evidence=json.loads(git(root,"cat-file","blob",blob(root,head,stage["map_resource_receipt"])))
         report=evidence["report"]
         require(evidence["schema"]=="stoneage.map-world.1067-owner-joint-acceptance-receipt.r1" and
@@ -253,7 +271,7 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
                 report["all_floor_walkability_verified"] is False and report["held_147_default_selected"] is False and
                 report["player_state_or_saves_modified"] is False,
                 "full NPC activation map acceptance receipt mismatch")
-    if module=="NPC_STAGE_FROZEN":
+    if module in ("NPC_STAGE_FROZEN","QUEST_STORY"):
         freeze=lock["npc_stage_freeze"]
         require(blob(root,head,freeze["receipt_path"])==freeze["receipt_blob"],"NPC stage receipt identity mismatch")
         proof=json.loads(git(root,"cat-file","blob",freeze["receipt_blob"]))
@@ -264,8 +282,9 @@ def receipt(root, head, pet_root=None, pet_head=None, *, startup=False, work_sco
             from stoneage_npc_stage_freeze_gate import validate
         checkpoint=validate(proof)
         require(pin(checkpoint,MAIN)==pin(freeze["npc_checkpoint"],MAIN),"NPC stage receipt checkpoint mismatch")
-        require(work_gate(active_entry(git(root,"cat-file","blob",bindings[R2])))["mode"]=="GOVERNANCE_ONLY",
-                "frozen NPC stage must disable restoration")
+        expected_mode="GOVERNANCE_ONLY" if module=="NPC_STAGE_FROZEN" else "RESTORATION_ALLOWED"
+        require(work_gate(active_entry(git(root,"cat-file","blob",bindings[R2])))["mode"]==expected_mode,
+                "active stage and restoration mode mismatch")
     result = {"schema": "STONEAGE-R3-GOVERNANCE-RECOVERY-V1",
               "head": head, "tree": t, "bindings": bindings,
               "archive_bytes": archive_size, "archive_identity": "PASS",

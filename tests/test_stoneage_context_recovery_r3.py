@@ -143,6 +143,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root = Path(__file__).resolve().parents[1]
         lock = json.loads((root / r.LOCK).read_text(encoding="utf-8"))
+        lock.pop("quest_story_activation",None)
         lock.pop("npc_stage_freeze",None)
         lock["active_module_transition"]=lock["prior_item_module_transition_20261215"]
         lock["npc_locked"]=True
@@ -179,6 +180,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root=Path(__file__).resolve().parents[1]
         lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        lock.pop("quest_story_activation",None)
         lock.pop("npc_stage_freeze",None)
         lock["active_module_transition"]=lock["prior_map_world_expansion_transition_20261217"]
         lock["npc_locked"]=True
@@ -201,6 +203,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root=Path(__file__).resolve().parents[1]
         lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        lock.pop("quest_story_activation",None)
         lock.pop("npc_stage_freeze",None);lock["npc_locked"]=False
         stage=lock["active_module_transition"]
         self.assertEqual(r.module_authority(lock),("CHARACTER_NPC",r.MAIN,r.pin(stage["pet_checkpoint"],r.PET)))
@@ -222,6 +225,7 @@ class Recovery(unittest.TestCase):
         from copy import deepcopy
         root=Path(__file__).resolve().parents[1]
         lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        lock.pop("quest_story_activation",None)
         stage=lock["active_module_transition"]
         self.assertEqual(stage["active_module"],"CHARACTER_NPC")
         lock["npc_locked"]=True
@@ -239,6 +243,20 @@ class Recovery(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(ValueError):r.module_authority(mutated)
         mutated=deepcopy(lock);mutated["npc_locked"]=False
         with self.assertRaises(ValueError):r.module_authority(mutated)
+
+    def test_quest_activation_retains_npc_freeze_and_negative_gates(self):
+        from copy import deepcopy
+        root=Path(__file__).resolve().parents[1]
+        lock=json.loads((root/r.LOCK).read_text(encoding="utf-8"))
+        quest=lock["quest_story_activation"]
+        self.assertEqual(r.module_authority(lock)[:2],("QUEST_STORY",r.MAIN))
+        for key,bad in (("owner_authorization_kind",""),("owner_authorization",""),("quest_locked",True),("npc_locked",False),("combat_locked",False),("npc_complete",True),("quest_complete",True),("actual_user_pc_verified",True),("npc_freeze_receipt_blob","0"*40)):
+            mutated=deepcopy(lock);mutated["quest_story_activation"][key]=bad
+            with self.subTest(key=key),self.assertRaises(ValueError):r.module_authority(mutated)
+        mutated=deepcopy(lock);del mutated["npc_stage_freeze"]
+        with self.assertRaises(ValueError):r.module_authority(mutated)
+        del lock["quest_story_activation"]
+        self.assertEqual(r.module_authority(lock)[:2],("NPC_STAGE_FROZEN",r.MAIN))
 
     def test_distinct_pet_pin_and_live_commit(self):
         with tempfile.TemporaryDirectory() as d:

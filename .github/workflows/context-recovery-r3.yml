@@ -23,6 +23,8 @@ jobs:
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA"
       - name: Validate the bounded current entry without replaying the archive
         run: python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope governance > "$RUNNER_TEMP/stone-startup.json"
+      - name: Verify quest entry source joins
+        run: python3 -m unittest tests.test_stoneage_quest_story_entry
       - name: Validate stage freeze receipt controls
         run: python3 -m unittest tests.test_stoneage_npc_stage_freeze_gate
       - name: Verify exact-head restoration scope or owner-authorized stage freeze
@@ -36,7 +38,7 @@ jobs:
             fi
           else
             python3 tools/stoneage_context_recovery_r3.py --head "$GITHUB_SHA" --startup --work-scope restoration > "$RUNNER_TEMP/stone-restoration.json"
-            python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; r=json.load(open(sys.argv[2])); assert g["mode"]=="RESTORATION_ALLOWED" and g["restoration_allowed"] is True and g["requested_scope"]=="governance"; assert r["work_gate"]["restoration_allowed"] is True and r["work_gate"]["requested_scope"]=="restoration" and r["verification"]["npc_locked"] is False and r["verification"]["pet_writer"]=="chinaneedM/stoneage-pet" and r["verification"]["active_module"]=="CHARACTER_NPC" and r["verification"]["active_writer"]=="chinaneedM/stoneage-rebuild"' "$RUNNER_TEMP/stone-startup.json" "$RUNNER_TEMP/stone-restoration.json"
+            python3 -c 'import json,sys; g=json.load(open(sys.argv[1]))["work_gate"]; r=json.load(open(sys.argv[2])); assert g["mode"]=="RESTORATION_ALLOWED" and g["restoration_allowed"] is True and g["requested_scope"]=="governance"; assert r["work_gate"]["restoration_allowed"] is True and r["work_gate"]["requested_scope"]=="restoration" and r["verification"]["npc_locked"] is True and r["verification"]["pet_writer"]=="chinaneedM/stoneage-pet" and r["verification"]["active_module"]=="QUEST_STORY" and r["verification"]["active_writer"]=="chinaneedM/stoneage-rebuild"' "$RUNNER_TEMP/stone-startup.json" "$RUNNER_TEMP/stone-restoration.json"
           fi
       - name: Verify live PET origin, tree and pin ancestry with the bounded startup
         env:
