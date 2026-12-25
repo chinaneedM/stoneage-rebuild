@@ -126,8 +126,8 @@ def replay(raw,functions,cases,*,field79_enabled=False,pet_enabled=False):
             copy(c,state["free"],d);result=c
         elif name=="_getStringFromIndexWithDelim_body":
             delimiter=string(b)
-            if delimiter not in (b",",b"&",b"=",b">",b"<",b"-",b"*",b"^",b"!") or not 1<=c<=16:
-                stop("UNSUPPORTED_TOKEN_PRIMITIVE");return
+            if delimiter not in (b",",b"&",b"=",b">",b"<",b"-",b"*",b"^",b"!",b"!=") or not 1<=c<=16:
+                stop("UNSUPPORTED_TOKEN_PRIMITIVE:"+delimiter.hex()+":"+str(c));return
             parts=string(a).split(delimiter);part=parts[c-1] if c<=len(parts) else None
             copy(d,part or b"",e);result=int(part is not None)
         elif name in ("_strstr","_strchr"):
