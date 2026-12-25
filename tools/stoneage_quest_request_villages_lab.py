@@ -1,7 +1,7 @@
 """Local event 3/5 saves using two directed static movement receipts.
 
-The slot starts at a measured adjacent cell. The two reference actors are
-fixtures. No per-tile runtime, live presence, abandonment or player save.
+The default slot starts at a measured adjacent cell. Separate hometown slots
+stop on floor 100. No per-tile runtime, live presence, abandonment or player save.
 """
 from collections import Counter
 from dataclasses import dataclass, replace
@@ -17,6 +17,7 @@ from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_local_runtime_save import (
     LocalRuntimeSaveSnapshot, decode_local_runtime_save, encode_local_runtime_save as encode,
 )
+from tools.stoneage_quest_courier_runtime import clone_transaction_state
 from tools.stoneage_quest_exchange_audit import Site, require
 from tools.stoneage_quest_exchange_probe import digest
 from tools.stoneage_quest_request_routes_lab import _identical
@@ -83,9 +84,62 @@ def _decode(data):
     return decode_local_runtime_save(data, expected_contract_id=base.CONTRACT, expected_world_profile=PROFILE)
 
 
+@dataclass(frozen=True, slots=True)
+class _Approach:
+    birth: int
+    start: MapPosition
+    landing: MapPosition
+    steps: int
+    placements: tuple
+    proof: str
+
+    @property
+    def profile(self):
+        return f"{PROFILE}-birth-{self.birth}"
+
+
+APPROACH_SHA = "97ea213c3da7187cd7b77e7b5295bc91b792f1679ab375317114ce8b206d8f75"
+
+
+def _bind_approaches(rows):
+    fields = ("birth", "start", "landing", "steps", "placements", "walk_sha256", "reached_station")
+    require(type(rows) is list and len(rows) == 2 and all(type(r) is dict for r in rows)
+            and digest([[r.get(k) for k in fields] for r in rows]) == APPROACH_SHA, "hometown evidence")
+    expected = {1: ([1006, 15, 22], [100, 706, 488], 74, [4054, 861]),
+                2: ([2006, 20, 16], [100, 79, 614], 35, [4184, 870])}
+    result = {}
+    for row in rows:
+        birth = row["birth"]
+        start, end, steps, ids = expected[birth]
+        require(row["reached_station"] is False and row["start"] == start and row["landing"] == end
+                and row["steps"] == steps and row["placements"] == ids, "unwitnessed hometown extension")
+        result[birth] = _Approach(birth, MapPosition(*start), MapPosition(*end), steps,
+                                  tuple(ids), row["walk_sha256"])
+    require(result.keys() == expected.keys() and result[1].proof != result[2].proof, "duplicate arrival")
+    return result
+
+
+@cache
+def _approaches():
+    from tools.stoneage_quest_request_hometown import source_scope
+    return _bind_approaches(source_scope()["approaches"])
+
+
+def _birth_image(route, *, landed=False):
+    fields = dict(level=1, gold=99, field17=20)
+    if landed:
+        fields["walk_sha256"] = route.proof
+    player = PersistentPlayerState(PlayerState(fields), {})
+    session = LocalRuntimeSessionState(base.CONTRACT, route.profile, route.birth,
+                                       route.landing if landed else route.start, player, base._flags(base.STATES[0]))
+    return LocalRuntimeSaveSnapshot(session, base._population())
+
+
 class _Trial:
-    def __init__(self):
-        self._last = encode(_image(base.STATES[0], _stops()[0]))
+    def __init__(self, *, birth=None):
+        require(birth is None or (type(birth) is int and birth in (1, 2)), "unsupported hometown")
+        self._route = None if birth is None else _approaches()[birth]
+        self._last = encode(_image(base.STATES[0], _stops()[0]) if self._route is None else _birth_image(self._route))
         self._dir = TemporaryDirectory(prefix="quest-villages-")
         try:
             self.store = LocalFilesystemPersistenceStore(Path(self._dir.name))
@@ -103,9 +157,20 @@ class _Trial:
         self._pending = None
         self._dir.cleanup()
 
+    def _restore(self, payload):
+        route = self._route
+        if route is None:
+            return _decode(payload)
+        restored = decode_local_runtime_save(payload, expected_contract_id=base.CONTRACT,
+                                             expected_world_profile=route.profile)
+        require(restored.session.hometown_ordinal == route.birth and
+                payload in (encode(_birth_image(route)), encode(_birth_image(route, landed=True))),
+                "outside measured hometown states")
+        return restored
+
     def reload(self):
         self._pending = None
-        self.snapshot = _decode(self.store.load(SLOT))
+        self.snapshot = self._restore(self.store.load(SLOT))
 
     def clean(self):
         return encode(self.snapshot) == self._last == self.store.load(SLOT)
@@ -114,7 +179,7 @@ class _Trial:
         payload = encode(draft)
         if payload != encode(expected) or not self.clean():
             return False
-        restored = _decode(payload)
+        restored = self._restore(payload)
         try:
             self.store.save(SLOT, payload)
         except OSError:
@@ -123,9 +188,21 @@ class _Trial:
         self.snapshot, self._last = restored, payload
         return True
 
+    def arrive(self, birth, placements, proof):
+        self._pending = None
+        route = self._route
+        if (route is None or not _identical((birth, placements, proof), (route.birth, route.placements, route.proof))
+                or not self.clean() or self.snapshot != _birth_image(route)):
+            return False
+        session = self.snapshot.session
+        player = clone_transaction_state(session.player_state)
+        player.character = PlayerState({**player.character.fields, "walk_sha256": proof})
+        moved = replace(session, player_state=player, player_position=route.landing)
+        return self._publish(replace(self.snapshot, session=moved), _birth_image(route, landed=True))
+
     def travel(self, key, placements, proof):
         self._pending = None
-        if type(proof) is not str or not self.clean():
+        if self._route is not None or type(proof) is not str or not self.clean():
             return False
         for i in (1, 3):
             source, target = _stops()[i-1:i+1]
@@ -143,6 +220,8 @@ class _Trial:
         site = base._lookup(key)
         if site is None or not self.clean():
             return "stale"
+        if self._route is not None:
+            return "held"
         for step, stop in zip(base._chain(), _stops(), strict=True):
             if site == step.site and walk._local(self.snapshot, stop) and self.snapshot == _image(step.before, stop):
                 self._pending = base._Prompt(step, step.header)
@@ -247,5 +326,35 @@ def lab_report():
                             native_rollback=False, abandon_enabled=False, player_write=False))
 
 
+def hometown_report():
+    """No link from the two floor-100 landings to the adjacent village fixture."""
+    cases = []
+    station = _stops()[0]
+    for birth, route in _approaches().items():
+        other = _approaches()[3 - birth]
+        with _Trial(birth=birth) as trial:
+            args = birth, route.placements, route.proof
+            require(trial.open(station.site.key) == "held" and
+                    not trial.arrive(birth, route.placements, other.proof) and trial.arrive(*args), "arrival")
+            trial.reload()
+            saved = trial.store.load(SLOT)
+            require(trial.snapshot == _birth_image(route, landed=True) and not trial.arrive(*args)
+                    and not trial.travel(station.site.key, route.placements + (908,), route.proof)
+                    and trial.open(station.site.key) == "held", "unverified station access")
+            trial.reload()
+            require(trial.clean() and trial.store.load(SLOT) == saved, "modified blocked arrival")
+            cases.append(dict(birth=birth, steps=route.steps, placements=list(route.placements),
+                              landing=[route.landing.floor_id, route.landing.x, route.landing.y],
+                              reached_station=False, items=[], now=[], end=[]))
+    return dict(schema="stoneage.quest.request.hometown-lab.r1", cases=cases,
+                arrivals_reopened=len(cases), station_held=len(cases), dialogues_committed=0,
+                limits=dict(supplied_start=True, aggregate_moves=True, actual_presence=False,
+                            live_route=False, player_write=False, official_spawn=False))
+
+
 if __name__ == "__main__":
-    print(json.dumps(lab_report(), sort_keys=True, indent=1))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hometown", action="store_true", help="verify two held hometown arrivals only")
+    run = hometown_report if parser.parse_args().hometown else lab_report
+    print(json.dumps(run(), sort_keys=True, indent=1))

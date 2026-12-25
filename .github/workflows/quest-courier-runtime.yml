@@ -78,6 +78,7 @@ on:
       - 'tools/stoneage_client_hitmap_core.py'
       - 'tools/stoneage_recovered25_client_collision_provider.py'
       - 'tools/stoneage_transport_usage_probe.py'
+      - 'research/recovered/STONEAGE-MAP-WORLD-FOUR-BIRTH-ROUNDTRIPS-20261221.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -131,7 +132,8 @@ jobs:
             tests.test_stoneage_quest_request_credit tests.test_stoneage_quest_request_materials tests.test_stoneage_quest_request_affordability \
             tests.test_stoneage_quest_request_capacity tests.test_stoneage_quest_request_quantity \
             tests.test_stoneage_quest_request_fullbag_lab tests.test_stoneage_quest_request_fullbag \
-            tests.test_stoneage_quest_request_villages tests.test_stoneage_quest_request_villages_lab
+            tests.test_stoneage_quest_request_villages tests.test_stoneage_quest_request_villages_lab \
+            tests.test_stoneage_quest_request_crossing tests.test_stoneage_quest_request_hometown tests.test_stoneage_quest_request_hometown_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -183,3 +185,6 @@ jobs:
           python -m tools.stoneage_quest_request_fullbag
           python -m tools.stoneage_quest_request_villages
           python -m tools.stoneage_quest_request_villages_lab
+          python -m tools.stoneage_quest_request_crossing
+          python -m tools.stoneage_quest_request_hometown
+          python -m tools.stoneage_quest_request_villages_lab --hometown
