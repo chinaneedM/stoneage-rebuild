@@ -220,6 +220,50 @@ jobs:
             dist/StoneAgeMap/NPC-full-visual-derived-inputs.zip
           if-no-files-found: error
           retention-days: 90
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-reference-private-materials-20261225'
+        with:
+          name: npc-legacy-and-full-derived-inputs
+          run-id: 51742343665
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-owner-derived
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-reference-private-materials-20261225'
+        with:
+          name: npc-random-region-graphic-derived
+          run-id: 51618869547
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-random-region
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-reference-private-materials-20261225'
+        with:
+          name: npc-direction-independent-appearance-derived
+          run-id: 51623841050
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-static-direction
+      - name: Verify frozen private full-reference material installation
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-reference-private-materials-20261225'
+        shell: pwsh
+        run: |
+          python -m unittest tests.test_stoneage_map_world_npc_reference_materials
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item "$env:RUNNER_TEMP/npc-owner-derived/NPC-derived-inputs.zip" "dist/StoneAgeMap/"
+          Copy-Item "$env:RUNNER_TEMP/npc-owner-derived/NPC-full-visual-derived-inputs.zip" "dist/StoneAgeMap/"
+          python -c "import os,pathlib,zipfile; from tools.stoneage_map_world_npc_reference_materials import ARCHIVE,report_input; r=pathlib.Path(os.environ['RUNNER_TEMP']); p=pathlib.Path('dist/StoneAgeMap')/ARCHIVE; z=zipfile.ZipFile(p,'x',compression=zipfile.ZIP_DEFLATED); [z.write(r/d/n,n) for d,n in [('npc-random-region','npc-random-region-graphic.json'),('npc-static-direction','npc-direction-independent-appearance.json')]]; z.close(); report_input(p)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m tools.stoneage_map_world_portable_npc_ci --full-visuals --reference-materials
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "dist/StoneAgeMap/InstallNPCReferenceMaterials.cmd")) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-reference-private-materials-20261225'
+        with:
+          name: npc-complete-reference-derived-inputs
+          path: |
+            dist/StoneAgeMap/NPC-derived-inputs.zip
+            dist/StoneAgeMap/NPC-full-visual-derived-inputs.zip
+            dist/StoneAgeMap/NPC-reference-derived-inputs.zip
+          if-no-files-found: error
+          retention-days: 90
       # The existing release push retains its full replay before any upload.
       # Other PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay

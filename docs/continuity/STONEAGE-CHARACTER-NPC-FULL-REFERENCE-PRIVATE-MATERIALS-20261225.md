@@ -1,0 +1,3 @@
+# 2026-12-25｜完整NPC参考原件私人安装及冻结启动参数预检候选
+
+#1313六CI通过run51742343665/job159955948750，合入02cce768f9b14acc0b5e062903cea22e9d74ee4e/tree 7e673312dc7ae79025e3bb64820cf517ab349deb，Windows1714私人图安装已验，旧1236/存档保留。此批独立npc-reference-materials，仅原RAR六个精确原文件（REAL/Palet/SPR二件/sa_2903双PE）与两份精确派生报告，不运行原exe、不发布私有字节，原目录和存档不覆盖。冻结--install-npc-reference-materials与InstallNPCReferenceMaterials.cmd、--preflight验证完整启动参数（不实际游戏）；已验Windows旧/新图包与迁移回放上增加真实安装、重用、未知目录拒绝和原资源字节保存。三份派生ZIP保留90天。下一批才接入独立完整参考运行入口、冻结元数据、Capstone/Unicorn/可移植PNG、独立存档与真实2031联合运行。尚待CI及用户本机验收。任务锁定。
