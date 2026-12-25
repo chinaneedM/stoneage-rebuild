@@ -25,7 +25,7 @@ NAMES = ("23", "24") + tuple(f"{a}-{b}" for a, b in events.CASES)
 class _Place:
     site: int
     position: tuple
-    facing: int
+    facing: int | None
     proof: str = ""
 
 
@@ -101,17 +101,23 @@ def _plan(name):
 def _at(snapshot, place):
     session = snapshot.session
     player = clone_transaction_state(session.player_state)
-    player.character = PlayerState({**player.character.fields, "facing": place.facing, "walk_sha256": place.proof})
+    fields = {**player.character.fields, "walk_sha256": place.proof}
+    if place.facing is None:
+        fields.pop("facing", None)
+    else:
+        fields["facing"] = place.facing
+    player.character = PlayerState(fields)
     return replace(snapshot, session=replace(session, player_position=MapPosition(*place.position), player_state=player))
 
 
-def _images(profile, plan, paths):
+def _images(profile, plan, paths, hometown):
     place, state, steps = plan
     images = []
 
     def record():
         snap = seq._fixture(profile, state, tuple(enumerate(state.ids, 5)))
-        images.append(encode(_at(snap, place)))
+        session = replace(snap.session, hometown_ordinal=hometown)
+        images.append(encode(_at(replace(snap, session=session), place)))
 
     record()
     for step in steps:
@@ -131,6 +137,7 @@ class _Trial:
     paths = events.PATHS
     family = "garuna"
     plan = staticmethod(_plan)
+    hometowns = {}
 
     def __init__(self, name):
         require(type(name) is str and name in self.names, "unmeasured profile")
@@ -138,7 +145,7 @@ class _Trial:
         self.profile = self.family + "-" + name
         plan = self.plan(name)
         self.steps = plan[2]
-        self.images = _images(self.profile, plan, self.paths)
+        self.images = _images(self.profile, plan, self.paths, self.hometowns.get(name, 1))
         self._last = self.images[0]
         self._dir = TemporaryDirectory(prefix="quest-" + self.family + "-")
         try:
