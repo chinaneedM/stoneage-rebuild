@@ -18,7 +18,14 @@ on:
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-REMAINING-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-DEBIT-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-TICKET-*.json'
+      - 'research/recovered/STONEAGE-QUEST-EXCHANGE-PENDING-*.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-SOURCE-CI-20261223.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-DEFAULT-CI-20261223.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-REUSE-CI-20261223.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-INTERACTIONS-CI-20261223.json'
+      - 'tools/stoneage_character_npc_generation_time_gate_replay.py'
+      - 'tools/stoneage_npc_world_graph_probe.py'
+      - 'tools/stoneage_versioned_world_geometry_probe.py'
       - 'tools/stoneage_local_filesystem_persistence.py'
       - 'tools/stoneage_local_runtime_core.py'
       - 'tools/stoneage_local_runtime_save.py'
@@ -66,7 +73,9 @@ jobs:
             tests.test_stoneage_quest_exchange_remaining tests.test_stoneage_quest_exchange_remaining_lab \
             tests.test_stoneage_quest_exchange_debit_sources tests.test_stoneage_quest_exchange_debit \
             tests.test_stoneage_quest_exchange_failure_guard tests.test_stoneage_quest_exchange_ticket_sources \
-            tests.test_stoneage_quest_exchange_ticket tests.test_stoneage_quest_exchange_ticket_lab
+            tests.test_stoneage_quest_exchange_ticket tests.test_stoneage_quest_exchange_ticket_lab \
+            tests.test_stoneage_quest_exchange_pending_sources tests.test_stoneage_quest_exchange_pending_birth \
+            tests.test_stoneage_quest_exchange_pending tests.test_stoneage_quest_exchange_presence_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -76,3 +85,5 @@ jobs:
           python -m tools.stoneage_quest_exchange_debit
           python -m tools.stoneage_quest_exchange_ticket
           python -m tools.stoneage_quest_exchange_ticket_lab
+          python -m tools.stoneage_quest_exchange_pending
+          python -m tools.stoneage_quest_exchange_presence_lab
