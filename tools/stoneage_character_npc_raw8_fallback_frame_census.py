@@ -24,9 +24,10 @@ def classify(recs,real,real_size,rgb):
         return dict(status="RD_HELD",adrn_indices=[index],reason=str(exc))
     return dict(status="STRICT",adrn_indices=[index],image=image)
 
-def run(client,adrn,real,palette,spr_index,spr):
-    proof=selector(client)
-    require(proof["total_cases"]==200 and proof["original_selector_instructions_executed"],"exact replay scope")
+def run(client,adrn,real,palette,spr_index,spr,*,execute_selector=True):
+    proof=selector(client,execute=execute_selector)
+    require(proof["total_cases"]==200 and (proof["original_selector_instructions_executed"] if execute_selector else
+            proof.get("accepted_replay_identity_verified") is True),"exact replay scope")
     for p,name in ((adrn,"adrn_15.bin"),(real,"real_15.bin"),(palette,"Palet_1.sap")):
         source_pin(Path(p),ASSETS[name])
     i,b=Path(spr_index).read_bytes(),Path(spr).read_bytes()

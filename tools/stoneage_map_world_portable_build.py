@@ -69,6 +69,7 @@ def main():
     (out/"InstallNPCFullVisuals.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc-full-visuals\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"InstallNPCReferenceMaterials.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc-reference-materials\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"StartNPCFull.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --start-npc-full\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
+    (out/"InstallNPCComplete.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc-complete\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
     assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 

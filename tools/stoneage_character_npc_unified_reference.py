@@ -261,16 +261,23 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data,*,random_asset
     from tools.stoneage_map_world_desktop import MapWorldDesktop
     from tools.stoneage_character_npc_text_reference import can_read
 
+    import sys
+    def stage(label):
+        if getattr(sys,"frozen",False):print("NPC_JOINT: "+label,flush=True)
+    stage("source stack ready")
     with TemporaryDirectory(prefix="stoneage-npc-unified-") as tmp:
         facade=facade_from_stack(stack,SimpleNamespace(npc_dir=npc,saves=Path(tmp)))
         bind(pack,npc,server,lambda:facade.coordinator.occupancy_registry)
         pack.texts,_=load_texts(npc,pack.rows,expanded=True,boards=True)
         attach(facade,pack)
         summary=load_functions(facade,pack,npc,setup,itemset,activity,enemy_data=data)
+        stage("functions bound")
         births=walk_births(facade,stack,pack)
+        stage("birth walk save passed")
         current=births[-1][3]
         registry=facade.coordinator.occupancy_registry
         before=dict(registry.objects)
+        stage("create actual Tk controller")
         root=tk.Tk();root.withdraw()
         # Real desktop controller and Tk canvas/widgets. The absent map
         # viewport is intentional: the following camera fixtures do not
@@ -1128,6 +1135,7 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data,*,random_asset
                 static_reference=smoke_static(facade,pack,app.canvas,app.size,npc,server,static_assets,random_assets)
             raw8_reference=None
             if raw8_assets is not None:
+                stage("combined animation and shared visuals")
                 from tools.stoneage_character_npc_raw8_combined_reference import smoke_raw8
                 raw8_reference=smoke_raw8(facade,pack,app.canvas,app.size,npc,server,*raw8_assets,static_assets,random_assets)
             root.update_idletasks()
@@ -1190,6 +1198,9 @@ def joint_smoke(stack,pack,npc,server,setup,itemset,activity,data,*,random_asset
                     user_save_modified=False,raw_assets_published=False)
 
 def main():
+    import sys
+    frozen=getattr(sys,"frozen",False)
+    if frozen:print("NPC_JOINT: parse input",flush=True)
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
         p.add_argument("--"+k,type=Path,required=True)
@@ -1207,8 +1218,11 @@ def main():
     if a.raw8_spr_index or a.raw8_spr:
         require(a.raw8_spr_index and a.raw8_spr and static_assets and random_assets,"complete combined raw8 private resources")
         from tools.stoneage_character_npc_raw8_fallback_complete_visual import prepare
-        raw8_assets=(a.client,prepare(a.client.parent,a.npc,a.adrn,a.random_real,a.random_palette,a.raw8_spr_index,a.raw8_spr))
+        if frozen:print("NPC_JOINT: qualify raw8 materials against accepted replay",flush=True)
+        raw8_assets=(a.client,prepare(a.client.parent,a.npc,a.adrn,a.random_real,a.random_palette,a.raw8_spr_index,a.raw8_spr,execute_selector=not frozen))
+        if frozen:print("NPC_JOINT: raw8 materials qualified",flush=True)
     try:
+        if frozen:print("NPC_JOINT: construct source stack",flush=True)
         result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,

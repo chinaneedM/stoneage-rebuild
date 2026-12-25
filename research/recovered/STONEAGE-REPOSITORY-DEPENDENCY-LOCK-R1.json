@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.repository_dependency_lock.r1",
-  "status": "OPERATIONAL_CHARACTER_NPC_FULL_ACTIVE_PET_MAP_ITEM_STAGE_FROZEN_PENDING_FINAL_ACCEPTANCE",
+  "status": "NPC_STAGE_FROZEN_GOVERNANCE_ONLY_AWAIT_EXPLICIT_QUEST_ACTIVATION",
   "governance": {
     "repository": "chinaneedM/stoneage-rebuild",
     "main_commit": "def74cf76f612c430378b9372c2a51c868e8e809",
@@ -462,7 +462,7 @@
     "coverage": "R122_R124_R24_R25_AND_STORAGE_PILOT; NOT_FULL_RETROSPECTIVE_INDEX"
   },
   "pet_active": false,
-  "npc_locked": false,
+  "npc_locked": true,
   "library_cleanup_performed": false,
   "active_blockers": [
     {
@@ -690,5 +690,28 @@
     "item_complete": false,
     "map_expansion": true,
     "quest_locked": true
+  },
+  "npc_stage_freeze": {
+    "schema": "stoneage.npc_stage_freeze_hold.r1",
+    "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE",
+    "active_module": "NPC_STAGE_FROZEN",
+    "active_writer": "chinaneedM/stoneage-rebuild",
+    "owner_authorization_kind": "EXPLICIT_OWNER_FREEZE_WITHOUT_QUEST_ACTIVATION",
+    "owner_authorization": "2026-12-25 用户明确要求后续步骤一起解决，直接到NPC板块冻结；仅阶段冻结，不等于用户本机验收或任务激活。",
+    "next_module": "QUEST_STORY",
+    "npc_locked": true,
+    "quest_locked": true,
+    "allow_content_writes": false,
+    "npc_complete": false,
+    "actual_user_pc_verified": false,
+    "actual_full_map_scene_verified": false,
+    "receipt_path": "research/recovered/STONEAGE-CHARACTER-NPC-STAGE-FREEZE-RECEIPT-20261225.json",
+    "receipt_blob": "bb2723796ac1e783e63ca19bb20b2efadb259728",
+    "npc_checkpoint": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "480c7dca3c5595d47cc249281a51ec78f2c48b2a",
+      "tree": "9a4e751891682681ab9512b82cdef158a46f7fd5",
+      "status": "FROZEN_STAGE_REFERENCE_PENDING_FINAL_ACCEPTANCE"
+    }
   }
 }

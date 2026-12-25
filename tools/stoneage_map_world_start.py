@@ -351,7 +351,7 @@ def main():
                             if raw8_assets is not None:
                                 from tools.stoneage_character_npc_raw8_fallback_complete_visual import prepare
                                 from tools.stoneage_character_npc_raw8_combined_reference import attach_raw8
-                                materials=prepare(raw8_assets[0],a.npc_dir,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette,raw8_assets[1],raw8_assets[2])
+                                materials=prepare(raw8_assets[0],a.npc_dir,a.client_adrn,a.npc_static_direction_real,a.npc_static_direction_palette,raw8_assets[1],raw8_assets[2],execute_selector=False)
                                 attach_raw8(facade,npc_visuals,a.npc_dir,a.server_map_root,a.client_dat_dir,materials)
                                 from tools.stoneage_character_npc_residual_shared_combined_reference import attach_residual_shared
                                 attach_residual_shared(facade,npc_visuals,a.npc_dir,a.server_map_root)
