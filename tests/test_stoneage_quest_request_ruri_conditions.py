@@ -35,6 +35,19 @@ class Event39Conditions(unittest.TestCase):
         with self.assertRaises(ValueError):
             c._match(groups, c.Start())
 
+    def test_examine_entire_expression_and_disallow_coercion(self):
+        for bad in (c.Start(end=(4.0,), level=65), c.Start(ids=(2700.0,)), c.Start(now=(39.0,)),
+                    c.Start(now=(True,))):
+            with self.assertRaises(ValueError):
+                c._match(self.inner, bad)
+        for bad in ([], [[]], [[[]]], [[["LV", ">", True, None, None]]]):
+            with self.assertRaises(ValueError):
+                c._match(bad, c.Start())
+        groups = deepcopy(self.outer)
+        groups[0][1][1] = "!="
+        with self.assertRaises(ValueError):
+            c._match(groups, c.Start(level=1))
+
     def test_config_drift(self):
         doc = c._load(c.access.WARP, c.access.WARP_PIN)
         scope = c._report("21")["conditional_warp"]
