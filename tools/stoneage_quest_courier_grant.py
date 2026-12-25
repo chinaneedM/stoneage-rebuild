@@ -1,0 +1,141 @@
+"""Explicit source-bound first-stage courier item grant.
+
+The source AddItem operand and FREE predicate are admitted from exact private
+scripts and original predicate evidence. The local item template insertion is
+a modern reference, not native factory execution. Unknown init callbacks hold.
+No new NPC, combat, teleport, source EXP, or unverified second-stage grant.
+"""
+from dataclasses import dataclass,replace
+from hashlib import sha1,sha256
+import json
+from pathlib import Path
+from tools.stoneage_quest_courier_runtime import revision
+from tools.stoneage_singleplayer_domain import InventorySlot,InventoryItem,ItemTemplateId
+from tools.stoneage_singleplayer_persistence import encode_persistent_state,decode_persistent_state
+from tools.stoneage_local_runtime_core import encode_local_runtime_session
+
+ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
+RECEIPT="STONEAGE-QUEST-COURIER-GRANT-CONDITIONS-CI-20261225.json"
+PINS={RECEIPT:"35c8c076efae12a048a041c4b1178bd8aeb31eea",
+      "STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json":"a088b61a3212f7049e7793f587123ffb29bebad7"}
+IDS=frozenset((2622,2623,2624,2625))
+EXPR="LV<10&TRANS=0&ITEM!=2622&ITEM!=2623&ITEM!=2624&ITEM!=2625"
+
+def require(ok,why):
+    if not ok:raise ValueError(why)
+
+def pinned(root,name):
+    raw=(Path(root)/name).read_bytes()
+    require(sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==PINS[name],"grant evidence identity")
+    return json.loads(raw)
+
+def source_contract(root=ROOT):
+    proof=pinned(root,RECEIPT)
+    require(proof["schema"]=="stoneage.quest.courier.grant-conditions.r1" and proof["run_id"]==51765175763 and proof["job_id"]==160029314733,"grant receipt")
+    source=pinned(root,"STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json")
+    indexed={tuple(x[:2]):x for x in source["create_rows"]}
+    files={x[0]:x for x in source["source_files"]}
+    rows={};held={}
+    for grant in proof["result"]:
+        item=grant["item"];path=grant["path"]
+        require(item in IDS and grant["source_expression"]==EXPR and grant["source_additem"]==str(item),"grant literal")
+        require(len(grant["cases"])==20 and len({x["label"] for x in grant["cases"]})==20 and
+                all(x["boundary"]=="PREDICATE_RETURN" and x["passed"]==int(x["label"] in ("L1:T0:EMPTY","L9:T0:EMPTY")) for x in grant["cases"]),"grant predicate evidence")
+        require(len(grant["create"])==2,"grant placements")
+        for v in grant["create"]:
+            key=tuple(v["key"]);src=indexed[key];x,y,x2,y2=v["rect"]
+            require(key[0]=="genout/unsoya_1.create" and key not in rows and key not in held and
+                    (x,y)==(x2,y2) and src[4]==v["block_sha256"] and src[5]==v["floor"] and
+                    src[6]==v["graphic"] and src[7]==v["rect"] and
+                    src[11]=="npcgen_warpman" and src[15]==[[path,"EXACT_SAME_NPC_SUBTREE_PATH",files[path][2]]],"grant source crosswalk")
+            row=dict(key=key,floor=v["floor"],x=x,y=y,graphic=v["graphic"],role="WarpMan",item=item,
+                     script=path,script_sha256=files[path][2],create_sha256=files[key[0]][2],block_sha256=src[4],byte_range=src[2:4])
+            # Only these four existing odd-floor placements enter first-stage
+            # runtime; other appearances remain untouched.
+            (rows if v["floor"]%10==1 else held)[key]=row
+    require(len(rows)==len(held)==4 and {v["item"] for v in rows.values()}==IDS,"grant extent")
+    return rows,held
+
+def bind(pack,npc_dir,itemset,root=ROOT):
+    from tools.stoneage_preserved_item_shop_r44 import parse_items,EXPECTED,INDEX
+    require(getattr(pack,"quest_runtime_enabled",False) and getattr(pack,"live_gate",None) is not None,"explicit live quest mode")
+    rows,held=source_contract(root);rootdir=Path(npc_dir).resolve()
+    def exact(ref,expected):
+        path=(rootdir/ref).resolve();require(path.is_relative_to(rootdir) and path.is_file(),"private grant source missing")
+        raw=path.read_bytes();require(sha256(raw).hexdigest()==expected,"private grant source SHA")
+        return raw
+    raw=Path(itemset).read_bytes()
+    require((len(raw),sha256(raw).hexdigest())==EXPECTED["data/itemset.txt"],"original configured item table")
+    items,_=parse_items(raw)
+    out={}
+    for key,row in rows.items():
+        create=exact(key[0],row["create_sha256"]);a,b=row["byte_range"]
+        require(sha256(create[a:b]).hexdigest()==row["block_sha256"],"private grant CREATE block")
+        exact(row["script"],row["script_sha256"]).decode("cp950","strict")
+        existing=pack.warps.get(key)
+        require(existing is not None and all(existing.get(f)==row[f] for f in ("floor","x","y","graphic","role")) and
+                existing.get("indexed") is True and not any(k in existing for k in ("paid_return_site","level_route","multiplier_route","wallet117_reference","held_simple_literal")),"grant existing read-only warp identity")
+        require(not any(key in getattr(pack,g,{}) for g in ("texts","shops","exchanges","services","enemies","quest_references")),"grant existing interaction collision")
+        sections=existing["sections"]
+        require([v["marker"] for v in sections]==["NOFREE"]+["TALKEVENT"+str(n) for n in range(1,8)] and
+                all(not v["targets"] and not v["source_has_money"] for v in sections) and set(sections[1]["fields"])=={"FREE","AddItem"},"grant source segments")
+        require(row["item"] in items,"grant item table identity")
+        original=items[row["item"]];cols=original[3]
+        # An unexecuted native initialization callback may not be omitted.
+        if cols[INDEX["initfunc"]].strip():
+            view=None
+        else:
+            name=cols[INDEX["name"]].decode("cp950","strict").strip()
+            require(name and all(cols[INDEX[k]].isdigit() for k in ("imagenumber","type","level")),"grant item view")
+            view=dict(name=name,image_alias=int(cols[INDEX["imagenumber"]]),raw_type=int(cols[INDEX["type"]]),
+                      raw_level=int(cols[INDEX["level"]]),source_row_sha256=sha256(original[2]).hexdigest(),
+                      courier_reference_only=True)
+        out[key]=dict(row,item_view=view)
+    pack.quest_grants=out
+    return dict(bound=len(out),qualified=sum(v["item_view"] is not None for v in out.values()),held=len(held))
+
+@dataclass(frozen=True)
+class GrantQuote:
+    key:tuple
+    item:int
+    slot:int|None
+    status:str
+    revision:str
+
+def quote(pack,key,session,visible):
+    key=tuple(key);row=getattr(pack,"quest_grants",{}).get(key)
+    if not getattr(pack,"quest_runtime_enabled",False) or row is None or session.world_profile!="recovered25":return None
+    p=session.player_position
+    if key not in visible or not pack.source_present(key) or p.floor_id!=row["floor"] or max(abs(p.x-row["x"]),abs(p.y-row["y"]))!=1:return None
+    s=session.player_state
+    if s.character is None:return None
+    f=s.character.fields;lv=f.get("level");trans=f.get("transmigrations")
+    if type(lv) is not int or type(trans) is not int or f.get("dead",False) or f.get("battle_mode",0)!=0:return None
+    if any(not isinstance(k,InventorySlot) or not isinstance(v,InventoryItem) or v.slot!=k or not 0<=k.value<15 for k,v in s.inventory.items()):return None
+    slot=next((i for i in range(15) if InventorySlot(i) not in s.inventory),None)
+    if row["item_view"] is None:status="held_init"
+    elif not 1<=lv<=9 or trans!=0:status="level_or_trans"
+    elif any(v.template_id.value in IDS for v in s.inventory.values()):status="already_holds_item"
+    elif slot is None:status="full"
+    else:status="available"
+    return GrantQuote(key,row["item"],slot,status,revision(session))
+
+def receive(pack,key,session,visible,*,confirmed,expected):
+    q=quote(pack,key,session,visible)
+    if not confirmed:return session,"cancelled"
+    if q is None or q!=expected:return session,"stale_or_unavailable"
+    if q.status!="available":return session,q.status
+    state=decode_persistent_state(encode_persistent_state(session.player_state))
+    k=InventorySlot(q.slot)
+    require(k not in state.inventory,"grant slot already occupied")
+    view=dict(pack.quest_grants[q.key]["item_view"])
+    state.inventory[k]=InventoryItem(k,ItemTemplateId(q.item),view)
+    updated=replace(session,player_state=state)
+    encode_local_runtime_session(updated)
+    return updated,"received"
+
+def describe(pack,q):
+    name=(pack.quest_grants[q.key]["item_view"] or {}).get("name","物品 ID "+str(q.item))
+    statuses={"held_init":"原始物品初始化未验证","level_or_trans":"只允许1–9级、未转生",
+              "already_holds_item":"已持有四种交接物品之一","full":"背包已满","available":"可以领取"}
+    return f"{name} · {statuses[q.status]}\n原始新人委托发放条件；单机参考领取一件，不扣石币。"
