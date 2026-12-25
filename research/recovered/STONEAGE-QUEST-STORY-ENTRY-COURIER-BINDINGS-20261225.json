@@ -304,5 +304,190 @@
     "live_npc_binding": false,
     "raw_assets_published": false,
     "quest_complete": false
+  },
+  "npc_source_crosswalk": {
+    "source_blob": "a088b61a3212f7049e7793f587123ffb29bebad7",
+    "source_path": "research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json",
+    "source_scope": "MIXED25_COMMUNITY_PRESERVED_ARCHIVE_NOT_AUTHENTICATED_RETAIL_BUILD_OR_RUNNING_SERVER",
+    "matched_source_placements": 8,
+    "rows": [
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 0,
+        "block_sha256": "c5b99147781cf22988945a8f0d2f6dd588716db83c28bdb0f340e1b5b10c4967",
+        "floor": 1014,
+        "graphic": 16018,
+        "script": "sa60/newbie/worksell_1014.conf",
+        "script_sha256": "d5139cb534128f4c4eb5551cd0bd3d4660a09b54a81a48911440b8d68fcea69b",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          14,
+          20
+        ],
+        "live_binding_verified": false
+      },
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 1,
+        "block_sha256": "4503f4499ebaed5b0ed82e4abf09dcbbf6ddfa1a507db29de377e3cc1c03c932",
+        "floor": 1011,
+        "graphic": 16018,
+        "script": "sa60/newbie/worksell_1014.conf",
+        "script_sha256": "d5139cb534128f4c4eb5551cd0bd3d4660a09b54a81a48911440b8d68fcea69b",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          14,
+          20
+        ],
+        "live_binding_verified": false
+      },
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 2,
+        "block_sha256": "70ba232e4d88d1d4ae466ccf966d20b1d7d0a6df3138306797cab7be09977da3",
+        "floor": 2014,
+        "graphic": 16092,
+        "script": "sa60/newbie/worksell_2014.conf",
+        "script_sha256": "d9ad7e5f15a448238f9d7eec1339adee6cc8fbfb60525ab2f221d10d99d3f522",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          16,
+          16
+        ],
+        "live_binding_verified": false
+      },
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 3,
+        "block_sha256": "31d7e85474e9d118658b9bd4ea51d8c270f0378dbdb945bd394e5dcac81ef888",
+        "floor": 2011,
+        "graphic": 16092,
+        "script": "sa60/newbie/worksell_2014.conf",
+        "script_sha256": "d9ad7e5f15a448238f9d7eec1339adee6cc8fbfb60525ab2f221d10d99d3f522",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          16,
+          16
+        ],
+        "live_binding_verified": false
+      },
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 4,
+        "block_sha256": "9ae600db6d4fe72184aa6149eedbaa8b01b82bea502c0f684ae0da4af1b1ed47",
+        "floor": 3014,
+        "graphic": 16092,
+        "script": "sa60/newbie/worksell_3014.conf",
+        "script_sha256": "eda96a3d8ce3d02e6235edf2425746aa8ddec3ce64ac72fde8351abab64410a0",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          16,
+          16
+        ],
+        "live_binding_verified": false
+      },
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 5,
+        "block_sha256": "b122044c1e6b30d6b8e6f00d6e17c8958803890679619a852f5a5a69981d8831",
+        "floor": 3011,
+        "graphic": 16092,
+        "script": "sa60/newbie/worksell_3014.conf",
+        "script_sha256": "eda96a3d8ce3d02e6235edf2425746aa8ddec3ce64ac72fde8351abab64410a0",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          16,
+          16
+        ],
+        "live_binding_verified": false
+      },
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 6,
+        "block_sha256": "27c2005c980b94011fe4e37f1ecbd44d83f1f7b0f00018cd4143a572ddf50694",
+        "floor": 4014,
+        "graphic": 16018,
+        "script": "sa60/newbie/worksell_4014.conf",
+        "script_sha256": "6ac7689410fa7af8ca75a1a25997217214fa32cb3861f00ccb90ec98c3c8298e",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          19,
+          16
+        ],
+        "live_binding_verified": false
+      },
+      {
+        "create_path": "sa60/newbie/newbie2.create",
+        "ordinal": 7,
+        "block_sha256": "6b03017d590b94993565187e90b5358d240818fd1b43f3af565255701e5d9019",
+        "floor": 4011,
+        "graphic": 16018,
+        "script": "sa60/newbie/worksell_4014.conf",
+        "script_sha256": "6ac7689410fa7af8ca75a1a25997217214fa32cb3861f00ccb90ec98c3c8298e",
+        "template": "npcgen_warpman",
+        "template_candidates": [
+          [
+            "genout/npcgen.template",
+            11
+          ]
+        ],
+        "npc_index_borncenter": null,
+        "quest_source_borncenter": [
+          19,
+          16
+        ],
+        "live_binding_verified": false
+      }
+    ],
+    "coordinate_note": "NPC index int4 field is null; QUEST06 independently derived int2 field retained; no coordinate equality or runtime placement assertion."
   }
 }

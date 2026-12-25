@@ -34,6 +34,22 @@ class QuestEntry(unittest.TestCase):
         self.assertEqual(sum(len(r["source_stage_literals"]) for r in expected),12)
         self.assertEqual(idx["candidate_links"],hints["derived_candidate_script_pairs"])
         self.assertEqual(len(idx["candidate_links"]),4)
+        cross=idx["npc_source_crosswalk"]
+        raw=(ROOT/cross["source_path"]).read_bytes()
+        self.assertEqual(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),cross["source_blob"])
+        npc=json.loads(raw)
+        self.assertEqual(cross["source_scope"],npc["source_scope"])
+        self.assertEqual(npc["original_rar_sha256"],base["carrier"]["mixed25_preserved_original_RAR_sha256"])
+        expected_cross=[]
+        for script in expected:
+            for p in script["placements"]:
+                rows=[r for r in npc["create_rows"] if r[0]=="sa60/newbie/newbie2.create" and r[1]==p["create_ordinal"] and r[5]==p["floor"] and r[6]==p["graphic"] and any(ref[0]==script["script"] and ref[2]==script["sha256"] for ref in r[15])]
+                self.assertEqual(len(rows),1)
+                r=rows[0]
+                expected_cross.append(dict(create_path=r[0],ordinal=r[1],block_sha256=r[4],floor=r[5],graphic=r[6],script=script["script"],script_sha256=script["sha256"],template=r[11],template_candidates=r[13],npc_index_borncenter=r[8],quest_source_borncenter=p["borncenter"],live_binding_verified=False))
+        self.assertEqual(cross["rows"],expected_cross)
+        self.assertEqual(cross["matched_source_placements"],len(expected_cross))
+        self.assertEqual(len(expected_cross),8)
         # Same item literal is a candidate link, not an executed transaction.
         self.assertFalse(hints["summary"]["original_NPC_trigger_and_action_executed"])
         self.assertFalse(base["bounds"]["reward_gold_exp_or_item_loss_at_runtime_verified"])
