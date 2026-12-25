@@ -1,0 +1,537 @@
+{
+  "schema": "stoneage.quest.courier.accepted-acquisition-candidates.r1",
+  "accepted_head": "4178ee232370057d79e8f54cc6ac07da7dab11b9",
+  "run_id": 51764607664,
+  "job_id": 160027494366,
+  "result": {
+    "active_tables": [
+      "./data/enemy.txt",
+      "./data/enemybase.txt"
+    ],
+    "actual_acquisition_executed": false,
+    "combat_unlocked": false,
+    "enemy_drop_candidates": [],
+    "npc_files": 2205,
+    "npc_grant_or_shop_candidates": [
+      {
+        "field": "additem",
+        "item": 2622,
+        "line": 13,
+        "path": "genout/msg_1014_14_17",
+        "token_sha256": "0a0fa139b59686e943dc041a57e66494a5109d14af3832bb6254f81855c165c2"
+      },
+      {
+        "field": "additem",
+        "item": 2623,
+        "line": 13,
+        "path": "genout/msg_2014_15_16",
+        "token_sha256": "f44a9cd4370af8a372d37ccf8ec2e281e27f35994b78be972369007dec44610c"
+      },
+      {
+        "field": "additem",
+        "item": 2624,
+        "line": 13,
+        "path": "genout/msg_3014_14_16",
+        "token_sha256": "61377fa1342efd377fae0f7609e541945b53f422152e516d185b5f8d730b4c43"
+      },
+      {
+        "field": "additem",
+        "item": 2625,
+        "line": 13,
+        "path": "genout/msg_4014_17_19",
+        "token_sha256": "f6d0ec9f1545c6b99ff4179dfe8cf68c2c0eb134219e460a47d07f58eb957916"
+      }
+    ],
+    "numeric_mentions": [
+      {
+        "count": 1,
+        "field": "additem",
+        "item": 2622
+      },
+      {
+        "count": 3,
+        "field": "delitem",
+        "item": 2622
+      },
+      {
+        "count": 30,
+        "field": "free",
+        "item": 2622
+      },
+      {
+        "count": 1,
+        "field": "additem",
+        "item": 2623
+      },
+      {
+        "count": 3,
+        "field": "delitem",
+        "item": 2623
+      },
+      {
+        "count": 27,
+        "field": "free",
+        "item": 2623
+      },
+      {
+        "count": 1,
+        "field": "additem",
+        "item": 2624
+      },
+      {
+        "count": 3,
+        "field": "delitem",
+        "item": 2624
+      },
+      {
+        "count": 27,
+        "field": "free",
+        "item": 2624
+      },
+      {
+        "count": 1,
+        "field": "additem",
+        "item": 2625
+      },
+      {
+        "count": 3,
+        "field": "delitem",
+        "item": 2625
+      },
+      {
+        "count": 24,
+        "field": "free",
+        "item": 2625
+      },
+      {
+        "count": 3,
+        "field": "delitem",
+        "item": 4212
+      },
+      {
+        "count": 17,
+        "field": "free",
+        "item": 4212
+      },
+      {
+        "count": 3,
+        "field": "delitem",
+        "item": 4224
+      },
+      {
+        "count": 23,
+        "field": "free",
+        "item": 4224
+      },
+      {
+        "count": 4,
+        "field": "delitem",
+        "item": 12874
+      },
+      {
+        "count": 1,
+        "field": "event",
+        "item": 12874
+      },
+      {
+        "count": 20,
+        "field": "free",
+        "item": 12874
+      },
+      {
+        "count": 4,
+        "field": "delitem",
+        "item": 12879
+      },
+      {
+        "count": 1,
+        "field": "event",
+        "item": 12879
+      },
+      {
+        "count": 20,
+        "field": "free",
+        "item": 12879
+      }
+    ],
+    "pet_variant_candidates": [
+      {
+        "enemy": 15,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 160,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 161,
+        "level_max": 11,
+        "level_min": 9,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 163,
+        "level_max": 12,
+        "level_min": 10,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 164,
+        "level_max": 13,
+        "level_min": 11,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 347,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 398,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 399,
+        "level_max": 13,
+        "level_min": 10,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 400,
+        "level_max": 15,
+        "level_min": 12,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 401,
+        "level_max": 16,
+        "level_min": 14,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 659,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 720,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 863,
+        "level_max": 31,
+        "level_min": 28,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 936,
+        "level_max": 27,
+        "level_min": 25,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1019,
+        "level_max": 53,
+        "level_min": 51,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1020,
+        "level_max": 55,
+        "level_min": 53,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1021,
+        "level_max": 57,
+        "level_min": 55,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1062,
+        "level_max": 38,
+        "level_min": 36,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1264,
+        "level_max": 60,
+        "level_min": 57,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1265,
+        "level_max": 62,
+        "level_min": 59,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1266,
+        "level_max": 61,
+        "level_min": 57,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1315,
+        "level_max": 80,
+        "level_min": 60,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1421,
+        "level_max": 15,
+        "level_min": 15,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1430,
+        "level_max": 30,
+        "level_min": 25,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 2186,
+        "level_max": 110,
+        "level_min": 101,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 2678,
+        "level_max": 90,
+        "level_min": 80,
+        "table": "enemy.txt",
+        "template": 292
+      },
+      {
+        "enemy": 2688,
+        "level_max": 110,
+        "level_min": 100,
+        "table": "enemy.txt",
+        "template": 13
+      },
+      {
+        "enemy": 15,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 160,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 161,
+        "level_max": 11,
+        "level_min": 9,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 163,
+        "level_max": 12,
+        "level_min": 10,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 164,
+        "level_max": 13,
+        "level_min": 11,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 347,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 398,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 399,
+        "level_max": 13,
+        "level_min": 10,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 400,
+        "level_max": 15,
+        "level_min": 12,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 401,
+        "level_max": 16,
+        "level_min": 14,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 659,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 720,
+        "level_max": 1,
+        "level_min": 1,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 863,
+        "level_max": 31,
+        "level_min": 28,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 936,
+        "level_max": 27,
+        "level_min": 25,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1019,
+        "level_max": 53,
+        "level_min": 51,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1020,
+        "level_max": 55,
+        "level_min": 53,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1021,
+        "level_max": 57,
+        "level_min": 55,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1062,
+        "level_max": 38,
+        "level_min": 36,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1264,
+        "level_max": 60,
+        "level_min": 57,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1265,
+        "level_max": 62,
+        "level_min": 59,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1266,
+        "level_max": 61,
+        "level_min": 57,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1315,
+        "level_max": 80,
+        "level_min": 60,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1421,
+        "level_max": 15,
+        "level_min": 15,
+        "table": "enemy2.txt",
+        "template": 13
+      },
+      {
+        "enemy": 1430,
+        "level_max": 30,
+        "level_min": 25,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1536,
+        "level_max": 90,
+        "level_min": 80,
+        "table": "enemy2.txt",
+        "template": 292
+      },
+      {
+        "enemy": 1553,
+        "level_max": 110,
+        "level_min": 100,
+        "table": "enemy2.txt",
+        "template": 13
+      }
+    ],
+    "schema": "stoneage.quest.courier.acquisition-candidates.r1",
+    "shop_argument_files": 224,
+    "shop_expanded_candidates": [],
+    "source_text_published": false,
+    "transfer_files": 410,
+    "transfer_grant_candidates": []
+  }
+}

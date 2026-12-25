@@ -81,5 +81,6 @@ jobs:
           set -euo pipefail
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
-          test -n "$N"; test -n "$C"
-          python -m tools.stoneage_quest_courier_acquisition_probe --npc "$N" --setup "$C" --data "$(dirname "$N")"
+          E="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/gmsv.exe' -print -quit)"
+          test -n "$N"; test -n "$C"; test -n "$E"
+          python -m tools.stoneage_quest_courier_acquisition_probe --npc "$N" --setup "$C" --data "$(dirname "$N")" --exe "$E"
