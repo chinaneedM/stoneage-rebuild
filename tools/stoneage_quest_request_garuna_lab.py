@@ -105,12 +105,12 @@ def _at(snapshot, place):
     return replace(snapshot, session=replace(session, player_position=MapPosition(*place.position), player_state=player))
 
 
-def _images(name):
-    place, state, steps = _plan(name)
+def _images(profile, plan, paths):
+    place, state, steps = plan
     images = []
 
     def record():
-        snap = seq._fixture("garuna-" + name, state, tuple(enumerate(state.ids, 5)))
+        snap = seq._fixture(profile, state, tuple(enumerate(state.ids, 5)))
         images.append(encode(_at(snap, place)))
 
     record()
@@ -118,7 +118,7 @@ def _images(name):
         if isinstance(step, _Move):
             place = step.target
         else:
-            require(step.before == state and step.path == events.PATHS[place.site], "wrong actor or state")
+            require(step.before == state and step.path == paths[place.site], "wrong actor or state")
             state = step.after
         record()
     require(len(set(images)) == len(images), "ambiguous restart")
@@ -126,13 +126,21 @@ def _images(name):
 
 
 class _Trial:
+    """Only reviewed named plans may construct temporary trials."""
+    names = NAMES
+    paths = events.PATHS
+    family = "garuna"
+    plan = staticmethod(_plan)
+
     def __init__(self, name):
-        require(type(name) is str and name in NAMES, "unmeasured profile")
+        require(type(name) is str and name in self.names, "unmeasured profile")
         self.name = name
-        self.steps = _plan(name)[2]
-        self.images = _images(name)
+        self.profile = self.family + "-" + name
+        plan = self.plan(name)
+        self.steps = plan[2]
+        self.images = _images(self.profile, plan, self.paths)
         self._last = self.images[0]
-        self._dir = TemporaryDirectory(prefix="quest-garuna-")
+        self._dir = TemporaryDirectory(prefix="quest-" + self.family + "-")
         try:
             self.store = LocalFilesystemPersistenceStore(Path(self._dir.name))
             require(self.store.load(SLOT) is None, "occupied trial")
@@ -153,7 +161,7 @@ class _Trial:
         self.pending = None
         payload = self.store.load(SLOT)
         require(payload == self._last, "stale or foreign save")
-        self.snapshot = seq._decode("garuna-" + self.name, payload)
+        self.snapshot = seq._decode(self.profile, payload)
         self.index = self.images.index(payload)
 
     @property
@@ -167,7 +175,7 @@ class _Trial:
         payload = encode(draft)
         if not self.clean() or payload != self.images[self.index+1]:
             return False
-        restored = seq._decode("garuna-" + self.name, payload)
+        restored = seq._decode(self.profile, payload)
         try:
             self.store.save(SLOT, payload)
         except OSError:
@@ -194,6 +202,11 @@ class _Trial:
         self.pending = seq._Page(step, 0)
         return self.pending
 
+    def _draft(self, step, fault):
+        require(fault is None or (type(fault) is str and step.incoming
+                and fault in ("factory", "insert")), "wrong grant fault")
+        return seq._stage(self.snapshot, step, fault)
+
     def respond(self, path, token, button, *, fault=None):
         page, self.pending = self.pending, None
         if (page is None or page is not token or type(path) is not str or path != page.leg.path
@@ -205,9 +218,8 @@ class _Trial:
         if button != step.replies[i]:
             return "invalid_response"
         if i == step.commit_index:
-            require(self.next is step and (fault is None or (type(fault) is str and step.incoming
-                    and fault in ("factory", "insert"))), "wrong grant fault")
-            draft = seq._stage(self.snapshot, step, fault)
+            require(self.next is step, "wrong commit point")
+            draft = self._draft(step, fault)
             if fault:
                 # The recorded callback can debit or finish despite a lost
                 # grant. Only the complete expected post-image is publishable.
