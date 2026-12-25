@@ -18,6 +18,20 @@ class CourierReference(unittest.TestCase):
         rows=list(ready.values());rows[0]=dict(rows[0],x=rows[0]["x"]+1)
         with self.assertRaises(ValueError):match_visuals(rows,ready)
         with self.assertRaises(ValueError):match_visuals(list(ready.values())+[next(iter(ready.values()))],ready)
+    def test_existing_identical_readonly_warp_only(self):
+        from tools.stoneage_quest_courier_reference import existing_readonly_warp
+        ready,_=contract(INDEX);key,row=next(iter(ready.items()))
+        sections=[dict(marker=m,targets=[],source_has_money=False,
+                       fields=tuple({"FREE","AddGold","AddExps"}|({"DelItem"} if i in (4,5) else set())) if i>=4 else ("FREE",))
+                  for i,m in enumerate(["NOFREE"]+["TALKEVENT"+str(i) for i in range(1,7)])]
+        existing={**row,"indexed":True,"sections":sections}
+        pack=SimpleNamespace(warps={key:existing})
+        self.assertTrue(existing_readonly_warp(pack,key,row))
+        self.assertIs(pack.warps[key],existing)
+        pack.warps[key]={**existing,"level_route":{}}
+        with self.assertRaises(ValueError):existing_readonly_warp(pack,key,row)
+        pack.warps[key]=existing;pack.texts={key:{}}
+        with self.assertRaises(ValueError):existing_readonly_warp(pack,key,row)
     def test_interaction_visibility_and_read_only_text(self):
         ready,held=contract(INDEX);key,row=next(iter(ready.items()))
         pack=SimpleNamespace(quest_references=ready,source_present=lambda k:True)

@@ -1261,7 +1261,34 @@ class MapWorldDesktop:
         from tools.stoneage_quest_courier_reference import eligible,reference_text
         row=eligible(self.npc_visuals,key,self.session.player_position,self.npc_visible_keys)
         if row is None:return
-        messagebox.showinfo("新人委托 · 原始条件参考",reference_text(row),parent=self.root)
+        if not getattr(self.npc_visuals,"quest_runtime_enabled",False):
+            messagebox.showinfo("新人委托 · 原始条件参考",reference_text(row),parent=self.root)
+            self.canvas.focus_set()
+            return
+        from tools.stoneage_quest_courier_runtime import quote,accept,submit,describe
+        previous=self.session
+        q=quote(self.npc_visuals,key,previous,self.npc_visible_keys)
+        if q is None:
+            messagebox.showinfo("新人委托 · 单机参考","当前角色条件不满足或资料未确认。30级及已转生状态不开放。",parent=self.root)
+            self.canvas.focus_set()
+            return
+        if q.status not in ("available","ready"):
+            messagebox.showinfo("新人委托 · 单机参考",describe(q),parent=self.root)
+            self.canvas.focus_set()
+            return
+        action=accept if q.status=="available" else submit
+        title="接取新人委托" if q.status=="available" else "交付新人委托"
+        confirmed=messagebox.askyesno(title,describe(q)+"\n\n是否确认？",parent=self.root,default="no")
+        if self.session is not previous or not self.ready:return
+        try:
+            updated,reason=action(self.npc_visuals,key,previous,self.npc_visible_keys,confirmed=confirmed,expected=q)
+        except (ValueError,TypeError,KeyError) as exc:
+            self.status.set(self._position_label()+" | 任务未改变："+str(exc));return
+        if updated is not previous:
+            self.session=updated;self.dirty=True
+            self.summary.set(session_summary(updated))
+            message="已接取" if reason=="accepted" else f"已完成，获得 {q.gold} 石币"
+            self.status.set(self._position_label()+" | "+message+"（尚未存档）")
         self.canvas.focus_set()
 
     def _talk_original_visual(self,key):

@@ -172,7 +172,7 @@ class NpcVisualPack:
             if tuple(row["key"]) in getattr(self,"exchanges",{}):
                 from tools.stoneage_character_npc_exchange_reference import exchange_tag
                 tags+=(exchange_tag(row["key"]),)
-            if tuple(row["key"]) in getattr(self,"warps",{}):
+            if tuple(row["key"]) in getattr(self,"warps",{}) and tuple(row["key"]) not in getattr(self,"quest_references",{}):
                 from tools.stoneage_character_npc_warp_reference import warp_tag
                 tags+=(warp_tag(row["key"]),)
             if tuple(row["key"]) in getattr(self,"services",{}):
