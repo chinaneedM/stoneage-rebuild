@@ -1,0 +1,206 @@
+"""Exact recovered25 PE, bounded original condition function probe.
+
+The old selector's already accepted call site is only a harness for the original
+PassCheck; it is NOT proof of NEWWARPMAN's actual branch priority/callback.
+Synthetic level and inventory fields; unknown actor fields and calls stop
+rather than being assigned invented semantics. No action or window executed.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256,sha1
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+
+from tools.stoneage_map_world_10202_predicate import PREDICATES, inventory
+from tools.stoneage_map_world_original_117_fee_probe import EXE_BYTES,EXE_EXPECTED_SHA,parse_disassembly
+from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
+from tools.stoneage_recovered25_shop_price_binary_screen import locate_literals
+
+ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
+SOURCE="STONEAGE-QUEST06-FOUR-VILLAGE-MAMMOTH-COURIER-SOURCE-R1.json"
+SOURCE_BLOB="4590822c125c070a443fd710ce87a2c3a0854d72"
+NPC,PERSON,FD=17,29,31
+START,RETURN=0x4a5576,0x4a55b7
+SCRATCH=0x20000000
+FRAME=SCRATCH+65536
+STACK=FRAME-0x5000
+BUF=FRAME-0x3018
+MARKERS=("NOFREE",)+tuple("TALKEVENT"+str(n) for n in range(1,7))
+
+def require(ok,why):
+    if not ok:raise ValueError(why)
+
+def extract_free(raw):
+    """Use only actual private FREE tokens; no original dialogue returned."""
+    result={};current=None
+    for line in raw.decode("cp950","strict").splitlines():
+        for token in line.split("|"):
+            token=token.strip()
+            if not token or token.startswith(("#","//",";")):continue
+            marker=token.rstrip(":").strip()
+            if marker in MARKERS:
+                require(current is None and marker not in result,"unexpected marker")
+                current=marker
+            elif marker=="OVER":
+                require(current in result,"section missing FREE");current=None
+            elif current and token.startswith("FREE:"):
+                require(current not in result,"duplicate FREE")
+                result[current]=token.partition(":")[2].strip().encode("ascii","strict")
+    require(current is None and tuple(result)==MARKERS,"source FREE extent")
+    return result
+
+def source_rows(npc_dir):
+    raw=(ROOT/SOURCE).read_bytes()
+    require(sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==SOURCE_BLOB,"source receipt changed")
+    root=Path(npc_dir).resolve();out=[]
+    for row in json.loads(raw)["source_village_scripts"]:
+        p=(root/row["original_source_script_file"]).resolve()
+        require(p.is_relative_to(root),"private root escape")
+        data=p.read_bytes();require(sha256(data).hexdigest()==row["original_source_script_sha256"],"private script changed")
+        out.append((row,extract_free(data)))
+    require(len(out)==4,"exact four script extent")
+    return out
+
+def compiled_scope(raw,functions):
+    """Bounded symbol/literal inventory to locate the actual new selector and action path."""
+    base,pieces=sections(raw)
+    literals=locate_literals(raw,base,pieces,keys=(b"NEWWARPMAN",b"TALKEVENT",b"TRANS",b"PET",b"DelItem",b"AddGold",b"AddExps",b"DelPet"))
+    scopes=[]
+    for f in functions:
+        name=f["symbol"]
+        if not re.search(r"warpman|NPC_Action.*(?:Check|Item|Gold|Exp|Pet)|Action_RunDoEventAction",name,re.I):continue
+        ins=f["instructions"]
+        if not ins:continue
+        refs=Counter();calls=Counter()
+        for _,op in ins:
+            operands={int(x,16) for x in re.findall(r"(?<![0-9a-fA-F])0x([0-9a-fA-F]+)(?![0-9a-fA-F])",op)}
+            for key,hits in literals.items():
+                if operands&{v["va"] for v in hits}:refs[key]+=1
+            m=re.fullmatch(r"call\s+[0-9a-f]+\s+<([^>]+)>",op,re.I)
+            if m and re.search(r"Action|Gold|Exp|Item|Pet|getInt|setInt|GetStrFromStr|WarpMan",m[1],re.I):calls[m[1]]+=1
+        scopes.append(dict(symbol=name,entry=f["va"],instructions=len(ins),sha256=sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest(),literal_references=dict(refs),calls=dict(calls)))
+    require(0<len(scopes)<=100,"unexpected compiled scope")
+    return dict(literal_counts={k:len(v) for k,v in literals.items()},functions=scopes)
+
+def replay(raw,functions,cases):
+    from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_PROT_READ,UC_PROT_EXEC,UC_PROT_WRITE
+    from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EDX,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP
+    # Reuse the exact previous function identity and caller boundary proof.
+    inventory(functions)
+    base,pieces=sections(raw);cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+    size=max(rva+length for _,rva,length,_,_ in pieces)
+    cpu.mem_map(base,(size+4095)&~4095,UC_PROT_READ|UC_PROT_EXEC)
+    for _,rva,length,offset,_ in pieces:
+        if length:cpu.mem_write(base+rva,raw[offset:offset+length])
+    cpu.mem_map(SCRATCH,0x11000,UC_PROT_READ|UC_PROT_WRITE)
+    saved=cpu.context_save();state={}
+    names={f["va"]:f["symbol"] for f in functions}
+    # No generic native function execution: only prior predicates, plus
+    # specifically named condition functions. Unknown calls stop at boundary.
+    predicate_names=set(PREDICATES)|{f["symbol"] for f in functions if re.fullmatch(r"_NPC_Action(?:Trans|Pet|Rebirth)Check",f["symbol"],re.I)}
+    allowed={pc for fn in functions if fn["symbol"] in predicate_names or fn["symbol"]=="_NPC_WarpMan_selectWindow" for pc,_ in fn["instructions"]}
+    def string(p):
+        require(base<=p<base+size or SCRATCH<=p<FRAME,"unexpected string pointer")
+        n=min(2048,(base+size if p<SCRATCH else FRAME)-p)
+        data=bytes(cpu.mem_read(p,n));require(b"\0" in data,"unbounded string")
+        return data.partition(b"\0")[0]
+    def copy(p,value,capacity):
+        require(SCRATCH<=p<FRAME and len(value)<capacity and p+len(value)<FRAME,"unexpected buffer")
+        cpu.mem_write(p,value+b"\0")
+    def stop(reason):
+        state["boundary"]=reason;cpu.emu_stop()
+    def visit(uc,pc,_size,_user):
+        if pc==RETURN:
+            state["passed"]=uc.reg_read(UC_X86_REG_EAX);stop("PREDICATE_RETURN");return
+        if pc in allowed:return
+        sp=uc.reg_read(UC_X86_REG_ESP)
+        ret,a,b,c,d,e,f,g=struct.unpack("<8I",uc.mem_read(sp,32))
+        require(ret in allowed,"unexpected caller boundary")
+        name=names.get(pc,"UNKNOWN")
+        if name=="_NPC_Util_GetStrFromStrWithDelim":
+            key=string(b).lower()
+            if a!=BUF or key!=b"free":stop("UNSUPPORTED_SELECTOR_FIELD");return
+            copy(c,state["free"],d);result=c
+        elif name=="_getStringFromIndexWithDelim_body":
+            delimiter=string(b)
+            if delimiter not in (b",",b"&",b"=",b">",b"<",b"-",b"*",b"^",b"!") or not 1<=c<=3:
+                stop("UNSUPPORTED_TOKEN_PRIMITIVE");return
+            parts=string(a).split(delimiter);part=parts[c-1] if c<=len(parts) else None
+            copy(d,part or b"",e);result=int(part is not None)
+        elif name in ("_strstr","_strchr"):
+            offset=string(a).find(string(b) if name=="_strstr" else bytes([b]))
+            result=0 if offset<0 else a+offset
+        elif name=="_strcmp":
+            left,right=string(a),string(b);result=int(left>right)-int(left<right)
+        elif name=="_atoi":
+            value=string(a)
+            if re.fullmatch(rb"[+-]?[0-9]+",value) is None:stop("UNSUPPORTED_ATOI");return
+            result=int(value)
+        elif name=="_strcpy":
+            copy(a,string(b),2048);result=a
+        elif name=="_CHAR_getInt":
+            require(a==PERSON,"unexpected actor identity")
+            state["actor_fields"].append(b)
+            if b not in (4,8):stop("UNKNOWN_ACTOR_FIELD:"+str(b));return
+            result=state["level"] if b==8 else state["floor"]
+        elif name=="__CHAR_getItemIndex":
+            require(c==PERSON and d<128,"unexpected inventory slot")
+            state["slots"].append(d);result=1000+d if d in state["items"] else -1
+        elif name=="__ITEM_CHECKINDEX":
+            require(c==0xffffffff or c-1000 in state["items"],"unexpected item handle")
+            result=int(c!=0xffffffff)
+        elif name=="__ITEM_getInt":
+            require(c-1000 in state["items"] and d==0,"unexpected item read")
+            result=state["items"][c-1000]
+        else:
+            stop("UNSUPPORTED_CALL:"+name);return
+        uc.reg_write(UC_X86_REG_EAX,result&0xffffffff)
+        uc.reg_write(UC_X86_REG_ESP,sp+4);uc.reg_write(UC_X86_REG_EIP,ret)
+    cpu.hook_add(UC_HOOK_CODE,visit)
+    outcomes=[]
+    for label,expr,level,items,floor in cases:
+        cpu.context_restore(saved);cpu.mem_write(SCRATCH,bytes(0x11000))
+        cpu.mem_write(FRAME-0x3aa4,struct.pack("<I",NPC));cpu.mem_write(FRAME-0x3ab0,struct.pack("<I",FD))
+        copy(BUF,b"FREE:"+expr+b"|MONEY:-1|",0x3000)
+        for reg,value in ((UC_X86_REG_EDX,0x400),(UC_X86_REG_EDI,PERSON),(UC_X86_REG_EBP,FRAME),(UC_X86_REG_ESP,STACK)):
+            cpu.reg_write(reg,value)
+        state.clear();state.update(free=expr,level=level,items=items,floor=floor,actor_fields=[],slots=[])
+        cpu.emu_start(START,0,count=50000)
+        require("boundary" in state,"predicate did not terminate")
+        if state["boundary"]=="PREDICATE_RETURN":require(state["passed"] in (0,1),"invalid original predicate return")
+        outcomes.append(dict(label=label,boundary=state["boundary"],passed=state.get("passed"),actor_fields=sorted(set(state["actor_fields"])),slot_count=len(state["slots"])))
+    return outcomes
+
+def audit(exe,npc):
+    raw=Path(exe).read_bytes()
+    require((len(raw),sha256(raw).hexdigest())==(EXE_BYTES,EXE_EXPECTED_SHA),"exact original PE required")
+    functions=parse_disassembly(subprocess.check_output(["objdump","-d","-Mintel","--no-show-raw-insn",str(exe)],text=True,errors="replace",timeout=60))
+    static=compiled_scope(raw,functions)
+    # Known LV control before any courier-specific interpretation.
+    controls=[("LV_POSITIVE",b"LV>29",30,{},10202),("LV_NEGATIVE",b"LV>29",29,{},10202)]
+    observed=replay(raw,functions,controls)
+    require([(x["boundary"],x["passed"]) for x in observed]==[("PREDICATE_RETURN",1),("PREDICATE_RETURN",0)],"original predicate controls failed")
+    cases=[]
+    for i,(row,free) in enumerate(source_rows(npc)):
+        floor=row["linked_CREATE_floor_ids"][0]
+        for stage in row["source_quest_stages"]:
+            n=stage["talkevent"];lo,hi=stage["source_level_literal_range"]
+            item=stage.get("source_required_ITEM");bag={9:item} if item is not None else {}
+            expr=free["TALKEVENT"+str(n)]
+            for level in range(lo,hi+1):
+                cases.append((f"S{i+1}:E{n}:L{level}",expr,level,bag,floor))
+    require(len(cases)==116,"native fixture extent")
+    outcomes=replay(raw,functions,cases)
+    summary=Counter((x["boundary"],x["passed"]) for x in outcomes)
+    return dict(schema="stoneage.quest.courier.native-predicate-boundary.r1",compiled_scope=static,controls=observed,
+                fixtures=len(outcomes),boundary_counts=[dict(boundary=k[0],passed=k[1],count=v) for k,v in sorted(summary.items(),key=lambda x:str(x[0]))],
+                actor_fields=sorted({f for x in outcomes for f in x["actor_fields"]}),
+                examples=[next(x for x in outcomes if (x["boundary"],x["passed"])==k) for k in summary],
+                actual_new_warpman_selector=False,pet_semantics_verified=False,actions_executed=False,save_modified=False,original_source_published=False)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--exe",type=Path,required=True);p.add_argument("--npc-dir",type=Path,required=True)
+    a=p.parse_args();print(json.dumps(audit(a.exe,a.npc_dir),sort_keys=True))
