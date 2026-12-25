@@ -185,6 +185,20 @@ def frozen_migration_selftest(receipt):
 
 
 def main():
+    if sys.argv[1:2]==["--install-npc-complete"]:
+        from tools.stoneage_map_world_npc_complete_install import main as install_complete
+        return install_complete(sys.argv[2:])
+    if sys.argv[1:2]==["--npc-full-joint-runtime-selftest"]:
+        if not getattr(sys,"frozen",False):raise ValueError("frozen application required")
+        from tools.stoneage_character_npc_unified_reference import main as joint
+        from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding
+        import faulthandler
+        faulthandler.enable()
+        print("NPC_JOINT: frozen entry",flush=True)
+        del sys.argv[1]
+        with portable_png_encoding():
+            joint()
+        return 0
     if sys.argv[1:2]==["--npc-full-desktop-selftest"]:
         if len(sys.argv)!=3:raise ValueError("receipt path required")
         from tools.stoneage_map_world_npc_full_desktop import frozen_selftest as check

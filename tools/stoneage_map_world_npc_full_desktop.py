@@ -14,6 +14,10 @@ from tools.stoneage_character_npc_visual_layer import require
 
 ROOT=Path(__file__).resolve().parents[1]
 PINS={
+    "research/recovered/STONEAGE-MAP-WORLD-10202-CONDITIONS-CI-20261222.json":(10500,"8f77e1cb19b485c0a4eec42fa85ac8503bf58ff9"),
+    "research/recovered/STONEAGE-MAP-WORLD-10202-RESPONSE-CI-20261222.json":(6323,"2758fb6a5877b9b1a2078755bb64ae51bd452cf4"),
+    "research/recovered/STONEAGE-MAP-WORLD-10202-RECHECK-CI-20261222.json":(12125,"fe7274ce130d68800ef4da2c7a27bbb4db697580"),
+    "research/recovered/STONEAGE-CHARACTER-NPC-WALK-OBJECT-FLAG-REPLAY-CI-20261223.json":(873,"152680559502c0539c3b39757ab9f27d7393bca2"),
     "research/recovered/STONEAGE-CHARACTER-NPC-FIXED-GAP-CI-20261223.json":(24461,"858984adefb2f066a4adb958f1c6dfd89cb89df5"),
     "research/recovered/STONEAGE-CHARACTER-NPC-FIXED-ROLE-CANDIDATE-CI-20261223.json":(6954,"a5488108993c13a2ab3a804248b2d490e603230e"),
     "research/recovered/STONEAGE-CHARACTER-NPC-GENERATION-INTERACTIONS-CI-20261223.json":(41146,"1cda642e8413ed5d3b0b7a635514aa1827e26ab9"),
@@ -77,6 +81,9 @@ def frozen_selftest(receipt):
     import capstone,unicorn
     require(getattr(sys,"frozen",False),"frozen application required")
     paths=metadata_files();require(save_selftest(),"save isolation")
+    from tools.stoneage_map_world_10202_predicate import accepted_cases,accepted_replies,accepted_changes
+    from tools.stoneage_character_npc_additive_unified_visual import verify_evidence
+    require(all((accepted_cases(),accepted_replies(),accepted_changes(),verify_evidence())),"runtime predicate and collision evidence")
     # Instantiate the two native libraries, but do not execute a client.
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32
