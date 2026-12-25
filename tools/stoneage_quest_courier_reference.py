@@ -81,6 +81,28 @@ def match_visuals(rows,ready):
     require(set(live)==set(ready),"four exact existing courier seed visuals required")
     return live
 
+def existing_readonly_warp(pack,k,row):
+    """Allow only the identical existing indexed, non-executable seven-section reference.
+
+    Keep the old row intact. The opt-in quest tag has exclusive click routing.
+    """
+    require(not any(k in getattr(pack,field,{}) for field in ("texts","shops","exchanges","services","enemies")),
+            "existing non-warp interaction collision")
+    existing=getattr(pack,"warps",{}).get(k)
+    if existing is None:return False
+    require(all(existing.get(f)==row[f] for f in ("floor","x","y","graphic","role")) and
+            existing.get("indexed") is True and
+            not any(f in existing for f in ("paid_return_site","level_route","multiplier_route","wallet117_reference","held_simple_literal")),
+            "existing warp is not identical read-only source")
+    sections=existing.get("sections",())
+    require([s["marker"] for s in sections]==["NOFREE"]+["TALKEVENT"+str(i) for i in range(1,7)] and
+            all(not s["targets"] and s["source_has_money"] is False for s in sections),
+            "existing warp has executable or mismatched source segments")
+    for s in sections[4:]:
+        expected={"FREE","AddGold","AddExps"}|({"DelItem"} if s["marker"]!="TALKEVENT6" else set())
+        require(set(s["fields"])==expected,"existing warp reward field drift")
+    return True
+
 def bind(pack,npc_dir,index_path):
     ready,held=contract(index_path)
     live=match_visuals(pack.rows,ready)
@@ -91,13 +113,13 @@ def bind(pack,npc_dir,index_path):
         raw=path.read_bytes()
         require(digest(raw)==sha,"courier private source SHA mismatch")
         return raw
+    reused_readonly=0
     for k,row in live.items():
         private_file(k[0],row["create_sha256"])
         private_file(row["script"],row["script_sha256"]).decode("cp950","strict")
-        require(not any(k in getattr(pack,field,{}) for field in ("texts","shops","exchanges","warps","services","enemies")),
-                "existing interaction collision; do not replace")
+        reused_readonly+=int(existing_readonly_warp(pack,k,row))
     pack.quest_references=live
-    return {"reference_count":len(live),"held_overlap_count":len(held),"quest_execution_enabled":False}
+    return {"reference_count":len(live),"held_overlap_count":len(held),"reused_readonly_warp_count":reused_readonly,"quest_execution_enabled":False}
 
 def tag(key):
     return "npc_quest_courier_"+hashlib.sha256(json.dumps(list(key),separators=(",",":")).encode()).hexdigest()[:32]
