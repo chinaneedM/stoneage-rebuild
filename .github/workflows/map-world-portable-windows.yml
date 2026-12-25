@@ -277,6 +277,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Content $receipt
           if (-not (Test-Path "dist/StoneAgeMap/StartNPCFull.cmd")) { exit 1 }
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-frozen-joint-runtime-20261225'
+        with:
+          name: npc-complete-reference-derived-inputs
+          run-id: 51743747466
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/npc-joint-derived
+      - name: Actual frozen Windows full NPC joint reference replay
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-frozen-joint-runtime-20261225'
+        run: python -m tools.stoneage_map_world_portable_npc_joint_ci
       # The existing release push retains its full replay before any upload.
       # Other PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay
