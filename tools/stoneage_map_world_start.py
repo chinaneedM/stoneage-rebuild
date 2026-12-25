@@ -267,6 +267,7 @@ def main():
     p.add_argument("--npc-random-reference-palette",type=Path)
     p.add_argument("--npc-live-reference",action="store_true",help="bind original visual references to exact existing live objects; requires private pack")
     p.add_argument("--npc-fixed-reference",action="store_true",help="add 374 qualified fixed references; independent NPC save directory")
+    p.add_argument("--quest-reference",type=Path,help="opt-in exact courier source index; checkout reference only, no quest mutations")
     p.add_argument("--npc-shop-itemset",type=Path,help="exact private original configured itemset.txt")
     p.add_argument("--npc-shop-catalogue",type=Path,help="exact accepted derived activity catalogue JSON")
     p.add_argument("--npc-enemy-data",type=Path,help="private directory containing four exact original enemy tables")
@@ -355,6 +356,11 @@ def main():
                                 attach_raw8(facade,npc_visuals,a.npc_dir,a.server_map_root,a.client_dat_dir,materials)
                                 from tools.stoneage_character_npc_residual_shared_combined_reference import attach_residual_shared
                                 attach_residual_shared(facade,npc_visuals,a.npc_dir,a.server_map_root)
+        if getattr(a,"quest_reference",None) is not None:
+            if npc_visuals is None or not a.npc_fixed_reference or a.npc_dir is None:
+                raise ValueError("courier reference requires unified private NPC source")
+            from tools.stoneage_quest_courier_reference import bind as bind_quest_reference
+            bind_quest_reference(npc_visuals,a.npc_dir,a.quest_reference)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
