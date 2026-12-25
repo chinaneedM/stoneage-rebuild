@@ -185,6 +185,15 @@ def frozen_migration_selftest(receipt):
 
 
 def main():
+    if sys.argv[1:2]==["--npc-full-desktop-selftest"]:
+        if len(sys.argv)!=3:raise ValueError("receipt path required")
+        from tools.stoneage_map_world_npc_full_desktop import frozen_selftest as check
+        check(sys.argv[2]);return 0
+    if sys.argv[1:2]==["--start-npc-full"]:
+        if len(sys.argv)!=2:raise ValueError("fixed owner-local entry")
+        from tools.stoneage_map_world_npc_reference_materials import full_start_args
+        sys.argv[1:]=full_start_args(default_bundle())
+        return launch()
     if sys.argv[1:2]==["--install-npc-reference-materials"]:
         from tools.stoneage_map_world_npc_reference_materials import main as install_materials
         return install_materials(sys.argv[2:])
