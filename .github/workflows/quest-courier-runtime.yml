@@ -12,6 +12,9 @@ on:
       - 'tests/test_stoneage_quest_exchange.py'
       - 'tests/test_stoneage_quest_exchange_*.py'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-BOUNDARIES-*.json'
+      - 'research/recovered/STONEAGE-QUEST-EXCHANGE-WINDOWS-*.json'
+      - 'research/recovered/STONEAGE-25-ITEMSET-SCHEMA-R1.txt'
+      - 'research/recovered/item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-02-R1.json'
       - 'tools/stoneage_exchangeman_*_model.py'
       - 'tools/stoneage_character_npc_exchange_reference.py'
       - 'tools/stoneage_quest32_module_audit.py'
@@ -38,7 +41,9 @@ jobs:
           python -m unittest tests.test_stoneage_quest_courier_runtime tests.test_stoneage_quest_courier_grant \
             tests.test_stoneage_exchangeman_condition_model tests.test_stoneage_exchangeman_mutation_model \
             tests.test_stoneage_quest_exchange tests.test_stoneage_quest_exchange_comparison \
-            tests.test_stoneage_quest_exchange_inputs tests.test_stoneage_quest_exchange_probe
+            tests.test_stoneage_quest_exchange_inputs tests.test_stoneage_quest_exchange_probe \
+            tests.test_stoneage_quest_exchange_initialization tests.test_stoneage_quest_exchange_factory_probe \
+            tests.test_stoneage_quest_exchange_window
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit

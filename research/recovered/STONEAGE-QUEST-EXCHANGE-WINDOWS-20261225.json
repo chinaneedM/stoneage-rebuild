@@ -1,0 +1,2669 @@
+{
+ "base_counts": {
+  "accepted": 286,
+  "ack_only": 130,
+  "checks": 11725,
+  "cleared": 165,
+  "declines": 299,
+  "dialogues": 429,
+  "grant_zero": 40,
+  "insert_controls": 143,
+  "inserted": 276,
+  "no_accept": 13,
+  "partial": 6,
+  "requested": 316,
+  "reverse_controls": 6,
+  "selector_only": 43,
+  "with_clear": 18
+ },
+ "choice_pair": [
+  "zero_based_ordinal_or_minus_one",
+  "one_based_branch_or_minus_one"
+ ],
+ "choices": [
+  "initial",
+  "first_response",
+  "last_response"
+ ],
+ "controls": {
+  "08-0-higher-first": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2472,
+     2472
+    ],
+    [
+     19
+    ],
+    [
+     2002
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-0-higher-last": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2472,
+     2472
+    ],
+    [
+     19
+    ],
+    [
+     2002
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-0-lower-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     2472,
+     2472
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-0-lower-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     2472,
+     2472
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-0-message-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "08-0-message-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "08-0-none-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 2,
+   "outcome": "no_accept"
+  },
+  "08-0-none-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 1,
+   "outcome": "no_accept"
+  },
+  "08-0-same_section-first": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     2472,
+     2472
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-0-same_section-last": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     2472,
+     2472
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-1-higher-first": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2473,
+     2473
+    ],
+    [
+     19
+    ],
+    [
+     2002
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-1-higher-last": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2473,
+     2473
+    ],
+    [
+     19
+    ],
+    [
+     2002
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-1-lower-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     2473,
+     2473
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-1-lower-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     2473,
+     2473
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-1-message-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "08-1-message-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "08-1-none-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 2,
+   "outcome": "no_accept"
+  },
+  "08-1-none-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 1,
+   "outcome": "no_accept"
+  },
+  "08-1-same_section-first": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     2473,
+     2473
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-1-same_section-last": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     2473,
+     2473
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-2-higher-first": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2474,
+     2474
+    ],
+    [
+     19
+    ],
+    [
+     2002
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-2-higher-last": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2474,
+     2474
+    ],
+    [
+     19
+    ],
+    [
+     2002
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-2-lower-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2474,
+     2474
+    ],
+    [
+     13,
+     14
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-2-lower-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2474,
+     2474
+    ],
+    [
+     13,
+     14
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-2-message-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "08-2-message-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "08-2-none-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 2,
+   "outcome": "no_accept"
+  },
+  "08-2-none-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 1,
+   "outcome": "no_accept"
+  },
+  "08-2-same_section-first": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2474,
+     2474
+    ],
+    [
+     15,
+     16
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "08-2-same_section-last": {
+   "choices": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2474,
+     2474
+    ],
+    [
+     15,
+     16
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "17-0-none-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 2,
+   "outcome": "no_accept"
+  },
+  "17-0-none-last": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 1,
+   "outcome": "no_accept"
+  },
+  "17-0-pair-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2592
+    ],
+    [
+     8
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "17-0-pair-last": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2592
+    ],
+    [
+     8
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "17-0-single_kind-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2592
+    ],
+    [
+     9
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "17-0-single_kind-last": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2592
+    ],
+    [
+     9
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "17-1-none-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 2,
+   "outcome": "no_accept"
+  },
+  "17-1-none-last": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 1,
+   "outcome": "no_accept"
+  },
+  "17-1-pair-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "17-1-pair-last": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "17-1-single_kind-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2592
+    ],
+    [
+     9
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "17-1-single_kind-last": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "effects": [
+    [],
+    [
+     2592
+    ],
+    [
+     9
+    ],
+    [],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "17-2-none-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    null,
+    null
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "ack_only"
+  },
+  "17-2-pair-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    null,
+    null
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "ack_only"
+  },
+  "17-2-single_kind-first": {
+   "choices": [
+    [
+     6,
+     1
+    ],
+    null,
+    null
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "ack_only"
+  },
+  "28-0-empty-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "28-0-empty-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "28-0-extra-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "28-0-extra-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    [
+     2449
+    ],
+    [
+     5
+    ],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    1,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "28-0-factory": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    [
+     2449
+    ],
+    [],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "28-0-insert": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "effects": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    [
+     2449
+    ],
+    [],
+    [
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     2001
+    ],
+    0,
+    1
+   ],
+   "empty_flag_checks": 0,
+   "outcome": "accepted"
+  },
+  "28-0-short-first": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  },
+  "28-0-short-last": {
+   "choices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "effects": null,
+   "empty_flag_checks": 0,
+   "outcome": "no_accept"
+  }
+ },
+ "effects": [
+  "cleared",
+  "requested",
+  "inserted",
+  "retired",
+  "add_return",
+  "accept_return"
+ ],
+ "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+ "factory": {
+  "actor_inventory": false,
+  "controls": [
+   [
+    [
+     null,
+     null
+    ],
+    [
+     2446,
+     [
+      2446,
+      1,
+      0
+     ],
+     [
+      [
+       [
+        2446,
+        1,
+        0
+       ],
+       [
+        2446,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        2446,
+        1,
+        0
+       ],
+       [
+        2446,
+        1,
+        0
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    [
+     0,
+     null
+    ],
+    [
+     2446,
+     [
+      2446,
+      0,
+      0
+     ],
+     [
+      [
+       [
+        2446,
+        0,
+        0
+       ],
+       [
+        2446,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        2446,
+        0,
+        0
+       ],
+       [
+        2446,
+        0,
+        0
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    [
+     7,
+     null
+    ],
+    [
+     2446,
+     [
+      2446,
+      7,
+      0
+     ],
+     [
+      [
+       [
+        2446,
+        7,
+        0
+       ],
+       [
+        2446,
+        7,
+        0
+       ]
+      ],
+      [
+       [
+        2446,
+        7,
+        0
+       ],
+       [
+        2446,
+        7,
+        0
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    [
+     null,
+     1
+    ],
+    [
+     2446,
+     [
+      2446,
+      1,
+      1
+     ],
+     [
+      [
+       [
+        2446,
+        1,
+        1
+       ],
+       [
+        2446,
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        2446,
+        1,
+        1
+       ],
+       [
+        2446,
+        1,
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    [
+     7,
+     1
+    ],
+    [
+     2446,
+     [
+      2446,
+      7,
+      1
+     ],
+     [
+      [
+       [
+        2446,
+        7,
+        1
+       ],
+       [
+        2446,
+        7,
+        1
+       ]
+      ],
+      [
+       [
+        2446,
+        7,
+        1
+       ],
+       [
+        2446,
+        7,
+        1
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "controls_columns_one_based": [
+   25,
+   26
+  ],
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "fields": [
+   0,
+   8,
+   9
+  ],
+  "full_table_loaded": false,
+  "isolated_array": true,
+  "item_callbacks_bound": false,
+  "itemset_sha256": "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688",
+  "legal_stack_limit_verified": false,
+  "originals": [
+   [
+    2446,
+    [
+     2446,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2446,
+       1,
+       0
+      ],
+      [
+       2446,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2446,
+       1,
+       0
+      ],
+      [
+       2446,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2449,
+    [
+     2449,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2449,
+       1,
+       0
+      ],
+      [
+       2449,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2449,
+       1,
+       0
+      ],
+      [
+       2449,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2469,
+    [
+     2469,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2469,
+       1,
+       0
+      ],
+      [
+       2469,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2469,
+       1,
+       0
+      ],
+      [
+       2469,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2470,
+    [
+     2470,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2470,
+       1,
+       0
+      ],
+      [
+       2470,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2470,
+       1,
+       0
+      ],
+      [
+       2470,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2471,
+    [
+     2471,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2471,
+       1,
+       0
+      ],
+      [
+       2471,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2471,
+       1,
+       0
+      ],
+      [
+       2471,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2472,
+    [
+     2472,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2472,
+       1,
+       0
+      ],
+      [
+       2472,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2472,
+       1,
+       0
+      ],
+      [
+       2472,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2473,
+    [
+     2473,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2473,
+       1,
+       0
+      ],
+      [
+       2473,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2473,
+       1,
+       0
+      ],
+      [
+       2473,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2474,
+    [
+     2474,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2474,
+       1,
+       0
+      ],
+      [
+       2474,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2474,
+       1,
+       0
+      ],
+      [
+       2474,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2590,
+    [
+     2590,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2590,
+       1,
+       0
+      ],
+      [
+       2590,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2590,
+       1,
+       0
+      ],
+      [
+       2590,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2591,
+    [
+     2591,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2591,
+       1,
+       0
+      ],
+      [
+       2591,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2591,
+       1,
+       0
+      ],
+      [
+       2591,
+       1,
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    2592,
+    [
+     2592,
+     1,
+     0
+    ],
+    [
+     [
+      [
+       2592,
+       1,
+       0
+      ],
+      [
+       2592,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2592,
+       1,
+       0
+      ],
+      [
+       2592,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  ],
+  "previous_blob": "a6ff4eac7a46b3353953d50b690956581073e43a",
+  "random_stubs": [
+   0,
+   32767
+  ],
+  "row": [
+   "id",
+   "table",
+   "trials"
+  ],
+  "schema": "stoneage.quest.exchange.initialization.r1",
+  "trial": [
+   "before_registration",
+   "registered_readback"
+  ]
+ },
+ "limits": {
+  "distance_and_facing_stubbed": true,
+  "full_table": false,
+  "isolated_factory_experiment": true,
+  "network": false,
+  "official_deployment": false,
+  "original_inventory": false,
+  "player_state": false,
+  "real_client": false,
+  "real_delivery": false
+ },
+ "observations": [
+  {
+   "counterfactual_trace_sha256": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+   "counts": {
+    "accepted": 11,
+    "checks": 145,
+    "cleared": 45,
+    "declines": 11,
+    "dialogues": 11,
+    "grant_zero": 3,
+    "insert_controls": 0,
+    "inserted": 18,
+    "partial": 2,
+    "requested": 21,
+    "reverse_controls": 0,
+    "selector_only": 5,
+    "with_clear": 6
+   },
+   "group": "08",
+   "original_effects_sha256": "4bed312d8520a93b70b81b80ce4786a52aed3d23bfe1e4d430f1522bbd239c41",
+   "prior_projection_sha256": "111db3bec66d182b1e6dd517289ea9bb24f2a1520d82e3f8627324645485d276",
+   "script_index": 0,
+   "section_counts": [
+    [
+     0,
+     "accepted",
+     2
+    ],
+    [
+     1,
+     "accepted",
+     3
+    ],
+    [
+     2,
+     "accepted",
+     3
+    ],
+    [
+     3,
+     "accepted",
+     3
+    ]
+   ],
+   "trace_sha256": "6669454c9946562f6b1c4586e4db7a0ab1ed79ebb2fd4a243748587ce3af042e"
+  },
+  {
+   "counterfactual_trace_sha256": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+   "counts": {
+    "accepted": 11,
+    "checks": 145,
+    "cleared": 45,
+    "declines": 11,
+    "dialogues": 11,
+    "grant_zero": 3,
+    "insert_controls": 0,
+    "inserted": 18,
+    "partial": 2,
+    "requested": 21,
+    "reverse_controls": 0,
+    "selector_only": 5,
+    "with_clear": 6
+   },
+   "group": "08",
+   "original_effects_sha256": "ae7747e3e2dca7ae8993e970a5a80fd95dfba61d8e07aff1a05206ff5f663ae3",
+   "prior_projection_sha256": "3d6ab935e899edd5bb51a90a727cf16dc330ebe4a29db5de886e1ab63feb52ea",
+   "script_index": 1,
+   "section_counts": [
+    [
+     0,
+     "accepted",
+     2
+    ],
+    [
+     1,
+     "accepted",
+     3
+    ],
+    [
+     2,
+     "accepted",
+     3
+    ],
+    [
+     3,
+     "accepted",
+     3
+    ]
+   ],
+   "trace_sha256": "995595c16f46ac8ad40583aeb2b94ffc5aa2e1eccd80c10bc4e49e1926a29f48"
+  },
+  {
+   "counterfactual_trace_sha256": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+   "counts": {
+    "accepted": 11,
+    "checks": 145,
+    "cleared": 0,
+    "declines": 11,
+    "dialogues": 11,
+    "grant_zero": 3,
+    "insert_controls": 0,
+    "inserted": 18,
+    "partial": 2,
+    "requested": 21,
+    "reverse_controls": 0,
+    "selector_only": 5,
+    "with_clear": 0
+   },
+   "group": "08",
+   "original_effects_sha256": "a004dc3d12d23274ab52ebc3e1abb8b552700bcb325b1640ce875cdafb4ce710",
+   "prior_projection_sha256": "5f445ab28a62e686216f86ed5fa664b41d8dd86448fff8243dfc26a3bc506d13",
+   "script_index": 2,
+   "section_counts": [
+    [
+     0,
+     "accepted",
+     2
+    ],
+    [
+     1,
+     "accepted",
+     3
+    ],
+    [
+     2,
+     "accepted",
+     3
+    ],
+    [
+     3,
+     "accepted",
+     3
+    ]
+   ],
+   "trace_sha256": "9d28d93e2783e0c0ab03f54c8f5460b16ea83155d148b3fb106e491f80f12298"
+  },
+  {
+   "counterfactual_trace_sha256": "113a4d9e83196f805d35117de438a1409601a7b7106fac6866a25c814dd1c166",
+   "counts": {
+    "accepted": 130,
+    "checks": 4735,
+    "cleared": 0,
+    "declines": 130,
+    "dialogues": 130,
+    "grant_zero": 16,
+    "insert_controls": 0,
+    "inserted": 114,
+    "partial": 0,
+    "requested": 130,
+    "reverse_controls": 6,
+    "selector_only": 6,
+    "with_clear": 0
+   },
+   "group": "17",
+   "original_effects_sha256": "4899099bf8656f6e25a22f01cfe8b10424a5402e86dd388c59a7660d7e152755",
+   "prior_projection_sha256": "3ca6f3e96131e583e1f5c36dc1b325bdd2bd23d6e64a70ffbaa62aed66d72636",
+   "script_index": 0,
+   "section_counts": [
+    [
+     6,
+     "accepted",
+     105
+    ],
+    [
+     7,
+     "accepted",
+     13
+    ],
+    [
+     8,
+     "accepted",
+     12
+    ]
+   ],
+   "trace_sha256": "102cb02cbc11de2336d53d259dc59e4e58156dec9d16412d02d85638a631a7f8"
+  },
+  {
+   "counterfactual_trace_sha256": "34eda3b2f034fc555f860c2ea889d13c7f0bc59a5f54ecf63d2ed345ff02bfb3",
+   "counts": {
+    "accepted": 117,
+    "checks": 4631,
+    "cleared": 0,
+    "declines": 130,
+    "dialogues": 130,
+    "grant_zero": 15,
+    "insert_controls": 13,
+    "inserted": 102,
+    "no_accept": 13,
+    "partial": 0,
+    "requested": 117,
+    "reverse_controls": 0,
+    "selector_only": 6,
+    "with_clear": 0
+   },
+   "group": "17",
+   "original_effects_sha256": "dc7b0ccd4cd11819d167b89ab9c13d4ffdc2cf1d05df7a7d5ec2f9728c29c486",
+   "prior_projection_sha256": "3ca6f3e96131e583e1f5c36dc1b325bdd2bd23d6e64a70ffbaa62aed66d72636",
+   "script_index": 1,
+   "section_counts": [
+    [
+     6,
+     "accepted",
+     105
+    ],
+    [
+     7,
+     "no_accept",
+     13
+    ],
+    [
+     8,
+     "accepted",
+     12
+    ]
+   ],
+   "trace_sha256": "a9967db0a18b438941f945105246f8b32eeec39d8d5631785632a0fbb15a8b04"
+  },
+  {
+   "counterfactual_trace_sha256": "c5ec4ff4af9491fdb601a48690ae07fccc701c5c8f9c45b1db62df6678f9dc05",
+   "counts": {
+    "ack_only": 130,
+    "checks": 1894,
+    "declines": 0,
+    "dialogues": 130,
+    "insert_controls": 130,
+    "reverse_controls": 0,
+    "selector_only": 6
+   },
+   "group": "17",
+   "original_effects_sha256": "888fdcd1a83141cf7d711a1292265d423f5a40b08c87c94e0a2af37053eda164",
+   "prior_projection_sha256": "3ca6f3e96131e583e1f5c36dc1b325bdd2bd23d6e64a70ffbaa62aed66d72636",
+   "script_index": 2,
+   "section_counts": [
+    [
+     6,
+     "ack_only",
+     105
+    ],
+    [
+     7,
+     "ack_only",
+     13
+    ],
+    [
+     8,
+     "ack_only",
+     12
+    ]
+   ],
+   "trace_sha256": "73cf64cc6b9b61ef4df32f9a37656179126c583967bad6d413372e50acc57f48"
+  },
+  {
+   "counterfactual_trace_sha256": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+   "counts": {
+    "accepted": 6,
+    "checks": 30,
+    "cleared": 75,
+    "declines": 6,
+    "dialogues": 6,
+    "grant_zero": 0,
+    "insert_controls": 0,
+    "inserted": 6,
+    "partial": 0,
+    "requested": 6,
+    "reverse_controls": 0,
+    "selector_only": 10,
+    "with_clear": 6
+   },
+   "group": "28",
+   "original_effects_sha256": "a9ceb9050ec516adaa245f0ac99f66be565e0cf0d9399f062ad93df5519b78fe",
+   "prior_projection_sha256": "4f9148c47701ae5080c55951706175d0f619b0d80506b113c9ee44407dcb9a64",
+   "script_index": 0,
+   "section_counts": [
+    [
+     0,
+     "accepted",
+     6
+    ]
+   ],
+   "trace_sha256": "60f6c30760dee6a25bbf38f10b5fc1082fd30d5dbed9d161ee50a764ef03a52a"
+  }
+ ],
+ "phases": [
+  "talk",
+  "independent_decline_if_offered",
+  "first_response",
+  "second_if_offered"
+ ],
+ "previous_blob": "a6ff4eac7a46b3353953d50b690956581073e43a",
+ "responses": {
+  "acknowledge": [
+   1
+  ],
+  "confirm": [
+   4,
+   1
+  ],
+  "decline": [
+   8
+  ]
+ },
+ "schema": "stoneage.quest.exchange.windows.r1",
+ "template_audit": {
+  "blank_columns_one_based": [
+   7,
+   25,
+   26
+  ],
+  "descriptor_labels": "descendant_94_column_projection",
+  "items": {
+   "2446": {
+    "configured_line": 2029,
+    "group": "28",
+    "role": "input"
+   },
+   "2449": {
+    "configured_line": 2032,
+    "group": "28",
+    "requests": 6,
+    "role": "output",
+    "stub_insertions": 6
+   },
+   "2469": {
+    "configured_line": 2052,
+    "group": "08",
+    "role": "input"
+   },
+   "2470": {
+    "configured_line": 2053,
+    "group": "08",
+    "role": "input"
+   },
+   "2471": {
+    "configured_line": 2054,
+    "group": "08",
+    "role": "input"
+   },
+   "2472": {
+    "configured_line": 2055,
+    "group": "08",
+    "requests": 21,
+    "role": "output",
+    "stub_insertions": 18
+   },
+   "2473": {
+    "configured_line": 2056,
+    "group": "08",
+    "requests": 21,
+    "role": "output",
+    "stub_insertions": 18
+   },
+   "2474": {
+    "configured_line": 2057,
+    "group": "08",
+    "requests": 21,
+    "role": "output",
+    "stub_insertions": 18
+   },
+   "2590": {
+    "configured_line": 2173,
+    "group": "17",
+    "role": "input"
+   },
+   "2591": {
+    "configured_line": 2174,
+    "group": "17",
+    "role": "input"
+   },
+   "2592": {
+    "configured_line": 2175,
+    "group": "17",
+    "requests": 390,
+    "role": "output",
+    "stub_insertions": 342
+   }
+  },
+  "raw_level": 0,
+  "raw_type": 16,
+  "synthetic_fields": [
+   0,
+   8
+  ],
+  "unresolved": [
+   "native_factory_defaults",
+   "field_8_table_mapping",
+   "stack_limit",
+   "legal_equipment_slots",
+   "historical_type_label"
+  ]
+ },
+ "window_columns": [
+  "type",
+  "buttons",
+  "sequence"
+ ],
+ "windows": {
+  "acknowledge": [
+   [
+    0,
+    1,
+    231
+   ]
+  ],
+  "confirm": [
+   [
+    0,
+    12,
+    235
+   ],
+   [
+    0,
+    1,
+    430
+   ]
+  ]
+ }
+}
