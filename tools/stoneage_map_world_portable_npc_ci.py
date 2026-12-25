@@ -96,6 +96,36 @@ def main():
         assert subprocess.run(args,capture_output=True,timeout=90,cwd=work).returncode!=0
         assert inventory(owner)==previous
         assert not (out/"npc-extension").exists()
+        full_result=None
+        if "--full-visuals" in sys.argv[1:]:
+            from tools.stoneage_map_world_npc_full_visual_provision import ARCHIVE,DIRECTORY,report_input,validate_full
+            full_inputs=out/ARCHIVE;report_input(full_inputs)
+            # The migrated owner has exact R7 material. Create an independent
+            # save sentinel and verify all existing files across installation.
+            (new/"saves").mkdir();(new/"saves/private.json").write_bytes(b"private CI fixture")
+            before=inventory(new)
+            full_args=[str(exe),"--install-npc-full-visuals","--bundle",str(new),"--inputs",str(full_inputs),"--extractor",str(seven)]
+            def invoke_full():
+                proc=subprocess.run(full_args,capture_output=True,encoding="utf-8",check=True,cwd=work,timeout=1800)
+                return json.loads(proc.stdout.splitlines()[-1])
+            first=invoke_full();second=invoke_full()
+            assert first==dict(reused=False,legacy_unchanged=True,full_private_images=1714,save_modified=False)
+            assert second==dict(reused=True,legacy_unchanged=True,full_private_images=1714,save_modified=False)
+            validate_full(new/"npc-extension/visuals.zip",new/DIRECTORY)
+            after=inventory(new)
+            assert all(after.get(k)==v for k,v in before.items())
+            assert set(after)-set(before)=={DIRECTORY,DIRECTORY+"/visuals.zip"}
+            marker=new/DIRECTORY/"unexpected";marker.write_bytes(b"preserve")
+            assert subprocess.run(full_args,capture_output=True,cwd=work,timeout=120).returncode!=0
+            assert marker.read_bytes()==b"preserve"
+            marker.unlink();assert inventory(new)==after
+            assert not (out/DIRECTORY).exists()
+            assert not (new/".npc-full-visual-lock").exists()
+            full_result=dict(frozen_windows=True,actual_private_install=True,full_private_images=1714,
+                legacy_private_images=1236,legacy_and_save_bytes_unchanged=True,reopen_reuse=True,
+                unknown_target_rejected=True,actual_npc_gameplay_verified=False,raw_assets_published=False)
+            (out/"npc-full-visual-frozen-receipt.json").write_text(json.dumps(full_result,sort_keys=True),encoding="utf-8")
+            print(json.dumps(full_result,sort_keys=True))
         result=dict(frozen_windows=True,actual_original_npc_install=True,private_images_verified=1236,
                     private_visual_source_rows=1784,original_tables=6,reopen_and_reuse=True,
                     legacy_skill_increment_verified=True,existing_extension_files_unchanged=True,
