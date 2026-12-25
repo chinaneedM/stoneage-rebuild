@@ -1,0 +1,3 @@
+# 2026-12-25｜5533原方向8动画实际地图隔离显示
+
+#1297五CI通过run51723497523/job159895538924，合入 4ba453d19ba2cb6b703fd8ecdfd660dde79293dd/tree f0cf1011f2e5e5000ad5ebc6c709ab9c70c8a23f。三坐标局部合格，500两WarpMan无seed继续held；5533原seed3771仅NON_OCTANT_RAW_DIRECTION隔离，可做非原生动画参考。此次复用#1296精确材料prepare及#1297门禁，临时隔离5533对象、原pack.draw/advance_animation 26帧/循环/移除及baseline4312复原，不加交互、不更改原dir8或native seed、不开放任务。待CI。
