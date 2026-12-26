@@ -242,6 +242,21 @@ def verify_grant_delivery_fixture(app,facade,pack):
     def click(key,grant=False,yes=True):
         with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes),patch("tools.stoneage_map_world_desktop.messagebox.showinfo"):
             (app._open_original_warp if grant else app._open_quest_courier_reference)(key)
+    def check_issue_dialog(key,row,session,expected,fragment):
+        # Use the desktop handler with a real source tag. Reject even a
+        # transient confirmation prompt for an already delivered parcel.
+        focus(key,row,session)
+        previous=app.session
+        require(app.canvas.find_withtag(warp_tag(key)) and
+                grant_quote(pack,key,previous,app.npc_visible_keys).status==expected,"issuer eligibility")
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=False) as ask, \
+                patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as info:
+            app._open_original_warp(key)
+        shown,hidden=(ask,info) if expected=="available" else (info,ask)
+        shown.assert_called_once()
+        hidden.assert_not_called()
+        require(fragment in shown.call_args.args[1] and app.session is previous and not app.dirty,
+                "issuer dialog or state changed")
     for ordinal,(key,row) in enumerate(sorted(pack.quest_grants.items(),key=lambda p:p[1]["floor"]),1):
         birth=facade.new_game(ordinal)
         # Explicit synthetic wallet, no modifications to the actual fresh-start
@@ -249,6 +264,9 @@ def verify_grant_delivery_fixture(app,facade,pack):
         state=replace(birth.player_state,character=PlayerState({**birth.player_state.character.fields,"gold":100}))
         fixture=replace(birth,player_state=state)
         require(not any(v.template_id.value in IDS for v in fixture.player_state.inventory.values()),"fixture starts without courier items")
+        check_issue_dialog(key,row,birth,"available","余额异常")
+        full=replace(state,character=PlayerState({**state.character.fields,"gold":1000000}))
+        check_issue_dialog(key,row,replace(fixture,player_state=full),"available","腾出 1000 石币")
         focus(key,row,fixture);before=app.session
         require(app.canvas.find_withtag(warp_tag(key)) and grant_quote(pack,key,before,app.npc_visible_keys).status=="available","fixture source grant")
         click(key,True);issued=app.session
@@ -271,10 +289,16 @@ def verify_grant_delivery_fixture(app,facade,pack):
         final=facade.continue_game(SAVE_KEY);require(final==done,"fixture delivery reload")
         app.session=final;click(recipient_key)
         require(app.session is final and not app.dirty,"fixture repeat after reload rejected")
+        check_issue_dialog(key,row,final,"completed","本线路已交付")
+        for other,source in pack.quest_grants.items():
+            if other!=key:
+                check_issue_dialog(other,source,final,"available","不扣石币")
+        require(facade.continue_game(SAVE_KEY)==done,"revisit changed the delivery save")
         require(birth.player_state.character.fields["gold"]!=100 and not any(v.template_id.value in IDS for v in birth.player_state.inventory.values()),"actual source birth unchanged")
         result.append(dict(item=row["item"],source_floor=row["floor"],recipient_floor=recipient["floor"],
                            item_preloaded=False,source_grant_completed=True,delivery_completed=True,actual_gold_credited=reward,
-                           fixture_wallet=True,fixture_positions=True,actual_full_walk=False,save_roundtrips=2,repeat_denied=True))
+                           fixture_wallet=True,fixture_positions=True,actual_full_walk=False,save_roundtrips=2,repeat_denied=True,
+                           fresh_reissue_denied=True,other_issuer_prompts=len(pack.quest_grants)-1,wallet_warnings=2))
     require(len(result)==4,"fixture extent")
     return result
 

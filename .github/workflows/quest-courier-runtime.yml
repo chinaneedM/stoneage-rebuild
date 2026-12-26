@@ -299,7 +299,11 @@ jobs:
             tests.test_stoneage_quest_request_courier_receipt \
             tests.test_stoneage_quest_request_courier_issue \
             tests.test_stoneage_quest_request_courier_effects \
-            tests.test_stoneage_quest_request_courier_roundtrip
+            tests.test_stoneage_quest_request_courier_roundtrip \
+            tests.test_stoneage_quest_request_courier_candidates \
+            tests.test_stoneage_quest_request_courier_skills \
+            tests.test_stoneage_quest_request_courier_stock \
+            tests.test_stoneage_quest_request_courier_materials
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -606,4 +610,8 @@ jobs:
           python -m tools.stoneage_quest_request_courier_issue
           python -m tools.stoneage_quest_request_courier_effects
           python -m tools.stoneage_quest_request_courier_roundtrip
+          python -m tools.stoneage_quest_request_courier_candidates
+          python -m tools.stoneage_quest_request_courier_skills
+          python -m tools.stoneage_quest_request_courier_stock
+          python -m tools.stoneage_quest_request_courier_materials
           wait "$unit_pid"
