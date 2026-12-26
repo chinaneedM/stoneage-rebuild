@@ -99,6 +99,11 @@ class Probe:
         require(b"\0" in v, "unterminated parameter")
         return v.split(b"\0", 1)[0]
 
+    def _section_index(self, address):
+        section = self.string(address)
+        require(self.blocks.count(section) == 1, "unknown or ambiguous section")
+        return self.blocks.index(section)
+
     def write(self, p, data):
         require(RAM <= p and p + len(data) <= STACK, "write outside scratch")
         self.cpu.mem_write(p, data)
@@ -123,9 +128,7 @@ class Probe:
             if name == "_NPC_EventAddItem":
                 self.before_add = len(self.removed)
             if name == "_NPC_ExChangeManEventCheck":
-                section = self.string(c)
-                require(self.blocks.count(section) == 1, "unknown or ambiguous section")
-                self.checked.append(self.blocks.index(section))
+                self.checked.append(self._section_index(c))
             return
         require(ret in self.allowed, "unexpected call site")
         self.hooks[name] += 1
