@@ -268,7 +268,10 @@ jobs:
             tests.test_stoneage_quest_request_gate_clock \
             tests.test_stoneage_quest_request_gate_event \
             tests.test_stoneage_quest_request_gate_overlap \
-            tests.test_stoneage_quest_request_gate_order
+            tests.test_stoneage_quest_request_gate_order \
+            tests.test_stoneage_quest_request_gate_handler \
+            tests.test_stoneage_quest_request_gate_terrain \
+            tests.test_stoneage_quest_request_gate_listener
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -544,4 +547,7 @@ jobs:
           python -m tools.stoneage_quest_request_gate_event
           python -m tools.stoneage_quest_request_gate_overlap
           python -m tools.stoneage_quest_request_gate_order
+          python -m tools.stoneage_quest_request_gate_handler
+          python -m tools.stoneage_quest_request_gate_terrain
+          python -m tools.stoneage_quest_request_gate_listener
           wait "$unit_pid"
