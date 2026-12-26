@@ -16,9 +16,9 @@ class HandoffRecovery(unittest.TestCase):
 
     def test_all_callbacks_and_fault_retries(self):
         result = lab.summary()
-        self.assertEqual(result["counts"], dict(profiles=32, contacts=143, pages=304,
-                                               commits=134, unchanged=9, rejections=80,
-                                               factory=40, insert=40, second_item=4))
+        self.assertEqual(result["counts"], dict(profiles=41, contacts=162, pages=348,
+                                               commits=152, unchanged=10, rejections=98,
+                                               factory=49, insert=49, second_item=4))
         self.assertFalse(any(result["limits"].values()))
 
     def test_identical_bags_different_field_or_order_cannot_be_substituted(self):
@@ -171,3 +171,18 @@ class HandoffRecovery(unittest.TestCase):
                     ("field-1", 0, "factory", True)):
             with self.assertRaisesRegex(ValueError, "unbound fault trace"):
                 lab._fault(*key, trace)
+
+    def test_retry_can_be_followed_by_a_read_only_revisit(self):
+        for name, i, fault, target, observed in lab.poru.failed():
+            self.assertEqual((name, i), ("supplied-65", 1))
+            lab._fault(name, i, fault, target, observed)
+            plan = lab._plan(name)
+            self.store.save(lab.SLOT, plan.images[i])
+            self.assertFalse(lab._publish(self.store, plan, i, observed))
+            self.assertEqual(lab._read(self.store, plan), (1,))
+            self.assertTrue(lab._publish(self.store, plan, i, plan.steps[i]))
+            self.assertEqual(lab._read(self.store, plan), (2, 3))
+            with self.assertRaises(ValueError):
+                lab._publish(self.store, plan, i, plan.steps[i])
+            with self.assertRaises(ValueError):
+                lab._publish(self.store, plan, i+1, plan.steps[i+1])

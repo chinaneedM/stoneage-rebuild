@@ -45,3 +45,15 @@ class PairRecovery(unittest.TestCase):
         changed[3] = replace(changed[3], after=replace(changed[3].after, now=(10, 11)))
         with self.assertRaisesRegex(ValueError, "activity interrupted"):
             audit._window(9, replace(plan, steps=tuple(changed)), 0, 6)
+
+    def test_supplement_preserves_the_original_denominator(self):
+        before = audit.summary()
+        self.assertEqual(before["numbers"], 16)
+        extra = before["supplied"]
+        self.assertEqual(extra["numbers"], 4)
+        self.assertEqual({k: len(v) for k, v in extra["profiles"].items()}, {"13": 6, "39": 1, "40": 1, "65": 1})
+        self.assertTrue(set(extra["profiles"]).isdisjoint(before["witnesses"]))
+        self.assertEqual(extra["replay"], dict(contacts=19, pages=44, commits=18, unchanged=1))
+        self.assertFalse(extra["materials_earned"])
+        with self.assertRaises(ValueError):
+            audit._supplied([13, 39, 40, 45])
