@@ -90,7 +90,7 @@ class _Speech(order._Dispatch):
             elif name in (overlap.TALK, shop.TALK):
                 require(self.origins.get(ret) == self.mode and b == d == 0 and a in self.ids
                         and (self.ids[a] == 4) == (name == shop.TALK)
-                        and self.string(c) == order.MODES[self.mode] and e == 0xffffffff, "unexpected callback")
+                        and self.string(c) == self.message_text and e == 0xffffffff, "unexpected callback")
                 self.reached.append(self.ids[a])
             else:
                 token, script = self.bindings[self.ids[a]]
@@ -153,7 +153,7 @@ class _Speech(order._Dispatch):
         self.write(node, struct.pack("<2I", 6, 0))
         self.put(head, node)
 
-    def scan(self, pose, mode, data, mask=None, listed=False):
+    def scan(self, pose, mode, data, mask=None, listed=False, text=None, volume=0):
         self.reset(b"", {})
         self.write(START, self.snapshot)
         self.cells, self.events, self.reached, self.reads = [], [], [], []
@@ -170,8 +170,11 @@ class _Speech(order._Dispatch):
             for j in range(3):
                 if mask & (1 << j):
                     self.put(A+WORK+4*(98+j), 0xffffffff)
-        self.write(RAM+512, b"P:"+order.MODES[mode]+b"\0")
-        self.call(order.TALK, 0, 0, RAM+512, 0, 0)
+        self.message_text = order.MODES[mode] if text is None else text
+        require(0 < len(self.message_text) <= 24 and b"\0" not in self.message_text, "different text extent")
+        self.write(RAM+512, b"P:"+self.message_text+b"\0")
+        require(type(volume) is int and 0 <= volume <= 5, "unexpected volume input")
+        self.call(order.TALK, 0, 0, RAM+512, 0, volume)
         require(self.calls[order.TALK] == 1 and self.calls[order.CHECK] == self.calls["_NPC_Util_isFaceToFace"] == len(self.reached)
                 and self.calls[shop.TALK] == self.calls[shop.DIST] == self.reached.count(4)
                 and not (self.hooks[listener.CONNECTION] or self.hooks[listener.WINDOW])
@@ -190,7 +193,8 @@ def _sites(room):
     return loc
 
 
-def _trial(room, chain, with_shop, pose, mode, fields=True, probe=None, data=None, mask=None, listed=False):
+def _trial(room, chain, with_shop, pose, mode, fields=True, probe=None, data=None, mask=None, listed=False,
+           text=None, radius=3, volume=0):
     floor = room["floor"]
     x, y, look = pose
     dx, dy = approach.directions[look]
@@ -199,7 +203,7 @@ def _trial(room, chain, with_shop, pose, mode, fields=True, probe=None, data=Non
     if with_shop:
         occupants_at[loc[4][:2]] = [[5, 4, 4]]
     cells = ([(x, y), (x+dx, y+dy)] if mode == "facing" else
-             [(i, j) for i in range(x-3, x+4) for j in range(y-3, y+4)] if fields else [])
+             [(i, j) for i in range(x-radius, x+radius+1) for j in range(y-radius, y+radius+1)] if fields else [])
     events, roles, reads, resets, checks, visited = [["slot", 0]], [], [], [], [], []
     stop = "return"
     for i, j in cells:
@@ -229,7 +233,7 @@ def _trial(room, chain, with_shop, pose, mode, fields=True, probe=None, data=Non
     expected = [len(visited), roles, reads, resets, checks, writes, stop]
     if probe is None:
         return expected
-    result = probe.scan(pose, mode, data, mask, listed)
+    result = probe.scan(pose, mode, data, mask, listed, text, volume)
     own = int(["object", 6] in events)
     require(probe.calls[order.INDEX] == probe.calls["_OBJECT_getType"] == len(roles)+own,
             "unexpected self visit")
@@ -304,8 +308,8 @@ def _full(rooms):
     return [_recheck(rooms[r["floor"]], r) for r in indices._check(indices._expected())]
 
 
-def _measure(root, rooms):
-    records, issuers, counters, actual = {}, {}, {}, [[], []]
+def _participants(root, rooms):
+    records, issuers, counters = {}, {}, {}
     rows, pins, keys, footprint, *_ = approach.stands._sources()
     bindings = {}
     for f, k in keys.items():
@@ -323,6 +327,12 @@ def _measure(root, rooms):
     issuer._check(issuer._measure(root, issuers.__setitem__))
     counter._check(counter._measure(root, counters.__setitem__))
     require(sorted(records) == list(range(4)) and set(issuers) == set(counters) == set(rooms), "missing speaker or issuer")
+    return records, issuers, counters, bindings, rows, keys
+
+
+def _measure(root, rooms):
+    records, issuers, counters, bindings, rows, keys = _participants(root, rooms)
+    actual = [[], []]
     speech = None
     full, source_rows = [], []
 

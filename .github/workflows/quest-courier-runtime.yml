@@ -321,7 +321,12 @@ jobs:
             tests.test_stoneage_quest_request_room_issuer \
             tests.test_stoneage_quest_request_room_shop \
             tests.test_stoneage_quest_request_room_blank \
-            tests.test_stoneage_quest_request_room_dispatch
+            tests.test_stoneage_quest_request_room_dispatch \
+            tests.test_stoneage_quest_request_room_client \
+            tests.test_stoneage_quest_request_room_heading \
+            tests.test_stoneage_quest_request_room_text \
+            tests.test_stoneage_quest_request_room_volume \
+            tests.test_stoneage_quest_request_room_contact
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -650,4 +655,9 @@ jobs:
           python -m tools.stoneage_quest_request_room_shop
           python -m tools.stoneage_quest_request_room_blank
           python -m tools.stoneage_quest_request_room_dispatch
+          python -m tools.stoneage_quest_request_room_client
+          python -m tools.stoneage_quest_request_room_heading
+          python -m tools.stoneage_quest_request_room_text
+          python -m tools.stoneage_quest_request_room_volume
+          python -m tools.stoneage_quest_request_room_contact
           wait "$unit_pid"
