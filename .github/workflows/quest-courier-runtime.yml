@@ -186,7 +186,8 @@ jobs:
               tests.test_stoneage_quest_request_garuna_handoffs tests.test_stoneage_quest_request_interlock_damage tests.test_stoneage_quest_request_relay_guards tests.test_stoneage_quest_request_linked_handoffs tests.test_stoneage_quest_request_early_handoffs tests.test_stoneage_quest_request_jaruga_handoffs tests.test_stoneage_quest_request_pair_recovery \
               tests.test_stoneage_quest_request_poru_handoffs tests.test_stoneage_quest_request_supplied_handoffs tests.test_stoneage_quest_request_pair_stops tests.test_stoneage_quest_request_carried_stops \
               tests.test_stoneage_quest_request_carried_teams tests.test_stoneage_quest_request_pair_status \
-              tests.test_stoneage_quest_request_material_origins tests.test_stoneage_quest_request_poru_origins tests.test_stoneage_quest_request_mail_origins
+              tests.test_stoneage_quest_request_material_origins tests.test_stoneage_quest_request_poru_origins tests.test_stoneage_quest_request_mail_origins \
+              tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -386,4 +387,7 @@ jobs:
           python -m tools.stoneage_quest_request_material_origins
           python -m tools.stoneage_quest_request_poru_origins
           python -m tools.stoneage_quest_request_mail_origins
+          python -m tools.stoneage_quest_request_multiple_status
+          python -m tools.stoneage_quest_request_unpaired_status
+          python -m tools.stoneage_quest_request_status
           wait "$unit_pid"
