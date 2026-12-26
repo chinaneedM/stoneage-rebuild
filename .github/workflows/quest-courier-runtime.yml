@@ -249,7 +249,13 @@ jobs:
             tests.test_stoneage_quest_request_two_approaches \
             tests.test_stoneage_quest_request_two_crossing \
             tests.test_stoneage_quest_request_two_lab \
-            tests.test_stoneage_quest_request_two_starter
+            tests.test_stoneage_quest_request_two_starter \
+            tests.test_stoneage_quest_request_birth_inventory \
+            tests.test_stoneage_quest_request_birth_readback \
+            tests.test_stoneage_quest_request_ticket_service \
+            tests.test_stoneage_quest_request_gate_walks \
+            tests.test_stoneage_quest_request_timed_crossing \
+            tests.test_stoneage_quest_request_birth_readback_lab
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -506,4 +512,10 @@ jobs:
           python -m tools.stoneage_quest_request_two_crossing
           python -m tools.stoneage_quest_request_two_lab
           python -m tools.stoneage_quest_request_two_starter
+          python -m tools.stoneage_quest_request_birth_inventory
+          python -m tools.stoneage_quest_request_birth_readback
+          python -m tools.stoneage_quest_request_ticket_service
+          python -m tools.stoneage_quest_request_gate_walks
+          python -m tools.stoneage_quest_request_timed_crossing
+          python -m tools.stoneage_quest_request_birth_readback_lab
           wait "$unit_pid"
