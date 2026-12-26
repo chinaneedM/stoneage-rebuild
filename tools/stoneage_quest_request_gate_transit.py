@@ -74,6 +74,7 @@ def _surfaces(root):
 
 
 class _Scene(chart._Map):
+    role_object = SELF
     native_functions = chart._Map.native_functions | handler._Handler.event_functions | terrain._Terrain.native_functions | {
         land.MOVE, land.WARP, land.WORK, land.FLAG, "__CHAR_setWorkInt", "__CHAR_setWorkChar",
         "__CHAR_setInt", "__CHAR_setFlg", "__CHAR_CHECKINDEX",
@@ -129,13 +130,13 @@ class _Scene(chart._Map):
                         "unexpected warp")
                 self.warp_return = ret
             elif name == land.MOVE:
-                require(ret in self.allowed and args[2:] == [SELF, *self.start_cell, *self.goal], "map move")
+                require(ret in self.allowed and args[2:] == [self.role_object, *self.start_cell, *self.goal], "map move")
                 self.follow = ret
                 self.tally[name] += 1
                 return
             elif name in ("_CHAR_sendCDArroundChar_Main", "_CHAR_sendCToArroundCharacter"):
                 # These two notifications use the object number, not the actor slot.
-                expected = [*self.start_cell, SELF, 1] if name.endswith("_Main") else [SELF]
+                expected = [*self.start_cell, self.role_object, 1] if name.endswith("_Main") else [self.role_object]
                 require(ret in self.allowed and args[:len(expected)] == expected, "different notification")
                 self.tally[name] += 1
                 cpu.reg_write(self.ax, 0)
@@ -158,39 +159,45 @@ class _Scene(chart._Map):
             require(len(out) < 3 and self.NODES <= p < self.NODES+8*self.count
                     and (p-self.NODES) % 8 == 0, "invalid map list")
             n, p = struct.unpack("<2I", self.cpu.mem_read(p, 8))
-            require(n in (0, 1, SELF) and n not in out, "unexpected object number")
+            require(0 <= n <= self.role_object and n not in out, "unexpected object number")
             out.append(n)
         return out
 
     def coordinates(self):
         actor = [self.get(land.birth.GET, A, k) for k in (4, 5, 6)]
-        obj = [self.get("_OBJECT_get"+field, SELF) for field in ("Floor", "X", "Y")]
-        require(actor == obj and self.get(land.WORK, 0, 0, A, 70) == SELF, "different actor and object")
+        obj = [self.get("_OBJECT_get"+field, self.role_object) for field in ("Floor", "X", "Y")]
+        require(actor == obj and self.get(land.WORK, 0, 0, A, 70) == self.role_object, "different actor and object")
         return actor
 
-    def start(self, table, draft, lines, mode):
+    def start(self, table, draft, lines, mode, origin=0):
         from unicorn import UC_PROT_READ, UC_PROT_WRITE
         self.cpu.mem_map(TILE, 0x800000, UC_PROT_READ | UC_PROT_WRITE)
-        e = table[0][2]
+        require((self.role_object == SELF and (len(table), origin) in ((1, 0), (2, 0), (2, 1))) or
+                (self.role_object == 3 and len(table) == 3 and origin in (0, 2)), "unexpected marker index")
+        e = table[origin][2]
         self.start_cell, self.goal = e.source, e.destination
         self.floor = e.source[0]
         self.dest_dim = (e.destination[0], *handler.MAPS[e.destination[0]][1:3])
         self.load([lines[r[0]-1] for r in table], table)
-        require(self.count == len(table) and len(draft) == 0x24a4 and mode in ("normal", "no_actor", "no_map"),
+        require(self.count == len(table) <= self.role_object
+                and len(draft) == 0x24a4 and mode in ("normal", "no_actor", "no_map"),
                 "different scene")
         self.cpu.mem_write(0x6c63f0, _words([DRAFT-len(draft)]))
         self.cpu.mem_write(0x5ab500, _words([A+1]))
         self.write(DRAFT, draft)
         self.write(DRAFT+20, _words(e.source))
-        self.write(DRAFT+0x1f74+70*4, _words([SELF]))
-        obj = self.OBJECTS+296*SELF
+        self.write(DRAFT+0x1f74+70*4, _words([self.role_object]))
+        obj = self.OBJECTS+296*self.role_object
         self.write(obj, _words([1]))
         self.write(obj+0x110, _words([0, A, *e.source[1:], self.floor]))
-        require(self.coordinates() == list(e.source) and self.get(event.INDEX, SELF) == A
-                and self.chain(e.source) == [0] and self.chain(e.destination) == ([1] if len(table) == 2 else []),
+        opposite = [n for n, row in enumerate(table) if row[2].source == e.destination]
+        require(self.coordinates() == list(e.source) and self.get(event.INDEX, self.role_object) == A
+                and self.chain(e.source) == [origin]
+                and self.chain(e.destination) == opposite,
                 "initial actor or map objects")
         if mode != "no_actor":
-            require(self.get(APPEND, *e.source, SELF) == 1 and self.chain(e.source) == [0, SELF],
+            require(self.get(APPEND, *e.source, self.role_object) == 1
+                    and self.chain(e.source) == [origin, self.role_object],
                     "actor not registered")
         if mode == "no_map":
             self.write(self.INDEX+4*e.destination[0], b"\xff"*4)
