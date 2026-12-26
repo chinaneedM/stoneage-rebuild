@@ -219,7 +219,12 @@ jobs:
             tests.test_stoneage_quest_request_collection_retry \
             tests.test_stoneage_quest_request_collection_retry_lab \
             tests.test_stoneage_quest_request_collection_points \
-            tests.test_stoneage_quest_request_collection_reoffer
+            tests.test_stoneage_quest_request_collection_reoffer \
+            tests.test_stoneage_quest_request_collection_confirmation \
+            tests.test_stoneage_quest_request_collection_drift \
+            tests.test_stoneage_quest_request_collection_offer_guard \
+            tests.test_stoneage_quest_request_collection_offer_drift \
+            tests.test_stoneage_quest_request_collection_session
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -450,4 +455,9 @@ jobs:
           python -m tools.stoneage_quest_request_collection_retry_lab
           python -m tools.stoneage_quest_request_collection_points
           python -m tools.stoneage_quest_request_collection_reoffer
+          python -m tools.stoneage_quest_request_collection_confirmation
+          python -m tools.stoneage_quest_request_collection_drift
+          python -m tools.stoneage_quest_request_collection_offer_guard
+          python -m tools.stoneage_quest_request_collection_offer_drift
+          python -m tools.stoneage_quest_request_collection_session
           wait "$unit_pid"
