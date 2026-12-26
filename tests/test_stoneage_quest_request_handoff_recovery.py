@@ -6,6 +6,9 @@ import unittest
 from unittest.mock import patch
 
 from tools import stoneage_quest_request_handoff_recovery as lab
+from tools import stoneage_quest_request_carried_stops as services
+from tools import stoneage_quest_request_carried_teams as teams
+from tools import stoneage_quest_request_uncertain as regional
 
 
 class HandoffRecovery(unittest.TestCase):
@@ -13,6 +16,44 @@ class HandoffRecovery(unittest.TestCase):
         self.temp = TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.store = lab.disk.LocalFilesystemPersistenceStore(Path(self.temp.name))
+
+    def test_mail_conflict_cannot_be_encoded_or_staged(self):
+        first, second = regional.load_report()["observations"]["prefix"]
+        self.assertEqual(second["post"][1:3], [[37], [37]])
+        valid = regional.LETTER
+        slots = tuple(map(tuple, first["post"][0]))
+        original = lab.disk._image("letter", valid, slots, {})
+        snap = lab.disk.seq._decode("letter", original)
+        bad_slots = tuple(map(tuple, second["post"][0]))
+        invalid = replace(valid, ids=(2697,), end=(37,))
+        self.assertEqual(regional._post(invalid), second["post"])
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            lab.disk._image("letter", invalid, bad_slots, {})
+        for state in (replace(valid, now=(37, 37)), replace(valid, end=(True,))):
+            with self.assertRaises(ValueError):
+                lab.disk._image("letter", state, slots, {})
+        step = lab._plan("supplied-39").steps[0]
+        with patch.object(lab.disk, "clone_transaction_state", side_effect=AssertionError("draft created")):
+            for before, after in ((valid, invalid), (invalid, valid)):
+                with self.assertRaisesRegex(ValueError, "conflicting"):
+                    lab.disk._stage(snap, replace(step, before=before, after=after), 1)
+        self.assertEqual(lab.disk.encode(snap), original)
+
+    def test_carried_service_observations_cannot_replace_a_complete_step(self):
+        trials = services._verify(services._load(services.NAME, services.BLOB))["trials"]
+        rows = [r["boundary"] for r in trials.values()] + teams.report()["entries"]
+        self.assertEqual(len(rows), 24)
+        plan = lab._plan("supplied-65")
+        self.store.save(lab.SLOT, plan.images[1])
+        with patch.object(lab.disk, "_stage", side_effect=AssertionError("partial draft")), \
+                patch.object(type(self.store), "save", side_effect=AssertionError("write")):
+            for row in rows:
+                with self.assertRaisesRegex(ValueError, "incomplete handoff"):
+                    lab._publish(self.store, plan, 1, row)
+        fresh = lab.disk.LocalFilesystemPersistenceStore(Path(self.temp.name))
+        self.assertEqual(fresh.load(lab.SLOT), plan.images[1])
+        self.assertTrue(lab._publish(fresh, plan, 1, plan.steps[1]))
+        self.assertEqual(lab._read(fresh, plan), (2, 3))
 
     def test_all_callbacks_and_fault_retries(self):
         result = lab.summary()
