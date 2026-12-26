@@ -232,7 +232,13 @@ jobs:
             tests.test_stoneage_quest_request_first_continuation \
             tests.test_stoneage_quest_request_first_alternatives \
             tests.test_stoneage_quest_request_first_approaches \
-            tests.test_stoneage_quest_request_first_followup_lab
+            tests.test_stoneage_quest_request_first_followup_lab \
+            tests.test_stoneage_quest_request_first_followup_boundaries \
+            tests.test_stoneage_quest_request_six_roundtrip \
+            tests.test_stoneage_quest_request_six_roundtrip_lab \
+            tests.test_stoneage_quest_request_seventeen_sources \
+            tests.test_stoneage_quest_request_seventeen_approach \
+            tests.test_stoneage_quest_request_seventeen_gate_lab
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -476,4 +482,10 @@ jobs:
           python -m tools.stoneage_quest_request_first_alternatives
           python -m tools.stoneage_quest_request_first_approaches
           python -m tools.stoneage_quest_request_first_followup_lab
+          python -m tools.stoneage_quest_request_first_followup_boundaries
+          python -m tools.stoneage_quest_request_six_roundtrip
+          python -m tools.stoneage_quest_request_six_roundtrip_lab
+          python -m tools.stoneage_quest_request_seventeen_sources
+          python -m tools.stoneage_quest_request_seventeen_approach
+          python -m tools.stoneage_quest_request_seventeen_gate_lab
           wait "$unit_pid"
