@@ -207,7 +207,11 @@ jobs:
             tests.test_stoneage_quest_request_flag_masks \
             tests.test_stoneage_quest_request_flag_split \
             tests.test_stoneage_quest_request_flag_confirmation \
-            tests.test_stoneage_quest_request_flag_drift
+            tests.test_stoneage_quest_request_flag_drift \
+            tests.test_stoneage_quest_request_handoff_declines \
+            tests.test_stoneage_quest_request_handoff_reoffers \
+            tests.test_stoneage_quest_request_handoff_windows \
+            tests.test_stoneage_quest_request_handoff_replies
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -427,4 +431,7 @@ jobs:
           python -m tools.stoneage_quest_request_flag_split
           python -m tools.stoneage_quest_request_flag_confirmation
           python -m tools.stoneage_quest_request_flag_drift
+          python -m tools.stoneage_quest_request_handoff_declines
+          python -m tools.stoneage_quest_request_handoff_reoffers
+          python -m tools.stoneage_quest_request_handoff_windows
           wait "$unit_pid"
