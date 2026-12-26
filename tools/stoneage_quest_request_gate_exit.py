@@ -113,7 +113,7 @@ class _Walk(transit._Scene):
         require(self.track[step.WALK] == 1 and self.track[contact.MOVE] == self.track[ANNOUNCE] == int(landed)
                 and self.results[contact.MOVE] == ([1] if landed else [])
                 and self.scans == ([list(self.next_cell), list(start)] if landed else [])
-                and self.results[contact.SAME] == ([0, 0] if landed else [])
+                and self.results[contact.SAME] == ([len(target_before), 0] if landed else [])
                 and self.points[0] == list(self.next_cell) and list(start) not in self.points,
                 "unverified step trace")
         return [heading, self.results[contact.ABLE], rc, list(now), left, right, stop]

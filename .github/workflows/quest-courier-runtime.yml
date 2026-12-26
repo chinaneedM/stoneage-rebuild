@@ -278,7 +278,13 @@ jobs:
             tests.test_stoneage_quest_request_gate_transit \
             tests.test_stoneage_quest_request_gate_retrigger \
             tests.test_stoneage_quest_request_gate_exit \
-            tests.test_stoneage_quest_request_gate_transit_guard
+            tests.test_stoneage_quest_request_gate_transit_guard \
+            tests.test_stoneage_quest_request_gate_return_scope \
+            tests.test_stoneage_quest_request_gate_return_chain \
+            tests.test_stoneage_quest_request_gate_room_approach \
+            tests.test_stoneage_quest_request_gate_village \
+            tests.test_stoneage_quest_request_gate_pair_tiles \
+            tests.test_stoneage_quest_request_gate_field_return
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -564,4 +570,10 @@ jobs:
           python -m tools.stoneage_quest_request_gate_retrigger
           python -m tools.stoneage_quest_request_gate_exit
           python -m tools.stoneage_quest_request_gate_transit_guard
+          python -m tools.stoneage_quest_request_gate_return_scope
+          python -m tools.stoneage_quest_request_gate_return_chain
+          python -m tools.stoneage_quest_request_gate_room_approach
+          python -m tools.stoneage_quest_request_gate_village
+          python -m tools.stoneage_quest_request_gate_pair_tiles
+          python -m tools.stoneage_quest_request_gate_field_return
           wait "$unit_pid"
