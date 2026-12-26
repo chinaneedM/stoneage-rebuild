@@ -1,4 +1,4 @@
-"""Carry four numeric request inputs to their first unsupported service.
+"""Carry five inputs across four events to their first unsupported service.
 
 Pet and warp calls never execute. A final call prefix has no post-state.
 """
