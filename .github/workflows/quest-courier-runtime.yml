@@ -182,7 +182,8 @@ jobs:
               tests.test_stoneage_quest_request_priority_review tests.test_stoneage_quest_request_count_priority tests.test_stoneage_quest_request_ticket_groups \
               tests.test_stoneage_quest_request_condition_exceptions \
               tests.test_stoneage_quest_request_delivery_evidence tests.test_stoneage_quest_request_delivery_faults tests.test_stoneage_quest_request_delivery_restart tests.test_stoneage_quest_request_delivery_pages \
-              tests.test_stoneage_quest_request_quartet_handoffs tests.test_stoneage_quest_request_bidirectional_handoffs tests.test_stoneage_quest_request_origin_handoffs tests.test_stoneage_quest_request_sparse_handoffs tests.test_stoneage_quest_request_handoff_recovery tests.test_stoneage_quest_request_service_variants_lab
+              tests.test_stoneage_quest_request_quartet_handoffs tests.test_stoneage_quest_request_bidirectional_handoffs tests.test_stoneage_quest_request_origin_handoffs tests.test_stoneage_quest_request_sparse_handoffs tests.test_stoneage_quest_request_handoff_recovery tests.test_stoneage_quest_request_service_variants_lab \
+              tests.test_stoneage_quest_request_garuna_handoffs tests.test_stoneage_quest_request_interlock_damage tests.test_stoneage_quest_request_relay_guards tests.test_stoneage_quest_request_linked_handoffs tests.test_stoneage_quest_request_early_handoffs tests.test_stoneage_quest_request_jaruga_handoffs tests.test_stoneage_quest_request_pair_recovery
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -366,4 +367,11 @@ jobs:
           python -m tools.stoneage_quest_request_sparse_handoffs
           python -m tools.stoneage_quest_request_handoff_recovery
           python -m tools.stoneage_quest_request_service_variants_lab
+          python -m tools.stoneage_quest_request_garuna_handoffs
+          python -m tools.stoneage_quest_request_interlock_damage
+          python -m tools.stoneage_quest_request_relay_guards
+          python -m tools.stoneage_quest_request_linked_handoffs
+          python -m tools.stoneage_quest_request_early_handoffs
+          python -m tools.stoneage_quest_request_jaruga_handoffs
+          python -m tools.stoneage_quest_request_pair_recovery
           wait "$unit_pid"

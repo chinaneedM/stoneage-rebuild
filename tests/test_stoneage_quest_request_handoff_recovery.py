@@ -16,9 +16,9 @@ class HandoffRecovery(unittest.TestCase):
 
     def test_all_callbacks_and_fault_retries(self):
         result = lab.summary()
-        self.assertEqual(result["counts"], dict(profiles=19, contacts=93, pages=187,
-                                               commits=84, unchanged=9, rejections=22,
-                                               factory=11, insert=11, second_item=2))
+        self.assertEqual(result["counts"], dict(profiles=32, contacts=143, pages=304,
+                                               commits=134, unchanged=9, rejections=80,
+                                               factory=40, insert=40, second_item=4))
         self.assertFalse(any(result["limits"].values()))
 
     def test_identical_bags_different_field_or_order_cannot_be_substituted(self):
@@ -98,6 +98,20 @@ class HandoffRecovery(unittest.TestCase):
                 lab._publish(self.store, plan, 0, step)
         self.assertEqual(self.store.load(lab.SLOT), plan.images[0])
 
+    def test_test_only_provenance_cannot_invent_progress(self):
+        name = "relay"
+        work = lab.linked.route(name)
+        first = work[0]
+        # A synthetic reissue changes the marker but no observed actor field.
+        echo = replace(first, before=first.after, slots=first.post_slots, cleared=(5,))
+        lab._plan.cache_clear()
+        try:
+            with patch.object(lab.linked, "route", return_value=(first, echo)):
+                with self.assertRaisesRegex(ValueError, "repeat in original actor"):
+                    lab._plan(name)
+        finally:
+            lab._plan.cache_clear()
+
     def test_reopen_retains_slot_identity_through_cancellation(self):
         for n in (23, 24):
             plan = lab._plan(f"origin-{n}")
@@ -137,3 +151,23 @@ class HandoffRecovery(unittest.TestCase):
             self.store.save(lab.SLOT, plan.images[1].replace('"slot":3', '"slot":1'))
             with self.assertRaises(ValueError):
                 lab._read(self.store, plan)
+
+    def test_substituted_plan_and_observation_cannot_approve_each_other(self):
+        plan = lab._plan("field-1")
+        peer = lab._plan("field-8")
+        self.assertEqual(peer.steps, plan.steps)
+        self.assertIsNot(peer.steps[0], plan.steps[0])
+        self.store.save(lab.SLOT, plan.images[0])
+        forged = replace(plan, steps=peer.steps)
+        with patch.object(type(self.store), "save", side_effect=AssertionError("foreign write")):
+            with self.assertRaises(ValueError):
+                lab._publish(self.store, forged, 0, peer.steps[0])
+        self.assertEqual(lab._read(self.store, plan), (0,))
+
+    def test_fault_rejects_same_values_from_wrong_source_or_attempt(self):
+        trace = lab._faults()["field-1", 0, "factory", 1]
+        for key in (("field-8", 0, "factory", 1), ("field-1", 0, "insert", 1),
+                    ("field-1", 0, "factory", 2), ("field-1", False, "factory", 1),
+                    ("field-1", 0, "factory", True)):
+            with self.assertRaisesRegex(ValueError, "unbound fault trace"):
+                lab._fault(*key, trace)
