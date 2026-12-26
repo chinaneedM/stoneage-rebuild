@@ -1,0 +1,79 @@
+import json
+import unittest
+
+from tools import stoneage_quest_request_multiple_status as multi
+
+
+class MultipleStatus(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = multi.report()
+        cls.by_number = {r["number"]: r for r in cls.report["entries"]}
+
+    def setUp(self):
+        self.data = json.loads(multi._inputs())
+
+    def rejects(self):
+        with self.assertRaises(ValueError):
+            multi._join(self.data)
+
+    def test_observed_pairs_are_not_a_product_of_section_counts(self):
+        self.assertEqual(self.report["counts"], dict(request_sections=19, accept_sections=106,
+                         declared_terminals=24, witnessed_terminals=12,
+                         request_sections_with_end=14, windows=18))
+        self.assertEqual(self.report["classes"]["returned"], [2, 7, 10, 11, 17, 20])
+        self.assertFalse(any(self.report["limits"].values()))
+        for r in self.by_number[2]["windows"]:
+            self.assertNotEqual(r["request"][0], r["accept"][0])
+        self.assertEqual(len(self.by_number[17]["windows"]), 3)
+        self.assertEqual(self.report["other_writers"], [["my/zhuansheng/zhuans4.arg", 0, 46]])
+
+    def test_dual_end_is_an_actual_terminal_and_cancellation_is_not(self):
+        ten, eleven = (self.by_number[n] for n in (10, 11))
+        self.assertEqual([w["completed_flags"] for w in ten["windows"]], [[10, 12]]*2)
+        self.assertEqual([w["completed_flags"] for w in eleven["windows"]], [[11]]*2)
+        self.assertEqual([r["flags"] for r in eleven["accepts"]], [[11, 12], [11]])
+        q = self.data["quartet"]
+        q["routes"]["10"][5] = q["cancelled_10"]["10"][-1]
+        self.rejects()
+
+    def test_missing_reward_cannot_be_added_on_completion(self):
+        self.assertEqual(self.by_number[4]["status"], "missing_reward")
+        self.data["entrance"]["full_relay"][2]["inserted"] = [5]
+        self.rejects()
+
+    def test_28_has_one_terminal_among_seventy_and_keeps_five_items(self):
+        row = self.by_number[28]
+        self.assertEqual(len(row["accepts"]), 70)
+        self.assertEqual(sum(28 in r["flags"] for r in row["accepts"]), 1)
+        self.assertEqual(row["status"], "retained_inputs")
+        self.assertEqual(row["windows"][0]["inserted_ids"], [2517])
+        self.data["stations"]["chain"][6]["cleared"] = list(range(5, 10))
+        self.rejects()
+
+    def test_one_selected_intermediate_cannot_be_a_terminal(self):
+        self.data["stations"]["chain"][6]["selected"][0] = [2, 1]
+        self.rejects()
+
+    def test_five_offers_belong_to_the_six_item_input(self):
+        self.assertEqual(self.by_number[31]["boundary"]["declined"], 5)
+        self.data["stations"]["offers"][1]["post"] = self.data["stations"]["controls"]["replace"]["post"]
+        self.rejects()
+
+    def test_split_21_is_not_a_return_from_the_random_call(self):
+        self.assertEqual(self.by_number[21]["windows"], [])
+        self.data["split"]["initial"][-1] = self.data["split"]["later"][0]
+        self.rejects()
+
+    def test_intermediate_exchange_is_quarantined_on_all_three_46_inputs(self):
+        row = self.by_number[46]
+        self.assertEqual(row["status"], "unverified_exchange")
+        self.assertEqual([r["request"][1] for r in row["windows"]], [0, 1, 2])
+        self.data["split"]["from40"][1]["selected"][0][1] = 1
+        self.rejects()
+
+    def test_no_continuous_2533_and_no_pet_confirmation(self):
+        self.assertEqual(self.by_number[27]["boundary"]["separate_material"], 2533)
+        self.assertEqual(self.by_number[6]["status"], "declined")
+        self.data["branches"]["6"]["offers"]["2"]["post"][1] = []
+        self.rejects()
