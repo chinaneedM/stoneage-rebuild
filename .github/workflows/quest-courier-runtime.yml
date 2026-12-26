@@ -190,7 +190,8 @@ jobs:
               tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status \
               tests.test_stoneage_quest_request_debit_operands tests.test_stoneage_quest_request_debit_comparison \
             tests.test_stoneage_quest_request_delivery_revisits tests.test_stoneage_quest_request_revisit_guard \
-            tests.test_stoneage_quest_request_debit_exceptions
+            tests.test_stoneage_quest_request_debit_exceptions \
+            tests.test_stoneage_quest_request_flag_71
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -398,4 +399,5 @@ jobs:
           python -m tools.stoneage_quest_request_delivery_revisits
           python -m tools.stoneage_quest_request_revisit_guard
           python -m tools.stoneage_quest_request_debit_exceptions
+          python -m tools.stoneage_quest_request_flag_71
           wait "$unit_pid"
