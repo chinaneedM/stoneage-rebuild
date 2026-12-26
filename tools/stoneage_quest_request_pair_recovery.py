@@ -67,6 +67,27 @@ def _join(reference, links):
     return witnesses
 
 
+def _supplied(numbers):
+    # Separate from the original 16. These trials supply the required items
+    # *before* the request. They do not continue an older interrupted route.
+    groups = {13: (2428, 2429, 2430), 39: (2698,), 40: (2706,), 65: (18551, 18552)}
+    require(numbers == sorted(groups), "different independent-material set")
+    profiles, checked = {}, Counter()
+    for name in recovery.supplied.names() + recovery.poru.names():
+        plan = recovery._plan(name)
+        start = plan.steps[0].before
+        n, = set(plan.steps[0].after.now) - set(start.now)
+        require(n in groups and sorted(start.ids) == list(groups[n]), "materials not present on entry")
+        _window(n, plan, 0, 1)
+        require(plan.steps[1].after.ids == ({13: 2450, 39: 2701, 40: 2707, 65: 18553}[n],),
+                "unverified final item")
+        checked.update(recovery._replay(name))
+        profiles.setdefault(str(n), []).append(dict(profile=name, initial=list(start.ids)))
+    require(set(profiles) == set(map(str, groups)) and len(profiles["13"]) == 6 and
+            checked == dict(contacts=19, pages=44, commits=18, unchanged=1), "incomplete supplied coverage")
+    return dict(numbers=len(groups), profiles=profiles, replay=dict(checked), materials_earned=False)
+
+
 def summary():
     reference = json.loads(_reference())
     witnesses = _join(reference, tuple(_links()))
@@ -79,8 +100,8 @@ def summary():
     return dict(schema="stoneage.quest.request-pair-recovery.r1", catalogue=reference["catalogue_blob"],
                 denominator=len(reference["pairs"]), numbers=len(witnesses), profiles=len(profiles),
                 windows=sum(map(len, witnesses.values())), witnesses={str(k): v for k, v in witnesses.items()},
-                other_pairs=held, replay=dict(verified),
-                limits=dict(new_original_observations=False, actual_travel=False,
+                other_pairs=held, replay=dict(verified), supplied=_supplied(held["independent_input"]),
+                limits=dict(materials_earned=False, actual_travel=False,
                             independent_inputs_joined=False, player_write=False, all_quests_complete=False))
 
 
