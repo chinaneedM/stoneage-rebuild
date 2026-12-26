@@ -211,7 +211,11 @@ jobs:
             tests.test_stoneage_quest_request_handoff_declines \
             tests.test_stoneage_quest_request_handoff_reoffers \
             tests.test_stoneage_quest_request_handoff_windows \
-            tests.test_stoneage_quest_request_handoff_replies
+            tests.test_stoneage_quest_request_handoff_replies \
+            tests.test_stoneage_quest_request_quartet_capacity \
+            tests.test_stoneage_quest_request_quartet_capacity_lab \
+            tests.test_stoneage_quest_request_collection_npc_links \
+            tests.test_stoneage_quest_request_collection_encounters
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -434,4 +438,8 @@ jobs:
           python -m tools.stoneage_quest_request_handoff_declines
           python -m tools.stoneage_quest_request_handoff_reoffers
           python -m tools.stoneage_quest_request_handoff_windows
+          python -m tools.stoneage_quest_request_quartet_capacity
+          python -m tools.stoneage_quest_request_quartet_capacity_lab
+          python -m tools.stoneage_quest_request_collection_npc_links
+          python -m tools.stoneage_quest_request_collection_encounters
           wait "$unit_pid"
