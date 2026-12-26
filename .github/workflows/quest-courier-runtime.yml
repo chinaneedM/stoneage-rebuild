@@ -165,7 +165,8 @@ jobs:
             tests.test_stoneage_quest_request_message_long tests.test_stoneage_quest_request_message_priority tests.test_stoneage_quest_request_message_special tests.test_stoneage_quest_request_message_openings tests.test_stoneage_quest_request_message_links \
             tests.test_stoneage_quest_request_message_alternates tests.test_stoneage_quest_request_message_keywords tests.test_stoneage_quest_request_message_keywords_lab tests.test_stoneage_quest_request_event_coverage \
             tests.test_stoneage_quest_request_keyword_handoffs tests.test_stoneage_quest_request_keyword_endpoints tests.test_stoneage_quest_request_keyword_paths tests.test_stoneage_quest_request_keyword_paths_lab \
-            tests.test_stoneage_quest_request_keyword_competing tests.test_stoneage_quest_request_keyword_competing_lab tests.test_stoneage_quest_request_keyword_forks tests.test_stoneage_quest_request_keyword_forks_lab
+            tests.test_stoneage_quest_request_keyword_competing tests.test_stoneage_quest_request_keyword_competing_lab tests.test_stoneage_quest_request_keyword_forks tests.test_stoneage_quest_request_keyword_forks_lab \
+            tests.test_stoneage_quest_request_message_ordinals tests.test_stoneage_quest_request_accept_redirects tests.test_stoneage_quest_request_message_redirects tests.test_stoneage_quest_request_event_review
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -316,3 +317,7 @@ jobs:
           python -m tools.stoneage_quest_request_keyword_competing_lab
           python -m tools.stoneage_quest_request_keyword_forks
           python -m tools.stoneage_quest_request_keyword_forks_lab
+          python -m tools.stoneage_quest_request_message_ordinals
+          python -m tools.stoneage_quest_request_accept_redirects
+          python -m tools.stoneage_quest_request_message_redirects
+          python -m tools.stoneage_quest_request_event_review
