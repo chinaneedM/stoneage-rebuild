@@ -160,7 +160,8 @@ jobs:
             tests.test_stoneage_quest_request_accept_openings \
             tests.test_stoneage_quest_request_other_accept tests.test_stoneage_quest_request_prior_exchange \
             tests.test_stoneage_quest_request_minus_roster tests.test_stoneage_quest_request_minus_exceptions \
-            tests.test_stoneage_quest_request_minus_openings tests.test_stoneage_quest_request_accept_coverage tests.test_stoneage_quest_request_other_debits tests.test_stoneage_quest_request_other_debits_lab tests.test_stoneage_quest_request_roster_debits
+            tests.test_stoneage_quest_request_minus_openings tests.test_stoneage_quest_request_accept_coverage tests.test_stoneage_quest_request_other_debits tests.test_stoneage_quest_request_other_debits_lab tests.test_stoneage_quest_request_roster_debits \
+            tests.test_stoneage_quest_request_message_index tests.test_stoneage_quest_request_cleanup tests.test_stoneage_quest_request_message_credits tests.test_stoneage_quest_request_message_credits_lab tests.test_stoneage_quest_request_message_flags tests.test_stoneage_quest_request_message_flags_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -288,3 +289,9 @@ jobs:
           python -m tools.stoneage_quest_request_other_debits
           python -m tools.stoneage_quest_request_other_debits_lab
           python -m tools.stoneage_quest_request_roster_debits
+          python -m tools.stoneage_quest_request_message_index
+          python -m tools.stoneage_quest_request_cleanup
+          python -m tools.stoneage_quest_request_message_credits
+          python -m tools.stoneage_quest_request_message_credits_lab
+          python -m tools.stoneage_quest_request_message_flags
+          python -m tools.stoneage_quest_request_message_flags_lab
