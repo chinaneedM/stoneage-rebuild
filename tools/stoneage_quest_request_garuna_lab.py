@@ -110,12 +110,12 @@ def _at(snapshot, place):
     return replace(snapshot, session=replace(session, player_position=MapPosition(*place.position), player_state=player))
 
 
-def _images(profile, plan, paths, hometown):
+def _images(profile, plan, paths, hometown, *, gold=99):
     place, state, steps = plan
     images = []
 
     def record():
-        snap = seq._fixture(profile, state, tuple(enumerate(state.ids, 5)))
+        snap = seq._fixture(profile, state, tuple(enumerate(state.ids, 5)), gold=gold)
         session = replace(snap.session, hometown_ordinal=hometown)
         images.append(encode(_at(replace(snap, session=session), place)))
 
@@ -138,6 +138,7 @@ class _Trial:
     family = "garuna"
     plan = staticmethod(_plan)
     hometowns = {}
+    initial_gold = 99
 
     def __init__(self, name):
         require(type(name) is str and name in self.names, "unmeasured profile")
@@ -145,7 +146,8 @@ class _Trial:
         self.profile = self.family + "-" + name
         plan = self.plan(name)
         self.steps = plan[2]
-        self.images = _images(self.profile, plan, self.paths, self.hometowns.get(name, 1))
+        self.images = _images(self.profile, plan, self.paths, self.hometowns.get(name, 1),
+                              gold=self.initial_gold)
         self._last = self.images[0]
         self._dir = TemporaryDirectory(prefix="quest-" + self.family + "-")
         try:

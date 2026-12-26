@@ -28,6 +28,10 @@ on:
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-TICKET-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-PENDING-*.json'
       - 'tools/stoneage_item05_shop_stock.py'
+      - 'tools/stoneage_character_npc_purchase_runtime.py'
+      - 'tools/stoneage_item_shop_model.py'
+      - 'tools/stoneage_map_world_shop.py'
+      - 'tools/stoneage_rules01_shop_gate_reference.py'
       - 'tools/stoneage_preserved_item_shop_r44.py'
       - 'tools/stoneage_native_album_source_r36.py'
       - 'tools/stoneage_itemset_schema_probe.py'
@@ -238,7 +242,13 @@ jobs:
             tests.test_stoneage_quest_request_six_roundtrip_lab \
             tests.test_stoneage_quest_request_seventeen_sources \
             tests.test_stoneage_quest_request_seventeen_approach \
-            tests.test_stoneage_quest_request_seventeen_gate_lab
+            tests.test_stoneage_quest_request_seventeen_gate_lab \
+            tests.test_stoneage_quest_request_two_birth \
+            tests.test_stoneage_quest_request_two_windows \
+            tests.test_stoneage_quest_request_two_inputs \
+            tests.test_stoneage_quest_request_two_approaches \
+            tests.test_stoneage_quest_request_two_crossing \
+            tests.test_stoneage_quest_request_two_lab
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -488,4 +498,10 @@ jobs:
           python -m tools.stoneage_quest_request_seventeen_sources
           python -m tools.stoneage_quest_request_seventeen_approach
           python -m tools.stoneage_quest_request_seventeen_gate_lab
+          python -m tools.stoneage_quest_request_two_birth
+          python -m tools.stoneage_quest_request_two_windows
+          python -m tools.stoneage_quest_request_two_inputs
+          python -m tools.stoneage_quest_request_two_approaches
+          python -m tools.stoneage_quest_request_two_crossing
+          python -m tools.stoneage_quest_request_two_lab
           wait "$unit_pid"
