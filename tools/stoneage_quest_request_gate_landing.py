@@ -55,6 +55,7 @@ def _layout(start, target, left, right):
 
 
 class _Movement(inv._Sender):
+    item_changes = ((59, 1, 0),)
     native_functions = inv._Sender.native_functions | {
         WARP, MOVE, VALID, WORK, FLAG, "__CHAR_setWorkInt", "__CHAR_setWorkChar",
         "__CHAR_setInt", "__CHAR_setFlg", "_OBJECT_getType",
@@ -99,9 +100,12 @@ class _Movement(inv._Sender):
         cpu.reg_write(self.ip, ret)
 
     def initialize(self, draft):
-        from unicorn import UC_PROT_READ, UC_PROT_WRITE
         receipt = self.grants(draft, "normal")
         require(receipt["extra"] == [[2427, 8, 11], [2422, 9, 12]], "different fixture")
+        self.attach_floor()
+
+    def attach_floor(self):
+        from unicorn import UC_PROT_READ, UC_PROT_WRITE
         cpu = self.cpu
         cpu.mem_map(INDEX, 65536, UC_PROT_READ | UC_PROT_WRITE)
         for p, v in ((0x616638, FLOOR), (0x616628, INDEX), (0x6165f8, DESC), (0x5ab250, OBJECT)):
@@ -194,7 +198,7 @@ class _Movement(inv._Sender):
         require({k: v[0] for k, (_, v) in held.items()} == self.bag(), "different slot or item")
         for k, (_, values) in held.items():
             changes = [(n, a, b) for n, (a, b) in enumerate(zip(original[k][1], values, strict=True)) if a != b]
-            require(changes == [(59, 1, 0)], "different item readback")
+            require(tuple(changes) == self.item_changes, "different item readback")
         return [list(struct.unpack_from("<3I", data, 20)), (data[0x4bd] >> 4) & 1, len(held)], b"".join(lines)
 
 
@@ -202,6 +206,8 @@ ITEM_CHECK = "__ITEM_CHECKINDEX"
 
 
 class _Callback(check._Recheck):
+    expected_gold = birth.LIMIT
+
     def visit(self, cpu, pc, size, user):
         name = self.names.get(pc)
         if pc in self.allowed or name not in (VALID, WARP, "__CHAR_CHECKINDEX", inv.GET,
@@ -263,7 +269,7 @@ class _Callback(check._Recheck):
                 {(PERSON, 87): 2, (PERSON, 96): 0, (PERSON, 89): 0xffffffff}, "unexpected reply effects")
         require(tuple(motion.bag().items()) == held and
                 [motion.invoke(birth.GET, A, field) for field in (9, 30, 59)] ==
-                [birth.LIMIT, 1 << (self.origin-1), self.origin-1], "different inventory or origin")
+                [self.expected_gold, 1 << (self.origin-1), self.origin-1], "different inventory or origin")
         return dict(birth=self.origin, gate=k, mode=mode, start=list(stand[:3]),
                     target=gate["target"], **self.result)
 
