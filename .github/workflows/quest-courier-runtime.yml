@@ -215,7 +215,11 @@ jobs:
             tests.test_stoneage_quest_request_quartet_capacity \
             tests.test_stoneage_quest_request_quartet_capacity_lab \
             tests.test_stoneage_quest_request_collection_npc_links \
-            tests.test_stoneage_quest_request_collection_encounters
+            tests.test_stoneage_quest_request_collection_encounters \
+            tests.test_stoneage_quest_request_collection_retry \
+            tests.test_stoneage_quest_request_collection_retry_lab \
+            tests.test_stoneage_quest_request_collection_points \
+            tests.test_stoneage_quest_request_collection_reoffer
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -442,4 +446,8 @@ jobs:
           python -m tools.stoneage_quest_request_quartet_capacity_lab
           python -m tools.stoneage_quest_request_collection_npc_links
           python -m tools.stoneage_quest_request_collection_encounters
+          python -m tools.stoneage_quest_request_collection_retry
+          python -m tools.stoneage_quest_request_collection_retry_lab
+          python -m tools.stoneage_quest_request_collection_points
+          python -m tools.stoneage_quest_request_collection_reoffer
           wait "$unit_pid"
