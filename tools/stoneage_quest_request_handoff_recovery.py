@@ -93,6 +93,7 @@ def _publish(store, plan, i, observation):
     positions = _read(store, plan)
     require(type(i) is int and 0 <= i < len(plan.steps), "invalid handoff index")
     step = plan.steps[i]
+    require(type(observation) is type(step), "incomplete handoff observation")
     pre, target = plan.images[i:i+2]
     require(i in positions and step.commit_index >= 0 and
             (step.site, step.before, step.slots, step.commit_index) ==

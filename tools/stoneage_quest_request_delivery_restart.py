@@ -28,7 +28,15 @@ def _origin(physical, step):
     return {"fixture": base.CONTRACT, "origin": {"source_slot": physical, "step": step}}
 
 
+def _check_flags(state):
+    # Reject contradictory input before the fixture turns flags into a set.
+    flags = (*state.now, *state.end)
+    require(all(type(n) is int for n in flags) and len(flags) == len(set(flags)),
+            "duplicate or conflicting delivery flags")
+
+
 def _image(name, state, slots, origins):
+    _check_flags(state)
     snapshot = seq._fixture(name, state, slots)
     inventory = snapshot.session.player_state.inventory
     for physical, _ in slots:
@@ -56,6 +64,8 @@ def _images(site):
 
 def _stage(snapshot, step, number):
     """Apply ordered removals and actual insertions on an isolated draft."""
+    _check_flags(step.before)
+    _check_flags(step.after)
     player = clone_transaction_state(snapshot.session.player_state)
     inventory = player.inventory
     before = dict(step.slots)
