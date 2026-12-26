@@ -284,7 +284,18 @@ jobs:
             tests.test_stoneage_quest_request_gate_room_approach \
             tests.test_stoneage_quest_request_gate_village \
             tests.test_stoneage_quest_request_gate_pair_tiles \
-            tests.test_stoneage_quest_request_gate_field_return
+            tests.test_stoneage_quest_request_gate_field_return \
+            tests.test_stoneage_quest_request_gate_client_clock \
+            tests.test_stoneage_quest_request_gate_client_window \
+            tests.test_stoneage_quest_request_gate_client_queue \
+            tests.test_stoneage_quest_request_gate_client_reentry \
+            tests.test_stoneage_quest_request_gate_phase_transit \
+            tests.test_stoneage_quest_request_gate_time_join \
+            tests.test_stoneage_quest_request_gate_discovery \
+            tests.test_stoneage_quest_request_gate_handoff \
+            tests.test_stoneage_quest_request_gate_room_stands \
+            tests.test_stoneage_quest_request_gate_issue_order \
+            tests.test_stoneage_quest_request_gate_village_approach
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -576,4 +587,15 @@ jobs:
           python -m tools.stoneage_quest_request_gate_village
           python -m tools.stoneage_quest_request_gate_pair_tiles
           python -m tools.stoneage_quest_request_gate_field_return
+          python -m tools.stoneage_quest_request_gate_client_clock
+          python -m tools.stoneage_quest_request_gate_client_window
+          python -m tools.stoneage_quest_request_gate_client_queue
+          python -m tools.stoneage_quest_request_gate_client_reentry
+          python -m tools.stoneage_quest_request_gate_phase_transit
+          python -m tools.stoneage_quest_request_gate_time_join
+          python -m tools.stoneage_quest_request_gate_discovery
+          python -m tools.stoneage_quest_request_gate_handoff
+          python -m tools.stoneage_quest_request_gate_room_stands
+          python -m tools.stoneage_quest_request_gate_issue_order
+          python -m tools.stoneage_quest_request_gate_village_approach
           wait "$unit_pid"
