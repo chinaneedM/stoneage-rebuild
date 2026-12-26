@@ -77,3 +77,25 @@ class MultipleStatus(unittest.TestCase):
         self.assertEqual(self.by_number[6]["status"], "declined")
         self.data["branches"]["6"]["offers"]["2"]["post"][1] = []
         self.rejects()
+
+    def test_service_22_is_not_the_handoff_for_21(self):
+        boundary = self.by_number[21]["boundary"]
+        control, = boundary["independent"]
+        self.assertEqual(control["caller"], 22)
+        self.assertEqual(control["key"], [boundary["script"], 1])
+        self.assertEqual(control["before"], [[], [21], [20], 1, 20])
+        self.assertEqual(control["stop"], boundary["stop"])
+        row = next(r for r in self.data["independent"] if r["script"] == boundary["script"])
+        row["ordinal"] = 0
+        self.rejects()
+
+    def test_pet_stops_have_independent_actors(self):
+        six = self.by_number[6]["boundary"]
+        self.assertEqual([len(r["before"][0]) for r in six["independent"]], [2, 1])
+        self.assertEqual(six["independent"][0]["before"], six["active"])
+        trials = self.by_number[31]["boundary"]["independent"]
+        self.assertEqual(len(trials), 5)
+        self.assertTrue(all(r["before"] == [[[5, 2517]], [31], [28], 1, 20]
+                            and r["stop"] == "_NPC_EventAddPet" for r in trials))
+        self.data["independent"][0]["post"] = []
+        self.rejects()

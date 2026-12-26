@@ -9,6 +9,7 @@ from functools import cache
 import json
 
 from tools import stoneage_quest_request_section_coverage as sections
+from tools import stoneage_quest_request_service_decisions as decisions
 from tools.stoneage_quest_exchange_audit import frozen_catalogue, require
 from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_index import _key, request_index
@@ -57,7 +58,33 @@ def _inputs():
     sections.sequence.verify(doc)
     data["entrance"] = doc["observation"]["entrance"]["chains"]
     data["transfer"] = sections.routes.load_report()["observation"]["transfer"]["main"]
+    relevant = {sections.branches.PATHS[61], sections.split.PATHS[4], *sections.stations.PATHS[25:]}
+    data["independent"] = [r for r in decisions.report()["entries"] if r["script"] in relevant]
     return serialize(data)
+
+
+def _confirmations(data):
+    # These independently seeded confirmations are not continuations of
+    # the earlier declines, even when the visible actor fields coincide.
+    rows = data["independent"]
+    blocks = {_key(b): b for b in frozen_catalogue()["source_event_blocks"]}
+    expected = [(6, sections.branches.PATHS[61], i, [[[5, 2414], [6, 2414]][:2-i], [6], [], 1, 20])
+                for i in (0, 1)]
+    expected.append((22, sections.split.PATHS[4], 1, data["split"]["initial"][-2]["post"]))
+    expected.extend((31, p, 0, [[[5, 2517]], [31], [28], 1, 20]) for p in sections.stations.PATHS[25:])
+    require(len(rows) == len(expected) == 8, "missing independent stop")
+    controls = defaultdict(list)
+    for caller, path, i, before in expected:
+        row, = (r for r in rows if (r["script"], r["ordinal"]) == (path, i))
+        b = blocks[path, i]
+        require(b["raw_type"] == "ACCEPT" and b["event_number"] == caller and b[SECTION] == row["section"]
+                and _same(row["before"], before) and _same(row["group"], 1)
+                and row["debit"] == "not_entered" and "post" not in row
+                and row["stop"] == (decisions.RANDOM if caller == 22 else decisions.PET),
+                "changed independent caller or service result")
+        controls[caller].append(dict(caller=caller, key=[path, i], section=row["section"],
+                                     group=1, before=before, stop=row["stop"], blob=decisions.BLOB))
+    return controls
 
 
 def _windows(data):
@@ -163,10 +190,12 @@ def _open_requests(data):
             and len(stations["offers"]) == 5 and all(row["post"] == last["post"]
             and row["replies"] == [8] and not row["changes"] for row in stations["offers"]),
             "unobserved station outcome")
-    return {6: dict(declined=pair["section"], active=pair["post"]),
-            21: dict(stop=initial[-1]["stop"], separate_extra_end=[22]),
+    controls = _confirmations(data)
+    return {6: dict(declined=pair["section"], active=pair["post"], independent=controls[6]),
+            21: dict(stop=initial[-1]["stop"], script=sections.split.PATHS[4],
+                     independent=controls[22], separate_extra_end=[22]),
             27: dict(separate_material=2533),
-            31: dict(declined=5, carried_slot=10, independent_slot=5)}
+            31: dict(declined=5, carried_slot=10, independent_slot=5, independent=controls[31])}
 
 
 def _join(data):
