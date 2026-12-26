@@ -102,82 +102,89 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 rarfile==4.2
-      - name: Verify transaction isolation and source joins
+      - name: Verify transactions and independent receipt replays
+        shell: bash
         run: |
-          python -m unittest tests.test_stoneage_quest_courier_runtime tests.test_stoneage_quest_courier_grant \
-            tests.test_stoneage_exchangeman_condition_model tests.test_stoneage_exchangeman_mutation_model \
-            tests.test_stoneage_quest_exchange tests.test_stoneage_quest_exchange_comparison \
-            tests.test_stoneage_quest_exchange_inputs tests.test_stoneage_quest_exchange_probe \
-            tests.test_stoneage_quest_exchange_initialization tests.test_stoneage_quest_exchange_factory_probe \
-            tests.test_stoneage_quest_exchange_window tests.test_stoneage_quest_exchange_outcomes \
-            tests.test_stoneage_quest_exchange_sites tests.test_stoneage_quest_exchange_reconcile \
-            tests.test_stoneage_quest_exchange_lab tests.test_stoneage_quest_exchange_handoff_sources \
-            tests.test_stoneage_quest_exchange_handoff_items tests.test_stoneage_quest_exchange_handoff \
-            tests.test_stoneage_quest_exchange_remaining_sources tests.test_stoneage_quest_exchange_remaining_items \
-            tests.test_stoneage_quest_exchange_remaining tests.test_stoneage_quest_exchange_remaining_lab \
-            tests.test_stoneage_quest_exchange_debit_sources tests.test_stoneage_quest_exchange_debit \
-            tests.test_stoneage_quest_exchange_failure_guard tests.test_stoneage_quest_exchange_ticket_sources \
-            tests.test_stoneage_quest_exchange_ticket tests.test_stoneage_quest_exchange_ticket_lab \
-            tests.test_stoneage_quest_exchange_pending_sources tests.test_stoneage_quest_exchange_pending_birth \
-            tests.test_stoneage_quest_exchange_pending tests.test_stoneage_quest_exchange_presence_lab \
-            tests.test_stoneage_quest_request_index tests.test_stoneage_quest_request_sites \
-            tests.test_stoneage_quest_request_chain tests.test_stoneage_quest_request_lab \
-            tests.test_stoneage_quest_request_relay tests.test_stoneage_quest_request_relay_lab \
-            tests.test_stoneage_quest_request_transfer tests.test_stoneage_quest_request_interlock \
-            tests.test_stoneage_quest_request_routes tests.test_stoneage_quest_request_routes_lab \
-            tests.test_stoneage_quest_request_entrance tests.test_stoneage_quest_request_origin \
-            tests.test_stoneage_quest_request_sequence tests.test_stoneage_quest_request_sequence_lab \
-            tests.test_stoneage_quest_request_access tests.test_stoneage_quest_request_walk tests.test_stoneage_quest_request_walk_lab \
-            tests.test_stoneage_quest_request_conditions tests.test_stoneage_quest_request_gate \
-            tests.test_stoneage_quest_request_levels tests.test_stoneage_quest_request_corridor \
-            tests.test_stoneage_quest_request_timed tests.test_stoneage_quest_request_clock tests.test_stoneage_quest_request_fare_lab \
-            tests.test_stoneage_quest_request_mugen tests.test_stoneage_quest_request_passage \
-            tests.test_stoneage_quest_request_ingress tests.test_stoneage_quest_request_fare_approach \
-            tests.test_stoneage_quest_request_postfare tests.test_stoneage_quest_request_balance \
-            tests.test_stoneage_quest_request_journey tests.test_stoneage_quest_request_continuation_lab \
-            tests.test_stoneage_quest_request_alternate tests.test_stoneage_quest_request_warp_owners \
-            tests.test_stoneage_quest_request_funding tests.test_stoneage_quest_request_income \
-            tests.test_stoneage_quest_request_credit tests.test_stoneage_quest_request_materials tests.test_stoneage_quest_request_affordability \
-            tests.test_stoneage_quest_request_capacity tests.test_stoneage_quest_request_quantity \
-            tests.test_stoneage_quest_request_fullbag_lab tests.test_stoneage_quest_request_fullbag \
-            tests.test_stoneage_quest_request_villages tests.test_stoneage_quest_request_villages_lab \
-            tests.test_stoneage_quest_request_crossing tests.test_stoneage_quest_request_hometown tests.test_stoneage_quest_request_hometown_lab \
-            tests.test_stoneage_quest_request_presence tests.test_stoneage_quest_request_frontier tests.test_stoneage_quest_request_garuna \
-            tests.test_stoneage_quest_request_garuna_walk tests.test_stoneage_quest_request_garuna_cost \
-            tests.test_stoneage_quest_request_garuna_barrier tests.test_stoneage_quest_request_garuna_shops tests.test_stoneage_quest_request_garuna_lab tests.test_stoneage_quest_request_garuna_receipts \
-            tests.test_stoneage_quest_request_jaruga tests.test_stoneage_quest_request_jaruga_walk tests.test_stoneage_quest_request_jaruga_lab tests.test_stoneage_quest_request_jaruga_follow tests.test_stoneage_quest_request_jaruga_return tests.test_stoneage_quest_request_jaruga_trip \
-            tests.test_stoneage_quest_request_jaruga_material tests.test_stoneage_quest_request_jaruga_sources tests.test_stoneage_quest_request_jaruga_settlement \
-            tests.test_stoneage_quest_request_first tests.test_stoneage_quest_request_first_walk tests.test_stoneage_quest_request_first_birth tests.test_stoneage_quest_request_first_home tests.test_stoneage_quest_request_first_lab \
-            tests.test_stoneage_quest_request_ruri tests.test_stoneage_quest_request_ruri_walk tests.test_stoneage_quest_request_ruri_gate tests.test_stoneage_quest_request_ruri_conditions tests.test_stoneage_quest_request_ruri_lab \
-            tests.test_stoneage_quest_request_sink tests.test_stoneage_quest_request_sink_walk tests.test_stoneage_quest_request_sink_gate tests.test_stoneage_quest_request_sink_lab tests.test_stoneage_quest_request_parallel \
-            tests.test_stoneage_quest_request_quartet tests.test_stoneage_quest_request_quartet_walk tests.test_stoneage_quest_request_quartet_gate tests.test_stoneage_quest_request_quartet_lab \
-            tests.test_stoneage_quest_request_collections tests.test_stoneage_quest_request_collections_lab tests.test_stoneage_quest_request_collection_walk tests.test_stoneage_quest_request_collection_sources tests.test_stoneage_quest_request_roster tests.test_stoneage_quest_request_fixed_coverage \
-            tests.test_stoneage_quest_request_quiz tests.test_stoneage_quest_request_quiz_walk tests.test_stoneage_quest_request_quiz_lab tests.test_stoneage_quest_request_uncertain tests.test_stoneage_quest_request_poru tests.test_stoneage_quest_request_other_lab tests.test_stoneage_quest_request_pair_coverage \
-            tests.test_stoneage_quest_request_branching tests.test_stoneage_quest_request_divergent tests.test_stoneage_quest_request_stations tests.test_stoneage_quest_request_unpaired tests.test_stoneage_quest_request_unpaired_lab tests.test_stoneage_quest_request_unnumbered tests.test_stoneage_quest_request_section_coverage tests.test_stoneage_quest_request_section_saves \
-            tests.test_stoneage_quest_request_condition_coverage tests.test_stoneage_quest_request_condition_coverage_lab \
-            tests.test_stoneage_quest_request_message_debits tests.test_stoneage_quest_request_message_debits_lab \
-            tests.test_stoneage_quest_request_accept_index \
-            tests.test_stoneage_quest_request_accept_openings \
-            tests.test_stoneage_quest_request_other_accept tests.test_stoneage_quest_request_prior_exchange \
-            tests.test_stoneage_quest_request_minus_roster tests.test_stoneage_quest_request_minus_exceptions \
-            tests.test_stoneage_quest_request_minus_openings tests.test_stoneage_quest_request_accept_coverage tests.test_stoneage_quest_request_other_debits tests.test_stoneage_quest_request_other_debits_lab tests.test_stoneage_quest_request_roster_debits \
-            tests.test_stoneage_quest_request_message_index tests.test_stoneage_quest_request_cleanup tests.test_stoneage_quest_request_message_credits tests.test_stoneage_quest_request_message_credits_lab tests.test_stoneage_quest_request_message_flags tests.test_stoneage_quest_request_message_flags_lab \
-            tests.test_stoneage_quest_request_message_long tests.test_stoneage_quest_request_message_priority tests.test_stoneage_quest_request_message_special tests.test_stoneage_quest_request_message_openings tests.test_stoneage_quest_request_message_links \
-            tests.test_stoneage_quest_request_message_alternates tests.test_stoneage_quest_request_message_keywords tests.test_stoneage_quest_request_message_keywords_lab tests.test_stoneage_quest_request_event_coverage \
-            tests.test_stoneage_quest_request_keyword_handoffs tests.test_stoneage_quest_request_keyword_endpoints tests.test_stoneage_quest_request_keyword_paths tests.test_stoneage_quest_request_keyword_paths_lab \
-            tests.test_stoneage_quest_request_keyword_competing tests.test_stoneage_quest_request_keyword_competing_lab tests.test_stoneage_quest_request_keyword_forks tests.test_stoneage_quest_request_keyword_forks_lab \
-            tests.test_stoneage_quest_request_message_ordinals tests.test_stoneage_quest_request_accept_redirects tests.test_stoneage_quest_request_message_redirects tests.test_stoneage_quest_request_event_review \
-            tests.test_stoneage_quest_request_service_scope tests.test_stoneage_quest_request_cleanup_lab tests.test_stoneage_quest_request_roster_switch \
-            tests.test_stoneage_quest_request_time_windows tests.test_stoneage_quest_request_time_windows_lab \
-            tests.test_stoneage_quest_request_service_decisions tests.test_stoneage_quest_request_service_decisions_lab tests.test_stoneage_quest_request_service_variants tests.test_stoneage_quest_request_service_review \
-            tests.test_stoneage_quest_request_cleanup_flags tests.test_stoneage_quest_request_cleanup_flags_lab tests.test_stoneage_quest_request_cleanup_revisit tests.test_stoneage_quest_request_cleanup_revisit_lab \
-            tests.test_stoneage_quest_request_team_checks tests.test_stoneage_quest_request_team_checks_lab \
-            tests.test_stoneage_quest_request_service_holds \
-            tests.test_stoneage_quest_request_priority_review tests.test_stoneage_quest_request_count_priority tests.test_stoneage_quest_request_ticket_groups \
-            tests.test_stoneage_quest_request_condition_exceptions \
-            tests.test_stoneage_quest_request_delivery_evidence tests.test_stoneage_quest_request_delivery_faults tests.test_stoneage_quest_request_delivery_restart tests.test_stoneage_quest_request_delivery_pages
-      - name: Reconcile the catalogue and replay the isolated section fixtures
-        run: |
+          set -euo pipefail
+          # The suite and CLI checks share only read-only inputs and own their temporary profiles.
+          unit_log="$RUNNER_TEMP/quest-unit.log"
+          trap 'cat "$unit_log"' EXIT
+          (
+            python -m unittest tests.test_stoneage_quest_courier_runtime tests.test_stoneage_quest_courier_grant \
+              tests.test_stoneage_exchangeman_condition_model tests.test_stoneage_exchangeman_mutation_model \
+              tests.test_stoneage_quest_exchange tests.test_stoneage_quest_exchange_comparison \
+              tests.test_stoneage_quest_exchange_inputs tests.test_stoneage_quest_exchange_probe \
+              tests.test_stoneage_quest_exchange_initialization tests.test_stoneage_quest_exchange_factory_probe \
+              tests.test_stoneage_quest_exchange_window tests.test_stoneage_quest_exchange_outcomes \
+              tests.test_stoneage_quest_exchange_sites tests.test_stoneage_quest_exchange_reconcile \
+              tests.test_stoneage_quest_exchange_lab tests.test_stoneage_quest_exchange_handoff_sources \
+              tests.test_stoneage_quest_exchange_handoff_items tests.test_stoneage_quest_exchange_handoff \
+              tests.test_stoneage_quest_exchange_remaining_sources tests.test_stoneage_quest_exchange_remaining_items \
+              tests.test_stoneage_quest_exchange_remaining tests.test_stoneage_quest_exchange_remaining_lab \
+              tests.test_stoneage_quest_exchange_debit_sources tests.test_stoneage_quest_exchange_debit \
+              tests.test_stoneage_quest_exchange_failure_guard tests.test_stoneage_quest_exchange_ticket_sources \
+              tests.test_stoneage_quest_exchange_ticket tests.test_stoneage_quest_exchange_ticket_lab \
+              tests.test_stoneage_quest_exchange_pending_sources tests.test_stoneage_quest_exchange_pending_birth \
+              tests.test_stoneage_quest_exchange_pending tests.test_stoneage_quest_exchange_presence_lab \
+              tests.test_stoneage_quest_request_index tests.test_stoneage_quest_request_sites \
+              tests.test_stoneage_quest_request_chain tests.test_stoneage_quest_request_lab \
+              tests.test_stoneage_quest_request_relay tests.test_stoneage_quest_request_relay_lab \
+              tests.test_stoneage_quest_request_transfer tests.test_stoneage_quest_request_interlock \
+              tests.test_stoneage_quest_request_routes tests.test_stoneage_quest_request_routes_lab \
+              tests.test_stoneage_quest_request_entrance tests.test_stoneage_quest_request_origin \
+              tests.test_stoneage_quest_request_sequence tests.test_stoneage_quest_request_sequence_lab \
+              tests.test_stoneage_quest_request_access tests.test_stoneage_quest_request_walk tests.test_stoneage_quest_request_walk_lab \
+              tests.test_stoneage_quest_request_conditions tests.test_stoneage_quest_request_gate \
+              tests.test_stoneage_quest_request_levels tests.test_stoneage_quest_request_corridor \
+              tests.test_stoneage_quest_request_timed tests.test_stoneage_quest_request_clock tests.test_stoneage_quest_request_fare_lab \
+              tests.test_stoneage_quest_request_mugen tests.test_stoneage_quest_request_passage \
+              tests.test_stoneage_quest_request_ingress tests.test_stoneage_quest_request_fare_approach \
+              tests.test_stoneage_quest_request_postfare tests.test_stoneage_quest_request_balance \
+              tests.test_stoneage_quest_request_journey tests.test_stoneage_quest_request_continuation_lab \
+              tests.test_stoneage_quest_request_alternate tests.test_stoneage_quest_request_warp_owners \
+              tests.test_stoneage_quest_request_funding tests.test_stoneage_quest_request_income \
+              tests.test_stoneage_quest_request_credit tests.test_stoneage_quest_request_materials tests.test_stoneage_quest_request_affordability \
+              tests.test_stoneage_quest_request_capacity tests.test_stoneage_quest_request_quantity \
+              tests.test_stoneage_quest_request_fullbag_lab tests.test_stoneage_quest_request_fullbag \
+              tests.test_stoneage_quest_request_villages tests.test_stoneage_quest_request_villages_lab \
+              tests.test_stoneage_quest_request_crossing tests.test_stoneage_quest_request_hometown tests.test_stoneage_quest_request_hometown_lab \
+              tests.test_stoneage_quest_request_presence tests.test_stoneage_quest_request_frontier tests.test_stoneage_quest_request_garuna \
+              tests.test_stoneage_quest_request_garuna_walk tests.test_stoneage_quest_request_garuna_cost \
+              tests.test_stoneage_quest_request_garuna_barrier tests.test_stoneage_quest_request_garuna_shops tests.test_stoneage_quest_request_garuna_lab tests.test_stoneage_quest_request_garuna_receipts \
+              tests.test_stoneage_quest_request_jaruga tests.test_stoneage_quest_request_jaruga_walk tests.test_stoneage_quest_request_jaruga_lab tests.test_stoneage_quest_request_jaruga_follow tests.test_stoneage_quest_request_jaruga_return tests.test_stoneage_quest_request_jaruga_trip \
+              tests.test_stoneage_quest_request_jaruga_material tests.test_stoneage_quest_request_jaruga_sources tests.test_stoneage_quest_request_jaruga_settlement \
+              tests.test_stoneage_quest_request_first tests.test_stoneage_quest_request_first_walk tests.test_stoneage_quest_request_first_birth tests.test_stoneage_quest_request_first_home tests.test_stoneage_quest_request_first_lab \
+              tests.test_stoneage_quest_request_ruri tests.test_stoneage_quest_request_ruri_walk tests.test_stoneage_quest_request_ruri_gate tests.test_stoneage_quest_request_ruri_conditions tests.test_stoneage_quest_request_ruri_lab \
+              tests.test_stoneage_quest_request_sink tests.test_stoneage_quest_request_sink_walk tests.test_stoneage_quest_request_sink_gate tests.test_stoneage_quest_request_sink_lab tests.test_stoneage_quest_request_parallel \
+              tests.test_stoneage_quest_request_quartet tests.test_stoneage_quest_request_quartet_walk tests.test_stoneage_quest_request_quartet_gate tests.test_stoneage_quest_request_quartet_lab \
+              tests.test_stoneage_quest_request_collections tests.test_stoneage_quest_request_collections_lab tests.test_stoneage_quest_request_collection_walk tests.test_stoneage_quest_request_collection_sources tests.test_stoneage_quest_request_roster tests.test_stoneage_quest_request_fixed_coverage \
+              tests.test_stoneage_quest_request_quiz tests.test_stoneage_quest_request_quiz_walk tests.test_stoneage_quest_request_quiz_lab tests.test_stoneage_quest_request_uncertain tests.test_stoneage_quest_request_poru tests.test_stoneage_quest_request_other_lab tests.test_stoneage_quest_request_pair_coverage \
+              tests.test_stoneage_quest_request_branching tests.test_stoneage_quest_request_divergent tests.test_stoneage_quest_request_stations tests.test_stoneage_quest_request_unpaired tests.test_stoneage_quest_request_unpaired_lab tests.test_stoneage_quest_request_unnumbered tests.test_stoneage_quest_request_section_coverage tests.test_stoneage_quest_request_section_saves \
+              tests.test_stoneage_quest_request_condition_coverage tests.test_stoneage_quest_request_condition_coverage_lab \
+              tests.test_stoneage_quest_request_message_debits tests.test_stoneage_quest_request_message_debits_lab \
+              tests.test_stoneage_quest_request_accept_index \
+              tests.test_stoneage_quest_request_accept_openings \
+              tests.test_stoneage_quest_request_other_accept tests.test_stoneage_quest_request_prior_exchange \
+              tests.test_stoneage_quest_request_minus_roster tests.test_stoneage_quest_request_minus_exceptions \
+              tests.test_stoneage_quest_request_minus_openings tests.test_stoneage_quest_request_accept_coverage tests.test_stoneage_quest_request_other_debits tests.test_stoneage_quest_request_other_debits_lab tests.test_stoneage_quest_request_roster_debits \
+              tests.test_stoneage_quest_request_message_index tests.test_stoneage_quest_request_cleanup tests.test_stoneage_quest_request_message_credits tests.test_stoneage_quest_request_message_credits_lab tests.test_stoneage_quest_request_message_flags tests.test_stoneage_quest_request_message_flags_lab \
+              tests.test_stoneage_quest_request_message_long tests.test_stoneage_quest_request_message_priority tests.test_stoneage_quest_request_message_special tests.test_stoneage_quest_request_message_openings tests.test_stoneage_quest_request_message_links \
+              tests.test_stoneage_quest_request_message_alternates tests.test_stoneage_quest_request_message_keywords tests.test_stoneage_quest_request_message_keywords_lab tests.test_stoneage_quest_request_event_coverage \
+              tests.test_stoneage_quest_request_keyword_handoffs tests.test_stoneage_quest_request_keyword_endpoints tests.test_stoneage_quest_request_keyword_paths tests.test_stoneage_quest_request_keyword_paths_lab \
+              tests.test_stoneage_quest_request_keyword_competing tests.test_stoneage_quest_request_keyword_competing_lab tests.test_stoneage_quest_request_keyword_forks tests.test_stoneage_quest_request_keyword_forks_lab \
+              tests.test_stoneage_quest_request_message_ordinals tests.test_stoneage_quest_request_accept_redirects tests.test_stoneage_quest_request_message_redirects tests.test_stoneage_quest_request_event_review \
+              tests.test_stoneage_quest_request_service_scope tests.test_stoneage_quest_request_cleanup_lab tests.test_stoneage_quest_request_roster_switch \
+              tests.test_stoneage_quest_request_time_windows tests.test_stoneage_quest_request_time_windows_lab \
+              tests.test_stoneage_quest_request_service_decisions tests.test_stoneage_quest_request_service_decisions_lab tests.test_stoneage_quest_request_service_variants tests.test_stoneage_quest_request_service_review \
+              tests.test_stoneage_quest_request_cleanup_flags tests.test_stoneage_quest_request_cleanup_flags_lab tests.test_stoneage_quest_request_cleanup_revisit tests.test_stoneage_quest_request_cleanup_revisit_lab \
+              tests.test_stoneage_quest_request_team_checks tests.test_stoneage_quest_request_team_checks_lab \
+              tests.test_stoneage_quest_request_service_holds \
+              tests.test_stoneage_quest_request_priority_review tests.test_stoneage_quest_request_count_priority tests.test_stoneage_quest_request_ticket_groups \
+              tests.test_stoneage_quest_request_condition_exceptions \
+              tests.test_stoneage_quest_request_delivery_evidence tests.test_stoneage_quest_request_delivery_faults tests.test_stoneage_quest_request_delivery_restart tests.test_stoneage_quest_request_delivery_pages \
+              tests.test_stoneage_quest_request_quartet_handoffs tests.test_stoneage_quest_request_bidirectional_handoffs tests.test_stoneage_quest_request_origin_handoffs tests.test_stoneage_quest_request_sparse_handoffs tests.test_stoneage_quest_request_handoff_recovery tests.test_stoneage_quest_request_service_variants_lab
+          ) >"$unit_log" 2>&1 &
+          unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
           python -m tools.stoneage_quest_exchange_fixture
           python -m tools.stoneage_quest_exchange_handoff
@@ -353,3 +360,10 @@ jobs:
           python -m tools.stoneage_quest_request_delivery_evidence
           python -m tools.stoneage_quest_request_delivery_faults
           python -m tools.stoneage_quest_request_delivery_restart
+          python -m tools.stoneage_quest_request_quartet_handoffs
+          python -m tools.stoneage_quest_request_bidirectional_handoffs
+          python -m tools.stoneage_quest_request_origin_handoffs
+          python -m tools.stoneage_quest_request_sparse_handoffs
+          python -m tools.stoneage_quest_request_handoff_recovery
+          python -m tools.stoneage_quest_request_service_variants_lab
+          wait "$unit_pid"
