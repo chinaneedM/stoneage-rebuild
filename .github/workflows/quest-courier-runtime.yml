@@ -169,7 +169,8 @@ jobs:
             tests.test_stoneage_quest_request_message_ordinals tests.test_stoneage_quest_request_accept_redirects tests.test_stoneage_quest_request_message_redirects tests.test_stoneage_quest_request_event_review \
             tests.test_stoneage_quest_request_service_scope tests.test_stoneage_quest_request_cleanup_lab tests.test_stoneage_quest_request_roster_switch \
             tests.test_stoneage_quest_request_time_windows tests.test_stoneage_quest_request_time_windows_lab \
-            tests.test_stoneage_quest_request_service_decisions tests.test_stoneage_quest_request_service_decisions_lab tests.test_stoneage_quest_request_service_variants tests.test_stoneage_quest_request_service_review
+            tests.test_stoneage_quest_request_service_decisions tests.test_stoneage_quest_request_service_decisions_lab tests.test_stoneage_quest_request_service_variants tests.test_stoneage_quest_request_service_review \
+            tests.test_stoneage_quest_request_cleanup_flags tests.test_stoneage_quest_request_cleanup_flags_lab tests.test_stoneage_quest_request_cleanup_revisit tests.test_stoneage_quest_request_cleanup_revisit_lab
       - name: Reconcile the catalogue and replay the isolated section fixtures
         run: |
           python -m tools.stoneage_quest_exchange_audit
@@ -333,3 +334,7 @@ jobs:
           python -m tools.stoneage_quest_request_service_decisions_lab
           python -m tools.stoneage_quest_request_service_variants
           python -m tools.stoneage_quest_request_service_review
+          python -m tools.stoneage_quest_request_cleanup_flags
+          python -m tools.stoneage_quest_request_cleanup_flags_lab
+          python -m tools.stoneage_quest_request_cleanup_revisit
+          python -m tools.stoneage_quest_request_cleanup_revisit_lab
