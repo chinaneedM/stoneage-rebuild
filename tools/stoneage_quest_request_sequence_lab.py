@@ -129,10 +129,10 @@ def _slot(physical):
     return InventorySlot(physical - 5)
 
 
-def _fixture(name, state, slots):
+def _fixture(name, state, slots, *, gold=99):
     bag = {_slot(k): InventoryItem(_slot(k), ItemTemplateId(n), {"fixture": base.CONTRACT}) for k, n in slots}
     require(len(bag) == len(slots) and tuple(n for _, n in slots) == state.ids, "inventory projection")
-    player = PersistentPlayerState(PlayerState({"level": state.level, "gold": 99, "field17": state.field17}), bag)
+    player = PersistentPlayerState(PlayerState({"level": state.level, "gold": gold, "field17": state.field17}), bag)
     session = LocalRuntimeSessionState(base.CONTRACT, _profile(name), 1, MapPosition(0, 0, 0), player,
                                        KEEP | base._flags(state))
     return LocalRuntimeSaveSnapshot(session, EMPTY)
