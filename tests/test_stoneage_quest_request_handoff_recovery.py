@@ -57,9 +57,9 @@ class HandoffRecovery(unittest.TestCase):
 
     def test_all_callbacks_and_fault_retries(self):
         result = lab.summary()
-        self.assertEqual(result["counts"], dict(profiles=42, contacts=168, pages=361,
-                                               commits=155, unchanged=13, rejections=100,
-                                               factory=50, insert=50, second_item=4))
+        self.assertEqual(result["counts"], dict(profiles=44, contacts=174, pages=371,
+                                               commits=157, unchanged=17, rejections=104,
+                                               factory=52, insert=52, second_item=4))
         self.assertFalse(any(result["limits"].values()))
 
     def test_identical_bags_different_field_or_order_cannot_be_substituted(self):

@@ -15,6 +15,9 @@ on:
       - 'tests/test_stoneage_quest_request_*.py'
       - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
       - 'research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-09-GETRANDITEM-SOURCE-SLOTS-R1.json'
+      - 'research/recovered/STONEAGE-25-ENCOUNT-CHAIN-R1.txt'
+      - 'research/recovered/STONEAGE-25-ENCOUNTER-CHAIN-PROBE-R1.txt'
+      - 'research/recovered/STONEAGE-25-ENEMYBASE-PROBE-R1.txt'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-04-SAME-CARRIER-GRAPHIC-FUNCTION-JOIN-R1.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-BOUNDARIES-*.json'
       - 'research/recovered/STONEAGE-QUEST-EXCHANGE-WINDOWS-*.json'
@@ -196,7 +199,15 @@ jobs:
             tests.test_stoneage_quest_request_random_operands \
             tests.test_stoneage_quest_request_random_audit \
             tests.test_stoneage_quest_request_random_recovery \
-            tests.test_stoneage_quest_request_random_crash
+            tests.test_stoneage_quest_request_random_crash \
+            tests.test_stoneage_quest_request_flag_materials \
+            tests.test_stoneage_quest_request_flag_encounters \
+            tests.test_stoneage_quest_request_flag_gate \
+            tests.test_stoneage_quest_request_flag_prerequisites \
+            tests.test_stoneage_quest_request_flag_masks \
+            tests.test_stoneage_quest_request_flag_split \
+            tests.test_stoneage_quest_request_flag_confirmation \
+            tests.test_stoneage_quest_request_flag_drift
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -408,4 +419,12 @@ jobs:
           python -m tools.stoneage_quest_request_random_operands
           python -m tools.stoneage_quest_request_random_recovery
           python -m tools.stoneage_quest_request_random_audit
+          python -m tools.stoneage_quest_request_flag_materials
+          python -m tools.stoneage_quest_request_flag_encounters
+          python -m tools.stoneage_quest_request_flag_gate
+          python -m tools.stoneage_quest_request_flag_prerequisites
+          python -m tools.stoneage_quest_request_flag_masks
+          python -m tools.stoneage_quest_request_flag_split
+          python -m tools.stoneage_quest_request_flag_confirmation
+          python -m tools.stoneage_quest_request_flag_drift
           wait "$unit_pid"

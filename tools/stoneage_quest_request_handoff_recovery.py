@@ -15,6 +15,7 @@ from tools import stoneage_quest_request_bidirectional_handoffs as pair
 from tools import stoneage_quest_request_delivery_restart as disk
 from tools import stoneage_quest_request_early_handoffs as early
 from tools import stoneage_quest_request_flag_71 as flag71
+from tools import stoneage_quest_request_flag_split as split
 from tools import stoneage_quest_request_garuna_handoffs as garuna
 from tools import stoneage_quest_request_jaruga_handoffs as jaruga
 from tools import stoneage_quest_request_linked_handoffs as linked
@@ -27,7 +28,7 @@ from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_relay import serialize
 
 SLOT = "handoff-recovery-r1"
-SOURCES = (pair, quartet, origin, sparse, garuna, linked, early, jaruga, poru, supplied, flag71)
+SOURCES = (pair, quartet, origin, sparse, garuna, linked, early, jaruga, poru, supplied, flag71, split)
 
 
 @dataclass(frozen=True, slots=True)
@@ -179,8 +180,8 @@ def summary():
         counts[key[2]] += 1
         if key[3] == 2:
             counts["second_item"] += 1
-    require(counts == dict(profiles=42, contacts=168, pages=361, commits=155, unchanged=13,
-                           rejections=100, factory=50, insert=50, second_item=4), "handoff replay scope")
+    require(counts == dict(profiles=44, contacts=174, pages=371, commits=157, unchanged=17,
+                           rejections=104, factory=52, insert=52, second_item=4), "handoff replay scope")
     return dict(schema="stoneage.quest.request-handoff-recovery.r1", counts=dict(counts),
                 limits=dict(native_recovery=False, service_result=False, player_write=False,
                             earned_inputs=False, movement=False, persistent_page_cursor=False))
