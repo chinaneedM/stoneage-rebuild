@@ -10,7 +10,7 @@ from dataclasses import dataclass,replace
 from hashlib import sha1,sha256
 import json
 from pathlib import Path
-from tools.stoneage_quest_courier_runtime import revision,clone_transaction_state
+from tools.stoneage_quest_courier_runtime import revision,clone_transaction_state,delivery_progress
 from tools.stoneage_singleplayer_domain import InventorySlot,InventoryItem,ItemTemplateId
 from tools.stoneage_local_runtime_core import encode_local_runtime_session
 
@@ -102,6 +102,8 @@ class GrantQuote:
     status:str
     revision:str
     item_view_json:str|None
+    recipient_flag:str
+    wallet_shortfall:int|None
 
 def quote(pack,key,session,visible):
     key=tuple(key);row=getattr(pack,"quest_grants",{}).get(key)
@@ -123,12 +125,26 @@ def quote(pack,key,session,visible):
         if snapshot is not None and json.loads(snapshot)!=view:return None
     except (TypeError,ValueError,RecursionError):
         return None
+    # The local receiver pays once per script/stage. An already settled
+    # parcel would occupy the exclusive courier slot with no way to submit.
+    # Join only the bound first stage by item, never by placement order.
+    matches=[(dest,stage) for dest in getattr(pack,"quest_references",{}).values()
+             for stage in dest["stages"] if stage["talkevent"]==4
+             and stage["source_level_literal_range"]==[1,9]
+             and stage.get("source_required_ITEM")==row["item"]]
+    if len(matches)!=1:return None
+    dest,stage=matches[0]
+    flag,progress=delivery_progress(dest,stage["talkevent"],session.world_flags)
+    wallet=f.get("gold")
+    shortfall=(max(0,wallet+stage["AddGold_literal"]-1000000)
+               if type(wallet) is int and 0<=wallet<=1000000 else None)
     if view is None:status="held_init"
     elif not 1<=lv<=9 or trans!=0:status="level_or_trans"
     elif any(v.template_id.value in IDS for v in s.inventory.values()):status="already_holds_item"
+    elif progress in ("completed","invalid_flags"):status=progress
     elif slot is None:status="full"
     else:status="available"
-    return GrantQuote(key,row["item"],slot,status,revision(session),snapshot)
+    return GrantQuote(key,row["item"],slot,status,revision(session),snapshot,flag,shortfall)
 
 def receive(pack,key,session,visible,*,confirmed,expected):
     q=quote(pack,key,session,visible)
@@ -148,5 +164,13 @@ def describe(pack,q):
     view={} if q.item_view_json is None else json.loads(q.item_view_json)
     name=view.get("name","物品 ID "+str(q.item))
     statuses={"held_init":"原始物品初始化未验证","level_or_trans":"只允许1–9级、未转生",
-              "already_holds_item":"已持有四种交接物品之一","full":"背包已满","available":"可以领取"}
-    return f"{name} · {statuses[q.status]}\n原始新人委托发放条件；单机参考领取一件，不扣石币。"
+              "already_holds_item":"已持有四种交接物品之一","full":"背包已满","available":"可以领取",
+              "completed":"本线路已交付，单机模式不再发放","invalid_flags":"收件记录异常，暂停发放"}
+    text=f"{name} · {statuses[q.status]}"
+    if q.status=="available":
+        text+="\n单机模式每条线路只交付一次。领取一件，不扣石币。"
+        if q.wallet_shortfall is None:
+            text+="\n当前石币余额异常，暂时无法交付。"
+        elif q.wallet_shortfall:
+            text+=f"\n按目前余额，交付前还需腾出 {q.wallet_shortfall} 石币的空间。"
+    return text

@@ -295,7 +295,11 @@ jobs:
             tests.test_stoneage_quest_request_gate_handoff \
             tests.test_stoneage_quest_request_gate_room_stands \
             tests.test_stoneage_quest_request_gate_issue_order \
-            tests.test_stoneage_quest_request_gate_village_approach
+            tests.test_stoneage_quest_request_gate_village_approach \
+            tests.test_stoneage_quest_request_courier_receipt \
+            tests.test_stoneage_quest_request_courier_issue \
+            tests.test_stoneage_quest_request_courier_effects \
+            tests.test_stoneage_quest_request_courier_roundtrip
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -598,4 +602,8 @@ jobs:
           python -m tools.stoneage_quest_request_gate_room_stands
           python -m tools.stoneage_quest_request_gate_issue_order
           python -m tools.stoneage_quest_request_gate_village_approach
+          python -m tools.stoneage_quest_request_courier_receipt
+          python -m tools.stoneage_quest_request_courier_issue
+          python -m tools.stoneage_quest_request_courier_effects
+          python -m tools.stoneage_quest_request_courier_roundtrip
           wait "$unit_pid"

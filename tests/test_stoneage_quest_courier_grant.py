@@ -2,7 +2,8 @@ import unittest
 from unittest.mock import patch
 from dataclasses import replace
 from types import SimpleNamespace
-from tools.stoneage_quest_courier_grant import source_contract,quote,receive,describe,IDS
+from tools.stoneage_quest_courier_grant import source_contract,quote,receive,describe,IDS,ROOT
+from tools.stoneage_quest_courier_reference import contract,INDEX
 from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,PersistentPlayerState,InventorySlot,InventoryItem,ItemTemplateId
 from tools.stoneage_singleplayer_domain import PetSlot,PetActor,PetTemplateId,EnemyVariantId,RuntimeObjectId
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState,encode_local_runtime_session,decode_local_runtime_session
@@ -12,7 +13,8 @@ class CourierGrant(unittest.TestCase):
         key=("fixture",1)
         view={"name":"shown","source_row_sha256":"a"*64}
         row=dict(floor=100,x=3,y=4,item=min(IDS),item_view=view)
-        pack=SimpleNamespace(quest_runtime_enabled=True,source_present=lambda k:True,quest_grants={key:row})
+        pack=SimpleNamespace(quest_runtime_enabled=True,source_present=lambda k:True,quest_grants={key:row},
+            quest_references=contract(ROOT/INDEX)[0])
         slot=PetSlot(3)
         pet=PetActor(slot,EnemyVariantId(99),PetTemplateId(1),RuntimeObjectId(7),{"level":2},())
         player=PersistentPlayerState(character=PlayerState({"level":1,"transmigrations":0,"gold":100}),
@@ -46,6 +48,7 @@ class CourierGrant(unittest.TestCase):
         rows,held=source_contract();self.assertEqual(len(held),4)
         self.assertEqual({v["item"] for v in rows.values()},IDS)
         pack=SimpleNamespace(quest_runtime_enabled=True,source_present=lambda k:True,
+            quest_references=contract(ROOT/INDEX)[0],
             quest_grants={k:dict(v,item_view={"name":"fixture"}) for k,v in rows.items()})
         for key,row in rows.items():
             p=MapPosition(row["floor"],row["x"]+1,row["y"])
