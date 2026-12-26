@@ -248,7 +248,8 @@ jobs:
             tests.test_stoneage_quest_request_two_inputs \
             tests.test_stoneage_quest_request_two_approaches \
             tests.test_stoneage_quest_request_two_crossing \
-            tests.test_stoneage_quest_request_two_lab
+            tests.test_stoneage_quest_request_two_lab \
+            tests.test_stoneage_quest_request_two_starter
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit
@@ -504,4 +505,5 @@ jobs:
           python -m tools.stoneage_quest_request_two_approaches
           python -m tools.stoneage_quest_request_two_crossing
           python -m tools.stoneage_quest_request_two_lab
+          python -m tools.stoneage_quest_request_two_starter
           wait "$unit_pid"
