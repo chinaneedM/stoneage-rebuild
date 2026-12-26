@@ -1,0 +1,139 @@
+from dataclasses import replace
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from tools import stoneage_quest_request_handoff_recovery as lab
+
+
+class HandoffRecovery(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.store = lab.disk.LocalFilesystemPersistenceStore(Path(self.temp.name))
+
+    def test_all_callbacks_and_fault_retries(self):
+        result = lab.summary()
+        self.assertEqual(result["counts"], dict(profiles=19, contacts=93, pages=187,
+                                               commits=84, unchanged=9, rejections=22,
+                                               factory=11, insert=11, second_item=2))
+        self.assertFalse(any(result["limits"].values()))
+
+    def test_identical_bags_different_field_or_order_cannot_be_substituted(self):
+        for a, b in (("field-1", "field-8"), ("field-2", "field-4"),
+                     ("route-10", "route-11"), ("declined-10", "route-10")):
+            source, target = lab._plan(a), lab._plan(b)
+            # After the extra unchanged contact the synthetic issue index differs.
+            for i in ((0, 4) if a.startswith("declined") else (0, -1)):
+                left = source.images[i]
+                self.store.save(lab.SLOT, left)
+                self.assertEqual(json.loads(left)["session"]["player_state"],
+                                 json.loads(target.images[i])["session"]["player_state"])
+                with self.assertRaises(ValueError):
+                    lab._read(self.store, target)
+
+    def test_noop_does_not_create_a_progress_marker(self):
+        for name, i in (("declined-10", 4), ("declined-11", 4), ("loaded-13", 6),
+                        ("loaded-14", 3), ("loaded-15", 3)):
+            plan = lab._plan(name)
+            self.store.save(lab.SLOT, plan.images[i])
+            self.assertEqual(lab._read(self.store, plan), (i, i+1))
+            with patch.object(type(self.store), "save", side_effect=AssertionError("no-op write")):
+                with self.assertRaises(ValueError):
+                    lab._publish(self.store, plan, i, plan.steps[i])
+            if name.startswith("declined"):
+                self.assertTrue(lab._publish(self.store, plan, i+1, plan.steps[i+1]))
+                self.assertEqual(lab._read(self.store, plan), (i+2,))
+
+    def test_first_two_credits_or_neither_and_keep_prefix(self):
+        plan = lab._plan("loaded-13")
+        for i in (3, 4, 5, 6, 7):
+            bag = json.loads(plan.images[i])["session"]["player_state"]["inventory"]
+            self.assertEqual([(x["slot"], x["template_id"], x["view"]["origin"]["source_slot"],
+                               x["view"]["origin"]["step"]) for x in bag[:13]],
+                             [(k, 2479, k+5, 0) for k in range(13)])
+            tail = {3: [], 4: [(2419, 4), (2420, 4)], 5: [(2419, 4), (1052, 5)],
+                    6: [(2421, 6), (1052, 5)], 7: [(2421, 6), (1052, 5)]}
+            self.assertEqual([(x["template_id"], x["view"]["origin"]["step"]) for x in bag[13:]], tail[i])
+        self.assertEqual(plan.steps[-1].after.now, (9,))
+
+    def test_failure_draft_keeps_the_hole_and_is_never_saved(self):
+        for name, i, _, _, failed in lab.quartet.failed() + lab.pair.failed() + lab.origin.failed():
+            plan = lab._plan(name)
+            self.store.save(lab.SLOT, plan.images[i])
+            draft = lab._successor(plan.profile, plan.images[i], failed, i+1)
+            if failed.site == 10:
+                row, = json.loads(draft)["session"]["player_state"]["inventory"]
+                self.assertEqual((row["slot"], row["template_id"], row["view"]["origin"]["step"]),
+                                 (1, 1052, 5))
+            with patch.object(type(self.store), "save", side_effect=AssertionError("partial write")):
+                self.assertFalse(lab._publish(self.store, plan, i, failed))
+            self.assertEqual(self.store.load(lab.SLOT), plan.images[i])
+
+    def test_rollback_preserves_valid_retry_and_rejects_stale_attempt(self):
+        for name in ("route-10", "route-11", "field-1", "field-4", "cancelled-11", "loaded-12"):
+            plan = lab._plan(name)
+            self.store.save(lab.SLOT, plan.images[0])
+            for i, step in enumerate(plan.steps):
+                with patch("os.replace", side_effect=OSError("write interrupted")), self.assertRaises(OSError):
+                    lab._publish(self.store, plan, i, step)
+                self.assertEqual(self.store.load(lab.SLOT), plan.images[i])
+                self.assertTrue(lab._publish(self.store, plan, i, step))
+                with self.assertRaises(ValueError):
+                    lab._publish(self.store, plan, i, step)
+                self.assertEqual(self.store.load(lab.SLOT), plan.images[i+1])
+
+    def test_ambiguous_scope_and_forged_page_rejected(self):
+        plan = lab._plan("route-10")
+        self.store.save(lab.SLOT, plan.images[0])
+        with self.assertRaises(ValueError):
+            lab._read(self.store, replace(plan, images=plan.images + plan.images[:1]))
+        for index in (False, -1, 0.0, len(plan.steps)):
+            with self.assertRaises(ValueError):
+                lab._publish(self.store, plan, index, plan.steps[0])
+        for step in (replace(plan.steps[0], replies=(4, True)), lab._plan("route-11").steps[0]):
+            with self.assertRaises(ValueError):
+                lab._publish(self.store, plan, 0, step)
+        self.assertEqual(self.store.load(lab.SLOT), plan.images[0])
+
+    def test_reopen_retains_slot_identity_through_cancellation(self):
+        for n in (23, 24):
+            plan = lab._plan(f"origin-{n}")
+            self.store.save(lab.SLOT, plan.images[6])
+            self.assertEqual(lab._read(self.store, plan), (6, 7, 8))
+            self.assertTrue(lab._publish(self.store, plan, 8, plan.steps[8]))
+            cancelled = json.loads(self.store.load(lab.SLOT))["session"]["player_state"]
+            self.assertEqual(cancelled["character"]["field17"], 19)
+            slots = [x["slot"] for x in cancelled["inventory"]]
+            self.assertEqual(slots, [0, 1] if n == 23 else [1])
+            self.assertTrue(lab._publish(self.store, plan, 9, plan.steps[9]))
+            new = json.loads(self.store.load(lab.SLOT))["session"]["player_state"]
+            self.assertEqual(new["character"]["field17"], 19)
+            self.assertEqual([(x["slot"], x["view"]["origin"]["step"]) for x in new["inventory"]
+                              if x["template_id"] == 2414], [(0, 1), (2, 10)] if n == 23 else [(0, 10)])
+            self.assertEqual(lab._read(self.store, plan), (10,))
+            if n == 24:
+                self.assertEqual(plan.steps[5].post_slots, plan.steps[-1].post_slots)
+                self.assertEqual(plan.steps[5].after.now, plan.steps[-1].after.now)
+                self.assertNotEqual(plan.steps[5].after.field17, plan.steps[-1].after.field17)
+                # Neither mixing the two values nor reusing the original provenance is valid.
+                for old, key, value in ((6, 20, 19), (10, 19, 20)):
+                    self.store.save(lab.SLOT, plan.images[old].replace(f'"field17":{key}', f'"field17":{value}'))
+                    with self.assertRaises(ValueError):
+                        lab._read(self.store, plan)
+
+    def test_reloading_19_does_not_pack_survivors_into_the_two_holes(self):
+        for space in range(3):
+            plan = lab._plan(f"space-{space}")
+            self.store.save(lab.SLOT, plan.images[0])
+            self.assertTrue(lab._publish(self.store, plan, 0, plan.steps[0]))
+            bag = json.loads(self.store.load(lab.SLOT))["session"]["player_state"]["inventory"]
+            self.assertEqual([(x["slot"] + 5, x["template_id"]) for x in bag],
+                             [(5, 2465)] + [(k, 2479) for k in range(8, 20-space)])
+            self.assertTrue(all(x["view"]["origin"] == lab.disk._origin(x["slot"] + 5, 0)["origin"]
+                                for x in bag[1:]))
+            self.store.save(lab.SLOT, plan.images[1].replace('"slot":3', '"slot":1'))
+            with self.assertRaises(ValueError):
+                lab._read(self.store, plan)
