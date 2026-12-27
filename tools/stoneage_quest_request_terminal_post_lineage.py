@@ -90,8 +90,8 @@ def _message_flag_context(position, flags_doc, flag_cases):
     key, tag, state, _party = flag_cases[index]
     row = flags_doc["observations"][index]
     before = _post(state)
-    require(_same(before, row["post"]) and not row["requested"]
-            and not row["inserted"] and not row["cleared"],
+    require(_same(before, row["post"]) and not row.get("requested", [])
+            and not row.get("inserted", []) and not row.get("cleared", []),
             "message-flags row is not an unchanged preloaded input")
     group = f"message-flags:{key[0]}:{key[1]}:{tag}"
     return before, row, group, "initial_input"
