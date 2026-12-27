@@ -274,7 +274,7 @@ def replay(npc_archive: Path):
             end_set_flag_projection_matches = bool(
                 raw_block and catalogue_block and raw_block["end_set_flags"] == catalogue_block["end_set_flags"]
             )
-            condition_ids = (sorted({int(x) for x in re.findall(r"ITEM!?=(\\d+)", raw_block["condition"])})
+            condition_ids = (sorted({int(x) for x in re.findall(r"ITEM!?=(\d+)", raw_block["condition"])})
                              if raw_block else [])
             item_ids = sorted(set(condition_ids + action_ids.get("GetItem", []) +
                                   action_ids.get("DelItem", [])))
