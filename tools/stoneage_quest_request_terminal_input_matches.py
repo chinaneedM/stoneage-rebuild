@@ -29,8 +29,8 @@ def _reply_class(row):
     return "other"
 
 
-def _targets():
-    terminal = origins.report()["terminal_inputs"]
+def _targets(base):
+    terminal = base["terminal_inputs"]
     indices = {row["index"] for row in terminal if row["status"] == "opening_only"}
     table = outcomes.report()["entries"]
     selected = [row for row in table if row["index"] in indices]
@@ -49,7 +49,8 @@ def _targets():
 
 
 def report():
-    targets = _targets()
+    base = origins.report()
+    targets = _targets(base)
     blocks = {multiple._key(b): b for b in frozen_catalogue()["source_event_blocks"]}
     by_state = {}
     for target in targets:
@@ -147,7 +148,7 @@ def report():
     document = dict(
         schema="stoneage.quest.request.terminal-input-reply-matches.r1",
         sources=dict(
-            terminal_post_origins_sha256=origins.report()["sha256"],
+            terminal_post_origins_sha256=base["sha256"],
             reply_source_manifest=manifest,
             reply_source_manifest_sha256=digest(manifest),
         ),
