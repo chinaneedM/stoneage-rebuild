@@ -1,8 +1,10 @@
 import json
+import json
 import unittest
 
 from tools import stoneage_quest_request_terminal_post_lineage as audit
 from tools.stoneage_quest_request_probe import digest
+from tools.stoneage_quest_exchange_audit import ROOT, REC
 from tools.stoneage_quest_exchange_audit import ROOT, REC
 
 
@@ -93,6 +95,15 @@ class TerminalPostLineageTests(unittest.TestCase):
         self.assertEqual(archived["schema"], "stoneage.quest.request.terminal-post-origins.r1")
         self.assertEqual(archived["sha256"], "05c5107dd2604ca7ba4b834aec9c0f514c40fb24e8c6bfcbd45cab46e41baa9e")
         self.assertEqual(archived, audit.origins.report())
+
+    def test_archived_lineage_report_matches_the_pinned_generator(self):
+        path = ROOT / REC / "STONEAGE-QUEST-TERMINAL-POST-LINEAGE-20261227.json"
+        archived = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(archived, self.doc)
+        self.assertEqual(
+            archived["sha256"],
+            "01d55fb79db2c4623ffd6647e905b6982bdb93257ac4c216aa44943bfb16addc",
+        )
 
     def test_report_digest_and_evidence_limits(self):
         body = {key: value for key, value in self.doc.items() if key != "sha256"}
