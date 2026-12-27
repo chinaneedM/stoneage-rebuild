@@ -158,10 +158,14 @@ def _measure(root, fixed, changes):
     return decisions + [_switch(probe,scripts[c["script"]],c,p) for c,p in changes]
 
 
-def _verify(row, tag, before, decision, decision_scan, final, expected_prefix, selected, trial):
+def _verify(row, tag, before, decision, decision_scan, final, expected_prefix, selected, trial,
+            *, matching_member=None):
     initial = row["roster"]
+    # In the original switch controls the first member of the initial team
+    # defines the match. A carried team can already have a different order.
     if final:
-        matched = final.index(initial[0])
+        target = initial[0] if matching_member is None else matching_member
+        matched = final.index(target)
         inspected = list(range(matched+1))
         results = [0]*matched + [1]
         stop = TRANSFER
@@ -173,9 +177,9 @@ def _verify(row, tag, before, decision, decision_scan, final, expected_prefix, s
     for i in inspected:
         offsets.append(len(reads))
         reads.append([i,53])
-        if final[i][0] == initial[0][0]:
+        if final[i][0] == target[0]:
             reads.append([i,67])
-            if final[i][1] == initial[0][1]:
+            if final[i][1] == target[1]:
                 reads.append([i,8])
     checks, values = expected_prefix
     require(selected == [checks[-1],values["ExChangeManEventCheck"][-1]], "mismatched final group")
