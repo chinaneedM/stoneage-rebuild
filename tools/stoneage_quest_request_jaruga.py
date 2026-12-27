@@ -177,38 +177,101 @@ def _check_success(rows, occupied):
         require(serialize(row) == serialize(expected), f"Q16 carrying {occupied} at step {i}")
 
 
-def _check_controls(cases):
-    require(set(cases) == {r[0] for r in controls()}, "control coverage")
-    for k, _, state, fault, target in controls():
-        row = cases[k]
-        if fault:
-            i = int(k[0])
-            require(len(row["requested"]) == target and row["inserted"] == ([6] if target == 2 else []),
-                    "incorrect fault index")
-            if i == 3:
-                require(row["cleared"] == [7, 5, 6] and row["post"] == [[], [18], [19], 15, 20],
-                        "lost 19 delivery")
-            elif i == 4:
-                require(row["post"] == [_post(STATES[-1])[0][:target], [], [18, 19], 15, 20],
-                        "lost 18 delivery")
-            else:
-                require(row["post"] == _post(state), "changed early failure")
-        elif "_space_" in k:
-            i, _, free = k.split("_")
-            if i == "4":
-                require(row["inserted"] == [[], [19], [18, 19]][int(free)]
-                        and row["post"][1:3] == ([[18], [19]] if free == "0" else [[], [18, 19]]),
-                        "double grant capacity")
-            elif i == "3":
-                require(row["cleared"] == [7, 5, 6] and row["inserted"] == [5], "freed slots")
-            else:
-                require(row["inserted"] == ([20-int(free)] if free != "0" else []), "first free slot")
-        elif k == "high":
-            require(row["post"] == _post(replace(STATES[1], level=16)), "upper level")
-        elif k == "missing_2463":
-            require(row["cleared"] == [6, 5] and row["post"] == _post(STATES[4]), "two-item input")
+def _control_row(key):
+    """Expected fields of the 37 independent observations, not a route continuation."""
+    row = dict(decline=False, stop="return", changes=[], cleared=[], requested=[], inserted=[])
+    unselected = {"low": (3, Start(level=14)), "premature": (1, STATES[0]), "no_input": (2, STATES[1])}
+    notices = {
+        "repeat_middle": (2, STATES[3], 0),
+        "repeat_19": (1, STATES[4], 3),
+        "repeat_18": (3, STATES[5], 0),
+        "return_19": (1, STATES[5], 3),
+        "missing_2466": (1, replace(STATES[3], ids=(2463, 2464)), 0),
+    }
+    if key in unselected:
+        site, state = unselected[key]
+        row.update(selected=[[-1, -1]], headers=[], replies=[], stop="_rand", post=_post(state))
+        return site, state, None, None, row
+    if key in notices:
+        site, state, ordinal = notices[key]
+        row.update(selected=[[ordinal, 1], None], headers=[[4, 231]], replies=[4], post=_post(state))
+        return site, state, None, None, row
+
+    fault = target = None
+    if key == "high":
+        i, state = 0, Start(level=16)
+    elif key == "missing_2463":
+        i, state = 3, replace(STATES[3], ids=(2466, 2464))
+    else:
+        step, kind, n = key.split("_")
+        require(step in ("0", "1", "2", "3", "4"), "unknown control step")
+        i = int(step)
+        state = STATES[i]
+        if kind == "space":
+            require(n in ("0", "1", "2"), "unknown capacity")
+            state = replace(state, ids=state.ids + (2479,) * (15 - int(n) - len(state.ids)))
         else:
-            require(not row["changes"] and row["post"] == _post(state), "unexpected control mutation")
+            require(kind in ("factory", "insert") and (n == "1" or (i == 4 and n == "2")),
+                    "unknown failure target")
+            fault, target = kind, int(n)
+
+    selected = [SECTIONS[i], 1]
+    ask = i < 2
+    row.update(selected=[selected, selected, None if ask else selected], replies=[4, 1],
+               headers=[[12, 234], [1, 231]] if ask else [[12, 235], [1, 430]], post=_post(state))
+    if ask and fault:
+        row.update(selected=[selected, selected], replies=[4], headers=[[12, 234]])
+    if key in ("0_space_0", "1_space_0", "4_space_0"):
+        if i == 4:
+            row["selected"].append(None)
+            row["headers"].append([1, 231])
+            row["replies"].append(1)
+        return ORDER[i], state, fault, target, row
+
+    # These samples record the requested prefix even if an insertion fails.
+    # A call to insert is distinct from a slot appearing in the returned bag.
+    items = ([2466], [2463], [2464], [2465], [2467, 2484])[i]
+    row["requested"] = items[:target]
+    if i == 3:
+        row["cleared"] = [6, 5] if key == "missing_2463" else [7, 5, 6]
+    ops = [["remove"]] * len(row["cleared"])
+    for attempt, _ in enumerate(row["requested"], 1):
+        ops.append(["create"])
+        if fault != "factory" or attempt != target:
+            ops.append(["insert"])
+    bag = dict(row["post"][0])
+    for slot in row["cleared"]:
+        del bag[slot]
+    # Keep the original positions of every surviving filler. A factory or
+    # insert failure in attempt two preserves only the first new item.
+    free = [slot for slot in range(5, 20) if slot not in bag]
+    issued = items[:target-1] if fault else items
+    row["inserted"] = free[:len(issued)]
+    bag.update(zip(row["inserted"], issued[:len(free)], strict=True))
+    row["post"][0] = [list(pair) for pair in sorted(bag.items())]
+    if ask and not fault:
+        ops.append(["take", NUMBERS[i]])
+        row["post"][1] = list(STATES[i+1].now)
+    elif i >= 3:
+        ops += [["clear", NUMBERS[i]], ["finish", NUMBERS[i]]]
+        row["post"][1:3] = _post(STATES[i+1])[1:3]
+    row["changes"] = [[1 if ask else 2, ops]]
+    return ORDER[i], state, fault, target, row
+
+
+def _check_controls(cases):
+    from tools.stoneage_quest_request_delivery_evidence import _same
+
+    specs = tuple(controls())
+    require(type(cases) is dict and all(type(k) is str for k in cases)
+            and len(cases) == len(specs) == 37 and set(cases) == {spec[0] for spec in specs},
+            "control coverage")
+    for key, site, state, fault, target in specs:
+        owner, start, failure, attempt, expected = _control_row(key)
+        require(type(state) is Start and type(state.ids) is type(state.now) is type(state.end) is tuple
+                and _same([site, _post(state), fault, target], [owner, _post(start), failure, attempt]),
+                f"changed Q16 input {key}")
+        require(_same(cases[key], expected), f"changed Q16 control {key}")
 
 
 def _package(obs, source):
