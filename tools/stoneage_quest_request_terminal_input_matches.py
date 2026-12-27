@@ -30,9 +30,12 @@ def _reply_class(row):
 
 
 def _targets():
+    terminal = origins.report()["terminal_inputs"]
+    indices = {row["index"] for row in terminal if row["status"] == "opening_only"}
     table = outcomes.report()["entries"]
-    selected = [row for row in table if row["status"] == "opening_only"]
-    require([row["index"] for row in selected] == [11, 32, 53, 54],
+    selected = [row for row in table if row["index"] in indices]
+    require([row["index"] for row in selected] == [11, 32, 53, 54]
+            and all(row["status"] == "opening_only" for row in selected),
             "unresolved terminal opening set changed")
     return [
         dict(
