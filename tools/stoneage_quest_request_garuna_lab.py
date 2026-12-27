@@ -10,6 +10,7 @@ from tools import stoneage_quest_request_garuna as events
 from tools import stoneage_quest_request_garuna_walk as route
 from tools import stoneage_quest_request_garuna_shops as shops
 from tools import stoneage_quest_request_sequence_lab as seq
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import encode_local_runtime_save as encode
 from tools.stoneage_quest_courier_runtime import clone_transaction_state
@@ -186,7 +187,7 @@ class _Trial:
             return False
         restored = seq._decode(self.profile, payload)
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self.clean(), "partial write")
             return False

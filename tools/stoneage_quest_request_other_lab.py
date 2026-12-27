@@ -13,6 +13,7 @@ from types import MappingProxyType
 from tools import stoneage_quest_request_garuna_lab as travel
 from tools import stoneage_quest_request_poru as p
 from tools import stoneage_quest_request_uncertain as u
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_probe import Start
 from tools.stoneage_quest_request_relay import serialize
@@ -126,7 +127,7 @@ class _Trial:
             payload = travel.encode(seq._stage(self.snapshot, leg, None))
             require(payload == travel.encode(_image(self.name, goal)), "other fields changed")
             try:
-                self.store.save(SLOT, payload)
+                save_verified(self.store, SLOT, payload)
             except OSError:
                 self.reload()
                 return "failed"

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from tools import stoneage_quest_request_handoff_recovery as handoff
 from tools import stoneage_quest_request_quartet_capacity as cap
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_relay import serialize
 
@@ -102,7 +103,7 @@ class Trial:
         payload = disk.encode(disk._stage(original, step, self._offset+index+1))
         require(payload == target and disk.encode(original) == pre and index in self.reload(),
                 "incomplete reward or changed source")
-        self.store.save(SLOT, payload)
+        save_verified(self.store, SLOT, payload)
         return True
 
 

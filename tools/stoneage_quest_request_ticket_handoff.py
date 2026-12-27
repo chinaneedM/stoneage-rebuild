@@ -16,6 +16,7 @@ from tools import stoneage_quest_request_gate_guard as guard
 from tools import stoneage_quest_request_ticket_charge as charge
 from tools import stoneage_quest_request_ticket_readthrough as paid
 from tools import stoneage_quest_request_ticket_routes as routes
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_probe import digest
 from tools.stoneage_quest_request_relay import serialize
@@ -132,7 +133,7 @@ def _publish(store, profile, before, draft, expected):
     if store.load(SLOT) != before:
         return "stale"
     try:
-        store.save(SLOT, payload)
+        save_verified(store, SLOT, payload)
     except OSError:
         return "write_failed"
     return "saved"

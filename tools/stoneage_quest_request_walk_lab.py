@@ -16,6 +16,7 @@ from tools import stoneage_quest_exchange_lab as occupancy
 from tools import stoneage_quest_request_lab as base
 from tools import stoneage_quest_request_routes_lab as routes
 from tools import stoneage_quest_request_sequence_lab as seq
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import (
     decode_local_runtime_save, encode_local_runtime_save, restore_local_runtime_occupancy_registry,
@@ -180,7 +181,7 @@ class _Trial:
         if restored != expected or payload != encode_local_runtime_save(expected) or not self.clean():
             return False
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self.clean(), "partial walk write")
             return False

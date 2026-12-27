@@ -15,6 +15,7 @@ from unittest.mock import Mock
 from tools import stoneage_quest_request_gate_guard as guard
 from tools import stoneage_quest_request_gate_transit as transit
 from tools.stoneage_map_collision_model import CHARACTER, OTHER
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_probe import digest
 from tools.stoneage_quest_request_relay import serialize
@@ -157,7 +158,7 @@ def _try(store, c, row, event=None):
     except (OSError, ValueError):
         return "read_failed"
     try:
-        store.save(SLOT, payload)
+        save_verified(store, SLOT, payload)
     except OSError:
         return "write_failed"
     return "reverse_saved" if revision else "forward_saved"

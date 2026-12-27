@@ -327,7 +327,8 @@ jobs:
             tests.test_stoneage_quest_request_room_text \
             tests.test_stoneage_quest_request_room_volume \
             tests.test_stoneage_quest_request_room_contact \
-            tests.test_stoneage_quest_request_room_review
+            tests.test_stoneage_quest_request_room_review \
+            tests.test_stoneage_quest_request_checkpoint
           ) >"$unit_log" 2>&1 &
           unit_pid=$!
           python -m tools.stoneage_quest_exchange_audit

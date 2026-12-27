@@ -12,6 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tools import stoneage_quest_request_sequence_lab as seq
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import decode_local_runtime_save, encode_local_runtime_save
 from tools.stoneage_quest_courier_runtime import clone_transaction_state
@@ -199,7 +200,7 @@ class _Trial:
         if fail_landing:
             return "aborted"
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self.clean(), "partial fare write")
             return "rejected"

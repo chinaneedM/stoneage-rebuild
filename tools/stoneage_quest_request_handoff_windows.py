@@ -70,8 +70,14 @@ class Contact:
         return handoff._read(self._store, self._plan)
 
     def reload(self):
+        return self._restore()
+
+    def _restore(self, expected_first=None):
         self._pending = None
         positions = self._positions()
+        # An unchanged revisit may share the committed image. Check its first
+        # position before replacing the live actor with a different checkpoint.
+        require(expected_first is None or positions[0] == expected_first, "unverified committed result")
         self.actor = self._actor = disk.seq._decode(self.plan.profile, self.plan.images[positions[0]])
         return positions
 
@@ -116,7 +122,7 @@ class Contact:
 
         require(handoff._publish(self.store, self.plan, i, step, validate=validate),
                 "incomplete exchange")
-        require(self.reload()[0] == i+1, "unverified committed result")
+        self._restore(i+1)
 
     def respond(self, page, site, button, *, fault=None):
         pending, self._pending = self._pending, None

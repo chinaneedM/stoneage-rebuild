@@ -1,6 +1,8 @@
+from collections import Counter
 import json
 import unittest
 
+from tools import stoneage_quest_request_handoff_recovery as recovery
 from tools import stoneage_quest_request_status as audit
 
 
@@ -42,6 +44,39 @@ class RequestStatus(unittest.TestCase):
             self.assertIn(n, self.data["status_by_group"][found["group"]][found["status"]])
         self.assertNotIn("entries", audit.summary())
         self.assertNotIn("anonymous", audit.summary())
+
+    def test_changed_images_and_end_flags_are_not_counts_of_completed_requests(self):
+        # Count only newly present flags. Several fixtures start with unrelated
+        # completed flags, and one real change may set two flags together.
+        prefix = recovery.disk.base.CONTRACT + ":ENDEV:"
+        additions = Counter()
+        unchanged = 0
+        for source in recovery.SOURCES:
+            for name in source.names():
+                plan = recovery._plan(name)
+                snapshots = [set(json.loads(raw)["session"]["world_flags"]) for raw in plan.images]
+                for i, step in enumerate(plan.steps):
+                    flags = snapshots[i+1] - snapshots[i]
+                    gained = {int(f[len(prefix):]) for f in flags if f.startswith(prefix)}
+                    self.assertEqual(gained, set(step.after.end) - set(step.before.end), (name, i))
+                    if step.commit_index < 0:
+                        self.assertEqual(plan.images[i], plan.images[i+1])
+                        unchanged += 1
+                    else:
+                        additions[tuple(sorted(gained))] += 1
+        self.assertEqual((unchanged, additions.total(), additions[()]), (17, 157, 98))
+        self.assertEqual({k: n for k, n in additions.items() if len(k) > 1},
+                         {(10, 12): 6, (122, 123): 2})
+        flags = {flag for batch in additions for flag in batch}
+        index = {entry["number"]: entry["status"] for entry in self.data["entries"]}
+        self.assertEqual(flags - index.keys(), {12, 122, 123})
+        self.assertEqual(Counter(index[n] for n in flags & index.keys()),
+                         {"same_sequence": 16, "returned": 4, "materials_preloaded": 4})
+        self.assertEqual({n for n in flags if index.get(n) == "returned"}, {2, 7, 10, 11})
+        self.assertTrue({17, 20}.isdisjoint(flags))  # Separate evidence outside these 44 profiles.
+        self.assertEqual(Counter((row["selection"], row["debit"]) for row in self.data["anonymous"]),
+                         {("issued", "none"): 11, ("issued", "retained"): 5,
+                          ("issued", "cleared"): 2, ("no_issue", "none"): 5})
 
     def test_shared_conflict_has_one_source(self):
         writer, = audit.lookup(37)["review"]["writers"]

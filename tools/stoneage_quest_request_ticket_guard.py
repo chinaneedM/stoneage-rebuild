@@ -12,6 +12,7 @@ from unittest.mock import Mock
 
 from tools import stoneage_quest_request_sequence_lab as seq
 from tools import stoneage_quest_request_ticket_joint as joint
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_relay import serialize
 
@@ -75,7 +76,7 @@ def _try(store, row):
     if store.load(SLOT) != original:
         return "stale"
     try:
-        store.save(SLOT, draft)
+        save_verified(store, SLOT, draft)
     except OSError:
         require(store.load(SLOT) == original, "test write was not isolated")
         return "write_failed"

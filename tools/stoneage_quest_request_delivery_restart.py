@@ -94,9 +94,10 @@ class _Trial:
     def __init__(self, site):
         self._steps = evidence.route(site)
         self._site = site
+        self._busy = False
         self._temp = TemporaryDirectory(prefix=_PREFIX)
         try:
-            self.store = LocalFilesystemPersistenceStore(Path(self._temp.name))
+            self._store = LocalFilesystemPersistenceStore(Path(self._temp.name))
             require(self.store.load(SLOT) is None, "occupied delivery slot")
             self.store.save(SLOT, _images(site)[0])
             self.reload()
@@ -113,15 +114,23 @@ class _Trial:
                 and root.resolve().parent == Path(gettempdir()).resolve(), "unknown test root")
         trial = cls.__new__(cls)
         trial._steps, trial._site, trial._temp = steps, site, None
-        trial.store = LocalFilesystemPersistenceStore(root)
+        trial._busy = False
+        trial._store = LocalFilesystemPersistenceStore(root)
         trial.reload()
         return trial
+
+    @property
+    def store(self):
+        # Identical site images in distinct temporary directories have different owners.
+        require(self._store is not None, "closed delivery trial")
+        return self._store
 
     def __enter__(self):
         return self
 
     def __exit__(self, *args):
         self._page = None
+        self._store = None
         if self._temp is not None:
             self._temp.cleanup()
 
@@ -133,10 +142,12 @@ class _Trial:
         return images.index(payload)
 
     def reload(self):
+        require(not self._busy, "busy delivery trial")
         self._page = None
         return self.index
 
     def open(self, index):
+        require(not self._busy, "busy delivery trial")
         require(type(index) is int and 0 <= index < len(self._steps)
                 and self._page is None and self.index == index, "stale delivery step")
         self._page = _Page(index, 0, self._steps[index].headers[0])
@@ -152,12 +163,16 @@ class _Trial:
         expected = i + int(j > step.commit_index)
         require(self.index == expected, "stale delivery page")
         if j == step.commit_index:
-            pre, post = _images(self._site)[i:i+2]
-            draft = _stage(seq._decode(_name(self._site), pre), step, i+1)
-            payload = encode(draft)
-            require(payload == post and self.store.load(SLOT) == pre, "incomplete or stale delivery draft")
-            self.store.save(SLOT, payload)
-            require(self.index == i+1, "missing delivery checkpoint")
+            self._busy = True
+            try:
+                pre, post = _images(self._site)[i:i+2]
+                draft = _stage(seq._decode(_name(self._site), pre), step, i+1)
+                payload = encode(draft)
+                require(payload == post and self.store.load(SLOT) == pre, "incomplete or stale delivery draft")
+                self.store.save(SLOT, payload)
+                require(self.index == i+1, "missing delivery checkpoint")
+            finally:
+                self._busy = False
         if j+1 < len(step.replies):
             self._page = _Page(i, j+1, step.headers[j+1])
         return self._page

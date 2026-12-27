@@ -113,6 +113,25 @@ class HandoffRecovery(unittest.TestCase):
                 self.assertFalse(lab._publish(self.store, plan, i, failed))
             self.assertEqual(self.store.load(lab.SLOT), plan.images[i])
 
+    def test_silent_no_write_never_acknowledges_a_changed_checkpoint(self):
+        # Real temporary input files, with only the final save suppressed.
+        count = 0
+        for source in lab.SOURCES:
+            for name in source.names():
+                plan = lab._plan(name)
+                for i, step in enumerate(plan.steps):
+                    if step.commit_index < 0:
+                        continue
+                    with self.subTest(name=name, index=i):
+                        self.store.save(lab.SLOT, plan.images[i])
+                        with patch.object(type(self.store), "save", return_value=None) as save, \
+                                self.assertRaisesRegex(ValueError, "unconfirmed quest checkpoint"):
+                            lab._publish(self.store, plan, i, step)
+                        save.assert_called_once_with(lab.SLOT, plan.images[i+1])
+                        self.assertEqual(self.store.load(lab.SLOT), plan.images[i])
+                    count += 1
+        self.assertEqual(count, 157)
+
     def test_rollback_preserves_valid_retry_and_rejects_stale_attempt(self):
         for name in ("route-10", "route-11", "field-1", "field-4", "cancelled-11", "loaded-12"):
             plan = lab._plan(name)
