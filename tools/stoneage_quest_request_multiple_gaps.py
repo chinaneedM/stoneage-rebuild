@@ -22,7 +22,7 @@ from tools.stoneage_quest_request_garuna import _post
 from tools.stoneage_quest_request_probe import Start, digest
 from tools.stoneage_quest_request_relay import serialize
 
-ROWS_SHA256 = "0cb9bb653d9175330bcd36687511b46c284bca537e2c3b333f072840cecd587f"
+ROWS_SHA256 = "0ba2d8022ae91f09fdceb2b8c8fd1adcabf5ec8a660ac80086cc6f622f64edd5"
 
 
 def _take(n, path, before, row, source, position, *, next_input=None):
@@ -76,7 +76,10 @@ def _six(pet):
             require(order[2] in (21, 22) and ["take", 2] in multiple._ops(rows[2]),
                     "unverified branch after taking 6")
             following = dict(script=source.PATHS[order[2]], index=2, trace=digest(rows[2]))
-        yield dict(sample, field30=field, following=following, last_post=rows[-1]["post"])
+        # The direction encoded by the label belongs only to the two
+        # event 2 contacts. Compare the input at the actual grant site.
+        yield dict(sample, field30=source.field30_for_site(order[i+1], field),
+                   event2_field30=field, following=following, last_post=rows[-1]["post"])
 
 
 def _divergent():
