@@ -16,7 +16,7 @@ class RawSourceReplayParserTests(unittest.TestCase):
             "EventEnd\n"
             "TYPE:MESSAGE\n"
             "EVENT:NOWEV=27\n"
-            "NomalWindowMsg:…\n"
+            "NomalWindowMsg:dummy\n"
             "EventEnd\n"
             "EventNo:11\n"
             "TYPE:ACCEPT\n"
