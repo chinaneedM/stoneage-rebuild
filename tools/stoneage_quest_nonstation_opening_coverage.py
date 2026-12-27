@@ -100,7 +100,6 @@ def report():
 
     records = []
     all_refs = []
-    ref_kinds = Counter()
     for row in nonstation:
         index = row["index"]
         witnesses = row.get("witnesses", [])
@@ -110,9 +109,6 @@ def report():
         if gap is not None:
             _walk_source_refs(gap, refs)
         all_refs.extend(refs)
-        ref_kinds["witness"] += sum(1 for item in refs if item in [
-            ref for witness in witnesses for ref in _refs_for(witness)
-        ])
         record = dict(
             index=index,
             number=row["number"],
