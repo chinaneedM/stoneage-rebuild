@@ -258,7 +258,23 @@ def replay(npc_archive: Path):
             refs = [ref for ref in creation_refs if ref["original_script_path"] == script_path]
             bindings = [_private_binding(ref, archive, names, npc, manifest) for ref in refs]
             action_ids = raw_block["item_action_ids"] if raw_block else {}
-            condition_ids = (sorted({int(x) for x in re.findall(r"ITEM!?=(\d+)", raw_block["condition"])})
+            raw_action_counts = raw_block["action_counts"] if raw_block else {}
+            catalogue_operations = catalogue_block["source_operations"] if catalogue_block else {}
+            action_count_comparison = {
+                key: dict(raw=raw_action_counts.get(key, 0), catalogue=catalogue_operations.get(key, 0),
+                          equal=raw_action_counts.get(key, 0) == catalogue_operations.get(key, 0))
+                for key in sorted(set(raw_action_counts) | set(catalogue_operations))
+            }
+            catalogue_item_refs = catalogue_block["item_numeric_refs"] if catalogue_block else {}
+            item_ref_comparison = {
+                key: dict(raw=action_ids.get(key, []), catalogue=catalogue_item_refs.get(key, []),
+                          equal=action_ids.get(key, []) == catalogue_item_refs.get(key, []))
+                for key in ("GetItem", "DelItem")
+            }
+            end_set_flag_projection_matches = bool(
+                raw_block and catalogue_block and raw_block["end_set_flags"] == catalogue_block["end_set_flags"]
+            )
+            condition_ids = (sorted({int(x) for x in re.findall(r"ITEM!?=(\\d+)", raw_block["condition"])})
                              if raw_block else [])
             item_ids = sorted(set(condition_ids + action_ids.get("GetItem", []) +
                                   action_ids.get("DelItem", [])))
@@ -287,9 +303,14 @@ def replay(npc_archive: Path):
                 raw_condition_sha256=raw_block["condition_sha256"] if raw_block else None,
                 condition_evaluation=condition,
                 raw_actions=raw_block["actions"] if raw_block else [],
+                raw_action_counts=raw_action_counts,
+                catalogue_source_operations=catalogue_operations,
+                action_count_comparison=action_count_comparison,
                 raw_end_set_flags=raw_block["end_set_flags"] if raw_block else [],
                 catalogue_end_set_flags_projection=catalogue_block["end_set_flags"] if catalogue_block else None,
+                end_set_flag_projection_matches=end_set_flag_projection_matches,
                 raw_item_action_ids=action_ids,
+                item_ref_comparison=item_ref_comparison,
                 condition_item_ids=condition_ids,
                 npc_bindings=bindings,
                 item_crosswalk=item_crosswalk,
