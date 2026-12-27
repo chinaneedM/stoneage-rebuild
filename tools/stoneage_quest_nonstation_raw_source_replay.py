@@ -66,7 +66,7 @@ def parse_event_blocks(raw: bytes):
                 actions.append(dict(
                     line=start + offset + 1,
                     operation=key,
-                    operands=[int(x) for x in re.findall(r"-?\\d+", value)],
+                    operands=[int(x) for x in re.findall(r"-?\d+", value)],
                 ))
         event_text = fields.get("EventNo", "")
         result.append(dict(
