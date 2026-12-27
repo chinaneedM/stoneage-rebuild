@@ -72,11 +72,14 @@ class NonstationSourceBranchInventoryTests(unittest.TestCase):
             "condition_hash_and_keyword_inventory_is_not_full_predicate_evaluation",
             "source_block_metadata_is_not_native_dispatch",
             "direct_reply_or_continuous_session_inferred",
+        ):
+            self.assertTrue(self.doc["limits"][key])
+        for key in (
             "player_save_read_or_write",
             "gameplay_enabled",
             "original_retail_or_live_server_authenticated",
         ):
-            self.assertTrue(self.doc["limits"][key])
+            self.assertFalse(self.doc["limits"][key])
 
     def test_report_digest_is_stable(self):
         body = {key: value for key, value in self.doc.items() if key != "sha256"}
