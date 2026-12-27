@@ -1,0 +1,178 @@
+{
+  "limits": {
+    "continuous_player_session_proven": false,
+    "cross_script_state_match_is_direct_reply": false,
+    "direct_accept_response_created": false,
+    "exact_identity_requires_script_ordinal_group_section_header_field30": true,
+    "gameplay_enabled": false,
+    "player_write": false,
+    "raw_87_file_post_scan_repeated": false,
+    "service_return_inferred": false,
+    "source_scope": "curated reply_sources.observations() only"
+  },
+  "matches": [],
+  "schema": "stoneage.quest.request.terminal-input-reply-matches.r1",
+  "sha256": "bd38f2d59193dbb8eefecd8d44daa87f4077bc62685414e07cce3bcbe16358b4",
+  "sources": {
+    "reply_source_manifest": {
+      "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "STONEAGE-QUEST-REQUEST-COLLECTIONS-20261226.json": "252243245f39e07a74147cf7f4c25893dc1d11d5",
+      "STONEAGE-QUEST-REQUEST-DIVERGENT-20261226.json": "9b4dec5b3305d00cc4b00262cd0fdb0ae8475346",
+      "STONEAGE-QUEST-REQUEST-GARUNA-20261225.json": "a08fa4790fb7e53696fd090f49df26db59409972",
+      "STONEAGE-QUEST-REQUEST-JARUGA-20261225.json": "e2d75d1d51af113380df12fe78f471ea772afbd6",
+      "STONEAGE-QUEST-REQUEST-QUARTET-20261226.json": "5c9511ce1e9d27ca9836ec6cd88c8d06c08ad514",
+      "STONEAGE-QUEST-REQUEST-RELAY-20261225.json": "3e9c86cfb56fca025d28ad8bcd70e201f3df1589",
+      "STONEAGE-QUEST-REQUEST-ROUTES-20261225.json": "01aeb848b56b142939fc02d162d55a66425a5bf8",
+      "STONEAGE-QUEST-REQUEST-RURI-20261226.json": "bc24d79238c13edbdf4e697ba962bd364d624504",
+      "STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json": "ee9f25a6b51924f2cfa2bdb36c1b4f97f4a421f8",
+      "STONEAGE-QUEST-REQUEST-STATIONS-20261226.json": "356cfa17054080caef965d93bc0dc8ca633c349e",
+      "STONEAGE-QUEST-REQUEST-SUPPLIED-HANDOFFS-20261226.json": "1cccaba78d7d58170c734d7ef747b159e6d17671"
+    },
+    "reply_source_manifest_sha256": "575adfb601ae45d92bc602a2459ae8580d0734801bcc43850ca9ba3585632263",
+    "terminal_post_origins_sha256": "05c5107dd2604ca7ba4b834aec9c0f514c40fb24e8c6bfcbd45cab46e41baa9e"
+  },
+  "summary": {
+    "cross_script_state_matches": 0,
+    "curated_reply_source_positions": 425,
+    "direct_accept_responses": 0,
+    "direct_decline_responses": 0,
+    "direct_input_responses": 0,
+    "exact_target_input_identities": 0,
+    "field30_mismatches": 0,
+    "five_field_match_links": 0,
+    "same_script_matches": 0,
+    "same_section_matches": 0,
+    "source_files": 12,
+    "source_kinds": {
+      "matrix": 69,
+      "record": 356
+    },
+    "targets_with_five_field_matches": 0,
+    "unique_reply_source_positions": 425,
+    "unresolved_terminal_inputs": 4
+  },
+  "targets": [
+    {
+      "before": [
+        [
+          [
+            5,
+            2533
+          ]
+        ],
+        [],
+        [],
+        1,
+        20
+      ],
+      "field30": null,
+      "group": 1,
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "index": 11,
+      "number": 27,
+      "ordinal": 1,
+      "script": "giiru/event/giruev2_1",
+      "section": "ade2db0fa2c0e857f51b0214e954a2212971c9a9ca79bce5ac121929b3c445a0",
+      "state_sha256": "fd3a37a671e664ab326cc1e8a5108f7f9d10416bc45c745f2dd1406dc4922900",
+      "status": "opening_only"
+    },
+    {
+      "before": [
+        [
+          [
+            5,
+            2488
+          ]
+        ],
+        [
+          21
+        ],
+        [
+          20
+        ],
+        1,
+        20
+      ],
+      "field30": null,
+      "group": 1,
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "index": 32,
+      "number": 21,
+      "ordinal": 0,
+      "script": "jaruga/event/event20_2",
+      "section": "7d919b4f628dd40a9bb700650f4c839d2134ad4cd88901cd27953787309f89d6",
+      "state_sha256": "1680fe20732292ca87bef7c502543d5f579c6d9ba5a1c2b26c1a3c808d9cc6dc",
+      "status": "opening_only"
+    },
+    {
+      "before": [
+        [
+          [
+            5,
+            2419
+          ]
+        ],
+        [],
+        [
+          12
+        ],
+        1,
+        20
+      ],
+      "field30": null,
+      "group": 1,
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "index": 53,
+      "number": 10,
+      "ordinal": 1,
+      "script": "sainasu/event/event10",
+      "section": "3308f31b552cb9b00282fff3210a1d56bae89fa3d33fd6aa7a56059a915d01d3",
+      "state_sha256": "23f65f1eb202b78a0bddbcff3a5c770bef45412fc0367b39b5456b1b00bcd051",
+      "status": "opening_only"
+    },
+    {
+      "before": [
+        [
+          [
+            5,
+            2420
+          ]
+        ],
+        [
+          11
+        ],
+        [
+          10
+        ],
+        1,
+        20
+      ],
+      "field30": null,
+      "group": 1,
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "index": 54,
+      "number": 11,
+      "ordinal": 0,
+      "script": "sainasu/event/event11",
+      "section": "5b982d62a21715f7bc9b902d90e495e3f0fc9098083c38fed9c89d4ad8e816f8",
+      "state_sha256": "c47f6bda0fde848399840c1e4f9430b122fdd835bdefca784e1916f150c41ecf",
+      "status": "opening_only"
+    }
+  ]
+}
