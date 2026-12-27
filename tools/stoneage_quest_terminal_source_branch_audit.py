@@ -603,7 +603,7 @@ def private_check(npc_archive: Path, item_archive: Path):
             checked_blocks += 1
         create_rows = {(row[0], row[1]): row for row in npc["create_rows"]}
         checked_create_blocks = 0
-        for spec in CREATE_EXPECTATIONS.values():
+        for script_path, spec in CREATE_EXPECTATIONS.items():
             row = create_rows[(spec["create_path"], spec["ordinal"])]
             raw = z.read("npc/" + spec["create_path"])
             start, end = row[2], row[3]
@@ -620,9 +620,7 @@ def private_check(npc_archive: Path, item_archive: Path):
                     and fields.get("time") == "0" and fields.get("createnum") == "1"
                     and fields.get("dir") == str(spec["direction"])
                     and fields.get("graphicname") == str(spec["graphic"])
-                    and fields.get("enemy") == "changeevent|file:" + next(
-                        s["script_path"] for s in TARGET_SPECS if s["script_path"] in
-                        [p for p, v in CREATE_EXPECTATIONS.items() if v == spec]),
+                    and fields.get("enemy") == "changeevent|file:" + script_path,
                     "private NPC create fields mismatch")
             checked_create_blocks += 1
         template_raw = z.read("npc/jaruga/event/event.template")
