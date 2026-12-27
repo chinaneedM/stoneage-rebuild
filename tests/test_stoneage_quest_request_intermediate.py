@@ -151,3 +151,23 @@ class IntermediateRejections(unittest.TestCase):
         self.assertEqual(controls["independent_callers"]["21"], 22)
         self.assertEqual(len(controls["held_46"]["same_post_as"]), 5)
         self.assertNotIn("items1-2769", controls["held_46"]["same_post_as"])
+
+
+class IntermediateOrigins(unittest.TestCase):
+    def test_equal_images_keep_their_actual_successor(self):
+        doc = intermediate.compare()
+        self.assertEqual(doc["recorded_contacts"], 57)
+        self.assertEqual(doc["matched"], {"interval": 4, "prefix": 2, "independent": 72})
+        self.assertEqual(Counter(tuple(o["differs"]) for row in doc["differences"] for o in row["openings"]),
+                         {("slots", "ended"): 5, ("ended",): 5, ("slots",): 4,
+                          ("level",): 1, ("slots", "level"): 1})
+        gaps = {r["opening"]: r for r in doc["gaps"]}
+        self.assertEqual(set(gaps), {31, 37, 162})
+        self.assertFalse(any(r["followed_by_section"] for r in gaps.values()))
+        self.assertEqual(gaps[37]["same_image"], [])
+        twenty, = gaps[31]["same_image"]
+        station, = gaps[162]["same_image"]
+        self.assertEqual(twenty["key"], ["jaruga/event/event20_1", 2])
+        self.assertEqual(twenty["next_key"], ["jaruga/event/event20_2", 1])
+        self.assertEqual(station["key"], ["giiru/event/ev28_0", 0])
+        self.assertEqual(station["next_key"], ["giiru/event/ev28_5", 2])
