@@ -1,8 +1,10 @@
 import json
+import json
 import unittest
 
 from tools import stoneage_quest_request_terminal_input_matches as audit
 from tools.stoneage_quest_request_probe import digest
+from tools.stoneage_quest_exchange_audit import ROOT, REC
 from tools.stoneage_quest_exchange_audit import ROOT, REC
 
 
@@ -58,6 +60,15 @@ class TerminalInputReplyMatchesTests(unittest.TestCase):
             if row["direct_accept_response"]:
                 self.assertTrue(row["exact_target_input_identity"])
                 self.assertEqual(row["reply_class"], "accepted_sequence")
+
+    def test_archived_input_match_report_matches_the_pinned_generator(self):
+        path = ROOT / REC / "STONEAGE-QUEST-TERMINAL-INPUT-MATCHES-20261227.json"
+        archived = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(archived, self.doc)
+        self.assertEqual(
+            archived["sha256"],
+            "bd38f2d59193dbb8eefecd8d44daa87f4077bc62685414e07cce3bcbe16358b4",
+        )
 
     def test_archived_input_match_report_matches_the_pinned_generator(self):
         path = ROOT / REC / "STONEAGE-QUEST-TERMINAL-INPUT-MATCHES-20261227.json"
