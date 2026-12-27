@@ -11,6 +11,8 @@ on:
       - 'tools/stoneage_quest_request_reply_sources.py'
       - 'tools/stoneage_quest_request_reply_gaps.py'
       - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
+      - 'research/recovered/STONEAGE-QUEST-TERMINAL-INPUT-MATCHES-20261227.json'
+      - 'docs/continuity/STONEAGE-QUEST-REQUEST-TERMINAL-INPUT-MATCHES-20261227.md'
   workflow_dispatch:
 
 permissions:
