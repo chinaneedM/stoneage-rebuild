@@ -1,0 +1,778 @@
+{
+  "schema": "stoneage.quest.nonstation.pending-source-targets.r1",
+  "source_coverage_report_sha256": "dbb39f6ea72ac249ce2b8d51e454663428316d3e69cb8056065b8dab61aebbda",
+  "source_coverage_pr_head": "756277befea8c3ad2836db5ae7e7a5701736beeb",
+  "source_opening_array_count": 178,
+  "source_station_input_count": 121,
+  "source_nonstation_input_count": 57,
+  "excluded_terminal_indices": [
+    11,
+    32,
+    53,
+    54
+  ],
+  "target_count": 23,
+  "targets": [
+    {
+      "index": 7,
+      "number": 25,
+      "script": "giiru/event/garunaev1",
+      "ordinal": 6,
+      "group": 1,
+      "section_expected": "39206f6b02b0290258ae77429ffd7db340b6b7a484d14021ef84079e5d3b16f8",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2502
+          ]
+        ],
+        [
+          25
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 4,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 3
+    },
+    {
+      "index": 8,
+      "number": 23,
+      "script": "giiru/event/garunaev3",
+      "ordinal": 4,
+      "group": 1,
+      "section_expected": "313f0f83c5f353c07e975d255d54775e57aec034e452997aa742122ad82d333d",
+      "header": [
+        0,
+        32,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2414
+          ]
+        ],
+        [
+          23
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 2,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 9,
+      "number": 26,
+      "script": "giiru/event/garunaev4",
+      "ordinal": 6,
+      "group": 1,
+      "section_expected": "98c6582c9c18d68de3b43be31305154a5f7e971b3c17c99c4d665e8bcc818552",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2501
+          ]
+        ],
+        [
+          26
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 4,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 3
+    },
+    {
+      "index": 10,
+      "number": 24,
+      "script": "giiru/event/garunaev6",
+      "ordinal": 6,
+      "group": 1,
+      "section_expected": "1d7a3c61a400dc7f95faf1d734e6f5cfc966378c1e5d85364faa7495f52242c3",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2414
+          ]
+        ],
+        [
+          24
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 2,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 12,
+      "number": 27,
+      "script": "giiru/event/giruev2_2",
+      "ordinal": 3,
+      "group": 1,
+      "section_expected": "21a7e88f19eccbd03c0daad8201639e8fbf54fc9906852f7448156bdea71c2bb",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2534
+          ]
+        ],
+        [
+          27
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 2,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 14,
+      "number": 19,
+      "script": "jaruga/event/20501ev1",
+      "ordinal": 1,
+      "group": 1,
+      "section_expected": "5f175a1e1558b59873011b40e32a5538a13afd9b7545b3d45d986a13d690f848",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2464
+          ],
+          [
+            6,
+            2466
+          ]
+        ],
+        [
+          19
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 9,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 3
+    },
+    {
+      "index": 15,
+      "number": 18,
+      "script": "jaruga/event/20501ev3",
+      "ordinal": 2,
+      "group": 1,
+      "section_expected": "3586e3be9b83bb311d42dbcb5d25f10ba73fc3a38095d0fc3167578d08fea4ae",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2465
+          ]
+        ],
+        [
+          18
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 10,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 2
+    },
+    {
+      "index": 24,
+      "number": 7,
+      "script": "jaruga/event/event07_2",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "90c03112e5f73a2d30826e9a5f2aa0ae8405435e97d3eaba6aa280d95afd89b3",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2424
+          ],
+          [
+            7,
+            2425
+          ]
+        ],
+        [
+          7
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 8,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 31,
+      "number": 21,
+      "script": "jaruga/event/event20_1",
+      "ordinal": 3,
+      "group": 1,
+      "section_expected": "1c8ec13fd59f3c76ca49ff0277a16dcb68a66318343f289b1d8b431bea7bd0a2",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2486
+          ]
+        ],
+        [],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 0,
+      "expectations": 0,
+      "other_selections": 2,
+      "min_ordinary_fields": null
+    },
+    {
+      "index": 36,
+      "number": 21,
+      "script": "jaruga/event/event20_6",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "18d58fd7527c413645204a908fb9d6cd7125d42791ba22835d764645fc27b857",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [],
+        [
+          21
+        ],
+        [
+          22
+        ],
+        1,
+        20
+      ],
+      "comparisons": 1,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 37,
+      "number": 21,
+      "script": "jaruga/event/event20_6",
+      "ordinal": 1,
+      "group": 1,
+      "section_expected": "bac9dddf2c1c3fd4e9d07e54605d65773ce2e18b032345c52be9a36653892e7e",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2488
+          ]
+        ],
+        [
+          21
+        ],
+        [
+          22
+        ],
+        1,
+        20
+      ],
+      "comparisons": 0,
+      "expectations": 0,
+      "other_selections": 3,
+      "min_ordinary_fields": null
+    },
+    {
+      "index": 38,
+      "number": 46,
+      "script": "jaruga/event/hekisei01",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "8d508dc707cbf2322e2d0d7b98a810248012da6baefdadd01a62bff8ec4a8b32",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2769
+          ]
+        ],
+        [
+          46
+        ],
+        [],
+        65,
+        20
+      ],
+      "comparisons": 5,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 39,
+      "number": 46,
+      "script": "jaruga/event/hekisei03",
+      "ordinal": 1,
+      "group": 1,
+      "section_expected": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2767
+          ],
+          [
+            6,
+            2768
+          ]
+        ],
+        [
+          46
+        ],
+        [],
+        65,
+        20
+      ],
+      "comparisons": 3,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 40,
+      "number": 46,
+      "script": "jaruga/event/hekisei03",
+      "ordinal": 1,
+      "group": 2,
+      "section_expected": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [],
+        [
+          46
+        ],
+        [],
+        65,
+        20
+      ],
+      "comparisons": 6,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 41,
+      "number": 39,
+      "script": "jaruga/event/ruri01",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "eefa8d7d6eca58c2562bc6002dc6afb642d97127e564e113ee885403fdaa5a5a",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2698
+          ],
+          [
+            6,
+            2699
+          ]
+        ],
+        [
+          39
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 7,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 47,
+      "number": 2,
+      "script": "sainasu/event/event02_1",
+      "ordinal": 1,
+      "group": 1,
+      "section_expected": "b2e5be3adf5a33d57e4366e8b710c012d5f272b0572f37e67f92fd54d7aad3de",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": 2,
+      "before": [
+        [
+          [
+            5,
+            2415
+          ]
+        ],
+        [
+          2
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 6,
+      "expectations": 41,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 51,
+      "number": 9,
+      "script": "sainasu/event/event09",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "9daff70b0c2f16c3a4a47cd59a36ee6cc50c45cc41005c41261acb7885ccce97",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [],
+        [],
+        [
+          10,
+          11,
+          12
+        ],
+        1,
+        20
+      ],
+      "comparisons": 8,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 5
+    },
+    {
+      "index": 52,
+      "number": 10,
+      "script": "sainasu/event/event10",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "0717d66d01a3262012fa7428b9d929c44859a34782aeca325a138954766f94e8",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2419
+          ]
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        1,
+        20
+      ],
+      "comparisons": 8,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 5
+    },
+    {
+      "index": 55,
+      "number": 11,
+      "script": "sainasu/event/event11",
+      "ordinal": 1,
+      "group": 1,
+      "section_expected": "059a45cfa0ff201a41c71d13ba490fb760fec1384d8cd041dd4683253d62de7d",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2420
+          ]
+        ],
+        [
+          11
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 8,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 4
+    },
+    {
+      "index": 57,
+      "number": 13,
+      "script": "sainasu/event/event13_1",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "58ec5ac959085a32519e38ec19ab9f4b6f37e82e6f06a650cf80e2e948f613fc",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2428
+          ],
+          [
+            6,
+            2429
+          ],
+          [
+            7,
+            2430
+          ]
+        ],
+        [
+          13
+        ],
+        [],
+        1,
+        20
+      ],
+      "comparisons": 25,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 58,
+      "number": 42,
+      "script": "sainasu/event/genou_1",
+      "ordinal": 0,
+      "group": 1,
+      "section_expected": "6bc02a4e14f524ddcb3fcb68891bb6ee9e93cd73d300b74c3e247595068c21f4",
+      "header": [
+        0,
+        12,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2736
+          ]
+        ],
+        [
+          42
+        ],
+        [
+          4,
+          41
+        ],
+        1,
+        20
+      ],
+      "comparisons": 13,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 59,
+      "number": 34,
+      "script": "seimu/event/event01_2",
+      "ordinal": 1,
+      "group": 1,
+      "section_expected": "d054248de3c06ff8b1f0174259a5092a7b6c6ded7c298c15d89bf067105bef03",
+      "header": [
+        0,
+        32,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2603
+          ]
+        ],
+        [],
+        [
+          4,
+          32,
+          33
+        ],
+        1,
+        20
+      ],
+      "comparisons": 8,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    },
+    {
+      "index": 60,
+      "number": 33,
+      "script": "seimu/event/event01_2",
+      "ordinal": 2,
+      "group": 1,
+      "section_expected": "0b52033c321d15c0fcfa41b4a7a2bb6cc5bd374c43858d16b59125ab5a01d4d1",
+      "header": [
+        0,
+        32,
+        235
+      ],
+      "field30": null,
+      "before": [
+        [
+          [
+            5,
+            2603
+          ]
+        ],
+        [],
+        [
+          4,
+          32
+        ],
+        1,
+        20
+      ],
+      "comparisons": 8,
+      "expectations": 0,
+      "other_selections": 0,
+      "min_ordinary_fields": 1
+    }
+  ]
+}
