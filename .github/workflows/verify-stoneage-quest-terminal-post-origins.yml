@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
       - name: Verify the terminal post-origin regression
         run: python -m unittest tests.test_stoneage_quest_request_terminal_post_origins -v
       - name: Print full source-position and per-terminal evidence
