@@ -5,6 +5,7 @@ from functools import cache
 import unittest
 
 from tools import stoneage_quest_request_opening_outcomes as audit
+from tools import stoneage_quest_request_multiple_status as multiple
 from tools.stoneage_quest_exchange_sites import _load
 
 
@@ -107,6 +108,24 @@ class OpeningOutcomes(unittest.TestCase):
         self.assertEqual([r["index"] for r in self.rows if r["status"] == "changed"], [34, 42, 49])
         self.assertEqual(self.rows[34]["witnesses"][0]["post"], [[[5, 2487]], [], [20], 1, 20])
         self.assertEqual(self.rows[61]["witnesses"][0]["replies"], [32, 4, 1])
+
+    def test_independent_inputs_do_not_extend_continuous_routes(self):
+        starts, terminals = set(), {}
+        for row in multiple.report()["entries"]:
+            n = row["number"]
+            requests = set(map(tuple, row["requests"]))
+            ends = {tuple(a["key"]) for a in row["accepts"] if n in a["flags"]}
+            for w in row["windows"]:
+                requests.discard(tuple(w["request"]))
+                ends.discard(tuple(w["accept"]))
+            starts.update((n, *key) for key in requests)
+            for path, ordinal in ends:
+                match, = (r for r in self.rows if (r["script"], r["ordinal"]) == (path, ordinal))
+                self.assertEqual((match["number"], match["group"]), (n, 1))
+                terminals[match["index"]] = match["status"]
+        self.assertEqual(Counter(s[0] for s in starts), {6: 1, 21: 1, 27: 1, 31: 2})
+        self.assertEqual(terminals, {**dict.fromkeys((2, 3, 4, 5, 6, 19, 20), "service_stop"),
+                                     **dict.fromkeys((11, 32, 53, 54), "opening_only"), 42: "changed"})
 
     def test_filters_preserve_indices_and_hash_only_selected_entries(self):
         for field, value in (("index", 0), ("number", 2), ("status", "unchanged")):
