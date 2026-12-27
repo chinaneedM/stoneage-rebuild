@@ -14,7 +14,7 @@ class NonstationSourceBranchInventoryTests(unittest.TestCase):
     def test_exact_23_pending_target_scope_and_source_hashes(self):
         self.assertEqual(len(self.targets), 23)
         self.assertEqual(len({row["script"] for row in self.targets}), self.summary["unique_scripts"])
-        self.assertEqual(sum(self.summary["source_block_status_counts"].values()), 23)
+        self.assertEqual(self.summary["source_block_status_counts"], {"SOURCE_BLOCK_AND_SECTION_MATCH": 23})
         self.assertEqual(self.doc["sources"]["pending_targets_blob"], audit.TARGETS_BLOB)
         self.assertEqual(len(self.doc["sources"]["quest_catalogue_blob"]), 40)
         self.assertEqual(len(self.doc["sources"]["npc_index_blob"]), 40)
@@ -34,7 +34,7 @@ class NonstationSourceBranchInventoryTests(unittest.TestCase):
             if row["source_status"] == "SOURCE_BLOCK_AND_SECTION_MATCH":
                 self.assertEqual(block["raw_type"], "ACCEPT")
                 self.assertEqual(block["section_sha256"], row["section_expected"])
-                self.assertEqual(row["source_script"]["sha256"], block["source_file_sha256"] if "source_file_sha256" in block else row["source_script"]["sha256"])
+                self.assertEqual(row["source_script"]["sha256"], block["source_file_sha256"])
 
     def test_npc_bindings_are_source_references_not_character_authentication(self):
         for row in self.targets:
@@ -44,7 +44,7 @@ class NonstationSourceBranchInventoryTests(unittest.TestCase):
                     self.assertIsInstance(binding["floor_id"], int)
                     self.assertEqual(len(binding["spawn_coordinate"]), 2)
                     self.assertIn(binding["dat"]["status"], ("CRC_READ_ERROR", "DECODED_ROW", "NO_ROW"))
-        self.assertFalse(self.doc["limits"]["npc_creation_reference_is_not_historical_character_authentication"])
+        self.assertFalse(self.doc["limits"]["npc_creation_reference_proves_historical_character_authentication"])
 
     def test_item_crosswalk_is_explicit_and_does_not_claim_acquisition(self):
         self.assertEqual(self.summary["target_item_id_count"], len(self.summary["target_item_ids"]))
@@ -54,7 +54,7 @@ class NonstationSourceBranchInventoryTests(unittest.TestCase):
                 if item["found_in_two_itemset_indexes"]:
                     self.assertIsNotNone(item["itemset_row_sha256"])
                     self.assertIsNotNone(item["itemset0710_row_sha256"])
-        self.assertFalse(self.doc["limits"]["itemset_presence_is_not_item_acquisition_evidence"])
+        self.assertFalse(self.doc["limits"]["itemset_presence_proves_item_acquisition"])
 
     def test_map_grid_and_dat_status_are_separate(self):
         for row in self.targets:
@@ -65,7 +65,7 @@ class NonstationSourceBranchInventoryTests(unittest.TestCase):
                     self.assertGreater(grid["height"], 0)
                     self.assertIsInstance(grid["coordinate_in_grid"], bool)
                 self.assertIn(binding["dat"]["status"], ("CRC_READ_ERROR", "DECODED_ROW", "NO_ROW"))
-        self.assertFalse(self.doc["limits"]["map_grid_is_not_terrain_or_collision_validation"])
+        self.assertFalse(self.doc["limits"]["map_grid_proves_terrain_or_collision"])
 
     def test_no_runtime_or_player_completion_claims(self):
         for key in (
