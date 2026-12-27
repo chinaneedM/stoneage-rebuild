@@ -1,7 +1,9 @@
 """No private executable, resource directory or emulator required."""
 from copy import deepcopy
+from dataclasses import replace
 import json
 import unittest
+from unittest.mock import patch
 
 from tools import stoneage_quest_request_garuna as g
 
@@ -52,6 +54,53 @@ class Garuna(unittest.TestCase):
             self.assertEqual(len(cases["full"]["post"][0]), 15)
             for key in ("full", "repeat_first", "repeat_last", "other_last", "wrong_site"):
                 self.assertFalse(cases[key]["changes"])
+
+    def test_each_control_rejects_changed_callback_fields_before_pinning(self):
+        for a, b in g.CONTROLLED:
+            controls = self.data["controls"][str(b)]
+            self.assertEqual(len(controls), 14)
+            for key, row in controls.items():
+                for field in row:
+                    with self.subTest(b=b, key=key, field=field), self.assertRaises(ValueError):
+                        altered = dict(controls)
+                        altered[key] = dict(row, **{field: None})
+                        g._expect_controls(a, b, altered)
+
+    def test_no_2414_and_full_are_distinct_at_the_same_choice(self):
+        for a, b in g.CONTROLLED:
+            rows = self.data["controls"][str(b)]
+            empty, full = rows["no_2414"], rows["full"]
+            for field in ("selected", "headers", "replies", "stop"):
+                self.assertEqual(empty[field], full[field])
+            item = 2499 if b == 25 else 2500
+            self.assertEqual(empty["post"], [[[5, item]], [b], [a], 31, 20])
+            self.assertEqual(full["post"][1:], [[], [a], 31, 20])
+            for changes in (dict(requested=[item + 1]), dict(changes=[]), dict(cleared=[6]),
+                            dict(selected=[[8, a-22], [8, a-22], [8, a-22]]),
+                            dict(inserted=[5.0]), dict(decline=0), dict(replies=[4, True]),
+                            dict(replies=(4, 1)), dict(stop="_rand"), dict(extra=0)):
+                with self.subTest(b=b, changes=changes), self.assertRaises(ValueError):
+                    g._expect_controls(a, b, dict(rows, no_2414=dict(empty, **changes)))
+
+    def test_control_inputs_are_bound_to_the_observed_pairs_sites_and_faults(self):
+        rows = self.data["controls"]["25"]
+        for a, b in ((23, 26), (24, 25), (23.0, 25), (23, 25.0)):
+            with self.subTest(a=a, b=b), self.assertRaises(ValueError):
+                g._expect_controls(a, b, rows)
+        specs = list(g._controls(23, 25))
+        index = next(i for i, case in enumerate(specs) if case[0] == "1_factory")
+        tag, site, actor, fault = specs[index]
+        for changed in ((tag, 1, actor, fault), (tag, float(site), actor, fault),
+                        (tag, site, replace(actor, level=1), fault),
+                        (tag, site, replace(actor, field17=20.0), fault),
+                        (tag, site, replace(actor, ids=actor.ids[::-1]), fault),
+                        (tag, site, replace(actor, now=(), end=(23, 25)), fault),
+                        (tag, site, actor, "insert")):
+            cases = specs.copy()
+            cases[index] = changed
+            with self.subTest(changed=changed), patch.object(g, "_controls", return_value=cases):
+                with self.assertRaises(ValueError):
+                    g._expect_controls(23, 25, rows)
 
     def test_tampered_success_page_slot_and_flag_fail_before_pinning(self):
         for idx, key, value in ((1, "headers", [[12,235],[1,430]]), (2, "selected", [[8,2]]),

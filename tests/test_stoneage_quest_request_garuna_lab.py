@@ -75,6 +75,64 @@ class GarunaLab(unittest.TestCase):
                     self.assertTrue(t.clean())
                 self.assertIsNone(t.next)
 
+    def test_one_commit_even_if_the_store_reenters_or_loses_its_ack(self):
+        for name in g.NAMES:
+            with self.subTest(name=name), g._Trial(name) as t:
+                save = type(t.store).save
+                writes = []
+                for i, step in enumerate(t.steps):
+                    def interrupt(store, slot, payload):
+                        writes.append(payload)
+                        self.assertFalse(t.clean())
+                        with self.assertRaises(ValueError):
+                            t.reload()
+                        if isinstance(step, g._Move):
+                            self.assertFalse(t.travel(*step.ticket))
+                        else:
+                            self.assertEqual(t.open(step.path), "stale")
+                        save(store, slot, payload)
+                        with self.assertRaises(ValueError):
+                            t.reload()
+                        raise OSError("acknowledgement lost")
+
+                    with patch.object(type(t.store), "save", interrupt):
+                        self.assertTrue(advance(t))
+                    t.reload()
+                    self.assertEqual((t.index, len(writes)), (i+1, i+1))
+                    self.assertTrue(t.clean())
+                self.assertEqual(writes, list(t.images[1:]))
+
+    def test_readback_failure_authorizes_only_the_attempted_position(self):
+        with g._Trial("23-26") as t:
+            store_type = type(t.store)
+            save, load = store_type.save, store_type.load
+            writes = []
+
+            def persist(store, slot, payload):
+                save(store, slot, payload)
+                writes.append(payload)
+
+            def read(store, slot):
+                if writes:
+                    raise OSError("unavailable")
+                return load(store, slot)
+
+            with patch.object(store_type, "save", persist), patch.object(store_type, "load", read):
+                with self.assertRaisesRegex(ValueError, "unconfirmed"):
+                    advance(t)
+            self.assertEqual(t.index, 0)
+            self.assertFalse(t.clean())
+            self.assertEqual(t.open(t.next.path), "stale")
+            t.store.save(g.SLOT, t.images[2])
+            with self.assertRaises(ValueError):
+                t.reload()
+            t.store.save(g.SLOT, writes[0])
+            t.reload()
+            self.assertEqual(t.index, 1)
+            t.store.save(g.SLOT, t.images[0])
+            with self.assertRaises(ValueError):
+                t.reload()
+
     def test_position_facing_inventory_and_replay(self):
         with g._Trial("24-26") as t:
             first = t.store.load(g.SLOT)

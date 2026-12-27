@@ -13,7 +13,7 @@ from types import MappingProxyType
 from tools import stoneage_quest_request_garuna_lab as travel
 from tools import stoneage_quest_request_poru as p
 from tools import stoneage_quest_request_uncertain as u
-from tools.stoneage_quest_request_checkpoint import save_verified
+from tools.stoneage_quest_request_checkpoint import CheckpointGuard
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_probe import Start
 from tools.stoneage_quest_request_relay import serialize
@@ -82,9 +82,10 @@ class _Trial:
 
     def __init__(self, name):
         require(type(name) is str and name in self.profiles(), "unknown trial")
-        self.state, self.plan = self.profiles()[name]
-        self.name, self.index = self.prefix + name, 0
+        self.state, self._plan = self.profiles()[name]
+        self.name, self._index = self.prefix + name, 0
         self.last = travel.encode(_image(self.name, self.state))
+        self._guard = CheckpointGuard(self.last)
         self.temp = TemporaryDirectory(prefix="isolated-windows-")
         try:
             self.store = travel.LocalFilesystemPersistenceStore(Path(self.temp.name))
@@ -101,16 +102,38 @@ class _Trial:
     def __exit__(self, *exc):
         self.temp.cleanup()
 
+    @property
+    def index(self):
+        return self._index
+
+    @property
+    def plan(self):
+        return self._plan
+
     def reopen(self):
+        self._guard.require_idle()
         self.store = travel.LocalFilesystemPersistenceStore(Path(self.temp.name))
         self.reload()
 
     def reload(self):
-        payload = self.store.load(SLOT)
-        require(payload == self.last == travel.encode(_image(self.name, self.state)), "stale or foreign")
-        self.snapshot = seq._decode("other-" + self.name, payload)
+        payload = self._guard.read(self.store, SLOT)
+        require(self.last == travel.encode(_image(self.name, self.state)), "stale or foreign")
+        # Several read-only contacts can share an image. Only the attempted
+        # write at the current position can account for a different image.
+        if payload != self.last:
+            require(self.index < len(self.plan), "closed trial")
+            goal = self.plan[self.index][1]
+            require(type(goal) is Start and payload == travel.encode(_image(self.name, goal)),
+                    "stale or foreign")
+        snapshot = seq._decode("other-" + self.name, payload)
+        self._guard.confirm(payload)
+        if payload != self.last:
+            self.last, self.state = payload, goal
+            self._index += 1
+        self.snapshot = snapshot
 
     def apply(self, record):
+        self._guard.check(self.last)
         self.reload()
         if self.index >= len(self.plan):
             return "closed"
@@ -127,12 +150,12 @@ class _Trial:
             payload = travel.encode(seq._stage(self.snapshot, leg, None))
             require(payload == travel.encode(_image(self.name, goal)), "other fields changed")
             try:
-                save_verified(self.store, SLOT, payload)
+                self._guard.publish(self.store, SLOT, self.last, payload)
             except OSError:
                 self.reload()
-                return "failed"
+                return outcome if self.last == payload else "failed"
             self.last, self.state = payload, goal
-        self.index += 1
+        self._index += 1
         self.reload()
         return outcome
 

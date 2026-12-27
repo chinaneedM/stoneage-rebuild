@@ -12,8 +12,26 @@ class CheckpointGuard:
         self._current = initial
         self._attempted = None
         self._publishing = False
+        self._reading = False
+
+    def require_idle(self):
+        if self._reading or self._publishing:
+            raise ValueError("nested quest checkpoint operation")
+
+    def read(self, store, slot):
+        """Read without allowing a store callback to start another operation."""
+        self.require_idle()
+        self._reading = True
+        try:
+            return store.load(slot)
+        finally:
+            self._reading = False
+
+    def matches(self, raw):
+        return not (self._reading or self._publishing) and self._attempted is None and raw == self._current
 
     def check(self, raw):
+        self.require_idle()
         if self._attempted is not None:
             raise ValueError("reload unconfirmed quest checkpoint")
         if raw != self._current:
@@ -35,6 +53,7 @@ class CheckpointGuard:
     def confirm(self, raw):
         if self._publishing:
             raise ValueError("reload during quest checkpoint write")
+        self.require_idle()
         if raw != self._current and (self._attempted is None or raw != self._attempted):
             raise ValueError("rewound or unrelated quest checkpoint")
         self._current = raw
