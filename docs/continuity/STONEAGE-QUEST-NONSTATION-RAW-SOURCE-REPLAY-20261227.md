@@ -1,6 +1,6 @@
 # 任务剧情 · 23 个非站点待回复输入的原始源码复核（2026-12-27）
 
-本报告承接[57 项非站点覆盖清点](STONEAGE-QUEST-NONSTATION-OPENING-COVERAGE-20261227.md)和[23 项来源分支索引](../..//research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json)。本轮取得此前保存在个人 Library 的 NPC 私人派生 ZIP，在本地只读复核原始 CP950 文件；私人 ZIP 未上传、未写入 Git。
+本报告承接[57 项非站点覆盖清点](STONEAGE-QUEST-NONSTATION-OPENING-COVERAGE-20261227.md)和[23 项来源分支索引](../../research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json)。本轮取得此前保存在个人 Library 的 NPC 私人派生 ZIP，在本地只读复核原始 CP950 文件；私人 ZIP 未上传、未写入 Git。
 
 ## 一、原始包与脚本复核
 
