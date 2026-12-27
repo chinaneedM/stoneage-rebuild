@@ -95,9 +95,10 @@ def _returned(site, before, row):
     return "missing_item" if row["requested"] else "no_request"
 
 
-def _stop(entry, row):
+def _stop(entry, row, *, position=None):
     # The response 8 is an independent fork of the offer. The confirmation
     # uses 4 then 1 and never receives a result from the service.
+    service.check_observation(row, position=position)
     scans = row["scans"]
     require(_same([row["script"], row["ordinal"], row["group"], row["section"], row["before"]],
                   [entry["script"], entry["ordinal"], entry["group"], entry["section"], entry["before"]])
@@ -132,7 +133,7 @@ def _compare(entries, observations, calls):
         key = _key(row["script"], [row["ordinal"], row["group"]], row["before"])
         require(key in by_input, "unmatched station service")
         entry = by_input[key]
-        _stop(entry, row)
+        _stop(entry, row, position=pos)
         entry["witnesses"].append(dict(source="service", position=pos, status="service_stop",
                                        replies=[4, 1], side_decline=True, stop=row["stop"],
                                        debit=row["debit"], trace=digest(row)))
@@ -199,16 +200,89 @@ def report(*, site=None, index=None):
     return doc
 
 
+def _origin(row):
+    """A matching final bag cannot say which contact inserted the item."""
+    first, again = row["first"], row["again"]
+    bag = row["before"][0]
+    require(not any(item == 2517 for _, item in bag), "preexisting station item")
+    origin = None
+    for step, contact in enumerate((first, again)):
+        require(contact["stop"] == "return" and not contact["cleared"]
+                and contact["requested"] in ([], [2517]), "different station contact")
+        if contact["inserted"]:
+            require(origin is None and _same(contact["inserted"], [10])
+                    and _same(contact["requested"], [2517]) and len(bag) == 5, "different station slot")
+            origin = step
+            bag = [*bag, [10, 2517]]
+        require(_same(contact["post"][0], bag), "unexplained station transfer")
+    require(_same(first["post"][1:], [[], [28], 31, 20])
+            and _same(again["post"][1:], [[31] if origin is not None else [], [28], 31, 20]),
+            "missing or premature follow-up")
+    return origin
+
+
+def handoff():
+    """Compare the four two-contact trials, one isolated replacement and five offer sites."""
+    from tools import stoneage_quest_request_delivery_revisits as revisits
+
+    station = report()
+    offers = {r["site"]: r for r in station["different_inputs"] if r["source"] == "offers"}
+    stops = {r["site"]: r for r in station["entries"] if r["number"] == 31}
+    require(offers.keys() == stops.keys() == set(range(25, 30)), "incomplete station alternatives")
+    fields = ("slots", "active", "completed", "level", "field17")
+
+    def compare(after):
+        rows = []
+        for site, opening in sorted(stops.items()):
+            offer = offers[site]
+            witness, = opening["witnesses"]
+            require(offer["script"] == opening["script"] and offer["replies"] == [8]
+                    and offer["before"] == offer["post"] and witness["status"] == "service_stop",
+                    "wrong station alternative")
+            rows.append(dict(site=site, offer=offer["position"], trial=witness["position"],
+                             same_decline_input=_same(after, offer["before"]),
+                             confirmation_differences=[k for k, x, y in zip(fields, after, opening["before"],
+                                                                             strict=True) if not _same(x, y)]))
+        return rows
+
+    pairs = []
+    for index, row in enumerate(revisits.report()["entries"]):
+        if row["event"] != 28:
+            continue
+        step = _origin(row)
+        after = row["again"]["post"]
+        pairs.append(dict(index=index, case=row["key"], outcome=row["outcome"], insertion_step=step,
+                          first=digest(row["first"]), again=digest(row["again"]), after=after,
+                          comparisons=compare(after)))
+    require([(r["case"], r["insertion_step"]) for r in pairs] ==
+            [("28-normal", 0), ("28-factory", 1), ("28-insert", 1), ("28-full", None)],
+            "different insertion origin")
+    replacement = stations.load_report()["observations"]["controls"]["replace"]
+    isolated = dict(after=replacement["post"], comparisons=compare(replacement["post"]))
+    for row in pairs:
+        full = row["insertion_step"] is None
+        require(all(c["same_decline_input"] == (not full) and c["confirmation_differences"] ==
+                    (["slots", "active", "level"] if full else ["slots", "level"]) for c in row["comparisons"]),
+                "station continuation changed")
+    require(all(not c["same_decline_input"] and c["confirmation_differences"] == ["level"]
+                for c in isolated["comparisons"]), "different isolated replacement")
+    return dict(schema="stoneage.quest.request-station-handoff.r1",
+                sources=dict(stations=stations.BLOB, service=service.BLOB, revisits=revisits.BLOB),
+                pairs=pairs, isolated=isolated, limits=dict(trials_joined=False, completion_observed=False,
+                                                           service_return=False, player_write=False))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--details", action="store_true")
+    mode.add_argument("--handoff", action="store_true", help="compare station 28/31 item origins and subsequent inputs")
     mode.add_argument("--site", type=int, help="CREATE station (1 to 29)")
     mode.add_argument("--index", type=int, help="zero-based ACCEPT opening index")
     args = parser.parse_args()
     try:
-        result = report(site=args.site, index=args.index)
+        result = handoff() if args.handoff else report(site=args.site, index=args.index)
     except ValueError as error:
         parser.error(str(error))
-    print(serialize(result if args.details or args.site is not None or args.index is not None
+    print(serialize(result if args.handoff or args.details or args.site is not None or args.index is not None
                     else result["summary"]))

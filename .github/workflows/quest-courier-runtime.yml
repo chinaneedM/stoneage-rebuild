@@ -200,7 +200,7 @@ jobs:
               tests.test_stoneage_quest_request_material_history tests.test_stoneage_quest_request_material_gates \
               tests.test_stoneage_quest_request_grant_operands tests.test_stoneage_quest_request_material_stops \
               tests.test_stoneage_quest_request_batch_openings tests.test_stoneage_quest_request_batch_deliveries \
-              tests.test_stoneage_quest_request_batch_exchanges tests.test_stoneage_quest_request_jaruga_controls \
+              tests.test_stoneage_quest_request_batch_exchanges tests.test_stoneage_quest_request_jaruga_controls tests.test_stoneage_quest_request_event21_boundary \
               tests.test_stoneage_quest_request_material_origins tests.test_stoneage_quest_request_poru_origins tests.test_stoneage_quest_request_mail_origins \
               tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_intermediate tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status \
               tests.test_stoneage_quest_request_debit_operands tests.test_stoneage_quest_request_debit_comparison \
@@ -450,6 +450,8 @@ jobs:
           python -m tools.stoneage_quest_request_material_gates
           python -m tools.stoneage_quest_request_grant_operands
           python -m tools.stoneage_quest_request_batch_deliveries --coverage
+          python -m tools.stoneage_quest_request_event21_boundary
+          python -m tools.stoneage_quest_request_station_outcomes --handoff
           python -m tools.stoneage_quest_request_unpaired
           python -m tools.stoneage_quest_request_unpaired_lab
           python -m tools.stoneage_quest_request_unnumbered

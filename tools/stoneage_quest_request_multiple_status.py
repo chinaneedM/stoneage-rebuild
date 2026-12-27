@@ -76,6 +76,7 @@ def _confirmations(data):
     controls = defaultdict(list)
     for caller, path, i, before in expected:
         row, = (r for r in rows if (r["script"], r["ordinal"]) == (path, i))
+        decisions.check_observation(row)
         b = blocks[path, i]
         require(b["raw_type"] == "ACCEPT" and b["event_number"] == caller and b[SECTION] == row["section"]
                 and _same(row["before"], before) and _same(row["group"], 1)

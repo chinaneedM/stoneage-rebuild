@@ -1,5 +1,6 @@
 from collections import Counter
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -74,6 +75,84 @@ class ServiceDecisions(unittest.TestCase):
             audit._entry(dict(case,service="GetPet"),self.trials[index],b)
         with self.assertRaises(ValueError):
             audit._package(self.inputs[:-1],self.trials)
+
+    def test_script_stop_and_independent_other_number_remain_separate(self):
+        from tools import stoneage_quest_request_divergent as divergent
+        from tools import stoneage_quest_request_random_operands as random
+
+        initial = divergent.load_report()["observations"]["initial"]
+        stop = initial[6]
+        self.assertEqual(set(stop), {"headers", "replies", "stop", "calls"})
+        self.assertEqual((stop["headers"], stop["replies"], stop["calls"]), ([audit.OFFER, audit.FINAL], [4, 1], []))
+        key = divergent.PATHS[4], 1
+        earlier, other = self.blocks[key[0], 0], self.blocks[key]
+        self.assertEqual((earlier["event_number"], other["event_number"]), (20, 22))
+        self.assertEqual([self.blocks[key[0], n]["event_number"] for n in (2, 3)], [21, 21])
+        control = self.entries[28]
+        self.assertEqual((control["script"], control["ordinal"]), key)
+        self.assertEqual((control["group"], control["source"], control["stop"]), (1, "other_number", stop["stop"]))
+        self.assertEqual(control["before"], initial[5]["post"])
+        self.assertEqual(control["before"], [[], [21], [20], 1, 20])
+        self.assertEqual([r[0] for r in control["scans"]], [None, 8, 4, 1])
+        self.assertNotIn("post", control)
+        self.assertEqual(control["debit"], "not_entered")
+        arg = random.by_section()[key]
+        self.assertEqual((arg["section"], arg["line"]), (control["section"], 22))
+        self.assertEqual(arg["slots"], [2490, 2491, 2492, 2493, 2494])
+        self.assertNotIn(2488, arg["slots"])
+
+    def test_decline_and_missing_flags_at_the_same_target(self):
+        doc = audit.other.collect()
+        conditions = audit.other._terms_for(audit.other._targets(audit.coverage.index.collect()[1]), doc["supplements"])
+        inputs = list(audit.other._cases(conditions))
+        for i, now, end, selected, stop, declined in (
+                (8, (21,), (20,), [1, 1], "return", True),
+                (9, (21,), (), [-1, -1], "_rand", False),
+                (10, (), (20,), [5, 1], "return", False)):
+            path, tag, state, roster = inputs[i]
+            self.assertEqual(doc["cases"][i], [self.entries[28]["script"], 1, 1, tag])
+            self.assertEqual((path, state, roster), (self.entries[28]["script"], audit.Start(now=now, end=end), ()))
+            row = doc["observations"][i]
+            self.assertEqual((row["selected"], row["stop"], row["declined"]), (selected, stop, declined))
+            self.assertEqual(row["headers"], [audit.OFFER] if declined else [None])
+
+    def test_trials_bound_to_owner_and_exact_archived_reads(self):
+        for i, (case, trial) in enumerate(zip(self.inputs, self.trials, strict=True)):
+            block = self.blocks[case["script"], case["ordinal"]]
+            with self.subTest(index=i):
+                for field, invalid in (("source", "other"), ("group", float(case["group"])),
+                                       ("number", -100), ("state", audit.Start(level=1024))):
+                    with self.assertRaises(ValueError):
+                        audit._entry(dict(case, **{field:invalid}), trial, block)
+                with self.assertRaises(ValueError):
+                    audit._entry(case, [trial[0], "0"*64], block)
+        with self.assertRaises(ValueError):
+            audit._package(self.inputs[::-1], self.trials[::-1])
+        first = audit.cases()[28]
+        first["header"].clear()
+        first["physical_selected"].clear()
+        self.assertEqual(self.inputs[28], audit.cases()[28])
+
+    def test_mutating_a_returned_actor_cannot_change_the_original(self):
+        case = audit.cases()[28]
+        self.assertIsNot(case["state"], self.inputs[28]["state"])
+        vars(case["state"])["level"] += 1
+        self.assertEqual(audit.cases()[28], self.inputs[28])
+        with self.assertRaises(ValueError):
+            audit._entry(case, self.trials[28], self.blocks[case["script"], case["ordinal"]])
+
+    def test_native_input_types_are_preserved_even_for_empty_sequences(self):
+        case = self.inputs[28]
+        state = case["state"]
+        for field in ("ids", "now", "end"):
+            changed = replace(state, **{field: list(getattr(state, field))})
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                audit._entry(dict(case, state=changed), self.trials[28], self.blocks[case["script"], case["ordinal"]])
+        i = next(i for i, r in enumerate(self.inputs) if r["roster"])
+        case = self.inputs[i]
+        with self.assertRaises(ValueError):
+            audit._entry(dict(case, roster=tuple(map(list, case["roster"]))),
+                         self.trials[i], self.blocks[case["script"], case["ordinal"]])
 
     def test_private_source_missing(self):
         with TemporaryDirectory() as root, self.assertRaises((ValueError,FileNotFoundError)):
