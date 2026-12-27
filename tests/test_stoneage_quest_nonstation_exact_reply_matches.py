@@ -12,8 +12,8 @@ class NonstationExactReplyMatchesTests(unittest.TestCase):
 
     def test_exact_23_target_scope_excludes_four_terminal_audit_targets(self):
         self.assertEqual(self.summary["unresolved_targets"], 23)
-        self.assertEqual([row["index"] for row in self.doc["targets"]],
-                         [row["index"] for row in self.doc["targets"]])
+        indices = [row["index"] for row in self.doc["targets"]]
+        self.assertEqual(len(indices), len(set(indices)))
         self.assertFalse({11, 32, 53, 54} & {row["index"] for row in self.doc["targets"]})
 
     def test_curated_reply_source_positions_are_unique_and_pinned(self):
