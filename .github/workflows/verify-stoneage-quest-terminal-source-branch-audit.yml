@@ -1,0 +1,38 @@
+name: Verify StoneAge quest terminal source branch audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-stoneage-quest-terminal-source-branch-audit.yml'
+      - 'tools/stoneage_quest_terminal_source_branch_audit.py'
+      - 'tests/test_stoneage_quest_terminal_source_branch_audit.py'
+      - 'tools/stoneage_quest_request_terminal_input_matches.py'
+      - 'tools/stoneage_quest_request_terminal_post_origins.py'
+      - 'tools/stoneage_quest_request_reply_sources.py'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json'
+      - 'research/recovered/item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-*.json'
+      - 'research/recovered/STONEAGE-QUEST-TERMINAL-INPUT-MATCHES-20261227.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
+      - name: Verify exact source branch, NPC binding, item crosswalk and map boundaries
+        run: python -m unittest tests.test_stoneage_quest_terminal_source_branch_audit -v
+      - name: Print derived source branch audit
+        run: python -m tools.stoneage_quest_terminal_source_branch_audit
