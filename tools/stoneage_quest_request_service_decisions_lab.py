@@ -13,6 +13,7 @@ from tools import stoneage_quest_request_keyword_paths_lab as fixtures
 from tools import stoneage_quest_request_service_decisions as audit
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_garuna import _post
+from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_probe import digest
 from tools.stoneage_quest_request_relay import serialize
 
@@ -40,6 +41,7 @@ def _inputs():
 def _split(row):
     # A page requiring reply 32 can precede the offer. Fork at the actual
     # decline, without inserting it into the affirmative conversation.
+    audit.check_observation(row)
     scans = row["scans"]
     choices = [i for i,scan in enumerate(scans) if scan[0] == 8]
     require(len(choices) == 1 and 0 < choices[0] < len(scans)-1, "missing independent cancellation")
@@ -51,6 +53,11 @@ def _split(row):
 
 
 def _classify(record, state):
+    # A branch cannot borrow a selection or an effect from the other
+    # conversation, even if both start with the same visible inventory.
+    source = audit.verified_row(record)
+    expected = next((r for r in _split(source) if r["branch"] == record.get("branch")), None)
+    require(_same(record, expected), "different decision branch or invented service result")
     key = _owner(record)
     require(key in _inputs() and _inputs()[key] == (state, serialize([record[k] for k in INPUT]))
             and serialize(_post(state)) == serialize(record["before"]), "unbound roster or player input")

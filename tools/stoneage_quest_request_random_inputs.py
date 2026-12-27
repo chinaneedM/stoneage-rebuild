@@ -8,15 +8,28 @@ from tools import stoneage_quest_request_flag_71 as flag
 from tools import stoneage_quest_request_keyword_forks as forks
 from tools import stoneage_quest_request_service_variants_lab as variants
 from tools.stoneage_quest_exchange_audit import require
+from tools.stoneage_quest_exchange_sites import _load
+from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_probe import digest
 from tools.stoneage_quest_request_relay import serialize
 
-OWNER = ("script", "ordinal", "group", "section")
+OWNER = variants.OWNER
 service = variants.base
 
 
-def _prefix(source):
+def _prefix(source, *, carried=None):
     """Only the final reply may have an inventory effect. The outer call is pending."""
+    if carried is not None:
+        # The 71 traces vary by their actual preceding steps. Only their
+        # observed boundary fields can replace those of the base decision.
+        routes = _load(flag.NAME, flag.BLOB)["routes"]
+        require(carried in routes and service._key(source) == (flag.C, 3, 1), "unknown carried input")
+        expected = dict(service.verified_row(source), **routes[carried]["boundary"])
+        require(_same(source, expected), "different carried service evidence")
+    elif "control" in source:
+        variants.check_observation(source)
+    else:
+        service.check_observation(source)
     scans = source["scans"]
     decline, = [i for i, scan in enumerate(scans) if scan[0] == 8]
     require(0 < decline < len(scans)-2 and scans[decline-1][3] == service.OFFER
@@ -85,7 +98,7 @@ def _observations():
                 and all(control[k] == boundary[k] for k in ("scans", "reads_sha256")),
                 "wrong 71 continuation")
         r = dict(control, **boundary)
-        yield _record("carried", tag, r, *_prefix(r), history_sha256=digest(route["rows"]))
+        yield _record("carried", tag, r, *_prefix(r, carried=tag), history_sha256=digest(route["rows"]))
 
 
 def identity(row):

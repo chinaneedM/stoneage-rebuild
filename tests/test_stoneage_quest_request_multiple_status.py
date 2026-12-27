@@ -89,6 +89,21 @@ class MultipleStatus(unittest.TestCase):
         row["ordinal"] = 0
         self.rejects()
 
+    def test_each_independent_stop_must_match_before_reducing_the_record(self):
+        self.assertEqual(len(self.data["independent"]), 8)
+        for i, row in enumerate(self.data["independent"]):
+            for field in ("award", "service_return", "reads_sha256", "cancel", "confirm"):
+                changed = json.loads(multi._inputs())
+                altered = changed["independent"][i]
+                if field == "cancel":
+                    altered["scans"][1][2] = {"EventDelItem": [1]}
+                elif field == "confirm":
+                    altered["scans"][-2][1] = []
+                else:
+                    altered[field] = "0" * 64 if field == "reads_sha256" else True
+                with self.subTest(script=row["script"], field=field), self.assertRaises(ValueError):
+                    multi._confirmations(changed)
+
     def test_pet_stops_have_independent_actors(self):
         six = self.by_number[6]["boundary"]
         self.assertEqual([len(r["before"][0]) for r in six["independent"]], [2, 1])

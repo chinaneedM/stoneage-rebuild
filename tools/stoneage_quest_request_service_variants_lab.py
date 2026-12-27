@@ -16,11 +16,13 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 from tools.stoneage_quest_courier_runtime import clone_transaction_state
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_sites import _load
+from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_probe import digest
 from tools.stoneage_quest_request_relay import serialize
 
 base, seq = audit.base, restart.seq
 SLOT = "service-variant"
+OWNER = ("script", "ordinal", "group", "section")
 
 
 @cache
@@ -38,8 +40,8 @@ def _plans():
 
     plans = {}
     for (case, prior, tag, _), row, (scans, reads) in zip(controls, rows, observations, strict=True):
-        owner = [row[k] for k in ("script", "ordinal", "group", "section")]
-        require(owner == [prior[k] for k in ("script", "ordinal", "group", "section")]
+        owner = [row[k] for k in OWNER]
+        require(owner == [prior[k] for k in OWNER]
                 and prior["stop"] == base.RANDOM and not prior["roster"]
                 and reads == prior["reads_sha256"], "wrong baseline")
         repeated = serialize(prior["before"]) == serialize(row["before"])
@@ -50,6 +52,14 @@ def _plans():
         plans[name] = case["state"], serialize(record)
     require(len(plans) == 111, "missing controls")
     return MappingProxyType(plans)
+
+
+def check_observation(row):
+    """Check against the ordered input, even if the supplied scan digest agrees."""
+    require(type(row) is dict, "invalid variant record")
+    name = "random-variant-" + digest([[row.get(k) for k in OWNER], row.get("before")])
+    plans = _plans()
+    require(name in plans and _same(row, json.loads(plans[name][1])), "unknown or changed random control")
 
 
 def _slots(player):
@@ -64,6 +74,7 @@ def _slots(player):
 
 def _prefix(row, player):
     """Check both alternatives at the offer, apply only the confirmed prefix."""
+    check_observation(row)
     scans = row["scans"]
     require("post" not in row and digest([scans, row["reads_sha256"]]) == row["scan_sha256"]
             and _slots(player) == row["before"][0], "changed service evidence")

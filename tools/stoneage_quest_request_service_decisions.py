@@ -5,6 +5,9 @@ executes or returns. An interrupted inventory is not a successor state.
 """
 import argparse
 import re
+import json
+from functools import cache
+from types import MappingProxyType
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -22,6 +25,7 @@ from tools import stoneage_quest_request_uncertain as regional
 from tools import stoneage_quest_request_roster as pets
 from tools.stoneage_quest_exchange_audit import frozen_catalogue, require
 from tools.stoneage_quest_request_garuna import _post
+from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_probe import Start
 
 NAME = "STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json"
@@ -87,7 +91,7 @@ def _offers(table):
             yield key,_start(r["input"]),tuple(map(tuple,r["roster"])),r["header"],"roster",False,r["physical_selected"]
 
 
-def cases():
+def _case_inputs():
     _, table = coverage.index.collect()
     blocks = {(b["script_path"],b["script_block_ordinal"]):b for b in frozen_catalogue()["source_event_blocks"]
               if b["raw_type"]=="ACCEPT" and set(b["source_operations"]) & {"GetPet","GetRandItem"}}
@@ -113,6 +117,45 @@ def cases():
     require(all(not r["keyword"] and not r["display"] and r["physical_selected"] == list(k[1:])
                 for k,r in result.items()), "unreviewed opening")
     return [result[k] for k in sorted(result)]
+
+
+def _key(row):
+    require(type(row) is dict, "invalid service record")
+    key = tuple(row.get(k) for k in ("script", "ordinal", "group"))
+    require(type(key[0]) is str and type(key[1]) is type(key[2]) is int, "invalid service position")
+    return key
+
+
+@cache
+def _anchors():
+    """Match immutable source inputs to the archived raw trials by their pinned order."""
+    raw = _load(NAME, BLOB)
+    anchors = {}
+    for case, trial in zip(_case_inputs(), raw["trials"], strict=True):
+        state, roster = case.pop("state"), case.pop("roster")
+        anchors[_key(case)] = serialize(_post(state)), roster, serialize(case), serialize(trial)
+    require(len(anchors) == 63, "missing service anchor")
+    return MappingProxyType(anchors)
+
+
+def cases():
+    return [dict(json.loads(meta), state=_start(json.loads(before)), roster=roster)
+            for before, roster, meta, _ in _anchors().values()]
+
+
+def _match_anchor(case, trial, block):
+    key = _key(case)
+    require(key in _anchors(), "unknown service position")
+    before, roster, meta, observed = _anchors()[key]
+    state = case.get("state")
+    require(type(state) is Start and all(type(v) is tuple for v in (state.ids, state.now, state.end))
+            and type(case.get("roster")) is tuple and all(type(p) is tuple for p in case["roster"])
+            and _same(_post(state), json.loads(before))
+            and _same([list(r) for r in case["roster"]], [list(r) for r in roster])
+            and _same({k:v for k,v in case.items() if k not in ("state","roster")}, json.loads(meta))
+            and _same(trial, json.loads(observed)), "different service input or raw trial")
+    require(_same([block["script_path"], block["script_block_ordinal"], block["event_number"], block["raw_type"]],
+                  [*key[:2], case["number"], "ACCEPT"]), "unrelated service block")
 
 
 def _stage(probe, script, bag, work, header, reply):
@@ -178,7 +221,10 @@ def _measure(root, inputs):
     jobs = [(raw,scripts,inputs[i:i+21],flags) for i in range(0,len(inputs),21)]
     with ProcessPoolExecutor(max_workers=3) as pool:
         return [trial for chunk in pool.map(_batch,jobs) for trial in chunk]
+
+
 def _entry(case, trial, block):
+    _match_anchor(case, trial, block)
     scans, reads = trial
     require(re.fullmatch("[a-f0-9]{64}",reads) and 4 <= len(scans) <= 7, "missing checks")
     p, i, j = case["script"], case["ordinal"], case["group"]
@@ -219,6 +265,7 @@ def _entry(case, trial, block):
 
 
 def _package(inputs, trials):
+    require([_key(c) for c in inputs] == list(_anchors()), "changed service trial order")
     refs = {(b["script_path"],b["script_block_ordinal"]):b for b in frozen_catalogue()["source_event_blocks"]}
     entries = [_entry(r,x,refs[r["script"],r["ordinal"]]) for r,x in zip(inputs,trials,strict=True)]
     sections = {(r["script"],r["ordinal"]) for r in entries}
@@ -239,6 +286,31 @@ def _package(inputs, trials):
                 entries_sha256=digest(entries), trials=trials,
                 limits=dict(service_return=False,award=False,team_transfer=False,completion=False,
                             rollback=False,native_inventory=False,player_write=False,gameplay_enabled=False)),entries
+
+
+@cache
+def _verified_rows():
+    # Bind the derived metadata as well as the raw trace. The digest belongs
+    # to the archived file, not to a caller-supplied report or lab plan.
+    doc = _load(NAME, BLOB)
+    _, rows = _package(cases(), doc["trials"])
+    require(digest(rows) == doc["entries_sha256"], "different decision evidence")
+    return MappingProxyType({_key(r): serialize(r) for r in rows})
+
+
+def verified_row(record):
+    key = _key(record)
+    require(key in _verified_rows(), "unknown decision")
+    return json.loads(_verified_rows()[key])
+
+
+def check_observation(row, *, position=None):
+    """Require the whole decision before projecting it to a narrower report."""
+    require(_same(row, verified_row(row)), "different service observation")
+    if position is not None:
+        order = tuple(_verified_rows())
+        require(type(position) is int and 0 <= position < len(order) and order[position] == _key(row),
+                "different service trial position")
 
 
 def collect(root=None):

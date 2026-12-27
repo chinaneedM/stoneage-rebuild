@@ -38,6 +38,22 @@ class ServiceVariantSaves(unittest.TestCase):
         self.assertEqual([r["control"] for r in self.rows.values() if r["repeated_input"]],
                          ["permutation"] * 5)
 
+    def test_each_variant_rejects_fabricated_effects_and_rehashed_scans(self):
+        for name, row in self.rows.items():
+            bad = deepcopy(row)
+            bad["scans"][-2][1] = []
+            bad["scan_sha256"] = lab.digest([bad["scans"], bad["reads_sha256"]])
+            with self.subTest(name=name), lab._Trial(name) as trial:
+                player = trial.reopen()
+                for altered in (bad, dict(row, service_return=True), dict(row, award=1),
+                                dict(row, repeated_input=not row["repeated_input"])):
+                    with self.assertRaises(ValueError):
+                        lab._prefix(altered, player)
+                    self.assertEqual(trial.apply(altered), "unexpected")
+                self.assertEqual(lab._slots(player), row["before"][0])
+                self.assertEqual(trial.apply(row), "service_refused")
+                self.assertEqual(lab._slots(trial.reopen()), row["before"][0])
+
     def test_gap_is_preserved_only_on_the_detached_copy(self):
         for tag, slot in (("earlier", 6), ("later", 5)):
             name, row = self.example(tag)

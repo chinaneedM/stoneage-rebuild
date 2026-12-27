@@ -93,6 +93,41 @@ class ServiceSaveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 a.apply(self.records[name])
 
+    def test_all_branches_reject_changed_reads_and_invented_effects(self):
+        for name, row in self.records.items():
+            state = lab._plans()[name][0]
+            for field, altered in (("post", row["before"]), ("award", True), ("service_return", True), ("reads_sha256", "0"*64)):
+                with self.subTest(name=name, field=field), self.assertRaises(ValueError):
+                    lab._classify(dict(row, **{field:altered}), state)
+            if row["branch"] == "confirm":
+                for col, value in ((1, []), (2, {})):
+                    bad = deepcopy(row)
+                    bad["scans"][-2][col] = value
+                    with self.subTest(name=name, col=col), self.assertRaises(ValueError):
+                        lab._classify(bad, state)
+
+                extra = deepcopy(row)
+                extra["scans"][-1][2]["EventItem"] = [1]
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    lab._classify(extra, state)
+
+    def test_unassigned_service_result_cannot_be_lost_when_splitting(self):
+        entries = lab.audit.report()["entries"]
+        for entry in entries:
+            for field, value in (("post", entry["before"]), ("award", True), ("reads_sha256", "0"*64)):
+                with self.subTest(script=entry["script"], field=field), self.assertRaises(ValueError):
+                    list(lab._split(dict(entry, **{field:value})))
+        row = entries[28]
+        self.assertEqual(row["script"], "jaruga/event/event20_4")
+        for field, value in (("post", row["before"]), ("service_return", True), ("award", 2488),
+                             ("source", "paired"), ("debit", "returned_without_clear")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                list(lab._split(dict(row, **{field:value})))
+        row["scans"][-1][2]["EventDelItem"] = [1]
+        with self.assertRaises(ValueError):
+            lab._build(entries)
+        self.assertNotIn("EventDelItem", lab.audit.verified_row(row)["scans"][-1][2])
+
     def test_missing_or_extra_cancellation_rejected(self):
         row = next(r for r in self.records.values() if r["branch"] == "confirm")
         with self.assertRaises(ValueError):

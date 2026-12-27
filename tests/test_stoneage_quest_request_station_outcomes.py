@@ -1,5 +1,6 @@
 """Match intact, ordered 28/31 inventories and reject rebadged station evidence."""
 from collections import Counter
+from copy import deepcopy
 import unittest
 
 from tools import stoneage_quest_request_station_outcomes as audit
@@ -86,6 +87,22 @@ class StationOutcomes(unittest.TestCase):
             self.assertTrue(stop["side_decline"])
             self.assertNotIn("post", stop)
 
+    def test_all_five_service_stops_keep_original_positions_and_checks(self):
+        for i in range(2, 7):
+            entry = self.rows[i]
+            row = audit.service.verified_row(entry)
+            pos = entry["witnesses"][0]["position"]
+            audit._stop(entry, row, position=pos)
+            with self.assertRaises(ValueError):
+                audit._stop(entry, row, position=pos+1)
+            cancel, confirm = deepcopy(row), deepcopy(row)
+            cancel["scans"][1][2] = {"EventDelItem": [1]}
+            confirm["scans"][-2][1] = []
+            for changed in (cancel, confirm, dict(row, award=True), dict(row, service_return=True),
+                            dict(row, reads_sha256="0"*64)):
+                with self.subTest(index=i), self.assertRaises(ValueError):
+                    audit._stop(entry, changed, position=pos)
+
     def test_swapping_positions_or_inventing_a_post_state_breaks_the_pin(self):
         for case in ("service_site", "same_site", "reordered_items", "refusal", "fault", "different_input"):
             with self.subTest(case=case):
@@ -116,6 +133,37 @@ class StationOutcomes(unittest.TestCase):
                         dict(post=entry["before"]), dict(replies=[4, True]), dict(replies=[4, 1, 1])):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 audit._returned(24, entry["before"], dict(raw, **changes))
+
+    def test_same_final_bag_has_three_distinct_histories(self):
+        doc = audit.handoff()
+        normal, factory, insert, full = doc["pairs"]
+        self.assertEqual([r["index"] for r in doc["pairs"]], [3, 4, 5, 6])
+        self.assertEqual([r["insertion_step"] for r in doc["pairs"]], [0, 1, 1, None])
+        self.assertEqual(normal["after"], factory["after"])
+        self.assertEqual(normal["after"], insert["after"])
+        self.assertEqual(len({r["first"] for r in (normal, factory, insert)}), 3)
+        self.assertEqual(factory["again"], insert["again"])
+        self.assertEqual(full["after"][1:3], [[], [28]])
+        self.assertNotIn(2517, dict(full["after"][0]).values())
+        self.assertFalse(any(doc["limits"].values()))
+
+    def test_no_matching_confirmation_even_after_isolated_replacement(self):
+        doc = audit.handoff()
+        for row in doc["pairs"][:3]:
+            self.assertEqual([r["trial"] for r in row["comparisons"]], list(range(13, 18)))
+            self.assertTrue(all(r["same_decline_input"] and r["confirmation_differences"] == ["slots", "level"]
+                                for r in row["comparisons"]))
+        self.assertTrue(all(r["confirmation_differences"] == ["level"] for r in doc["isolated"]["comparisons"]))
+
+    def test_final_slot_cannot_be_grafted_onto_a_failed_first_contact(self):
+        from tools import stoneage_quest_request_delivery_revisits as revisits
+        failed = revisits.report()["entries"][4]
+        failed["first"]["post"][0] = failed["again"]["post"][0]
+        with self.assertRaises(ValueError):
+            audit._origin(failed)
+        failed["first"]["inserted"] = [10]
+        with self.assertRaises(ValueError):
+            audit._origin(failed)
 
     def test_unknown_or_ambiguous_queries(self):
         for query in (dict(site=True), dict(index=2.0), dict(index=1), dict(site=0), dict(site=21, index=162)):

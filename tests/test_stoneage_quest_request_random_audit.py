@@ -1,5 +1,7 @@
 """Protect declaration, group and input denominators independently."""
 import unittest
+from copy import deepcopy
+import json
 
 from tools import stoneage_quest_request_random_audit as audit
 
@@ -41,6 +43,24 @@ class RandomSourceJoinTests(unittest.TestCase):
                                           (arg, dict(source, terms=[[999999, None]]), [row])):
             with self.assertRaises(ValueError):
                 audit._entry(ref, declaration, debit, cases)
+
+    def test_random_prefix_cannot_drop_a_result_or_forge_a_debit(self):
+        rows = audit.inputs.service.report()["entries"]
+        baseline = [r for r in rows if r["stop"] == audit.inputs.service.RANDOM]
+        variants = [json.loads(raw) for _, raw in audit.inputs.variants._plans().values()]
+        self.assertEqual((len(baseline), len(variants)), (34, 111))
+        for row in baseline + variants:
+            for field, value in (("post", row["before"]), ("award", True), ("reads_sha256", "0"*64)):
+                with self.subTest(script=row["script"], field=field), self.assertRaises(ValueError):
+                    audit.inputs._prefix(dict(row, **{field:value}))
+        source = rows[28]
+        for phase, col, value in ((-2, 1, []), (-1, 0, True), (-1, 2, dict(source["scans"][-1][2], EventDelItem=[1]))):
+            changed = deepcopy(source)
+            changed["scans"][phase][col] = value
+            with self.assertRaises(ValueError):
+                audit.inputs._prefix(changed)
+        with self.assertRaises(ValueError):
+            audit.inputs._prefix(source, carried="normal")
 
     def test_identical_histories_keep_distinct_origins(self):
         rows = audit.inputs.cases().values()
