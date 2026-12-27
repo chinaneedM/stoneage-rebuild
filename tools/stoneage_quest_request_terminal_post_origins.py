@@ -35,6 +35,7 @@ def _targets(gap_doc):
                         )
                         if key in sample
                     }
+                    for sample in request["samples"]
                 ],
             })
         for terminal in owner["terminals"]:
@@ -94,7 +95,8 @@ def _classify(target, row):
     cleared = row.get("cleared") or []
     require(isinstance(requested, list) and isinstance(inserted, list) and isinstance(cleared, list),
             "invalid transaction fields")
-    require(len(inserted) <= len(requested), "more inserted slots than requested items")
+    if requested:
+        require(len(inserted) <= len(requested), "more inserted slots than requested items")
 
     current_step = []
     for slot, item in zip(inserted, requested):
