@@ -158,6 +158,12 @@ def _active(probe, script, bag, work, n):
     return compact(dict(phases=phases, cancel=None)), bag, work
 
 
+def field30_for_site(site, field):
+    """Only event 2 receives this input, even in a combined 2/6 trial."""
+    require(type(site) is int and site in PATHS, "unknown branch site")
+    return field if site in (21, 22) else None
+
+
 def _observe(root):
     raw, scripts = sources(root, PATHS.values())
     p = BranchProbe(raw, symbols(raw))
@@ -167,7 +173,7 @@ def _observe(root):
         bag, work = p.start(start)
         rows = []
         for site in order:
-            p.field30 = field if site in (21, 22) else None
+            p.field30 = field30_for_site(site, field)
             trace, bag, work = talk(p, script[site], bag, work, decline=True)
             rows.append(compact(trace))
         return rows, bag, work

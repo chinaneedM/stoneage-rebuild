@@ -18,7 +18,7 @@ class MultipleGaps(unittest.TestCase):
         self.assertEqual(self.doc["summary"], dict(numbers=7, request_numbers=4, requests=5,
                          request_samples=16, terminals=12,
                          independent=dict(changed=1, service_stop=7, opening_only=4),
-                         other_intervals=5, comparisons=42, equal_inputs=1, only_field30=2, nearby_replies=3))
+                         other_intervals=5, comparisons=42, equal_inputs=3, only_field30=0, nearby_replies=3))
         self.assertEqual(self.doc["sha256"], audit.digest(self.doc["entries"]))
         self.assertEqual(set(self.rows), {4, 6, 10, 11, 21, 27, 31})
         self.assertEqual([n for n, r in self.rows.items() if r["requests"]], [6, 21, 27, 31])
@@ -59,7 +59,7 @@ class MultipleGaps(unittest.TestCase):
             self.assertIsNone(terminal["witness"])
             self.assertEqual([w["accept"][1] for w in row["covered_intervals"]], [seen, seen])
 
-    def test_only_one_exact_comparison_and_it_is_not_a_continuation(self):
+    def test_three_matching_inputs_have_no_continuation_at_the_terminal(self):
         matches = []
         for n, owner in self.rows.items():
             for t in owner["terminals"]:
@@ -68,17 +68,40 @@ class MultipleGaps(unittest.TestCase):
                     if not ref["differences"]:
                         self.assertEqual(s["comparison_state"], t["before"])
                         matches.append((n, t["index"], s["position"]))
-        self.assertEqual(matches, [(6, 19, ["observations", "6", "route", 0])])
+        self.assertEqual(matches, [
+            (6, 19, ["observations", "6", "route", 0]),
+            (6, 19, ["observations", "cross", "1-6", "rows", 0]),
+            (6, 19, ["observations", "cross", "2-6", "rows", 0]),
+        ])
         self.assertEqual(self.rows[6]["boundary"]["early"], "decline")
         self.assertEqual(self.rows[6]["covered_intervals"], [])
         self.assertEqual(self.rows[6]["terminals"][0]["comparisons"][1]["differences"], ["slots", "end"])
         self.assertEqual(self.rows[6]["boundary"]["carried_input"][0], [[5, 2427], [6, 2414], [7, 2414]])
 
+    def test_field30_stays_at_event_two_in_both_orders(self):
+        branch = audit.multiple.sections.branches
+        trials = branch.load_report()["observations"]["cross"]
+        controls = {r["position"][2]: r for r in self.rows[6]["requests"][0]["samples"]
+                    if r["position"][1] == "cross"}
+        self.assertEqual(set(controls), {"1-2", "1-6", "2-2", "2-6"})
+        for name, sample in controls.items():
+            field, first = map(int, name.split("-"))
+            self.assertEqual(sample["event2_field30"], field)
+            self.assertIsNone(sample["field30"])
+            trial = trials[name]
+            values = [branch.field30_for_site(site, field) for site in trial["order"]]
+            self.assertEqual(values, [field, field, None, None] if first == 2 else [None, None, field, field])
+        self.assertEqual(branch.field30_for_site(21, 0), 0)
+        self.assertIsNone(branch.field30_for_site(61, 0))
+        with self.assertRaises(ValueError):
+            branch.field30_for_site(21.0, 1)
+
     def test_two_equal_bags_in_crossovers_lead_to_a_different_request(self):
         samples = self.rows[6]["requests"][0]["samples"]
         terminal, single = self.rows[6]["terminals"]
-        cross = [samples[r["sample"]] for r in terminal["comparisons"] if r["differences"] == ["field30"]]
-        self.assertEqual([c["field30"] for c in cross], [1, 2])
+        cross = [samples[r["sample"]] for r in terminal["comparisons"] if not r["differences"]
+                 and samples[r["sample"]]["position"][1] == "cross"]
+        self.assertEqual([c["event2_field30"] for c in cross], [1, 2])
         self.assertEqual([c["position"][2] for c in cross], ["1-6", "2-6"])
         for c in cross:
             self.assertEqual(c["comparison_state"], terminal["before"])
