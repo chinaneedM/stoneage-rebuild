@@ -35,7 +35,7 @@ class RawSourceReplayParserTests(unittest.TestCase):
         self.assertEqual(rows[1]["item_action_ids"], {"GetItem": [1052], "DelItem": [2420]})
 
     def test_selected_group_condition_evaluation_supported_fields(self):
-        state = ([[5, 2533]], [], [27], 31, 20)
+        state = ([[5, 2533]], [], [], 31, 20)
         result = audit.evaluate_condition("ITEM=2533&ENDEV!=27&LV>30", state, 1)
         self.assertEqual(result["selected_group_result"], "PASS")
         failed = audit.evaluate_condition("ITEM=2533&ENDEV=27", state, 1)
@@ -45,7 +45,7 @@ class RawSourceReplayParserTests(unittest.TestCase):
         self.assertEqual(unknown["alternatives"][0]["atoms"][1]["reason"], "unsupported field")
 
     def test_condition_group_selection_is_not_silently_rebased(self):
-        state = ([[5, 2533]], [], [27], 31, 20)
+        state = ([[5, 2533]], [], [], 31, 20)
         result = audit.evaluate_condition("ITEM=2533,ENDEV=27", state, 2)
         self.assertEqual(result["selected_group"], 2)
         self.assertEqual(result["selected_group_result"], "PASS")
