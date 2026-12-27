@@ -49,7 +49,7 @@ class TerminalSourceBranchAuditTests(unittest.TestCase):
         alt10 = self.related[("sainasu/event/event10", 0)]
         alt11 = self.related[("sainasu/event/event11", 1)]
         self.assertIn("EndSetFlg_argument_list", alt10["catalogue_projection"]["missing_or_incomplete_fields"])
-        self.assertNotIn("Charm", alt11["catalogue_projection"]["missing_or_incomplete_fields"])
+        self.assertIn("Charm", alt11["catalogue_projection"]["missing_or_incomplete_fields"])
 
     def test_alternate_event10_and_event11_branches_differ_in_completion_flags(self):
         alt10 = self.related[("sainasu/event/event10", 0)]
