@@ -1,0 +1,37 @@
+name: Verify StoneAge non-station quest opening coverage
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-stoneage-quest-nonstation-opening-coverage.yml'
+      - 'tools/stoneage_quest_nonstation_opening_coverage.py'
+      - 'tests/test_stoneage_quest_nonstation_opening_coverage.py'
+      - 'tools/stoneage_quest_request_opening_outcomes.py'
+      - 'tools/stoneage_quest_request_station_outcomes.py'
+      - 'tools/stoneage_quest_request_reply_gaps.py'
+      - 'tools/stoneage_quest_request_reply_sources.py'
+      - 'tools/stoneage_quest_request_terminal_input_matches.py'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
+      - 'research/recovered/STONEAGE-QUEST-TERMINAL-INPUT-MATCHES-20261227.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
+      - name: Verify non-station opening coverage and deduplicated source positions
+        run: python -m unittest tests.test_stoneage_quest_nonstation_opening_coverage -v
+      - name: Print the 57-entry coverage ledger
+        run: python -m tools.stoneage_quest_nonstation_opening_coverage
