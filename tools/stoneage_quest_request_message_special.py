@@ -7,7 +7,10 @@ Never reply to a window or evaluate an irregular expression.
 import argparse
 from collections import Counter
 from dataclasses import asdict
+from functools import cache
+import json
 from pathlib import Path
+from types import MappingProxyType
 import re
 
 from tools import stoneage_quest_request_message_index as index
@@ -16,6 +19,7 @@ from tools import stoneage_quest_request_minus_roster as roster
 from tools.stoneage_quest_exchange_audit import CARRIER, frozen_catalogue, git_blob, require
 from tools.stoneage_quest_exchange_remaining import _selected
 from tools.stoneage_quest_exchange_sites import _load
+from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_probe import Start, digest, sources, symbols
 from tools.stoneage_quest_request_relay import serialize
 from tools.stoneage_quest_request_roster import _ReadOnlyProbe
@@ -107,7 +111,18 @@ def _observe(root, targets, blocks):
             for p, n, j in sorted(observed)]
 
 
+@cache
+def _pet_rows():
+    # Several sites have identical traces with different party inputs.
+    rows = _load(NAME, BLOB)["entries"]
+    return MappingProxyType({(r["script"], r["ordinal"], r["group"]): serialize(r)
+                             for r in rows if r["group"] is not None})
+
+
 def _check_pet(path, n, j, row):
+    key = path, n, j
+    require(type(path) is str and type(n) is type(j) is int and key in _pet_rows()
+            and _same(row, json.loads(_pet_rows()[key])), "different message owner, party or callback")
     silent = (path, n) == (SHARED, 4)
     earlier = (path, n) == (SHARED, 5)
     expected = [1, 1] if earlier else [n, j]

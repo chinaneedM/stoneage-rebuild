@@ -3,8 +3,9 @@
 The lab can publish only both items together. Separate carrier observations
 record a recoverable one-item state. No player file or pet service is used.
 """
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from functools import cache
+from typing import NamedTuple
 from unittest.mock import Mock, patch
 
 from tools import stoneage_quest_request_first_followup_boundaries as evidence
@@ -16,6 +17,9 @@ from tools.stoneage_quest_request_relay import serialize
 
 seq, travel = follow.seq, follow.travel
 ROUTES = "7593ef8568e8c342d9450b9d800ac76df65fc3c8486e089a1975227162cb2b97"
+# Includes the independent fault/retry pairs, source pins and limits. A
+# matching prompt alone is insufficient to identify the carried observation.
+RECEIPT = "31c3e173cb8558be552140fb3a766c27ef3be14f0aa7bb5d7ac3c394b77e50cc"
 NAMES = {f"{prefix}-{out}-{back}": (prefix, out, back)
          for prefix, (_, ref) in follow.NAMES.items() if ref in (1822, 1824)
          for out in (1823, 1825) for back in (1822, 1824)}
@@ -31,9 +35,7 @@ def _move(row, first, last, refs):
 
 
 def _join(rows, receipt):
-    require(digest(rows) == ROUTES and digest(receipt["observations"]) == evidence.TRACE
-            and digest(receipt["offer"]) == "74606292b25b44e3f05ed3e6ffddb4c15ff7eb5c28a480bcc01ac33ecb31be76"
-            and not any(receipt["limits"].values()), "changed route or service receipt")
+    require(digest(rows) == ROUTES and digest(receipt) == RECEIPT, "changed route or service receipt")
     observed = receipt["observations"]["grant"]
     require(observed["post"] == evidence.FULL and observed["decline"]
             and observed["changes"][0][0] == 2 and observed["inserted"] == [6, 7], "unverified grant")
@@ -60,8 +62,8 @@ def _plans():
     return _join(walk.report()["routes"], evidence.report())
 
 
-@dataclass(frozen=True, eq=False)
-class _Offer:
+class _Offer(NamedTuple):
+    # The caller retains this object. Its header must not change in place.
     header: tuple
 
 
@@ -74,6 +76,15 @@ class _Trial(follow._Trial):
     @staticmethod
     def plan(name):
         return _plans()[name]
+
+    def reopen(self):
+        # An interrupted read or adapter recreation cannot preserve a page.
+        self.pending = None
+        super().reopen()
+
+    def reload(self):
+        self.pending = None
+        super().reload()
 
     def respond(self, path, token, button, *, fault=None):
         if isinstance(self.pending, _Offer):
@@ -139,7 +150,7 @@ def _stop(trial):
     require(trial.store.load(travel.SLOT) == prior and trial.clean(), "service wrote a save")
 
 
-def _exercise(name):
+def _exercise(name, *, inspect_saved=None):
     with _Trial(name) as trial:
         out, issue, back = trial.steps[-3:]
         for step in trial.steps:
@@ -157,6 +168,8 @@ def _exercise(name):
                 require(result in ("closed", "committed") and trial.respond(step.path, page, reply) == "stale",
                         "replayed contact")
             trial.reopen()
+        if inspect_saved is not None:
+            inspect_saved(trial)
         _stop(trial)
         session = trial.snapshot.session
         player = session.player_state

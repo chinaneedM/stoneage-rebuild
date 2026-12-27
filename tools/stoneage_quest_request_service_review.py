@@ -12,6 +12,7 @@ from tools import stoneage_quest_request_service_scope as scope
 from tools import stoneage_quest_request_service_variants as variants
 from tools.stoneage_quest_exchange_audit import CARRIER, require
 from tools.stoneage_quest_exchange_sites import _load
+from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_probe import digest
 from tools.stoneage_quest_request_relay import serialize
 
@@ -26,7 +27,11 @@ OTHER = (scope.divergent.PATHS[4], 1)
 
 def _decisions(index, entries):
     groups = defaultdict(dict)
-    for trial in entries:
+    # Five event 31 sites have identical inputs, scans and read digests.
+    # Check the archived order before projecting decisions onto section keys.
+    require(type(entries) is list and len(entries) == 63, "incomplete decision array")
+    for position, trial in enumerate(entries):
+        decisions.check_observation(trial, position=position)
         row = scope._owner(index, trial, "ACCEPT")
         key = row["script"], row["ordinal"]
         i, j = row["ordinal"], trial["group"]
@@ -161,13 +166,19 @@ def _join(previous, current, controls):
             digest([old,loose[0]]) == previous["evidence_sha256"] == scope.REVIEW, "changed service baseline")
     index = {(r["script"],r["ordinal"]):r for r in old}
     require(len(index) == len(old) == 76, "duplicate service owner")
+    require(_same(previous, scope._package(index, loose[0])), "changed service scope metadata")
+    receipt = _load(decisions.NAME, decisions.BLOB)
+    require(type(current) is dict and "entries" in current
+            and _same({k: v for k, v in current.items() if k != "entries"},
+                      dict(summary=receipt["summary"], limits=receipt["limits"])),
+            "changed decision summary or limits")
     trials = _decisions(index,current["entries"])
     require(digest(controls) == _load(variants.NAME,variants.BLOB)["entries_sha256"], "control receipt")
     counts = _control_inputs(trials, controls)
     linked = _handoffs(index,trials,loose,controls)
     entries = [_row(index[k],trials,linked,counts) for k in sorted(index)]
     require(not trials, "unused confirmation")
-    pin = _load(decisions.NAME,decisions.BLOB)["entries_sha256"]
+    pin = receipt["entries_sha256"]
     require(digest(current["entries"]) == pin, "unverified decision rows")
     sections = Counter(r["boundary"] for r in entries)
     groups = Counter(r["boundary"] for r in entries for _ in r["groups"])

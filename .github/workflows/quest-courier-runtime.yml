@@ -197,6 +197,7 @@ jobs:
               tests.test_stoneage_quest_request_garuna_handoffs tests.test_stoneage_quest_request_interlock_damage tests.test_stoneage_quest_request_relay_guards tests.test_stoneage_quest_request_linked_handoffs tests.test_stoneage_quest_request_early_handoffs tests.test_stoneage_quest_request_jaruga_handoffs tests.test_stoneage_quest_request_pair_recovery \
               tests.test_stoneage_quest_request_poru_handoffs tests.test_stoneage_quest_request_supplied_handoffs tests.test_stoneage_quest_request_pair_stops tests.test_stoneage_quest_request_carried_stops \
               tests.test_stoneage_quest_request_carried_teams tests.test_stoneage_quest_request_pair_status tests.test_stoneage_quest_request_station_outcomes tests.test_stoneage_quest_request_opening_outcomes \
+              tests.test_stoneage_quest_request_pet_stops tests.test_stoneage_quest_request_pet_recovery tests.test_stoneage_quest_request_station_followups \
               tests.test_stoneage_quest_request_material_history tests.test_stoneage_quest_request_material_gates \
               tests.test_stoneage_quest_request_grant_operands tests.test_stoneage_quest_request_material_stops \
               tests.test_stoneage_quest_request_batch_openings tests.test_stoneage_quest_request_batch_deliveries \
@@ -452,6 +453,9 @@ jobs:
           python -m tools.stoneage_quest_request_batch_deliveries --coverage
           python -m tools.stoneage_quest_request_event21_boundary
           python -m tools.stoneage_quest_request_station_outcomes --handoff
+          python -m tools.stoneage_quest_request_pet_stops
+          python -m tools.stoneage_quest_request_pet_recovery
+          python -m tools.stoneage_quest_request_station_followups
           python -m tools.stoneage_quest_request_unpaired
           python -m tools.stoneage_quest_request_unpaired_lab
           python -m tools.stoneage_quest_request_unnumbered

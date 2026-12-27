@@ -104,6 +104,7 @@ def _sources():
 
 
 def _decision(owner, row):
+    base.check_observation(row)
     _same(team._origin(row), owner["accept"], "foreign decision")
     n, scans = owner["number"], row["scans"]
     stop = base.TEAM if n in (15, 16, 35) else base.RANDOM if n == 38 else base.PET

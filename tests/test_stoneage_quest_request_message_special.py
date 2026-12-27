@@ -60,6 +60,21 @@ class MessageSpecial(unittest.TestCase):
                 calls[number] += 1
         self.assertEqual(calls, {55: 2, 57: 2})
 
+    def test_pet_opening_does_not_supply_a_response_or_allow_a_substitute(self):
+        for row in self.entries:
+            if row["group"] is None:
+                continue
+            key = row["script"], row["ordinal"], row["group"]
+            party = deepcopy(row["roster"])
+            party[0][0] += 1
+            for label, value in (("roster", party), ("input", []), ("accept_del", [True]),
+                                 ("replies", [4]), ("post", row["input"]), ("trace_sha256", "0"*64)):
+                with self.subTest(owner=key, field=label), self.assertRaises(ValueError):
+                    audit._check_pet(*key, dict(row, **{label: value}))
+            with self.assertRaises(ValueError):
+                audit._check_pet(key[0], key[1], True, row)
+        self.assertEqual(len(audit._pet_rows()), 19)
+
     def test_unparsed_rows_never_get_a_branch(self):
         held = {(p, n) for (p, n, j), r in self.by_key.items() if r["status"] == "held"}
         self.assertEqual(held, audit.index.MALFORMED)
