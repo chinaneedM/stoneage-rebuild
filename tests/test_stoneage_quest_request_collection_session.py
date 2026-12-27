@@ -107,3 +107,23 @@ class CollectionSessionTests(TestCase):
                 trial.open("accept")
             self.assertEqual(trial.reopen(), (("abandon", None),))
             self.assertEqual(bag(trial), {5: (2431, 3)})
+
+    def test_reopening_an_earlier_valid_session_image_cannot_repeat_a_contact(self):
+        for n in (13, 45):
+            with self.subTest(n=n), sessions.Session(n, (5, 19)) as trial:
+                history = []
+                for kind in ("accept", "abandon", "reoffer"):
+                    history.append(trial.store.load(sessions.SLOT))
+                    trial.respond(confirm(trial, n, kind), n, 1)
+                    available = trial.reopen()
+                    current = trial.store.load(sessions.SLOT)
+                    for previous in history:
+                        trial.store.save(sessions.SLOT, previous)
+                        with self.assertRaises(ValueError):
+                            trial.reopen()
+                        with self.assertRaises(ValueError):
+                            trial.available()
+                        self.assertEqual(sessions.disk.encode(trial.actor), current)
+                    trial.store.save(sessions.SLOT, current)
+                    self.assertEqual(trial.reopen(), available)
+                self.assertEqual(trial.available(), ())

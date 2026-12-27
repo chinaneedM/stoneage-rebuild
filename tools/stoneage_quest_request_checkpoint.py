@@ -1,6 +1,39 @@
 """Confirm a single-writer quest fixture before acknowledging a state change."""
 
 
+class CheckpointGuard:
+    """Bind one live fixture to its last confirmed image and at most one attempted write.
+
+    After an interrupted replace only a fresh read can choose between the
+    original bytes and that exact draft. No history is inferred on cold start.
+    """
+
+    def __init__(self, initial):
+        self._current = initial
+        self._attempted = None
+
+    def check(self, raw):
+        if self._attempted is not None:
+            raise ValueError("reload unconfirmed quest checkpoint")
+        if raw != self._current:
+            raise ValueError("rewound or unrelated quest checkpoint")
+
+    def publish(self, store, slot, before, after):
+        self.check(before)
+        if type(after) is not str or after == before:
+            raise ValueError("expected a changed quest checkpoint")
+        # Leave both candidates outstanding if replace or readback raises.
+        self._attempted = after
+        save_verified(store, slot, after)
+        self.confirm(after)
+
+    def confirm(self, raw):
+        if raw != self._current and (self._attempted is None or raw != self._attempted):
+            raise ValueError("rewound or unrelated quest checkpoint")
+        self._current = raw
+        self._attempted = None
+
+
 def save_verified(store, slot, payload):
     """Leave write exceptions to the caller. A failed read cannot establish a rollback."""
     store.save(slot, payload)

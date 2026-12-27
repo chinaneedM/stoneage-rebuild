@@ -236,3 +236,97 @@ class HandoffWindowTests(unittest.TestCase):
                     receipt = trial.respond(trial.open(), 22, 4)
                     self.assertIsNone(trial.respond(receipt, 22, 1))
                 self.assertEqual(trial.store.load(SLOT), trial.plan.images[1])
+
+    def test_retake_in_one_slot_distinguishes_retained_and_reissued_copies(self):
+        def inventory(trial):
+            items = trial.actor.session.player_state.inventory
+            return {k.value+5: (v.template_id.value, v.view["origin"]["step"])
+                    for k, v in items.items()}
+
+        for n in (23, 24):
+            with self.subTest(site=n), windows.Sequence(f"origin-{n}") as trial:
+                path = trial.store.root
+                for i, step in enumerate(trial.plan.steps[:8]):
+                    page = trial.open_at(step.site)
+                    for reply in step.replies:
+                        page = trial.respond(page, step.site, reply)
+                    self.assertIsNone(page)
+                    self.assertIn(i+1, trial.reload())
+                self.assertEqual(trial.reload(), (6, 7, 8))
+                original = {5: (2414, 1), 6: (1206, 6)}
+                self.assertEqual(inventory(trial), original)
+                page = trial.open_at(n)
+                self.assertEqual(page.header, (12, 232))
+                with self.assertRaises(ValueError):
+                    trial.open_at(47-n)
+                receipt = trial.respond(page, n, 4)
+                self.assertEqual(trial.reload(), (9,))
+                after = original.copy() if n == 23 else {6: (1206, 6)}
+                self.assertEqual(inventory(trial), after)
+                self.assertEqual(trial.actor.session.player_state.character.fields["field17"], 19)
+                with _read_only():
+                    with self.assertRaises(ValueError):
+                        trial.respond(receipt, n, 1)
+                    with self.assertRaises(ValueError):
+                        trial.open_at(47-n)
+                    offer = trial.open_at(n)
+                    self.assertEqual(offer.header, (12, 234))
+                    self.assertIsNone(trial.respond(offer, n, 8))
+                    self.assertEqual(trial.reload(), (9,))
+                ack = trial.respond(trial.open_at(n), n, 4)
+                self.assertIsNone(trial.respond(ack, n, 1))
+                self.assertEqual(trial.reload(), (10,))
+                after[7 if n == 23 else 5] = (2414, 10)
+                self.assertEqual(inventory(trial), after)
+                self.assertEqual(trial.store.root, path)
+                with self.assertRaises(ValueError):
+                    trial.open_at(n)
+
+    def test_decline_cannot_be_redirected_by_changing_the_live_site(self):
+        for n in (23, 24):
+            for i in (7, 8, 9):
+                with self.subTest(site=n, index=i), windows.Contact(f"origin-{n}", i) as trial:
+                    page = trial.open()
+                    trial._site = 47-n
+                    with _read_only(), self.assertRaises(ValueError):
+                        trial.respond(page, 47-n, 4)
+                    self.assertEqual(trial.store.load(SLOT), trial.plan.images[i])
+
+    def test_a_cold_image_match_does_not_authorize_a_live_jump_or_rewind(self):
+        for name, index in (("origin-23", 7), ("origin-24", 8), ("cancelled-11", 4)):
+            with self.subTest(name=name), windows.Contact(name, index) as trial:
+                site = trial.plan.steps[index].site
+                before = trial.store.load(SLOT)
+                target = 5 if site == 10 else 9
+                after = trial.plan.images[target]
+                for current, other in ((before, after), (after, before)):
+                    if current == after:
+                        trial.respond(trial.open(), site, 4)
+                    actor = trial.actor
+                    trial.store.save(SLOT, other)
+                    with _read_only():
+                        self.assertTrue(windows.checkpoint(trial.store, trial.plan)["positions"])
+                        with self.assertRaisesRegex(ValueError, "rewound or unrelated"):
+                            trial.reload()
+                        self.assertIs(trial.actor, actor)
+                        with self.assertRaises(ValueError):
+                            trial.open()
+                    trial.store.save(SLOT, current)
+                    trial.reload()
+                with self.assertRaises(ValueError):
+                    trial.open()
+
+    def test_interrupted_write_cannot_recover_an_unattempted_step(self):
+        with windows.Sequence("origin-23") as trial:
+            page = trial.open_at(23)
+            with patch.object(Store, "save", side_effect=OSError), self.assertRaises(OSError):
+                trial.respond(page, 23, 4)
+            with self.assertRaisesRegex(ValueError, "reload unconfirmed"):
+                trial.open_at(23)
+            trial.store.save(SLOT, trial.plan.images[2])
+            with self.assertRaises(ValueError):
+                trial.reload()
+            trial.store.save(SLOT, trial.plan.images[0])
+            self.assertEqual(trial.reload(), (0,))
+            trial.respond(trial.open_at(23), 23, 4)
+            self.assertEqual(trial.reload(), (1,))

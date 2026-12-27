@@ -31,13 +31,7 @@ class Session(guard.Trial):
         return tuple(key for key, plan in self._records.items() if plan[-2] == raw)
 
     def reopen(self):
-        self._pending = None
-        require(self._temp is not None and not self._busy, "closed or busy collection session")
-        self.store = self._store = disk.LocalFilesystemPersistenceStore(self._root)
-        raw = self.store.load(SLOT)
-        available = self._available(raw)
-        self.actor = self._actor = disk.seq._decode(self._profile, raw)
-        return available
+        return self._available(self._restore())
 
     def available(self):
         require(self._temp is not None and not self._busy and self._pending is None,

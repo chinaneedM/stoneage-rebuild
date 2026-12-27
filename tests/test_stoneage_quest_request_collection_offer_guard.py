@@ -173,6 +173,8 @@ class CollectionOfferTests(unittest.TestCase):
         with offers.Trial(13, "accept") as trial:
             with patch("os.replace", side_effect=OSError("interrupted")), self.assertRaises(OSError):
                 trial.respond(trial.open(), 13, 4)
+            with self.assertRaises(ValueError):
+                trial.open()
             self.assertTrue(trial.reopen())
             with patch.object(Store, "save", lost_ack), self.assertRaises(OSError):
                 trial.respond(trial.open(), 13, 4)
@@ -180,3 +182,32 @@ class CollectionOfferTests(unittest.TestCase):
             self.assertEqual(_issued(trial), {19: (2431, 3)})
             with self.assertRaises(ValueError):
                 trial.open()
+
+    def test_known_images_cannot_skip_or_repeat_an_offer_commit(self):
+        for n in (13, 45):
+            for kind in ("accept", "abandon", "reoffer"):
+                with self.subTest(n=n, kind=kind), offers.Trial(n, kind, (5, 19)) as trial:
+                    original = trial.store.load(SLOT)
+                    store, actor = trial.store, trial.actor
+                    store.save(SLOT, trial._after)
+                    with self.assertRaises(ValueError):
+                        trial.reopen()
+                    self.assertIs(trial.store, store)
+                    self.assertIs(trial.actor, actor)
+                    store.save(SLOT, original)
+                    self.assertTrue(trial.reopen())
+                    ack = trial.respond(_decision(trial, n, kind), n, 4)
+                    store, actor = trial.store, trial.actor
+                    committed = store.load(SLOT)
+                    store.save(SLOT, original)
+                    with self.assertRaises(ValueError):
+                        trial.reopen()
+                    self.assertIs(trial.store, store)
+                    self.assertIs(trial.actor, actor)
+                    with self.assertRaises(ValueError):
+                        trial.open()
+                    store.save(SLOT, committed)
+                    with self.assertRaises(ValueError):
+                        trial.respond(ack, n, 1)
+                    self.assertFalse(trial.reopen())
+                    self.assertEqual(disk.encode(trial.actor), committed)
