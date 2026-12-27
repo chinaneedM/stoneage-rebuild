@@ -7,6 +7,9 @@ on:
       - '.github/workflows/verify-stoneage-quest-terminal-post-origins.yml'
       - 'tools/stoneage_quest_request_terminal_post_origins.py'
       - 'tests/test_stoneage_quest_request_terminal_post_origins.py'
+      - 'tools/stoneage_quest_request_terminal_post_lineage.py'
+      - 'tests/test_stoneage_quest_request_terminal_post_lineage.py'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-TERMINAL-POST-ORIGINS-20261227.json'
       - 'tools/stoneage_quest_request_multiple_gaps.py'
       - 'tools/stoneage_quest_request_post_matches.py'
       - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
@@ -31,3 +34,7 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_request_terminal_post_origins -v
       - name: Print full source-position and per-terminal evidence
         run: python -m tools.stoneage_quest_request_terminal_post_origins --details
+      - name: Verify and print reconstructed item lineage
+        run: |
+          python -m unittest tests.test_stoneage_quest_request_terminal_post_lineage -v
+          python -m tools.stoneage_quest_request_terminal_post_lineage
