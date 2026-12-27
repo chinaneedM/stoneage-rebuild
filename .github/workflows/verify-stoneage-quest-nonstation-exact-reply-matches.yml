@@ -1,0 +1,37 @@
+name: Verify StoneAge non-station exact reply identity matches
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-stoneage-quest-nonstation-exact-reply-matches.yml'
+      - 'tools/stoneage_quest_nonstation_exact_reply_matches.py'
+      - 'tests/test_stoneage_quest_nonstation_exact_reply_matches.py'
+      - 'tools/stoneage_quest_request_reply_sources.py'
+      - 'tools/stoneage_quest_request_reply_gaps.py'
+      - 'tools/stoneage_quest_request_multiple_status.py'
+      - 'tools/stoneage_quest_nonstation_source_branch_inventory.py'
+      - 'research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
+      - name: Verify exact reply identity rules for 23 targets
+        run: python -m unittest tests.test_stoneage_quest_nonstation_exact_reply_matches -v
+      - name: Print exact reply candidate inventory
+        run: python -m tools.stoneage_quest_nonstation_exact_reply_matches
