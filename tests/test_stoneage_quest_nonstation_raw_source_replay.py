@@ -14,6 +14,10 @@ class RawSourceReplayParserTests(unittest.TestCase):
             "DelItem:2533\n"
             "EndSetFlg:27\n"
             "EventEnd\n"
+            "TYPE:MESSAGE\n"
+            "EVENT:NOWEV=27\n"
+            "NomalWindowMsg:…\n"
+            "EventEnd\n"
             "EventNo:11\n"
             "TYPE:ACCEPT\n"
             "EVENT:ENDEV=10&NOWEV=11&ITEM=2420\n"
@@ -24,15 +28,18 @@ class RawSourceReplayParserTests(unittest.TestCase):
             "EventEnd\n"
         ).encode("cp950")
         rows = audit.parse_event_blocks(source)
-        self.assertEqual([row["ordinal"] for row in rows], [0, 1])
+        self.assertEqual([row["ordinal"] for row in rows], [0, 1, 2])
         self.assertEqual(rows[0]["event_number"], 27)
         self.assertEqual(rows[0]["raw_type"], "ACCEPT")
         self.assertEqual(rows[0]["condition_sha256"],
                          hashlib.sha256("ITEM=2533&ENDEV!=27".encode()).hexdigest())
-        self.assertEqual([row["operation"] for row in rows[1]["actions"]],
+        self.assertIsNone(rows[1]["event_number"])
+        self.assertEqual(rows[1]["raw_type"], "MESSAGE")
+        self.assertEqual(rows[2]["event_number"], 11)
+        self.assertEqual([row["operation"] for row in rows[2]["actions"]],
                          ["GetItem", "DelItem", "EndSetFlg", "Charm"])
-        self.assertEqual(rows[1]["end_set_flags"], [11, 12])
-        self.assertEqual(rows[1]["item_action_ids"], {"GetItem": [1052], "DelItem": [2420]})
+        self.assertEqual(rows[2]["end_set_flags"], [11, 12])
+        self.assertEqual(rows[2]["item_action_ids"], {"GetItem": [1052], "DelItem": [2420]})
 
     def test_selected_group_condition_evaluation_supported_fields(self):
         state = ([[5, 2533]], [], [], 31, 20)
@@ -53,10 +60,10 @@ class RawSourceReplayParserTests(unittest.TestCase):
         self.assertEqual(outside["selected_group_result"], "GROUP_OUT_OF_RANGE")
 
     def test_missing_identity_fields_are_not_fabricated(self):
-        source = b"EventNo:1\nTYPE:ACCEPT\nEventEnd\n"
+        source = b"TYPE:MESSAGE\nEventEnd\n"
         rows = audit.parse_event_blocks(source)
-        self.assertEqual(rows[0]["event_number"], 1)
-        self.assertEqual(rows[0]["raw_type"], "ACCEPT")
+        self.assertIsNone(rows[0]["event_number"])
+        self.assertEqual(rows[0]["raw_type"], "MESSAGE")
         self.assertEqual(rows[0]["condition"], "")
 
 
