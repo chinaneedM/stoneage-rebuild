@@ -142,7 +142,7 @@ def report():
         nonstation_with_direct_witness=sum(bool(row.get("witnesses")) for row in nonstation),
         nonstation_without_direct_witness=sum(not row.get("witnesses") for row in nonstation),
         nonstation_service_stops=sum(row["status"] == "service_stop" for row in nonstation),
-        nonstation_returned=sum(row["status"] == "returned" for row in nonstation),
+        nonstation_returned=sum(row["status"] in opening.RETURNS for row in nonstation),
         nonstation_declined=sum(row["status"] == "declined" for row in nonstation),
         reply_gap_openings_total=len(gap_entries),
         source_reference_occurrences=len(all_refs),
