@@ -75,6 +75,50 @@ class IntegratedServices(unittest.TestCase):
         self.assertEqual(self.doc["summary"]["accept_group_debits"],
                          dict(slot_cleared=68,returned_without_clear=5,not_entered=32))
 
+    def test_pet_calls_cannot_change_source_or_effect_before_grouping(self):
+        index = {(r["script"], r["ordinal"]): r for r in self.base["entries"]}
+        rows = self.new["entries"]
+        positions = [i for i, r in enumerate(rows) if r["stop"] == audit.decisions.PET]
+        self.assertEqual(len(positions), 17)
+        for i in positions:
+            original = rows[i]
+            cancel, confirm = deepcopy(original), deepcopy(original)
+            next(scan for scan in cancel["scans"] if scan[0] == 8)[2] = {"EventDelItem": [1]}
+            confirm["scans"][-2][1] = []
+            for altered in (cancel, confirm, dict(original, award=1), dict(original, service_return=True),
+                            dict(original, reads_sha256="0"*64), dict(original, source="other"),
+                            dict(original, before=rows[0]["before"])):
+                changed = rows.copy()
+                changed[i] = altered
+                with self.subTest(position=i), self.assertRaises(ValueError):
+                    audit._decisions(index, changed)
+
+    def test_equal_traces_at_five_distinct_sites_do_not_allow_reordering(self):
+        index = {(r["script"], r["ordinal"]): r for r in self.base["entries"]}
+        rows = self.new["entries"]
+        self.assertEqual(len({r["section"] for r in rows[13:18]}), 5)
+        self.assertEqual(len({audit.digest([r["before"], r["scans"], r["reads_sha256"]])
+                              for r in rows[13:18]}), 1)
+        for first in range(13, 18):
+            for second in range(first+1, 18):
+                changed = rows.copy()
+                changed[first], changed[second] = changed[second], changed[first]
+                with self.subTest(first=first, second=second), self.assertRaises(ValueError):
+                    audit._decisions(index, changed)
+        with self.assertRaises(ValueError):
+            audit._decisions(index, rows[:-1])
+
+    def test_unchanged_entries_cannot_hide_a_claimed_return_in_metadata(self):
+        for which, count in (("scope", "verified_service_returns"), ("decisions", "verified_returns")):
+            doc = self.base if which == "scope" else self.new
+            for changed in (dict(doc, service_return=True),
+                            dict(doc, summary={**doc["summary"], count: 1}),
+                            dict(doc, limits=dict(doc["limits"], service_return=True))):
+                prior = changed if which == "scope" else self.base
+                current = changed if which == "decisions" else self.new
+                with self.subTest(which=which), self.assertRaises(ValueError):
+                    audit._join(prior, current, self.controls)
+
     def test_reject_cross_section_replay_or_prior_group_as_new(self):
         entries = self.new["entries"]
         for delta in (dict(section=""),dict(group=True),dict(ordinal=False),

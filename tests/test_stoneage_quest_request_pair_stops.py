@@ -76,6 +76,23 @@ class PairStops(unittest.TestCase):
             self.assertNotIn("post", trial)
             self.assertEqual(bool(trial["inserted"]), tag not in ("delivery_factory", "delivery_insert"))
 
+    def test_all_seven_service_inputs_reject_forged_effects_and_missing_checks(self):
+        decisions = json.loads(self.source)["decisions"]
+        self.assertEqual(set(decisions), {"15", "16", "35", "38", "44", "63", "64"})
+        for key in decisions:
+            for field in ("award", "service_return", "reads_sha256", "source", "cancel", "confirm"):
+                source = json.loads(self.source)
+                row = source["decisions"][key]
+                if field == "cancel":
+                    next(s for s in row["scans"] if s[0] == 8)[2] = {"EventDelItem": [1]}
+                elif field == "confirm":
+                    row["scans"][-2][1] = []
+                else:
+                    row[field] = {"award": 1, "service_return": True, "reads_sha256": "0"*64,
+                                  "source": "unknown"}[field]
+                with self.subTest(key=key, field=field), self.assertRaises(ValueError):
+                    audit._review(source)
+
     def test_reject_changed_identity_inputs_forks_and_stops(self):
         edits = [
             (("decisions", "15", "script"), audit.region.PET),
