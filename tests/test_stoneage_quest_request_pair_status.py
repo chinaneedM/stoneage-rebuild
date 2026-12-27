@@ -52,6 +52,22 @@ class PairStatus(unittest.TestCase):
         self.data["teams"][1] = self.data["teams"][0]
         self.rejects()
 
+    def test_reject_substituted_initial_team_even_when_the_same_member_matches(self):
+        owners = {r["number"]: r for r in self.data["held"]}
+        for n in (15, 16, 35):
+            rows = [r for r in self.data["teams"] if r["number"] == n]
+            target = next(r for r in rows if r["case"] == "fifth")
+            target["initial"] = status.teams.CASES[n][3]
+            with self.subTest(number=n), self.assertRaisesRegex(ValueError, "carried roster or actor"):
+                status._team_trials(owners[n], rows)
+
+    def test_preserving_active_35_does_not_authorize_a_missing_material(self):
+        owner, = (r for r in self.data["held"] if r["number"] == 35)
+        rows = [r for r in self.data["teams"] if r["number"] == 35]
+        rows[0]["before"][0] = []
+        with self.assertRaisesRegex(ValueError, "carried roster or actor"):
+            status._team_trials(owner, rows)
+
     def test_no_merging_the_two_bag_sizes(self):
         del self.data["services"]["44-14"]
         self.rejects()

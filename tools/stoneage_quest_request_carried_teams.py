@@ -5,6 +5,7 @@ confirmation-only matrix deliberately reconstructed the actor and changed
 the roster at the final page. Those controls remain an independent baseline.
 """
 import argparse
+from copy import deepcopy
 from dataclasses import replace
 from functools import cache
 from pathlib import Path
@@ -124,10 +125,14 @@ def _bind(records):
             first, decline, decision = trial["scans"]
             require(first[3] == base.OFFER and decline[0] == 8 and decline[3] is None
                     and decision[0] == 4 and decision[3] == base.FINAL, "invalid offer response")
-            row = dict(origin, roster=CASES[int(n)][3])
-            review = checks._verify(row, tag, trial["request"]["post"], trial["units"],
-                                    decision[1:3], trial["units"], expected["final_check"],
-                                    [origin["ordinal"], origin["group"]], trial["final"])
+            # All phases of this trace carry the measured units, including
+            # any nonmatching members that precede the first positive check.
+            units = trial["units"]
+            row = dict(origin, roster=deepcopy(units))
+            review = checks._verify(row, tag, trial["request"]["post"], deepcopy(units),
+                                    decision[1:3], deepcopy(units), expected["final_check"],
+                                    [origin["ordinal"], origin["group"]], trial["final"],
+                                    matching_member=CASES[int(n)][3][0])
             require(review["stop"] == checks.TRANSFER, "unobserved transfer result")
             rows.append(dict(number=int(n), **review))
     require(len(rows) == 19 and len({(r["number"], r["case"]) for r in rows}) == 19,

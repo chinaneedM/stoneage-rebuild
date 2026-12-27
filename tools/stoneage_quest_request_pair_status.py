@@ -6,6 +6,7 @@ class even when the supplied actor completes both contacts.
 """
 import argparse
 from collections import Counter
+from dataclasses import replace
 from functools import cache
 import json
 
@@ -35,7 +36,9 @@ def _point(owner, key):
 
 def _team_trials(owner, rows):
     number = owner["number"]
-    controls = dict(teams.checks._orders(teams.CASES[number][3]))
+    _, _, start, members = teams.CASES[number]
+    controls = dict(teams.checks._orders(members))
+    before = teams._post(replace(start, now=(number,)))
     require(len(rows) == len(controls) and {r["case"] for r in rows} == set(controls),
             "partial team cases")
     for row in rows:
@@ -43,8 +46,9 @@ def _team_trials(owner, rows):
         require(_same(teams.checks._origin(row), owner["accept"])
                 and _same(row["decision_selected"], _point(owner, "accept"))
                 and _same(row["selected"], _point(owner, "accept")), "wrong team owner")
-        require(_same(row["decision"], expected) and _same(row["final"], expected)
-                and row["before"][1] == [number], "roster or activity changed")
+        require(_same(row["number"], number) and _same(row["before"], before)
+                and all(_same(row[phase], expected) for phase in ("initial", "decision", "final")),
+                "carried roster or actor changed")
         require(row["stop"] == teams.checks.TRANSFER and "post" not in row, "team service returned")
     return dict(stop=teams.checks.TRANSFER, inputs=sorted(controls), receipt=teams.BLOB)
 
