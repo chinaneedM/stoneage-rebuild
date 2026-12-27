@@ -179,6 +179,38 @@ class HandoffWindowTests(unittest.TestCase):
                 with _read_only(), self.assertRaises(ValueError):
                     trial.open()
 
+    def test_unexpected_valid_image_never_replaces_actor_during_confirmation(self):
+        for phase in ("write", "readback"):
+            with self.subTest(phase=phase), windows.Trial("field-1", 0) as trial:
+                page = trial.open()
+                actor = trial.actor
+                other = trial.plan.images[2]
+                save, load = Store.save, Store.load
+                published = False
+
+                def persist(store, slot, payload):
+                    nonlocal published
+                    save(store, slot, other if phase == "write" else payload)
+                    published = True
+
+                def read(store, slot):
+                    nonlocal published
+                    raw = load(store, slot)
+                    if published and phase == "readback":
+                        # Change the next read after the writer saw the correct result.
+                        save(store, slot, other)
+                        published = False
+                    return raw
+
+                with patch.object(Store, "save", persist), patch.object(Store, "load", read), \
+                        self.assertRaises(ValueError):
+                    trial.respond(page, 22, 4)
+                self.assertIs(trial.actor, actor)
+                self.assertEqual(disk.encode(actor), trial.plan.images[0])
+                self.assertEqual(trial.store.load(SLOT), other)
+                with _read_only(), self.assertRaises(ValueError):
+                    trial.respond(page, 22, 4)
+
     def test_replace_error_retries_only_if_the_old_image_remains(self):
         publish = os.replace
         for replaced in (False, True):

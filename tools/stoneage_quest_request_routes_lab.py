@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from tools import stoneage_quest_request_interlock as interlock
 from tools import stoneage_quest_request_lab as base
 from tools import stoneage_quest_request_transfer as transfer
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_local_runtime_save import (
@@ -223,7 +224,7 @@ class _Trial:
         if restored != expected or payload != encode_local_runtime_save(expected) or not self.clean():
             return False
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self.clean(), "partial route write")
             return False

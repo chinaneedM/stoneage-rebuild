@@ -18,6 +18,7 @@ from tools import stoneage_quest_request_postfare as postfare
 from tools import stoneage_quest_request_sequence_lab as sequence
 from tools import stoneage_quest_request_walk as evidence
 from tools import stoneage_quest_request_walk_lab as walk
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import decode_local_runtime_save, encode_local_runtime_save as encode
 from tools.stoneage_quest_courier_runtime import clone_transaction_state
@@ -272,7 +273,7 @@ class _Trial:
             return False
         restored = self._decode(payload)
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self.clean(), "partial continuation write")
             return False

@@ -24,6 +24,7 @@ from tools import stoneage_quest_request_poru_handoffs as poru
 from tools import stoneage_quest_request_quartet_handoffs as quartet
 from tools import stoneage_quest_request_sparse_handoffs as sparse
 from tools import stoneage_quest_request_supplied_handoffs as supplied
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_relay import serialize
 
@@ -109,7 +110,7 @@ def _publish(store, plan, i, observation, *, validate=None):
     if validate is not None:
         validate()
     require(observation is step and store.load(SLOT) == pre, "changed receipt or stale draft")
-    store.save(SLOT, payload)
+    save_verified(store, SLOT, payload)
     return True
 
 

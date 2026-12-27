@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 
 from tools import stoneage_quest_request_garuna_cost as cost
 from tools import stoneage_quest_request_sequence_lab as seq
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import encode_local_runtime_save as encode
 from tools.stoneage_quest_courier_runtime import clone_transaction_state
@@ -138,7 +139,7 @@ class _Run:
         if record.status == "discarded" or payload != encode(_fixture(self.case, paid=True)):
             return "discarded"
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self._ready(), "partial cost write")
             return "storage_failed"

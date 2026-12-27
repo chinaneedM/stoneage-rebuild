@@ -14,6 +14,7 @@ from tools import stoneage_quest_request_gate_landing as landing
 from tools import stoneage_quest_request_gate_recheck as check
 from tools import stoneage_quest_request_sequence_lab as seq
 from tools.stoneage_local_runtime_save import restore_local_runtime_occupancy_registry
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_probe import digest
 from tools.stoneage_quest_request_relay import serialize
@@ -139,7 +140,7 @@ def _try(store, control, row):
     except (OSError, ValueError):
         return "read_failed"
     try:
-        store.save(SLOT, payload)
+        save_verified(store, SLOT, payload)
     except OSError:
         return "write_failed"
     return "control_saved"

@@ -57,6 +57,60 @@ class DeliveryPages(unittest.TestCase):
             trial.commit(1)
             self.assertEqual(other.index, 0)
 
+    def test_same_site_page_stays_bound_to_its_disposable_store(self):
+        for site in lab.evidence.SITES:
+            for index in (0, 1):
+                with self.subTest(site=site, step=index), lab._Trial(site) as trial, lab._Trial(site) as peer:
+                    if index:
+                        trial.commit(0)
+                        peer.commit(0)
+                    page = trial.open(index)
+                    if index:
+                        page = trial.respond(page, 4)
+                    original = trial.store
+                    before = original.load(lab.SLOT)
+                    self.assertEqual(peer.store.load(lab.SLOT), before)
+                    with self.assertRaises(AttributeError):
+                        trial.store = peer.store
+                    self.assertEqual(peer.store.load(lab.SLOT), before)
+                    trial.respond(page, 1 if index else 4)
+                    self.assertEqual(trial.index, index+1)
+                    self.assertEqual(peer.store.load(lab.SLOT), before)
+
+    def test_closing_a_cold_reader_only_retires_that_reader(self):
+        for site in lab.evidence.SITES:
+            with self.subTest(site=site), lab._Trial(site) as owner:
+                with lab._Trial._resume(site, owner.store.root) as reader:
+                    page = reader.open(0)
+                for operation in (reader.reload, lambda: reader.respond(page, 4), lambda: reader.commit(0)):
+                    with self.assertRaises(ValueError):
+                        operation()
+                self.assertEqual(owner.index, 0)
+                owner.commit(0)
+                self.assertEqual(owner.index, 1)
+
+    def test_no_second_page_or_reload_while_staging_and_retry_after_interruption(self):
+        for op in ("open", "reload"):
+            with self.subTest(op=op), lab._Trial(171) as trial:
+                page = trial.open(0)
+
+                stage = lab._stage
+
+                def reenter(*args):
+                    if op == "open":
+                        trial.open(0)
+                    else:
+                        trial.reload()
+                    return stage(*args)
+
+                with patch.object(lab, "_stage", side_effect=reenter), self.assertRaisesRegex(ValueError, "busy"):
+                    trial.respond(page, 4)
+                self.assertEqual(trial.index, 0)
+                with self.assertRaises(ValueError):
+                    trial.respond(page, 4)
+                trial.commit(0)
+                self.assertEqual(trial.index, 1)
+
     def test_foreign_or_damaged_checkpoint_stays_untouched(self):
         with lab._Trial(171) as trial, lab._Trial(172) as foreign:
             root = trial.store.root

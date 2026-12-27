@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from tools import stoneage_quest_request_lab as base
 from tools import stoneage_quest_request_relay_lab as relay
 from tools import stoneage_quest_request_routes_lab as routes
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_local_runtime_save import (
@@ -242,7 +243,7 @@ class _Trial:
         if fault:
             return "aborted"
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self.clean(), "partial sequence write")
             return "rejected"

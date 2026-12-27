@@ -13,6 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tools import stoneage_quest_request_lab as base
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_local_runtime_save import (
@@ -206,7 +207,7 @@ class _Trial:
         restored = _decode(payload)
         if restored != expected or payload != encode_local_runtime_save(expected) or not self.clean():
             return False
-        self.store.save(SLOT, payload)
+        save_verified(self.store, SLOT, payload)
         self.__last, self.__snapshot = payload, restored
         return True
 

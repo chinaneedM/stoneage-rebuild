@@ -13,6 +13,7 @@ from types import MappingProxyType
 from tools import stoneage_quest_request_collection_retry as retry
 from tools import stoneage_quest_request_delivery_restart as disk
 from tools import stoneage_quest_request_quartet_handoffs as binding
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_relay import serialize
 
@@ -125,7 +126,7 @@ class Trial:
             require(draft != self._after, "unexpected full reward")
             return False
         require(draft == self._after, "incomplete collection delivery")
-        self.store.save(SLOT, draft)
+        save_verified(self.store, SLOT, draft)
         return True
 
 

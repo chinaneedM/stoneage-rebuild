@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from tools import stoneage_quest_request_entrance as entry
 from tools import stoneage_quest_request_sequence as sequence
 from tools import stoneage_quest_request_sequence_lab as lab
+from tools.stoneage_quest_request_checkpoint import save_verified
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import encode_local_runtime_save as encode
 from tools.stoneage_quest_exchange_audit import require
@@ -143,7 +144,7 @@ class _Trial:
         if restored != draft or payload != encode(_image(w.leg, True)) or not self.clean():
             return "rejected"
         try:
-            self.store.save(SLOT, payload)
+            save_verified(self.store, SLOT, payload)
         except OSError:
             require(self.clean(), "partial fixed event write")
             return "rejected"
