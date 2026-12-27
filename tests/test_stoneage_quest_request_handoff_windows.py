@@ -316,6 +316,23 @@ class HandoffWindowTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     trial.open()
 
+    def test_reentrant_read_cannot_settle_a_write_before_replace_returns(self):
+        with windows.Sequence("origin-23") as trial:
+            save = Store.save
+            def reenter(store, slot, payload):
+                with self.assertRaisesRegex(ValueError, "reload during"):
+                    trial.reload()
+                save(store, slot, payload)
+                with self.assertRaisesRegex(ValueError, "reload during"):
+                    trial.reload()
+
+            with patch.object(Store, "save", reenter):
+                trial.respond(trial.open_at(23), 23, 4)
+            self.assertEqual(trial.reload(), (1,))
+            trial.store.save(SLOT, trial.plan.images[0])
+            with self.assertRaisesRegex(ValueError, "rewound"):
+                trial.reload()
+
     def test_interrupted_write_cannot_recover_an_unattempted_step(self):
         with windows.Sequence("origin-23") as trial:
             page = trial.open_at(23)

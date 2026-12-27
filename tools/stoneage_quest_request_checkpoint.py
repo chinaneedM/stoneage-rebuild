@@ -11,6 +11,7 @@ class CheckpointGuard:
     def __init__(self, initial):
         self._current = initial
         self._attempted = None
+        self._publishing = False
 
     def check(self, raw):
         if self._attempted is not None:
@@ -24,10 +25,16 @@ class CheckpointGuard:
             raise ValueError("expected a changed quest checkpoint")
         # Leave both candidates outstanding if replace or readback raises.
         self._attempted = after
-        save_verified(store, slot, after)
+        self._publishing = True
+        try:
+            save_verified(store, slot, after)
+        finally:
+            self._publishing = False
         self.confirm(after)
 
     def confirm(self, raw):
+        if self._publishing:
+            raise ValueError("reload during quest checkpoint write")
         if raw != self._current and (self._attempted is None or raw != self._attempted):
             raise ValueError("rewound or unrelated quest checkpoint")
         self._current = raw

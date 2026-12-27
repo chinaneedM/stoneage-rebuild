@@ -135,6 +135,18 @@ class CollectionRetryTests(unittest.TestCase):
             self.assertTrue(trial.reopen())
             self.assertTrue(trial.apply(trial.begin()))
 
+    def test_mutated_failure_token_cannot_become_a_success(self):
+        with lab.Trial(13, "materials", 7) as trial:
+            attempt = trial.begin("factory")
+            object.__setattr__(attempt, "fault", None)
+            with patch.object(Store, "save", side_effect=AssertionError("unexpected grant")):
+                with self.assertRaisesRegex(ValueError, "changed collection fault"):
+                    trial.apply(attempt)
+                with self.assertRaises(ValueError):
+                    trial.apply(attempt)
+            self.assertTrue(trial.reopen())
+            self.assertTrue(trial.apply(trial.begin()))
+
     def test_stale_disk_or_missing_reward_during_staging_blocks_commit(self):
         stage = lab.disk._stage
         for stale in (True, False):

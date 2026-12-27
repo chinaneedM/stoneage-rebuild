@@ -114,20 +114,24 @@ class Trial:
     def begin(self, fault=None):
         require((fault is None or type(fault) is str and fault in retry.FAULTS)
                 and self._pending is None and self._current(), "unknown or spent collection")
-        self._pending = _Attempt(fault)
-        return self._pending
+        token = _Attempt(fault)
+        self._pending = token, fault
+        return token
 
     def apply(self, token):
-        require(type(token) is _Attempt and token is self._pending, "foreign or spent attempt")
+        require(type(token) is _Attempt and self._pending is not None
+                and token is self._pending[0], "foreign or spent attempt")
+        _, fault = self._pending
         self._pending = None
+        require(token.fault is fault, "changed collection fault")
         require(self._current(), "stale collection")
         if not self._steps:
             return False
-        step = self._steps[retry.FAULTS.index(token.fault)]
+        step = self._steps[retry.FAULTS.index(fault)]
         original = disk.seq._decode(self.profile, self._before)
         draft = disk.encode(disk._stage(original, step, 1))
         require(disk.encode(original) == self._before and self._current(), "changed collection input")
-        if token.fault is not None:
+        if fault is not None:
             require(draft != self._after, "unexpected full reward")
             return False
         require(draft == self._after, "incomplete collection delivery")
