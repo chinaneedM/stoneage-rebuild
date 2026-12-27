@@ -1,10 +1,8 @@
 import json
-import json
 import unittest
 
 from tools import stoneage_quest_request_terminal_input_matches as audit
 from tools.stoneage_quest_request_probe import digest
-from tools.stoneage_quest_exchange_audit import ROOT, REC
 from tools.stoneage_quest_exchange_audit import ROOT, REC
 
 
@@ -70,14 +68,16 @@ class TerminalInputReplyMatchesTests(unittest.TestCase):
             "bd38f2d59193dbb8eefecd8d44daa87f4077bc62685414e07cce3bcbe16358b4",
         )
 
-    def test_archived_input_match_report_matches_the_pinned_generator(self):
-        path = ROOT / REC / "STONEAGE-QUEST-TERMINAL-INPUT-MATCHES-20261227.json"
-        archived = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(archived, self.doc)
-        self.assertEqual(
-            archived["sha256"],
-            "bd38f2d59193dbb8eefecd8d44daa87f4077bc62685414e07cce3bcbe16358b4",
-        )
+    def test_bounded_curated_scope_has_no_exact_terminal_input_match(self):
+        self.assertEqual(self.summary["curated_reply_source_positions"], 425)
+        self.assertEqual(self.summary["unique_reply_source_positions"], 425)
+        self.assertEqual(self.summary["source_files"], 12)
+        self.assertEqual(self.summary["five_field_match_links"], 0)
+        self.assertEqual(self.summary["targets_with_five_field_matches"], 0)
+        self.assertEqual(self.summary["exact_target_input_identities"], 0)
+        self.assertEqual(self.summary["direct_input_responses"], 0)
+        self.assertEqual(self.summary["direct_accept_responses"], 0)
+        self.assertEqual(self.summary["direct_decline_responses"], 0)
 
     def test_report_digest_is_stable(self):
         body = {key: value for key, value in self.doc.items() if key != "sha256"}
