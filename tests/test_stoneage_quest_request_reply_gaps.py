@@ -174,5 +174,137 @@ class ReplyGaps(unittest.TestCase):
             src._prior([{"stop": "_rand", "post": []}, {}], 1)
 
 
+class MissingSelections(unittest.TestCase):
+    """Cross-check the four absent selections against archived trial boundaries."""
+
+    @classmethod
+    def setUpClass(cls):
+        from tools import stoneage_quest_request_index as index
+        from tools.stoneage_quest_exchange_audit import frozen_catalogue
+
+        cls.rows = {e["index"]: e for e in gaps.report()["entries"] if e["other_selections"]}
+        catalogue = frozen_catalogue()
+        blocks = {index._key(b): b for b in catalogue["source_event_blocks"]}
+        scripts = {s["path"]: s["original_sha256"] for s in catalogue["source_scripts"]}
+        details = index._conditions(blocks, scripts)
+        cls.sections = {i: [index._section(b, details) for (path, _), b in sorted(blocks.items())
+                            if path == e["script"]] for i, e in cls.rows.items()}
+        cls.divergent = src.divergent.load_report()["observations"]
+        cls.quartet = src.quartet.load_report()["observations"]
+        cls.openings = gaps.outcomes.openings.collect()["openings"]
+
+    def missing(self, index, state, ordinal=None):
+        # Compare recorded states against the terms of these four scripts only.
+        from tools.stoneage_quest_request_condition_coverage import Start, _truth
+
+        if ordinal is None:
+            ordinal = self.rows[index]["ordinal"]
+        terms, = self.sections[index][ordinal]["conditions"]
+        for field, op, _, interval, count in terms:
+            self.assertIsNone(interval)
+            self.assertIsNone(count)
+            self.assertTrue((field == "LV" and op == ">") or
+                            (field in ("ITEM", "NOWEV", "ENDEV") and op in ("=", "!=")))
+        actor = Start(tuple(item for _, item in state[0]), tuple(state[1]), tuple(state[2]), *state[3:])
+        return tuple(j for j, ok in enumerate(_truth(terms, actor, None)) if not ok)
+
+    def test_isolated_checks_include_earlier_sections_and_no_reply(self):
+        self.assertEqual(list(self.rows), [31, 37, 53, 54])
+        for i, e in self.rows.items():
+            ordinal = e["ordinal"]
+            self.assertEqual(e["section"], self.sections[i][ordinal]["section_sha256"])
+            self.assertEqual(len(self.sections[i]), 5)
+            self.assertEqual([s["ordinal"] for s in self.sections[i]], list(range(5)))
+            self.assertFalse(self.missing(i, e["before"]))
+            self.assertTrue(all(self.missing(i, e["before"], j) for j in range(ordinal)))
+            self.assertEqual(self.openings[i], [[ordinal, 1], [0, 12, 235],
+                                                list(range(ordinal+1))*2, ([-1]*ordinal+[1])*2])
+            self.assertFalse(e["witnesses"])
+
+    def test_each_of_49_starts_misses_a_term_before_any_priority_question(self):
+        expected = {31: {(0,): 2}, 37: {(0, 1, 2): 1, (2,): 1, (1, 2): 1},
+                    53: {(0,): 12, (0, 1): 11, (1,): 1},
+                    54: {(0,): 8, (0, 1, 2): 11, (1, 2): 1}}
+        for i, e in self.rows.items():
+            missed = Counter()
+            for c in e["other_selections"]:
+                before = [c["differences"].get(k, v) for k, v in zip(gaps.outcomes.FIELDS[:5], e["before"],
+                                                                     strict=True)]
+                missed[self.missing(i, before)] += 1
+                matched = [j for j in range(5) if not self.missing(i, before, j)]
+                self.assertEqual(c["selections"][0], [matched[0], 1] if matched else [-1, -1])
+            self.assertEqual(missed, expected[i])
+
+    def test_first_equal_output_was_passed_to_a_different_script(self):
+        orders = {k: order for k, _, order, *_ in src.divergent.cases()}
+        first, second = self.divergent["initial"][:2]
+        a, b = orders["initial"][:2]
+        e = self.rows[31]
+        self.assertEqual(src.divergent.PATHS[a], e["script"])
+        self.assertNotEqual(src.divergent.PATHS[b], e["script"])
+        self.assertEqual(first["selected"][0], [2, 1])
+        self.assertEqual(first["post"], e["before"])
+        self.assertEqual((second["selected"][0], second["cleared"]), ([1, 1], [5]))
+        self.assertNotIn(2486, dict(second["post"][0]).values())
+        self.assertNotIn("post", self.divergent["initial"][-1])
+
+    def test_later_output_passes_target_terms_but_keeps_an_extra_end_flag(self):
+        first, second, third = self.divergent["later"]
+        state = first["post"]
+        e = self.rows[37]
+        self.assertEqual(gaps._difference(e, state, None)["differences"], {"end": [20, 22]})
+        self.assertEqual(first["selected"][0], [0, 1])
+        self.assertFalse(self.missing(37, state))
+        self.assertEqual(second["post"], state)
+        order, = [order for k, _, order, *_ in src.divergent.cases() if k == "later"]
+        self.assertEqual(order, (6, 1, 2))
+        self.assertEqual(src.divergent.PATHS[6], e["script"])
+        self.assertTrue(self.missing(37, third["post"]))
+        self.assertEqual(self.divergent["without_22"][0]["replies"], [])
+
+    def quartet_states(self):
+        for _, group, key, initial, order, _ in src.handoffs._cases():
+            before = src._post(initial)
+            for site, row in zip(order, self.quartet[group][key], strict=True):
+                self.assertEqual(row["stop"], "return")
+                yield "route", site, before, row
+                before = row["post"]
+        for tag, site, state, fault, _ in src.quartet.controls():
+            row = self.quartet["controls"][tag]
+            yield "fault" if fault else row["stop"], site, src._post(state), row
+
+    def test_no_quartet_contact_combines_all_required_inputs(self):
+        kinds, after_53, after_54 = Counter(), Counter(), Counter()
+        for kind, _, before, row in self.quartet_states():
+            kinds[kind] += 1
+            for i in (53, 54):
+                self.assertTrue(self.missing(i, before))
+            after_53[self.missing(53, row["post"])] += 1
+            after_54[self.missing(54, row["post"])] += 1
+        self.assertEqual(kinds, {"route": 62, "fault": 10, "return": 5, "_rand": 9})
+        self.assertEqual(after_53, {(0, 1): 43, (0,): 23, (1,): 20})
+        self.assertEqual(after_54, {(0, 1, 2): 32, (0, 2): 21, (1, 2): 20, (0,): 13})
+
+    def test_completed_flags_distinguish_retained_and_new_values_even_on_failure(self):
+        origins = Counter()
+        for kind, site, before, row in self.quartet_states():
+            after = row["post"]
+            for state in (before, after):
+                self.assertEqual(10 in state[2], 12 in state[2])
+            if 12 not in after[2]:
+                continue
+            if 12 in before[2]:
+                origins["retained"] += 1
+                continue
+            origins[kind] += 1
+            self.assertEqual(site, 10)
+            self.assertIn(2419, dict(before[0]).values())
+            self.assertNotIn(2419, dict(after[0]).values())
+            self.assertNotIn(11, after[1])
+            if kind == "fault":
+                self.assertFalse(row["inserted"])
+        self.assertEqual(origins, {"route": 6, "fault": 2, "retained": 12})
+
+
 if __name__ == "__main__":
     unittest.main()
