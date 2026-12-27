@@ -252,13 +252,62 @@ def report():
     return json.loads(_public())
 
 
+def _recorded_contacts():
+    # The two orders of 10/11 contribute overlapping views of the same rows.
+    # Keep the immediate successor on its own receipt, never across fixtures.
+    contacts = {}
+    for _, receipt, tag, paths, rows, *_ in multi._windows(json.loads(multi._inputs())):
+        for i, (path, row) in enumerate(zip(paths, rows, strict=True)):
+            key = receipt, tag, i
+            step = dict(receipt=receipt, case=tag, step=i, key=[path, row["selected"][0][0]],
+                        post=row["post"], next_key=None)
+            if i+1 < len(rows):
+                step["next_key"] = [paths[i+1], rows[i+1]["selected"][0][0]]
+            require(_same(contacts.setdefault(key, step), step), "different views of one recorded contact")
+    return list(contacts.values())
+
+
+def compare():
+    """Compare actor images independently of the observed history and section selection."""
+    doc = report()
+    contacts = _recorded_contacts()
+    fields = ("slots", "active", "ended", "level", "field17")
+    matched = Counter()
+    differences, gaps = [], []
+    for entry in doc["entries"]:
+        for w in entry["witnesses"]:
+            same_group = [o for o in entry["openings"] if o["group"] == w["group"]]
+            if any(_same(w["before"], o["before"]) for o in same_group):
+                matched[w["origin"]] += 1
+            else:
+                candidates = [dict(index=o["index"], differs=[
+                    k for k, a, b in zip(fields, w["before"], o["before"], strict=True) if not _same(a, b)
+                ]) for o in same_group]
+                differences.append(dict(key=entry["key"], case=w["case"], step=w["step"],
+                                        group=w["group"], receipt=w["receipt"], openings=candidates))
+        if entry["status"] in ("opening_only", "declined"):
+            for opening in entry["openings"]:
+                prior = [r for r in contacts if _same(r["post"], opening["before"])]
+                gaps.append(dict(key=entry["key"], opening=opening["index"], same_image=prior,
+                                 followed_by_section=any(r["next_key"] == entry["key"] for r in prior)))
+    require(sum(matched.values())+len(differences) == doc["summary"]["samples"],
+            "missing intermediate comparison")
+    return dict(schema="stoneage.quest.request-intermediate-comparison.r1",
+                catalogue=doc["catalogue"], openings_blob=doc["openings_blob"], matched=dict(matched),
+                differences=differences, recorded_contacts=len(contacts), gaps=gaps, limits=doc["limits"])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     view = parser.add_mutually_exclusive_group()
     view.add_argument("--details", action="store_true")
     view.add_argument("--number", type=int, choices=multi.NUMBERS)
     view.add_argument("--gaps", action="store_true", help="sections without a confirmed response")
+    view.add_argument("--compare", action="store_true", help="compare independent opening inputs and recorded successors")
     args = parser.parse_args()
+    if args.compare:
+        print(serialize(compare()))
+        raise SystemExit
     doc = report()
     if args.number is not None:
         doc["entries"] = [r for r in doc["entries"] if r["number"] == args.number]
