@@ -24,6 +24,7 @@ from tools import stoneage_quest_request_sequence as sequence
 from tools import stoneage_quest_request_service_decisions as service
 from tools import stoneage_quest_request_sink as sink
 from tools import stoneage_quest_request_station_outcomes as station
+from tools.stoneage_quest_request_grant_operands import check_requests
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_garuna import _post
@@ -133,8 +134,10 @@ def _outcome(entry, row):
     grants, requested = row["inserted"], row["requested"]
     require(all(type(n) is int and n > 0 for n in requested)
             and (len(grants) == len(requested) or (not grants and len(requested) == 1)), "invalid grant count")
+    check_requests((entry["script"], entry["ordinal"]), entry["section"], requested)
     for index, slot in enumerate(grants):
-        require(type(slot) is int and 5 <= slot < 20 and slot not in bag, "invalid grant slot")
+        require(type(slot) is int and slot == next((k for k in range(5, 20) if k not in bag), None),
+                "invalid grant slot")
         bag[slot] = requested[index]
     require(_same(row["post"][0], [list(pair) for pair in sorted(bag.items())]), "different inventory")
     if grants:

@@ -64,6 +64,8 @@ on:
       - 'research/recovered/STONEAGE-QUEST[0-3][0-9]-*.json'
       - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-*.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-09-ORIGINAL-NPCENEMY-ROSTER-BRIDGE-R1.json'
+      - 'research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-23-NPC-ITEM-TRANSFERS-R1.json'
       - 'research/recovered/STONEAGE-25-MATERIALIZABLE-WORLD-WARP-GEOMETRY-R1.txt'
       - 'research/recovered/STONEAGE-25-AMBIGUOUS-WARP-CREATE-ORDER-R1.txt'
       - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json'
@@ -196,6 +198,7 @@ jobs:
               tests.test_stoneage_quest_request_poru_handoffs tests.test_stoneage_quest_request_supplied_handoffs tests.test_stoneage_quest_request_pair_stops tests.test_stoneage_quest_request_carried_stops \
               tests.test_stoneage_quest_request_carried_teams tests.test_stoneage_quest_request_pair_status tests.test_stoneage_quest_request_station_outcomes tests.test_stoneage_quest_request_opening_outcomes \
               tests.test_stoneage_quest_request_material_history tests.test_stoneage_quest_request_material_gates \
+              tests.test_stoneage_quest_request_grant_operands tests.test_stoneage_quest_request_material_stops \
               tests.test_stoneage_quest_request_material_origins tests.test_stoneage_quest_request_poru_origins tests.test_stoneage_quest_request_mail_origins \
               tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_intermediate tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status \
               tests.test_stoneage_quest_request_debit_operands tests.test_stoneage_quest_request_debit_comparison \
@@ -443,6 +446,7 @@ jobs:
           python -m tools.stoneage_quest_request_opening_outcomes
           python -m tools.stoneage_quest_request_material_history
           python -m tools.stoneage_quest_request_material_gates
+          python -m tools.stoneage_quest_request_grant_operands
           python -m tools.stoneage_quest_request_unpaired
           python -m tools.stoneage_quest_request_unpaired_lab
           python -m tools.stoneage_quest_request_unnumbered

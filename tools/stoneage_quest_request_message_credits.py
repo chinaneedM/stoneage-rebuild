@@ -13,6 +13,7 @@ from tools import stoneage_quest_request_collections as collections
 from tools import stoneage_quest_request_message_debits as debits
 from tools import stoneage_quest_request_poru as poru
 from tools import stoneage_quest_request_roster as roster
+from tools.stoneage_quest_request_grant_operands import check_requests
 from tools.stoneage_quest_exchange_audit import CARRIER, frozen_catalogue, git_blob, require
 from tools.stoneage_quest_exchange_remaining import _selected
 from tools.stoneage_quest_exchange_sites import _load
@@ -148,6 +149,9 @@ def _verify_opening(row, blocks, key, state, redirected):
     count = 2 if p == PAIR else 1
     enough = 15-len(state.ids) >= count
     credits = [code]*count if p != WAIT and enough else []
+    if credits:
+        check_requests((p, selected[0]), owner["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                       row["requested"])
     button = 32 if p == WAIT else 4 if enough else 1
     first = 5+len(state.ids)
     now = set(state.now)
