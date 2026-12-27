@@ -34,15 +34,21 @@ OP_KEYS = frozenset((
 
 
 def parse_event_blocks(raw: bytes):
-    """Return numeric-only event block views with stable zero-based ordinals."""
+    """Return numeric-only TYPE-delimited source blocks with stable catalogue ordinals.
+
+    EventNo is optional in the original format. TYPE, not EventNo, anchors the
+    block ordinal used by the frozen source catalogue.
+    """
     text = raw.decode("cp950")
     lines = text.splitlines()
-    starts = [i for i, line in enumerate(lines) if line.startswith("EventNo:")]
+    type_lines = [i for i, line in enumerate(lines) if line.startswith("TYPE:")]
     result = []
-    for ordinal, start in enumerate(starts):
-        end = next((i for i in range(start + 1, len(lines))
+    previous_end = -1
+    for ordinal, type_line in enumerate(type_lines):
+        start = previous_end + 1
+        end = next((i for i in range(type_line + 1, len(lines))
                     if lines[i].strip() == "EventEnd"), None)
-        require(end is not None, "unterminated event block")
+        require(end is not None and start <= type_line < end, "unterminated TYPE-delimited source block")
         block = lines[start:end + 1]
         fields = {}
         for line in block:
@@ -60,13 +66,15 @@ def parse_event_blocks(raw: bytes):
                 actions.append(dict(
                     line=start + offset + 1,
                     operation=key,
-                    operands=[int(x) for x in re.findall(r"-?\d+", value)],
+                    operands=[int(x) for x in re.findall(r"-?\\d+", value)],
                 ))
+        event_text = fields.get("EventNo", "")
         result.append(dict(
             ordinal=ordinal,
             start_line=start + 1,
+            type_line=type_line + 1,
             end_line=end + 1,
-            event_number=int(fields["EventNo"]) if fields.get("EventNo", "").lstrip("-").isdigit() else None,
+            event_number=int(event_text) if event_text.lstrip("-").isdigit() else None,
             raw_type=fields.get("TYPE"),
             condition=fields.get("EVENT", ""),
             condition_sha256=hashlib.sha256(fields.get("EVENT", "").encode("utf-8")).hexdigest(),
@@ -80,8 +88,8 @@ def parse_event_blocks(raw: bytes):
                 if any(a["operation"] == key for a in actions)
             },
         ))
+        previous_end = end
     return result
-
 
 def _eval_atom(atom, state):
     atom = atom.strip()
