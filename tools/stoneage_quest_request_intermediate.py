@@ -15,6 +15,7 @@ from tools import stoneage_quest_request_divergent as split
 from tools import stoneage_quest_request_first_followup_boundaries as followup
 from tools import stoneage_quest_request_multiple_status as multi
 from tools import stoneage_quest_request_stations as stations
+from tools.stoneage_quest_request_grant_operands import check_requests
 from tools.stoneage_quest_exchange_audit import frozen_catalogue, require
 from tools.stoneage_quest_request_delivery_evidence import _same
 from tools.stoneage_quest_request_garuna import _post
@@ -157,6 +158,7 @@ def _compare(entry, before, row):
                 and not (added or removed or row["changes"]) and _same(before, after), "changed decline")
         outcome = "declined"
     else:
+        check_requests(entry["key"], entry["section"], requested)
         actions = [["remove"]] * len(spent) + [["create"], ["insert"]] * len(added)
         require(_same(row["selected"], [selected]*3) and _same(row["replies"], [4, 1])
                 and _same(row["headers"], [[12, 235], [1, 430]])
