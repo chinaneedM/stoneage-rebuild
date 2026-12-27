@@ -6,6 +6,7 @@ Use fresh stores, explicit final headings and one verified object marker.
 Nothing here is a live service, actual character, admission or player save.
 """
 from dataclasses import replace
+from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock
@@ -156,12 +157,41 @@ def _origin(route, birth):
     return travel._Place(0, routes.SHOP, 2, digest([paid.OBS, birth, 1100]))
 
 
+def _matches(place, expected):
+    # Value equality alone conflates 0, False and 0.0 in dataclass fields.
+    return (type(place) is travel._Place and type(place.site) is int and type(place.position) is tuple
+            and all(type(n) is int for n in place.position) and type(place.facing) is int
+            and type(place.proof) is str and place == expected)
+
+
+def _check_walk(route, moves):
+    require(type(moves) is tuple and
+            digest([[m.target.position, m.target.facing, m.ticket] for m in moves]) == WALKS[route],
+            "unverified corridor")
+
+
+@cache
+def _north_stop():
+    # Bind the immutable endpoint independently of the caller and the saved image.
+    moves = _corridors()[ISOLATED]
+    _check_walk(ISOLATED, moves)
+    return moves[-1].target
+
+
+def _readback(profile, payload, expected):
+    require(payload == travel.encode(expected), "changed checkpoint")
+    snapshot = seq._decode(profile, payload)
+    require(snapshot == expected and travel.encode(snapshot) == payload, "different decoded checkpoint")
+    return snapshot
+
+
 def _walk(store, profile, birth, initial, route, moves):
     isolated = route == ISOLATED
     require(profile == _profile(route, birth)
-            and digest([[m.target.position, m.target.facing, m.ticket] for m in moves]) == WALKS[route]
+            and _matches(initial, _origin(route, birth))
             and initial.position == (routes.SHOP if isolated else routes.crossing.SHOP)
-            and initial.facing == 2 and initial == _origin(route, birth), "wrong start")
+            and initial.facing == 2, "wrong start")
+    _check_walk(route, moves)
     previous = travel.encode(_expected(profile, birth, initial, isolated))
     require(store.load(SLOT) == previous, "foreign starting image")
     for move in moves:
@@ -170,16 +200,17 @@ def _walk(store, profile, birth, initial, route, moves):
         expected = _expected(profile, birth, move.target, isolated)
         require(travel.encode(before) == previous, "source drift")
         store = _advance(store, profile, previous, draft, expected)
-        previous = store.load(SLOT)
+        # Never promote a later read to the next leg's trusted starting image.
+        previous = travel.encode(expected)
+        require(store.load(SLOT) == previous, "walk checkpoint changed on reopen")
     return store
 
 
 def _landing(store, profile, birth, place, row):
-    require(profile == _profile(ISOLATED, birth) and place.position == routes.NORTH and place.facing == 2 and
+    require(profile == _profile(ISOLATED, birth) and _matches(place, _north_stop()) and
             guard._same(row, _select(paid._expected(), birth)), "unverified control")
     current = store.load(SLOT)
-    before = seq._decode(profile, current)
-    require(before == _expected(profile, birth, place, True), "different landing input")
+    before = _readback(profile, current, _expected(profile, birth, place, True))
     source = _mark(before, place.position, profile)
     draft = guard._stage(source, row)
     goal = tuple(row["target"])
@@ -187,7 +218,7 @@ def _landing(store, profile, birth, place, row):
                      goal, profile)
     require(travel.encode(before) == current, "proposed movement changed approach")
     fresh = _advance(store, profile, current, draft, expected)
-    restored = seq._decode(profile, fresh.load(SLOT))
+    restored = _readback(profile, fresh.load(SLOT), expected)
     grid = guard._registry(restored)
     require(not grid.query(before.session.player_position).object_ids
             and grid.query(restored.session.player_position).object_ids == (guard.ACTOR,), "missing marker")
@@ -211,12 +242,13 @@ def _exercise(birth, corridors, rows):
         moves = corridors[ORDINARY]
         home = _walk(home, home_id, birth, place, ORDINARY, moves)
         held = home.load(SLOT)
-        snapshot = seq._decode(home_id, held)
+        snapshot = _readback(home_id, held, _expected(home_id, birth, moves[-1].target, False))
         other_id = lab._Replay.family + f"-birth{birth}-gate"
         # Different journey and profile, same terminal position and quest state.
-        other = seq._decode(other_id, direct)
+        require(_matches(gate, lab._plans()[f"birth{birth}-gate"][2][-1].target), "wrong gate stop")
+        other = _readback(other_id, direct, _expected(other_id, birth, gate, False))
         require(held != direct and gate.position == moves[-1].target.position == routes.SOUTH
-                and gate.proof != moves[-1].target.proof and other == _expected(other_id, birth, gate, False)
+                and gate.proof != moves[-1].target.proof
                 and snapshot.session.world_flags == other.session.world_flags, "different original stop")
         try:
             _landing(home, home_id, birth, moves[-1].target, control)

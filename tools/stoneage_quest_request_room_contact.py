@@ -87,7 +87,8 @@ def _row(room, chain, speech=None, data=None):
             key = radius or 0
             scan = dispatch._trial(room, chain, True, (*point, look), mode, probe=speech, data=data,
                                    listed=True, text=body, radius=radius, volume=volume)
-            require(trials.setdefault(key, scan) == scan, "text outcome changed in same group")
+            # Check JSON types before discarding repeated observations (True == 1 in Python).
+            require(serialize(trials.setdefault(key, scan)) == serialize(scan), "text outcome changed in same group")
         groups.append([trials[k] for k in GROUPS])
     return dict(floor=room["floor"], chain=chain, scans=groups)
 

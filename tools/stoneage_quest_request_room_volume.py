@@ -76,7 +76,7 @@ def _measure(root):
     rows = []
     for label in LABELS:
         trials = [probe.sweep(label, floor, look) for floor in text.FLOORS for look in range(8)]
-        require(all(r == trials[0] for r in trials), "different volume response across rooms or directions")
+        require(len(set(map(serialize, trials))) == 1, "different volume response across rooms or directions")
         rows.extend(trials[0])
     return rows
 

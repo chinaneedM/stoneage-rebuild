@@ -70,6 +70,19 @@ class RoomTextTests(unittest.TestCase):
         with TemporaryDirectory() as root, self.assertRaises(ValueError):
             text.report(root)
 
+    def test_reject_boolean_byte_count_in_a_later_direction(self):
+        def run(label, floor, look):
+            row = [label, *self.rows[label]]
+            if label == "latin" and floor == 4014 and look == 7:
+                row[1] = True
+            return row
+
+        with patch.object(text, "checked", return_value=b"fixture"), \
+             patch.object(text, "symbols", return_value=[]), patch.object(text, "_Text") as probe:
+            probe.return_value.run.side_effect = run
+            with self.assertRaisesRegex(ValueError, "room or orientation changes scan class"):
+                text.report("unused")
+
 
 if __name__ == "__main__":
     unittest.main()
