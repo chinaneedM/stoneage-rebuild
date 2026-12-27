@@ -94,7 +94,7 @@ def _measure(root):
                 for site in (origin, target):
                     trace, bag, work = talk(actor, scripts[win.PATHS[site]], bag, {} if fresh else work,
                                             decline=True)
-                    pair.append(dict(compact(trace), fields=[p["fields"] for p in trace["phases"]]))
+                    pair.append(compact(trace, reads="fields"))
                 attempts.append(pair)
             require(attempts[0] == attempts[1], "work reset changed delivery")
             cases.append(dict(birth=i+1, bag=name, origin=origin, target=target, pair=attempts[0]))
