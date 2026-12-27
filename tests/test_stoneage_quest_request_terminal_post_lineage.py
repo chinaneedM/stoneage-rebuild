@@ -88,7 +88,7 @@ class TerminalPostLineageTests(unittest.TestCase):
         self.assertEqual(route_group["source_positions"], 3)
 
     def test_archived_post_origin_report_matches_the_pinned_generator(self):
-        path = ROOT / REC / "STONEAGE-QUEST-REQUEST-TERMINAL-POST-ORIGINS-20261227.json"
+        path = ROOT / REC / "STONEAGE-QUEST-TERMINAL-POST-ORIGINS-20261227.json"
         archived = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(archived["schema"], "stoneage.quest.request.terminal-post-origins.r1")
         self.assertEqual(archived["sha256"], "05c5107dd2604ca7ba4b834aec9c0f514c40fb24e8c6bfcbd45cab46e41baa9e")
