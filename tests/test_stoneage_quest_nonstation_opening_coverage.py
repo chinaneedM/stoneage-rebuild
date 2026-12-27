@@ -1,5 +1,7 @@
 import unittest
 
+# Coverage only: source comparisons never substitute for a direct response.
+
 from tools import stoneage_quest_nonstation_opening_coverage as audit
 from tools.stoneage_quest_request_probe import digest
 
