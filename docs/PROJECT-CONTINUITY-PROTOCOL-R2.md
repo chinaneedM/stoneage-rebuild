@@ -9,6 +9,21 @@ QUEST_STORY 唯一活跃，主仓唯一写者；PET、地图、装备、NPC阶�
 下一工作包：对 178 项 ACCEPT 开窗中不属于 121 个站点输入的其余 57 个索引（0、1、7–61）做覆盖汇总。复用 opening_outcomes、station_outcomes、reply_gaps 和 reply_sources 的既有回执，先按来源位置去重，明确区分直接见证、仅作对照、开窗未回复及服务停点；不把已有对照重新包装为新证据，也不重复扫描已完成的 121 个站点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
+# 2026-12-27 当前生效｜任务剧情
+
+QUEST_STORY 为唯一活跃模块和主仓写者；PET、地图、装备、NPC 阶段冻结，战斗锁定。普通「继续」按[完整工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)持续推进至验收、合入并接续下一阶段；仅真实阻碍、用户决定或平台边界留断点。
+
+证据基线：178 个 ACCEPT 开窗，93 个返回、12 个服务停点、1 个拒绝、72 个待核；其中 121 个站点输入、57 个非站点输入。2414 格位及来源见[格位来源台账](continuity/STONEAGE-QUEST-REQUEST-SLOT-ORIGINS-20261227.md)，四村任务事务边界见[任务工作包](continuity/STONEAGE-QUEST-COURIER-WORK-PACKAGE-20261225.md)。
+
+已完成：PR #1452 的四个终态原始源码审计，覆盖任务 27、21、10、11；完整操作、替代分支、NPC 创建引用、地图网格和物品表边界见[终态源码审计](continuity/STONEAGE-QUEST-TERMINAL-SOURCE-BRANCH-AUDIT-20261227.md)。
+
+当前工作包：非站点 57 项覆盖已完成。23 项有直接返回见证、7 项服务停点、27 项仍无直接回复；27 项均有对照审查，但对照/预期不是回复。275 次来源引用去重为 252 个位置。逐项记录见[非站点覆盖清点](continuity/STONEAGE-QUEST-NONSTATION-OPENING-COVERAGE-20261227.md)。
+
+下一工作包：核验剩余 23 个非站点 opening-only 输入（索引 7、8、9、10、12、14、15、24、31、36、37、38、39、40、41、47、51、52、55、57、58、59、60），按原脚本、段序、选择组、消息头、字段 30、条件物品、NPC 创建和地图证据分组；先复用既有目录与索引，再按来源需要补做原始分支核验。不重扫已审计四终态或 121 个站点输入。
+
+门禁：仅 PC 原版参考；私人素材与玩家存档保护不变；不把静态条件、相似输入或服务停点当作原生完成。专项仅日常观察，原生行为、全地图及用户实机验收仍暂缓至对应证据齐备。精确核对 HEAD/tree/CI，保留历史事实、未决事项与回退检查点。
+
+<!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
 
 > 以下旧阶段入口保留历史事实；模块、写者和本轮执行方式以顶部活动入口、依赖锁解析结果及工作包规范为准，旧 NEXT 和旧暂停状态不自动重新生效。
