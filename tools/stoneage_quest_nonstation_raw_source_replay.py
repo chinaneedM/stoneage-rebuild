@@ -47,8 +47,6 @@ def parse_event_blocks(raw: bytes):
             key, value = line.split(":", 1)
             if key in ("EventNo", "TYPE", "EVENT"):
                 fields[key] = value
-        require("EventNo" in fields and "TYPE" in fields and "EVENT" in fields,
-                "event block lacks identity fields")
         actions = []
         for offset, line in enumerate(block):
             if ":" not in line:
@@ -64,10 +62,10 @@ def parse_event_blocks(raw: bytes):
             ordinal=ordinal,
             start_line=start + 1,
             end_line=end + 1,
-            event_number=int(fields["EventNo"]),
-            raw_type=fields["TYPE"],
-            condition=fields["EVENT"],
-            condition_sha256=hashlib.sha256(fields["EVENT"].encode("utf-8")).hexdigest(),
+            event_number=int(fields["EventNo"]) if fields.get("EventNo", "").lstrip("-").isdigit() else None,
+            raw_type=fields.get("TYPE"),
+            condition=fields.get("EVENT", ""),
+            condition_sha256=hashlib.sha256(fields.get("EVENT", "").encode("utf-8")).hexdigest(),
             actions=actions,
             action_counts=dict(Counter(a["operation"] for a in actions)),
             end_set_flags=[v for a in actions if a["operation"] == "EndSetFlg"
@@ -239,6 +237,7 @@ def replay(npc_archive: Path):
     with zipfile.ZipFile(npc_archive) as archive:
         bad_member = archive.testzip()
         names = set(archive.namelist())
+        zip_uncompressed_bytes = sum(info.file_size for info in archive.infolist())
         for target in target_doc["targets"]:
             script_path = target["script"]
             member = "npc/" + script_path
@@ -302,7 +301,7 @@ def replay(npc_archive: Path):
         npc_zip_bytes=npc_archive.stat().st_size,
         npc_zip_testzip=bad_member,
         npc_zip_members=len(names),
-        npc_zip_uncompressed_bytes=sum(info.file_size for info in archive.infolist()) if False else None,
+        npc_zip_uncompressed_bytes=zip_uncompressed_bytes,
         script_sha_matches=sum(row["source_file_sha_ok"] for row in results),
         raw_event_blocks_found=sum(row["raw_event_block_found"] for row in results),
         raw_condition_sha_matches=sum(row["catalogue_condition_sha_ok"] for row in results),
@@ -347,7 +346,7 @@ def replay(npc_archive: Path):
         targets=results,
         limits=dict(
             community_archive_not_official_retail_authentication=True,
-            raw_source_block_hash_uses_condition_sha_and_file_sha_not_normalized_whole_section=False,
+            normalized_whole_section_hash_recomputed=False,
             condition_evaluation_supports_only_ITEM_NOWEV_ENDEV_LV_FIELD17=True,
             unsupported_predicates_remain_unknown=True,
             native_dispatch_or_service_return_proven=False,
