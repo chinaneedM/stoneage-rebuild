@@ -205,7 +205,7 @@ jobs:
               tests.test_stoneage_quest_request_batch_openings tests.test_stoneage_quest_request_batch_deliveries \
               tests.test_stoneage_quest_request_batch_exchanges tests.test_stoneage_quest_request_jaruga_controls tests.test_stoneage_quest_request_event21_boundary \
               tests.test_stoneage_quest_request_material_origins tests.test_stoneage_quest_request_poru_origins tests.test_stoneage_quest_request_mail_origins \
-              tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_multiple_gaps tests.test_stoneage_quest_request_intermediate tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status \
+              tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_multiple_gaps tests.test_stoneage_quest_request_terminal_post_origins tests.test_stoneage_quest_request_intermediate tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status \
               tests.test_stoneage_quest_request_debit_operands tests.test_stoneage_quest_request_debit_comparison \
             tests.test_stoneage_quest_request_delivery_revisits tests.test_stoneage_quest_request_revisit_guard \
             tests.test_stoneage_quest_request_debit_exceptions \
@@ -560,6 +560,7 @@ jobs:
           python -m tools.stoneage_quest_request_mail_origins
           python -m tools.stoneage_quest_request_multiple_status
           python -m tools.stoneage_quest_request_multiple_gaps
+          python -m tools.stoneage_quest_request_terminal_post_origins
           python -m tools.stoneage_quest_request_intermediate
           python -m tools.stoneage_quest_request_unpaired_status
           python -m tools.stoneage_quest_request_status
