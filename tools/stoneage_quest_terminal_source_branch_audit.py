@@ -15,7 +15,7 @@ import re
 import zlib
 import zipfile
 
-from tools.stoneage_quest_exchange_reference import frozen_catalogue
+from tools.stoneage_character_npc_exchange_reference import frozen_catalogue
 from tools.stoneage_quest_request_probe import digest
 from tools.stoneage_quest_request_terminal_input_matches import report as terminal_input_report
 
