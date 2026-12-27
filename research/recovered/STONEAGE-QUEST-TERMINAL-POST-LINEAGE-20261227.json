@@ -1,0 +1,1064 @@
+{
+  "limits": {
+    "continuous_player_session_proven": false,
+    "gameplay_enabled": false,
+    "player_write": false,
+    "post_match_is_direct_reply": false,
+    "service_return_inferred": false,
+    "source_save_readback_proven": false,
+    "unclassified_slots_are_not_guessed": true
+  },
+  "schema": "stoneage.quest.request.terminal-post-lineage.r1",
+  "sha256": "01d55fb79db2c4623ffd6647e905b6982bdb93257ac4c216aa44943bfb16addc",
+  "source_positions": [
+    {
+      "after": [
+        [
+          [
+            5,
+            2533
+          ]
+        ],
+        [],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [
+          [
+            5,
+            2533
+          ]
+        ],
+        [],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [
+        {
+          "item": 2533,
+          "origin": "preloaded_input",
+          "slot": 5
+        }
+      ],
+      "position": [
+        "observations",
+        32
+      ],
+      "post_sha256": "fd3a37a671e664ab326cc1e8a5108f7f9d10416bc45c745f2dd1406dc4922900",
+      "relation": "initial_input",
+      "requested": [],
+      "source_blob": "ea586b9f69cf4b0ec20c0ab53708ad4121f07b48",
+      "source_file": "STONEAGE-QUEST-REQUEST-MESSAGE-FLAGS-20261226.json",
+      "source_stop": "_rand",
+      "source_trace_sha256": "5728684eb8a87f31e1047576af382aa52a2f76e08dac4952ccec91f328c6a766",
+      "target_index": 11,
+      "target_number": 27,
+      "trial_group": "message-flags:giiru/event/giruev2_2:1:inactive"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [
+          [
+            5,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [
+        6
+      ],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "preloaded_input",
+          "slot": 5
+        },
+        {
+          "item": 2414,
+          "origin": "current_step_inserted",
+          "slot": 6
+        }
+      ],
+      "position": [
+        "observations",
+        "6",
+        "controls",
+        "one"
+      ],
+      "post_sha256": "224a35e304c998d91ff922c1c07d9ec7be4d07c4c6b899d50f23019cd94880c7",
+      "relation": "initial_input",
+      "requested": [
+        2414
+      ],
+      "source_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+      "source_stop": "return",
+      "source_trace_sha256": "65a173a50e7b947da6f2b408742ff20b594206b612d5b73304c82ae50e25f936",
+      "target_index": 19,
+      "target_number": 6,
+      "trial_group": "branching:6:one-control"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "prior_step_same_trial",
+          "slot": 5
+        },
+        {
+          "item": 2414,
+          "origin": "prior_step_same_trial",
+          "slot": 6
+        }
+      ],
+      "position": [
+        "observations",
+        "6",
+        "held"
+      ],
+      "post_sha256": "224a35e304c998d91ff922c1c07d9ec7be4d07c4c6b899d50f23019cd94880c7",
+      "relation": "same_trial_after_grant",
+      "requested": [],
+      "source_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+      "source_stop": "return",
+      "source_trace_sha256": "e8dabd316b7260a3e948eccb5fa97ecf8368bced63581a65ab45f086b05ebf67",
+      "target_index": 19,
+      "target_number": 6,
+      "trial_group": "branching:6:route"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "prior_step_same_trial",
+          "slot": 5
+        },
+        {
+          "item": 2414,
+          "origin": "prior_step_same_trial",
+          "slot": 6
+        }
+      ],
+      "position": [
+        "observations",
+        "6",
+        "offers",
+        "2"
+      ],
+      "post_sha256": "224a35e304c998d91ff922c1c07d9ec7be4d07c4c6b899d50f23019cd94880c7",
+      "relation": "same_trial_after_grant",
+      "requested": [],
+      "source_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+      "source_stop": null,
+      "source_trace_sha256": "488504f9c302b93cbbd41c5a15f4a460a41520b7d3f9572a4179808ab08a6f85",
+      "target_index": 19,
+      "target_number": 6,
+      "trial_group": "branching:6:route"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [
+        5,
+        6
+      ],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "current_step_inserted",
+          "slot": 5
+        },
+        {
+          "item": 2414,
+          "origin": "current_step_inserted",
+          "slot": 6
+        }
+      ],
+      "position": [
+        "observations",
+        "6",
+        "route",
+        1
+      ],
+      "post_sha256": "224a35e304c998d91ff922c1c07d9ec7be4d07c4c6b899d50f23019cd94880c7",
+      "relation": "current_contact",
+      "requested": [
+        2414,
+        2414
+      ],
+      "source_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+      "source_stop": "return",
+      "source_trace_sha256": "1fc7b5273b9f5ba576256d96ee63affbeededf82bf5d54f9e1bc2c425ef1afdf",
+      "target_index": 19,
+      "target_number": 6,
+      "trial_group": "branching:6:route"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [
+        5,
+        6
+      ],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "current_step_inserted",
+          "slot": 5
+        },
+        {
+          "item": 2414,
+          "origin": "current_step_inserted",
+          "slot": 6
+        }
+      ],
+      "position": [
+        "observations",
+        "cross",
+        "1-6",
+        "rows",
+        1
+      ],
+      "post_sha256": "224a35e304c998d91ff922c1c07d9ec7be4d07c4c6b899d50f23019cd94880c7",
+      "relation": "current_contact",
+      "requested": [
+        2414,
+        2414
+      ],
+      "source_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+      "source_stop": "return",
+      "source_trace_sha256": "1fc7b5273b9f5ba576256d96ee63affbeededf82bf5d54f9e1bc2c425ef1afdf",
+      "target_index": 19,
+      "target_number": 6,
+      "trial_group": "branching:cross:1-6"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [
+        5,
+        6
+      ],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "current_step_inserted",
+          "slot": 5
+        },
+        {
+          "item": 2414,
+          "origin": "current_step_inserted",
+          "slot": 6
+        }
+      ],
+      "position": [
+        "observations",
+        "cross",
+        "2-6",
+        "rows",
+        1
+      ],
+      "post_sha256": "224a35e304c998d91ff922c1c07d9ec7be4d07c4c6b899d50f23019cd94880c7",
+      "relation": "current_contact",
+      "requested": [
+        2414,
+        2414
+      ],
+      "source_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+      "source_stop": "return",
+      "source_trace_sha256": "1fc7b5273b9f5ba576256d96ee63affbeededf82bf5d54f9e1bc2c425ef1afdf",
+      "target_index": 19,
+      "target_number": 6,
+      "trial_group": "branching:cross:2-6"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [
+          [
+            5,
+            2414
+          ],
+          [
+            6,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "preloaded_input",
+          "slot": 5
+        },
+        {
+          "item": 2414,
+          "origin": "preloaded_input",
+          "slot": 6
+        }
+      ],
+      "position": [
+        "observations",
+        40
+      ],
+      "post_sha256": "224a35e304c998d91ff922c1c07d9ec7be4d07c4c6b899d50f23019cd94880c7",
+      "relation": "initial_input",
+      "requested": [],
+      "source_blob": "ea586b9f69cf4b0ec20c0ab53708ad4121f07b48",
+      "source_file": "STONEAGE-QUEST-REQUEST-MESSAGE-FLAGS-20261226.json",
+      "source_stop": "return",
+      "source_trace_sha256": "dba2ab7f91426124b46b3057e5046c6f8dcbe6845f30579fc826d153df6fa61e",
+      "target_index": 19,
+      "target_number": 6,
+      "trial_group": "message-flags:jaruga/event/event06_2:1:base"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before": [
+        [
+          [
+            5,
+            2414
+          ]
+        ],
+        [
+          6
+        ],
+        [],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [
+        {
+          "item": 2414,
+          "origin": "preloaded_input",
+          "slot": 5
+        }
+      ],
+      "position": [
+        "observations",
+        "6",
+        "offers",
+        "1"
+      ],
+      "post_sha256": "89d5d3f03a7212a44122811fcaa81709fcad067bfeb525068e56344983b6c189",
+      "relation": "initial_input",
+      "requested": [],
+      "source_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+      "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+      "source_stop": null,
+      "source_trace_sha256": "6669eda3d1af0b7ba630191a0f74fe7b878f8330e9762c51652aed79ec25ca42",
+      "target_index": 20,
+      "target_number": 6,
+      "trial_group": "branching:6:offer-one"
+    },
+    {
+      "after": [
+        [
+          [
+            5,
+            2488
+          ]
+        ],
+        [
+          21
+        ],
+        [
+          20
+        ],
+        1,
+        20
+      ],
+      "before": [
+        [
+          [
+            5,
+            2488
+          ]
+        ],
+        [
+          21
+        ],
+        [
+          20
+        ],
+        1,
+        20
+      ],
+      "before_reconstructed": true,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [
+        {
+          "item": 2488,
+          "origin": "preloaded_input",
+          "slot": 5
+        }
+      ],
+      "position": [
+        "observations",
+        59
+      ],
+      "post_sha256": "1680fe20732292ca87bef7c502543d5f579c6d9ba5a1c2b26c1a3c808d9cc6dc",
+      "relation": "initial_input",
+      "requested": [],
+      "source_blob": "ea586b9f69cf4b0ec20c0ab53708ad4121f07b48",
+      "source_file": "STONEAGE-QUEST-REQUEST-MESSAGE-FLAGS-20261226.json",
+      "source_stop": "return",
+      "source_trace_sha256": "722f1e4c32a93153c0085249c71df456843100895bac69c982e672393557f30e",
+      "target_index": 32,
+      "target_number": 21,
+      "trial_group": "message-flags:jaruga/event/event20_4:3:base"
+    },
+    {
+      "after": [
+        [],
+        [],
+        [],
+        30,
+        20
+      ],
+      "before": null,
+      "before_reconstructed": false,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [],
+      "position": [
+        "observations",
+        "controls",
+        "without_4"
+      ],
+      "post_sha256": "84f23cc284893d634e2c0ca0fcabf1fd8abefb66858fa208c485a2548ed63e4b",
+      "relation": "empty_inventory_state_only",
+      "requested": [],
+      "source_blob": "5c9511ce1e9d27ca9836ec6cd88c8d06c08ad514",
+      "source_file": "STONEAGE-QUEST-REQUEST-QUARTET-20261226.json",
+      "source_stop": "_rand",
+      "source_trace_sha256": "5245734e73e55e7f3de6ebdc70081388eceb5fdafa7837faa002fd24991ba777",
+      "target_index": 42,
+      "target_number": 4,
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-QUARTET-20261226.json:[\"observations\",\"controls\",\"without_4\"]"
+    },
+    {
+      "after": [
+        [],
+        [],
+        [],
+        30,
+        20
+      ],
+      "before": null,
+      "before_reconstructed": false,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [],
+      "position": [
+        "observation",
+        "origin",
+        "results",
+        "23",
+        "controls",
+        "level-30"
+      ],
+      "post_sha256": "84f23cc284893d634e2c0ca0fcabf1fd8abefb66858fa208c485a2548ed63e4b",
+      "relation": "empty_inventory_state_only",
+      "requested": [],
+      "source_blob": "ee9f25a6b51924f2cfa2bdb36c1b4f97f4a421f8",
+      "source_file": "STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json",
+      "source_stop": "_rand",
+      "source_trace_sha256": "5245734e73e55e7f3de6ebdc70081388eceb5fdafa7837faa002fd24991ba777",
+      "target_index": 42,
+      "target_number": 4,
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json:[\"observation\",\"origin\",\"results\",\"23\",\"controls\",\"level-30\"]"
+    },
+    {
+      "after": [
+        [],
+        [],
+        [],
+        30,
+        20
+      ],
+      "before": null,
+      "before_reconstructed": false,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [],
+      "position": [
+        "observation",
+        "origin",
+        "results",
+        "24",
+        "controls",
+        "level-30"
+      ],
+      "post_sha256": "84f23cc284893d634e2c0ca0fcabf1fd8abefb66858fa208c485a2548ed63e4b",
+      "relation": "empty_inventory_state_only",
+      "requested": [],
+      "source_blob": "ee9f25a6b51924f2cfa2bdb36c1b4f97f4a421f8",
+      "source_file": "STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json",
+      "source_stop": "_rand",
+      "source_trace_sha256": "5245734e73e55e7f3de6ebdc70081388eceb5fdafa7837faa002fd24991ba777",
+      "target_index": 42,
+      "target_number": 4,
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json:[\"observation\",\"origin\",\"results\",\"24\",\"controls\",\"level-30\"]"
+    },
+    {
+      "after": [
+        [],
+        [],
+        [],
+        30,
+        20
+      ],
+      "before": null,
+      "before_reconstructed": false,
+      "cleared": [],
+      "inserted": [],
+      "item_origins": [],
+      "position": [
+        "observations",
+        "controls",
+        "low"
+      ],
+      "post_sha256": "84f23cc284893d634e2c0ca0fcabf1fd8abefb66858fa208c485a2548ed63e4b",
+      "relation": "empty_inventory_state_only",
+      "requested": [],
+      "source_blob": "356cfa17054080caef965d93bc0dc8ca633c349e",
+      "source_file": "STONEAGE-QUEST-REQUEST-STATIONS-20261226.json",
+      "source_stop": "_rand",
+      "source_trace_sha256": "5245734e73e55e7f3de6ebdc70081388eceb5fdafa7837faa002fd24991ba777",
+      "target_index": 42,
+      "target_number": 4,
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-STATIONS-20261226.json:[\"observations\",\"controls\",\"low\"]"
+    }
+  ],
+  "sources": {
+    "branching_blob": "121965f3fd5809768e6d864d2a801220d6ecf303",
+    "message_flags_blob": "ea586b9f69cf4b0ec20c0ab53708ad4121f07b48",
+    "terminal_post_origins_sha256": "05c5107dd2604ca7ba4b834aec9c0f514c40fb24e8c6bfcbd45cab46e41baa9e"
+  },
+  "summary": {
+    "direct_target_replies": 0,
+    "empty_inventory_state_matches": 4,
+    "item_origins": {
+      "current_step_inserted": 7,
+      "preloaded_input": 6,
+      "prior_step_same_trial": 4
+    },
+    "item_slot_occurrences": 17,
+    "matched_terminal_inputs": 5,
+    "multi_position_trial_groups": 1,
+    "positions_in_multi_position_trial_groups": 3,
+    "source_positions_with_current_step_insertions": 4,
+    "source_positions_with_preloaded_items": 5,
+    "source_positions_with_prior_step_items": 2,
+    "target_post_match_links": 14,
+    "terminal_inputs": 12,
+    "trial_groups": 12,
+    "unclassified_item_slots": 0,
+    "unique_source_positions": 14
+  },
+  "target_item_origin_counts": {
+    "11": {
+      "preloaded_input": 1
+    },
+    "19": {
+      "current_step_inserted": 7,
+      "preloaded_input": 3,
+      "prior_step_same_trial": 4
+    },
+    "20": {
+      "preloaded_input": 1
+    },
+    "32": {
+      "preloaded_input": 1
+    },
+    "42": {}
+  },
+  "trial_groups": [
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            "6",
+            "offers",
+            "1"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+          "target_index": 20
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        20
+      ],
+      "trial_group": "branching:6:offer-one"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            "6",
+            "controls",
+            "one"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+          "target_index": 19
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        19
+      ],
+      "trial_group": "branching:6:one-control"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            "6",
+            "held"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+          "target_index": 19
+        },
+        {
+          "position": [
+            "observations",
+            "6",
+            "offers",
+            "2"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+          "target_index": 19
+        },
+        {
+          "position": [
+            "observations",
+            "6",
+            "route",
+            1
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+          "target_index": 19
+        }
+      ],
+      "source_positions": 3,
+      "target_indices": [
+        19
+      ],
+      "trial_group": "branching:6:route"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            "cross",
+            "1-6",
+            "rows",
+            1
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+          "target_index": 19
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        19
+      ],
+      "trial_group": "branching:cross:1-6"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            "cross",
+            "2-6",
+            "rows",
+            1
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json",
+          "target_index": 19
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        19
+      ],
+      "trial_group": "branching:cross:2-6"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            "controls",
+            "without_4"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-QUARTET-20261226.json",
+          "target_index": 42
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        42
+      ],
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-QUARTET-20261226.json:[\"observations\",\"controls\",\"without_4\"]"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observation",
+            "origin",
+            "results",
+            "23",
+            "controls",
+            "level-30"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json",
+          "target_index": 42
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        42
+      ],
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json:[\"observation\",\"origin\",\"results\",\"23\",\"controls\",\"level-30\"]"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observation",
+            "origin",
+            "results",
+            "24",
+            "controls",
+            "level-30"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json",
+          "target_index": 42
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        42
+      ],
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json:[\"observation\",\"origin\",\"results\",\"24\",\"controls\",\"level-30\"]"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            "controls",
+            "low"
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-STATIONS-20261226.json",
+          "target_index": 42
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        42
+      ],
+      "trial_group": "empty-control:STONEAGE-QUEST-REQUEST-STATIONS-20261226.json:[\"observations\",\"controls\",\"low\"]"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            32
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-MESSAGE-FLAGS-20261226.json",
+          "target_index": 11
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        11
+      ],
+      "trial_group": "message-flags:giiru/event/giruev2_2:1:inactive"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            40
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-MESSAGE-FLAGS-20261226.json",
+          "target_index": 19
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        19
+      ],
+      "trial_group": "message-flags:jaruga/event/event06_2:1:base"
+    },
+    {
+      "positions": [
+        {
+          "position": [
+            "observations",
+            59
+          ],
+          "source_file": "STONEAGE-QUEST-REQUEST-MESSAGE-FLAGS-20261226.json",
+          "target_index": 32
+        }
+      ],
+      "source_positions": 1,
+      "target_indices": [
+        32
+      ],
+      "trial_group": "message-flags:jaruga/event/event20_4:3:base"
+    }
+  ]
+}
