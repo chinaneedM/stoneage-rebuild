@@ -51,6 +51,30 @@ class DivergentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             d._package(rows, self.doc["sources"])
 
+    def test_each_contact_requires_the_recorded_group_and_replies(self):
+        for name, rows in self.rows.items():
+            for i, row in enumerate(rows):
+                for key in ("selected", "headers", "replies", "stop", "decline", "requested"):
+                    with self.subTest(case=name, index=i, field=key):
+                        self.assert_bad_change(name, i, **{key: None})
+        for change in (dict(replies=[8, 1]), dict(headers=[[12, 234], [1, 430]]),
+                       dict(selected=[[True, 2]]*3), dict(selected=[[1, 2], [1, 2], [1, 1]])):
+            self.assert_bad_change("from39", 1, **change)
+        self.assert_bad_change("via_aux", 1, selected=[[1, 1]]*3)
+        self.assert_bad_change("items1-2767", 0, replies=[4, True])
+        self.assert_bad_change("initial", 6, replies=[4, True])
+        self.assert_bad_change("initial", 6, post=self.rows["initial"][5]["post"])
+        self.assert_bad_change("end_insert", 0, requested=[2769])
+        self.assert_bad_change("swap_factory", 0, requested=[2770])
+
+    def test_unselected_stops_are_distinct_from_a_silent_return(self):
+        for case in ("low27", "missing20"):
+            self.assert_bad_change(case, 0, stop="return")
+            self.assert_bad_change(case, 0, selected=[[3, 1]])
+        self.assert_bad_change("without_22", 0, stop="_rand")
+        self.assert_bad_change("from39", 2, stop="_rand")
+        self.assert_bad_change("finish27", 0, replies=[4, 1, 32])
+
     def test_no_trailing_or_duplicate_slots(self):
         for case, index in (("initial", 2), ("initial", 5), ("later", 1)):
             with self.subTest(case=case, index=index):

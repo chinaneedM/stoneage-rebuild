@@ -15,7 +15,7 @@ from tools.stoneage_quest_request_delivery_evidence import Step
 from tools.stoneage_quest_request_probe import Start, digest
 from tools.stoneage_quest_request_relay import serialize
 
-CONTROLLED = ((23, 25), (24, 26))
+CONTROLLED = garuna.CONTROLLED
 
 
 def _window(a, b, i, after, fault=None):
@@ -116,8 +116,7 @@ def _bind(obs):
         if (a, b) not in CONTROLLED:
             continue
         rows = obs["controls"][str(b)]
-        cases = tuple(garuna._controls(a, b))
-        require(type(rows) is dict and set(rows) == {k for k, *_ in cases}, "Garuna control identities")
+        cases = garuna._expect_controls(a, b, rows)
         for key, site, before, fault in cases:
             if key == "abandon":
                 abandoned.append((name, 3, _abandon(a, b, plan, site, before, rows[key])))

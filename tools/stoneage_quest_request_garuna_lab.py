@@ -10,7 +10,7 @@ from tools import stoneage_quest_request_garuna as events
 from tools import stoneage_quest_request_garuna_walk as route
 from tools import stoneage_quest_request_garuna_shops as shops
 from tools import stoneage_quest_request_sequence_lab as seq
-from tools.stoneage_quest_request_checkpoint import save_verified
+from tools.stoneage_quest_request_checkpoint import CheckpointGuard
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_save import encode_local_runtime_save as encode
 from tools.stoneage_quest_courier_runtime import clone_transaction_state
@@ -150,6 +150,7 @@ class _Trial:
         self.images = _images(self.profile, plan, self.paths, self.hometowns.get(name, 1),
                               gold=self.initial_gold)
         self._last = self.images[0]
+        self._guard = CheckpointGuard(self._last)
         self._dir = TemporaryDirectory(prefix="quest-" + self.family + "-")
         try:
             self.store = LocalFilesystemPersistenceStore(Path(self._dir.name))
@@ -168,31 +169,38 @@ class _Trial:
         self._dir.cleanup()
 
     def reload(self):
+        payload = self._guard.read(self.store, SLOT)
         self.pending = None
-        payload = self.store.load(SLOT)
-        require(payload == self._last, "stale or foreign save")
-        self.snapshot = seq._decode(self.profile, payload)
-        self.index = self.images.index(payload)
+        require(payload in self.images, "stale or foreign save")
+        snapshot = seq._decode(self.profile, payload)
+        self._guard.confirm(payload)
+        self._last, self.snapshot = payload, snapshot
+        self._index = self.images.index(payload)
+
+    @property
+    def index(self):
+        return self._index
 
     @property
     def next(self):
         return self.steps[self.index] if self.index < len(self.steps) else None
 
     def clean(self):
-        return self.images[self.index] == encode(self.snapshot) == self._last == self.store.load(SLOT)
+        return (self._guard.matches(self._last) and
+                self.images[self.index] == encode(self.snapshot) == self._last == self._guard.read(self.store, SLOT))
 
     def _publish(self, draft):
         payload = encode(draft)
-        if not self.clean() or payload != self.images[self.index+1]:
+        if self.next is None or not self.clean() or payload != self.images[self.index+1]:
             return False
         restored = seq._decode(self.profile, payload)
         try:
-            save_verified(self.store, SLOT, payload)
+            self._guard.publish(self.store, SLOT, self._last, payload)
         except OSError:
-            require(self.clean(), "partial write")
-            return False
+            self.reload()
+            return self._last == payload
         self._last, self.snapshot = payload, restored
-        self.index += 1
+        self._index += 1
         return True
 
     def travel(self, *ticket):

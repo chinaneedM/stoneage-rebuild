@@ -175,21 +175,82 @@ def _delta(before, row, fault=None):
     return after
 
 
+def _contacts():
+    """Recorded choices, in original receipt order. The site alone does not identify a window."""
+    def offer(i, item=None, group=1):
+        return "accept", i, group, item
+
+    def request(i, item=None):
+        return "request", i, 1, item
+
+    def notice(i):
+        return "notice", i, 1, None
+
+    stopped = ("unselected", -1, -1, None)
+    ask27 = ("paged_request", 3, 1, None)
+    end27 = ("paged_accept", 1, 1, 2527)
+    swap = offer(1, 2769, 2)
+    finish = offer(0, 2770)
+    return {
+        "initial": (offer(2, 2486), request(1), offer(0, 2487), offer(0), request(2), offer(1)),
+        "later": (offer(0, 2488), offer(0), offer(0, 2489)),
+        "without_22": (("silent", 3, 1, None),),
+        "missing20": (stopped,), "low27": (stopped,),
+        "request27": (ask27, request(5, 2536)), "zero27": (ask27, request(5, 2536)),
+        "exchange27": (ask27, offer(3, 2535)), "exchange_both": (ask27, offer(3, 2535)),
+        "finish27": (end27,), "finish_active": (end27,),
+        "from39": (request(0), swap, finish), "from40": (request(1), swap, finish),
+        "from42": (request(2), swap, finish), "priority": (request(0),), "priority40": (request(1),),
+        "missing4": (notice(4),), "low46": (notice(4),), "only4": (notice(4),),
+        "items1-2767": (swap,), "items1-2768": (swap,), "items2-2767": (offer(1, 2769),),
+        "items1-2769": (notice(2),), "via_aux": (offer(1, 2768), swap),
+        "end_factory": (finish,), "end_insert": (finish,),
+        "swap_factory": (offer(1, 2769),), "swap_insert": (offer(1, 2769),),
+    }
+
+
+def _check_window(row, contact):
+    from tools.stoneage_quest_request_delivery_evidence import _same
+
+    kind, ordinal, group, item = contact
+    sel = [ordinal, group]
+    selected, headers, replies = {
+        "unselected": ([sel], [], []),
+        "silent": ([sel], [], []),
+        "notice": ([sel, None], [[4, 231]], [4]),
+        "accept": ([sel]*3, [[12, 235], [1, 430]], [4, 1]),
+        "request": ([sel, sel, None], [[12, 234], [1, 231]], [4, 1]),
+        "paged_accept": ([sel]*4, [[12, 235], [32, 430], [1, 430]], [4, 32, 1]),
+        "paged_request": ([sel, None, sel, None], [[32, 234], [12, 234], [1, 231]], [32, 4, 1]),
+    }[kind]
+    expected = dict(selected=selected, headers=headers, replies=replies, decline=False,
+                    stop="_rand" if kind == "unselected" else "return",
+                    requested=[] if item is None else [item])
+    require(type(row) is dict and set(row) == set(expected) | {"changes", "cleared", "inserted", "post"}
+            and all(_same(row[k], v) for k, v in expected.items()), "changed contact or confirmation")
+
+
 def _package(data, source):
-    require(set(data) == {k for k,*_ in cases()}, "case count")
+    from tools.stoneage_quest_request_delivery_evidence import _same
+
+    contacts = _contacts()
+    require(set(data) == set(contacts) == {k for k,*_ in cases()}, "case count")
     specs = []
     for k,s,order,flag,fault in cases():
         specs.append([k,asdict(s),list(order),flag,fault])
         before = _post(s)
         require(len(data[k]) == len(order) + (k=="initial"), "sequence length")
-        for row in data[k][:len(order)]:
-            require(row["stop"] in ("return", "_rand") and len(row["headers"]) == len(row["replies"]),
-                    "window status")
+        for row, contact in zip(data[k][:len(order)], contacts[k], strict=True):
+            _check_window(row, contact)
             before = _delta(before, row, fault)
+    # These rows can be compared but not spliced into one history.
+    require(_same(data["via_aux"][1], data["items1-2768"][0])
+            and _same(data["from39"][0]["post"], _post(next(s for k, s, *_ in cases() if k == "via_aux"))),
+            "changed auxiliary input")
     early, late = data["initial"], data["later"]
     require([r["post"][0] for r in early[:-1]] == [[[5,2486]],[],[[5,2487]],[[5,2487]],[],[]]
             and early[-2]["post"] == [[],[21],[20],1,20]
-            and early[-1] == dict(stop=stops.RANDOM, headers=[[0,12,235],[0,1,430]], replies=[4,1], calls=[])
+            and _same(early[-1], dict(stop=stops.RANDOM, headers=[[0,12,235],[0,1,430]], replies=[4,1], calls=[]))
             and not data["without_22"][0]["changes"]
             and late[-1]["post"] == [[[5,2489]],[],[20,21,22],1,20], "20/21 phases")
     require(data["zero27"] == data["request27"] and data["request27"][1]["post"] == [[[5,2536]],[27],[],30,20]

@@ -28,6 +28,7 @@ PATHS = {n: f"giiru/event/garunaev{n}" for n in range(1, 7)}
 CREATE = PATHS[1] + ".create"
 PAIRS = {23: (2, 3), 24: (5, 6), 25: (1, 1), 26: (4, 4)}
 CASES = tuple((a, b) for a in (23, 24) for b in (25, 26))
+CONTROLLED = ((23, 25), (24, 26))
 
 
 class GarunaProbe(OriginProbe):
@@ -98,7 +99,7 @@ def _variants(probe, scripts, a, b):
 def _measure(raw, scripts):
     probe = GarunaProbe(raw, symbols(raw))
     routes = {f"{a}-{b}": _observe(probe, scripts, a, b) for a, b in CASES}
-    controls = {str(b): _variants(probe, scripts, a, b) for a, b in ((23, 25), (24, 26))}
+    controls = {str(b): _variants(probe, scripts, a, b) for a, b in CONTROLLED}
     probe.sentinel_result = 0
     # Vary only the controlled setter result. No negative flag is stored in either run.
     contrasts = {}
@@ -183,35 +184,81 @@ def _expect_route(a, b, rows):
         require(serialize(row) == serialize(expected), "different confirmation, flag or slot")
 
 
-def _expect_controls(a, b, controls):
-    cases = tuple(_controls(a, b))
-    require(set(controls) == {r[0] for r in cases}, "control coverage")
-    for key, _, start, fault in cases:
-        row = controls[key]
-        post = _post(start)
-        if fault is not None:
-            i = int(key[0])
-            ops = ([["remove"]] if i else []) + [["create"]] + ([["insert"]] if fault == "insert" else [])
-            if i:
-                post[0].pop()
-            if i == 2:
-                ops += [["clear", b], ["finish", b]]
-                post[1:3] = [[], [a, b]]
-            require(row["requested"] == [states(a, b)[3+i].ids[-1]] and not row["inserted"]
-                    and row["cleared"] == ([6] if i else [])
-                    and row["changes"] == [[2 if i == 2 else 1, ops]], "unobserved failure")
-        elif key == "no_2414":
-            post[0] = [[5, states(a, b)[3].ids[-1]]]
-            post[1] = [b]
-            require(row["selected"][0] == [8, a-22] and row["inserted"] == [5], "alternate input")
-        elif key == "abandon":
-            post[1], post[4] = [], 19
-            require(row["headers"][0] == [12, 232] and row["changes"] == [[1, [["clear", b], ["field17", 19]]]],
-                    "unmeasured abandonment")
+def _control_row(a, b, key):
+    """Decode the independent input, its exact pages and any physical changes."""
+    _, first_site, issuer, exchange, _ = sequence(a, b)
+    initial, active, done, taken, swapped, finished = states(a, b)
+    # The caller can visit either site after completion. A similar notice at
+    # a wrong site or on a prior task is not an observation of that revisit.
+    notices = {
+        "wrong_site": (9 - first_site, active, 10 if a == 23 else 8),
+        "repeat_first": (first_site, done, 6 if a == 23 else 8),
+        "repeat_last": (issuer, finished, 9),
+        "other_last": (exchange, finished, 5),
+    }
+    selected = [8, a-22]
+    fault = None
+    row = dict(selected=[selected, selected, None], headers=[[12, 234], [1, 231]],
+               replies=[4, 1], decline=False, stop="return", changes=[], cleared=[],
+               requested=[], inserted=[])
+    if key in notices:
+        owner, start, ordinal = notices[key]
+        row.update(selected=[[ordinal, 1], None], headers=[[4, 231]], replies=[4])
+    elif key == "no_prior":
+        owner, start = issuer, initial
+        row.update(selected=[[-1, -1]], headers=[], replies=[], stop="_rand")
+    elif key == "full":
+        owner, start = issuer, Start((2414,) + (2479,) * 14, end=(a,), level=31)
+    elif key == "no_2414":
+        owner, start = issuer, Start(end=(a,), level=31)
+        item = taken.ids[-1]
+        row.update(requested=[item], inserted=[5], changes=[[1, [["create"], ["insert"], ["take", b]]]],
+                   post=[[[5, item]], [b], [a], 31, 20])
+    elif key == "abandon":
+        owner, start = issuer, taken
+        row.update(headers=[[12, 232], [1, 231]], changes=[[1, [["clear", b], ["field17", 19]]]])
+        row["post"] = _post(start)
+        row["post"][1], row["post"][4] = [], 19
+    else:
+        index, _, fault = key.partition("_")
+        require(index in ("0", "1", "2") and fault in ("factory", "insert"), "unknown failure case")
+        i = int(index)
+        owner, start = (issuer, exchange, issuer)[i], (done, taken, swapped)[i]
+        # Failed creation has no insert call. An insert call on the other
+        # failure branch does not supply a slot. The debit is still observed.
+        ops = ([["remove"]] if i else []) + [["create"]] + ([["insert"]] if fault == "insert" else [])
+        row["post"] = _post(start)
+        row["requested"] = [(taken, swapped, finished)[i].ids[-1]]
+        if i:
+            row["cleared"] = [6]
+            row["post"][0].pop()
+        if i == 2:
+            ops += [["clear", b], ["finish", b]]
+            row.update(headers=[[12, 235], [1, 430]], selected=[[6, 1]] * 3)
+            row["post"][1:3] = [[], [a, b]]
         else:
-            require(not any(row[k] for k in ("changes", "cleared", "requested", "inserted"))
-                    and row["stop"] == ("_rand" if key == "no_prior" else "return"), "control side effect")
-        require(serialize(row["post"]) == serialize(post), "control state mismatch")
+            row.update(headers=[[12, 234]], replies=[4], selected=[selected if not i else [3, 1]] * 2)
+        row["changes"] = [[2 if i == 2 else 1, ops]]
+    if "post" not in row:
+        row["post"] = _post(start)
+    return owner, start, fault, row
+
+
+def _expect_controls(a, b, controls):
+    # Import here because the branch evidence helpers also depend on _post.
+    from tools.stoneage_quest_request_delivery_evidence import _same
+
+    require(type(a) is type(b) is int and (a, b) in CONTROLLED, "unmeasured control pair")
+    cases = tuple(_controls(a, b))
+    require(type(controls) is dict and all(type(k) is str for k in controls)
+            and len(cases) == len(controls) == 14
+            and set(controls) == {r[0] for r in cases}, "control coverage")
+    for key, site, start, fault in cases:
+        owner, actor, failure, expected = _control_row(a, b, key)
+        require(type(start) is Start and type(start.ids) is type(start.now) is type(start.end) is tuple
+                and _same([site, _post(start), fault], [owner, _post(actor), failure]), "wrong control fixture")
+        require(_same(controls[key], expected), f"different control {b}/{key}")
+    return cases
 
 
 def _package(scope, obs):
@@ -225,9 +272,9 @@ def _package(scope, obs):
         _expect_route(a, b, rows)
         require(obs["sentinel_zero"][tag] == digest(rows[-2:]), "setter return affected result")
     controls = []
-    for a, b in ((23, 25), (24, 26)):
-        _expect_controls(a, b, obs["controls"][str(b)])
-        controls.extend([key, i, asdict(start), fault] for key, i, start, fault in _controls(a, b))
+    for a, b in CONTROLLED:
+        cases = _expect_controls(a, b, obs["controls"][str(b)])
+        controls.extend([key, i, asdict(start), fault] for key, i, start, fault in cases)
     return dict(schema="stoneage.quest.request-garuna.r1", carrier_sha256=CARRIER, source_sha256=digest(scope),
                 start=asdict(ENTRY), controlled_balance=99, controls_sha256=digest(controls), observations=obs,
                 limits=dict(travel=False, player_write=False, live_actors=False, level_earned=False,

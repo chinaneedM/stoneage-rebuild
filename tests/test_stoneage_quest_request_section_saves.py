@@ -78,6 +78,108 @@ class SectionSaveBoundaries(unittest.TestCase):
             self.assertEqual(t.apply(row), "service")
             self.assertEqual(t.state, lab.Start(now=(21,), end=(20,)))
 
+    def test_lost_acknowledgement_or_read_never_skips_a_hold(self):
+        for key, hold in (("initial", "unchanged"), ("exchange", "retained"), ("from39", "unverified_input")):
+            for mode in ("lost_ack", "lost_read", "dropped"):
+                with self.subTest(key=key, mode=mode), lab._Trial(key) as t:
+                    change = max(i for i, (_, goal) in enumerate(t.plan) if type(goal) is lab.Start)
+                    for text, _ in t.plan[:change]:
+                        self.assertEqual(t.apply(json.loads(text)), "returned")
+                    old, pos = t.last, t.index
+                    text, goal = t.plan[pos]
+                    original = type(t.store)
+                    load, save = original.load, original.save
+                    writes = []
+
+                    def writing(store, slot, payload):
+                        writes.append(payload)
+                        if mode != "dropped":
+                            save(store, slot, payload)
+                        if mode == "lost_ack":
+                            raise OSError("acknowledgement lost after replace")
+
+                    def reading(store, slot):
+                        if writes and mode == "lost_read":
+                            raise OSError("cannot read back")
+                        return load(store, slot)
+
+                    with patch.object(original, "save", writing), patch.object(original, "load", reading):
+                        if mode == "lost_ack":
+                            self.assertEqual(t.apply(json.loads(text)), "returned")
+                        else:
+                            with self.assertRaisesRegex(ValueError, "unconfirmed"):
+                                t.apply(json.loads(text))
+                            with self.assertRaisesRegex(ValueError, "reload unconfirmed"):
+                                t.apply(json.loads(text))
+                            self.assertEqual((t.index, t.last), (pos, old))
+                    self.assertEqual(len(writes), 1)
+                    t.reopen()
+                    if mode == "dropped":
+                        self.assertEqual((t.index, t.last), (pos, old))
+                        self.assertEqual(t.apply(json.loads(text)), "returned")
+                    t.reload()
+                    self.assertEqual((t.index, t.last, t.state), (pos+1, writes[0], goal))
+                    self.assertEqual(t.apply(json.loads(text)), "unexpected")
+                    self.assertEqual(t.apply(json.loads(t.plan[t.index][0])), hold)
+                    t.reopen()
+                    self.assertEqual((t.index, t.last), (pos+2, writes[0]))
+
+    def test_writing_and_reading_cannot_reenter_the_same_trial(self):
+        with lab._Trial("exchange") as t:
+            row = json.loads(t.plan[0][0])
+            original = type(t.store)
+            load, save = original.load, original.save
+            calls = Counter()
+
+            def nested():
+                with self.assertRaises(ValueError):
+                    t.apply(row)
+                with self.assertRaises(ValueError):
+                    t.reload()
+                with self.assertRaises(ValueError):
+                    t.reopen()
+
+            def writing(store, slot, payload):
+                calls["write"] += 1
+                nested()
+                save(store, slot, payload)
+                nested()
+
+            def reading(store, slot):
+                calls["read"] += 1
+                nested()
+                return load(store, slot)
+
+            with patch.object(original, "save", writing), patch.object(original, "load", reading):
+                self.assertEqual(t.apply(row), "returned")
+            self.assertEqual((calls["write"], t.index), (1, 1))
+            self.assertGreater(calls["read"], 0)
+            self.assertEqual(t.apply(json.loads(t.plan[1][0])), "retained")
+
+    def test_cursor_and_unattempted_positions_cannot_be_substituted(self):
+        with lab._Trial("initial") as t:
+            for key, value in (("index", 4), ("index", True), ("index", -1), ("plan", t.plan[4:])):
+                with self.assertRaises(AttributeError):
+                    setattr(t, key, value)
+            old = t.last
+            first = lab.lab.travel.encode(lab.lab._image(t.name, t.plan[0][1]))
+            t.store.save(lab.lab.SLOT, first)
+            with self.assertRaises(ValueError):
+                t.reopen()
+            t.store.save(lab.lab.SLOT, old)
+            with patch.object(type(t.store), "save", return_value=None), self.assertRaises(ValueError):
+                t.apply(json.loads(t.plan[0][0]))
+            later = lab.lab.travel.encode(lab.lab._image(t.name, t.plan[4][1]))
+            t.store.save(lab.lab.SLOT, later)
+            with self.assertRaises(ValueError):
+                t.reload()
+            t.store.save(lab.lab.SLOT, old)
+            t.reload()
+            self.assertEqual(t.index, 0)
+            t.store.save(lab.lab.SLOT, first)
+            with self.assertRaises(ValueError):
+                t.reload()
+
     def test_no_shared_slot_between_identical_inputs(self):
         with lab._Trial("end_insert") as a, lab._Trial("end_factory") as b:
             self.assertEqual(a.state, b.state)

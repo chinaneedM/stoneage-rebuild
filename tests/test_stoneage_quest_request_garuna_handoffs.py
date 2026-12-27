@@ -105,6 +105,35 @@ class GarunaHandoffs(unittest.TestCase):
             with self.subTest(kind=kind), self.assertRaises(ValueError):
                 qa._bind(obs)
 
+    def test_revisit_and_wrong_site_controls_are_not_extra_route_steps(self):
+        for a, b in qa.CONTROLLED:
+            route = qa.route(f"garuna-{a}-{b}")
+            controls = self.obs["controls"][str(b)]
+            same, other = controls["repeat_last"], controls["other_last"]
+            self.assertEqual(len(route), 5)
+            self.assertEqual(same["post"], qa.garuna._post(route[-1].after))
+            self.assertEqual(same["post"], other["post"])
+            self.assertEqual([r["selected"][0] for r in (same, other)], [[9, 1], [5, 1]])
+            for r in (same, other):
+                self.assertEqual((r["headers"], r["replies"], r["changes"]), ([[4, 231]], [4], []))
+            for key, replacement in (("repeat_last", other), ("other_last", same),
+                                     ("no_2414", dict(controls["no_2414"], requested=[])),
+                                     ("full", dict(controls["full"], replies=[1])),
+                                     ("no_prior", dict(controls["no_prior"], stop="return"))):
+                bad = deepcopy(self.obs)
+                bad["controls"][str(b)][key] = replacement
+                with self.subTest(a=a, b=b, key=key), self.assertRaises(ValueError):
+                    qa._bind(bad)
+        cases = self.obs["controls"]["26"]
+        wrong, repeat = cases["wrong_site"], cases["repeat_first"]
+        self.assertEqual(wrong["selected"], repeat["selected"])
+        self.assertEqual(wrong["post"][1:3], [[24], []])
+        self.assertEqual(repeat["post"][1:3], [[], [24]])
+        bad = deepcopy(self.obs)
+        bad["controls"]["26"]["repeat_first"] = wrong
+        with self.assertRaises(ValueError):
+            qa._bind(bad)
+
     def test_wrong_branch_page_slot_or_control(self):
         for kind in ("prefix", "group", "phase", "position", "abandon", "retained", "fault", "invented",
                      "missing", "wrong_item"):
