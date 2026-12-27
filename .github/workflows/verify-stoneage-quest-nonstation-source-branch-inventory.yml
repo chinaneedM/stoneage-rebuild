@@ -1,0 +1,35 @@
+name: Verify StoneAge non-station quest source branch inventory
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-stoneage-quest-nonstation-source-branch-inventory.yml'
+      - 'tools/stoneage_quest_nonstation_source_branch_inventory.py'
+      - 'tests/test_stoneage_quest_nonstation_source_branch_inventory.py'
+      - 'research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json'
+      - 'research/recovered/item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
+      - name: Verify the 23 remaining source branch targets
+        run: python -m unittest tests.test_stoneage_quest_nonstation_source_branch_inventory -v
+      - name: Print source blocks, NPC bindings, map grids and item crosswalks
+        run: python -m tools.stoneage_quest_nonstation_source_branch_inventory
