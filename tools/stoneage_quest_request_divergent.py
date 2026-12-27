@@ -109,31 +109,67 @@ def _scope(root=None):
     return dict(owners=owners, sections=sections)
 
 
-def _delta(before, row):
+def _checked_ops(row, fault):
+    """These two receipt sets have at most one item request per interaction."""
+    cleared, inserted, requested = row["cleared"], row["inserted"], row["requested"]
+    for slots in (cleared, inserted):
+        require(type(slots) is list and all(type(k) is int and 5 <= k < 20 for k in slots)
+                and len(slots) == len(set(slots)), "invalid physical slots")
+    require(type(requested) is list and all(type(n) is int and n > 0 for n in requested)
+            and fault in (None, "factory", "insert") and len(requested) <= 1
+            and len(requested) == len(inserted) + (fault is not None), "unmatched item request")
+
+    # In these observations the item calls precede any flag writes. An
+    # insertion fault still reaches insert but leaves no physical slot.
+    expected = [["remove"]] * len(cleared)
+    if requested:
+        expected.append(["create"])
+        if fault != "factory":
+            expected.append(["insert"])
+    changes = row["changes"]
+    require(type(changes) is list and len(changes) <= 1, "unexpected change phases")
+    ops = []
+    if changes:
+        require(type(changes[0]) is list and len(changes[0]) == 2, "invalid change record")
+        phase, ops = changes[0]
+        require(type(phase) is int and 0 <= phase < len(row["selected"])
+                and row["selected"][phase] is not None and type(ops) is list and ops
+                and all(s is None for s in row["selected"][phase+1:]),
+                "invalid change phase")
+    require(ops[:len(expected)] == expected, "item calls do not match physical slots")
+    writes = ops[len(expected):]
+    require(all(type(op) is list and len(op) == 2 and type(op[1]) is int for op in writes)
+            and [op[0] for op in writes] in ([], ["take"], ["clear", "finish"],
+                                             ["clear", "finish", "field17"]), "invalid flag writes")
+    if len(writes) >= 2:
+        require(writes[0][1] == writes[1][1], "different cleared and completed flags")
+    return writes
+
+
+def _delta(before, row, fault=None):
+    writes = _checked_ops(row, fault)
     slots, now, end, level, field = before
+    require(all(type(k) is int and 5 <= k < 20 and type(n) is int and n > 0 for k,n in slots),
+            "invalid initial slot")
     inv, active, done = dict(slots), set(now), set(end)
+    require(len(slots) == len(inv), "duplicate initial slot")
     for k in row["cleared"]:
         require(k in inv, "unknown removed slot")
         del inv[k]
-    for k,n in zip(row["inserted"], row["requested"]):
+    for k,n in zip(row["inserted"], row["requested"][:len(row["inserted"])], strict=True):
         require(k == next((x for x in range(5,20) if x not in inv),None), "wrong inserted slot")
         inv[k] = n
-    for _, ops in row["changes"]:
-        for op in ops:
-            if op[0] in ("remove","create","insert"):
-                continue
-            action, n = op
-            if action == "field17":
-                require(n == field + 1, "field delta")
-                field = n
-            elif action == "take":
-                if n != -1:
-                    active.add(n)
-            elif action == "clear":
-                active.discard(n)
-            else:
-                require(action == "finish", "unknown event operation")
-                done.add(n)
+    for action, n in writes:
+        if action == "field17":
+            require(n == field + 1, "field delta")
+            field = n
+        elif action == "take":
+            if n != -1:
+                active.add(n)
+        elif action == "clear":
+            active.discard(n)
+        elif action == "finish":
+            done.add(n)
     after = [[list(t) for t in sorted(inv.items())],sorted(active),sorted(done),level,field]
     require(not active & done and serialize(row["post"]) == serialize(after), "unexplained post state")
     return after
@@ -147,9 +183,9 @@ def _package(data, source):
         before = _post(s)
         require(len(data[k]) == len(order) + (k=="initial"), "sequence length")
         for row in data[k][:len(order)]:
-            require(row["stop"] in ("return", "_rand") and len(row["headers"]) == len(row["replies"])
-                    and (fault is not None) == (len(row["requested"]) > len(row["inserted"])), "window status")
-            before = _delta(before, row)
+            require(row["stop"] in ("return", "_rand") and len(row["headers"]) == len(row["replies"]),
+                    "window status")
+            before = _delta(before, row, fault)
     early, late = data["initial"], data["later"]
     require([r["post"][0] for r in early[:-1]] == [[[5,2486]],[],[[5,2487]],[[5,2487]],[],[]]
             and early[-2]["post"] == [[],[21],[20],1,20]
