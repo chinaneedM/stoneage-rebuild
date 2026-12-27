@@ -2,7 +2,7 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from tools import stoneage_quest_request_ticket_handoff as lab
 
@@ -45,7 +45,7 @@ class TicketHandoffTests(unittest.TestCase):
             other = lab.ISOLATED if route == lab.ORDINARY else lab.ORDINARY
             moves = self.moves[route]
             last = moves[-1]
-            for changed in (moves[:-1], moves[::-1], self.moves[other],
+            for changed in (moves[:-1], moves[::-1], self.moves[other], iter(moves),
                             moves[:-1]+(replace(last, steps=last.steps-1),),
                             moves[:-1]+(replace(last, target=replace(last.target, facing=4)),)):
                 with self.assertRaises(ValueError):
@@ -88,6 +88,83 @@ class TicketHandoffTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     lab._walk(store, name, 3, stand, lab.ORDINARY, self.moves[lab.ORDINARY])
                 self.assertEqual(store.load(lab.SLOT), candidate)
+
+    def test_landing_requires_an_independent_route_even_when_save_matches_input(self):
+        profile = lab._profile(lab.ISOLATED, 3)
+        place = self.moves[lab.ISOLATED][-1].target
+        foreign = self.moves[lab.ORDINARY][-1].target
+        row = lab._select(self.paid, 3)
+        for change in (dict(proof=foreign.proof), dict(proof=""), dict(site=987), dict(site=False),
+                       dict(site=0.0), dict(facing=2.0), dict(position=(10202, 21, 28.0))):
+            with self.subTest(change=change), TemporaryDirectory() as folder:
+                wrong = replace(place, **change)
+                store = lab.seq.LocalFilesystemPersistenceStore(Path(folder))
+                saved = place if "position" in change or "facing" in change else wrong
+                raw = lab.travel.encode(lab._expected(profile, 3, saved, True))
+                store.save(lab.SLOT, raw)
+                with patch.object(lab, "_advance", wraps=lab._advance) as advance, self.assertRaises(ValueError):
+                    lab._landing(store, profile, 3, wrong, row)
+                advance.assert_not_called()
+                self.assertEqual(store.load(lab.SLOT), raw)
+
+    def test_numeric_aliases_in_saved_fields_do_not_match_a_paid_control(self):
+        profile = lab._profile(lab.ISOLATED, 3)
+        place = self.moves[lab.ISOLATED][-1].target
+        row = lab._select(self.paid, 3)
+        raw = lab.travel.encode(lab._expected(profile, 3, place, True))
+        for value in ("true", "1.0"):
+            with self.subTest(value=value), TemporaryDirectory() as folder:
+                store = lab.seq.LocalFilesystemPersistenceStore(Path(folder))
+                other = raw.replace('"level":1,', '"level":'+value+',')
+                self.assertNotEqual(other, raw)
+                store.save(lab.SLOT, other)
+                with self.assertRaisesRegex(ValueError, "changed checkpoint"):
+                    lab._landing(store, profile, 3, place, row)
+                self.assertEqual(store.load(lab.SLOT), other)
+
+    def test_rewound_first_leg_is_not_used_as_the_next_start(self):
+        profile = lab._profile(lab.ISOLATED, 3)
+        origin = lab._origin(lab.ISOLATED, 3)
+        raw = lab.travel.encode(lab._expected(profile, 3, origin, True))
+        advance = lab._advance
+
+        def rewind(*args):
+            fresh = advance(*args)
+            fresh.save(lab.SLOT, raw)
+            return fresh
+
+        with TemporaryDirectory() as folder, patch.object(lab, "_advance", side_effect=rewind) as wrapped:
+            store = lab.seq.LocalFilesystemPersistenceStore(Path(folder))
+            store.save(lab.SLOT, raw)
+            with self.assertRaisesRegex(ValueError, "walk checkpoint"):
+                lab._walk(store, profile, 3, origin, lab.ISOLATED, self.moves[lab.ISOLATED])
+            self.assertEqual(wrapped.call_count, 1)
+            self.assertEqual(store.load(lab.SLOT), raw)
+
+    def test_final_reads_reject_changed_balance_even_with_identical_flags_and_markers(self):
+        profile = lab._profile(lab.ISOLATED, 3)
+        place = self.moves[lab.ISOLATED][-1].target
+        row = lab._select(self.paid, 3)
+
+        def changed_after(operation, amount):
+            def run(*args):
+                fresh = operation(*args)
+                raw = fresh.load(lab.SLOT)
+                changed = raw.replace(f'"gold":{amount},', '"gold":99,')
+                self.assertNotEqual(changed, raw)
+                fresh.save(lab.SLOT, changed)
+                return fresh
+            return run
+
+        with TemporaryDirectory() as folder:
+            store = lab.seq.LocalFilesystemPersistenceStore(Path(folder))
+            store.save(lab.SLOT, lab.travel.encode(lab._expected(profile, 3, place, True)))
+            with patch.object(lab, "_advance", changed_after(lab._advance, lab.paid.PAID)), \
+                    self.assertRaisesRegex(ValueError, "changed checkpoint"):
+                lab._landing(store, profile, 3, place, row)
+        with patch.object(lab, "_walk", changed_after(lab._walk, lab.guard.GOLD)), \
+                self.assertRaisesRegex(ValueError, "changed checkpoint"):
+            lab._exercise(3, self.moves, self.paid)
 
     def test_changed_between_reads_or_bad_projection_cannot_overwrite(self):
         profile = lab._profile(lab.ISOLATED, 3)

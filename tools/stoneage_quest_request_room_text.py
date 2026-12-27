@@ -141,7 +141,7 @@ def _measure(root):
     rows = []
     for label in SAMPLES:
         scans = [probe.run(label, f, look) for f in FLOORS for look in range(8)]
-        require(all(r == scans[0] for r in scans), "room or orientation changes scan class")
+        require(len(set(map(serialize, scans))) == 1, "room or orientation changes scan class")
         rows.append(scans[0])
     return rows
 

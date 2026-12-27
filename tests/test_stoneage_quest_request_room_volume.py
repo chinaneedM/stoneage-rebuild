@@ -55,6 +55,19 @@ class RoomVolumeTests(unittest.TestCase):
         with TemporaryDirectory() as root, self.assertRaises(ValueError):
             volume.report(root)
 
+    def test_reject_boolean_argument_in_a_later_direction(self):
+        def sweep(label, floor, look):
+            rows = [[label, v, *self.rows[label, v]] for v in volume.VALUES]
+            if floor == 4014 and look == 7:
+                rows[1][1] = True
+            return rows
+
+        with patch.object(volume, "checked", return_value=b"fixture"), \
+             patch.object(volume, "symbols", return_value=[]), patch.object(volume, "_Volume") as probe:
+            probe.return_value.sweep.side_effect = sweep
+            with self.assertRaisesRegex(ValueError, "different volume response across rooms or directions"):
+                volume.report("unused")
+
 
 if __name__ == "__main__":
     unittest.main()

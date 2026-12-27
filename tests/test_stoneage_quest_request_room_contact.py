@@ -1,6 +1,7 @@
 from copy import deepcopy
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from tools import stoneage_quest_request_room_contact as c
 
@@ -72,6 +73,19 @@ class RoomContactTests(unittest.TestCase):
             c._check(changed, {})
         with TemporaryDirectory() as path, self.assertRaises((FileNotFoundError, ValueError)):
             c.report(path)
+
+    def test_reject_boolean_reader_in_a_later_sample_of_the_same_radius(self):
+        trial = c.dispatch._trial
+
+        def changed(*args, **kwargs):
+            result = trial(*args, **kwargs)
+            if kwargs["text"] == b"hello" and result[2] == [1]:
+                result[2] = [True]
+            return result
+
+        with patch.object(c.dispatch, "_trial", side_effect=changed), \
+             self.assertRaisesRegex(ValueError, "text outcome changed in same group"):
+            c.report()
 
 
 if __name__ == "__main__":
