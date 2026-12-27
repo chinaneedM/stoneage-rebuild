@@ -259,7 +259,7 @@ def replay(npc_archive: Path):
             bindings = [_private_binding(ref, archive, names, npc, manifest) for ref in refs]
             action_ids = raw_block["item_action_ids"] if raw_block else {}
             raw_action_counts = raw_block["action_counts"] if raw_block else {}
-            catalogue_operations = catalogue_block["source_operations"] if catalogue_block else {}
+            catalogue_operations = ({key: value for key, value in catalogue_block["source_operations"].items() if key in OP_KEYS}\n                                  if catalogue_block else {})
             action_count_comparison = {
                 key: dict(raw=raw_action_counts.get(key, 0), catalogue=catalogue_operations.get(key, 0),
                           equal=raw_action_counts.get(key, 0) == catalogue_operations.get(key, 0))
@@ -343,6 +343,17 @@ def replay(npc_archive: Path):
         npc_create_field_mismatches=sum(
             1 for row in results for b in row["npc_bindings"]
             for matched in b.get("create_field_matches", {}).values() if not matched
+        ),
+        targets_with_action_count_mismatches=sum(
+            not all(value["equal"] for value in row.get("action_count_comparison", {}).values())
+            for row in results
+        ),
+        targets_with_item_reference_mismatches=sum(
+            not all(value["equal"] for value in row.get("item_ref_comparison", {}).values())
+            for row in results
+        ),
+        targets_with_end_set_flag_projection_mismatches=sum(
+            not row.get("end_set_flag_projection_matches", False) for row in results
         ),
         npc_create_dat_crc_errors=sum(
             1 for row in results for b in row["npc_bindings"]
