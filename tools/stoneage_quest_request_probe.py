@@ -163,17 +163,58 @@ def talk(probe, script, bag, work, *, option=4, fault=None, drift=None, decline=
     return dict(phases=phases, cancel=cancelled), bag, work
 
 
-def compact(trace):
+def _field_set(fields):
+    require(type(fields) is list and all(type(v) is int and v >= 0 for v in fields)
+            and fields == sorted(set(fields)), "invalid observed field set")
+    return list(fields)
+
+
+def _page_reads(phase):
+    """Retain observed reads only. An omitted stream is not an empty stream."""
+    fields, flags = phase.get("fields"), phase.get("reads")
+    checks, groups = phase["checks"], phase["returns"].get("ExChangeManEventCheck", [])
+    require(type(checks) is type(groups) is list and len(checks) == len(groups)
+            and all(type(i) is int and i >= 0 for i in checks)
+            and all(type(g) is int and (g == -1 or 1 <= g <= 10) for g in groups),
+            "invalid page checks")
+    require(phase["response"] is None or type(phase["response"]) is int, "invalid page response")
+    if flags is not None:
+        require(type(flags) is list and all(
+            type(r) is list and len(r) == 3 and r[0] in ("now", "end")
+            and type(r[1]) is int and type(r[2]) is int and r[2] in (0, 1) for r in flags),
+            "invalid observed flag reads")
+    # fields records a set of integers per phase. Flag reads are ordered,
+    # with repeats. This trace format has no physical slot-read stream.
+    return dict(response=phase["response"], checks=list(checks), groups=list(groups),
+                fields=None if fields is None else _field_set(fields),
+                flag_reads=None if flags is None else [list(r) for r in flags], slot_reads=None)
+
+
+def compact(trace, *, reads=None):
+    """Project a numeric QA trace. Default to the original receipt format."""
+    require(reads in (None, "fields", "pages"), "unknown read projection")
     phases = trace["phases"]
-    return dict(selected=[_selected(p) for p in phases],
-                headers=[p["header"][1:] for p in phases[:-1]],
-                replies=[p["response"] for p in phases[1:]],
-                decline=bool(trace["cancel"]), stop=phases[-1]["stop"],
-                changes=[[i, p["ops"]] for i, p in enumerate(phases) if p["ops"]],
-                cleared=[i for p in phases for i in p["cleared"]],
-                requested=[i for p in phases for i in p["requested"]],
-                inserted=[i for p in phases for i in p["inserted"]],
-                post=phases[-1]["state"])
+    result = dict(selected=[_selected(p) for p in phases],
+                  headers=[p["header"][1:] for p in phases[:-1]],
+                  replies=[p["response"] for p in phases[1:]],
+                  decline=bool(trace["cancel"]), stop=phases[-1]["stop"],
+                  changes=[[i, p["ops"]] for i, p in enumerate(phases) if p["ops"]],
+                  cleared=[i for p in phases for i in p["cleared"]],
+                  requested=[i for p in phases for i in p["requested"]],
+                  inserted=[i for p in phases for i in p["inserted"]],
+                  post=phases[-1]["state"])
+    if reads == "fields":
+        result["fields"] = [_field_set(p.get("fields")) for p in phases]
+    elif reads == "pages":
+        cancel = trace["cancel"]
+        require(phases[0]["response"] is None and all(type(p["response"]) is int for p in phases[1:]),
+                "missing phase response")
+        require(cancel is None or (cancel["response"] == 8 and cancel["stop"] == "return"
+                and cancel["header"] is None and not any(cancel[k] for k in ("ops", "cleared", "requested", "inserted"))
+                and any(p["header"] and p["header"][1] == 12 for p in phases)), "invalid decline branch")
+        result["read_pages"] = dict(phases=[_page_reads(p) for p in phases],
+                                    cancel=None if cancel is None else _page_reads(cancel))
+    return result
 
 
 @dataclass(frozen=True)

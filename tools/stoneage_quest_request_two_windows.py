@@ -43,8 +43,7 @@ def _measure_site(root, first, fresh):
             require(cancelled["response"] == 8 and cancelled["state"] == before and
                     not any(cancelled[k] for k in ("requested", "cleared", "inserted", "ops")),
                     "decline affected the actor")
-        row = compact(trace)
-        row["fields"] = [phase["fields"] for phase in trace["phases"]]
+        row = compact(trace, reads="fields")
         return row, post, carry
 
     def revisit(bag, fields):

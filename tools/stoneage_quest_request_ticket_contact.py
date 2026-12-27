@@ -56,7 +56,7 @@ def _contact(actor, scripts, row, data):
             for where in (site, win.OTHER[site]):
                 trace, bag, work = task.talk(actor, scripts[win.PATHS[where]], bag, {} if fresh else work,
                                             decline=True)
-                pair.append(dict(task.compact(trace), fields=[p["fields"] for p in trace["phases"]]))
+                pair.append(task.compact(trace, reads="fields"))
             attempts.append(pair)
         require(attempts[0] == attempts[1], "different cleared-work control")
     return dict(birth=row["case"][0], mode=row["mode"], gold=row["gold"], field30=row["field30"],
