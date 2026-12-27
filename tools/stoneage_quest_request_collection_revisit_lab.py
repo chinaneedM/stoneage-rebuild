@@ -37,6 +37,7 @@ class Trial(immediate.guard.Trial):
             self._pending, self._busy = None, False
             self._number = 2
             self._before = self._after = prior._after
+            self._guard = prior._guard
             self._check(self._before)
         except BaseException:
             prior.__exit__(None, None, None)

@@ -6,8 +6,6 @@ interrupted-receipt paths share a measured revisit, never a delayed grant.
 from collections import Counter
 from dataclasses import replace
 from functools import cache
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from types import MappingProxyType
 
 from tools import stoneage_quest_request_collection_offer_guard as guard
@@ -69,25 +67,15 @@ class Trial(guard.Trial):
         self._step = step = _cases()[key]
         self._number = 1 if fault is None else 2
         self._failed_opening = fault is not None
-        self._busy = self._issued = False
+        self._issued = False
         self.profile = self._profile = f"replacement-13-{mask}-{hole}-{fault}"
         self._before = disk._image(self.profile, step.before, step.slots, {})
         self._after = disk._image(self.profile, step.after, step.post_slots,
                                   {k: self._number for k, _ in step.grants})
-        self._temp = TemporaryDirectory(prefix="quest-replacement-13-")
-        try:
-            self._root = Path(self._temp.name)
-            store = disk.LocalFilesystemPersistenceStore(self._root)
-            require(store.load(SLOT) is None, "occupied replacement slot")
-            store.save(SLOT, self._before)
-            self.reopen()
-        except BaseException:
-            self._temp.cleanup()
-            raise
+        self._start("quest-replacement-13-")
 
     def reopen(self):
         before = super().reopen()
-        require(not (self._issued and before), "replacement checkpoint rewound")
         self._issued = not before
         return before
 
@@ -96,7 +84,9 @@ class Trial(guard.Trial):
                 "wrong or busy replacement contact")
         self._check(self._after if self._issued else self._before)
         if self._issued:
-            # No continuation beyond the observed held-item opening.
+            # The second opening either offers the held-item choice or
+            # replaces the failed grant. The retry has no third observation.
+            require(self._number == 1, "no recorded opening after replacement retry")
             return disk._Page(13, 0, (12, 232))
         if self._failed_opening:
             self._failed_opening = False

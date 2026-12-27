@@ -76,6 +76,34 @@ class ChoiceSaveTests(unittest.TestCase):
             with patch.object(Store, "save", interrupted), self.assertRaises(OSError):
                 trial.respond(trial.open(), 13, 4)
             self.assertFalse(trial.reopen())
-            self.assertNotEqual(trial.store.load(SLOT), original)
+            committed = trial.store.load(SLOT)
+            self.assertNotEqual(committed, original)
+            trial.store.save(SLOT, original)
+            with self.assertRaises(ValueError):
+                trial.reopen()
+            with self.assertRaises(ValueError):
+                trial._initial.reopen()
+            self.assertEqual(lab.disk.encode(trial.actor), committed)
             with self.assertRaises(ValueError):
                 trial.open()
+            trial.store.save(SLOT, committed)
+            self.assertFalse(trial.reopen())
+            with self.assertRaises(ValueError):
+                trial.open()
+
+    def test_wrong_site_cannot_authorize_a_later_abandonment_by_reloading(self):
+        with lab.Trial(4, 7, interrupted=False) as peer:
+            peer.respond(peer.open(), 13, 4)
+            abandoned = peer.store.load(SLOT)
+        with lab.Trial(4, 7, interrupted=False) as trial:
+            original = trial.store.load(SLOT)
+            with self.assertRaises(ValueError):
+                trial.respond(trial.open(), 45, 4)
+            trial.store.save(SLOT, abandoned)
+            with self.assertRaises(ValueError):
+                trial.reopen()
+            trial.store.save(SLOT, original)
+            self.assertTrue(trial.reopen())
+            ack = trial.respond(trial.open(), 13, 8)
+            self.assertIsNone(trial.respond(ack, 13, 1))
+            self.assertEqual(trial.store.load(SLOT), original)

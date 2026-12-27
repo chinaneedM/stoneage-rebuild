@@ -13,7 +13,7 @@ from types import MappingProxyType
 from tools import stoneage_quest_request_collection_retry as retry
 from tools import stoneage_quest_request_delivery_restart as disk
 from tools import stoneage_quest_request_quartet_handoffs as binding
-from tools.stoneage_quest_request_checkpoint import save_verified
+from tools.stoneage_quest_request_checkpoint import CheckpointGuard
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_relay import serialize
 
@@ -75,6 +75,7 @@ class Trial:
         self._before = disk._image(self.profile, initial, slots, {})
         self._after = _target(self.profile, initial, slots) if n == 13 else None
         self._pending = None
+        self._guard = CheckpointGuard(self._before)
         self._temp = TemporaryDirectory(prefix="quest-collection-retry-")
         try:
             self._root = Path(self._temp.name)
@@ -97,36 +98,44 @@ class Trial:
     def _current(self):
         require(self._temp is not None and self.store is self._store, "closed or redirected collection")
         raw = self.store.load(SLOT)
-        require(raw is not None and raw in (self._before, self._after), "unknown collection image")
+        self._guard.check(raw)
         return raw == self._before
 
     def reopen(self):
         self._pending = None
         require(self._temp is not None, "closed collection")
-        self.store = self._store = disk.LocalFilesystemPersistenceStore(self._root)
-        return self._current()
+        store = disk.LocalFilesystemPersistenceStore(self._root)
+        raw = store.load(SLOT)
+        require(raw is not None and raw in (self._before, self._after), "unknown collection image")
+        self._guard.confirm(raw)
+        self.store = self._store = store
+        return raw == self._before
 
     def begin(self, fault=None):
         require((fault is None or type(fault) is str and fault in retry.FAULTS)
                 and self._pending is None and self._current(), "unknown or spent collection")
-        self._pending = _Attempt(fault)
-        return self._pending
+        token = _Attempt(fault)
+        self._pending = token, fault
+        return token
 
     def apply(self, token):
-        require(type(token) is _Attempt and token is self._pending, "foreign or spent attempt")
+        require(type(token) is _Attempt and self._pending is not None
+                and token is self._pending[0], "foreign or spent attempt")
+        _, fault = self._pending
         self._pending = None
+        require(token.fault is fault, "changed collection fault")
         require(self._current(), "stale collection")
         if not self._steps:
             return False
-        step = self._steps[retry.FAULTS.index(token.fault)]
+        step = self._steps[retry.FAULTS.index(fault)]
         original = disk.seq._decode(self.profile, self._before)
         draft = disk.encode(disk._stage(original, step, 1))
         require(disk.encode(original) == self._before and self._current(), "changed collection input")
-        if token.fault is not None:
+        if fault is not None:
             require(draft != self._after, "unexpected full reward")
             return False
         require(draft == self._after, "incomplete collection delivery")
-        save_verified(self.store, SLOT, draft)
+        self._guard.publish(self.store, SLOT, self._before, draft)
         return True
 
 

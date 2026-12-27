@@ -90,11 +90,62 @@ class CollectionRetryTests(unittest.TestCase):
             token = left.begin()
             other = right.store.load(lab.SLOT)
             left.store.save(lab.SLOT, other)
+            original = left.store
             with self.assertRaises(ValueError):
                 left.apply(token)
             with self.assertRaises(ValueError):
                 left.reopen()
+            self.assertIs(left.store, original)
             self.assertEqual(left.store.load(lab.SLOT), other)
+
+    def test_verified_reward_rejects_a_replayed_input_before_or_after_reopen(self):
+        for reopened in (False, True):
+            with self.subTest(reopened=reopened), lab.Trial(13, "materials", 7) as trial:
+                before = trial.store.load(lab.SLOT)
+                self.assertTrue(trial.apply(trial.begin()))
+                after = trial.store.load(lab.SLOT)
+                if reopened:
+                    self.assertFalse(trial.reopen())
+                store = trial.store
+                store.save(lab.SLOT, before)
+                with patch.object(Store, "save", side_effect=AssertionError("replayed reward")):
+                    with self.assertRaises(ValueError):
+                        trial.begin()
+                    with self.assertRaises(ValueError):
+                        trial.reopen()
+                    self.assertIs(trial.store, store)
+                    self.assertEqual(store.load(lab.SLOT), before)
+                store.save(lab.SLOT, after)
+                self.assertFalse(trial.reopen())
+                with self.assertRaises(ValueError):
+                    trial.begin()
+
+    def test_known_reward_without_a_write_cannot_replace_the_input(self):
+        with lab.Trial(13, "full", 3) as trial:
+            store = trial.store
+            before = store.load(lab.SLOT)
+            attempt = trial.begin()
+            store.save(lab.SLOT, trial._after)
+            with self.assertRaises(ValueError):
+                trial.reopen()
+            self.assertIs(trial.store, store)
+            store.save(lab.SLOT, before)
+            with self.assertRaises(ValueError):
+                trial.apply(attempt)
+            self.assertTrue(trial.reopen())
+            self.assertTrue(trial.apply(trial.begin()))
+
+    def test_mutated_failure_token_cannot_become_a_success(self):
+        with lab.Trial(13, "materials", 7) as trial:
+            attempt = trial.begin("factory")
+            object.__setattr__(attempt, "fault", None)
+            with patch.object(Store, "save", side_effect=AssertionError("unexpected grant")):
+                with self.assertRaisesRegex(ValueError, "changed collection fault"):
+                    trial.apply(attempt)
+                with self.assertRaises(ValueError):
+                    trial.apply(attempt)
+            self.assertTrue(trial.reopen())
+            self.assertTrue(trial.apply(trial.begin()))
 
     def test_stale_disk_or_missing_reward_during_staging_blocks_commit(self):
         stage = lab.disk._stage
@@ -126,11 +177,18 @@ class CollectionRetryTests(unittest.TestCase):
             with patch("os.replace", side_effect=OSError("interrupted")), self.assertRaises(OSError):
                 trial.apply(trial.begin())
             self.assertFalse(list(trial.store.root.glob("*.tmp")))
+            with self.assertRaises(ValueError):
+                trial.begin()
             self.assertTrue(trial.reopen())
             self.assertEqual(trial.store.load(lab.SLOT), before)
             with patch.object(Store, "save", lost_ack), self.assertRaises(OSError):
                 trial.apply(trial.begin())
             self.assertFalse(trial.reopen())
             self.assertEqual(list(_bag(trial).values()).count((2450, 1)), 1)
+            with self.assertRaises(ValueError):
+                trial.begin()
+            trial.store.save(lab.SLOT, before)
+            with self.assertRaises(ValueError):
+                trial.reopen()
             with self.assertRaises(ValueError):
                 trial.begin()

@@ -68,8 +68,30 @@ class ReplacementTests(unittest.TestCase):
                     expected[11] = (2431, 2)
                     self.assertEqual(_bag(trial), expected)
                     self.assertIsNone(trial.respond(page, 13, 4))
-                    self.assertEqual(trial.open().header, (12, 232))
+                    with self.assertRaisesRegex(ValueError, "no recorded opening"):
+                        trial.open()
+                    self.assertFalse(trial.reopen())
+                    with self.assertRaisesRegex(ValueError, "no recorded opening"):
+                        trial.open()
                     self.assertEqual(_bag(trial), expected)
+
+    def test_failed_first_opening_does_not_authorize_a_prefilled_retry_image(self):
+        with lab.Trial(2, 5, "factory") as trial:
+            old = trial.store.load(SLOT)
+            trial.open()
+            trial.store.save(SLOT, trial._after)
+            with self.assertRaises(ValueError):
+                trial.reopen()
+            self.assertEqual(lab.disk.encode(trial.actor), old)
+            trial.store.save(SLOT, old)
+            self.assertTrue(trial.reopen())
+            receipt = trial.open()
+            self.assertEqual(_bag(trial)[5], (2431, 2))
+            self.assertFalse(trial.reopen())
+            with self.assertRaises(ValueError):
+                trial.respond(receipt, 13, 4)
+            with self.assertRaisesRegex(ValueError, "no recorded opening"):
+                trial.open()
 
     def test_full_bag_never_commits_and_never_gets_an_issued_item(self):
         with lab.Trial(10, 0) as trial:

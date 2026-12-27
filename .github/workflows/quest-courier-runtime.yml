@@ -216,6 +216,7 @@ jobs:
             tests.test_stoneage_quest_request_handoff_reoffers \
             tests.test_stoneage_quest_request_handoff_windows \
             tests.test_stoneage_quest_request_handoff_replies \
+            tests.test_stoneage_quest_request_cancellations \
             tests.test_stoneage_quest_request_quartet_capacity \
             tests.test_stoneage_quest_request_quartet_capacity_lab \
             tests.test_stoneage_quest_request_collection_npc_links \
@@ -552,6 +553,7 @@ jobs:
           python -m tools.stoneage_quest_request_handoff_declines
           python -m tools.stoneage_quest_request_handoff_reoffers
           python -m tools.stoneage_quest_request_handoff_windows
+          python -m tools.stoneage_quest_request_cancellations
           python -m tools.stoneage_quest_request_quartet_capacity
           python -m tools.stoneage_quest_request_quartet_capacity_lab
           python -m tools.stoneage_quest_request_collection_npc_links

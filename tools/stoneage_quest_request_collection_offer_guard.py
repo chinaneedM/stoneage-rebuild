@@ -11,6 +11,7 @@ from types import MappingProxyType
 
 from tools import stoneage_quest_request_collection_reoffer as offers
 from tools.stoneage_quest_exchange_audit import require
+from tools.stoneage_quest_request_checkpoint import CheckpointGuard
 from tools.stoneage_quest_request_relay import serialize
 
 disk = offers.disk
@@ -65,8 +66,12 @@ class Trial:
                 and key in _plans(), "unknown collection offer")
         self.profile, self._number, self._step, self._before, self._after = _plans()[key]
         self._profile = self.profile
+        self._start("quest-collection-offer-")
+
+    def _start(self, prefix):
         self._busy = False
-        self._temp = TemporaryDirectory(prefix="quest-collection-offer-")
+        self._guard = CheckpointGuard(self._before)
+        self._temp = TemporaryDirectory(prefix=prefix)
         try:
             self._root = Path(self._temp.name)
             store = disk.LocalFilesystemPersistenceStore(self._root)
@@ -85,18 +90,26 @@ class Trial:
         self._temp.cleanup()
         self._temp = None
 
-    def reopen(self):
+    def _restore(self):
+        """Resolve an interrupted write before rebinding this live trial."""
         self._pending = None
         require(self._temp is not None and not self._busy, "closed or busy collection offer")
-        self.store = self._store = disk.LocalFilesystemPersistenceStore(self._root)
-        raw = self.store.load(SLOT)
+        store = disk.LocalFilesystemPersistenceStore(self._root)
+        raw = store.load(SLOT)
         require(raw in (self._before, self._after), "unknown collection offer checkpoint")
-        self.actor = self._actor = disk.seq._decode(self._profile, raw)
-        return raw == self._before
+        actor = disk.seq._decode(self._profile, raw)
+        self._guard.confirm(raw)
+        self.store = self._store = store
+        self.actor = self._actor = actor
+        return raw
+
+    def reopen(self):
+        return self._restore() == self._before
 
     def _check(self, raw):
         require(self._temp is not None and self.store is self._store and self.profile == self._profile
                 and self.store.load(SLOT) == raw, "stale collection offer save")
+        self._guard.check(raw)
         try:
             valid = self.actor is self._actor and disk.encode(self.actor) == raw
         except (AttributeError, KeyError, TypeError, ValueError):
@@ -122,8 +135,7 @@ class Trial:
                     "invalid collection offer draft")
             self._check(self._before)
             if draft != self._before:
-                self.store.save(SLOT, draft)
-                require(self.store.load(SLOT) == draft, "missing collection checkpoint")
+                self._guard.publish(self.store, SLOT, self._before, draft)
                 self.actor = self._actor = disk.seq._decode(self._profile, draft)
         finally:
             self._busy = False

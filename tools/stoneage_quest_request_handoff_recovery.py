@@ -91,7 +91,7 @@ def _read(store, plan):
     return positions
 
 
-def _publish(store, plan, i, observation, *, validate=None):
+def _publish(store, plan, i, observation, *, validate=None, guard=None):
     """A fault's own post-state may be accurate but still incomplete."""
     positions = _read(store, plan)
     require(type(i) is int and 0 <= i < len(plan.steps), "invalid handoff index")
@@ -110,7 +110,10 @@ def _publish(store, plan, i, observation, *, validate=None):
     if validate is not None:
         validate()
     require(observation is step and store.load(SLOT) == pre, "changed receipt or stale draft")
-    save_verified(store, SLOT, payload)
+    if guard is None:
+        save_verified(store, SLOT, payload)
+    else:
+        guard.publish(store, SLOT, pre, payload)
     return True
 
 
