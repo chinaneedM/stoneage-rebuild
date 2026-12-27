@@ -23,7 +23,8 @@ class NonstationOpeningCoverageTests(unittest.TestCase):
 
     def test_status_partition_preserves_returns_stops_and_openings(self):
         self.assertEqual(self.summary["nonstation_status_counts"],
-                         {"opening_only": 27, "returned": 23, "service_stop": 7})
+                         {"changed": 3, "inserted": 17, "missing_item": 1,
+                          "opening_only": 27, "service_stop": 7, "unchanged": 2})
         self.assertEqual(self.summary["nonstation_opening_only"], 27)
         self.assertEqual(self.summary["nonstation_opening_only_with_reply_gap_review"], 27)
         self.assertEqual(self.summary["nonstation_with_direct_witness"], 30)
