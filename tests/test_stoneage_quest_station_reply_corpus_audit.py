@@ -10,6 +10,9 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(s["by_kind"], dict(populated=1174, empty=148, nonstandard=4, boolean=4))
         self.assertEqual((s["curated_explicit"], s["compact_matrix"], s["outside_explicit"]), (356, 69, 966))
         self.assertEqual((s["station_signature"], s["nonstation_signature"]), (253, 422))
+        self.assertEqual((s["outside_populated"], s["outside_station_signature"],
+                          s["outside_nonstation_signature"]), (846, 169, 249))
+        self.assertEqual(doc["positions_sha256"], "a04a76ca20fbde0afb04122e7ab49f6029daa7b6bed667cf5cf123faa2f8b976")
         self.assertFalse(doc["establishes_reply"])
         self.assertEqual(len({(p["source"], tuple(p["position"])) for p in doc["positions"]}), 1330)
 

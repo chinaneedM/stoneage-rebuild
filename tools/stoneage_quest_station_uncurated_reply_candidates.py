@@ -124,7 +124,8 @@ def _exclude(owners, targets):
 def report():
     audit = corpus.report()
     scopes, loaded, entries = _scopes(), {}, []
-    targets = {e["script"] for e in pending_targets() + station.targets()}
+    inputs = pending_targets() + station.targets()
+    targets = {e["script"] for e in inputs}
     for pointer in audit["positions"]:
         if pointer.get("curated"):
             continue
@@ -148,7 +149,7 @@ def report():
         if reason not in ("limit_flag", "empty_message"):
             _exclude(owners, targets)
         entries.append(dict(pointer, reason=reason, possible_scripts=sorted(owners)))
-    summary = dict(inputs=68, files_checked=audit["summary"]["files"],
+    summary = dict(inputs=len(inputs), files_checked=audit["summary"]["files"],
                    reasons=dict(Counter(e["reason"] for e in entries)),
                    station_signature=sum(e["station_signature"] for e in entries),
                    nonstation_signature=sum(e["nonstation_signature"] for e in entries),

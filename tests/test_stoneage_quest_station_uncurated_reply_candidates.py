@@ -8,8 +8,9 @@ class OutsideTests(unittest.TestCase):
         s = doc["summary"]
         self.assertEqual(s["surviving_candidates"], 0)
         self.assertEqual(s["reasons"], dict(limit_flag=4, empty_message=1, quantity_view=2,
-                                            other_service_stop=1, other_script_scope=s["nonstation_signature"]))
+                                            other_service_stop=1, other_script_scope=249))
         self.assertEqual(doc["sha256"], audit.digest(doc["entries"]))
+        self.assertEqual(doc["sha256"], "bb6b3f5aef25185da81cc016d0f0a36d543b6ac4f7a24a354f4520679ac0dd88")
         self.assertFalse(doc["establishes_return"])
         self.assertFalse(doc["player_write"])
         offers = [r for r in doc["entries"] if r["source"] == audit.src.station.stations.NAME]
