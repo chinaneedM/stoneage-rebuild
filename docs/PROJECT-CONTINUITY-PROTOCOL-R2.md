@@ -1,12 +1,12 @@
 # 2026-12-28 当前生效｜任务剧情
 
-QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进至验收与集成。
+QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)自动衔接阶段，推进至验收与集成。
 
-178 个 ACCEPT 开窗中，93 个返回、12 个服务停点、1 个拒绝、72 个待核。待核含 4 个[终态](continuity/STONEAGE-QUEST-TERMINAL-SOURCE-BRANCH-AUDIT-20261227.md)、23 个其他非站点及 45 个站点，见[来源与回复](continuity/STONEAGE-QUEST-PENDING-INPUT-AUDIT-20261228.md)。已核过 425 个来源位置及 87 份回执中的其余显式回复。
+[52 个编号对照表](continuity/STONEAGE-QUEST-NUMBER-INPUTS-20261228.md)含 215 个原段与 111 个创建位置，独立队伍输入 21 种。48 个连续交付端点与 97 个开窗见证去重后为 136 个地址。[结束标志核验](continuity/STONEAGE-QUEST-FLAG-WRITERS-20261228.md)分开记录 76 个声明段、实际调用、冲突和返回后态。33 个同号段有新增结束标志的返回证据，涉及 29 个编号。173 暂未找到写入声明。
 
-[服务与返回审计](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)核对 109 个见证地址。87 个输入有物品入格，任务标志与入格分别计证。10 个添加宠物、1 个随机发物、1 个传送停在服务入口。174 个服务试验地址未补上 72 个待核输入。不要重扫同一批证据。
+[178 个开窗](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)仍为 93 个返回、12 个服务停点、1 个拒绝、72 个待核。原[来源与回复审计](continuity/STONEAGE-QUEST-PENDING-INPUT-AUDIT-20261228.md)保留。不重扫相同回执。仅凭同输入新记录改变状态。
 
-下一工作包单独核对 15、16、35 的队伍条件、独立拒绝与连续携带记录，保留队伍次序及原段归属，分母与 178 分开。仅凭同输入的新直接记录改变状态。仅 PC 原版参考，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
+下一工作包从 136 个地址核对逐格物品变化与原段声明。区分扣除调用与实际清格、复用格位、数量和发物故障，查清是否存在无法从档案解释的差异。只核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
