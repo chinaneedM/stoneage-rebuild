@@ -1,8 +1,9 @@
 """Opt-in modern exact-observation exchange transactions on the unified session.
 
 The 14 archived ACCEPT sections are not general native rules. Only the
-49 non-keyword site/input receipts can be considered here, on a strictly
-bounded modern state. Private source files and exact live NPC bindings
+55 site/input receipts can be considered here, on a strictly bounded modern
+state. The six keyword receipts require exact private original words.
+Private source files and exact live NPC bindings
 are mandatory in the desktop entry. No original callback or item effects
 are executed. The module never opens or writes a save file.
 """
@@ -23,7 +24,11 @@ from tools.stoneage_preserved_item_shop_r44 import parse_items
 from tools.stoneage_itemset_schema_probe import INDEX
 from tools.stoneage_quest_courier_runtime import clone_transaction_state, revision
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, encode_local_runtime_session, decode_local_runtime_session
-from tools.stoneage_singleplayer_domain import InventorySlot, InventoryItem, ItemTemplateId
+from tools.stoneage_singleplayer_domain import InventorySlot, InventoryItem, ItemTemplateId, MapPosition
+from tools.stoneage_character_npc_live_source_binding import expected_object
+from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject, CHARACTER
+from tools.stoneage_quest_exchange_remaining_sources import SINK
+from tools.stoneage_transport_usage_probe import merge_file
 
 SECTION = "source_section_decoded_cp950_normalized_UTF8_sha256"
 CONTRACT = "stoneage.recovered25.local-first-bootstrap.r1"
@@ -160,6 +165,45 @@ def _live_key(gate,key):
             (int(key in gate.seeds)+int(key in gate.additions)) == 1)
 
 
+def _live_object(gate,site):
+    key=site.key
+    if not _live_key(gate,key):
+        return None
+    obj=gate.additions[key] if key in gate.additions else expected_object(gate.seeds[key])
+    if not isinstance(obj,LiveRuntimeObject) or obj.kind!=CHARACTER or obj.position!=MapPosition(site.floor,site.x,site.y):
+        return None
+    return obj
+
+
+def _keywords(path,raw,blocks):
+    """Use the same original byte extraction as the measured private probe.
+
+    The whole file identity is checked by the caller. Never print or persist
+    the keyword bytes. Confirm the three operands belong to sections 1..3.
+    """
+    lines=raw.splitlines()
+    words=[line.split(b":",1)[1].strip() for line in lines if line.startswith(b"KeyWord:")]
+    merged=merge_file(path)
+    require(len(merged)<32768 and b"\0" not in merged
+            and len(words)==len(set(words))==3 and all(0<len(w)<64 and b"\0" not in w
+                    and merged.count(b"KeyWord:"+w+b"|")==1 for w in words),"private keyword shape")
+    result={}
+    for i,word in enumerate(words,1):
+        b=blocks[SINK,i]
+        start=b["source_type_line"]-1
+        require(b["raw_type"]=="ACCEPT" and lines[start].strip()==b"TYPE:ACCEPT","keyword section anchor")
+        end=next((j for j in range(start+1,len(lines)) if lines[j].strip()==b"EventEnd"),None)
+        require(end is not None and [line.split(b":",1)[1].strip() for line in lines[start:end]
+                    if line.startswith(b"KeyWord:")]==[word],"private keyword ordinal")
+        try:
+            value=word.decode("cp950","strict")
+            require(value.encode("cp950","strict")==word,"keyword encoding")
+        except UnicodeError:
+            raise ValueError("private keyword encoding") from None
+        result[i]=value
+    return result
+
+
 def _private_bindings(pack,npc_dir):
     root = Path(npc_dir).resolve()
     require(root.is_dir(),"private NPC root missing")
@@ -172,13 +216,12 @@ def _private_bindings(pack,npc_dir):
     scripts = {r["path"]:r for r in cat["source_scripts"]}
     by_site = {}
     for p in catalogue().values():
-        if p.keyword == 0:
-            by_site.setdefault(p.site.key,[]).append(p)
-    verified,held,cache_files = {},{},{}
+        by_site.setdefault(p.site.key,[]).append(p)
+    verified,held,cache_files,words = {},{},{},{}
     for key,plans in sorted(by_site.items()):
         site = plans[0].site
         row = pack.exchanges.get(key)
-        if row is None or not _live_key(gate,key):
+        if row is None or _live_object(gate,site) is None:
             held[key] = "missing_unique_live_reference"
             continue
         signature = _row_signature(row,site)
@@ -201,8 +244,12 @@ def _private_bindings(pack,npc_dir):
         indexed_sections = {(r[0],r[1],r[2]) for r in signature[-1]}
         require(all((p.ordinal+1,"ACCEPT",sections[p.script,p.ordinal]["source_type_line"]) in indexed_sections
                     for p in plans),"missing original ACCEPT anchor")
+        if any(p.keyword for p in plans):
+            require(script["path"]==SINK and all(p.keyword==p.ordinal and p.keyword in (1,2,3) for p in plans),
+                    "unexpected keyword plan")
+            words[key]=_keywords(_child(root,SINK),cache_files[SINK],sections)
         verified[key] = (site,signature)
-    return verified,held
+    return verified,held,words
 
 
 def bind(pack,npc_dir,setup,itemset):
@@ -211,12 +258,15 @@ def bind(pack,npc_dir,setup,itemset):
             "explicit isolated quest runtime and live gate required")
     require(getattr(pack,"quest_exchange_transactions",None) is None,"exchange runtime already bound")
     views = _private_views(setup,itemset)
-    verified,held = _private_bindings(pack,npc_dir)
+    verified,held,words = _private_bindings(pack,npc_dir)
     require(verified,"no eligible unique source exchange reference")
-    runtime = Runtime(pack,verified,views)
+    runtime = Runtime(pack,verified,views,keywords=words)
     pack.quest_exchange_transactions = runtime
-    return dict(bound_sites=len(verified),held_sites=len(held),bound_cases=sum(p.site.key in verified and p.keyword==0
-                for p in catalogue().values()),keyword_cases_held=6)
+    bound=sum(p.site.key in verified and (p.keyword==0 or p.keyword in words.get(p.site.key,{}))
+              for p in catalogue().values())
+    keyword_bound=sum(p.keyword!=0 and p.keyword in words.get(p.site.key,{}) for p in catalogue().values())
+    return dict(bound_sites=len(verified),held_sites=len(held),bound_cases=bound,
+                keyword_cases_bound=keyword_bound,keyword_cases_held=6-keyword_bound)
 
 
 def _actor_ids(session):
@@ -266,7 +316,7 @@ class Prompt:
 
 class Runtime:
     """Two one-use prompts. Returns a new domain session, never saves itself."""
-    def __init__(self,pack,sites,views):
+    def __init__(self,pack,sites,views,*,keywords=None):
         self._pack = pack
         self._gate = pack.live_gate
         require(set(views) == set(item_sources()),"incomplete original item descriptors")
@@ -274,13 +324,24 @@ class Runtime:
             _view_identity(n,v)
         self._views = MappingProxyType({n:MappingProxyType(dict(v)) for n,v in views.items()})
         self._sites = MappingProxyType(dict(sites))
+        self._objects=MappingProxyType({key:_live_object(self._gate,site) for key,(site,_) in sites.items()})
+        require(all(self._objects.values()),"invalid expected live identity")
+        keywords={} if keywords is None else keywords
+        require(set(keywords)<=set(sites),"keyword outside bound sites")
+        for key,words in keywords.items():
+            require(set(words)=={1,2,3} and all(type(k) is int and type(v) is str and v
+                    and len(v.encode("cp950","strict"))<64 and "\0" not in v for k,v in words.items())
+                    and len(set(words.values()))==3
+                    and {p.script for p in catalogue().values() if p.site.key==key and p.keyword}=={SINK},
+                    "invalid private keyword mapping")
+        self._words=MappingProxyType({key:MappingProxyType(dict(words)) for key,words in keywords.items()})
         self._pending = None
         self._session = None
 
     def clear(self):
         self._pending = self._session = None
 
-    def _quote(self,pack,key,session,visible):
+    def _quote(self,pack,key,session,visible,word):
         if (pack is not self._pack or pack.live_gate is not self._gate
                 or getattr(pack,"quest_runtime_enabled",False) is not True
                 or getattr(pack,"quest_exchange_transactions",None) is not self
@@ -288,6 +349,15 @@ class Runtime:
                 or not pack.source_present(key)):
             return None
         site,signature = self._sites[key]
+        expected=self._objects[key]
+        if _live_object(self._gate,site)!=expected:
+            return None
+        # A new/rebound actor or a second character on the same tile is
+        # not the uniquely bound source participant.
+        chars=tuple(o for o in self._gate.registry_provider().query(expected.position).objects
+                    if o.kind==CHARACTER)
+        if chars!=(expected,):
+            return None
         row = pack.exchanges.get(key)
         try:
             if row is None or _row_signature(row,site) != signature:
@@ -301,7 +371,9 @@ class Runtime:
         ids = _actor_ids(session)
         if ids is None:
             return None
-        p = catalogue().get((key,ids,0))
+        if type(word) is not int or word<0 or (word and word not in self._words.get(key,{})):
+            return None
+        p = catalogue().get((key,ids,word))
         if p is None or p.site != site:
             return None
         for i,n in enumerate(ids):
@@ -316,9 +388,19 @@ class Runtime:
                                    ensure_ascii=False,sort_keys=True,allow_nan=False) for n in p.requested)
         return Quote(p,revision(session),names,outputs)
 
-    def open(self,pack,key,session,visible):
+    def needs_keyword(self,pack,key,session,visible):
+        return any(self._quote(pack,key,session,visible,i) is not None for i in self._words.get(key,{}))
+
+    def open(self,pack,key,session,visible,*,keyword=None):
         self.clear()
-        quote = self._quote(pack,key,session,visible)
+        word=0
+        if keyword is not None:
+            if type(keyword) is not str:
+                return None
+            word=next((i for i,v in self._words.get(key,{}).items() if v==keyword),None)
+            if word is None:
+                return None
+        quote = self._quote(pack,key,session,visible,word)
         if quote is None:
             return None
         self._session = session
@@ -330,7 +412,7 @@ class Runtime:
         self.clear()
         if current is None or prompt is not current or session is not previous or type(reply) is not int:
             return session,"stale"
-        if self._quote(pack,key,session,visible) != current.quote:
+        if self._quote(pack,key,session,visible,current.quote.plan.keyword) != current.quote:
             return session,"stale"
         if reply == 8:
             return session,"cancelled"

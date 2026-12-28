@@ -1196,7 +1196,13 @@ class MapWorldDesktop:
         if runtime is not None:
             previous=self.session
             try:
-                prompt=runtime.open(self.npc_visuals,key,previous,self.npc_visible_keys)
+                runtime.clear()
+                keyword=None
+                if runtime.needs_keyword(self.npc_visuals,key,previous,self.npc_visible_keys):
+                    keyword=simpledialog.askstring("交换关键词","请输入原任务关键词。",parent=self.root)
+                    if keyword is None or self.session is not previous or not self.ready:
+                        runtime.clear();return
+                prompt=runtime.open(self.npc_visuals,key,previous,self.npc_visible_keys,keyword=keyword)
                 if prompt is not None:
                     from tools.stoneage_quest_exchange_runtime import Prompt,describe
                     yes=messagebox.askyesno("交换 · 单机参考",describe(prompt)+"\n\n继续确认？",
@@ -1216,9 +1222,12 @@ class MapWorldDesktop:
                         self.summary.set(session_summary(updated))
                         self.status.set(self._position_label()+" | 交换完成（隔离候选，尚未存档）")
                     self.canvas.focus_set();return
-            except (ValueError,TypeError,KeyError) as exc:
+                if keyword is not None:
+                    self.status.set(self._position_label()+" | 当前关键词或角色条件不满足")
+                    self.canvas.focus_set();return
+            except (ValueError,TypeError,KeyError):
                 runtime.clear()
-                self.status.set(self._position_label()+" | 交换未改变："+str(exc));return
+                self.status.set(self._position_label()+" | 交换条件或原始资料校验未通过");return
         show_exchange(self.root,row)
 
     def _open_original_shop(self,key):
