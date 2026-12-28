@@ -12,6 +12,8 @@ on:
       - 'tests/test_stoneage_quest_exchange.py'
       - 'tests/test_stoneage_quest_exchange_*.py'
       - 'tools/stoneage_quest_request_*.py'
+      - 'docs/continuity/STONEAGE-QUEST-NUMBER-INPUTS-20261228.md'
+      - 'docs/continuity/STONEAGE-QUEST-FLAG-WRITERS-20261228.md'
       - 'tools/stoneage_quest_nonstation_opening_coverage.py'
       - 'tests/test_stoneage_quest_nonstation_opening_coverage.py'
       - 'tools/stoneage_quest_terminal_source_branch_audit.py'
@@ -126,6 +128,36 @@ jobs:
           python -m tools.stoneage_quest_request_service_openings
           python -m tools.stoneage_quest_request_returned_effects
           python -m tools.stoneage_quest_request_pending_services
+      - name: Reconcile numbered, roster and independent request inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_roster_inputs \
+            tests.test_stoneage_quest_request_pair_inputs \
+            tests.test_stoneage_quest_request_multiple_inputs \
+            tests.test_stoneage_quest_request_other_inputs \
+            tests.test_stoneage_quest_request_section_owners \
+            tests.test_stoneage_quest_request_number_inputs
+          python -m tools.stoneage_quest_request_roster_inputs
+          python -m tools.stoneage_quest_request_pair_inputs
+          python -m tools.stoneage_quest_request_multiple_inputs
+          python -m tools.stoneage_quest_request_other_inputs
+          python -m tools.stoneage_quest_request_section_owners
+          python -m tools.stoneage_quest_request_number_inputs
+      - name: Compare declared flags with recorded calls and returned states
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_auxiliary_writers \
+            tests.test_stoneage_quest_request_foreign_writers \
+            tests.test_stoneage_quest_request_finish_calls \
+            tests.test_stoneage_quest_request_flag_writers
+          python -m tools.stoneage_quest_request_foreign_writers
+          python -m tools.stoneage_quest_request_auxiliary_writers
+          python -m tools.stoneage_quest_request_finish_calls
+          python -m tools.stoneage_quest_request_flag_writers
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
