@@ -197,6 +197,27 @@ jobs:
           python -m tools.stoneage_quest_request_minus_services
           python -m tools.stoneage_quest_request_minus_keywords
           python -m tools.stoneage_quest_request_minus_evidence
+      - name: Separate comparable MINUS replies from repeated records, missing fields and service stops
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_minus_compact \
+            tests.test_stoneage_quest_request_minus_adjacent \
+            tests.test_stoneage_quest_request_minus_sink_stops \
+            tests.test_stoneage_quest_request_minus_flag_controls \
+            tests.test_stoneage_quest_request_minus_credits \
+            tests.test_stoneage_quest_request_minus_ticket_checks \
+            tests.test_stoneage_quest_request_minus_warp_checks \
+            tests.test_stoneage_quest_request_minus_other_evidence
+          python -m tools.stoneage_quest_request_minus_compact
+          python -m tools.stoneage_quest_request_minus_adjacent
+          python -m tools.stoneage_quest_request_minus_sink_stops
+          python -m tools.stoneage_quest_request_minus_flag_controls
+          python -m tools.stoneage_quest_request_minus_credits
+          python -m tools.stoneage_quest_request_minus_ticket_checks
+          python -m tools.stoneage_quest_request_minus_warp_checks
+          python -m tools.stoneage_quest_request_minus_other_evidence
   flag-evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 15
