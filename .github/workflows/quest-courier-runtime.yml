@@ -145,6 +145,17 @@ jobs:
           python -m tools.stoneage_quest_request_other_inputs
           python -m tools.stoneage_quest_request_section_owners
           python -m tools.stoneage_quest_request_number_inputs
+  flag-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
       - name: Compare declared flags with recorded calls and returned states
         shell: bash
         run: |

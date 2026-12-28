@@ -92,8 +92,10 @@ def _groups(numbers, targets, windows, rows, rosters):
         _assign(groups, row, "roster", i)
     measured = sorted(k for k, g in groups.items() if g["coverage"])
     masked = sorted(k for k, g in groups.items() if not g["coverage"])
-    require(digest(measured) == windows["groups_sha256"]
-            and _same([list(k) for k in masked], windows["masked"]), "different masked groups")
+    require(digest(measured) == windows["groups_sha256"], "different measured groups")
+    # collect() reconstructs tuples. The pinned JSON serializes each key as
+    # an array. Preserve order and distinguish booleans from numeric fields.
+    require(serialize(masked) == serialize(windows["masked"]), "different masked groups")
     for k in masked:
         groups[k]["coverage"] = "masked"
     counts = Counter(r["coverage"] for r in groups.values())

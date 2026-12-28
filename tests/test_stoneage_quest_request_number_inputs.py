@@ -136,3 +136,14 @@ class NumberInputs(unittest.TestCase):
                 r["comparisons"][0]["same_address"] = False
             with self.subTest(mode=mode), self.assertRaises(ValueError):
                 audit._comparisons(deepcopy(self.rows), audit.pairs.report(), multi, audit.other.report())
+
+    def test_masked_keys_survive_json_round_trip_but_not_reordering(self):
+        raw = audit.outcomes.openings.collect()
+        data = audit.json.loads(audit.serialize(raw))
+        index = audit.outcomes.openings.index.collect()[1]
+        args = (audit.status.report()["entries"], audit.outcomes.openings._targets(index))
+        samples = (audit.outcomes.report()["entries"], audit.teams.report()["entries"])
+        self.assertEqual(audit._groups(*args, raw, *samples), audit._groups(*args, data, *samples))
+        data["masked"].reverse()
+        with self.assertRaises(ValueError):
+            audit._groups(*args, data, *samples)
