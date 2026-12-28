@@ -1192,6 +1192,33 @@ class MapWorldDesktop:
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             self.status.set(self._position_label()+" | 请走到交换人物参考邻格")
             return
+        runtime=getattr(self.npc_visuals,"quest_exchange_transactions",None)
+        if runtime is not None:
+            previous=self.session
+            try:
+                prompt=runtime.open(self.npc_visuals,key,previous,self.npc_visible_keys)
+                if prompt is not None:
+                    from tools.stoneage_quest_exchange_runtime import Prompt,describe
+                    yes=messagebox.askyesno("交换 · 单机参考",describe(prompt)+"\n\n继续确认？",
+                                            parent=self.root,default="no")
+                    if self.session is not previous or not self.ready:
+                        runtime.clear();return
+                    _,step=runtime.respond(self.npc_visuals,key,previous,self.npc_visible_keys,prompt,4 if yes else 8)
+                    if not isinstance(step,Prompt):
+                        self.canvas.focus_set();return
+                    yes=messagebox.askyesno("交换最终确认",describe(step)+"\n\n确认扣除并发放？",
+                                            parent=self.root,default="no")
+                    if self.session is not previous or not self.ready:
+                        runtime.clear();return
+                    updated,status=runtime.respond(self.npc_visuals,key,previous,self.npc_visible_keys,step,1 if yes else 8)
+                    if status=="settled":
+                        self.session=updated;self.dirty=True
+                        self.summary.set(session_summary(updated))
+                        self.status.set(self._position_label()+" | 交换完成（隔离候选，尚未存档）")
+                    self.canvas.focus_set();return
+            except (ValueError,TypeError,KeyError) as exc:
+                runtime.clear()
+                self.status.set(self._position_label()+" | 交换未改变："+str(exc));return
         show_exchange(self.root,row)
 
     def _open_original_shop(self,key):

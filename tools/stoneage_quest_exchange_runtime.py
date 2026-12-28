@@ -1,0 +1,376 @@
+"""Opt-in modern exact-observation exchange transactions on the unified session.
+
+The 14 archived ACCEPT sections are not general native rules. Only the
+49 non-keyword site/input receipts can be considered here, on a strictly
+bounded modern state. Private source files and exact live NPC bindings
+are mandatory in the desktop entry. No original callback or item effects
+are executed. The module never opens or writes a save file.
+"""
+from collections import Counter
+from dataclasses import dataclass, replace
+from functools import cache
+from hashlib import sha256
+import json
+from pathlib import Path
+from types import MappingProxyType
+
+from tools import stoneage_quest_exchange_remaining as remaining
+from tools.stoneage_quest_exchange_reconcile import REPLAY, sample_index
+from tools.stoneage_quest_exchange_initialization import BOUNDARIES, read as read_boundary
+from tools.stoneage_quest_exchange_audit import NPC, Site, frozen_catalogue, indexed, read, require
+from tools.stoneage_quest_exchange_inputs import check_setup, EXPECTED
+from tools.stoneage_preserved_item_shop_r44 import parse_items
+from tools.stoneage_itemset_schema_probe import INDEX
+from tools.stoneage_quest_courier_runtime import clone_transaction_state, revision
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, encode_local_runtime_session, decode_local_runtime_session
+from tools.stoneage_singleplayer_domain import InventorySlot, InventoryItem, ItemTemplateId
+
+SECTION = "source_section_decoded_cp950_normalized_UTF8_sha256"
+CONTRACT = "stoneage.recovered25.local-first-bootstrap.r1"
+VIEW_KEYS = ("ordinary_reference_only", "courier_reference_only", "quest_exchange_reference_only")
+
+
+@dataclass(frozen=True)
+class Plan:
+    site: Site
+    script: str
+    script_sha: str
+    ordinal: int
+    section: str
+    branch: int
+    keyword: int
+    ids: tuple
+    removed: tuple
+    requested: tuple
+    inserted: tuple
+
+
+def _plan(sample, word, block):
+    row = sample.outcome
+    require(sample.decision == REPLAY and row.kind == "accepted" and row.grant == row.outer == 1
+            and block["raw_type"] == "ACCEPT" and block["event_number"] == -1
+            and not block["end_set_flags"] and block["source_End_found"]
+            and row.ordinal == block["script_block_ordinal"] and row.branch > 0
+            and type(word) is int and word >= 0, "unqualified exchange observation")
+    ids = sample.ids
+    require(type(ids) is tuple and 1 <= len(ids) <= 15 and all(type(n) is int and n > 0 for n in ids)
+            and sorted(row.cleared) == list(range(5, 5+len(ids)))
+            and len(row.requested) == len(row.inserted) > 0
+            and row.inserted == tuple(range(5,5+len(row.requested))) and len(row.inserted) <= 15
+            and set(row.requested) <= set(block["item_numeric_refs"]["GetItem"])
+            and set(ids) <= set(block["item_numeric_refs"]["DelItem"]),
+            "different ordered bag or operand")
+    require(tuple(row.requested) != ids, "non-progressing exchange")
+    return Plan(sample.site, sample.path, block["source_file_sha"], row.ordinal, block[SECTION], row.branch,
+                word, ids, tuple(s-5 for s in row.cleared), row.requested, tuple(s-5 for s in row.inserted))
+
+
+@cache
+def catalogue():
+    decisions = remaining.catalogue()
+    admitted = {(r["path"],r["ordinal"]):r for r in decisions["rows"] if r["decision"] == REPLAY}
+    blocks = {(b["script_path"],b["script_block_ordinal"]):b for b in frozen_catalogue()["source_event_blocks"]}
+    sources = [(s,0) for s in sample_index().values() if s.decision == REPLAY]
+    sources += list(remaining.replay_candidates())
+    plans = {}
+    for sample, word in sources:
+        key = sample.path,sample.outcome.ordinal
+        row = admitted[key]
+        plan = _plan(sample,word,blocks[key])
+        require(plan.section == row["section_sha256"] and list(plan.site.key) in row["sites"],
+                "different observation owner")
+        lookup = plan.site.key,plan.ids,plan.keyword
+        require(lookup not in plans,"ambiguous exact exchange input")
+        plans[lookup] = plan
+    require({(p.script,p.ordinal) for p in plans.values()} == admitted.keys()
+            and len(plans) == decisions["site_replays"] == 55 and len(admitted) == 14
+            and sum(p.keyword == 0 for p in plans.values()) == 49,
+            "changed exchange replay population")
+    return MappingProxyType(plans)
+
+
+@cache
+def item_sources():
+    inputs = json.loads(read_boundary(BOUNDARIES))["inputs"]
+    require(inputs["itemset_sha256"] == EXPECTED["data/itemset.txt"][1]
+            and inputs["setup_sha256"] == EXPECTED["setup.cf"][1],"different configured itemset")
+    rows = {r["id"]:r for r in inputs["table"]["items"]}
+    ids = {n for p in catalogue().values() for n in (*p.ids,*p.requested)}
+    require(ids <= rows.keys() and all(not rows[n]["initfunc_present"] and rows[n]["upinums"] is None
+            and rows[n]["campile"] is None for n in ids),"unsupported initialization or pile source")
+    return MappingProxyType({n:MappingProxyType(rows[n]) for n in ids})
+
+
+def _exact_file(path, pin):
+    raw = Path(path).read_bytes()
+    require((len(raw),sha256(raw).hexdigest()) == tuple(pin),"private original file identity")
+    return raw
+
+
+def _child(root, name):
+    path = (root/name).resolve()
+    require(path.is_relative_to(root),"private source outside root")
+    return path
+
+
+def _private_views(setup, itemset):
+    check_setup(_exact_file(setup,EXPECTED["setup.cf"]))
+    raw = _exact_file(itemset,EXPECTED["data/itemset.txt"])
+    items,count = parse_items(raw)
+    require(count == len(items) == 13252,"configured original item row count")
+    out = {}
+    for n,source in item_sources().items():
+        line,_,body,cells = items[n]
+        require(line == source["line"] and sha256(body).hexdigest() == source["sha256"]
+                and not cells[INDEX["initfunc"]] and not cells[INDEX["upinums"]]
+                and not cells[INDEX["campile"]],"different source item row")
+        name = cells[INDEX["name"]].decode("cp950","strict").strip()
+        require(name and all(cells[INDEX[k]].isdigit() and int(cells[INDEX[k]]) == source[k]
+                for k in ("imagenumber","type","level")),"different item descriptors")
+        out[n] = dict(name=name,image_alias=source["imagenumber"],raw_type=source["type"],
+                      raw_level=source["level"],source_row_sha256=source["sha256"])
+    return out
+
+
+def _view_identity(n, view):
+    source = item_sources().get(n)
+    require(source is not None and set(view) == {"name","image_alias","raw_type","raw_level","source_row_sha256"}
+            and type(view["name"]) is str and bool(view["name"].strip())
+            and view["source_row_sha256"] == source["sha256"]
+            and all(type(view[k]) is int and view[k] == source[v] for k,v in
+                    (("image_alias","imagenumber"),("raw_type","type"),("raw_level","level"))),
+            "unqualified item view")
+
+
+def _row_signature(row, site):
+    require(tuple(row["key"]) == site.key and row["role"] == "ExChangeMan"
+            and row["indexed"] is True
+            and (row["floor"],row["x"],row["y"],row["graphic"]) == (site.floor,site.x,site.y,site.graphic),
+            "different exchange NPC reference")
+    sections = row["sections"]
+    require(type(sections) is list and len({r["number"] for r in sections}) == len(sections),
+            "ambiguous indexed exchange sections")
+    # Only canonical metadata participates; don't retain private text in receipts.
+    return (tuple(row["key"]),row["role"],row["floor"],row["x"],row["y"],row["graphic"],
+            tuple((r["number"],r["branch"],r["source_line"]) for r in sections))
+
+
+def _live_key(gate,key):
+    return (key not in gate.shared_appearances and
+            (int(key in gate.seeds)+int(key in gate.additions)) == 1)
+
+
+def _private_bindings(pack,npc_dir):
+    root = Path(npc_dir).resolve()
+    require(root.is_dir(),"private NPC root missing")
+    gate = pack.live_gate
+    npc = read(NPC)
+    files = {r[0]:r[1:3] for r in npc["source_files"]}
+    creates = indexed(npc["create_rows"])
+    cat = frozen_catalogue()
+    sections = {(b["script_path"],b["script_block_ordinal"]):b for b in cat["source_event_blocks"]}
+    scripts = {r["path"]:r for r in cat["source_scripts"]}
+    by_site = {}
+    for p in catalogue().values():
+        if p.keyword == 0:
+            by_site.setdefault(p.site.key,[]).append(p)
+    verified,held,cache_files = {},{},{}
+    for key,plans in sorted(by_site.items()):
+        site = plans[0].site
+        row = pack.exchanges.get(key)
+        if row is None or not _live_key(gate,key):
+            held[key] = "missing_unique_live_reference"
+            continue
+        signature = _row_signature(row,site)
+        src = creates[key]
+        script = scripts[plans[0].script]
+        require(all(p.site == site and p.script == script["path"] and p.script_sha == script["original_sha256"]
+                    for p in plans)
+                and src[4] == site.block_sha and files[key[0]][1] == site.file_sha
+                and src[5:7] == [site.floor,site.graphic]
+                and src[7] == [site.x,site.y,site.x,site.y] and src[9] == 1
+                and src[11] == "changeevent" and src[15] == [[script["path"],"EXACT_SAME_NPC_SUBTREE_PATH",
+                                                            script["original_sha256"]]],
+                "different source CREATE or parameter")
+        for name,pin in ((key[0],files[key[0]]),(script["path"],[script["original_size"],script["original_sha256"]])):
+            if name not in cache_files:
+                cache_files[name] = _exact_file(_child(root,name),pin)
+        create = cache_files[key[0]]
+        require(sha256(create[src[2]:src[3]]).hexdigest() == site.block_sha,"different original CREATE block")
+        cache_files[script["path"]].decode("cp950","strict")
+        indexed_sections = {(r[0],r[1],r[2]) for r in signature[-1]}
+        require(all((p.ordinal+1,"ACCEPT",sections[p.script,p.ordinal]["source_type_line"]) in indexed_sections
+                    for p in plans),"missing original ACCEPT anchor")
+        verified[key] = (site,signature)
+    return verified,held
+
+
+def bind(pack,npc_dir,setup,itemset):
+    """Called only by the explicitly isolated combined quest desktop entry."""
+    require(getattr(pack,"quest_runtime_enabled",False) is True and pack.live_gate is not None,
+            "explicit isolated quest runtime and live gate required")
+    require(getattr(pack,"quest_exchange_transactions",None) is None,"exchange runtime already bound")
+    views = _private_views(setup,itemset)
+    verified,held = _private_bindings(pack,npc_dir)
+    require(verified,"no eligible unique source exchange reference")
+    runtime = Runtime(pack,verified,views)
+    pack.quest_exchange_transactions = runtime
+    return dict(bound_sites=len(verified),held_sites=len(held),bound_cases=sum(p.site.key in verified and p.keyword==0
+                for p in catalogue().values()),keyword_cases_held=6)
+
+
+def _actor_ids(session):
+    """Conservative modern equivalent of the archived unit-bag fixture."""
+    if (not isinstance(session,LocalRuntimeSessionState) or session.contract_id != CONTRACT
+            or session.world_profile != "recovered25" or session.world_flags):
+        return None
+    player = session.player_state
+    if (player.character is None or player.pets or player.equipment or player.default_pet_slot is not None
+            or player.dead_pet_count != 0):
+        return None
+    fields = player.character.fields
+    # No claim that other levels/wallets or hidden original character fields
+    # produce the same result. In particular do not override source birth gold.
+    if (type(fields.get("level")) is not int or fields["level"] != 1
+            or type(fields.get("gold")) is not int or fields["gold"] != 99
+            or type(fields.get("transmigrations")) is not int or fields["transmigrations"] != 0
+            or fields.get("dead",False) or fields.get("battle_mode",0) != 0):
+        return None
+    inv = player.inventory
+    if not 1 <= len(inv) <= 15 or set(inv) != {InventorySlot(i) for i in range(len(inv))}:
+        return None
+    ids = []
+    for i in range(len(inv)):
+        slot = InventorySlot(i)
+        item = inv[slot]
+        if (not isinstance(item,InventoryItem) or item.slot != slot or not isinstance(item.template_id,ItemTemplateId)
+                or type(item.template_id.value) is not int):
+            return None
+        ids.append(item.template_id.value)
+    return tuple(ids)
+
+
+@dataclass(frozen=True)
+class Quote:
+    plan: Plan
+    revision: str
+    names: tuple
+    output_views: tuple
+
+
+@dataclass(frozen=True,eq=False)
+class Prompt:
+    quote: Quote
+    phase: int
+
+
+class Runtime:
+    """Two one-use prompts. Returns a new domain session, never saves itself."""
+    def __init__(self,pack,sites,views):
+        self._pack = pack
+        self._gate = pack.live_gate
+        require(set(views) == set(item_sources()),"incomplete original item descriptors")
+        for n,v in views.items():
+            _view_identity(n,v)
+        self._views = MappingProxyType({n:MappingProxyType(dict(v)) for n,v in views.items()})
+        self._sites = MappingProxyType(dict(sites))
+        self._pending = None
+        self._session = None
+
+    def clear(self):
+        self._pending = self._session = None
+
+    def _quote(self,pack,key,session,visible):
+        if (pack is not self._pack or pack.live_gate is not self._gate
+                or getattr(pack,"quest_runtime_enabled",False) is not True
+                or getattr(pack,"quest_exchange_transactions",None) is not self
+                or key not in self._sites or key not in visible or not _live_key(self._gate,key)
+                or not pack.source_present(key)):
+            return None
+        site,signature = self._sites[key]
+        row = pack.exchanges.get(key)
+        try:
+            if row is None or _row_signature(row,site) != signature:
+                return None
+        except (KeyError,TypeError,ValueError):
+            return None
+        pos = session.player_position
+        if (any(type(v) is not int for v in (pos.floor_id,pos.x,pos.y)) or pos.floor_id != site.floor
+                or max(abs(pos.x-site.x),abs(pos.y-site.y)) != 1):
+            return None
+        ids = _actor_ids(session)
+        if ids is None:
+            return None
+        p = catalogue().get((key,ids,0))
+        if p is None or p.site != site:
+            return None
+        for i,n in enumerate(ids):
+            want = self._views[n]
+            actual = dict(session.player_state.inventory[InventorySlot(i)].view)
+            # Accept the existing shop/courier unit-reference shapes or our
+            # own identical shape only. Do not strip unknown stack/stat fields.
+            if not any(actual == dict(want,**{tag:True}) and actual.get(tag) is True for tag in VIEW_KEYS):
+                return None
+        names = tuple(self._views[n]["name"] for n in (*ids,*p.requested))
+        outputs = tuple(json.dumps(dict(self._views[n],quest_exchange_reference_only=True),
+                                   ensure_ascii=False,sort_keys=True,allow_nan=False) for n in p.requested)
+        return Quote(p,revision(session),names,outputs)
+
+    def open(self,pack,key,session,visible):
+        self.clear()
+        quote = self._quote(pack,key,session,visible)
+        if quote is None:
+            return None
+        self._session = session
+        self._pending = Prompt(quote,0)
+        return self._pending
+
+    def respond(self,pack,key,session,visible,prompt,reply):
+        current,previous = self._pending,self._session
+        self.clear()
+        if current is None or prompt is not current or session is not previous or type(reply) is not int:
+            return session,"stale"
+        if self._quote(pack,key,session,visible) != current.quote:
+            return session,"stale"
+        if reply == 8:
+            return session,"cancelled"
+        if current.phase == 0:
+            if reply != 4:
+                return session,"invalid_reply"
+            self._session = session
+            self._pending = Prompt(current.quote,1)
+            return session,self._pending
+        if current.phase != 1 or reply != 1:
+            return session,"invalid_reply"
+        before = encode_local_runtime_session(session)
+        quote = current.quote
+        p = quote.plan
+        state = clone_transaction_state(session.player_state)
+        for i in p.removed:
+            slot = InventorySlot(i)
+            require(state.inventory[slot].template_id.value == p.ids[i],"changed debit slot")
+            del state.inventory[slot]
+        for i,n,view in zip(p.inserted,p.requested,quote.output_views,strict=True):
+            slot = InventorySlot(i)
+            require(slot not in state.inventory,"occupied credit slot")
+            state.inventory[slot] = InventoryItem(slot,ItemTemplateId(n),json.loads(view))
+        updated = replace(session,player_state=state)
+        payload = encode_local_runtime_session(updated)
+        restored = decode_local_runtime_session(payload,expected_contract_id=session.contract_id,
+                                                expected_world_profile=session.world_profile)
+        require(restored == updated and encode_local_runtime_session(session) == before
+                and updated.world_flags == session.world_flags
+                and updated.player_position == session.player_position
+                and replace(state,inventory=session.player_state.inventory) == session.player_state,
+                "unexpected transaction or codec effect")
+        return updated,"settled"
+
+
+def describe(prompt):
+    quote = prompt.quote
+    p = quote.plan
+    def fmt(names):
+        return "、".join(f"{name}×{count}" for name,count in Counter(names).items())
+    return ("原始数值回执对应的单机参考交换（非原始对白）。\n"
+            f"交出：{fmt(quote.names[:len(p.ids)])}\n获得：{fmt(quote.names[len(p.ids):])}\n"
+            "不执行原始物品效果，不改变石币、经验或任务标志。")

@@ -59,6 +59,12 @@ def quest_courier_saves():
     return default_saves().with_name("quest-courier-reference-1067-r1")
 
 
+def quest_exchange_saves():
+    # One combined quest candidate using the same session and save codec;
+    # never migrate or overwrite the earlier courier-only candidate.
+    return default_saves().with_name("quest-combined-reference-1067-r1")
+
+
 def full_reference_requested(a):
     return any(getattr(a,k,None) is not None for k in ("npc_raw8_client","npc_raw8_spr_index","npc_raw8_spr"))
 
@@ -85,6 +91,9 @@ def resolve_expansion_arguments(a,bundle):
 
 def configure_expansion(a):
     selected=bool(getattr(a,"expansion_1067",False))
+    exchange=bool(getattr(a,"quest_exchange_runtime",False))
+    if exchange and not (selected and getattr(a,"quest_runtime",False)):
+        raise ValueError("交换候选须同时启用1067隔离及任务运行模式")
     resources=tuple(getattr(a,k,None) for k in ("expansion_carrier","expansion_first","expansion_residual"))
     if selected:
         if not all(p is not None and Path(p).is_file() for p in resources):
@@ -98,8 +107,8 @@ def configure_expansion(a):
         quest=bool(getattr(a,"quest_runtime",False))
         if quest and not (fixed and getattr(a,"quest_reference",None) is not None):
             raise ValueError("任务运行模式须使用独立NPC模式及精确任务源索引")
-        selected_path=quest_courier_saves() if quest else full_npc_saves() if full else fixed_npc_saves() if fixed else expansion_saves()
-        others=(default_saves(),expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves())
+        selected_path=quest_exchange_saves() if exchange else quest_courier_saves() if quest else full_npc_saves() if full else fixed_npc_saves() if fixed else expansion_saves()
+        others=(default_saves(),expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves(),quest_exchange_saves())
         a.saves=selected_path
         if any(overlapping_paths(a.saves,p) for p in others if p!=selected_path):
             raise ValueError("隔离存档目录与正式目录重叠")
@@ -110,7 +119,7 @@ def configure_expansion(a):
         a.saves=a.saves or default_saves()
         if getattr(a,"quest_runtime",False):
             raise ValueError("任务运行模式只允许1067隔离入口")
-        if any(overlapping_paths(a.saves,p) for p in (expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves())):
+        if any(overlapping_paths(a.saves,p) for p in (expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves(),quest_exchange_saves())):
             raise ValueError("正式存档目录与隔离目录重叠")
         if a.priority_ingress is None:a.priority_ingress=True
     return selected
@@ -278,6 +287,7 @@ def main():
     p.add_argument("--npc-fixed-reference",action="store_true",help="add 374 qualified fixed references; independent NPC save directory")
     p.add_argument("--quest-reference",type=Path,help="opt-in exact courier source index; read-only unless explicit quest runtime")
     p.add_argument("--quest-runtime",action="store_true",help="opt-in isolated modern courier transaction; no original callback, no EXP grant")
+    p.add_argument("--quest-exchange-runtime",action="store_true",help="explicit isolated combined quest candidate; exact archived unit-bag exchanges only")
     p.add_argument("--npc-shop-itemset",type=Path,help="exact private original configured itemset.txt")
     p.add_argument("--npc-shop-catalogue",type=Path,help="exact accepted derived activity catalogue JSON")
     p.add_argument("--npc-enemy-data",type=Path,help="private directory containing four exact original enemy tables")
@@ -378,11 +388,14 @@ def main():
                 bind_runtime(npc_visuals,a.quest_reference)
                 from tools.stoneage_quest_courier_grant import bind as bind_grants
                 bind_grants(npc_visuals,a.npc_dir,a.npc_shop_itemset,a.quest_reference.parent)
+                if a.quest_exchange_runtime:
+                    from tools.stoneage_quest_exchange_runtime import bind as bind_exchanges
+                    bind_exchanges(npc_visuals,a.npc_dir,a.setup,a.npc_shop_itemset)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
         if isolated:
-            root.title("石器时代 · 1067地图隔离候选 R2"+(" · 新人委托单机参考" if a.quest_runtime else " · 完整NPC参考" if raw8_assets is not None else " · NPC独立占位" if a.npc_fixed_reference else " · NPC原图参考" if npc_visuals is not None else ""))
+            root.title("石器时代 · 1067地图隔离候选 R2"+(" · 任务交换隔离候选" if a.quest_exchange_runtime else " · 新人委托单机参考" if a.quest_runtime else " · 完整NPC参考" if raw8_assets is not None else " · NPC独立占位" if a.npc_fixed_reference else " · NPC原图参考" if npc_visuals is not None else ""))
             app.legacy_button.configure(state="disabled")
         root.deiconify()
         root.mainloop()
