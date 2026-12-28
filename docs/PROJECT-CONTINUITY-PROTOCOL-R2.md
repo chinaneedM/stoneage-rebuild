@@ -4,7 +4,7 @@ QUEST_STORY 唯一活跃，主仓写入；PET、地图、装备、NPC 阶段冻�
 
 [生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)295源脚本（294含事件）、1349段2732组、20例外；[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494段654组、15例外；编号交付72待核，接取/联合缺同输入10/11组。消息、扣物、编号、CLEAN及环岛原址沿生命周期报告与既有历史入口核对，不重复提取。
 
-[交换适配](continuity/STONEAGE-QUEST-EXCHANGE-RUNTIME-20261229.md)区分22声明夹具与14原回执重放段。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55/55、14段、12站、6原词实际Linux/Tk与临时存读档通过。[Windows候选](continuity/STONEAGE-QUEST-COMBINED-PORTABLE-20261229.md)同一框架/存档格式，核固定派生数据、冻结程序联合及代码交付。自然取得、原生行为、全路径和用户实机仍待证。仅核PC参考档，保护私人原件和存档；专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[交换适配](continuity/STONEAGE-QUEST-EXCHANGE-RUNTIME-20261229.md)区分22声明夹具与14原回执重放段。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55/55、14段、12站、6原词实际Linux/Tk与临时存读档通过。[Windows候选](continuity/STONEAGE-QUEST-COMBINED-PORTABLE-20261229.md)同一框架/存档格式，核固定派生数据、冻结程序联合及代码交付。自然取得、原生行为、全路径和用户实机暂缓、仍待证。仅核PC参考档，保护私人原件和存档；专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
