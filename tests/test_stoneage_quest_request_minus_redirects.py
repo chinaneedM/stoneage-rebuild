@@ -42,6 +42,15 @@ class MinusRedirects(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit._quantity(dict(self.rows[350], header=None), doc, samples)
 
+    def test_quantity_keys_from_collect_and_serialized_archive_agree(self):
+        doc, samples = audit.counts.collect()
+        for shape in (tuple, list):
+            typed = dict(doc, targets=[shape(key) for key in doc["targets"]])
+            for r in self.rows.values():
+                self.assertEqual(audit._quantity(r, typed, samples), r["quantity"])
+        wrong = dict(self.rows[350], ordinal=True)
+        self.assertIsNone(audit._quantity(wrong, doc, samples))
+
     def test_no_keyword_and_no_header_are_not_the_same_thing(self):
         for i in (86,88,90,347):
             w = self.controls[i]

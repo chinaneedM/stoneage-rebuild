@@ -27,7 +27,9 @@ def _differences(a, b):
 
 def _quantity(row, doc, samples):
     target = [row[k] for k in ("script", "ordinal", "group", "section")]
-    if target not in doc["targets"]:
+    # collect() rebuilds tuple keys. The pinned JSON stores the same keys
+    # as arrays. Compare their members with JSON types kept strict.
+    if not any(_same(target, list(key)) for key in doc["targets"]):
         return None
     n = len(row["before"][0])
     found = [(i, s) for i,s in enumerate(samples) if s["script"] == row["script"]
