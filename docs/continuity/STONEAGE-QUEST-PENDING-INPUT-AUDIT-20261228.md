@@ -37,3 +37,36 @@ python -m tools.stoneage_quest_station_raw_source_replay --npc-archive "$STONEAG
 ```
 
 私有派生结果 SHA-256 分别为非站点 `2ae60f729e9d34618e6bb6582093a3e2d21b460326f6be4bc06bfb89ea713789` 和站点 `fe82a3796eb6bec2c26bf8abac8487b5668f6d3b7683e0227b1abd4d33fb719a`。公开 CI 只读既有索引、派生回执和合成用例。两种验收分开记录。
+
+## 公开回执的复核结果
+
+[#1455](https://github.com/chinaneedM/stoneage-rebuild/pull/1455) 候选 `03dc8faa8d2d9b042991ae156adee0bd7736b2c8`，9 项检查通过。首次治理检查在 checkout 的 git fetch 超时取消，[同一运行第二次尝试](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52249990710/attempts/2)通过。合入 `474d92c1ca6c13a8540827cf8eb72f41f5af672a`，树 `9571f817f9ebdd846a063d9e95f38a73a6096ec5` 与候选树一致，[主线复验](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52250596031)通过。#1456–#1459 已关闭，未单独合入。先前错误版本不再作为待合入依赖。
+
+[非站点核验](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52249990931)和[站点核验](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52249990680)各自使用同一份 12 文件、425 个位置的观测集。两组共找到 10 条五字段相同的关联，不能计为 10 个不同的输入或来源。非站点 6 条中，1 条来自另一脚本，余下 5 条虽同段但字段 30 不同。站点下标 71、76、81、86 均与第 1 站的同一个对照状态相同，各自的脚本却不同。两组精确输入命中和新增直接回复均为 0。非站点 193 次引用对应 192 个不同来源位置，预期样例独立计数。
+
+### 接续核验：425 个位置之外
+
+[#1460](https://github.com/chinaneedM/stoneage-rebuild/pull/1460) 基于上述合入树，首次候选 `c7d892e2852226c00ad82da93151431682b42ec4` 的 [87 文件清点](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52251113659)和[逐位置归属核验](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52251113665)通过。范围固定为 `research/recovered/STONEAGE-QUEST-REQUEST-*.json`。文件名至 Git blob 的映射摘要为 `84169f04279be2240a3b3d029a6bd34e0d64219beeed5c632218ceb64574a0d3`。
+
+| 清点口径 | 位置数 | 结论 |
+| --- | ---: | --- |
+| 全部显式 replies 键 | 1330 | 1174 个非空标准数组、148 个空标准数组、4 个布尔门禁、4 个非标准对象 |
+| 已纳入现有观测的标准数组 | 356 | 另有 69 个紧凑矩阵单元，合计 425，不重复扣除矩阵 |
+| 观测集以外的标准数组 | 966 | 846 个非空，120 个空 |
+| 外部非空中首段、组和消息头匹配者 | 249 | 其中 169 个也匹配站点的首段、组和消息头，二者不能相加 |
+| 核对脚本后仍可对应目标的候选 | 0 | 249 个位置的脚本或可归属脚本集合，均与目标脚本不相交 |
+
+归属按文件摘要与 JSON 路径逐项绑定。调用顺序只取对应试验自己的顺序和控制变量。对只知道脚本范围的回执，仅在整个范围与目标脚本无交集时排除。站点文件额外出现的 5 个位置来自独立的尾段选项。4 个布尔值均为 limits 下的 false。4 个非标准对象中，1 个消息没有回复，2 个是任务 4 的数量对照，1 个是另一脚本的随机服务停点。没有使用后态倒推前态，也没有把来源不足的比较转成成功。
+
+```sh
+python -m tools.stoneage_quest_station_reply_corpus_audit
+python -m tools.stoneage_quest_station_uncurated_reply_candidates
+```
+
+位置清单摘要为 `a04a76ca20fbde0afb04122e7ab49f6029daa7b6bed667cf5cf123faa2f8b976`，归属核验摘要为 `bb6b3f5aef25185da81cc016d0f0a36d543b6ac4f7a24a354f4520679ac0dd88`。工具输出摘要，调用各自的 `report()` 可取得逐条路径与核对依据。来源变更时先核验差异，不能仅替换摘要放行。
+
+### 结束条件与重新开启
+
+本次核验覆盖指定文件中的显式 replies 及原站点矩阵，不能排除其他格式、其他版本或未归档试验中存在回复。178 个开窗仍为 93 个返回、12 个服务停点、1 个拒绝、72 个待核。输入数不等于任务数，返回不保证发放成功。已有 87 份文件不因重复检索产生新证据。
+
+下一步优先核对独立于上述显式字段的来源。先对照现有服务试验的逐步扫描记录、事件边界与开窗表，区分已经入账的 12 个服务停点和真正缺失的返回、后态，核实不同服务分支的覆盖缺口。只有新增可追溯的同输入直接记录才能改变开窗状态。未取得时保持待核，转到其他有独立证据的任务分支。继续保护原始资源及玩家存档，不改冻结模块或战斗。
