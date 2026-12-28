@@ -200,7 +200,9 @@ def validate_receipt(result):
     bound_sites,held_sites=set(),set()
     count=Counter()
     by_section=set()
+    settled_sites=set()
     keyword_bound=0
+    keyword_settled=0
     for i,(p,r) in enumerate(zip(rows,result["cases"],strict=True)):
         status=r.get("result")
         expected=dict(case=i,script=p.script,ordinal=p.ordinal,section=p.section,site=list(p.site.key),
@@ -215,6 +217,8 @@ def validate_receipt(result):
         if status=="settled_and_reloaded":
             expected.update(cancelled=2,keyword_refusals=2 if p.keyword else 0,removed_npc_refused=True)
             by_section.add((p.script,p.ordinal))
+            settled_sites.add(p.site.key)
+            keyword_settled+=bool(p.keyword)
         require(_same(r,expected),"foreign or unapproved case field")
         count[status]+=1
     require(not bound_sites&held_sites and count["settled_and_reloaded"]>0
@@ -223,8 +227,8 @@ def validate_receipt(result):
                  bound_cases=55-count["held_private_binding"],keyword_cases_bound=keyword_bound,
                  keyword_cases_held=6-keyword_bound)
     require(_same(binding,result["binding"]),"different binding denominator")
-    return dict(cases=55,sections=14,keyword_cases=6,settled_sections=len(by_section),
-                binding=binding,results=dict(count),receipt_sha256=sha256(
+    return dict(cases=55,sections=14,keyword_cases=6,settled_sections=len(by_section),settled_sites=len(settled_sites),
+                settled_keyword_cases=keyword_settled,binding=binding,results=dict(count),receipt_sha256=sha256(
                     json.dumps(result,sort_keys=True,separators=(",",":")).encode()).hexdigest())
 
 

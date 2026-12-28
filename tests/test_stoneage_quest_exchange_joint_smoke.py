@@ -1,6 +1,5 @@
 """Public receipt-gate controls; not a private source acceptance claim."""
 import unittest
-from copy import deepcopy
 from collections import Counter
 from tools import stoneage_quest_exchange_joint_smoke as joint
 
@@ -29,6 +28,8 @@ class JointReceiptGate(unittest.TestCase):
         summary=joint.validate_receipt(report)
         self.assertEqual(summary["cases"],55)
         self.assertEqual(summary["settled_sections"],11)
+        self.assertEqual(summary["settled_keyword_cases"],0)
+        self.assertEqual(summary["settled_sites"],summary["binding"]["bound_sites"])
         self.assertEqual(summary["results"],{"settled_and_reloaded":49,"held_private_binding":6})
         self.assertEqual(summary["binding"]["keyword_cases_held"],6)
 
