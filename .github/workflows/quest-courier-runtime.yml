@@ -145,6 +145,19 @@ jobs:
           python -m tools.stoneage_quest_request_other_inputs
           python -m tools.stoneage_quest_request_section_owners
           python -m tools.stoneage_quest_request_number_inputs
+      - name: Trace request inputs and item origins along recorded intervals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_interval_issues \
+            tests.test_stoneage_quest_request_other_issues \
+            tests.test_stoneage_quest_request_unnumbered_issues \
+            tests.test_stoneage_quest_request_issue_openings
+          python -m tools.stoneage_quest_request_interval_issues
+          python -m tools.stoneage_quest_request_other_issues
+          python -m tools.stoneage_quest_request_unnumbered_issues
+          python -m tools.stoneage_quest_request_issue_openings
   flag-evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 15
