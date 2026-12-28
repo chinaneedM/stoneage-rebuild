@@ -26,6 +26,13 @@ class PairedSupplements(unittest.TestCase):
             other_selection_outcomes=dict(returned=50, declined=1, no_request=1, missing_item=1),
             ordered_inputs=21, independent_declines=6, carried_stops=19, different_initial_rosters=16))
         self.assertFalse(any(self.doc["limits"].values()))
+        teams = set(audit.paired._roster_cases(self.targets))
+        for container in (list, tuple):
+            keys = [container(key) for key in self.archive["masked"]]
+            audit._partition(self.targets, dict(self.archive,masked=keys), self.vectors, teams)
+            for changed in (keys[::-1], keys[:-1], [container((keys[0][0],2,2.0)),*keys[1:]]):
+                with self.assertRaises(ValueError):
+                    audit._partition(self.targets, dict(self.archive,masked=changed), self.vectors, teams)
         array = {(p, i, j) for p, i, j, _ in self.vectors}
         universe = {(p, i, j) for (p, i), t in self.targets.items() for j in range(1, len(t["group_sizes"])+1)}
         self.assertEqual({(r["script"], r["ordinal"], r["group"]) for r in self.doc["entries"]}, universe-array)
@@ -34,7 +41,7 @@ class PairedSupplements(unittest.TestCase):
         seen = set()
         selections = Counter()
         for site, entry in self.sites.items():
-            self.assertEqual(self.archive["masked"][entry["position"][1]], [entry["script"], 2, 2])
+            self.assertEqual(list(self.archive["masked"][entry["position"][1]]), [entry["script"], 2, 2])
             self.assertFalse({"selected", "post", "replies"} & entry.keys())
             for opening in entry["openings"]:
                 i = opening["index"]

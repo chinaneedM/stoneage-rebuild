@@ -35,11 +35,16 @@ def _owner(targets, path, i, j):
 def _partition(targets, doc, vectors, teams):
     array = {(p, i, j) for p, i, j, _ in vectors}
     universe = {(p, i, j) for (p, i), r in targets.items() for j in range(1, len(r["group_sizes"])+1)}
+    # collect() rebuilds sorted tuple keys. The pinned JSON uses arrays.
+    # Only normalize the key container. Retain strict scalar types and order.
+    masked = doc["masked"]
+    require(type(masked) is list and all(type(k) in (tuple, list) for k in masked),
+            "invalid masked keys")
     require(len(vectors) == len(doc["openings"]) == 178 and len(array) == 132 and len(teams) == 3
             and array.isdisjoint(teams) and digest(sorted(array | teams)) == doc["groups_sha256"]
             and digest([[p, i, j, _post(s)] for p, i, j, s in vectors]) == doc["vector_sha256"]
             and len(universe) == 158 and (array | teams) <= universe
-            and _same(doc["masked"], [list(key) for key in sorted(universe - array - teams)])
+            and _same([list(k) for k in masked], [list(k) for k in sorted(universe - array - teams)])
             and universe - array - teams == {(p, 2, 2) for p in stations.PATHS[1:24]},
             "changed opening partition or input")
 
