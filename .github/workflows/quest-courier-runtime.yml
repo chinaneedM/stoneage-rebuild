@@ -12,6 +12,8 @@ on:
       - 'tests/test_stoneage_quest_exchange.py'
       - 'tests/test_stoneage_quest_exchange_*.py'
       - 'tools/stoneage_quest_request_*.py'
+      - 'tools/stoneage_quest_nonstation_opening_coverage.py'
+      - 'tests/test_stoneage_quest_nonstation_opening_coverage.py'
       - 'tools/stoneage_quest_terminal_source_branch_audit.py'
       - 'tests/test_stoneage_quest_terminal_source_branch_audit.py'
       - 'docs/continuity/STONEAGE-QUEST-TERMINAL-SOURCE-BRANCH-AUDIT-20261227.md'
@@ -208,7 +210,7 @@ jobs:
               tests.test_stoneage_quest_request_batch_openings tests.test_stoneage_quest_request_batch_deliveries \
               tests.test_stoneage_quest_request_batch_exchanges tests.test_stoneage_quest_request_jaruga_controls tests.test_stoneage_quest_request_event21_boundary \
               tests.test_stoneage_quest_request_material_origins tests.test_stoneage_quest_request_poru_origins tests.test_stoneage_quest_request_mail_origins \
-              tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_multiple_gaps tests.test_stoneage_quest_request_terminal_post_origins tests.test_stoneage_quest_request_terminal_input_matches tests.test_stoneage_quest_terminal_source_branch_audit tests.test_stoneage_quest_request_intermediate tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status \
+              tests.test_stoneage_quest_request_multiple_status tests.test_stoneage_quest_request_multiple_gaps tests.test_stoneage_quest_request_terminal_post_origins tests.test_stoneage_quest_request_terminal_input_matches tests.test_stoneage_quest_terminal_source_branch_audit tests.test_stoneage_quest_nonstation_opening_coverage tests.test_stoneage_quest_request_intermediate tests.test_stoneage_quest_request_unpaired_status tests.test_stoneage_quest_request_status \
               tests.test_stoneage_quest_request_debit_operands tests.test_stoneage_quest_request_debit_comparison \
             tests.test_stoneage_quest_request_delivery_revisits tests.test_stoneage_quest_request_revisit_guard \
             tests.test_stoneage_quest_request_debit_exceptions \
@@ -566,6 +568,7 @@ jobs:
           python -m tools.stoneage_quest_request_terminal_post_origins
           python -m tools.stoneage_quest_request_terminal_input_matches
           python -m tools.stoneage_quest_terminal_source_branch_audit
+          python -m tools.stoneage_quest_nonstation_opening_coverage
           python -m tools.stoneage_quest_request_intermediate
           python -m tools.stoneage_quest_request_unpaired_status
           python -m tools.stoneage_quest_request_status

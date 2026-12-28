@@ -1,7 +1,7 @@
 import unittest
 
 from tools import stoneage_quest_nonstation_source_branch_inventory as audit
-from tools.stoneage_quest_request_probe import digest
+from tools.stoneage_quest_nonstation_source_branch_inventory import digest
 
 
 class NonstationSourceBranchInventoryTests(unittest.TestCase):
@@ -71,15 +71,28 @@ class NonstationSourceBranchInventoryTests(unittest.TestCase):
         for key in (
             "condition_hash_and_keyword_inventory_is_not_full_predicate_evaluation",
             "source_block_metadata_is_not_native_dispatch",
-            "direct_reply_or_continuous_session_inferred",
         ):
             self.assertTrue(self.doc["limits"][key])
         for key in (
+            "direct_reply_or_continuous_session_inferred",
             "player_save_read_or_write",
             "gameplay_enabled",
             "original_retail_or_live_server_authenticated",
         ):
             self.assertFalse(self.doc["limits"][key])
+
+    def test_original_map_conflict_and_separate_dat_recovery(self):
+        bindings = [b for row in self.targets for b in row["npc_bindings"]]
+        self.assertEqual(len(bindings), 25)
+        self.assertEqual(len({(b["create_path"], b["create_ordinal"]) for b in bindings}), 21)
+        self.assertEqual({b["floor_id"] for b in bindings if b["dat"]["independently_recovered"]}, {1300, 3400})
+        self.assertTrue(all(b["dat"]["dimensions_match"] and b["map_grid"]["coordinate_in_grid"]
+                            for b in bindings))
+        conflict = [b["map_grid"] for b in bindings if b["map_grid"]["alternate_hashes"]]
+        self.assertEqual(len(conflict), 1)
+        self.assertEqual(conflict[0]["map_sha256"], "bc485087aa6eb7a66faf14e659fd4933fd3ef08bd25e820a1e577544fb57aa0c")
+        self.assertEqual(conflict[0]["alternate_hashes"], ["3f3083c90dc6609e2f9b9bd730c2333e935804610fb7faa4ddd49ce2b4b73a6e"])
+        self.assertEqual(self.summary["item_ids_present_in_both"], 41)
 
     def test_report_digest_is_stable(self):
         body = {key: value for key, value in self.doc.items() if key != "sha256"}

@@ -10,109 +10,104 @@ import hashlib
 import json
 import re
 import zipfile
+from io import BytesIO
 from pathlib import Path
 
-from tools.stoneage_character_npc_exchange_reference import frozen_catalogue
-from tools.stoneage_character_npc_world_census import read as read_npc
-from tools.stoneage_map_world_inventory_audit import read as read_map
-from tools.stoneage_quest32_module_audit import ROOT, REC, git_blob
-from tools.stoneage_quest_exchange_audit import require
-from tools.stoneage_quest_nonstation_source_branch_inventory import (
-    ITEM_INDEXES, TARGETS, TARGETS_BLOB,
-)
-from tools.stoneage_quest_request_probe import digest
+from tools import stoneage_quest_nonstation_source_branch_inventory as inventory
+from tools.stoneage_quest_nonstation_source_branch_inventory import digest, require
 
-NPC_INDEX = "STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json"
 NPC_PRIVATE_ZIP_SHA256 = "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f"
 NPC_PRIVATE_ZIP_BYTES = 995176
 NPC_PRIVATE_ZIP_MEMBERS = 2205
 NPC_PRIVATE_ZIP_UNCOMPRESSED = 1930332
-OP_KEYS = frozenset((
-    "GetItem", "DelItem", "EndSetFlg", "GetPet", "Charm", "CleanFlg",
-    "DelStone", "AddExp", "AddExps", "GetGold", "SetFlg", "NotDel", "Take",
-))
+# Charm is present on four target sections but absent from the catalogue projection.
+OP_KEYS = ("GetItem", "DelItem", "EndSetFlg", "Charm")
+SECTION = "source_section_decoded_cp950_normalized_UTF8_sha256"
+
+
+def _sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _action(key, value, line):
+    tokens = value.split(",")
+    if key in ("EndSetFlg", "Charm"):
+        require(all(re.fullmatch(r"-?[0-9]+", v) for v in tokens), "unsupported numeric operand")
+        return dict(line=line, operation=key, operands=[int(v) for v in tokens])
+    terms = []
+    for token in tokens:
+        match = re.fullmatch(r"([0-9]+)(?:\*([0-9]+))?", token)
+        require(match and int(match[1]) > 0 and int(match[2] or 1) > 0, "unsupported item operand")
+        terms.append([int(match[1]), int(match[2]) if match[2] else None])
+    return dict(line=line, operation=key, operands=[t[0] for t in terms], terms=terms)
 
 
 def parse_event_blocks(raw: bytes):
-    """Return numeric-only TYPE-delimited source blocks with stable catalogue ordinals.
-
-    EventNo is optional in the original format. TYPE, not EventNo, anchors the
-    block ordinal used by the frozen source catalogue.
-    """
-    text = raw.decode("cp950")
-    lines = text.splitlines()
-    type_lines = [i for i, line in enumerate(lines) if line.startswith("TYPE:")]
+    """TYPE defines the ordinal. EventNo can be absent on an intervening MESSAGE."""
+    lines = raw.decode("cp950").splitlines()
     result = []
-    previous_end = -1
-    for ordinal, type_line in enumerate(type_lines):
-        start = previous_end + 1
-        end = next((i for i in range(type_line + 1, len(lines))
-                    if lines[i].strip() == "EventEnd"), None)
-        require(end is not None and start <= type_line < end, "unterminated TYPE-delimited source block")
-        block = lines[start:end + 1]
-        fields = {}
-        for line in block:
-            if ":" not in line:
-                continue
-            key, value = line.split(":", 1)
-            if key in ("EventNo", "TYPE", "EVENT"):
-                fields[key] = value
-        actions = []
-        for offset, line in enumerate(block):
-            if ":" not in line:
-                continue
-            key, value = line.split(":", 1)
-            if key in OP_KEYS:
-                actions.append(dict(
-                    line=start + offset + 1,
-                    operation=key,
-                    operands=[int(x) for x in re.findall(r"-?\d+", value)],
-                ))
-        event_text = fields.get("EventNo", "")
-        result.append(dict(
-            ordinal=ordinal,
-            start_line=start + 1,
-            type_line=type_line + 1,
-            end_line=end + 1,
-            event_number=int(event_text) if event_text.lstrip("-").isdigit() else None,
-            raw_type=fields.get("TYPE"),
-            condition=fields.get("EVENT", ""),
-            condition_sha256=hashlib.sha256(fields.get("EVENT", "").encode("utf-8")).hexdigest(),
-            actions=actions,
-            action_counts=dict(Counter(a["operation"] for a in actions)),
-            end_set_flags=[v for a in actions if a["operation"] == "EndSetFlg"
-                           for v in a["operands"]],
-            item_action_ids={
-                key: [v for a in actions if a["operation"] == key for v in a["operands"]]
-                for key in ("GetItem", "DelItem")
-                if any(a["operation"] == key for a in actions)
-            },
-        ))
-        previous_end = end
+    start = anchor = None
+    for index, source in enumerate(lines):
+        line = source.strip()
+        if line.startswith("EventNo:"):
+            require(start is None and anchor is None, "nested event")
+            start = index
+        elif line.startswith("TYPE:"):
+            require(anchor is None, "nested TYPE")
+            anchor = index
+            if start is None:
+                start = anchor
+        elif line == "EventEnd" and anchor is not None:
+            fields, actions, anomalies = {}, [], []
+            for i in range(start, index):
+                key, sep, value = lines[i].strip().partition(":")
+                if sep and key in ("EventNo", "TYPE", "EVENT"):
+                    require(key not in fields, "ambiguous event field")
+                    fields[key] = value
+                if sep and key in OP_KEYS:
+                    actions.append(_action(key, value, i + 1))
+                elif sep and key == "elItem":
+                    # Preserve this spelling as evidence. Never infer a deletion.
+                    anomalies.append(dict(line=i + 1, token="elItem", line_sha256=_sha(lines[i].encode())))
+            condition = fields.get("EVENT", "")
+            number = fields.get("EventNo")
+            result.append(dict(
+                ordinal=len(result), start_line=start + 1, type_line=anchor + 1, end_line=index + 1,
+                event_number=int(number) if number is not None else None, raw_type=fields["TYPE"],
+                section_sha256=_sha(("\n".join(lines[start:index + 1]) + "\n").encode()),
+                unmapped_lines=anomalies, condition=condition, condition_sha256=_sha(condition.encode()), actions=actions,
+                action_counts=dict(Counter(a["operation"] for a in actions)),
+                end_set_flags=[v for a in actions if a["operation"] == "EndSetFlg" for v in a["operands"]],
+                item_action_ids={k: [v for a in actions if a["operation"] == k for v in a["operands"]]
+                                 for k in ("GetItem", "DelItem") if any(a["operation"] == k for a in actions)},
+            ))
+            start = anchor = None
+    require(anchor is None and start is None, "unterminated event")
     return result
+
 
 def _eval_atom(atom, state):
     atom = atom.strip()
     match = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)(!=|>=|<=|=|>|<)(.+)", atom)
     if not match:
-        return dict(atom=atom, result="UNKNOWN", reason="unparsed")
+        return dict(result="UNKNOWN", reason="unparsed")
     field, operator, value = match.groups()
     if field == "ITEM":
         item_match = re.fullmatch(r"(\d+)(?:\*(\d+))?", value)
-        if not item_match:
-            return dict(atom=atom, result="UNKNOWN", reason="item operand format")
+        if not item_match or int(item_match[1]) < 1 or int(item_match[2] or 1) < 1:
+            return dict(result="UNKNOWN", reason="item operand format")
         item, quantity = int(item_match.group(1)), int(item_match.group(2) or 1)
         actual = sum(1 for _, item_id in state[0] if item_id == item) >= quantity
         passed = actual if operator == "=" else not actual if operator == "!=" else None
     elif field in ("NOWEV", "ENDEV"):
         if not value.isdigit() or operator not in ("=", "!="):
-            return dict(atom=atom, result="UNKNOWN", reason="unsupported flag predicate")
+            return dict(result="UNKNOWN", reason="unsupported flag predicate")
         flags = state[1] if field == "NOWEV" else state[2]
         actual = int(value) in flags
         passed = actual if operator == "=" else not actual
-    elif field in ("LV", "FIELD17", "VALUE17", "EV17"):
+    elif field in ("LV", "FIELD17"):
         if not value.isdigit():
-            return dict(atom=atom, result="UNKNOWN", reason="non-numeric scalar")
+            return dict(result="UNKNOWN", reason="non-numeric scalar")
         actual = state[3] if field == "LV" else state[4]
         expected = int(value)
         passed = {
@@ -121,17 +116,17 @@ def _eval_atom(atom, state):
             ">=": actual >= expected, "<=": actual <= expected,
         }[operator]
     else:
-        return dict(atom=atom, result="UNKNOWN", reason="unsupported field")
+        return dict(result="UNKNOWN", reason="unsupported field")
     if passed is None:
-        return dict(atom=atom, result="UNKNOWN", reason="unsupported operator")
-    return dict(atom=atom, result="PASS" if passed else "FAIL")
+        return dict(result="UNKNOWN", reason="unsupported operator")
+    return dict(result="PASS" if passed else "FAIL")
 
 
 def evaluate_condition(expression, state, group):
-    alternatives = [x.strip() for x in expression.split(",") if x.strip()]
+    alternatives = [x.strip() for x in expression.split(",")]
     rows = []
     for index, alternative in enumerate(alternatives, 1):
-        atoms = [_eval_atom(atom, state) for atom in alternative.split("&") if atom.strip()]
+        atoms = [_eval_atom(atom, state) for atom in alternative.split("&")]
         outcomes = [row["result"] for row in atoms]
         result = ("FAIL" if "FAIL" in outcomes else
                   "PASS" if outcomes and all(x == "PASS" for x in outcomes) else
@@ -142,251 +137,156 @@ def evaluate_condition(expression, state, group):
                 selected_group_result=selected, alternatives=rows)
 
 
-def _numeric_ids(value):
-    if isinstance(value, int) and not isinstance(value, bool):
-        return {value}
-    if isinstance(value, list):
-        return set().union(*(_numeric_ids(x) for x in value)) if value else set()
-    if isinstance(value, dict):
-        return set().union(*(_numeric_ids(x) for x in value.values())) if value else set()
-    return set()
+def _checked_file(archive, pins, path):
+    raw = archive.read("npc/" + path)
+    require([len(raw), _sha(raw)] == pins[path][1:3], "NPC file identity mismatch")
+    return raw
 
 
-def _map_info(manifest, floor, coordinate):
-    def row_for(extension):
-        name = f"{floor}.{extension}".upper()
-        return next((row for row in manifest["original_decoded_source_rows"]
-                     if str(row[1]).upper() == name), None)
-    map_row, dat_row = row_for("MAP"), row_for("DAT")
-    dat_error = next((row for row in manifest["source_extraction_errors_not_reclassified_as_corruption"]
-                      if str(row[1]).upper() == f"{floor}.DAT"), None)
-    width, height = (map_row[6], map_row[7]) if map_row else (None, None)
-    return dict(
-        map_file=map_row[1] if map_row else None,
-        map_sha256=map_row[3] if map_row else None,
-        width=width,
-        height=height,
-        coordinate_in_grid=bool(map_row and coordinate and
-                                0 <= coordinate[0] < width and 0 <= coordinate[1] < height),
-        dat_file=dat_row[1] if dat_row else None,
-        dat_sha256=dat_row[3] if dat_row else None,
-        dat_error=dat_error[4] if dat_error else None,
-        dat_status="CRC_READ_ERROR" if dat_error else "DECODED_ROW" if dat_row else "NO_ROW",
-    )
-
-
-def _private_binding(ref, archive, names, npc, manifest):
-    key = (ref["create_source_path"], ref["create_brace_ordinal"])
-    rows = {tuple(row[:2]): row for row in npc["create_rows"]}
-    source_files = {row[0]: row for row in npc["source_files"]}
-    templates = {tuple(row[:2]): row for row in npc["template_rows"]}
-    row = rows.get(key)
-    if row is None:
-        return dict(status="CREATE_ROW_MISSING", create_path=key[0], create_ordinal=key[1])
-    member = "npc/" + key[0]
-    raw = archive.read(member) if member in names else None
-    file_meta = source_files.get(key[0])
-    file_ok = bool(raw and file_meta and hashlib.sha256(raw).hexdigest() == file_meta[2])
-    block_raw = raw[row[2]:row[3]] if raw else b""
-    block_ok = bool(block_raw and hashlib.sha256(block_raw).hexdigest() == row[4])
+def _fields(raw):
     fields = {}
-    if block_raw:
-        for line in block_raw.decode("cp950").splitlines():
-            if "=" in line:
-                key_name, value = line.split("=", 1)
-                fields[key_name] = value
-    template_refs = row[13] or []
-    template = templates.get(tuple(template_refs[0])) if len(template_refs) == 1 else None
-    floor = int(row[5])
-    corner = row[7]
-    coordinate = [int(corner[0]), int(corner[1])] if corner else None
-    expected = dict(
-        floorid=str(floor), graphic=str(row[6]),
-        borncorner=",".join(map(str, corner)) if corner else None,
-        createnum=str(row[9]), dir=str(row[10]), enemy="changeevent|file:" + ref["original_script_path"],
-    )
-    field_matches = {key_name: fields.get(key_name) == value
-                     for key_name, value in expected.items() if value is not None}
-    return dict(
-        status="BOUND" if file_ok and block_ok and template and all(field_matches.values()) else "PARTIAL_BINDING",
-        create_path=key[0],
-        create_ordinal=key[1],
-        create_file_sha_ok=file_ok,
-        create_block_sha_ok=block_ok,
-        create_field_matches=field_matches,
-        floor_id=floor,
-        spawn_coordinate=coordinate,
-        template_reference=template_refs,
-        template_block_sha256=template[2] if template else None,
-        template_token=template[3] if template else None,
-        template_functionset=template[4] if template else None,
-        origin_class=ref.get("origin_class", "UNRESOLVED"),
-        map=_map_info(manifest, floor, coordinate),
-    )
+    for line in raw.splitlines():
+        key, sep, value = line.partition(b"=")
+        if sep:
+            key = key.strip().lower()
+            require(key not in fields, "ambiguous binding")
+            fields[key] = value.strip()
+    return fields
 
 
-def replay(npc_archive: Path):
-    raw_targets = (ROOT / REC / TARGETS).read_bytes()
-    require(git_blob(raw_targets) == TARGETS_BLOB, "pending target pin drift")
-    target_doc = json.loads(raw_targets)
-    catalogue = frozen_catalogue()
-    npc = read_npc(NPC_INDEX)
-    manifest = read_map("MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json")
-    scripts = {row["path"]: row for row in catalogue["source_scripts"]}
-    blocks = {(row["script_path"], row["script_block_ordinal"]): row
-              for row in catalogue["source_event_blocks"]}
-    creation_refs = catalogue["source_creation_references"]
-    item_rows = {}
-    item_pins = {}
-    for relative, expected in ITEM_INDEXES:
-        raw = (ROOT / REC / relative).read_bytes()
-        require(git_blob(raw) == expected, "item index pin drift: " + relative)
-        item_pins[relative] = expected
-        for row in json.loads(raw)["rows"]:
-            item_rows[int(row[0])] = row
+def _check_binding(archive, binding, creates, pins, script, script_hash):
+    """Validate the CREATE byte interval and unambiguous template, not just a path."""
+    key = binding["create_path"], binding["create_ordinal"]
+    row = creates[key]
+    raw = _checked_file(archive, pins, key[0])
+    block = raw[row[2]:row[3]]
+    require(_sha(raw) == binding["source_create_file_sha256"] and _sha(block) == row[4]
+            and binding["original_script_sha256"] == script_hash, "different CREATE source")
+    fields = _fields(block)
+    require(row[7] and row[7][:2] == row[7][2:] and not row[8], "unreviewed spawn geometry")
+    expected = {b"floorid": str(row[5]), b"graphicname": str(row[6]),
+                b"borncorner": ",".join(map(str, row[7])), b"createnum": str(row[9]),
+                b"dir": str(row[10]), b"enemy": "changeevent|file:" + script}
+    require(all(fields.get(k) == v.encode("ascii") for k, v in expected.items()), "CREATE field mismatch")
+    template_path = binding["template_source_path"]
+    require(template_path and binding["template_block_ordinal"] == 0, "ambiguous template")
+    template = _checked_file(archive, pins, template_path)
+    # The single block pin includes the trailing newline, excluding its preamble.
+    template_block = template[template.index(b"{"):]
+    require(_sha(template_block) == binding["template_block_sha256"], "different template block")
+    tf = _fields(template_block)
+    require(tf.get(b"templatename") == b"changeevent" and tf.get(b"functionset") == b"ExChangeMan"
+            and binding["template_token"] == row[11] == "changeevent"
+            and binding["template_functionset"] == "ExChangeMan", "different template identity")
+    return dict(binding, status="BOUND", template_file_sha256=_sha(template))
 
-    private_zip_bytes = npc_archive.read_bytes()
-    require(len(private_zip_bytes) == NPC_PRIVATE_ZIP_BYTES
-            and hashlib.sha256(private_zip_bytes).hexdigest() == NPC_PRIVATE_ZIP_SHA256,
+
+def _reconcile(block, expected, target):
+    require(block["raw_type"] == expected["raw_type"] == "ACCEPT"
+            and block["event_number"] == expected["event_number"] == target["number"]
+            and block["type_line"] == expected["source_type_line"]
+            and block["start_line"] == expected["source_eventno_line"]
+            and block["section_sha256"] == expected[SECTION] == target["section_expected"]
+            and block["condition_sha256"] == expected["condition_expression_decoded_cp950_UTF8_sha256"],
+            "different target section")
+    counts = {k: v for k, v in expected["source_operations"].items() if k not in ("TYPE", "EventNo", "EVENT")}
+    projected = {k: v for k, v in block["action_counts"].items() if k != "Charm"}
+    require(counts == projected, "different action counts")
+    ids = sorted({int(v) for v in re.findall(r"(?:^|[&,])ITEM!?=([0-9]+)", block["condition"])})
+    refs = {k: sorted(set(v)) for k, v in block["item_action_ids"].items()}
+    require(dict(refs, predicate_ITEM=ids) == expected["item_numeric_refs"], "different item references")
+    flags = block["end_set_flags"]
+    projection = expected["end_set_flags"]
+    # The catalogue omits multi-operand flags. Keep the discrepancy explicit.
+    multi = "EndSetFlg" in expected["has_noninteger_operation_arguments"]
+    require((multi and len(flags) > 1 and not projection) or (not multi and flags == projection),
+            "unexplained completion projection")
+    return ids, projection
+
+
+def replay_targets(npc_archive, targets, scope):
+    raw = Path(npc_archive).read_bytes()
+    require(len(raw) == NPC_PRIVATE_ZIP_BYTES and _sha(raw) == NPC_PRIVATE_ZIP_SHA256,
             "private NPC ZIP identity mismatch")
-    results = []
-    with zipfile.ZipFile(npc_archive) as archive:
-        bad_member = archive.testzip()
-        names = set(archive.namelist())
-        zip_uncompressed_bytes = sum(info.file_size for info in archive.infolist())
-        require(bad_member is None and len(names) == NPC_PRIVATE_ZIP_MEMBERS
-                and zip_uncompressed_bytes == NPC_PRIVATE_ZIP_UNCOMPRESSED,
-                "private NPC ZIP integrity/shape mismatch")
-        for target in target_doc["targets"]:
-            script_path = target["script"]
-            member = "npc/" + script_path
-            script_raw = archive.read(member) if member in names else None
-            script_meta = scripts.get(script_path)
-            script_sha_ok = bool(script_raw and script_meta and
-                                 hashlib.sha256(script_raw).hexdigest() == script_meta["original_sha256"])
-            raw_blocks = parse_event_blocks(script_raw) if script_raw else []
-            raw_block = raw_blocks[target["ordinal"]] if target["ordinal"] < len(raw_blocks) else None
-            catalogue_block = blocks.get((script_path, target["ordinal"]))
-            identity_ok = bool(raw_block and catalogue_block
-                               and raw_block["event_number"] == catalogue_block["event_number"]
-                               and raw_block["raw_type"] == catalogue_block["raw_type"]
-                               and raw_block["condition_sha256"] ==
-                               catalogue_block["condition_expression_decoded_cp950_UTF8_sha256"])
-            condition = (evaluate_condition(raw_block["condition"], target["before"], target["group"])
-                         if raw_block else None)
-            refs = [ref for ref in creation_refs if ref["original_script_path"] == script_path]
-            bindings = [_private_binding(ref, archive, names, npc, manifest) for ref in refs]
-            action_ids = raw_block["item_action_ids"] if raw_block else {}
-            condition_ids = (sorted({int(x) for x in re.findall(r"ITEM!?=(\d+)", raw_block["condition"])})
-                             if raw_block else [])
-            item_ids = sorted(set(condition_ids + action_ids.get("GetItem", []) +
-                                  action_ids.get("DelItem", [])))
-            item_crosswalk = []
-            for item_id in item_ids:
-                row = item_rows.get(item_id)
-                item_crosswalk.append(dict(
-                    item_id=item_id,
-                    present_in_any_index=row is not None,
-                    itemset_row_sha256=row[1] if row else None,
-                    itemset0710_row_sha256=row[2] if row else None,
-                    present_in_both=bool(row and row[1] and row[2]),
-                ))
+    catalogue, npc, manifest, scripts, blocks, items, item_pins = inventory.load_indexes()
+    creates = {tuple(r[:2]): r for r in npc["create_rows"]}
+    pins = {r[0]: r for r in npc["source_files"]}
+    results, parsed, bindings = [], {}, {}
+    with zipfile.ZipFile(BytesIO(raw)) as archive:
+        require(len(archive.infolist()) == len(set(archive.namelist())) == NPC_PRIVATE_ZIP_MEMBERS
+                and sum(i.file_size for i in archive.infolist()) == NPC_PRIVATE_ZIP_UNCOMPRESSED
+                and archive.testzip() is None, "private NPC ZIP integrity mismatch")
+        for target in targets:
+            path, ordinal = target["script"], target["ordinal"]
+            expected = blocks[path, ordinal]
+            require(scripts[path]["original_sha256"] == pins[path][2] == expected["source_file_sha"],
+                    "different script origin")
+            if path not in parsed:
+                parsed[path] = parse_event_blocks(_checked_file(archive, pins, path))
+                refs = inventory._npc_bindings(path, catalogue, npc, manifest)
+                bindings[path] = [_check_binding(archive, b, creates, pins, path, pins[path][2]) for b in refs]
+            require(0 <= ordinal < len(parsed[path]), "missing section")
+            block = parsed[path][ordinal]
+            ids, projection = _reconcile(block, expected, target)
+            evaluation = evaluate_condition(block["condition"], target["before"], target["group"])
             results.append(dict(
-                index=target["index"],
-                number=target["number"],
-                script=script_path,
-                ordinal=target["ordinal"],
-                group=target["group"],
-                source_file_sha_ok=script_sha_ok,
-                raw_event_block_count=len(raw_blocks),
-                raw_event_block_found=raw_block is not None,
-                raw_event_number=raw_block["event_number"] if raw_block else None,
-                raw_type=raw_block["raw_type"] if raw_block else None,
-                catalogue_condition_sha_ok=identity_ok,
-                raw_condition_sha256=raw_block["condition_sha256"] if raw_block else None,
-                condition_evaluation=condition,
-                raw_actions=raw_block["actions"] if raw_block else [],
-                raw_end_set_flags=raw_block["end_set_flags"] if raw_block else [],
-                catalogue_end_set_flags_projection=catalogue_block["end_set_flags"] if catalogue_block else None,
-                raw_item_action_ids=action_ids,
-                condition_item_ids=condition_ids,
-                npc_bindings=bindings,
-                item_crosswalk=item_crosswalk,
-            ))
+                index=target["index"], number=target["number"], script=path, ordinal=ordinal,
+                group=target["group"], header=target["header"], field30=target["field30"],
+                before_sha256=digest(target["before"]), section_sha256=block["section_sha256"],
+                source_sha256=pins[path][2], line_span=[block["start_line"], block["end_line"]],
+                condition_sha256=block["condition_sha256"], condition_evaluation=evaluation,
+                raw_actions=block["actions"], unmapped_lines=block["unmapped_lines"],
+                raw_end_set_flags=block["end_set_flags"],
+                catalogue_end_set_flags_projection=projection, condition_item_ids=ids,
+                npc_bindings=bindings[path], item_crosswalk=inventory._item_crosswalk(target, expected, items)))
+    bound = [b for refs in bindings.values() for b in refs]
+    unique_ids = {i["item_id"] for r in results for i in r["item_crosswalk"]}
     summary = dict(
-        target_count=len(results),
-        unique_scripts=len({row["script"] for row in results}),
-        npc_zip_sha256=hashlib.sha256(npc_archive.read_bytes()).hexdigest(),
-        npc_zip_bytes=npc_archive.stat().st_size,
-        npc_zip_testzip=bad_member,
-        npc_zip_members=len(names),
-        npc_zip_uncompressed_bytes=zip_uncompressed_bytes,
-        script_sha_matches=sum(row["source_file_sha_ok"] for row in results),
-        raw_event_blocks_found=sum(row["raw_event_block_found"] for row in results),
-        raw_condition_sha_matches=sum(row["catalogue_condition_sha_ok"] for row in results),
-        selected_group_condition_pass=sum(row["condition_evaluation"] and
-                                          row["condition_evaluation"]["selected_group_result"] == "PASS"
-                                          for row in results),
-        selected_group_condition_fail=sum(row["condition_evaluation"] and
-                                           row["condition_evaluation"]["selected_group_result"] == "FAIL"
-                                           for row in results),
-        selected_group_condition_unknown=sum(row["condition_evaluation"] and
-                                              row["condition_evaluation"]["selected_group_result"] not in
-                                              ("PASS", "FAIL") for row in results),
-        npc_binding_count=sum(len(row["npc_bindings"]) for row in results),
-        npc_create_files_sha_ok=sum(b["create_file_sha_ok"] for row in results for b in row["npc_bindings"]
-                                    if "create_file_sha_ok" in b),
-        npc_create_blocks_sha_ok=sum(b["create_block_sha_ok"] for row in results for b in row["npc_bindings"]
-                                     if "create_block_sha_ok" in b),
-        npc_create_field_mismatches=sum(
-            1 for row in results for b in row["npc_bindings"]
-            for matched in b.get("create_field_matches", {}).values() if not matched
-        ),
-        npc_create_dat_crc_errors=sum(
-            1 for row in results for b in row["npc_bindings"]
-            if b.get("map", {}).get("dat_status") == "CRC_READ_ERROR"
-        ),
-        targets_with_multi_endset=sum(len(row["raw_end_set_flags"]) > 1 for row in results),
-        item_ids=sorted({item["item_id"] for row in results for item in row["item_crosswalk"]}),
-        item_ids_present_in_both=sum(item["present_in_both"] for row in results for item in row["item_crosswalk"]),
-        item_ids_absent_from_both=sum(not item["present_in_any_index"] for row in results for item in row["item_crosswalk"]),
-    )
-    document = dict(
-        schema="stoneage.quest.nonstation.raw-source-replay.r1",
-        sources=dict(
-            target_file_blob=TARGETS_BLOB,
-            quest_catalogue_blob="52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
-            npc_index_blob="a088b61a3212f7049e7793f587123ffb29bebad7",
-            original_community_carrier_sha256=npc["original_rar_sha256"],
-            original_community_carrier_bytes=npc["original_rar_bytes"],
-            item_index_blobs=item_pins,
-        ),
-        summary=summary,
-        targets=results,
-        limits=dict(
-            community_archive_not_official_retail_authentication=True,
-            normalized_whole_section_hash_recomputed=False,
-            condition_evaluation_supports_only_ITEM_NOWEV_ENDEV_LV_FIELD17=True,
-            unsupported_predicates_remain_unknown=True,
-            native_dispatch_or_service_return_proven=False,
-            npc_template_binding_is_not_historical_character_authentication=True,
-            map_grid_is_not_terrain_or_collision_validation=True,
-            itemset_presence_is_not_item_acquisition=True,
-            player_save_read_or_write=False,
-            gameplay_enabled=False,
-        ),
-    )
-    document["sha256"] = digest(document)
-    return document
+        target_count=len(results), unique_scripts=len(parsed),
+        unique_sections=len({(r["script"], r["ordinal"]) for r in results}),
+        selected_groups=dict(Counter(r["condition_evaluation"]["selected_group_result"] for r in results)),
+        create_files=len({b["create_path"] for b in bound}),
+        create_blocks=len({(b["create_path"], b["create_ordinal"]) for b in bound}),
+        binding_references=sum(len(r["npc_bindings"]) for r in results),
+        floors=len({b["floor_id"] for b in bound}),
+        map_grid_outside=sum(not b["map_grid"]["coordinate_in_grid"] for b in bound),
+        dat_dimension_gaps=sum(not b["dat"]["dimensions_match"] for b in bound),
+        unique_items=len(unique_ids), in_both_itemsets=sum(bool(items.get(i) and all(items[i][1:3])) for i in unique_ids),
+        unprojected_charm=[r["index"] for r in results if any(a["operation"] == "Charm" for a in r["raw_actions"])],
+        unmapped_lines=[r["index"] for r in results if r["unmapped_lines"]],
+        multi_flag_projection_differences=[r["index"] for r in results
+                                           if r["catalogue_end_set_flags_projection"] != r["raw_end_set_flags"]])
+    doc = dict(schema=f"stoneage.quest.{scope}.raw-source-replay.r1",
+               sources=dict(npc_zip_sha256=_sha(raw), catalogue=inventory.CATALOGUE_BLOB,
+                            npc_index=inventory.NPC_INDEX_BLOB, map_manifest=inventory.MAP_INDEX_BLOB,
+                            dat_repair=inventory.REPAIR_BLOB, item_indexes=item_pins,
+                            carrier_sha256=npc["original_rar_sha256"], carrier_bytes=npc["original_rar_bytes"]),
+               summary=summary, targets=results, limits=limits())
+    doc["sha256"] = digest(doc)
+    return doc
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--npc-archive", type=Path, required=True,
-                        help="Path to the private mixed25 NPC source ZIP; never copied into the repository.")
-    args = parser.parse_args(argv)
-    result = replay(args.npc_archive)
-    print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
+def limits():
+    return dict(community_archive_not_official_retail_authentication=True,
+                unsupported_predicates_remain_unknown=True, native_dispatch_or_service_return_proven=False,
+                npc_template_binding_is_not_historical_character_authentication=True,
+                map_grid_is_not_terrain_or_collision_validation=True,
+                itemset_presence_is_not_item_acquisition=True,
+                player_save_read_or_write=False, gameplay_enabled=False)
+
+
+def replay(npc_archive):
+    return replay_targets(npc_archive, inventory.pending_targets(), "nonstation")
+
+
+def main(run=replay):
+    parser = argparse.ArgumentParser(description="Inspect the pinned local NPC ZIP without copying it.")
+    parser.add_argument("--npc-archive", type=Path, required=True)
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    result = run(args.npc_archive)
+    print(json.dumps(result if args.details else {**result["summary"], "sha256": result["sha256"]},
+                     ensure_ascii=False, sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":

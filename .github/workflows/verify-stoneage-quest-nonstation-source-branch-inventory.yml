@@ -11,6 +11,7 @@ on:
       - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
       - 'research/recovered/STONEAGE-MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json'
+      - 'research/recovered/STONEAGE-STAGE-A-INDEPENDENT-RAR-MAP-PIXEL-RECOVERY-R1.json'
       - 'research/recovered/item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-*.json'
   workflow_dispatch:
 
@@ -31,5 +32,5 @@ jobs:
       - run: python -m pip install Pillow==12.3.0 rarfile==4.2
       - name: Verify the 23 remaining source branch targets
         run: python -m unittest tests.test_stoneage_quest_nonstation_source_branch_inventory -v
-      - name: Print source blocks, NPC bindings, map grids and item crosswalks
+      - name: Print verified source inventory summary
         run: python -m tools.stoneage_quest_nonstation_source_branch_inventory

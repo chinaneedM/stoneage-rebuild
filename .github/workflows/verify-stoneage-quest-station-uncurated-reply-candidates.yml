@@ -1,0 +1,35 @@
+name: Verify StoneAge uncurated station reply candidates
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-stoneage-quest-station-uncurated-reply-candidates.yml'
+      - 'tools/stoneage_quest_station_uncurated_reply_candidates.py'
+      - 'tests/test_stoneage_quest_station_uncurated_reply_candidates.py'
+      - 'tools/stoneage_quest_station_reply_corpus_audit.py'
+      - 'tools/stoneage_quest_request_reply_gaps.py'
+      - 'tools/stoneage_quest_request_station_outcomes.py'
+      - 'research/recovered/STONEAGE-QUEST-STATION-UNCURATED-REPLY-CANDIDATES-20261227.json'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0 rarfile==4.2
+      - name: Verify uncurated candidate pointers and exact identity rules
+        run: python -m unittest tests.test_stoneage_quest_station_uncurated_reply_candidates -v
+      - name: Print verified candidate pointer inventory
+        run: python -m tools.stoneage_quest_station_uncurated_reply_candidates

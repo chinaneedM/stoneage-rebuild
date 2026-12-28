@@ -8,9 +8,14 @@ import hashlib
 import json
 from pathlib import Path
 
-from tools.stoneage_character_npc_exchange_reference import frozen_catalogue
-from tools.stoneage_quest_exchange_audit import require
-from tools.stoneage_quest_request_probe import digest
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +31,8 @@ NPC_INDEX = "STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json"
 NPC_INDEX_BLOB = "a088b61a3212f7049e7793f587123ffb29bebad7"
 MAP_INDEX = "STONEAGE-MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json"
 MAP_INDEX_BLOB = "03675ee98d391f9ef0246315b2426f2a8b721fd3"
+REPAIR = "STONEAGE-STAGE-A-INDEPENDENT-RAR-MAP-PIXEL-RECOVERY-R1.json"
+REPAIR_BLOB = "391eb7aa12d4772194178dacfc0b49afd042b170"
 ITEM_INDEXES = (
     ("item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-01-R1.json",
      "d39ef58c88f1326d227b2844ca06ed5e23e2965a"),
@@ -46,37 +53,43 @@ def read_pinned(path: str, expected_blob: str):
     return json.loads(raw)
 
 
+def map_records():
+    manifest = read_pinned(MAP_INDEX, MAP_INDEX_BLOB)
+    repair = read_pinned(REPAIR, REPAIR_BLOB)
+    require(repair["archive"]["sha256"] == manifest["original_rar_sha256"]
+            and manifest["group_codes"]["0"] == "client_original_saved", "different map source")
+    manifest["recovered"] = {r["name"].upper(): r for r in repair["recovered_MAP01_failures"]
+                             if r["group"] == 0 and r["name"].upper().endswith(".DAT")}
+    return manifest
+
+
 def _map_binding(manifest, floor_id, coordinate):
-    map_name = f"{floor_id}.MAP".upper()
-    dat_name = f"{floor_id}.DAT".upper()
-    map_rows = [row for row in manifest["original_decoded_source_rows"]
-                if str(row[1]).upper() == map_name]
-    dat_rows = [row for row in manifest["original_decoded_source_rows"]
-                if str(row[1]).upper() == dat_name]
-    dat_errors = [row for row in manifest["source_extraction_errors_not_reclassified_as_corruption"]
-                  if str(row[1]).upper() == dat_name]
-    map_row = map_rows[0] if map_rows else None
-    width, height = (map_row[6], map_row[7]) if map_row else (None, None)
-    x, y = coordinate if coordinate is not None else (None, None)
-    in_grid = bool(map_row and x is not None and y is not None
-                   and 0 <= x < width and 0 <= y < height)
-    dat_status = "CRC_READ_ERROR" if dat_errors else "DECODED_ROW" if dat_rows else "NO_ROW"
+    name, dat_name = f"{floor_id}.MAP", f"{floor_id}.DAT"
+    decoded = manifest["original_decoded_source_rows"]
+    maps = [r for r in decoded if r[1].upper() == name]
+    original = [r for r in maps if r[0] == 0]
+    dat = [r for r in decoded if r[0] == 0 and r[1].upper() == dat_name]
+    errors = [r for r in manifest["source_extraction_errors_not_reclassified_as_corruption"]
+              if r[0] == 0 and r[1].upper() == dat_name]
+    require(len(original) <= 1 and len(dat) + len(errors) <= 1, "ambiguous client map or DAT")
+    row = original[0] if original else None
+    width, height = row[6:8] if row else (None, None)
+    recovered = manifest["recovered"].get(dat_name)
+    if recovered:
+        require(errors and errors[0][2:5] == [recovered["bytes"], recovered["prior_libarchive_emitted_bytes"],
+                recovered["prior_libarchive_error"]], "different recovered DAT")
+    dims = recovered["dimensions"] if recovered else dat[0][6:8] if dat else None
     return dict(
-        map_grid=dict(
-            map_file=map_row[1] if map_row else None,
-            map_sha256=map_row[3] if map_row else None,
-            width=width,
-            height=height,
-            coordinate_in_grid=in_grid,
-            duplicate_map_rows=len(map_rows),
-        ),
-        dat=dict(
-            status=dat_status,
-            file=dat_rows[0][1] if dat_rows else dat_errors[0][1] if dat_errors else None,
-            sha256=dat_rows[0][3] if dat_rows else None,
-            error=dat_errors[0][4] if dat_errors else None,
-            duplicate_rows=len(dat_rows),
-        ),
+        map_grid=dict(map_file=row[1] if row else None, map_sha256=row[3] if row else None,
+                      width=width, height=height,
+                      coordinate_in_grid=bool(row and coordinate and 0 <= coordinate[0] < width
+                                              and 0 <= coordinate[1] < height),
+                      alternate_hashes=[r[3] for r in maps if r[0] != 0 and (not row or r[3] != row[3])]),
+        dat=dict(status="CRC_READ_ERROR" if errors else "DECODED_ROW" if dat else "NO_ROW",
+                 file=dat_name if errors or dat else None, error=errors[0][4] if errors else None,
+                 independently_recovered=bool(recovered),
+                 sha256=recovered["sha256"] if recovered else dat[0][3] if dat else None,
+                 dimensions_match=bool(row and dims == [width, height])),
         terrain_collision_and_walkability_verified=False,
     )
 
@@ -184,7 +197,7 @@ def _source_status(target, script, block):
         return "SOURCE_SCRIPT_MISSING"
     if block is None:
         return "SOURCE_BLOCK_MISSING"
-    if block["raw_type"] != "ACCEPT":
+    if block["raw_type"] != "ACCEPT" or block["event_number"] != target["number"]:
         return "SOURCE_BLOCK_NOT_ACCEPT"
     if block["source_section_decoded_cp950_normalized_UTF8_sha256"] != target["section_expected"]:
         return "SECTION_HASH_MISMATCH"
@@ -193,7 +206,7 @@ def _source_status(target, script, block):
     return "SOURCE_BLOCK_AND_SECTION_MATCH"
 
 
-def report():
+def pending_targets():
     targets = read_pinned(TARGETS, TARGETS_BLOB)
     require(targets["schema"] == "stoneage.quest.nonstation.pending-source-targets.r1"
             and targets["source_coverage_report_sha256"] == TARGETS_REPORT_SHA256,
@@ -202,10 +215,13 @@ def report():
             and tuple(row["index"] for row in targets["targets"]) == EXPECTED_INDICES,
             "pending target index set changed")
 
-    read_pinned(CATALOGUE, CATALOGUE_BLOB)
-    catalogue = frozen_catalogue()
+    return targets["targets"]
+
+
+def load_indexes():
+    catalogue = read_pinned(CATALOGUE, CATALOGUE_BLOB)
     npc = read_pinned(NPC_INDEX, NPC_INDEX_BLOB)
-    manifest = read_pinned(MAP_INDEX, MAP_INDEX_BLOB)
+    manifest = map_records()
     require(npc["original_rar_sha256"] == manifest["original_rar_sha256"]
             and npc["original_rar_bytes"] == manifest["original_rar_bytes"],
             "NPC and map carrier provenance differs")
@@ -223,8 +239,13 @@ def report():
             require(item_id not in item_rows, "duplicate item ID across index shards")
             item_rows[item_id] = row
 
+    return catalogue, npc, manifest, scripts, blocks, item_rows, item_pins
+
+
+def report():
+    catalogue, npc, manifest, scripts, blocks, item_rows, item_pins = load_indexes()
     results = []
-    for target in targets["targets"]:
+    for target in pending_targets():
         script = scripts.get(target["script"])
         block = blocks.get((target["script"], target["ordinal"]))
         source_status = _source_status(target, script, block)
@@ -285,6 +306,7 @@ def report():
             quest_catalogue_blob=CATALOGUE_BLOB,
             npc_index_blob=NPC_INDEX_BLOB,
             map_manifest_blob=MAP_INDEX_BLOB,
+            dat_recovery_blob=REPAIR_BLOB,
             item_index_blobs=item_pins,
             original_community_carrier_sha256=npc["original_rar_sha256"],
             original_community_carrier_bytes=npc["original_rar_bytes"],
@@ -296,14 +318,14 @@ def report():
             npc_binding_status_counts=dict(npc_status_counts),
             target_item_ids=item_ids,
             target_item_id_count=len(item_ids),
-            item_ids_present_in_both=sum(item["found_in_two_itemset_indexes"]
-                                         for row in results for item in row["item_crosswalk"]),
+            item_ids_present_in_both=len({item["item_id"] for row in results for item in row["item_crosswalk"]
+                                          if item["found_in_two_itemset_indexes"]}),
         ),
         targets=results,
         limits=dict(
             condition_hash_and_keyword_inventory_is_not_full_predicate_evaluation=True,
             source_block_metadata_is_not_native_dispatch=True,
-            direct_reply_or_continuous_session_inferred=True,
+            direct_reply_or_continuous_session_inferred=False,
             npc_creation_reference_proves_historical_character_authentication=False,
             itemset_presence_proves_item_acquisition=False,
             map_grid_proves_terrain_or_collision=False,
@@ -328,4 +350,4 @@ def verify(document=None):
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify(), ensure_ascii=False, sort_keys=True, indent=2))
+    print(json.dumps(verify()["summary"], ensure_ascii=False, sort_keys=True, indent=2))
