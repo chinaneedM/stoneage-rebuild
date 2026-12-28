@@ -2,11 +2,11 @@
 
 QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)自动衔接阶段，推进至验收与集成。
 
-[接取与材料来源表](continuity/STONEAGE-QUEST-ISSUE-SOURCES-20261228.md)覆盖 58 个正编号和 23 个负编号接取段。48 个交付区间涉及 29 个编号和 116 个不同交互地址。交付实扣 69 格，其中 31 格起始已有，38 格可定位同一试验的入格步骤。另查[52 个编号](continuity/STONEAGE-QUEST-NUMBER-INPUTS-20261228.md)和[结束标志](continuity/STONEAGE-QUEST-FLAG-WRITERS-20261228.md)。
+[物品来源核对](continuity/STONEAGE-QUEST-SLOT-SOURCES-20261228.md)覆盖 136 处回执的 196 格输入。75 格实扣中 38 格同试验有入格记录，另 37 格起始已有。缺实得步骤的 10 种预置材料单列。保留[接取段与区间](continuity/STONEAGE-QUEST-ISSUE-SOURCES-20261228.md)、[52 个编号](continuity/STONEAGE-QUEST-NUMBER-INPUTS-20261228.md)、[结束标志](continuity/STONEAGE-QUEST-FLAG-WRITERS-20261228.md)及[物品结果](continuity/STONEAGE-QUEST-ITEM-EFFECTS-20261228.md)。
 
 [178 个交付开窗](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)仍为 93 个返回、12 个服务停点、1 个拒绝、72 个待核。保留[来源与回复审计](continuity/STONEAGE-QUEST-PENDING-INPUT-AUDIT-20261228.md)，仅凭同输入新记录改变状态。
 
-下一工作包合并核查[136 个物品回执](continuity/STONEAGE-QUEST-ITEM-EFFECTS-20261228.md)的来源，辨认重合中间步骤、仅有独立输入的 6 个实扣格位和 9 个区间外交付结束地址，核实预置材料有哪些来源证据及缺口。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
+下一工作包按接取条件检查 14 个仅见不同输入的组，查验独立接取回执、故障及首窗副本。同输入接取不等于连续交付。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

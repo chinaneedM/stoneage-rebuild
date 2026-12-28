@@ -193,6 +193,17 @@ jobs:
           python -m tools.stoneage_quest_request_item_effects
           python -m tools.stoneage_quest_request_fullbag_item_controls
           python -m tools.stoneage_quest_request_delivery_item_controls
+      - name: Check the origin of all occupied input slots
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_independent_finishes \
+            tests.test_stoneage_quest_request_slot_sources \
+            tests.test_stoneage_quest_request_preloaded_sources
+          python -m tools.stoneage_quest_request_independent_finishes
+          python -m tools.stoneage_quest_request_slot_sources
+          python -m tools.stoneage_quest_request_preloaded_sources
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
