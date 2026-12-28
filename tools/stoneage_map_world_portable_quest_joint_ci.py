@@ -1,0 +1,82 @@
+"""Same-build frozen Windows quest acceptance; temporary private inputs only."""
+import json,os,shutil,subprocess,sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from tools.stoneage_map_world_portable_verify import acquire
+from tools.stoneage_map_world_portable_npc import report_input as legacy,fingerprint
+from tools.stoneage_map_world_npc_full_visual_provision import report_input as full
+from tools.stoneage_map_world_npc_reference_materials import report_input as reference
+from tools.stoneage_character_npc_visual_layer import export
+from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding,ASSETS
+from tools.stoneage_quest_exchange_joint_smoke import validate_receipt
+
+ROOT=Path(__file__).resolve().parents[1]
+LINUX_RECEIPT="4033d6e17cbfeb1469a72dd726c6416462b5738370e669fc18df764ae204959a"
+
+
+def require(ok,why):
+    if not ok:raise ValueError(why)
+
+
+def main():
+    require(sys.platform=="win32","Windows host required")
+    out=ROOT/"dist/StoneAgeMap";exe=out/"StoneAgeMap.exe"
+    source_reports=Path(os.environ["RUNNER_TEMP"])/"quest-joint-derived"
+    a=legacy(source_reports/"NPC-derived-inputs.zip")
+    b=full(source_reports/"NPC-full-visual-derived-inputs.zip")
+    c=reference(source_reports/"NPC-reference-derived-inputs.zip")
+    require(all(a[k]==b[k] for k in set(a)&set(b)),"derived input mismatch")
+    with TemporaryDirectory(prefix="stoneage-frozen-quest-joint-") as tmp:
+        work=Path(tmp).resolve();carrier=acquire(work);source=work/"original";source.mkdir()
+        seven=shutil.which("7z") or r"C:\Program Files\7-Zip\7z.exe"
+        subprocess.run([seven,"x","-y","-o"+str(source),str(carrier)],check=True,
+                       stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=900)
+        def find(suffix,directory=False):
+            hits=[p for p in source.rglob("*") if (p.is_dir() if directory else p.is_file())
+                  and p.as_posix().endswith(suffix)]
+            require(len(hits)==1,"source member ambiguity")
+            return hits[0]
+        client=find("/SA2.5主程式/stoneage2.5/map",True)
+        npc=find("/SA2.5服務端/gmsv/data/npc",True)
+        server=find("/SA2.5服務端/gmsv/data/map",True)
+        setup=find("/SA2.5服務端/gmsv/setup.cf")
+        mapset=find("/SA2.5服務端/gmsv/data/map/mapset.txt")
+        adrn=find("/SA2.5主程式/stoneage2.5/data/adrn_15.bin")
+        real=find("/SA2.5主程式/stoneage2.5/data/real_15.bin")
+        item=find("/SA2.5服務端/gmsv/data/itemset.txt")
+        pals=[p for p in client.parent.rglob("*") if p.is_file() and p.name.casefold()=="palet_1.sap"
+              and fingerprint(p)==ASSETS["Palet_1.sap"][:2]]
+        require(len(pals)==1,"exact palette")
+        reports=work/"reports";reports.mkdir()
+        for n,raw in {**a,**b,**c}.items():(reports/n).write_bytes(raw)
+        pack=work/"private-visuals.zip"
+        with portable_png_encoding():
+            generated=export(reports/"npc-spawn-report.json",reports/"npc-graphics-report.json",adrn,real,pals[0],pack,
+                generation_graphics=reports/"npc-generation-graphics.json",template_graphics=reports/"npc-template-graphics.json",
+                template_placement=reports/"npc-template-placement.json")
+        require(generated==dict(visual_reference_rows=1784,floors=393,pngs_verified=1714),"private visual generation")
+        receipt=work/"quest-private-receipt.json"
+        command=[str(exe),"--quest-private-joint-selftest","--bundle",str(carrier),"--client",str(client),
+                 "--npc",str(npc),"--server",str(server),"--setup",str(setup),"--mapset",str(mapset),"--adrn",str(adrn),
+                 "--pack",str(pack),"--activity",str(reports/"npc-activity-catalogue.json"),"--itemset",str(item),
+                 "--data",str(npc.parent),"--receipt",str(receipt)]
+        # Never echo private command output or original dialogue on failure.
+        p=subprocess.run(command,cwd=work,capture_output=True,timeout=2400)
+        require(p.returncode==0 and receipt.is_file(),"frozen quest joint process failed: "+str(p.returncode))
+        data=json.loads(receipt.read_text(encoding="utf-8"))
+        summary=validate_receipt(data)
+        require(summary["results"]=={"settled_and_reloaded":55}
+                and summary["settled_sections"]==14 and summary["settled_sites"]==12
+                and summary["settled_keyword_cases"]==6 and summary["receipt_sha256"]==LINUX_RECEIPT,
+                "frozen exchange differs from accepted Linux receipt")
+        result=dict(summary,frozen_windows=True,same_linux_receipt=True,
+                    private_sources_loaded=True,owner_natural_play_verified=False,
+                    user_save_modified=False,raw_assets_published=False)
+        (out/"quest-private-joint-frozen-receipt.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
+        print(json.dumps(result,sort_keys=True))
+    require(all(not (out/n).exists() for n in ("runtime","assets","expansion","npc-extension",
+                "npc-reference-full","npc-reference-materials","saves")),"raw material in code-only deliverable")
+
+
+if __name__=="__main__":main()
