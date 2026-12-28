@@ -363,6 +363,20 @@ jobs:
           python -m tools.stoneage_quest_request_message_station_debits
           python -m tools.stoneage_quest_request_message_flag_effects
           python -m tools.stoneage_quest_request_message_number_calls
+      - name: Check recorded replies, ordinary redirects, long scans and roster controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_message_reply_links \
+            tests.test_stoneage_quest_request_message_accept_links \
+            tests.test_stoneage_quest_request_long_message_checks \
+            tests.test_stoneage_quest_request_message_special_links \
+            tests.test_stoneage_quest_request_message_link_scope
+          python -m tools.stoneage_quest_request_message_reply_links
+          python -m tools.stoneage_quest_request_message_accept_links
+          python -m tools.stoneage_quest_request_long_message_checks
+          python -m tools.stoneage_quest_request_message_special_links
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
