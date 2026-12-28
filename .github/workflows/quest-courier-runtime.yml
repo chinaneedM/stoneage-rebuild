@@ -243,6 +243,19 @@ jobs:
           python -m tools.stoneage_quest_request_redirect_accepts
           python -m tools.stoneage_quest_request_redirect_messages
           python -m tools.stoneage_quest_request_redirect_evidence
+      - name: Distinguish joint selections from independent replies and costs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_joint_openings \
+            tests.test_stoneage_quest_request_garuna_cost_inputs \
+            tests.test_stoneage_quest_request_garuna_cost_links \
+            tests.test_stoneage_quest_request_joint_comparisons
+          python -m tools.stoneage_quest_request_joint_openings
+          python -m tools.stoneage_quest_request_garuna_cost_inputs
+          python -m tools.stoneage_quest_request_garuna_cost_links
+          python -m tools.stoneage_quest_request_joint_comparisons
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
