@@ -395,6 +395,12 @@ jobs:
           set -euo pipefail
           python -m unittest tests.test_stoneage_quest_request_tour_exit_links
           python -m tools.stoneage_quest_request_tour_exit_links
+      - name: Reconcile complete ExChangeMan lifecycle and runtime frontier
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest tests.test_stoneage_quest_lifecycle_frontier
+          python -m tools.stoneage_quest_lifecycle_frontier
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
