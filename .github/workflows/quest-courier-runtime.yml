@@ -217,6 +217,21 @@ jobs:
           python -m tools.stoneage_quest_request_independent_finishes
           python -m tools.stoneage_quest_request_slot_sources
           python -m tools.stoneage_quest_request_preloaded_sources
+      - name: Check actual choices after one REQUEST predicate changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_condition_inversions \
+            tests.test_stoneage_quest_request_redirect_requests \
+            tests.test_stoneage_quest_request_redirect_accepts \
+            tests.test_stoneage_quest_request_redirect_messages \
+            tests.test_stoneage_quest_request_redirect_evidence
+          python -m tools.stoneage_quest_request_condition_inversions
+          python -m tools.stoneage_quest_request_redirect_requests
+          python -m tools.stoneage_quest_request_redirect_accepts
+          python -m tools.stoneage_quest_request_redirect_messages
+          python -m tools.stoneage_quest_request_redirect_evidence
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
