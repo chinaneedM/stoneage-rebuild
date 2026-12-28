@@ -2,11 +2,11 @@
 
 QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)自动衔接阶段，推进至验收与集成。
 
-[未选中输入与条件重叠](continuity/STONEAGE-QUEST-UNSELECTED-INPUTS-20261228.md)核对 296 次首窗。115 次未选中里，47 次找到独立同输入对照，余 68 次对应 62 种输入。索引 253、254、279、284 仅按字面判断会与档案不符，须核对结束标志。[接取条件转选](continuity/STONEAGE-QUEST-CONDITION-REDIRECTS-20261228.md)的 78 次转选中 33 次有同输入对照。[正编号接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)的 62 组中 52 组有同输入接取，10 组仍缺。
+[联合条件与费用](continuity/STONEAGE-QUEST-JOINT-INPUTS-20261228.md)核清 11 个联合首窗，均选第一组。两个有同输入矩阵首窗，仍缺同输入回复。独立费用试验 40 条，扣款 22 次、入格 14 次。另 4 对连续记录后半均为无编号交付，原格保留。[115 次未选中](continuity/STONEAGE-QUEST-UNSELECTED-INPUTS-20261228.md)和[78 次转选](continuity/STONEAGE-QUEST-CONDITION-REDIRECTS-20261228.md)各有 47 和 33 次同输入对照。[正编号接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)仍有 10 组缺同输入接取。
 
 [178 个交付开窗](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)仍为 93 个返回、12 个服务停点、1 个拒绝、72 个待核。保留[来源与回复审计](continuity/STONEAGE-QUEST-PENDING-INPUT-AUDIT-20261228.md)，仅凭同输入新记录改变状态。
 
-下一工作包核对 11 次两组同时成立时的优先级、单组回复及独立费用试验，区分选中、扣款和实际入格。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
+下一工作包单独核对无编号交付首窗、转选及对应回复，区分关键词、服务停点、历史交换与其他来源。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
