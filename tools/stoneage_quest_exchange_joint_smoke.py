@@ -1,0 +1,216 @@
+"""Owner-local exact exchange acceptance through the existing desktop stack.
+
+Private source bytes are mandatory. This command uses one disposable save
+directory, actual Tk NPC tags and desktop click handlers, and the real
+LocalApplicationFacade. Modal responses and adjacent actor/material inputs
+are explicit fixtures, not proof of natural acquisition, walkability or
+native game execution. Never report original keywords or item names.
+"""
+import argparse
+from collections import Counter
+from dataclasses import replace
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from tools import stoneage_quest_exchange_runtime as exchange
+from tools.stoneage_quest_courier_reference import bind as bind_courier, INDEX
+from tools.stoneage_quest_courier_runtime import bind_runtime
+from tools.stoneage_quest_courier_grant import bind as bind_grants
+from tools.stoneage_character_npc_live_visual import bind as bind_live
+from tools.stoneage_character_npc_fixed_live import attach
+from tools.stoneage_character_npc_text_reference import load_texts
+from tools.stoneage_character_npc_unified_reference import load_functions
+from tools.stoneage_character_npc_visual_layer import NpcVisualPack
+from tools.stoneage_character_npc_exchange_reference import exchange_tag
+from tools.stoneage_map_world_start import facade_from_stack,apply_expansion_admissions
+from tools.stoneage_map_world_947_stack_candidate import run as stack_run
+from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY
+from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,InventorySlot,InventoryItem,ItemTemplateId
+from tools.stoneage_local_runtime_core import encode_local_runtime_session
+from tools.stoneage_runtime_occupancy_registry import CHARACTER
+
+ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
+
+
+def require(ok,why):
+    if not ok:
+        raise ValueError(why)
+
+
+def plans():
+    rows=sorted(exchange.catalogue().values(),key=lambda p:(p.site.key,p.ids,p.keyword))
+    require(len(rows)==55 and len({(p.site.key,p.ids,p.keyword) for p in rows})==55
+            and len({(p.script,p.ordinal) for p in rows})==14
+            and sum(bool(p.keyword) for p in rows)==6,"different source acceptance population")
+    return rows
+
+
+def _bound(runtime,p):
+    return p.site.key in runtime._sites and (not p.keyword or p.keyword in runtime._words.get(p.site.key,{}))
+
+
+def _stand(facade,site):
+    # Coordinate qualification only. This is not a movement or collision test.
+    for dx,dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,1),(1,-1),(-1,-1)):
+        pos=MapPosition(site.floor,site.x+dx,site.y+dy)
+        if min(pos.x,pos.y)>=0 and facade.coordinator.topology.is_valid_position(pos):
+            if not facade.coordinator.occupancy_registry.query(pos).objects:
+                return pos
+    return None
+
+
+def _fixture(base,p,runtime,position):
+    original=base.player_state
+    fields={**original.character.fields,"level":1,"gold":99,"transmigrations":0,"dead":False,"battle_mode":0}
+    inventory={InventorySlot(i):InventoryItem(InventorySlot(i),ItemTemplateId(n),
+                    dict(runtime._views[n],quest_exchange_reference_only=True)) for i,n in enumerate(p.ids)}
+    state=replace(original,character=PlayerState(fields),inventory=inventory,pets={},equipment={},
+                  default_pet_slot=None,dead_pet_count=0)
+    return replace(base,player_position=position,player_state=state,world_flags=frozenset())
+
+
+def _click(app,key,word,replies):
+    # Do not place private words or names in exception text or reports.
+    with patch("tools.stoneage_map_world_desktop.simpledialog.askstring",return_value=word) as ask_word, \
+            patch("tools.stoneage_map_world_desktop.messagebox.askyesno",side_effect=replies) as ask, \
+            patch("tools.stoneage_character_npc_exchange_reference.show_exchange") as readonly:
+        app._open_original_exchange(key)
+        return ask_word.call_count,ask.call_count,readonly.call_count
+
+
+def verify(app,facade,pack,receipt):
+    runtime=pack.quest_exchange_transactions
+    rows=plans()
+    bound=sum(_bound(runtime,p) for p in rows)
+    require(bound==receipt["bound_cases"] and sum(_bound(runtime,p) and bool(p.keyword) for p in rows)
+            ==receipt["keyword_cases_bound"],"different actual private binding scope")
+    results=[]
+    for i,p in enumerate(rows):
+        key=p.site.key
+        row=dict(case=i,script=p.script,ordinal=p.ordinal,section=p.section,site=list(key),
+                 keyword_required=bool(p.keyword),input_ids=list(p.ids))
+        if not _bound(runtime,p):
+            results.append(dict(row,result="held_private_binding"))
+            continue
+        birth=facade.new_game(1+i%4)
+        birth_raw=encode_local_runtime_session(birth)
+        registry=facade.coordinator.occupancy_registry
+        expected=runtime._objects[key]
+        if tuple(o for o in registry.query(expected.position).objects if o.kind==CHARACTER)!=(expected,):
+            results.append(dict(row,result="held_live_identity"))
+            continue
+        pos=_stand(facade,p.site)
+        if pos is None:
+            results.append(dict(row,result="held_adjacent_fixture"))
+            continue
+        state=_fixture(birth,p,runtime,pos)
+        raw=encode_local_runtime_session(state)
+        word=runtime._words[key][p.keyword] if p.keyword else None
+        app.session=state;app.ready=True;app.dirty=False;app.revision=facade.save_revision(SAVE_KEY)
+        revision=app.revision
+        site_pos=expected.position
+        app.canvas.delete("all")
+        app.npc_visible_keys=set(pack.draw(app.canvas,site_pos,
+                        (site_pos.x,site_pos.y,site_pos.x,site_pos.y),app.size))
+        tag=exchange_tag(key)
+        require(key in app.npc_visible_keys and app.canvas.find_withtag(tag)
+                and app.canvas.tag_bind(tag,"<Button-1>"),"source NPC tag not wired")
+        require(runtime.needs_keyword(pack,key,state,app.npc_visible_keys)==bool(p.keyword),
+                "different keyword availability")
+        def unchanged():
+            require(app.session is state and not app.dirty and facade.save_revision(SAVE_KEY)==revision
+                    and encode_local_runtime_session(state)==raw,"refused exchange changed state")
+        if p.keyword:
+            require(_click(app,key,"",[])==(1,0,0),"unknown keyword accepted")
+            unchanged()
+            require(_click(app,key,None,[])==(1,0,0),"cancelled keyword accepted")
+            unchanged()
+        require(_click(app,key,word,[False])==(int(bool(p.keyword)),1,0),"first cancellation")
+        unchanged()
+        require(_click(app,key,word,[True,False])==(int(bool(p.keyword)),2,0),"final cancellation")
+        unchanged()
+        def removed():
+            registry.remove(expected.object_id)
+            return True
+        calls=0
+        def replies(*args,**kwargs):
+            nonlocal calls
+            calls+=1
+            return removed() if calls==2 else True
+        try:
+            require(_click(app,key,word,replies)==(int(bool(p.keyword)),2,0),"removal confirmation path")
+            unchanged()
+        finally:
+            registry.upsert(expected)
+        occupancy=dict(registry.objects)
+        require(_click(app,key,word,[True,True])==(int(bool(p.keyword)),2,0),"exchange confirmation path")
+        done=app.session
+        require(done is not state and app.dirty and facade.save_revision(SAVE_KEY)==revision
+                and done.player_state.character==state.player_state.character
+                and done.world_flags==state.world_flags and done.player_position==state.player_position
+                and done.player_state.pets==state.player_state.pets
+                and done.player_state.equipment==state.player_state.equipment
+                and tuple((k.value,v.template_id.value) for k,v in sorted(done.player_state.inventory.items()))
+                    ==tuple(zip(p.inserted,p.requested,strict=True))
+                and encode_local_runtime_session(state)==raw
+                and dict(registry.objects)==occupancy,"different committed exchange")
+        app.save()
+        require(not app.dirty and facade.save_revision(SAVE_KEY)!=revision,"actual temporary save failed")
+        loaded=facade.continue_game(SAVE_KEY)
+        require(loaded==done and dict(facade.coordinator.occupancy_registry.objects)==occupancy
+                and encode_local_runtime_session(birth)==birth_raw,"actual save or fixture drift")
+        app.session=loaded
+        results.append(dict(row,result="settled_and_reloaded",cancelled=2,
+                            keyword_refusals=2 if p.keyword else 0,removed_npc_refused=True))
+    tally=Counter(r["result"] for r in results)
+    require(len(results)==55 and tally["held_private_binding"]==55-bound
+            and tally["settled_and_reloaded"]>0,"no eligible private exchange accepted")
+    return dict(schema="stoneage.quest.exchange.private-joint.r1",binding=receipt,
+                cases=results,results=dict(tally),actual_tk_tags=True,actual_desktop_handler=True,
+                actual_temporary_save=True,private_original_binding=True,
+                modal_inputs_fixture=True,adjacent_and_inventory_fixture=True,
+                natural_acquisition=False,full_walk=False,native_callback=False,
+                official_version=False,user_save_modified=False,raw_assets_published=False)
+
+
+def run_joint(stack,pack,a):
+    import tkinter as tk
+    with TemporaryDirectory(prefix="stoneage-private-exchange-joint-") as tmp:
+        facade=facade_from_stack(stack,SimpleNamespace(npc_dir=a.npc,saves=Path(tmp)))
+        bind_live(pack,a.npc,a.server,lambda:facade.coordinator.occupancy_registry)
+        pack.texts,_=load_texts(a.npc,pack.rows,expanded=True,boards=True)
+        attach(facade,pack)
+        load_functions(facade,pack,a.npc,a.setup,a.itemset,a.activity,enemy_data=a.data)
+        courier=bind_courier(pack,a.npc,ROOT/INDEX)
+        require(courier["reference_count"]==4 and bind_runtime(pack,ROOT/INDEX)==4,"courier prerequisite")
+        bind_grants(pack,a.npc,a.itemset,ROOT)
+        receipt=exchange.bind(pack,a.npc,a.setup,a.itemset)
+        root=tk.Tk();root.withdraw()
+        try:
+            app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
+            return verify(app,facade,pack,receipt)
+        finally:
+            root.destroy()
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
+        p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args()
+    pack=NpcVisualPack(a.pack)
+    try:
+        result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
+            include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
+            owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
+            inspect_stack=lambda s:run_joint(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a))
+        print(json.dumps(result["runtime_viewport"],sort_keys=True))
+    finally:
+        pack.close()
+
+
+if __name__=="__main__":
+    main()
