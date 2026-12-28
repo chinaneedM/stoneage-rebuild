@@ -383,6 +383,12 @@ jobs:
           set -euo pipefail
           python -m unittest tests.test_stoneage_quest_request_cleanup_delivery_links
           python -m tools.stoneage_quest_request_cleanup_delivery_links
+      - name: Check CLEAN retained flags against REQUEST and independent windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest tests.test_stoneage_quest_request_cleanup_reissue
+          python -m tools.stoneage_quest_request_cleanup_reissue
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
