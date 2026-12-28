@@ -2,11 +2,11 @@
 
 QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)自动衔接阶段，推进至验收与集成。
 
-[52 个编号对照表](continuity/STONEAGE-QUEST-NUMBER-INPUTS-20261228.md)含 215 个原段与 111 个创建位置，独立队伍输入 21 种。48 个连续交付端点与 97 个开窗见证去重后为 136 个地址。[结束标志核验](continuity/STONEAGE-QUEST-FLAG-WRITERS-20261228.md)分开记录 76 个声明段、实际调用、冲突和返回后态。33 个同号段有新增结束标志的返回证据，涉及 29 个编号。173 暂未找到写入声明。
+[物品逐格核对](continuity/STONEAGE-QUEST-ITEM-EFFECTS-20261228.md)已覆盖 136 个不同地址。141 次请求、137 次入格、75 次清格、40 次格位复用。18 个独立故障对照均有扣除与结束记录，均无新物品入格，不加回原表。沿用[52 个编号对照表](continuity/STONEAGE-QUEST-NUMBER-INPUTS-20261228.md)与[结束标志核验](continuity/STONEAGE-QUEST-FLAG-WRITERS-20261228.md)。
 
-[178 个开窗](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)仍为 93 个返回、12 个服务停点、1 个拒绝、72 个待核。原[来源与回复审计](continuity/STONEAGE-QUEST-PENDING-INPUT-AUDIT-20261228.md)保留。不重扫相同回执。仅凭同输入新记录改变状态。
+[178 个开窗](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)仍为 93 个返回、12 个服务停点、1 个拒绝、72 个待核。保留[来源与回复审计](continuity/STONEAGE-QUEST-PENDING-INPUT-AUDIT-20261228.md)，仅凭同输入新记录改变状态。
 
-下一工作包从 136 个地址核对逐格物品变化与原段声明。区分扣除调用与实际清格、复用格位、数量和发物故障，查清是否存在无法从档案解释的差异。只核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
+下一工作包向前核对接取与物品来源。按原段区分 58 个正编号和 23 个负编号接取段，查清连续交付中哪些物品来自已记录步骤，哪些在起始状态已存在或缺少证据。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
