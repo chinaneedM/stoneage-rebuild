@@ -6,7 +6,7 @@ QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC �
 
 [交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494 段有 654 个已解析组、15 个例外段。[178 个编号交付](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)72 个待核，[正编号接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)10 组、[联合接取](continuity/STONEAGE-QUEST-JOINT-INPUTS-20261228.md)11 组仍缺同输入回复。
 
-[CLEAN 交付后态](continuity/STONEAGE-QUEST-CLEAN-DELIVERY-LINKS-20261229.md)六个写入声明，38 个交付地址与 144 个再次接触位置；四个精确同输入为独立发放失败对照。[清理后接取条件](continuity/STONEAGE-QUEST-CLEAN-REISSUE-20261229.md)关联六个直接 REQUEST 段、九段十一组，14 个清理输入分 28 后态，37 个交付后态仅作条件反事实；2 号与无编号 2552 分支的独立回执保持分离。下一工作包继续实际原址与重复接取缺口，优先有物品、服务或标志写入的材料，区分真实顺序与独立试验。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
+[CLEAN 交付后态](continuity/STONEAGE-QUEST-CLEAN-DELIVERY-LINKS-20261229.md)六个写入声明，38 个交付地址与 144 个再次接触位置；四个精确同输入为独立发放失败对照。[清理后接取条件](continuity/STONEAGE-QUEST-CLEAN-REISSUE-20261229.md)关联六个直接 REQUEST 段、九段十一组，14 个清理输入分 28 后态，37 个交付后态仅作条件反事实；2 号与无编号 2552 分支的独立回执保持分离。[环岛退出](continuity/STONEAGE-QUEST-TOUR-EXIT-LINKS-20261229.md)四个起点与退出、48 段携带轨迹及 144 个竞争交付位置，分列原始回执和带标志摘要、60 个返回和 84 个随机停点。下一工作包汇总尚缺真实服务返回、条件组确认及剧情运行的材料，优先补有新原址证据的缺口，不重复提取已验关键词或既有试验。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
