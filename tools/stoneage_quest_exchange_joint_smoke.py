@@ -10,6 +10,7 @@ import argparse
 from collections import Counter
 from dataclasses import replace
 import json
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -179,6 +180,54 @@ def verify(app,facade,pack,receipt):
                 official_version=False,user_save_modified=False,raw_assets_published=False)
 
 
+LIMITS=dict(actual_tk_tags=True,actual_desktop_handler=True,actual_temporary_save=True,
+            private_original_binding=True,modal_inputs_fixture=True,adjacent_and_inventory_fixture=True,
+            natural_acquisition=False,full_walk=False,native_callback=False,official_version=False,
+            user_save_modified=False,raw_assets_published=False)
+
+
+def _same(a,b):
+    return json.dumps(a,sort_keys=True,separators=(",",":"))==json.dumps(b,sort_keys=True,separators=(",",":"))
+
+
+def validate_receipt(result):
+    """Strict allowlist for the only public artifact; no private strings."""
+    require(set(result)=={"schema","binding","cases","results",*LIMITS}
+            and result["schema"]=="stoneage.quest.exchange.private-joint.r1"
+            and all(result[k] is v for k,v in LIMITS.items()),"private joint receipt boundary")
+    rows=plans()
+    require(type(result["cases"]) is list and len(result["cases"])==len(rows)==55,"missing case results")
+    bound_sites,held_sites=set(),set()
+    count=Counter()
+    by_section=set()
+    keyword_bound=0
+    for i,(p,r) in enumerate(zip(rows,result["cases"],strict=True)):
+        status=r.get("result")
+        expected=dict(case=i,script=p.script,ordinal=p.ordinal,section=p.section,site=list(p.site.key),
+                      keyword_required=bool(p.keyword),input_ids=list(p.ids),result=status)
+        require(status in ("held_private_binding","held_live_identity","held_adjacent_fixture","settled_and_reloaded"),
+                "unknown joint outcome")
+        if status=="held_private_binding":
+            held_sites.add(p.site.key)
+        else:
+            bound_sites.add(p.site.key)
+            keyword_bound+=bool(p.keyword)
+        if status=="settled_and_reloaded":
+            expected.update(cancelled=2,keyword_refusals=2 if p.keyword else 0,removed_npc_refused=True)
+            by_section.add((p.script,p.ordinal))
+        require(_same(r,expected),"foreign or unapproved case field")
+        count[status]+=1
+    require(not bound_sites&held_sites and count["settled_and_reloaded"]>0
+            and _same(result["results"],dict(count)),"inconsistent joint case results")
+    binding=dict(bound_sites=len(bound_sites),held_sites=len(held_sites),
+                 bound_cases=55-count["held_private_binding"],keyword_cases_bound=keyword_bound,
+                 keyword_cases_held=6-keyword_bound)
+    require(_same(binding,result["binding"]),"different binding denominator")
+    return dict(cases=55,sections=14,keyword_cases=6,settled_sections=len(by_section),
+                binding=binding,results=dict(count),receipt_sha256=sha256(
+                    json.dumps(result,sort_keys=True,separators=(",",":")).encode()).hexdigest())
+
+
 def run_joint(stack,pack,a):
     import tkinter as tk
     with TemporaryDirectory(prefix="stoneage-private-exchange-joint-") as tmp:
@@ -203,6 +252,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--receipt",type=Path,help="write only the validated numeric/derived receipt")
     a=p.parse_args()
     pack=NpcVisualPack(a.pack)
     try:
@@ -210,7 +260,13 @@ def main():
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
             inspect_stack=lambda s:run_joint(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a))
-        print(json.dumps(result["runtime_viewport"],sort_keys=True))
+        receipt=result["runtime_viewport"]
+        summary=validate_receipt(receipt)
+        if a.receipt is not None:
+            with a.receipt.open("x",encoding="utf-8") as stream:
+                json.dump(receipt,stream,sort_keys=True,separators=(",",":"))
+                stream.write("\n")
+        print(json.dumps(summary,sort_keys=True))
     finally:
         pack.close()
 
