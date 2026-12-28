@@ -118,6 +118,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 rarfile==4.2
+      - name: Check opening ownership, interrupted calls and returned states
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest tests.test_stoneage_quest_request_service_openings tests.test_stoneage_quest_request_returned_effects tests.test_stoneage_quest_request_pending_services
+          python -m tools.stoneage_quest_request_service_openings
+          python -m tools.stoneage_quest_request_returned_effects
+          python -m tools.stoneage_quest_request_pending_services
       - name: Verify transactions and independent receipt replays
         shell: bash
         run: |
