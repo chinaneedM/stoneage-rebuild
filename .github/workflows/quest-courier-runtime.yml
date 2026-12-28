@@ -231,6 +231,19 @@ jobs:
           python -m tools.stoneage_quest_request_unnumbered_messages
           python -m tools.stoneage_quest_request_unnumbered_deliveries
           python -m tools.stoneage_quest_request_unnumbered_post_matches
+      - name: Assign keyword and ordinary MESSAGE debits to observed slots and source positions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_message_keyword_inventory \
+            tests.test_stoneage_quest_request_message_keyword_links \
+            tests.test_stoneage_quest_request_message_debit_details \
+            tests.test_stoneage_quest_request_message_debit_groups
+          python -m tools.stoneage_quest_request_message_keyword_inventory
+          python -m tools.stoneage_quest_request_message_keyword_links
+          python -m tools.stoneage_quest_request_message_debit_details
+          python -m tools.stoneage_quest_request_message_debit_groups
   flag-evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 15
