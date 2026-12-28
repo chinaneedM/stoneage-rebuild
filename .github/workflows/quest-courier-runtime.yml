@@ -271,6 +271,21 @@ jobs:
           python -m tools.stoneage_quest_request_garuna_cost_inputs
           python -m tools.stoneage_quest_request_garuna_cost_links
           python -m tools.stoneage_quest_request_joint_comparisons
+      - name: Reconcile group-level item outcomes and changed selections
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_minus_site_checks \
+            tests.test_stoneage_quest_request_minus_remaining \
+            tests.test_stoneage_quest_request_minus_handoff \
+            tests.test_stoneage_quest_request_minus_reselections \
+            tests.test_stoneage_quest_request_minus_exchange_groups
+          python -m tools.stoneage_quest_request_minus_site_checks
+          python -m tools.stoneage_quest_request_minus_remaining
+          python -m tools.stoneage_quest_request_minus_handoff
+          python -m tools.stoneage_quest_request_minus_reselections
+          python -m tools.stoneage_quest_request_minus_exchange_groups
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
