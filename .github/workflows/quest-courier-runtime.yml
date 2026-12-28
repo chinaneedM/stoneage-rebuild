@@ -169,6 +169,17 @@ jobs:
           python -m tools.stoneage_quest_request_auxiliary_writers
           python -m tools.stoneage_quest_request_finish_calls
           python -m tools.stoneage_quest_request_flag_writers
+      - name: Reconcile item slots, full bags and interrupted grants
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_item_effects \
+            tests.test_stoneage_quest_request_fullbag_item_controls \
+            tests.test_stoneage_quest_request_delivery_item_controls
+          python -m tools.stoneage_quest_request_item_effects
+          python -m tools.stoneage_quest_request_fullbag_item_controls
+          python -m tools.stoneage_quest_request_delivery_item_controls
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
