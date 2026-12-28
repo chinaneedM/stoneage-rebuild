@@ -307,6 +307,21 @@ jobs:
           python -m tools.stoneage_quest_request_minus_handoff
           python -m tools.stoneage_quest_request_minus_reselections
           python -m tools.stoneage_quest_request_minus_exchange_groups
+      - name: Check remaining ACCEPT comparisons and reconcile all section and group counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_minus_roster_comparisons \
+            tests.test_stoneage_quest_request_other_cancellations \
+            tests.test_stoneage_quest_request_minus_exception_links \
+            tests.test_stoneage_quest_request_paired_supplements \
+            tests.test_stoneage_quest_request_accept_group_outcomes
+          python -m tools.stoneage_quest_request_minus_roster_comparisons
+          python -m tools.stoneage_quest_request_other_cancellations
+          python -m tools.stoneage_quest_request_minus_exception_links
+          python -m tools.stoneage_quest_request_paired_supplements
+          python -m tools.stoneage_quest_request_accept_group_outcomes
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
