@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/verify-stoneage-quest-station-exact-reply-matches.yml'
+      - 'tools/stoneage_quest_nonstation_exact_reply_matches.py'
+      - 'tools/stoneage_quest_nonstation_source_branch_inventory.py'
+      - 'tools/stoneage_quest_request_opening_outcomes.py'
       - 'tools/stoneage_quest_station_exact_reply_matches.py'
       - 'tests/test_stoneage_quest_station_exact_reply_matches.py'
       - 'tools/stoneage_quest_request_station_outcomes.py'

@@ -8,6 +8,8 @@ on:
       - 'tools/stoneage_quest_station_raw_source_replay.py'
       - 'tests/test_stoneage_quest_station_raw_source_replay.py'
       - 'tools/stoneage_quest_nonstation_raw_source_replay.py'
+      - 'tools/stoneage_quest_nonstation_source_branch_inventory.py'
+      - 'tools/stoneage_quest_request_opening_outcomes.py'
       - 'tools/stoneage_quest_request_station_outcomes.py'
       - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
       - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'

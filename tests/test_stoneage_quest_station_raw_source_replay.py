@@ -1,4 +1,7 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from tools import stoneage_quest_station_raw_source_replay as audit
 from tools.stoneage_quest_nonstation_raw_source_replay import evaluate_condition, parse_event_blocks
@@ -8,6 +11,9 @@ class StationRawSourceReplayTests(unittest.TestCase):
     def test_exact_station_opening_only_target_scope(self):
         rows = audit.targets()
         self.assertEqual(len(rows), 45)
+        keys = ("index", "number", "script", "ordinal", "group", "section_expected", "header", "field30", "before")
+        self.assertEqual(audit.raw.digest([{k: r[k] for k in keys} for r in rows]),
+                         "77a4db344ac85b1fa23098729d66eb84f9ad7c73ff3172380e8b6d87088bbef0")
         self.assertTrue(all(row["status"] == "opening_only" for row in rows))
         self.assertEqual(len({row["index"] for row in rows}), 45)
         self.assertTrue(all(row["script"].startswith("giiru/event/ev28_") for row in rows))
@@ -36,7 +42,14 @@ class StationRawSourceReplayTests(unittest.TestCase):
                          ["selected_group_result"], "PARTIAL_UNKNOWN")
 
     def test_station_replay_never_claims_native_or_player_completion(self):
-        self.assertTrue(True)  # The private archive is intentionally not part of CI.
+        self.assertFalse(audit.raw.limits()["native_dispatch_or_service_return_proven"])
+        self.assertFalse(audit.raw.limits()["player_save_read_or_write"])
+        self.assertFalse(audit.raw.limits()["gameplay_enabled"])
+        with TemporaryDirectory() as tmp, patch.object(audit, "targets", return_value=[]):
+            path = Path(tmp) / "wrong.zip"
+            path.write_bytes(b"unverified")
+            with self.assertRaisesRegex(ValueError, "identity mismatch"):
+                audit.replay(path)
 
 
 if __name__ == "__main__":
