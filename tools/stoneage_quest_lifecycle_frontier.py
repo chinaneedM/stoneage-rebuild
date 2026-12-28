@@ -92,6 +92,27 @@ def _catalogue(cat, req, acc, msg):
     return result
 
 
+def _source_only(cat,rows):
+    # The catalogue also contains an exact script reference with no TYPE,
+    # EVENT, EventNo or EventEnd controls. Never invent a synthetic section.
+    paths={r["script"] for r in rows}
+    scripts={r["path"]:r for r in cat["source_scripts"]}
+    require(len(scripts)==295 and paths<=scripts.keys() and len(paths)==294,
+            "different event-bearing script population")
+    key,=scripts.keys()-paths
+    r=scripts[key]
+    require(key=="genout/msg_1006_18_22" and r["original_size"]==34
+            and r["original_sha256"]=="b9059845290da85055a0ffaf381e17e01a785550ba671c95b361458026cb2839"
+            and not r["actual_block_type_counts"]
+            and r["source_control_lines"]==dict(EventNo=0,TYPE=0,EVENT=0,EventEnd=0),
+            "different zero-event source")
+    owners=sorted([x["create_source_path"],x["create_brace_ordinal"]]
+                  for x in cat["source_creation_references"] if x["original_script_path"]==key)
+    require(owners==[["genout/shop_m.create",13]],"different zero-event ownership")
+    return [dict(script=key,script_sha256=r["original_sha256"],original_size=r["original_size"],
+                 owners=owners,reason="no_event_controls",runtime="not_enabled")]
+
+
 def _section(rows, role, r):
     key=_key(r)
     require(key in rows and type(key[1]) is int and rows[key]["role"]==role
@@ -311,7 +332,7 @@ def _finish(rows):
     return list(rows.values())
 
 
-def _summary(rows,runtime):
+def _summary(rows,runtime,source_only):
     result={}
     for role in ROLES:
         selected=[r for r in rows if r["role"]==role]
@@ -320,7 +341,8 @@ def _summary(rows,runtime):
                           exceptions=sum(bool(r["holds"]) for r in selected),
                           next=dict(Counter(r["next"] for r in selected)),
                           independent_message_comparisons=sum(len(g["comparisons"]) for r in selected for g in r["groups"]))
-    return dict(sections=len(rows),scripts=len({r["script"] for r in rows}),groups=sum(GROUPS.values()),
+    return dict(sections=len(rows),scripts=len({r["script"] for r in rows})+len(source_only),
+                event_scripts=len({r["script"] for r in rows}),source_only_scripts=len(source_only),groups=sum(GROUPS.values()),
                 roles=result,fixture_sections=len(runtime["exchangeman_fixtures"]),
                 observed_replay_sections=len(runtime["exchange_observed_replay_sections"]),
                 exchange_decisions=runtime["exchange_decision_counts"],
@@ -340,7 +362,8 @@ def _public():
     m_doc,mt=mi.collect()
     def shape(table):
         return [dict(r,groups=len(r["group_sizes"])) for r in table]
-    rows=_catalogue(frozen_catalogue(),req_rows,shape(at),shape(mt))
+    cat=frozen_catalogue()
+    rows=_catalogue(cat,req_rows,shape(at),shape(mt))
     numbered,anon,joint=issues.report(),anonymous.report(),joints.report()
     _requests(rows,numbered,anon,joint)
     a=accepts.report()
@@ -359,10 +382,11 @@ def _public():
     _cleanup(rows,cd,ci)
     runtime=_runtime(rows)
     result=_finish(rows)
-    summary=_summary(result,runtime)
+    source_only=_source_only(cat,result)
+    summary=_summary(result,runtime,source_only)
     require(summary["sections"]==1349 and summary["scripts"]==295 and
             {k:summary["roles"][k]["exceptions"] for k in ROLES}==
-            {"REQUEST":0,"ACCEPT":15,"MESSAGE":5,"CLEAN":0},"changed overall scope")
+            {"REQUEST":0,"ACCEPT":15,"MESSAGE":5,"CLEAN":0},"changed overall scope: "+serialize(summary))
     return serialize(dict(schema="stoneage.quest.lifecycle-frontier.r1",carrier=CARRIER,
                           sources=dict(catalogue=CATALOGUE_BLOB,request_conditions=conditions.BLOB,
                             issue_comparisons=numbered["sha256"],unnumbered_issues=anon["sha256"],
@@ -372,7 +396,7 @@ def _public():
                             message_ordinals=ordinals.BLOB,message_long=long.BLOB,message_special=special.BLOB,
                             message_flags=flags.BLOB,message_credits=credits.BLOB,message_debit_groups=digest(de),
                             message_reply_links=re["sha256"],cleanup_revisit=revisit.BLOB),
-                          entries=result,runtime=runtime,summary=summary,sha256=digest([result,runtime]),
+                          entries=result,source_only=source_only,runtime=runtime,summary=summary,sha256=digest([result,source_only,runtime]),
                           limits=dict(official_version=False,whole_game=False,all_inputs=False,
                                       inferred_service_return=False,continuous_route=False,
                                       player_write=False,new_gameplay_activation=False)))
@@ -395,8 +419,9 @@ if __name__=="__main__":
     d=report()
     if args.script:
         rows=[r for r in d["entries"] if r["script"]==args.script]
-        require(rows,"unknown script")
-        out=dict(entries=rows,scope_sha256=d["sha256"])
+        source_only=[r for r in d["source_only"] if r["script"]==args.script]
+        require(rows or source_only,"unknown script")
+        out=dict(entries=rows,source_only=source_only,scope_sha256=d["sha256"])
     elif args.frontier:
         require(1<=args.limit<=100,"bounded frontier limit")
         rows=[r for r in d["entries"] if r["next"]==args.frontier]

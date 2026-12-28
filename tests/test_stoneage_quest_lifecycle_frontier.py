@@ -13,8 +13,19 @@ class QuestLifecycleFrontier(unittest.TestCase):
         rows=self.doc["entries"]
         self.assertEqual(len(rows),1349)
         self.assertEqual(len({(r["script"],r["ordinal"]) for r in rows}),1349)
-        self.assertEqual(len({r["script"] for r in rows}),295)
+        self.assertEqual(len({r["script"] for r in rows}),294)
+        self.assertEqual(self.doc["summary"]["scripts"],295)
+        self.assertEqual(self.doc["summary"]["event_scripts"],294)
+        self.assertEqual(self.doc["summary"]["source_only_scripts"],1)
         self.assertEqual(self.doc["summary"]["groups"],2732)
+
+    def test_zero_event_script_preserved_without_synthetic_section(self):
+        row,=self.doc["source_only"]
+        self.assertEqual(row["script"],"genout/msg_1006_18_22")
+        self.assertEqual(row["owners"],[["genout/shop_m.create",13]])
+        self.assertEqual(row["reason"],"no_event_controls")
+        self.assertEqual(row["runtime"],"not_enabled")
+        self.assertNotIn(row["script"],{r["script"] for r in self.doc["entries"]})
 
     def test_group_coverage(self):
         roles=self.doc["summary"]["roles"]

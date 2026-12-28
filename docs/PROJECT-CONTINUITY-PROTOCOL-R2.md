@@ -4,7 +4,7 @@ QUEST_STORY 唯一活跃，主仓写入；PET、地图、装备、NPC 阶段冻�
 
 [消息](continuity/STONEAGE-QUEST-MESSAGE-LINKS-20261228.md)、[扣物](continuity/STONEAGE-QUEST-MESSAGE-DEBITS-20261228.md)、[编号](continuity/STONEAGE-QUEST-MESSAGE-NUMBERS-20261228.md)保留原址。[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494 段 654 组、15 例外；[编号交付](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)72 待核，[接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)、[联合](continuity/STONEAGE-QUEST-JOINT-INPUTS-20261228.md)缺同输入回复 10/11 组。
 
-[CLEAN](continuity/STONEAGE-QUEST-CLEAN-DELIVERY-LINKS-20261229.md)、[再接取条件](continuity/STONEAGE-QUEST-CLEAN-REISSUE-20261229.md)及[环岛退出](continuity/STONEAGE-QUEST-TOUR-EXIT-LINKS-20261229.md)分列原始回执、带标志摘要、独立对照和真实顺序。[生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)统一1349段2732组及20例外，区分22个声明夹具与14个原回执重放段、四村运行门禁。下一包优先14段安全准入与共享执行，真实缺源/服务停点不重复核查。仅核 PC 参考档，保护私有素材和存档；专项日常观察，原生行为、全地图及用户实机暂缓。精确核对 HEAD/tree/CI，保留历史及回退。
+[CLEAN](continuity/STONEAGE-QUEST-CLEAN-DELIVERY-LINKS-20261229.md)、[再接取条件](continuity/STONEAGE-QUEST-CLEAN-REISSUE-20261229.md)及[环岛退出](continuity/STONEAGE-QUEST-TOUR-EXIT-LINKS-20261229.md)分列原始回执、带标志摘要、独立对照和真实顺序。[生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)295源脚本（294含事件）/1349段2732组及20例外，区分22个声明夹具与14个原回执重放段、四村运行门禁。下一包优先14段安全准入与共享执行，真实缺源/服务停点不重复核查。仅核 PC 参考档，保护私有素材和存档；专项日常观察，原生行为、全地图及用户实机暂缓。精确核对 HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
