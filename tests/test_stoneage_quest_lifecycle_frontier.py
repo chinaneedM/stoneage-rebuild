@@ -60,7 +60,13 @@ class QuestLifecycleFrontier(unittest.TestCase):
         self.assertEqual(s["courier_grant_sites"],4)
         self.assertEqual(s["courier_recipient_stages"],12)
         self.assertFalse(self.doc["runtime"]["courier"]["genuine_birth_to_delivery"])
-        self.assertTrue(all(r["runtime"] in ("not_enabled","isolated_fixture_only") for r in self.doc["entries"]))
+        self.assertTrue(all(r["runtime"] in ("not_enabled","isolated_fixture_only","observed_bag_replay_only") for r in self.doc["entries"]))
+        self.assertEqual(s["observed_replay_sections"],14)
+        fixtures=self.doc["runtime"]["exchangeman_fixtures"]
+        observed=self.doc["runtime"]["exchange_observed_replay_sections"]
+        self.assertEqual({r["decision"] for r in observed},{"observed_bag_only"})
+        self.assertEqual(len({(r["script"],r["ordinal"]) for r in fixtures}&{(r["script"],r["ordinal"]) for r in observed}),0)
+        self.assertEqual(s["exchange_decisions"],{"observed_bag_only":14,"debit_conflict":21,"no_accept":1,"ack_only":3,"centre_only":3,"currency":4,"unresolved_dr":5})
 
     def test_foreign_group_and_duplicate_primary_rejected(self):
         row=next(r for r in self.doc["entries"] if r["role"]=="ACCEPT" and r["groups"])

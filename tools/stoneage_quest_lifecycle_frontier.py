@@ -10,6 +10,7 @@ from functools import cache
 import json
 from pathlib import Path
 
+from tools import stoneage_quest_exchange_remaining as observed
 from tools import stoneage_quest_request_accept_index as ai
 from tools import stoneage_quest_request_accept_group_outcomes as accepts
 from tools import stoneage_quest_request_condition_coverage as conditions
@@ -217,31 +218,54 @@ def _cleanup(rows,doc,inputs):
         require(not g["observations"],"duplicate CLEAN group")
         for i,r in members:
             require(_group(rows,"CLEAN",r) is g and len(r["outcomes"])==4,"wrong CLEAN branch")
-            g["observations"].append(_ref("cleanup_revisit",i,r,"controlled_return",
+            g["observations"].append(_ref("cleanup_revisit",i,inputs[i],"controlled_return",
                                       modes=sorted(r["outcomes"]),guarded=r["guarded"]))
 
 
 def _runtime(rows):
     report,candidates=audit()
-    fixtures=[]
+    verified=observed.catalogue()
+    prior={(r["path"],r["ordinal"]):r for r in verified["rows"]}
+    require(prior.keys()==candidates.keys() and len(prior)==51,"different original exchange decision population")
+    require(verified["counts"]==dict(observed_bag_only=14,debit_conflict=21,no_accept=1,
+            ack_only=3,centre_only=3,currency=4,unresolved_dr=5),"changed observed decisions")
+    fixtures,replays,decisions=[],[],[]
     for key,case in sorted(candidates.items()):
         r=rows[key]
-        require(r["role"]=="ACCEPT","non-ACCEPT fixture candidate")
+        actual=prior[key]
+        require(r["role"]=="ACCEPT" and actual["section_sha256"]==r["section"],"different exchange section")
+        decision=actual["decision"]
+        r["runtime_decision"]=decision
+        entry=dict(script=key[0],ordinal=key[1],section=r["section"],sites=actual["sites"],
+                   decision=decision,evidence=actual["evidence"],
+                   archived_group_returns=sum(g["observations"][0]["status"]=="returned" for g in r["groups"]))
+        decisions.append(entry)
         if isinstance(case,Case):
-            require(case.section_sha==r["section"],"different fixture section")
+            require(case.section_sha==r["section"] and _same(entry["sites"],[list(s.key) for s in case.sites])
+                    and decision in ("debit_conflict","ack_only","no_accept"),
+                    "explicit fixture contradicts retained observed decision")
             r["runtime"]="isolated_fixture_only"
-            fixtures.append(dict(script=key[0],ordinal=key[1],section=r["section"],sites=[list(s.key) for s in case.sites],
-                                 native_group_returns=sum(g["observations"][0]["status"]=="returned" for g in r["groups"])))
+            fixtures.append(entry)
         else:
             require(type(case) is str,"unknown fixture hold")
             r["fixture_hold"]=case
-    require(len(fixtures)==report["fixture_sections"]==22 and len(candidates)==51,"fixture population")
+            if decision==observed.REPLAY:
+                r["runtime"]="observed_bag_replay_only"
+                replays.append(entry)
+    require(len(fixtures)==report["fixture_sections"]==22 and len(replays)==14
+            and Counter(r["decision"] for r in fixtures)==dict(debit_conflict=18,ack_only=3,no_accept=1),
+            "fixture/observed replay partition")
+    require(not ({(r["script"],r["ordinal"]) for r in fixtures}
+                 & {(r["script"],r["ordinal"]) for r in replays}),"fixture promoted")
     recipients,held=courier.contract(ROOT/courier.INDEX)
     grants,held_grants=grant.source_contract()
     require(len(recipients)==len(held)==len(grants)==len(held_grants)==4
-            and all(r["role"]=="WarpMan" for r in recipients.values()) and
-            all(r["role"]=="WarpMan" for r in grants.values()),"different courier contract")
+            and all(r["role"]=="WarpMan" for r in recipients.values())
+            and all(r["role"]=="WarpMan" for r in grants.values()),"different courier contract")
     return dict(exchangeman_fixtures=fixtures,fixture_scope=report["scope"],
+                exchange_decisions=decisions,exchange_decision_counts=verified["counts"],
+                exchange_observed_replay_sections=replays,
+                exchange_replay_inputs=verified["replay_inputs"],exchange_site_replays=verified["site_replays"],
                 courier=dict(scope="conditional_live_bound_modern_reference",
                     recipients=[dict(key=list(k),script=r["script"],stages=[s["talkevent"] for s in r["stages"]])
                                 for k,r in sorted(recipients.items())],
@@ -272,8 +296,10 @@ def _finish(rows):
             r["next"]="source_exception"
         elif r["role"]=="ACCEPT" and any(g["status"] in ("before_open","service_stop") for g in r["groups"]):
             r["next"]="service_boundary"
+        elif r["runtime"]=="observed_bag_replay_only":
+            r["next"]="archive_replay_to_runtime_gate"
         elif r["runtime"]=="isolated_fixture_only":
-            r["next"]="fixture_to_runtime_gate"
+            r["next"]="fixture_contradiction_hold"
         elif r["role"]=="REQUEST" and (r["joint"] or any(g["status"]=="different_input_only" for g in r["groups"])):
             r["next"]="exact_request_reply"
         elif r["role"]=="ACCEPT" and any(g["status"]!="returned" for g in r["groups"]):
@@ -296,6 +322,8 @@ def _summary(rows,runtime):
                           independent_message_comparisons=sum(len(g["comparisons"]) for r in selected for g in r["groups"]))
     return dict(sections=len(rows),scripts=len({r["script"] for r in rows}),groups=sum(GROUPS.values()),
                 roles=result,fixture_sections=len(runtime["exchangeman_fixtures"]),
+                observed_replay_sections=len(runtime["exchange_observed_replay_sections"]),
+                exchange_decisions=runtime["exchange_decision_counts"],
                 exchangeman_gameplay_enabled_sections=0,
                 courier_recipient_sites=len(runtime["courier"]["recipients"]),
                 courier_grant_sites=len(runtime["courier"]["grants"]),
@@ -358,7 +386,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     group=p.add_mutually_exclusive_group()
     group.add_argument("--script")
-    group.add_argument("--frontier",choices=("source_exception","service_boundary","fixture_to_runtime_gate",
+    group.add_argument("--frontier",choices=("source_exception","service_boundary","archive_replay_to_runtime_gate","fixture_contradiction_hold",
                            "exact_request_reply","exact_accept_reply_or_selection","message_selection_or_service",
                            "integration_review"))
     group.add_argument("--runtime",action="store_true")

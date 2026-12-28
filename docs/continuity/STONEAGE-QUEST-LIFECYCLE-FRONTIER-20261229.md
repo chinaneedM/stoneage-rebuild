@@ -6,17 +6,17 @@
 
 ## 运行边界
 
-既有23组分段测试、22个物品交换候选段仍限于独立测试夹具。四村 WarpMan 送信参考另列四个发物点、四个交付点、12个阶段，实际启用仍需既有私人原件和实时绑定门禁；不宣称真实出生到交付、原生经验、全部地图或玩家实机已通过。该入口不启用任何 ExChangeMan 新交互，不把源回执转换为玩家存档。
+既有23组分段测试、22个明确数量夹具仍限于独立测试。复用此前51段原观察决策后，22个夹具中18段为实际扣物冲突、3段仅应答、1段未接受；与14个有可重放背包回执的段完全不相交。全部51段按14背包重放、21扣物冲突、3仅应答、1未接受、3中心位置、4货币、5 DR未解分列。只让14个原观察重放段进入下一轮准入核验，不将其直接启用为正式功能。四村 WarpMan 送信参考另列四个发物点、四个交付点、12个阶段，实际启用仍需既有私人原件和实时绑定门禁；不宣称真实出生到交付、原生经验、全部地图或玩家实机已通过。该入口不启用任何 ExChangeMan 新交互，不把源回执转换为玩家存档。
 
 ## 使用与后续
 
 ```sh
 python -m tools.stoneage_quest_lifecycle_frontier
 python -m tools.stoneage_quest_lifecycle_frontier --script sainasu/event/event02_1
-python -m tools.stoneage_quest_lifecycle_frontier --frontier fixture_to_runtime_gate
+python -m tools.stoneage_quest_lifecycle_frontier --frontier archive_replay_to_runtime_gate
 python -m tools.stoneage_quest_lifecycle_frontier --frontier service_boundary
 python -m tools.stoneage_quest_lifecycle_frontier --runtime
 python -m unittest tests.test_stoneage_quest_lifecycle_frontier
 ```
 
-下一工作包优先从22个已有分段候选中寻找足够证据、可共享的安全运行准入；对确缺原址或服务返回的条目保留阻碍，不能以重复对照无限延长任务。该索引不是全游戏完成率，也不覆盖其他函数族（WarpMan、Quiz、TimeMan 等）的全部事件。按现有报告精确引用，不再复制大量源数据。
+下一工作包优先从14个原观察背包重放段寻找足够证据、可共享的安全运行准入；对确缺原址或服务返回的条目保留阻碍，不能以重复对照无限延长任务。该索引不是全游戏完成率，也不覆盖其他函数族（WarpMan、Quiz、TimeMan 等）的全部事件。按现有报告精确引用，不再复制大量源数据。
