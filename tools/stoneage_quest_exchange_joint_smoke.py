@@ -158,7 +158,10 @@ def verify(app,facade,pack,receipt):
                 and encode_local_runtime_session(state)==raw
                 and dict(registry.objects)==occupancy,"different committed exchange")
         app.save()
-        require(not app.dirty and facade.save_revision(SAVE_KEY)!=revision,"actual temporary save failed")
+        # Different inputs may legitimately settle to the same saved payload.
+        # The actual reloaded state, rather than a changed digest, is decisive.
+        require(not app.dirty and app.revision is not None
+                and app.revision==facade.save_revision(SAVE_KEY),"actual temporary save failed")
         loaded=facade.continue_game(SAVE_KEY)
         require(loaded==done and dict(facade.coordinator.occupancy_registry.objects)==occupancy
                 and encode_local_runtime_session(birth)==birth_raw,"actual save or fixture drift")
