@@ -218,6 +218,19 @@ jobs:
           python -m tools.stoneage_quest_request_minus_ticket_checks
           python -m tools.stoneage_quest_request_minus_warp_checks
           python -m tools.stoneage_quest_request_minus_other_evidence
+      - name: Compare recorded anonymous request posts with independent openings
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_unnumbered_rechecks \
+            tests.test_stoneage_quest_request_unnumbered_messages \
+            tests.test_stoneage_quest_request_unnumbered_deliveries \
+            tests.test_stoneage_quest_request_unnumbered_post_matches
+          python -m tools.stoneage_quest_request_unnumbered_rechecks
+          python -m tools.stoneage_quest_request_unnumbered_messages
+          python -m tools.stoneage_quest_request_unnumbered_deliveries
+          python -m tools.stoneage_quest_request_unnumbered_post_matches
   flag-evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 15
