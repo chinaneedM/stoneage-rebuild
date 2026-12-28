@@ -377,6 +377,12 @@ jobs:
           python -m tools.stoneage_quest_request_message_accept_links
           python -m tools.stoneage_quest_request_long_message_checks
           python -m tools.stoneage_quest_request_message_special_links
+      - name: Reconcile CLEAN delivery endpoints and recorded revisit choices
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest tests.test_stoneage_quest_request_cleanup_delivery_links
+          python -m tools.stoneage_quest_request_cleanup_delivery_links
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
