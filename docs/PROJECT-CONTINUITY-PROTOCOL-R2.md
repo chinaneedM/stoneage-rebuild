@@ -2,11 +2,11 @@
 
 QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)自动衔接阶段，推进至验收与集成。
 
-[494 个交付段](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)中 479 段可解析，共 654 组，另有 15 段例外。135 组有返回、141 组确认后中断、4 组仅拒绝、93 组异输入或缺字段、240 组仅首窗、41 组未证实选中。返回不代表获得奖励。[178 个正编号输入](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)仍有 72 个待核，其中 45 个与有返回的输入同组，不能借用结果。
+[无编号接取返回对照](continuity/STONEAGE-QUEST-UNNUMBERED-POSTS-20261228.md)30 组中 16 组有独立匹配。4 处清格后五项状态与原输入相同，未证实连续会话或重复领取。[正编号接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)10 组、[联合输入](continuity/STONEAGE-QUEST-JOINT-INPUTS-20261228.md)11 组仍缺同输入回复。
 
-[无编号普通条件](continuity/STONEAGE-QUEST-MINUS-OTHER-20261228.md)的 411 个标准输入与 6 个附加扫描分列。[联合接取](continuity/STONEAGE-QUEST-JOINT-INPUTS-20261228.md)11 个联合首窗及[正编号接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)10 组仍缺同输入回复。
+[494 个交付段](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)有 654 个已解析组和 15 个例外段。135 组有返回、141 组确认后中断、4 组仅拒绝、93 组异输入或缺字段、240 组仅首窗、41 组未证实选中。[178 个正编号交付输入](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)中 72 个待核，同组不能替代同输入。
 
-下一工作包对 30 个无编号 REQUEST 的已录返回后态，按脚本、原段、格序、标志、等级及控制字段比对后续条件与独立消息档案。仅记录可核实的相同输入和差异，不推定连续游玩。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
+下一工作包核对 MESSAGE 发物与标志，分别定位目标段、实际选中、格序和队伍、写入及跨档重复。保留已有首窗覆盖结论，不能把写入已有值算新增或把转选结果归给目标。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
