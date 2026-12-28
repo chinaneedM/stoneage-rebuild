@@ -1,12 +1,10 @@
-# 2026-12-28 当前生效｜任务剧情
+# 2026-12-29 当前生效｜任务剧情
 
-QUEST_STORY 为唯一活跃模块，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)自动衔接阶段，推进至验收与集成。
+QUEST_STORY 唯一活跃，主仓写入；PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)连续推进至验收、集成。
 
-[消息原址对照](continuity/STONEAGE-QUEST-MESSAGE-LINKS-20261228.md)11 个首窗对应 10 个独立消息回复，31 个转选交付的入口未借用其他回复。47 个长条件转选对应 25 个原址，特殊条件另查 10 组。[消息扣物](continuity/STONEAGE-QUEST-MESSAGE-DEBITS-20261228.md)62 组有 51 组清格、7 组未清格、4 组回调未知。[正编号消息](continuity/STONEAGE-QUEST-MESSAGE-NUMBERS-20261228.md)56 次写入中 3 次新增。
+[消息](continuity/STONEAGE-QUEST-MESSAGE-LINKS-20261228.md)、[扣物](continuity/STONEAGE-QUEST-MESSAGE-DEBITS-20261228.md)、[编号](continuity/STONEAGE-QUEST-MESSAGE-NUMBERS-20261228.md)保留原址。[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494 段 654 组、15 例外；[编号交付](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)72 待核，[接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)、[联合](continuity/STONEAGE-QUEST-JOINT-INPUTS-20261228.md)缺同输入回复 10/11 组。
 
-[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494 段有 654 个已解析组、15 个例外段。[178 个编号交付](continuity/STONEAGE-QUEST-SERVICE-RETURN-AUDIT-20261228.md)72 个待核，[正编号接取](continuity/STONEAGE-QUEST-ISSUE-COMPARISONS-20261228.md)10 组、[联合接取](continuity/STONEAGE-QUEST-JOINT-INPUTS-20261228.md)11 组仍缺同输入回复。
-
-[CLEAN 交付后态](continuity/STONEAGE-QUEST-CLEAN-DELIVERY-LINKS-20261229.md)六个写入声明，38 个交付地址与 144 个再次接触位置；四个精确同输入为独立发放失败对照。[清理后接取条件](continuity/STONEAGE-QUEST-CLEAN-REISSUE-20261229.md)关联六个直接 REQUEST 段、九段十一组，14 个清理输入分 28 后态，37 个交付后态仅作条件反事实；2 号与无编号 2552 分支的独立回执保持分离。下一工作包继续实际原址与重复接取缺口，优先有物品、服务或标志写入的材料，区分真实顺序与独立试验。仅核 PC 参考档案，保护私人素材与存档。专项仅日常观察，原生行为、全地图和用户实机验收暂缓。精确核对 HEAD/tree/CI，保留历史事实与回退检查点。
+[CLEAN](continuity/STONEAGE-QUEST-CLEAN-DELIVERY-LINKS-20261229.md)、[再接取条件](continuity/STONEAGE-QUEST-CLEAN-REISSUE-20261229.md)及[环岛退出](continuity/STONEAGE-QUEST-TOUR-EXIT-LINKS-20261229.md)分列原始回执、带标志摘要、独立对照和真实顺序。下一包汇总服务停点、条件组确认及剧情运行缺口，优先新原址证据，不重复已验提取。仅核 PC 参考档，保护私有素材和存档；专项日常观察，原生行为、全地图及用户实机暂缓。精确核对 HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
