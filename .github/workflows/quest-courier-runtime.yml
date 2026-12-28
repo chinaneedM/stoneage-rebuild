@@ -335,6 +335,21 @@ jobs:
           python -m tools.stoneage_quest_request_minus_exception_links
           python -m tools.stoneage_quest_request_paired_supplements
           python -m tools.stoneage_quest_request_accept_group_outcomes
+      - name: Verify actual MESSAGE selection, flag writes and cross-archive controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_message_credit_effects \
+            tests.test_stoneage_quest_request_message_credit_neighbors \
+            tests.test_stoneage_quest_request_message_station_debits \
+            tests.test_stoneage_quest_request_message_flag_effects \
+            tests.test_stoneage_quest_request_message_number_calls
+          python -m tools.stoneage_quest_request_message_credit_effects
+          python -m tools.stoneage_quest_request_message_credit_neighbors
+          python -m tools.stoneage_quest_request_message_station_debits
+          python -m tools.stoneage_quest_request_message_flag_effects
+          python -m tools.stoneage_quest_request_message_number_calls
   transaction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
