@@ -171,6 +171,17 @@ jobs:
           python -m tools.stoneage_quest_request_garuna_issues
           python -m tools.stoneage_quest_request_level_slot_issues
           python -m tools.stoneage_quest_request_issue_comparisons
+      - name: Check Request group overlaps and unselected controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest \
+            tests.test_stoneage_quest_request_competing_groups \
+            tests.test_stoneage_quest_request_unselected_controls \
+            tests.test_stoneage_quest_request_unselected_inputs
+          python -m tools.stoneage_quest_request_competing_groups
+          python -m tools.stoneage_quest_request_unselected_controls
+          python -m tools.stoneage_quest_request_unselected_inputs
   flag-evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 15
