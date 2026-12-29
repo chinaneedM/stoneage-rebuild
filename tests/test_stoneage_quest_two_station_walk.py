@@ -465,6 +465,58 @@ class SeventeenMaterialPredicateTests(unittest.TestCase):
             p.compare(rows)
 
 
+class SevenEightCarriedTrialTests(unittest.TestCase):
+    def test_original_projection_keeps_both_event6_items_and_flags(self):
+        from tools import stoneage_quest_station_seven_eight_trial as t
+        self.assertEqual(t.expected(0),[[[5,2427],[6,2414],[7,2414]],[6],[1],1,20])
+        self.assertEqual(t.expected(5),[[[5,2427],[6,2414],[7,2414],[8,1206]],[6],[1,7,8],1,20])
+        self.assertEqual(t.flags(2),t.flags(1))
+        self.assertEqual(t.flags(5),frozenset(("quest:seven-eight-trial:end:7","quest:seven-eight-trial:end:8")))
+
+    def test_detached_chain_rejects_repeat_and_keeps_actual_upstream_items(self):
+        from tests.test_stoneage_quest_one_runtime import setup_pack
+        from tools import stoneage_quest_station_seven_eight_trial as t
+        from tools import stoneage_quest_station_six_trial as six
+        from tools.stoneage_quest_one_items import marked
+        from tools.stoneage_quest_one_runtime import _flag
+        from tools.stoneage_singleplayer_domain import InventorySlot,InventoryItem,ItemTemplateId,MapPosition
+        from tests.test_stoneage_quest_ticket_walk import FixtureFacade
+        from dataclasses import replace
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        binding=setup_pack().quest_exchange_transactions.one
+        facade=FixtureFacade(Path(self.enterContext(TemporaryDirectory())))
+        home=3
+        state=facade.new_game(home)
+        slot=InventorySlot(0)
+        reward=InventoryItem(slot,ItemTemplateId(2427),marked(binding.items,home,1))
+        view=dict(name="fixture",image_alias=1,raw_type=16,raw_level=0,
+                  source_row_sha256="a"*64,quest_six_trial=True)
+        state=replace(state,world_flags=_flag(home,"completed"),
+                      player_position=MapPosition(*six.STANDS[0][0]),
+                      player_state=replace(state.player_state,inventory={slot:reward}))
+        state=six.transition(binding,view,state,0,(4,1))
+        state=replace(state,player_position=MapPosition(*six.STANDS[1][0]))
+        state=six.transition(binding,view,state,1,(4,1))
+        views={n:dict(view,quest_seven_eight_trial=True) for n in t.NEW_IDS}
+        before=dict(state.player_state.inventory)
+        for i in range(5):
+            stand=(20401,14+i,11)
+            state=replace(state,player_position=MapPosition(*stand))
+            self.assertEqual(t.stage(binding,view,views,state),i)
+            self.assertIsNone(t.transition(binding,view,views,state,i,stand,(4,True)))
+            result=t.transition(binding,view,views,state,i,stand,(4,1))
+            self.assertIsNotNone(result)
+            self.assertTrue(all(result.player_state.inventory[k]==v for k,v in before.items()))
+            self.assertIsNone(t.transition(binding,view,views,result,i,stand,(4,1)))
+            state=result
+        self.assertEqual(t.stage(binding,view,views,state),5)
+        self.assertIn(six.FLAG,state.world_flags)
+        self.assertEqual(state.player_state.inventory[InventorySlot(3)].template_id.value,1206)
+        broken=replace(state,world_flags=state.world_flags|{"foreign"})
+        self.assertIsNone(t.stage(binding,view,views,broken))
+
+
 class SeventeenConfirmationBoundaryTests(unittest.TestCase):
     def test_material_loss_recheck_is_not_actual_warp(self):
         from tools import stoneage_quest_seventeen_gate_callback as g

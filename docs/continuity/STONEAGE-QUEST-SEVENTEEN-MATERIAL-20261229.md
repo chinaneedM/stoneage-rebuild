@@ -9,3 +9,7 @@ Candidate acceptance requires actual original isolated CPU receipt, all applicab
 ## Original first boundary and correction
 
 Joint 52495986492 stopped at the original `__CHAR_setWorkInt` within FREE before any accepted result. Earlier exact 10202 selector receipt blob `8f77e1cb19b485c0a4eec42fa85ac8503bf58ff9` independently measures player work field 96 as the 0/1 predicate result; recheck receipt `fe7274ce130d68800ef4da2c7a27bbb4db697580` confirms that field. Admit only one synthetic field96 result write, verify it matches the return and expected outcome, and stop at the same original return boundary. No MONEY, response or warp scope enlarged. Combine exact #1507 main. Await actual new receipt.
+
+## Accepted original FREE result
+
+[#1510](https://github.com/chinaneedM/stoneage-rebuild/pull/1510) merged `20783264c27072219ee64754351b956b51623617` after 7/7 workflows. [52526020826](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52526020826) measured all 13 original cases; 3 true complete carried sets and 10 false controls, each returned and wrote matching field96, all reads in slots5–19. Exact pinned source and native fingerprints. No reply, transfer, coordinate validation, real materials or battle. #1512 tests selector and confirmation separately.

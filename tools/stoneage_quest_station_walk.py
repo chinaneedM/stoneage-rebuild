@@ -204,6 +204,9 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_station_six_trial
     six = stoneage_quest_station_six_trial.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"six_journey_trial":six}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_station_seven_eight_trial
+    seven_eight = stoneage_quest_station_seven_eight_trial.verify(app,facade,pack,workspace,npc)
+    print(json.dumps({"seven_eight_carried_trial":seven_eight}, sort_keys=True), flush=True)
     from tools import stoneage_quest_station_seventeen_trial
     seventeen = stoneage_quest_station_seventeen_trial.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"seventeen_journey_trial":seventeen}, sort_keys=True), flush=True)
@@ -214,6 +217,11 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_seventeen_gate_callback
     confirmation = stoneage_quest_seventeen_gate_callback.private_check(Path(npc).resolve().parent.parent,material)
     print(json.dumps({"seventeen_gate_confirmation":confirmation}, sort_keys=True), flush=True)
+    require(len(confirmation["summary"]["failed_predicate_coordinate_requests"])==10
+            and len(confirmation["summary"]["passed_coordinate_requests"])==3
+            and confirmation["summary"]["refused_before_coordinate"]==[]
+            and not confirmation["summary"]["actual_transfer_executed"],
+            "original material confirmation anomaly changed")
     require(material["summary"]["conjunction_verified"] and material["summary"]["carried_slot_scope_verified"]
             and not material["summary"]["warp_executed"], "material gate predicate evidence incomplete")
     from tools import stoneage_quest_station_three_five_north

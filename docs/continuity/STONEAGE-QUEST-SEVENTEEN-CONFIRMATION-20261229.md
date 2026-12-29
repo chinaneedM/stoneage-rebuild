@@ -5,3 +5,7 @@ Exact base 20783264c27072219ee64754351b956b51623617. #1510 merged after 7/7 chec
 ## First candidate boundary
 
 [52527521262](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52527521262) stopped in the borrowed 10202 split helper, before an accepted selector/confirmation receipt. That helper allowed indices 1–3; accepted #1510 FREE probe already uses the bounded range 1–4 for three conjuncts and termination. Apply the same local bound, leaving all source, inventory, work and callback-effect gates unchanged. No original behavior accepted from the failed run.
+
+## Independent actual selector/confirmation receipt
+
+[52528532934](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52528532934), exact candidate `151b68f3eb6ab3a413e84e9df08f709a49669465`, seven workflows passed. All 13 selectors match prior FREE receipt (3 pass/10 fail); original decline returned and only wrote work87=-1. All 13 confirmations recheck field96 and exact carried inventory; the three passing cases and **all ten failed predicate cases** reach coordinate validation request (20807,13,35). No validation or warp executed, no item/debit/payment, no real materials. Important original anomaly: failed recheck alone did not prevent the coordinate request at the measured boundary. Modern gate must fail closed on actual material state, not trust mere coordinate request. Add exact anomaly assertion, combine #1511 main, require joint revalidation. No claim of actual native transfer or exploitable live server behavior.
