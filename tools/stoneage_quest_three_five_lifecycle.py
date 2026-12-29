@@ -164,7 +164,7 @@ def summarize(timer, death, rows):
     require([r["offset"] for r in rows] == list(offsets(timer)) or not rows,
             "different revival inputs")
     hidden = (death["status"] == "returned" and death["result"] == 1
-              and death["image"] == 0 and death["event"] != 2
+              and death["image"] == 0 and type(death["event"]) is int and death["event"] != 2
               and death["loop_marker_present"] and bool(death["clock_reads"])
               and [1, 0] in death["character_writes"]
               and any(v == START for _, v in death["work_writes"]))
@@ -172,7 +172,7 @@ def summarize(timer, death, rows):
         r["status"] == "returned" and r["clock_reads"] for r in rows)
     # Establish the strict boundary only when each observed state matches,
     # not just when a callback returns or when a helper was entered.
-    expected = [(0, death["event"], True)] * 3 + [(IMAGE, 2, False)]
+    expected = [(0, death.get("event"), True)] * 3 + [(IMAGE, 2, False)]
     observed = [(r["image"], r["event"], r["loop_marker_present"]) for r in rows]
     strict = measured and observed == expected
     return dict(victory_callback_hidden_with_stubs=hidden,
