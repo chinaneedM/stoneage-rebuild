@@ -203,3 +203,68 @@ class TwoChoices(unittest.TestCase):
         self.assertIs(self.app.session,state)
         self.assertEqual(encode(state),before)
         self.assertFalse(self.app.dirty)
+
+    def test_active_readback_blocks_the_competing_parcel_and_shop_without_poisoning_return(self):
+        from tools import stoneage_quest_request_courier_roundtrip as courier
+        from tools.stoneage_quest_in_progress import restriction
+        references=courier.bind_fixture()
+        for home,origin in ((1,22),(2,21)):
+            self.at(self.facade.new_game(home),origin)
+            self.assertIsNone(restriction(self.app.session))
+            self.choose("接取")()
+            self.facade.save_game("travelling",self.app.session)
+            carried=self.facade.continue_game("travelling")
+            issuer,receiver=courier.routes(references)[home-1]
+            at=courier.near(carried,issuer)
+            before=encode(at)
+            offer=courier.offer(references,issuer,at)
+            self.assertEqual(offer.status,"pending_handover")
+            self.assertIn("信物",courier.grant.describe(references,offer))
+            result,status=courier.grant.receive(references,issuer["key"],at,{issuer["key"]},
+                                               confirmed=True,expected=offer)
+            self.assertIs(result,at)
+            self.assertEqual(status,"pending_handover")
+            self.assertIsNone(courier.offer(references,receiver,courier.near(carried,receiver)))
+            self.app.session=at
+            self.app.shop=Mock()
+            self.app._buy_shop_item()
+            self.app._buy_original_item(("other",0))
+            self.app.shop.purchase_at.assert_not_called()
+            self.assertIn("信物",self.app.status.set.call_args.args[0])
+            self.assertEqual(encode(at),before)
+            self.at(carried,43-origin)
+            self.choose("交付")()
+            self.assertIsNone(restriction(self.app.session))
+            done=courier.near(self.app.session,issuer)
+            self.assertEqual(courier.offer(references,issuer,done).status,"available")
+
+    def test_conflict_scope_is_local_and_direction_specific(self):
+        from tools.stoneage_quest_in_progress import restriction
+        self.choose("接取")()
+        state=self.app.session
+        for other in (replace(state,contract_id="other"),replace(state,world_profile="other"),
+                      replace(state,hometown_ordinal=2),replace(state,world_flags={"quest:2:1:completed"}),
+                      replace(state,world_flags={"unknown"})):
+            self.assertIsNone(restriction(other))
+
+    def test_do_not_enter_paid_exit_floor_during_a_handover(self):
+        from types import SimpleNamespace
+        self.choose("接取")()
+        state=self.app.session
+        for origin,arrival in (((31401,93,27),(40,1,9)),((31501,33,2),(40,11,18))):
+            outside=self.app.session=replace(state,player_position=MapPosition(*origin))
+            self.app.dirty=False
+            self.app.render.reset_mock()
+            inside=replace(outside,player_position=MapPosition(*arrival))
+            result=SimpleNamespace(session=inside,resolution=SimpleNamespace(moved=True,warp_triggered=True))
+            with patch.object(self.facade,"move_one_cell",return_value=result,create=True):
+                self.app.move("e")
+                self.assertIs(self.app.session,outside)
+                self.assertFalse(self.app.dirty)
+                self.assertEqual((self.app.pose_key,self.app.pose_index),("e",0))
+                self.app.render.assert_not_called()
+                self.assertIn("信物",self.app.status.set.call_args.args[0])
+                result.session=replace(outside,player_position=MapPosition(100,78,614))
+                self.app.move("e")
+                self.assertIs(self.app.session,result.session)
+                self.assertTrue(self.app.dirty)

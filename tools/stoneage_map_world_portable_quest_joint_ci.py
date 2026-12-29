@@ -29,6 +29,21 @@ def checked_handoffs(stdout):
     return expected
 
 
+def expected_two_station_fixtures():
+    # Windows tests the dialogue at fixed positions. The walked journeys are Linux-only.
+    return dict(contacts=8, declines=8, save_reloads=8, repeat_refusals=8, walked_routes=0,
+                directions=2, draft_balance_trials=2, configured_balance_trials=2, wallet_changes=0)
+
+
+def checked_two_station_fixtures(stdout):
+    expected = expected_two_station_fixtures()
+    line = json.dumps({"two_station_fixtures": expected}, sort_keys=True).encode("ascii")
+    # Require exactly the canonical integer fields. Do not echo untrusted output on failure.
+    reports = [r for r in stdout.splitlines() if b'"two_station_fixtures"' in r or b'"two_journey"' in r]
+    require(reports == [line], "missing or changed event 2 position evidence")
+    return expected
+
+
 def checked_ticket_walk(stdout):
     expected = dict(birth_refusals=4, wallet_fixtures=4, issued=4, exchanged=2,
                     duplicate_refusals=6, save_reloads=6, position_substitutions=0,
@@ -111,6 +126,7 @@ def main():
         result=dict(summary,courier_journal=checked_journal(p.stdout),
                     first_counter=checked_counter(p.stdout),
                     ticket_walk=checked_ticket_walk(p.stdout),
+                    two_station_fixtures=checked_two_station_fixtures(p.stdout),
                     exchange_handoff_fixtures=checked_handoffs(p.stdout),frozen_windows=True,same_linux_receipt=True,
                     private_sources_loaded=True,owner_natural_play_verified=False,
                     user_save_modified=False,raw_assets_published=False)

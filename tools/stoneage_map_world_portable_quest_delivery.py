@@ -121,7 +121,7 @@ def _check_archives(out):
 
 
 def _receipts():
-    from tools.stoneage_map_world_portable_quest_joint_ci import LINUX_RECEIPT
+    from tools.stoneage_map_world_portable_quest_joint_ci import LINUX_RECEIPT, expected_two_station_fixtures
     from tools.stoneage_quest_portable_metadata import source_preflight
     return {
         "quest-metadata-frozen-receipt.json": dict(source_preflight(), frozen=True, combined_save_isolated=True),
@@ -136,6 +136,7 @@ def _receipts():
                              injected_items=0, timed_entries=0, natural_issuances=0),
             first_counter=dict(birth=1, stock=17, purchases=2, spent=1000, save_reloads=2, outside=True,
                                sold=False, equipped=False, quest_materials_acquired=False),
+            two_station_fixtures=expected_two_station_fixtures(),
             exchange_handoff_fixtures=dict(candidate_pairs=28, held_pairs=0, second_save_reloads=28,
                 remote_refusals=28, adjacent_fixtures=28, same_item_ids=6, walked_routes=0),
             frozen_windows=True, same_linux_receipt=True, private_sources_loaded=True,
