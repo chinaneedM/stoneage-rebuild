@@ -578,6 +578,9 @@ def run_joint(stack,pack,a,*,extra_check=None):
         try:
             app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
             accepted = verify(app,facade,pack,receipt,workspace=workspace)
+            from tools import stoneage_quest_three_five_items
+            print(json.dumps({"three_five_items":stoneage_quest_three_five_items.private_check(a.setup,a.itemset)},
+                             sort_keys=True), flush=True)
             verify_journal(app,facade,pack)
             from tools.stoneage_quest_first_counter_walk import verify_counter
             counter = verify_counter(app,facade,pack,workspace,a.npc,a.client,a.itemset)
