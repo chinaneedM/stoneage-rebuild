@@ -360,3 +360,37 @@ class OneChoices(unittest.TestCase):
         self.old.assert_not_called()
         self.ask.assert_not_called()
         self.assertFalse(self.app.dirty)
+
+
+class ThreeFiveTrialProjection(unittest.TestCase):
+    def test_four_exact_successors_and_terminal_replay_refusal(self):
+        from tools import stoneage_quest_three_five_trial as trial
+        from tools.stoneage_singleplayer_domain import InventoryItem
+        items = {n: dict(name=f"synthetic-{n}", image_alias=a, raw_type=t, raw_level=l,
+                         source_row_sha256=str(i)*64)
+                 for i, (n,a,t,l) in enumerate(((2416,20041,1,20),(2423,24222,16,0),(2448,20041,1,25)),1)}
+        facade = FixtureFacade(Path(self.enterContext(TemporaryDirectory())))
+        state = facade.new_game(1)
+        for i, step in enumerate(trial.chain._chain()):
+            state = replace(state, player_position=MapPosition(step.site.floor,step.site.x+1,step.site.y))
+            original = encode(state)
+            self.assertEqual(trial.stage(items,state),i)
+            for index,replies in ((True,(4,1)),(i,(4,)),(i,(4,True)),(i,(1,4)),(i,())):
+                self.assertIsNone(trial.transition(items,state,index,replies))
+            wrong = replace(state,player_position=MapPosition(step.site.floor,step.site.x,step.site.y))
+            self.assertIsNone(trial.transition(items,wrong,i,(4,1)))
+            result = trial.transition(items,state,i,(4,1))
+            self.assertIsNotNone(result)
+            self.assertEqual(encode(state),original)
+            self.assertEqual(trial.stage(items,result),i+1)
+            self.assertIsNone(trial.transition(items,result,i,(4,1)))
+            state = result
+        self.assertEqual(trial.stage(items,state),4)
+        for i in range(4):
+            self.assertIsNone(trial.transition(items,state,i,(4,1)))
+        item = state.player_state.inventory[InventorySlot(0)]
+        self.assertEqual(item.template_id.value,2448)
+        bad_player = replace(state.player_state,inventory={
+            InventorySlot(0):InventoryItem(InventorySlot(0),ItemTemplateId(2416),dict(item.view))})
+        self.assertIsNone(trial.stage(items,replace(state,player_state=bad_player)))
+        self.assertIsNone(trial.stage(items,replace(state,world_flags=state.world_flags|{"unrelated"})))
