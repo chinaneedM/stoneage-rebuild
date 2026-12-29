@@ -1,4 +1,5 @@
 """Public temporary sessions and real Tk. No archived dialogue or player files."""
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import tkinter as tk
@@ -14,6 +15,8 @@ from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSession
 from tools.stoneage_local_runtime_core import encode_local_runtime_session, load_runtime_bootstrap_file
 from tools.stoneage_map_world_desktop import MapWorldDesktop, SAVE_KEY
 from tools.stoneage_quest_courier_journal import entries
+from tools.stoneage_quest_courier_doors import door_for
+from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_quest_journal_desktop import JournalDialog, filtered, first_selection, location
 from tools import stoneage_quest_request_courier_roundtrip as lab
 
@@ -31,6 +34,23 @@ def sample():
 
 
 class JournalFilters(unittest.TestCase):
+    def test_birth_and_exterior_focus_uses_source_door_without_overriding_carried_parcel(self):
+        pack = lab.bind_fixture()
+        for ordinal, (issuer, receiver) in enumerate(lab.routes(pack), 1):
+            state = lab.start(issuer, ordinal, 1, 10000000)
+            for location_id in (ordinal*1000+6, ordinal*1000, issuer["floor"]):
+                actor = replace(state, player_position=MapPosition(location_id, 1, 1))
+                rows = entries(pack, actor)
+                selected = rows[first_selection(rows)]
+                self.assertEqual(selected.sender[0], issuer["floor"])
+                self.assertEqual(selected.recipient[0], receiver["floor"])
+                self.assertEqual(selected.position, (location_id, 1, 1))
+            parcel = lab.attempt(lab.grant.receive, pack, state, lab.offer(pack, issuer, state), "received")
+            elsewhere = replace(parcel, player_position=MapPosition(receiver["floor"]-11, 1, 1))
+            rows = entries(pack, lab.decode(lab.encode(elsewhere)))
+            self.assertTrue(rows[first_selection(rows)].carried)
+            self.assertEqual(rows[first_selection(rows)].sender[0], issuer["floor"])
+
     def test_genuine_carried_parcel_selected_before_acceptance_after_reload(self):
         pack = lab.bind_fixture()
         for issuer, receiver in lab.routes(pack):
@@ -220,6 +240,7 @@ class JournalTk(unittest.TestCase):
             visible = filtered(rows, label)
             self.assertEqual(len(dialog.table.get_children()), len(visible))
             if not visible:
+                self.assertEqual(str(dialog.room_button.cget("state")), "disabled")
                 self.assertIn("暂无记录", dialog.title_text.get())
                 self.assertNotIn("收件", dialog.detail.get("1.0", "end"))
             for i, row in enumerate(visible):
@@ -233,6 +254,20 @@ class JournalTk(unittest.TestCase):
                 self.assertIn(row.guidance, text)
                 self.assertEqual("发件   " in text, row.sender is not None)
                 self.assertNotIn("quest:courier", text)
+                dialog.room_button.invoke()
+                room_text = dialog.detail.get("1.0", "end")
+                self.assertEqual(dialog.title_text.get(), "房间入口")
+                self.assertIn("尚未开放时段入室", room_text)
+                self.assertIn("701–930", room_text)
+                self.assertIn("20 分 13 秒", room_text)
+                self.assertIn(location(row.position), room_text)
+                self.assertIn(location(door_for(row.recipient).source), room_text)
+                self.assertEqual("发件外门" in room_text, row.sender is not None)
+                if row.sender is not None:
+                    self.assertIn(location(door_for(row.sender).source), room_text)
+                self.assertEqual(str(dialog.detail.cget("state")), "disabled")
+                dialog.room_button.invoke()
+                self.assertEqual(dialog.detail.get("1.0", "end"), text)
         self.assertFalse(list(self.folder.iterdir()))
 
     def test_toolbar_opens_once_and_recomputes_after_delivery(self):

@@ -339,6 +339,7 @@ def verify_journal(app, facade, pack):
     """Exercise a Tk view of an already loaded temporary character."""
     from tools.stoneage_quest_courier_journal import entries
     from tools.stoneage_quest_journal_desktop import JournalDialog, location
+    from tools.stoneage_quest_courier_doors import door_for
     session = app.session
     raw = encode_local_runtime_session(session)
     before = facade.save_revision(SAVE_KEY)
@@ -350,12 +351,26 @@ def verify_journal(app, facade, pack):
     view = JournalDialog(app.root, rows, dirty=app.dirty)
     try:
         require(len(view.table.get_children()) == 12, "missing task rows")
+        checked_doors = set()
         for i, row in enumerate(rows):
             view.table.selection_set(str(i))
             view._show_selected()
             text = view.detail.get("1.0", "end")
             require(row.requirement in text and row.guidance in text and location(row.recipient) in text
                     and str(view.detail.cget("state")) == "disabled", "incorrect task details")
+            view.room_button.invoke()
+            detail = view.detail.get("1.0", "end")
+            require("尚未开放时段入室" in detail and "701–930" in detail
+                    and location(row.position) in detail, "missing entry boundary")
+            for site in (row.recipient, row.sender):
+                if site is None:
+                    continue
+                door = door_for(site)
+                require(door and location(door.source) in detail, "wrong exterior for courier site")
+                checked_doors.add(door.ref)
+            view.room_button.invoke()
+            require(view.detail.get("1.0", "end") == text, "changed task details")
+        require(checked_doors == {4071, 4193, 4267, 4306}, "different courier door coverage")
         for label in ("已接取", "已完成", "当前相关", "全部"):
             view._buttons[label].invoke()
             require(len(view.table.get_children()) == len(view.visible), "journal filter mismatch")
@@ -363,7 +378,7 @@ def verify_journal(app, facade, pack):
         view.destroy()
     require(app.session is session and encode_local_runtime_session(session) == raw
             and facade.save_revision(SAVE_KEY) == before, "journal changed character or save")
-    print(json.dumps({"courier_journal": {"entries":12, "filters":4, "read_only":True}}, sort_keys=True))
+    print(json.dumps({"courier_journal": {"entries":12, "filters":4, "read_only":True, "exterior_doors":4}}, sort_keys=True))
 
 
 def run_joint(stack,pack,a):

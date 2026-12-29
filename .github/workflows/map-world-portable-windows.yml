@@ -7,6 +7,7 @@ on:
       - 'tools/stoneage_map_world_portable_*.py'
       - 'tools/stoneage_quest_portable_metadata.py'
       - 'tools/stoneage_quest_courier_journal.py'
+      - 'tools/stoneage_quest_courier_doors.py'
       - 'tools/stoneage_quest_journal_desktop.py'
       - 'tests/test_stoneage_quest_portable_metadata.py'
       - 'tests/test_stoneage_quest_portable_delivery.py'
@@ -64,7 +65,8 @@ jobs:
             (github.head_ref == 'agent/quest-combined-portable-20261229' ||
              github.head_ref == 'agent/quest-save-handoffs-20261229' ||
              github.head_ref == 'agent/quest-courier-journal-20261229' ||
-             github.head_ref == 'agent/quest-desktop-recovery-20261229') }}
+             github.head_ref == 'agent/quest-desktop-recovery-20261229' ||
+             github.head_ref == 'agent/quest-courier-door-guide-20261229') }}
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
