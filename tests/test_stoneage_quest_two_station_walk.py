@@ -607,3 +607,23 @@ class QuizEntryThresholdEvidenceTests(unittest.TestCase):
         rows[0]["entry"][0]["status"]="unmeasured_external_boundary"
         self.assertFalse(q.summarize(rows)["all_helpers_returned"])
         self.assertFalse(q.summarize(rows)["carried_ticket_cases_verified"])
+
+
+class QuizEntryDeletionBoundaryTests(unittest.TestCase):
+    def test_direct_helper_success_never_counts_as_ticket_consumption(self):
+        from tools import stoneage_quest_quiz_entry_deletion as q
+        rows=[]
+        for item in q.CONFIGS:
+            for label,bag,fail in q.cases(item):
+                slots=sorted(k for k,v in bag.items() if v==item)
+                removed=slots[:1] if not fail else []
+                rows.append(dict(item=item,case=label,bag=sorted(bag.items()),fault=fail,
+                    predicate=dict(status="returned",result=int(bool(slots))),
+                    deletion=dict(status="returned",result=1,deletion_requests=slots[:1],
+                                  removed=removed,after=sorted((k,v) for k,v in bag.items() if k not in removed))))
+        result=q.qualify(rows)
+        self.assertTrue(result["exact_single_copy_delta"])
+        self.assertEqual(len(result["success_without_removal_controls"]),6)
+        self.assertFalse(result["actual_consumption"])
+        rows[-2]["deletion"]["removed"]=[]
+        self.assertFalse(q.qualify(rows)["exact_single_copy_delta"])
