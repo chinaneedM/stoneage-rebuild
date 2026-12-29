@@ -515,3 +515,22 @@ class SevenEightCarriedTrialTests(unittest.TestCase):
         self.assertEqual(state.player_state.inventory[InventorySlot(3)].template_id.value,1206)
         broken=replace(state,world_flags=state.world_flags|{"foreign"})
         self.assertIsNone(t.stage(binding,view,views,broken))
+
+
+class CarriedRequestFrontierTests(unittest.TestCase):
+    def test_source_terms_keep_negative_flags_and_order(self):
+        from tools import stoneage_quest_station_carried_frontier as f
+        self.assertEqual(f.source_terms("LV>0&ENDEV=7&ITEM=1206*2,NOWEV!=8"),
+                         [[1,2,"ENDEV","=",7,None],[1,3,"ITEM","=",1206,2],[2,1,"NOWEV","!=",8,None]])
+        with self.assertRaises(ValueError):
+            f.source_terms("ENDEV=unreviewed")
+
+    def test_opening_does_not_establish_accepted_task(self):
+        from tools import stoneage_quest_station_carried_frontier as f
+        expected=f.carried.expected(5)
+        block=dict(raw_type="REQUEST",event_number=17,source_End_found=True)
+        row=dict(status="return",effects=[],post=expected,wallet_changed=False,header=[0,12,234])
+        self.assertEqual(f.classify(row,block,expected),"new_request_window")
+        self.assertEqual(f.classify(row,dict(block,event_number=8),expected),"existing_task")
+        self.assertEqual(f.classify(dict(row,effects=[["take",17]]),block,expected),"effectful_opening_held")
+        self.assertEqual(f.classify(dict(row,status="unmeasured_original_boundary"),block,expected),"unmeasured")

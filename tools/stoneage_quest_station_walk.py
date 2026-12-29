@@ -207,6 +207,10 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_station_seven_eight_trial
     seven_eight = stoneage_quest_station_seven_eight_trial.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"seven_eight_carried_trial":seven_eight}, sort_keys=True), flush=True)
+    from pathlib import Path
+    from tools import stoneage_quest_station_carried_frontier
+    frontier = stoneage_quest_station_carried_frontier.private_check(Path(npc).resolve().parent.parent,seven_eight["source_callback"])
+    print(json.dumps({"carried_request_frontier":frontier}, sort_keys=True), flush=True)
     from tools import stoneage_quest_station_seventeen_trial
     seventeen = stoneage_quest_station_seventeen_trial.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"seventeen_journey_trial":seventeen}, sort_keys=True), flush=True)
