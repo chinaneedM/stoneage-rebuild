@@ -1,0 +1,3 @@
+# Original guard-related walk branch screen — 2026-12-29
+
+Base 021c24912a3bb85782ca064c2895f18478684afd. Three pinned descendant codebases show a coordinate rollback at an enemy event, inside outer movement/encounter conditions. Original PC CHAR_walk hash is already recorded; the unique XYD notification and adjacent two setInt calls require a tighter original-body screen before any live clearance can be inferred. This candidate retains only derived local call offsets, decoded immediate field candidates, return comparisons and bounded graph reachability, plus hashes. It does not export instruction text, execute CHAR_walk, claim the full outer gate, or admit movement/battle. Synthetic tests distinguish local evidence and live proof. CI pending.

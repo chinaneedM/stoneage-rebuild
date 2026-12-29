@@ -261,6 +261,33 @@ class ThreeFiveNativeScreenTests(unittest.TestCase):
 
 
 
+
+
+class ThreeFiveWalkBranchTests(unittest.TestCase):
+    def test_bounded_walk_screen_only_reports_local_numeric_evidence(self):
+        from tools import stoneage_quest_three_five_walk_branch as branch
+        from tools.stoneage_quest_exchange_probe import digest
+        ins=[(100,"push 0x0"),(101,"push ebx"),(102,"call 900 <_CHAR_getInt>"),
+             (103,"cmp eax,0x9"),(104,"jne 112 <_CHAR_walk+0xc>"),
+             (105,"push edx"),(106,"push 0x5"),(107,"push ebx"),(108,"push 0x20"),
+             (109,"push 0x30"),(110,"call 901 <__CHAR_setInt>"),
+             (111,"jmp 113 <_CHAR_walk+0xd>"),(112,"ret"),
+             (113,"push edx"),(114,"push 0x6"),(115,"push ebx"),(116,"push 0x20"),
+             (117,"push 0x30"),(118,"call 901 <__CHAR_setInt>"),(119,"call 902 <_lssproto_XYD_send>")]
+        result=branch.screen(ins,100,expected_hash=digest(ins))
+        self.assertEqual(result["last_two_write_fields"],[5,6])
+        self.assertTrue(result["coordinate_field_pair_identified"])
+        self.assertEqual(result["direct_return_predicates"],1)
+        pred=result["calls"][0]["local_return_predicate"]
+        self.assertEqual(pred["compared_return"],9)
+        self.assertFalse(pred["target_reaches_local_write"])
+        self.assertTrue(pred["fallthrough_reaches_local_write"])
+        self.assertFalse(result["native_walk_executed"])
+        self.assertFalse(result["actual_guard_clearance_verified"])
+        with self.assertRaises(ValueError):
+            branch.screen(ins,100)
+        self.assertIsNone(branch.argument_before([(1,"push 0x5"),(2,"push eax"),(3,"call 4 <x>")],2,0))
+
 class ThreeFiveNativeInitTests(unittest.TestCase):
     def test_exact_controls_do_not_change_original_or_other_fields(self):
         from tools import stoneage_quest_three_five_init as init
