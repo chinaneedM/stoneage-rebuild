@@ -204,6 +204,9 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_station_six_trial
     six = stoneage_quest_station_six_trial.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"six_journey_trial":six}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_station_seventeen_trial
+    seventeen = stoneage_quest_station_seventeen_trial.verify(app,facade,pack,workspace,npc)
+    print(json.dumps({"seventeen_journey_trial":seventeen}, sort_keys=True), flush=True)
     from tools import stoneage_quest_station_three_five_north
     north = stoneage_quest_station_three_five_north.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"three_five_north_route":north}, sort_keys=True), flush=True)

@@ -407,3 +407,41 @@ class SixJourneyTrialTests(unittest.TestCase):
             self.assertTrue(all(six.transition(binding,view,at,i,(4,1)) is None for i in (0,1)))
             bad=replace(at,player_state=replace(at.player_state,inventory={slot:reward}))
             self.assertFalse(six.offer_ready(binding,view,bad))
+
+
+class SeventeenJourneyTrialTests(unittest.TestCase):
+    def test_request_and_missing_material_gate_hold_exact_prior_reward(self):
+        from tests.test_stoneage_quest_one_runtime import setup_pack
+        from tools import stoneage_quest_station_seventeen_trial as task
+        from tools.stoneage_singleplayer_domain import InventoryItem,InventorySlot,ItemTemplateId,MapPosition
+        from tools.stoneage_quest_one_items import marked
+        from tools.stoneage_quest_one_runtime import _flag
+        from tools.stoneage_local_runtime_core import encode_local_runtime_session as encode
+        from dataclasses import replace
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from tests.test_stoneage_quest_ticket_walk import FixtureFacade
+        binding=setup_pack().quest_exchange_transactions.one
+        facade=FixtureFacade(Path(self.enterContext(TemporaryDirectory())))
+        for home in (3,4):
+            state=facade.new_game(home)
+            slot=InventorySlot(0)
+            reward=InventoryItem(slot,ItemTemplateId(2427),marked(binding.items,home,1))
+            state=replace(state,player_position=MapPosition(*task.route.START),
+                          world_flags=_flag(home,"completed"),
+                          player_state=replace(state.player_state,inventory={slot:reward}))
+            view=dict(name="fixture",image_alias=1,raw_type=16,raw_level=0,
+                      source_row_sha256="a"*64,quest_seventeen_trial=True)
+            before=encode(state)
+            self.assertIsNone(task.request(binding,view,state,(4,True)))
+            successor=task.request(binding,view,state,(4,1))
+            self.assertEqual(task.stage(binding,view,successor),"active")
+            self.assertEqual(encode(state),before)
+            self.assertEqual(successor.player_state.inventory[slot],reward)
+            self.assertIsNone(task.request(binding,view,successor,(4,1)))
+            self.assertIsNone(task.gate_missing(binding,view,successor))
+            at=replace(successor,player_position=MapPosition(*task.route.STAND))
+            self.assertEqual(task.gate_missing(binding,view,at),(2457,2458,2459))
+            self.assertIsNone(task.request(binding,view,at,(4,1)))
+            bad=replace(at,world_flags=at.world_flags|{"unrelated"})
+            self.assertIsNone(task.gate_missing(binding,view,bad))
