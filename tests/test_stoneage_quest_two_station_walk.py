@@ -712,3 +712,26 @@ class QuizQuestionPoolTests(unittest.TestCase):
         self.assertEqual(q.expected_pool(meta,(1,1,12)),[0])
         self.assertEqual(q.expected_pool(meta,(1,4,4)),[])
         self.assertEqual(q.expected_pool(meta,(0,0,0)),[0,1])
+
+
+class QuizOriginalSessionAllocatorTests(unittest.TestCase):
+    def test_eight_first_free_and_failure_controls(self):
+        from tools import stoneage_quest_quiz_session_allocator as q
+        import struct
+        self.assertEqual(len(q.initial_words())*4,q.RECORD)
+        self.assertEqual(q.initial_words()[4:104],(-1,)*100)
+        rows=[]
+        for name,occupied,fail in q.cases():
+            n=len(occupied)
+            success=n<8 and not fail
+            rows.append(dict(case=name,status="return",entered=True,cleanup_stub_calls=1,
+                scanned_slots=list(range(min(n+1,8))),npc_base_field=100,result=int(success),
+                work_writes=[["person",89,0],["person",87,0],["person",91,0],
+                    ["person",87,n],["npc",100+n,"scratch_session"]] if success else [],
+                allocations=[[1,420]] if n<8 else [],copy_requests=int(success),
+                exact_initial_record=success,unchanged_unallocated=not success))
+        result=q.qualify(rows)
+        self.assertTrue(result["all_original_allocator_verified"])
+        self.assertFalse(result["actual_session"])
+        rows[-1]["work_writes"]=[["npc",107,"scratch_session"]]
+        self.assertFalse(q.qualify(rows)["all_original_allocator_verified"])

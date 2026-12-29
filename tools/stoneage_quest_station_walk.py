@@ -260,6 +260,12 @@ def _station_check(app, facade, pack, workspace, npc):
             and quiz_confirm["original_window_to_selector_verified"]
             and not quiz_confirm["summary"]["actual_question_run"],
             "original quiz confirmation selector evidence incomplete")
+    from tools import stoneage_quest_quiz_session_allocator
+    session_allocator=stoneage_quest_quiz_session_allocator.private_check(Path(npc).resolve().parent.parent,quiz_confirm)
+    print(json.dumps({"quiz_session_allocator":session_allocator}, sort_keys=True), flush=True)
+    require(session_allocator["summary"]["all_original_allocator_verified"]
+            and not session_allocator["summary"]["actual_session"],
+            "original quiz session allocator evidence incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
