@@ -6,6 +6,8 @@ on:
       - '.github/workflows/map-world-portable-windows.yml'
       - 'tools/stoneage_map_world_portable_*.py'
       - 'tools/stoneage_quest_portable_metadata.py'
+      - 'tools/stoneage_quest_courier_journal.py'
+      - 'tools/stoneage_quest_journal_desktop.py'
       - 'tests/test_stoneage_quest_portable_metadata.py'
       - 'tests/test_stoneage_quest_portable_delivery.py'
       - 'tools/stoneage_map_world_owner_provision.py'
@@ -60,7 +62,8 @@ jobs:
       QUEST_RELEASE: >-
         ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
             (github.head_ref == 'agent/quest-combined-portable-20261229' ||
-             github.head_ref == 'agent/quest-save-handoffs-20261229') }}
+             github.head_ref == 'agent/quest-save-handoffs-20261229' ||
+             github.head_ref == 'agent/quest-courier-journal-20261229') }}
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4

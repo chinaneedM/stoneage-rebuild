@@ -3,6 +3,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/stoneage_quest_courier_journal.py'
       - '.github/workflows/quest-courier-joint-smoke.yml'
       - 'tools/stoneage_quest_courier_joint_smoke.py'
       - 'tools/stoneage_quest_courier_runtime.py'

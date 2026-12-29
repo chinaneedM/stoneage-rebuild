@@ -32,6 +32,18 @@ ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
 def require(ok,why):
     if not ok:raise ValueError(why)
 
+def journal_check(pack,session,row,stage,status):
+    from tools.stoneage_quest_courier_journal import entries
+    before=session.world_flags
+    rows=entries(pack,session)
+    location=(row["floor"],row["x"],row["y"])
+    matches=[v for v in rows if v.recipient==location and v.stage==stage["talkevent"]]
+    require(len(rows)==12 and len(matches)==1 and session.world_flags==before,"journal record binding")
+    entry=matches[0]
+    require(entry.status==status and entry.reward==stage["AddGold_literal"]
+            and entry.accepted==(status in ("待交付","已完成"))
+            and entry.completed==(status=="已完成"),"journal progress differs from persisted state")
+
 def source_catalogue(itemset,setup,data):
     raw=Path(itemset).read_bytes()
     require((len(raw),sha256(raw).hexdigest())==EXPECTED["data/itemset.txt"],"original item table")
@@ -109,6 +121,7 @@ def run_joint(stack,pack,a):
                     app.save();require(not app.dirty,"accepted save failed")
                     restored=facade.continue_game(SAVE_KEY);require(restored==accepted,"accepted file roundtrip")
                     app.session=restored;totals["save_roundtrips"]+=1
+                    journal_check(pack,restored,row,stage,"待交付")
                     empty=replace(restored,player_state=replace(restored.player_state,inventory={},pets={},default_pet_slot=None))
                     app.session=empty;app.dirty=False
                     click();require(app.session is empty and not app.dirty,"missing condition refusal");totals["missing_denied"]+=1
@@ -140,6 +153,7 @@ def run_joint(stack,pack,a):
                     totals["completed"]+=1
                     app.save();require(not app.dirty,"completed save failed")
                     final=facade.continue_game(SAVE_KEY);require(final==done,"completed file roundtrip")
+                    journal_check(pack,final,row,stage,"已完成")
                     app.session=final;totals["save_roundtrips"]+=1
                     click();require(app.session is final and not app.dirty and quote(pack,key,final,{key}).status=="completed","repeat refusal after reload")
                     totals["repeat_denied"]+=1
@@ -232,6 +246,7 @@ def verify_grant_delivery(app,facade,pack):
         # granted item/accepted flag intact; the prior 12 stage fixture
         # acceptance still covers settlement with a valid wallet.
         if before is None and not diagnostic["gold_within_cap"]:
+            journal_check(pack,arrived,recipient,recipient["stages"][0],"石币超限")
             old_revision=facade.save_revision(SAVE_KEY)
             with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as info, \
                     patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as ask:
