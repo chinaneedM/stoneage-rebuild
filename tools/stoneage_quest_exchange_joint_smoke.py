@@ -28,7 +28,7 @@ from tools.stoneage_character_npc_visual_layer import NpcVisualPack
 from tools.stoneage_character_npc_exchange_reference import exchange_tag
 from tools.stoneage_map_world_start import facade_from_stack,apply_expansion_admissions
 from tools.stoneage_map_world_947_stack_candidate import run as stack_run
-from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY
+from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY,session_details,session_summary
 from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,InventorySlot,InventoryItem,ItemTemplateId
 from tools.stoneage_local_runtime_core import encode_local_runtime_session
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
@@ -205,6 +205,18 @@ def verify(app,facade,pack,receipt,*,workspace):
         _show_site(app,pack,key,expected.position)
         require(runtime.needs_keyword(pack,key,state,app.npc_visible_keys)==bool(p.keyword),
                 "different keyword availability")
+        # An ineligible test balance must not open a keyword dialog,
+        # generate a prompt or silently fall back to the script viewer.
+        blocked_fields={**state.player_state.character.fields, "gold":10000000}
+        blocked=replace(state,player_state=replace(state.player_state,character=PlayerState(blocked_fields)))
+        blocked_raw=encode_local_runtime_session(blocked)
+        app.session=blocked
+        app.status.set("")
+        require(_click(app,key,None,[])==(0,0,0) and "测试余额" in app.status.get()
+                and app.session is blocked and not app.dirty and facade.save_revision(SAVE_KEY)==revision
+                and encode_local_runtime_session(blocked)==blocked_raw,"unsupported balance or state drift")
+        app.session=state
+        app.details.set(session_details(state))
         def unchanged():
             require(app.session is state and not app.dirty and facade.save_revision(SAVE_KEY)==revision
                     and encode_local_runtime_session(state)==raw,"refused exchange changed state")
@@ -233,6 +245,8 @@ def verify(app,facade,pack,receipt,*,workspace):
         occupancy=dict(registry.objects)
         require(_click(app,key,word,[True,True])==(int(bool(p.keyword)),2,0),"exchange confirmation path")
         done=app.session
+        require(app.summary.get()==session_summary(done) and app.details.get()==session_details(done),
+                "stale character panel after exchange")
         require(done is not state and app.dirty and facade.save_revision(SAVE_KEY)==revision
                 and done.player_state.character==state.player_state.character
                 and done.world_flags==state.world_flags and done.player_position==state.player_position

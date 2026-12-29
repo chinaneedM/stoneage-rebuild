@@ -177,6 +177,7 @@ class MapWorldDesktop:
         self.ready=False
         self.revision=None
         self._pending_move=None
+        self._switching=False
         self.summary=tk.StringVar(value="")
         self.root.title("石器时代 · 原版参考世界 R2")
         toolbar=ttk.Frame(root)
@@ -696,6 +697,7 @@ class MapWorldDesktop:
     def _clear(self):
         self._hide_shop()
         self.canvas.delete("all")
+        self.npc_visible_keys=set()
         self._hide_map()
         self._hide_details()
         self.summary.set("")
@@ -1101,6 +1103,16 @@ class MapWorldDesktop:
         self.status.set(self._position_label()+f" | 气力恢复完成，费用 {charge} 石币（尚未存档）")
         self.canvas.focus_set()
 
+    def _show_quest_result(self, updated):
+        """Keep the visible character panel on the same accepted snapshot."""
+        self.session = updated
+        self.dirty = True
+        self.summary.set(session_summary(updated))
+        details = getattr(self, "details", None)
+        if details is not None and details.get():
+            details.set(session_details(updated))
+            self._refresh_details_art()
+
     def _open_original_warp(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
         if getattr(self.npc_visuals,"quest_runtime_enabled",False) and key in getattr(self.npc_visuals,"quest_grants",{}):
@@ -1115,7 +1127,7 @@ class MapWorldDesktop:
             except (ValueError,TypeError,KeyError) as exc:
                 self.status.set(self._position_label()+" | 领取未完成："+str(exc));return
             if updated is not previous:
-                self.session=updated;self.dirty=True;self.summary.set(session_summary(updated))
+                self._show_quest_result(updated)
                 self.status.set(self._position_label()+" | 已领取，"+destination_label(q)+"（尚未存档）")
             self.canvas.focus_set();return
         from tools.stoneage_character_npc_text_reference import can_read
@@ -1248,12 +1260,15 @@ class MapWorldDesktop:
                         runtime.clear();return
                     updated,status=runtime.respond(self.npc_visuals,key,previous,self.npc_visible_keys,step,1 if yes else 8)
                     if status=="settled":
-                        self.session=updated;self.dirty=True
-                        self.summary.set(session_summary(updated))
-                        self.status.set(self._position_label()+" | 交换完成（隔离候选，尚未存档）")
+                        self._show_quest_result(updated)
+                        self.status.set(self._position_label()+" | 交换完成（尚未存档）")
                     self.canvas.focus_set();return
                 if keyword is not None:
                     self.status.set(self._position_label()+" | 当前关键词或角色条件不满足")
+                    self.canvas.focus_set();return
+                reason=runtime.unavailable_reason(self.npc_visuals,key,previous,self.npc_visible_keys)
+                if reason:
+                    self.status.set(self._position_label()+" | "+reason)
                     self.canvas.focus_set();return
             except (ValueError,TypeError,KeyError):
                 runtime.clear()
@@ -1366,8 +1381,7 @@ class MapWorldDesktop:
         except (ValueError,TypeError,KeyError) as exc:
             self.status.set(self._position_label()+" | 任务未改变："+str(exc));return
         if updated is not previous:
-            self.session=updated;self.dirty=True
-            self.summary.set(session_summary(updated))
+            self._show_quest_result(updated)
             message="已接取" if reason=="accepted" else f"已完成，获得 {q.gold} 石币"
             self.status.set(self._position_label()+" | "+message+"（尚未存档）")
         self.canvas.focus_set()
@@ -1450,7 +1464,8 @@ class MapWorldDesktop:
     def render(self, notice="", *, back=False):
         if self.session is None:
             return False
-        session, dirty = self.session, self.dirty
+        original, original_dirty = self.session, self.dirty
+        session, dirty = original, original_dirty
         pending = self._pending_move
         if back:
             if self.ready or pending is None:
@@ -1462,7 +1477,10 @@ class MapWorldDesktop:
             frame = self._prepare_frame(session)
             self._display(session, frame, notice)
         except Exception as exc:
-            # Do not switch positions if a retry or the old view also fails.
+            # A late overlay failure may already have installed the rejected
+            # frame. Preserve both recovery choices, including after Back.
+            self.session, self.dirty = original, original_dirty
+            self._pending_move = pending
             self._unavailable(exc)
             return False
         self.dirty = dirty
@@ -1494,12 +1512,24 @@ class MapWorldDesktop:
         self._open(legacy=True)
 
     def _open(self, *, start=False, legacy=False):
+        if getattr(self, "_switching", False) or getattr(self, "_saving", False):
+            return
+        self._switching = True
+        try:
+            self._switch_game(start=start, legacy=legacy)
+        finally:
+            self._switching = False
+
+    def _switch_game(self, *, start, legacy):
         if legacy and not self.allow_legacy:
             self.status.set("隔离模式不读取旧地图档")
             return
         if not self._confirm_discard():
             return
         previous_pose = self.pose_key, self.pose_index
+        previous = self.session, self.dirty, self.revision, self._pending_move
+        was_ready = self.ready
+        presenting = False
         try:
             with self.facade.switching_game():
                 revision = None
@@ -1519,12 +1549,36 @@ class MapWorldDesktop:
                     candidate = self.facade.continue_game(key)
                     notice = "已读取旧地图档，存档时另存为新版" if legacy else "已读取存档"
                 self._pose("Down", 0)
-                self._display(candidate, self._prepare_frame(candidate), notice)
+                frame = self._prepare_frame(candidate)
+                presenting = True
+                self.ready = False
+                self._display(candidate, frame, notice)
         except Exception as exc:
-            if (self.pose_key, self.pose_index) != previous_pose:
-                self._pose(*previous_pose)
-            label = "新游戏" if start else "读档"
-            self.status.set(label+"失败："+str(exc))
+            # The facade has restored the original registry and encounter
+            # state. Never pair a half-drawn candidate with the old save key.
+            self.session, self.dirty, self.revision, self._pending_move = previous
+            failure = ("新游戏" if start else "读档")+"失败："+str(exc)
+            try:
+                if (self.pose_key, self.pose_index) != previous_pose:
+                    self._pose(*previous_pose)
+                if not presenting:
+                    self.status.set(failure)
+                elif self.session is None:
+                    self._clear()
+                    self.status.set(failure)
+                elif was_ready:
+                    frame = self._prepare_frame(self.session)
+                    self._display(self.session, frame, failure+"，已恢复原角色")
+                else:
+                    self._unavailable(failure)
+            except Exception:
+                self.session, self.dirty, self.revision, self._pending_move = previous
+                self.ready = False
+                if self.session is None:
+                    self._clear()
+                    self.status.set(failure)
+                else:
+                    self._unavailable(failure+"，原画面暂时无法恢复")
             return
         self.dirty = start
         self.revision = revision
@@ -1533,7 +1587,8 @@ class MapWorldDesktop:
     def save(self):
         # A modal Tk question runs a nested event loop. Its answer belongs
         # only to this session, intended snapshot and on-disk revision.
-        if not self.ready or self.session is None or getattr(self, "_saving", False):
+        if (not self.ready or self.session is None or getattr(self, "_saving", False)
+                or getattr(self, "_switching", False)):
             return
         self._saving = True
         session, facade, revision = self.session, self.facade, self.revision

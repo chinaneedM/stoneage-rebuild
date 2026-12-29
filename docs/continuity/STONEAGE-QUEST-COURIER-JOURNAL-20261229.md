@@ -15,3 +15,9 @@
 本地 88 项相关测试通过。新增桌面窗口测试覆盖工具栏、光标选择、筛选、空列表、重入、关闭和存档不变。要求 Linux 与 Windows 验证四个筛选及 12 项显示，四村原件联合另逐一核对 12 次接取和 12 次完成读档、首段余额拒绝提示。角色条件和位置仍有测试输入，不能据此宣布自然开局可通关。
 
 下一步优先核对角色切换失败的存档保护和交换拒绝提示，防止操作失败仍展示或写入未成功打开的进度。
+
+## 合入核验
+
+[#1486](https://github.com/chinaneedM/stoneage-rebuild/pull/1486) 候选 `3623030ecbf6e88a24f4279b5972ab47c9fc7af0` 的 19 项工作流通过，与主线 `9685f9146925c8d412999c279056bd4bb2a2d418` 同树 `20967f7047f07ecc0b03d0fd1e78d70d27fc450f`。[双平台桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52446113261)与[四村原件](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52446113468)通过，含 12 次接取、12 次完成和两次各 12 项读档后核对。[Linux](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52446113511)与[Windows](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52446113229)联合验证均记录 12 项、4 类筛选、只读成立，55 条交换同摘要，28 次第二站读回、28 次原地拒绝，跨站实走 0。
+
+[Windows 产物 18112423860](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52446113229/artifacts/18112423860) 回下载 101314923 字节，1274 项逐项复核。ZIP SHA-256 为 `2ad798f902c7af58b74aeb79c211731fb5d32a5f34718989f2d114d0cd111ced`，程序为 `5cd1d8559e5933ea3b57675690a1fa17bf9263dc1c02b5703055cf2691fc6b9d`，清单为 `7c0f6cbc5ea340ddc370b056091c6a972e63098ba0220159bb4283100beee8cd`。窗口核对基于已装载角色，实体键盘及真实玩家电脑仍独立待验。

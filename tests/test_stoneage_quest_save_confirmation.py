@@ -29,6 +29,40 @@ class SaveDialogTests(unittest.TestCase):
         self.enterContext(patch("tools.stoneage_map_world_desktop.messagebox.askyesno",
                                 return_value=True))
 
+    def test_partial_display_cannot_save_candidate_or_start_nested_switch(self):
+        app = self.app
+        previous = app.session
+        registry = app.facade.coordinator.occupancy_registry
+        app.revision = revision = app.facade.save_revision(SAVE_KEY)
+        app._pending_move = None
+        app.pose_key, app.pose_index = "e", 2
+        app.viewport, app.hometown, app.canvas = Mock(), Mock(), Mock()
+        app.hometown.get.return_value = "3"
+        app._prepare_frame = Mock(return_value=object())
+        seen = []
+        def present(session, frame, notice):
+            app.session = session
+            app.ready = True
+            seen.append(session)
+            if len(seen) == 1:
+                app.save()
+                app.resume()
+                raise ValueError("rejected overlay")
+        app._display = present
+        with patch.object(type(self.store), "save", wraps=self.store.save) as write:
+            app.new()
+            write.assert_not_called()
+        self.assertEqual(len(seen), 2)
+        self.assertIsNot(seen[0], previous)
+        self.assertIs(seen[1], previous)
+        self.assertIs(app.session, previous)
+        self.assertEqual(app.revision, revision)
+        self.assertTrue(app.ready and app.dirty)
+        self.assertFalse(app._switching)
+        self.assertEqual((app.pose_key, app.pose_index), ("e", 2))
+        self.assertIs(app.facade.coordinator.occupancy_registry, registry)
+        self.assertEqual(self.store.load(SAVE_KEY), self.original)
+
     def test_changed_session_or_registry_cannot_take_over_a_pending_overwrite(self):
         a = self.app
         for action in ("switch", "equivalent", "close", "busy", "edit", "occupancy", "revision", "facade"):
