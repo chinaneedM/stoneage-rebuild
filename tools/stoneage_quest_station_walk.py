@@ -204,6 +204,10 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_station_three_five
     observed = stoneage_quest_station_three_five.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"three_five_guard":observed}, sort_keys=True), flush=True)
+    from pathlib import Path
+    from tools import stoneage_quest_station_three_five_native
+    native = stoneage_quest_station_three_five_native.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"three_five_guard_native":native}, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":
