@@ -33,6 +33,29 @@ def location(point):
     return f"地图 {floor}   （{x}, {y}）"
 
 
+def ticket_route_lines(row):
+    """Render a fixed departure, never an estimate of the player's location."""
+    from tools.stoneage_quest_exchange_guide import item_list
+    lines = []
+    for i, leg in enumerate(row.route):
+        if i == 0:
+            lines.append((f"从出发屋到地图 {leg.site[0]} 的票台", "note"))
+            labels = ("出屋", "进门")
+        else:
+            lines.append((f"从本站到下一站 · 地图 {leg.site[0]}", "note"))
+            lines.append(("整包条件  " + item_list(leg.offer.inputs), "label"))
+            lines.append(("对应获得  " + item_list(leg.offer.outputs), "value"))
+            labels = ("出门", "出村", "入村", "进门")
+        for number, (label, (source, landing)) in enumerate(zip(labels, leg.gates, strict=True), 1):
+            lines.append((f"{number}   {label}   {location(source)}", "value"))
+            lines.append(("     落点   " + location(landing), "label"))
+        lines.append((f"{len(labels)+1}   站位   {location(leg.counter)}", "value"))
+        lines.append((f"面向东侧，与（{leg.site[1]}, {leg.site[2]}）的票台人物交谈。", "label"))
+    if lines:
+        lines.append(("仅供对照。通行和交换条件请到现场确认。", "note"))
+    return tuple(lines)
+
+
 def local_destination(row):
     # Prefer the room needed next. Never use a nearby map cell to choose
     # between the M and A entrances, which can be only one cell apart.
@@ -165,6 +188,8 @@ class JournalDialog(tk.Toplevel):
         self.room_view = False
         self.room_button = ttk.Button(title_bar, text="查看入口", command=self.toggle_rooms)
         self.room_button.pack(side="right")
+        self.route_view = False
+        self.route_button = ttk.Button(title_bar, text="查看路线", command=self.toggle_route)
         self.detail_title = tk.Label(title_bar, textvariable=self.title_text, font=self.heading, fg=GREEN,
                                      bg=CARD, anchor="w")
         self.detail_title.pack(side="left", fill="x", expand=True)
@@ -247,6 +272,11 @@ class JournalDialog(tk.Toplevel):
             self.detail.insert("end", "可清空搜索内容，或取消「仅看条件相符」查看其他站点。", "label")
             return
         row = self.visible[int(selection[0])]
+        if self.route_view and row.route:
+            self.title_text.set("票台路线")
+            for line, tag in ticket_route_lines(row):
+                self.detail.insert("end", line+"\n", tag)
+            return
         self.title_text.set("村内票台" if row.ticket else "物品交换")
         self.detail.insert("end", location(row.site)+"\n", "value")
         if row.counter:
@@ -289,8 +319,15 @@ class JournalDialog(tk.Toplevel):
             self.room_view = not self.room_view
             self._render_detail()
 
+    def toggle_route(self):
+        selected = self.table.selection()
+        if self.in_guide and selected and self.visible[int(selected[0])].route:
+            self.route_view = not self.route_view
+            self._render_detail()
+
     def _show_selected(self, _event=None):
         self.room_view = False
+        self.route_view = False
         self._render_detail()
 
     def _show_rooms(self, row):
@@ -326,6 +363,11 @@ class JournalDialog(tk.Toplevel):
 
     def _render_detail(self):
         selection = self.table.selection()
+        if self.in_guide and selection and self.visible[int(selection[0])].route:
+            self.route_button.configure(text="返回组合" if self.route_view else "查看路线")
+            self.route_button.pack(side="right", before=self.detail_title)
+        else:
+            self.route_button.pack_forget()
         self.room_button.configure(state="normal" if selection else "disabled",
                                    text="返回详情" if self.room_view else "查看入口")
         self.detail.configure(state="normal")

@@ -1,0 +1,172 @@
+"""Real station approaches with the isolated desktop and existing references.
+
+Position and inventory evidence have separate scopes. Do not turn a failed
+bounded search into a universal impossibility claim or an extra warp.
+"""
+from tools import stoneage_quest_exchange_joint_smoke as joint
+from tools import stoneage_quest_station_access as access
+from tools.stoneage_character_npc_exchange_reference import exchange_tag
+from tools.stoneage_character_npc_warp_reference import warp_tag
+from tools.stoneage_local_runtime_core import encode_local_runtime_session as encode
+from tools.stoneage_map_world_desktop import SAVE_KEY
+from tools.stoneage_map_world_priority_ingress_walk import planned_walk
+from tools.stoneage_map_world_preserved_corridors import walk
+from tools.stoneage_quest_courier_approach import point, near, require
+from tools.stoneage_quest_courier_cross_walk import leg
+from tools.stoneage_quest_exchange_runtime import mine_counters
+from tools.stoneage_quest_exchange_station_routes import CANDIDATE, plan_routes
+from tools.stoneage_quest_first_counter_walk import readback
+from tools.stoneage_singleplayer_domain import MapPosition
+
+
+def _frame(app, pack, state, key, *, warp=False):
+    p = state.player_position
+    viewport = app.facade.read_viewport(state, radius=8).request
+    rect = viewport.x1, viewport.y1, viewport.x2, viewport.y2
+    app.session, app.ready, app.dirty = state, True, False
+    app.pose_key = "e"
+    app.frame_receipt = {"local_reference_rectangle": rect}
+    app.canvas.delete("all")
+    app.npc_visible_keys = set(pack.draw(app.canvas, p, rect, app.size))
+    tag = warp_tag(key) if warp else exchange_tag(key)
+    require(viewport.floor_id == p.floor_id and key in app.npc_visible_keys
+            and app.canvas.find_withtag(tag) and app.canvas.tag_bind(tag, "<Button-1>"),
+            "missing visible station or registered interaction")
+
+
+def _stop(facade, state, station):
+    goal = MapPosition(*station["site"])
+    mine = mine_counters().get(tuple(station["key"]))
+    if not mine and near(state.player_position, goal):
+        # At 3305 the room landing is the return warp. Walking onto it
+        # again would take the character back outside.
+        return state, 0
+    target = mine[0] if mine else MapPosition(goal.floor_id, goal.x-1, goal.y)
+    require(target.floor_id == state.player_position.floor_id, "wrong station map")
+    rect = target.x, target.y, target.x, target.y
+    at, path, _, status, _ = planned_walk(facade, state, rect=rect)
+    require(status == "REACHED_SOURCE_RECT" and at.player_position == target
+            and walk(facade, state, path) == at, "station stand not reached")
+    return at, len(path)
+
+
+def _trial(app, pack, station, at, cases, slot):
+    """An unchanged birth refusal, followed by explicit input fixtures."""
+    key = tuple(station["key"])
+    _frame(app, pack, at, key)
+    before = encode(at)
+    app.status.set("")
+    require(not at.player_state.inventory and at.player_state.character.fields["gold"]==10_000_000
+            and joint._click(app, key, None, []) == (0, 0, 0) and "测试余额" in app.status.get()
+            and app.session is at and not app.dirty and encode(at)==before, "birth not held at counter")
+    checked = []
+    runtime = pack.quest_exchange_transactions
+    for i in station["cases"]:
+        p = cases[i]
+        require(p.site.key == key and p.ids and not p.keyword, "unexpected station sample")
+        fixture = joint._fixture(at, p, runtime, at.player_position)
+        app.session, app.dirty = fixture, False
+        saved = encode(fixture)
+        require(joint._click(app, key, None, [True, True]) == (0,2,0)
+                and app.session is not fixture and app.dirty and encode(fixture)==saved,
+                "station replay failed")
+        stored = readback(app.facade, f"{slot}-case-{i}", app.session)
+        actual = tuple((k.value,x.template_id.value) for k,x in sorted(stored.player_state.inventory.items()))
+        require(actual == tuple(zip(p.inserted,p.requested,strict=True))
+                and stored.player_position==at.player_position and stored.world_flags==fixture.world_flags
+                and stored.player_state.character==fixture.player_state.character and encode(at)==before,
+                "desk changed actor or ordered outputs")
+        checked.append(i)
+    return checked
+
+
+def _legs(facade, start, targets, physical):
+    lengths, state = [], start
+    for target in targets:
+        state, path = leg(facade, state, target, physical)
+        lengths.append(len(path))
+    return state, lengths
+
+
+def _record(app, pack, arrived, station, cases, walks, checked):
+    at, last = _stop(app.facade, arrived, station)
+    key = f"quest-station-{at.hometown_ordinal}-{station['site'][0]}-{station['site'][2]}"
+    stored = readback(app.facade, key, at)
+    revision = app.facade.save_revision(key)
+    seen = _trial(app, pack, station, stored, cases, key)
+    require(revision is not None and app.facade.save_revision(key)==revision, "original station save changed")
+    checked.extend(seen)
+    walks.append(dict(birth=at.hometown_ordinal, site=station["site"], stop=point(at.player_position),
+                      final_steps=last, confirmed_inputs=len(seen)))
+
+
+def verify(app, facade, pack, workspace):
+    joint._disposable_only(app, facade, workspace)
+    require(app.npc_visuals is pack, "different station pack")
+    primary = facade.save_revision(SAVE_KEY)
+    physical, plan = plan_routes(facade.coordinator.topology)
+    cases = joint.plans()
+    direct, gates, walks, checked = [], [], [], []
+    for row in plan["non_ticket_starts"]:
+        home = row["hometown"]
+        station = plan["stations"][row["station"]]
+        arrived, steps = _legs(facade, facade.new_game(home), row["leg_targets"], physical)
+        direct.append(dict(birth=home, floor=station["site"][0], steps=steps))
+        _record(app, pack, arrived, station, cases, walks, checked)
+    for gate in plan["excluded_gates"]:
+        key = tuple(gate["key"])
+        for home, route in enumerate(gate["approaches"], 1):
+            if route["status"] != CANDIDATE:
+                continue
+            at, steps = access.approach_gate(facade, pack, physical, gate, home)
+            record = dict(birth=home, floor=gate["source"][0], steps=steps, dispatched=False)
+            gates.append(record)
+            _frame(app, pack, at, key, warp=True)
+            if gate["condition"] != "LV>0":
+                continue
+            after = access.cross_level(facade, pack, gate, at, app.npc_visible_keys)
+            record["dispatched"] = True
+            if after.player_position.floor_id == 20711:
+                record["exit_trials"] = access.screened_exit(facade, after)
+                continue
+            require(after.player_position.floor_id==10601, "unexpected level arrival")
+            room, lengths = _legs(facade, after, gate["after_gate"]["leg_targets"], physical)
+            record["after_gate"] = lengths
+            for station in plan["stations"]:
+                if station["site"][0]==10605:
+                    _record(app, pack, room, station, cases, walks, checked)
+    expected = {i for s in plan["stations"] if s["site"][0] in (10605,3105,3305) for i in s["cases"]}
+    require(len(direct)==4 and len(gates)==8 and sum(r["dispatched"] for r in gates)==4
+            and len(walks)==8 and len(expected)==24 and sorted(checked)==sorted([*expected]*2)
+            and facade.save_revision(SAVE_KEY)==primary, "station coverage drift")
+    return dict(direct=direct, gates=gates, walked_stands=walks, distinct_inputs=len(expected),
+                fixture_reloads=len(checked), birth_refusals=len(walks), position_substitutions=0,
+                natural_materials=False, source_wallet_changed=False, item_gate_dispatches=0)
+
+
+def _station_check(app, facade, pack, workspace, npc):
+    """Linux acceptance only. Do not add unneeded archive reports to the executable."""
+    import json
+    from hashlib import sha256
+    from tools import stoneage_quest_exchange_supply_check as supply
+    from tools import stoneage_quest_ticket_handoff_walk, stoneage_quest_regional_shop_walk
+    from tools.stoneage_character_npc_purchase_runtime import qualify_buy
+    from tools.stoneage_character_npc_text_reference import owner_path
+
+    shops = supply.verify_shops(pack.shops)
+    row = supply.indexed(supply.read(supply.NPC)["create_rows"])[supply.SHOP]
+    raw = owner_path(npc, supply.ARG).read_bytes()
+    require(row[15] == [[supply.ARG,"EXACT_SAME_NPC_SUBTREE_PATH",sha256(raw).hexdigest()]]
+            and any(line.lstrip().startswith(b"EVENT") for line in raw.splitlines())
+            and qualify_buy(raw,pack.shops[supply.SHOP]["items"]) == (None, "control_marker"),
+            "different ordinary purchase exclusion")
+    print(json.dumps({"station_supply":dict(shops, source_event_control=True)}, sort_keys=True), flush=True)
+    print(json.dumps({"station_approaches":verify(app,facade,pack,workspace)}, sort_keys=True), flush=True)
+    pairs = stoneage_quest_ticket_handoff_walk.verify(app,facade,pack,workspace)
+    print(json.dumps({"walked_ticket_pairs":pairs}, sort_keys=True), flush=True)
+    shops = stoneage_quest_regional_shop_walk.verify(app,facade,pack,workspace,npc)
+    print(json.dumps({"regional_listing":shops}, sort_keys=True), flush=True)
+
+
+if __name__ == "__main__":
+    joint.main(extra_check=_station_check)

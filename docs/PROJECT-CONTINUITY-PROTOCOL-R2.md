@@ -1,12 +1,12 @@
 # 2026-12-29 当前生效｜任务剧情
 
-QUEST_STORY 唯一活跃，主仓写入；PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)连续验收集成。
+QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)连续验收集成。
 
-[生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)295源脚本（294含事件）、1349段2732组、20例外；[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494段654组、15例外；编号交付72待核，接取/联合缺同输入10/11组。消息、扣物、编号、CLEAN及环岛原址沿生命周期报告与既有历史入口核对，不重复提取。
+[生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)295源脚本（294含事件）、1349段2732组、20例外。[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494段654组、15例外。编号交付72待核，接取/联合缺同输入10/11组。[25、26号](continuity/STONEAGE-QUEST-GARUNA-ACTIVATION-20261229.md)首领6次均31级。
 
-[交换适配](continuity/STONEAGE-QUEST-EXCHANGE-RUNTIME-20261229.md)排除22段声明夹具。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)实核55条、14段12站6原词。[交接与存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次第二站邻格读回。[桌面](continuity/STONEAGE-QUEST-DESKTOP-RECOVERY-20261229.md) F6查四村12段进度。[路线](continuity/STONEAGE-QUEST-COURIER-WALKS-20261229.md)分核门外互通、室内档和持件读回。[门格](continuity/STONEAGE-QUEST-COURIER-DOOR-STEPS-20261229.md)区分M/A八格，时段入室和钱包仍受限。[首店](continuity/STONEAGE-QUEST-FIRST-COUNTER-20261229.md)核两件购买，未补交换材料。
+排除22段声明夹具。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55条14段12站6原词。[存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次邻格交接。F6查12段与交换点。[门格](continuity/STONEAGE-QUEST-COURIER-DOOR-STEPS-20261229.md)时段入室、钱包仍受限。[首店](continuity/STONEAGE-QUEST-FIRST-COUNTER-20261229.md)核两件购买。
 
-[室内票台](continuity/STONEAGE-QUEST-TICKET-COUNTERS-20261229.md)单列四处空包输入，限99石币测试条件，首两村持票实走。F6可查12处交换点与整包输入。继续核非票站点、同输入材料与25/26号前态。自然取得、原生行为、全路径和用户实机暂缓待证。仅核PC参考档，保护私人原件和存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[票台](continuity/STONEAGE-QUEST-TICKET-COUNTERS-20261229.md)四处空包另计，99石币测试，前两村持票实走。[站点](continuity/STONEAGE-QUEST-STATION-ACCESS-20261229.md)药材与矿区四站核24项。[票台路线](continuity/STONEAGE-QUEST-TICKET-DIRECTIONS-20261229.md)八组跨村。[2708](continuity/STONEAGE-QUEST-REGIONAL-LISTING-20261229.md)付费到商店，未购未乘车。继续核空包消息首窗及实际站位。自然取得、全路径、原生及实机暂缓待证。仅PC参考，保护原件存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

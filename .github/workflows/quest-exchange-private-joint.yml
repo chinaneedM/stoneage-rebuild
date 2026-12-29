@@ -6,6 +6,15 @@ on:
       - 'tools/stoneage_quest_courier_journal.py'
       - 'tools/stoneage_quest_first_counter*.py'
       - 'tools/stoneage_quest_exchange_empty_tickets.py'
+      - 'tools/stoneage_quest_station_*.py'
+      - 'tests/test_stoneage_quest_exchange_confirmation.py'
+      - 'tools/stoneage_quest_regional_shop_*.py'
+      - 'tests/test_stoneage_quest_regional_shop_*.py'
+      - 'tests/test_stoneage_quest_station_*.py'
+      - 'tools/stoneage_quest_exchange_station_routes.py'
+      - 'tests/test_stoneage_quest_exchange_station_routes.py'
+      - 'tools/stoneage_quest_exchange_supply_check.py'
+      - 'tests/test_stoneage_quest_exchange_supply_check.py'
       - 'tools/stoneage_quest_exchange_guide.py'
       - 'tests/test_stoneage_quest_exchange_guide.py'
       - 'tests/test_stoneage_quest_exchange_empty_tickets.py'
@@ -32,6 +41,11 @@ jobs:
         with: {python-version: '3.12'}
       - run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2 capstone==5.0.6 unicorn==2.1.4
       - run: python -m unittest tests.test_stoneage_quest_exchange_runtime tests.test_stoneage_quest_exchange_joint_smoke tests.test_stoneage_quest_first_counter tests.test_stoneage_quest_exchange_empty_tickets tests.test_stoneage_quest_ticket_counter tests.test_stoneage_quest_ticket_walk tests.test_stoneage_quest_exchange_guide
+      - name: Check station geometry, supplies and reachable interaction positions
+        run: |
+          python -m unittest tests.test_stoneage_quest_exchange_station_routes tests.test_stoneage_quest_station_access tests.test_stoneage_quest_station_walk tests.test_stoneage_quest_exchange_supply_check
+          python -m unittest tests.test_stoneage_quest_exchange_confirmation tests.test_stoneage_quest_ticket_handoff_walk tests.test_stoneage_quest_regional_shop_walk tests.test_stoneage_quest_regional_shop_controls
+          python -m tools.stoneage_quest_exchange_supply_check
       - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
       - name: Recover verified preservation bundle
         run: |
@@ -117,7 +131,7 @@ jobs:
           test -n "$M"; test -n "$C"; test -n "$D"
           T="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/itemset.txt' -print -quit)"
           test -n "$T"
-          xvfb-run -a python -m tools.stoneage_quest_exchange_joint_smoke --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --receipt "$RUNNER_TEMP/quest-exchange-private-receipt.json"
+          xvfb-run -a python -m tools.stoneage_quest_station_walk --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --receipt "$RUNNER_TEMP/quest-exchange-private-receipt.json"
       - name: Recheck the numeric-only receipt before publishing
         run: |
           python - <<'PY'

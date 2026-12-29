@@ -8,7 +8,6 @@ Private source files and exact live NPC bindings
 are mandatory in the desktop entry. No original callback or item effects
 are executed. The module never opens or writes a save file.
 """
-from collections import Counter
 from dataclasses import dataclass, replace
 from functools import cache
 from itertools import groupby
@@ -272,6 +271,31 @@ def bind(pack,npc_dir,setup,itemset):
 
 
 @cache
+def mine_counters():
+    """Western facing of the two fixed 10605 merchants in the original CREATE.
+
+    Two cells facing each other is a single-player counter convention. It is
+    never inferred for other rows, even if they share the same facing value.
+    """
+    actors = indexed(read(NPC)["create_rows"])
+    plans = tuple(catalogue().values())
+    records = {}
+    for i, y in enumerate((32, 34)):
+        key = ("sainasu/event/nevent03.create", i)
+        cases = [p for p in plans if p.site.key == key]
+        require(len(cases)==6, "incomplete mine station")
+        site = cases[0].site
+        row = actors[key]
+        require((site.floor,site.x,site.y,site.graphic)==(10605,42,y,16017+i)
+                and row[4:8]==[site.block_sha,10605,16017+i,[42,y,42,y]]
+                and row[9:12]==[1,6,"changeevent"]
+                and all(p.site==site and p.script==f"sainasu/event/nevent03_{i+1}"
+                        and p.ids and not p.keyword for p in cases), "different mine station")
+        records[key] = (MapPosition(10605,40,y),site)
+    return MappingProxyType(records)
+
+
+@cache
 def ticket_issues():
     """Keep zero-debit observations separate from the 55 whole-bag trades."""
     from tools.stoneage_quest_exchange_empty_tickets import observations
@@ -433,21 +457,27 @@ class Runtime:
             return None
         return record[0]
 
+    def counter_position(self,pack,key,session,visible):
+        if key not in mine_counters():
+            return self.ticket_position(pack,key,session,visible)
+        point,expected = mine_counters()[key]
+        return point if self._live_site(pack,key,session,visible)==expected else None
+
     def _eligible(self,pack,key,session,visible,*,counter_facing=None):
         """Share the exact same checks with quotes, without touching a prompt."""
         desk = counter_facing is not None
         if desk:
-            position=self.ticket_position(pack,key,session,visible)
+            position=self.counter_position(pack,key,session,visible)
             if (position is None or position!=session.player_position
                     or type(counter_facing) is not tuple or counter_facing!=(1,0)
                     or any(type(k) is not int for k in counter_facing)):
                 return (),None
-            site=ticket_issues()[key][1].site
+            site=self._sites[key][0]
         else:
             site=self._confirmed_site(pack,key,session,visible)
         if site is None:
             return (),None
-        return self._matching_inputs(key,site,session,desk=desk)
+        return self._matching_inputs(key,site,session,desk=desk and key in ticket_issues())
 
     def _options(self,key,site):
         words=self._words.get(key,{})
@@ -567,13 +597,24 @@ class Runtime:
 
 
 def describe(prompt):
+    """Keep the same ordered item identity in both confirmations and F6."""
     quote = prompt.quote
-    p = quote.plan
-    if not p.ids:
-        return (f"单机参考领票\n领取 {quote.names[0]} 一张，放入背包第 1 格。\n"
+    plan = quote.plan
+    count = len(plan.ids)
+    if len(quote.names) != count + len(plan.requested):
+        raise ValueError("incomplete item labels")
+
+    def fmt(ids, names):
+        # Only consecutive identical items with identical names may share
+        # a count. Two different IDs can have the same display label.
+        return "、".join(f"{name}（{n}）×{sum(1 for _ in entries)}"
+                       for (n,name),entries in groupby(zip(ids,names,strict=True)))
+
+    output = fmt(plan.requested,quote.names[count:])
+    if not count:
+        return (f"单机参考领票\n领取 {output}，放入背包第 1 格。\n"
                 "无需交出物品，不收取石币。领票后不会自动传送。")
-    def fmt(names):
-        return "、".join(f"{name}×{count}" for name,count in Counter(names).items())
-    return ("原始数值回执对应的单机参考交换（非原始对白）。\n"
-            f"交出：{fmt(quote.names[:len(p.ids)])}\n获得：{fmt(quote.names[len(p.ids):])}\n"
-            "不执行原始物品效果，不改变石币、经验或任务标志。")
+    inputs = fmt(plan.ids,quote.names[:count])
+    return (f"本次会交出背包中全部 {count} 件物品。\n"
+            f"按格位顺序交出  {inputs}\n获得  {output}\n"
+            "单机参考交换不执行物品效果，石币、经验和任务进度保持不变。")

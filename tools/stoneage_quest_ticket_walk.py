@@ -18,12 +18,20 @@ from tools.stoneage_quest_first_counter_walk import readback
 from tools.stoneage_singleplayer_domain import InventorySlot, MapPosition, PlayerState
 
 
-def _approach(facade, start, floors, physical):
+def _approach(facade, start, floors, physical, *, gates=None):
+    require(gates is None or len(gates) == len(floors), "different ticket gate count")
     original = encode(start)
     here, steps = start, []
-    for floor in floors:
+    for i, floor in enumerate(floors):
+        origin = here.player_position
         here, path = leg(facade, here, floor, physical)
         require(path and here.player_position.floor_id == floor, "different ticket crossing")
+        if gates is not None:
+            source, landing = gates[i]
+            require(source[0] == origin.floor_id and path[-1] == MapPosition(*source)
+                    and here.player_position == MapPosition(*landing), "different directed ticket gate")
+            require(encode(replace(here, player_position=start.player_position)) == original,
+                    "ticket leg changed actor, bag or flags")
         steps.append(len(path))
     arrived, path, _, status, _ = planned_walk(facade, here, rect=(16, 16, 16, 16))
     require(path and status == "REACHED_SOURCE_RECT"
