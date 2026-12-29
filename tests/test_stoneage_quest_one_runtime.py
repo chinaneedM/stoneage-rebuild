@@ -631,3 +631,25 @@ class CarriedChainRuntimeTests(unittest.TestCase):
         broken=replace(before,player_state=replace(before.player_state,inventory=bag))
         self.assertIsNone(self.chain.stage(self.binding,broken))
         self.assertIsNone(self.chain.transition(self.binding,broken,2))
+
+    def test_fixed_directed_route_and_readonly_progress(self):
+        from tools import stoneage_quest_chain_journal as journal
+        from tools.stoneage_quest_journal_desktop import chain_lines
+        from tools import stoneage_quest_two_station_walk as route
+        physical={r["placement"]:(tuple(r["source"]),tuple(r["target"])) for r in route.geometry_rows(route.geometry())}
+        self.assertEqual(journal.GATES,{n:physical[n] for n in journal.GATES})
+        state=self.origin(3)
+        for phase in range(8):
+            row=journal.entry(self.pack,state)
+            self.assertIsNotNone(row)
+            self.assertEqual(row.phase,phase)
+            self.assertEqual(len(row.route),7-phase)
+            self.assertIn("6号发宠尚未开放","\n".join(line for line,_ in chain_lines(row)))
+            before=encode(state)
+            with patch.object(self.chain,"transition",side_effect=AssertionError), \
+                    patch.object(self.facade,"save_game",side_effect=AssertionError):
+                self.assertEqual(journal.entry(self.pack,state),row)
+            self.assertEqual(encode(state),before)
+            if phase<7:
+                state=self.chain.transition(self.binding,self.at(state,phase),phase)
+        self.assertIsNone(journal.entry(self.pack,replace(state,world_flags=state.world_flags|{"foreign"})))

@@ -147,6 +147,9 @@ def verify(app,facade,pack,workspace):
         origin=shared.encode(state)
         shared.require(event.stage(binding,state)==0 and state.player_position==MapPosition(*birth.STARTS[home]),
                        "different event1 saved origin")
+        from tools import stoneage_quest_chain_journal_live as journal
+        app.session,app.ready,app.dirty=state,True,False
+        journal.verify(app,workspace,0)
         receipts=[]
         all_revisions={}
         for index,step in enumerate(event.STEPS):
@@ -176,6 +179,7 @@ def verify(app,facade,pack,workspace):
                            and all(facade.save_revision(k)==v for k,v in {**protected,**all_revisions}.items()),
                            "chain readback or unrelated save drift")
             app.session,app.dirty=state,False
+            journal.verify(app,workspace,index+1)
             receipts.append(dict(step=index,walk_steps=travel,readbacks=1,cancellations=cancelled,
                                  retired_refusals=retired))
         expected=[2427,2414,2414,1206]
@@ -185,7 +189,7 @@ def verify(app,facade,pack,workspace):
                        and shared.encode(facade.continue_game(parent_slots[home]))==origin,
                        "incorrect final live chain or parent save")
         rows.append(dict(birth=home,rows=receipts,walk_steps=sum(r["walk_steps"] for r in receipts),
-                         transactions=7,save_readbacks=7,held_reward_contacts=1,
+                         transactions=7,save_readbacks=7,held_reward_contacts=1,journal_views=8,
                          items=expected,active=[6],completed=[1,7,8]))
     return dict(rows=rows,actual_modern_ui=True,source_bound_text=True,
                 original_native_ui=False,actual_pet_created=False,battle_run=False,
