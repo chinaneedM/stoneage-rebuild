@@ -362,7 +362,12 @@ class MapWorldDesktop:
             from tools.stoneage_quest_two_journal import entry as two_entry
             one = one_entry(self.npc_visuals, self.session)
             two = two_entry(self.npc_visuals, self.session)
-            JournalDialog(self.root, rows, dirty=self.dirty, exchanges=guide, one=one, two=two).show()
+            from tools.stoneage_quest_chain_journal import entry as chain_entry
+            chain = chain_entry(self.npc_visuals,self.session)
+            options = {} if chain is None else {"chain":chain}
+            if chain is not None and chain.phase>0:
+                one=None  # event1 is known completed and summarized in the chain.
+            JournalDialog(self.root, rows, dirty=self.dirty, exchanges=guide, one=one, two=two, **options).show()
         finally:
             self._journal_open = False
             self.canvas.focus_set()
@@ -1272,6 +1277,14 @@ class MapWorldDesktop:
                     return
             except (AttributeError,KeyError,IndexError,TypeError,ValueError):
                 self.status.set(self._position_label()+" | 1 号任务资料未通过核验。")
+                return
+        if getattr(runtime,"chain",None) is not None:
+            from tools.stoneage_quest_chain_runtime import visit as visit_chain
+            try:
+                if visit_chain(self,key):
+                    return
+            except (AttributeError,KeyError,IndexError,TypeError,ValueError):
+                self.status.set(self._position_label()+" | 6、7、8 号任务资料未通过核验。")
                 return
         if getattr(runtime,"two",None) is not None:
             from tools.stoneage_quest_two_runtime import visit as visit_two

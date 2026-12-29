@@ -485,3 +485,171 @@ class SixRewardSourceTests(unittest.TestCase):
         self.assertFalse(reward.compare_caller(rows)["actual_quest_completed"])
         rows["1_fresh"]["removed"]=[6,7]
         self.assertFalse(reward.compare_caller(rows)["all_returns_and_effects_measured"])
+
+
+
+class CarriedChainRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        from tools import stoneage_quest_chain_runtime as chain
+        from tools.stoneage_singleplayer_domain import InventoryItem
+        self.chain=chain
+        pack=self.pack=setup_pack()
+        self.rt=pack.quest_exchange_transactions
+        self.reg=pack.live_gate.registry_provider()
+        people={}
+        for n,(site,row,blocks,pins) in chain.stations().items():
+            key=site.key
+            actor=self.reg.register_character(object_id=f"chain-{n}",position=MapPosition(site.floor,site.x,site.y),
+                                             overable=False,provenance="synthetic")
+            pack.live_gate.additions[key]=actor
+            ref=pack.exchanges[key]=dict(key=key,role="ExChangeMan",indexed=True,graphic=site.graphic,
+                floor=site.floor,x=site.x,y=site.y,
+                sections=[dict(number=b["script_block_ordinal"]+1,branch=b["raw_type"],
+                               source_line=b["source_type_line"]) for b in blocks])
+            pages={s.ordinal:(f"opening-{n}-{s.ordinal}",f"thanks-{n}-{s.ordinal}")
+                   for s in chain.STEPS if s.person==n}
+            if n==0:
+                pages[0]=("held-source-pet",)
+            people[n]=chain.Contact(site,chain.exchange._row_signature(ref,site),actor,MappingProxyType(pages))
+        items={n:MappingProxyType(dict(name=f"fixture-{n}",image_alias=v[1],raw_type=v[2],raw_level=v[3],
+                                       source_row_sha256=v[4])) for n,v in chain.ITEM_ROWS.items()}
+        self.rt.chain=self.binding=chain.Binding(self.rt.one,MappingProxyType(people),MappingProxyType(items))
+        self.facade=FixtureFacade(Path(self.enterContext(TemporaryDirectory())))
+        self.facade.coordinator.occupancy_registry=self.reg
+        app=self.app=object.__new__(MapWorldDesktop)
+        app.npc_visuals,app.facade,app.root=pack,self.facade,object()
+        app.status,app.canvas,app.summary,app.details=Mock(),Mock(),Mock(),None
+        app.pose_index,app.viewport=0,None
+        app.render=Mock(return_value=True)
+        app._position_label=lambda:"test"
+        self.show=self.enterContext(patch.object(dialog,"show_chain"))
+        self.ask=self.enterContext(patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True))
+        self.old=self.enterContext(patch.object(event.reference,"show_exchange"))
+
+    def origin(self,home):
+        from tools.stoneage_singleplayer_domain import InventoryItem
+        state=self.facade.new_game(home)
+        slot=InventorySlot(0)
+        reward=InventoryItem(slot,ItemTemplateId(2427),marked(self.rt.one.items,home,1))
+        return replace(state,world_flags=event._flag(home,"completed"),
+                       player_state=replace(state.player_state,inventory={slot:reward}))
+
+    def at(self,state,index):
+        step=self.chain.STEPS[index]
+        self.key=self.binding.people[step.person].site.key
+        self.app.session=replace(state,player_position=MapPosition(*step.stand))
+        self.app.ready,self.app.dirty,self.app.pose_key=True,False,step.pose
+        self.app.npc_visible_keys={self.key}
+        return self.app.session
+
+    def test_two_births_all_exact_states_and_atomic_declines(self):
+        from tools.stoneage_quest_in_progress import restriction
+        for home in (3,4):
+            state=self.origin(home)
+            for index,step in enumerate(self.chain.STEPS):
+                before=self.at(state,index)
+                raw=encode(before)
+                self.assertEqual(self.chain.stage(self.binding,before),index)
+                self.show.reset_mock()
+                self.app._open_original_exchange(self.key)
+                self.assertEqual(self.show.call_count,1)
+                decline=self.show.call_args.kwargs["confirm"]
+                self.ask.return_value=False
+                decline()
+                self.assertIs(self.app.session,before)
+                self.assertFalse(self.app.dirty)
+                self.ask.return_value=True
+                self.app._open_original_exchange(self.key)
+                first=self.show.call_args.kwargs["confirm"]
+                first()
+                if step.kind=="ACCEPT":
+                    self.assertIs(self.app.session,before)
+                    self.assertFalse(self.app.dirty)
+                    second=self.show.call_args.kwargs["confirm"]
+                    self.assertIsNot(second,first)
+                    first()
+                    self.assertIs(self.app.session,before)
+                    second()
+                result=self.app.session
+                self.assertTrue(self.app.dirty)
+                self.assertEqual(self.chain.stage(self.binding,result),index+1)
+                self.assertEqual(encode(before),raw)
+                self.assertIsNotNone(restriction(result))
+                self.assertEqual(result.player_state.character,before.player_state.character)
+                first()
+                self.assertIs(self.app.session,result)
+                self.facade.save_game(f"chain-{home}-{index}",result)
+                state=self.facade.continue_game(f"chain-{home}-{index}")
+                self.assertEqual(encode(state),encode(result))
+            self.assertEqual(self.chain.stage(self.binding,state),7)
+            self.assertEqual([state.player_state.inventory[InventorySlot(i)].template_id.value for i in range(4)],
+                             [2427,2414,2414,1206])
+            self.assertFalse(state.player_state.pets)
+
+    def test_wrong_position_actor_replaced_wallet_drift_and_old_token(self):
+        before=self.at(self.origin(3),0)
+        self.app._open_original_exchange(self.key)
+        callback=self.show.call_args.kwargs["confirm"]
+        self.rt.clear()
+        callback()
+        self.assertIs(self.app.session,before)
+        self.app._open_original_exchange(self.key)
+        callback=self.show.call_args.kwargs["confirm"]
+        self.app.pose_key="e"
+        callback()
+        self.assertIs(self.app.session,before)
+        self.app.pose_key=self.chain.STEPS[0].pose
+        self.app._open_original_exchange(self.key)
+        callback=self.show.call_args.kwargs["confirm"]
+        self.binding.people[0].actor
+        self.pack.live_gate.additions.pop(self.key)
+        callback()
+        self.assertIs(self.app.session,before)
+        self.assertFalse(self.app.dirty)
+
+    def test_holds_pet_without_reward_and_rejects_unqualified_item_shape(self):
+        state=self.origin(3)
+        for index in (0,1):
+            state=self.at(state,index)
+            state=self.chain.transition(self.binding,state,index)
+        _,_,stand,pose=self.chain.HELD
+        self.app.session=replace(state,player_position=MapPosition(*stand))
+        self.key=self.binding.people[0].site.key
+        self.app.ready,self.app.dirty,self.app.pose_key=True,False,pose
+        self.app.npc_visible_keys={self.key}
+        before=self.app.session
+        self.app._open_original_exchange(self.key)
+        self.assertEqual(self.show.call_args.args[1].body,"held-source-pet")
+        self.assertIsNone(self.show.call_args.kwargs["confirm"])
+        self.assertIs(self.app.session,before)
+        self.assertFalse(self.ask.called)
+        self.assertFalse(before.player_state.pets)
+        bag=dict(before.player_state.inventory)
+        slot=InventorySlot(1)
+        unit=bag[slot]
+        bag[slot]=replace(unit,view=dict(unit.view,quest_chain_birth=4))
+        broken=replace(before,player_state=replace(before.player_state,inventory=bag))
+        self.assertIsNone(self.chain.stage(self.binding,broken))
+        self.assertIsNone(self.chain.transition(self.binding,broken,2))
+
+    def test_fixed_directed_route_and_readonly_progress(self):
+        from tools import stoneage_quest_chain_journal as journal
+        from tools.stoneage_quest_journal_desktop import chain_lines
+        from tools import stoneage_quest_two_station_walk as route
+        physical={r["placement"]:(tuple(r["source"]),tuple(r["target"])) for r in route.geometry_rows(route.geometry())}
+        self.assertEqual(journal.GATES,{n:physical[n] for n in journal.GATES})
+        state=self.origin(3)
+        for phase in range(8):
+            row=journal.entry(self.pack,state)
+            self.assertIsNotNone(row)
+            self.assertEqual(row.phase,phase)
+            self.assertEqual(len(row.route),7-phase)
+            self.assertIn("6号发宠尚未开放","\n".join(line for line,_ in chain_lines(row)))
+            before=encode(state)
+            with patch.object(self.chain,"transition",side_effect=AssertionError), \
+                    patch.object(self.facade,"save_game",side_effect=AssertionError):
+                self.assertEqual(journal.entry(self.pack,state),row)
+            self.assertEqual(encode(state),before)
+            if phase<7:
+                state=self.chain.transition(self.binding,self.at(state,phase),phase)
+        self.assertIsNone(journal.entry(self.pack,replace(state,world_flags=state.world_flags|{"foreign"})))

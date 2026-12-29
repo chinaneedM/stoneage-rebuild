@@ -1,3 +1,6 @@
 # Event7/8 carried state to request17 — 2026-12-29
 
 Exact base 05c9667eaef7692d195330cb3914b01fdb218d62. #1511 accepted carried event1→6 issue→7/8, #1512/#1513 verified six stable opening candidates including17; no new task order inferred. Recreate same original callback history, then confirm request17 in fresh/carried work contexts with unchanged upstream items, active6, completed1/7/8. Expect new 2505 in source slot9 and active17; do not assert before original receipt. Verify ordinary geometry from actual final stand 20401(14,11) through either exit 1823/1825, 1784/1789/1179 and existing 20801–20807 route, original CREATE and raw collision grids. Actual modern walk from each accepted temporary 7/8 save; one detached request and two readbacks per profile, preserve originals and hold at absent materials. No battle, drop, actual pet, transfer, source NPC change, production handler or user save. CI pending.
+
+
+原件联合工作流 52535116445（job 162538296781，候选 d7ae5bf）通过：两个出生档分别 1668、1666 步，共 3334 步；4 次读档、18 次拒绝；原件回调返回 2505 至 slot 9，active=[6,17]，completed=[1,7,8]，此前四件物品未变；fresh / carried 工作上下文一致。回执 SHA256 6fe5571777fd91c0214fa0426e1903911341a3d9f34d18816cbebda655b3347a。缺料门仅只读，未掉落、未战斗、未传送、未发宠。此次合并候选保留 #1514 和 #1516 已验收的实际交互及 F6，全部重新验收。
