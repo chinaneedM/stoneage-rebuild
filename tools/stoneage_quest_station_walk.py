@@ -249,6 +249,8 @@ def _station_check(app, facade, pack, workspace, npc):
     answers=stoneage_quest_quiz_answer_callback.private_check(Path(npc).resolve().parent.parent,question_pool)
     print(json.dumps({"quiz_answer_callback":answers}, sort_keys=True), flush=True)
     require(answers["summary"]["all_original_answers_verified"]
+            and answers["summary"]["session_fields"]=={"slot":87,"history":88,"npc_base":83}
+            and answers["summary"]["exact_controls"]==57
             and not answers["summary"]["actual_score_settlement"],
             "original quiz answer callback evidence incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
