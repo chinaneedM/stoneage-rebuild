@@ -159,6 +159,95 @@ class RuntimeExchange(unittest.TestCase):
         state.player_state.dead_pet_count = False
         self.assertIsNone(adapter.open(pack, p.site.key, state, visible))
 
+    def test_readonly_reasons_keep_both_prompt_phases_and_all_keywords_intact(self):
+        for p in self.plans:
+            pack,adapter,s,v=self.fixture(p,with_keywords=bool(p.keyword))
+            key=p.site.key
+            word=("fixture-a","fixture-b","fixture-c")[p.keyword-1] if p.keyword else None
+            protected=replace(s,world_flags=frozenset({"private-progress"}))
+            before=encode_local_runtime_session(s)
+            self.assertIsNone(adapter.unavailable_reason(pack,key,s,v))
+            self.assertIsNone(adapter._pending)
+            first=adapter.open(pack,key,s,v,keyword=word)
+            self.assertIsNotNone(first)
+            why=adapter.unavailable_reason(pack,key,protected,v)
+            self.assertIn("进度",why)
+            self.assertNotIn("private-progress",why)
+            self.assertIs(adapter._pending,first)
+            _,second=adapter.respond(pack,key,s,v,first,4)
+            self.assertIsNone(adapter.unavailable_reason(pack,key,s,v))
+            self.assertIs(adapter._pending,second)
+            self.assertEqual(encode_local_runtime_session(s),before)
+            _,outcome=adapter.respond(pack,key,s,v,second,1)
+            self.assertEqual(outcome,"settled")
+
+    def test_reference_wallet_and_strict_actor_refusals_are_explained(self):
+        p,(pack,a,s,v)=self.example()
+        for field,value,label in (
+                ("gold",10000000,"99 石币"),("gold",99.0,"测试余额"),
+                ("level",True,"1 级"),("transmigrations",False,"未转生"),
+                ("battle_mode",0.0,"战斗"),("dead",0,"存活")):
+            with self.subTest(field=field,value=value):
+                fields={**s.player_state.character.fields,field:value}
+                changed=replace(s,player_state=replace(s.player_state,character=PlayerState(fields)))
+                before=encode_local_runtime_session(changed)
+                self.assertIsNone(a.open(pack,p.site.key,changed,v))
+                why=a.unavailable_reason(pack,p.site.key,changed,v)
+                self.assertIn(label,why)
+                self.assertNotIn("10000000",why)
+                self.assertEqual(encode_local_runtime_session(changed),before)
+        for player,label in ((replace(s.player_state,dead_pet_count=1),"宠物"),
+                             (replace(s.player_state,inventory={}),"连续"),
+                             (replace(s.player_state,character=None),"角色")):
+            changed=replace(s,player_state=player)
+            self.assertIn(label,a.unavailable_reason(pack,p.site.key,changed,v))
+            self.assertIsNone(a.open(pack,p.site.key,changed,v))
+
+    def test_hints_only_use_an_observed_whole_bag_at_this_site(self):
+        for p in self.plans:
+            pack,a,s,v=self.fixture(p,with_keywords=bool(p.keyword))
+            key=p.site.key
+            slot=InventorySlot(0)
+            original=s.player_state.inventory[slot]
+            s.player_state.inventory[slot]=replace(original,template_id=ItemTemplateId(999999))
+            why=a.unavailable_reason(pack,key,s,v)
+            self.assertIn("完整背包示例",why)
+            variants={q.ids for q in self.plans if q.site.key==key}
+            # Each of the 12 current sites has a single-kind example.
+            self.assertTrue(any(len(set(ids))==1 and why.endswith(f"ID {ids[0]} × {len(ids)}。")
+                                for ids in variants))
+            for forbidden in ("fixture-","测试物品","999999",p.script):
+                self.assertNotIn(forbidden,why)
+            for changes in (dict(quantity=2),dict(raw_level=float(original.view["raw_level"])),
+                            dict(name="private text"),dict(ordinary_reference_only=1)):
+                s.player_state.inventory[slot]=replace(original,view=dict(original.view,**changes))
+                reason=a.unavailable_reason(pack,key,s,v)
+                self.assertIn("第 1 格",reason)
+                self.assertNotIn("private text",reason)
+                self.assertIsNone(a._pending)
+
+    def test_unverified_site_does_not_disclose_eligibility(self):
+        p=next(p for p in self.plans if p.keyword)
+        pack,a,s,v=self.fixture(p)
+        s=replace(s,world_flags=frozenset({"flag"}))
+        self.assertIsNone(a.unavailable_reason(pack,p.site.key,s,v))
+        p,(pack,a,s,v)=self.example()
+        s=replace(s,world_flags=frozenset({"flag"}))
+        key=p.site.key
+        self.assertIsNotNone(a.unavailable_reason(pack,key,s,v))
+        self.assertIsNone(a.unavailable_reason(pack,key,s,set()))
+        far=replace(s,player_position=MapPosition(p.site.floor,p.site.x+2,p.site.y))
+        self.assertIsNone(a.unavailable_reason(pack,key,far,v))
+        self.assertIsNone(a.unavailable_reason(pack,key,replace(s,contract_id="other"),v))
+        with patch.dict(pack.exchanges[key],graphic=p.site.graphic+1):
+            self.assertIsNone(a.unavailable_reason(pack,key,s,v))
+        obj=pack.live_gate.additions[key]
+        pack.registry.register_character(object_id="another",position=obj.position,
+                                         overable=False,provenance=obj.provenance)
+        self.assertIsNone(a.unavailable_reason(pack,key,s,v))
+        pack.registry.remove(obj.object_id)
+        self.assertIsNone(a.unavailable_reason(pack,key,s,v))
+
     def test_bad_source_descriptor_rejected(self):
         p,(pack,a,s,v)=self.example()
         views={n:dict(r) for n,r in self.views.items()}
@@ -226,6 +315,50 @@ class RuntimeExchange(unittest.TestCase):
         pack.live_gate.additions[site.key]=other
         self.assertTrue(pack.source_present(site.key))
         self.assertIsNone(a.open(pack,site.key,s,v))
+
+    def test_desktop_explains_unsupported_balance_and_refreshes_open_details(self):
+        from unittest.mock import Mock
+        from tools.stoneage_map_world_desktop import session_details
+        p=next(x for x in self.plans if not x.keyword and len(x.ids)>1 and len(x.requested)==1)
+        pack,a,s,v=self.fixture(p)
+        key=p.site.key
+        app=object.__new__(MapWorldDesktop)
+        app.ready=True;app.dirty=False;app.npc_visuals=pack;app.npc_visible_keys=v
+        app.root=object();app.canvas=Mock();app.status=Mock();app.summary=Mock()
+        app.details=Mock();app.details_grid=None
+        app._position_label=lambda:"测试位置"
+        fields={**s.player_state.character.fields,"gold":10000000}
+        blocked=replace(s,player_state=replace(s.player_state,character=PlayerState(fields)))
+        app.session=blocked
+        app.details.get.return_value=session_details(blocked)
+        before=encode_local_runtime_session(blocked)
+        with patch("tools.stoneage_character_npc_exchange_reference.show_exchange") as readonly, \
+                patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True) as ask, \
+                patch("tools.stoneage_map_world_desktop.simpledialog.askstring") as word:
+            app._open_original_exchange(key)
+            app.status.set.assert_called_once()
+            notice=app.status.set.call_args.args[0]
+            self.assertIn("99 石币",notice)
+            self.assertIn("测试余额",notice)
+            self.assertNotIn("10000000",notice)
+            self.assertIs(app.session,blocked)
+            self.assertFalse(app.dirty)
+            self.assertIsNone(a._pending)
+            self.assertEqual(encode_local_runtime_session(app.session),before)
+            app.details.set.assert_not_called()
+            app.summary.set.assert_not_called()
+            ask.assert_not_called()
+            readonly.assert_not_called()
+            app.session=s
+            app.details.get.return_value=session_details(s)
+            app._open_original_exchange(key)
+            self.assertEqual(ask.call_count,2)
+            readonly.assert_not_called()
+            word.assert_not_called()
+        self.assertTrue(app.dirty)
+        self.assertNotEqual(session_details(s),session_details(app.session))
+        app.details.set.assert_called_once_with(session_details(app.session))
+        self.assertIn("随身物品占用 1 格",app.details.set.call_args.args[0])
 
     def test_desktop_modal_and_atomic_temporary_save(self):
         from unittest.mock import Mock

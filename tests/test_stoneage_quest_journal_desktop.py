@@ -2,15 +2,17 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import tkinter as tk
+from tkinter import ttk
 import unittest
 from unittest.mock import patch
 
 from tests.test_stoneage_local_application_facade import _Stack, ROOT
+from tests.test_stoneage_map_world_desktop import FixtureViewport
 from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
 from tools.stoneage_local_runtime_core import encode_local_runtime_session, load_runtime_bootstrap_file
-from tools.stoneage_map_world_desktop import MapWorldDesktop
+from tools.stoneage_map_world_desktop import MapWorldDesktop, SAVE_KEY
 from tools.stoneage_quest_courier_journal import entries
 from tools.stoneage_quest_journal_desktop import JournalDialog, filtered, first_selection, location
 from tools import stoneage_quest_request_courier_roundtrip as lab
@@ -77,6 +79,119 @@ class JournalTk(unittest.TestCase):
         profile = load_runtime_bootstrap_file(ROOT/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
         self.facade = LocalApplicationFacade(LocalRuntimeSessionCoordinator(
             stack=_Stack(profile), persistence=LocalFilesystemPersistenceStore(self.folder)))
+
+    def _visit_by_f6(self, app):
+        # Tk delivers a synthetic key to the focused widget. Allow the window
+        # manager to map and focus both windows before dispatching each key.
+        root = self.root
+        finished = tk.BooleanVar(master=root, value=False)
+        observed, errors = [], []
+        scheduled = set()
+
+        def later(ms, callback):
+            def run():
+                scheduled.discard(token)
+                callback()
+            token = root.after(ms, run)
+            scheduled.add(token)
+
+        def timeout():
+            errors.append("F6 journal did not open and close within the timeout")
+            # Break the nested wait_window even if a binding or grab failed.
+            try:
+                for child in root.winfo_children():
+                    if isinstance(child, JournalDialog):
+                        child.destroy()
+            finally:
+                finished.set(True)
+
+        def focused(widget):
+            if not widget.winfo_viewable():
+                return False
+            if root.focus_get() is not widget:
+                widget.focus_force()
+                return False
+            return True
+
+        def close_dialog():
+            dialog = root.grab_current()
+            if not isinstance(dialog, JournalDialog) or not focused(dialog.table):
+                later(25, close_dialog)
+                return
+            observed.append((len(dialog.table.get_children()), dialog.title_text.get(),
+                             dialog.detail.get("1.0", "end")))
+            dialog.table.event_generate("<F6>", when="tail")
+
+        def open_dialog():
+            if not focused(app.canvas):
+                later(25, open_dialog)
+                return
+            later(25, close_dialog)
+            app.canvas.event_generate("<F6>")
+            finished.set(True)
+
+        def callback_error(kind, exc, _traceback):
+            errors.append(f"{kind.__name__} {exc}")
+
+        with patch.object(root, "report_callback_exception", callback_error):
+            later(5000, timeout)
+            later(0, open_dialog)
+            try:
+                root.wait_variable(finished)
+            finally:
+                for token in scheduled:
+                    root.after_cancel(token)
+            root.update()
+        self.assertFalse(errors, errors)
+        self.assertFalse(app._journal_open)
+        self.assertIsNone(root.grab_current())
+        self.assertFalse(any(isinstance(w, JournalDialog) for w in root.winfo_children()))
+        self.assertEqual(len(observed), 1)
+        return observed[0]
+
+    def test_new_save_continue_and_canvas_f6_preserve_progress(self):
+        # A synthetic new character carries a source-shaped parcel, without
+        # the recipient flag. No NPC is on the fixture map or visible.
+        stack = self.facade.coordinator.stack
+        seed = stack.create_fresh_start(1)
+        seed.player_state = self.state.player_state
+        self.pack.draw = lambda *_args: ()
+        app = MapWorldDesktop(self.root, self.facade, FixtureViewport(), radius=1,
+                              size=(240,160), allow_legacy=False, npc_visuals=self.pack)
+        self.root.deiconify()
+        self.root.update()
+        buttons = {w.cget("text"): w for w in app.save_button.master.winfo_children()
+                   if isinstance(w, ttk.Button)}
+        with patch.object(stack, "create_fresh_start", return_value=seed):
+            buttons["新游戏"].invoke()
+        self.assertTrue(app.ready and app.dirty, app.status.get())
+        self.assertEqual(str(app.journal_button.cget("state")), "normal")
+        self.assertFalse(app.npc_visible_keys)
+        self.assertFalse(list(self.folder.iterdir()))
+        app.save_button.invoke()
+        self.assertFalse(app.dirty, app.status.get())
+        original, revision = app.session, app.revision
+        self.assertIsNotNone(revision)
+        self.assertEqual(revision, self.facade.save_revision(SAVE_KEY))
+        before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+        self.assertTrue(before)
+        buttons["继续游戏"].invoke()
+        self.assertIsNot(app.session, original, app.status.get())
+        self.assertEqual(app.session, original)
+        self.assertTrue(app.ready and not app.dirty)
+        loaded = app.session
+        encoded = encode_local_runtime_session(loaded)
+        with patch.object(self.facade, "save_game", side_effect=AssertionError) as save:
+            count, status, detail = self._visit_by_f6(app)
+            save.assert_not_called()
+        self.assertEqual((count, status), (12, "未接取"))
+        self.assertIn("已携带", detail)
+        self.assertIn(location(tuple(self.receiver[k] for k in ("floor", "x", "y"))), detail)
+        self.assertIs(app.session, loaded)
+        self.assertEqual(encode_local_runtime_session(app.session), encoded)
+        self.assertTrue(app.ready and not app.dirty)
+        self.assertEqual(app.revision, revision)
+        self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()}, before)
 
     def test_menu_scope_and_missing_data(self):
         normal = MapWorldDesktop(self.root, self.facade, None, size=(240,160))

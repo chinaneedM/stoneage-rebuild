@@ -837,6 +837,93 @@ class DesktopTest(unittest.TestCase):
         self.facade.continue_game(SAVE_KEY)
         self.assertIn("unsaved", c.occupancy_registry.objects)
 
+    def test_failed_npc_overlay_cannot_replace_active_character_or_saved_revision(self):
+        a = self.app
+        a.new()
+        a.save()
+        original = self.store.load(SAVE_KEY)
+        a.move("e")
+        a.toggle_details()
+        previous, revision = a.session, a.revision
+        registry = self.facade.coordinator.occupancy_registry
+        details = a.details.get()
+        a.hometown.set("2")
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True):
+            for action in (a.new, a.resume):
+                with patch.object(a, "_draw_npc_references", side_effect=[ValueError("late draw"), None]) as draw:
+                    action()
+                self.assertEqual(draw.call_count, 2)
+                self.assertIs(a.session, previous)
+                self.assertTrue(a.ready and a.dirty)
+                self.assertEqual(a.revision, revision)
+                self.assertEqual(a.details.get(), details)
+                self.assertIn("已恢复原角色", a.status.get())
+                self.assertIs(self.facade.coordinator.occupancy_registry, registry)
+                self.assertEqual(self.viewport.positions[-1], previous.player_position)
+                self.assertEqual(self.viewport.poses[-1], ("e", 0))
+                self.assertEqual(self.store.load(SAVE_KEY), original)
+        a.save()
+        self.assertFalse(a.dirty)
+        self.assertEqual(self.facade.continue_game(SAVE_KEY), previous)
+
+    def test_persistent_overlay_failure_disables_commands_and_recovers_the_right_character(self):
+        a = self.app
+        with patch.object(a, "_draw_npc_references", side_effect=ValueError("first overlay")):
+            a.new()
+        self.assertIsNone(a.session)
+        self.assertFalse(a.ready)
+        self.assertIsNone(a.photo)
+        self.assertFalse(a.canvas.find_all())
+        a.save()
+        self.assertIsNone(self.store.load(SAVE_KEY))
+        a.new()
+        a.save()
+        original = self.store.load(SAVE_KEY)
+        a.move("e")
+        previous = a.session
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True), \
+                patch.object(a, "_draw_npc_references", side_effect=ValueError("late overlay")):
+            a.resume()
+            self.assertFalse(a.ready)
+            self.assertIs(a.session, previous)
+            self.assertTrue(a.dirty)
+            self.assertFalse(a.npc_visible_keys)
+            self.assertEqual(str(a.save_button.cget("state")), "disabled")
+            self.assertIn("存档暂停", a.status.get())
+            a.save()
+            a.move("e")
+            self.assertIs(a.session, previous)
+            self.assertEqual(self.store.load(SAVE_KEY), original)
+        a._recover()
+        self.assertTrue(a.ready and a.dirty)
+        self.assertIs(a.session, previous)
+        self.assertEqual(self.store.load(SAVE_KEY), original)
+
+    def test_rejected_back_and_game_switch_preserve_pending_walk_and_both_retry_choices(self):
+        a = self.app
+        a.new()
+        a.save()
+        original = self.store.load(SAVE_KEY)
+        with patch.object(a, "_draw_npc_references", side_effect=ValueError("overlay")), \
+                patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True):
+            a.move("e")
+            pending, target = a._pending_move, a.session
+            self.assertIsNotNone(pending)
+            self.assertFalse(a.ready)
+            for action in (lambda: a._recover(back=True), a.resume, a.new):
+                action()
+                self.assertIs(a.session, target)
+                self.assertFalse(a.ready)
+                self.assertIs(a._pending_move, pending)
+                self.assertEqual(str(a.back_button.cget("state")), "normal")
+                a.save()
+                self.assertEqual(self.store.load(SAVE_KEY), original)
+        a._recover(back=True)
+        self.assertIs(a.session, pending.previous)
+        self.assertTrue(a.ready)
+        self.assertFalse(a.dirty)
+        self.assertIsNone(a._pending_move)
+
     def test_write_failure_keeps_progress_and_old_disk_bytes(self):
         a = self.app
         a.new()

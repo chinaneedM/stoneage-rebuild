@@ -20,7 +20,7 @@ from tools.stoneage_character_npc_fixed_live import attach
 from tools.stoneage_character_npc_text_reference import load_texts
 from tools.stoneage_map_world_start import facade_from_stack,apply_expansion_admissions
 from tools.stoneage_map_world_947_stack_candidate import run as stack_run
-from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY
+from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY,session_details,session_summary
 from tools.stoneage_quest_courier_reference import bind,INDEX,tag
 from tools.stoneage_quest_courier_runtime import bind_runtime,quote
 from tools.stoneage_preserved_item_shop_r44 import parse_items,EXPECTED
@@ -110,6 +110,7 @@ def run_joint(stack,pack,a):
                         state.default_pet_slot=slot
                     initial=replace(base,player_position=q,player_state=state,world_flags=frozenset())
                     app.session=initial;app.dirty=False;app.revision=facade.save_revision(SAVE_KEY)
+                    app.details.set(session_details(initial))
                     require(quote(pack,key,initial,{key}).status=="available","available fixture")
                     def click(yes=True):
                         with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=yes),patch("tools.stoneage_map_world_desktop.messagebox.showinfo"):
@@ -147,6 +148,7 @@ def run_joint(stack,pack,a):
                         app.session=restored
                     click(False);require(app.session is restored and not app.dirty,"cancelled submit");totals["cancelled"]+=1
                     click();done=app.session
+                    require(app.summary.get()==session_summary(done) and app.details.get()==session_details(done),"stale courier status")
                     require(done is not restored and app.dirty and done.player_state.character.fields["gold"]==100+stage["AddGold_literal"]
                         and done.player_state.character.fields["exp"]==0 and done.player_state.pets==restored.player_state.pets
                         and len(done.player_state.inventory)==len(restored.player_state.inventory)-(1 if "source_required_ITEM" in stage else 0),"actual local reward commit")

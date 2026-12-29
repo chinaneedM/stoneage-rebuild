@@ -141,7 +141,9 @@ def main(argv=None):
             msg+="\n尚无扩展资源，1067层和226层入口仍需配套资源。"
         msg+="\n启动程序时仍会执行原始资源核验。"
         if result["npc_extension_verified_and_copied"]:
-            msg+="\n已校验并复制NPC扩展；运行InstallNPC可补齐缺少的技能表。"
+            msg+="\n已校验并复制 NPC 扩展。运行 InstallNPC.cmd 可补齐缺少的技能表。"
+        if result["expansion_paths_present"] and (a.bundle/"StartQuestCombined.cmd").is_file():
+            msg+="\n使用组合任务前，请在新版目录运行 InstallNPCComplete.cmd，再启动 StartQuestCombined.cmd。"
         msg+="\n旧存档未复制或删除。"
         messagebox.showinfo("资源迁移",msg,parent=root)
         return 0

@@ -114,7 +114,14 @@ class CrossSiteSaveFixtures(unittest.TestCase):
         self.pack.quest_exchange_transactions=self.runtime
         app=self.app=object.__new__(joint.MapWorldDesktop)
         app.npc_visuals=self.pack;app.root=object();app.facade=self.facade
-        app.status=Mock();app.summary=Mock();app.canvas=Mock();app.size=(960,640)
+        class Variable:
+            value = ""
+            def set(self, value):
+                self.value = value
+            def get(self):
+                return self.value
+        app.status=Variable();app.summary=Variable();app.details=Variable();app.details_grid=None
+        app.canvas=Mock();app.size=(960,640)
 
     def _run(self):
         import io

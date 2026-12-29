@@ -10,6 +10,7 @@ are executed. The module never opens or writes a save file.
 from collections import Counter
 from dataclasses import dataclass, replace
 from functools import cache
+from itertools import groupby
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -269,36 +270,47 @@ def bind(pack,npc_dir,setup,itemset):
                 keyword_cases_bound=keyword_bound,keyword_cases_held=6-keyword_bound)
 
 
-def _actor_ids(session):
-    """Conservative modern equivalent of the archived unit-bag fixture."""
-    if (not isinstance(session,LocalRuntimeSessionState) or session.contract_id != CONTRACT
-            or session.world_profile != "recovered25" or session.world_flags):
-        return None
+def _actor_input(session):
+    """Ordered input or the first unsupported condition, never a native rule."""
+    if session.world_flags:
+        return None,"当前单机交换尚未验证带有其他进度标记的角色。已有进度会保留。"
     player = session.player_state
-    if (player.character is None or player.pets or player.equipment or player.default_pet_slot is not None
+    if player.character is None:
+        return None,"无法核对当前角色的交换条件。"
+    if (player.pets or player.default_pet_slot is not None
             or type(player.dead_pet_count) is not int or player.dead_pet_count != 0):
-        return None
+        return None,"当前单机交换只验证了未携带宠物且没有宠物死亡记录的角色。"
+    if player.equipment:
+        return None,"当前单机交换只验证了装备栏为空的角色。"
     fields = player.character.fields
-    # No claim that other levels/wallets or hidden original character fields
-    # produce the same result. In particular do not override source birth gold.
-    if (type(fields.get("level")) is not int or fields["level"] != 1
-            or type(fields.get("gold")) is not int or fields["gold"] != 99
-            or type(fields.get("transmigrations")) is not int or fields["transmigrations"] != 0
-            or fields.get("dead",False) is not False
+    if (fields.get("dead",False) is not False
             or type(fields.get("battle_mode",0)) is not int or fields.get("battle_mode",0) != 0):
-        return None
+        return None,"无法确认角色存活且处于非战斗状态，暂不交换。"
+    if (type(fields.get("level")) is not int or fields["level"] != 1
+            or type(fields.get("transmigrations")) is not int or fields["transmigrations"] != 0):
+        return None,"当前单机交换只验证了 1 级、未转生的角色。"
+    # Never suggest spending down to a test balance or altering a save.
+    if type(fields.get("gold")) is not int or fields["gold"] != 99:
+        return None,"当前单机交换只验证过 99 石币的测试余额。交换本身不收费。"
     inv = player.inventory
     if not 1 <= len(inv) <= 15 or set(inv) != {InventorySlot(i) for i in range(len(inv))}:
-        return None
+        return None,"当前单机交换只支持从第 1 格连续摆放的 1 至 15 件物品，每格一件。"
     ids = []
     for i in range(len(inv)):
         slot = InventorySlot(i)
         item = inv[slot]
         if (not isinstance(item,InventoryItem) or item.slot != slot or not isinstance(item.template_id,ItemTemplateId)
                 or type(item.template_id.value) is not int):
-            return None
+            return None,f"无法核对背包第 {i+1} 格的物品编号，已保留物品。"
         ids.append(item.template_id.value)
-    return tuple(ids)
+    return tuple(ids),None
+
+
+def _bag_mismatch(options):
+    # Show one actual ordered input, never a minimum, range or recipe.
+    sample=min((p.ids for p in options),key=lambda ids:(len(ids),ids))
+    text="、".join(f"ID {n} × {len(tuple(group))}" for n,group in groupby(sample))
+    return f"背包与此处已验证的单机交换不符。完整背包示例（从第 1 格起，每格一件）为 {text}。"
 
 
 @dataclass(frozen=True)
@@ -342,7 +354,7 @@ class Runtime:
     def clear(self):
         self._pending = self._session = None
 
-    def _quote(self,pack,key,session,visible,word):
+    def _confirmed_site(self,pack,key,session,visible):
         if (pack is not self._pack or pack.live_gate is not self._gate
                 or getattr(pack,"quest_runtime_enabled",False) is not True
                 or getattr(pack,"quest_exchange_transactions",None) is not self
@@ -365,18 +377,31 @@ class Runtime:
                 return None
         except (KeyError,TypeError,ValueError):
             return None
+        if (not isinstance(session,LocalRuntimeSessionState) or session.contract_id != CONTRACT
+                or session.world_profile != "recovered25"):
+            return None
         pos = session.player_position
         if (any(type(v) is not int for v in (pos.floor_id,pos.x,pos.y)) or pos.floor_id != site.floor
                 or max(abs(pos.x-site.x),abs(pos.y-site.y)) != 1):
             return None
-        ids = _actor_ids(session)
+        return site
+
+    def _eligible(self,pack,key,session,visible):
+        """Share the exact same checks with quotes, without touching a prompt."""
+        site=self._confirmed_site(pack,key,session,visible)
+        if site is None:
+            return (),None
+        words=self._words.get(key,{})
+        options=tuple(p for p in catalogue().values()
+                      if p.site.key==key and p.site==site and (not p.keyword or p.keyword in words))
+        if not options:
+            return (),None
+        ids,reason=_actor_input(session)
         if ids is None:
-            return None
-        if type(word) is not int or word<0 or (word and word not in self._words.get(key,{})):
-            return None
-        p = catalogue().get((key,ids,word))
-        if p is None or p.site != site:
-            return None
+            return (),reason
+        matches=tuple(p for p in options if p.ids==ids)
+        if not matches:
+            return (),_bag_mismatch(options)
         for i,n in enumerate(ids):
             want = self._views[n]
             actual = dict(session.player_state.inventory[InventorySlot(i)].view)
@@ -387,7 +412,26 @@ class Runtime:
             if (not all(type(actual.get(k)) is type(value) for k,value in want.items())
                     or not any(actual == dict(want,**{tag:True}) and actual.get(tag) is True
                                for tag in VIEW_KEYS)):
-                return None
+                return (),f"背包第 {i+1} 格未通过单件物品核对，已保留物品。"
+        return matches,None
+
+    def unavailable_reason(self,pack,key,session,visible) -> str | None:
+        """Return a player-facing reason only at a verified, adjacent site.
+
+        No reason means either a candidate exists (possibly requiring a
+        keyword) or no supported site is available. Only open() may issue
+        a quote. No original words, names or save contents enter this text.
+        """
+        return self._eligible(pack,key,session,visible)[1]
+
+    def _quote(self,pack,key,session,visible,word):
+        if type(word) is not int or word<0:
+            return None
+        options,_=self._eligible(pack,key,session,visible)
+        p=next((candidate for candidate in options if candidate.keyword==word),None)
+        if p is None:
+            return None
+        ids=p.ids
         names = tuple(self._views[n]["name"] for n in (*ids,*p.requested))
         outputs = tuple(json.dumps(dict(self._views[n],quest_exchange_reference_only=True),
                                    ensure_ascii=False,sort_keys=True,allow_nan=False) for n in p.requested)
