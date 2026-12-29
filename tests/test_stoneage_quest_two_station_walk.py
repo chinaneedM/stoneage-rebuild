@@ -237,3 +237,25 @@ class ThreeFiveGuardProbeTests(unittest.TestCase):
             self.guard.guard_probe(self.facade, self.pack, self.state)
         self.facade.move_one_cell.assert_not_called()
 
+class ThreeFiveNativeScreenTests(unittest.TestCase):
+    def test_derived_symbols_only_and_reference_counts(self):
+        from tools import stoneage_quest_station_three_five_native as native
+        funcs = [dict(va=100, symbol="_NPC_NPCEnemyInit", instructions=[
+            (100, "push 0x1234"), (101, "call 0x5678 <" + native.ENTRY + ">")]),
+            dict(va=200, symbol=native.ENTRY, instructions=[(200, "ret")]),
+            dict(va=300, symbol="_unrelated", instructions=[(300, "push 0x1234")])]
+        result = native.screen(funcs, {"time": [{"va": 0x1234}]})
+        self.assertEqual(result["enemy_functions"], 1)
+        self.assertTrue(result["numeric_entry_present"])
+        self.assertEqual(result["functions"][0]["literal_references"], {"time": 1})
+        self.assertEqual(result["functions"][0]["direct_targets"], {native.ENTRY: 1})
+        self.assertTrue(all("instructions" not in row for row in result["functions"]))
+        self.assertFalse(result["dynamic_path_verified"])
+
+    def test_missing_or_duplicate_symbol_is_not_native_behavior(self):
+        from tools import stoneage_quest_station_three_five_native as native
+        self.assertFalse(native.screen([], {})["numeric_entry_present"])
+        f = dict(va=100, symbol=native.ENTRY, instructions=[(100, "ret")])
+        with self.assertRaises(ValueError):
+            native.screen([f, f], {})
+
