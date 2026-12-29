@@ -149,12 +149,16 @@ def _view_identity(n, view):
 
 
 def _row_signature(row, site):
-    require(tuple(row["key"]) == site.key and row["role"] == "ExChangeMan"
+    require(tuple(row["key"]) == site.key and type(row["key"][1]) is int
+            and all(type(row[k]) is int for k in ("floor","x","y","graphic"))
+            and row["role"] == "ExChangeMan"
             and row["indexed"] is True
             and (row["floor"],row["x"],row["y"],row["graphic"]) == (site.floor,site.x,site.y,site.graphic),
             "different exchange NPC reference")
     sections = row["sections"]
-    require(type(sections) is list and len({r["number"] for r in sections}) == len(sections),
+    require(type(sections) is list and all(type(r["number"]) is int and type(r["source_line"]) is int
+                                          for r in sections)
+            and len({r["number"] for r in sections}) == len(sections),
             "ambiguous indexed exchange sections")
     # Only canonical metadata participates; don't retain private text in receipts.
     return (tuple(row["key"]),row["role"],row["floor"],row["x"],row["y"],row["graphic"],
@@ -262,6 +266,8 @@ def bind(pack,npc_dir,setup,itemset):
     verified,held,words = _private_bindings(pack,npc_dir)
     require(verified,"no eligible unique source exchange reference")
     runtime = Runtime(pack,verified,views,keywords=words)
+    from tools.stoneage_quest_mine_messages import bind as bind_notes
+    runtime.mine_notes = bind_notes(pack,npc_dir)
     pack.quest_exchange_transactions = runtime
     bound=sum(p.site.key in verified and (p.keyword==0 or p.keyword in words.get(p.site.key,{}))
               for p in catalogue().values())

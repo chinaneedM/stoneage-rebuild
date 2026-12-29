@@ -475,6 +475,52 @@ def verify_mine_desks(app, facade, pack, workspace):
                       save_reloads=checked, walked_routes=0)}, sort_keys=True))
 
 
+def inspect_mine_note(app, pack, state, key):
+    from tools.stoneage_quest_mine_message_desktop import show_note
+    from tools import stoneage_quest_mine_messages as notes
+    original = encode_local_runtime_session(state)
+    visits = []
+    def inspect(root, note, *, reference=None):
+        require(root is app.root and note is pack.quest_exchange_transactions.mine_notes[key].note
+                and (reference is not None)==(key==notes.WORKER), "different message window")
+        window, text = show_note(root,note,reference=reference)
+        try:
+            require(str(text.cget("state"))=="disabled" and text.get("1.0","end-1c")==note.text,
+                    "wrong or editable message")
+            if reference is not None:
+                with patch("tools.stoneage_character_npc_exchange_reference.show_exchange") as previous:
+                    reference()
+                    require(previous.call_count==1 and previous.call_args.args[0] is root
+                            and previous.call_args.args[1] is pack.exchanges[key],
+                            "missing original adjacent reference")
+            visits.append(key)
+        finally:
+            window.destroy()
+    with patch("tools.stoneage_quest_mine_message_desktop.show_note",side_effect=inspect), \
+            patch.object(pack.quest_exchange_transactions,"open",side_effect=AssertionError("unexpected trade")), \
+            patch.object(app.facade,"save_game",side_effect=AssertionError("unexpected write")):
+        require(_click(app,key,None,[])==(0,0,0) and visits==[key]
+                and app.session is state and not app.dirty and encode_local_runtime_session(state)==original,
+                "message visit missing or modified character")
+
+
+def verify_mine_notes(app, facade, pack, workspace):
+    """Two stationary click fixtures in the frozen and source applications."""
+    from tools import stoneage_quest_mine_messages as notes
+    _disposable_only(app,facade,workspace)
+    primary = facade.save_revision(SAVE_KEY)
+    bound = pack.quest_exchange_transactions.mine_notes
+    require(set(bound)=={notes.DESK,notes.WORKER}, "missing source notes")
+    for key,x,y in ((notes.DESK,15,15),(notes.WORKER,11,5)):
+        state = replace(facade.new_game(1),player_position=MapPosition(1212,x,y))
+        app.session, app.ready, app.dirty, app.pose_key = state, True, False, "e"
+        _show_site(app,pack,key,bound[key].actor.position)
+        inspect_mine_note(app,pack,state,key)
+    require(facade.save_revision(SAVE_KEY)==primary, "primary save changed by viewer")
+    print(json.dumps({"mine_note_fixtures":dict(views=2, replies=0, writes=0, walked_routes=0)},
+                     sort_keys=True))
+
+
 def run_joint(stack,pack,a,*,extra_check=None):
     import tkinter as tk
     workspace=TemporaryDirectory(prefix="stoneage-private-exchange-joint-")
@@ -504,6 +550,7 @@ def run_joint(stack,pack,a,*,extra_check=None):
             print(json.dumps({"ticket_steps": [r["steps"] for r in tickets["rows"] + tickets["crossings"]]},
                              sort_keys=True))
             verify_mine_desks(app,facade,pack,workspace)
+            verify_mine_notes(app,facade,pack,workspace)
             if extra_check is not None:
                 extra_check(app, facade, pack, workspace, a.npc)
             return accepted

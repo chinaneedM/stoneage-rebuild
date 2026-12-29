@@ -166,6 +166,9 @@ def _station_check(app, facade, pack, workspace, npc):
     print(json.dumps({"walked_ticket_pairs":pairs}, sort_keys=True), flush=True)
     shops = stoneage_quest_regional_shop_walk.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"regional_listing":shops}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_mine_message_walk
+    views = stoneage_quest_mine_message_walk.verify(app,facade,pack,workspace)
+    print(json.dumps({"mine_messages":views}, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":
