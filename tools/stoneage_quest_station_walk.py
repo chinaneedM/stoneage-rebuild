@@ -242,6 +242,7 @@ def _station_check(app, facade, pack, workspace, npc):
     print(json.dumps({"quiz_question_pool":question_pool}, sort_keys=True), flush=True)
     require(question_pool["summary"]["original_loader_verified"]
             and question_pool["summary"]["original_pool_verified"]
+            and question_pool["loader"]["exact_text_field_matches"]==question_pool["loader"]["total_text_fields"]==596
             and not question_pool["summary"]["original_question_sessions"],
             "original quiz question pool evidence incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
@@ -252,6 +253,13 @@ def _station_check(app, facade, pack, workspace, npc):
             and quiz_del["summary"]["exact_false_success_controls"]
             and not quiz_del["summary"]["actual_consumption"],
             "original quiz deletion evidence incomplete")
+    from tools import stoneage_quest_quiz_confirmation
+    quiz_confirm=stoneage_quest_quiz_confirmation.private_check(Path(npc).resolve().parent.parent,quiz_entry)
+    print(json.dumps({"quiz_confirmation":quiz_confirm}, sort_keys=True), flush=True)
+    require(quiz_confirm["summary"]["full_sequence_verified"]
+            and quiz_confirm["original_window_to_selector_verified"]
+            and not quiz_confirm["summary"]["actual_question_run"],
+            "original quiz confirmation selector evidence incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
