@@ -27,7 +27,7 @@ ROW_HASHES={
         "276a02b2adaa32de089499e11e5c19ac9905af03878090b5b0f304abbb48c277",
         "d48ae3280f4e45340b86861232ac85ca48e32ac0fedeb3e2bff0384a8f95b9eb",
         "d16e011579269fff402357256fd1a5289c3ae10627b7f8c42daed37b5efb88bf",
-        "6613b32f8143b1c1064322a57e8057eac643f85d4075883a24bfb7b378eedf1e9",
+        "6613b32f8143b1c1064322a57e8057eac43f85d4075883a24bfb7b378eedf1e9",
         "85a0158c908a550c4483fd20570f98fcf7deebd7ff44fc35ba8d0dc78abf85b1"),
     "enemy2.txt":(
         "e95d77e5091f9515e6f520b0b59e8e4ebb2e0cfe6314a83cf5f7fe94ac2f8f8d",
@@ -38,7 +38,7 @@ ROW_HASHES={
         "0dd6228fddfef2aecb5575c44182993b0983d598f847772628d46bfd5ab9396a",
         "e45bc1087618e28108bd4ecd60e8d8073f3dc534fd3fb219811bfcf55b4fa1c8",
         "fd4ebcb866ba17539a3ef40b4dc12d4c38275a45ea5f5c17353556324bc5a424",
-        "e6094c4806e2ab42feb26ae496a3c0d51914abfc3852a746918190646772904a")
+        "e6094c4806e2ab42feb26ae496a3c0d51914abfc3852a746918190646772904a"),
 }
 ITEM_HASH="31239fb9914a8d6ba410e86b5b777fc5c3e74dc21bf7f22306f3550b65504b62"
 ITEM_SHARD="item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-02-R1.json"
@@ -77,11 +77,13 @@ def variants(raw,name):
                              level_min=n[2],level_max=n[3],create_max=n[4],create_min=n[5],
                              item_slot=1,item_column=prefix+12,companion_column=prefix+22,
                              item_id=TICKET,companion_value=n[21]))
-    require(len(selected)==9 and len({r["variant"] for r in selected})==9
-            and [r["row_sha256"] for r in selected]==list(ROW_HASHES[name])
-            and Counter(num(f[prefix]) for _,f,_ in data
-                        if num(f[prefix]) in {r["variant"] for r in selected})==
-                Counter(r["variant"] for r in selected),"ambiguous variant identity")
+    require(len(selected)==9 and [r["row_sha256"] for r in selected]==list(ROW_HASHES[name]),
+            "different original ticket row hashes: "+name)
+    selected_ids=Counter(r["variant"] for r in selected)
+    all_ids=Counter(num(f[prefix]) for _,f,_ in data if num(f[prefix]) in selected_ids)
+    require(len(selected_ids)==9 and all_ids==selected_ids,
+            "ambiguous variant identity: "+name+" selected="+str(sorted(selected_ids.items()))
+            +" original="+str(sorted(all_ids.items())))
     return selected
 
 

@@ -5,3 +5,7 @@ Exact base 76833b74640d53dc12e8d5f8696421f2a6498102; #1519 merged after seven ch
 ## First source-bound correction
 
 [52546766813](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52546766813) stopped at item definition identity before variant/group/encounter join. The earlier O51 `row_sha256` literal is not the qualified complete-row-without-newline pin used by this runner. The exact existing dual-table derived index blob `b91bc8335db508998f4595144ce371979ea8c849` records both source A/B complete row SHA `31239fb9914a8d6ba410e86b5b777fc5c3e74dc21bf7f22306f3550b65504b62`, both image24314 and no changed columns. Bind index provenance, exact dual row digest and configured physical line2263; do not remove source checks or claim the older record false without its normalization audit. Combine current main #1520 and rerun.
+
+## Second candidate correction
+
+[52548750436](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52548750436) passed both complete original ticket definitions but stopped at the composite variant gate. Comparison with the accepted #1519 JSON receipt found one transcription error, enemy.txt physical line933 SHA `6613b32f8143b1c1064322a57e8057eac43f85d4075883a24bfb7b378eedf1e9` (the candidate inserted an extra `6`). Rebuild both complete hash tuples programmatically from the accepted receipt and split the independent hash and uniqueness assertions. Do not infer a duplicate ID from the earlier combined failure; preserve the original uniqueness gate and exact numeric diagnostics. Next original joint receipt required.
