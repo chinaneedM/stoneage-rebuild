@@ -255,9 +255,14 @@ class JournalTk(unittest.TestCase):
         from tools.stoneage_quest_exchange_guide import entries as guide_entries
         from tests.test_stoneage_quest_first_counter import combined_pack
         from tools.stoneage_map_world_start import player_state
+        from tools.stoneage_quest_exchange_runtime import CONTRACT
         pack = combined_pack()
-        session = replace(self.state, player_state=player_state(1, initial_stone=99), world_flags=frozenset())
+        # The courier-only sample has its own test contract and must stay out.
+        self.assertEqual(guide_entries(pack, self.state), ())
+        session = replace(self.state, contract_id=CONTRACT, player_state=player_state(1, initial_stone=99),
+                          world_flags=frozenset())
         guide = guide_entries(pack, session)
+        self.assertEqual(len(guide), 12)
         before = encode_local_runtime_session(session)
         view = JournalDialog(self.root, entries(pack, session), dirty=True, exchanges=guide)
         try:
