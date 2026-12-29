@@ -234,6 +234,12 @@ def _station_check(app, facade, pack, workspace, npc):
             and not quiz_entry["summary"]["actual_admission"]
             and not quiz_entry["summary"]["actual_warp"],
             "original quiz entry/threshold evidence incomplete")
+    from tools import stoneage_quest_quiz_confirmation
+    quiz_confirm=stoneage_quest_quiz_confirmation.private_check(Path(npc).resolve().parent.parent,quiz_entry)
+    print(json.dumps({"quiz_confirmation":quiz_confirm}, sort_keys=True), flush=True)
+    require(quiz_confirm["summary"]["full_sequence_verified"]
+            and not quiz_confirm["summary"]["actual_question_run"],
+            "original quiz confirmation selector evidence incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

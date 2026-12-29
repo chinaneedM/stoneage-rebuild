@@ -624,3 +624,32 @@ class QuizEntryThresholdEvidenceTests(unittest.TestCase):
         result=probe.measure(q.BORDER,-1,b"0,one",{})
         probe.invoke.assert_called_once_with(q.BORDER,0xffffffff,q.RAM+1024)
         self.assertEqual((result["status"],result["result"]),("returned",-1))
+
+
+class QuizConfirmationOrderTests(unittest.TestCase):
+    def test_negative_and_false_success_controls_are_separate(self):
+        from tools import stoneage_quest_quiz_confirmation as q
+        rows=[]
+        for path in q.PATHS:
+            item=2753 if "812" in path else 2752
+            for name,bag,alloc,delete,remove in q.cases(item):
+                match=[k for k,v in bag.items() if v==item]
+                valid=int(bool(match))
+                sequence=[["predicate_entry",item],["predicate_return",valid]]
+                status="before_window_send"
+                if valid:
+                    sequence.append(["allocation_stub",alloc])
+                    if alloc:
+                        sequence.append(["deletion_stub",delete])
+                        status="before_question_branch" if delete else "return"
+                if status!="return":
+                    sequence.append([status,0])
+                rows.append(dict(path=path,item=item,case=name,bag=sorted(bag.items()),
+                                 status=status,sequence=sequence,predicate_returns=[valid],
+                                 removed=[min(match)] if remove else []))
+        result=q.summary(rows)
+        self.assertTrue(result["full_sequence_verified"])
+        self.assertTrue(result["false_success_reaches_question_branch"])
+        self.assertFalse(result["actual_question_run"])
+        rows[0]["sequence"].insert(2,["allocation_stub",1])
+        self.assertFalse(q.summary(rows)["full_sequence_verified"])
