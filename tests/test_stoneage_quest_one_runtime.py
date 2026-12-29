@@ -432,3 +432,29 @@ class ThreeFiveEncounterEvidenceTests(unittest.TestCase):
         self.assertFalse(result["actual_network_send"])
         replies.pop()
         self.assertIsNone(encounter.summarize(rows,replies)["battle_entry_selection"])
+
+
+class SixRewardSourceTests(unittest.TestCase):
+    def test_reward_operands_bind_variant_not_template_id(self):
+        from tools import stoneage_quest_six_reward as reward
+        arg,ids=reward.operand(b"TYPE:ACCEPT|GetPet:90,91|EventEnd|GetPet:99")
+        self.assertEqual((arg,ids),(b"90,91",(90,91)))
+        active=b"a,b,c,90,17,0\na,b,c,91,18,0"
+        template=lambda n:b",".join([b"x"]*6+[str(n).encode()]+[b"0"]*49)
+        data=template(17)+b"\n"+template(18)
+        rows=reward.source_rows(active,data,ids)
+        self.assertEqual([(x["enemy_id"],x["template_id"]) for x in rows],[(90,17),(91,18)])
+        with self.assertRaises(ValueError):
+            reward.source_rows(active+b"\na,b,c,90,19,0",data,ids)
+        with self.assertRaises(ValueError):
+            reward.operand(b"GetPet:90|GetPet:91|EventEnd")
+
+    def test_incomplete_service_cannot_claim_real_pet(self):
+        from tools import stoneage_quest_six_reward as reward
+        rows={label:dict(status="unmeasured_external_boundary",result=None,roster=[],
+                         factory_requests=[]) for label,*_ in reward.case_matrix((90,),0)}
+        result=reward.summarize(rows)
+        self.assertFalse(result["all_cases_returned"])
+        self.assertFalse(result["synthetic_empty_success"])
+        self.assertFalse(result["actual_quest_completed"])
+        self.assertFalse(result["real_pet_created"])
