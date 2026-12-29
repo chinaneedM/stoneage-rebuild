@@ -15,13 +15,11 @@ from unittest.mock import patch
 from tools import stoneage_quest_courier_grant as grant
 from tools import stoneage_quest_courier_reference as reference
 from tools import stoneage_quest_courier_runtime as runtime
-from tools import stoneage_quest_request_access as access
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore as Store
 from tools.stoneage_local_runtime_core import (
     LocalRuntimeSessionState, decode_local_runtime_session as decode,
     encode_local_runtime_session as encode,
 )
-from tools.stoneage_quest_exchange_sites import _load
 from tools.stoneage_singleplayer_domain import (
     InventoryItem, InventorySlot, ItemTemplateId, MapPosition, PersistentPlayerState, PlayerState,
 )
@@ -30,6 +28,13 @@ ROUTES = ((1011, 2622, 2011), (2011, 2623, 1011), (3011, 2624, 4011), (4011, 262
 KEY = "courier-test"
 INDEX = grant.ROOT / reference.INDEX
 require = grant.require
+
+
+def parcel_fixture(item):
+    """Synthetic label with the same bounded fields as an issued unit."""
+    digest, image = runtime.PARCEL_ROWS[item]
+    return dict(name=f"fixture-{item}", image_alias=image, raw_type=16, raw_level=0,
+                source_row_sha256=digest, courier_reference_only=True)
 
 
 def bind_fixture(root=None):
@@ -41,8 +46,10 @@ def bind_fixture(root=None):
                            rows=list(recipients.values()), warps={})
     if root is None:
         pack.quest_references = recipients
-        pack.quest_grants = {k: dict(row, item_view={"fixture": True}) for k, row in senders.items()}
+        pack.quest_grants = {k: dict(row, item_view=parcel_fixture(row["item"])) for k, row in senders.items()}
     else:
+        from tools import stoneage_quest_request_access as access
+        from tools.stoneage_quest_exchange_sites import _load
         data = Path(root) / "data"
         segments = _load(access.WARP, access.WARP_PIN)["source_control_segments"]
         for key, row in actors.items():

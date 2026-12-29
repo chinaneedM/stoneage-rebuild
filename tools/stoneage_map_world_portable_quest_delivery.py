@@ -1,0 +1,185 @@
+"""Compare the tested Windows release to the original code-only build.
+
+Take --snapshot before any source recovery. Only the seven public receipts
+and three validated installer inputs may appear between build and delivery.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+
+from tools.stoneage_map_world_owner_migrate import inventory
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EXE = "StoneAgeMap.exe"
+PUBLIC = "public-metadata-manifest.json"
+README = "QUEST-README-zh.txt"
+MANIFEST = "quest-owner-delivery-manifest.json"
+ARCHIVES = ("NPC-derived-inputs.zip", "NPC-full-visual-derived-inputs.zip",
+            "NPC-reference-derived-inputs.zip")
+LAUNCHERS = {
+    "ImportResources.cmd": "--import-owner-resources",
+    "InstallNPCComplete.cmd": "--install-npc-complete",
+    "StartQuestCombined.cmd": "--start-quest-combined",
+}
+BASE = {EXE, PUBLIC, "_internal", *LAUNCHERS, "VerifyMaps.cmd", "VerifyExpandedMaps.cmd",
+        "StartExpanded.cmd", "ObserveMaps.cmd", "InstallExpansion.cmd", "InstallFullMaps.cmd",
+        "InstallNPC.cmd", "StartNPC.cmd", "InstallNPCFullVisuals.cmd",
+        "InstallNPCReferenceMaterials.cmd", "StartNPCFull.cmd"}
+PRIVATE_DIRS = {"runtime", "assets", "expansion", "observations", "npc-extension",
+                "npc-reference-full", "npc-reference-materials", "saves"}
+PRIVATE_FILES = {"setup.cf", "itemset.txt", "petskill.txt", "mapset.txt", "mapwarp.txt",
+                 "enemy.txt", "enemy2.txt", "enemybase.txt", "enemybase2.txt"}
+GUIDE = """石器时代｜Windows 组合任务参考版
+
+首次使用
+1. 将程序完整解压到独立的新目录，保留 _internal 和三份 NPC 安装用 ZIP。请勿覆盖旧版。
+2. 运行 ImportResources.cmd，选择已有 1067 地图资源的旧程序目录。需包含 runtime、assets 和 expansion。缺少资源时先按地图包说明完成安装。
+3. 确认电脑已安装 7-Zip，运行 InstallNPCComplete.cmd。即使旧版已安装完整 NPC，也需要在新版目录重建完整参考资源。若安装失败，请保留旧目录，检查原始资源和 7-Zip 后再试。
+4. 双击 StartQuestCombined.cmd。核验完成后，窗口标题会显示「任务交换隔离候选」。首次进入请选择「新游戏」。
+
+任务与存档
+本入口包含四村送信和满足特定条件的物品交换。走到人物邻格，点击交换人物，按提示核实物品并两次确认。未满足条件时可能只显示参考资料。
+操作完成后点击「存档」，看到「已存档」再退出。下次从同一入口选择「继续游戏」。
+组合任务存档位于 %LOCALAPPDATA%\\StoneAgeWorld\\quest-combined-reference-1067-r1。程序不迁移旧版地图、NPC 或送信存档。
+
+本包只含程序和派生资料。55 个交换输入已用指定角色、背包和位置测试，尚未证明新角色能自然取得全部物品、走通所有路线。战斗未启用。
+"""
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def _encode(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _read(path):
+    def distinct(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), "duplicate JSON fields")
+        return result
+    return json.loads(path.read_bytes(), object_pairs_hook=distinct)
+
+
+def _scan(out, expected):
+    try:
+        rows = inventory(out)  # Includes directories, rejects links and Windows reparse points.
+    except (ValueError, OSError):
+        raise ValueError("unsafe or unreadable package entry") from None
+    require({key for key in rows if "/" not in key} == expected, "unexpected package root")
+    require(rows["_internal"] is None and all(rows[key] is not None for key in expected-{"_internal"}),
+            "incorrect package entry type")
+    for key, record in rows.items():
+        if not key.startswith("_internal/"):
+            continue
+        name = key.rsplit("/", 1)[-1].casefold()
+        if record is None:
+            require(name not in PRIVATE_DIRS, "private resource directory in package")
+        else:
+            require(name not in PRIVATE_FILES and not name.endswith((".save.json", ".sav", ".bin",
+                    ".rar", ".sap", ".create", ".ls2map", ".exe", ".7z"))
+                    and (not name.endswith(".zip") or key == "_internal/base_library.zip"),
+                    "private resource in package")
+    return {name: list(row) if row is not None else None for name, row in rows.items()}
+
+
+def _check_build(out, rows):
+    require(rows[EXE][0] > 0, "empty Windows executable")
+    for name, flag in LAUNCHERS.items():
+        pause = "pause" if name == "InstallNPCComplete.cmd" else 'if not "%RESULT%"=="0" pause'
+        lines = ["@echo off", f'"%~dp0StoneAgeMap.exe" {flag}', 'set "RESULT=%ERRORLEVEL%"', pause,
+                 "exit /b %RESULT%", ""]
+        require((out/name).read_bytes() == "\r\n".join(lines).encode("ascii"), "launcher drift: " + name)
+    # The builder has already compared these public files to the exact Git checkout.
+    metadata = {name.removeprefix("_internal/"): dict(bytes=row[0], sha256=row[1])
+                for name, row in rows.items() if row and name.startswith(("_internal/game/", "_internal/research/"))}
+    require(metadata and _encode(metadata) == _encode(_read(out/PUBLIC)), "packaged public metadata mismatch")
+    from tools.stoneage_quest_portable_metadata import metadata_manifest
+    metadata_manifest(out/"_internal")
+
+
+def _check_archives(out):
+    from tools.stoneage_map_world_portable_npc import report_input as legacy
+    from tools.stoneage_map_world_npc_full_visual_provision import report_input as full
+    from tools.stoneage_map_world_npc_reference_materials import report_input as reference
+    a, b, _ = [read(out/name) for read, name in zip((legacy, full, reference), ARCHIVES, strict=True)]
+    require(all(a[k] == b[k] for k in a.keys() & b.keys()), "installer inputs disagree")
+
+
+def _receipts():
+    from tools.stoneage_map_world_portable_quest_joint_ci import LINUX_RECEIPT
+    from tools.stoneage_quest_portable_metadata import source_preflight
+    return {
+        "quest-metadata-frozen-receipt.json": dict(source_preflight(), frozen=True, combined_save_isolated=True),
+        "quest-private-joint-frozen-receipt.json": dict(
+            cases=55, sections=14, keyword_cases=6, settled_sections=14, settled_sites=12,
+            settled_keyword_cases=6, results={"settled_and_reloaded": 55}, receipt_sha256=LINUX_RECEIPT,
+            binding=dict(bound_sites=12, held_sites=0, bound_cases=55, keyword_cases_bound=6, keyword_cases_held=0),
+            frozen_windows=True, same_linux_receipt=True, private_sources_loaded=True,
+            owner_natural_play_verified=False, user_save_modified=False, raw_assets_published=False),
+        "frozen-receipt.json": dict(frozen=True, actual_tk=True, background_metadata_verified=True, pillow=True,
+            public_map_pins=955, public_source_ready_floors=691, bundle_layout_verified=True,
+            private_pixels_loaded=False, original_client_executed=False),
+        "expansion-frozen-receipt.json": dict(frozen=True, metadata_files=32, metadata_bytes=33014001,
+            candidate_DAT=176, candidate_LS2MAP=65, fixed_expansion_paths=True, connected_metadata_files=3,
+            qualified_ingress_records=2, admission_metadata_files=8, admission_metadata_bytes=146752,
+            preserved_corridor_records=42, private_pixels_loaded=False, actual_expanded_gui=False),
+        "observation-frozen-receipt.json": dict(frozen=True, observation_metadata_files=4,
+            source_map_tokens=10, residual_map_tokens=226, residual_exact_names=56, explicit_147_variants=2,
+            fixed_owner_paths=True, reference_camera_fixture=True, private_pixels_loaded=False,
+            actual_observation_gui=False),
+        "migration-frozen-receipt.json": dict(frozen=True, migration_cli=True, copy_sha256_verified=True,
+            expansion_paths_verified=True, save_excluded=True, overwrite_rejected=True, private_resources_loaded=False),
+        "provision-frozen-receipt.json": dict(generation_metadata_files=5, first_layouts=174, residual_layouts=69,
+            late_aliases=2524, client_dat_tokens=995, original_inputs_loaded=False),
+    }
+
+
+def snapshot(out, baseline):
+    rows = _scan(out, BASE)
+    _check_build(out, rows)
+    with baseline.open("x", encoding="utf-8") as stream:
+        stream.write(_encode(rows))
+
+
+def deliver(out, baseline):
+    receipts = _receipts()
+    additions = {*ARCHIVES, *receipts}
+    rows = _scan(out, BASE | additions)
+    require({k: v for k, v in rows.items() if k not in additions} == _read(baseline),
+            "code-only build changed after snapshot")
+    for name, expected in receipts.items():
+        require(_encode(_read(out/name)) == _encode(expected), "receipt mismatch: " + name)
+    _check_archives(out)
+    with (out/README).open("x", encoding="utf-8-sig", newline="\r\n") as stream:
+        stream.write(GUIDE)
+    final = _scan(out, BASE | additions | {README})
+    require({k: v for k, v in final.items() if k != README} == rows, "package changed during verification")
+    info = dict(schema="stoneage.quest.combined.windows.delivery.r1", code_and_derived_only=True,
+                exchange_reloaded=55, linux_receipt_sha256=receipts["quest-private-joint-frozen-receipt.json"]["receipt_sha256"],
+                user_pc_verified=False, natural_acquisition_verified=False, raw_assets_published=False,
+                user_save_modified=False, exe_sha256=final[EXE][1], excluded_manifest=MANIFEST)
+    files = {k: v for k, v in final.items() if v is not None}
+    with (out/MANIFEST).open("x", encoding="utf-8") as stream:
+        stream.write(_encode(dict(info, files=files)))
+    return info
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", action="store_true")
+    args = parser.parse_args()
+    out = ROOT/"dist/StoneAgeMap"
+    baseline = Path(os.environ["RUNNER_TEMP"])/"quest-code-only-build.json"
+    if args.snapshot:
+        snapshot(out, baseline)
+    else:
+        print(_encode(deliver(out, baseline)))
+
+
+if __name__ == "__main__":
+    main()

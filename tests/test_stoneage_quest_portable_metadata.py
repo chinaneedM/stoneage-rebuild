@@ -1,0 +1,123 @@
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from tools import stoneage_quest_portable_metadata as meta
+
+
+class QuestPortableMetadata(unittest.TestCase):
+    def test_exact_package_metadata(self):
+        rows=meta.metadata_manifest()
+        self.assertEqual(len(rows),42)
+        self.assertEqual(sum(r["bytes"] for r in rows.values()),6994867)
+        self.assertTrue(all(k.startswith("research/recovered/") and Path(k).suffix in (".json",".txt") for k in rows))
+
+    def test_fresh_process_uses_only_allowlisted_recovered_metadata(self):
+        script="""import sys,os,json
+from pathlib import Path
+from tools import stoneage_quest_portable_metadata as m
+root=(m.ROOT/m.REC).resolve()
+allowed={(m.ROOT/p).resolve() for p in m.metadata_pins()}
+def guard(event,args):
+    if event=='open' and isinstance(args[0],(str,bytes)):
+        p=Path(os.fsdecode(args[0])).resolve()
+        if p.is_relative_to(root) and p not in allowed:
+            raise ValueError('unlisted derived quest metadata: '+p.name)
+sys.addaudithook(guard)
+print(json.dumps(m.source_preflight(),sort_keys=True))
+"""
+        out=subprocess.check_output([sys.executable,"-c",script],cwd=meta.ROOT,text=True)
+        result=json.loads(out)
+        self.assertEqual(result["exchange_cases"],55)
+        self.assertEqual(result["exchange_sections"],14)
+        self.assertEqual(result["exchange_sites"],12)
+        self.assertEqual(result["keyword_cases"],6)
+        self.assertEqual(result["courier_stages"],12)
+        self.assertFalse(result["private_resources_loaded"])
+
+    def test_missing_metadata_fails_closed(self):
+        with TemporaryDirectory() as tmp:
+            with self.assertRaises((OSError,ValueError)):
+                meta.metadata_files(tmp)
+
+    def test_fixed_owner_entry_and_no_legacy_save(self):
+        base=["--bundle","fixture","--expansion-1067","--npc-live-reference","--npc-fixed-reference",
+              "--npc-shop-itemset","item","--npc-shop-catalogue","catalogue","--npc-enemy-data","enemy"]
+        with patch.object(meta,"source_preflight",return_value={}), \
+                patch("tools.stoneage_map_world_npc_reference_materials.full_start_args",return_value=base):
+            args=meta.owner_start_args("fixture")
+            self.assertEqual(args[:len(base)],base)
+            self.assertEqual(args[-4:],["--quest-reference",str(meta.ROOT/meta.REC/meta.INDEX),
+                                       "--quest-runtime","--quest-exchange-runtime"])
+            self.assertNotIn("--saves",args)
+        self.assertTrue(meta.isolated_save_selftest())
+
+    def test_portable_and_quest_checks_dispatch_independently(self):
+        from tools import stoneage_map_world_portable_entry as entry
+        with patch.object(entry, "frozen_selftest") as original, \
+                patch.object(meta, "frozen_selftest") as quest:
+            for option, target, other in (
+                ("--portable-selftest", original, quest),
+                ("--quest-metadata-selftest", quest, original),
+            ):
+                with self.subTest(option=option), patch.object(sys, "argv", ["exe", option, "out file.json"]):
+                    self.assertEqual(entry.main(), 0)
+                    target.assert_called_once_with("out file.json")
+                    other.assert_not_called()
+                    target.reset_mock()
+                for args in ([], ["one", "two"]):
+                    with patch.object(sys, "argv", ["exe", option, *args]), self.assertRaises(ValueError):
+                        entry.main()
+                    target.assert_not_called()
+                    other.assert_not_called()
+
+    def test_combined_entry_cannot_append_player_flags_or_select_existing_saves(self):
+        from tools import stoneage_map_world_portable_entry as entry
+        root = Path("fixture folder")
+        args = ["--bundle", str(root), "--expansion-1067", "--quest-runtime", "--quest-exchange-runtime"]
+        with patch.object(entry, "default_bundle", return_value=root), \
+                patch.object(meta, "owner_start_args", return_value=args) as fixed, \
+                patch.object(entry, "launch", return_value=0) as launch:
+            for extra in (["--saves", "old"], ["--bundle", "other"], ["--help"]):
+                with patch.object(sys, "argv", ["exe", "--start-quest-combined", *extra]), self.assertRaises(ValueError):
+                    entry.main()
+            fixed.assert_not_called()
+            launch.assert_not_called()
+            with patch.object(sys, "argv", ["exe", "--start-quest-combined"]):
+                self.assertEqual(entry.main(), 0)
+                self.assertEqual(sys.argv, ["exe", *args])
+            fixed.assert_called_once_with(root)
+            launch.assert_called_once_with()
+
+    def test_real_owner_argument_builders_preserve_full_mode(self):
+        # Stub only resource verification. Both production argument builders
+        # run against an owner path containing non-ASCII text and spaces.
+        from tools import stoneage_map_world_npc_reference_materials as ref
+        from tools import stoneage_map_world_portable_npc as npc
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "测试 项目"
+            root.mkdir()
+            extension = {name:root/name for name in (
+                "npc_visual_pack", "npc_shop_itemset", "npc_shop_catalogue", "npc_enemy_data")}
+            with patch.object(npc, "resolve_bundle"), patch.object(npc, "resolve_expansion_bundle"), \
+                    patch.object(npc, "extension_paths", return_value=extension), \
+                    patch.object(ref, "extension_paths", return_value=extension), \
+                    patch.object(ref, "validate_full", return_value=root/"full.zip"), \
+                    patch.object(ref, "validate", return_value=root/ref.DIRECTORY), \
+                    patch.object(meta, "source_preflight"):
+                base = ref.full_start_args(root)
+                actual = meta.owner_start_args(root)
+            self.assertEqual(actual[:-4], base)
+            self.assertEqual(actual[-4:], ["--quest-reference", str(meta.ROOT/meta.REC/meta.INDEX),
+                                          "--quest-runtime", "--quest-exchange-runtime"])
+            self.assertNotIn("--saves", actual)
+            for flag in ("--npc-raw8-client", "--npc-raw8-spr-index", "--npc-raw8-spr",
+                         "--npc-static-direction-report", "--npc-random-reference-report",
+                         "--npc-live-reference", "--npc-fixed-reference", "--npc-visual-pack"):
+                self.assertEqual(actual.count(flag), 1)
+            self.assertEqual(actual[actual.index("--npc-visual-pack")+1], str(root/"full.zip"))
+            self.assertEqual(actual[actual.index("--bundle")+1], str(root))

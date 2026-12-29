@@ -151,9 +151,11 @@ class CourierRoundtripTests(unittest.TestCase):
                 s = lab.start(dest, 1, level, 100)
                 entry = lab.offer(self.pack, dest, s)
                 self.assertEqual(entry.stage, stage)
+                item = entry.required_item
+                view = lab.parcel_fixture(item) if stage == 4 else dict(source_row_sha256=runtime.LATER_ITEM_ROWS[item])
                 for i in (14, 2):
                     slot = InventorySlot(i)
-                    s.player_state.inventory[slot] = InventoryItem(slot, ItemTemplateId(entry.required_item), {})
+                    s.player_state.inventory[slot] = InventoryItem(slot, ItemTemplateId(item), dict(view))
                 accepted = lab.attempt(runtime.accept, self.pack, s, lab.offer(self.pack, dest, s), "accepted")
                 done = lab.attempt(runtime.submit, self.pack, accepted, lab.offer(self.pack, dest, accepted), "completed")
                 self.assertEqual({k.value for k in done.player_state.inventory}, {1, 14})

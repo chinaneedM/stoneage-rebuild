@@ -11,6 +11,7 @@ from tools.stoneage_map_world_observation_metadata import observation_metadata
 from tools.stoneage_map_world_owner_provision import generation_metadata
 from tools.stoneage_map_world_portable_npc import metadata_files as npc_metadata_files
 from tools.stoneage_map_world_npc_full_desktop import metadata_files as full_npc_metadata_files
+from tools.stoneage_quest_portable_metadata import metadata_files as quest_metadata_files
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
@@ -41,7 +42,7 @@ def main():
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
     expansion=desktop_runtime_metadata(ROOT)
-    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|npc_metadata_files()|full_npc_metadata_files()|{MANIFEST}):
+    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|npc_metadata_files()|full_npc_metadata_files()|quest_metadata_files(ROOT)|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)
@@ -70,6 +71,7 @@ def main():
     (out/"InstallNPCReferenceMaterials.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc-reference-materials\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
     (out/"StartNPCFull.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --start-npc-full\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     (out/"InstallNPCComplete.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --install-npc-complete\r\nset "RESULT=%ERRORLEVEL%"\r\npause\r\nexit /b %RESULT%\r\n')
+    (out/"StartQuestCombined.cmd").write_bytes(b'@echo off\r\n"%~dp0StoneAgeMap.exe" --start-quest-combined\r\nset "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     assert (out/"StoneAgeMap.exe").is_file()
     assert not (out/"assets").exists() and not (out/"runtime").exists() and not (out/"expansion").exists()
 

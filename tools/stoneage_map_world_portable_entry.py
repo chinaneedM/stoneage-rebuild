@@ -203,6 +203,23 @@ def main():
         if len(sys.argv)!=3:raise ValueError("receipt path required")
         from tools.stoneage_map_world_npc_full_desktop import frozen_selftest as check
         check(sys.argv[2]);return 0
+    if sys.argv[1:2]==["--quest-metadata-selftest"]:
+        if len(sys.argv)!=3:raise ValueError("receipt path required")
+        from tools.stoneage_quest_portable_metadata import frozen_selftest as quest_check
+        quest_check(sys.argv[2]);return 0
+    if sys.argv[1:2]==["--quest-private-joint-selftest"]:
+        if not getattr(sys,"frozen",False):raise ValueError("frozen application required")
+        from tools.stoneage_quest_exchange_joint_smoke import main as quest_joint
+        from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding
+        del sys.argv[1]
+        with portable_png_encoding():
+            quest_joint()
+        return 0
+    if sys.argv[1:2]==["--start-quest-combined"]:
+        if len(sys.argv)!=2:raise ValueError("fixed owner-local quest entry")
+        from tools.stoneage_quest_portable_metadata import owner_start_args
+        sys.argv[1:]=owner_start_args(default_bundle())
+        return launch()
     if sys.argv[1:2]==["--start-npc-full"]:
         if len(sys.argv)!=2:raise ValueError("fixed owner-local entry")
         from tools.stoneage_map_world_npc_reference_materials import full_start_args

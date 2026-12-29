@@ -83,7 +83,15 @@ def run_joint(stack,pack,a):
                     state=replace(base.player_state,character=PlayerState(f),inventory={},pets={},default_pet_slot=None,equipment={})
                     if "source_required_ITEM" in stage:
                         iid=stage["source_required_ITEM"];require(iid in items,"original item missing")
-                        slot=InventorySlot(2);state.inventory[slot]=InventoryItem(slot,ItemTemplateId(iid),{"source_row_sha256":sha256(items[iid][2]).hexdigest(),"fixture":True})
+                        digest=sha256(items[iid][2]).hexdigest()
+                        if stage["talkevent"]==4:
+                            issuer,=[v for v in pack.quest_grants.values() if v["item"]==iid]
+                            view=dict(issuer["item_view"])
+                            require(view["source_row_sha256"]==digest,"different source grant view")
+                        else:
+                            require(stage["talkevent"]==5,"different courier item stage")
+                            view=dict(source_row_sha256=digest)
+                        slot=InventorySlot(2);state.inventory[slot]=InventoryItem(slot,ItemTemplateId(iid),view)
                     else:
                         pid=int(stage["source_required_PET_literal"].split("-")[1]);slot=PetSlot(4)
                         state.pets[slot]=PetActor(slot,EnemyVariantId(pets[pid]),PetTemplateId(pid),None,{"level":1},())
@@ -107,6 +115,23 @@ def run_joint(stack,pack,a):
                     app.session=restored;app.npc_visible_keys=set()
                     click();require(app.session is restored and not app.dirty,"invisible refusal");totals["stale_denied"]+=1
                     app.npc_visible_keys={key}
+                    if "source_required_ITEM" in stage:
+                        # The same template number with extra state must not
+                        # erase a stack or fall through to a later valid copy.
+                        held=restored.player_state.inventory[slot]
+                        later=InventorySlot(3)
+                        inventory={slot:replace(held,view=dict(held.view,quantity=5)),
+                                   later:replace(held,slot=later)}
+                        invalid=replace(restored,player_state=replace(restored.player_state,inventory=inventory))
+                        app.session=invalid
+                        require(quote(pack,key,invalid,{key}).status=="invalid_item","invalid slot was eligible")
+                        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True) as ask, \
+                                patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as info:
+                            app._open_quest_courier_reference(key)
+                        require(not ask.called and info.call_count==1 and app.session is invalid and not app.dirty
+                                and invalid.player_state.inventory[slot].view["quantity"]==5
+                                and facade.save_revision(SAVE_KEY)==app.revision,"invalid slot changed progress")
+                        app.session=restored
                     click(False);require(app.session is restored and not app.dirty,"cancelled submit");totals["cancelled"]+=1
                     click();done=app.session
                     require(done is not restored and app.dirty and done.player_state.character.fields["gold"]==100+stage["AddGold_literal"]

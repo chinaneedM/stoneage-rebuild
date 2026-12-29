@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/map-world-portable-windows.yml'
       - 'tools/stoneage_map_world_portable_*.py'
+      - 'tools/stoneage_quest_portable_metadata.py'
+      - 'tests/test_stoneage_quest_portable_metadata.py'
+      - 'tests/test_stoneage_quest_portable_delivery.py'
       - 'tools/stoneage_map_world_owner_provision.py'
       - 'tools/stoneage_map_world_full_provision.py'
       - 'tools/stoneage_map_world_owner_encount.py'
@@ -77,8 +80,25 @@ jobs:
         run: python -m unittest tests.test_stoneage_map_world_full_provision tests.test_stoneage_map_world_base_gap_reprovision
       - name: Verify NPC increment input and metadata contract
         run: python -m unittest tests.test_stoneage_map_world_portable_npc
+      - name: Verify fixed quest metadata and isolated owner launch
+        run: python -m unittest tests.test_stoneage_quest_portable_metadata tests.test_stoneage_quest_portable_delivery
       - name: Build exact code-only portable map application
         run: python -m tools.stoneage_map_world_portable_build
+      - name: Record the code-only build before any quest source access
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        run: python -m tools.stoneage_map_world_portable_quest_delivery --snapshot
+      - name: Verify actual frozen quest metadata and combined save directory
+        shell: pwsh
+        run: |
+          $receipt=Join-Path $env:RUNNER_TEMP "quest-metadata-frozen-receipt.json"
+          $exe=(Resolve-Path "dist/StoneAgeMap/StoneAgeMap.exe").Path
+          $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--quest-metadata-selftest", ('"'+$receipt+'"') -PassThru -Wait
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['frozen'] and r['combined_save_isolated'] and r['metadata_files']==42 and r['metadata_bytes']==6994867 and r['exchange_cases']==55 and r['exchange_sites']==12 and r['keyword_cases']==6 and r['courier_stages']==12 and not r['private_resources_loaded'] and not r['gameplay_verified']" $receipt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content $receipt
+          if (-not (Test-Path "dist/StoneAgeMap/StartQuestCombined.cmd")) { exit 1 }
+          Copy-Item $receipt "dist/StoneAgeMap/quest-metadata-frozen-receipt.json"
       - name: Actual frozen Windows Tk, Pillow, metadata and layout selftest
         shell: pwsh
         run: |
@@ -302,6 +322,33 @@ jobs:
         if: github.event_name == 'pull_request' && github.head_ref == 'agent/npc-full-frozen-joint-runtime-20261225'
         with:
           name: stoneage-npc-full-owner-windows-code
+          path: dist/StoneAgeMap/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        with:
+          name: npc-complete-reference-derived-inputs
+          run-id: 51743747466
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/quest-joint-derived
+      - name: Actual frozen Windows private quest exchange replay
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        run: python -m tools.stoneage_map_world_portable_quest_joint_ci
+      - name: Reuse only accepted derived owner installer inputs
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        shell: pwsh
+        run: |
+          Copy-Item "$env:RUNNER_TEMP/quest-joint-derived/NPC-derived-inputs.zip" "dist/StoneAgeMap/"
+          Copy-Item "$env:RUNNER_TEMP/quest-joint-derived/NPC-full-visual-derived-inputs.zip" "dist/StoneAgeMap/"
+          Copy-Item "$env:RUNNER_TEMP/quest-joint-derived/NPC-reference-derived-inputs.zip" "dist/StoneAgeMap/"
+      - name: Compare the tested build, verify all receipts and seal the derived-only package
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        run: python -m tools.stoneage_map_world_portable_quest_delivery
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        with:
+          name: stoneage-quest-combined-windows-code
           path: dist/StoneAgeMap/
           if-no-files-found: error
           retention-days: 30
