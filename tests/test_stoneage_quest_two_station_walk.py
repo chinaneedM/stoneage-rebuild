@@ -515,3 +515,49 @@ class SevenEightCarriedTrialTests(unittest.TestCase):
         self.assertEqual(state.player_state.inventory[InventorySlot(3)].template_id.value,1206)
         broken=replace(state,world_flags=state.world_flags|{"foreign"})
         self.assertIsNone(t.stage(binding,view,views,broken))
+
+
+class SeventeenConfirmationBoundaryTests(unittest.TestCase):
+    def test_material_loss_recheck_is_not_actual_warp(self):
+        from tools import stoneage_quest_seventeen_gate_callback as g
+        from tools import stoneage_quest_seventeen_predicate as p
+        rows=[];selectors=[];confirm=[]
+        for label,bag,want in p.cases():
+            items=[[s,v] for s,v in sorted(bag.items())]
+            rows.append(dict(case=label,result=want,items=items,slots=[5],item_reads=[5]))
+            selectors.append(dict(case=label,passed=want,slots=[5],item_reads=[5],
+                window=[0,12 if want else 1,271],minus_test=not want,
+                fields=["free","freemsg"] if want else ["free","paymsg","money"],
+                work=[[29,96,1],[29,89,-1],[29,87,2]] if want else [[29,96,0]]))
+            confirm.append(dict(case=label,choice=4,checks=[[g.PASS,want]],items=items,
+                slots=[5],item_reads=[5],actor_reads=[],work_writes=[[29,96,want],[29,96,0]],
+                boundary="_MAP_IsValidCoordinate",requested=list(g.DEST),literal_point=list(g.DEST),
+                events=1,point_checks=1,hits=["FREE","WARP"],delitem_queried=True))
+        cancel=dict(choice=8,boundary="RETURN",events=0,point_checks=0,field_queries=0,
+                    work_writes=[[29,87,-1]])
+        pred=dict(summary=dict(conjunction_verified=True),source=list(g.SITE),target=list(g.DEST),rows=rows)
+        result=g.summarize(selectors,cancel,confirm,pred)
+        self.assertEqual(len(result["failed_predicate_coordinate_requests"]),10)
+        self.assertFalse(result["actual_transfer_executed"])
+        confirm[0]["checks"]=[[g.PASS,1]]
+        with self.assertRaises(ValueError):
+            g.summarize(selectors,cancel,confirm,pred)
+
+
+class CarriedRequestFrontierTests(unittest.TestCase):
+    def test_source_terms_keep_negative_flags_and_order(self):
+        from tools import stoneage_quest_station_carried_frontier as f
+        self.assertEqual(f.source_terms("LV>0&ENDEV=7&ITEM=1206*2,NOWEV!=8"),
+                         [[1,2,"ENDEV","=",7,None],[1,3,"ITEM","=",1206,2],[2,1,"NOWEV","!=",8,None]])
+        with self.assertRaises(ValueError):
+            f.source_terms("ENDEV=unreviewed")
+
+    def test_opening_does_not_establish_accepted_task(self):
+        from tools import stoneage_quest_station_carried_frontier as f
+        expected=f.carried.expected(5)
+        block=dict(raw_type="REQUEST",event_number=17,source_End_found=True)
+        row=dict(status="return",effects=[],post=expected,wallet_changed=False,header=[0,12,234])
+        self.assertEqual(f.classify(row,block,expected),"new_request_window")
+        self.assertEqual(f.classify(row,dict(block,event_number=8),expected),"existing_task")
+        self.assertEqual(f.classify(dict(row,effects=[["take",17]]),block,expected),"effectful_opening_held")
+        self.assertEqual(f.classify(dict(row,status="unmeasured_original_boundary"),block,expected),"unmeasured")
