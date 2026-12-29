@@ -234,6 +234,14 @@ def _station_check(app, facade, pack, workspace, npc):
             and not quiz_entry["summary"]["actual_admission"]
             and not quiz_entry["summary"]["actual_warp"],
             "original quiz entry/threshold evidence incomplete")
+    from tools import stoneage_quest_quiz_entry_deletion
+    quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
+    print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
+    require(quiz_del["summary"]["all_helpers_returned"]
+            and quiz_del["summary"]["exact_single_copy_delta"]
+            and quiz_del["summary"]["exact_false_success_controls"]
+            and not quiz_del["summary"]["actual_consumption"],
+            "original quiz deletion evidence incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
