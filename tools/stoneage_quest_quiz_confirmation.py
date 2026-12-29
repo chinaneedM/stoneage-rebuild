@@ -18,6 +18,9 @@ from tools.stoneage_quest_exchange_probe import NPC,PERSON,RAM,SIZE,STACK,END,Pr
 from tools.stoneage_quiz_usage_probe import merge_file,field
 
 SELECT="_NPC_Quiz_selectWindow"
+WINDOW="_NPC_QuizWindowTalked"
+WINDOW_HASH="0cebebe611ab3af643149228a1b1931b541c91492056c427475b6c058b0a8e35"
+START_SEQ=284
 ENTRY=accepted.ITEM
 ALLOC="_NPC_PlayerCheck"
 DELETE="_NPC_EntryItemDel"
@@ -50,10 +53,16 @@ class _Selector(accepted._Quiz):
         original=by[SELECT]
         require(original["va"]==compiled.SYMBOLS[SELECT] and digest(original["instructions"])==HASH,
                 "different original quiz selector")
-        self.native_functions=({SELECT,ENTRY}|native.PURE)&set(by)
-        require({SELECT,ENTRY}<=self.native_functions,"missing original selector scope")
-        self.tail={m[1] for _,op in original["instructions"]
+        require(digest(by[WINDOW]["instructions"])==WINDOW_HASH,"different original window callback")
+        from unicorn.x86_const import UC_X86_REG_EDX,UC_X86_REG_ECX
+        self.dx,self.cx=UC_X86_REG_EDX,UC_X86_REG_ECX
+        self.native_functions=({WINDOW,SELECT,ENTRY}|native.PURE)&set(by)
+        require({WINDOW,SELECT,ENTRY}<=self.native_functions,"missing original selector scope")
+        self.tail={m[1] for fn in (original,by[WINDOW]) for _,op in fn["instructions"]
                    if op.startswith("jmp") and (m:=re.search(r"<([^>]+)>$",op))}
+        self.direct={fn["symbol"]:{ins[i+1][0] for i,(_,op) in enumerate(ins[:-1])
+                     if op.startswith("call") and op.endswith("<"+SELECT+">")}
+                     for fn in (original,by[WINDOW]) for ins in (fn["instructions"],)}
         self.frame_sizes={}
         ins=original["instructions"]
         for i,(_,op) in enumerate(ins):
@@ -74,15 +83,28 @@ class _Selector(accepted._Quiz):
         if pc in self.pending and self.pending[pc]==ENTRY:
             self.sequence.append(["predicate_return",cpu.reg_read(self.ax)])
         sp=cpu.reg_read(self.sp)
-        if name==SELECT:
+        if name==WINDOW:
+            ret,a,b,c,d,e=struct.unpack("<6I",cpu.mem_read(sp,24))
+            require(ret==END and sp==STACK and (a,b,c,d,e)==(NPC,PERSON,START_SEQ,4,TEXT)
+                    and not self.window_entered,"unexpected original window entry")
+            self.window_entered=True
+        elif name==SELECT:
             ret,a,b,c=struct.unpack("<4I",cpu.mem_read(sp,16))
+            words=(cpu.reg_read(self.ax),cpu.reg_read(self.dx),cpu.reg_read(self.cx))
+            wanted=(NPC,PERSON,2 if self.entered else 1)
+            layouts=[label for label,values in (("stack",(a,b,c)),("register",words)) if values==wanted]
+            source=SELECT if self.entered else WINDOW
+            tail=ret==END and SELECT in self.tail
+            self.selector_entries.append(dict(branch=wanted[2],stack_matches=(a,b,c)==wanted,
+                register_matches=words==wanted,original_direct_call=ret in self.direct[source],
+                original_tail_return=tail))
+            require(len(layouts)==1 and (ret in self.direct[source] or tail)
+                    and self.window_entered,"unqualified original selector arguments")
             if not self.entered:
-                require(ret==END and (a,b,c)==(NPC,PERSON,1),"unexpected selector entry")
                 self.entered=True
+                self.selector_abi=layouts[0]
             else:
-                tail=ret==END and sp==STACK and SELECT in self.tail
-                require((ret in self.allowed or tail) and (a,b,c)==(NPC,PERSON,2),
-                        "unqualified selector continuation")
+                require(layouts[0]==self.selector_abi,"changed original selector ABI")
                 self.sequence.append(["before_question_branch",2])
                 self.boundary="before_question_branch"
                 cpu.emu_stop()
@@ -108,8 +130,13 @@ class _Selector(accepted._Quiz):
         ret,a,b,c,d,e,f=struct.unpack("<7I",cpu.mem_read(sp,28))
         tail=name==SEND and ret==END and sp==STACK and SEND in self.tail
         require(ret in self.allowed or tail,"unexpected selector caller")
-        if name=="_getfdFromCharaIndex":
-            require(a==PERSON,"unexpected selector connection")
+        if name=="_NPC_Util_CharDistance":
+            require((a,b)==(PERSON,NPC) and not self.entered,"unexpected original confirmation distance")
+            self.distance_calls+=1
+            result=1
+        elif name=="_getfdFromCharaIndex":
+            self.connection_actor_matches=(a==PERSON)
+            require(self.connection_actor_matches,"unexpected selector connection")
             result=1
         elif name=="_NPC_Util_GetArgStr":
             require(a==NPC and len(self.script)<c and not self.fields,"unexpected selector argument read")
@@ -183,13 +210,18 @@ class _Selector(accepted._Quiz):
         self.item,self.operand=item,f"{item}*1".encode()
         self.allocate,self.delete,self.remove=allocate,delete,remove
         self.entered=False
+        self.window_entered=False
+        self.selector_abi=None
+        self.selector_entries=[]
+        self.distance_calls=0
+        self.connection_actor_matches=None
         self.sequence,self.fields,self.work_fields,self.frames=[],[],[],[]
         self.slot_reads,self.item_reads=[],[]
         self.window,self.last=None,SELECT
         self.results={ENTRY:[]}
         self.write(TEXT,b"isolated\0")
         try:
-            self.invoke(SELECT,NPC,PERSON,1)
+            self.invoke(WINDOW,NPC,PERSON,START_SEQ,4,TEXT)
             status=self.boundary
         except native._Boundary as exc:
             status="unmeasured_external_boundary:"+str(exc)
@@ -202,6 +234,9 @@ class _Selector(accepted._Quiz):
                 and after=={k:v for k,v in bag.items() if k not in self.removed},
                 "unexpected synthetic selector state")
         return dict(status=status,sequence=self.sequence,fields=self.fields,
+                    selector_entries=self.selector_entries,selector_abi=self.selector_abi,
+                    window_entered=self.window_entered,distance_calls=self.distance_calls,
+                    connection_actor_matches=self.connection_actor_matches,
                     predicate_returns=self.results[ENTRY],slot_reads=self.slot_reads,item_reads=self.item_reads,
                     work_fields=self.work_fields,frames=self.frames,window=self.window,
                     removed=self.removed,after=sorted(after.items()))
@@ -266,4 +301,7 @@ def private_check(root,receipt):
     return dict(carrier_sha256=EXE_EXPECTED_SHA,selector_instruction_sha256=HASH,
                 rows=rows,summary=summary(rows),synthetic_inventory=True,
                 synthetic_allocator=True,synthetic_delete_service=True,synthetic_field_reader=True,
-                original_window_callback_executed=False,production_handler_enabled=False,save_modified=False)
+                original_window_callback_attempted=True,
+                original_window_to_selector_verified=all(r["window_entered"] and r["distance_calls"]==1
+                    and r["selector_abi"] in ("stack","register") for r in rows),
+                production_handler_enabled=False,save_modified=False)
