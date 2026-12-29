@@ -261,7 +261,24 @@ class ThreeFiveNativeScreenTests(unittest.TestCase):
 
 
 
-
+class ThreeFiveNorthRouteTests(unittest.TestCase):
+    def test_source_direction_bound_and_guard_excluded(self):
+        from types import SimpleNamespace
+        from tools import stoneage_quest_station_three_five_north as north
+        a = SimpleNamespace(source=(100,260,170),destination=(1400,20,30),condition=None)
+        b = SimpleNamespace(source=(1400,20,31),destination=(100,261,171),condition=None)
+        rows=north.segments({north.FORWARD:a,north.BACK:b})
+        self.assertEqual(rows[0][0],north.NORTH)
+        self.assertEqual(rows[1][1],north.STATION)
+        self.assertEqual(rows[2][0],north.STATION)
+        self.assertEqual(rows[3][1],north.NORTH)
+        a.condition="clock"
+        with self.assertRaises(ValueError):
+            north.segments({north.FORWARD:a,north.BACK:b})
+        a.condition=None
+        b.destination=(100,472,297)
+        with self.assertRaises(ValueError):
+            north.segments({north.FORWARD:a,north.BACK:b})
 
 class ThreeFiveWalkBranchTests(unittest.TestCase):
     def test_bounded_walk_screen_only_reports_local_numeric_evidence(self):
@@ -317,3 +334,31 @@ class ThreeFiveNativeInitTests(unittest.TestCase):
         result=init.compare(rows)
         self.assertFalse(result["all_controls_returned"])
         self.assertEqual(result["field_differences"],{})
+
+
+class ThreeFiveLifecycleTests(unittest.TestCase):
+    def test_strict_revival_requires_every_observed_boundary(self):
+        from tools import stoneage_quest_three_five_lifecycle as life
+        for timer in (60,120):
+            death = dict(status="returned", result=1, image=0, event=0,
+                         loop_marker_present=True, clock_reads=[[0,4]],
+                         character_writes=[[1,0]],work_writes=[[91,life.START]])
+            rows = [dict(offset=o,status="returned",image=0,event=0,
+                         loop_marker_present=True,clock_reads=[[0,4]]) for o in life.offsets(timer)]
+            rows[-1].update(image=life.IMAGE,event=2,loop_marker_present=False)
+            self.assertTrue(life.summarize(timer,death,rows)["strict_revival_boundary_observed"])
+            rows[2].update(image=life.IMAGE,event=2,loop_marker_present=False)
+            self.assertFalse(life.summarize(timer,death,rows)["strict_revival_boundary_observed"])
+            rows[-1]["status"]="unmeasured_external_boundary"
+            result=life.summarize(timer,death,rows)
+            self.assertFalse(result["all_revival_controls_returned"])
+            self.assertFalse(result["live_clearance_verified"])
+
+    def test_unmeasured_death_never_qualifies_revival(self):
+        from tools import stoneage_quest_three_five_lifecycle as life
+        result=life.summarize(60,dict(status="unmeasured_cpu_boundary"),[])
+        self.assertFalse(result["victory_callback_hidden_with_stubs"])
+        self.assertFalse(result["strict_revival_boundary_observed"])
+        self.assertFalse(result["original_battle_won"])
+        with self.assertRaises(ValueError):
+            life.offsets(True)

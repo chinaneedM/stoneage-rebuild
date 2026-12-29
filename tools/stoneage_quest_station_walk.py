@@ -201,6 +201,9 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_one_journey
     trip = stoneage_quest_one_journey.verify(app,facade,pack,workspace)
     print(json.dumps({"one_journey":trip}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_station_three_five_north
+    north = stoneage_quest_station_three_five_north.verify(app,facade,pack,workspace,npc)
+    print(json.dumps({"three_five_north_route":north}, sort_keys=True), flush=True)
     from tools import stoneage_quest_station_three_five
     observed = stoneage_quest_station_three_five.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"three_five_guard":observed}, sort_keys=True), flush=True)
@@ -211,9 +214,25 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_three_five_walk_branch
     branch = stoneage_quest_three_five_walk_branch.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"three_five_walk_branch":branch}, sort_keys=True), flush=True)
+    require(branch["local_execution"]["local_coordinate_notification_verified"]
+                and branch["local_execution"]["other_cases_rejected"]
+                and not branch["local_execution"]["actual_clearance_verified"]
+                and not branch["local_execution"]["full_walk_executed"],
+            "original guard local walk evidence incomplete")
     from tools import stoneage_quest_three_five_init
     init = stoneage_quest_three_five_init.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"three_five_guard_init":init}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_three_five_lifecycle
+    life = stoneage_quest_three_five_lifecycle.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"three_five_guard_lifecycle":life}, sort_keys=True), flush=True)
+    require(all(v["comparison"]["strict_revival_boundary_observed"]
+                and v["death"]["event"] == 5
+                and [56,5000] in v["death"]["character_writes"]
+                and v["death"]["table_reconstructions"] == 1
+                and v["revival"][-1]["table_reconstructions"] == 1
+                and v["revival"][-1]["notifications"] == ["object","map"]
+                for v in life["observations"].values()),
+            "original guard callback acceptance incomplete")
 
 
 if __name__ == "__main__":

@@ -394,3 +394,41 @@ class ThreeFiveTrialProjection(unittest.TestCase):
             InventorySlot(0):InventoryItem(InventorySlot(0),ItemTemplateId(2416),dict(item.view))})
         self.assertIsNone(trial.stage(items,replace(state,player_state=bad_player)))
         self.assertIsNone(trial.stage(items,replace(state,world_flags=state.world_flags|{"unrelated"})))
+
+
+class ThreeFiveEncounterEvidenceTests(unittest.TestCase):
+    def test_prompt_removal_only_changes_the_explicit_operand(self):
+        from tools import stoneage_quest_three_five_encounter as encounter
+        source=b"entype:2|askbattlemsg1:test|askbattlemsg2:next|dieact:0"
+        self.assertEqual(encounter.without_prompt(source), b"entype:2|askbattlemsg2:next|dieact:0")
+        for arg in (b"entype:2",b"askbattlemsg1:",source+b"|askbattlemsg1:again"):
+            with self.assertRaises(ValueError):
+                encounter.without_prompt(arg)
+
+    def test_entrance_and_confirmation_distinct_from_live_battle(self):
+        from tools import stoneage_quest_three_five_encounter as encounter
+        cases=("visible_walk","visible_talk","hidden_walk","hidden_talk",
+               "talk_only_walk","talk_only_talk","walk_only_walk","walk_only_talk","no_prompt_walk")
+        rows=[]
+        for label in cases:
+            if label in ("visible_walk","visible_talk","talk_only_talk","walk_only_walk"):
+                rows.append(dict(case=label,status="before_window_send",window_args=[1,0,12,123,0],
+                                 parser_reads=[["askbattlemsg1",True]],battle_entry_boundary=False,result=None))
+            elif label=="no_prompt_walk":
+                rows.append(dict(case=label,status="before_battle_entry",window_args=None,
+                                 parser_reads=[],battle_entry_boundary=True,result=None))
+            else:
+                rows.append(dict(case=label,status="return",result=0,window_args=None,
+                                 parser_reads=[],battle_entry_boundary=False))
+        replies=[dict(matching_sequence=m,select=s,status="before_battle_entry" if m and s==4 else "return",
+                      battle_entry_boundary=m and s==4) for m in (True,False) for s in encounter.SELECTS]
+        result=encounter.summarize(rows,replies)
+        self.assertTrue(result["original_visible_both_prompt_boundaries"])
+        self.assertTrue(result["hidden_both_return_zero"])
+        self.assertTrue(result["trigger_controls_verified"])
+        self.assertTrue(result["no_prompt_direct_entry_boundary"])
+        self.assertEqual(result["battle_entry_selection"],4)
+        self.assertFalse(result["actual_battle_run"])
+        self.assertFalse(result["actual_network_send"])
+        replies.pop()
+        self.assertIsNone(encounter.summarize(rows,replies)["battle_entry_selection"])
