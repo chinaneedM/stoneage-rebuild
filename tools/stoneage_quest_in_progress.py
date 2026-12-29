@@ -16,6 +16,8 @@ def restriction(session):
     if type(home) is int and home in (3,4) and session.world_flags=={f"quest:1:{home}:active"}:
         return ("请先完成 1 号任务。在 20105（15,20）领件，再回 3110（15,15）交付。"
                 "已保留物品、石币和任务进度。")
+    if type(home) is int and home in (3,4) and f"quest:6:{home}:active" in session.world_flags:
+        return "6、7、8 号任务处于受保护阶段。请保留本次物品及余额；6号发宠尚未开放。"
     return None
 
 
