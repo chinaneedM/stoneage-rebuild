@@ -561,3 +561,16 @@ class CarriedRequestFrontierTests(unittest.TestCase):
         self.assertEqual(f.classify(row,dict(block,event_number=8),expected),"existing_task")
         self.assertEqual(f.classify(dict(row,effects=[["take",17]]),block,expected),"effectful_opening_held")
         self.assertEqual(f.classify(dict(row,status="unmeasured_original_boundary"),block,expected),"unmeasured")
+
+
+class SeventeenCarriedRouteTests(unittest.TestCase):
+    def test_exact_post_and_route_stays_ordinary(self):
+        from tools import stoneage_quest_station_seventeen_carried as c
+        from types import SimpleNamespace
+        self.assertEqual(c.AFTER,[[[5,2427],[6,2414],[7,2414],[8,1206],[9,2505]],[6,17],[1,7,8],1,20])
+        a=SimpleNamespace(ref=1,source=(20401,29,49),destination=(200,98,425),condition=None)
+        b=SimpleNamespace(ref=2,source=(200,120,420),destination=(20801,30,69),condition=None)
+        self.assertEqual(c.legs({1:a,2:b},(1,2))[-1][1],c.seventeen.route.START)
+        b.condition="clock"
+        with self.assertRaises(ValueError):
+            c.legs({1:a,2:b},(1,2))
