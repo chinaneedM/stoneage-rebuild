@@ -699,3 +699,16 @@ class QuizConfirmationOrderTests(unittest.TestCase):
         self.assertFalse(result["actual_question_run"])
         rows[0]["sequence"].insert(2,["allocation_stub",1])
         self.assertFalse(q.summary(rows)["full_sequence_verified"])
+
+
+class QuizQuestionPoolTests(unittest.TestCase):
+    def test_source_short_row_and_mask_projection_are_not_native_acceptance(self):
+        from tools import stoneage_quest_quiz_question_pool as q
+        raw=b"1,1,4,1,1,question,a,b,\n2,1,8,2,3,other,a,b\n3,1,8,4,1,other,a,,\n"
+        rows,short=q.projection(raw)
+        self.assertEqual(short,[2])
+        meta=[v for v,_ in rows]
+        self.assertEqual(q.expected_pool(meta,(1,7,12)),[0,1])
+        self.assertEqual(q.expected_pool(meta,(1,1,12)),[0])
+        self.assertEqual(q.expected_pool(meta,(1,4,4)),[])
+        self.assertEqual(q.expected_pool(meta,(0,0,0)),[0,1])
