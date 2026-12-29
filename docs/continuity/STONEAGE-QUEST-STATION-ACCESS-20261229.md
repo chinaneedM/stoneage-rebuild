@@ -43,3 +43,11 @@
 到达、取消前和确认前都核对当前角色的占位表、唯一绑定、原位置及该格唯一人物。取消后即使另一对象的字段完全相同，仍要求对话对象、行和占位表保持原身份。相同格上的掉落物单独识别。使用随开局和读档更新的注册表重新走完本地路线。
 
 Linux 与 Windows 共用的组合任务验收另在两个矿区柜台执行 12 条明确站位输入，先拒绝背向，再用现场可见的点击标签和两次确认，交易后存读。该项只核柜台交互，不算实走。F6 在两条矿区记录中分别检查站位，且不提供空包发放选项。
+
+## 合入核验
+
+[#1493](https://github.com/chinaneedM/stoneage-rebuild/pull/1493) 的 18 项工作流全部通过，候选 `2591abc97e1a60fd1887579a9cb0d6f8c3c38e4c` 与主线 `2c9c3c82ab59135df088f2c69bdb75f97d030e7d` 同树 `9729a1e801ce5b84925ec305dc14f100621dabd0`。[双平台桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52458048523)、[Linux 原件联合](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52458048595)与 [Windows 组合任务包](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52458048532/artifacts/18118461511)通过。公开脚本及[25、26 号标记](STONEAGE-QUEST-GARUNA-ACTIVATION-20261229.md)可查[任务核验](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52458048561)。
+
+Linux 在完整现场确认上表八站位、八次原角色拒绝、24 种输入各两组独立存读。另见[八组票台实走](STONEAGE-QUEST-TICKET-DIRECTIONS-20261229.md)与[2708 货单](STONEAGE-QUEST-REGIONAL-LISTING-20261229.md)。前者仅复用明确的八份测试背包，中途无换包。后者四次到场、八次存读，没有乘车、购入或关键词交付。
+
+回下载 ZIP 共 101436204 字节，复核 1276 项，SHA-256 为 `78d6ce8c54ce1ed10c32d694eebc71350d7e2d388b817805243c9f71fed7a0a6`，程序为 `b66b832db095fdf3f12e20f9bac29749bfc51f88a9d14fd3685f98ede659bd25`，清单为 `5fb4925848acdb2549c873884654652e3cc854b0a8a80f071118ec7222edc37b`。此包需要本地原件，不含玩家存档。

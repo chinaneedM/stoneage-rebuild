@@ -1227,6 +1227,23 @@ class MapWorldDesktop:
         except Exception as exc:
             self.status.set(self._position_label()+" | 传送未完成："+str(exc))
 
+    def _face_exchange_desk(self,prior,key):
+        if self.pose_key!="e":
+            # The intervening cell is a counter. Click to turn in place,
+            # then require a fresh, fully displayed frame and live NPC.
+            old_pose=self.pose_key,self.pose_index
+            try:
+                self._pose("e",0)
+            except (ValueError,TypeError,RuntimeError,tk.TclError):
+                self.status.set(self._position_label()+" | 暂时无法面向柜台")
+                return False
+            if not self.render("已面向柜台"):
+                self._pose(*old_pose)
+                return False
+            if not self.ready or self.session is not prior or key not in self.npc_visible_keys:
+                return False
+        return True
+
     def _open_original_exchange(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
         from tools.stoneage_character_npc_text_reference import can_read
@@ -1234,6 +1251,10 @@ class MapWorldDesktop:
         row=self.npc_visuals.exchanges.get(key)
         if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
         runtime=getattr(self.npc_visuals,"quest_exchange_transactions",None)
+        if runtime is not None and key in getattr(runtime,"mine_notes",{}):
+            from tools.stoneage_quest_mine_messages import visit
+            if visit(self,key):
+                return
         desk=False
         if not can_read(row,self.session.player_position,self.npc_visible_keys):
             position=None
@@ -1251,21 +1272,8 @@ class MapWorldDesktop:
                 self.status.set(self._position_label()+f" | 请走到柜台前 ({position.x},{position.y}) 再点店员")
                 return
             desk=True
-            if self.pose_key!="e":
-                # The intervening cell is a counter. Click to turn in place,
-                # then require a fresh, fully displayed frame and live NPC.
-                prior=self.session
-                old_pose=self.pose_key,self.pose_index
-                try:
-                    self._pose("e",0)
-                except (ValueError,TypeError,RuntimeError,tk.TclError):
-                    self.status.set(self._position_label()+" | 暂时无法面向柜台")
-                    return
-                if not self.render("已面向柜台"):
-                    self._pose(*old_pose)
-                    return
-                if not self.ready or self.session is not prior or key not in self.npc_visible_keys:
-                    return
+            if not self._face_exchange_desk(self.session,key):
+                return
         if runtime is not None:
             previous=self.session
             def facing():
