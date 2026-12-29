@@ -11,3 +11,9 @@
 本地 1067 地图与原表实走通过，任务绑定采用合成站点。含门格与柜台的本地相关测试共 160 项通过。另设 Linux 与 Windows 组合测试，要求实际 NPC 绑定、原占位、实际视区范围、Tk 柜台绘制和购买按钮，使用临时存档；不测试完整地图画面或玩家机器。Windows 同构建回执单列柜台，不改变原交换回执口径。
 
 17 个在售编号与已核 55 条交换输入无交集。余额仍高于四村交付上限，且不满足交换的 99 石币样本。不能据此认定普通购物已打通任务物品来源。下一步沿公开原始回执检查空包可接取的来源、柜台站位和同编号不同视图，继续核对编号任务未覆盖的角色输入。
+
+## 合入核验
+
+[#1491](https://github.com/chinaneedM/stoneage-rebuild/pull/1491) 的 28 项工作流通过。实际启动检查首次取消，原提交单独重跑通过。候选 `7c546870ea526944d2cc0b76a2ad6c437fec7a50` 与主线 `87d927862d4df81f133cfa179c9f6b782ec69f88` 同树 `081856e63e2f855f184b0df0b0271b9ae8ed7285`。[Linux 原件](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52451281210)和 [Windows 组合版](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52451281280/artifacts/18116211618)均通过。17 件货品中按原报价购买 110、620，各一件，扣 1000 石币，余 9,999,000。两次读回。没有购买交换材料，原 55 项与 28 项邻格交接仍通过。
+
+回下载 ZIP 101351685 字节，逐项核对 1274 项。SHA-256 为 `8c6307c1924ec9c3b43c634677d22f0feeb48ea87baf381fcbbcc9a1de576255`，程序为 `815332c0e5b3f39afc82c0ea589f89d7a60387b13a2ff5569c4638c0b1f85a3d`，清单为 `dba75df2c3fbbd05a7def40f0f5831b0b6a5d29949fd28b1de1edd94ee1ecf4a`。不含私人原件及玩家存档。

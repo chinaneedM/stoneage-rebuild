@@ -1,4 +1,4 @@
-"""Read-only courier log. The dialog receives display data, never a live session."""
+"""Read-only courier and exchange log. The dialog receives display data, never a live session."""
 from __future__ import annotations
 
 import tkinter as tk
@@ -63,13 +63,18 @@ def first_selection(entries):
 class JournalDialog(tk.Toplevel):
     """An immutable view for one visit. Closing has no persistence effects."""
 
-    def __init__(self, parent, entries, *, dirty):
+    def __init__(self, parent, entries, *, dirty, exchanges=()):
         super().__init__(parent)
         self.withdraw()
         self.title("任务记录 · 四村委托")
         self.configure(bg=PAPER)
         self.transient(parent)
         self.rows = tuple(entries)
+        self.exchanges = tuple(exchanges)
+        self.in_guide = False
+        self.guide_button = None
+        self.last_filter = "全部"
+        self.last_index = None
         self.visible = ()
         self._buttons = {}
         self.bind("<Escape>", self.dismiss)
@@ -85,21 +90,42 @@ class JournalDialog(tk.Toplevel):
 
         header = tk.Frame(self, bg=GREEN, padx=18, pady=11)
         header.pack(fill="x")
-        tk.Label(header, text="四村委托", font=self.heading, fg="white", bg=GREEN).pack(side="left")
+        self.heading_label = tk.Label(header, text="四村委托", font=self.heading, fg="white", bg=GREEN)
+        self.heading_label.pack(side="left")
+        if self.exchanges:
+            self.guide_button = ttk.Button(header, text="查交换点", command=self.switch_page)
+            self.guide_button.pack(side="left", padx=14)
         completed = sum(row.completed for row in self.rows)
         pending = sum(row.accepted and not row.completed for row in self.rows)
         self.summary = f"已完成 {completed} / {len(self.rows)}    已接取 {pending}"
-        tk.Label(header, text=self.summary, font=self.body_font, bg=GREEN,
-                 fg="#f2ecd9").pack(side="right")
-        controls = tk.Frame(self, bg=PAPER)
-        controls.pack(fill="x", padx=16, pady=(12, 8))
+        self.summary_label = tk.Label(header, text=self.summary, font=self.body_font, bg=GREEN, fg="#f2ecd9")
+        self.summary_label.pack(side="right")
+        toolbar = tk.Frame(self, bg=PAPER)
+        toolbar.pack(fill="x", padx=16, pady=(12, 8))
+        self.filters = controls = tk.Frame(toolbar, bg=PAPER)
+        controls.pack(side="left")
+        if self.exchanges:
+            self.search_bar = tk.Frame(toolbar, bg=PAPER)
+            tk.Label(self.search_bar, text="地图号、物品名或编号", font=self.body_font,
+                     bg=PAPER, fg=INK).pack(side="left", padx=(0, 6))
+            self.query = tk.StringVar(master=self)
+            self.search_box = ttk.Entry(self.search_bar, width=15, textvariable=self.query)
+            self.search_box.pack(side="left")
+            ttk.Button(self.search_bar, text="清空", width=6, command=lambda: self.query.set("")).pack(
+                side="left", padx=5)
+            self.only_matches = tk.BooleanVar(master=self, value=False)
+            self.match_button = tk.Checkbutton(self.search_bar, text="仅看条件相符", bg=PAPER,
+                                               font=self.body_font, variable=self.only_matches,
+                                               command=self.refresh_guide)
+            self.match_button.pack(side="left")
+            self.query_trace = self.query.trace_add("write", self.refresh_guide)
         for label in FILTERS:
             button = tk.Button(controls, text=label, font=self.body_font, borderwidth=0, padx=10,
                                pady=4, relief="flat", cursor="hand2", activebackground=EDGE,
                                command=lambda option=label: self.select_filter(option))
             button.pack(side="left", padx=(0, 5))
             self._buttons[label] = button
-        tk.Label(controls, text="进度尚未存档" if dirty else "当前角色进度", font=self.body_font,
+        tk.Label(toolbar, text="进度尚未存档" if dirty else "当前角色进度", font=self.body_font,
                  bg=PAPER, fg="#934218" if dirty else MUTED).pack(side="right")
 
         panes = tk.Frame(self, bg=PAPER)
@@ -139,8 +165,9 @@ class JournalDialog(tk.Toplevel):
         self.room_view = False
         self.room_button = ttk.Button(title_bar, text="查看入口", command=self.toggle_rooms)
         self.room_button.pack(side="right")
-        tk.Label(title_bar, textvariable=self.title_text, font=self.heading, fg=GREEN, bg=CARD,
-                 anchor="w").pack(side="left", fill="x", expand=True)
+        self.detail_title = tk.Label(title_bar, textvariable=self.title_text, font=self.heading, fg=GREEN,
+                                     bg=CARD, anchor="w")
+        self.detail_title.pack(side="left", fill="x", expand=True)
         separator = tk.Frame(right, bg=EDGE, height=1)
         separator.pack(fill="x", pady=(0, 8))
         scroll = ttk.Scrollbar(right, orient="vertical", command=self.detail.yview)
@@ -150,7 +177,7 @@ class JournalDialog(tk.Toplevel):
         footer = tk.Frame(self, bg=PAPER)
         footer.pack(fill="x", padx=16, pady=11)
         ttk.Button(footer, text="关闭", command=self.dismiss).pack(side="right")
-        tk.Label(footer, text="仅供查阅。请到人物邻格交谈，地图坐标不代表路线已通行。",
+        tk.Label(footer, text="仅供查阅。请到现场交谈，地图坐标不代表路线已通行。",
                  fg=MUTED, bg=PAPER, font=self.body_font, wraplength=510, justify="left").pack(side="left")
         self.select_filter("全部")
         self.update_idletasks()
@@ -162,7 +189,85 @@ class JournalDialog(tk.Toplevel):
         y = max(0, min(screen_h-height, parent.winfo_rooty()+(parent.winfo_height()-height)//2))
         self.geometry(f"{width}x{height}+{x}+{y}")
 
-    def select_filter(self, label):
+    def switch_page(self):
+        if not self.exchanges:
+            return
+        if self.in_guide:
+            self.in_guide = False
+            self.search_bar.pack_forget()
+            self.filters.pack(side="left")
+            self.heading_label.configure(text="四村委托")
+            self.summary_label.configure(text=self.summary)
+            self.guide_button.configure(text="查交换点")
+            self.title("任务记录 · 四村委托")
+            self.room_button.pack(side="right", before=self.detail_title)
+            self._headings(("收件地图", "等级", "状态"))
+            self.select_filter(self.last_filter, restore=self.last_index)
+        else:
+            selected = self.table.selection()
+            self.last_index = int(selected[0]) if selected else None
+            self.in_guide = True
+            self.filters.pack_forget()
+            self.search_bar.pack(side="left")
+            self.heading_label.configure(text="交换点")
+            self.guide_button.configure(text="返回委托")
+            self.title("任务记录 · 交换点")
+            self.room_button.pack_forget()
+            self._headings(("人物地图", "坐标", "当前条件"))
+            self.refresh_guide()
+        self.table.focus_set()
+
+    def _headings(self, headings):
+        for column, text in zip(("recipient", "level", "progress"), headings, strict=True):
+            self.table.heading(column, text=text)
+
+    def refresh_guide(self, *_args):
+        if not self.in_guide:
+            return
+        from tools.stoneage_quest_exchange_guide import search
+        self.visible = search(self.exchanges, self.query.get(), self.only_matches.get())
+        self.table.delete(*self.table.get_children())
+        current = self.rows[0].position[0] if self.rows else None
+        for i, row in enumerate(self.visible):
+            floor, x, y = row.site
+            self.table.insert("", "end", iid=str(i), values=(floor, f"{x}, {y}", row.status))
+        self.summary_label.configure(text=f"显示 {len(self.visible)} / {len(self.exchanges)} 处")
+        if self.visible:
+            index = min(range(len(self.visible)), key=lambda i: (
+                not self.visible[i].matches, self.visible[i].site[0] != current, i))
+            self.table.focus(str(index))
+            self.table.selection_set(str(index))
+            self.table.see(str(index))
+        self._show_selected()
+
+    def _show_guide(self, selection):
+        from tools.stoneage_quest_exchange_guide import item_list
+        if not selection:
+            self.title_text.set("未找到交换点")
+            self.detail.insert("end", "可清空搜索内容，或取消「仅看条件相符」查看其他站点。", "label")
+            return
+        row = self.visible[int(selection[0])]
+        self.title_text.set("村内票台" if row.ticket else "物品交换")
+        self.detail.insert("end", location(row.site)+"\n", "value")
+        if row.counter:
+            _, x, y = row.counter
+            self.detail.insert("end", f"请走到（{x}, {y}）面向东侧柜台。\n", "label")
+        self.detail.insert("end", row.reason+"\n", "note")
+        self.detail.insert("end", "每项都按完整背包从第 1 格起核对，每格一件，顺序也要一致。\n", "label")
+        choices = (row.issue, *row.offers) if row.issue else row.offers
+        for i, offer in enumerate(choices, 1):
+            title = "空背包领票" if not offer.inputs else f"组合 {i - int(row.issue is not None)}"
+            if offer.matches:
+                title += "    条件相符"
+            if offer.keyword:
+                title += "    需原词"
+            self.detail.insert("end", title+"\n", "note")
+            if offer.inputs:
+                self.detail.insert("end", "交出  "+item_list(offer.inputs)+"\n", "label")
+            self.detail.insert("end", "获得  "+item_list(offer.outputs)+"\n", "value")
+
+    def select_filter(self, label, *, restore=None):
+        self.last_filter = label
         self.visible = filtered(self.rows, label)
         for name, button in self._buttons.items():
             selected = name == label
@@ -171,7 +276,7 @@ class JournalDialog(tk.Toplevel):
         for i, row in enumerate(self.visible):
             lo, hi = row.bounds
             self.table.insert("", "end", iid=str(i), values=(row.recipient[0], f"{lo}–{hi}", row.status))
-        index = first_selection(self.visible)
+        index = restore if restore is not None and 0 <= restore < len(self.visible) else first_selection(self.visible)
         if index is not None:
             item = str(index)
             self.table.focus(item)
@@ -180,7 +285,7 @@ class JournalDialog(tk.Toplevel):
         self._show_selected()
 
     def toggle_rooms(self):
-        if self.table.selection():
+        if not self.in_guide and self.table.selection():
             self.room_view = not self.room_view
             self._render_detail()
 
@@ -225,7 +330,9 @@ class JournalDialog(tk.Toplevel):
                                    text="返回详情" if self.room_view else "查看入口")
         self.detail.configure(state="normal")
         self.detail.delete("1.0", "end")
-        if not selection:
+        if self.in_guide:
+            self._show_guide(selection)
+        elif not selection:
             self.title_text.set("暂无记录")
             self.detail.insert("end", "此分类下没有委托，可切换到「全部」查看。", "label")
         elif self.room_view:
@@ -252,6 +359,14 @@ class JournalDialog(tk.Toplevel):
         self.grab_set()
         self.table.focus_set()
         self.wait_window()
+
+    def destroy(self):
+        # The Tcl variable outlives the entry widget unless its callback
+        # is removed. Reopening F6 must not retain old private item labels.
+        if getattr(self, "query_trace", None):
+            self.query.trace_remove("write", self.query_trace)
+            self.query_trace = None
+        super().destroy()
 
     def dismiss(self, _event=None):
         self.destroy()

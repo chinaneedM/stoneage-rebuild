@@ -348,7 +348,12 @@ def verify_journal(app, facade, pack):
             "incomplete quest journal binding")
     # The joint root stays hidden. Exercise the real widgets without a
     # blocking modal or an export of the character, NPCs or canvas.
-    view = JournalDialog(app.root, rows, dirty=app.dirty)
+    from tools.stoneage_quest_exchange_guide import entries as guide_entries
+    guide = guide_entries(pack, session)
+    require(len(guide)==12 and sum(len(r.offers) for r in guide)==55
+            and sum(bool(r.issue) for r in guide)==4
+            and sum(o.keyword for r in guide for o in r.offers)==6, "incomplete exchange guide")
+    view = JournalDialog(app.root, rows, dirty=app.dirty, exchanges=guide)
     try:
         require(len(view.table.get_children()) == 12, "missing task rows")
         checked_doors = set()
@@ -374,11 +379,51 @@ def verify_journal(app, facade, pack):
         for label in ("已接取", "已完成", "当前相关", "全部"):
             view._buttons[label].invoke()
             require(len(view.table.get_children()) == len(view.visible), "journal filter mismatch")
+        prior = view.table.selection()
+        view.guide_button.invoke()
+        require(view.in_guide and len(view.visible)==12, "exchange guide missing")
+        for i, row in enumerate(guide):
+            view.table.selection_set(str(i))
+            view._show_selected()
+            detail = view.detail.get("1.0", "end")
+            require(location(row.site) in detail and row.reason in detail
+                    and all(item.name in detail for plan in row.offers for item in (*plan.inputs, *plan.outputs))
+                    and str(view.detail.cget("state"))=="disabled", "incomplete guide details")
+        view.query.set("2708")
+        require(len(view.visible)==1 and view.visible[0].site[0]==300, "ingredient lookup failed")
+        view.query.set("10605")
+        require(len(view.visible)==2, "map lookup failed")
+        view.query.set("")
+        view.match_button.invoke()
+        require(view.visible==tuple(r for r in guide if r.matches), "guide input mismatch")
+        view.guide_button.invoke()
+        require(not view.in_guide and prior==view.table.selection(), "lost previous courier selection")
     finally:
         view.destroy()
     require(app.session is session and encode_local_runtime_session(session) == raw
             and facade.save_revision(SAVE_KEY) == before, "journal changed character or save")
-    print(json.dumps({"courier_journal": {"entries":12, "filters":4, "read_only":True, "exterior_doors":4}}, sort_keys=True))
+    print(json.dumps({"courier_journal": {"entries":12, "filters":4, "read_only":True, "exterior_doors":4,
+                        "guide_sites":12, "guide_inputs":55, "guide_issues":4}}, sort_keys=True))
+
+
+def ticket_counts(result):
+    """Validate all six paths before reporting only the measured counts."""
+    report = dict(result)
+    rows, crossings = report.pop("rows"), report.pop("crossings")
+    require(_same(report, dict(birth_refusals=4, wallet_fixtures=4, issued=4, exchanged=2,
+                              duplicate_refusals=6, save_reloads=6, position_substitutions=0,
+                              injected_items=0, timed_entries=0, natural_issuances=0))
+            and type(rows) is list and type(crossings) is list and len(rows)==4 and len(crossings)==2,
+            "ticket evidence scope drift")
+    for cohort, size in ((rows, 3), (crossings, 5)):
+        for i, row in enumerate(cohort, 1):
+            steps = row["steps"]
+            expected = (dict(hometown=i, floor=1000*i+12, item=2520+i, steps=steps) if size==3
+                        else dict(hometown=i, target=3-i, via=100, item=2523-i, steps=steps))
+            require(type(steps) is list and len(steps)==size
+                    and all(type(n) is int and 0<n<=98304 for n in steps)
+                    and _same(row, expected), "unverified counter route")
+    return report
 
 
 def run_joint(stack,pack,a):
@@ -402,6 +447,13 @@ def run_joint(stack,pack,a):
             from tools.stoneage_quest_first_counter_walk import verify_counter
             counter = verify_counter(app,facade,pack,workspace,a.npc,a.client,a.itemset)
             print(json.dumps({"first_counter":counter}, sort_keys=True))
+            from tools.stoneage_quest_ticket_walk import verify as verify_ticket_walk
+            tickets = verify_ticket_walk(app,facade,pack,workspace)
+            # Only public counts and measured movement lengths leave the test.
+            counts = ticket_counts(tickets)
+            print(json.dumps({"ticket_walk": counts}, sort_keys=True))
+            print(json.dumps({"ticket_steps": [r["steps"] for r in tickets["rows"] + tickets["crossings"]]},
+                             sort_keys=True))
             return accepted
         finally:
             root.destroy()

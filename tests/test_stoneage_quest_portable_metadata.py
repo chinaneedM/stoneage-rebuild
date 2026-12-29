@@ -12,8 +12,8 @@ from tools import stoneage_quest_portable_metadata as meta
 class QuestPortableMetadata(unittest.TestCase):
     def test_exact_package_metadata(self):
         rows=meta.metadata_manifest()
-        self.assertEqual(len(rows),42)
-        self.assertEqual(sum(r["bytes"] for r in rows.values()),6994867)
+        self.assertEqual(len(rows),44)
+        self.assertEqual(sum(r["bytes"] for r in rows.values()),7057227)
         self.assertTrue(all(k.startswith("research/recovered/") and Path(k).suffix in (".json",".txt") for k in rows))
 
     def test_fresh_process_uses_only_allowlisted_recovered_metadata(self):
@@ -36,6 +36,7 @@ print(json.dumps(m.source_preflight(),sort_keys=True))
         self.assertEqual(result["exchange_sections"],14)
         self.assertEqual(result["exchange_sites"],12)
         self.assertEqual(result["keyword_cases"],6)
+        self.assertEqual(result["empty_ticket_issues"],4)
         self.assertEqual(result["courier_stages"],12)
         self.assertFalse(result["private_resources_loaded"])
 

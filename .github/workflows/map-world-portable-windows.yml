@@ -6,6 +6,10 @@ on:
       - '.github/workflows/map-world-portable-windows.yml'
       - 'tools/stoneage_map_world_portable_*.py'
       - 'tools/stoneage_quest_portable_metadata.py'
+      - 'tools/stoneage_quest_exchange_empty_tickets.py'
+      - 'tools/stoneage_quest_exchange_guide.py'
+      - 'tools/stoneage_quest_ticket_walk.py'
+      - 'tools/stoneage_quest_first_counter*.py'
       - 'tools/stoneage_quest_courier_journal.py'
       - 'tools/stoneage_quest_courier_doors.py'
       - 'tools/stoneage_quest_journal_desktop.py'
@@ -67,7 +71,8 @@ jobs:
              github.head_ref == 'agent/quest-courier-journal-20261229' ||
              github.head_ref == 'agent/quest-desktop-recovery-20261229' ||
              github.head_ref == 'agent/quest-courier-door-guide-20261229' ||
-             github.head_ref == 'agent/quest-courier-door-steps-20261229') }}
+             github.head_ref == 'agent/quest-courier-door-steps-20261229' ||
+             github.head_ref == 'agent/quest-ticket-counters-20261229') }}
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
@@ -105,7 +110,7 @@ jobs:
           $exe=(Resolve-Path "dist/StoneAgeMap/StoneAgeMap.exe").Path
           $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--quest-metadata-selftest", ('"'+$receipt+'"') -PassThru -Wait
           if ($process.ExitCode -ne 0) { exit $process.ExitCode }
-          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['frozen'] and r['combined_save_isolated'] and r['metadata_files']==42 and r['metadata_bytes']==6994867 and r['exchange_cases']==55 and r['exchange_sites']==12 and r['keyword_cases']==6 and r['courier_stages']==12 and not r['private_resources_loaded'] and not r['gameplay_verified']" $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['frozen'] and r['combined_save_isolated'] and r['metadata_files']==44 and r['metadata_bytes']==7057227 and r['empty_ticket_issues']==4 and r['exchange_cases']==55 and r['exchange_sites']==12 and r['keyword_cases']==6 and r['courier_stages']==12 and not r['private_resources_loaded'] and not r['gameplay_verified']" $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Content $receipt
           if (-not (Test-Path "dist/StoneAgeMap/StartQuestCombined.cmd")) { exit 1 }

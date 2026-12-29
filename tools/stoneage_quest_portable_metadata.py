@@ -26,8 +26,8 @@ from tools.stoneage_quest_courier_grant import PINS as GRANT_PINS,source_contrac
 from tools import stoneage_quest_exchange_runtime as exchange
 
 ROOT=Path(__file__).resolve().parents[1]
-EXPECTED_FILES=42
-EXPECTED_BYTES=6994867
+EXPECTED_FILES=44
+EXPECTED_BYTES=7057227
 
 
 def require(ok,why):
@@ -35,6 +35,7 @@ def require(ok,why):
 
 
 def metadata_pins():
+    from tools import stoneage_quest_exchange_empty_tickets as ticket
     pins={}
     def add(name,blob):
         p=Path(name)
@@ -48,6 +49,8 @@ def metadata_pins():
     for q,name,_ in SPECS:
         add(f"STONEAGE-QUEST{q}-{name}-R1.json",REPORTS[q])
     add(CATALOGUE,CATALOGUE_BLOB)
+    add(ticket.GATES,ticket.GATES_BLOB)
+    add(ticket.tickets.NAME,ticket.tickets.BLOB)
     add(NPC,NPC_PINS[NPC])
     for source in (SITE_PINS,ITEM_PINS,COURIER_PINS,GRANT_PINS):
         for name,blob in source.items():add(name,blob)
@@ -83,7 +86,7 @@ def source_preflight():
     cases=tuple(exchange.catalogue().values())
     refs,held=contract(ROOT/REC/INDEX)
     grants,held_grants=source_contract()
-    require(len(cases)==55 and len({(p.script,p.ordinal) for p in cases})==14
+    require(len(exchange.ticket_issues())==4 and len(cases)==55 and len({(p.script,p.ordinal) for p in cases})==14
             and len({p.site.key for p in cases})==12
             and sum(bool(p.keyword) for p in cases)==6
             and set(n for p in cases for n in (*p.ids,*p.requested))<=exchange.item_sources().keys()
@@ -91,7 +94,7 @@ def source_preflight():
             and sum(len(r["stages"]) for r in refs.values())==12,"different source transaction scope")
     return dict(metadata_files=len(files),metadata_bytes=sum(r["bytes"] for r in files.values()),
                 exchange_cases=len(cases),exchange_sections=14,exchange_sites=12,keyword_cases=6,
-                courier_grants=4,courier_recipients=4,courier_stages=12,
+                empty_ticket_issues=4,courier_grants=4,courier_recipients=4,courier_stages=12,
                 private_resources_loaded=False,native_callback=False,gameplay_verified=False)
 
 

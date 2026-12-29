@@ -117,6 +117,19 @@ class QuestDelivery(unittest.TestCase):
                 self.rejected()
                 path.write_text(json.dumps(expected[name]), encoding="utf-8")
 
+    def test_tickets_reject_natural_or_substituted_route_claims(self):
+        from tools.stoneage_map_world_portable_quest_joint_ci import checked_ticket_walk
+        proof = package._receipts()["quest-private-joint-frozen-receipt.json"]["ticket_walk"]
+        line = json.dumps({"ticket_walk":proof}, sort_keys=True).encode()
+        self.assertEqual(checked_ticket_walk(line+b"\r\n"), proof)
+        for field in proof:
+            bad = dict(proof, **{field:proof[field]+1})
+            with self.assertRaises(ValueError):
+                checked_ticket_walk(json.dumps({"ticket_walk":bad}, sort_keys=True).encode())
+        for bad in (b"", line+b"\n"+line, line.replace(b": 0", b": false"), line[:-1]+b', "extra": 1}'):
+            with self.assertRaises(ValueError):
+                checked_ticket_walk(bad)
+
     def test_counter_must_preserve_ordinary_purchase_scope(self):
         from tools.stoneage_map_world_portable_quest_joint_ci import checked_counter
         proof = package._receipts()["quest-private-joint-frozen-receipt.json"]["first_counter"]
@@ -133,7 +146,8 @@ class QuestDelivery(unittest.TestCase):
         line = json.dumps({"courier_journal":proof}, sort_keys=True).encode()
         self.assertEqual(checked_journal(b"other output\r\n" + line + b"\r\n"), proof)
         for bad in (b"", line+b"\n"+line, line.replace(b"12", b"11"), line.replace(b"true", b"1"),
-                    line.replace(b'"exterior_doors": 4', b'"exterior_doors": 3')):
+                    line.replace(b'"exterior_doors": 4', b'"exterior_doors": 3'),
+                    line.replace(b'"guide_inputs": 55', b'"guide_inputs": 54')):
             with self.assertRaises(ValueError):
                 checked_journal(bad)
 
