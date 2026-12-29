@@ -390,7 +390,10 @@ def main():
                 bind_grants(npc_visuals,a.npc_dir,a.npc_shop_itemset,a.quest_reference.parent)
                 if a.quest_exchange_runtime:
                     from tools.stoneage_quest_exchange_runtime import bind as bind_exchanges
-                    bind_exchanges(npc_visuals,a.npc_dir,a.setup,a.npc_shop_itemset)
+                    coverage=bind_exchanges(npc_visuals,a.npc_dir,a.setup,a.npc_shop_itemset)
+                    if coverage["bound_cases"]==55 and coverage["bound_sites"]==12:
+                        from tools.stoneage_quest_first_counter import attach_counter
+                        shop=attach_counter(shop,npc_visuals,a.npc_shop_itemset)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)

@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import font as tkfont
 
-from tools.stoneage_quest_courier_doors import door_for
+from tools.stoneage_quest_courier_doors import door_for, door_at
 
 PAPER = "#f7f1e2"
 CARD = "#fffdf5"
@@ -194,6 +194,14 @@ class JournalDialog(tk.Toplevel):
         self.detail.insert("end", "当前位置   ", "label")
         self.detail.insert("end", location(row.position)+"\n", "value")
         rooms = room_info(row)
+        current = door_at(row.position)
+        if current:
+            here, kind = current
+            if kind == "A":
+                _, x, y = here.source
+                self.detail.insert("end", f"脚下是另一间房的门。本村委托入口在（{x}, {y}）。\n", "note")
+            else:
+                self.detail.insert("end", f"你正站在委托房间 {here.target[0]} 的门外。\n", "note")
         for role, site, door in rooms:
             if door is None:
                 self.detail.insert("end", role+"入口尚未核实。\n", "label")

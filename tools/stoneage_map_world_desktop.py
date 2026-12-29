@@ -1458,6 +1458,11 @@ class MapWorldDesktop:
         self._refresh_map()
         self._controls(True)
         self._pending_move = None
+        if getattr(self, "journal_button", None) is not None:
+            from tools.stoneage_quest_courier_journal import entrance_notice
+            hint = entrance_notice(self.npc_visuals, session)
+            if hint:
+                notice += " | " + hint
         self.status.set(self._position_label()+" | "+notice+suffix)
         self._start_npc_animation()
 

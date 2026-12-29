@@ -29,6 +29,15 @@ def checked_handoffs(stdout):
     return expected
 
 
+def checked_counter(stdout):
+    expected = dict(birth=1, stock=17, purchases=2, spent=1000, save_reloads=2, outside=True,
+                    sold=False, equipped=False, quest_materials_acquired=False)
+    line = json.dumps({"first_counter":expected}, sort_keys=True).encode("ascii")
+    require([r for r in stdout.splitlines() if b'"first_counter"' in r] == [line],
+            "missing or changed counter evidence")
+    return expected
+
+
 def checked_journal(stdout):
     expected = dict(entries=12, filters=4, read_only=True, exterior_doors=4)
     line = json.dumps({"courier_journal":expected}, sort_keys=True).encode("ascii")
@@ -89,6 +98,7 @@ def main():
                 and summary["settled_keyword_cases"]==6 and summary["receipt_sha256"]==LINUX_RECEIPT,
                 "frozen exchange differs from accepted Linux receipt")
         result=dict(summary,courier_journal=checked_journal(p.stdout),
+                    first_counter=checked_counter(p.stdout),
                     exchange_handoff_fixtures=checked_handoffs(p.stdout),frozen_windows=True,same_linux_receipt=True,
                     private_sources_loaded=True,owner_natural_play_verified=False,
                     user_save_modified=False,raw_assets_published=False)

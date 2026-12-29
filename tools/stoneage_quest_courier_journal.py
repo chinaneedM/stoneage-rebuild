@@ -156,3 +156,22 @@ def entries(pack, session) -> tuple[JournalEntry, ...]:
                 progress in ("accepted", "completed"), progress == "completed", focus, need.carried_slot is not None, position,
             ))
     return tuple(result)
+
+
+def entrance_notice(pack, session):
+    """A location hint for an admitted quest character, without a time decision."""
+    from tools.stoneage_quest_courier_doors import door_at, door_for
+    if not isinstance(session, LocalRuntimeSessionState) or session.world_profile != "recovered25":
+        return ""
+    p = session.player_position
+    match = door_at((p.floor_id, p.x, p.y))
+    if not match:
+        return ""
+    door, kind = match
+    # Do not use unverified or stale references to supply directions.
+    if not any(door_for(row.recipient) == door for row in entries(pack, session)):
+        return ""
+    if kind == "M":
+        return f"委托房间 {door.target[0]} 的入口尚未开放。按 F6 查看详情。"
+    _, x, y = door.source
+    return f"这里是另一间房的门。委托入口在（{x}, {y}），目前尚未开放。"

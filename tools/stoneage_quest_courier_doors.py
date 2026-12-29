@@ -46,3 +46,19 @@ def door_for(location: Location) -> CourierDoor | None:
         if location == sender or location == recipient:
             return door
     return None
+
+
+# A has its own room. Never map an A tile to a claimed courier entrance.
+_ADJACENT = ((1000, 63, 118), (2000, 102, 80), (3000, 106, 66), (4000, 56, 93))
+
+
+def door_at(location: Location) -> tuple[CourierDoor, str] | None:
+    """Exact exterior cell only. This does not infer or activate a warp."""
+    if type(location) is not tuple or len(location) != 3 or any(type(n) is not int for n in location):
+        return None
+    for (_, _, door), adjacent in zip(_ROOMS, _ADJACENT, strict=True):
+        if location == door.source:
+            return door, "M"
+        if location == adjacent:
+            return door, "A"
+    return None

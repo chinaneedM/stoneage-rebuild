@@ -160,11 +160,12 @@ def run_joint(stack,pack,a):
                     app.session=final;totals["save_roundtrips"]+=1
                     click();require(app.session is final and not app.dirty and quote(pack,key,final,{key}).status=="completed","repeat refusal after reload")
                     totals["repeat_denied"]+=1
-            from tools.stoneage_quest_courier_approach import verify as verify_exterior
+            from tools.stoneage_quest_courier_approach import verify as verify_exterior,verify_door_steps
             from tools.stoneage_quest_courier_cross_walk import cross
             from tools.stoneage_quest_courier_room_walk import verify_rooms
             from tools.stoneage_quest_courier_parcel_walk import verify_parcels
             exterior=verify_exterior(facade,workspace,a.npc)
+            door_steps=verify_door_steps(facade,workspace,pack)
             crossings=cross(facade,workspace,exterior)
             rooms=verify_rooms(facade,workspace)
             def issue(key,site,reached):
@@ -192,6 +193,7 @@ def run_joint(stack,pack,a):
         return dict(schema="stoneage.quest.courier.joint-runtime.r2",**totals,actual_tk=True,actual_file_saves=True,
                     source_bound_items_and_pet_templates=True,fixture_positions_and_inventory=True,legitimate_acquisition_verified=False,
                     courier_exterior_walk=exterior,courier_outdoor_crossings=crossings,
+                    courier_door_steps=door_steps,
                     courier_room_walks=rooms,courier_carried_walks=carried,
                     first_stage_grant_delivery=grants,source_bound_grant_delivery_fixture=fixture,
                     native_callback=False,experience_awarded=False,combat_enabled=False,user_save_modified=False,raw_assets_published=False)
