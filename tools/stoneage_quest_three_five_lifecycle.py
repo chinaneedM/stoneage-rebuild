@@ -50,12 +50,15 @@ class _Lifecycle(native._Parser):
         # authenticated original instruction stream. Large callback frames
         # are permitted only above the dedicated low character scratch.
         self.frame_sizes = {}
+        self.dying_frame_returns = set()
         for f in funcs:
             if f["symbol"] not in self.native_functions:
                 continue
             ins = f["instructions"]
             for i, (_, op) in enumerate(ins):
                 if i and i + 1 < len(ins) and op.startswith("call") and op.endswith("<___chkstk>"):
+                    if f["symbol"] == DYING:
+                        self.dying_frame_returns.add(ins[i+1][0])
                     m = re.fullmatch(r"mov\s+eax,\s*0x([0-9a-fA-F]+)", ins[i-1][1])
                     if m:
                         self.frame_sizes[ins[i+1][0]] = int(m[1], 16)
@@ -86,7 +89,8 @@ class _Lifecycle(native._Parser):
             length = cpu.reg_read(self.ax)
             self.stack_frames.append(length)
             require(ret in self.allowed and 0 < length
-                    and (length < 65536 or self.frame_sizes.get(ret) == length)
+                    and (length < 65536 or self.frame_sizes.get(ret) == length
+                         or (ret in self.dying_frame_returns and length == 67948))
                     and sp-length > CHAR_REGION+CHAR_SIZE+4096,
                     "callback frame exceeds reviewed scratch")
             self.hooks[name] += 1

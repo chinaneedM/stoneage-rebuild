@@ -5,3 +5,7 @@ Base main 7e50a222e51c79875baae14528a2bfa221d56593; original initializer #1502 c
 ## First candidate observation and correction
 
 Joint run 52484587594 passed its regression gates, but both supplied callback cases stopped at ___chkstk before observing any NPC writes or clock reads. This is not lifecycle acceptance. Reduce the low synthetic character region, qualify larger frames by the pinned native immediate and ensure they cannot overlap that region; preserve the frame lengths and re-run on exact combined #1501 main. No expansion of live behavior or external effects.
+
+## Second measured boundary
+
+[52485308154](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52485308154): both original and absent-timer controls request 67948-byte original Dying frame; no NPC or clock effect yet. Permit this exact observed size only at the instruction after a direct ___chkstk call in the pinned Dying instruction body, still enforcing scratch separation. No broad stack exception.
