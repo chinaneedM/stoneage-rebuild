@@ -13,7 +13,7 @@ import struct
 from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
 from tools.stoneage_map_world_10202_predicate import PASS, SELECT, CALLBACK, require, inventory
 from tools.stoneage_map_world_10202_gate_replay import NPC,PERSON,FD,START,RETURN,SCRATCH,FRAME,STACK,BUF
-from tools.stoneage_map_world_10202_gate_replay import split_one,single_point
+from tools.stoneage_map_world_10202_gate_replay import single_point
 from tools.stoneage_transport_usage_probe import field,merge_file
 from tools.stoneage_map_world_priority_warpman import key_fields
 from tools import stoneage_quest_seventeen_predicate as original
@@ -23,6 +23,15 @@ from tools.stoneage_quest_exchange_probe import symbols
 DEST=(20807,13,35)
 SITE=(20807,11,37)
 REFUSAL_BOUNDARIES=("RETURN","_NPC_ERR_DiSP","_CHAR_talkToCli","_lssproto_WN_send")
+
+
+def split_one(value,delimiter,index):
+    # Same three-conjunct end-of-list control as the accepted task17 FREE
+    # probe; the older one-term 10202 adapter stops at index3.
+    require(delimiter in (b",",b"&",b"=",b">") and 1<=index<=4,
+            "unexpected material token")
+    tokens=value.split(delimiter)
+    return tokens[index-1] if index<=len(tokens) else None
 
 
 def summarize(selectors, cancel, confirmations, predicate):
