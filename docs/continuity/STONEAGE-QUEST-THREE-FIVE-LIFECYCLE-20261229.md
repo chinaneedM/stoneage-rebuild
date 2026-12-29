@@ -9,3 +9,7 @@ Joint run 52484587594 passed its regression gates, but both supplied callback ca
 ## Second measured boundary
 
 [52485308154](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52485308154): both original and absent-timer controls request 67948-byte original Dying frame; no NPC or clock effect yet. Permit this exact observed size only at the instruction after a direct ___chkstk call in the pinned Dying instruction body, still enforcing scratch separation. No broad stack exception.
+
+## Third measured lifecycle receipt
+
+[52486970355](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52486970355): both Dying cases return 1; character image field 1→0, loop interval field 56→5000, work field 76→5 and 91→controlled timestamp, loop marker set, object/map notifications and table reconstruction stubs invoked. Original 60 remains hidden at offsets 0/59/60; offset 61 writes image 100401 and event 2, clears loop marker and notifies. Default 120 likewise at 0/119/120 vs 121. At final table reconstruction helper the old generic caller guard stops. Qualify only the exact pinned Loop tail-jump with original stack/sentinel and NPC identity, then require complete state sequence and callback return in joint acceptance. This is not a battle win or live traversal.

@@ -13,7 +13,7 @@ from tools import stoneage_quest_three_five_init as init
 from tools import stoneage_quest_request_crossing as crossing
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_inputs import checked
-from tools.stoneage_quest_exchange_probe import NPC, RAM, SIZE, Probe, digest, symbols
+from tools.stoneage_quest_exchange_probe import NPC, RAM, SIZE, STACK, END, Probe, digest, symbols
 from tools.stoneage_transport_usage_probe import merge_file
 
 DYING = "_NPC_NPCEnemy_Dying"
@@ -51,10 +51,13 @@ class _Lifecycle(native._Parser):
         # are permitted only above the dedicated low character scratch.
         self.frame_sizes = {}
         self.dying_frame_returns = set()
+        self.loop_tail_jump = False
         for f in funcs:
             if f["symbol"] not in self.native_functions:
                 continue
             ins = f["instructions"]
+            if f["symbol"] == LOOP:
+                self.loop_tail_jump = any(op.startswith("jmp") and op.endswith("<_CHAR_constructFunctable>") for _,op in ins)
             for i, (_, op) in enumerate(ins):
                 if i and i + 1 < len(ins) and op.startswith("call") and op.endswith("<___chkstk>"):
                     if f["symbol"] == DYING:
@@ -104,7 +107,16 @@ class _Lifecycle(native._Parser):
             # Same inert, bounded diagnostic log substitutes as the prior probe.
             return Probe.visit(self, cpu, pc, size, user)
         ret, a, b, c, d, e = struct.unpack("<6I", cpu.mem_read(cpu.reg_read(self.sp), 24))
-        require(ret in self.allowed, "unexpected callback caller")
+        tail = (name == "_CHAR_constructFunctable" and self.active_entry == LOOP
+                and self.loop_tail_jump and ret == END and cpu.reg_read(self.sp) == STACK
+                and a == NPC)
+        if name == "_CHAR_constructFunctable":
+            self.table_boundary_shapes.append(dict(native_return=ret in self.allowed,
+                                                   pinned_loop_tail_jump=self.loop_tail_jump,
+                                                   top_level_return=ret==END,
+                                                   original_stack=cpu.reg_read(self.sp)==STACK,
+                                                   expected_npc=a==NPC))
+        require(ret in self.allowed or tail, "unexpected callback caller")
         if name == "_NPC_Util_GetArgStr":
             require(a == NPC and len(self.script) < c, "argument extent")
             self.write(b, self.script + b"\0")
@@ -164,6 +176,8 @@ class _Lifecycle(native._Parser):
         self.work_reads, self.work_writes = [], []
         self.clock_reads, self.keys, self.notifications = [], [], []
         self.reconstructions, self.last = 0, entry
+        self.active_entry = entry
+        self.table_boundary_shapes = []
         self.stack_frames = []
         self.write(CHAR_REGION, region)
         self.cpu.mem_write(CLOCK, struct.pack("<I", now))
@@ -186,7 +200,7 @@ class _Lifecycle(native._Parser):
                       stack_frames=self.stack_frames, keys=self.keys, character_reads=self.character_reads,
                       character_writes=self.character_writes, work_reads=self.work_reads,
                       work_writes=self.work_writes, notifications=self.notifications,
-                      table_reconstructions=self.reconstructions,
+                      table_reconstructions=self.reconstructions, table_boundary_shapes=self.table_boundary_shapes,
                       loop_marker_present=b"NPCEnemyLoop\0" in memory,
                       image=post_char[1], event=post_work.get(76))
         return report, post_char, post_work, memory
