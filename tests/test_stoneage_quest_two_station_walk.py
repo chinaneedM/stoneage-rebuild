@@ -268,10 +268,10 @@ class ThreeFiveWalkBranchTests(unittest.TestCase):
         from tools import stoneage_quest_three_five_walk_branch as branch
         from tools.stoneage_quest_exchange_probe import digest
         ins=[(100,"push 0x0"),(101,"push ebx"),(102,"call 900 <_CHAR_getInt>"),
-             (103,"cmp eax,0x9"),(104,"jne 112 <_CHAR_walk+0xc>"),
+             (103,"cmp eax,0x9"),(104,"jne 70 <_CHAR_walk+0xc>"),
              (105,"push edx"),(106,"push 0x5"),(107,"push ebx"),(108,"push 0x20"),
              (109,"push 0x30"),(110,"call 901 <__CHAR_setInt>"),
-             (111,"jmp 113 <_CHAR_walk+0xd>"),(112,"ret"),
+             (111,"jmp 71 <_CHAR_walk+0xd>"),(112,"ret"),
              (113,"push edx"),(114,"push 0x6"),(115,"push ebx"),(116,"push 0x20"),
              (117,"push 0x30"),(118,"call 901 <__CHAR_setInt>"),(119,"call 902 <_lssproto_XYD_send>")]
         result=branch.screen(ins,100,expected_hash=digest(ins))
