@@ -201,12 +201,18 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_one_journey
     trip = stoneage_quest_one_journey.verify(app,facade,pack,workspace)
     print(json.dumps({"one_journey":trip}, sort_keys=True), flush=True)
-    from tools import stoneage_quest_station_six_trial
-    six = stoneage_quest_station_six_trial.verify(app,facade,pack,workspace,npc)
-    print(json.dumps({"six_journey_trial":six}, sort_keys=True), flush=True)
-    from tools import stoneage_quest_station_seven_eight_trial
-    seven_eight = stoneage_quest_station_seven_eight_trial.verify(app,facade,pack,workspace,npc)
-    print(json.dumps({"seven_eight_carried_trial":seven_eight}, sort_keys=True), flush=True)
+    from unittest.mock import patch
+    # Keep the earlier detached trial independent from the new live dispatcher.
+    with patch.object(pack.quest_exchange_transactions, "chain", None):
+        from tools import stoneage_quest_station_six_trial
+        six = stoneage_quest_station_six_trial.verify(app,facade,pack,workspace,npc)
+        print(json.dumps({"six_journey_trial":six}, sort_keys=True), flush=True)
+        from tools import stoneage_quest_station_seven_eight_trial
+        seven_eight = stoneage_quest_station_seven_eight_trial.verify(app,facade,pack,workspace,npc)
+        print(json.dumps({"seven_eight_carried_trial":seven_eight}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_chain_joint
+    live_chain = stoneage_quest_chain_joint.verify(app,facade,pack,workspace)
+    print(json.dumps({"chain_live_journey":live_chain}, sort_keys=True), flush=True)
     from pathlib import Path
     from tools import stoneage_quest_station_carried_frontier
     frontier = stoneage_quest_station_carried_frontier.private_check(Path(npc).resolve().parent.parent,seven_eight["source_callback"])
