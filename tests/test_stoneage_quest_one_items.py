@@ -138,3 +138,58 @@ class OneItemViews(unittest.TestCase):
                 body = b",".join(cells)
                 with self.subTest(item=n, field=field), self.assertRaises(ValueError):
                     one._view(n, (line, pin(body)[1], alias), (line, 0, body, cells))
+
+class ThreeFiveItemEvidence(unittest.TestCase):
+    def test_three_exact_rows_and_shared_graphic_not_shared_identity(self):
+        from tools import stoneage_quest_three_five_items as tri
+        rows = tri._sources()
+        self.assertEqual(rows, {
+            2416: (1999, "609d51b269969eb64ac13e8ab4842a6999dd27cb680adcfe7e356de52ca263dd", 20041),
+            2423: (2006, "2300a89715cd8ac55f16793b060b64a2f449c00fb78b907954ab80c36635d968", 24222),
+            2448: (2031, "9d75a8f479146f5deee32c53b47c386ab298c8a76d6efda8df06748c12c0ba13", 20041),
+        })
+        self.assertEqual(len({v[1] for v in rows.values()}), 3)
+
+    def test_conflicting_row_and_duplicate_source_rejected(self):
+        from tools import stoneage_quest_three_five_items as tri
+        raw = tri.read(tri.SHARD)
+        for index, value in ((2, "0"*64), (4, 24222), (6, "16"), (7, "25"), (10, [1])):
+            shard = json.loads(raw)
+            pair, = [r for r in shard["rows"] if r[0] == 2416]
+            pair[index] = value
+            with self.subTest(index=index), patch.object(tri, "read", return_value=json.dumps(shard)):
+                with self.assertRaises(ValueError):
+                    tri._sources()
+        report = tri._load(tri.REPORT, tri.REPORTS["27"])
+        item, = [row for row in report["source_items"] if row["item_ID"] == 2416]
+        report["source_items"].append(item)
+        with patch.object(tri, "_load", return_value=report):
+            with self.assertRaises(ValueError):
+                tri._sources()
+
+    def test_view_uses_original_id_and_rejects_control_fields(self):
+        from hashlib import sha256
+        from tools import stoneage_quest_three_five_items as tri
+        ix = tri.exchange.INDEX
+        rows = {}
+        for n, (line, _, graphic, kind, level) in tri.ROWS.items():
+            cells = [b""] * 94
+            for key, value in dict(id=n, imagenumber=graphic, type=kind, level=level).items():
+                cells[ix[key]] = str(value).encode()
+            cells[ix["name"]] = ("fixture-" + str(n)).encode()
+            body = b",".join(cells)
+            source = (line, sha256(body).hexdigest(), graphic)
+            rows[n] = source, (line, None, body, cells)
+            view = tri._view(n, source, rows[n][1])
+            self.assertEqual((view["image_alias"], view["raw_type"], view["raw_level"]),
+                             (graphic, kind, level))
+            for field in ("initfunc", "upinums", "campile"):
+                changed = list(cells)
+                changed[ix[field]] = b"1"
+                changed_body = b",".join(changed)
+                with self.subTest(n=n, field=field), self.assertRaises(ValueError):
+                    tri._view(n, (line, sha256(changed_body).hexdigest(), graphic),
+                              (line, None, changed_body, changed))
+        with self.assertRaises(ValueError):
+            tri._view(2416, rows[2416][0], rows[2448][1])
+
