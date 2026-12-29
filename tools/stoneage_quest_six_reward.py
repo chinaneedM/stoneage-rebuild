@@ -283,15 +283,52 @@ def case_matrix(ids,mode):
     return cases
 
 
+def qualified_grant(row,prior_roster,mode):
+    """Check the actual synthetic slot delta, never just the return code."""
+    expected=[-1 if n==ABSENT else n for n in prior_roster]
+    if -1 not in expected or mode not in (0,1):
+        return False
+    slot=expected.index(-1)
+    expected[slot]=PET_HANDLE
+    return (row.get("status")=="returned" and type(row.get("result")) is int and row["result"]==1
+            and row.get("roster")==expected and row.get("factory_requests")==[44]
+            and row.get("experience_requests")==[[PET_HANDLE,1]]
+            and row.get("status_notifications")==[f"K{slot}",f"W{slot}"]
+            and row.get("character_writes")==([[PET_HANDLE,67,1]] if mode==0 else []))
+
+
 def summarize(rows):
-    r=rows["empty_success"]
-    success=(r["status"]=="returned" and r["result"]==1 and PET_HANDLE in r["roster"]
-             and len(r["factory_requests"])==1)
     rejects={label:rows[label]["status"]=="returned" and rows[label]["result"]==0
-             for label in ("full","missing_id","missing_id_nonempty","factory_failure_empty","factory_failure_occupied","no_insert_empty")}
+             for label in ("full","missing_id","missing_id_nonempty","factory_failure_empty",
+                           "factory_failure_occupied","no_insert_empty")}
+    no_insert=rows["no_insert_occupied"]
+    false_success=(no_insert["status"]=="returned" and no_insert["result"]==1
+                   and no_insert["roster"]==[601,602,-1,-1,-1]
+                   and no_insert.get("status_notifications")==["K0","W0"]
+                   and not qualified_grant(no_insert,OCCUPIED,1))
     return dict(all_cases_returned=all(v["status"]=="returned" for v in rows.values()),
-                synthetic_empty_success=success,negative_returns=rejects,
+                synthetic_empty_success=qualified_grant(rows["empty_success"],EMPTY,1),
+                synthetic_occupied_success=qualified_grant(rows["occupied_success"],OCCUPIED,1),
+                mode_zero_field67_control=qualified_grant(rows["mode_control"],EMPTY,0),
+                no_insert_occupied_false_success_observed=false_success,negative_returns=rejects,
                 real_pet_created=False,native_roster_inserted=False,actual_quest_completed=False)
+
+
+def compare_caller(rows):
+    require(set(rows)=={f"{v}_{mode}" for v in (0,1) for mode in ("fresh","carried")},
+            "missing caller control")
+    expected={0:prior.FULL,1:[prior.FULL[0],[],[1,6],1,20]}
+    effects={0:[],1:[["clear",6],["finish",6]]}
+    complete=all(r["status"]=="return" and r.get("before")==prior.FULL
+                 and r.get("post")==expected[r["injected_service_return"]]
+                 and r.get("effects")==effects[r["injected_service_return"]]
+                 and r.get("removed")==[] and r.get("service_calls")==[[[44],1]]
+                 and r.get("returns",{}).get("AcceptDel")==[r["injected_service_return"]]
+                 for r in rows.values())
+    return dict(all_returns_and_effects_measured=complete,
+                reward_items_retained_on_success=complete,success_marks_end6=complete,
+                failure_preserves_active6=complete,actual_pet_created=False,
+                actual_quest_completed=False,production_admission=False)
 
 
 class _Reply(_Capture):
@@ -367,10 +404,11 @@ def private_check(root):
     observations={label:probe.measure(arg,*params) for label,*params in cases}
     require(observations=={label:probe.measure(arg,*params) for label,*params in cases},
             "nondeterministic pet-service observation")
+    caller=caller_controls(root)
     return dict(carrier_sha256=native.EXE_EXPECTED_SHA,service_body_sha256=probe.body_hash,
                 direct_targets=probe.direct_targets,callback=call,source_bindings=bindings,
                 observations=observations,comparison=summarize(observations),
-                injected_caller_returns=caller_controls(root),
+                injected_caller_returns=caller,caller_comparison=compare_caller(caller),
                 synthetic_factory=True,synthetic_roster=True,synthetic_enemy_array=True,
                 actual_pet_created=False,battle_run=False,network_send=False,save_modified=False,
                 production_handler_enabled=False)

@@ -458,3 +458,30 @@ class SixRewardSourceTests(unittest.TestCase):
         self.assertFalse(result["synthetic_empty_success"])
         self.assertFalse(result["actual_quest_completed"])
         self.assertFalse(result["real_pet_created"])
+
+    def test_service_return_alone_does_not_establish_new_pet(self):
+        from tools import stoneage_quest_six_reward as reward
+        existing=[601,602,-1,-1,-1]
+        row=dict(status="returned",result=1,roster=existing,factory_requests=[44],
+                 experience_requests=[[700,1]],status_notifications=["K0","W0"],character_writes=[])
+        self.assertFalse(reward.qualified_grant(row,reward.OCCUPIED,1))
+        row.update(roster=[601,602,700,-1,-1],status_notifications=["K2","W2"])
+        self.assertTrue(reward.qualified_grant(row,reward.OCCUPIED,1))
+        row["result"]=True
+        self.assertFalse(reward.qualified_grant(row,reward.OCCUPIED,1))
+
+    def test_injected_caller_requires_both_exact_effect_sequences(self):
+        from tools import stoneage_quest_six_reward as reward
+        full=reward.prior.FULL
+        rows={}
+        for value in (0,1):
+            for mode in ("fresh","carried"):
+                rows[f"{value}_{mode}"]=dict(status="return",before=full,
+                    injected_service_return=value,
+                    post=full if value==0 else [full[0],[],[1,6],1,20],
+                    effects=[] if value==0 else [["clear",6],["finish",6]],removed=[],
+                    returns={"AcceptDel":[value]},service_calls=[[[44],1]])
+        self.assertTrue(reward.compare_caller(rows)["all_returns_and_effects_measured"])
+        self.assertFalse(reward.compare_caller(rows)["actual_quest_completed"])
+        rows["1_fresh"]["removed"]=[6,7]
+        self.assertFalse(reward.compare_caller(rows)["all_returns_and_effects_measured"])

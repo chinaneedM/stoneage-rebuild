@@ -593,6 +593,14 @@ def run_joint(stack,pack,a,*,extra_check=None):
             from tools import stoneage_quest_six_reward
             six_reward = stoneage_quest_six_reward.private_check(a.npc.resolve().parent.parent)
             print(json.dumps({"six_reward":six_reward}, sort_keys=True), flush=True)
+            comparison=six_reward["comparison"]
+            require(comparison["all_cases_returned"] and comparison["synthetic_empty_success"]
+                    and comparison["synthetic_occupied_success"] and comparison["mode_zero_field67_control"]
+                    and comparison["no_insert_occupied_false_success_observed"]
+                    and all(comparison["negative_returns"].values())
+                    and six_reward["caller_comparison"]["all_returns_and_effects_measured"]
+                    and not six_reward["actual_pet_created"] and not six_reward["production_handler_enabled"],
+                    "event6 original reward or caller acceptance incomplete")
             verify_journal(app,facade,pack)
             from tools.stoneage_quest_first_counter_walk import verify_counter
             counter = verify_counter(app,facade,pack,workspace,a.npc,a.client,a.itemset)
