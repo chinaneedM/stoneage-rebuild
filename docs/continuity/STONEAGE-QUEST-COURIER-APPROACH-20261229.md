@@ -31,3 +31,7 @@
 40 组共 24 次首段结算、264 次临时落盘读回、224 次模拟替换失败后旧档保持不变。空包预留一格且不重复腾格，按此单柜台最大单价 6,500 计算，14 格花费上界为 91,000，无法填补地图初值至首段交件所需的 9,001,000 差额。这个上界不适用于所有商店、其他消费方式或循环买卖，不能作为玩家消费建议。
 
 用 `python -m tools.stoneage_quest_courier_wallet_contrast` 可复核公开对照，输出含换行 SHA-256 为 `0c040e127138e1798e95c02c9878ddad6b9ffb7055d6da24423176a38953c57c`。原件联合检查另在载入统一 NPC 后重走四条出生路线。后续将室内落点试验和跨村室外路线分别记账，保留入室时段及钱包限制。
+
+## 复验
+
+[#1488](https://github.com/chinaneedM/stoneage-rebuild/pull/1488) 的 5 项工作流通过，候选 `bdbd649de0671f0fc2f71555bf8acebdae8a741c` 和主线 `fbde98bd74638fb771113de489a0de1e2996f0b1` 同树 `9d3317388c5f26004a9836cf789dc600aca4bfd4`。本地 113 项相关测试通过。[载入统一 NPC 的 Linux 联合检查](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52448259420)复现四处停点和 216 步单程，8 次读档及逐步重放均通过。未跨时段门、未更改钱包。合入后 [main 检查](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52448643824)通过。

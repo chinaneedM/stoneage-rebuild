@@ -161,7 +161,29 @@ def run_joint(stack,pack,a):
                     click();require(app.session is final and not app.dirty and quote(pack,key,final,{key}).status=="completed","repeat refusal after reload")
                     totals["repeat_denied"]+=1
             from tools.stoneage_quest_courier_approach import verify as verify_exterior
+            from tools.stoneage_quest_courier_cross_walk import cross
+            from tools.stoneage_quest_courier_room_walk import verify_rooms
+            from tools.stoneage_quest_courier_parcel_walk import verify_parcels
             exterior=verify_exterior(facade,workspace,a.npc)
+            crossings=cross(facade,workspace,exterior)
+            rooms=verify_rooms(facade,workspace)
+            def issue(key,site,reached):
+                from tools.stoneage_character_npc_warp_reference import warp_tag
+                app.session=reached
+                app.ready=True
+                app.dirty=False
+                app.revision=facade.save_revision(SAVE_KEY)
+                app.canvas.delete("all")
+                app.npc_visible_keys=set(pack.draw(app.canvas,site,(site.x,site.y,site.x,site.y),app.size))
+                require(key in app.npc_visible_keys and app.canvas.find_withtag(warp_tag(key)),
+                        "issuer not on live canvas")
+                with patch("tools.stoneage_map_world_desktop.messagebox.askyesno",return_value=True) as ask, \
+                        patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as info:
+                    app._open_original_warp(key)
+                require(ask.call_count==1 and not info.called and app.dirty
+                        and facade.save_revision(SAVE_KEY)==app.revision, "unexpected grant dialog")
+                return app.session
+            carried=verify_parcels(facade,workspace,pack,issue)
             grants=verify_grant_delivery(app,facade,pack)
             fixture=verify_grant_delivery_fixture(app,facade,pack)
         finally:
@@ -169,7 +191,9 @@ def run_joint(stack,pack,a):
         require(totals==dict(npc_tags=4,accepted=12,completed=12,save_roundtrips=24,cancelled=24,repeat_denied=12,missing_denied=12,stale_denied=12,held_overlap=4),"joint acceptance extent")
         return dict(schema="stoneage.quest.courier.joint-runtime.r2",**totals,actual_tk=True,actual_file_saves=True,
                     source_bound_items_and_pet_templates=True,fixture_positions_and_inventory=True,legitimate_acquisition_verified=False,
-                    courier_exterior_walk=exterior,first_stage_grant_delivery=grants,source_bound_grant_delivery_fixture=fixture,
+                    courier_exterior_walk=exterior,courier_outdoor_crossings=crossings,
+                    courier_room_walks=rooms,courier_carried_walks=carried,
+                    first_stage_grant_delivery=grants,source_bound_grant_delivery_fixture=fixture,
                     native_callback=False,experience_awarded=False,combat_enabled=False,user_save_modified=False,raw_assets_published=False)
 
 def verify_grant_delivery(app,facade,pack):
