@@ -7,6 +7,7 @@ on:
       - 'tools/stoneage_map_world_portable_*.py'
       - 'tools/stoneage_quest_portable_metadata.py'
       - 'tests/test_stoneage_quest_portable_metadata.py'
+      - 'tests/test_stoneage_quest_portable_delivery.py'
       - 'tools/stoneage_map_world_owner_provision.py'
       - 'tools/stoneage_map_world_full_provision.py'
       - 'tools/stoneage_map_world_owner_encount.py'
@@ -80,9 +81,12 @@ jobs:
       - name: Verify NPC increment input and metadata contract
         run: python -m unittest tests.test_stoneage_map_world_portable_npc
       - name: Verify fixed quest metadata and isolated owner launch
-        run: python -m unittest tests.test_stoneage_quest_portable_metadata
+        run: python -m unittest tests.test_stoneage_quest_portable_metadata tests.test_stoneage_quest_portable_delivery
       - name: Build exact code-only portable map application
         run: python -m tools.stoneage_map_world_portable_build
+      - name: Record the code-only build before any quest source access
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        run: python -m tools.stoneage_map_world_portable_quest_delivery --snapshot
       - name: Verify actual frozen quest metadata and combined save directory
         shell: pwsh
         run: |
@@ -338,6 +342,9 @@ jobs:
           Copy-Item "$env:RUNNER_TEMP/quest-joint-derived/NPC-derived-inputs.zip" "dist/StoneAgeMap/"
           Copy-Item "$env:RUNNER_TEMP/quest-joint-derived/NPC-full-visual-derived-inputs.zip" "dist/StoneAgeMap/"
           Copy-Item "$env:RUNNER_TEMP/quest-joint-derived/NPC-reference-derived-inputs.zip" "dist/StoneAgeMap/"
+      - name: Compare the tested build, verify all receipts and seal the derived-only package
+        if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
+        run: python -m tools.stoneage_map_world_portable_quest_delivery
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request' && github.head_ref == 'agent/quest-combined-portable-20261229'
         with:

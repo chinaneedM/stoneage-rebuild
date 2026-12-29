@@ -205,8 +205,8 @@ def main():
         check(sys.argv[2]);return 0
     if sys.argv[1:2]==["--quest-metadata-selftest"]:
         if len(sys.argv)!=3:raise ValueError("receipt path required")
-        from tools.stoneage_quest_portable_metadata import frozen_selftest
-        frozen_selftest(sys.argv[2]);return 0
+        from tools.stoneage_quest_portable_metadata import frozen_selftest as quest_check
+        quest_check(sys.argv[2]);return 0
     if sys.argv[1:2]==["--quest-private-joint-selftest"]:
         if not getattr(sys,"frozen",False):raise ValueError("frozen application required")
         from tools.stoneage_quest_exchange_joint_smoke import main as quest_joint
