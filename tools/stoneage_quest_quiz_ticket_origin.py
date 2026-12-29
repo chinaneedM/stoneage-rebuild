@@ -13,6 +13,7 @@ from tools import stoneage_quest_request_flag_materials as columns
 from tools import stoneage_quest_request_two_inputs as birth
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_inputs import EXPECTED,checked,check_setup
+from tools.stoneage_quest_exchange_sites import _load
 
 TICKET=2752
 LINES=tuple(range(919,936,2))
@@ -39,7 +40,9 @@ ROW_HASHES={
         "fd4ebcb866ba17539a3ef40b4dc12d4c38275a45ea5f5c17353556324bc5a424",
         "e6094c4806e2ab42feb26ae496a3c0d51914abfc3852a746918190646772904a")
 }
-ITEM_HASH="34f666bacb68e2faee14010fae19a407b629e9eff185a670db6d099868ed40c2"
+ITEM_HASH="31239fb9914a8d6ba410e86b5b777fc5c3e74dc21bf7f22306f3550b65504b62"
+ITEM_SHARD="item-module-01/STONEAGE-ITEM01-ORIGINAL-ITEM-ID-DERIVED-INDEX-02-R1.json"
+ITEM_SHARD_BLOB="b91bc8335db508998f4595144ce371979ea8c849"
 
 
 def num(v):
@@ -176,6 +179,13 @@ def private_check(root,receipt):
                      (b"groupfile",b"group1.txt"),(b"encountfile",b"encount.txt")):
         require([r for r in setup.splitlines() if r.startswith(key+b"=")]==
                 [key+b"=./data/"+name],"different configured source")
+    shard=_load(ITEM_SHARD,ITEM_SHARD_BLOB)
+    require(shard["source_itemset_rows_sha256_provenance"]==stock.ITEM_TABLES["itemset.txt"][1]
+            and shard["source_itemset0710_rows_sha256_provenance"]==stock.ITEM_TABLES["itemset0710.txt"][1],
+            "unrelated ticket definition index")
+    definition_row,=[row for row in shard["rows"] if row[0]==TICKET]
+    require(definition_row[1:5]==[ITEM_HASH,ITEM_HASH,24314,24314] and not definition_row[-1],
+            "different ticket definition index")
     definition=[]
     for name,pin in stock.ITEM_TABLES.items():
         raw=checked(root,"data/"+name,pin)

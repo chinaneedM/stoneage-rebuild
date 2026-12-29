@@ -1,0 +1,13 @@
+# Quiz entry deletion boundary (prepared dependent candidate)
+
+Exact predecessor candidate #1519 20ac0b022fa4179fb68b4b08f23cb36dbaf4f424. Source-bound entry operands 2752*1 and 2753*1. Independently measure original entry predicate then original EntryItemDel under synthetic slot lookup and deletion stubs. Twenty controls cover absent/wrong item, first/tail carried, equipment slots, duplicates, mixed slots, full bag, and a deliberately failing deletion. In a real callback failed admission must stop; direct negative helper controls never constitute an admitted path. Report exact removal and return independently, preserve original log boundary via inert stub. No real ticket consumption, actual admission, score, question text, warp, battle, PET or save mutation. Candidate is dependent on #1519 accepted source evidence and not yet admitted; original receipt pending.
+
+Combined with the signed-stack-word fix in #1519 head `b9f6278fad1a6cd29d33a42d3c9f1afe3e66b6d1`. No change to original helper or threshold semantics. Exact original inventory and failure controls are separately identified. Not yet an accepted candidate.
+
+## Actual original helper receipt
+
+[52545571575](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52545571575), exact independent candidate `ef7b76ef475be99625631f96e59165e31cdf992e`, 7/7 checks. Both EntryItem operands 2752*1 and2753*1: 20/20 direct predicates and deletion helpers returned. Fourteen successful controls removed exactly the first matching slot (including equipment0/4 and equipped-before-carried). Six no-removal cases returned1: absent/wrong ticket predicate0 and injected deletion failure predicate1, for both IDs. Calling deletion directly after predicate0 is a deliberately independent control, not proof of admission. The original deletion callback used inert synthetic roster/logging/deletion services, no real consumption. Strengthen regression to exact six anomaly identities. Main `76833b74640d53dc12e8d5f8696421f2a6498102` has the identical tree to accepted #1519 b9f6278fad1a6cd29d33a42d3c9f1afe3e66b6d1; combine exact main parent and require new checks, no duplicate base files changed. Next bind quiz entry caller and ticket-source chain; no actual answer session/warp/battle.
+
+## Accepted exact main combination
+
+[#1520](https://github.com/chinaneedM/stoneage-rebuild/pull/1520) merged `71637cf7b01b33b5788c971e909efd893b4217e4`, seven workflows passed; joint [52547110651](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52547110651) repeated 20 helper controls, 14 first-slot removals, exact six false-success cases. No actual entry, quiz, consumption or transfer. Source ticket join #1521 and prepared confirmation selector remain separate.
