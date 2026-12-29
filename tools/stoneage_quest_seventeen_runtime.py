@@ -320,8 +320,11 @@ def visit_gate(app,key):
     state=app.session
     # No fallback to any effectful warp handler for the held event17 gate
     # while its task flag exists, even for a malformed or drifted bag.
-    if b is None or type(state.hometown_ordinal) is not int or flag(state.hometown_ordinal) not in state.world_flags:
+    if type(state.hometown_ordinal) is not int or flag(state.hometown_ordinal) not in state.world_flags:
         return False
+    if b is None:
+        app.status.set(app._position_label()+" | 17号材料门资料未绑定，禁止执行。")
+        return True
     rt.clear()
     registry=app.facade.coordinator.occupancy_registry
     def valid():

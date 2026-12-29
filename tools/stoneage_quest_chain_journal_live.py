@@ -7,13 +7,13 @@ from tools import stoneage_quest_two_station_walk as shared
 from tools.stoneage_quest_two_journal_live import _list_state
 
 
-def verify(app,workspace,phase):
+def verify(app,workspace,phase,*,followup=None):
     facade,state=app.facade,app.session
     shared._disposable_only(app,facade,workspace)
     rt=app.npc_visuals.quest_exchange_transactions
     before=shared.encode(state)
     saved=facade.save_revision(shared.SAVE_KEY)
-    pending=rt._pending,rt._session,rt.one_token,rt.two_token,rt.chain_token
+    pending=rt._pending,rt._session,rt.one_token,rt.two_token,rt.chain_token,rt.seventeen_token
     seen=[]
     def inspect(view):
         try:
@@ -35,8 +35,11 @@ def verify(app,workspace,phase):
             shared.require(chain.STATUS[phase] in text and "6号发宠尚未开放" in text
                            and desktop.location(row.position) in text,
                            "different chain journal guidance")
+            if followup is not None:
+                shared.require(row.followup==followup and "缺少2457、2458、2459" in text,
+                               "missing event17 F6 progress")
             tail=text
-            for leg in row.route:
+            for leg in (*row.route,*row.followup_route):
                 _,found,tail=tail.partition(f"{leg.title}    从 {desktop.location(leg.start)} 出发")
                 shared.require(found,"missing chain departure")
                 for point in (*[p for pair in leg.gates for p in pair],leg.end,leg.speaker):
@@ -44,7 +47,7 @@ def verify(app,workspace,phase):
                     shared.require(found,"missing chain route point")
             view.chain_button.invoke()
             shared.require(not view.in_chain and _list_state(view)==snapshot
-                           and view.chain_button.cget("text")=="6/7/8号任务","lost original journal")
+                           and view.chain_button.cget("text")==row.label,"lost original journal")
             seen.append(phase)
         finally:
             view.destroy()
@@ -52,7 +55,7 @@ def verify(app,workspace,phase):
     with patch.object(desktop.JournalDialog,"show",inspect),patch.object(chain,"transition",side_effect=reject), \
             patch.object(facade,"save_game",side_effect=reject),patch.object(rt,"open",side_effect=reject):
         shared.require(app.show_journal()=="break" and seen==[phase],"missing chain journal")
-    after=rt._pending,rt._session,rt.one_token,rt.two_token,rt.chain_token
+    after=rt._pending,rt._session,rt.one_token,rt.two_token,rt.chain_token,rt.seventeen_token
     shared.require(app.session is state and shared.encode(state)==before and not app._journal_open
                    and all(a is b for a,b in zip(pending,after,strict=True))
                    and facade.save_revision(shared.SAVE_KEY)==saved,"chain journal changed state")
