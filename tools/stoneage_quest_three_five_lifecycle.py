@@ -24,7 +24,7 @@ HASHES = {
 }
 CLOCK = 0x6bf390
 START = 1700000000
-CHAR_REGION, CHAR_SIZE = RAM + 0x20000, 0x8000
+CHAR_REGION, CHAR_SIZE = RAM + 0x4000, 0x8000
 IMAGE = 100401
 KEYS = frozenset(("endmsg", "end msg", "steal", "item", "dieact", "herobattlefield",
                   "NEWNPCENEMY", "gym", "NEWTIME", "NEWACTION"))
@@ -46,6 +46,19 @@ class _Lifecycle(native._Parser):
             original, = [f for f in funcs if f["symbol"] == name]
             require(digest(original["instructions"]) == expected, "different original callback")
         Probe.__init__(self, raw, funcs)
+        # Pin each stack probe to the immediate frame size in the already
+        # authenticated original instruction stream. Large callback frames
+        # are permitted only above the dedicated low character scratch.
+        self.frame_sizes = {}
+        for f in funcs:
+            if f["symbol"] not in self.native_functions:
+                continue
+            ins = f["instructions"]
+            for i, (_, op) in enumerate(ins):
+                if i and i + 1 < len(ins) and op.startswith("call") and op.endswith("<___chkstk>"):
+                    m = re.fullmatch(r"mov\s+eax,\s*0x([0-9a-fA-F]+)", ins[i-1][1])
+                    if m:
+                        self.frame_sizes[ins[i+1][0]] = int(m[1], 16)
         from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
         self.cpu.hook_add(UC_HOOK_MEM_WRITE, self._write_boundary)
         self.cpu.hook_add(UC_HOOK_MEM_READ, self._clock_read,
@@ -67,6 +80,20 @@ class _Lifecycle(native._Parser):
             key = self.string(key_ptr).decode("ascii", "strict")
             require(key in KEYS, "unreviewed callback key")
             self.keys.append(key)
+        if name == "___chkstk" and pc not in self.allowed:
+            sp = cpu.reg_read(self.sp)
+            ret, = struct.unpack("<I", cpu.mem_read(sp, 4))
+            length = cpu.reg_read(self.ax)
+            self.stack_frames.append(length)
+            require(ret in self.allowed and 0 < length
+                    and (length < 65536 or self.frame_sizes.get(ret) == length)
+                    and sp-length > CHAR_REGION+CHAR_SIZE+4096,
+                    "callback frame exceeds reviewed scratch")
+            self.hooks[name] += 1
+            cpu.reg_write(self.ax, 0)
+            cpu.reg_write(self.sp, sp-length+4)
+            cpu.reg_write(self.ip, ret)
+            return
         if pc in self.allowed or name in native.STUBS:
             return native._Parser.visit(self, cpu, pc, size, user)
         if name in LOG_STUBS:
@@ -133,6 +160,7 @@ class _Lifecycle(native._Parser):
         self.work_reads, self.work_writes = [], []
         self.clock_reads, self.keys, self.notifications = [], [], []
         self.reconstructions, self.last = 0, entry
+        self.stack_frames = []
         self.write(CHAR_REGION, region)
         self.cpu.mem_write(CLOCK, struct.pack("<I", now))
         status, result = "returned", None
@@ -151,7 +179,7 @@ class _Lifecycle(native._Parser):
         post_char = dict(self.char)
         post_work = {k: v for (_, k), v in self.work.items()}
         report = dict(status=status, result=result, clock_reads=self.clock_reads,
-                      keys=self.keys, character_reads=self.character_reads,
+                      stack_frames=self.stack_frames, keys=self.keys, character_reads=self.character_reads,
                       character_writes=self.character_writes, work_reads=self.work_reads,
                       work_writes=self.work_writes, notifications=self.notifications,
                       table_reconstructions=self.reconstructions,
