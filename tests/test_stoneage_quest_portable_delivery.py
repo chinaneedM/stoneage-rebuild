@@ -117,6 +117,16 @@ class QuestDelivery(unittest.TestCase):
                 self.rejected()
                 path.write_text(json.dumps(expected[name]), encoding="utf-8")
 
+    def test_counter_must_preserve_ordinary_purchase_scope(self):
+        from tools.stoneage_map_world_portable_quest_joint_ci import checked_counter
+        proof = package._receipts()["quest-private-joint-frozen-receipt.json"]["first_counter"]
+        line = json.dumps({"first_counter":proof}, sort_keys=True).encode()
+        self.assertEqual(checked_counter(b"other output\r\n" + line + b"\r\n"), proof)
+        for bad in (b"", line+b"\n"+line, line.replace(b"17", b"16"), line.replace(b"false", b"true"),
+                    line.replace(b'"save_reloads": 2', b'"save_reloads": 1'), line[:-1]+b', "extra": 1}'):
+            with self.assertRaises(ValueError):
+                checked_counter(bad)
+
     def test_release_requires_frozen_read_only_journal(self):
         from tools.stoneage_map_world_portable_quest_joint_ci import checked_journal
         proof = package._receipts()["quest-private-joint-frozen-receipt.json"]["courier_journal"]

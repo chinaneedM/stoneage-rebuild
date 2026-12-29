@@ -98,6 +98,23 @@ class CourierDoorTests(unittest.TestCase):
                 if shifted not in known:
                     self.assertIsNone(doors.door_for(shifted))
 
+    def test_exact_exterior_match_uses_both_original_cells_and_no_neighborhood(self):
+        for _, _, main, other, _ in self.placements:
+            door, kind = doors.door_at(main["source"])
+            self.assertEqual(kind, "M")
+            self.assertEqual(door.target, main["target"])
+            self.assertEqual(doors.door_at(other["source"]), (door, "A"))
+            self.assertNotEqual(door.target, other["target"])
+            self.assertIsNone(doors.door_at(main["target"]))
+            for x in (-1, 0, 1):
+                for y in (-1, 0, 1):
+                    f, mx, my = main["source"]
+                    point = (f, mx+x, my+y)
+                    if point not in (main["source"], other["source"]):
+                        self.assertIsNone(doors.door_at(point))
+        for wrong in (None, [1000, 63, 117], (1000, 63.0, 117), (1000, 63), (4000, True, 93)):
+            self.assertIsNone(doors.door_at(wrong))
+
     def test_no_type_coercion_or_partial_match(self):
         class OtherInt(int):
             pass

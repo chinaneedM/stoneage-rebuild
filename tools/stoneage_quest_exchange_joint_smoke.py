@@ -399,6 +399,9 @@ def run_joint(stack,pack,a):
             app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
             accepted = verify(app,facade,pack,receipt,workspace=workspace)
             verify_journal(app,facade,pack)
+            from tools.stoneage_quest_first_counter_walk import verify_counter
+            counter = verify_counter(app,facade,pack,workspace,a.npc,a.client,a.itemset)
+            print(json.dumps({"first_counter":counter}, sort_keys=True))
             return accepted
         finally:
             root.destroy()

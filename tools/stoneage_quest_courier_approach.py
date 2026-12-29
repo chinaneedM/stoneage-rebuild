@@ -160,3 +160,56 @@ def verify(facade, workspace, npc_dir):
                             save_reloads=2, replayed=True))
     return dict(rows=reports, timed_entries=0, issuer_interactions=0,
                 position_substitutions=0, full_routes=0)
+
+
+def verify_door_steps(facade, workspace, pack):
+    """Step on the two exterior cells in today's disabled-door profile.
+
+    This is a separate diagnostic, never part of the safe exterior path.
+    Treat a newly active warp as a changed prerequisite, not an invitation
+    to cross a time gate. No save outside the disposable workspace.
+    """
+    from tools.stoneage_quest_courier_doors import door_at
+    from tools.stoneage_quest_courier_journal import entrance_notice
+    store = facade.coordinator.persistence
+    require(isinstance(workspace, TemporaryDirectory)
+            and isinstance(store, LocalFilesystemPersistenceStore)
+            and store.root == Path(workspace.name).resolve(strict=True),
+            "a private temporary save directory is required")
+    graph = facade.coordinator.topology
+    require(len(graph.maps) == 1067, "door checks require full desktop stack")
+    reports = []
+    for ordinal, _, main, other, _ in placements():
+        m, a = MapPosition(*main["source"]), MapPosition(*other["source"])
+        require(near(m, a) and graph.active_warp_at(m) is None and graph.active_warp_at(a) is None,
+                "changed entrance activation")
+        key = f"courier-approach-{ordinal}-outside"
+        revision = facade.save_revision(key)
+        require(revision is not None, "missing verified exterior stop")
+        start = facade.continue_game(key)
+        require(start.hometown_ordinal == ordinal and near(start.player_position, m)
+                and not entrance_notice(pack, start), "invalid initial stop")
+        current = start
+        for kind, pos in (("M", m), ("A", a)):
+            current = walk(facade, current, (pos,))
+            prompt = entrance_notice(pack, current)
+            door, actual = door_at(tuple(point(pos)))
+            require(actual == kind and door.ref == main["placement"]
+                    and (str(door.target[0]) in prompt if kind == "M" else f"（{m.x}, {m.y}）" in prompt)
+                    and "尚未开放" in prompt and current.player_position == pos,
+                    "incorrect outdoor message")
+            checkpoint = f"exterior-check-{ordinal}-{kind.lower()}"
+            require(facade.save_revision(checkpoint) is None, "existing diagnostic slot")
+            facade.save_game(checkpoint, current)
+            saved = facade.save_revision(checkpoint)
+            loaded = facade.continue_game(checkpoint)
+            require(saved is not None and loaded == current and entrance_notice(pack, loaded) == prompt
+                    and facade.save_revision(checkpoint) == saved, "door notice or save changed")
+            current = loaded
+        end = walk(facade, current, (m, start.player_position))
+        require(end == start and not entrance_notice(pack, end) and facade.save_revision(key) == revision,
+                "failed to resume exterior state")
+        reports.append(dict(hometown=ordinal, placements=[main["placement"], other["placement"]],
+                            commands=4, door_reloads=2, returned_to_start=True))
+    return dict(rows=reports, entry_cells=8, timed_entries=0, position_substitutions=0,
+                rewards=0, complete_deliveries=0)

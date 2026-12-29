@@ -4,7 +4,9 @@ QUEST_STORY 唯一活跃，主仓写入；PET、地图、装备、NPC 阶段冻�
 
 [生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)295源脚本（294含事件）、1349段2732组、20例外；[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494段654组、15例外；编号交付72待核，接取/联合缺同输入10/11组。消息、扣物、编号、CLEAN及环岛原址沿生命周期报告与既有历史入口核对，不重复提取。
 
-[交换适配](continuity/STONEAGE-QUEST-EXCHANGE-RUNTIME-20261229.md)区分22声明夹具与14原回执重放段。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55/55、14段、12站、6原词实际Linux/Tk与临时存读档通过。[首版 Windows](continuity/STONEAGE-QUEST-COMBINED-PORTABLE-20261229.md) #1484 同构建 55/55 已核。[交接与存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)核四村去向、覆盖保护和28组跨站读回，第二站仅邻格夹具。[四村任务记录](continuity/STONEAGE-QUEST-COURIER-JOURNAL-20261229.md)按F6查阅12段进度和受阻原因。[切换恢复与交换提示](continuity/STONEAGE-QUEST-DESKTOP-RECOVERY-20261229.md)核对首帧故障、F6读档、资格说明和界面刷新。[四村出生路线与余额](continuity/STONEAGE-QUEST-COURIER-APPROACH-20261229.md)核验到M门外一步、40组余额对照。[室内与跨村](continuity/STONEAGE-QUEST-COURIER-WALKS-20261229.md)分核门外互通、独立室内档往返和持件读回。[四村入口](continuity/STONEAGE-QUEST-COURIER-DOORS-20261229.md) F6 按室内人物区分 M 门和相邻 A 门，无倒计时。后续核普通角色在门前的行为与隔离验证，勿串成全通。自然取得、原生行为、全路径和用户实机暂缓、仍待证。仅核PC参考档，保护私人原件和存档；专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[交换适配](continuity/STONEAGE-QUEST-EXCHANGE-RUNTIME-20261229.md)排除22段声明夹具。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)实核55条、14段12站6原词。[交接与存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次第二站邻格读回。[桌面](continuity/STONEAGE-QUEST-DESKTOP-RECOVERY-20261229.md) F6查四村12段进度。[路线](continuity/STONEAGE-QUEST-COURIER-WALKS-20261229.md)分核门外互通、室内档和持件读回。[门格](continuity/STONEAGE-QUEST-COURIER-DOOR-STEPS-20261229.md)区分M/A八格，时段入室和钱包仍受限。[首店](continuity/STONEAGE-QUEST-FIRST-COUNTER-20261229.md)核两件购买，未补交换材料。
+
+继续空包发放、柜台站位与编号前态。自然取得、原生行为、全路径和用户实机暂缓待证。仅核PC参考档，保护私人原件和存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

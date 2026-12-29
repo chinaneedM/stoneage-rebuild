@@ -213,6 +213,44 @@ class JournalTk(unittest.TestCase):
         self.assertEqual(app.revision, revision)
         self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()}, before)
 
+    def test_map_status_disambiguates_adjacent_doors_after_walk_and_resume(self):
+        from tools.stoneage_singleplayer_world import HistoricalMapDefinition, HistoricalWorldTopology
+        stack = self.facade.coordinator.stack
+        stack.world_adapter.topology = HistoricalWorldTopology(
+            maps={2000: HistoricalMapDefinition(2000, 120, 120)}, legacy_warps=())
+        seed = stack.create_fresh_start(2)
+        seed.player_state = self.state.player_state
+        seed.position = MapPosition(2000, 102, 81)
+        self.pack.draw = lambda *_args: ()
+        app = MapWorldDesktop(self.root, self.facade, FixtureViewport(), radius=1,
+                              size=(240,160), allow_legacy=False, npc_visuals=self.pack)
+        app.hometown.set("2")
+        with patch.object(stack, "create_fresh_start", return_value=seed):
+            app.new()
+        self.assertTrue(app.ready, app.status.get())
+        self.assertNotIn("尚未开放", app.status.get())
+        original = app.session
+        for key, x, phrase in (("Up", 103, "委托房间 2011"), ("z", 102, "委托入口在（103, 80）")):
+            app.move(key)
+            self.assertEqual(app.session.player_position, MapPosition(2000, x, 80), app.status.get())
+            self.assertIn(phrase, app.status.get())
+            app.save()
+            self.assertFalse(app.dirty, app.status.get())
+            before = self.facade.save_revision(SAVE_KEY)
+            app.resume()
+            self.assertIn(phrase, app.status.get())
+            self.assertEqual(self.facade.save_revision(SAVE_KEY), before)
+            dialog = JournalDialog(self.root, entries(self.pack, app.session), dirty=False)
+            try:
+                dialog.room_button.invoke()
+                text = dialog.detail.get("1.0", "end")
+                self.assertIn("门外" if x == 103 else "另一间房的门", text)
+            finally:
+                dialog.destroy()
+        app.move("c")
+        self.assertNotIn("尚未开放", app.status.get())
+        self.assertEqual(app.session, original)
+
     def test_menu_scope_and_missing_data(self):
         normal = MapWorldDesktop(self.root, self.facade, None, size=(240,160))
         self.assertIsNone(normal.journal_button)

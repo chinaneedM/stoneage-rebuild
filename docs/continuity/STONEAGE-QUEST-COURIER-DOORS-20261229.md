@@ -18,3 +18,9 @@
 ## 测试
 
 本地 148 项相关测试通过。校验四个发件人、四个收件人和相邻入口的全部八处几何，逐单位及整个模型周期复核。远端另要求 Linux、Windows 的实际 Tk 往返与 Windows 冻结包四门核验，沿用 55 条交换和 28 次背包衔接的独立摘要。私人原件、画布及玩家存档不进入公开产物。
+
+## 合入核验
+
+[#1490](https://github.com/chinaneedM/stoneage-rebuild/pull/1490) 的 9 项工作流通过。候选 `a4e727ebe0eb341fe1c73e845dba9fbe0eb02861` 与主线 `c920d6e79c75606f5909c105ee813a455993748b` 同树 `c63eea781c5fbd86d3211f542b6068fdb1870d44`。[双平台桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52449421120)、[四村原件](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52449421109)、[Linux 交换](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52449421265) 和 [Windows 便携包](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52449421079/artifacts/18115116229) 通过。Windows 组合版核到 12 行任务、4 个入口、55 次交换和 28 次跨站读回。
+
+回下载 101322401 字节，1274 项逐项复核。ZIP SHA-256 为 `f48a4f44bf825f274ffe7251aef4ea03f500ab1265106cb251bf22d942997e13`，程序为 `d910cbef452b66a8d3b29af416fcaeaa3c772d540e26070bf1da16f17c01fa62`，清单为 `27520caa57672e7ef5ad2dc1175a381749615c97f82c26c3a2dbfbe46cfbff42`。不含私人资源或存档。

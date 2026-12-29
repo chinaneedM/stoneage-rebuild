@@ -69,6 +69,32 @@ class ExteriorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not witnessed"):
                 approach.outdoor_path(self.facade, self.start, self.gate, self.forbidden)
 
+    def test_eight_door_cells_save_reload_and_clear_and_do_not_overwrite_prior_stops(self):
+        from tests.test_stoneage_quest_courier_parcel_walk import TestWorld
+        from tools.stoneage_quest_request_courier_roundtrip import bind_fixture
+        from tools.stoneage_quest_courier_journal import entrance_notice
+        from dataclasses import replace
+        workspace = TemporaryDirectory()
+        with workspace as folder:
+            world = TestWorld(Path(folder))
+            world.pack = bind_fixture()
+            stops = ((63, 116), (102, 81), (104, 66), (56, 94))
+            for i, (x, y) in enumerate(stops, 1):
+                state = replace(world.new_game(i), player_position=MapPosition(i*1000, x, y))
+                world.save_game(f"courier-approach-{i}-outside", state)
+                self.assertFalse(entrance_notice(world.pack, state))
+            previous = dict(world.saves)
+            result = approach.verify_door_steps(world, workspace, world.pack)
+            self.assertEqual((result["entry_cells"], result["timed_entries"]), (8, 0))
+            self.assertEqual((len(world.moves), len(world.saves)), (16, 12))
+            for key, value in previous.items():
+                self.assertEqual(world.continue_game(key), value)
+            with self.assertRaisesRegex(ValueError, "existing diagnostic slot"):
+                approach.verify_door_steps(world, workspace, world.pack)
+            with patch.dict(world.pack.quest_references, {}, clear=True):
+                for value in world.saves.values():
+                    self.assertFalse(entrance_notice(world.pack, value))
+
     def test_only_a_matching_disposable_directory_may_receive_test_saves(self):
         with TemporaryDirectory() as tmp, TemporaryDirectory() as other:
             self.coordinator.persistence = approach.LocalFilesystemPersistenceStore(Path(tmp))
