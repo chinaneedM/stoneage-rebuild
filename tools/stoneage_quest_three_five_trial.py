@@ -72,7 +72,8 @@ def transition(items, state, index, replies):
     return successor
 
 
-def verify(app, facade, pack, workspace, npc, setup, itemset):
+def verify(app, facade, pack, workspace, npc, setup, itemset, *, north_side=False):
+    shared.require(type(north_side) is bool, "invalid conditional route mode")
     shared._disposable_only(app, facade, workspace)
     shared.require(app.npc_visuals is pack and pack.quest_runtime_enabled
                    and len(facade.coordinator.topology.maps) == 1067,
@@ -88,6 +89,15 @@ def verify(app, facade, pack, workspace, npc, setup, itemset):
                               items_evidence.views(setup, itemset).items()})
     sites = (steps[0].site, steps[1].site)
     speakers = tuple((s.floor, s.x, s.y) for s in sites)
+    north_legs = []
+    if north_side:
+        from tools import stoneage_quest_station_three_five_north as north
+        speakers += (north.guard.GUARD,)
+        guard_pos = MapPosition(*north.guard.GUARD)
+        registry = facade.coordinator.occupancy_registry
+        guard_occupants = tuple(registry.query(guard_pos).objects)
+        shared.require(guard_occupants and facade.coordinator.topology.active_warp_at(guard_pos) is None,
+                       "guard fixture missing")
     stands = {n: (p, "z") for n, p in enumerate(villages.STANDS)}
     catalog = frozen_catalogue()
     sections = {}
@@ -100,8 +110,12 @@ def verify(app, facade, pack, workspace, npc, setup, itemset):
         shared.require((site.floor, site.x + 1, site.y) == stands[i][0], "incorrect stand")
     birth = facade.new_game(1)
     initial = shared.encode(birth)
-    state = replace(birth, player_position=MapPosition(*stands[0][0]))
+    state = replace(birth, player_position=MapPosition(*(north.NORTH if north_side else stands[0][0])))
     shared.require(stage(items, state) == 0, "incorrect task-side initial state")
+    if north_side:
+        state, lengths = shared.walk_route(facade, state, (north.FORWARD,), stands[0][0], speakers)
+        north_legs.append(dict(steps=sum(lengths), placements=[north.FORWARD]))
+        shared.require(stage(items, state) == 0, "north approach altered transaction state")
     route_rows = villages.source_scope()["routes"]
     previous = 0
     legs, transitions, revisions = [], [], {}
@@ -129,7 +143,7 @@ def verify(app, facade, pack, workspace, npc, setup, itemset):
         result = transition(items, state, index, REPLIES)
         shared.require(result is not None and shared.encode(state) == original,
                        "missing successor or mutated input")
-        slot = f"quest-three-five-trial-{index}"
+        slot = f"quest-three-five-{'north-chain' if north_side else 'trial'}-{index}"
         shared._disposable_only(app, facade, workspace)
         state = shared.readback(facade, slot, result)
         revisions[slot] = facade.save_revision(slot)
@@ -139,13 +153,24 @@ def verify(app, facade, pack, workspace, npc, setup, itemset):
         transitions.append(dict(event=step.event, section=step.ordinal, input=list(step.before.ids),
                                 output=list(step.after.ids), now=list(step.after.now),
                                 end=list(step.after.end)))
-    shared.require(stage(items, state) == 4 and len(legs) == 2 and len(revisions) == 4
+    if north_side:
+        shared.require(stage(items, state) == 4, "incomplete north-side transaction chain")
+        state, lengths = shared.walk_route(facade, state, (north.BACK,), north.NORTH, speakers)
+        north_legs.append(dict(steps=sum(lengths), placements=[north.BACK]))
+        shared._disposable_only(app, facade, workspace)
+        slot = "quest-three-five-north-chain-return"
+        state = shared.readback(facade, slot, state)
+        revisions[slot] = facade.save_revision(slot)
+        shared.require(state.player_position == MapPosition(*north.NORTH)
+                       and tuple(registry.query(guard_pos).objects) == guard_occupants,
+                       "north return or guard occupancy changed")
+    shared.require(stage(items, state) == 4 and len(legs) == 2 and len(revisions) == (5 if north_side else 4)
                    and all(transition(items, state, i, REPLIES) is None for i in range(4))
                    and shared.encode(birth) == initial
                    and facade.save_revision(shared.SAVE_KEY) == original_revision
                    and all(v is not None and facade.save_revision(k) == v for k,v in revisions.items()),
                    "incomplete chain or changed protected save")
-    return dict(transitions=transitions, route_legs=legs, save_reloads=4,
+    result = dict(transitions=transitions, route_legs=legs, save_reloads=len(revisions),
                 readonly_contacts=4, incomplete_reply_refusals=20, wrong_stand_refusals=4,
                 repeat_refusals=4, terminal_refusals=4, position_substitutions=1,
                 original_source_verified=True, native_callback_receipt_verified=True,
@@ -153,3 +178,8 @@ def verify(app, facade, pack, workspace, npc, setup, itemset):
                 original_ui_verified=False, native_insertion_verified=False,
                 birth_to_task_verified=False, guard_clearance_verified=False,
                 battle_run=False, user_save_modified=False)
+    if north_side:
+        result.update(north_route_legs=north_legs, north_position_substitution=True,
+                      returned_to_north=True, guard_removed=False,
+                      total_walk_steps=sum(r["steps"] for r in (*legs,*north_legs)))
+    return result

@@ -261,6 +261,25 @@ class ThreeFiveNativeScreenTests(unittest.TestCase):
 
 
 
+class ThreeFiveNorthRouteTests(unittest.TestCase):
+    def test_source_direction_bound_and_guard_excluded(self):
+        from types import SimpleNamespace
+        from tools import stoneage_quest_station_three_five_north as north
+        a = SimpleNamespace(source=(100,260,170),destination=(1400,20,30),condition=None)
+        b = SimpleNamespace(source=(1400,20,31),destination=(100,261,171),condition=None)
+        rows=north.segments({north.FORWARD:a,north.BACK:b})
+        self.assertEqual(rows[0][0],north.NORTH)
+        self.assertEqual(rows[1][1],north.STATION)
+        self.assertEqual(rows[2][0],north.STATION)
+        self.assertEqual(rows[3][1],north.NORTH)
+        a.condition="clock"
+        with self.assertRaises(ValueError):
+            north.segments({north.FORWARD:a,north.BACK:b})
+        a.condition=None
+        b.destination=(100,472,297)
+        with self.assertRaises(ValueError):
+            north.segments({north.FORWARD:a,north.BACK:b})
+
 class ThreeFiveNativeInitTests(unittest.TestCase):
     def test_exact_controls_do_not_change_original_or_other_fields(self):
         from tools import stoneage_quest_three_five_init as init
