@@ -1,12 +1,12 @@
 # 2026-12-29 当前生效｜任务剧情
 
-QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包规范](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)连续验收集成。
+QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
 [生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)295源脚本（294含事件）、1349段2732组、20例外。[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494段654组、15例外。编号交付72待核，接取/联合缺同输入10/11组。[25、26号](continuity/STONEAGE-QUEST-GARUNA-ACTIVATION-20261229.md)首领6次均31级。
 
-排除22段声明夹具。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55条14段12站6原词。[存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次邻格交接。F6查12段与交换点。[门格](continuity/STONEAGE-QUEST-COURIER-DOOR-STEPS-20261229.md)时段入室、钱包仍受限。[首店](continuity/STONEAGE-QUEST-FIRST-COUNTER-20261229.md)核两件购买。
+排除22段声明夹具。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55条14段12站6原词。[存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次邻格交接。F6查委托交换。[门格](continuity/STONEAGE-QUEST-COURIER-DOOR-STEPS-20261229.md)时段入室、钱包仍受限。[首店](continuity/STONEAGE-QUEST-FIRST-COUNTER-20261229.md)核两件购买。
 
-[票台](continuity/STONEAGE-QUEST-TICKET-COUNTERS-20261229.md)四处空包用99石币。[站点](continuity/STONEAGE-QUEST-STATION-ACCESS-20261229.md)药材与矿区四站核24项。[票台路线](continuity/STONEAGE-QUEST-TICKET-DIRECTIONS-20261229.md)八组跨村。[2708](continuity/STONEAGE-QUEST-REGIONAL-LISTING-20261229.md)到店未购。[1212](continuity/STONEAGE-QUEST-MINE-NOTES-20261229.md)核两处空包说明。[村内](continuity/STONEAGE-QUEST-VILLAGE-VISITS-20261229.md)五处说明、四站指引、2号双向实走。继续接交条件与1号路线。自然取得、全路径、原生及实机暂缓待证。仅PC参考，保护原件存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[票台](continuity/STONEAGE-QUEST-TICKET-COUNTERS-20261229.md)四处空包用99石币。[站点](continuity/STONEAGE-QUEST-STATION-ACCESS-20261229.md)药材与矿区四站核24项。另八组票台跨村，2708到店未购。1212核两处说明。[村内](continuity/STONEAGE-QUEST-VILLAGE-VISITS-20261229.md)五处说明、四站指引、2号双向实走。[2号](continuity/STONEAGE-QUEST-TWO-JOURNEY-20261229.md)单机开局接交，1号实走。续核F6进度与1号条件。自然取得、全路径、原生及实机暂缓待证。仅PC参考，保护原件存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

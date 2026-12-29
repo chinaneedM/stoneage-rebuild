@@ -68,6 +68,9 @@ class QuestDelivery(unittest.TestCase):
         self.assertFalse(info["user_pc_verified"])
         guide = (self.out/package.README).read_text(encoding="utf-8-sig")
         self.assertIn("查看入口", guide)
+        for hint in ("2 号任务", "1000（56,124）", "2000（55,93）", "100（78,614）", "100（706,487）",
+                     "开局余额", "不要购物", "查交换点"):
+            self.assertIn(hint,guide)
         self.assertIn("未开放时段入室", guide)
         self.assertLess(guide.index("ImportResources.cmd"), guide.index("InstallNPCComplete.cmd"))
         self.assertLess(guide.index("InstallNPCComplete.cmd"), guide.index("StartQuestCombined.cmd"))

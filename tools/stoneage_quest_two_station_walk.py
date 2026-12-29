@@ -8,10 +8,9 @@ from unittest.mock import patch
 
 from tools import stoneage_character_npc_exchange_reference as reference
 from tools import stoneage_quest_exchange_runtime as exchange
-from tools.stoneage_character_npc_world_census import indexed, read
 from tools.stoneage_local_runtime_core import encode_local_runtime_session as encode
 from tools.stoneage_map_collision_model import CollisionDecision
-from tools.stoneage_map_world_desktop import DIRECTIONS, SAVE_KEY
+from tools.stoneage_map_world_desktop import SAVE_KEY
 from tools.stoneage_map_world_preserved_corridors import walk
 from tools.stoneage_map_world_priority_ingress_walk import plan_directed_collision
 from tools.stoneage_map_world_timed_warp_inventory import geometry_rows
@@ -22,41 +21,11 @@ from tools.stoneage_quest_station_walk import _frame
 from tools.stoneage_runtime_dynamic_occupancy import resolve_runtime_collision_with_occupancy
 from tools.stoneage_runtime_occupancy_registry import CHARACTER
 from tools.stoneage_singleplayer_domain import MapPosition
+from tools.stoneage_quest_two_runtime import CREATE, STANDS, SECTIONS, stations
 
 
-CREATE = "sainasu/event/event02.create"
 STARTS = {1: (1006, 15, 22), 2: (2006, 20, 16)}
-STANDS = {21: ((2000, 55, 93), "q"), 22: ((1000, 56, 124), "e")}
 ROUTES = {(1, 22): (4054,), (2, 21): (4184,), (1, 21): (861, 866), (2, 22): (870, 856)}
-SECTIONS = ((1, "CLEAN", 9), (2, "ACCEPT", 18), (3, "REQUEST", 30))
-
-
-def stations():
-    """Cross-check the two exact fixed positions and script anchors in public indexes."""
-    source = read(exchange.NPC)
-    actors = indexed(source["create_rows"])
-    catalogue = reference.frozen_catalogue()
-    create_sha, = [r[2] for r in source["source_files"] if r[0] == CREATE]
-    sites = {}
-    for number, x, y, graphic, direction in ((21, 55, 92, 16027, 4), (22, 57, 124, 16030, 6)):
-        key = CREATE, number-21
-        actor = actors[key]
-        script = f"sainasu/event/event02_{number-20}"
-        link, = [r for r in catalogue["source_creation_references"] if r["original_script_path"] == script]
-        blocks = [b for b in catalogue["source_event_blocks"] if b["script_path"] == script]
-        (floor, sx, sy), pose = STANDS[number]
-        require((link["create_source_path"], link["create_brace_ordinal"]) == key
-                and link["create_source_sha"] == create_sha and link["floorid"] == floor
-                and link["graphic_alias_numeric"] == graphic and DIRECTIONS[pose] == (x-sx, y-sy)
-                and actor[5:8] == [floor, graphic, [x, y, x, y]]
-                and actor[9:12] == [1, direction, "changeevent"]
-                and actor[15] == [[script, "EXACT_SAME_NPC_SUBTREE_PATH", link["original_script_sha"]]]
-                and all(b["source_file_sha"] == link["original_script_sha"] for b in blocks)
-                and [b["event_number"] for b in blocks] == [-1, 2, 2]
-                and tuple((b["script_block_ordinal"]+1, b["raw_type"], b["source_type_line"])
-                          for b in blocks) == SECTIONS, "different event 2 source or physical station")
-        sites[number] = exchange.Site(key, create_sha, actor[4], floor, x, y, graphic)
-    return sites
 
 
 def _step(facade, state, goal, landing, excluded):
@@ -64,12 +33,12 @@ def _step(facade, state, goal, landing, excluded):
     graph = c.topology
     origin = state.player_position
     edge = graph.active_warp_at(goal)
-    require(origin.floor_id == goal.floor_id and origin != goal, "wrong event 2 departure")
+    require(origin.floor_id == goal.floor_id and origin != goal, "wrong station departure")
     if landing is None:
-        require(edge is None and goal not in excluded, "occupied event 2 stand")
+        require(edge is None and goal not in excluded, "occupied station stop")
     else:
         require(edge is not None and edge.active and edge.time_token is None and edge.destination == landing,
-                "missing or changed ordinary event 2 gate")
+                "missing or changed ordinary station gate")
 
     def verdict(p, q):
         # The birth exit lands on the ordinary return gate. Only leaving it is allowed.
@@ -81,14 +50,14 @@ def _step(facade, state, goal, landing, excluded):
 
     commands, _, _ = plan_directed_collision(graph, origin, (goal,), verdict, 98304)
     require(commands and commands[-1] == goal and not excluded.intersection(commands[:-1]),
-            "unwitnessed event 2 route")
+            "unwitnessed station route")
     here = origin
     for q in commands:
         require(near(here, q) and (q == goal or graph.active_warp_at(q) is None),
-                "intervening warp or skipped event 2 cell")
+                "intervening warp or skipped station cell")
         here = q
     arrived = walk(facade, state, commands)
-    require(arrived.player_position == (landing or goal), "different event 2 landing")
+    require(arrived.player_position == (landing or goal), "different station landing")
     return arrived, len(commands)
 
 
@@ -100,46 +69,56 @@ def approach(facade, state, number):
     route = ROUTES[home, number]
     origin = STARTS[home] if len(route) == 1 else STANDS[43-number][0]
     require(state.player_position == MapPosition(*origin), "different event 2 start")
+    return walk_route(facade, state, route, STANDS[number][0], ((1000, 57, 124), (2000, 55, 92)))
+
+
+def walk_route(facade, state, route, stop, speakers):
+    """Replay exact ordinary placements, excluding every other gate and speaker."""
     physical = geometry_rows(geometry())
     timed = {MapPosition(*r["source"]) for r in physical if r["timed"]}
     excluded = {MapPosition(*r["source"]) for r in physical}
-    excluded.update((MapPosition(1000, 57, 124), MapPosition(2000, 55, 92)))
+    excluded.update(MapPosition(*p) for p in speakers)
     original = encode(state)
     here, lengths = state, []
     moves = []
     for ref in route:
         row, = [r for r in physical if r["placement"] == ref]
         gate, landing = MapPosition(*row["source"]), MapPosition(*row["target"])
-        require(not row["timed"] and gate not in timed and landing not in timed, "timed event 2 gate")
+        require(not row["timed"] and gate not in timed and landing not in timed, "timed station gate")
         moves.append((gate, landing))
-    moves.append((MapPosition(*STANDS[number][0]), None))
+    moves.append((MapPosition(*stop), None))
     for goal, landing in moves:
-        here, steps = _step(facade, here, goal, landing, excluded)
+        try:
+            here, steps = _step(facade, here, goal, landing, excluded)
+        except ValueError as exc:
+            exc.add_note(f"departure {point(here.player_position)}, goal {point(goal)}, "
+                         f"landing {point(landing) if landing else None}")
+            raise
         require(encode(state) == original and encode(replace(here, player_position=state.player_position)) == original,
-                "event 2 walk changed actor, wallet, items or flags")
+                "station walk changed actor, wallet, items or flags")
         lengths.append(steps)
     return here, lengths
 
 
-def _live(facade, pack, site):
+def _live(facade, pack, site, *, sections=SECTIONS):
     key, gate = site.key, pack.live_gate
     registry = facade.coordinator.occupancy_registry
     actor = exchange._live_object(gate, site)
     require(gate.registry_provider() is registry and actor is not None and pack.source_present(key)
             and tuple(o for o in registry.query(actor.position).objects if o.kind == CHARACTER) == (actor,),
-            "absent, ambiguous or foreign event 2 actor")
+            "absent, ambiguous or foreign station actor")
     row = pack.exchanges.get(key)
     require(row is not None and all(type(row.get(k)) is int for k in ("floor", "x", "y", "graphic"))
-            and type(row["key"][1]) is int and exchange._row_signature(row, site)[-1] == SECTIONS
+            and type(row["key"][1]) is int and exchange._row_signature(row, site)[-1] == sections
             and all(type(s[k]) is int for s in row["sections"] for k in ("number", "source_line")),
-            "different live event 2 metadata")
+            "different live station metadata")
     return row
 
 
-def _visit(app, facade, pack, state, number, site):
-    stand, pose = STANDS[number]
-    require(state.player_position == MapPosition(*stand), "different event 2 stand")
-    row = _live(facade, pack, site)
+def _visit(app, facade, pack, state, number, site, *, stands=STANDS, sections=SECTIONS):
+    stand, pose = stands[number]
+    require(state.player_position == MapPosition(*stand), "different station stand")
+    row = _live(facade, pack, site, sections=sections)
     before = encode(state)
     _frame(app, pack, state, site.key)
     app.pose_key = pose
@@ -147,25 +126,29 @@ def _visit(app, facade, pack, state, number, site):
     seen = []
 
     def inspect(root, actual):
-        require(root is app.root and actual is row and _live(facade, pack, site) is row,
-                "different event 2 inspector")
+        require(root is app.root and actual is row and _live(facade, pack, site, sections=sections) is row,
+                "different station inspector")
         win, text = original(root, actual)
         try:
             require(str(text.cget("state")) == "disabled"
                     and text.get("1.0", "end-1c") == reference.exchange_text(row),
-                    "wrong or editable event 2 reference")
+                    "wrong or editable station reference")
             seen.append(number)
         finally:
             win.destroy()
 
-    reject = AssertionError("unexpected action during read-only event 2 visit")
-    with patch.object(reference, "show_exchange", side_effect=inspect), \
+    def parameters(root, prompt, *, reference, confirm):
+        require(root is app.root, "different event 2 root")
+        reference()
+    reject = AssertionError("unexpected action during read-only station visit")
+    with patch("tools.stoneage_quest_two_dialog.show_dialog",side_effect=parameters), \
+            patch.object(reference, "show_exchange", side_effect=inspect), \
             patch("tools.stoneage_map_world_desktop.messagebox.askyesno", side_effect=reject), \
             patch("tools.stoneage_map_world_desktop.simpledialog.askstring", side_effect=reject), \
             patch.object(facade, "save_game", side_effect=reject):
         app._open_original_exchange(site.key)
     require(seen == [number] and app.session is state and not app.dirty and encode(state) == before
-            and _live(facade, pack, site) is row, "missing event 2 window or changed session")
+            and _live(facade, pack, site, sections=sections) is row, "missing station window or changed session")
 
 
 def verify(app, facade, pack, workspace):

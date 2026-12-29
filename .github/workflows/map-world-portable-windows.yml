@@ -19,6 +19,8 @@ on:
       - 'tools/stoneage_quest_station_directions.py'
       - 'tools/stoneage_quest_village_message*.py'
       - 'tests/test_stoneage_quest_village_message*.py'
+      - 'tools/stoneage_quest_two_*.py'
+      - 'tests/test_stoneage_quest_two_*.py'
       - 'tests/test_stoneage_quest_portable_metadata.py'
       - 'tests/test_stoneage_quest_portable_delivery.py'
       - 'tools/stoneage_map_world_owner_provision.py'
@@ -81,7 +83,8 @@ jobs:
              github.head_ref == 'agent/quest-ticket-counters-20261229' ||
              github.head_ref == 'agent/quest-station-walks-20261229' ||
              github.head_ref == 'agent/quest-mine-notes-20261229' ||
-             github.head_ref == 'agent/quest-village-visits-20261229') }}
+             github.head_ref == 'agent/quest-village-visits-20261229' ||
+             github.head_ref == 'agent/quest-two-journey-20261229') }}
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4

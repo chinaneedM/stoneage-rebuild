@@ -42,3 +42,9 @@
 本地复核使用 1067 层运行图、1742 个固定绑定和既有 54 处扩展人物，绘图和实际窗口用替身。2 号四次停靠均读回，8 次只读查阅。没有位置替换、跨计时门、接取或交付。100 万创建草稿和余额 99 的其他阶段具有不同前置条件，尚不能把 1000 万实走当作原版同输入接交。合成回归与联测分开记录。
 
 本地 294 项关联回归通过。原件联合流程另核窗口、站点、精确入口与存读。遇到错误只回退对应的组合查阅及联测，不覆盖旧档。
+
+## 合入核验
+
+[#1495](https://github.com/chinaneedM/stoneage-rebuild/pull/1495) 的 18 项工作流全部通过，候选 `b8648929c6669b207bc10d9d1158f64d24e7143c` 与主线 `4637e3b29ae988d4badf9b0965c304c272074562` 同树 `fdfb4cc1c7ebcdb06c6d222f49b31bb058ee9304`。[双平台桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52460365089)核对原文窗与非票台路线。[Linux 实走](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52460365005)中五个出生至说明人物的距离和上表逐段相同。实测查看 10 次，读档 5 次，未发奖、扣物、接取或改动角色。2 号两村顺行 942 步、反向 843 步，查阅 8 次，独立读回 4 次。此处只计查阅。[后续单机接交](STONEAGE-QUEST-TWO-JOURNEY-20261229.md)另计。
+
+[Windows 组合任务版](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52460365153/artifacts/18119592652)核对 5 个固定站位的原件资料和 4 个交换站的路线入口。回下载 ZIP 共 101460487 字节，复核 1276 项。SHA-256 为 `235f8a26c058cc929b5e4e51212e06358c366076147cd0b1645b708226e3837c`，程序为 `e33b28a9f738674009f71244f1d00f0cb3339b6ed8df7f8460c57aafc2312e06`，清单为 `91d69773f8ad95163cf2d6a13eb0385a16871320041c366176a0decb2138726e`。

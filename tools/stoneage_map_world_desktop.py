@@ -1227,17 +1227,17 @@ class MapWorldDesktop:
         except Exception as exc:
             self.status.set(self._position_label()+" | 传送未完成："+str(exc))
 
-    def _face_exchange_desk(self,prior,key):
-        if self.pose_key!="e":
+    def _face_exchange_desk(self,prior,key,pose="e"):
+        if self.pose_key!=pose:
             # The intervening cell is a counter. Click to turn in place,
             # then require a fresh, fully displayed frame and live NPC.
             old_pose=self.pose_key,self.pose_index
             try:
-                self._pose("e",0)
+                self._pose(pose,0)
             except (ValueError,TypeError,RuntimeError,tk.TclError):
-                self.status.set(self._position_label()+" | 暂时无法面向柜台")
+                self.status.set(self._position_label()+" | 暂时无法转向")
                 return False
-            if not self.render("已面向柜台"):
+            if not self.render("已转向人物"):
                 self._pose(*old_pose)
                 return False
             if not self.ready or self.session is not prior or key not in self.npc_visible_keys:
@@ -1251,6 +1251,14 @@ class MapWorldDesktop:
         row=self.npc_visuals.exchanges.get(key)
         if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
         runtime=getattr(self.npc_visuals,"quest_exchange_transactions",None)
+        if getattr(runtime,"two",None) is not None:
+            from tools.stoneage_quest_two_runtime import visit as visit_two
+            try:
+                if visit_two(self,key):
+                    return
+            except (AttributeError,KeyError,IndexError,TypeError,ValueError):
+                self.status.set(self._position_label()+" | 2 号任务资料未通过核验。")
+                return
         if runtime is not None and (key in getattr(runtime,"mine_notes",{})
                                     or key in getattr(runtime,"village_notes",{})):
             from tools.stoneage_quest_mine_messages import visit
