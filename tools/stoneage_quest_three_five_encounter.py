@@ -13,7 +13,7 @@ from tools import stoneage_quest_three_five_init as init
 from tools import stoneage_quest_request_crossing as crossing
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_inputs import checked
-from tools.stoneage_quest_exchange_probe import NPC, PERSON, RAM, Probe, digest, symbols
+from tools.stoneage_quest_exchange_probe import NPC, PERSON, RAM, SIZE, STACK, END, Probe, digest, symbols
 from tools.stoneage_transport_usage_probe import merge_file
 
 ENCOUNT = "_NPC_NPCEnemy_Encount"
@@ -51,10 +51,13 @@ class _Encounter(native._Parser):
         from unicorn import UC_HOOK_MEM_WRITE
         self.cpu.hook_add(UC_HOOK_MEM_WRITE, self._write_boundary)
         self.frame_sizes = {}
+        self.window_tail_jump = False
         for f in funcs:
             if f["symbol"] not in self.native_functions:
                 continue
             ins = f["instructions"]
+            if f["symbol"] == WINDOW:
+                self.window_tail_jump = any(op.startswith("jmp") and op.endswith("<"+BATTLE+">") for _,op in ins)
             for i, (_, op) in enumerate(ins):
                 if i and i+1 < len(ins) and op.startswith("call") and op.endswith("<___chkstk>"):
                     m = re.fullmatch(r"mov\s+eax,\s*0x([0-9a-fA-F]+)", ins[i-1][1])
@@ -62,7 +65,7 @@ class _Encounter(native._Parser):
                         self.frame_sizes[ins[i+1][0]] = int(m[1], 16)
 
     def _write_boundary(self, cpu, access, address, size, value, user):
-        require(RAM <= address and address + size <= RAM+0x40000,
+        require(RAM <= address and address + size <= RAM+SIZE,
                 "encounter write outside scratch")
 
     def visit(self, cpu, pc, size, user):
@@ -92,7 +95,15 @@ class _Encounter(native._Parser):
         if name in ("___getreent", "_fwrite", "_fprintf"):
             return Probe.visit(self, cpu, pc, size, user)
         ret, a, b, c, d, e, f = struct.unpack("<7I", cpu.mem_read(cpu.reg_read(self.sp), 28))
-        require(ret in self.allowed, "unexpected encounter caller")
+        tail = (name == BATTLE and self.active_entry == WINDOW and self.window_tail_jump
+                and ret == END and cpu.reg_read(self.sp) == STACK)
+        if name == BATTLE:
+            self.battle_boundary_shape = dict(native_return=ret in self.allowed,
+                                              pinned_window_tail_jump=self.window_tail_jump,
+                                              top_level_return=ret == END,
+                                              original_stack=cpu.reg_read(self.sp) == STACK,
+                                              expected_pair=(a,b)==(NPC,PERSON))
+        require(ret in self.allowed or tail, "unexpected encounter caller")
         if name == "_getBattlenum":
             result = 0
         elif name == "_CHAR_getInt":
@@ -157,6 +168,8 @@ class _Encounter(native._Parser):
         self.reset(arg, {})
         self.work = {(NPC,k):v for k,v in work.items()}
         self.image, self.last = image, entry
+        self.active_entry = entry
+        self.battle_boundary_shape = None
         self.key_reads, self.work_reads, self.stack_frames = [], [], []
         self.denials, self.image_reads = 0, 0
         self.window_args, self.battle_entry = None, False
@@ -178,7 +191,8 @@ class _Encounter(native._Parser):
         return dict(status=status, result=returned, parser_reads=reads,
                     stack_frames=self.stack_frames, work_reads=self.work_reads,
                     image_reads=self.image_reads, denial_notifications=self.denials,
-                    window_args=self.window_args, battle_entry_boundary=self.battle_entry)
+                    window_args=self.window_args, battle_entry_boundary=self.battle_entry,
+                    battle_boundary_shape=self.battle_boundary_shape)
 
 
 def summarize(rows, replies):
