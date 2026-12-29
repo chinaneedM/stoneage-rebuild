@@ -36,6 +36,53 @@ class NonTicketStands(unittest.TestCase):
             self.assertEqual(trial._stop(self.facade,s,self.stations[3305,12,14]),(s,0))
             replay.assert_not_called()
 
+    def test_every_displayed_ordinary_gate_is_checked_against_the_walk(self):
+        for home, site in ((3, (3105, 14, 15)), (4, (3305, 12, 14)), (2, (10605, 42, 34))):
+            route = trial.for_site(site, home)
+            start = self.facade.new_game(home)
+            gates = route.approach
+            if route.level:
+                start = replace(start, player_position=MapPosition(*route.level[1]))
+                gates = route.interior
+            targets = [destination[0] for _, destination in gates]
+            for change in (None, "exit", "landing"):
+                hops = iter(gates)
+
+                def simulated(facade, state, target, physical):
+                    source, landing = next(hops)
+                    at, end = MapPosition(*source), MapPosition(*landing)
+                    if target == targets[-1]:
+                        if change == "exit":
+                            at = replace(at, x=at.x+1)
+                        elif change == "landing":
+                            end = replace(end, x=end.x+1)
+                    return replace(state, player_position=end), (at,)
+
+                with patch.object(trial, "leg", side_effect=simulated):
+                    if change:
+                        with self.assertRaisesRegex(ValueError, "directed station gate"):
+                            trial._legs(self.facade, start, targets, (), gates)
+                    else:
+                        after, sizes = trial._legs(self.facade, start, targets, (), gates)
+                        self.assertEqual(after.player_position, MapPosition(*gates[-1][1]))
+                        self.assertEqual(sizes, [1]*4)
+
+    def test_record_rejects_other_counter_and_changed_final_distance_before_storage(self):
+        station = self.stations[10605, 42, 32]
+        landed = self.state(10605, 11, 4)
+        for y, steps in ((34, 48), (32, 50)):
+            at = self.state(10605, 40, y)
+            with patch.object(trial, "_stop", return_value=(at, steps)), patch.object(trial, "readback") as save:
+                with self.assertRaisesRegex(ValueError, "station stand"):
+                    trial._record(self.app, self.pack, landed, station, self.cases, [], [])
+                save.assert_not_called()
+
+    def test_independent_message_walk_retains_four_argument_leg_interface(self):
+        from tools.stoneage_quest_mine_message_walk import _legs
+        start, arrived = self.state(1200, 87, 102), self.state(1212, 10, 15)
+        with patch.object(trial, "leg", return_value=(arrived, (MapPosition(1200, 87, 103),))):
+            self.assertEqual(_legs(self.facade, start, (1212,), ()), (arrived, [1]))
+
     def test_mine_desks_no_empty_award_or_adjacent_counter_mixup(self):
         for y in (32,34):
             key=tuple(self.stations[10605,42,y]["key"])

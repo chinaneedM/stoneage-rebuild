@@ -22,3 +22,9 @@
 公开结构可运行 `python -m tools.stoneage_quest_mine_message_evidence`。单元测试覆盖两种不同哈希、输入错位、段号及行号数字类型、携物、进度、失效窗口、同格人物替换、旧参数入口和转身失败。本地关联回归通过 265 项。
 
 用原始数值资料、1067 张地图和既有 1742 项固定人物绑定，在本地替代绘图和窗口，保留实际移动、对话处理器、存读和角色比较。两条路线从出生走到两处说明共 1539 步。每站查看、独立落盘、读回再查看，共 8 次查阅和 4 次存读。只读窗口没有写入，角色、余额、进度和主存档未变。另在联合验收中分开核对固定站位下的真实 Tk 窗口和 Linux 逐格实走。实走按柜台朝东状态核验，转身重绘另用合成测试。
+
+## 合入核验
+
+[#1494](https://github.com/chinaneedM/stoneage-rebuild/pull/1494) 的 18 项工作流全部通过，候选 `86fdb54af1c37a8a6ba3a003de215addeaf77ae6` 与主线 `d84c95a938de50d166949aa4588a147c8876e598` 同树 `1719694592696730ab2a89a9d51ce1e3a32e788d`。[双平台桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52459294705)核验真实控件、关闭与旧参数入口。[Linux 原件联测](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52459294532)核实上表 1539 步、8 次查阅和 4 次读回，交易、写入角色和新任务均为零。[Windows 组合版](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52459294510/artifacts/18118592783)在两处固定站位各核一次原件窗口。
+
+回下载 ZIP 共 101452107 字节，1276 项复核通过。SHA-256 为 `2909c68f53489c02dfde90fc2ceb8d124494b3e59f290f2879fee316067826ce`，程序为 `4cf6ed6f9a1b9ca44f2d5adf543fa9d0ac62b1913b1c7bf7c3ada7dbbb43b78f`，清单为 `07378554d26b4ff0a0a8b63eac939cbfae620654993d0e0220e00d3a4ce99d96`。原 55 条输入回执摘要保持不变。

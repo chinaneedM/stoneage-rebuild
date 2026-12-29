@@ -1,0 +1,168 @@
+"""Synthetic terrain, actors and widgets. Exercise planning, handlers and real temp saves."""
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+from tests.test_stoneage_quest_first_counter import combined_pack
+from tests.test_stoneage_quest_ticket_walk import FixtureFacade
+from tools import stoneage_quest_two_station_walk as trial
+from tools.stoneage_map_world_desktop import MapWorldDesktop
+from tools.stoneage_singleplayer_domain import MapPosition
+
+
+class WalkFacade(FixtureFacade):
+    def __init__(self, path, registry):
+        super().__init__(path)
+        physical = trial.geometry_rows(trial.geometry())
+        self.edges = {MapPosition(*r["source"]): SimpleNamespace(
+            active=True, destination=MapPosition(*r["target"]), time_token=None, ref=r["placement"])
+            for r in physical if r["placement"] in {4053, 4054, 4183, 4184, 861, 866, 870, 856}}
+        self.coordinator.topology.active_warp_at = self.edges.get
+        self.coordinator.topology.is_valid_position = lambda p: 0 <= p.x < 800 and 0 <= p.y < 800
+        self.coordinator.occupancy_registry = registry
+        self.coordinator.stack = SimpleNamespace(collision_router=object())
+        self.gates, self.departures, self.reads = [], [], {}
+
+    def new_game(self, i):
+        state = super().new_game(i)
+        pos = MapPosition(1006, 15, 22) if i == 1 else MapPosition(2006, 20, 16)
+        self.births[-1] = replace(state, player_position=pos)
+        return self.births[-1]
+
+    def move_one_cell(self, current, *, destination):
+        if tuple(trial.point(current.player_position)) in ((1000, 56, 124), (2000, 55, 93)):
+            self.departures.append(current)
+        edge = self.edges.get(destination)
+        if edge:
+            self.gates.append(edge.ref)
+        return SimpleNamespace(session=replace(current, player_position=edge.destination if edge else destination),
+                               resolution=SimpleNamespace(moved=True, warp_triggered=bool(edge),
+                                                          encounter_suppressed=True))
+
+    def continue_game(self, slot):
+        self.reads[slot] = super().continue_game(slot)
+        return self.reads[slot]
+
+
+class TwoStationWalkTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        pack = self.pack = combined_pack()
+        reg = self.registry = pack.live_gate.registry_provider()
+        self.facade = WalkFacade(Path(self.temp.name), reg)
+        self.sites = trial.stations()
+        for site in self.sites.values():
+            pack.live_gate.additions[site.key] = reg.register_character(
+                object_id=f"synthetic-{site.floor}", position=MapPosition(site.floor, site.x, site.y),
+                overable=False, provenance="synthetic")
+            parts = [dict(number=n, branch=b, source_line=i, operation_keys=(), condition_keywords=(), literal={})
+                     for n, b, i in ((1, "CLEAN", 9), (2, "ACCEPT", 18), (3, "REQUEST", 30))]
+            pack.exchanges[site.key] = dict(key=site.key, floor=site.floor, x=site.x, y=site.y,
+                    graphic=site.graphic, role="ExChangeMan", indexed=True, name="synthetic", sections=parts)
+        pack.draw = lambda canvas, p, rect, size: [s.key for s in self.sites.values() if s.floor == p.floor_id]
+        app = self.app = object.__new__(MapWorldDesktop)
+        app.facade, app.root, app.npc_visuals = self.facade, object(), pack
+        app.status, app.canvas, app.size = Mock(), Mock(), (960, 640)
+        self.views = []
+
+        def display(root, row):
+            self.assertIs(root, app.root)
+            win, text = Mock(), Mock()
+            text.cget.return_value = "disabled"
+            text.get.return_value = trial.reference.exchange_text(row)
+            self.views.append((row["floor"], app.pose_key, win))
+            return win, text
+
+        def collision(**kw):
+            return SimpleNamespace(decision=trial.CollisionDecision(not kw["destination_occupants"]))
+        for mock in (patch.object(trial, "resolve_runtime_collision_with_occupancy", collision),
+                     patch.object(trial.reference, "show_exchange", display)):
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def run_walk(self):
+        return trial.verify(self.app, self.facade, self.pack, self.temp)
+
+    def test_actual_direction_gates_readonly_and_first_save_departures(self):
+        result = self.run_walk()
+        rows = result.pop("rows")
+        self.assertEqual(result, dict(reference_views=8, save_reloads=4, position_substitutions=0,
+                                     actor_changes=0, timed_entries=0, requests=0, deliveries=0))
+        self.assertEqual([(r["birth"], r["station"], r["stop"]) for r in rows], [
+            (1, 22, [1000, 56, 124]), (1, 21, [2000, 55, 93]),
+            (2, 21, [2000, 55, 93]), (2, 22, [1000, 56, 124])])
+        self.assertTrue(all(len(r["steps"]) == 1 + len(r["placements"]) and min(r["steps"]) > 0 for r in rows))
+        self.assertEqual(self.facade.gates, [4054, 861, 866, 4184, 870, 856])
+        self.assertEqual([(floor, pose) for floor, pose, _ in self.views],
+                         [(1000, "e")]*2 + [(2000, "q")]*4 + [(1000, "e")]*2)
+        self.assertTrue(all(win.destroy.call_count == 1 for _, _, win in self.views))
+        self.assertEqual(len(self.facade.reads), 4)
+        self.assertEqual(len(self.facade.departures), 2)
+        self.assertIs(self.facade.departures[0], self.facade.reads["quest-two-station-1-22"])
+        self.assertIs(self.facade.departures[1], self.facade.reads["quest-two-station-2-21"])
+        for state in self.facade.reads.values():
+            self.assertFalse(state.world_flags or state.player_state.inventory)
+            self.assertEqual(state.player_state.character.fields["gold"], 10_000_000)
+        self.assertEqual(self.facade.store.load(trial.SAVE_KEY), "preserved")
+
+    def test_time_condition_or_wrong_landing_cannot_fall_back_to_another_gate(self):
+        edge = self.facade.edges[MapPosition(1006, 10, 20)]
+        for changes in (dict(time_token="M"), dict(destination=MapPosition(1000, 98, 45))):
+            with patch.dict(vars(edge), changes), self.assertRaisesRegex(ValueError, "ordinary"):
+                self.run_walk()
+        self.assertFalse(self.facade.reads)
+
+    def test_no_movement_substitution_or_flag_mutation(self):
+        start = self.facade.new_game(1)
+        self.assertRaisesRegex(ValueError, "start", trial.approach, self.facade, start, 21)
+        advance = self.facade.move_one_cell
+
+        def wrong(*args, **kwargs):
+            result = advance(*args, **kwargs)
+            result.session = replace(result.session, world_flags=frozenset({"modified"}))
+            return result
+        with patch.object(self.facade, "move_one_cell", wrong), self.assertRaises(ValueError):
+            self.run_walk()
+        self.assertFalse(self.views or self.facade.reads)
+
+    def test_ambiguous_character_wrong_source_or_missing_click_binding(self):
+        key = self.sites[22].key
+        actor = self.pack.live_gate.additions[key]
+        self.registry.upsert(replace(actor, object_id="unrelated"))
+        self.assertRaisesRegex(ValueError, "actor", self.run_walk)
+        self.registry.remove("unrelated")
+        section = self.pack.exchanges[key]["sections"][0]
+        for changes in (dict(number=True), dict(source_line=9.0), dict(branch="REQUEST")):
+            with patch.dict(section, changes), self.assertRaises(ValueError):
+                self.run_walk()
+        self.app.canvas.tag_bind.return_value = ""
+        self.assertRaisesRegex(ValueError, "registered interaction", self.run_walk)
+        self.assertFalse(self.views or self.facade.reads)
+
+    def test_no_foreign_store_occupied_slot_or_unexpected_save(self):
+        other = TemporaryDirectory()
+        self.addCleanup(other.cleanup)
+        for workspace in (other, self.temp.name):
+            self.assertRaises(ValueError, trial.verify, self.app, self.facade, self.pack, workspace)
+        self.assertFalse(self.facade.births)
+        slot = "quest-two-station-1-22"
+        self.facade.store.save(slot, "prior")
+        self.assertRaisesRegex(ValueError, "already exists", self.run_walk)
+        self.assertEqual(self.facade.store.load(slot), "prior")
+        with patch.object(self.app, "_open_original_exchange",
+                          lambda k: self.facade.save_game(trial.SAVE_KEY, self.app.session)):
+            self.assertRaisesRegex(AssertionError, "unexpected action", self.run_walk)
+        self.assertEqual(self.facade.store.load(trial.SAVE_KEY), "preserved")
+
+    def test_wrong_window_contents_close_before_any_save(self):
+        win, text = Mock(), Mock()
+        text.cget.return_value = "disabled"
+        text.get.return_value = "unrelated"
+        with patch.object(trial.reference, "show_exchange", return_value=(win, text)):
+            self.assertRaisesRegex(ValueError, "editable", self.run_walk)
+        win.destroy.assert_called_once_with()
+        self.assertFalse(self.facade.reads)

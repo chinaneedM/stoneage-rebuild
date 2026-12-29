@@ -9,6 +9,7 @@ from types import MappingProxyType
 
 from tools import stoneage_quest_exchange_runtime as runtime
 from tools import stoneage_quest_ticket_directions as directions
+from tools.stoneage_quest_station_directions import StationRoute, for_site
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 
 
@@ -47,6 +48,11 @@ class GuideEntry:
     status: str
     reason: str
     route: tuple[TicketLeg, ...] = ()
+    station: StationRoute | None = None
+
+    @property
+    def has_directions(self):
+        return bool(self.route) or self.station is not None
 
 
 def _items(adapter, ids):
@@ -151,6 +157,17 @@ def _onward(row, rows):
     return replace(row, route=(*row.route, leg))
 
 
+def _directions(row, hometown):
+    if row.ticket:
+        return replace(row, route=_birth_leg(row))
+    path = for_site(row.site, hometown)
+    if (path is None or row.issue is not None or len(row.offers) != 6
+            or any(not offer.inputs or offer.keyword for offer in row.offers)
+            or row.counter != (path.stand if row.site[0] == 10605 else None)):
+        return row
+    return replace(row, station=path)
+
+
 def entries(pack, session) -> tuple[GuideEntry, ...]:
     """One row per live bound source. Return only immutable display values."""
     adapter = getattr(pack, "quest_exchange_transactions", None)
@@ -175,7 +192,8 @@ def entries(pack, session) -> tuple[GuideEntry, ...]:
             continue
         if row is not None:
             result.append(row)
-    rows = tuple(replace(r, route=_birth_leg(r)) for r in sorted(result, key=lambda r: r.site))
+    hometown = getattr(session, "hometown_ordinal", None)
+    rows = tuple(_directions(r, hometown) for r in sorted(result, key=lambda r: r.site))
     return tuple(_onward(row, rows) for row in rows)
 
 

@@ -56,6 +56,46 @@ def ticket_route_lines(row):
     return tuple(lines)
 
 
+def station_route_lines(row):
+    """Describe an observed departure, keeping a level NPC distinct from a walkable gate."""
+    path = row.station
+    if path is None:
+        return ()
+    lines = []
+    if not path.approach:
+        a, b = path.origins
+        lines.append((f"仅核实了从第 {a}、{b} 村出发的路线。", "note"))
+        lines.append(("暂时无法核实从此角色的出发屋到本站的走法。这里只列站内位置。", "label"))
+    else:
+        home = path.approach[0][0][0] // 1000
+        lines.append((f"从第 {home} 村出发屋到地图 {row.site[0]}", "note"))
+        labels = ("出屋", "出村") if path.level else ("出屋", "出村", "进村", "进屋")
+        for i, (label, (source, landing)) in enumerate(zip(labels, path.approach, strict=True), 1):
+            lines.append((f"{i}   {label}   {location(source)}", "value"))
+            lines.append(("     落点   " + location(landing), "label"))
+        if path.level:
+            actor, landing = path.level
+            lines.append(("3   传送人物   " + location(actor), "value"))
+            lines.append(("站在人物上下左右相邻的一格交谈。等级须大于 0。"
+                          "若有「等级条件传送（参考）」，请核对目标后再确认。", "label"))
+            lines.append(("     落点   " + location(landing), "label"))
+            for i, (source, landing) in enumerate(path.interior, 4):
+                lines.append((f"{i}   换层   {location(source)}", "value"))
+                lines.append(("     落点   " + location(landing), "label"))
+        if path.final_steps:
+            lines.append((f"从最后的落点到站位，实走 {path.final_steps} 步。", "note"))
+    lines.append(("站位   " + location(path.stand), "value"))
+    lines.append(("人物   " + location(row.site), "value"))
+    if row.counter:
+        lines.append(("面向东侧，与同一排的柜台人物交谈。", "label"))
+    elif row.site[0] == 3305:
+        lines.append(("进屋时已在人物邻格，可原地交谈。离开后再踏回这格会回村。", "label"))
+    else:
+        lines.append(("站在人物西侧的相邻一格交谈。", "label"))
+    lines.append(("材料来源尚未核实。通行和交换条件请在现场核对。", "note"))
+    return tuple(lines)
+
+
 def local_destination(row):
     # Prefer the room needed next. Never use a nearby map cell to choose
     # between the M and A entrances, which can be only one cell apart.
@@ -272,9 +312,14 @@ class JournalDialog(tk.Toplevel):
             self.detail.insert("end", "可清空搜索内容，或取消「仅看条件相符」查看其他站点。", "label")
             return
         row = self.visible[int(selection[0])]
-        if self.route_view and row.route:
-            self.title_text.set("票台路线")
-            for line, tag in ticket_route_lines(row):
+        if self.route_view and row.has_directions:
+            if row.ticket:
+                self.title_text.set("票台路线")
+                lines = ticket_route_lines(row)
+            else:
+                self.title_text.set("交换点路线" if row.station.approach else "站位参考")
+                lines = station_route_lines(row)
+            for line, tag in lines:
                 self.detail.insert("end", line+"\n", tag)
             return
         self.title_text.set("村内票台" if row.ticket else "物品交换")
@@ -321,7 +366,7 @@ class JournalDialog(tk.Toplevel):
 
     def toggle_route(self):
         selected = self.table.selection()
-        if self.in_guide and selected and self.visible[int(selected[0])].route:
+        if self.in_guide and selected and self.visible[int(selected[0])].has_directions:
             self.route_view = not self.route_view
             self._render_detail()
 
@@ -363,7 +408,7 @@ class JournalDialog(tk.Toplevel):
 
     def _render_detail(self):
         selection = self.table.selection()
-        if self.in_guide and selection and self.visible[int(selection[0])].route:
+        if self.in_guide and selection and self.visible[int(selection[0])].has_directions:
             self.route_button.configure(text="返回组合" if self.route_view else "查看路线")
             self.route_button.pack(side="right", before=self.detail_title)
         else:

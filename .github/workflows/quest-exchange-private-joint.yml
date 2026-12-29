@@ -25,6 +25,10 @@ on:
       - 'tools/stoneage_quest_journal_desktop.py'
       - 'tools/stoneage_quest_mine_*.py'
       - 'tests/test_stoneage_quest_mine_*.py'
+      - 'tools/stoneage_quest_village_message*.py'
+      - 'tests/test_stoneage_quest_village_message*.py'
+      - 'tools/stoneage_quest_two_station_walk.py'
+      - 'tests/test_stoneage_quest_two_station_walk.py'
       - '.github/workflows/quest-exchange-private-joint.yml'
       - 'tools/stoneage_quest_exchange_joint_smoke.py'
       - 'tools/stoneage_quest_exchange_runtime.py'
@@ -47,6 +51,9 @@ jobs:
         run: |
           python -m unittest tests.test_stoneage_quest_mine_messages tests.test_stoneage_quest_mine_message_evidence
           python -m tools.stoneage_quest_mine_message_evidence
+          python -m unittest tests.test_stoneage_quest_village_message_evidence tests.test_stoneage_quest_village_messages tests.test_stoneage_quest_village_message_walk
+          python -m tools.stoneage_quest_village_message_evidence
+          python -m unittest tests.test_stoneage_quest_two_station_walk
           python -m unittest tests.test_stoneage_quest_exchange_station_routes tests.test_stoneage_quest_station_access tests.test_stoneage_quest_station_walk tests.test_stoneage_quest_exchange_supply_check
           python -m unittest tests.test_stoneage_quest_exchange_confirmation tests.test_stoneage_quest_ticket_handoff_walk tests.test_stoneage_quest_regional_shop_walk tests.test_stoneage_quest_regional_shop_controls
           python -m tools.stoneage_quest_exchange_supply_check
