@@ -214,6 +214,17 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_three_five_init
     init = stoneage_quest_three_five_init.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"three_five_guard_init":init}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_three_five_lifecycle
+    life = stoneage_quest_three_five_lifecycle.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"three_five_guard_lifecycle":life}, sort_keys=True), flush=True)
+    require(all(v["comparison"]["strict_revival_boundary_observed"]
+                and v["death"]["event"] == 5
+                and [56,5000] in v["death"]["character_writes"]
+                and v["death"]["table_reconstructions"] == 1
+                and v["revival"][-1]["table_reconstructions"] == 1
+                and v["revival"][-1]["notifications"] == ["object","map"]
+                for v in life["observations"].values()),
+            "original guard callback acceptance incomplete")
 
 
 if __name__ == "__main__":

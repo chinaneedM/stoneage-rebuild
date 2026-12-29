@@ -4,7 +4,7 @@ QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻�
 
 [生命周期](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)295脚本1349段2732组；[交付](continuity/STONEAGE-QUEST-ACCEPT-GROUP-OUTCOMES-20261228.md)494段654组，72编号待核。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55条14段12站。[存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次交接。F6查委托。[1号](continuity/STONEAGE-QUEST-ONE-JOURNEY-20261229.md)、[2号](continuity/STONEAGE-QUEST-TWO-JOURNEY-20261229.md)实走。[3/5守点](continuity/STONEAGE-QUEST-THREE-FIVE-GUARD-20261229.md)两村479/598步，任务侧419/417步；[三物](continuity/STONEAGE-QUEST-THREE-FIVE-ITEMS-20261229.md)已核。
 
-[原生守点](continuity/STONEAGE-QUEST-THREE-FIVE-NATIVE-20261229.md)已核参数；[隔离接交](continuity/STONEAGE-QUEST-THREE-FIVE-TRIAL-20261229.md)四事务四存读。[初始化](continuity/STONEAGE-QUEST-THREE-FIVE-INIT-20261229.md)已核；续死亡与复现分支。自然取得、全路径、原生及实机暂缓待证。只限PC，保护原件及存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[守点原生](continuity/STONEAGE-QUEST-THREE-FIVE-LIFECYCLE-20261229.md)初始化、遭遇确认、隐藏复现隔离实测；[隔离接交](continuity/STONEAGE-QUEST-THREE-FIVE-TRIAL-20261229.md)四事务四存读。续北侧通路与移动回退。自然取得、全路径、原生及实机暂缓待证。只限PC，保护原件及存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

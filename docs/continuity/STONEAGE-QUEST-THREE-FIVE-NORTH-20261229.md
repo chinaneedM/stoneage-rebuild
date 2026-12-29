@@ -5,3 +5,7 @@ Exact base 021c24912a3bb85782ca064c2895f18478684afd. Previous verified births st
 ## First joint run correction
 
 [52487407586](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52487407586) stopped at the first read-only station metadata comparison. The helper expects the per-site tuple, while the new caller supplied the enclosing keyed mapping. Correct both calls to the tuple for the source-bound station; retain the exact metadata gate. No accepted route receipt yet.
+
+## Actual independent north-side route receipt
+
+[52488259909](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52488259909), exact candidate `d98bd62e70252078e03420274cf0219f298b99ce`, 7/7 checks. Raw grid diagonal 302/26/27/301 = 656, cardinal 398/28/29/397 = 852. Modern exact directed placements 908 and 911: 241+26=267 outbound, 27+242=269 return, total 536. Two read-only contacts and two temporary save readbacks; guard cell excluded and actor unchanged. One north-side position fixture; not natural birth path or original clearance. Next combine exact #1503 main and extend the existing detached four-transaction trial from north to both villages and back in one session, rather than infer continuity from independent receipts.
