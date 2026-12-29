@@ -29,6 +29,14 @@ def checked_handoffs(stdout):
     return expected
 
 
+def checked_journal(stdout):
+    expected = dict(entries=12, filters=4, read_only=True)
+    line = json.dumps({"courier_journal":expected}, sort_keys=True).encode("ascii")
+    require([r for r in stdout.splitlines() if b'"courier_journal"' in r] == [line],
+            "missing or changed frozen journal evidence")
+    return expected
+
+
 def main():
     require(sys.platform=="win32","Windows host required")
     out=ROOT/"dist/StoneAgeMap";exe=out/"StoneAgeMap.exe"
@@ -80,7 +88,8 @@ def main():
                 and summary["settled_sections"]==14 and summary["settled_sites"]==12
                 and summary["settled_keyword_cases"]==6 and summary["receipt_sha256"]==LINUX_RECEIPT,
                 "frozen exchange differs from accepted Linux receipt")
-        result=dict(summary,exchange_handoff_fixtures=checked_handoffs(p.stdout),frozen_windows=True,same_linux_receipt=True,
+        result=dict(summary,courier_journal=checked_journal(p.stdout),
+                    exchange_handoff_fixtures=checked_handoffs(p.stdout),frozen_windows=True,same_linux_receipt=True,
                     private_sources_loaded=True,owner_natural_play_verified=False,
                     user_save_modified=False,raw_assets_published=False)
         (out/"quest-private-joint-frozen-receipt.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")

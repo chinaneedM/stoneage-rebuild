@@ -47,8 +47,13 @@ def _unit_item(pack,stage,item,held):
     view=held.view
     if stage==5:
         return item in LATER_ITEM_ROWS and view=={"source_row_sha256":LATER_ITEM_ROWS[item]}
+    return stage==4 and parcel_view_matches(pack,item,view)
+
+
+def parcel_view_matches(pack,item,view):
+    """Check source descriptors without constructing an inventory item."""
     grants=getattr(pack,"quest_grants",None)
-    if stage!=4 or item not in PARCEL_ROWS or not isinstance(grants,Mapping):
+    if item not in PARCEL_ROWS or not isinstance(grants,Mapping) or not isinstance(view,Mapping):
         return False
     matches=[(key,row) for key,row in grants.items() if isinstance(row,Mapping) and row.get("item")==item]
     if len(matches)!=1:
@@ -85,6 +90,9 @@ def bind_runtime(pack,index_path):
     ready,held=contract(index_path)
     if getattr(pack,"live_gate",None) is None or getattr(pack,"quest_references",None)!=ready:
         raise ValueError("quest runtime requires exact live-bound courier reference")
+    # Retain a separate verified copy for read-only views. A live pack and its
+    # mutable references never become their own source of truth.
+    pack._courier_binding=(id(pack),pack.live_gate,ready)
     pack.quest_runtime_enabled=True
     return len(ready)
 
@@ -120,42 +128,58 @@ def delivery_progress(row,stage,world_flags):
 COURIER_WALLET_CAP = 1_000_000
 
 
-def actor_refusal(session):
-    """Explain a withheld recipient quote without exposing the account balance."""
+def actor_issue(session):
+    """Short label and explanation for a withheld recipient interaction."""
     character=session.player_state.character
     if character is None:
-        return "角色资料不完整，暂时无法办理委托。"
+        return "角色异常","角色资料不完整，暂时无法办理委托。"
     fields=character.fields
     level,trans=fields.get("level"),fields.get("transmigrations")
     wallet=fields.get("gold")
     if type(level) is not int or type(trans) is not int:
-        return "无法核实等级或转生记录，暂时无法办理委托。"
+        return "角色异常","无法核实等级或转生记录，暂时无法办理委托。"
     if not 1<=level<=29 or trans!=0:
-        return "新人委托仅向 1–29 级且未转生的角色开放。"
+        return ("已转生" if trans>0 else "等级不符"),"新人委托仅向 1–29 级且未转生的角色开放。"
     if fields.get("dead",False) or fields.get("battle_mode",0)!=0:
-        return "请在角色存活且已脱离战斗后再办理委托。"
+        return "暂时无法办理","请在角色存活且已脱离战斗后再办理委托。"
     if type(wallet) is not int or wallet<0:
-        return "无法核实石币余额，暂时无法办理委托。"
+        return "石币异常","无法核实石币余额，暂时无法办理委托。"
     if wallet>COURIER_WALLET_CAP:
-        return "石币余额已超过当前委托上限，暂时无法接取或交付。物品和石币均已保留。"
+        return "石币超限","石币余额已超过当前委托上限，暂时无法接取或交付。物品和石币均已保留。"
     return None
 
 
-def quote(pack,key,session,visible):
-    if not getattr(pack,"quest_runtime_enabled",False) or session.world_profile!="recovered25":return None
-    row=eligible(pack,key,session.player_position,visible)
-    if row is None:return None
-    p=session.player_state
-    if actor_refusal(session) is not None:return None
-    level=p.character.fields["level"]
-    wallet=p.character.fields["gold"]
+def actor_refusal(session):
+    """Explain a withheld recipient quote without exposing the account balance."""
+    issue=actor_issue(session)
+    return issue[1] if issue else None
+
+
+def valid_slots(p):
     if any(not isinstance(k,InventorySlot) or not isinstance(v,InventoryItem) or v.slot!=k
            or not 0<=k.value<15 or not isinstance(v.template_id,ItemTemplateId)
-           or type(v.template_id.value) is not int for k,v in p.inventory.items()):return None
-    if any(not isinstance(k,PetSlot) or not isinstance(v,PetActor) or v.slot!=k or not 0<=k.value<5 for k,v in p.pets.items()):return None
-    if p.default_pet_slot is not None and p.default_pet_slot not in p.pets:return None
-    stage=next((v for v in row["stages"] if v["source_level_literal_range"][0]<=level<=v["source_level_literal_range"][1]),None)
-    if stage is None:return None
+           or type(v.template_id.value) is not int for k,v in p.inventory.items()):return False
+    if any(not isinstance(k,PetSlot) or not isinstance(v,PetActor) or v.slot!=k or not 0<=k.value<5 for k,v in p.pets.items()):return False
+    return p.default_pet_slot is None or p.default_pet_slot in p.pets
+
+
+@dataclass(frozen=True)
+class DeliveryRequirement:
+    item:int|None
+    pet:int|None
+    carried_slot:int|None
+    pet_slot:int|None
+    invalid_item:bool
+
+    def condition(self,wallet,reward):
+        if self.invalid_item:return "invalid_item"
+        if self.carried_slot is None and self.pet_slot is None:return "missing_requirement"
+        if wallet+reward>COURIER_WALLET_CAP:return "wallet_cap"
+        return "ready"
+
+
+def inspect_requirement(pack,p,stage):
+    """Read inventory and pets only. No visibility, position or authority."""
     n=stage["talkevent"];item=stage.get("source_required_ITEM")
     pet=None if item is not None else int(stage["source_required_PET_literal"].split("-")[1])
     carried=None
@@ -177,14 +201,26 @@ def quote(pack,key,session,visible):
             if type(actor.state.get("level")) is int and actor.state["level"]==1 and actor.runtime_object_id is None:
                 pet_slot=slot.value
             break
+    return DeliveryRequirement(item,pet,carried,pet_slot,invalid_item)
+
+
+def quote(pack,key,session,visible):
+    if not getattr(pack,"quest_runtime_enabled",False) or session.world_profile!="recovered25":return None
+    row=eligible(pack,key,session.player_position,visible)
+    if row is None:return None
+    p=session.player_state
+    if actor_refusal(session) is not None or not valid_slots(p):return None
+    level=p.character.fields["level"]
+    wallet=p.character.fields["gold"]
+    stage=next((v for v in row["stages"] if v["source_level_literal_range"][0]<=level<=v["source_level_literal_range"][1]),None)
+    if stage is None:return None
+    n=stage["talkevent"]
+    need=inspect_requirement(pack,p,stage)
     gold=stage["AddGold_literal"];exp=stage["AddExps_literal"]
     flag,status=delivery_progress(row,n,session.world_flags)
     if status=="accepted":
-        if invalid_item:status="invalid_item"
-        elif (item is not None and carried is None) or (pet is not None and pet_slot is None):status="missing_requirement"
-        elif wallet+gold>COURIER_WALLET_CAP:status="wallet_cap"
-        else:status="ready"
-    return CourierQuote(tuple(key),n,flag,revision(session),status,item,pet,carried,pet_slot,gold,exp)
+        status=need.condition(wallet,gold)
+    return CourierQuote(tuple(key),n,flag,revision(session),status,need.item,need.pet,need.carried_slot,need.pet_slot,gold,exp)
 
 def accept(pack,key,session,visible,*,confirmed,expected):
     current=quote(pack,key,session,visible)

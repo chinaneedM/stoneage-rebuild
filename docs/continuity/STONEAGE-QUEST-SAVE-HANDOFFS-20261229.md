@@ -22,3 +22,9 @@
 55 行按完整有序背包匹配，17 个前项可对应 7 个后项，共 28 个方向组合、8 对有向站点。每个组合先用第一笔真实存读回来的角色在原地尝试，必须拒绝。只替换为第二站邻格测试位置，沿用读回的背包再次确认并用独立临时键存读，原键不变。6 个组合可回到相同物品编号，不能推断物品状态相同或新循环规则。严格区分整数、浮点和布尔值。55 个原回执的摘要独立保存，衔接试验单独计数，不加到任务完成数。
 
 本地以合成参与者、真实文件和公开元数据运行 76 项相关测试。远端要求四村、Linux 与 Windows 交换联合、跨站读回、桌面界面及完整包的逐项验证。后续优先补运行中可核对的任务状态提示和受阻原因，不将声明夹具、测试坐标、跨层匹配转为游戏内路径或新任务。
+
+## 合入核验
+
+[#1485](https://github.com/chinaneedM/stoneage-rebuild/pull/1485) 的候选 `a6d86b06fba4322c08a63e604e2e5c3cd2badbcc` 20 项工作流通过。主线 `baf0a52dc32fa5e81be2f433bfe60846df4178b5`，两者树均为 `60d475caaeebcbe1844d3000bc59c90c1c239231`。[桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52444738405)与[四村](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52444738258)复验通过。[Linux](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52444738349)与[Windows](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52444738468)均通过 55 行原回执，28 组读档交接与 28 次原地拒绝。结果不扩大跨图通行范围。
+
+[Windows 产物 18112278347](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52444738468/artifacts/18112278347) 回下载 101293487 字节，1274 项逐项复核。ZIP SHA-256 为 `8c648e7d5ab5d6ab81cc86ae91249e1cc3d7ae22eaa5551518dfac990858ba78`，程序为 `5f40355433d7ed8a43908bdacfaba13e6507b612f0f021ae05b4a4a99639c337`，清单为 `361d03e353dd6abf4a97c4908b37c1861b0aae3d68dd3f0b4aecedece8411353`。这是 CI 便携包，未在玩家电脑验收。

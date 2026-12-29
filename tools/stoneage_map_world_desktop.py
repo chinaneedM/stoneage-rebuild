@@ -188,8 +188,18 @@ class MapWorldDesktop:
         ttk.Button(toolbar,text="新游戏",command=self.new).pack(side="left",padx=3)
         ttk.Button(toolbar,text="继续游戏",command=self.resume).pack(side="left",padx=3)
         self.legacy_button=ttk.Button(toolbar,text="读取旧地图档",command=self.load_legacy)
-        self.legacy_button.pack(side="left",padx=3)
-        if not self.allow_legacy:self.legacy_button.configure(state="disabled")
+        self.journal_button = None
+        self._journal_open = False
+        if not self.allow_legacy:
+            self.legacy_button.configure(state="disabled")
+        if not self.allow_legacy and getattr(npc_visuals, "quest_runtime_enabled", False):
+            # Use the vacant legacy slot only for an isolated quest session.
+            self.journal_button = ttk.Button(toolbar, text="任务记录  F6", state="disabled",
+                                             command=self.show_journal)
+            self.journal_button.pack(side="left", padx=3)
+            root.bind("<F6>", self.show_journal)
+        else:
+            self.legacy_button.pack(side="left",padx=3)
         self.save_button=ttk.Button(toolbar,text="存档",command=self.save,state="disabled")
         self.save_button.pack(side="left",padx=3)
         ttk.Label(toolbar,textvariable=self.summary).pack(side="right",padx=6)
@@ -330,6 +340,24 @@ class MapWorldDesktop:
             ttk.Label(self.map_panel,textvariable=self.map_info,justify="left").pack()
         root.bind("<Escape>",lambda _event:self._close_classic_menu())
         root.protocol("WM_DELETE_WINDOW",self.close)
+
+    def show_journal(self, _event=None):
+        if (self.journal_button is None or self._journal_open or not self.ready
+                or self.session is None or self.root.grab_current() is not None):
+            return "break"
+        from tools.stoneage_quest_courier_journal import entries
+        from tools.stoneage_quest_journal_desktop import JournalDialog
+        rows = entries(self.npc_visuals, self.session)
+        if not rows:
+            self.status.set("暂时无法核对委托资料，进度没有改变。")
+            return "break"
+        self._journal_open = True
+        try:
+            JournalDialog(self.root, rows, dirty=self.dirty).show()
+        finally:
+            self._journal_open = False
+            self.canvas.focus_set()
+        return "break"
 
     def show_inventory(self):
         self._hide_shop()
@@ -537,6 +565,8 @@ class MapWorldDesktop:
         if not enabled:self._stop_npc_animation()
         self._refresh_priority(enabled)
         self._refresh_paid_return(enabled)
+        if getattr(self, "journal_button", None) is not None:
+            self.journal_button.configure(state="normal" if enabled else "disabled")
         for b in (self.save_button,self.details_button,self.map_button,self.inventory_button,*self.move_buttons):
             b.configure(state="normal" if enabled else "disabled")
         if self.classic_art:

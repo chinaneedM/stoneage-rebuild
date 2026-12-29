@@ -321,6 +321,37 @@ def validate_receipt(result):
                     json.dumps(result,sort_keys=True,separators=(",",":")).encode()).hexdigest())
 
 
+def verify_journal(app, facade, pack):
+    """Exercise a Tk view of an already loaded temporary character."""
+    from tools.stoneage_quest_courier_journal import entries
+    from tools.stoneage_quest_journal_desktop import JournalDialog, location
+    session = app.session
+    raw = encode_local_runtime_session(session)
+    before = facade.save_revision(SAVE_KEY)
+    rows = entries(pack, session)
+    require(len(rows) == 12 and app.journal_button is not None and app.root.bind("<F6>"),
+            "incomplete quest journal binding")
+    # The joint root stays hidden. Exercise the real widgets without a
+    # blocking modal or an export of the character, NPCs or canvas.
+    view = JournalDialog(app.root, rows, dirty=app.dirty)
+    try:
+        require(len(view.table.get_children()) == 12, "missing task rows")
+        for i, row in enumerate(rows):
+            view.table.selection_set(str(i))
+            view._show_selected()
+            text = view.detail.get("1.0", "end")
+            require(row.requirement in text and row.guidance in text and location(row.recipient) in text
+                    and str(view.detail.cget("state")) == "disabled", "incorrect task details")
+        for label in ("已接取", "已完成", "当前相关", "全部"):
+            view._buttons[label].invoke()
+            require(len(view.table.get_children()) == len(view.visible), "journal filter mismatch")
+    finally:
+        view.destroy()
+    require(app.session is session and encode_local_runtime_session(session) == raw
+            and facade.save_revision(SAVE_KEY) == before, "journal changed character or save")
+    print(json.dumps({"courier_journal": {"entries":12, "filters":4, "read_only":True}}, sort_keys=True))
+
+
 def run_joint(stack,pack,a):
     import tkinter as tk
     workspace=TemporaryDirectory(prefix="stoneage-private-exchange-joint-")
@@ -337,7 +368,9 @@ def run_joint(stack,pack,a):
         root=tk.Tk();root.withdraw()
         try:
             app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
-            return verify(app,facade,pack,receipt,workspace=workspace)
+            accepted = verify(app,facade,pack,receipt,workspace=workspace)
+            verify_journal(app,facade,pack)
+            return accepted
         finally:
             root.destroy()
 
