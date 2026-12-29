@@ -15,3 +15,7 @@
 - 只读结果不证明 NPC 初始化、实际战斗胜负、清障、计时与复现或传送。当前生产战斗及冻结地图/NPC 模块不修改。
 
 下一包：三物品实际绑定已验收，接交事务可在任务侧明确隔离位置进行；自然获得仍须独立原生遭遇与安全通行证据，不能借用替身。原件联合、公开回归、治理通过后接受此候选。
+
+## Active entry compaction
+
+Candidate startup with explicit PET checkout failed its bounded receipt; PET remote still exactly matches frozen lock. Compact active entry without changing caps or archived history. Previous entry remains at `b5d2044e6bdb51fe9f84f599161acac89d3bec66`, proposed expanded entry at `d0a1b734b717c75dd069c2ce0d72ad9ff5d3f412`. Re-run all applicable checks.
