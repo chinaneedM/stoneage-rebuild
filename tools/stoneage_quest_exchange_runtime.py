@@ -269,6 +269,8 @@ def bind(pack,npc_dir,setup,itemset):
     from tools.stoneage_quest_mine_messages import VILLAGES, bind as bind_notes
     runtime.mine_notes = bind_notes(pack,npc_dir)
     runtime.village_notes = bind_notes(pack,npc_dir,sources=VILLAGES)
+    from tools.stoneage_quest_two_runtime import bind as bind_two
+    runtime.two = bind_two(pack,npc_dir,setup,itemset)
     pack.quest_exchange_transactions = runtime
     bound=sum(p.site.key in verified and (p.keyword==0 or p.keyword in words.get(p.site.key,{}))
               for p in catalogue().values())
@@ -403,9 +405,10 @@ class Runtime:
         self._words=MappingProxyType({key:MappingProxyType(dict(words)) for key,words in keywords.items()})
         self._pending = None
         self._session = None
+        self.two = self.two_token = None
 
     def clear(self):
-        self._pending = self._session = None
+        self._pending = self._session = self.two_token = None
 
     def _bound_site(self,pack,key):
         """Unique source and live occupant only. No visibility or range claim."""

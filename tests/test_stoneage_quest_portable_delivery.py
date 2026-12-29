@@ -15,6 +15,34 @@ from tools import stoneage_map_world_npc_reference_materials as reference
 from tools.stoneage_quest_portable_metadata import metadata_manifest
 
 
+class TwoStationReceipt(unittest.TestCase):
+    def test_only_one_exact_windows_position_report_is_accepted(self):
+        from tools.stoneage_map_world_portable_quest_joint_ci import checked_two_station_fixtures
+        proof = dict(contacts=8, declines=8, save_reloads=8, repeat_refusals=8, walked_routes=0,
+                     directions=2, draft_balance_trials=2, configured_balance_trials=2, wallet_changes=0)
+        frozen = package._receipts()["quest-private-joint-frozen-receipt.json"]
+        self.assertNotIn("two_journey", frozen)
+        self.assertEqual(package._encode(frozen["two_station_fixtures"]), package._encode(proof))
+
+        def report(data):
+            return json.dumps({"two_station_fixtures": data}, sort_keys=True).encode("ascii")
+
+        line = report(proof)
+        accepted = checked_two_station_fixtures(b"other output\r\n" + line + b"\r\n")
+        self.assertEqual(package._encode(accepted), package._encode(proof))
+        for field, value in proof.items():
+            for change in (value + 1, float(value), bool(value)):
+                with self.subTest(field=field, change=change), self.assertRaises(ValueError):
+                    checked_two_station_fixtures(report(dict(proof, **{field: change})))
+        linux = b'{"two_journey": {"requests": 2, "deliveries": 2}}'
+        for bad in (b"", linux, line + b"\n" + linux, line + b"\r\n" + line,
+                    line.replace(b'"contacts": 8, ', b''),
+                    line.replace(b'"contacts": 8', b'"contacts": 8, "contacts": 8'),
+                    line[:-1] + b', "extra": 0}', report(dict(proof, extra="private fixture"))):
+            with self.assertRaisesRegex(ValueError, "^missing or changed event 2 position evidence$"):
+                checked_two_station_fixtures(bad)
+
+
 class QuestDelivery(unittest.TestCase):
     def setUp(self):
         root = Path(self.enterContext(TemporaryDirectory()))
@@ -68,6 +96,9 @@ class QuestDelivery(unittest.TestCase):
         self.assertFalse(info["user_pc_verified"])
         guide = (self.out/package.README).read_text(encoding="utf-8-sig")
         self.assertIn("查看入口", guide)
+        for hint in ("2 号任务", "1000（56,124）", "2000（55,93）", "100（78,614）", "100（706,487）",
+                     "开局余额", "不要购物", "查交换点"):
+            self.assertIn(hint,guide)
         self.assertIn("未开放时段入室", guide)
         self.assertLess(guide.index("ImportResources.cmd"), guide.index("InstallNPCComplete.cmd"))
         self.assertLess(guide.index("InstallNPCComplete.cmd"), guide.index("StartQuestCombined.cmd"))
@@ -104,11 +135,20 @@ class QuestDelivery(unittest.TestCase):
     def test_receipt_identity_types_and_boundaries(self):
         self.stage()
         expected = package._receipts()
+        name = "quest-private-joint-frozen-receipt.json"
+        joint = expected[name]
+        proof = joint["two_station_fixtures"]
+        (self.out/name).write_text(json.dumps({k: v for k, v in joint.items() if k != "two_station_fixtures"}),
+                                   encoding="utf-8")
+        self.rejected()
+        (self.out/name).write_text(json.dumps(joint), encoding="utf-8")
         for name, field, value in (
             ("quest-private-joint-frozen-receipt.json", "receipt_sha256", "0"*64),
             ("quest-private-joint-frozen-receipt.json", "settled_keyword_cases", 5),
             ("quest-private-joint-frozen-receipt.json", "user_save_modified", 0),
             ("quest-private-joint-frozen-receipt.json", "extra", "unapproved"),
+            ("quest-private-joint-frozen-receipt.json", "two_station_fixtures", dict(proof, walked_routes=2)),
+            ("quest-private-joint-frozen-receipt.json", "two_station_fixtures", dict(proof, wallet_changes=False)),
             ("quest-metadata-frozen-receipt.json", "combined_save_isolated", False),
         ):
             with self.subTest(field=field):

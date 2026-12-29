@@ -16,6 +16,8 @@ from tools.stoneage_map_world_shop import (
 from tools.stoneage_village_npc_reference import load_npc_preview, NPC_PREVIEW_GRAPHIC, NPC_PREVIEW_OFFSET
 from tools.stoneage_player_creation_model import INTERNAL_PER_DISPLAY_STAT, INTERNAL_PER_ELEMENT_POINT
 
+from tools.stoneage_quest_in_progress import protect as protect_handover
+
 # Screen directions for the existing (x+y)*32, (y-x)*24 projection.
 DIRECTIONS = {
     "Up": (1,-1), "Down": (-1,1), "Left": (-1,-1), "Right": (1,1),
@@ -622,6 +624,7 @@ class MapWorldDesktop:
         previous=self.session
         from tools.stoneage_map_world_floor40_paid_return import RETURN_SITES, DESTINATIONS, FEE
         target=DESTINATIONS[RETURN_SITES.index(xy)]
+        if protect_handover(self):return
         if not messagebox.askyesno("返回传送 · 原始费用参考",f"支付{FEE}石币，返回{target[0]}号地图？",
                                     default="no",parent=self.root):return
         if not self.ready or self.session is not previous or self._paid_return_sites()!=(xy,):return
@@ -845,6 +848,7 @@ class MapWorldDesktop:
         return f"石币 {stone_amount(self.session)}    背包 {len(self.session.player_state.inventory)}/15 格"
 
     def _buy_shop_item(self):
+        if protect_handover(self):return
         if (not self.ready or self.shop is None or self.session is None
                 or self.shop_table is None or self.frame_receipt is None):
             return
@@ -1058,6 +1062,7 @@ class MapWorldDesktop:
         previous=self.session;reason,slots=record_quote(previous,row)
         if reason not in ("available","revisit"):
             self.status.set(self._position_label()+" | "+{"requirements_missing":"未持有符合原始记录条件的道具","unqualified":"记录点条件尚未确认"}.get(reason,reason));return
+        if protect_handover(self):return
         cfg=row["record_config"]
         charge="无需再交道具" if not slots else "将扣除背包："+ "、".join(str(x+1) for x in slots)+" 格的指定道具"
         ok=messagebox.askyesno("登记记录点 · 单机参考",
@@ -1090,6 +1095,7 @@ class MapWorldDesktop:
                     "unsupported_state":"当前状态不支持此参考服务","unqualified":"该原始人物没有已验气力恢复参数"}
             self.status.set(self._position_label()+" | "+labels.get(reason,reason))
             return
+        if charge and protect_handover(self):return
         confirmed=messagebox.askyesno("气力恢复 · 单机参考",
             f"恢复当前角色气力至已记录上限，费用 {charge} 石币。\n不改变耐久、宠物或任务状态。确认恢复？",
             parent=self.root,default="no")
@@ -1158,6 +1164,7 @@ class MapWorldDesktop:
         if why!="AVAILABLE":
             self.status.set(self._position_label()+" | 钱包条件未确认");return
         fee,target=terms
+        if fee and protect_handover(self):return
         if not messagebox.askyesno("原始特殊钱包参考",f"支付{fee}石币，传送至{target[0]}号地图({target[1]},{target[2]})？",
                                    default="no",parent=self.root):return
         if self.session is not previous or live() is not row:return
@@ -1185,6 +1192,7 @@ class MapWorldDesktop:
         if why!="AVAILABLE":
             self.status.set(self._position_label()+" | "+("石币不足" if why=="INSUFFICIENT_STONE" else "费用条件未确认"));return
         target=row["multiplier_route"]["target"]
+        if fee and protect_handover(self):return
         if not messagebox.askyesno("原始等级费用参考",f"支付{fee}石币，传送至{target[0]}号地图？",
                                    default="no",parent=self.root):return
         if self.session is not previous or live() is not row:return
@@ -1213,6 +1221,7 @@ class MapWorldDesktop:
         if why!="AVAILABLE":
             self.status.set(self._position_label()+" | 等级条件未满足或来源未确认");return
         target=row["level_route"]["target"]
+        if target[0]==40 and protect_handover(self):return
         if not messagebox.askyesno("原始等级传送参考",f"确认传送至 {target[0]} 号地图？不扣除石币。",
                                    parent=self.root,default="no"):return
         if self.session is not previous or live() is not row:return
@@ -1227,17 +1236,17 @@ class MapWorldDesktop:
         except Exception as exc:
             self.status.set(self._position_label()+" | 传送未完成："+str(exc))
 
-    def _face_exchange_desk(self,prior,key):
-        if self.pose_key!="e":
+    def _face_exchange_desk(self,prior,key,pose="e"):
+        if self.pose_key!=pose:
             # The intervening cell is a counter. Click to turn in place,
             # then require a fresh, fully displayed frame and live NPC.
             old_pose=self.pose_key,self.pose_index
             try:
-                self._pose("e",0)
+                self._pose(pose,0)
             except (ValueError,TypeError,RuntimeError,tk.TclError):
-                self.status.set(self._position_label()+" | 暂时无法面向柜台")
+                self.status.set(self._position_label()+" | 暂时无法转向")
                 return False
-            if not self.render("已面向柜台"):
+            if not self.render("已转向人物"):
                 self._pose(*old_pose)
                 return False
             if not self.ready or self.session is not prior or key not in self.npc_visible_keys:
@@ -1251,6 +1260,14 @@ class MapWorldDesktop:
         row=self.npc_visuals.exchanges.get(key)
         if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
         runtime=getattr(self.npc_visuals,"quest_exchange_transactions",None)
+        if getattr(runtime,"two",None) is not None:
+            from tools.stoneage_quest_two_runtime import visit as visit_two
+            try:
+                if visit_two(self,key):
+                    return
+            except (AttributeError,KeyError,IndexError,TypeError,ValueError):
+                self.status.set(self._position_label()+" | 2 号任务资料未通过核验。")
+                return
         if runtime is not None and (key in getattr(runtime,"mine_notes",{})
                                     or key in getattr(runtime,"village_notes",{})):
             from tools.stoneage_quest_mine_messages import visit
@@ -1368,6 +1385,7 @@ class MapWorldDesktop:
         self.canvas.focus_set()
 
     def _buy_original_item(self,key):
+        if protect_handover(self):return
         from tools.stoneage_character_npc_purchase_runtime import quote,purchase
         from tools.stoneage_character_npc_text_reference import can_read
         def live():
@@ -1682,6 +1700,11 @@ class MapWorldDesktop:
         dx,dy=DIRECTIONS[key]
         try:
             result=self.facade.move_one_cell(self.session,destination=MapPosition(p.floor_id,p.x+dx,p.y+dy))
+            # Floor 40 has ordinary ingress, but the verified exits charge a fee.
+            # Leave the caller's session at the threshold during a protected handover.
+            if (p.floor_id not in (40,6000) and result.session.player_position.floor_id==40
+                    and protect_handover(self)):
+                return
             # Adopt the coordinator's final position even if a warp changes floors.
             self.session=result.session
             if result.resolution.moved:

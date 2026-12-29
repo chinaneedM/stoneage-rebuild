@@ -169,7 +169,9 @@ def quote(pack,key,session,visible):
     wallet=f.get("gold")
     shortfall=(max(0,wallet+stage["AddGold_literal"]-COURIER_WALLET_CAP)
                if type(wallet) is int and 0<=wallet<=COURIER_WALLET_CAP else None)
-    if view is None:status="held_init"
+    from tools.stoneage_quest_in_progress import restriction
+    if restriction(session):status="pending_handover"
+    elif view is None:status="held_init"
     elif not 1<=lv<=9 or trans!=0:status="level_or_trans"
     elif held:status="already_holds_item"
     elif progress in ("completed","invalid_flags"):status=progress
@@ -195,6 +197,8 @@ def receive(pack,key,session,visible,*,confirmed,expected):
 def describe(pack,q):
     view={} if q.item_view_json is None else json.loads(q.item_view_json)
     name=view.get("name","物品 ID "+str(q.item))
+    if q.status=="pending_handover":
+        return "请先交付当前任务信物。已保留原背包，不领取新人包裹。"
     statuses={"held_init":"原始物品初始化未验证","level_or_trans":"只允许1–9级、未转生",
               "already_holds_item":"已持有四种交接物品之一","full":"背包已满","available":"可以领取",
               "completed":"本线路已交付，单机模式不再发放","invalid_flags":"收件记录异常，暂停发放"}

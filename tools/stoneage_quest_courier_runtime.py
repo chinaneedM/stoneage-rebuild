@@ -130,6 +130,10 @@ COURIER_WALLET_CAP = 1_000_000
 
 def actor_issue(session):
     """Short label and explanation for a withheld recipient interaction."""
+    from tools.stoneage_quest_in_progress import restriction
+    conflict=restriction(session)
+    if conflict:
+        return "先交信物",conflict
     character=session.player_state.character
     if character is None:
         return "角色异常","角色资料不完整，暂时无法办理委托。"

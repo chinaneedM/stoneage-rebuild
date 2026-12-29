@@ -193,6 +193,11 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_two_station_walk
     visits = stoneage_quest_two_station_walk.verify(app,facade,pack,workspace)
     print(json.dumps({"two_station_visits":visits}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_one_station_walk, stoneage_quest_two_journey
+    path = stoneage_quest_one_station_walk.verify(app,facade,pack,workspace)
+    print(json.dumps({"one_station_visits":path}, sort_keys=True), flush=True)
+    journey = stoneage_quest_two_journey.verify(app,facade,pack,workspace)
+    print(json.dumps({"two_journey":journey}, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":
