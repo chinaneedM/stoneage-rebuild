@@ -68,6 +68,26 @@ def one_lines(row):
     return tuple(lines)
 
 
+def chain_lines(row):
+    from tools.stoneage_quest_chain_runtime import hint
+    lines=[(f"出生村 {row.home}    当前位置   {location(row.position)}","label"),
+           ("1号已完成。"+row.status,"value"),(hint(row.phase),"value")]
+    if row.route:
+        lines.append(("固定路线从标明的起点出发，请自行步行。若不在起点，请先回到已验收的路线。","label"))
+    if row.phase==0:
+        lines.append(("先按1号任务回乡路线返回本村出生点，再走下列路线。","label"))
+    for leg in row.route:
+        lines.append((f"{leg.title}    从 {location(leg.start)} 出发","note"))
+        if not leg.gates and leg.start==leg.end:
+            lines.append(("同一人物，关闭上一页后重新交谈。","label"))
+        lines.extend(_gate_lines(leg.gates))
+        lines.append((f"站位   {location(leg.end)}    面向{leg.facing}侧人物   {location(leg.speaker)}","value"))
+    lines.extend((("奖励服务边界","note"),
+        ("6号发宠尚未开放。两件2414必须保留；7、8号可先接续。完成8号后保留1206，不会重复发放。","label"),
+        ("本单机流程只接受已验收的1号回礼、领物记录和精确背包，保持开局余额。","label")))
+    return tuple(lines)
+
+
 def two_lines(row):
     """Separate the fixed walk origins from the character's current position."""
     first, last = row.origin.item, row.target.item
@@ -190,8 +210,8 @@ def first_selection(entries):
 class JournalDialog(tk.Toplevel):
     """An immutable view for one visit. Closing has no persistence effects."""
 
-    def __init__(self, parent, entries, *, dirty, exchanges=(), two=None, one=None):
-        if one is not None and two is not None:
+    def __init__(self, parent, entries, *, dirty, exchanges=(), two=None, one=None, chain=None):
+        if two is not None and (one is not None or chain is not None):
             raise ValueError("ambiguous hometown task")
         super().__init__(parent)
         self.withdraw()
@@ -200,9 +220,10 @@ class JournalDialog(tk.Toplevel):
         self.transient(parent)
         self.rows = tuple(entries)
         self.exchanges = tuple(exchanges)
-        self.one, self.two = one, two
+        self.one, self.two, self.chain = one, two, chain
         self.one_button = self.two_button = self.one_detail = self.two_detail = None
-        self.in_one = self.in_two = False
+        self.in_one = self.in_two = self.in_chain = False
+        self.chain_button = self.chain_detail = None
         self._save_label = "进度尚未存档" if dirty else "当前角色进度"
         self.in_guide = False
         self.guide_button = None
@@ -234,6 +255,9 @@ class JournalDialog(tk.Toplevel):
         elif self.two is not None:
             self.two_button = ttk.Button(header, text=f"2 号任务 · {two.status}", command=self.toggle_two)
             self.two_button.pack(side="left", padx=(6, 0))
+        if self.chain is not None:
+            self.chain_button=ttk.Button(header,text="6/7/8号任务",command=self.toggle_chain)
+            self.chain_button.pack(side="left",padx=(6,0))
         completed = sum(row.completed for row in self.rows)
         pending = sum(row.accepted and not row.completed for row in self.rows)
         self.summary = f"已完成 {completed} / {len(self.rows)}    已接取 {pending}"
@@ -350,7 +374,7 @@ class JournalDialog(tk.Toplevel):
         return page, text
 
     def toggle_one(self):
-        if self.one is None:
+        if self.one is None or getattr(self,'in_chain',False):
             return
         if self.one_detail is None:
             self.one_page, self.one_detail = self._build_task_page(one_lines(self.one))
@@ -367,10 +391,25 @@ class JournalDialog(tk.Toplevel):
         self._show_task(self.in_two, "2 号任务", "两村信物", self.two.status,
                         self.two_button, self.two_page, self.two_detail)
 
+    def toggle_chain(self):
+        if self.chain is None or self.in_one or self.in_two:
+            return
+        if self.chain_detail is None:
+            self.chain_page,self.chain_detail=self._build_task_page(chain_lines(self.chain))
+        self.in_chain=not self.in_chain
+        self._show_task(self.in_chain,"6/7/8号任务","连续委托",self.chain.status,
+                        self.chain_button,self.chain_page,self.chain_detail)
+        if not self.in_chain:
+            self.chain_button.configure(text="6/7/8号任务")
+
     def _show_task(self, visible, title, name, status, button, page, text):
+        others=[b for b in (getattr(self,"one_button",None),getattr(self,"two_button",None),
+                             getattr(self,"chain_button",None)) if b is not None and b is not button]
         if visible:
             self._previous_header = self.title(), self.heading_label.cget("text"), self.summary_label.cget("text")
             self.pages.pack_forget()
+            for other in others:
+                other.pack_forget()
             if self.guide_button is not None:
                 self.guide_button.pack_forget()
             self.title(f"任务记录 · {title}")
@@ -390,10 +429,12 @@ class JournalDialog(tk.Toplevel):
             self.heading_label.configure(text=heading)
             self.summary_label.configure(text=summary)
             button.configure(text=f"{title} · {status}")
+            for other in others:
+                other.pack(side="left",padx=(6,0))
             self.table.focus_set()
 
     def switch_page(self):
-        if self.in_one or self.in_two or not self.exchanges:
+        if self.in_one or self.in_two or self.in_chain or not self.exchanges:
             return
         if self.in_guide:
             self.in_guide = False
