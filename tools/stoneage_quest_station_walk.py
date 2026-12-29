@@ -226,6 +226,14 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_seventeen_joint
     live17 = stoneage_quest_seventeen_joint.verify(app,facade,pack,workspace)
     print(json.dumps({"seventeen_live_journey":live17}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_quiz_entry_prerequisite
+    quiz_entry = stoneage_quest_quiz_entry_prerequisite.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"quiz_entry_prerequisite":quiz_entry}, sort_keys=True), flush=True)
+    require(quiz_entry["summary"]["entry_all_returned"]
+            and quiz_entry["summary"]["threshold_all_returned"]
+            and not quiz_entry["summary"]["actual_admission"]
+            and not quiz_entry["summary"]["actual_warp"],
+            "original quiz entry/threshold evidence incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

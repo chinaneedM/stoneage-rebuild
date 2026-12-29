@@ -574,3 +574,18 @@ class SeventeenCarriedRouteTests(unittest.TestCase):
         b.condition="clock"
         with self.assertRaises(ValueError):
             c.legs({1:a,2:b},(1,2))
+
+
+class QuizEntryPrerequisiteTests(unittest.TestCase):
+    def test_ordered_thresholds_and_entry_scope(self):
+        from tools import stoneage_quest_quiz_entry_prerequisite as q
+        pairs=q.pairs(b"10,809.18.15,0,801.27.21")
+        self.assertEqual([q.expected(v,pairs) for v in (-1,0,9,10,11)],[-1,3,3,1,1])
+        self.assertEqual(q.expected(15,q.pairs(b"0,first,10,second")),1)
+        for bad in (b"10",b"x,test",b"0,"):
+            with self.assertRaises(ValueError):
+                q.pairs(bad)
+        cases=q.inventory_controls(2752)
+        self.assertEqual(len(cases),10)
+        self.assertEqual([k for k,_,v in cases if v is None],["equipment_zero","equipment_four"])
+        self.assertEqual(dict((k,v) for k,_,v in cases)["other_ticket"],0)
