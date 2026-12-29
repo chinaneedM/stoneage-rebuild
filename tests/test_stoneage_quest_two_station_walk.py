@@ -259,3 +259,34 @@ class ThreeFiveNativeScreenTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             native.screen([f, f], {})
 
+
+
+class ThreeFiveNativeInitTests(unittest.TestCase):
+    def test_exact_controls_do_not_change_original_or_other_fields(self):
+        from tools import stoneage_quest_three_five_init as init
+        arg = b"dieact:0|entype:2|time=60|#warpfl:100|fixture:keep"
+        rows = dict(init.variants(arg))
+        self.assertEqual(rows["original"],arg)
+        self.assertEqual(rows["dieact_1"],arg.replace(b"dieact:0",b"dieact:1"))
+        self.assertEqual(rows["timer_61"],arg.replace(b"time=60",b"time=61"))
+        self.assertEqual(rows["timer_absent"],arg.replace(b"time=60|",b""))
+        self.assertEqual(rows["entype_1"],arg.replace(b"entype:2",b"entype:1"))
+        with self.assertRaises(ValueError):
+            init.variants(arg+b"|time=60")
+
+    def test_unmeasured_init_never_promotes_control_differences_or_clearance(self):
+        from tools import stoneage_quest_three_five_init as init
+        base = dict(status="returned",result=1,work_writes=[[17,60]],coordinate_checks=[])
+        rows = {k:dict(base) for k in ("original","dieact_1","timer_61","timer_absent","entype_1")}
+        rows["timer_61"]["work_writes"]=[[17,61]]
+        rows["dieact_1"]["coordinate_checks"]=[[100,472,293]]
+        result=init.compare(rows)
+        self.assertEqual(result["field_differences"]["timer_61"],[[17,60,61]])
+        self.assertFalse(result["original_coordinate_validation_called"])
+        self.assertTrue(result["dieact_control_coordinate_validation_called"])
+        self.assertFalse(result["live_npc_initialized"])
+        self.assertFalse(result["native_guard_clearance_verified"])
+        rows["timer_61"]["status"]="unmeasured_contract_boundary"
+        result=init.compare(rows)
+        self.assertFalse(result["all_controls_returned"])
+        self.assertEqual(result["field_differences"],{})
