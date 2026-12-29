@@ -584,6 +584,9 @@ def run_joint(stack,pack,a,*,extra_check=None):
             from tools import stoneage_quest_three_five_trial
             trial = stoneage_quest_three_five_trial.verify(app,facade,pack,workspace,a.npc,a.setup,a.itemset)
             print(json.dumps({"three_five_trial":trial}, sort_keys=True), flush=True)
+            from tools import stoneage_quest_three_five_encounter
+            guard = stoneage_quest_three_five_encounter.private_check(a.npc.resolve().parent.parent)
+            print(json.dumps({"three_five_guard_encounter":guard}, sort_keys=True), flush=True)
             verify_journal(app,facade,pack)
             from tools.stoneage_quest_first_counter_walk import verify_counter
             counter = verify_counter(app,facade,pack,workspace,a.npc,a.client,a.itemset)
