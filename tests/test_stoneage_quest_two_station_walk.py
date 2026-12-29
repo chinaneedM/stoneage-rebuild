@@ -574,3 +574,21 @@ class SeventeenCarriedRouteTests(unittest.TestCase):
         b.condition="clock"
         with self.assertRaises(ValueError):
             c.legs({1:a,2:b},(1,2))
+
+
+class QuizEntryThresholdEvidenceTests(unittest.TestCase):
+    def test_bound_numeric_summary_distinguishes_unmeasured_from_pass(self):
+        from tools import stoneage_quest_quiz_entry_threshold as q
+        rows=[]
+        for floor in q.FLOORS:
+            entries={label:int(q.TICKET in bag.values()) for label,bag in q.ticket_cases()}
+            rows.append(dict(floor=floor,warp=[dict(status="returned",result=n) for n in (3,3,3,1,1)],
+                             border=[dict(status="returned",result=n) for n in (-1,-1,-1,1,1)],
+                             entry=[dict(case=k,status="returned",result=v) for k,v in entries.items()]))
+        result=q.summarize(rows)
+        self.assertTrue(result["warp_threshold_indices_match"])
+        self.assertTrue(result["carried_ticket_cases_verified"])
+        self.assertFalse(result["actual_warp"])
+        rows[0]["entry"][0]["status"]="unmeasured_external_boundary"
+        self.assertFalse(q.summarize(rows)["all_helpers_returned"])
+        self.assertFalse(q.summarize(rows)["carried_ticket_cases_verified"])
