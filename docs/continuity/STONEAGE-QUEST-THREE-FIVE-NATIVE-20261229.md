@@ -19,3 +19,7 @@
 ## Active entry compaction
 
 Candidate startup with explicit PET checkout failed its bounded receipt; PET remote still exactly matches frozen lock. Compact active entry without changing caps or archived history. Previous entry remains at `b5d2044e6bdb51fe9f84f599161acac89d3bec66`, proposed expanded entry at `d0a1b734b717c75dd069c2ce0d72ad9ff5d3f412`. Re-run all applicable checks.
+
+## First candidate original parser observation
+
+Exact candidate `d0a1b734b717c75dd069c2ce0d72ad9ff5d3f412`, joint run 52471702432 passed: native numeric helper returned colon=60, equals=60, missing=-1, plain=100, prefixed=100. Original argument fields: dieact=0, entype=2, gym=-1, onebattle=-1, time=60, warpfl=100, warpx=472, warpy=293. Original pure parser instructions with bounded standard string stubs; no NPC init, movement, battle or clearance verified. The initial compaction omitted the required literal 暂缓; restore it without loosening recovery validation. Reverify corrected candidate.
