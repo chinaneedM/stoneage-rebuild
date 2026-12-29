@@ -1273,6 +1273,14 @@ class MapWorldDesktop:
             except (AttributeError,KeyError,IndexError,TypeError,ValueError):
                 self.status.set(self._position_label()+" | 1 号任务资料未通过核验。")
                 return
+        if getattr(runtime,"chain",None) is not None:
+            from tools.stoneage_quest_chain_runtime import visit as visit_chain
+            try:
+                if visit_chain(self,key):
+                    return
+            except (AttributeError,KeyError,IndexError,TypeError,ValueError):
+                self.status.set(self._position_label()+" | 6、7、8 号任务资料未通过核验。")
+                return
         if getattr(runtime,"two",None) is not None:
             from tools.stoneage_quest_two_runtime import visit as visit_two
             try:
