@@ -234,6 +234,9 @@ def _station_check(app, facade, pack, workspace, npc):
             and not quiz_entry["summary"]["actual_admission"]
             and not quiz_entry["summary"]["actual_warp"],
             "original quiz entry/threshold evidence incomplete")
+    from tools import stoneage_quest_quiz_ticket_origin
+    ticket_origin=stoneage_quest_quiz_ticket_origin.private_check(Path(npc).resolve().parent.parent,quiz_entry)
+    print(json.dumps({"quiz_ticket_origin":ticket_origin}, sort_keys=True), flush=True)
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

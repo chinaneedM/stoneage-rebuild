@@ -624,3 +624,29 @@ class QuizEntryThresholdEvidenceTests(unittest.TestCase):
         result=probe.measure(q.BORDER,-1,b"0,one",{})
         probe.invoke.assert_called_once_with(q.BORDER,0xffffffff,q.RAM+1024)
         self.assertEqual((result["status"],result["result"]),("returned",-1))
+
+
+class QuizTicketOriginTests(unittest.TestCase):
+    def test_join_does_not_treat_group_conditions_as_variant_ids(self):
+        from tools import stoneage_quest_quiz_ticket_origin as q
+        v=[dict(variant=10,template=2,companion_value=800),
+           dict(variant=11,template=3,companion_value=80)]
+        t=[dict(template=2),dict(template=3)]
+        g=[dict(group=5,appear_item=10,notappear_item=-1,variants=[dict(variant=11,weight=1)])]
+        e=[dict(encounter=6,floor=800,rectangle=[0,0,49,49],event_now=0,event_end=0,
+                groups=[dict(group=5,weight=1)])]
+        result=q.join(v,t,g,e)
+        self.assertEqual(result["variants_with_no_group"],[10])
+        self.assertEqual(result["source_floors"],[800])
+        self.assertEqual(result["positive_weight_paths"][0]["variant"],11)
+        self.assertFalse(result["actual_ticket_obtained"])
+        e[0]["groups"][0]["weight"]=0
+        self.assertEqual(q.join(v,t,g,e)["source_floors"],[])
+
+    def test_numeric_positions_separate_variant_and_encounter_operands(self):
+        from tools import stoneage_quest_quiz_ticket_origin as q
+        group=[b"fixture",b"21",b"10",b"10"]+[b"11"]+[b""]*9+[b"2"]+[b""]*9
+        raw=b",".join(group)+b"\n"
+        self.assertEqual(q.groups(raw,{10}),[])
+        r=q.groups(raw,{11})[0]
+        self.assertEqual(r["variants"],[dict(variant=11,slot=1,column=5,weight_column=15,weight=2)])
