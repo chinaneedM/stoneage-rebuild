@@ -198,7 +198,7 @@ def describe(pack,q):
     view={} if q.item_view_json is None else json.loads(q.item_view_json)
     name=view.get("name","物品 ID "+str(q.item))
     if q.status=="pending_handover":
-        return "请先交付当前任务信物。已保留原背包，不领取新人包裹。"
+        return "请先完成当前任务的信物交接。已保留原背包，不领取新人包裹。"
     statuses={"held_init":"原始物品初始化未验证","level_or_trans":"只允许1–9级、未转生",
               "already_holds_item":"已持有四种交接物品之一","full":"背包已满","available":"可以领取",
               "completed":"本线路已交付，单机模式不再发放","invalid_flags":"收件记录异常，暂停发放"}

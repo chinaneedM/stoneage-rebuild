@@ -13,6 +13,9 @@ def restriction(session):
     if type(home) is int and home in (1,2) and session.world_flags=={f"quest:2:{home}:active"}:
         destination="2000（55,93）" if home==1 else "1000（56,124）"
         return f"请先在地图 {destination} 交付 2 号信物。已保留物品、石币和任务进度。"
+    if type(home) is int and home in (3,4) and session.world_flags=={f"quest:1:{home}:active"}:
+        return ("请先完成 1 号任务。在 20105（15,20）领件，再回 3110（15,15）交付。"
+                "已保留物品、石币和任务进度。")
     return None
 
 

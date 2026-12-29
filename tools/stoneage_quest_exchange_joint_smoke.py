@@ -595,6 +595,9 @@ def run_joint(stack,pack,a,*,extra_check=None):
             from tools import stoneage_quest_two_joint
             two = stoneage_quest_two_joint.verify(app,facade,pack,workspace)
             print(json.dumps({"two_station_fixtures":two}, sort_keys=True))
+            from tools import stoneage_quest_one_joint
+            one = stoneage_quest_one_joint.verify(app,facade,pack,workspace)
+            print(json.dumps({"one_station_fixtures":one}, sort_keys=True))
             if extra_check is not None:
                 extra_check(app, facade, pack, workspace, a.npc)
             return accepted

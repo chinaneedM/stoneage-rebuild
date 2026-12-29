@@ -268,3 +268,18 @@ class TwoChoices(unittest.TestCase):
                 self.app.move("e")
                 self.assertIs(self.app.session,result.session)
                 self.assertTrue(self.app.dirty)
+
+    def test_active_task_keeps_pet_storage_outside_the_handover(self):
+        self.choose("接取")()
+        state=self.app.session
+        before=encode(state)
+        key=("boarding",0)
+        self.app.npc_visible_keys={key}
+        self.app.npc_visuals=Mock(services={key:dict(key=key)})
+        with patch("tools.stoneage_character_npc_text_reference.can_read",return_value=True), \
+                patch("tools.stoneage_character_npc_pet_boarding.policy_options") as policies:
+            self.app._board_original_pet(key)
+            policies.assert_not_called()
+        self.assertIs(self.app.session,state)
+        self.assertEqual(encode(state),before)
+        self.assertIn("信物",self.app.status.set.call_args.args[0])

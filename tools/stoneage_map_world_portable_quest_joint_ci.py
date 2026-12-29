@@ -29,6 +29,20 @@ def checked_handoffs(stdout):
     return expected
 
 
+def expected_one_station_fixtures():
+    # Two configured starts, each with three contacts at fixed positions.
+    return dict(contacts=6, declines=6, save_reloads=6, repeat_refusals=6, walked_routes=0,
+                births=2, configured_balance_trials=2, wallet_changes=0, requests=2, receipts=2, deliveries=2)
+
+
+def checked_one_station_fixtures(stdout):
+    expected = expected_one_station_fixtures()
+    line = json.dumps({"one_station_fixtures": expected}, sort_keys=True).encode("ascii")
+    reports = [r for r in stdout.splitlines() if b'"one_station_fixtures"' in r or b'"one_journey"' in r]
+    require(reports == [line], "missing or changed event 1 position evidence")
+    return expected
+
+
 def expected_two_station_fixtures():
     # Windows tests the dialogue at fixed positions. The walked journeys are Linux-only.
     return dict(contacts=8, declines=8, save_reloads=8, repeat_refusals=8, walked_routes=0,
@@ -60,6 +74,23 @@ def checked_counter(stdout):
     line = json.dumps({"first_counter":expected}, sort_keys=True).encode("ascii")
     require([r for r in stdout.splitlines() if b'"first_counter"' in r] == [line],
             "missing or changed counter evidence")
+    return expected
+
+
+def expected_task_journals():
+    common = dict(directions=2, before_accept=2, after_accept_readbacks=2,
+                  after_delivery_readbacks=2, session_changes=0, save_writes=0)
+    return dict(one_journal_views=dict(common, views=8, list_returns=8, after_receive_readbacks=2),
+                two_journal_views=dict(common, views=6, list_returns=6))
+
+
+def checked_task_journals(stdout):
+    expected = expected_task_journals()
+    for name, row in expected.items():
+        key = json.dumps(name).encode("ascii")
+        canonical = json.dumps({name: row}, sort_keys=True).encode("ascii")
+        require([line for line in stdout.splitlines() if key in line] == [canonical],
+                "missing or different fixed-station task journal")
     return expected
 
 
@@ -123,9 +154,10 @@ def main():
                 and summary["settled_sections"]==14 and summary["settled_sites"]==12
                 and summary["settled_keyword_cases"]==6 and summary["receipt_sha256"]==LINUX_RECEIPT,
                 "frozen exchange differs from accepted Linux receipt")
-        result=dict(summary,courier_journal=checked_journal(p.stdout),
+        result=dict(summary,courier_journal=checked_journal(p.stdout), **checked_task_journals(p.stdout),
                     first_counter=checked_counter(p.stdout),
                     ticket_walk=checked_ticket_walk(p.stdout),
+                    one_station_fixtures=checked_one_station_fixtures(p.stdout),
                     two_station_fixtures=checked_two_station_fixtures(p.stdout),
                     exchange_handoff_fixtures=checked_handoffs(p.stdout),frozen_windows=True,same_linux_receipt=True,
                     private_sources_loaded=True,owner_natural_play_verified=False,

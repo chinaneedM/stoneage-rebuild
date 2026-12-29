@@ -139,18 +139,36 @@ def _view(binding,home,number):
 
 
 def _only_unit(binding,session,number):
+    return only_item(session,ITEM[number],_view(binding,session.hometown_ordinal,number))
+
+
+def only_item(session,template,expected):
     slot=InventorySlot(0)
     bag=session.player_state.inventory
     if len(bag)!=1 or slot not in bag:
         return False
     key=next(iter(bag))
     item=bag[slot]
-    expected=_view(binding,session.hometown_ordinal,number)
     return (type(key) is InventorySlot and type(key.value) is int and type(item) is InventoryItem
             and type(item.slot) is InventorySlot and type(item.slot.value) is int and item.slot==slot
             and type(item.template_id) is ItemTemplateId and type(item.template_id.value) is int
-            and item.template_id.value==ITEM[number] and dict(item.view)==expected
+            and item.template_id.value==template and dict(item.view)==expected
             and all(type(item.view[k]) is type(value) for k,value in expected.items()))
+
+
+def eligible_actor(session,balances):
+    player=session.player_state
+    if (player.character is None or player.equipment or player.pets or player.default_pet_slot is not None
+            or type(player.dead_pet_count) is not int or player.dead_pet_count):
+        return False
+    fields=player.character.fields
+    if (type(fields.get("level")) is not int or fields["level"]!=1
+            or type(fields.get("transmigrations")) is not int or fields["transmigrations"]!=0
+            or type(fields.get("gold")) is not int or fields["gold"] not in balances
+            or fields.get("dead",False) is not False or type(fields.get("battle_mode",0)) is not int
+            or fields.get("battle_mode",0)!=0):
+        return False
+    return True
 
 
 def stage(binding,session):
@@ -165,17 +183,9 @@ def stage(binding,session):
             or type(session.hometown_ordinal) is not int or session.hometown_ordinal not in ORIGIN):
         return None
     home=session.hometown_ordinal
+    if not eligible_actor(session,(1_000_000,10_000_000)):
+        return None
     player=session.player_state
-    if (player.character is None or player.equipment or player.pets or player.default_pet_slot is not None
-            or type(player.dead_pet_count) is not int or player.dead_pet_count):
-        return None
-    fields=player.character.fields
-    if (type(fields.get("level")) is not int or fields["level"]!=1
-            or type(fields.get("transmigrations")) is not int or fields["transmigrations"]!=0
-            or type(fields.get("gold")) is not int or fields["gold"] not in (1_000_000,10_000_000)
-            or fields.get("dead",False) is not False or type(fields.get("battle_mode",0)) is not int
-            or fields.get("battle_mode",0)!=0):
-        return None
     origin=ORIGIN[home]
     if not session.world_flags and not player.inventory:
         return "available"
@@ -237,14 +247,18 @@ def transition(binding,session,number,action):
     return result
 
 def _current(app,pack,rt,binding,state,number,row,registry,*,turning=False):
+    return current_actor(app,pack,rt,binding,state,number,row,registry,STANDS,rt.two,turning=turning)
+
+
+def current_actor(app,pack,rt,binding,state,number,row,registry,stands,live_binding,*,turning=False):
     """Return the sole registered person, not a freshly constructed equal object."""
     contact=binding.people[number]
     site,key=contact.site,contact.site.key
-    pos,pose=STANDS[number]
+    pos,pose=stands[number]
     p=state.player_position
     if (not app.ready or app.session is not state or app.npc_visuals is not pack
             or type(rt) is not exchange.Runtime or rt._pack is not pack or rt._gate is not pack.live_gate
-            or pack.quest_exchange_transactions is not rt or rt.two is not binding
+            or pack.quest_exchange_transactions is not rt or live_binding is not binding
             or pack.quest_runtime_enabled is not True or key in rt._sites or row is None
             or pack.exchanges.get(key) is not row or exchange._row_signature(row,site)!=contact.signature
             or p!=MapPosition(*pos) or (not turning and app.pose_key!=pose) or key not in app.npc_visible_keys

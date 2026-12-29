@@ -1,0 +1,362 @@
+"""Synthetic event 1 contacts through the desktop, with disposable save slots."""
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import MappingProxyType
+import unittest
+from unittest.mock import Mock, patch
+
+from tests.test_stoneage_quest_first_counter import combined_pack
+from tests.test_stoneage_quest_ticket_walk import FixtureFacade
+from tools import stoneage_quest_one_runtime as event
+from tools import stoneage_quest_two_dialog as dialog
+from tools.stoneage_local_runtime_core import encode_local_runtime_session as encode
+from tools.stoneage_map_world_desktop import MapWorldDesktop, SAVE_KEY
+from tools.stoneage_quest_one_items import marked
+from tools.stoneage_singleplayer_domain import InventorySlot, ItemTemplateId, MapPosition, PlayerState
+
+
+REQUEST = ("fixture-request",)
+ISSUED = ("fixture-issued",)
+RECEIVE = tuple(f"fixture-pickup-{i}" for i in range(6))
+DELIVER = ("fixture-deliver-1", "fixture-deliver-2")
+ORDER = (1, 2, 1)
+ACTIONS = (("接取",), ("下一页", "同意", "下一页", "下一页", "下一页", "领取"), ("同意", "交付"))
+TEXTS = (REQUEST, RECEIVE, DELIVER)
+PHASES = ("ready", "active", "carrying", "completed")
+
+
+def setup_pack():
+    pack = combined_pack()
+    gate = pack.live_gate
+    registry = gate.registry_provider()
+    people = {}
+    for number, site in event.stations().items():
+        key = site.key
+        actor = registry.register_character(object_id=f"one-{number}", position=MapPosition(site.floor, site.x, site.y),
+                                            overable=False, provenance="synthetic")
+        gate.additions[key] = actor
+        row = pack.exchanges[key] = dict(key=key, role="ExChangeMan", indexed=True, graphic=site.graphic,
+            floor=site.floor, x=site.x, y=site.y,
+            sections=[dict(number=n, branch=b, source_line=i) for n, b, i in event.SECTIONS[number]])
+        pages = (REQUEST, ISSUED, (), DELIVER) if number == 1 else ((), (), RECEIVE, ())
+        people[number] = event.Contact(site, event.exchange._row_signature(row, site), actor, *pages)
+    items = {n: MappingProxyType(dict(name=f"box-{n}", image_alias=image, raw_type=kind, raw_level=level,
+                                     source_row_sha256=token*64))
+             for n, image, kind, level, token in ((2401, 23030, 16, 0, "a"), (2427, 22002, 15, 10, "b"))}
+    pack.quest_exchange_transactions.one = event.Binding(MappingProxyType(people), MappingProxyType(items))
+    return pack
+
+
+class OneChoices(unittest.TestCase):
+    def setUp(self):
+        pack = self.pack = setup_pack()
+        self.rt = pack.quest_exchange_transactions
+        self.binding = self.rt.one
+        self.reg = pack.live_gate.registry_provider()
+        self.facade = FixtureFacade(Path(self.enterContext(TemporaryDirectory())))
+        self.facade.coordinator.occupancy_registry = self.reg
+        app = self.app = object.__new__(MapWorldDesktop)
+        app.npc_visuals, app.facade, app.root = pack, self.facade, object()
+        app.status, app.canvas, app.summary, app.details = Mock(), Mock(), Mock(), None
+        app.pose_index, app.viewport = 0, None
+        app.render = Mock(return_value=True)
+        app._position_label = lambda: "test"
+        self.views = self.enterContext(patch.object(dialog, "show_one"))
+        self.ask = self.enterContext(patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True))
+        self.old = self.enterContext(patch.object(event.reference, "show_exchange"))
+        self.at(self.facade.new_game(3), 1)
+
+    def at(self, state, number):
+        app = self.app
+        stand, pose = event.STANDS[number]
+        self.key = self.binding.people[number].site.key
+        app.session = replace(state, player_position=MapPosition(*stand))
+        app.ready, app.dirty, app.pose_key = True, False, pose
+        app.npc_visible_keys = {self.key}
+        return app.session
+
+    def open_page(self):
+        self.views.reset_mock()
+        self.app._open_original_exchange(self.key)
+        self.assertEqual(self.views.call_count, 1)
+        return self.views.call_args
+
+    def pending(self, step, page):
+        """Reach an offered button. No intermediate reply may alter the snapshot."""
+        state = self.app.session
+        raw = encode(state)
+        call = self.open_page()
+        for i in range(page+1):
+            prompt = call.args[1]
+            self.assertEqual((prompt.action, prompt.body), (ACTIONS[step][i], TEXTS[step][i]))
+            self.assertNotIn("fixture-", repr(prompt))
+            self.assertIs(call.args[0], self.app.root)
+            self.assertTrue(callable(call.kwargs["confirm"]))
+            if i == page:
+                return call.kwargs["confirm"]
+            self.views.reset_mock()
+            self.ask.reset_mock()
+            call.kwargs["confirm"]()
+            self.assertEqual(self.ask.call_count, int(prompt.action == "同意"))
+            if self.ask.called:
+                self.assertEqual(self.ask.call_args.kwargs["default"], "no")
+            self.assertIs(self.app.session, state)
+            self.assertFalse(self.app.dirty)
+            self.assertEqual(encode(state), raw)
+            self.assertEqual(self.views.call_count, 1)
+            call = self.views.call_args
+
+    def complete(self, step):
+        state = self.app.session
+        raw = encode(state)
+        choose = self.pending(step, len(ACTIONS[step])-1)
+        self.ask.reset_mock()
+        self.views.reset_mock()
+        choose()
+        self.assertEqual(self.ask.call_count, int(step == 0))
+        if not step:
+            self.assertEqual(self.ask.call_args.kwargs["default"], "no")
+            self.assertEqual(self.views.call_count, 1)
+            self.assertEqual(self.views.call_args.args[1].body, ISSUED[0])
+            self.assertIsNone(self.views.call_args.kwargs["confirm"])
+        result = self.app.session
+        self.assertTrue(self.app.dirty)
+        self.assertEqual(event.stage(self.binding, result), PHASES[step+1])
+        self.assertEqual(encode(state), raw)
+        self.assertEqual(result.player_state.character, state.player_state.character)
+        self.assertEqual(result.player_state.character.fields["gold"], 10_000_000)
+        flag = "completed" if step == 2 else "active"
+        self.assertEqual(result.world_flags, {f"quest:1:{state.hometown_ordinal}:{flag}"})
+        if step == 0:
+            self.assertFalse(result.player_state.inventory)
+        else:
+            slot = InventorySlot(0)
+            self.assertEqual(set(result.player_state.inventory), {slot})
+            unit = result.player_state.inventory[slot]
+            self.assertEqual((unit.slot, unit.template_id.value), (slot, 2401 if step == 1 else 2427))
+            self.assertEqual(dict(unit.view), marked(self.binding.items, state.hometown_ordinal, ORDER[step]))
+        choose()
+        self.assertIs(self.app.session, result)
+        return result
+
+    def test_both_births_exact_pages_decline_repeat_and_disk_successors(self):
+        for home in (3, 4):
+            state = self.facade.new_game(home)
+            for step, number in enumerate(ORDER):
+                before = self.at(state, number)
+                self.assertEqual(event.stage(self.binding, before), PHASES[step])
+                raw = encode(before)
+                # Close each distinct page, including those after agreeing.
+                for page in range(len(ACTIONS[step])):
+                    choose = self.pending(step, page)
+                    win = Mock()
+                    close, inspect, invoke = dialog._commands(win, self.views.call_args.kwargs["reference"], choose)
+                    self.old.reset_mock()
+                    self.ask.reset_mock()
+                    inspect()
+                    self.old.assert_called_once_with(self.app.root, self.pack.exchanges[self.key])
+                    close()
+                    inspect()
+                    invoke()
+                    self.assertEqual(self.old.call_count, 1)
+                    self.ask.assert_not_called()
+                    self.assertIs(self.app.session, before)
+                    self.assertEqual(encode(before), raw)
+                    self.assertFalse(self.app.dirty)
+
+                decline = self.pending(step, (0, 1, 0)[step])
+                self.ask.reset_mock()
+                self.ask.return_value = False
+                decline()
+                self.assertEqual(self.ask.call_args.kwargs["default"], "no")
+                self.ask.return_value = True
+                decline()
+                self.assertEqual(self.ask.call_count, 1)
+                self.assertIs(self.app.session, before)
+                self.assertEqual(encode(before), raw)
+                self.assertFalse(self.app.dirty)
+
+                result = self.complete(step)
+                self.facade.save_game("event-one", result)
+                state = self.facade.continue_game("event-one")
+                self.assertEqual(encode(state), encode(result))
+                self.assertEqual(event.stage(self.binding, state), PHASES[step+1])
+                self.app.session, self.app.dirty = state, False
+                revisit = self.open_page()
+                self.assertIsNone(revisit.args[1].action)
+                self.assertIsNone(revisit.kwargs["confirm"])
+                self.assertIs(self.app.session, state)
+                self.assertFalse(self.app.dirty)
+        self.assertEqual(self.facade.store.load(SAVE_KEY), "preserved")
+
+    def test_obsolete_choice_and_reference_cannot_follow_a_session_switch(self):
+        state = self.app.session
+        first = self.pending(0, 0)
+        inspect = self.views.call_args.kwargs["reference"]
+        inspect()
+        self.assertEqual(self.old.call_count, 1)
+        self.app.session = replace(state)
+        inspect()
+        first()
+        self.assertEqual(self.old.call_count, 1)
+        self.ask.assert_not_called()
+        self.assertFalse(self.app.dirty)
+        self.at(self.complete(0), 2)
+        old = self.pending(1, 5)
+        self.at(self.facade.new_game(4), 1)
+        fresh = self.app.session
+        old()
+        self.assertIs(self.app.session, fresh)
+        self.assertFalse(self.app.dirty)
+
+    def test_late_reply_invalidated_by_new_window_visibility_or_record_change(self):
+        state = self.at(self.complete(0), 2)
+        raw = encode(state)
+        old = self.pending(1, 5)
+        self.open_page()
+        old()
+        self.assertIs(self.app.session, state)
+        self.assertFalse(self.app.dirty)
+        choose = self.pending(1, 1)
+        self.ask.side_effect = lambda *a, **kw: self.app.npc_visible_keys.clear() or True
+        self.views.reset_mock()
+        choose()
+        self.views.assert_not_called()
+        self.ask.side_effect = None
+        self.app.npc_visible_keys.add(self.key)
+        choose = self.pending(1, 5)
+        self.pack.exchanges[self.key] = dict(self.pack.exchanges[self.key])
+        choose()
+        self.assertIs(self.app.session, state)
+        self.assertFalse(self.app.dirty)
+        self.assertEqual(encode(state), raw)
+
+    def test_actor_replaced_during_modal_or_duplicate_occupant(self):
+        who = self.binding.people[1].actor
+        def swap(*a, **kw):
+            self.reg.remove(who.object_id)
+            self.reg.upsert(replace(who))
+            return True
+        self.ask.side_effect = swap
+        self.pending(0, 0)()
+        self.assertFalse(self.app.dirty)
+        self.reg.upsert(replace(who, object_id="second"))
+        self.views.reset_mock()
+        self.app._open_original_exchange(self.key)
+        self.views.assert_not_called()
+
+    def test_turn_requires_a_live_frame_and_correct_adjacent_position(self):
+        self.app.pose_key = "z"
+        self.app.render.return_value = False
+        self.app._open_original_exchange(self.key)
+        self.assertEqual(self.app.pose_key, "z")
+        self.views.assert_not_called()
+        self.app.render.return_value = True
+        self.pending(0, 0)
+        self.assertEqual(self.app.pose_key, "e")
+        self.app.session = replace(self.app.session, player_position=MapPosition(3110, 14, 15))
+        self.views.reset_mock()
+        self.app._open_original_exchange(self.key)
+        self.views.assert_not_called()
+        self.assertFalse(self.app.dirty)
+
+    def test_field_types_other_origins_wallet_and_foreign_progress_are_ineligible(self):
+        state = self.app.session
+        for home in (1, 2):
+            self.assertIsNone(event.stage(self.binding, replace(state, hometown_ordinal=home)))
+        for alias in (False, 0.0):
+            self.assertFalse(event.visit(self.app, (event.CREATE, alias)))
+        self.views.assert_not_called()
+        for key, value in (("level", True), ("level", 2), ("dead", True), ("battle_mode", 1),
+                           ("transmigrations", 1), ("gold", 99), ("gold", 1_000_000),
+                           ("gold", 10_000_000.0), ("gold", 9_999_000)):
+            who = PlayerState({**state.player_state.character.fields, key: value})
+            bad = replace(state, player_state=replace(state.player_state, character=who))
+            self.assertIsNone(event.stage(self.binding, bad))
+        self.assertIsNone(event.stage(self.binding, replace(state, world_flags={"foreign"})))
+        self.assertIsNone(event.stage(self.binding, replace(state, player_state=replace(state.player_state,
+                                                                                       dead_pet_count=1))))
+
+    def test_tampered_items_extra_slots_and_wrong_origin_never_qualify(self):
+        self.at(self.complete(0), 2)
+        for step in (1, 2):
+            state = self.complete(step)
+            player = state.player_state
+            key, other = InventorySlot(0), InventorySlot(1)
+            item = player.inventory[key]
+            changes = (dict(quantity=2), dict(quest_one_station=3-ORDER[step]), dict(quest_one_birth=4),
+                       dict(quest_one_birth=3.0), dict(quest_one_station=float(ORDER[step])),
+                       dict(source_row_sha256="c"*64), dict(courier_reference_only=True), dict(raw_level=False))
+            for change in changes:
+                modified = replace(item, view={**item.view, **change})
+                bad = replace(state, player_state=replace(player, inventory={key: modified}))
+                self.assertIsNone(event.stage(self.binding, bad))
+            empty = replace(state, player_state=replace(player, inventory={}))
+            self.assertEqual(event.stage(self.binding, empty), "active" if step == 1 else None)
+            for inventory in ({key: item, other: replace(item, slot=other)}, {other: replace(item, slot=other)},
+                              {key: replace(item, template_id=ItemTemplateId(2401 if step == 2 else 2427))}):
+                self.assertIsNone(event.stage(self.binding, replace(state, player_state=replace(player, inventory=inventory))))
+            self.assertIsNone(event.stage(self.binding, replace(state, hometown_ordinal=4)))
+            self.assertIsNone(event.stage(self.binding, replace(state, world_flags=state.world_flags | {"other"})))
+            self.at(state, 1)
+
+    def test_delivery_rechecks_carried_item_and_rejects_failed_roundtrip(self):
+        self.at(self.complete(0), 2)
+        carried = self.at(self.complete(1), 1)
+        before = encode(carried)
+        deliver = self.pending(2, 1)
+        unit = carried.player_state.inventory[InventorySlot(0)]
+        with patch.dict(unit.view, quest_one_birth=4):
+            deliver()
+        self.assertIs(self.app.session, carried)
+        self.assertFalse(self.app.dirty)
+        deliver = self.pending(2, 1)
+        with patch.object(event.exchange, "decode_local_runtime_session", side_effect=ValueError):
+            deliver()
+        self.assertIs(self.app.session, carried)
+        self.assertFalse(self.app.dirty)
+        self.assertEqual(encode(carried), before)
+
+    def test_empty_active_and_carrying_readbacks_block_competing_parcels_and_purchases(self):
+        from tools import stoneage_quest_request_courier_roundtrip as courier
+        from tools.stoneage_quest_in_progress import restriction
+        references = courier.bind_fixture()
+        for home in (3, 4):
+            issuer, _ = courier.routes(references)[home-1]
+            self.at(self.facade.new_game(home), 1)
+            self.assertIsNone(restriction(self.app.session))
+            for step in (0, 1):
+                self.facade.save_game("one-active", self.complete(step))
+                active = self.facade.continue_game("one-active")
+                at = self.app.session = courier.near(active, issuer)
+                before = encode(at)
+                self.assertIsNotNone(restriction(at))
+                offer = courier.offer(references, issuer, at)
+                self.assertEqual(offer.status, "pending_handover")
+                result, status = courier.grant.receive(references, issuer["key"], at, {issuer["key"]},
+                                                       confirmed=True, expected=offer)
+                self.assertIs(result, at)
+                self.assertEqual(status, "pending_handover")
+                self.app.shop = Mock()
+                self.app._buy_shop_item()
+                self.app._buy_original_item(("other", 0))
+                self.app.shop.purchase_at.assert_not_called()
+                self.assertEqual(encode(at), before)
+                self.at(active, ORDER[step+1])
+            self.assertIsNone(restriction(self.complete(2)))
+
+    def test_old_page_cannot_reopen_the_next_page_or_inspect_after_advancing(self):
+        self.at(self.complete(0), 2)
+        old = self.pending(1, 0)
+        inspect = self.views.call_args.kwargs["reference"]
+        self.views.reset_mock()
+        self.ask.reset_mock()
+        old()
+        self.assertEqual(self.views.call_args.args[1].action, "同意")
+        inspect()
+        old()
+        self.assertEqual(self.views.call_count, 1)
+        self.old.assert_not_called()
+        self.ask.assert_not_called()
+        self.assertFalse(self.app.dirty)

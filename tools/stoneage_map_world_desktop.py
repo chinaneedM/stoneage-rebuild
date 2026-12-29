@@ -358,7 +358,11 @@ class MapWorldDesktop:
         try:
             from tools.stoneage_quest_exchange_guide import entries as exchange_entries
             guide = exchange_entries(self.npc_visuals, self.session)
-            JournalDialog(self.root, rows, dirty=self.dirty, exchanges=guide).show()
+            from tools.stoneage_quest_one_journal import entry as one_entry
+            from tools.stoneage_quest_two_journal import entry as two_entry
+            one = one_entry(self.npc_visuals, self.session)
+            two = two_entry(self.npc_visuals, self.session)
+            JournalDialog(self.root, rows, dirty=self.dirty, exchanges=guide, one=one, two=two).show()
         finally:
             self._journal_open = False
             self.canvas.focus_set()
@@ -957,6 +961,7 @@ class MapWorldDesktop:
             return row if can_read(row,self.session.player_position,self.npc_visible_keys) else None
         row=live()
         if row is None:return
+        if protect_handover(self):return
         previous=self.session;options=policy_options(previous,row)
         if not options:
             self.status.set(self._position_label()+" | 寄存来源或既有仓库状态未确认");return
@@ -1260,6 +1265,14 @@ class MapWorldDesktop:
         row=self.npc_visuals.exchanges.get(key)
         if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
         runtime=getattr(self.npc_visuals,"quest_exchange_transactions",None)
+        if getattr(runtime,"one",None) is not None:
+            from tools.stoneage_quest_one_runtime import visit as visit_one
+            try:
+                if visit_one(self,key):
+                    return
+            except (AttributeError,KeyError,IndexError,TypeError,ValueError):
+                self.status.set(self._position_label()+" | 1 号任务资料未通过核验。")
+                return
         if getattr(runtime,"two",None) is not None:
             from tools.stoneage_quest_two_runtime import visit as visit_two
             try:

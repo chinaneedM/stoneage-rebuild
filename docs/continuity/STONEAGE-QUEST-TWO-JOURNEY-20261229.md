@@ -42,4 +42,6 @@
 
 Windows 包的联合回执增加 two_station_fixtures 数字核验，与 Linux 的实际行走分开。既有 55 例联合摘要不变。
 
-本地 334 项关联回归通过。真实窗口和冻结程序的验收编号待对应候选合入后补记。
+本地 334 项关联回归通过。[候选 #1496](https://github.com/chinaneedM/stoneage-rebuild/pull/1496) 的树为 600748f295b0ed1f9b76c8962e54991a6b9f4fdb。[Linux 桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52462877304) 真窗口复核两向从出生接取至交付 1785 步、4 次读回，另有 1 号任务 4394 步只读往返。[双平台桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52462877437) 通过。[Windows 冻结包](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52462877536/artifacts/18119708121) 的 8 次定点交互分别验证拒绝、确认、重读、重复拦截，无钱包变更。下载复核 101492106 字节与全部 1276 项，ZIP SHA256 为 79c7d70f7dd4d33e081fd07dc1d75bce3e5d4b218350885252fb4713f5147a4a。构建物受 GitHub 保留期限制。
+
+两项 F6 进度与寄存领回保护见[后续阶段](STONEAGE-QUEST-ONE-JOURNEY-20261229.md)。
