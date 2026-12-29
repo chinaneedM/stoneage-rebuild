@@ -6,7 +6,7 @@ QUEST_STORY 唯一活跃，主仓写入；PET、地图、装备、NPC 阶段冻�
 
 [交换适配](continuity/STONEAGE-QUEST-EXCHANGE-RUNTIME-20261229.md)排除22段声明夹具。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)实核55条、14段12站6原词。[交接与存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次第二站邻格读回。[桌面](continuity/STONEAGE-QUEST-DESKTOP-RECOVERY-20261229.md) F6查四村12段进度。[路线](continuity/STONEAGE-QUEST-COURIER-WALKS-20261229.md)分核门外互通、室内档和持件读回。[门格](continuity/STONEAGE-QUEST-COURIER-DOOR-STEPS-20261229.md)区分M/A八格，时段入室和钱包仍受限。[首店](continuity/STONEAGE-QUEST-FIRST-COUNTER-20261229.md)核两件购买，未补交换材料。
 
-继续空包发放、柜台站位与编号前态。自然取得、原生行为、全路径和用户实机暂缓待证。仅核PC参考档，保护私人原件和存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[室内票台](continuity/STONEAGE-QUEST-TICKET-COUNTERS-20261229.md)单列四处空包输入，限99石币测试条件，首两村持票实走。F6可查12处交换点与整包输入。继续核非票站点、同输入材料与25/26号前态。自然取得、原生行为、全路径和用户实机暂缓待证。仅核PC参考档，保护私人原件和存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

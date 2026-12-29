@@ -251,6 +251,113 @@ class JournalTk(unittest.TestCase):
         self.assertNotIn("尚未开放", app.status.get())
         self.assertEqual(app.session, original)
 
+    def test_read_only_guide_switches_and_restores_selection(self):
+        from tools.stoneage_quest_exchange_guide import entries as guide_entries
+        from tests.test_stoneage_quest_first_counter import combined_pack
+        from tools.stoneage_map_world_start import player_state
+        pack = combined_pack()
+        session = replace(self.state, player_state=player_state(1, initial_stone=99), world_flags=frozenset())
+        guide = guide_entries(pack, session)
+        before = encode_local_runtime_session(session)
+        view = JournalDialog(self.root, entries(pack, session), dirty=True, exchanges=guide)
+        try:
+            view._buttons["当前相关"].invoke()
+            self.assertGreaterEqual(len(view.visible), 2)
+            view.table.selection_set("1")
+            view.guide_button.invoke()
+            self.assertEqual(len(view.table.get_children()), 12)
+            self.assertEqual(view.room_button.winfo_manager(), "")
+            view.match_button.invoke()
+            self.assertEqual(len(view.visible), 4)
+            self.assertIn("空背包领票", view.detail.get("1.0", "end"))
+            view.query.set("2708")
+            self.assertFalse(view.visible)
+            self.assertIn("未找到", view.title_text.get())
+            view.match_button.invoke()
+            text = view.detail.get("1.0", "end")
+            self.assertEqual(len(view.visible), 1)
+            self.assertEqual(text.count("需原词"), 6)
+            self.assertIn("2708", text)
+            self.assertNotIn("fixture-a", text)
+            self.assertEqual(str(view.detail.cget("state")), "disabled")
+            view.query.set("2446")
+            self.assertEqual(len(view.visible), 2)
+            self.assertIn("×15", view.detail.get("1.0", "end"))
+            view.guide_button.invoke()
+            self.assertFalse(view.in_guide)
+            self.assertEqual(view.table.selection(), ("1",))
+            self.assertEqual(view.room_button.winfo_manager(), "pack")
+            self.assertEqual(view.last_filter, "当前相关")
+            view.room_button.invoke()
+            self.assertEqual(view.title_text.get(), "房间入口")
+            self.assertEqual(encode_local_runtime_session(session), before)
+            self.assertFalse(list(self.folder.iterdir()))
+        finally:
+            view.destroy()
+        self.assertFalse(view.query.trace_info())
+
+    def test_ticket_desk_turn_failure_then_retry_issue_and_reload(self):
+        from tests.test_stoneage_quest_first_counter import combined_pack
+        from tools.stoneage_character_npc_exchange_reference import exchange_tag
+        from tools.stoneage_map_world_start import player_state
+        from tools.stoneage_quest_exchange_runtime import ticket_issues
+        from tools.stoneage_singleplayer_world import HistoricalMapDefinition, HistoricalWorldTopology
+        pack = combined_pack()
+        pack.texts = {}
+        key = ("chatroom/chatroom.create", 0)
+        position, plan = ticket_issues()[key]
+        stack = self.facade.coordinator.stack
+        stack.world_adapter.topology = HistoricalWorldTopology(
+            maps={1012: HistoricalMapDefinition(1012, 40, 40)}, legacy_warps=())
+        seed = stack.create_fresh_start(1)
+        seed.player_state = player_state(1, initial_stone=99)
+        seed.position = position
+
+        def draw(canvas, actor, rect, *_args):
+            self.assertEqual(actor, position)
+            self.assertTrue(rect[0] <= plan.site.x <= rect[2] and rect[1] <= plan.site.y <= rect[3])
+            canvas.create_text(110, 45, text="票台", tags=exchange_tag(key))
+            return (key,)
+
+        pack.draw = draw
+        view = FixtureViewport()
+        app = MapWorldDesktop(self.root, self.facade, view, radius=3, size=(320,240),
+                              allow_legacy=False, npc_visuals=pack)
+        app.hometown.set("1")
+        with patch.object(stack, "create_fresh_start", return_value=seed):
+            app.new()
+        self.assertTrue(app.ready, app.status.get())
+        original = app.session
+        self.assertTrue(app.canvas.find_withtag(exchange_tag(key)))
+        self.assertTrue(app.canvas.tag_bind(exchange_tag(key), "<Button-1>"))
+        with patch("tools.stoneage_map_world_desktop.messagebox.askyesno", return_value=True) as ask:
+            view.fail = True
+            app._open_original_exchange(key)
+            self.assertIs(app.session, original)
+            self.assertEqual(app.pose_key, "Down")
+            self.assertFalse(app.ready)
+            ask.assert_not_called()
+            view.fail = False
+            app._recover()
+            self.assertTrue(app.ready, app.status.get())
+            app._open_original_exchange(key)
+            self.assertEqual(ask.call_count, 2)
+            self.assertEqual((app.pose_key, app.session.player_position), ("e", position))
+            self.assertIn("已领票", app.status.get())
+            self.assertTrue(app.dirty)
+            self.assertFalse(original.player_state.inventory)
+            self.assertEqual([item.template_id.value for item in app.session.player_state.inventory.values()],
+                             [2521])
+            app.save()
+            self.assertFalse(app.dirty, app.status.get())
+            revision = self.facade.save_revision(SAVE_KEY)
+            self.assertIsNotNone(revision)
+            app.resume()
+            app._open_original_exchange(key)
+            self.assertIn("已持有本村票", app.status.get())
+            self.assertEqual(ask.call_count, 2)
+            self.assertEqual(self.facade.save_revision(SAVE_KEY), revision)
+
     def test_menu_scope_and_missing_data(self):
         normal = MapWorldDesktop(self.root, self.facade, None, size=(240,160))
         self.assertIsNone(normal.journal_button)

@@ -29,6 +29,16 @@ def checked_handoffs(stdout):
     return expected
 
 
+def checked_ticket_walk(stdout):
+    expected = dict(birth_refusals=4, wallet_fixtures=4, issued=4, exchanged=2,
+                    duplicate_refusals=6, save_reloads=6, position_substitutions=0,
+                    injected_items=0, timed_entries=0, natural_issuances=0)
+    line = json.dumps({"ticket_walk":expected}, sort_keys=True).encode("ascii")
+    require([r for r in stdout.splitlines() if b'"ticket_walk"' in r] == [line],
+            "missing or changed ticket walk evidence")
+    return expected
+
+
 def checked_counter(stdout):
     expected = dict(birth=1, stock=17, purchases=2, spent=1000, save_reloads=2, outside=True,
                     sold=False, equipped=False, quest_materials_acquired=False)
@@ -39,7 +49,8 @@ def checked_counter(stdout):
 
 
 def checked_journal(stdout):
-    expected = dict(entries=12, filters=4, read_only=True, exterior_doors=4)
+    expected = dict(entries=12, filters=4, read_only=True, exterior_doors=4,
+                              guide_sites=12, guide_inputs=55, guide_issues=4)
     line = json.dumps({"courier_journal":expected}, sort_keys=True).encode("ascii")
     require([r for r in stdout.splitlines() if b'"courier_journal"' in r] == [line],
             "missing or changed frozen journal evidence")
@@ -99,6 +110,7 @@ def main():
                 "frozen exchange differs from accepted Linux receipt")
         result=dict(summary,courier_journal=checked_journal(p.stdout),
                     first_counter=checked_counter(p.stdout),
+                    ticket_walk=checked_ticket_walk(p.stdout),
                     exchange_handoff_fixtures=checked_handoffs(p.stdout),frozen_windows=True,same_linux_receipt=True,
                     private_sources_loaded=True,owner_natural_play_verified=False,
                     user_save_modified=False,raw_assets_published=False)

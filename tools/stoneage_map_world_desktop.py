@@ -354,7 +354,9 @@ class MapWorldDesktop:
             return "break"
         self._journal_open = True
         try:
-            JournalDialog(self.root, rows, dirty=self.dirty).show()
+            from tools.stoneage_quest_exchange_guide import entries as exchange_entries
+            guide = exchange_entries(self.npc_visuals, self.session)
+            JournalDialog(self.root, rows, dirty=self.dirty, exchanges=guide).show()
         finally:
             self._journal_open = False
             self.canvas.focus_set()
@@ -1231,12 +1233,44 @@ class MapWorldDesktop:
         from tools.stoneage_character_npc_exchange_reference import show_exchange
         row=self.npc_visuals.exchanges.get(key)
         if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
-        if not can_read(row,self.session.player_position,self.npc_visible_keys):
-            self.status.set(self._position_label()+" | 请走到交换人物参考邻格")
-            return
         runtime=getattr(self.npc_visuals,"quest_exchange_transactions",None)
+        desk=False
+        if not can_read(row,self.session.player_position,self.npc_visible_keys):
+            position=None
+            if runtime is not None:
+                runtime.clear()
+                try:
+                    position=runtime.ticket_position(self.npc_visuals,key,self.session,self.npc_visible_keys)
+                except (OSError,ValueError,KeyError,TypeError):
+                    self.status.set(self._position_label()+" | 票台资料校验未通过")
+                    return
+            if position is None:
+                self.status.set(self._position_label()+" | 请走到交换人物参考邻格")
+                return
+            if self.session.player_position!=position:
+                self.status.set(self._position_label()+f" | 请走到票台前 ({position.x},{position.y}) 再点店员")
+                return
+            desk=True
+            if self.pose_key!="e":
+                # The intervening cell is a counter. Click to turn in place,
+                # then require a fresh, fully displayed frame and live NPC.
+                prior=self.session
+                old_pose=self.pose_key,self.pose_index
+                try:
+                    self._pose("e",0)
+                except (ValueError,TypeError,RuntimeError,tk.TclError):
+                    self.status.set(self._position_label()+" | 暂时无法面向票台")
+                    return
+                if not self.render("已面向票台"):
+                    self._pose(*old_pose)
+                    return
+                if not self.ready or self.session is not prior or key not in self.npc_visible_keys:
+                    return
         if runtime is not None:
             previous=self.session
+            def facing():
+                # Read again after each modal. A turn invalidates the quote.
+                return {"counter_facing":DIRECTIONS.get(self.pose_key,())} if desk else {}
             try:
                 runtime.clear()
                 keyword=None
@@ -1244,33 +1278,38 @@ class MapWorldDesktop:
                     keyword=simpledialog.askstring("交换关键词","请输入原任务关键词。",parent=self.root)
                     if keyword is None or self.session is not previous or not self.ready:
                         runtime.clear();return
-                prompt=runtime.open(self.npc_visuals,key,previous,self.npc_visible_keys,keyword=keyword)
+                prompt=runtime.open(self.npc_visuals,key,previous,self.npc_visible_keys,keyword=keyword,**facing())
                 if prompt is not None:
                     from tools.stoneage_quest_exchange_runtime import Prompt,describe
-                    yes=messagebox.askyesno("交换 · 单机参考",describe(prompt)+"\n\n继续确认？",
+                    issue=not prompt.quote.plan.ids
+                    yes=messagebox.askyesno("领票 · 单机参考" if issue else "交换 · 单机参考",describe(prompt)+"\n\n继续确认？",
                                             parent=self.root,default="no")
                     if self.session is not previous or not self.ready:
                         runtime.clear();return
-                    _,step=runtime.respond(self.npc_visuals,key,previous,self.npc_visible_keys,prompt,4 if yes else 8)
+                    _,step=runtime.respond(self.npc_visuals,key,previous,self.npc_visible_keys,prompt,4 if yes else 8,**facing())
                     if not isinstance(step,Prompt):
                         self.canvas.focus_set();return
-                    yes=messagebox.askyesno("交换最终确认",describe(step)+"\n\n确认扣除并发放？",
+                    question="确认领取一张票？" if issue else "确认扣除并发放？"
+                    yes=messagebox.askyesno("领票最终确认" if issue else "交换最终确认",describe(step)+"\n\n"+question,
                                             parent=self.root,default="no")
                     if self.session is not previous or not self.ready:
                         runtime.clear();return
-                    updated,status=runtime.respond(self.npc_visuals,key,previous,self.npc_visible_keys,step,1 if yes else 8)
+                    updated,status=runtime.respond(self.npc_visuals,key,previous,self.npc_visible_keys,step,1 if yes else 8,**facing())
                     if status=="settled":
                         self._show_quest_result(updated)
-                        self.status.set(self._position_label()+" | 交换完成（尚未存档）")
+                        self.status.set(self._position_label()+(" | 已领票（尚未存档）" if issue else " | 交换完成（尚未存档）"))
                     self.canvas.focus_set();return
                 if keyword is not None:
                     self.status.set(self._position_label()+" | 当前关键词或角色条件不满足")
                     self.canvas.focus_set();return
-                reason=runtime.unavailable_reason(self.npc_visuals,key,previous,self.npc_visible_keys)
+                reason=runtime.unavailable_reason(self.npc_visuals,key,previous,self.npc_visible_keys,**facing())
                 if reason:
                     self.status.set(self._position_label()+" | "+reason)
                     self.canvas.focus_set();return
-            except (ValueError,TypeError,KeyError):
+                if desk:
+                    self.status.set(self._position_label()+" | 票台状态已变化，请重新核对位置和朝向")
+                    return
+            except (OSError,ValueError,TypeError,KeyError):
                 runtime.clear()
                 self.status.set(self._position_label()+" | 交换条件或原始资料校验未通过");return
         show_exchange(self.root,row)

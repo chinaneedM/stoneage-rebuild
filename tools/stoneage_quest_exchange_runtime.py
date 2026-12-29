@@ -1,8 +1,9 @@
 """Opt-in modern exact-observation exchange transactions on the unified session.
 
-The 14 archived ACCEPT sections are not general native rules. Only the
-55 site/input receipts can be considered here, on a strictly bounded modern
-state. The six keyword receipts require exact private original words.
+The 14 archived ACCEPT sections remain limited to 55 nonempty site/input
+receipts. Four separately verified empty-bag ticket issues use the same
+prompts only at their facing counters. The six keyword receipts require
+exact private original words.
 Private source files and exact live NPC bindings
 are mandatory in the desktop entry. No original callback or item effects
 are executed. The module never opens or writes a save file.
@@ -270,7 +271,26 @@ def bind(pack,npc_dir,setup,itemset):
                 keyword_cases_bound=keyword_bound,keyword_cases_held=6-keyword_bound)
 
 
-def _actor_input(session):
+@cache
+def ticket_issues():
+    """Keep zero-debit observations separate from the 55 whole-bag trades."""
+    from tools.stoneage_quest_exchange_empty_tickets import observations
+    result = {}
+    for row in observations():
+        require(row.level == 1 and row.gold == 99 and row.post == ((5, row.item),)
+                and row.reference_counter == (row.site.floor, 16, 16)
+                and row.item_row_sha256 == item_sources()[row.item]["sha256"]
+                and row.site.key not in result, "unexpected ticket issue")
+        # Empty means exactly empty. No removal, no choice of free slot,
+        # no implicit change to the player's world flags or wallet.
+        plan = Plan(row.site, row.script, row.script_sha256, 0, row.section_sha256, 1, 0,
+                    (), (), (row.item,), (0,))
+        result[row.site.key] = (MapPosition(*row.reference_counter), plan)
+    require(len(result) == 4, "missing ticket counter")
+    return MappingProxyType(result)
+
+
+def _actor_input(session, *, ticket_counter=False):
     """Ordered input or the first unsupported condition, never a native rule."""
     if session.world_flags:
         return None,"当前单机交换尚未验证带有其他进度标记的角色。已有进度会保留。"
@@ -293,6 +313,8 @@ def _actor_input(session):
     if type(fields.get("gold")) is not int or fields["gold"] != 99:
         return None,"当前单机交换只验证过 99 石币的测试余额。交换本身不收费。"
     inv = player.inventory
+    if ticket_counter and not inv:
+        return (),None
     if not 1 <= len(inv) <= 15 or set(inv) != {InventorySlot(i) for i in range(len(inv))}:
         return None,"当前单机交换只支持从第 1 格连续摆放的 1 至 15 件物品，每格一件。"
     ids = []
@@ -354,11 +376,12 @@ class Runtime:
     def clear(self):
         self._pending = self._session = None
 
-    def _confirmed_site(self,pack,key,session,visible):
+    def _bound_site(self,pack,key):
+        """Unique source and live occupant only. No visibility or range claim."""
         if (pack is not self._pack or pack.live_gate is not self._gate
                 or getattr(pack,"quest_runtime_enabled",False) is not True
                 or getattr(pack,"quest_exchange_transactions",None) is not self
-                or key not in self._sites or key not in visible or not _live_key(self._gate,key)
+                or key not in self._sites or not _live_key(self._gate,key)
                 or not pack.source_present(key)):
             return None
         site,signature = self._sites[key]
@@ -377,28 +400,74 @@ class Runtime:
                 return None
         except (KeyError,TypeError,ValueError):
             return None
+        return site
+
+    def _live_site(self,pack,key,session,visible):
+        if key not in visible:
+            return None
+        site=self._bound_site(pack,key)
+        if site is None:
+            return None
         if (not isinstance(session,LocalRuntimeSessionState) or session.contract_id != CONTRACT
                 or session.world_profile != "recovered25"):
             return None
         pos = session.player_position
-        if (any(type(v) is not int for v in (pos.floor_id,pos.x,pos.y)) or pos.floor_id != site.floor
-                or max(abs(pos.x-site.x),abs(pos.y-site.y)) != 1):
+        if any(type(v) is not int for v in (pos.floor_id,pos.x,pos.y)) or pos.floor_id != site.floor:
             return None
         return site
 
-    def _eligible(self,pack,key,session,visible):
+    def _confirmed_site(self,pack,key,session,visible):
+        site=self._live_site(pack,key,session,visible)
+        pos=session.player_position if site is not None else None
+        if site is None or max(abs(pos.x-site.x),abs(pos.y-site.y)) != 1:
+            return None
+        return site
+
+    def ticket_position(self,pack,key,session,visible):
+        """A directional exception for exactly four bound desks, never a radius."""
+        site=self._live_site(pack,key,session,visible)
+        if site is None or site.floor not in (1012,2012,3012,4012):
+            return None
+        record=ticket_issues().get(key)
+        if record is None or record[1].site!=site:
+            return None
+        return record[0]
+
+    def _eligible(self,pack,key,session,visible,*,counter_facing=None):
         """Share the exact same checks with quotes, without touching a prompt."""
-        site=self._confirmed_site(pack,key,session,visible)
+        desk = counter_facing is not None
+        if desk:
+            position=self.ticket_position(pack,key,session,visible)
+            if (position is None or position!=session.player_position
+                    or type(counter_facing) is not tuple or counter_facing!=(1,0)
+                    or any(type(k) is not int for k in counter_facing)):
+                return (),None
+            site=ticket_issues()[key][1].site
+        else:
+            site=self._confirmed_site(pack,key,session,visible)
         if site is None:
             return (),None
+        return self._matching_inputs(key,site,session,desk=desk)
+
+    def _options(self,key,site):
         words=self._words.get(key,{})
-        options=tuple(p for p in catalogue().values()
-                      if p.site.key==key and p.site==site and (not p.keyword or p.keyword in words))
+        return tuple(p for p in catalogue().values()
+                     if p.site.key==key and p.site==site and (not p.keyword or p.keyword in words))
+
+    def _matching_inputs(self,key,site,session,*,desk=False):
+        """Actor and ordered bag comparison only. This cannot issue a quote."""
+        options=self._options(key,site)
         if not options:
             return (),None
-        ids,reason=_actor_input(session)
+        ids,reason=_actor_input(session,ticket_counter=desk)
         if ids is None:
             return (),reason
+        if desk:
+            issue=ticket_issues()[key][1]
+            if ids==():
+                return (issue,),None
+            if issue.requested[0] in ids:
+                return (),"已持有本村票，保留原票，不重复发放。"
         matches=tuple(p for p in options if p.ids==ids)
         if not matches:
             return (),_bag_mismatch(options)
@@ -415,19 +484,19 @@ class Runtime:
                 return (),f"背包第 {i+1} 格未通过单件物品核对，已保留物品。"
         return matches,None
 
-    def unavailable_reason(self,pack,key,session,visible) -> str | None:
-        """Return a player-facing reason only at a verified, adjacent site.
+    def unavailable_reason(self,pack,key,session,visible,*,counter_facing=None) -> str | None:
+        """Return a player-facing reason only at a verified interaction position.
 
         No reason means either a candidate exists (possibly requiring a
         keyword) or no supported site is available. Only open() may issue
         a quote. No original words, names or save contents enter this text.
         """
-        return self._eligible(pack,key,session,visible)[1]
+        return self._eligible(pack,key,session,visible,counter_facing=counter_facing)[1]
 
-    def _quote(self,pack,key,session,visible,word):
+    def _quote(self,pack,key,session,visible,word,*,counter_facing=None):
         if type(word) is not int or word<0:
             return None
-        options,_=self._eligible(pack,key,session,visible)
+        options,_=self._eligible(pack,key,session,visible,counter_facing=counter_facing)
         p=next((candidate for candidate in options if candidate.keyword==word),None)
         if p is None:
             return None
@@ -440,7 +509,7 @@ class Runtime:
     def needs_keyword(self,pack,key,session,visible):
         return any(self._quote(pack,key,session,visible,i) is not None for i in self._words.get(key,{}))
 
-    def open(self,pack,key,session,visible,*,keyword=None):
+    def open(self,pack,key,session,visible,*,keyword=None,counter_facing=None):
         self.clear()
         word=0
         if keyword is not None:
@@ -449,19 +518,19 @@ class Runtime:
             word=next((i for i,v in self._words.get(key,{}).items() if v==keyword),None)
             if word is None:
                 return None
-        quote = self._quote(pack,key,session,visible,word)
+        quote = self._quote(pack,key,session,visible,word,counter_facing=counter_facing)
         if quote is None:
             return None
         self._session = session
         self._pending = Prompt(quote,0)
         return self._pending
 
-    def respond(self,pack,key,session,visible,prompt,reply):
+    def respond(self,pack,key,session,visible,prompt,reply,*,counter_facing=None):
         current,previous = self._pending,self._session
         self.clear()
         if current is None or prompt is not current or session is not previous or type(reply) is not int:
             return session,"stale"
-        if self._quote(pack,key,session,visible,current.quote.plan.keyword) != current.quote:
+        if self._quote(pack,key,session,visible,current.quote.plan.keyword,counter_facing=counter_facing) != current.quote:
             return session,"stale"
         if reply == 8:
             return session,"cancelled"
@@ -500,6 +569,9 @@ class Runtime:
 def describe(prompt):
     quote = prompt.quote
     p = quote.plan
+    if not p.ids:
+        return (f"单机参考领票\n领取 {quote.names[0]} 一张，放入背包第 1 格。\n"
+                "无需交出物品，不收取石币。领票后不会自动传送。")
     def fmt(names):
         return "、".join(f"{name}×{count}" for name,count in Counter(names).items())
     return ("原始数值回执对应的单机参考交换（非原始对白）。\n"
