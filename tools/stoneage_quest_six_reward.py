@@ -18,9 +18,11 @@ from tools import stoneage_quest_station_three_five_native as native
 from tools.stoneage_quest_exchange_audit import require,NPC as NPC_REPORT,read,frozen_catalogue
 from tools.stoneage_quest_exchange_inputs import checked,EXPECTED
 from tools.stoneage_quest_exchange_probe import NPC,PERSON,RAM,SIZE,Probe,digest,symbols
-from tools.stoneage_quest_request_probe import talk
+from tools.stoneage_quest_request_probe import Start,talk
 
 ENTRY=service.PET
+BODY_HASH="7774626147735ce2027fe0861bb16999670656ba2a97a11e344deb91548a9833"
+BINDING={"enemy_id":44,"variant_line":32,"variant_sha256":"dc4dc0802da9b0eefedc5070b2a35af0a40b778b660782e69791046e39bc3a5e","template_id":63,"template_line":63,"template_sha256":"c4e96276ae26af1167c257d66210c2950c81bab89bb63295d911ba151fb711f4"}
 ABSENT=0xffffffff
 PET_HANDLE=700
 EMPTY=(ABSENT,)*5
@@ -106,6 +108,7 @@ class _Grant(native._Parser):
         require(ENTRY in self.native_functions,"missing pet reward service")
         entry,=[f for f in funcs if f["symbol"]==ENTRY]
         self.body_hash=digest(entry["instructions"])
+        require(self.body_hash==BODY_HASH,"different original pet-service body")
         self.direct_targets=sorted({m[1] for _,op in entry["instructions"]
                                     if op.startswith(("call","jmp")) and
                                     (m:=re.search(r"<([^>]+)>$",op))})
@@ -190,10 +193,19 @@ class _Grant(native._Parser):
             require(len(data)<cap,"notification extent")
             self.write(a,data+b"\0")
             result=len(data)
-        elif name=="_CHAR_sendStatusString":
-            require(a==PERSON and re.fullmatch(rb"[KW][0-4]",self.string(b)),
-                    "unexpected roster status notification")
-            self.status_notifications.append(self.string(b).decode())
+        elif name in ("_CHAR_sendStatusString","__CHAR_sendStatusString"):
+            # Explicitly qualify either known C wrapper shape by actor and
+            # bounded K/W slot token. Never emit an actual status packet.
+            matches=[]
+            for actor,pointer,layout in ((a,b,"direct"),(c,d,"file_line")):
+                if actor==PERSON and RAM<=pointer<RAM+SIZE:
+                    token=self.string(pointer)
+                    if re.fullmatch(rb"[KW][0-4]",token):
+                        matches.append((layout,token))
+            require(len(matches)==1,"unexpected roster status ABI")
+            layout,token=matches[0]
+            self.status_layouts.append(layout)
+            self.status_notifications.append(token.decode())
             result=0
         elif name=="_CHAR_talkToCli":
             require(a==PERSON,"unexpected talk notification")
@@ -224,6 +236,7 @@ class _Grant(native._Parser):
         self.roster_reads,self.enemy_reads,self.factory_requests=[],[],[]
         self.index_checks,self.character_reads,self.character_writes=[],[],[]
         self.experience_requests,self.text_reads,self.status_notifications=[],[],[]
+        self.status_layouts=[]
         self.random_reads=self.compliance_requests=self.talk_notifications=self.log_notifications=0
         self.last=ENTRY
         self.write(RAM+1024,arg+b"\0")
@@ -244,7 +257,8 @@ class _Grant(native._Parser):
                     factory_requests=self.factory_requests,index_checks=self.index_checks,
                     character_reads=self.character_reads,character_writes=self.character_writes,
                     experience_requests=self.experience_requests,text_reads=self.text_reads,
-                    status_notifications=self.status_notifications,talk_notifications=self.talk_notifications,
+                    status_notifications=self.status_notifications,status_layouts=self.status_layouts,
+                    talk_notifications=self.talk_notifications,
                     log_notifications=self.log_notifications,compliance_requests=self.compliance_requests,
                     random_reads=self.random_reads)
 
@@ -258,6 +272,7 @@ def case_matrix(ids,mode):
            ("occupied_success",mode,OCCUPIED,available,"none",0),
            ("full",mode,FULL,available,"none",0),
            ("missing_id",mode,EMPTY,(),"none",0),
+           ("missing_id_nonempty",mode,EMPTY,(45,),"none",0),
            ("factory_failure_empty",mode,EMPTY,available,"create_failure",0),
            ("factory_failure_occupied",mode,OCCUPIED,available,"create_failure",0),
            ("no_insert_empty",mode,EMPTY,available,"no_insert",0),
@@ -273,10 +288,66 @@ def summarize(rows):
     success=(r["status"]=="returned" and r["result"]==1 and PET_HANDLE in r["roster"]
              and len(r["factory_requests"])==1)
     rejects={label:rows[label]["status"]=="returned" and rows[label]["result"]==0
-             for label in ("full","missing_id","factory_failure_empty","no_insert_empty")}
+             for label in ("full","missing_id","missing_id_nonempty","factory_failure_empty","factory_failure_occupied","no_insert_empty")}
     return dict(all_cases_returned=all(v["status"]=="returned" for v in rows.values()),
                 synthetic_empty_success=success,negative_returns=rejects,
                 real_pet_created=False,native_roster_inserted=False,actual_quest_completed=False)
+
+
+class _Reply(_Capture):
+    """Inject only a numeric service result, and continue the original caller."""
+    service_result=None
+
+    def visit(self,cpu,pc,size,user):
+        if self.names.get(pc)!=ENTRY:
+            return super().visit(cpu,pc,size,user)
+        ret,a,b,c,d=struct.unpack("<5I",cpu.mem_read(cpu.reg_read(self.sp),20))
+        require(ret in self.allowed and (a,b,d)==(NPC,PERSON,1)
+                and self.string(c)==b"44" and self.service_result in (0,1)
+                and not self.pet_calls,"unreviewed injected service return")
+        self.pet_calls.append([[44],d])
+        self.hooks[ENTRY]+=1
+        cpu.reg_write(self.ax,self.service_result)
+        cpu.reg_write(self.sp,cpu.reg_read(self.sp)+4)
+        cpu.reg_write(self.ip,ret)
+
+
+def caller_controls(root):
+    probe,scripts,bag,work=prior.prior._finish(root,(prior.PATHS[61],prior.PATHS[62]),
+        prior.prior.first.load_report(),_Reply,{1,6})
+    probe.roster=()
+    _,bag,work=talk(probe,scripts[prior.PATHS[61]],bag,work,decline=True)
+    _,bag,work=talk(probe,scripts[prior.PATHS[62]],bag,work,decline=True)
+    require(probe.state(bag)==prior.FULL,"caller predecessor")
+    script=scripts[prior.PATHS[61]]
+    controls={}
+    for value in (0,1):
+        for fresh in (False,True):
+            probe.start(Start((2427,2414,2414),(6,),(1,),1,20))
+            probe.service_result=value
+            at,carry=dict(bag),{} if fresh else deepcopy(work)
+            opening,at,carry=probe.stage(script,at,carry)
+            require(opening["header"]==service.OFFER and not opening["ops"],"changed caller opening")
+            denied,_,_=probe.stage(script,dict(at),deepcopy(carry),service.OFFER,8)
+            require(not denied["ops"] and denied["header"] is None,"changed caller decline")
+            middle,at,carry=probe.stage(script,at,carry,service.OFFER,4)
+            require(middle["header"]==service.FINAL and not middle["ops"] and probe.state(at)==prior.FULL,
+                    "changed caller confirmation")
+            result=dict(injected_service_return=value,initial_work="fresh" if fresh else "carried",
+                        before=prior.FULL)
+            try:
+                end,after,_=probe.stage(script,at,carry,service.FINAL,1)
+                require(probe.pet_calls==[[[44],1]],"missing injected service call")
+                result.update(status=end["stop"],header=end["header"],returns=end["returns"],
+                              effects=end["ops"],removed=end["cleared"],post=probe.state(after))
+            except ValueError:
+                boundary=probe.names.get(probe.cpu.reg_read(probe.ip))
+                result.update(status="unmeasured_caller_boundary",
+                              boundary=boundary if boundary and re.fullmatch(r"[A-Za-z0-9_@$?.]+",boundary) else "unknown",
+                              effects=probe.ops,removed=probe.removed)
+            result["service_calls"]=probe.pet_calls
+            controls[str(value)+("_fresh" if fresh else "_carried")]=result
+    return controls
 
 
 def private_check(root):
@@ -289,6 +360,7 @@ def private_check(root):
     active=checked(root,"data/enemy.txt",tables.TABLES["enemy.txt"])
     templates=checked(root,"data/enemybase.txt",base.BASE)
     bindings=source_rows(active,templates,ids)
+    require(ids==(44,) and mode==1 and bindings==[BINDING],"changed original reward binding")
     raw=checked(root,"gmsv.exe",(1897867,native.EXE_EXPECTED_SHA))
     probe=_Grant(raw,symbols(raw))
     cases=case_matrix(ids,mode)
@@ -298,6 +370,7 @@ def private_check(root):
     return dict(carrier_sha256=native.EXE_EXPECTED_SHA,service_body_sha256=probe.body_hash,
                 direct_targets=probe.direct_targets,callback=call,source_bindings=bindings,
                 observations=observations,comparison=summarize(observations),
+                injected_caller_returns=caller_controls(root),
                 synthetic_factory=True,synthetic_roster=True,synthetic_enemy_array=True,
                 actual_pet_created=False,battle_run=False,network_send=False,save_modified=False,
                 production_handler_enabled=False)
