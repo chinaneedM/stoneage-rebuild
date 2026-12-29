@@ -141,7 +141,8 @@ def _visit(app, facade, pack, state, number, site, *, stands=STANDS, sections=SE
         require(root is app.root, "different event 2 root")
         reference()
     reject = AssertionError("unexpected action during read-only station visit")
-    with patch("tools.stoneage_quest_two_dialog.show_dialog",side_effect=parameters), \
+    with patch("tools.stoneage_quest_two_dialog.show_one",side_effect=parameters), \
+            patch("tools.stoneage_quest_two_dialog.show_dialog",side_effect=parameters), \
             patch.object(reference, "show_exchange", side_effect=inspect), \
             patch("tools.stoneage_map_world_desktop.messagebox.askyesno", side_effect=reject), \
             patch("tools.stoneage_map_world_desktop.simpledialog.askstring", side_effect=reject), \

@@ -15,6 +15,40 @@ from tools import stoneage_map_world_npc_reference_materials as reference
 from tools.stoneage_quest_portable_metadata import metadata_manifest
 
 
+class OneStationReceipt(unittest.TestCase):
+    def test_only_configured_position_trials_count_as_windows_evidence(self):
+        from tools.stoneage_map_world_portable_quest_joint_ci import (
+            checked_one_station_fixtures, checked_two_station_fixtures,
+        )
+        proof = dict(contacts=6, declines=6, save_reloads=6, repeat_refusals=6, walked_routes=0,
+                     births=2, configured_balance_trials=2, wallet_changes=0, requests=2, receipts=2, deliveries=2)
+        frozen = package._receipts()["quest-private-joint-frozen-receipt.json"]
+        self.assertNotIn("one_journey", frozen)
+        self.assertEqual(package._encode(frozen["one_station_fixtures"]), package._encode(proof))
+
+        def report(data):
+            return json.dumps({"one_station_fixtures": data}, sort_keys=True).encode("ascii")
+
+        line = report(proof)
+        two = json.dumps({"two_station_fixtures": frozen["two_station_fixtures"]}, sort_keys=True).encode("ascii")
+        stdout = b"other output\r\n" + two + b"\r\n" + line + b"\r\n"
+        self.assertEqual(package._encode(checked_one_station_fixtures(stdout)), package._encode(proof))
+        self.assertEqual(checked_two_station_fixtures(stdout), frozen["two_station_fixtures"])
+        for field, value in proof.items():
+            for change in (value + 1, float(value), bool(value), str(value)):
+                with self.subTest(field=field, change=change), self.assertRaises(ValueError):
+                    checked_one_station_fixtures(report(dict(proof, **{field: change})))
+            with self.subTest(missing=field), self.assertRaises(ValueError):
+                checked_one_station_fixtures(report({k: v for k, v in proof.items() if k != field}))
+        linux = b'{"one_journey": {"requests": 2, "receipts": 2, "deliveries": 2}}'
+        for bad in (b"", two, linux, stdout + linux, linux + b"\n" + line, line + b"\r\n" + line,
+                    line.replace(b'"contacts": 6', b'"contacts": 6, "contacts": 6'),
+                    line[:-1] + b', "extra": 0}', report(dict(proof, draft_balance_trials=2)),
+                    report(dict(proof, extra="private fixture"))):
+            with self.assertRaisesRegex(ValueError, "^missing or changed event 1 position evidence$"):
+                checked_one_station_fixtures(bad)
+
+
 class TwoStationReceipt(unittest.TestCase):
     def test_only_one_exact_windows_position_report_is_accepted(self):
         from tools.stoneage_map_world_portable_quest_joint_ci import checked_two_station_fixtures
@@ -138,15 +172,22 @@ class QuestDelivery(unittest.TestCase):
         name = "quest-private-joint-frozen-receipt.json"
         joint = expected[name]
         proof = joint["two_station_fixtures"]
-        (self.out/name).write_text(json.dumps({k: v for k, v in joint.items() if k != "two_station_fixtures"}),
-                                   encoding="utf-8")
-        self.rejected()
+        one = joint["one_station_fixtures"]
+        for missing in ("one_station_fixtures", "two_station_fixtures"):
+            with self.subTest(missing=missing):
+                (self.out/name).write_text(json.dumps({k: v for k, v in joint.items() if k != missing}),
+                                           encoding="utf-8")
+                self.rejected()
         (self.out/name).write_text(json.dumps(joint), encoding="utf-8")
         for name, field, value in (
             ("quest-private-joint-frozen-receipt.json", "receipt_sha256", "0"*64),
             ("quest-private-joint-frozen-receipt.json", "settled_keyword_cases", 5),
             ("quest-private-joint-frozen-receipt.json", "user_save_modified", 0),
             ("quest-private-joint-frozen-receipt.json", "extra", "unapproved"),
+            ("quest-private-joint-frozen-receipt.json", "one_journey", one),
+            ("quest-private-joint-frozen-receipt.json", "one_station_fixtures", dict(one, walked_routes=2)),
+            ("quest-private-joint-frozen-receipt.json", "one_station_fixtures", dict(one, wallet_changes=False)),
+            ("quest-private-joint-frozen-receipt.json", "one_station_fixtures", dict(one, receipts=0)),
             ("quest-private-joint-frozen-receipt.json", "two_station_fixtures", dict(proof, walked_routes=2)),
             ("quest-private-joint-frozen-receipt.json", "two_station_fixtures", dict(proof, wallet_changes=False)),
             ("quest-metadata-frozen-receipt.json", "combined_save_isolated", False),
@@ -179,6 +220,23 @@ class QuestDelivery(unittest.TestCase):
                     line.replace(b'"save_reloads": 2', b'"save_reloads": 1'), line[:-1]+b', "extra": 1}'):
             with self.assertRaises(ValueError):
                 checked_counter(bad)
+
+    def test_release_requires_both_numbered_journals_and_integer_readbacks(self):
+        from tools.stoneage_map_world_portable_quest_joint_ci import checked_task_journals
+        receipt = package._receipts()["quest-private-joint-frozen-receipt.json"]
+        fields = {n: receipt[n] for n in ("one_journal_views", "two_journal_views")}
+        def report(rows):
+            return b"\r\n".join(json.dumps({k: v}, sort_keys=True).encode("ascii") for k, v in rows.items())
+        full = report(fields)
+        self.assertEqual(checked_task_journals(full), fields)
+        for name, row in fields.items():
+            self.assertEqual(row["views"], 8 if name.startswith("one_") else 6)
+            for bad in (report({name: row}), full + b"\n" + report({name: row}),
+                        report({**fields, name: dict(row, save_writes=False)}),
+                        report({**fields, name: dict(row, session_changes=1)}),
+                        report({**fields, name: dict(row, list_returns=0)})):
+                with self.assertRaises(ValueError):
+                    checked_task_journals(bad)
 
     def test_release_requires_frozen_read_only_journal(self):
         from tools.stoneage_map_world_portable_quest_joint_ci import checked_journal

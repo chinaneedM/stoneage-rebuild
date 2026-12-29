@@ -6,7 +6,7 @@ QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻�
 
 排除22段声明夹具。[原件联合](continuity/STONEAGE-QUEST-EXCHANGE-PRIVATE-JOINT-20261229.md)55条14段12站6原词。[存档](continuity/STONEAGE-QUEST-SAVE-HANDOFFS-20261229.md)28次邻格交接。F6查委托交换。[门格](continuity/STONEAGE-QUEST-COURIER-DOOR-STEPS-20261229.md)时段入室、钱包仍受限。[首店](continuity/STONEAGE-QUEST-FIRST-COUNTER-20261229.md)核两件购买。
 
-[票台](continuity/STONEAGE-QUEST-TICKET-COUNTERS-20261229.md)四处空包用99石币。[站点](continuity/STONEAGE-QUEST-STATION-ACCESS-20261229.md)药材与矿区四站核24项。另八组票台跨村，2708到店未购。1212核两处说明。[村内](continuity/STONEAGE-QUEST-VILLAGE-VISITS-20261229.md)五处说明、四站指引、2号双向实走。[2号](continuity/STONEAGE-QUEST-TWO-JOURNEY-20261229.md)单机开局接交，1号实走。续核F6进度与1号条件。自然取得、全路径、原生及实机暂缓待证。仅PC参考，保护原件存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[票台](continuity/STONEAGE-QUEST-TICKET-COUNTERS-20261229.md)四处空包用99石币。[站点](continuity/STONEAGE-QUEST-STATION-ACCESS-20261229.md)药材与矿区四站核24项。另八组票台跨村，2708到店未购。1212核两处说明。[村内](continuity/STONEAGE-QUEST-VILLAGE-VISITS-20261229.md)五处说明、四站指引、2号双向实走。[2号](continuity/STONEAGE-QUEST-TWO-JOURNEY-20261229.md)双向接交。[1号](continuity/STONEAGE-QUEST-ONE-JOURNEY-20261229.md)三四村取件往返、两项F6。续核3与5号、守点通行。自然取得、全路径、原生及实机暂缓待证。仅PC参考，保护原件存档。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->

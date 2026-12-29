@@ -37,6 +37,14 @@ def _commands(win, reference, confirm):
 
 
 def show_dialog(root, prompt, *, reference, confirm):
+    return _show(root, prompt, reference, confirm, "任务 2", ("接取", "交付"))
+
+
+def show_one(root, prompt, *, reference, confirm):
+    return _show(root, prompt, reference, confirm, "任务 1", ("接取", "同意", "下一页", "领取", "交付"))
+
+
+def _show(root, prompt, reference, confirm, badge, actions):
     """Show the exact local text. Only an explicit choice asks the caller to confirm."""
     try:
         title, site, body, hint, action = prompt.title, prompt.site, prompt.body, prompt.hint, prompt.action
@@ -44,7 +52,7 @@ def show_dialog(root, prompt, *, reference, confirm):
         raise ValueError("invalid quest dialog data") from None
     if (any(type(s) is not str or "\0" in s for s in (title, body, hint))
             or type(site) is not tuple or len(site) != 3 or any(type(n) is not int for n in site)
-            or (action is not None and (type(action) is not str or action not in ("接取", "交付")))
+            or (action is not None and (type(action) is not str or action not in actions))
             or not callable(reference) or (confirm is not None and not callable(confirm))
             or (action is not None and confirm is None)):
         raise ValueError("invalid quest dialog data")
@@ -60,7 +68,7 @@ def show_dialog(root, prompt, *, reference, confirm):
 
     header = tk.Frame(win, bg=GREEN, padx=16, pady=10)
     header.pack(fill="x")
-    tk.Label(header, text="任务 2", bg=GREEN, fg="#f2ecd9", font=(family, size-1)).pack(side="right")
+    tk.Label(header, text=badge, bg=GREEN, fg="#f2ecd9", font=(family, size-1)).pack(side="right")
     tk.Label(header, text=title, bg=GREEN, fg="white", font=(family, size+3, "bold")).pack(side="left")
     tk.Label(win, text=location(site), bg=PAPER, fg=MUTED, font=(family, size-1)).pack(
         anchor="w", padx=16, pady=7)

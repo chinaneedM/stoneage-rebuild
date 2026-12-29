@@ -6,25 +6,18 @@ from the preceding save readback. Only the existing parameter viewer is used.
 from itertools import pairwise
 
 from tools import stoneage_quest_two_station_walk as shared
-from tools.stoneage_character_npc_exchange_reference import frozen_catalogue
-from tools.stoneage_character_npc_world_census import indexed, read
 from tools.stoneage_local_runtime_core import encode_local_runtime_session as encode
-from tools.stoneage_map_world_desktop import DIRECTIONS, SAVE_KEY
+from tools.stoneage_map_world_desktop import SAVE_KEY
 from tools.stoneage_quest_courier_approach import point, require
 from tools.stoneage_quest_exchange_joint_smoke import _disposable_only
-from tools.stoneage_quest_exchange_runtime import CONTRACT, NPC, Site
+from tools.stoneage_quest_exchange_runtime import CONTRACT
 from tools.stoneage_quest_first_counter_walk import readback
 from tools.stoneage_singleplayer_domain import MapPosition
 
 
-CREATE = "jaruga/event/event.create"
+from tools.stoneage_quest_one_runtime import CREATE, STANDS, SPEAKERS, SECTIONS, stations
+
 STARTS = {3: (3006, 21, 16), 4: (4006, 14, 20)}
-STANDS = {1: ((3110, 15, 15), "e"), 2: ((20105, 15, 20), "e")}
-SPEAKERS = {1: (3110, 16, 15), 2: (20105, 16, 20)}
-SECTIONS = {
-    1: ((1, "ACCEPT", 4), (2, "REQUEST", 16), (3, "MESSAGE", 27)),
-    2: ((1, "MESSAGE", 5), (2, "MESSAGE", 11), (3, "ACCEPT", 18), (4, "ACCEPT", 29)),
-}
 # Birth 3/4 and station 1/2 are distinct nodes. The field gates differ by direction.
 ROUTES = {
     (3, 1): (4257, 1071, 1105, 4340),
@@ -34,35 +27,6 @@ ROUTES = {
     (1, 3): (4341, 1109, 1067, 4256),
     (1, 4): (4341, 1109, 1087, 4302),
 }
-
-
-def stations():
-    """Match the exact CREATE and the original ordered script sections."""
-    source = read(NPC)
-    actors = indexed(source["create_rows"])
-    create_sha, = [r[2] for r in source["source_files"] if r[0] == CREATE]
-    catalogue = frozen_catalogue()
-    sites = {}
-    for number, graphic, events in ((1, 16065, [1, 1, -1]), (2, 16024, [-1]*4)):
-        key = CREATE, number-1
-        actor = actors[key]
-        script = f"jaruga/event/event01_{number}"
-        link, = [r for r in catalogue["source_creation_references"] if r["original_script_path"] == script]
-        blocks = [b for b in catalogue["source_event_blocks"] if b["script_path"] == script]
-        floor, x, y = SPEAKERS[number]
-        (f, sx, sy), pose = STANDS[number]
-        require((link["create_source_path"], link["create_brace_ordinal"]) == key
-                and link["create_source_sha"] == create_sha and link["floorid"] == f == floor
-                and link["graphic_alias_numeric"] == graphic and DIRECTIONS[pose] == (x-sx, y-sy)
-                and actor[5:8] == [floor, graphic, [x, y, x, y]]
-                and actor[9:12] == [1, 6, "changeevent"]
-                and actor[15] == [[script, "EXACT_SAME_NPC_SUBTREE_PATH", link["original_script_sha"]]]
-                and all(b["source_file_sha"] == link["original_script_sha"] for b in blocks)
-                and [b["event_number"] for b in blocks] == events
-                and tuple((b["script_block_ordinal"]+1, b["raw_type"], b["source_type_line"])
-                          for b in blocks) == SECTIONS[number], "different event 1 source or station")
-        sites[number] = Site(key, create_sha, actor[4], floor, x, y, graphic)
-    return sites
 
 
 def approach(facade, state, number):

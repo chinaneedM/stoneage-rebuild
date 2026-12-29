@@ -33,6 +33,70 @@ def location(point):
     return f"地图 {floor}   （{x}, {y}）"
 
 
+def _gate_lines(gates):
+    for i, (source, landing) in enumerate(gates, 1):
+        yield f"{i}   入口   {location(source)}      落点   {location(landing)}", "label"
+
+
+def one_lines(row):
+    """Show the next stop first. Every leg has a fixed, measured departure."""
+    guidance = {
+        "ready": "请先空包前往地图 3110 接取，再去地图 20105 取件。",
+        "active": "已接取。请保持空包，到地图 20105 交谈。读完六页后选择「领取」，获得物品 2401。",
+        "carrying": "已取件。请带着第 1 格的 2401 回到地图 3110，与原人物交谈，在第二页选择「交付」。",
+        "completed": "已交付 2401，收到回礼 2427。可以按下方路线步行回家。",
+        None: "当前角色或物品不符合此任务的条件。已有物品与进度会保留。",
+    }
+    lines = [(f"出生村 {row.home}    当前位置   {location(row.position)}", "label"),
+             (guidance[row.phase], "value")]
+    route = row.route
+    if route:
+        lines.append(("请按下列固定起点对照路线，自行步行。到站后点击人物交谈。", "label"))
+    for leg in route:
+        lines.append((f"{leg.title}    从 {location(leg.start)} 出发", "note"))
+        lines.extend(_gate_lines(leg.gates))
+        if leg.speaker is None:
+            lines.append((f"进屋后走到出生点   {location(leg.end)}", "value"))
+        else:
+            lines.append((f"站位   {location(leg.end)}    面向东侧人物   {location(leg.speaker)}", "value"))
+    lines.extend((
+        ("单机任务条件", "note"),
+        ("第 3 或第 4 村出生，1 级、未转生、存活且未在战斗中。装备栏、宠物栏均为空，无宠物死亡记录。", "label"),
+        ("请保留开局余额。本任务仅核对单机默认开局 1000 万。接取时须空包且没有其他任务进度。", "label"),
+        ("取件后只携带本次领取的 2401，其他任务的同号物品不能替代。", "label"),
+    ))
+    return tuple(lines)
+
+
+def two_lines(row):
+    """Separate the fixed walk origins from the character's current position."""
+    first, last = row.origin.item, row.target.item
+    lines = [(f"出生村 {row.home}    当前位置   {location(row.position)}", "label")]
+    if row.phase == "available":
+        lines.append((f"请空包到地图 {row.origin.site[0]} 接取。取得信物 {first} 后，前往另一村交付。", "value"))
+    elif row.phase == "active":
+        lines.append((f"请保留背包第 1 格的信物 {first}。到另一村交付后，原格换得回礼 {last}。", "value"))
+    elif row.phase == "completed":
+        lines.append((f"已交付信物 {first}，第 1 格已收到回礼 {last}。再次查阅不会重复领取。", "value"))
+    else:
+        lines.append(("当前角色或物品与这项任务的条件不符。已有物品与进度会保留。", "value"))
+    if row.route:
+        lines.append(("路线从下列固定地点开始。请自行步行，到站后点击人物。", "label"))
+    for start, gates, stop in row.route:
+        title = "出生屋到接取点" if stop == row.origin else "接取点到交付点"
+        lines.append((f"{title}    从 {location(start)} 出发", "note"))
+        lines.extend(_gate_lines(gates))
+        lines.append((f"站位   {location(stop.stand)}    面向{stop.facing}侧人物   {location(stop.site)}", "value"))
+    lines.extend((
+        ("单机任务条件", "note"),
+        ("第一或第二村出生，1 级、未转生、存活且未在战斗中。装备栏、宠物栏均为空，无宠物死亡记录。", "label"),
+        ("请保留开局余额。当前单机版核对默认开局 1000 万和创建草稿 100 万。任务不收费。", "label"),
+        ("接取时须空包且没有任务进度。接取后只保留本任务进度和第 1 格的一件信物，完成后该格为回礼。", "label"),
+        (f"信物 {first} 必须来自本次接取，其他任务的同号物品不能替代。", "value"),
+    ))
+    return tuple(lines)
+
+
 def ticket_route_lines(row):
     """Render a fixed departure, never an estimate of the player's location."""
     from tools.stoneage_quest_exchange_guide import item_list
@@ -126,7 +190,9 @@ def first_selection(entries):
 class JournalDialog(tk.Toplevel):
     """An immutable view for one visit. Closing has no persistence effects."""
 
-    def __init__(self, parent, entries, *, dirty, exchanges=()):
+    def __init__(self, parent, entries, *, dirty, exchanges=(), two=None, one=None):
+        if one is not None and two is not None:
+            raise ValueError("ambiguous hometown task")
         super().__init__(parent)
         self.withdraw()
         self.title("任务记录 · 四村委托")
@@ -134,6 +200,10 @@ class JournalDialog(tk.Toplevel):
         self.transient(parent)
         self.rows = tuple(entries)
         self.exchanges = tuple(exchanges)
+        self.one, self.two = one, two
+        self.one_button = self.two_button = self.one_detail = self.two_detail = None
+        self.in_one = self.in_two = False
+        self._save_label = "进度尚未存档" if dirty else "当前角色进度"
         self.in_guide = False
         self.guide_button = None
         self.last_filter = "全部"
@@ -158,12 +228,20 @@ class JournalDialog(tk.Toplevel):
         if self.exchanges:
             self.guide_button = ttk.Button(header, text="查交换点", command=self.switch_page)
             self.guide_button.pack(side="left", padx=14)
+        if self.one is not None:
+            self.one_button = ttk.Button(header, text=f"1 号任务 · {one.status}", command=self.toggle_one)
+            self.one_button.pack(side="left", padx=(6, 0))
+        elif self.two is not None:
+            self.two_button = ttk.Button(header, text=f"2 号任务 · {two.status}", command=self.toggle_two)
+            self.two_button.pack(side="left", padx=(6, 0))
         completed = sum(row.completed for row in self.rows)
         pending = sum(row.accepted and not row.completed for row in self.rows)
         self.summary = f"已完成 {completed} / {len(self.rows)}    已接取 {pending}"
         self.summary_label = tk.Label(header, text=self.summary, font=self.body_font, bg=GREEN, fg="#f2ecd9")
         self.summary_label.pack(side="right")
-        toolbar = tk.Frame(self, bg=PAPER)
+        self.pages = tk.Frame(self, bg=PAPER)
+        self.pages.pack(fill="both", expand=True)
+        toolbar = tk.Frame(self.pages, bg=PAPER)
         toolbar.pack(fill="x", padx=16, pady=(12, 8))
         self.filters = controls = tk.Frame(toolbar, bg=PAPER)
         controls.pack(side="left")
@@ -188,10 +266,10 @@ class JournalDialog(tk.Toplevel):
                                command=lambda option=label: self.select_filter(option))
             button.pack(side="left", padx=(0, 5))
             self._buttons[label] = button
-        tk.Label(toolbar, text="进度尚未存档" if dirty else "当前角色进度", font=self.body_font,
+        tk.Label(toolbar, text=self._save_label, font=self.body_font,
                  bg=PAPER, fg="#934218" if dirty else MUTED).pack(side="right")
 
-        panes = tk.Frame(self, bg=PAPER)
+        panes = tk.Frame(self.pages, bg=PAPER)
         panes.pack(fill="both", expand=True, padx=16)
         panes.columnconfigure(0, weight=1, uniform="panes")
         panes.columnconfigure(1, weight=1, uniform="panes")
@@ -239,7 +317,7 @@ class JournalDialog(tk.Toplevel):
         scroll.pack(side="right", fill="y")
         self.detail.configure(yscrollcommand=scroll.set)
         self.detail.pack(fill="both", expand=True)
-        footer = tk.Frame(self, bg=PAPER)
+        self.footer = footer = tk.Frame(self, bg=PAPER)
         footer.pack(fill="x", padx=16, pady=11)
         ttk.Button(footer, text="关闭", command=self.dismiss).pack(side="right")
         tk.Label(footer, text="仅供查阅。请到现场交谈，地图坐标不代表路线已通行。",
@@ -254,8 +332,68 @@ class JournalDialog(tk.Toplevel):
         y = max(0, min(screen_h-height, parent.winfo_rooty()+(parent.winfo_height()-height)//2))
         self.geometry(f"{width}x{height}+{x}+{y}")
 
+    def _build_task_page(self, lines):
+        page = tk.Frame(self, bg=CARD, padx=16, pady=12, highlightthickness=1, highlightbackground=EDGE)
+        text = tk.Text(page, borderwidth=0, highlightthickness=0, bg=CARD, fg=INK, wrap="char",
+                       width=1, height=1, font=self.body_font, cursor="arrow", exportselection=False,
+                       spacing2=3, spacing3=5)
+        text.tag_configure("label", foreground=MUTED)
+        text.tag_configure("value", font=self.strong)
+        text.tag_configure("note", foreground=GREEN, font=self.strong, spacing1=7)
+        scroll = ttk.Scrollbar(page, orient="vertical", command=text.yview)
+        scroll.pack(side="right", fill="y")
+        text.configure(yscrollcommand=scroll.set)
+        text.pack(fill="both", expand=True)
+        for line, tag in lines:
+            text.insert("end", line+"\n", tag)
+        text.configure(state="disabled")
+        return page, text
+
+    def toggle_one(self):
+        if self.one is None:
+            return
+        if self.one_detail is None:
+            self.one_page, self.one_detail = self._build_task_page(one_lines(self.one))
+        self.in_one = not self.in_one
+        self._show_task(self.in_one, "1 号任务", "取件往返", self.one.status,
+                        self.one_button, self.one_page, self.one_detail)
+
+    def toggle_two(self):
+        if self.two is None:
+            return
+        if self.two_detail is None:
+            self.two_page, self.two_detail = self._build_task_page(two_lines(self.two))
+        self.in_two = not self.in_two
+        self._show_task(self.in_two, "2 号任务", "两村信物", self.two.status,
+                        self.two_button, self.two_page, self.two_detail)
+
+    def _show_task(self, visible, title, name, status, button, page, text):
+        if visible:
+            self._previous_header = self.title(), self.heading_label.cget("text"), self.summary_label.cget("text")
+            self.pages.pack_forget()
+            if self.guide_button is not None:
+                self.guide_button.pack_forget()
+            self.title(f"任务记录 · {title}")
+            self.heading_label.configure(text=f"{title} · {name}")
+            self.summary_label.configure(text=f"{status}    {self._save_label}")
+            button.configure(text="返回交换点" if self.in_guide else "返回委托")
+            page.pack(fill="both", expand=True, before=self.footer, padx=16, pady=(12, 0))
+            text.yview_moveto(0)
+            text.focus_set()
+        else:
+            page.pack_forget()
+            self.pages.pack(fill="both", expand=True, before=self.footer)
+            if self.guide_button is not None:
+                self.guide_button.pack(side="left", padx=14, before=button)
+            window_title, heading, summary = self._previous_header
+            self.title(window_title)
+            self.heading_label.configure(text=heading)
+            self.summary_label.configure(text=summary)
+            button.configure(text=f"{title} · {status}")
+            self.table.focus_set()
+
     def switch_page(self):
-        if not self.exchanges:
+        if self.in_one or self.in_two or not self.exchanges:
             return
         if self.in_guide:
             self.in_guide = False
