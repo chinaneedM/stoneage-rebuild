@@ -445,3 +445,21 @@ class SeventeenJourneyTrialTests(unittest.TestCase):
             self.assertIsNone(task.request(binding,view,at,(4,1)))
             bad=replace(at,world_flags=at.world_flags|{"unrelated"})
             self.assertIsNone(task.gate_missing(binding,view,bad))
+
+
+class SeventeenMaterialPredicateTests(unittest.TestCase):
+    def test_subset_and_slot_controls_cover_exact_original_condition(self):
+        from tools import stoneage_quest_seventeen_predicate as p
+        cases=p.cases()
+        self.assertEqual(len(cases),13)
+        self.assertEqual([v for _,_,v in cases[:8]],[0]*7+[1])
+        self.assertEqual(sum(v for _,_,v in cases),3)
+        self.assertEqual(dict((k,v) for k,_,v in cases)["missing_in_equipped"],0)
+        self.assertEqual(dict((k,v) for k,_,v in cases)["reversed_tail"],1)
+        rows=[dict(case=k,items=[[s,i] for s,i in sorted(bag.items())],
+                   result=want,fields=["free"],visited=[p.PASS],slots=[5],work=[[p.PERSON,96,want]],
+                   item_reads=[5]) for k,bag,want in cases]
+        self.assertEqual(p.compare(rows)["passed"],3)
+        rows[0]["result"]=1
+        with self.assertRaises(ValueError):
+            p.compare(rows)
