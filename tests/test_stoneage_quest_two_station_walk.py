@@ -463,3 +463,30 @@ class SeventeenMaterialPredicateTests(unittest.TestCase):
         rows[0]["result"]=1
         with self.assertRaises(ValueError):
             p.compare(rows)
+
+
+class SeventeenConfirmationBoundaryTests(unittest.TestCase):
+    def test_material_loss_recheck_is_not_actual_warp(self):
+        from tools import stoneage_quest_seventeen_gate_callback as g
+        from tools import stoneage_quest_seventeen_predicate as p
+        rows=[];selectors=[];confirm=[]
+        for label,bag,want in p.cases():
+            items=[[s,v] for s,v in sorted(bag.items())]
+            rows.append(dict(case=label,result=want,items=items,slots=[5],item_reads=[5]))
+            selectors.append(dict(case=label,passed=want,slots=[5],item_reads=[5],
+                window=[0,12 if want else 1,271],minus_test=not want,
+                fields=["free","freemsg"] if want else ["free","paymsg","money"],
+                work=[[29,96,1],[29,89,-1],[29,87,2]] if want else [[29,96,0]]))
+            confirm.append(dict(case=label,choice=4,checks=[[g.PASS,want]],items=items,
+                slots=[5],item_reads=[5],actor_reads=[],work_writes=[[29,96,want],[29,96,0]],
+                boundary="_MAP_IsValidCoordinate",requested=list(g.DEST),literal_point=list(g.DEST),
+                events=1,point_checks=1,hits=["FREE","WARP"],delitem_queried=True))
+        cancel=dict(choice=8,boundary="RETURN",events=0,point_checks=0,field_queries=0,
+                    work_writes=[[29,87,-1]])
+        pred=dict(summary=dict(conjunction_verified=True),source=list(g.SITE),target=list(g.DEST),rows=rows)
+        result=g.summarize(selectors,cancel,confirm,pred)
+        self.assertEqual(len(result["failed_predicate_coordinate_requests"]),10)
+        self.assertFalse(result["actual_transfer_executed"])
+        confirm[0]["checks"]=[[g.PASS,1]]
+        with self.assertRaises(ValueError):
+            g.summarize(selectors,cancel,confirm,pred)
