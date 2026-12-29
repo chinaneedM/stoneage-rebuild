@@ -5,6 +5,8 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import font as tkfont
 
+from tools.stoneage_quest_courier_doors import door_for
+
 PAPER = "#f7f1e2"
 CARD = "#fffdf5"
 INK = "#332f27"
@@ -31,10 +33,30 @@ def location(point):
     return f"地图 {floor}   （{x}, {y}）"
 
 
+def local_destination(row):
+    # Prefer the room needed next. Never use a nearby map cell to choose
+    # between the M and A entrances, which can be only one cell apart.
+    site = row.sender if row.sender and not row.carried and not row.accepted else row.recipient
+    door = door_for(site)
+    if not door:
+        return False
+    floor = row.position[0]
+    birth_village = {1006: 1000, 2006: 2000, 3006: 3000, 4006: 4000}
+    return floor == site[0] or birth_village.get(floor, floor) == door.source[0]
+
+
+def room_info(row):
+    roles = [("收件", row.recipient)]
+    if row.sender is not None:
+        roles.insert(0, ("发件", row.sender))
+    return tuple((role, site, door_for(site)) for role, site in roles)
+
+
 def first_selection(entries):
     # Highlight the actual parcel after a reload, even on a blocked character.
     return min(range(len(entries)), key=lambda i: (
-        entries[i].completed, not entries[i].carried, not entries[i].accepted, not entries[i].focus, i
+        entries[i].completed, not entries[i].carried, not entries[i].accepted, not entries[i].focus,
+        not local_destination(entries[i]), i
     )) if entries else None
 
 
@@ -112,8 +134,13 @@ class JournalDialog(tk.Toplevel):
         self.detail.tag_configure("label", foreground=MUTED, font=self.body_font)
         self.detail.tag_configure("value", foreground=INK, font=self.strong)
         self.detail.tag_configure("note", foreground=GREEN, font=self.body_font, spacing1=6)
-        tk.Label(right, textvariable=self.title_text, font=self.heading, fg=GREEN, bg=CARD,
-                 anchor="w").pack(fill="x", pady=(0, 7))
+        title_bar = tk.Frame(right, bg=CARD)
+        title_bar.pack(fill="x", pady=(0, 7))
+        self.room_view = False
+        self.room_button = ttk.Button(title_bar, text="查看入口", command=self.toggle_rooms)
+        self.room_button.pack(side="right")
+        tk.Label(title_bar, textvariable=self.title_text, font=self.heading, fg=GREEN, bg=CARD,
+                 anchor="w").pack(side="left", fill="x", expand=True)
         separator = tk.Frame(right, bg=EDGE, height=1)
         separator.pack(fill="x", pady=(0, 8))
         scroll = ttk.Scrollbar(right, orient="vertical", command=self.detail.yview)
@@ -152,13 +179,49 @@ class JournalDialog(tk.Toplevel):
             self.table.see(item)
         self._show_selected()
 
+    def toggle_rooms(self):
+        if self.table.selection():
+            self.room_view = not self.room_view
+            self._render_detail()
+
     def _show_selected(self, _event=None):
+        self.room_view = False
+        self._render_detail()
+
+    def _show_rooms(self, row):
+        self.title_text.set("房间入口")
+        self.detail.insert("end", "当前版本尚未开放时段入室。\n", "note")
+        self.detail.insert("end", "当前位置   ", "label")
+        self.detail.insert("end", location(row.position)+"\n", "value")
+        rooms = room_info(row)
+        for role, site, door in rooms:
+            if door is None:
+                self.detail.insert("end", role+"入口尚未核实。\n", "label")
+                continue
+            self.detail.insert("end", role+"外门   ", "label")
+            self.detail.insert("end", location(door.source)+"\n", "value")
+            self.detail.insert("end", "室内人物   ", "label")
+            self.detail.insert("end", location(site)+"\n", "value")
+        clock = next((d for _, _, d in rooms if d is not None), None)
+        if clock is not None:
+            low, high = clock.units
+            minutes, seconds = divmod(clock.seconds, 60)
+            self.detail.insert("end", "原版时段资料\n", "note")
+            self.detail.insert("end",
+                f"M 门对应游戏时间单位 {low}–{high}。每个 {clock.period // 60} 分钟的周期内"
+                f"约占 {minutes} 分 {seconds} 秒。本地角色没有同步时钟，无法据此推算开门时间。", "label")
+
+    def _render_detail(self):
         selection = self.table.selection()
+        self.room_button.configure(state="normal" if selection else "disabled",
+                                   text="返回详情" if self.room_view else "查看入口")
         self.detail.configure(state="normal")
         self.detail.delete("1.0", "end")
         if not selection:
             self.title_text.set("暂无记录")
             self.detail.insert("end", "此分类下没有委托，可切换到「全部」查看。", "label")
+        elif self.room_view:
+            self._show_rooms(self.visible[int(selection[0])])
         else:
             row = self.visible[int(selection[0])]
             self.title_text.set(row.status)
@@ -169,6 +232,9 @@ class JournalDialog(tk.Toplevel):
             for label, value in fields:
                 self.detail.insert("end", label+"   ", "label")
                 self.detail.insert("end", value+"\n", "value")
+            if not row.completed and any(door and row.position[0] != site[0]
+                                         for _, site, door in room_info(row)):
+                self.detail.insert("end", "时段入口尚未开放。可查看外门位置。\n", "label")
             self.detail.insert("end", row.guidance, "note")
         self.detail.configure(state="disabled")
         self.detail.yview_moveto(0)

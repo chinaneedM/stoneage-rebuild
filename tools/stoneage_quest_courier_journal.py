@@ -25,6 +25,7 @@ class JournalEntry:
     completed: bool
     focus: bool
     carried: bool
+    position: tuple[int, int, int]
 
 
 def _same(actual, source):
@@ -133,6 +134,8 @@ def entries(pack, session) -> tuple[JournalEntry, ...]:
     if not runtime.valid_slots(player):
         return ()
     level = player.character.fields.get("level") if player.character is not None else None
+    pos = session.player_position
+    position = (pos.floor_id, pos.x, pos.y)
     result = []
     for sender, receiver in _routes(pack):
         for stage in receiver["stages"]:
@@ -150,6 +153,6 @@ def entries(pack, session) -> tuple[JournalEntry, ...]:
             result.append(JournalEntry(
                 n, bounds, _location(sender) if n == 4 else None, _location(receiver),
                 requirement, reward, status, guidance,
-                progress in ("accepted", "completed"), progress == "completed", focus, need.carried_slot is not None,
+                progress in ("accepted", "completed"), progress == "completed", focus, need.carried_slot is not None, position,
             ))
     return tuple(result)

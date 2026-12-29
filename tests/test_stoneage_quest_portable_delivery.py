@@ -67,6 +67,8 @@ class QuestDelivery(unittest.TestCase):
         self.assertEqual(info["exchange_reloaded"], 55)
         self.assertFalse(info["user_pc_verified"])
         guide = (self.out/package.README).read_text(encoding="utf-8-sig")
+        self.assertIn("查看入口", guide)
+        self.assertIn("未开放时段入室", guide)
         self.assertLess(guide.index("ImportResources.cmd"), guide.index("InstallNPCComplete.cmd"))
         self.assertLess(guide.index("InstallNPCComplete.cmd"), guide.index("StartQuestCombined.cmd"))
         report = json.loads((self.out/package.MANIFEST).read_bytes())
@@ -120,7 +122,8 @@ class QuestDelivery(unittest.TestCase):
         proof = package._receipts()["quest-private-joint-frozen-receipt.json"]["courier_journal"]
         line = json.dumps({"courier_journal":proof}, sort_keys=True).encode()
         self.assertEqual(checked_journal(b"other output\r\n" + line + b"\r\n"), proof)
-        for bad in (b"", line+b"\n"+line, line.replace(b"12", b"11"), line.replace(b"true", b"1")):
+        for bad in (b"", line+b"\n"+line, line.replace(b"12", b"11"), line.replace(b"true", b"1"),
+                    line.replace(b'"exterior_doors": 4', b'"exterior_doors": 3')):
             with self.assertRaises(ValueError):
                 checked_journal(bad)
 

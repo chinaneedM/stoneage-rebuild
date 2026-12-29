@@ -30,7 +30,7 @@ def checked_handoffs(stdout):
 
 
 def checked_journal(stdout):
-    expected = dict(entries=12, filters=4, read_only=True)
+    expected = dict(entries=12, filters=4, read_only=True, exterior_doors=4)
     line = json.dumps({"courier_journal":expected}, sort_keys=True).encode("ascii")
     require([r for r in stdout.splitlines() if b'"courier_journal"' in r] == [line],
             "missing or changed frozen journal evidence")
