@@ -574,3 +574,53 @@ class SeventeenCarriedRouteTests(unittest.TestCase):
         b.condition="clock"
         with self.assertRaises(ValueError):
             c.legs({1:a,2:b},(1,2))
+
+
+class QuizEntryPrerequisiteTests(unittest.TestCase):
+    def test_ordered_thresholds_and_entry_scope(self):
+        from tools import stoneage_quest_quiz_entry_prerequisite as q
+        pairs=q.pairs(b"10,809.18.15,0,801.27.21")
+        self.assertEqual([q.expected(v,pairs) for v in (-1,0,9,10,11)],[-1,3,3,1,1])
+        self.assertEqual(q.expected(15,q.pairs(b"0,first,10,second")),1)
+        for bad in (b"10",b"x,test",b"0,"):
+            with self.assertRaises(ValueError):
+                q.pairs(bad)
+        cases=q.inventory_controls(2752)
+        self.assertEqual(len(cases),10)
+        self.assertEqual([k for k,_,v in cases if v is None],["equipment_zero","equipment_four"])
+        self.assertEqual(dict((k,v) for k,_,v in cases)["other_ticket"],0)
+
+
+class QuizEntryThresholdEvidenceTests(unittest.TestCase):
+    def test_bound_numeric_summary_distinguishes_unmeasured_from_pass(self):
+        from tools import stoneage_quest_quiz_entry_threshold as q
+        rows=[]
+        for floor in q.FLOORS:
+            entries={label:int(q.TICKET in bag.values()) for label,bag in q.ticket_cases()}
+            rows.append(dict(floor=floor,warp=[dict(status="returned",result=n) for n in (3,3,3,1,1)],
+                             border=[dict(status="returned",result=n) for n in (-1,-1,-1,1,1)],
+                             entry=[dict(case=k,status="returned",result=v) for k,v in entries.items()]))
+        result=q.summarize(rows)
+        self.assertTrue(result["warp_threshold_indices_match"])
+        self.assertTrue(result["carried_ticket_cases_verified"])
+        self.assertFalse(result["actual_warp"])
+        rows[0]["entry"][0]["status"]="unmeasured_external_boundary"
+        self.assertFalse(q.summarize(rows)["all_helpers_returned"])
+        self.assertFalse(q.summarize(rows)["carried_ticket_cases_verified"])
+
+
+    def test_negative_score_is_marshaled_as_original_x86_word(self):
+        from unittest.mock import Mock
+        from tools import stoneage_quest_quiz_entry_threshold as q
+        probe=object.__new__(q._Quiz)
+        probe.reset=Mock()
+        probe.write=Mock()
+        probe.invoke=Mock()
+        probe.cpu=Mock()
+        probe.ax=1
+        probe.cpu.reg_read.return_value=0xffffffff
+        probe.boundary="return"
+        probe.removed=probe.ended=probe.added=probe.requested=[]
+        result=probe.measure(q.BORDER,-1,b"0,one",{})
+        probe.invoke.assert_called_once_with(q.BORDER,0xffffffff,q.RAM+1024)
+        self.assertEqual((result["status"],result["result"]),("returned",-1))
