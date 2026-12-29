@@ -48,6 +48,10 @@ def show_chain(root, prompt, *, reference, confirm):
     return _show(root, prompt, reference, confirm, "任务 6/7/8", ("接取", "同意", "领取", "交付"))
 
 
+def show_seventeen(root, prompt, *, reference, confirm):
+    return _show(root, prompt, reference, confirm, "任务 17", ("接取",))
+
+
 def _show(root, prompt, reference, confirm, badge, actions):
     """Show the exact local text. Only an explicit choice asks the caller to confirm."""
     try:
