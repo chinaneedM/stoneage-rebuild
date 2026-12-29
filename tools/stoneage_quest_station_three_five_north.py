@@ -96,11 +96,11 @@ def verify(app,facade,pack,workspace,npc):
     start = replace(birth,player_position=shared.MapPosition(*NORTH))
     before = shared.encode(start)
     out, lengths = shared.walk_route(facade,start,(FORWARD,),STATION,exclusions)
-    shared._visit(app,facade,pack,out,0,site,stands=stands,sections=sections)
+    shared._visit(app,facade,pack,out,0,site,stands=stands,sections=sections[0])
     slot = "quest-three-five-north-station"
     out = shared.readback(facade,slot,out)
     saved = facade.save_revision(slot)
-    shared._visit(app,facade,pack,out,0,site,stands=stands,sections=sections)
+    shared._visit(app,facade,pack,out,0,site,stands=stands,sections=sections[0])
     back, reverse = shared.walk_route(facade,out,(BACK,),NORTH,exclusions)
     back = shared.readback(facade,"quest-three-five-north-return",back)
     shared.require(shared.encode(start)==before==shared.encode(back)
