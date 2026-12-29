@@ -166,3 +166,74 @@ class TwoStationWalkTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "editable", self.run_walk)
         win.destroy.assert_called_once_with()
         self.assertFalse(self.facade.reads)
+
+class ThreeFiveGuardProbeTests(unittest.TestCase):
+    """Synthetic collision controls, separate from private source acceptance."""
+
+    def setUp(self):
+        from tools import stoneage_quest_station_three_five as guard
+        self.guard = guard
+        self.origin = MapPosition(*guard.SOUTH)
+        self.target = MapPosition(*guard.GUARD)
+        self.occupant = object()
+        self.objects = {self.origin: (), self.target: (self.occupant,)}
+        self.registry = SimpleNamespace(query=lambda p: SimpleNamespace(
+            objects=self.objects[p], occupants=self.objects[p]))
+        self.topology = SimpleNamespace(active_warp_at=Mock(return_value=None))
+        self.facade = SimpleNamespace(coordinator=SimpleNamespace(
+            topology=self.topology, occupancy_registry=self.registry,
+            stack=SimpleNamespace(collision_router=object())), move_one_cell=Mock())
+        self.pack = SimpleNamespace(live_gate=object())
+        from dataclasses import make_dataclass
+        State = make_dataclass("ProbeState", [("player_position", MapPosition), ("flags", tuple)])
+        self.state = State(self.origin, ())
+        self.patch_actor = patch.object(guard, "_live_object", return_value=self.occupant)
+        self.patch_encode = patch.object(guard.shared, "encode", side_effect=repr)
+        self.collision = Mock()
+        for p in (self.patch_actor, self.patch_encode,
+                  patch.object(guard.shared, "resolve_runtime_collision_with_occupancy", self.collision)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def outcome(self, allowed, *, moved=None, warp=False, mutate=False):
+        self.collision.return_value = SimpleNamespace(decision=SimpleNamespace(
+            allowed=allowed, reason="synthetic"))
+        actual = allowed if moved is None else moved
+        self.facade.move_one_cell.return_value = SimpleNamespace(
+            resolution=SimpleNamespace(moved=actual, warp_triggered=warp),
+            session=replace(self.state, player_position=self.target if actual else self.origin,
+                            flags=("drift",) if mutate else ()))
+
+    def test_guard_refusal_and_open_tile_not_original_clearance(self):
+        for allowed in (False, True):
+            with self.subTest(allowed=allowed):
+                self.outcome(allowed)
+                result = self.guard.guard_probe(self.facade, self.pack, self.state)
+                self.assertEqual(result["local_step_allowed"], allowed)
+                self.assertTrue(result["source_actor_present"])
+                self.assertFalse(result["original_clearance_verified"])
+                self.assertFalse(result["diagnostic_saved"])
+
+    def test_absent_source_actor_does_not_claim_clearance(self):
+        self.objects[self.target] = ()
+        self.outcome(True)
+        result = self.guard.guard_probe(self.facade, self.pack, self.state)
+        self.assertFalse(result["source_actor_present"])
+        self.assertFalse(result["original_clearance_verified"])
+
+    def test_warp_collision_disagreement_and_mutation_rejected(self):
+        for kwargs in ({"warp": True}, {"moved": False}, {"mutate": True}):
+            with self.subTest(kwargs=kwargs):
+                self.outcome(True, **kwargs)
+                with self.assertRaises(ValueError):
+                    self.guard.guard_probe(self.facade, self.pack, self.state)
+
+    def test_wrong_departure_or_warp_fails_before_movement(self):
+        with self.assertRaises(ValueError):
+            self.guard.guard_probe(self.facade, self.pack,
+                                   replace(self.state, player_position=self.target))
+        self.topology.active_warp_at.return_value = object()
+        with self.assertRaises(ValueError):
+            self.guard.guard_probe(self.facade, self.pack, self.state)
+        self.facade.move_one_cell.assert_not_called()
+
