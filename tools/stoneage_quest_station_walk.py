@@ -211,6 +211,9 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_three_five_init
     init = stoneage_quest_three_five_init.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"three_five_guard_init":init}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_three_five_lifecycle
+    life = stoneage_quest_three_five_lifecycle.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"three_five_guard_lifecycle":life}, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":

@@ -290,3 +290,31 @@ class ThreeFiveNativeInitTests(unittest.TestCase):
         result=init.compare(rows)
         self.assertFalse(result["all_controls_returned"])
         self.assertEqual(result["field_differences"],{})
+
+
+class ThreeFiveLifecycleTests(unittest.TestCase):
+    def test_strict_revival_requires_every_observed_boundary(self):
+        from tools import stoneage_quest_three_five_lifecycle as life
+        for timer in (60,120):
+            death = dict(status="returned", result=1, image=0, event=0,
+                         loop_marker_present=True, clock_reads=[[0,4]],
+                         character_writes=[[1,0]],work_writes=[[91,life.START]])
+            rows = [dict(offset=o,status="returned",image=0,event=0,
+                         loop_marker_present=True,clock_reads=[[0,4]]) for o in life.offsets(timer)]
+            rows[-1].update(image=life.IMAGE,event=2,loop_marker_present=False)
+            self.assertTrue(life.summarize(timer,death,rows)["strict_revival_boundary_observed"])
+            rows[2].update(image=life.IMAGE,event=2,loop_marker_present=False)
+            self.assertFalse(life.summarize(timer,death,rows)["strict_revival_boundary_observed"])
+            rows[-1]["status"]="unmeasured_external_boundary"
+            result=life.summarize(timer,death,rows)
+            self.assertFalse(result["all_revival_controls_returned"])
+            self.assertFalse(result["live_clearance_verified"])
+
+    def test_unmeasured_death_never_qualifies_revival(self):
+        from tools import stoneage_quest_three_five_lifecycle as life
+        result=life.summarize(60,dict(status="unmeasured_cpu_boundary"),[])
+        self.assertFalse(result["victory_callback_hidden_with_stubs"])
+        self.assertFalse(result["strict_revival_boundary_observed"])
+        self.assertFalse(result["original_battle_won"])
+        with self.assertRaises(ValueError):
+            life.offsets(True)
