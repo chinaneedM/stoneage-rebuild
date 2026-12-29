@@ -245,6 +245,12 @@ def _station_check(app, facade, pack, workspace, npc):
             and question_pool["loader"]["exact_text_field_matches"]==question_pool["loader"]["total_text_fields"]==596
             and not question_pool["summary"]["original_question_sessions"],
             "original quiz question pool evidence incomplete")
+    from tools import stoneage_quest_quiz_choice_permutation
+    choice_permutation=stoneage_quest_quiz_choice_permutation.private_check(Path(npc).resolve().parent.parent,question_pool)
+    print(json.dumps({"quiz_choice_permutation":choice_permutation}, sort_keys=True), flush=True)
+    require(choice_permutation["summary"]["all_original_choices_verified"]
+            and not choice_permutation["summary"]["actual_question_generated"],
+            "original quiz choice permutation evidence incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
