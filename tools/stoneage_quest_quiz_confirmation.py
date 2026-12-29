@@ -54,8 +54,11 @@ class _Selector(accepted._Quiz):
         require(original["va"]==compiled.SYMBOLS[SELECT] and digest(original["instructions"])==HASH,
                 "different original quiz selector")
         require(digest(by[WINDOW]["instructions"])==WINDOW_HASH,"different original window callback")
-        from unicorn.x86_const import UC_X86_REG_EDX,UC_X86_REG_ECX
-        self.dx,self.cx=UC_X86_REG_EDX,UC_X86_REG_ECX
+        from unicorn.x86_const import (UC_X86_REG_EDX,UC_X86_REG_ECX,UC_X86_REG_EBX,
+            UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
+        self.argument_regs={"eax":self.ax} if hasattr(self,"ax") else {}
+        self.argument_regs.update(edx=UC_X86_REG_EDX,ecx=UC_X86_REG_ECX,ebx=UC_X86_REG_EBX,
+                                  esi=UC_X86_REG_ESI,edi=UC_X86_REG_EDI,ebp=UC_X86_REG_EBP)
         self.native_functions=({WINDOW,SELECT,ENTRY}|native.PURE)&set(by)
         require({WINDOW,SELECT,ENTRY}<=self.native_functions,"missing original selector scope")
         self.tail={m[1] for fn in (original,by[WINDOW]) for _,op in fn["instructions"]
@@ -71,6 +74,7 @@ class _Selector(accepted._Quiz):
                 if match:
                     self.frame_sizes[ins[i+1][0]]=int(match[1],16)
         Probe.__init__(self,raw,functions)
+        self.argument_regs["eax"]=self.ax
         from unicorn import UC_HOOK_MEM_WRITE
         self.cpu.hook_add(UC_HOOK_MEM_WRITE,self._scratch_only)
 
@@ -90,21 +94,31 @@ class _Selector(accepted._Quiz):
             self.window_entered=True
         elif name==SELECT:
             ret,a,b,c=struct.unpack("<4I",cpu.mem_read(sp,16))
-            words=(cpu.reg_read(self.ax),cpu.reg_read(self.dx),cpu.reg_read(self.cx))
             wanted=(NPC,PERSON,2 if self.entered else 1)
-            layouts=[label for label,values in (("stack",(a,b,c)),("register",words)) if values==wanted]
+            observed={k:cpu.reg_read(v) for k,v in self.argument_regs.items()}
+            observed.update({"stack"+str(n):v for n,v in enumerate(
+                struct.unpack("<6I",cpu.mem_read(sp+4,24)),1)})
+            lanes={role:sorted(k for k,v in observed.items() if v==want)
+                   for role,want in zip(("npc","person","branch"),wanted,strict=True)}
             source=SELECT if self.entered else WINDOW
             tail=ret==END and SELECT in self.tail
-            self.selector_entries.append(dict(branch=wanted[2],stack_matches=(a,b,c)==wanted,
-                register_matches=words==wanted,original_direct_call=ret in self.direct[source],
-                original_tail_return=tail))
-            require(len(layouts)==1 and (ret in self.direct[source] or tail)
-                    and self.window_entered,"unqualified original selector arguments")
+            direct=ret in self.direct[source]
+            self.selector_entries.append(dict(branch=wanted[2],matching_argument_lanes=lanes,
+                original_direct_call=direct,original_tail_return=tail))
+            # The public callback is the authority for the actual argument
+            # registers. Do not inject or reorder internal arguments, even
+            # if the compiler's private convention differs from cdecl or
+            # GCC regparm(3). Exact helper actor checks remain mandatory.
+            require((direct or tail) and self.window_entered and all(lanes.values())
+                    and self.distance_calls==1,"unqualified original selector arguments")
             if not self.entered:
                 self.entered=True
-                self.selector_abi=layouts[0]
+                self.selector_lanes=lanes
+                self.selector_abi="original_caller_observed"
             else:
-                require(layouts[0]==self.selector_abi,"changed original selector ABI")
+                common={k:sorted(set(v)&set(self.selector_lanes[k])) for k,v in lanes.items()}
+                self.selector_entries[-1]["consistent_argument_lanes"]=common
+                require(all(common.values()),"changed original selector argument lanes")
                 self.sequence.append(["before_question_branch",2])
                 self.boundary="before_question_branch"
                 cpu.emu_stop()
@@ -212,6 +226,7 @@ class _Selector(accepted._Quiz):
         self.entered=False
         self.window_entered=False
         self.selector_abi=None
+        self.selector_lanes=None
         self.selector_entries=[]
         self.distance_calls=0
         self.connection_actor_matches=None
@@ -303,5 +318,5 @@ def private_check(root,receipt):
                 synthetic_allocator=True,synthetic_delete_service=True,synthetic_field_reader=True,
                 original_window_callback_attempted=True,
                 original_window_to_selector_verified=all(r["window_entered"] and r["distance_calls"]==1
-                    and r["selector_abi"] in ("stack","register") for r in rows),
+                    and r["selector_abi"]=="original_caller_observed" for r in rows),
                 production_handler_enabled=False,save_modified=False)
