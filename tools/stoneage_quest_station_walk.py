@@ -237,6 +237,13 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_quiz_ticket_origin
     ticket_origin=stoneage_quest_quiz_ticket_origin.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_ticket_origin":ticket_origin}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_quiz_question_pool
+    question_pool=stoneage_quest_quiz_question_pool.private_check(Path(npc).resolve().parent.parent,quiz_entry)
+    print(json.dumps({"quiz_question_pool":question_pool}, sort_keys=True), flush=True)
+    require(question_pool["summary"]["original_loader_verified"]
+            and question_pool["summary"]["original_pool_verified"]
+            and not question_pool["summary"]["original_question_sessions"],
+            "original quiz question pool evidence incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
