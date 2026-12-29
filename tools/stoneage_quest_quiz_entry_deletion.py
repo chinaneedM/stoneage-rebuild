@@ -146,7 +146,11 @@ def qualify(rows):
                     returned=r["deletion"]["result"])
                for r in rows if r["deletion"]["status"]=="returned" and r["deletion"]["result"]==1
                and not r["deletion"]["removed"]]
+    expected_anomalies={(item,label,0 if label!="delete_failure" else 1)
+                        for item in CONFIGS for label in ("missing","wrong","delete_failure")}
+    exact_anomalies={(r["item"],r["case"],r["predicate"]) for r in anomalous}==expected_anomalies
     return dict(all_helpers_returned=complete,successful_single_copy_controls=len(verified),
+                exact_false_success_controls=complete and exact_anomalies and len(anomalous)==6,
                 exact_single_copy_delta=complete and len(verified)==14 and all(verified),
                 success_without_removal_controls=anomalous,actual_consumption=False,
                 actual_admission=False,actual_warp=False,actual_quiz_answered=False)
