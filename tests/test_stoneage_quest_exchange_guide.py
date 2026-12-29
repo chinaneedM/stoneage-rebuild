@@ -144,6 +144,66 @@ class ExchangeGuideTests(unittest.TestCase):
                 self.assertFalse(linked.offer.keyword or linked.offer.matches)
         self.assertFalse(any(r.route for r in rows.values() if r.counter and not r.ticket))
 
+    def test_station_walks_use_the_original_departure_only_and_never_a_guessed_connection(self):
+        from tools.stoneage_quest_exchange_station_routes import _network, plan_routes
+        _, graph = _network(None)
+        directed = {(e.source, e.destination) for edges in graph.values() for e in edges}
+        _, plan = plan_routes()
+        level, = [g for g in plan["excluded_gates"] if g["station_floor"] == 10605]
+        self.assertEqual(level["condition"], "LV>0")
+        sites = {(3105, 14, 15): ((3105, 13, 15), 3), (3305, 12, 14): ((3305, 11, 15), 0),
+                 (10605, 42, 32): ((10605, 40, 32), 48), (10605, 42, 34): ((10605, 40, 34), 50)}
+        for home in range(1, 5):
+            state = replace(self.actor(gold=10_000_000), hometown_ordinal=home,
+                            player_position=MapPosition(4006 if home <= 2 else 1006, 1, 1))
+            rows = self.read(state)
+            self.assertEqual({r.site for r in rows.values() if r.station}, set(sites))
+            self.assertEqual(sum(r.has_directions for r in rows.values()), 8)
+            for site, (stand, steps) in sites.items():
+                row = rows[site]
+                self.assertFalse(row.matches or row.ticket or row.issue or row.route)
+                path = row.station
+                self.assertEqual((path.stand, path.final_steps), (stand, steps))
+                with self.assertRaises(FrozenInstanceError):
+                    path.approach = ()
+                mine = site[0] == 10605
+                self.assertEqual(path.origins, (1, 2) if mine else (3, 4))
+                if home not in path.origins:
+                    self.assertFalse(path.approach or path.level or path.interior)
+                    continue
+                self.assertEqual(path.approach[0], directions.gates(home)[0])
+                self.assertTrue(set(path.approach + path.interior) <= directed)
+                if mine:
+                    self.assertEqual(path.level, (tuple(level["source"]), tuple(level["landing"])))
+                    self.assertNotIn(path.level, directed)
+                    self.assertEqual([b[0] for _, b in path.approach], level["approaches"][home-1]["leg_targets"])
+                    self.assertEqual([b[0] for _, b in path.interior], level["after_gate"]["leg_targets"])
+                    if home == 2:
+                        self.assertEqual(path.approach[1], ((2000, 74, 33), (100, 79, 614)))
+                        self.assertNotEqual(path.approach[1], directions.gates(2, crossing=True)[1])
+                else:
+                    self.assertFalse(path.level or path.interior)
+                    self.assertEqual([b[0] for _, b in path.approach], [1000*home, 200, site[0]-5, site[0]])
+                    if site[0] == 3105:
+                        self.assertEqual(path.approach[2], ((200, 480, 95), (3100, 84, 80)) if home == 3
+                                         else ((200, 427, 94), (3100, 33, 79)))
+                    else:
+                        self.assertEqual(path.approach[-1][1], path.stand)
+                        self.assertIn(path.stand, {a for a, b in directed if b[0] == 3300})
+
+    def test_unknown_origin_or_missing_counter_cannot_supply_a_complete_station_route(self):
+        site = (10605, 42, 32)
+        for home in (None, 0, 5, True, 1.0, "1"):
+            path = guide.for_site(site, home)
+            self.assertFalse(path.approach or path.level or path.interior)
+        for invalid in ((10605, 42, 33), (10605, 42, 32.0), (3105, 13, 15), (20712, 42, 32)):
+            self.assertIsNone(guide.for_site(invalid, 1))
+        key = next(p.site.key for p in self.plans if coords(p) == site)
+        with patch.object(runtime, "mine_counters", return_value={}):
+            self.assertFalse(self.read(self.actor())[site].has_directions)
+        with patch.dict(self.pack.exchanges[key], y=34):
+            self.assertNotIn(site, self.read(self.actor()))
+
     def test_crossing_is_rebuilt_from_current_peers_and_never_a_partial_input(self):
         state = self.actor((2521,))
         peer = (2012, *directions.ISSUER)
@@ -242,7 +302,7 @@ class ExchangeGuideTests(unittest.TestCase):
         rows = guide.entries(self.pack, self.actor((2708,)))
         self.assertEqual(len(rows), 12)
         def inspect(value):
-            if type(value) in (guide.GuideEntry, guide.TicketLeg, guide.Offer, guide.Item):
+            if type(value) in (guide.GuideEntry, guide.TicketLeg, guide.StationRoute, guide.Offer, guide.Item):
                 for field in fields(value):
                     inspect(getattr(value, field.name))
             elif type(value) is tuple:

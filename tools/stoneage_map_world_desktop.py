@@ -1251,7 +1251,8 @@ class MapWorldDesktop:
         row=self.npc_visuals.exchanges.get(key)
         if row is None or key not in self.npc_visible_keys or not self.npc_visuals.source_present(key):return
         runtime=getattr(self.npc_visuals,"quest_exchange_transactions",None)
-        if runtime is not None and key in getattr(runtime,"mine_notes",{}):
+        if runtime is not None and (key in getattr(runtime,"mine_notes",{})
+                                    or key in getattr(runtime,"village_notes",{})):
             from tools.stoneage_quest_mine_messages import visit
             if visit(self,key):
                 return

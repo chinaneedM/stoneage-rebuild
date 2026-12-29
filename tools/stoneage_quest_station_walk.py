@@ -16,6 +16,7 @@ from tools.stoneage_quest_courier_cross_walk import leg
 from tools.stoneage_quest_exchange_runtime import mine_counters
 from tools.stoneage_quest_exchange_station_routes import CANDIDATE, plan_routes
 from tools.stoneage_quest_first_counter_walk import readback
+from tools.stoneage_quest_station_directions import for_site
 from tools.stoneage_singleplayer_domain import MapPosition
 
 
@@ -80,16 +81,24 @@ def _trial(app, pack, station, at, cases, slot):
     return checked
 
 
-def _legs(facade, start, targets, physical):
+def _legs(facade, start, targets, physical, gates=None):
+    # The independent 1212 message walk has no F6 exchange itinerary.
+    require(gates is None or len(gates) == len(targets), "different station gate count")
     lengths, state = [], start
-    for target in targets:
+    for i, target in enumerate(targets):
+        before = state
         state, path = leg(facade, state, target, physical)
+        access.check_leg(before, state, path, target, gates[i] if gates is not None else None)
         lengths.append(len(path))
     return state, lengths
 
 
 def _record(app, pack, arrived, station, cases, walks, checked):
     at, last = _stop(app.facade, arrived, station)
+    path = for_site(tuple(station["site"]), arrived.hometown_ordinal)
+    require(path and path.approach and at.player_position == MapPosition(*path.stand)
+            and at.hometown_ordinal == arrived.hometown_ordinal and last == path.final_steps,
+            "different station stand or final steps")
     key = f"quest-station-{at.hometown_ordinal}-{station['site'][0]}-{station['site'][2]}"
     stored = readback(app.facade, key, at)
     revision = app.facade.save_revision(key)
@@ -110,7 +119,9 @@ def verify(app, facade, pack, workspace):
     for row in plan["non_ticket_starts"]:
         home = row["hometown"]
         station = plan["stations"][row["station"]]
-        arrived, steps = _legs(facade, facade.new_game(home), row["leg_targets"], physical)
+        route = for_site(tuple(station["site"]), home)
+        require(route and route.approach and route.level is None, "unverified herb departure")
+        arrived, steps = _legs(facade, facade.new_game(home), row["leg_targets"], physical, route.approach)
         direct.append(dict(birth=home, floor=station["site"][0], steps=steps))
         _record(app, pack, arrived, station, cases, walks, checked)
     for gate in plan["excluded_gates"]:
@@ -118,7 +129,14 @@ def verify(app, facade, pack, workspace):
         for home, route in enumerate(gate["approaches"], 1):
             if route["status"] != CANDIDATE:
                 continue
-            at, steps = access.approach_gate(facade, pack, physical, gate, home)
+            mine = None
+            if gate["station_floor"] == 10605:
+                mine = for_site((10605, 42, 32), home)
+                require(mine and mine.level == (tuple(gate["source"]), tuple(gate["landing"]))
+                        and mine.approach and mine.interior and gate["condition"] == "LV>0",
+                        "different mine level reference")
+            at, steps = access.approach_gate(facade, pack, physical, gate, home,
+                                             expected_gates=mine.approach if mine else None)
             record = dict(birth=home, floor=gate["source"][0], steps=steps, dispatched=False)
             gates.append(record)
             _frame(app, pack, at, key, warp=True)
@@ -129,8 +147,8 @@ def verify(app, facade, pack, workspace):
             if after.player_position.floor_id == 20711:
                 record["exit_trials"] = access.screened_exit(facade, after)
                 continue
-            require(after.player_position.floor_id==10601, "unexpected level arrival")
-            room, lengths = _legs(facade, after, gate["after_gate"]["leg_targets"], physical)
+            require(mine and after.player_position == MapPosition(*mine.level[1]), "unexpected level arrival")
+            room, lengths = _legs(facade, after, gate["after_gate"]["leg_targets"], physical, mine.interior)
             record["after_gate"] = lengths
             for station in plan["stations"]:
                 if station["site"][0]==10605:
@@ -169,6 +187,12 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_mine_message_walk
     views = stoneage_quest_mine_message_walk.verify(app,facade,pack,workspace)
     print(json.dumps({"mine_messages":views}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_village_message_walk
+    village = stoneage_quest_village_message_walk.verify(app,facade,pack,workspace)
+    print(json.dumps({"village_messages":village}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_two_station_walk
+    visits = stoneage_quest_two_station_walk.verify(app,facade,pack,workspace)
+    print(json.dumps({"two_station_visits":visits}, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":

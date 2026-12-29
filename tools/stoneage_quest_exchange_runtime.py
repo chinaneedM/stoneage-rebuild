@@ -266,8 +266,9 @@ def bind(pack,npc_dir,setup,itemset):
     verified,held,words = _private_bindings(pack,npc_dir)
     require(verified,"no eligible unique source exchange reference")
     runtime = Runtime(pack,verified,views,keywords=words)
-    from tools.stoneage_quest_mine_messages import bind as bind_notes
+    from tools.stoneage_quest_mine_messages import VILLAGES, bind as bind_notes
     runtime.mine_notes = bind_notes(pack,npc_dir)
+    runtime.village_notes = bind_notes(pack,npc_dir,sources=VILLAGES)
     pack.quest_exchange_transactions = runtime
     bound=sum(p.site.key in verified and (p.keyword==0 or p.keyword in words.get(p.site.key,{}))
               for p in catalogue().values())

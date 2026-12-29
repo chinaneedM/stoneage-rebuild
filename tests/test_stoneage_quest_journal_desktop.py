@@ -18,7 +18,7 @@ from tools.stoneage_quest_courier_journal import entries
 from tools.stoneage_quest_courier_doors import door_for
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_quest_journal_desktop import (
-    JournalDialog, filtered, first_selection, location, ticket_route_lines,
+    JournalDialog, filtered, first_selection, location, station_route_lines, ticket_route_lines,
 )
 from tools import stoneage_quest_request_courier_roundtrip as lab
 
@@ -36,6 +36,49 @@ def sample():
 
 
 class JournalFilters(unittest.TestCase):
+    def test_station_directions_show_ordered_gates_one_level_reference_or_only_the_stand(self):
+        from tests.test_stoneage_quest_first_counter import combined_pack
+        from tools.stoneage_quest_exchange_guide import entries as guide_entries
+        from tools.stoneage_quest_exchange_runtime import CONTRACT
+        pack = combined_pack()
+        _, original, _ = sample()
+        for home in range(1, 5):
+            state = replace(original, contract_id=CONTRACT, hometown_ordinal=home,
+                            player_position=MapPosition(1, 0, 0))
+            rows = guide_entries(pack, state)
+            self.assertEqual(sum(r.station is not None for r in rows), 4)
+            for row in rows:
+                text = "\n".join(line for line, _ in station_route_lines(row))
+                path = row.station
+                if not path:
+                    self.assertFalse(text)
+                    continue
+                self.assertIn(location(path.stand), text)
+                self.assertIn(location(row.site), text)
+                self.assertFalse(any(t in text for t in ("当前位置", location((1, 0, 0)), "石币", "下一站")))
+                if home not in path.origins:
+                    self.assertIn("暂时无法核实", text)
+                    self.assertFalse(any(t in text for t in ("落点", "传送人物", "出村", "实走")))
+                    continue
+                self.assertIn(f"第 {home} 村出发屋", text)
+                sequence = path.approach + ((path.level,) if path.level else ()) + path.interior
+                rest = text
+                for pair in sequence:
+                    for p in pair:
+                        self.assertIn(location(p), rest)
+                        rest = rest.split(location(p), 1)[1]
+                self.assertIn(location(path.stand), rest)
+                if path.level:
+                    self.assertIn("等级条件传送（参考）", text)
+                    self.assertIn("上下左右", text)
+                    self.assertIn(f"实走 {path.final_steps} 步", text)
+                    self.assertIn("面向东侧", text)
+                elif row.site[0] == 3305:
+                    self.assertIn("原地交谈", text)
+                    self.assertIn("回村", text)
+                else:
+                    self.assertIn("实走 3 步", text)
+
     def test_ticket_text_keeps_every_gate_in_order_without_inventing_a_current_position(self):
         from tests.test_stoneage_quest_first_counter import combined_pack
         from tools.stoneage_map_world_start import player_state
@@ -397,6 +440,21 @@ class JournalTk(unittest.TestCase):
             self.assertFalse(view.visible or view.route_view or view.route_button.winfo_manager())
             view.match_button.invoke()
             self.assertEqual(len(view.visible), 2)
+            for i, y in enumerate((32, 34)):
+                view.table.selection_set(str(i))
+                view._show_selected()
+                self.assertEqual(view.route_button.winfo_manager(), "pack")
+                combo = view.detail.get("1.0", "end")
+                view.route_button.invoke()
+                text = view.detail.get("1.0", "end")
+                self.assertIn("等级条件传送（参考）", text)
+                self.assertIn(location((10605, 40, y)), text)
+                self.assertNotIn(location((10605, 40, 66-y)), text)
+                self.assertEqual(str(view.detail.cget("state")), "disabled")
+                view.route_button.invoke()
+                self.assertEqual(view.detail.get("1.0", "end"), combo)
+                self.assertEqual(view.table.selection(), (str(i),))
+            view.query.set("2708")
             self.assertFalse(view.route_button.winfo_manager())
             view.query.set("2012")
             view.route_button.invoke()
@@ -417,6 +475,37 @@ class JournalTk(unittest.TestCase):
         self.assertEqual(app.revision, revision)
         self.assertEqual(self.facade.save_revision(SAVE_KEY), revision)
         self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()}, saved)
+
+    def test_herb_routes_return_to_selected_combination_and_hold_the_other_region(self):
+        from tests.test_stoneage_quest_first_counter import combined_pack
+        from tools.stoneage_quest_exchange_guide import entries as guide_entries
+        from tools.stoneage_quest_exchange_runtime import CONTRACT
+        pack = combined_pack()
+        state = replace(self.state, contract_id=CONTRACT, hometown_ordinal=4)
+        before = encode_local_runtime_session(state)
+        view = JournalDialog(self.root, entries(pack, state), dirty=True, exchanges=guide_entries(pack, state))
+        try:
+            view.guide_button.invoke()
+            for floor, note in ((3105, "实走 3 步"), (3305, "原地交谈"), (10605, "暂时无法核实")):
+                view.query.set(str(floor))
+                self.assertEqual(view.route_button.cget("text"), "查看路线")
+                selected, combo = view.table.selection(), view.detail.get("1.0", "end")
+                view.route_button.invoke()
+                self.assertEqual(view.route_button.cget("text"), "返回组合")
+                text = view.detail.get("1.0", "end")
+                self.assertIn(note, text)
+                self.assertNotIn("等级条件传送", text)
+                self.assertEqual("第 4 村出发屋" in text, floor != 10605)
+                view.route_button.invoke()
+                self.assertEqual(view.detail.get("1.0", "end"), combo)
+                self.assertEqual((view.table.selection(), view.query.get()), (selected, str(floor)))
+                view.route_button.invoke()
+            view.guide_button.invoke()
+            self.assertFalse(view.in_guide or view.route_view or view.route_button.winfo_manager())
+            self.assertEqual(encode_local_runtime_session(state), before)
+            self.assertFalse(list(self.folder.iterdir()))
+        finally:
+            view.destroy()
 
     def test_ticket_desk_turn_failure_then_retry_issue_and_reload(self):
         from tests.test_stoneage_quest_first_counter import combined_pack

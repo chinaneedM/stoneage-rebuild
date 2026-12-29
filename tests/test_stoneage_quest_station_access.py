@@ -147,6 +147,33 @@ class StationAccessTests(unittest.TestCase):
             station.approach_gate(self.facade, self.pack, self.physical[:-1], self.gates[0], 1)
         self.assertFalse(self.facade.commands)
 
+    def test_mine_departure_checks_exact_gate_even_if_another_exit_reaches_the_same_floor(self):
+        from tools.stoneage_quest_station_directions import for_site
+        from tools.stoneage_quest_ticket_directions import gates as ticket_gates
+        gate = self.gates[0]
+        mine = for_site((10605, 42, 32), 2)
+
+        def approach():
+            return station.approach_gate(self.facade, self.pack, self.physical, gate, 2,
+                                         expected_gates=mine.approach)
+
+        for changed in (False, True):
+            steps = list(mine.approach)
+            if changed:
+                steps[1] = ticket_gates(2, crossing=True)[1]
+
+            def simulated(facade, state, target, physical):
+                source, landing = steps.pop(0)
+                return replace(state, player_position=MapPosition(*landing)), (MapPosition(*source),)
+
+            with patch.object(station, "leg", side_effect=simulated):
+                if changed:
+                    with self.assertRaisesRegex(ValueError, "directed station gate"):
+                        approach()
+                else:
+                    at, _ = approach()
+                    self.assertTrue(station._cardinal(at.player_position, MapPosition(*mine.level[0])))
+
     def test_invisible_stale_or_changed_level_binding_does_not_dispatch(self):
         gate = self.gates[1]
         key = tuple(gate["key"])

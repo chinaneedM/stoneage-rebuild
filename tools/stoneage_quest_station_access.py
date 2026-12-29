@@ -65,22 +65,34 @@ def _cardinal(p, q):
     return p.floor_id == q.floor_id and abs(p.x-q.x) + abs(p.y-q.y) == 1
 
 
-def approach_gate(facade, pack, physical, gate, hometown):
+def check_leg(origin, state, commands, target, expected):
+    require(commands and state.player_position.floor_id == target
+            and state.hometown_ordinal == origin.hometown_ordinal, "different ordinary landing")
+    if expected is not None:
+        source, landing = expected
+        require(origin.player_position.floor_id == source[0] and commands[-1] == MapPosition(*source)
+                and state.player_position == MapPosition(*landing), "different directed station gate")
+
+
+def approach_gate(facade, pack, physical, gate, hometown, *, expected_gates=None):
     """Return the walked exterior session and one length per leg, including the final approach."""
     require(type(hometown) is int and 1 <= hometown <= 4, "invalid hometown")
     _identity(gate)
     require(physical == _references()[0], "changed physical warp index")
     route = gate["approaches"][hometown-1]
     require(route["status"] == routes.CANDIDATE and route["leg_targets"], "no screened approach")
+    require(expected_gates is None or len(expected_gates) == len(route["leg_targets"]),
+            "different station gate count")
     state = facade.new_game(hometown)
     require(state.hometown_ordinal == hometown and state.world_profile == "recovered25"
             and state.player_position.floor_id == route["start"] == routes.HOME[hometown-1],
             "wrong birth session")
     origin = state
     lengths = []
-    for target in route["leg_targets"]:
+    for i, target in enumerate(route["leg_targets"]):
+        before = state
         state, commands = leg(facade, state, target, physical)
-        require(commands and state.player_position.floor_id == target, "different ordinary landing")
+        check_leg(before, state, commands, target, expected_gates[i] if expected_gates is not None else None)
         lengths.append(len(commands))
     center = MapPosition(*gate["source"])
     forbidden = {MapPosition(*r["source"]) for r in physical if r["source"][0] == center.floor_id}

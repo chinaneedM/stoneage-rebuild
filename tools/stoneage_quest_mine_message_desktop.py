@@ -1,4 +1,4 @@
-"""Non-modal viewer for one already selected local mine message."""
+"""Non-modal viewer for an already selected local message."""
 import tkinter as tk
 from tkinter import font as tkfont, ttk
 
@@ -35,6 +35,10 @@ def show_note(root, note, *, reference=None):
     tk.Label(win, text=location(site), bg=PAPER, fg=MUTED, font=(family, size-1)).pack(
         anchor="w", padx=16, pady=7)
 
+    if getattr(note, "parts", 1)==9:
+        tk.Label(win, text="九段资料按文件顺序列出，原版翻页顺序待核。", bg=PAPER, fg=GREEN,
+                 font=(family, size-1)).pack(anchor="w", padx=16, pady=(0, 6))
+
     footer = tk.Frame(win, bg=PAPER, padx=14, pady=10)
     footer.pack(side="bottom", fill="x")
     ttk.Button(footer, text="关闭", command=dismiss).pack(side="right")
@@ -45,7 +49,7 @@ def show_note(root, note, *, reference=None):
 
     card = tk.Frame(win, bg=CARD, highlightthickness=1, highlightbackground=EDGE)
     card.pack(fill="both", expand=True, padx=14)
-    text = tk.Text(card, width=58, height=9, font=(family, size), wrap="char",
+    text = tk.Text(card, width=58, height=16 if getattr(note,"parts",1)==9 else 9, font=(family, size), wrap="char",
                    bg=CARD, fg=INK, padx=14, pady=10, spacing2=4, spacing3=5,
                    borderwidth=0, highlightthickness=0, exportselection=False, cursor="arrow")
     bar = ttk.Scrollbar(card, orient="vertical", command=text.yview)

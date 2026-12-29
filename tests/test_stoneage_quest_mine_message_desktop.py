@@ -85,6 +85,18 @@ class MineNoteTk(unittest.TestCase):
         self.assertFalse(win.winfo_exists())
         reference.assert_called_once_with()
 
+    def test_nine_fields_have_a_reading_order_label_without_reply_buttons(self):
+        note=sample()
+        note.parts=9
+        note.text="\n\n".join(f"测试段落 {i}" for i in range(9))
+        win, text = show_note(self.root,note)
+        self.root.update()
+        labels = [w.cget("text") for w in descendants(win) if isinstance(w, tk.Label)]
+        self.assertTrue(any("按文件顺序" in s and "原版翻页顺序待核" in s for s in labels))
+        self.assertEqual(text.get("1.0","end-1c"),note.text)
+        self.assertEqual(str(text.cget("state")),"disabled")
+        self.assertEqual([w.cget("text") for w in descendants(win) if isinstance(w,ttk.Button)],["关闭"])
+
     def test_escape_from_text_closes_only_the_note(self):
         reference = Mock(return_value=None)
         win, text = show_note(self.root, sample(), reference=reference)

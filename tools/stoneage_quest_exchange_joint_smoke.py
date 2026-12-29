@@ -401,6 +401,20 @@ def verify_journal(app, facade, pack):
                 view.route_button.invoke()
                 require(not view.route_view and view.detail.get("1.0", "end")==detail,
                         "lost exchange choices after directions")
+            elif row.station is not None:
+                path = row.station
+                view.route_button.invoke()
+                itinerary = view.detail.get("1.0", "end")
+                wanted = "交换点路线" if path.approach else "站位参考"
+                require(view.route_view and view.title_text.get()==wanted
+                        and location(row.site) in itinerary and location(path.stand) in itinerary
+                        and all(location(p) in itinerary for pair in (*path.approach,*path.interior) for p in pair)
+                        and (not path.level or all(location(p) in itinerary for p in path.level)),
+                        "incorrect non-ticket directions")
+                view.route_button.invoke()
+                require(not view.route_view and view.detail.get("1.0","end")==detail,
+                        "changed choices after station directions")
+        require(sum(r.station is not None for r in guide)==4, "missing station directions")
         view.query.set("2708")
         require(len(view.visible)==1 and view.visible[0].site[0]==300, "ingredient lookup failed")
         view.query.set("10605")
@@ -476,13 +490,21 @@ def verify_mine_desks(app, facade, pack, workspace):
 
 
 def inspect_mine_note(app, pack, state, key):
+    _inspect_note(app,pack,state,key,pack.quest_exchange_transactions.mine_notes)
+
+
+def inspect_village_note(app, pack, state, key):
+    _inspect_note(app,pack,state,key,pack.quest_exchange_transactions.village_notes)
+
+
+def _inspect_note(app, pack, state, key, table):
     from tools.stoneage_quest_mine_message_desktop import show_note
     from tools import stoneage_quest_mine_messages as notes
     original = encode_local_runtime_session(state)
     visits = []
     def inspect(root, note, *, reference=None):
-        require(root is app.root and note is pack.quest_exchange_transactions.mine_notes[key].note
-                and (reference is not None)==(key==notes.WORKER), "different message window")
+        require(root is app.root and note is table[key].note
+                and (reference is not None)==(key!=notes.DESK), "different message window")
         window, text = show_note(root,note,reference=reference)
         try:
             require(str(text.cget("state"))=="disabled" and text.get("1.0","end-1c")==note.text,
@@ -521,6 +543,24 @@ def verify_mine_notes(app, facade, pack, workspace):
                      sort_keys=True))
 
 
+def verify_village_notes(app, facade, pack, workspace):
+    """Check all five source bindings and real widgets independently of travel."""
+    from tools.stoneage_quest_mine_messages import VILLAGES
+    _disposable_only(app,facade,workspace)
+    primary = facade.save_revision(SAVE_KEY)
+    bound = pack.quest_exchange_transactions.village_notes
+    require(set(bound)=={v.key for v in VILLAGES}, "missing village sources")
+    for v,home,dy in zip(VILLAGES,(1,1,2,3,4),(1,1,1,1,-1),strict=True):
+        floor,x,y=v.site
+        state=replace(facade.new_game(home),player_position=MapPosition(floor,x,y+dy))
+        app.session, app.ready, app.dirty, app.pose_key = state, True, False, "n"
+        _show_site(app,pack,v.key,bound[v.key].actor.position)
+        inspect_village_note(app,pack,state,v.key)
+    require(facade.save_revision(SAVE_KEY)==primary, "primary save changed by village notes")
+    print(json.dumps({"village_note_fixtures":dict(views=5, openings=2, replies=0, writes=0, walked_routes=0)},
+                     sort_keys=True))
+
+
 def run_joint(stack,pack,a,*,extra_check=None):
     import tkinter as tk
     workspace=TemporaryDirectory(prefix="stoneage-private-exchange-joint-")
@@ -551,6 +591,7 @@ def run_joint(stack,pack,a,*,extra_check=None):
                              sort_keys=True))
             verify_mine_desks(app,facade,pack,workspace)
             verify_mine_notes(app,facade,pack,workspace)
+            verify_village_notes(app,facade,pack,workspace)
             if extra_check is not None:
                 extra_check(app, facade, pack, workspace, a.npc)
             return accepted
