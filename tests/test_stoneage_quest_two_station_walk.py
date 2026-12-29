@@ -362,3 +362,48 @@ class ThreeFiveLifecycleTests(unittest.TestCase):
         self.assertFalse(result["original_battle_won"])
         with self.assertRaises(ValueError):
             life.offsets(True)
+
+
+class SixJourneyTrialTests(unittest.TestCase):
+    def test_detached_issue_keeps_prior_reward_and_holds_delivery(self):
+        from tests.test_stoneage_quest_one_runtime import setup_pack
+        from tools import stoneage_quest_station_six_trial as six
+        from tools.stoneage_singleplayer_domain import InventoryItem,InventorySlot,ItemTemplateId
+        from tools.stoneage_quest_one_items import marked
+        from tools.stoneage_quest_one_runtime import _flag
+        from tools.stoneage_local_runtime_core import encode_local_runtime_session as encode
+        from tools.stoneage_quest_one_runtime import stage as one_stage
+        from tools.stoneage_quest_two_station_walk import MapPosition
+        from dataclasses import replace
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from tests.test_stoneage_quest_ticket_walk import FixtureFacade
+        pack=setup_pack()
+        binding=pack.quest_exchange_transactions.one
+        facade=FixtureFacade(Path(self.enterContext(TemporaryDirectory())))
+        for home in (3,4):
+            state=facade.new_game(home)
+            slot=InventorySlot(0)
+            reward=InventoryItem(slot,ItemTemplateId(2427),marked(binding.items,home,1))
+            state=replace(state,player_position=MapPosition(*six.STANDS[0][0]),
+                          world_flags=_flag(home,"completed"),
+                          player_state=replace(state.player_state,inventory={slot:reward}))
+            self.assertEqual(one_stage(binding,state),"completed")
+            before=encode(state)
+            view=dict(name="fixture",image_alias=1,raw_type=16,raw_level=0,
+                      source_row_sha256="a"*64,quest_six_trial=True)
+            self.assertIsNone(six.transition(binding,view,state,0,(4,True)))
+            active=six.transition(binding,view,state,0,(4,1))
+            self.assertEqual(six.stage(binding,view,active),"active")
+            self.assertEqual(encode(state),before)
+            self.assertIsNone(six.transition(binding,view,active,0,(4,1)))
+            active=replace(active,player_position=MapPosition(*six.STANDS[1][0]))
+            carrying=six.transition(binding,view,active,1,(4,1))
+            self.assertEqual(six.stage(binding,view,carrying),"carrying")
+            self.assertEqual(carrying.player_state.inventory[slot],reward)
+            self.assertFalse(six.offer_ready(binding,view,carrying))
+            at=replace(carrying,player_position=MapPosition(*six.STANDS[0][0]))
+            self.assertTrue(six.offer_ready(binding,view,at))
+            self.assertTrue(all(six.transition(binding,view,at,i,(4,1)) is None for i in (0,1)))
+            bad=replace(at,player_state=replace(at.player_state,inventory={slot:reward}))
+            self.assertFalse(six.offer_ready(binding,view,bad))
