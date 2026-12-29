@@ -9,3 +9,7 @@ Independent #1518 ([52540931817](https://github.com/chinaneedM/stoneage-rebuild/
 ## Combined first-run correction
 
 [52542938101](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52542938101) stopped when the newly added score=-1 control was packed as an unsigned x86 stack word. Source scans and previous accepted 54 controls are unchanged. Keep the negative control, validate signed 32-bit integer range and marshal its exact two's-complement bit representation only at the shared helper invocation boundary. No condition or score threshold changed. New exact head requires joint acceptance.
+
+## Accepted expanded entry/threshold and ticket reference audit
+
+[#1519](https://github.com/chinaneedM/stoneage-rebuild/pull/1519) merged `76833b74640d53dc12e8d5f8696421f2a6498102`, exact head `b9f6278fad1a6cd29d33a42d3c9f1afe3e66b6d1`, seven workflows passed. Joint [52544791893](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52544791893): all 20 entry predicates and 234 threshold controls over 43 fields returned matching expected results; slot0/4 controls return1 for both 2752 and2753. Source scan 2205 NPC files, 224 stock lists/2385 positions, 11 tables; 21 EntryItem, 37 DelItem, 37 unclassified .BAK hits, nine ticket numeric first-item rows each in active/alternate enemy table. No stock or grant proof. Next exact enemy/template/group/encounter chain and separate deletion helper candidate #1520.
