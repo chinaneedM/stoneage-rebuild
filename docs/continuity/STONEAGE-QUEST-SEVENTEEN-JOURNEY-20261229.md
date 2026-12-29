@@ -1,0 +1,3 @@
+# Event1 returned save to event17 material gate — 2026-12-29
+
+Exact base 0fc31b6398ca249b6a6310b92aba3d4ff1852a37. Independent of event6 reward return. Reuse the two actual event1 returned saves (not event6 state), verify original event17 request and material gate CREATE/parameter files, configured item2505 source row, actual ordinary approach and six interior transfers from 20801 to 20807. One detached source-confirmed request per birth, two temporary save readbacks; exact inventory retains 2427 and 2505, no 2457/2458/2459 inserted. Verify actual original gate actor/reference if admitted; absence is recorded, no source actor or new warp invented. No material drop, battle, WarpMan service, gate crossing, production handler or user save change. CI pending.
