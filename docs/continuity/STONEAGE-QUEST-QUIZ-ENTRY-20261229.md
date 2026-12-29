@@ -5,3 +5,7 @@ Exact base 9eff052591195073cb46ad2d2c6a82f370fefc51; prior [quiz walk](../../res
 ## Reuse of accepted helper runner
 
 Independent #1518 ([52540931817](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52540931817)) already measured the exact 809/829/849 helpers. Each equipment-only case (slot0 or4) returned1. The original source-bound executor and its tests are retained here, and the expanded 22-configuration sweep calls it, rather than maintain a second runner. Neither confirms actual quiz participation, tickets obtained or warp. Exact combined current candidate must pass.
+
+## Combined first-run correction
+
+[52542938101](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52542938101) stopped when the newly added score=-1 control was packed as an unsigned x86 stack word. Source scans and previous accepted 54 controls are unchanged. Keep the negative control, validate signed 32-bit integer range and marshal its exact two's-complement bit representation only at the shared helper invocation boundary. No condition or score threshold changed. New exact head requires joint acceptance.

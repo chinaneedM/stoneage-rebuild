@@ -134,7 +134,8 @@ class _Quiz(native._Parser):
         self.write(RAM+1024,operand+b"\0")
         status,value="returned",None
         try:
-            self.invoke(name,arg,RAM+1024)
+            require(type(arg) is int and -(1<<31)<=arg<(1<<31),"quiz integer argument range")
+            self.invoke(name,arg&0xffffffff,RAM+1024)
             require(self.boundary=="return","incomplete quiz helper")
             v=self.cpu.reg_read(self.ax)
             value=v if v<0x80000000 else v-0x100000000

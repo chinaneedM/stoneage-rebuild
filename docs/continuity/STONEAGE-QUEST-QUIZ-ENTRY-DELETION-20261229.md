@@ -1,3 +1,5 @@
 # Quiz entry deletion boundary (prepared dependent candidate)
 
 Exact predecessor candidate #1519 20ac0b022fa4179fb68b4b08f23cb36dbaf4f424. Source-bound entry operands 2752*1 and 2753*1. Independently measure original entry predicate then original EntryItemDel under synthetic slot lookup and deletion stubs. Twenty controls cover absent/wrong item, first/tail carried, equipment slots, duplicates, mixed slots, full bag, and a deliberately failing deletion. In a real callback failed admission must stop; direct negative helper controls never constitute an admitted path. Report exact removal and return independently, preserve original log boundary via inert stub. No real ticket consumption, actual admission, score, question text, warp, battle, PET or save mutation. Candidate is dependent on #1519 accepted source evidence and not yet admitted; original receipt pending.
+
+Combined with the signed-stack-word fix in #1519 head `b9f6278fad1a6cd29d33a42d3c9f1afe3e66b6d1`. No change to original helper or threshold semantics. Exact original inventory and failure controls are separately identified. Not yet an accepted candidate.

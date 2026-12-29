@@ -128,7 +128,10 @@ class _Deletion(accepted._Quiz):
 
 
 def qualify(rows):
-    require(len(rows)==20,"incomplete original deletion controls")
+    expected=[(item,label,bag,fail) for item in CONFIGS for label,bag,fail in cases(item)]
+    require(len(rows)==len(expected)==20 and all(
+        (r["item"],r["case"],dict(r["bag"]),r["fault"])==v
+        for r,v in zip(rows,expected,strict=True)),"incomplete original deletion controls")
     complete=all(r["predicate"]["status"]=="returned" and r["deletion"]["status"]=="returned" for r in rows)
     verified=[]
     for row in rows:

@@ -609,6 +609,23 @@ class QuizEntryThresholdEvidenceTests(unittest.TestCase):
         self.assertFalse(q.summarize(rows)["carried_ticket_cases_verified"])
 
 
+    def test_negative_score_is_marshaled_as_original_x86_word(self):
+        from unittest.mock import Mock
+        from tools import stoneage_quest_quiz_entry_threshold as q
+        probe=object.__new__(q._Quiz)
+        probe.reset=Mock()
+        probe.write=Mock()
+        probe.invoke=Mock()
+        probe.cpu=Mock()
+        probe.ax=1
+        probe.cpu.reg_read.return_value=0xffffffff
+        probe.boundary="return"
+        probe.removed=probe.ended=probe.added=probe.requested=[]
+        result=probe.measure(q.BORDER,-1,b"0,one",{})
+        probe.invoke.assert_called_once_with(q.BORDER,0xffffffff,q.RAM+1024)
+        self.assertEqual((result["status"],result["result"]),("returned",-1))
+
+
 class QuizEntryDeletionBoundaryTests(unittest.TestCase):
     def test_direct_helper_success_never_counts_as_ticket_consumption(self):
         from tools import stoneage_quest_quiz_entry_deletion as q
