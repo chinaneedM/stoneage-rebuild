@@ -276,7 +276,7 @@ def _actor_ids(session):
         return None
     player = session.player_state
     if (player.character is None or player.pets or player.equipment or player.default_pet_slot is not None
-            or player.dead_pet_count != 0):
+            or type(player.dead_pet_count) is not int or player.dead_pet_count != 0):
         return None
     fields = player.character.fields
     # No claim that other levels/wallets or hidden original character fields
@@ -284,7 +284,8 @@ def _actor_ids(session):
     if (type(fields.get("level")) is not int or fields["level"] != 1
             or type(fields.get("gold")) is not int or fields["gold"] != 99
             or type(fields.get("transmigrations")) is not int or fields["transmigrations"] != 0
-            or fields.get("dead",False) or fields.get("battle_mode",0) != 0):
+            or fields.get("dead",False) is not False
+            or type(fields.get("battle_mode",0)) is not int or fields.get("battle_mode",0) != 0):
         return None
     inv = player.inventory
     if not 1 <= len(inv) <= 15 or set(inv) != {InventorySlot(i) for i in range(len(inv))}:
@@ -381,7 +382,11 @@ class Runtime:
             actual = dict(session.player_state.inventory[InventorySlot(i)].view)
             # Accept the existing shop/courier unit-reference shapes or our
             # own identical shape only. Do not strip unknown stack/stat fields.
-            if not any(actual == dict(want,**{tag:True}) and actual.get(tag) is True for tag in VIEW_KEYS):
+            # Python equality considers 1, 1.0 and True interchangeable.
+            # Only an exact single-unit representation may authorize a debit.
+            if (not all(type(actual.get(k)) is type(value) for k,value in want.items())
+                    or not any(actual == dict(want,**{tag:True}) and actual.get(tag) is True
+                               for tag in VIEW_KEYS)):
                 return None
         names = tuple(self._views[n]["name"] for n in (*ids,*p.requested))
         outputs = tuple(json.dumps(dict(self._views[n],quest_exchange_reference_only=True),

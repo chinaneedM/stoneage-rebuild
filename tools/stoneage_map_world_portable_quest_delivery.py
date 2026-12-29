@@ -41,10 +41,11 @@ GUIDE = """石器时代｜Windows 组合任务参考版
 
 任务与存档
 本入口包含四村送信和满足特定条件的物品交换。走到人物邻格，点击交换人物，按提示核实物品并两次确认。未满足条件时可能只显示参考资料。
+领取送信物品后，状态栏显示收件地图和坐标。读档后，可向发件人再次查询。若提示石币超限，当前委托不能交付，系统会保留原余额及物品。
 操作完成后点击「存档」，看到「已存档」再退出。下次从同一入口选择「继续游戏」。
 组合任务存档位于 %LOCALAPPDATA%\\StoneAgeWorld\\quest-combined-reference-1067-r1。程序不迁移旧版地图、NPC 或送信存档。
 
-本包只含程序和派生资料。55 个交换输入已用指定角色、背包和位置测试，尚未证明新角色能自然取得全部物品、走通所有路线。战斗未启用。
+本包只含程序和派生资料。55 个交换输入使用指定角色、背包和位置测试。28 种跨站衔接使用存档读回的背包，第二站位置由测试指定。新角色能否取得全部物品、走通所有路线仍待验证。战斗未启用。
 """
 
 
@@ -119,6 +120,8 @@ def _receipts():
             cases=55, sections=14, keyword_cases=6, settled_sections=14, settled_sites=12,
             settled_keyword_cases=6, results={"settled_and_reloaded": 55}, receipt_sha256=LINUX_RECEIPT,
             binding=dict(bound_sites=12, held_sites=0, bound_cases=55, keyword_cases_bound=6, keyword_cases_held=0),
+            exchange_handoff_fixtures=dict(candidate_pairs=28, held_pairs=0, second_save_reloads=28,
+                remote_refusals=28, adjacent_fixtures=28, same_item_ids=6, walked_routes=0),
             frozen_windows=True, same_linux_receipt=True, private_sources_loaded=True,
             owner_natural_play_verified=False, user_save_modified=False, raw_assets_published=False),
         "frozen-receipt.json": dict(frozen=True, actual_tk=True, background_metadata_verified=True, pillow=True,

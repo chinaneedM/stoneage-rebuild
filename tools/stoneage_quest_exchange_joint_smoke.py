@@ -31,6 +31,7 @@ from tools.stoneage_map_world_947_stack_candidate import run as stack_run
 from tools.stoneage_map_world_desktop import MapWorldDesktop,SAVE_KEY
 from tools.stoneage_singleplayer_domain import MapPosition,PlayerState,InventorySlot,InventoryItem,ItemTemplateId
 from tools.stoneage_local_runtime_core import encode_local_runtime_session
+from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_runtime_occupancy_registry import CHARACTER
 
 ROOT=Path(__file__).resolve().parents[1]/"research/recovered"
@@ -82,7 +83,96 @@ def _click(app,key,word,replies):
         return ask_word.call_count,ask.call_count,readonly.call_count
 
 
-def verify(app,facade,pack,receipt):
+def _handoff_pairs(rows):
+    # A match requires the entire ordered post-exchange bag. No subset,
+    # inferred acquisition, keyword substitution or route is admitted.
+    pairs=[(i,j) for i,p in enumerate(rows) for j,q in enumerate(rows) if p.requested==q.ids]
+    require(len(pairs)==28 and len({i for i,_ in pairs})==17 and len({j for _,j in pairs})==7
+            and len({(rows[i].site.key,rows[j].site.key) for i,j in pairs})==8
+            and sum(rows[i].ids==rows[j].requested for i,j in pairs)==6
+            and all(rows[i].site.floor!=rows[j].site.floor and not rows[i].keyword
+                    and not rows[j].keyword for i,j in pairs),"different cross-site receipt population")
+    return pairs
+
+
+def _disposable_only(app,facade,workspace):
+    store=facade.coordinator.persistence
+    require(app.facade is facade and isinstance(workspace,TemporaryDirectory)
+            and isinstance(store,LocalFilesystemPersistenceStore)
+            and store.root==Path(workspace.name).resolve(strict=True),
+            "joint acceptance requires its own disposable filesystem store")
+
+
+def _show_site(app,pack,key,point):
+    app.canvas.delete("all")
+    app.npc_visible_keys=set(pack.draw(app.canvas,point,(point.x,point.y,point.x,point.y),app.size))
+    tag=exchange_tag(key)
+    require(key in app.npc_visible_keys and app.canvas.find_withtag(tag)
+            and app.canvas.tag_bind(tag,"<Button-1>"),"source NPC tag not wired")
+
+
+def _handoffs(app,facade,pack,workspace,rows,results,readbacks):
+    """Use the first real disk readbacks, branching independently per target.
+
+    Only the stand coordinate is a fresh fixture. Neither programmatic travel
+    nor a game rule follows from a match. A reverse ID match is not proof of
+    restoring the original item views. Each second save has a fresh test key.
+    """
+    _disposable_only(app,facade,workspace)
+    pairs=_handoff_pairs(rows)
+    settled={i for i,r in enumerate(results) if r["result"]=="settled_and_reloaded"}
+    require(set(readbacks)==settled,"missing primary disk readback")
+    runtime=pack.quest_exchange_transactions
+    revision=facade.save_revision(SAVE_KEY)
+    finished=held=returned_ids=0
+    for i,j in pairs:
+        if i not in settled or j not in settled:
+            held+=1
+            continue
+        source,target=rows[i],rows[j]
+        loaded=readbacks[i]
+        before=encode_local_runtime_session(loaded)
+        key=target.site.key
+        require(loaded.player_position.floor_id==source.site.floor
+                and tuple((k.value,x.template_id.value) for k,x in sorted(loaded.player_state.inventory.items()))
+                ==tuple(enumerate(target.ids))
+                and all(x.view.get("quest_exchange_reference_only") is True
+                        for x in loaded.player_state.inventory.values()),"different first disk output")
+        # Give even an artificially visible remote target no authority.
+        require(runtime.open(pack,key,loaded,{key}) is None,"remote exchange accepted")
+        pos=_stand(facade,target.site)
+        require(pos is not None,"qualified target lost its adjacent fixture")
+        state=replace(loaded,player_position=pos)
+        app.session=state;app.ready=True;app.dirty=False
+        registry=facade.coordinator.occupancy_registry
+        occupancy=dict(registry.objects)
+        _show_site(app,pack,key,runtime._objects[key].position)
+        require(_click(app,key,None,[True,True])==(0,2,0),"second exchange was not confirmed")
+        done=app.session
+        require(done is not state and app.dirty
+                and replace(done,player_state=replace(done.player_state,inventory=state.player_state.inventory))==state
+                and tuple((k.value,x.template_id.value) for k,x in sorted(done.player_state.inventory.items()))
+                ==tuple(zip(target.inserted,target.requested,strict=True))
+                and encode_local_runtime_session(loaded)==before and dict(registry.objects)==occupancy,
+                "second exchange changed unrelated state")
+        slot=f"exchange-handoff-fixture-{i}-{j}"
+        require(facade.save_revision(slot) is None,"handoff test slot already occupied")
+        facade.save_game(slot,done)
+        restored=facade.continue_game(slot)
+        require(encode_local_runtime_session(restored)==encode_local_runtime_session(done)
+                and dict(facade.coordinator.occupancy_registry.objects)==occupancy
+                and facade.save_revision(SAVE_KEY)==revision,"second disk readback or primary slot drift")
+        returned_ids+=tuple(v.template_id.value for _,v in sorted(restored.player_state.inventory.items()))==source.ids
+        finished+=1
+    require(finished+held==len(pairs) and (held or returned_ids==6),"handoff accounting drift")
+    return dict(candidate_pairs=len(pairs),held_pairs=held,second_save_reloads=finished,
+                remote_refusals=finished,adjacent_fixtures=finished,same_item_ids=returned_ids,
+                walked_routes=0)
+
+
+def verify(app,facade,pack,receipt,*,workspace):
+    _disposable_only(app,facade,workspace)
+    readbacks={}
     runtime=pack.quest_exchange_transactions
     rows=plans()
     bound=sum(_bound(runtime,p) for p in rows)
@@ -112,13 +202,7 @@ def verify(app,facade,pack,receipt):
         word=runtime._words[key][p.keyword] if p.keyword else None
         app.session=state;app.ready=True;app.dirty=False;app.revision=facade.save_revision(SAVE_KEY)
         revision=app.revision
-        site_pos=expected.position
-        app.canvas.delete("all")
-        app.npc_visible_keys=set(pack.draw(app.canvas,site_pos,
-                        (site_pos.x,site_pos.y,site_pos.x,site_pos.y),app.size))
-        tag=exchange_tag(key)
-        require(key in app.npc_visible_keys and app.canvas.find_withtag(tag)
-                and app.canvas.tag_bind(tag,"<Button-1>"),"source NPC tag not wired")
+        _show_site(app,pack,key,expected.position)
         require(runtime.needs_keyword(pack,key,state,app.npc_visible_keys)==bool(p.keyword),
                 "different keyword availability")
         def unchanged():
@@ -167,11 +251,16 @@ def verify(app,facade,pack,receipt):
         require(loaded==done and dict(facade.coordinator.occupancy_registry.objects)==occupancy
                 and encode_local_runtime_session(birth)==birth_raw,"actual save or fixture drift")
         app.session=loaded
+        readbacks[i]=loaded
         results.append(dict(row,result="settled_and_reloaded",cancelled=2,
                             keyword_refusals=2 if p.keyword else 0,removed_npc_refused=True))
     tally=Counter(r["result"] for r in results)
     require(len(results)==55 and tally["held_private_binding"]==55-bound
             and tally["settled_and_reloaded"]>0,"no eligible private exchange accepted")
+    # Keep the exact signed-off 55-case JSON and its canonical digest intact.
+    # Only the independent, numeric handoff counts go to the runner log.
+    counts=_handoffs(app,facade,pack,workspace,rows,results,readbacks)
+    print(json.dumps({"exchange_handoff_fixtures":counts},sort_keys=True))
     return dict(schema="stoneage.quest.exchange.private-joint.r1",binding=receipt,
                 cases=results,results=dict(tally),actual_tk_tags=True,actual_desktop_handler=True,
                 actual_temporary_save=True,private_original_binding=True,
@@ -234,7 +323,8 @@ def validate_receipt(result):
 
 def run_joint(stack,pack,a):
     import tkinter as tk
-    with TemporaryDirectory(prefix="stoneage-private-exchange-joint-") as tmp:
+    workspace=TemporaryDirectory(prefix="stoneage-private-exchange-joint-")
+    with workspace as tmp:
         facade=facade_from_stack(stack,SimpleNamespace(npc_dir=a.npc,saves=Path(tmp)))
         bind_live(pack,a.npc,a.server,lambda:facade.coordinator.occupancy_registry)
         pack.texts,_=load_texts(a.npc,pack.rows,expanded=True,boards=True)
@@ -247,7 +337,7 @@ def run_joint(stack,pack,a):
         root=tk.Tk();root.withdraw()
         try:
             app=MapWorldDesktop(root,facade,None,npc_visuals=pack,allow_legacy=False)
-            return verify(app,facade,pack,receipt)
+            return verify(app,facade,pack,receipt,workspace=workspace)
         finally:
             root.destroy()
 

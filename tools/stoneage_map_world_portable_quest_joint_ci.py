@@ -19,6 +19,16 @@ def require(ok,why):
     if not ok:raise ValueError(why)
 
 
+def checked_handoffs(stdout):
+    # Echo only a known numeric report, never any other frozen output.
+    expected = dict(candidate_pairs=28, held_pairs=0, second_save_reloads=28,
+                    remote_refusals=28, adjacent_fixtures=28, same_item_ids=6, walked_routes=0)
+    line = json.dumps({"exchange_handoff_fixtures":expected}, sort_keys=True).encode("ascii")
+    reports = [r for r in stdout.splitlines() if b'"exchange_handoff_fixtures"' in r]
+    require(reports == [line], "missing or changed cross-site save evidence")
+    return expected
+
+
 def main():
     require(sys.platform=="win32","Windows host required")
     out=ROOT/"dist/StoneAgeMap";exe=out/"StoneAgeMap.exe"
@@ -70,7 +80,7 @@ def main():
                 and summary["settled_sections"]==14 and summary["settled_sites"]==12
                 and summary["settled_keyword_cases"]==6 and summary["receipt_sha256"]==LINUX_RECEIPT,
                 "frozen exchange differs from accepted Linux receipt")
-        result=dict(summary,frozen_windows=True,same_linux_receipt=True,
+        result=dict(summary,exchange_handoff_fixtures=checked_handoffs(p.stdout),frozen_windows=True,same_linux_receipt=True,
                     private_sources_loaded=True,owner_natural_play_verified=False,
                     user_save_modified=False,raw_assets_published=False)
         (out/"quest-private-joint-frozen-receipt.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")

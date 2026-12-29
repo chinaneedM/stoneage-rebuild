@@ -130,6 +130,35 @@ class RuntimeExchange(unittest.TestCase):
         s.player_state.inventory[InventorySlot(0)]=replace(old,view=dict(old.view,quantity=2))
         self.assertIsNone(a.open(pack,p.site.key,s,v))
 
+    def test_equal_numbers_with_wrong_types_never_authorize_a_debit(self):
+        for p in self.plans:
+            pack, adapter, state, visible = self.fixture(p, with_keywords=bool(p.keyword))
+            key = p.site.key
+            word = ("fixture-a", "fixture-b", "fixture-c")[p.keyword-1] if p.keyword else None
+            slot = InventorySlot(0)
+            original = state.player_state.inventory[slot]
+            for field in ("image_alias", "raw_type", "raw_level"):
+                with self.subTest(site=key, field=field):
+                    first = adapter.open(pack, key, state, visible, keyword=word)
+                    _, last = adapter.respond(pack, key, state, visible, first, 4)
+                    invalid = dict(original.view)
+                    invalid[field] = float(original.view[field])
+                    self.assertEqual(invalid, original.view)
+                    state.player_state.inventory[slot] = replace(original, view=invalid)
+                    before = encode_local_runtime_session(state)
+                    self.assertEqual(adapter.respond(pack, key, state, visible, last, 1), (state, "stale"))
+                    self.assertIsNone(adapter.open(pack, key, state, visible, keyword=word))
+                    self.assertEqual(encode_local_runtime_session(state), before)
+                    state.player_state.inventory[slot] = original
+        p, (pack, adapter, state, visible) = self.example()
+        for field, value in (("dead", 0), ("battle_mode", False), ("battle_mode", 0.0)):
+            fields = dict(state.player_state.character.fields)
+            fields[field] = value
+            player = replace(state.player_state, character=PlayerState(fields))
+            self.assertIsNone(adapter.open(pack, p.site.key, replace(state, player_state=player), visible))
+        state.player_state.dead_pet_count = False
+        self.assertIsNone(adapter.open(pack, p.site.key, state, visible))
+
     def test_bad_source_descriptor_rejected(self):
         p,(pack,a,s,v)=self.example()
         views={n:dict(r) for n,r in self.views.items()}
@@ -219,6 +248,7 @@ class RuntimeExchange(unittest.TestCase):
                 # Real save codec and filesystem store, bounded facade test
                 # double. No private original map stack is asserted here.
                 app.facade=SimpleNamespace(save_revision=lambda k:sha256(store.load(k).encode()).hexdigest(),
+                    pending_save_revision=lambda session:sha256(encode_local_runtime_save(snapshot(session)).encode()).hexdigest(),
                     save_game=lambda k,session:store.save(k,encode_local_runtime_save(snapshot(session))))
                 app.revision=app.facade.save_revision(SAVE_KEY)
                 word=("fixture-a","fixture-b","fixture-c")[p.keyword-1] if p.keyword else None

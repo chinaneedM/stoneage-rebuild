@@ -117,17 +117,38 @@ def delivery_progress(row,stage,world_flags):
         return flag,"completed" if accepted else "invalid_flags"
     return flag,"accepted" if accepted else "available"
 
+COURIER_WALLET_CAP = 1_000_000
+
+
+def actor_refusal(session):
+    """Explain a withheld recipient quote without exposing the account balance."""
+    character=session.player_state.character
+    if character is None:
+        return "角色资料不完整，暂时无法办理委托。"
+    fields=character.fields
+    level,trans=fields.get("level"),fields.get("transmigrations")
+    wallet=fields.get("gold")
+    if type(level) is not int or type(trans) is not int:
+        return "无法核实等级或转生记录，暂时无法办理委托。"
+    if not 1<=level<=29 or trans!=0:
+        return "新人委托仅向 1–29 级且未转生的角色开放。"
+    if fields.get("dead",False) or fields.get("battle_mode",0)!=0:
+        return "请在角色存活且已脱离战斗后再办理委托。"
+    if type(wallet) is not int or wallet<0:
+        return "无法核实石币余额，暂时无法办理委托。"
+    if wallet>COURIER_WALLET_CAP:
+        return "石币余额已超过当前委托上限，暂时无法接取或交付。物品和石币均已保留。"
+    return None
+
+
 def quote(pack,key,session,visible):
     if not getattr(pack,"quest_runtime_enabled",False) or session.world_profile!="recovered25":return None
     row=eligible(pack,key,session.player_position,visible)
     if row is None:return None
     p=session.player_state
-    if p.character is None:return None
-    f=p.character.fields
-    level=f.get("level");trans=f.get("transmigrations");wallet=f.get("gold")
-    if type(level) is not int or not 1<=level<=29 or type(trans) is not int or trans!=0:return None
-    if f.get("dead",False) or f.get("battle_mode",0)!=0:return None
-    if type(wallet) is not int or not 0<=wallet<=1000000:return None
+    if actor_refusal(session) is not None:return None
+    level=p.character.fields["level"]
+    wallet=p.character.fields["gold"]
     if any(not isinstance(k,InventorySlot) or not isinstance(v,InventoryItem) or v.slot!=k
            or not 0<=k.value<15 or not isinstance(v.template_id,ItemTemplateId)
            or type(v.template_id.value) is not int for k,v in p.inventory.items()):return None
@@ -161,7 +182,7 @@ def quote(pack,key,session,visible):
     if status=="accepted":
         if invalid_item:status="invalid_item"
         elif (item is not None and carried is None) or (pet is not None and pet_slot is None):status="missing_requirement"
-        elif wallet+gold>1000000:status="wallet_cap"
+        elif wallet+gold>COURIER_WALLET_CAP:status="wallet_cap"
         else:status="ready"
     return CourierQuote(tuple(key),n,flag,revision(session),status,item,pet,carried,pet_slot,gold,exp)
 

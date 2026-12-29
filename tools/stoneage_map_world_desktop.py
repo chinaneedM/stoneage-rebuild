@@ -1074,7 +1074,7 @@ class MapWorldDesktop:
     def _open_original_warp(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
         if getattr(self.npc_visuals,"quest_runtime_enabled",False) and key in getattr(self.npc_visuals,"quest_grants",{}):
-            from tools.stoneage_quest_courier_grant import quote,receive,describe
+            from tools.stoneage_quest_courier_grant import quote,receive,describe,destination_label
             previous=self.session;q=quote(self.npc_visuals,key,previous,self.npc_visible_keys)
             if q is None:return
             if q.status!="available":
@@ -1086,7 +1086,7 @@ class MapWorldDesktop:
                 self.status.set(self._position_label()+" | 领取未完成："+str(exc));return
             if updated is not previous:
                 self.session=updated;self.dirty=True;self.summary.set(session_summary(updated))
-                self.status.set(self._position_label()+" | 已领取任务物品（尚未存档）")
+                self.status.set(self._position_label()+" | 已领取，"+destination_label(q)+"（尚未存档）")
             self.canvas.focus_set();return
         from tools.stoneage_character_npc_text_reference import can_read
         from tools.stoneage_character_npc_warp_reference import show_warp
@@ -1316,11 +1316,11 @@ class MapWorldDesktop:
             messagebox.showinfo("新人委托 · 原始条件参考",reference_text(row),parent=self.root)
             self.canvas.focus_set()
             return
-        from tools.stoneage_quest_courier_runtime import quote,accept,submit,describe
+        from tools.stoneage_quest_courier_runtime import quote,accept,submit,describe,actor_refusal
         previous=self.session
         q=quote(self.npc_visuals,key,previous,self.npc_visible_keys)
         if q is None:
-            messagebox.showinfo("新人委托 · 单机参考","当前角色条件不满足或资料未确认。30级及已转生状态不开放。",parent=self.root)
+            messagebox.showinfo("新人委托 · 单机参考",actor_refusal(previous) or "委托或背包资料未能核实，进度没有改变。",parent=self.root)
             self.canvas.focus_set()
             return
         if q.status not in ("available","ready"):
@@ -1501,24 +1501,41 @@ class MapWorldDesktop:
         self.canvas.focus_set()
 
     def save(self):
-        if not self.ready or self.session is None:
+        # A modal Tk question runs a nested event loop. Its answer belongs
+        # only to this session, intended snapshot and on-disk revision.
+        if not self.ready or self.session is None or getattr(self, "_saving", False):
             return
+        self._saving = True
+        session, facade, revision = self.session, self.facade, self.revision
         try:
-            current = self.facade.save_revision(SAVE_KEY)
-            if self.revision is None and current is not None:
+            expected = facade.pending_save_revision(session)
+            current = facade.save_revision(SAVE_KEY)
+            if revision is None and current is not None:
                 if not messagebox.askyesno("已有新版存档", "覆盖已有的新版进度？旧地图档会保留。",
                                           default="no", parent=self.root):
                     return
-                if self.facade.save_revision(SAVE_KEY) != current:
+                if (not self.ready or self.session is not session or self.facade is not facade
+                        or self.revision != revision or facade.pending_save_revision(session) != expected):
+                    raise ValueError("确认期间游戏进度已变化，请重新确认存档")
+                if facade.save_revision(SAVE_KEY) != current:
                     raise ValueError("确认期间存档已更改，请先核对进度")
-            elif current != self.revision:
+            elif current != revision:
                 raise ValueError("存档已在别处更改，请先核对进度")
-            self.facade.save_game(SAVE_KEY, self.session)
-            self.revision = self.facade.save_revision(SAVE_KEY)
+            facade.save_game(SAVE_KEY, session)
+            # Identical saves can have identical revisions. Compare against
+            # the intended payload, never merely against the previous file.
+            if facade.save_revision(SAVE_KEY) != expected:
+                raise ValueError("写入后读回的内容与待保存进度不一致，请先核对存档")
+            if not self.ready or self.session is not session or self.facade is not facade:
+                raise ValueError("存档期间已切换进度，请核对存档")
+            self.revision = expected
             self.dirty = False
             self.status.set(self._position_label()+" | 已存档")
         except Exception as exc:
-            self.status.set(self._position_label()+" | 存档失败："+str(exc))
+            label = self._position_label()+" | " if self.session is not None else ""
+            self.status.set(label+"存档失败："+str(exc))
+        finally:
+            self._saving = False
 
     def move(self,key):
         if not self.ready or self.session is None or key not in DIRECTIONS:return

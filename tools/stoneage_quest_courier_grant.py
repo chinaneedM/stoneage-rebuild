@@ -10,7 +10,7 @@ from dataclasses import dataclass,replace
 from hashlib import sha1,sha256
 import json
 from pathlib import Path
-from tools.stoneage_quest_courier_runtime import revision,clone_transaction_state,delivery_progress
+from tools.stoneage_quest_courier_runtime import revision,clone_transaction_state,delivery_progress,COURIER_WALLET_CAP,_unit_item
 from tools.stoneage_singleplayer_domain import InventorySlot,InventoryItem,ItemTemplateId
 from tools.stoneage_local_runtime_core import encode_local_runtime_session
 
@@ -104,6 +104,26 @@ class GrantQuote:
     item_view_json:str|None
     recipient_flag:str
     wallet_shortfall:int|None
+    destination:tuple
+    held_item:int|None
+    wallet_above_cap:bool
+
+
+def _recipient(pack, item):
+    matches=[(key,dest,stage) for key,dest in getattr(pack,"quest_references",{}).items()
+             for stage in dest["stages"] if stage["talkevent"]==4
+             and stage["source_level_literal_range"]==[1,9]
+             and stage.get("source_required_ITEM")==item]
+    if len(matches)!=1:return None
+    key,dest,stage=matches[0]
+    if dest.get("key")!=key or any(type(dest.get(k)) is not int for k in ("floor","x","y")):
+        return None
+    return dest,stage
+
+
+def destination_label(q):
+    floor,x,y=q.destination
+    return f"收件人位于地图 {floor}（{x}, {y}）"
 
 def quote(pack,key,session,visible):
     key=tuple(key);row=getattr(pack,"quest_grants",{}).get(key)
@@ -128,23 +148,35 @@ def quote(pack,key,session,visible):
     # The local receiver pays once per script/stage. An already settled
     # parcel would occupy the exclusive courier slot with no way to submit.
     # Join only the bound first stage by item, never by placement order.
-    matches=[(dest,stage) for dest in getattr(pack,"quest_references",{}).values()
-             for stage in dest["stages"] if stage["talkevent"]==4
-             and stage["source_level_literal_range"]==[1,9]
-             and stage.get("source_required_ITEM")==row["item"]]
-    if len(matches)!=1:return None
-    dest,stage=matches[0]
+    match=_recipient(pack,row["item"])
+    if match is None:return None
+    dest,stage=match
+    held=[v for v in s.inventory.values() if v.template_id.value in IDS]
+    held_item=None
+    if len(held)==1 and _unit_item(pack,4,held[0].template_id.value,held[0]):
+        held_item=held[0].template_id.value
+    # A different issuer must never direct a player to the wrong recipient.
+    # With ambiguous legacy inventory, show no destination.
+    if held_item is not None and held_item!=row["item"]:
+        match=_recipient(pack,held_item)
+        if match is not None:
+            dest,stage=match
+        else:
+            held_item=None
+    destination=(dest["floor"],dest["x"],dest["y"])
     flag,progress=delivery_progress(dest,stage["talkevent"],session.world_flags)
+    if progress in ("completed","invalid_flags"):held_item=None
     wallet=f.get("gold")
-    shortfall=(max(0,wallet+stage["AddGold_literal"]-1000000)
-               if type(wallet) is int and 0<=wallet<=1000000 else None)
+    shortfall=(max(0,wallet+stage["AddGold_literal"]-COURIER_WALLET_CAP)
+               if type(wallet) is int and 0<=wallet<=COURIER_WALLET_CAP else None)
     if view is None:status="held_init"
     elif not 1<=lv<=9 or trans!=0:status="level_or_trans"
-    elif any(v.template_id.value in IDS for v in s.inventory.values()):status="already_holds_item"
+    elif held:status="already_holds_item"
     elif progress in ("completed","invalid_flags"):status=progress
     elif slot is None:status="full"
     else:status="available"
-    return GrantQuote(key,row["item"],slot,status,revision(session),snapshot,flag,shortfall)
+    return GrantQuote(key,row["item"],slot,status,revision(session),snapshot,flag,shortfall,
+                      destination,held_item,type(wallet) is int and wallet>COURIER_WALLET_CAP)
 
 def receive(pack,key,session,visible,*,confirmed,expected):
     q=quote(pack,key,session,visible)
@@ -168,9 +200,17 @@ def describe(pack,q):
               "completed":"本线路已交付，单机模式不再发放","invalid_flags":"收件记录异常，暂停发放"}
     text=f"{name} · {statuses[q.status]}"
     if q.status=="available":
-        text+="\n单机模式每条线路只交付一次。领取一件，不扣石币。"
-        if q.wallet_shortfall is None:
-            text+="\n当前石币余额异常，暂时无法交付。"
+        text+="\n每条线路只交付一次。领取一件，不扣石币。"
+    if q.status=="already_holds_item":
+        if q.held_item is None:
+            return "背包已有委托物品，无法确认唯一且未完成的收件地点。已保留物品，请核对背包及交付记录。"
+        text=f"已持有委托物品 {q.held_item}，无需再次领取。"
+    if q.status=="available" or (q.status=="already_holds_item" and q.held_item is not None):
+        text+="\n"+destination_label(q)+"，请在相邻一格交谈。\n这里只标明收件位置，通行路线尚未验证。"
+        if q.wallet_above_cap:
+            text+="\n石币余额已超过委托上限，暂时无法交付。"
+        elif q.wallet_shortfall is None:
+            text+="\n无法核实石币余额，暂时无法交付。"
         elif q.wallet_shortfall:
-            text+=f"\n按目前余额，交付前还需腾出 {q.wallet_shortfall} 石币的空间。"
+            text+=f"\n交付前还需腾出 {q.wallet_shortfall} 石币的空间。"
     return text
