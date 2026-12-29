@@ -9,17 +9,17 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 import re
-import struct
 
 from tools import stoneage_item05_shop_stock as shop
 from tools import stoneage_quest_request_collection_sources as stock
 from tools import stoneage_quest_request_flag_encounters as tables
 from tools import stoneage_quest_request_quiz_walk as route
 from tools import stoneage_quiz_item_source as compiled
+from tools import stoneage_quest_quiz_entry_threshold as accepted
 from tools.stoneage_quest_exchange_audit import NPC,read,require,indexed
 from tools.stoneage_quest_exchange_inputs import checked,EXPECTED
 from tools.stoneage_quest_exchange_sites import _load
-from tools.stoneage_quest_exchange_probe import EXE_EXPECTED_SHA,PERSON,RAM,SIZE,Probe,digest,symbols
+from tools.stoneage_quest_exchange_probe import EXE_EXPECTED_SHA,PERSON,digest,symbols
 from tools.stoneage_quiz_usage_probe import merge_file,field
 
 SOURCE="STONEAGE-QUEST-STORY-MODULE-03-QUIZ-TIMEMAN-ORIGINAL-SOURCE-R1.json"
@@ -30,9 +30,6 @@ WARP="_NPC_QuizWarpBorderLine"
 TICKET=2752
 MEMBER=2753
 TOKEN=re.compile(rb"(?<![0-9])2752(?![0-9])")
-PARSERS=frozenset(("_getStringFromIndexWithDelim_body","_getStringFromIndexWithDelim","_strcpysafe"))
-STUBS=frozenset(("___chkstk","_memset","_strlen","_strcpy","_strstr","_strchr","_strcmp","_atoi"))
-INVENTORY=frozenset(("__CHAR_getItemIndex","__ITEM_CHECKINDEX","__ITEM_getInt"))
 
 
 def pairs(raw):
@@ -65,61 +62,12 @@ def inventory_controls(item):
             ("equipment_zero",{0:item},None),("equipment_four",{4:item},None))
 
 
-class _Probe(Probe):
-    def __init__(self,raw,functions):
-        by={f["symbol"]:f for f in functions}
-        require(by[ENTRY]["va"]==compiled.SYMBOLS[ENTRY]
-                and by[BORDER]["va"]==compiled.SYMBOLS[BORDER],"different original helper entry")
-        self.native_functions=({ENTRY,BORDER,WARP}|PARSERS)&set(by)
-        require({ENTRY,BORDER}<=self.native_functions,"missing original quiz helper")
-        self.fingerprints={k:digest(by[k]["instructions"]) for k in sorted(self.native_functions)}
-        super().__init__(raw,functions)
-        from unicorn import UC_HOOK_MEM_WRITE
-        self.cpu.hook_add(UC_HOOK_MEM_WRITE,self._scratch_only)
-
-    def _scratch_only(self,cpu,access,address,size,value,user):
-        require(RAM<=address and address+size<=RAM+SIZE,"quiz helper wrote outside scratch")
-
-    def visit(self,cpu,pc,size,user):
-        name=self.names.get(pc)
-        if pc not in self.allowed:
-            require(name in STUBS|INVENTORY,"unsupported read-only quiz helper")
-            if name in INVENTORY:
-                ret,a,b,c,d,e,f=struct.unpack("<7I",cpu.mem_read(cpu.reg_read(self.sp),28))
-                require(self.active_entry==ENTRY and ret in self.allowed,"unexpected inventory call")
-                if name=="__CHAR_getItemIndex":
-                    require(c==PERSON and 0<=d<20,"unexpected quiz slot read")
-                    self.slot_reads.append(d)
-                elif name=="__ITEM_getInt":
-                    require(c in self.items and d==0,"unexpected quiz item field")
-                    self.item_reads.append(c-1000)
-        self.last=name if name in self.native_functions|STUBS|INVENTORY else "unreviewed"
-        super().visit(cpu,pc,size,user)
-
-    def measure(self,entry,operand,bag,first):
-        require(entry in (ENTRY,BORDER,WARP) and entry in self.native_functions
-                and len(operand)<4096 and b"\0" not in operand,"unreviewed quiz helper input")
-        self.reset(b"",{slot:(item,0) for slot,item in bag.items()})
-        self.active_entry=entry
-        self.last=entry
-        self.slot_reads,self.item_reads=[],[]
-        self.write(RAM+1024,operand+b"\0")
-        result=None
-        from unicorn import UcError
-        try:
-            self.invoke(entry,first&0xffffffff,RAM+1024)
-            require(self.boundary=="return","incomplete quiz helper")
-            value=self.cpu.reg_read(self.ax)
-            result=value if value<0x80000000 else value-0x100000000
-            status="returned"
-        except (ValueError,UcError) as exc:
-            name=self.names.get(self.cpu.reg_read(self.ip))
-            status="unmeasured:"+(name if name and re.fullmatch(r"[A-Za-z0-9_@$?.]+",name) else self.last)
-        require(self.slots=={i:1000+i for i in bag}
-                and self.items=={1000+i:(v,0) for i,v in bag.items()}
-                and not self.removed and not self.requested and not self.added and not self.work,
-                "read-only helper modified synthetic actor")
-        return dict(status=status,result=result,slots=self.slot_reads,item_reads=self.item_reads)
+def _read(probe,entry,operand,bag,first):
+    # Reuse the independently accepted #1518 native runner and its exact
+    # whitelist instead of creating a second emulation of the same helpers.
+    row=probe.measure(entry,first,operand,bag)
+    return dict(status=row["status"],result=row["result"],
+                slots=row["slot_reads"],item_reads=row["item_reads"])
 
 
 def sources(root):
@@ -216,13 +164,15 @@ def ticket_references(root,pins):
 
 
 def measure(raw,functions,configs):
-    probe=_Probe(raw,functions)
+    probe=accepted._Quiz(raw,functions)
+    fingerprints={f['symbol']:digest(f['instructions']) for f in functions if f['symbol'] in probe.native_functions}
+    require(set(fingerprints)==probe.native_functions,"different accepted helper scope")
     rows=[]
     for item in (TICKET,MEMBER):
         for label,bag,want in inventory_controls(item):
             data=f"{item}*1".encode()
-            a=probe.measure(ENTRY,data,bag,PERSON)
-            require(a==probe.measure(ENTRY,data,bag,PERSON),"nondeterministic entry predicate")
+            a=_read(probe,ENTRY,data,bag,PERSON)
+            require(a==_read(probe,ENTRY,data,bag,PERSON),"nondeterministic entry predicate")
             rows.append(dict(item=item,case=label,bag=sorted([k,v] for k,v in bag.items()),
                              expected=want,**a))
     scores=[]
@@ -237,8 +187,8 @@ def measure(raw,functions,configs):
             values=pairs(operand)
             sampled=[]
             for score in score_controls(values):
-                a=probe.measure(entry,operand,{},score)
-                require(a==probe.measure(entry,operand,{},score),"nondeterministic threshold")
+                a=_read(probe,entry,operand,{},score)
+                require(a==_read(probe,entry,operand,{},score),"nondeterministic threshold")
                 sampled.append(dict(score=score,expected=expected(score,values),**a))
             scores.append(dict(path=path,kind=key,thresholds=[t for t,_ in values],
                                source_operand_sha256=sha256(operand).hexdigest(),rows=sampled))
@@ -248,7 +198,7 @@ def measure(raw,functions,configs):
                  and set(x["item_reads"])<={slot for slot,_ in x["bag"]} for x in rows)
     threshold_ok=all(x["rows"] and all(z["status"]=="returned" and z["result"]==z["expected"]
                                       and not z["slots"] and not z["item_reads"] for z in x["rows"]) for x in scores)
-    return dict(entry_cases=rows,threshold_cases=scores,fingerprints=probe.fingerprints,
+    return dict(entry_cases=rows,threshold_cases=scores,fingerprints=fingerprints,
                 summary=dict(entry_cases=len(rows),entry_all_returned=entry_ok,
                              equipment_only=[dict(item=x["item"],case=x["case"],result=x["result"])
                                              for x in rows if x["expected"] is None],
