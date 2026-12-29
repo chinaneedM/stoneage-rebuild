@@ -15,3 +15,9 @@
 领取、接取、提交和交换后同步更新已打开的角色状况栏。55 条交换联合测试在原验证前逐条尝试不符合当前范围的余额，要求无关键词输入、无交易确认、无存档改写，并在正常交换后核对状况栏。四村检查在正常提交后同样核对背包。未扩大原有 14 段 12 站的范围。
 
 本地 101 项相关测试通过。迁移窗口只在已复制扩展且新目录有组合任务启动命令时提示安装完整 NPC 和下一条启动命令，始终保留旧存档。仍须核实 Windows 冻结程序、两套桌面和原件联合检查。真实出生钱包、自然路线、完整资源安装后的玩家实机体验继续分别记录。
+
+## 合入核验
+
+[#1487](https://github.com/chinaneedM/stoneage-rebuild/pull/1487) 候选 `99726b341a2a469f09be9b7efeafff7b5298512c` 的 19 项工作流通过，与主线 `ab8f42cbc268ae11d164c5c222d610e46db92bc4` 同树 `91cab3546f57af735cbe2c888537136e1dc8df64`。[Linux 和 Windows 桌面](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52447096886)已在真实 Tk 窗口验证合成按键 F6、新建、存读与图层失败恢复。[四村原件](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52447096600)以及 [Linux](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52447096597) 和 [Windows](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52447096580) 交换联合核对通过，55 次额外的测试余额拒绝、原有 55 次结算和 28 次跨站读回保持分列。
+
+[Windows 产物 18112728584](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52447096580/artifacts/18112728584) 回下载 101318464 字节，1274 项逐项复核。ZIP SHA-256 为 `16baa9d3578f9bf11dd79a5b8da7c77db7bd2aeb56eb959d75a6f2a8c142df10`，程序为 `f75406e5df9de5f4e89c65242b3b7c02d86458689e11d7f11aef4717109c1c8e`，清单为 `f1a58ec35c508fb9b580149466f448219d13661f358d71b624e3a39a11b453c6`。便携包不含私人原件或玩家存档。
