@@ -202,9 +202,16 @@ def verify_grant_delivery(app,facade,pack):
         require(grant_quote(pack,key,reached,app.npc_visible_keys).status=="available","new character grant available")
         click(key,True,False);require(app.session is reached and not app.dirty,"grant cancel")
         click(key,True);issued=app.session
+        expected_destination=f"地图 {recipient['floor']}（{recipient['x']}, {recipient['y']}）"
+        require(expected_destination in app.status.get(),"missing actual recipient location")
+
         require(issued is not reached and app.dirty and len(issued.player_state.inventory)==len(reached.player_state.inventory)+1 and issued.player_state.character==reached.player_state.character,"actual grant transaction")
         require(grant_quote(pack,key,issued,app.npc_visible_keys).status=="already_holds_item","repeat issue refusal")
         app.save();require(not app.dirty and facade.continue_game(SAVE_KEY)==issued,"grant file roundtrip")
+        with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as info:
+            app._open_original_warp(key)
+            require(info.call_count==1 and expected_destination in info.call_args.args[1]
+                    and app.session is issued and not app.dirty,"missing saved parcel location")
         arrived,moves,delivery_reason=travel(issued,recipient)
         if arrived is None:
             arrived=replace(issued,player_position=MapPosition(recipient["floor"],recipient["x"]+1,recipient["y"]))
@@ -225,6 +232,13 @@ def verify_grant_delivery(app,facade,pack):
         # granted item/accepted flag intact; the prior 12 stage fixture
         # acceptance still covers settlement with a valid wallet.
         if before is None and not diagnostic["gold_within_cap"]:
+            old_revision=facade.save_revision(SAVE_KEY)
+            with patch("tools.stoneage_map_world_desktop.messagebox.showinfo") as info, \
+                    patch("tools.stoneage_map_world_desktop.messagebox.askyesno") as ask:
+                app._open_quest_courier_reference(recipient_key)
+            require(info.call_count==1 and not ask.called and "石币" in info.call_args.args[1]
+                    and "级" not in info.call_args.args[1] and app.session is arrived and not app.dirty
+                    and facade.save_revision(SAVE_KEY)==old_revision,"wallet refusal notice or state drift")
             reports.append(dict(**diagnostic,grant_completed=True,delivery_completed=False,actual_full_walk=False,
                                 birth_steps=steps,delivery_steps=moves,settlement_boundary="SOURCE_WALLET_OUTSIDE_LOCAL_CAP",save_roundtrips=1))
             continue
@@ -289,18 +303,21 @@ def verify_grant_delivery_fixture(app,facade,pack):
         state=replace(birth.player_state,character=PlayerState({**birth.player_state.character.fields,"gold":100}))
         fixture=replace(birth,player_state=state)
         require(not any(v.template_id.value in IDS for v in fixture.player_state.inventory.values()),"fixture starts without courier items")
-        check_issue_dialog(key,row,birth,"available","余额异常")
+        check_issue_dialog(key,row,birth,"available","石币余额已超过委托上限")
         full=replace(state,character=PlayerState({**state.character.fields,"gold":1000000}))
         check_issue_dialog(key,row,replace(fixture,player_state=full),"available","腾出 1000 石币")
         focus(key,row,fixture);before=app.session
         require(app.canvas.find_withtag(warp_tag(key)) and grant_quote(pack,key,before,app.npc_visible_keys).status=="available","fixture source grant")
+        recipient_key,recipient=next((k,v) for k,v in pack.quest_references.items() if v["stages"][0]["source_required_ITEM"]==row["item"])
         click(key,True);issued=app.session
+        expected_destination=f"地图 {recipient['floor']}（{recipient['x']}, {recipient['y']}）"
+        require(expected_destination in app.status.get(),"missing actual recipient location")
+
         require(issued is not before and app.dirty,"fixture grant completed")
         item_slots=[k for k,v in issued.player_state.inventory.items() if v.template_id.value==row["item"]]
         require(len(item_slots)==1,"actual issued item identity")
         app.save();require(not app.dirty,"fixture grant save")
         reloaded=facade.continue_game(SAVE_KEY);require(reloaded==issued,"fixture grant reload")
-        recipient_key,recipient=next((k,v) for k,v in pack.quest_references.items() if v["stages"][0]["source_required_ITEM"]==row["item"])
         focus(recipient_key,recipient,reloaded);arrived=app.session
         require(quote(pack,recipient_key,arrived,app.npc_visible_keys).status=="available","fixture delivery available")
         click(recipient_key);accepted=app.session

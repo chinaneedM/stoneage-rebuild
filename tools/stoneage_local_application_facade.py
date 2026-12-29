@@ -17,6 +17,11 @@ from tools.stoneage_local_runtime_core import (
     LocalRuntimeSessionState,
     MaterializedWorldRegion,
 )
+from tools.stoneage_local_runtime_save import (
+    LocalRuntimeSaveSnapshot,
+    build_local_runtime_occupancy_delta,
+    encode_local_runtime_save,
+)
 from tools.stoneage_local_runtime_session_coordinator import (
     LocalRuntimeInteraction,
     LocalRuntimeSessionCoordinator,
@@ -100,6 +105,19 @@ class LocalApplicationFacade:
         """Identify an existing save without switching the live session."""
         text = self.coordinator.persistence.load(str(save_key))
         return None if text is None else sha256(text.encode("utf-8")).hexdigest()
+
+    def pending_save_revision(self, session: LocalRuntimeSessionState) -> str:
+        """Fingerprint the intended R2 bytes without writing or loading a game.
+
+        Session-only checks miss changes to live occupancy. Use the same
+        baseline and canonical encoding as the coordinator's actual save.
+        """
+        occupancy = build_local_runtime_occupancy_delta(
+            registry=self.coordinator.occupancy_registry,
+            initial_occupancy=getattr(self.coordinator.stack, "npc_initial_occupancy", None),
+        )
+        payload = encode_local_runtime_save(LocalRuntimeSaveSnapshot(session, occupancy))
+        return sha256(payload.encode("utf-8")).hexdigest()
 
     @contextmanager
     def switching_game(self) -> Iterator[None]:

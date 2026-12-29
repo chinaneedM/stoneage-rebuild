@@ -115,6 +115,16 @@ class QuestDelivery(unittest.TestCase):
                 self.rejected()
                 path.write_text(json.dumps(expected[name]), encoding="utf-8")
 
+    def test_only_exact_numeric_handoff_report_can_be_released(self):
+        from tools.stoneage_map_world_portable_quest_joint_ci import checked_handoffs
+        proof = package._receipts()["quest-private-joint-frozen-receipt.json"]["exchange_handoff_fixtures"]
+        line = json.dumps({"exchange_handoff_fixtures":proof}, sort_keys=True).encode()
+        self.assertEqual(checked_handoffs(b"ignored\r\n"+line+b"\r\n"), proof)
+        for bad in (b"", line+b"\n"+line, line.replace(b"28", b"27"), line.replace(b"0", b"false"),
+                    line[:-1]+b', "unexpected": 1}'):
+            with self.assertRaises(ValueError):
+                checked_handoffs(bad)
+
     def test_each_archive_rechecked_after_copy(self):
         self.stage()
         for name in package.ARCHIVES:

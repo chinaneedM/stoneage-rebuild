@@ -126,6 +126,58 @@ class CourierRoundtripTests(unittest.TestCase):
                 self.assertEqual(lab.offer(self.pack, dest, accepted).status, "wallet_cap" if missing else "ready")
                 self.assertEqual(accepted.player_state.character.fields["gold"], gold)
 
+    def test_receiver_coordinates_survive_reload_and_another_issuer(self):
+        destinations = {2622:(2011,16,16), 2623:(1011,14,20), 2624:(4011,19,16), 2625:(3011,16,16)}
+        for issuer, dest in self.pairs:
+            fresh = lab.start(issuer, 1, 1, 999600)
+            q = lab.offer(self.pack, issuer, fresh)
+            where = destinations[issuer["item"]]
+            self.assertEqual(q.destination, where)
+            message = f"地图 {where[0]}（{where[1]}, {where[2]}）"
+            self.assertIn(message, grant.describe(self.pack, q))
+            with patch.dict(dest, x=dest["x"] + 1):
+                self.assertIn(message, grant.describe(self.pack, q))
+                lab.attempt(grant.receive, self.pack, fresh, q, "stale_or_unavailable")
+            held = lab.decode(lab.encode(lab.attempt(grant.receive, self.pack, fresh, q, "received")))
+            for other, _ in self.pairs:
+                moved = lab.near(held, other)
+                refusal = lab.offer(self.pack, other, moved)
+                self.assertEqual(refusal.status, "already_holds_item")
+                self.assertEqual(refusal.held_item, issuer["item"])
+                text = grant.describe(self.pack, refusal)
+                self.assertIn(message, text)
+                self.assertIn("600 石币", text)
+                self.assertNotIn("999600", text)
+            item = held.player_state.inventory[InventorySlot(0)]
+            held.player_state.inventory[InventorySlot(2)] = replace(item, slot=InventorySlot(2))
+            self.assertNotIn("地图", grant.describe(self.pack, lab.offer(self.pack, issuer, held)))
+            del held.player_state.inventory[InventorySlot(2)]
+            held.player_state.inventory[InventorySlot(0)] = replace(item, view=dict(item.view, quantity=2))
+            self.assertNotIn("地图", grant.describe(self.pack, lab.offer(self.pack, issuer, held)))
+
+    def test_over_limit_has_specific_read_only_message(self):
+        for issuer, dest in self.pairs:
+            s = lab.start(issuer, 1, 1, 1000001)
+            before = lab.encode(s)
+            q = lab.offer(self.pack, issuer, s)
+            self.assertTrue(q.wallet_above_cap)
+            self.assertIn("超过委托上限", grant.describe(self.pack, q))
+            arrived = lab.near(s, dest)
+            self.assertIsNone(lab.offer(self.pack, dest, arrived))
+            text = runtime.actor_refusal(arrived)
+            self.assertIn("石币", text)
+            self.assertNotIn("1000001", text)
+            self.assertNotIn("级", text)
+            self.assertEqual(before, lab.encode(s))
+            for changes, reason in (({"gold":None}, "核实石币"), ({"level":30}, "级"),
+                                    ({"transmigrations":1}, "转生"), ({"dead":True}, "存活"),
+                                    ({"battle_mode":1}, "战斗")):
+                character = arrived.player_state.character
+                altered = replace(character, fields={**character.fields, **changes})
+                test = replace(arrived, player_state=replace(arrived.player_state, character=altered))
+                self.assertIn(reason, runtime.actor_refusal(test))
+                self.assertIsNone(lab.offer(self.pack, dest, test))
+
     def test_over_cap_and_old_extra_parcel_stay_intact(self):
         for issuer, dest in self.pairs:
             for gold in (999001, 999999, 1000000):
