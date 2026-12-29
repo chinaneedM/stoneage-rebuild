@@ -50,6 +50,7 @@ def compare(rows):
     for row, (_, bag, want) in zip(rows, expected, strict=True):
         require(row["result"] == want and row["items"] == [[k,v] for k,v in sorted(bag.items())]
                 and row["fields"] == ["free"] and PASS in row["visited"]
+                and row["work"] == [[PERSON,96,want]]
                 and row["slots"] and all(5 <= s <= 19 for s in row["slots"])
                 and all(s in bag and 5 <= s <= 19 for s in row["item_reads"]),
                 "different original FREE result or read scope")
@@ -139,6 +140,14 @@ def replay(raw, funcs, script):
         elif name == "_strcpy":
             copy(a,string(b),1024)
             result=a
+        elif name == "__CHAR_setWorkInt":
+            # Previous exact PC 10202 selector observations established
+            # the FREE result field 96 on the synthetic player. No other
+            # work fields or any live mutation are admitted here.
+            require(c==PERSON and d==96 and e in (0,1) and not state["work"],
+                    "unexpected FREE result work write")
+            state["work"].append([c,d,e])
+            result=1
         elif name == "__CHAR_getItemIndex":
             require(c==PERSON and 0<=d<20, "unexpected synthetic actor or slot")
             state["slots"].append(d)
@@ -169,7 +178,7 @@ def replay(raw, funcs, script):
                           (UC_X86_REG_EBP,FRAME),(UC_X86_REG_ESP,STACK)):
             cpu.reg_write(reg,value)
         state.clear()
-        state.update(bag=bag,fields=[],visited=[],slots=[],item_reads=[])
+        state.update(bag=bag,fields=[],visited=[],slots=[],item_reads=[],work=[])
         cpu.emu_start(START,0,count=100000)
         require(state.get("result") in (0,1), "original FREE did not return")
         return dict(case=label,items=[[k,v] for k,v in sorted(bag.items())],

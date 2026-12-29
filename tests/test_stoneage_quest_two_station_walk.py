@@ -457,7 +457,7 @@ class SeventeenMaterialPredicateTests(unittest.TestCase):
         self.assertEqual(dict((k,v) for k,_,v in cases)["missing_in_equipped"],0)
         self.assertEqual(dict((k,v) for k,_,v in cases)["reversed_tail"],1)
         rows=[dict(case=k,items=[[s,i] for s,i in sorted(bag.items())],
-                   result=want,fields=["free"],visited=[p.PASS],slots=[5],
+                   result=want,fields=["free"],visited=[p.PASS],slots=[5],work=[[p.PERSON,96,want]],
                    item_reads=[5]) for k,bag,want in cases]
         self.assertEqual(p.compare(rows)["passed"],3)
         rows[0]["result"]=1
