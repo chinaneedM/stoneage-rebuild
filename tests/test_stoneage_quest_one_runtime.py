@@ -653,3 +653,108 @@ class CarriedChainRuntimeTests(unittest.TestCase):
             if phase<7:
                 state=self.chain.transition(self.binding,self.at(state,phase),phase)
         self.assertIsNone(journal.entry(self.pack,replace(state,world_flags=state.world_flags|{"foreign"})))
+
+
+    def _seventeen_fixture(self):
+        from tools import stoneage_quest_seventeen_runtime as e
+        site,row,blocks,gate,_,_=e.stations()
+        person=self.reg.register_character(object_id="seventeen-person",position=MapPosition(*e.SITE[:3]),
+                                           overable=False,provenance="synthetic")
+        gate_actor=self.reg.register_character(object_id="seventeen-gate",position=MapPosition(*e.GATE_POINT),
+                                               overable=False,provenance="synthetic")
+        self.pack.live_gate.additions[e.KEY]=person
+        self.pack.live_gate.additions[e.GATE]=gate_actor
+        ref=self.pack.exchanges[e.KEY]=dict(key=e.KEY,role="ExChangeMan",indexed=True,graphic=site.graphic,
+                floor=site.floor,x=site.x,y=site.y,
+                sections=[dict(number=b["script_block_ordinal"]+1,branch=b["raw_type"],
+                               source_line=b["source_type_line"]) for b in blocks])
+        if not hasattr(self.pack,"warps"):
+            self.pack.warps={}
+        w=self.pack.warps[e.GATE]=dict(key=e.GATE,role="WarpMan",indexed=False,graphic=gate.graphic,
+                floor=gate.floor,x=gate.x,y=gate.y,sections=[],name="fixture")
+        self.facade.coordinator.topology.active_warp_at=lambda _:None
+        _,image,kind,level,pin=e.ITEM_PIN
+        view=MappingProxyType(dict(name="fixture2505",image_alias=image,raw_type=kind,raw_level=level,source_row_sha256=pin))
+        contact=e.Contact(site,e.exchange._row_signature(ref,site),person,("fixture-request17","fixture-thanks17"))
+        self.rt.seventeen=e.Binding(self.binding,MappingProxyType({0:contact}),view,gate,gate_actor,e.gate_signature(w,gate))
+        self.show17=self.enterContext(patch.object(dialog,"show_seventeen"))
+        return e
+
+    def test_seventeen_exact_live_predecessor_decline_and_held_gate(self):
+        from tools import stoneage_quest_chain_journal as journal
+        from tools.stoneage_quest_journal_desktop import chain_lines
+        from tools.stoneage_singleplayer_domain import InventoryItem
+        e=self._seventeen_fixture()
+        for home in (3,4):
+            state=self.origin(home)
+            for index in range(7):
+                state=self.chain.transition(self.binding,self.at(state,index),index)
+            state=replace(state,player_position=MapPosition(*e.STAND))
+            self.app.session=state
+            self.app.ready,self.app.dirty,self.app.pose_key=True,False,"e"
+            self.app.npc_visible_keys={e.KEY}
+            self.assertEqual(e.stage(self.rt.seventeen,state),"ready")
+            before=encode(state)
+            self.app._open_original_exchange(e.KEY)
+            cb=self.show17.call_args.kwargs["confirm"]
+            self.ask.return_value=False
+            cb()
+            self.assertIs(self.app.session,state)
+            self.ask.return_value=True
+            self.app._open_original_exchange(e.KEY)
+            cb=self.show17.call_args.kwargs["confirm"]
+            self.rt.clear()
+            cb()
+            self.assertIs(self.app.session,state)
+            self.app._open_original_exchange(e.KEY)
+            cb=self.show17.call_args.kwargs["confirm"]
+            cb()
+            result=self.app.session
+            self.assertEqual(e.stage(self.rt.seventeen,result),"active")
+            self.assertEqual(e.base_snapshot(self.rt.seventeen,result),state)
+            self.assertEqual(encode(state),before)
+            cb()
+            self.assertIs(self.app.session,result)
+            self.facade.save_game(f"event17-{home}",result)
+            loaded=self.facade.continue_game(f"event17-{home}")
+            self.assertEqual(encode(loaded),encode(result))
+            self.app.session=loaded
+            self.app.dirty=False
+            self.app._open_original_exchange(e.KEY)
+            self.assertIsNone(self.show17.call_args.kwargs["confirm"])
+            self.assertIsNone(e.request(self.rt.seventeen,loaded))
+            row=journal.entry(self.pack,loaded)
+            self.assertEqual((row.phase,row.followup),(7,"active"))
+            self.assertIn("缺少2457、2458、2459","\n".join(line for line,_ in chain_lines(row)))
+            self.app.session=replace(loaded,player_position=MapPosition(*e.GATE_STAND))
+            self.app.npc_visible_keys={e.GATE}
+            held=self.app.session
+            self.app._open_original_warp(e.GATE)
+            self.assertIsNone(self.show17.call_args.kwargs["confirm"])
+            self.assertIs(self.app.session,held)
+            self.assertFalse(self.app.dirty)
+            # Supplied fixture IDs cannot create a pass.
+            bag=dict(held.player_state.inventory)
+            for i,n in enumerate(e.MATERIALS,5):
+                key=InventorySlot(i)
+                bag[key]=InventoryItem(key,ItemTemplateId(n),{"fixture":True})
+            malformed=replace(held,player_state=replace(held.player_state,inventory=bag))
+            self.assertIsNone(e.stage(self.rt.seventeen,malformed))
+            self.app.session=malformed
+            self.app._open_original_warp(e.GATE)
+            self.assertIsNone(self.show17.call_args.kwargs["confirm"])
+            self.assertIn("尚未验收",self.show17.call_args.args[1].body)
+            self.assertIs(self.app.session,malformed)
+            self.pack.warps[e.GATE]["level_route"]={"unexpected":True}
+            self.show17.reset_mock()
+            self.app._open_original_warp(e.GATE)
+            self.show17.assert_not_called()
+            self.assertIs(self.app.session,malformed)
+            del self.pack.warps[e.GATE]["level_route"]
+
+    def test_seventeen_journal_exact_directed_gates(self):
+        from tools import stoneage_quest_chain_journal as journal
+        from tools import stoneage_quest_two_station_walk as route
+        physical={r["placement"]:(tuple(r["source"]),tuple(r["target"])) for r in route.geometry_rows(route.geometry())}
+        self.assertEqual(journal.FOLLOWUP_GATES,{n:physical[n] for n in journal.FOLLOWUP_GATES})
+        self.assertNotIn(((20807,11,37),(20807,13,35)),journal.FOLLOWUP_GATES.values())
