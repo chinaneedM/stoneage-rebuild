@@ -207,6 +207,12 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_station_seventeen_trial
     seventeen = stoneage_quest_station_seventeen_trial.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"seventeen_journey_trial":seventeen}, sort_keys=True), flush=True)
+    from pathlib import Path
+    from tools import stoneage_quest_seventeen_predicate
+    material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
+    require(material["summary"]["conjunction_verified"] and material["summary"]["carried_slot_scope_verified"]
+            and not material["summary"]["warp_executed"], "material gate predicate evidence incomplete")
     from tools import stoneage_quest_station_three_five_north
     north = stoneage_quest_station_three_five_north.verify(app,facade,pack,workspace,npc)
     print(json.dumps({"three_five_north_route":north}, sort_keys=True), flush=True)
