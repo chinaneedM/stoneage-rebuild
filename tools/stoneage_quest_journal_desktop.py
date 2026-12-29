@@ -82,6 +82,14 @@ def chain_lines(row):
             lines.append(("同一人物，关闭上一页后重新交谈。","label"))
         lines.extend(_gate_lines(leg.gates))
         lines.append((f"站位   {location(leg.end)}    面向{leg.facing}侧人物   {location(leg.speaker)}","value"))
+    if row.followup:
+        lines.append(("17号 · "+("可接取" if row.followup=="ready" else "已接取，待材料"),"note"))
+        lines.append(("17号仅接取并领取2505；缺少2457、2458、2459。材料门未开放，不执行传送。","value"))
+        lines.append(("以下是已验收的固定路线，请自行步行。","label"))
+        for leg in row.followup_route:
+            lines.append((f"{leg.title}    从 {location(leg.start)} 出发","note"))
+            lines.extend(_gate_lines(leg.gates))
+            lines.append((f"站位   {location(leg.end)}    面向{leg.facing}侧人物   {location(leg.speaker)}","value"))
     lines.extend((("奖励服务边界","note"),
         ("6号发宠尚未开放。两件2414必须保留；7、8号可先接续。完成8号后保留1206，不会重复发放。","label"),
         ("本单机流程只接受已验收的1号回礼、领物记录和精确背包，保持开局余额。","label")))
@@ -256,7 +264,7 @@ class JournalDialog(tk.Toplevel):
             self.two_button = ttk.Button(header, text=f"2 号任务 · {two.status}", command=self.toggle_two)
             self.two_button.pack(side="left", padx=(6, 0))
         if self.chain is not None:
-            self.chain_button=ttk.Button(header,text="6/7/8号任务",command=self.toggle_chain)
+            self.chain_button=ttk.Button(header,text=self.chain.label,command=self.toggle_chain)
             self.chain_button.pack(side="left",padx=(6,0))
         completed = sum(row.completed for row in self.rows)
         pending = sum(row.accepted and not row.completed for row in self.rows)
@@ -397,10 +405,10 @@ class JournalDialog(tk.Toplevel):
         if self.chain_detail is None:
             self.chain_page,self.chain_detail=self._build_task_page(chain_lines(self.chain))
         self.in_chain=not self.in_chain
-        self._show_task(self.in_chain,"6/7/8号任务","连续委托",self.chain.status,
+        self._show_task(self.in_chain,self.chain.label,"连续委托",self.chain.status,
                         self.chain_button,self.chain_page,self.chain_detail)
         if not self.in_chain:
-            self.chain_button.configure(text="6/7/8号任务")
+            self.chain_button.configure(text=self.chain.label)
 
     def _show_task(self, visible, title, name, status, button, page, text):
         others=[b for b in (getattr(self,"one_button",None),getattr(self,"two_button",None),

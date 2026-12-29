@@ -1133,6 +1133,13 @@ class MapWorldDesktop:
 
     def _open_original_warp(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
+        from tools.stoneage_quest_seventeen_runtime import visit_gate
+        try:
+            if visit_gate(self,key):
+                return
+        except (AttributeError,KeyError,IndexError,TypeError,ValueError):
+            self.status.set(self._position_label()+" | 17 号材料门资料未通过核验。")
+            return
         if getattr(self.npc_visuals,"quest_runtime_enabled",False) and key in getattr(self.npc_visuals,"quest_grants",{}):
             from tools.stoneage_quest_courier_grant import quote,receive,describe,destination_label
             previous=self.session;q=quote(self.npc_visuals,key,previous,self.npc_visible_keys)
@@ -1277,6 +1284,14 @@ class MapWorldDesktop:
                     return
             except (AttributeError,KeyError,IndexError,TypeError,ValueError):
                 self.status.set(self._position_label()+" | 1 号任务资料未通过核验。")
+                return
+        if getattr(runtime,"seventeen",None) is not None:
+            from tools.stoneage_quest_seventeen_runtime import visit as visit_seventeen
+            try:
+                if visit_seventeen(self,key):
+                    return
+            except (AttributeError,KeyError,IndexError,TypeError,ValueError):
+                self.status.set(self._position_label()+" | 17 号任务资料未通过核验。")
                 return
         if getattr(runtime,"chain",None) is not None:
             from tools.stoneage_quest_chain_runtime import visit as visit_chain

@@ -275,6 +275,8 @@ def bind(pack,npc_dir,setup,itemset):
     runtime.one = bind_one(pack,npc_dir,setup,itemset)
     from tools.stoneage_quest_chain_runtime import bind as bind_chain
     runtime.chain = bind_chain(pack,npc_dir,setup,itemset,runtime.one)
+    from tools.stoneage_quest_seventeen_runtime import bind as bind_seventeen
+    runtime.seventeen = bind_seventeen(pack,npc_dir,setup,itemset,runtime.chain)
     pack.quest_exchange_transactions = runtime
     bound=sum(p.site.key in verified and (p.keyword==0 or p.keyword in words.get(p.site.key,{}))
               for p in catalogue().values())
@@ -411,9 +413,10 @@ class Runtime:
         self._session = None
         self.one = self.one_token = self.two = self.two_token = None
         self.chain = self.chain_token = None
+        self.seventeen = self.seventeen_token = None
 
     def clear(self):
-        self._pending = self._session = self.one_token = self.two_token = self.chain_token = None
+        self._pending = self._session = self.one_token = self.two_token = self.chain_token = self.seventeen_token = None
 
     def _bound_site(self,pack,key):
         """Unique source and live occupant only. No visibility or range claim."""

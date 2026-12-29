@@ -223,6 +223,9 @@ def _station_check(app, facade, pack, workspace, npc):
     from tools import stoneage_quest_station_seventeen_carried
     carried17 = stoneage_quest_station_seventeen_carried.verify(app,facade,pack,workspace,npc,seven_eight["source_callback"])
     print(json.dumps({"seventeen_carried_trial":carried17}, sort_keys=True), flush=True)
+    from tools import stoneage_quest_seventeen_joint
+    live17 = stoneage_quest_seventeen_joint.verify(app,facade,pack,workspace)
+    print(json.dumps({"seventeen_live_journey":live17}, sort_keys=True), flush=True)
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
