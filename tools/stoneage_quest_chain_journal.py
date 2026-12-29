@@ -11,7 +11,7 @@ from tools.stoneage_runtime_occupancy_registry import CHARACTER
 from tools.stoneage_quest_exchange_runtime import Runtime,LocalRuntimeSessionState,_live_object,_row_signature
 from tools.stoneage_quest_station_directions import Point,Gate
 
-# The 18 unique directed placements exercised by the two profiles.
+# The 19 unique directed placements exercised by the two profiles.
 GATES={
     4257:((3006,20,21),(3000,90,60)),
     4303:((4006,10,20),(4000,80,90)),
