@@ -3,11 +3,12 @@
 The guide never supplies a visible key or a fabricated position. An input
 match says nothing about range, facing, keywords or permission to transact.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from itertools import groupby
 from types import MappingProxyType
 
 from tools import stoneage_quest_exchange_runtime as runtime
+from tools import stoneage_quest_ticket_directions as directions
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 
 
@@ -27,6 +28,15 @@ class Offer:
 
 
 @dataclass(frozen=True, slots=True)
+class TicketLeg:
+    """Display-only path to a counter and its matching whole-bag offer."""
+    gates: tuple[tuple[tuple[int, int, int], tuple[int, int, int]], ...]
+    site: tuple[int, int, int]
+    counter: tuple[int, int, int]
+    offer: Offer
+
+
+@dataclass(frozen=True, slots=True)
 class GuideEntry:
     site: tuple[int, int, int]
     ticket: bool
@@ -36,11 +46,14 @@ class GuideEntry:
     matches: bool
     status: str
     reason: str
+    route: tuple[TicketLeg, ...] = ()
 
 
 def _items(adapter, ids):
     # A run count preserves order. A multiset could hide a differently
     # ordered bag or a pair of separated occurrences of the same item.
+    if type(ids) is not tuple or any(type(n) is not int for n in ids):
+        raise ValueError("invalid ordered item identifiers")
     result = []
     for number, run in groupby(ids):
         view = adapter._views[number]
@@ -59,6 +72,10 @@ def _entry(pack, adapter, key, session, tickets):
     point, issue = tickets.get(key, (None, None))
     if issue is not None and issue.site != site:
         return None
+    if key in runtime.mine_counters():
+        point, expected = runtime.mine_counters()[key]
+        if expected != site:
+            return None
     matches, reason = adapter._matching_inputs(key, site, session, desk=issue is not None)
 
     def offer(plan):
@@ -77,6 +94,61 @@ def _entry(pack, adapter, key, session, tickets):
     return GuideEntry((source.floor, source.x, source.y), issue is not None,
                       (point.floor_id, point.x, point.y) if point else None,
                       offers, offer(issue) if issue else None, bool(matches), status, reason)
+
+
+def _gates(home, *, crossing=False):
+    """Only the shared directed records can supply coordinates."""
+    village = 1000 * home
+    other = 1000 * (3 - home)
+    floors = ((village + 12, village, 100, other, other + 12) if crossing
+              else (village + 6, village, village + 12))
+    try:
+        steps = directions.gates(home, crossing=crossing)
+    except ValueError:
+        return ()
+    if (type(steps) is not tuple or len(steps) != len(floors) - 1
+            or any(type(pair) is not tuple or len(pair) != 2 for pair in steps)
+            or any(type(p) is not tuple or len(p) != 3 or any(type(n) is not int or n < 0 for n in p)
+                   for pair in steps for p in pair)
+            or any(a[0] != floors[i] or b[0] != floors[i+1] for i, (a, b) in enumerate(steps))):
+        return ()
+    return steps
+
+
+def _birth_leg(row):
+    if not row.ticket or not row.issue or row.issue.inputs or row.issue.keyword:
+        return ()
+    home = row.site[0] // 1000
+    floor = home * 1000 + 12
+    ticket = row.issue.outputs
+    if (home not in (1, 2, 3, 4) or row.site != (floor, *directions.ISSUER)
+            or row.counter != (floor, *directions.COUNTER)
+            or len(ticket) != 1 or ticket[0].number != 2520 + home or ticket[0].count != 1
+            or not row.offers or any(o.outputs != ticket for o in row.offers)):
+        return ()
+    gates = _gates(home)
+    return (TicketLeg(gates, row.site, row.counter, row.issue),) if gates else ()
+
+
+def _onward(row, rows):
+    # Compare the whole output to one unambiguous whole input in this
+    # snapshot, before UI filters. An item appearing in a larger bag or at
+    # another village without a walked crossing cannot identify a next stop.
+    home = row.site[0] // 1000
+    if not row.route or home not in (1, 2):
+        return row
+    peers = [r for r in rows if r.route and r.site[0] == (3 - home) * 1000 + 12]
+    if len(peers) != 1:
+        return row
+    peer = peers[0]
+    matches = [o for o in peer.offers if o.inputs == row.issue.outputs]
+    if len(matches) != 1 or matches[0].keyword or matches[0].outputs != peer.issue.outputs:
+        return row
+    gates = _gates(home, crossing=True)
+    if not gates or gates[-1] != peer.route[0].gates[-1]:
+        return row
+    leg = TicketLeg(gates, peer.site, peer.counter, matches[0])
+    return replace(row, route=(*row.route, leg))
 
 
 def entries(pack, session) -> tuple[GuideEntry, ...]:
@@ -103,7 +175,8 @@ def entries(pack, session) -> tuple[GuideEntry, ...]:
             continue
         if row is not None:
             result.append(row)
-    return tuple(sorted(result, key=lambda r: r.site))
+    rows = tuple(replace(r, route=_birth_leg(r)) for r in sorted(result, key=lambda r: r.site))
+    return tuple(_onward(row, rows) for row in rows)
 
 
 def search(rows, text, matches_only=False):

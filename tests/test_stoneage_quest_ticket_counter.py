@@ -61,7 +61,7 @@ class TicketCounter(TestCase):
             two=replace(s,player_position=pos)
             self.assertIsNone(a.open(pack,p.site.key,two,v))
             result=a.open(pack,p.site.key,two,v,counter_facing=(1,0))
-            self.assertEqual(result is not None,p.site.key in self.offers)
+            self.assertEqual(result is not None,p.site.key in self.offers or p.site.key in exchange.mine_counters())
             if result:
                 self.assertEqual(result.quote.plan,p)
             self.assertIsNone(a.open(pack,p.site.key,replace(two,player_position=replace(pos,y=pos.y+1)),

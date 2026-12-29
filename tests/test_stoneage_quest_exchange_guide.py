@@ -5,6 +5,7 @@ from unittest.mock import patch
 from tests.test_stoneage_quest_first_counter import combined_pack
 from tools import stoneage_quest_exchange_guide as guide
 from tools import stoneage_quest_exchange_runtime as runtime
+from tools import stoneage_quest_ticket_directions as directions
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, encode_local_runtime_session as encode
 from tools.stoneage_singleplayer_domain import (
     InventoryItem, InventorySlot, ItemTemplateId, MapPosition, PersistentPlayerState, PlayerState,
@@ -83,7 +84,7 @@ class ExchangeGuideTests(unittest.TestCase):
                 self.assertEqual(numbers(row.issue.outputs), (2520+site[0]//1000,))
                 self.assertFalse(row.issue.matches)
             else:
-                self.assertIsNone(row.counter)
+                self.assertEqual(row.counter, (10605, 40, site[2]) if site[0]==10605 else None)
                 self.assertIsNone(row.issue)
 
     def test_every_nonempty_observation_and_keyword_alternative_matches_at_a_distance(self):
@@ -118,6 +119,77 @@ class ExchangeGuideTests(unittest.TestCase):
         self.assertFalse(rows[self.home].matches)
         self.assertIn("已持有本村票", rows[self.home].reason)
         self.assertEqual([r.site[0] for r in rows.values() if r.matches], [2012, 3012, 4012])
+
+    def test_four_departures_and_only_two_walked_whole_bag_connections(self):
+        rows = self.read(self.actor(gold=10_000_000))
+        self.assertEqual([r.site for r in rows.values() if r.route], [r.site for r in rows.values() if r.ticket])
+        for home in range(1, 5):
+            row = rows[(home * 1000 + 12, *directions.ISSUER)]
+            self.assertFalse(row.matches)
+            self.assertEqual(len(row.route), 2 if home <= 2 else 1)
+            local = row.route[0]
+            self.assertEqual(local.gates, directions.gates(home))
+            self.assertEqual((local.site, local.counter), (row.site, row.counter))
+            self.assertIs(local.offer, row.issue)
+            with self.assertRaises(FrozenInstanceError):
+                local.gates = ()
+            if home <= 2:
+                target = rows[((3 - home) * 1000 + 12, *directions.ISSUER)]
+                linked = row.route[1]
+                self.assertEqual(linked.gates, directions.gates(home, crossing=True))
+                self.assertEqual((linked.site, linked.counter), (target.site, target.counter))
+                self.assertTrue(any(linked.offer is o for o in target.offers))
+                self.assertEqual(linked.offer.inputs, row.issue.outputs)
+                self.assertEqual(linked.offer.outputs, target.issue.outputs)
+                self.assertFalse(linked.offer.keyword or linked.offer.matches)
+        self.assertFalse(any(r.route for r in rows.values() if r.counter and not r.ticket))
+
+    def test_crossing_is_rebuilt_from_current_peers_and_never_a_partial_input(self):
+        state = self.actor((2521,))
+        peer = (2012, *directions.ISSUER)
+        initial = self.read(state)
+        self.assertTrue(initial[self.home].route[1].offer.matches)
+        self.assertTrue(initial[(3012, *directions.ISSUER)].matches)
+        source = next(p for p in self.plans if coords(p) == peer and p.ids == (2521,))
+        key = source.site.key
+        original = self.adapter._options
+        # The two-ticket and nine-item observations still contain ticket
+        # 2521. Neither is a full input match for the one-ticket handoff.
+        for replacements in ((), (replace(source, keyword=1),), (source, source),
+                             (replace(source, requested=(2521,)),)):
+            def options(k, site):
+                plans = original(k, site)
+                return tuple(p for p in plans if p != source) + replacements if k == key else plans
+            with patch.object(self.adapter, "_options", side_effect=options):
+                rows = self.read(state)
+                self.assertIn(peer, rows)
+                self.assertEqual(len(rows[self.home].route), 1)
+        def drift(k, site):
+            return tuple(replace(p, ids=(2521.0,)) if p == source else p for p in original(k, site))
+        with patch.object(self.adapter, "_options", side_effect=drift):
+            rows = self.read(state)
+            self.assertNotIn(peer, rows)
+            self.assertEqual(len(rows[self.home].route), 1)
+        with patch.dict(self.pack.exchanges[key], x=19):
+            rows = self.read(state)
+            self.assertNotIn(peer, rows)
+            self.assertEqual(len(rows[self.home].route), 1)
+        self.assertEqual(len(initial[self.home].route), 2)
+
+    def test_unavailable_or_wrong_direction_never_falls_back_to_another_gate(self):
+        state = self.actor()
+        birth = directions.gates(1)
+        with patch.object(directions, "gates", side_effect=ValueError):
+            rows = self.read(state)
+            self.assertEqual(len(rows), 12)
+            self.assertFalse(any(r.route for r in rows.values()))
+        with patch.object(directions, "gates", return_value=birth[::-1]):
+            self.assertFalse(any(r.route for r in self.read(state).values()))
+        original = directions.gates
+        def reverse(home, *, crossing=False):
+            return original(3 - home, crossing=True) if crossing else original(home)
+        with patch.object(directions, "gates", side_effect=reverse):
+            self.assertEqual([len(r.route) for r in self.read(state).values() if r.ticket], [1, 1, 1, 1])
 
     def test_actor_and_exact_single_units_checked_by_original_runtime(self):
         state = self.actor((2522,))
@@ -170,7 +242,7 @@ class ExchangeGuideTests(unittest.TestCase):
         rows = guide.entries(self.pack, self.actor((2708,)))
         self.assertEqual(len(rows), 12)
         def inspect(value):
-            if type(value) in (guide.GuideEntry, guide.Offer, guide.Item):
+            if type(value) in (guide.GuideEntry, guide.TicketLeg, guide.Offer, guide.Item):
                 for field in fields(value):
                     inspect(getattr(value, field.name))
             elif type(value) is tuple:

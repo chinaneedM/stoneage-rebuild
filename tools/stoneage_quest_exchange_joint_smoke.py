@@ -389,10 +389,28 @@ def verify_journal(app, facade, pack):
             require(location(row.site) in detail and row.reason in detail
                     and all(item.name in detail for plan in row.offers for item in (*plan.inputs, *plan.outputs))
                     and str(view.detail.cget("state"))=="disabled", "incomplete guide details")
+            if row.ticket:
+                view.route_button.invoke()
+                itinerary = view.detail.get("1.0", "end")
+                require(view.route_view and view.title_text.get()=="票台路线"
+                        and len(row.route)==(2 if row.site[0] in (1012,2012) else 1)
+                        and all(location(p) in itinerary for leg in row.route
+                                for pair in leg.gates for p in pair)
+                        and all(location(leg.counter) in itinerary for leg in row.route),
+                        "incorrect directed ticket itinerary")
+                view.route_button.invoke()
+                require(not view.route_view and view.detail.get("1.0", "end")==detail,
+                        "lost exchange choices after directions")
         view.query.set("2708")
         require(len(view.visible)==1 and view.visible[0].site[0]==300, "ingredient lookup failed")
         view.query.set("10605")
         require(len(view.visible)==2, "map lookup failed")
+        for i, y in enumerate((32, 34)):
+            view.table.selection_set(str(i))
+            view._show_selected()
+            row = view.visible[i]
+            require(row.site==(10605,42,y) and row.counter==(10605,40,y) and row.issue is None
+                    and f"（40, {y}）" in view.detail.get("1.0", "end"), "incorrect mine desk directions")
         view.query.set("")
         view.match_button.invoke()
         require(view.visible==tuple(r for r in guide if r.matches), "guide input mismatch")
@@ -426,7 +444,38 @@ def ticket_counts(result):
     return report
 
 
-def run_joint(stack,pack,a):
+def verify_mine_desks(app, facade, pack, workspace):
+    """Counter-position fixtures on both desktops. Actual travel is checked separately."""
+    from tools.stoneage_quest_first_counter_walk import readback
+    _disposable_only(app, facade, workspace)
+    runtime = pack.quest_exchange_transactions
+    primary = facade.save_revision(SAVE_KEY)
+    checked = 0
+    for index, plan in enumerate(plans()):
+        if plan.site.floor != 10605:
+            continue
+        key = plan.site.key
+        spot, site = exchange.mine_counters()[key]
+        require(site == plan.site and spot == MapPosition(10605,40,site.y), "mine desk fixture changed")
+        state = _fixture(facade.new_game(1), plan, runtime, spot)
+        raw = encode_local_runtime_session(state)
+        app.session, app.ready, app.dirty, app.pose_key = state, True, False, "e"
+        _show_site(app,pack,key,runtime._objects[key].position)
+        require(runtime.open(pack,key,state,app.npc_visible_keys,counter_facing=(-1,0)) is None
+                and _click(app,key,None,[True,True]) == (0,2,0) and app.dirty and app.session is not state,
+                "mine counter dialogue failed")
+        received = readback(facade, f"mine-counter-position-{index}", app.session)
+        require(tuple((k.value,v.template_id.value) for k,v in sorted(received.player_state.inventory.items()))
+                == tuple(zip(plan.inserted,plan.requested,strict=True)) and encode_local_runtime_session(state)==raw
+                and replace(received,player_state=replace(received.player_state,
+                            inventory=state.player_state.inventory))==state, "different desk outcome")
+        checked += 1
+    require(checked==12 and facade.save_revision(SAVE_KEY)==primary, "mine desk coverage")
+    print(json.dumps({"mine_counter_fixtures":dict(desks=2, confirmed=checked,
+                      save_reloads=checked, walked_routes=0)}, sort_keys=True))
+
+
+def run_joint(stack,pack,a,*,extra_check=None):
     import tkinter as tk
     workspace=TemporaryDirectory(prefix="stoneage-private-exchange-joint-")
     with workspace as tmp:
@@ -454,12 +503,15 @@ def run_joint(stack,pack,a):
             print(json.dumps({"ticket_walk": counts}, sort_keys=True))
             print(json.dumps({"ticket_steps": [r["steps"] for r in tickets["rows"] + tickets["crossings"]]},
                              sort_keys=True))
+            verify_mine_desks(app,facade,pack,workspace)
+            if extra_check is not None:
+                extra_check(app, facade, pack, workspace, a.npc)
             return accepted
         finally:
             root.destroy()
 
 
-def main():
+def main(*,extra_check=None):
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("bundle","client","npc","server","setup","mapset","adrn","pack","activity","itemset","data"):
         p.add_argument("--"+k,type=Path,required=True)
@@ -470,7 +522,7 @@ def main():
         result=stack_run(a.bundle,a.client,a.npc,a.server,a.setup,a.mapset,a.adrn,
             include_five=True,include_server=True,include_residual_server=True,include_residual_client=True,
             owner_direct=True,floor40_ingress=True,regional_floor40_ingress=True,floor40_pair=True,
-            inspect_stack=lambda s:run_joint(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a))
+            inspect_stack=lambda s:run_joint(apply_expansion_admissions(s,a.server/"mapwarp.txt"),pack,a,extra_check=extra_check))
         receipt=result["runtime_viewport"]
         summary=validate_receipt(receipt)
         if a.receipt is not None:

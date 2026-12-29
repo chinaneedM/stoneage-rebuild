@@ -164,11 +164,13 @@ jobs:
           set -euo pipefail
           python -m unittest \
             tests.test_stoneage_quest_request_additional_issues \
+            tests.test_stoneage_quest_request_garuna_activation \
             tests.test_stoneage_quest_request_garuna_issues \
             tests.test_stoneage_quest_request_level_slot_issues \
             tests.test_stoneage_quest_request_issue_comparisons
           python -m tools.stoneage_quest_request_additional_issues
           python -m tools.stoneage_quest_request_garuna_issues
+          python -m tools.stoneage_quest_request_garuna_activation
           python -m tools.stoneage_quest_request_level_slot_issues
           python -m tools.stoneage_quest_request_issue_comparisons
       - name: Check Request group overlaps and unselected controls

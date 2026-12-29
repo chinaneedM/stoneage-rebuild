@@ -17,7 +17,9 @@ from tools.stoneage_map_world_desktop import MapWorldDesktop, SAVE_KEY
 from tools.stoneage_quest_courier_journal import entries
 from tools.stoneage_quest_courier_doors import door_for
 from tools.stoneage_singleplayer_domain import MapPosition
-from tools.stoneage_quest_journal_desktop import JournalDialog, filtered, first_selection, location
+from tools.stoneage_quest_journal_desktop import (
+    JournalDialog, filtered, first_selection, location, ticket_route_lines,
+)
 from tools import stoneage_quest_request_courier_roundtrip as lab
 
 
@@ -34,6 +36,42 @@ def sample():
 
 
 class JournalFilters(unittest.TestCase):
+    def test_ticket_text_keeps_every_gate_in_order_without_inventing_a_current_position(self):
+        from tests.test_stoneage_quest_first_counter import combined_pack
+        from tools.stoneage_map_world_start import player_state
+        from tools.stoneage_quest_exchange_guide import entries as guide_entries, item_list
+        from tools.stoneage_quest_exchange_runtime import CONTRACT
+        from tools.stoneage_quest_ticket_directions import gates
+        _, state, _ = sample()
+        actor = replace(state, contract_id=CONTRACT, player_state=player_state(1, initial_stone=10_000_000),
+                        player_position=MapPosition(1, 0, 0), world_flags=frozenset())
+        rows = guide_entries(combined_pack(), actor)
+        self.assertEqual(len(rows), 12)
+        for row in rows:
+            lines = ticket_route_lines(row)
+            if not row.ticket:
+                self.assertEqual(lines, ())
+                continue
+            text = "\n".join(t for t, _ in lines)
+            self.assertIn("从出发屋", text)
+            self.assertIn("面向东侧", text)
+            self.assertIn("现场确认", text)
+            self.assertFalse(any(word in text for word in ("当前位置", location((1, 0, 0)), "石币", "已通行")))
+            home = row.site[0] // 1000
+            self.assertEqual("下一站" in text, home in (1, 2))
+            self.assertEqual(text.count("落点"), 6 if home in (1, 2) else 2)
+            rest = text
+            for i, leg in enumerate(row.route):
+                if i:
+                    self.assertIn(item_list(leg.offer.inputs), rest)
+                    self.assertIn(item_list(leg.offer.outputs), rest)
+                for source, landing in gates(home, crossing=bool(i)):
+                    for point in (source, landing):
+                        self.assertIn(location(point), rest)
+                        rest = rest.split(location(point), 1)[1]
+                self.assertIn(location(leg.counter), rest)
+                rest = rest.split(location(leg.counter), 1)[1]
+
     def test_birth_and_exterior_focus_uses_source_door_without_overriding_carried_parcel(self):
         pack = lab.bind_fixture()
         for ordinal, (issuer, receiver) in enumerate(lab.routes(pack), 1):
@@ -100,7 +138,7 @@ class JournalTk(unittest.TestCase):
         self.facade = LocalApplicationFacade(LocalRuntimeSessionCoordinator(
             stack=_Stack(profile), persistence=LocalFilesystemPersistenceStore(self.folder)))
 
-    def _visit_by_f6(self, app):
+    def _visit_by_f6(self, app, inspect=None):
         # Tk delivers a synthetic key to the focused widget. Allow the window
         # manager to map and focus both windows before dispatching each key.
         root = self.root
@@ -138,9 +176,13 @@ class JournalTk(unittest.TestCase):
             if not isinstance(dialog, JournalDialog) or not focused(dialog.table):
                 later(25, close_dialog)
                 return
-            observed.append((len(dialog.table.get_children()), dialog.title_text.get(),
-                             dialog.detail.get("1.0", "end")))
-            dialog.table.event_generate("<F6>", when="tail")
+            try:
+                if inspect is not None:
+                    inspect(dialog)
+                observed.append((len(dialog.table.get_children()), dialog.title_text.get(),
+                                 dialog.detail.get("1.0", "end")))
+            finally:
+                dialog.table.event_generate("<F6>", when="tail")
 
         def open_dialog():
             if not focused(app.canvas):
@@ -300,6 +342,81 @@ class JournalTk(unittest.TestCase):
         finally:
             view.destroy()
         self.assertFalse(view.query.trace_info())
+
+    def test_f6_ticket_routes_preserve_selection_filters_and_saved_character(self):
+        from tests.test_stoneage_quest_first_counter import combined_pack
+        from tools.stoneage_map_world_start import player_state
+        pack = combined_pack()
+        pack.texts = {}
+        pack.draw = lambda *_args: ()
+        stack = self.facade.coordinator.stack
+        seed = stack.create_fresh_start(1)
+        seed.player_state = player_state(1, initial_stone=99)
+        app = MapWorldDesktop(self.root, self.facade, FixtureViewport(), radius=1,
+                              size=(240, 160), allow_legacy=False, npc_visuals=pack)
+        self.root.deiconify()
+        self.root.update()
+        with patch.object(stack, "create_fresh_start", return_value=seed):
+            app.new()
+        self.assertTrue(app.ready, app.status.get())
+        app.save()
+        app.resume()
+        state, revision = app.session, app.revision
+        before = encode_local_runtime_session(state)
+        saved = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+        self.assertTrue(saved and revision is not None and app.ready and not app.dirty)
+
+        def inspect(view):
+            self.assertFalse(view.route_button.winfo_manager())
+            view._buttons["当前相关"].invoke()
+            view.table.selection_set("1")
+            view.guide_button.invoke()
+            view.match_button.invoke()
+            self.assertEqual(len(view.visible), 4)
+            for home in range(1, 5):
+                query = str(home * 1000 + 12)
+                view.query.set(query)
+                self.assertEqual(len(view.visible), 1)
+                self.assertEqual(view.route_button.winfo_manager(), "pack")
+                self.assertEqual(view.route_button.cget("text"), "查看路线")
+                detail = view.detail.get("1.0", "end")
+                self.assertIn("空背包领票", detail)
+                view.route_button.invoke()
+                self.assertEqual(view.route_button.cget("text"), "返回组合")
+                text = view.detail.get("1.0", "end")
+                self.assertIn("出发屋", text)
+                self.assertEqual("下一站" in text, home <= 2)
+                self.assertEqual(text.count("落点"), 6 if home <= 2 else 2)
+                self.assertEqual(str(view.detail.cget("state")), "disabled")
+                view.route_button.invoke()
+                self.assertEqual(view.detail.get("1.0", "end"), detail)
+                self.assertEqual((view.table.selection(), view.query.get(), view.only_matches.get()),
+                                 (("0",), query, True))
+            view.route_button.invoke()
+            view.query.set("10605")
+            self.assertFalse(view.visible or view.route_view or view.route_button.winfo_manager())
+            view.match_button.invoke()
+            self.assertEqual(len(view.visible), 2)
+            self.assertFalse(view.route_button.winfo_manager())
+            view.query.set("2012")
+            view.route_button.invoke()
+            view.guide_button.invoke()
+            self.assertEqual((view.last_filter, view.table.selection()), ("当前相关", ("1",)))
+            self.assertFalse(view.in_guide or view.route_view or view.route_button.winfo_manager())
+            self.assertEqual(view.room_button.winfo_manager(), "pack")
+
+        with patch.object(self.facade, "save_game", side_effect=AssertionError) as save, \
+                patch.object(self.facade, "move_one_cell", side_effect=AssertionError) as move, \
+                patch.object(pack.quest_exchange_transactions, "open", side_effect=AssertionError) as trade:
+            self._visit_by_f6(app, inspect)
+            for action in (save, move, trade):
+                action.assert_not_called()
+        self.assertIs(app.session, state)
+        self.assertEqual(encode_local_runtime_session(state), before)
+        self.assertTrue(app.ready and not app.dirty)
+        self.assertEqual(app.revision, revision)
+        self.assertEqual(self.facade.save_revision(SAVE_KEY), revision)
+        self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()}, saved)
 
     def test_ticket_desk_turn_failure_then_retry_issue_and_reload(self):
         from tests.test_stoneage_quest_first_counter import combined_pack

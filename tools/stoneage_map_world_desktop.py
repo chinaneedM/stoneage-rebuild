@@ -1240,15 +1240,15 @@ class MapWorldDesktop:
             if runtime is not None:
                 runtime.clear()
                 try:
-                    position=runtime.ticket_position(self.npc_visuals,key,self.session,self.npc_visible_keys)
+                    position=runtime.counter_position(self.npc_visuals,key,self.session,self.npc_visible_keys)
                 except (OSError,ValueError,KeyError,TypeError):
-                    self.status.set(self._position_label()+" | 票台资料校验未通过")
+                    self.status.set(self._position_label()+" | 柜台资料校验未通过")
                     return
             if position is None:
                 self.status.set(self._position_label()+" | 请走到交换人物参考邻格")
                 return
             if self.session.player_position!=position:
-                self.status.set(self._position_label()+f" | 请走到票台前 ({position.x},{position.y}) 再点店员")
+                self.status.set(self._position_label()+f" | 请走到柜台前 ({position.x},{position.y}) 再点店员")
                 return
             desk=True
             if self.pose_key!="e":
@@ -1259,9 +1259,9 @@ class MapWorldDesktop:
                 try:
                     self._pose("e",0)
                 except (ValueError,TypeError,RuntimeError,tk.TclError):
-                    self.status.set(self._position_label()+" | 暂时无法面向票台")
+                    self.status.set(self._position_label()+" | 暂时无法面向柜台")
                     return
-                if not self.render("已面向票台"):
+                if not self.render("已面向柜台"):
                     self._pose(*old_pose)
                     return
                 if not self.ready or self.session is not prior or key not in self.npc_visible_keys:
@@ -1307,7 +1307,7 @@ class MapWorldDesktop:
                     self.status.set(self._position_label()+" | "+reason)
                     self.canvas.focus_set();return
                 if desk:
-                    self.status.set(self._position_label()+" | 票台状态已变化，请重新核对位置和朝向")
+                    self.status.set(self._position_label()+" | 柜台状态已变化，请重新核对位置和朝向")
                     return
             except (OSError,ValueError,TypeError,KeyError):
                 runtime.clear()

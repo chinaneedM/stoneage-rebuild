@@ -9,6 +9,7 @@ on:
       - 'tools/stoneage_quest_exchange_empty_tickets.py'
       - 'tools/stoneage_quest_exchange_guide.py'
       - 'tools/stoneage_quest_ticket_walk.py'
+      - 'tools/stoneage_quest_ticket_directions.py'
       - 'tools/stoneage_quest_first_counter*.py'
       - 'tools/stoneage_quest_courier_journal.py'
       - 'tools/stoneage_quest_courier_doors.py'
@@ -72,7 +73,8 @@ jobs:
              github.head_ref == 'agent/quest-desktop-recovery-20261229' ||
              github.head_ref == 'agent/quest-courier-door-guide-20261229' ||
              github.head_ref == 'agent/quest-courier-door-steps-20261229' ||
-             github.head_ref == 'agent/quest-ticket-counters-20261229') }}
+             github.head_ref == 'agent/quest-ticket-counters-20261229' ||
+             github.head_ref == 'agent/quest-station-walks-20261229') }}
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
