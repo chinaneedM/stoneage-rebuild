@@ -930,18 +930,69 @@ class QuizFinalResultTests(unittest.TestCase):
 
     def test_initialized_count_and_distinct_field63_contrast(self):
         from tools import stoneage_quest_quiz_result_observation as q
-        writes = [[k, -1] for k in range(83, 91)] + [[91, 10]]
-        start = dict(status="return", returned=1, writes=writes, fields=[["Quiznum", True]])
+        writes = [[91, 10]] + [[k, -1] for k in range(83, 91)]
+        fields = [[k, True] for k in ("StartMsg", "Quiznum", "Type", "Answer", "Level")]
+        start = dict(status="return", returned=1, reads=[91], writes=writes, fields=fields)
         self.assertTrue(q.initialized(start, 10))
         for damage in (dict(returned=0), dict(fields=[]), dict(status="unmeasured"),
+                       dict(reads=[]), dict(writes=writes[1:]+writes[:1]),
                        dict(writes=writes[:-1]), dict(writes=writes+[writes[0]])):
             self.assertFalse(q.initialized(dict(start, **damage), 10))
         self.assertFalse(q.initialized(start, 100))
         controls = [dict(work63=1, floor=f, expected_score=n, selector_score=n, score=n,
+                         score_before=9, distance_calls=1, answer_fields=[87, 88, 90],
+                         session_unchanged_except_score=True, callback_copies=["from_session", "to_session"],
                          cleared=False, free_requested=False, status="before_branch4",
                          events=[["branch", 2], ["work63", 1], ["before_branch", 4]])
                     for f in (809, 829, 849) for n in (9, 10)]
         self.assertTrue(q.contrast_verified(controls))
-        for change in (dict(cleared=True), dict(status="return"), dict(work63=0),
+        for change in (dict(cleared=True), dict(status="return"), dict(work63=0), dict(score_before=3),
+                       dict(distance_calls=0), dict(session_unchanged_except_score=False), dict(callback_copies=[]),
                        dict(score=10), dict(events=controls[0]["events"][:-1])):
             self.assertFalse(q.contrast_verified([dict(controls[0], **change), *controls[1:]]))
+
+    def test_pinned_all_site_controls_and_false_positive_guards(self):
+        from collections import Counter
+        from tools import stoneage_quest_quiz_result_observation as q
+        configs = q._load("STONEAGE-QUEST-QUIZ-SCORE-COVERAGE-20261230.json",
+                          "b68c032903221b41a93f37ddada66ba913ad672d")["configurations"]
+        rows = []
+        for config in configs:
+            count = config["questions"]
+            low = config["threshold"]-1
+            for i, score in enumerate((low, low+1)):
+                has_item = bool(config["reward_literal"])
+                groups = config["warp_literal_groups"]
+                events = [["branch", 2], ["work63", 0], ["work91", count], ["field", "GetItem", has_item]]
+                if has_item and i:
+                    status = "before_reward"
+                    events += [["reward_candidates", [0], [1]], [status, 2759 if count == 100 else 2754]]
+                else:
+                    status = "return"
+                    events += [["field", "Border", True], ["talk_stub"], ["field", "Warp", bool(groups)],
+                               ["work91", count], ["clear_stub", 90], ["free_stub"]]
+                    if len(groups) == 2 or (groups and i):
+                        status = "before_warp"
+                        events.append([status, *groups[1-i][1:]])
+                rows.append(dict(floor=config["floor"], source_sha256=config["source_sha256"], work63=0,
+                                 expected_score=score, score=score, status=status, events=events,
+                                 session_unchanged_except_score=True, distance_calls=1,
+                                 score_before=low, selector_score=score, answer_fields=[87, 88, 90],
+                                 callback_copies=["from_session", "to_session"],
+                                 cleared=status != "before_reward", free_requested=status != "before_reward"))
+        self.assertEqual(Counter(r["status"] for r in rows), {"before_reward": 4, "before_warp": 33, "return": 7})
+        self.assertTrue(q.verify_sites(rows, configs))
+        for bad in (rows[:-1], rows*2, rows[2:]+rows[:2], rows[:2]*22):
+            self.assertFalse(q.verify_sites(bad, configs))
+        for j, row in enumerate(rows):
+            events = row["events"]
+            for damage in (dict(source_sha256="wrong"), dict(floor=999), dict(work63=1),
+                           dict(selector_score=-1), dict(score_before=101), dict(distance_calls=2),
+                           dict(session_unchanged_except_score=False), dict(cleared=not row["cleared"]),
+                           dict(events=events[:4]+[["field", "GetItem", False]]+events[4:]),
+                           dict(events=events[:-1]+[["before_reward", 0]]),
+                           dict(events=events[:2]+[["work91", 999]]+events[3:]),
+                           dict(events=events[:-2]+events[-2:][::-1]),
+                           dict(events=events+[["unmeasured_field", "npc", 91]])):
+                with self.subTest(index=j, change=damage):
+                    self.assertFalse(q.terminal_match(dict(row, **damage), configs[j//2], row["score"]))
