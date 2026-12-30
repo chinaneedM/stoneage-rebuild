@@ -1,0 +1,415 @@
+{
+  "schema": "stoneage.quest.quiz.score-observations.r1",
+  "provenance": {
+    "pr": 1527,
+    "head": "06f9b2d44fd0a1ad233128ddf8a90551ad8da1ce",
+    "base": "4ddce4b9d7a5be636c276a87fa72b0dddc660394",
+    "checkout": "0cb2c49d12f175f58d7da4ee7ce64a0afcb80933",
+    "tree": "3e4793001b2be3b5cf8b1be8ed3359f912c33176",
+    "main": "a5fe4b1f2497eedb0a6f0af29bbd15997147e411",
+    "run_id": 52677242187,
+    "job_id": 163022449202,
+    "source": "numeric workflow log rows, not the exchange artifact"
+  },
+  "origin": "PC preserved 2.5 carrier, isolated job output, not live play or evidence of early official service",
+  "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "question_file_sha256": "b6486de2e11a10fa4e1562864a3f5547999dfd817084506941ad0bd0737a4073",
+  "source_git_blobs": {
+    "research/recovered/STONEAGE-QUEST-STORY-MODULE-03-QUIZ-TIMEMAN-ORIGINAL-SOURCE-R1.json": "f5f3581460e642c64a3dc71626cf0cba3d4a768e",
+    "research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-25-QUIZ-ITEM-ROLE-R1.json": "781f9de204d11c2181e28b0c9dbd3a44ca2e837e",
+    "research/recovered/STONEAGE-O51-QUIZ-QUEST-NPC-ITEM-EVENT-JOIN-R1.json": "b2a2e05974b397af902fdfa8c752c690216ae6bb",
+    "research/recovered/STONEAGE-QUEST-REQUEST-QUIZ-20261226.json": "b48d21a9146b8cee5c5ff07ee13ec66c52428431",
+    "research/recovered/STONEAGE-QUEST-REQUEST-QUIZ-WALK-20261226.json": "5ec93a53188c218651e87b1ddcd57acd3e1310ec"
+  },
+  "unchanged_arrays_sha256": {
+    "answer_callback": "9a6992b6ce65931ca6a1de0e60761676322bbb603aa2a29f9309dc5a9369e493",
+    "session_allocator": "3cf018f3f425f52247dd3fd3b99202d48fa7f45fb26be70df509b631296ce67b",
+    "question_pool": "bb94dd5fa2d60474dfbee0d2d8e872f66a07991d396e7d5ef8ffdd401c839e42",
+    "choice_permutation": "487e7a8a7936f80d53e2f3dfe87ccfdc0e57184537e9030222391cf762ace121"
+  },
+  "coverage": {
+    "actual_score_settlement": false,
+    "loaded_rows": 149,
+    "next_question_boundaries": 1772,
+    "numeric_controls": 1600,
+    "numeric_scored": 548,
+    "original_question_generated": false,
+    "outcomes_sha256": "53d5faaafb4083c42706a73f503c14dbf587cf840056e88648a27a5a94f64dd5",
+    "question_text_exported": false,
+    "synthetic_session": true,
+    "text_controls": 172,
+    "text_scored": 86
+  },
+  "final_answer_controls": 44,
+  "final_answer_rows_sha256": "05c89d4b19c0b347748a75adb8271f692d2c30ade1583ed1ea7619b5c36888c0",
+  "comparison_order": [
+    "threshold_minus_one",
+    "threshold"
+  ],
+  "threshold_functions_run_separately": true,
+  "prior_answers_synthetic": true,
+  "warp_literal_format": [
+    "threshold",
+    "floor",
+    "x",
+    "y"
+  ],
+  "reward_literal_format": [
+    "threshold",
+    "single_candidate_item_id"
+  ],
+  "configurations": [
+    {
+      "floor": 800,
+      "site": [29, 19],
+      "source_sha256": "969a31995dcc4a144d90785af64d54247d86984ed4a2fb5d5c9b44d683ec89c1",
+      "eligible": 23,
+      "questions": 1,
+      "entry_item": 2752,
+      "threshold": 1,
+      "border_indices": [3, 1],
+      "warp_indices": [-1, 1],
+      "warp_literal_groups": [
+        [1, 800, 29, 15]
+      ],
+      "reward_literal": [1, 2754]
+    },
+    {
+      "floor": 801,
+      "site": [18, 19],
+      "source_sha256": "f5f57af6b442593628f5c2f03f366f6367fe3a010fa9b533da02b51f49377d1b",
+      "eligible": 67,
+      "questions": 2,
+      "entry_item": 2752,
+      "threshold": 2,
+      "border_indices": [3, 1],
+      "warp_indices": [-1, 1],
+      "warp_literal_groups": [
+        [2, 801, 18, 15]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 803,
+      "site": [18, 19],
+      "source_sha256": "4c22a872bcfeb31a06ec877711b257bdd76ddbc87c6bba3d4c7c86c48398e672",
+      "eligible": 55,
+      "questions": 3,
+      "entry_item": 2752,
+      "threshold": 2,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [2, 803, 18, 15],
+        [0, 802, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 805,
+      "site": [18, 19],
+      "source_sha256": "e3f1506f7e37135c70578a780b2553a037ce4c53f2581828ebea80eaed513b95",
+      "eligible": 59,
+      "questions": 5,
+      "entry_item": 2752,
+      "threshold": 3,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [3, 805, 18, 15],
+        [0, 804, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 806,
+      "site": [29, 19],
+      "source_sha256": "2ed3a89e76d237349cce4260accc905baeeffb52ef4669a3d91d5090c0c020df",
+      "eligible": 84,
+      "questions": 5,
+      "entry_item": 2752,
+      "threshold": 3,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [3, 806, 29, 15],
+        [0, 805, 27, 21]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 808,
+      "site": [29, 19],
+      "source_sha256": "163bcaf83fdef9788d9601cfd514773a3c089a09aba276f5b43065a29742730c",
+      "eligible": 82,
+      "questions": 7,
+      "entry_item": 2752,
+      "threshold": 5,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [5, 808, 29, 15],
+        [0, 806, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 809,
+      "site": [18, 19],
+      "source_sha256": "8a8759cbd659132cf4c3520286f590e749555b940b6c49fbd2eb7050afc7a1eb",
+      "eligible": 59,
+      "questions": 10,
+      "entry_item": 2752,
+      "threshold": 10,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [10, 809, 18, 15],
+        [0, 801, 27, 21]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 812,
+      "site": [28, 14],
+      "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+      "eligible": 149,
+      "questions": 100,
+      "entry_item": 2753,
+      "threshold": 100,
+      "border_indices": [3, 1],
+      "warp_indices": null,
+      "warp_literal_groups": [],
+      "reward_literal": [100, 2759]
+    },
+    {
+      "floor": 820,
+      "site": [29, 19],
+      "source_sha256": "4c32926e9a8bbd00df05b444ce75e7ee65dedf216b9ed41de49194d8a67eb137",
+      "eligible": 23,
+      "questions": 1,
+      "entry_item": 2752,
+      "threshold": 1,
+      "border_indices": [3, 1],
+      "warp_indices": [-1, 1],
+      "warp_literal_groups": [
+        [1, 820, 29, 15]
+      ],
+      "reward_literal": [1, 2754]
+    },
+    {
+      "floor": 821,
+      "site": [18, 19],
+      "source_sha256": "bfa66840bf0e307cfcfbf9e947a8e3e0632e13f8cfa33a8b516efb4290816e93",
+      "eligible": 67,
+      "questions": 2,
+      "entry_item": 2752,
+      "threshold": 2,
+      "border_indices": [3, 1],
+      "warp_indices": [-1, 1],
+      "warp_literal_groups": [
+        [2, 821, 18, 15]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 823,
+      "site": [18, 19],
+      "source_sha256": "6100f980b5092a65da23d05e89574975b6872001c2e25d78eea357755ad17875",
+      "eligible": 55,
+      "questions": 3,
+      "entry_item": 2752,
+      "threshold": 2,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [2, 823, 18, 15],
+        [0, 822, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 825,
+      "site": [18, 19],
+      "source_sha256": "e40ec6d216a977f1a5e0916759b66008cee5ecba1bcbac2aacc6a2e09324ad8e",
+      "eligible": 59,
+      "questions": 5,
+      "entry_item": 2752,
+      "threshold": 3,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [3, 825, 18, 15],
+        [0, 824, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 826,
+      "site": [29, 19],
+      "source_sha256": "10fe6512c7a405364a34d78f2171aaf2e75f91172547ce1393da9794d1a5e9e0",
+      "eligible": 84,
+      "questions": 5,
+      "entry_item": 2752,
+      "threshold": 3,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [3, 826, 29, 15],
+        [0, 825, 27, 21]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 828,
+      "site": [29, 19],
+      "source_sha256": "7acd7e5d931a13a6c8bdc305788433760257de4875aab2e6e0324dbcbc45d8c2",
+      "eligible": 82,
+      "questions": 7,
+      "entry_item": 2752,
+      "threshold": 5,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [5, 828, 29, 15],
+        [0, 826, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 829,
+      "site": [18, 19],
+      "source_sha256": "b16f2e972c9b655402612e0ab4c91399c4a209f8e99cc149fe21a58e2b3b53c1",
+      "eligible": 59,
+      "questions": 10,
+      "entry_item": 2752,
+      "threshold": 10,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [10, 829, 18, 15],
+        [0, 821, 27, 21]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 840,
+      "site": [29, 19],
+      "source_sha256": "452a5e596dc118b977b499443492e7eed0ab4d8c071c530b38a085defd7f261e",
+      "eligible": 23,
+      "questions": 1,
+      "entry_item": 2752,
+      "threshold": 1,
+      "border_indices": [3, 1],
+      "warp_indices": [-1, 1],
+      "warp_literal_groups": [
+        [1, 840, 29, 15]
+      ],
+      "reward_literal": [1, 2754]
+    },
+    {
+      "floor": 841,
+      "site": [18, 19],
+      "source_sha256": "2e867669a4e96bd414fcbdd046f02e77f8fb30b12da9174293114ba1ac0586ff",
+      "eligible": 67,
+      "questions": 2,
+      "entry_item": 2752,
+      "threshold": 2,
+      "border_indices": [3, 1],
+      "warp_indices": [-1, 1],
+      "warp_literal_groups": [
+        [2, 841, 18, 15]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 843,
+      "site": [18, 19],
+      "source_sha256": "99383ca086f114582e691c53756491847740690c5e28a1878c7bce28347275d8",
+      "eligible": 55,
+      "questions": 3,
+      "entry_item": 2752,
+      "threshold": 2,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [2, 843, 18, 15],
+        [0, 842, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 845,
+      "site": [18, 19],
+      "source_sha256": "efbb4ef299b363177019f37b44251ab6be0114f1c064fc4fe700c01ccda974f5",
+      "eligible": 59,
+      "questions": 5,
+      "entry_item": 2752,
+      "threshold": 3,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [3, 845, 18, 15],
+        [0, 844, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 846,
+      "site": [29, 19],
+      "source_sha256": "c30e6efcb5a18396d0fec7871753f2e112c150e4515e5a7c2d1f9c124160c022",
+      "eligible": 84,
+      "questions": 5,
+      "entry_item": 2752,
+      "threshold": 3,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [3, 846, 29, 15],
+        [0, 845, 27, 21]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 848,
+      "site": [29, 19],
+      "source_sha256": "5d012fe918074f30c430fc28e747c19a58ec8a1bd2f7a9c9fa6006e721ea9a4b",
+      "eligible": 82,
+      "questions": 7,
+      "entry_item": 2752,
+      "threshold": 5,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [5, 848, 29, 15],
+        [0, 846, 20, 22]
+      ],
+      "reward_literal": null
+    },
+    {
+      "floor": 849,
+      "site": [18, 19],
+      "source_sha256": "04859491a2a49bed72e3c7529cb0ad64b052a2c849037709cb683219beead91f",
+      "eligible": 59,
+      "questions": 10,
+      "entry_item": 2752,
+      "threshold": 10,
+      "border_indices": [3, 1],
+      "warp_indices": [3, 1],
+      "warp_literal_groups": [
+        [10, 849, 18, 15],
+        [0, 841, 27, 21]
+      ],
+      "reward_literal": null
+    }
+  ],
+  "final_controls_digest_format": "Sorted compact JSON array from quiz_answer_callback.last_answers.rows in the job log",
+  "controls_order": "Per source path in ascending order, below then at threshold",
+  "live_question_selection": false,
+  "actual_settlement": false,
+  "actual_reward": false,
+  "actual_warp": false,
+  "actual_ticket_consumed": false,
+  "actual_session_release": false,
+  "player_save_modified": false
+}
