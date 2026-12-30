@@ -27,7 +27,7 @@ ITEM_READ = "__ITEM_getInt"
 TALK = "_CHAR_talkToCli"
 DIAGNOSTICS = ("___getreent", "_fprintf", "_fwrite")
 GUARD_RECEIPT = "STONEAGE-QUEST-QUIZ-REWARD-DELIVERY-GUARD-20261230.json"
-GUARD_RECEIPT_BLOB = "1d954bb4555d2f6a849c0861c2faa10b56b78d74"
+GUARD_RECEIPT_BLOB = "d88a203b6ead9e8ac9e7fafb70f51a2ac7206d61"
 HANDLE = 2001
 # Slot and guard outcomes are independent synthetic inputs; the slot number
 # alone is not assumed to determine the original guard's result.
@@ -243,7 +243,13 @@ def matches_guard_receipt(rows):
                                  events=row["events"][:-1] + [["before_external", TALK]])
         projected.append(old)
         post_cleanup.append(after_cleanup)
-    return projected == observed["rows"] and post_cleanup == later_observed["rows"]
+    accepted = receipt["accepted_delivery"]
+    accepted_observed = accepted["observation"]
+    return (projected == observed["rows"] and post_cleanup == later_observed["rows"]
+            and accepted["workflow_conclusion"] == "success" and accepted_observed["verified"] is True
+            and accepted_observed["carrier_sha256"] == EXE_EXPECTED_SHA
+            and accepted_observed["sites"] == [list(site) for site in SITE_ITEMS]
+            and rows == accepted_observed["rows"])
 
 
 def private_check(root, result):
