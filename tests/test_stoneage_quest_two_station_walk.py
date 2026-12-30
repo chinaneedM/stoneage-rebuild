@@ -1016,6 +1016,30 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.verify_reward_followups([rows[0], rows[2], rows[1], *rows[3:]], baseline, configs))
 
 
+    def test_reward_success_preserves_allowed_slot_prefix(self):
+        from tools import stoneage_quest_quiz_reward_success as s
+        d = s.d
+        prior, rows = [], []
+        for item in d.ITEMS:
+            base = dict(item=item, mode="insert5", status="before_external", returned=None,
+                        events=s.prefix(item) + [["before_external", d.ITEM_READ]],
+                        item_read=[d.HANDLE, 0], actual_factory=False, actual_insert=False,
+                        actual_cleanup=False, original_inventory_modified=False)
+            prior.append(base)
+            rows.append(dict(base, status="return", returned=1,
+                             events=s.prefix(item) + [["item_int_stub", 0, item],
+                                                       ["log_stub"], ["notice_stub", 5]]))
+        self.assertTrue(s.verify(rows, prior))
+        self.assertFalse(s.verify(rows[:-1], prior))
+        self.assertFalse(s.verify(rows[::-1], prior))
+        for changes in (dict(returned=0), dict(actual_insert=True), dict(item_read=[d.HANDLE, 1]),
+                        dict(events=rows[0]["events"][:-1]),
+                        dict(events=rows[0]["events"]+[["cleanup_stub", d.HANDLE, 1]]),
+                        dict(events=rows[0]["events"]+[["notice_stub", 5]]),
+                        dict(events=rows[0]["events"]+[["before_external", "_rand"]])):
+            self.assertFalse(s.verify([dict(rows[0], **changes), rows[1]], prior))
+        self.assertFalse(s.verify(rows, prior[:-1]))
+
     def test_delivery_factory_and_insertion_synthetic_outcomes(self):
         from tools import stoneage_quest_quiz_reward_delivery as d
         rows = []

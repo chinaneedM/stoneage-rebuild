@@ -296,6 +296,14 @@ def _station_check(app, facade, pack, workspace, npc):
     require(quiz_delivery["verified"] and not quiz_delivery["original_item_services_executed"]
             and not quiz_delivery["actual_reward"] and not quiz_delivery["save_modified"],
             "original quiz reward service frontier incomplete")
+    from tools import stoneage_quest_quiz_reward_success
+    quiz_success=stoneage_quest_quiz_reward_success.private_check(
+        Path(npc).resolve().parent.parent,quiz_delivery)
+    print(json.dumps({"quiz_reward_success":quiz_success}, sort_keys=True), flush=True)
+    require(quiz_success["verified"] and not quiz_success["actual_reward"]
+            and not quiz_success["original_item_services_executed"]
+            and not quiz_success["actual_notification"] and not quiz_success["save_modified"],
+            "original allowed-slot reward continuation incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
