@@ -52,3 +52,9 @@
 [数字收据](../../research/recovered/STONEAGE-QUEST-QUIZ-RESULT-OBSERVATION-20261230.json)按 5 种事件序列压缩。按前序收据的楼层和题数展开，保留试验顺序和末端参数。44 组还原后的 SHA256 为 `af7ae5bc81acddb51f9cab84ae2a235d77bc0076a9596c558526085e09beb7b0`。其中包含 #1529 的六组请求，另六组字段 63 为 1 的对照不计入 44。两轮的 22 份初始化、六组请求及六组分支对照逐条相同。先前的题池、重排、会话分配和判分摘要也一致。
 
 可在仓库根目录执行 `python -m unittest tests.test_stoneage_quest_two_station_walk.QuizFinalResultTests` 离线检查收据和错配对照。联合检查另将新观测与已接收的完整记录比对。仅限 PC 2.5 保存资料的隔离条件，未开通玩家功能。后续需分别核对物品处理请求与结果、真实出题条件。背包变化、后续移动、自然获票与交付仍未验证。
+
+## 归档复测与交付凭证
+
+[#1531 复测](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52682687516/job/163040317723)在候选 `96532dc82a51d6237f22868b1e51a86a1ba0ddab`、检出 `dad390afe4c3dc3565ccf54d0a9051c0065fc010` 通过。合入 `2d7fc0f664384dabf6bc3f286617bee30cfe6324`，树 `640b8417c031c6a48951e3ada4939abf8201ee6f` 一致。七项检查通过。两次联合检查输出的结算记录逐项相等，另核四份既有数组摘要均未改变。
+
+接续见[凭证核对与中断测试](STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。确认入口有先后差别。2754 的十二组兑换观察中有三组双券均被清空，44 和 47 号交付则在扣物之前先到发宠入口。
