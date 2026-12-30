@@ -6,6 +6,7 @@ and release are synthetic. Stop *before* a move or other unreviewed effect.
 """
 import re
 import struct
+from hashlib import sha256
 from pathlib import Path
 
 from tools import stoneage_quest_quiz_answer_callback as answer
@@ -17,20 +18,24 @@ from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_inputs import checked
 from tools.stoneage_quest_exchange_probe import (END, NPC, PERSON, STACK, EXE_EXPECTED_SHA,
                                                   Probe, digest, symbols)
-from tools.stoneage_quiz_usage_probe import field, merge_file
+from tools.stoneage_quiz_usage_probe import field, merge_file, KEYS as CONFIG_FIELDS
 
 FLOORS = (809, 829, 849)
 SLOT = 7
 WARP = "__CHAR_warpToSpecificPoint"
-KEYS = {k.lower(): k for k in (b"Quiznum", b"GetItem", b"Border", b"Warp", b"EntryItem", b"EntryStone", b"Party")}
+KEYS = {k.lower(): k for k in CONFIG_FIELDS}
+INIT = "_NPC_QuizInit"
+INIT_HASH = "23de89be5dcd7028ca270b48fea93cc8f449f2dede4f93cac077cc2d5d1f57b4"
 LOWER = pool.TABLE + pool.CAPACITY
 
 
 class _Result(answer._Answers):
-    extra_entries = frozenset((answer.WINDOW, answer.SELECT))
+    extra_entries = frozenset((answer.WINDOW, answer.SELECT, INIT))
 
     def __init__(self, raw, functions, questions, filename):
         selector, = [f for f in functions if f["symbol"] == answer.SELECT]
+        init, = [f for f in functions if f["symbol"] == INIT]
+        require(digest(init["instructions"]) == INIT_HASH, "different quiz initializer")
         ins = selector["instructions"]
         self.direct = {}
         for i, (_, op) in enumerate(ins[:-1]):
@@ -41,7 +46,62 @@ class _Result(answer._Answers):
                       (m := re.search(r"<([^>]+)>$", op))}
         super().__init__(raw, functions, questions, filename)
 
+    def initialize(self, script):
+        from unicorn import UcError
+        self.phase = "pool"
+        self.script = script
+        self.pending, self.results = {}, {}
+        self.fields, self.initial, self.initial_reads = [], {}, []
+        self.boundary = None
+        self.last = INIT
+        returned = None
+        try:
+            self.invoke(INIT, NPC)
+            status = self.boundary
+            returned = self.cpu.reg_read(self.ax)
+        except (ValueError, UnicodeError, UcError, native._Boundary):
+            status = "unmeasured:" + self.last
+        require(sha256(bytes(self.cpu.mem_read(pool.TABLE, self.table_extent))).hexdigest() == self.table_digest,
+                "initializer changed table")
+        return dict(status=status, returned=returned, fields=self.fields, reads=self.initial_reads,
+                    writes=[[k, n] for k, n in self.initial.items()])
+
+    def init_service(self, cpu, name):
+        sp = cpu.reg_read(self.sp)
+        ret, a, b, c, d, e = struct.unpack("<6I", cpu.mem_read(sp, 24))
+        require(ret in self.allowed, "unexpected initialization caller")
+        if name == "__CHAR_setWorkInt":
+            require(c == NPC and 0 <= d < 1024 and d not in self.initial
+                    and (e == 0xffffffff or e <= 150), "unexpected initial NPC work write")
+            self.initial[d] = -1 if e == 0xffffffff else e
+            result = 1
+        elif name == "__CHAR_getWorkInt":
+            require(c == NPC and 0 <= d < 1024, "unexpected initial NPC work read")
+            self.initial_reads.append(d)
+            require(d in self.initial, "uninitialized NPC work read")
+            result = self.initial[d]
+        else:
+            key = KEYS.get(self.string(b).lower())
+            require(key is not None and self.string(a) == self.script and 0 < d <= 32768,
+                    "unexpected initializer field")
+            value = field(self.script, key)
+            self.fields.append([key.decode("ascii"), value is not None])
+            result = 0
+            if value is not None:
+                require(len(value) < d and LOWER < c <= STACK-len(value)-1, "initializer buffer")
+                self.write(c, value+b"\0")
+                result = c
+        self.hooks[name] += 1
+        cpu.reg_write(self.ax, result & 0xffffffff)
+        cpu.reg_write(self.sp, sp+4)
+        cpu.reg_write(self.ip, ret)
+
     def visit(self, cpu, pc, size, user):
+        if self.phase == "pool":
+            name = self.names.get(pc)
+            if name in ("__CHAR_getWorkInt", "__CHAR_setWorkInt", "_NPC_Util_GetStrFromStrWithDelim"):
+                self.last = name
+                return self.init_service(cpu, name)
         if self.phase != "answer":
             return super().visit(cpu, pc, size, user)
         name = self.names.get(pc)
@@ -54,6 +114,14 @@ class _Result(answer._Answers):
             ret, branch = struct.unpack("<2I", cpu.mem_read(sp, 8))
             direct = self.direct.get(name, ()) if self.branches else self.continuations
             tail = name in self.tails if self.branches else self.tail
+            if self.branches == [2] and branch == 4:
+                require((ret in direct or (tail and ret == END and sp == STACK))
+                        and (cpu.reg_read(self.ax), cpu.reg_read(self.dx)) == (NPC, PERSON),
+                        "different branch 4 selector caller")
+                self.events.append(["before_branch", 4])
+                self.boundary = "before_branch4"
+                cpu.emu_stop()
+                return
             if branch not in (2, 3) and 0 <= branch < 16:
                 self.events.append(["unmeasured_branch", branch])
             require((ret in direct or (tail and ret == END and sp == STACK))
@@ -106,6 +174,8 @@ class _Result(answer._Answers):
             result = self.work[c, d]
             if (c, d) == (PERSON, 63):
                 self.events.append(["work63", result])
+            if (c, d) == (NPC, 91):
+                self.events.append(["work91", result])
         elif name == "_memcpy":
             require(b == answer.SESSION and c == answer.SIZE and LOWER < a <= STACK-c
                     and not self.freed, "unexpected result session copy")
@@ -151,12 +221,12 @@ class _Result(answer._Answers):
         cpu.reg_write(self.sp, sp+4)
         cpu.reg_write(self.ip, ret)
 
-    def observe(self, script, index, prior, choice, value, work63):
+    def observe(self, script, index, prior, choice, value, work63, count):
         self.script = script
         self.branches, self.events = [], []
         self.entry_score = None
         self.work = {(PERSON, 63): work63, (PERSON, 87): SLOT, (PERSON, 88): 10, (PERSON, 89): 0,
-                     (NPC, 70): 0, (NPC, 83+SLOT): answer.SESSION}
+                     (NPC, 70): 0, (NPC, 83+SLOT): answer.SESSION, (NPC, 91): count}
         row = self.sample(index, 10, choice, 0, str(value).encode(), SLOT, score=9, prior=prior)
         return dict(status=row["status"], events=self.events, score=row["score_after"],
                     score_before=row["score_before"], selector_score=self.entry_score,
@@ -178,10 +248,10 @@ def qualify(rows):
         fields = [e[1:] for e in events if e[0] == "field"]
         effects = [e for e in events if e[0] in ("clear_stub", "free_stub", "before_warp")]
         sequence = (tags[:1] == ["branch"] and tags[-1:] == ["before_warp"]
-                    and set(tags) <= {"branch", "work63", "field", "format_stub", "talk_stub",
+                    and set(tags) <= {"branch", "work63", "work91", "field", "format_stub", "talk_stub",
                                       "window_stub", "clear_stub", "free_stub", "before_warp"}
                     and branches in ([2], [2, 3]) and [e for e in events if e[0] == "work63"] == [["work63", 0]]
-                    and fields.count(["Warp", True]) == 1
+                    and ["work91", 10] in events and fields.count(["Warp", True]) == 1
                     and effects == [["clear_stub", 83+SLOT], ["free_stub"], ["before_warp", *point]]
                     and events.index(["field", "Warp", True]) < events.index(["clear_stub", 83+SLOT]))
         exact.append(row["status"] == "before_warp" and row["score_before"] == 9
@@ -193,6 +263,20 @@ def qualify(rows):
     return dict(cases=len(rows), exact_requests=sum(exact), all_requests_observed=all(exact),
                 synthetic_session=True, synthetic_message_and_release=True,
                 actual_warp=False, actual_free=False, actual_reward=False, save_modified=False)
+
+
+def initialized(row, count):
+    return (row["status"] == "return" and row["returned"] == 1
+            and ["Quiznum", True] in row["fields"]
+            and sorted(row["writes"]) == [[k, -1] for k in range(83, 91)] + [[91, count]])
+
+
+def contrast_verified(rows):
+    return ([(x["floor"], x["expected_score"]) for x in rows] ==
+            [(floor, score) for floor in FLOORS for score in (9, 10)]
+            and all(x["work63"] == 1 and x["status"] == "before_branch4" and not x["cleared"]
+                    and not x["free_requested"] and x["selector_score"] == x["score"] == x["expected_score"]
+                    and x["events"] == [["branch", 2], ["work63", 1], ["before_branch", 4]] for x in rows))
 
 
 def private_check(root, receipt, shuffles, answers):
@@ -211,6 +295,12 @@ def private_check(root, receipt, shuffles, answers):
     require(filename in (b"data/question.txt", b"./data/question.txt"), "unexpected quiz setting")
     probe = _Result(raw, symbols(raw), questions, filename)
     require(probe.run_loader(source) == receipt["loader"], "unexpected result loader")
+    inits = {}
+    for path, config in sorted(configs.items()):
+        script = merge_file(root/"data/npc"/path)
+        observed = probe.initialize(script)
+        inits[path] = dict(questions=config["questions"], **observed)
+    all_initialized = len(inits) == 22 and all(initialized(r, r["questions"]) for r in inits.values())
     by_source = {r["source_row"]: r for r in shuffles}
     rows, contrasts = [], []
     for floor in FLOORS:
@@ -228,10 +318,16 @@ def private_check(root, receipt, shuffles, answers):
         correct = choice["permutation"].index(probe.meta[index][4])+1
         for value, score in ((1 if correct != 1 else 2, 9), (correct, 10)):
             for work63, target in ((0, rows), (1, contrasts)):
-                args = (arg, index, prior, choice["returned"], value, work63)
+                # If initialization stops, keep the source count as a labelled
+                # diagnostic input. It cannot pass the initializer gate.
+                count = dict(inits[path]["writes"]).get(91, p["required_questions"])
+                require(count == 10, "unexpected ten-question control")
+                args = (arg, index, prior, choice["returned"], value, work63, count)
                 row = probe.observe(*args)
                 require(row == probe.observe(*args), "different repeated result observation")
                 target.append(dict(floor=floor, expected_score=score, work63=work63,
                                    source_sha256=p["source_sha256"], **row))
     return dict(carrier_sha256=EXE_EXPECTED_SHA, rows=rows, work63_one_controls=contrasts, summary=qualify(rows),
+                initializer_sha256=INIT_HASH, initializations=inits, all_initialized=all_initialized,
+                work63_one_verified=contrast_verified(contrasts),
                 original_files_modified=False, production_handler_enabled=False, text_exported=False)

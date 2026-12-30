@@ -278,7 +278,8 @@ def _station_check(app, facade, pack, workspace, npc):
     quiz_result=stoneage_quest_quiz_result_observation.private_check(
         Path(npc).resolve().parent.parent,question_pool,shuffles,answers)
     print(json.dumps({"quiz_result_observation":quiz_result}, sort_keys=True), flush=True)
-    require(quiz_result["summary"]["all_requests_observed"] and not quiz_result["summary"]["actual_warp"],
+    require(quiz_result["all_initialized"] and quiz_result["work63_one_verified"]
+            and quiz_result["summary"]["all_requests_observed"] and not quiz_result["summary"]["actual_warp"],
             "ten-question original result boundary not established")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
