@@ -983,6 +983,44 @@ class QuizFinalResultTests(unittest.TestCase):
                     self.assertFalse(q.terminal_match(dict(row, **damage), configs[j//2], row["score"]))
 
 
+    def test_nonterminal_source_coverage_and_frontier_guards(self):
+        from tools import stoneage_quest_quiz_next_question as q
+        configs = q._load(q.SCORE_SOURCE, q.SCORE_BLOB)["configurations"]
+        by_floor = {c["floor"]: c for c in configs}
+        keys = q.cases(configs)
+        self.assertEqual(len(keys), 70)
+        self.assertEqual(len({k[0] for k in keys}), 19)
+        self.assertEqual([k for k in keys if k[0] == 812],
+                         [(812, 100, 1, False), (812, 100, 1, True),
+                          (812, 100, 99, False), (812, 100, 99, True)])
+        rows = []
+        for floor, total, position, correct in keys:
+            f = ["_rand"]
+            c = by_floor[floor]
+            rows.append(dict(floor=floor, questions=total, position=position, correct=correct,
+                             source_sha256=c["source_sha256"], eligible=c["eligible"],
+                             history_count=position, status="before_next_service", frontier=f,
+                             events=[["branch", 2], ["work63", 0], ["work91", total],
+                                     ["next_frontier", *f]],
+                             score_before=0, score_after=int(correct), selector_score=int(correct),
+                             selector_snapshot_exact=True, only_score_changed=True,
+                             answer_fields=[87, 88, 90], copies=["from_session", "to_session"],
+                             distance_calls=1, cleared=False, free_requested=False,
+                             actual_question_generated=False))
+        self.assertTrue(q.verify(rows, configs))
+        self.assertFalse(q.verify(rows[:-1], configs))
+        self.assertFalse(q.verify([rows[1], rows[0], *rows[2:]], configs))
+        for change in (dict(source_sha256="wrong"), dict(selector_snapshot_exact=False),
+                       dict(score_after=9), dict(history_count=99), dict(free_requested=True),
+                       dict(actual_question_generated=True),
+                       dict(frontier=["_NPC_QuizAddItem"]),
+                       dict(frontier=["__CHAR_setWorkInt", "npc", 90, -1])):
+            self.assertFalse(q.verify([dict(rows[0], **change), *rows[1:]], configs))
+        self.assertTrue(q.frontier_valid(["__CHAR_getChar", "npc", 7]))
+        self.assertFalse(q.frontier_valid(["__CHAR_getChar", "unknown", 7]))
+        self.assertFalse(q.frontier_valid(["_NPC_QuizAddItem"]))
+
+
     def test_reward_followups_keep_native_and_synthetic_boundaries_separate(self):
         from tools import stoneage_quest_quiz_result_observation as q
         receipt, baseline = q.archived_rows()
