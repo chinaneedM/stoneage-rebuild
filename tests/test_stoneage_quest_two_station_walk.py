@@ -1022,17 +1022,22 @@ class QuizFinalResultTests(unittest.TestCase):
         for item in d.ITEMS:
             for mode in d.MODES:
                 events = [["factory_stub", item, -1 if mode == "factory_minus1" else d.HANDLE]]
-                status = "return"
+                status, returned, read = "return", 0, None
                 if mode in d.CONTROLS:
                     slot, guard = d.CONTROLS[mode]
                     events.extend([["insert_stub", slot], ["slot_guard_stub", slot, guard]])
                     if guard == 0:
-                        events.append(["before_cleanup", d.HANDLE])
-                        status = "before_cleanup"
-                rows.append(dict(item=item, mode=mode, status=status, events=events,
-                                 returned=0 if status == "return" else None, actual_factory=False, actual_insert=False, actual_cleanup=False,
-                                 original_inventory_modified=False))
+                        events.extend([["diagnostic_stub", "___getreent"],
+                                       ["diagnostic_stub", "_fprintf"],
+                                       ["cleanup_stub", d.HANDLE, 1]])
+                    else:
+                        events.append(["before_external", d.ITEM_READ])
+                        status, returned, read = "before_external", None, [d.HANDLE, 0]
+                rows.append(dict(item=item, mode=mode, status=status, events=events, returned=returned,
+                                 item_read=read, actual_factory=False, actual_insert=False,
+                                 actual_cleanup=False, original_inventory_modified=False))
         self.assertTrue(d.verify(rows))
+        self.assertTrue(d.matches_guard_receipt(rows))
         for i, row in enumerate(rows):
             for change in (dict(actual_factory=True), dict(actual_insert=True),
                            dict(actual_cleanup=True), dict(original_inventory_modified=True),
@@ -1042,19 +1047,16 @@ class QuizFinalResultTests(unittest.TestCase):
                                            for j, r in enumerate(rows)]))
         self.assertFalse(d.verify(rows[:-1]))
         self.assertFalse(d.verify([rows[1], rows[0], *rows[2:]]))
-        # Incomplete post-insert service frontier is separately labelled.
-        row = rows[1]
-        self.assertTrue(d.matches(dict(row, status="before_external", returned=None,
-                                      events=row["events"]+[["before_external", "_synthetic_notification"]]),
-                                  row["item"], row["mode"]))
-        self.assertFalse(d.matches(dict(row, status="before_external", returned=None,
-                                       events=row["events"]+[["before_external", "_rand"]]),
-                                   row["item"], row["mode"]))
-        self.assertFalse(d.matches(dict(row, returned=None), row["item"], row["mode"]))
-        # Same slot 5, independent guard 0: cleanup is not inferred from the slot number.
+        self.assertFalse(d.matches(dict(rows[0], returned=1), d.ITEMS[0], "factory_minus1"))
+        self.assertFalse(d.matches(dict(rows[1], item_read=[d.HANDLE+1, 0]), d.ITEMS[0], "insert5"))
+        self.assertFalse(d.matches(dict(rows[1], item_read=None), d.ITEMS[0], "insert5"))
+        self.assertFalse(d.matches(dict(rows[1], events=rows[1]["events"][:-1]+
+                                       [["before_external", "_rand"]]), d.ITEMS[0], "insert5"))
         failed = rows[3]
-        self.assertEqual(failed["events"][-2:], [["slot_guard_stub", 5, 0], ["before_cleanup", d.HANDLE]])
-        self.assertFalse(d.matches(dict(failed, events=failed["events"][:-2]+[["before_cleanup", d.HANDLE]]),
+        self.assertEqual(failed["events"][-1], ["cleanup_stub", d.HANDLE, 1])
+        self.assertFalse(d.matches(dict(failed, returned=1), failed["item"], failed["mode"]))
+        self.assertFalse(d.matches(dict(failed, events=failed["events"][:3]+
+                                       [["cleanup_stub", d.HANDLE, 1]]),
                                    failed["item"], failed["mode"]))
 
 

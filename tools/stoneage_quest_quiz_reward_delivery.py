@@ -23,6 +23,10 @@ FACTORY = "_ITEM_makeItemAndRegist"
 INSERT = "_CHAR_addItemSpecificItemIndex"
 CHECK = "__CHAR_CHECKITEMINDEX"
 CLEANUP = "__ITEM_endExistItemsOne"
+ITEM_READ = "__ITEM_getInt"
+DIAGNOSTICS = ("___getreent", "_fprintf", "_fwrite")
+GUARD_RECEIPT = "STONEAGE-QUEST-QUIZ-REWARD-DELIVERY-GUARD-20261230.json"
+GUARD_RECEIPT_BLOB = "0b1a2609d59e87d889c01fdf8a4c13b4897a17e1"
 HANDLE = 2001
 # Slot and guard outcomes are independent synthetic inputs; the slot number
 # alone is not assumed to determine the original guard's result.
@@ -55,6 +59,13 @@ class _Delivery(native._Parser):
                        if op.startswith("call") and op.endswith("<" + CHECK + ">")]
         require(len(guard_calls) == 1, "different slot guard call inventory")
         self.callsites[CHECK] = guard_calls[0]
+        self.direct = {}
+        for i, (_, op) in enumerate(code[:-1]):
+            target = re.search(r"<([^>]+)>$", op)
+            if op.startswith("call") and target:
+                self.direct.setdefault(target[1], set()).add(code[i+1][0])
+        require(self.direct.get(ITEM_READ) and self.direct.get("___getreent"),
+                "different post-guard service inventory")
 
         def write_guard(cpu, access, address, size, value, user):
             require(RAM <= address and address + size <= RAM + SIZE,
@@ -89,17 +100,47 @@ class _Delivery(native._Parser):
                     and self.events == [["factory_stub", self.item, HANDLE], ["insert_stub", slot]],
                     "unexpected slot guard request")
             self.events.append(["slot_guard_stub", slot, result])
+        elif name in DIAGNOSTICS:
+            require(self.mode in CONTROLS and ret in self.direct.get(name, ()),
+                    "unqualified diagnostic caller")
+            slot, guard = CONTROLS[self.mode]
+            prefix = [["factory_stub", self.item, HANDLE], ["insert_stub", slot],
+                      ["slot_guard_stub", slot, guard]]
+            previous = self.events[3:]
+            require(guard == 0 and self.events[:3] == prefix and len(previous) < 6
+                    and all(e[0] == "diagnostic_stub" for e in previous)
+                    and (previous or name == "___getreent"),
+                    "diagnostic outside rejected slot path")
+            self.events.append(["diagnostic_stub", name])
+            # Same inert reentrancy / logging services as the accepted
+            # exchange probe. No original logging code or output runs.
+            return Probe.visit(self, cpu, pc, size, user)
+        elif name == ITEM_READ:
+            require(self.mode in CONTROLS and ret in self.direct.get(name, ()),
+                    "unqualified item field caller")
+            slot, guard = CONTROLS[self.mode]
+            c, d = struct.unpack("<2I", cpu.mem_read(sp+12, 8))
+            require(guard == 1 and c == HANDLE and 0 <= d < 256
+                    and self.events == [["factory_stub", self.item, HANDLE], ["insert_stub", slot],
+                                        ["slot_guard_stub", slot, guard]],
+                    "unexpected item field request")
+            self.item_read = [HANDLE, d]
+            self.events.append(["before_external", name])
+            self.boundary = "before_external"
+            cpu.emu_stop()
+            return
         elif name == CLEANUP:
             require(self.mode in CONTROLS, "unexpected cleanup mode")
             slot, guard = CONTROLS[self.mode]
             require(ret == self.callsites[name] and a == HANDLE and guard == 0
-                    and self.events == [["factory_stub", self.item, HANDLE], ["insert_stub", slot],
-                                        ["slot_guard_stub", slot, guard]],
+                    and self.events[:3] == [["factory_stub", self.item, HANDLE], ["insert_stub", slot],
+                                            ["slot_guard_stub", slot, guard]]
+                    and diagnostic_sequence(self.events[3:]),
                     "unexpected cleanup request")
-            self.events.append(["before_cleanup", HANDLE])
-            self.boundary = "before_cleanup"
-            cpu.emu_stop()
-            return
+            # Reuse the existing exchange probe's synthetic retirement
+            # success value; the original cleanup service never runs.
+            result = 1
+            self.events.append(["cleanup_stub", HANDLE, result])
         else:
             # Do not emulate network, item data, logging, message, randomness,
             # inventory or any other unreviewed service.
@@ -116,6 +157,7 @@ class _Delivery(native._Parser):
         require(item in ITEMS and mode in MODES, "unqualified reward control")
         self.reset(b"", {})
         self.events, self.item, self.mode, self.last = [], item, mode, HELPER
+        self.item_read = None
         operand = RAM + 1024
         self.write(operand, str(item).encode("ascii")+b"\0")
         try:
@@ -125,8 +167,15 @@ class _Delivery(native._Parser):
             status = "unmeasured:" + self.last
         returned = self.cpu.reg_read(self.ax) if status == "return" else None
         return dict(item=item, mode=mode, status=status, events=self.events, returned=returned,
-                    actual_factory=False, actual_insert=False, actual_cleanup=False,
+                    item_read=self.item_read, actual_factory=False, actual_insert=False, actual_cleanup=False,
                     original_inventory_modified=False)
+
+
+def diagnostic_sequence(events):
+    return (2 <= len(events) <= 6
+            and events[0] == ["diagnostic_stub", "___getreent"]
+            and all(len(e) == 2 and e[0] == "diagnostic_stub" and e[1] in DIAGNOSTICS for e in events)
+            and any(e[1] in ("_fprintf", "_fwrite") for e in events))
 
 
 def matches(row, item, mode):
@@ -135,32 +184,47 @@ def matches(row, item, mode):
                                                "actual_cleanup", "original_inventory_modified"))):
         return False
     events = row["events"]
-    returned = row.get("returned")
-    if row["status"] == "return":
-        if type(returned) is not int or not 0 <= returned <= 0xffffffff:
-            return False
-    elif returned is not None:
-        return False
+    returned, item_read = row.get("returned"), row.get("item_read")
     if mode == "factory_minus1":
-        return row["status"] == "return" and events == [["factory_stub", item, -1]]
+        return (row["status"] == "return" and type(returned) is int and returned == 0
+                and item_read is None and events == [["factory_stub", item, -1]])
     if mode not in CONTROLS:
         return False
     slot, guard = CONTROLS[mode]
     prefix = [["factory_stub", item, HANDLE], ["insert_stub", slot], ["slot_guard_stub", slot, guard]]
     if guard == 0:
-        return row["status"] == "before_cleanup" and events == prefix + [["before_cleanup", HANDLE]]
-    if row["status"] == "return":
-        return events == prefix
-    return (row["status"] == "before_external" and events[:len(prefix)] == prefix
-            and len(events) == len(prefix)+1 and len(events[-1]) == 2
-            and events[-1][0] == "before_external" and isinstance(events[-1][1], str)
-            and events[-1][1] not in ("unknown", FACTORY, INSERT, CHECK, CLEANUP, "_rand")
-            and re.fullmatch(r"[A-Za-z0-9_@$?.]+", events[-1][1]) is not None)
+        return (row["status"] == "return" and type(returned) is int and returned == 0
+                and item_read is None and events[:3] == prefix
+                and events[-1:] == [["cleanup_stub", HANDLE, 1]]
+                and diagnostic_sequence(events[3:-1]))
+    return (row["status"] == "before_external" and returned is None
+            and events == prefix + [["before_external", ITEM_READ]]
+            and isinstance(item_read, list) and len(item_read) == 2
+            and item_read[0] == HANDLE and type(item_read[1]) is int and 0 <= item_read[1] < 256)
 
 
 def verify(rows):
     expected = [(item, mode) for item in ITEMS for mode in MODES]
     return len(rows) == len(expected) and all(matches(r, i, m) for r, (i, m) in zip(rows, expected))
+
+
+def matches_guard_receipt(rows):
+    # Preserve the actual failed run, rather than turning it into a pass or
+    # replacing the first-boundary evidence with later stub continuations.
+    receipt = _load(GUARD_RECEIPT, GUARD_RECEIPT_BLOB)
+    observed = receipt["observation"]
+    if (receipt["workflow_conclusion"] != "failure" or observed["verified"] is not False
+            or observed["carrier_sha256"] != EXE_EXPECTED_SHA or observed["sites"] != SITE_ITEMS
+            or not verify(rows)):
+        return False
+    projected = []
+    for row in rows:
+        old = {k: v for k, v in row.items() if k != "item_read"}
+        if row["mode"] in CONTROLS and CONTROLS[row["mode"]][1] == 0:
+            old.update(status="before_external", returned=None,
+                       events=row["events"][:3] + [["before_external", "___getreent"]])
+        projected.append(old)
+    return projected == observed["rows"]
 
 
 def private_check(root, result):
@@ -181,6 +245,6 @@ def private_check(root, result):
             require(row == probe.measure(item, mode), "nondeterministic synthetic reward outcome")
             rows.append(row)
     return dict(carrier_sha256=EXE_EXPECTED_SHA, helper_sha256=probe.reward_hash,
-                sites=sites, rows=rows, verified=verify(rows),
+                sites=sites, rows=rows, verified=verify(rows) and matches_guard_receipt(rows),
                 original_item_services_executed=False, actual_reward=False,
                 save_modified=False, original_runtime_verified=False)
