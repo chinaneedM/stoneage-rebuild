@@ -714,6 +714,39 @@ class QuizQuestionPoolTests(unittest.TestCase):
         self.assertEqual(q.expected_pool(meta,(0,0,0)),[0,1])
 
 
+class QuizOriginalAnswerCallbackTests(unittest.TestCase):
+    def test_exact_session_size_and_score_word(self):
+        from tools import stoneage_quest_quiz_answer_callback as q
+        import struct
+        a=q.session(3,100,2)
+        b=q.session(3,100,2,q.SCORE0+1)
+        self.assertEqual(len(a),q.SIZE)
+        self.assertEqual(a[:8]+a[12:],b[:8]+b[12:])
+        self.assertEqual(struct.unpack_from("<i",a,16+99*4)[0],3)
+        self.assertEqual(struct.unpack_from("<I",a,416)[0],q.SESSION)
+        for bad in (0,101):
+            with self.assertRaises(ValueError):
+                q.session(3,bad,2)
+
+    def test_controls_do_not_claim_actual_session_or_warp(self):
+        from tools import stoneage_quest_quiz_answer_callback as q
+        source=[((1,1,1,1,1),[b"a",b"b",b"c",b""]),
+                ((2,1,2,2,2),[b"a",b"b",b"c",b"d"]),
+                ((3,1,4,4,1),[b"a",b"answer",b"",b""])]
+        rows=[]
+        for label,index,pos,displayed,select,operand,advance,delta,cancel in q.cases(source):
+            for slot in (0,3,7):
+                rows.append(dict(case=label,session_slot=slot,expect=dict(advance=advance,delta=delta,cancel=cancel),
+                    status="before_next_question" if advance else "return",entered=True,distance_calls=1,
+                    only_score_changed=True,score_before=2,score_after=2+delta,
+                    released=cancel,freed_stub=cancel,slot_field=87,npc_field=100+slot,history_field=89))
+        result=q.qualify(rows)
+        self.assertTrue(result["all_original_answers_verified"])
+        self.assertFalse(result["actual_score_settlement"])
+        rows[0]["score_after"]+=1
+        self.assertFalse(q.qualify(rows)["all_original_answers_verified"])
+
+
 class QuizOriginalChoicePermutationTests(unittest.TestCase):
     def test_reference_preserves_duplicate_order_and_correct_position(self):
         from tools import stoneage_quest_quiz_choice_permutation as q

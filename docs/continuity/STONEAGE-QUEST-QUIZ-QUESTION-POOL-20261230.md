@@ -5,3 +5,7 @@ Exact base 4009fa3767aeef6496774d1e802fbe1fa1388340; #1521 source join passed, #
 ## Independent actual native loader and pool receipt
 
 [52608985538](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52608985538), exact head `3ff7a71fe3959989818358cbaf0710a6437e818d`, 7/7 workflows passed. Original configured loader returned1, allocated 138316 bytes (151 × 916), read 302 times in two passes, loaded149 of150 physical rows (source row8 skipped), all 596 original text fields matched privately. Numeric metadata SHA256 `cdb49adabb795480831aa1bdf960fb997d03f06580f63deac479deee088676e7`. All22 actual pool helper calls returned ordered index lists matching the independent mask projection. Each of three branches: required/eligible 1/23,2/67,3/55,5/59,5/84,7/82,10/59; special100/149. No session, question display, score, actual ticket use, warp or user save. Strengthen integration to require the exact 596/596 comparison, combine accepted #1522 main and rerun. Next native scoring callback/choice semantics independent of actual battle.
+
+## Accepted main combination
+
+[#1523](https://github.com/chinaneedM/stoneage-rebuild/pull/1523) merged `913ed103812dee2659c7a32cd7101181f6796583`, seven workflows passed; joint [52610435695](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52610435695) repeated149 loaded rows,596/596 exact private text fields,22 original ordered pools. Next native answer callback, choice permutation and session allocator, separately bounded.
