@@ -1028,6 +1028,35 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.frontier_valid(["_NPC_QuizAddItem"]))
 
 
+    def test_controlled_draw_history_and_exact_precommit_boundary(self):
+        from tools import stoneage_quest_quiz_draw_history as q
+        baseline = q.archived()["next_pool"]["rows"][0]
+        eligible, history = [5, 8, 11, 21], [8]
+        self.assertEqual(q.plan(eligible, history, "fresh")["draws"], [1])
+        self.assertEqual(q.plan(eligible, history, "zero_and_used")["draws"], [0, 2, 1])
+        self.assertEqual(q.plan(eligible, history, "wrapped")["draws"], [6])
+        self.assertEqual(q.plan(eligible, [8, 21], "zero_and_used")["draws"], [0, 2, 4, 1])
+        with self.assertRaises(ValueError):
+            q.plan(eligible, [8, 8], "fresh")
+        baseline = dict(baseline, history_sha256=q.digest(history),
+                        pool_read=dict(baseline["pool_read"], original_return_size=5))
+        control = q.plan(eligible, history, "zero_and_used")
+        pos = baseline["position"]+1
+        write = dict(field=88, value=pos, local_count=pos, local_index=5,
+                     local_snapshot_exact=True, original_session_unchanged=True)
+        row = dict(baseline, status="before_history_write",
+                   frontier=["__CHAR_setWorkInt", "person", 88, pos], control=control,
+                   draw_values=control["draws"], history_write=write, history_committed=False,
+                   events=baseline["events"][:-1]+[["draw_stub", x] for x in control["draws"]]
+                          +[["before_history_write", 88, pos]])
+        self.assertTrue(q.matches(row, baseline, control))
+        for change in (dict(history_committed=True), dict(actual_question_generated=True),
+                       dict(draw_values=[0, 1]), dict(history_write=dict(write, local_index=8)),
+                       dict(history_write=dict(write, local_snapshot_exact=False)),
+                       dict(history_write=dict(write, original_session_unchanged=False)),
+                       dict(events=row["events"][:-1]+[["free_stub"], row["events"][-1]])):
+            self.assertFalse(q.matches(dict(row, **change), baseline, control))
+
     def test_in_caller_pool_receipt_and_frontier_guard(self):
         from tools import stoneage_quest_quiz_next_pool as q
         baseline = q.n.accepted_observation()["rows"][0]
