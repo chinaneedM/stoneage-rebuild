@@ -1,4 +1,4 @@
-"""PC preservation study: observe the ten-question result boundary only.
+"""PC preservation study: observe the first effect or return at all 22 quiz sites.
 
 Reuse the measured final-answer inputs. The original callback supplies the
 selector arguments. Player data, connection, text services, session storage
@@ -15,6 +15,7 @@ from tools import stoneage_quest_quiz_entry_prerequisite as entry
 from tools import stoneage_quest_quiz_question_pool as pool
 from tools import stoneage_quest_station_three_five_native as native
 from tools.stoneage_quest_exchange_audit import require
+from tools.stoneage_quest_exchange_sites import _load
 from tools.stoneage_quest_exchange_inputs import checked
 from tools.stoneage_quest_exchange_probe import (END, NPC, PERSON, STACK, EXE_EXPECTED_SHA,
                                                   Probe, digest, symbols)
@@ -208,6 +209,22 @@ class _Result(answer._Answers):
             require(a == answer.SESSION and not self.freed, "unqualified result release")
             self.events.append(["free_stub"])
             self.freed = True
+        elif name == "_NPC_QuizAddItem":
+            # Only compare the supplied actor and known literal. Do not
+            # execute the item helper or inject a success/failure response.
+            raw = field(self.script, b"GetItem")
+            require(raw in (b"1,2754", b"100,2759"), "unknown reward source")
+            literal = raw.partition(b",")[2]
+            roles = (a, b, c, cpu.reg_read(self.ax), cpu.reg_read(self.dx))
+            actor = [i for i, p in enumerate(roles) if p == PERSON]
+            item = [i for i, p in enumerate(roles) if LOWER < p <= STACK-len(literal)-1 and
+                    bytes(cpu.mem_read(p, len(literal)+1)) == literal+b"\0"]
+            self.events.append(["reward_candidates", actor, item])
+            require(actor and item, "unqualified reward candidates")
+            self.events.append(["before_reward", int(literal)])
+            self.boundary = "before_reward"
+            cpu.emu_stop()
+            return
         elif name == WARP:
             require(c == PERSON and all(0 <= n <= 65535 for n in (d, e, f)), "invalid coordinate request")
             self.events.append(["before_warp", d, e, f])
@@ -221,13 +238,13 @@ class _Result(answer._Answers):
         cpu.reg_write(self.sp, sp+4)
         cpu.reg_write(self.ip, ret)
 
-    def observe(self, script, index, prior, choice, value, work63, count):
+    def observe(self, script, index, prior, choice, value, work63, count, start):
         self.script = script
         self.branches, self.events = [], []
         self.entry_score = None
-        self.work = {(PERSON, 63): work63, (PERSON, 87): SLOT, (PERSON, 88): 10, (PERSON, 89): 0,
+        self.work = {(PERSON, 63): work63, (PERSON, 87): SLOT, (PERSON, 88): count, (PERSON, 89): 0,
                      (NPC, 70): 0, (NPC, 83+SLOT): answer.SESSION, (NPC, 91): count}
-        row = self.sample(index, 10, choice, 0, str(value).encode(), SLOT, score=9, prior=prior)
+        row = self.sample(index, count, choice, 0, str(value).encode(), SLOT, score=start, prior=prior)
         return dict(status=row["status"], events=self.events, score=row["score_after"],
                     score_before=row["score_before"], selector_score=self.entry_score,
                     answer_fields=[row["slot_field"], row["history_field"], row["npc_field"]],
@@ -267,16 +284,69 @@ def qualify(rows):
 
 def initialized(row, count):
     return (row["status"] == "return" and row["returned"] == 1
-            and ["Quiznum", True] in row["fields"]
-            and sorted(row["writes"]) == [[k, -1] for k in range(83, 91)] + [[91, count]])
+            and row["reads"] == [91] and row["fields"] == [
+                [k, True] for k in ("StartMsg", "Quiznum", "Type", "Answer", "Level")]
+            and row["writes"] == [[91, count]] + [[k, -1] for k in range(83, 91)])
+
+
+def callback_match(row, initial, score):
+    return (row["score_before"] == initial and row["selector_score"] == row["score"] == score
+            and row["distance_calls"] == 1 and row["answer_fields"] == [87, 88, 83+SLOT]
+            and row["session_unchanged_except_score"] and row["callback_copies"] == ["from_session", "to_session"])
 
 
 def contrast_verified(rows):
     return ([(x["floor"], x["expected_score"]) for x in rows] ==
             [(floor, score) for floor in FLOORS for score in (9, 10)]
             and all(x["work63"] == 1 and x["status"] == "before_branch4" and not x["cleared"]
-                    and not x["free_requested"] and x["selector_score"] == x["score"] == x["expected_score"]
+                    and not x["free_requested"] and callback_match(x, 9, x["expected_score"])
                     and x["events"] == [["branch", 2], ["work63", 1], ["before_branch", 4]] for x in rows))
+
+
+def expected_boundary(config, score):
+    reward = config["reward_literal"]
+    if reward and score >= reward[0]:
+        return ["before_reward", reward[1]]
+    for limit, *point in config["warp_literal_groups"]:
+        if score >= limit:
+            return ["before_warp", *point]
+    return ["return"]
+
+
+def terminal_match(row, config, score):
+    expected = expected_boundary(config, score)
+    count = config["questions"]
+    events = row["events"]
+    prefix = [["branch", 2], ["work63", 0], ["work91", count],
+              ["field", "GetItem", config["reward_literal"] is not None]]
+    if not (row["floor"] == config["floor"] and row["source_sha256"] == config["source_sha256"]
+            and row["work63"] == 0 and row["expected_score"] == score
+            and score in (config["threshold"]-1, config["threshold"])
+            and row["status"] == expected[0] and callback_match(row, config["threshold"]-1, score)
+            and events[:4] == prefix):
+        return False
+    if expected[0] == "before_reward":
+        # Matches identify candidates at helper entry, not the calling
+        # convention, execution of the helper, or an inventory transaction.
+        if len(events) != 6 or len(events[4]) != 3 or events[4][0] != "reward_candidates":
+            return False
+        actor, item = events[4][1:]
+        return (not row["cleared"] and not row["free_requested"] and events[-1] == expected
+                and bool(actor and item) and actor == sorted(set(actor)) and item == sorted(set(item))
+                and set(actor).isdisjoint(item)
+                and all(type(k) is int and 0 <= k < 5 for k in actor+item))
+    suffix = [["field", "Border", True], ["talk_stub"],
+              ["field", "Warp", config["warp_indices"] is not None], ["work91", count],
+              ["clear_stub", 83+SLOT], ["free_stub"]]
+    if expected[0] == "before_warp":
+        suffix.append(expected)
+    return row["cleared"] and row["free_requested"] and events == prefix + suffix
+
+
+def verify_sites(rows, configs):
+    keys = [(c, s) for c in configs for s in (c["threshold"]-1, c["threshold"])]
+    return (len(keys) == len(rows) == 44 and len({c["floor"] for c in configs}) == 22
+            and all(terminal_match(row, config, score) for row, (config, score) in zip(rows, keys)))
 
 
 def private_check(root, receipt, shuffles, answers):
@@ -302,32 +372,51 @@ def private_check(root, receipt, shuffles, answers):
         inits[path] = dict(questions=config["questions"], **observed)
     all_initialized = len(inits) == 22 and all(initialized(r, r["questions"]) for r in inits.values())
     by_source = {r["source_row"]: r for r in shuffles}
-    rows, contrasts = [], []
-    for floor in FLOORS:
-        path = f"genout/quz_{floor}_18_19"
+    evidence = _load("STONEAGE-QUEST-QUIZ-SCORE-COVERAGE-20261230.json",
+                     "b68c032903221b41a93f37ddada66ba913ad672d")
+    require(answers["coverage"] == evidence["coverage"] and
+            digest(answers["last_answers"]["rows"]) == evidence["final_answer_rows_sha256"]
+            and digest(receipt["pools"]) == evidence["unchanged_arrays_sha256"]["question_pool"]
+            and digest(shuffles) == evidence["unchanged_arrays_sha256"]["choice_permutation"],
+            "different verified answer inputs")
+    require(all_initialized, "unverified original initialization")
+    rows, contrasts, all_sites = [], [], []
+    for config in evidence["configurations"]:
+        floor = config["floor"]
+        path = "genout/quz_{}_{}_{}".format(floor, *config["site"])
         arg = merge_file(root/"data/npc"/path)
         p, = [x for x in receipt["pools"] if x["path"] == path]
-        require(configs[path]["source_sha256"] == p["source_sha256"] and p["required_questions"] == 10
-                and field(arg, b"GetItem") is None and field(arg, b"Warp") ==
-                f"10,{floor}.18.15,0,{floor-8}.27.21".encode(), "different ten-question source")
+        count = dict(inits[path]["writes"])[91]
+        limit = config["threshold"]
+        require(configs[path]["source_sha256"] == p["source_sha256"] == config["source_sha256"]
+                and count == p["required_questions"] == config["questions"] and 1 <= limit <= count,
+                "different final-answer source")
+        reward = config["reward_literal"]
+        require(field(arg, b"GetItem") == (f"{reward[0]},{reward[1]}".encode() if reward else None),
+                "unreviewed original reward operand")
         indices = pool.expected_pool(probe.meta, p["masks"])
-        require(len(indices) == 59 and digest(indices) == p["indices_sha256"], "changed ten-question pool")
+        require(len(indices) == p["eligible"] == config["eligible"] and digest(indices) == p["indices_sha256"],
+                "changed final-answer pool")
         index = next(i for i in indices if probe.meta[i][0] in by_source)
-        prior = tuple(i for i in indices if i != index)[:9]
+        prior = tuple(i for i in indices if i != index)[:count-1]
         choice = by_source[probe.meta[index][0]]
         correct = choice["permutation"].index(probe.meta[index][4])+1
-        for value, score in ((1 if correct != 1 else 2, 9), (correct, 10)):
-            for work63, target in ((0, rows), (1, contrasts)):
-                # If initialization stops, keep the source count as a labelled
-                # diagnostic input. It cannot pass the initializer gate.
-                count = dict(inits[path]["writes"]).get(91, p["required_questions"])
-                require(count == 10, "unexpected ten-question control")
-                args = (arg, index, prior, choice["returned"], value, work63, count)
+        for value, score in ((1 if correct != 1 else 2, limit-1), (correct, limit)):
+            for work63 in ((0, 1) if floor in FLOORS else (0,)):
+                args = (arg, index, prior, choice["returned"], value, work63, count, limit-1)
                 row = probe.observe(*args)
                 require(row == probe.observe(*args), "different repeated result observation")
-                target.append(dict(floor=floor, expected_score=score, work63=work63,
-                                   source_sha256=p["source_sha256"], **row))
+                data = dict(floor=floor, expected_score=score, work63=work63,
+                            source_sha256=p["source_sha256"], **row)
+                if work63:
+                    contrasts.append(data)
+                else:
+                    if floor in FLOORS:
+                        rows.append(data)
+                    all_sites.append(data)
+    complete = verify_sites(all_sites, evidence["configurations"])
     return dict(carrier_sha256=EXE_EXPECTED_SHA, rows=rows, work63_one_controls=contrasts, summary=qualify(rows),
+                all_sites=all_sites, all_sites_verified=complete,
                 initializer_sha256=INIT_HASH, initializations=inits, all_initialized=all_initialized,
                 work63_one_verified=contrast_verified(contrasts),
                 original_files_modified=False, production_handler_enabled=False, text_exported=False)
