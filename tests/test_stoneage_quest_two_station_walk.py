@@ -760,3 +760,33 @@ class QuizOriginalChoicePermutationTests(unittest.TestCase):
                     self.assertEqual(order[draws[0]],correct)
         self.assertEqual(q.descendant_order(3,3,(0,0)),q.descendant_order(3,3,(0,1)))
         self.assertNotEqual(q.descendant_order(3,2,(0,0)),q.descendant_order(3,2,(0,1)))
+
+
+class QuizOriginalSessionAllocatorTests(unittest.TestCase):
+    def test_eight_first_free_and_failure_controls(self):
+        from tools import stoneage_quest_quiz_session_allocator as q
+        self.assertEqual(len(q.initial_words())*4,q.RECORD)
+        self.assertEqual(q.initial_words()[4:104],(-1,)*100)
+        rows=[]
+        for name,occupied,fail in q.cases():
+            n=len(occupied)
+            success=n<8 and not fail
+            rows.append(dict(case=name,status="return",entered=True,cleanup_stub_calls=1,
+                scanned_slots=list(range(min(n+1,8))),npc_base_field=83,result=int(success),
+                occupied=list(occupied),injected_allocation_failure=fail,record_size=420,
+                work_writes=[["person",88,0],["person",87,0],["person",89,0],
+                    ["person",87,n],["npc",83+n,"scratch_session"]] if success else [],
+                allocations=[[1,420]] if n<8 else [],copy_requests=int(success),
+                exact_initial_record=success,unchanged_unallocated=not success))
+        result=q.qualify(rows)
+        self.assertTrue(result["all_original_allocator_verified"])
+        self.assertFalse(result["actual_session"])
+        self.assertEqual(result["session_fields"],dict(npc_base=83,slot=87,history=88,third=89))
+        for i,change in ((-1,dict(work_writes=[["npc",90,"scratch_session"]])),
+                         (8,dict(npc_base_field=84)),(9,dict(allocations=[])),
+                         (7,dict(record_size=416)),(2,dict(occupied=[1,2])),
+                         (6,dict(work_writes=rows[6]["work_writes"][::-1])),
+                         (0,dict(exact_initial_record=False))):
+            changed=rows.copy()
+            changed[i]=dict(rows[i],**change)
+            self.assertFalse(q.qualify(changed)["all_original_allocator_verified"],change)

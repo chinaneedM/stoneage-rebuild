@@ -5,3 +5,7 @@ Exact main 913ed103812dee2659c7a32cd7101181f6796583; accepted #1523 original con
 ## Independent observation and integration gate
 
 [Joint job](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52611733627/job/162803433360) on `0ae2d0c2ef0f4e0d4731585f8dc6bd8d3da79162` against #1523, tree `abf88de000385f301d31aa6beac726b31ceaf8d4`, seven workflows passed. All 548 controls returned the matching display index and complete source order. All 22 classes agreed with the comparison. On seven three-choice rows whose correct source position was 3, both (0,0) and (0,1) produced [3,1,2]. This establishes repeated order under the supplied residues only. The integration gate checks all classes, the observed duplicate and ordered observation SHA256 `487e7a8a7936f80d53e2f3dfe87ccfdc0e57184537e9030222391cf762ace121`. Combined with #1524 for another joint run. Display and scoring remain separate experiments.
+
+## Combined with the accepted callback
+
+[#1525](https://github.com/chinaneedM/stoneage-rebuild/pull/1525) passed seven workflows at `22e13052397026f31a05ab8a6eccfb8e7bb41ece`. [Joint job](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52675563092/job/163016900210) verified the same 548 ordered observations and all 57 independent callback cases. Main `17c9bbea43a558f9ebada06618c347c0b98598bd` matches the tested tree `946db1ad25afadc17fef41eb6f62b873eebb6f61`. A row-by-row link to the answer callback still needs a separate check.
