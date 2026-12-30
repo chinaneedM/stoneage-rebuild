@@ -745,3 +745,18 @@ class QuizOriginalAnswerCallbackTests(unittest.TestCase):
         self.assertFalse(result["actual_score_settlement"])
         rows[0]["score_after"]+=1
         self.assertFalse(q.qualify(rows)["all_original_answers_verified"])
+
+
+class QuizOriginalChoicePermutationTests(unittest.TestCase):
+    def test_reference_preserves_duplicate_order_and_correct_position(self):
+        from tools import stoneage_quest_quiz_choice_permutation as q
+        self.assertEqual(q.controls(2),[(0,),(1,)])
+        self.assertEqual(len(q.controls(3)),6)
+        for mode in (2,3):
+            for correct in range(1,mode+1):
+                for draws in q.controls(mode):
+                    order=q.descendant_order(mode,correct,draws)
+                    self.assertEqual(sorted(order),list(range(1,mode+1)))
+                    self.assertEqual(order[draws[0]],correct)
+        self.assertEqual(q.descendant_order(3,3,(0,0)),q.descendant_order(3,3,(0,1)))
+        self.assertNotEqual(q.descendant_order(3,2,(0,0)),q.descendant_order(3,2,(0,1)))

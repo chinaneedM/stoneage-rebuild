@@ -253,6 +253,17 @@ def _station_check(app, facade, pack, workspace, npc):
             and answers["summary"]["exact_controls"]==57
             and not answers["summary"]["actual_score_settlement"],
             "original quiz answer callback evidence incomplete")
+    from tools import stoneage_quest_quiz_choice_permutation
+    choice_permutation=stoneage_quest_quiz_choice_permutation.private_check(Path(npc).resolve().parent.parent,question_pool)
+    print(json.dumps({"quiz_choice_permutation":choice_permutation}, sort_keys=True), flush=True)
+    choices=choice_permutation["summary"]
+    require(choices["all_original_choices_verified"] and choices["exact_permutation_controls"]==548
+            and len(choices["comparison_classes"])==22 and choices["all_descendant_order_classes_match"]
+            and choices["original_correct_position3_draw0_duplicate_order"]
+            and choice_permutation["observation_sha256"]==
+                "487e7a8a7936f80d53e2f3dfe87ccfdc0e57184537e9030222391cf762ace121"
+            and not choices["real_random_distribution_verified"] and not choices["actual_question_generated"],
+            "original quiz choice permutation evidence incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
