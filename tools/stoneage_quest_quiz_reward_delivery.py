@@ -214,7 +214,8 @@ def matches_guard_receipt(rows):
     receipt = _load(GUARD_RECEIPT, GUARD_RECEIPT_BLOB)
     observed = receipt["observation"]
     if (receipt["workflow_conclusion"] != "failure" or observed["verified"] is not False
-            or observed["carrier_sha256"] != EXE_EXPECTED_SHA or observed["sites"] != SITE_ITEMS
+            or observed["carrier_sha256"] != EXE_EXPECTED_SHA
+            or observed["sites"] != [list(site) for site in SITE_ITEMS]
             or not verify(rows)):
         return False
     projected = []

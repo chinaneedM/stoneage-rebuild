@@ -62,3 +62,5 @@
 ## 第二次诊断：槽位检查后的真实分流
 
 [候选 85bedb2 的联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52785407220/job/163384721505) 仍未通过；双仓续接与其余五项检查通过。两种候选物品的生成替身 -1 均观察到原函数返回 0；同一插入槽 5 在检查替身返回 1 时先到 `__ITEM_getInt` 入口，返回 0 时先到 `___getreent` 入口；插入槽 20 且检查替身为 0 时也先到 `___getreent`。八组完整数值记录按原失败状态保存于[诊断收据](../../research/recovered/STONEAGE-QUEST-QUIZ-REWARD-DELIVERY-GUARD-20261230.json)，固定 Git blob `0b1a2609d59e87d889c01fdf8a4c13b4897a17e1`，不改写失败历史。后续探针对拒绝分支只复用现有惰性日志替身，核对原调用点，清理请求绑定合成句柄 2001 并注入独立清理返回 1，要求原函数返回 0；允许分支停在原物品字段读取入口，另核对实际句柄与字段号。所有真实物品服务均未执行。用旧失败记录逐行比对修订后的对应前缀，不用日志替身证明原始背包或日志写入。
+
+第三次候选 `79c1de4` 的[前置测试](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52787092092/job/163390485729) 失败于 `matches_guard_receipt`，尚未进入私有源联合执行。定位到 JSON 数组与 Python 元组的类型差异：固定收据的 sites 为列表的列表，SITE_ITEMS 为列表的元组。仅统一比较用的序列表示，不改地点、物品、顺序、原失败记录或原函数验收条件。
