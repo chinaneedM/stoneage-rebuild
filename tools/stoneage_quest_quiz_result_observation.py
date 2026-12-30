@@ -22,7 +22,7 @@ from tools.stoneage_quiz_usage_probe import field, merge_file
 FLOORS = (809, 829, 849)
 SLOT = 7
 WARP = "__CHAR_warpToSpecificPoint"
-KEYS = {k.lower(): k for k in (b"Quiznum", b"GetItem", b"Border", b"Warp", b"EntryItem", b"EntryStone")}
+KEYS = {k.lower(): k for k in (b"Quiznum", b"GetItem", b"Border", b"Warp", b"EntryItem", b"EntryStone", b"Party")}
 LOWER = pool.TABLE + pool.CAPACITY
 
 
@@ -61,6 +61,12 @@ class _Result(answer._Answers):
                     and self.entered and self.distance_calls == 1 and not self.released
                     and len(self.branches) < 2 and branch == (3 if self.branches else 2),
                     "unqualified result selector")
+            if not self.branches:
+                require((self.slot_field, self.history_field, self.npc_field) == (87, 88, 83+SLOT)
+                        and self.copies == ["from_session", "to_session"]
+                        and not self.work_writes and not self.freed,
+                        "different fields or session write before result selector")
+                self.entry_score, = struct.unpack("<i", cpu.mem_read(answer.SESSION+8, 4))
             self.branches.append(branch)
             self.events.append(["branch", branch])
         if pc in self.allowed:
@@ -98,6 +104,8 @@ class _Result(answer._Answers):
             require((c, d) in self.work and not (c == NPC and d == 83+SLOT and self.freed),
                     "unqualified result work read")
             result = self.work[c, d]
+            if (c, d) == (PERSON, 63):
+                self.events.append(["work63", result])
         elif name == "_memcpy":
             require(b == answer.SESSION and c == answer.SIZE and LOWER < a <= STACK-c
                     and not self.freed, "unexpected result session copy")
@@ -143,13 +151,16 @@ class _Result(answer._Answers):
         cpu.reg_write(self.sp, sp+4)
         cpu.reg_write(self.ip, ret)
 
-    def observe(self, script, index, prior, choice, value):
+    def observe(self, script, index, prior, choice, value, work63):
         self.script = script
         self.branches, self.events = [], []
-        self.work = {(PERSON, 87): SLOT, (PERSON, 88): 10, (PERSON, 89): 0,
+        self.entry_score = None
+        self.work = {(PERSON, 63): work63, (PERSON, 87): SLOT, (PERSON, 88): 10, (PERSON, 89): 0,
                      (NPC, 70): 0, (NPC, 83+SLOT): answer.SESSION}
         row = self.sample(index, 10, choice, 0, str(value).encode(), SLOT, score=9, prior=prior)
         return dict(status=row["status"], events=self.events, score=row["score_after"],
+                    score_before=row["score_before"], selector_score=self.entry_score,
+                    answer_fields=[row["slot_field"], row["history_field"], row["npc_field"]],
                     session_unchanged_except_score=row["only_score_changed"],
                     callback_copies=row["copies"], distance_calls=row["distance_calls"],
                     cleared=row["released"], free_requested=row["freed_stub"])
@@ -162,13 +173,23 @@ def qualify(rows):
     for row in rows:
         point = [row["floor"], 18, 15] if row["expected_score"] == 10 else [row["floor"]-8, 27, 21]
         events = row["events"]
-        effects = [x for x in events if x[0] in ("clear_stub", "free_stub", "before_warp")]
-        exact.append(row["status"] == "before_warp" and row["score"] == row["expected_score"]
+        tags = [x[0] for x in events]
+        branches = [x[1] for x in events if x[0] == "branch"]
+        fields = [e[1:] for e in events if e[0] == "field"]
+        effects = [e for e in events if e[0] in ("clear_stub", "free_stub", "before_warp")]
+        sequence = (tags[:1] == ["branch"] and tags[-1:] == ["before_warp"]
+                    and set(tags) <= {"branch", "work63", "field", "format_stub", "talk_stub",
+                                      "window_stub", "clear_stub", "free_stub", "before_warp"}
+                    and branches in ([2], [2, 3]) and [e for e in events if e[0] == "work63"] == [["work63", 0]]
+                    and fields.count(["Warp", True]) == 1
+                    and effects == [["clear_stub", 83+SLOT], ["free_stub"], ["before_warp", *point]]
+                    and events.index(["field", "Warp", True]) < events.index(["clear_stub", 83+SLOT]))
+        exact.append(row["status"] == "before_warp" and row["score_before"] == 9
+                     and row["answer_fields"] == [87, 88, 83+SLOT]
+                     and row["selector_score"] == row["score"] == row["expected_score"]
                      and row["distance_calls"] == 1 and row["session_unchanged_except_score"]
                      and row["callback_copies"] == ["from_session", "to_session"]
-                     and row["cleared"] and row["free_requested"]
-                     and events[:1] == [["branch", 2]] and ["field", "Warp", True] in events
-                     and effects == [["clear_stub", 83+SLOT], ["free_stub"], ["before_warp", *point]])
+                     and row["cleared"] and row["free_requested"] and sequence)
     return dict(cases=len(rows), exact_requests=sum(exact), all_requests_observed=all(exact),
                 synthetic_session=True, synthetic_message_and_release=True,
                 actual_warp=False, actual_free=False, actual_reward=False, save_modified=False)
@@ -191,7 +212,7 @@ def private_check(root, receipt, shuffles, answers):
     probe = _Result(raw, symbols(raw), questions, filename)
     require(probe.run_loader(source) == receipt["loader"], "unexpected result loader")
     by_source = {r["source_row"]: r for r in shuffles}
-    rows = []
+    rows, contrasts = [], []
     for floor in FLOORS:
         path = f"genout/quz_{floor}_18_19"
         arg = merge_file(root/"data/npc"/path)
@@ -206,9 +227,11 @@ def private_check(root, receipt, shuffles, answers):
         choice = by_source[probe.meta[index][0]]
         correct = choice["permutation"].index(probe.meta[index][4])+1
         for value, score in ((1 if correct != 1 else 2, 9), (correct, 10)):
-            row = probe.observe(arg, index, prior, choice["returned"], value)
-            require(row == probe.observe(arg, index, prior, choice["returned"], value),
-                    "different repeated result observation")
-            rows.append(dict(floor=floor, expected_score=score, source_sha256=p["source_sha256"], **row))
-    return dict(carrier_sha256=EXE_EXPECTED_SHA, rows=rows, summary=qualify(rows),
+            for work63, target in ((0, rows), (1, contrasts)):
+                args = (arg, index, prior, choice["returned"], value, work63)
+                row = probe.observe(*args)
+                require(row == probe.observe(*args), "different repeated result observation")
+                target.append(dict(floor=floor, expected_score=score, work63=work63,
+                                   source_sha256=p["source_sha256"], **row))
+    return dict(carrier_sha256=EXE_EXPECTED_SHA, rows=rows, work63_one_controls=contrasts, summary=qualify(rows),
                 original_files_modified=False, production_handler_enabled=False, text_exported=False)
