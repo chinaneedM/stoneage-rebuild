@@ -1029,7 +1029,7 @@ class QuizFinalResultTests(unittest.TestCase):
                     if guard == 0:
                         events.extend([["diagnostic_stub", "___getreent"],
                                        ["diagnostic_stub", "_fprintf"],
-                                       ["cleanup_stub", d.HANDLE, 1]])
+                                       ["cleanup_stub", d.HANDLE, 1], ["talk_stub"]])
                     else:
                         events.append(["before_external", d.ITEM_READ])
                         status, returned, read = "before_external", None, [d.HANDLE, 0]
@@ -1050,10 +1050,12 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(d.matches(dict(rows[0], returned=1), d.ITEMS[0], "factory_minus1"))
         self.assertFalse(d.matches(dict(rows[1], item_read=[d.HANDLE+1, 0]), d.ITEMS[0], "insert5"))
         self.assertFalse(d.matches(dict(rows[1], item_read=None), d.ITEMS[0], "insert5"))
+        self.assertFalse(d.matches(dict(rows[1], item_read=[d.HANDLE, 1]), d.ITEMS[0], "insert5"))
+        self.assertFalse(d.matches(dict(rows[3], events=rows[3]["events"][:-1]), d.ITEMS[0], "insert5_guard0"))
         self.assertFalse(d.matches(dict(rows[1], events=rows[1]["events"][:-1]+
                                        [["before_external", "_rand"]]), d.ITEMS[0], "insert5"))
         failed = rows[3]
-        self.assertEqual(failed["events"][-1], ["cleanup_stub", d.HANDLE, 1])
+        self.assertEqual(failed["events"][-2:], [["cleanup_stub", d.HANDLE, 1], ["talk_stub"]])
         self.assertFalse(d.matches(dict(failed, returned=1), failed["item"], failed["mode"]))
         self.assertFalse(d.matches(dict(failed, events=failed["events"][:3]+
                                        [["cleanup_stub", d.HANDLE, 1]]),

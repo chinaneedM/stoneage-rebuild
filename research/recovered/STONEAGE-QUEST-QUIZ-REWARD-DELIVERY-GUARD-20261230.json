@@ -248,5 +248,322 @@
       ]
     ],
     "verified": false
+  },
+  "post_cleanup_diagnostic": {
+    "candidate_head": "8cfadcdf2c69cb077241a00d624bff91c726b796",
+    "merge_preview": "d8f55bf1453b7274b58086fd464481bbcf28663e",
+    "candidate_tree": "e19285a85124b0918ceebf08ac21d4001ddb7296",
+    "run_id": 52787457555,
+    "job_id": 163391734065,
+    "workflow_conclusion": "failure",
+    "observation": {
+      "actual_reward": false,
+      "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+      "helper_sha256": "67c39cab8c66069523221c60b8ab260c644866f3c6c37d64209c94cff6fb224a",
+      "original_item_services_executed": false,
+      "original_runtime_verified": false,
+      "rows": [
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2754,
+              -1
+            ]
+          ],
+          "item": 2754,
+          "item_read": null,
+          "mode": "factory_minus1",
+          "original_inventory_modified": false,
+          "returned": 0,
+          "status": "return"
+        },
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2754,
+              2001
+            ],
+            [
+              "insert_stub",
+              5
+            ],
+            [
+              "slot_guard_stub",
+              5,
+              1
+            ],
+            [
+              "before_external",
+              "__ITEM_getInt"
+            ]
+          ],
+          "item": 2754,
+          "item_read": [
+            2001,
+            0
+          ],
+          "mode": "insert5",
+          "original_inventory_modified": false,
+          "returned": null,
+          "status": "before_external"
+        },
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2754,
+              2001
+            ],
+            [
+              "insert_stub",
+              20
+            ],
+            [
+              "slot_guard_stub",
+              20,
+              0
+            ],
+            [
+              "diagnostic_stub",
+              "___getreent"
+            ],
+            [
+              "diagnostic_stub",
+              "_fprintf"
+            ],
+            [
+              "cleanup_stub",
+              2001,
+              1
+            ],
+            [
+              "before_external",
+              "_CHAR_talkToCli"
+            ]
+          ],
+          "item": 2754,
+          "item_read": null,
+          "mode": "insert20",
+          "original_inventory_modified": false,
+          "returned": null,
+          "status": "before_external"
+        },
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2754,
+              2001
+            ],
+            [
+              "insert_stub",
+              5
+            ],
+            [
+              "slot_guard_stub",
+              5,
+              0
+            ],
+            [
+              "diagnostic_stub",
+              "___getreent"
+            ],
+            [
+              "diagnostic_stub",
+              "_fprintf"
+            ],
+            [
+              "cleanup_stub",
+              2001,
+              1
+            ],
+            [
+              "before_external",
+              "_CHAR_talkToCli"
+            ]
+          ],
+          "item": 2754,
+          "item_read": null,
+          "mode": "insert5_guard0",
+          "original_inventory_modified": false,
+          "returned": null,
+          "status": "before_external"
+        },
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2759,
+              -1
+            ]
+          ],
+          "item": 2759,
+          "item_read": null,
+          "mode": "factory_minus1",
+          "original_inventory_modified": false,
+          "returned": 0,
+          "status": "return"
+        },
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2759,
+              2001
+            ],
+            [
+              "insert_stub",
+              5
+            ],
+            [
+              "slot_guard_stub",
+              5,
+              1
+            ],
+            [
+              "before_external",
+              "__ITEM_getInt"
+            ]
+          ],
+          "item": 2759,
+          "item_read": [
+            2001,
+            0
+          ],
+          "mode": "insert5",
+          "original_inventory_modified": false,
+          "returned": null,
+          "status": "before_external"
+        },
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2759,
+              2001
+            ],
+            [
+              "insert_stub",
+              20
+            ],
+            [
+              "slot_guard_stub",
+              20,
+              0
+            ],
+            [
+              "diagnostic_stub",
+              "___getreent"
+            ],
+            [
+              "diagnostic_stub",
+              "_fprintf"
+            ],
+            [
+              "cleanup_stub",
+              2001,
+              1
+            ],
+            [
+              "before_external",
+              "_CHAR_talkToCli"
+            ]
+          ],
+          "item": 2759,
+          "item_read": null,
+          "mode": "insert20",
+          "original_inventory_modified": false,
+          "returned": null,
+          "status": "before_external"
+        },
+        {
+          "actual_cleanup": false,
+          "actual_factory": false,
+          "actual_insert": false,
+          "events": [
+            [
+              "factory_stub",
+              2759,
+              2001
+            ],
+            [
+              "insert_stub",
+              5
+            ],
+            [
+              "slot_guard_stub",
+              5,
+              0
+            ],
+            [
+              "diagnostic_stub",
+              "___getreent"
+            ],
+            [
+              "diagnostic_stub",
+              "_fprintf"
+            ],
+            [
+              "cleanup_stub",
+              2001,
+              1
+            ],
+            [
+              "before_external",
+              "_CHAR_talkToCli"
+            ]
+          ],
+          "item": 2759,
+          "item_read": null,
+          "mode": "insert5_guard0",
+          "original_inventory_modified": false,
+          "returned": null,
+          "status": "before_external"
+        }
+      ],
+      "save_modified": false,
+      "sites": [
+        [
+          800,
+          2754
+        ],
+        [
+          812,
+          2759
+        ],
+        [
+          820,
+          2754
+        ],
+        [
+          840,
+          2754
+        ]
+      ],
+      "verified": false
+    }
   }
 }
