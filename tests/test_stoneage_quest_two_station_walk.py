@@ -714,10 +714,57 @@ class QuizQuestionPoolTests(unittest.TestCase):
         self.assertEqual(q.expected_pool(meta,(0,0,0)),[0,1])
 
 
+class QuizOriginalAnswerCallbackTests(unittest.TestCase):
+    def test_exact_session_size_and_score_word(self):
+        from tools import stoneage_quest_quiz_answer_callback as q
+        import struct
+        a=q.session(3,100,2)
+        b=q.session(3,100,2,q.SCORE0+1)
+        self.assertEqual(len(a),q.SIZE)
+        self.assertEqual(a[:8]+a[12:],b[:8]+b[12:])
+        self.assertEqual(struct.unpack_from("<i",a,16+99*4)[0],3)
+        self.assertEqual(struct.unpack_from("<I",a,416)[0],q.SESSION)
+        for bad in (0,101):
+            with self.assertRaises(ValueError):
+                q.session(3,bad,2)
+
+    def test_controls_do_not_claim_actual_session_or_warp(self):
+        from tools import stoneage_quest_quiz_answer_callback as q
+        source=[((1,1,1,1,1),[b"a",b"b",b"c",b""]),
+                ((2,1,2,2,2),[b"a",b"b",b"c",b"d"]),
+                ((3,1,4,4,1),[b"a",b"answer",b"",b""])]
+        rows=[]
+        for label,index,pos,displayed,select,operand,advance,delta,cancel in q.cases(source):
+            for slot in (0,3,7):
+                rows.append(dict(case=label,session_slot=slot,expect=dict(advance=advance,delta=delta,cancel=cancel),
+                    status="before_next_question" if advance else "return",entered=True,distance_calls=1,
+                    only_score_changed=True,score_before=2,score_after=2+delta,
+                    released=cancel,freed_stub=cancel,slot_field=87,npc_field=100+slot,history_field=89))
+        result=q.qualify(rows)
+        self.assertTrue(result["all_original_answers_verified"])
+        self.assertFalse(result["actual_score_settlement"])
+        rows[0]["score_after"]+=1
+        self.assertFalse(q.qualify(rows)["all_original_answers_verified"])
+
+
+class QuizOriginalChoicePermutationTests(unittest.TestCase):
+    def test_reference_preserves_duplicate_order_and_correct_position(self):
+        from tools import stoneage_quest_quiz_choice_permutation as q
+        self.assertEqual(q.controls(2),[(0,),(1,)])
+        self.assertEqual(len(q.controls(3)),6)
+        for mode in (2,3):
+            for correct in range(1,mode+1):
+                for draws in q.controls(mode):
+                    order=q.descendant_order(mode,correct,draws)
+                    self.assertEqual(sorted(order),list(range(1,mode+1)))
+                    self.assertEqual(order[draws[0]],correct)
+        self.assertEqual(q.descendant_order(3,3,(0,0)),q.descendant_order(3,3,(0,1)))
+        self.assertNotEqual(q.descendant_order(3,2,(0,0)),q.descendant_order(3,2,(0,1)))
+
+
 class QuizOriginalSessionAllocatorTests(unittest.TestCase):
     def test_eight_first_free_and_failure_controls(self):
         from tools import stoneage_quest_quiz_session_allocator as q
-        import struct
         self.assertEqual(len(q.initial_words())*4,q.RECORD)
         self.assertEqual(q.initial_words()[4:104],(-1,)*100)
         rows=[]
@@ -725,13 +772,21 @@ class QuizOriginalSessionAllocatorTests(unittest.TestCase):
             n=len(occupied)
             success=n<8 and not fail
             rows.append(dict(case=name,status="return",entered=True,cleanup_stub_calls=1,
-                scanned_slots=list(range(min(n+1,8))),npc_base_field=100,result=int(success),
-                work_writes=[["person",89,0],["person",87,0],["person",91,0],
-                    ["person",87,n],["npc",100+n,"scratch_session"]] if success else [],
+                scanned_slots=list(range(min(n+1,8))),npc_base_field=83,result=int(success),
+                occupied=list(occupied),injected_allocation_failure=fail,record_size=420,
+                work_writes=[["person",88,0],["person",87,0],["person",89,0],
+                    ["person",87,n],["npc",83+n,"scratch_session"]] if success else [],
                 allocations=[[1,420]] if n<8 else [],copy_requests=int(success),
                 exact_initial_record=success,unchanged_unallocated=not success))
         result=q.qualify(rows)
         self.assertTrue(result["all_original_allocator_verified"])
         self.assertFalse(result["actual_session"])
-        rows[-1]["work_writes"]=[["npc",107,"scratch_session"]]
-        self.assertFalse(q.qualify(rows)["all_original_allocator_verified"])
+        self.assertEqual(result["session_fields"],dict(npc_base=83,slot=87,history=88,third=89))
+        for i,change in ((-1,dict(work_writes=[["npc",90,"scratch_session"]])),
+                         (8,dict(npc_base_field=84)),(9,dict(allocations=[])),
+                         (7,dict(record_size=416)),(2,dict(occupied=[1,2])),
+                         (6,dict(work_writes=rows[6]["work_writes"][::-1])),
+                         (0,dict(exact_initial_record=False))):
+            changed=rows.copy()
+            changed[i]=dict(rows[i],**change)
+            self.assertFalse(q.qualify(changed)["all_original_allocator_verified"],change)

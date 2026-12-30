@@ -74,11 +74,13 @@ def global_words(raw,functions):
 
 
 class _Questions(native._Parser):
+    extra_entries=frozenset()
+
     def __init__(self,raw,functions,stream,filename):
         from unicorn import UC_PROT_READ,UC_PROT_WRITE,UC_HOOK_MEM_WRITE
         available={f["symbol"] for f in functions}
-        self.native_functions=({LOADER,POOL,"_dchop","_replaceString"}|native.PURE)&available
-        require({LOADER,POOL,"_dchop","_replaceString"}<=self.native_functions,
+        self.native_functions=({LOADER,POOL,"_dchop","_replaceString"}|native.PURE|self.extra_entries)&available
+        require(({LOADER,POOL,"_dchop","_replaceString"}|self.extra_entries)<=self.native_functions,
                 "missing original question functions")
         self.words=global_words(raw,functions)
         self.fingerprints={f["symbol"]:digest(f["instructions"]) for f in functions

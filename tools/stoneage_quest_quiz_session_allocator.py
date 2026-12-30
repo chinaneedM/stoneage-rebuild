@@ -43,6 +43,8 @@ class _Allocator(native._Parser):
         original=by[ALLOC]
         self.native_functions=frozenset((ALLOC,))
         self.fingerprint=digest(original["instructions"])
+        require(self.fingerprint=="3e6d3a6d698aa5f383cbebb2101289c13a404ef79d5ee2f45c988fde0bd8c6fd",
+                "different original session allocator")
         ins=original["instructions"]
         self.callers={}
         for i,(_,op) in enumerate(ins[:-1]):
@@ -185,32 +187,34 @@ def qualify(rows):
     require(len(rows)==len(expected)==11 and [r["case"] for r in rows]==[c[0] for c in expected],
             "different original allocator controls")
     accepted=[]
-    identities=[]
+    fields=dict(npc_base=83,slot=87,history=88,third=89)
+    matched_fields=[]
     for r,(_,occupied,fail) in zip(rows,expected,strict=True):
         success=len(occupied)<SLOTS and not fail
         scan=list(range(min(len(occupied)+1,SLOTS)))
         base=r["npc_base_field"]
         common=(r["status"]=="return" and r["entered"] and r["cleanup_stub_calls"]==1
-                and r["scanned_slots"]==scan and type(base) is int and r["result"]==int(success))
+                and r["scanned_slots"]==scan and r["result"]==int(success)
+                and r["occupied"]==list(occupied) and r["injected_allocation_failure"] is fail
+                and r["record_size"]==RECORD)
+        writes=[]
         if success:
-            p=[w for w in r["work_writes"] if w[0]=="person"]
-            npc=[w for w in r["work_writes"] if w[0]=="npc"]
-            good=(len(p)==4 and p[0][2]==p[1][2]==p[2][2]==0 and len({w[1] for w in p[:3]})==3
-                  and p[3][1]==p[1][1] and p[3][2]==len(occupied)
-                  and npc==[["npc",base+len(occupied),"scratch_session"]])
-            if good:
-                identities.append((base,p[1][1],p[0][1],p[2][1]))
-            accepted.append(common and good and r["allocations"]==[[1,RECORD]]
+            slot=len(occupied)
+            writes=[["person",fields[k],0] for k in ("history","slot","third")]
+            writes.extend([["person",fields["slot"],slot],["npc",fields["npc_base"]+slot,"scratch_session"]])
+        matched_fields.append(base==fields["npc_base"] and r["work_writes"]==writes)
+        common=common and matched_fields[-1]
+        if success:
+            accepted.append(common and r["allocations"]==[[1,RECORD]]
                             and r["exact_initial_record"] and r["copy_requests"]==1)
         else:
             accepted.append(common and not r["work_writes"] and not r["copy_requests"]
                             and r["unchanged_unallocated"]
                             and r["allocations"]==([[1,RECORD]] if fail else []))
-    stable=len(identities)==8 and len(set(identities))==1
+    stable=all(matched_fields)
     return dict(cases=len(rows),exact_controls=sum(accepted),all_original_allocator_verified=all(accepted) and stable,
-                first_free_slots=8,session_capacity=SLOTS,stable_field_roles=stable,
-                session_fields=dict(npc_base=identities[0][0],slot=identities[0][1],
-                                    history=identities[0][2],third=identities[0][3]) if stable else None,
+                first_free_slots=sum(accepted[:SLOTS]),session_capacity=SLOTS,stable_field_roles=stable,
+                session_fields=fields if stable else None,
                 actual_cleanup_executed=False,actual_allocation=False,actual_session=False,
                 actual_ticket_consumed=False,actual_question_generated=False,actual_warp=False)
 

@@ -245,6 +245,25 @@ def _station_check(app, facade, pack, workspace, npc):
             and question_pool["loader"]["exact_text_field_matches"]==question_pool["loader"]["total_text_fields"]==596
             and not question_pool["summary"]["original_question_sessions"],
             "original quiz question pool evidence incomplete")
+    from tools import stoneage_quest_quiz_answer_callback
+    answers=stoneage_quest_quiz_answer_callback.private_check(Path(npc).resolve().parent.parent,question_pool)
+    print(json.dumps({"quiz_answer_callback":answers}, sort_keys=True), flush=True)
+    require(answers["summary"]["all_original_answers_verified"]
+            and answers["summary"]["session_fields"]=={"slot":87,"history":88,"npc_base":83}
+            and answers["summary"]["exact_controls"]==57
+            and not answers["summary"]["actual_score_settlement"],
+            "original quiz answer callback evidence incomplete")
+    from tools import stoneage_quest_quiz_choice_permutation
+    choice_permutation=stoneage_quest_quiz_choice_permutation.private_check(Path(npc).resolve().parent.parent,question_pool)
+    print(json.dumps({"quiz_choice_permutation":choice_permutation}, sort_keys=True), flush=True)
+    choices=choice_permutation["summary"]
+    require(choices["all_original_choices_verified"] and choices["exact_permutation_controls"]==548
+            and len(choices["comparison_classes"])==22 and choices["all_descendant_order_classes_match"]
+            and choices["original_correct_position3_draw0_duplicate_order"]
+            and choice_permutation["observation_sha256"]==
+                "487e7a8a7936f80d53e2f3dfe87ccfdc0e57184537e9030222391cf762ace121"
+            and not choices["real_random_distribution_verified"] and not choices["actual_question_generated"],
+            "original quiz choice permutation evidence incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
@@ -264,6 +283,8 @@ def _station_check(app, facade, pack, workspace, npc):
     session_allocator=stoneage_quest_quiz_session_allocator.private_check(Path(npc).resolve().parent.parent,quiz_confirm)
     print(json.dumps({"quiz_session_allocator":session_allocator}, sort_keys=True), flush=True)
     require(session_allocator["summary"]["all_original_allocator_verified"]
+            and session_allocator["summary"]["session_fields"]=={**answers["summary"]["session_fields"],"third":89}
+            and session_allocator["summary"]["exact_controls"]==11
             and not session_allocator["summary"]["actual_session"],
             "original quiz session allocator evidence incomplete")
     from pathlib import Path
