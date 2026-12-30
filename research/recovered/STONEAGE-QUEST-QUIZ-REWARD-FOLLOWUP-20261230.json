@@ -1,0 +1,854 @@
+{
+  "schema": "stoneage.quest.quiz.reward_followup.r1",
+  "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "reward_helper_sha256": "67c39cab8c66069523221c60b8ab260c644866f3c6c37d64209c94cff6fb224a",
+  "accepted_main": "7fc69fc629369bdc1747eb97a6c836cb63f29cee",
+  "accepted_tree": "be990ff77d38330bcd05ccbc8929e055938ee2fe",
+  "pr": 1533,
+  "pr_head": "78c703cea88b161f14081667802ebaf925cdc4fe",
+  "merge_preview": "3abac72814775047d6f31b0ec5e4f6c3517f7398",
+  "run_id": 52782270585,
+  "job_id": 163373907048,
+  "prior_all_sites_sha256": "af7ae5bc81acddb51f9cab84ae2a235d77bc0076a9596c558526085e09beb7b0",
+  "rows_sha256": "ace9caf71d3b2324d81c269d2a82fb03a6c858b072203ab5d090e02785270859",
+  "rows": [
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_external_boundary",
+          "_getStringFromIndexWithDelim_body"
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 800,
+      "free_requested": false,
+      "reward_mode": "native_boundary",
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "969a31995dcc4a144d90785af64d54247d86984ed4a2fb5d5c9b44d683ec89c1",
+      "status": "before_reward_external",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_return_stub",
+          0
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 800,
+      "free_requested": false,
+      "reward_mode": 0,
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "969a31995dcc4a144d90785af64d54247d86984ed4a2fb5d5c9b44d683ec89c1",
+      "status": "return",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": true,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_return_stub",
+          1
+        ],
+        [
+          "field",
+          "Border",
+          true
+        ],
+        [
+          "talk_stub"
+        ],
+        [
+          "field",
+          "Warp",
+          true
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "clear_stub",
+          90
+        ],
+        [
+          "free_stub"
+        ],
+        [
+          "before_warp",
+          800,
+          29,
+          15
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 800,
+      "free_requested": true,
+      "reward_mode": 1,
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "969a31995dcc4a144d90785af64d54247d86984ed4a2fb5d5c9b44d683ec89c1",
+      "status": "before_warp",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          100
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2759
+        ],
+        [
+          "reward_external_boundary",
+          "_getStringFromIndexWithDelim_body"
+        ]
+      ],
+      "expected_score": 100,
+      "floor": 812,
+      "free_requested": false,
+      "reward_mode": "native_boundary",
+      "score": 100,
+      "score_before": 99,
+      "selector_score": 100,
+      "session_unchanged_except_score": true,
+      "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+      "status": "before_reward_external",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          100
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2759
+        ],
+        [
+          "reward_return_stub",
+          0
+        ]
+      ],
+      "expected_score": 100,
+      "floor": 812,
+      "free_requested": false,
+      "reward_mode": 0,
+      "score": 100,
+      "score_before": 99,
+      "selector_score": 100,
+      "session_unchanged_except_score": true,
+      "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+      "status": "return",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": true,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          100
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2759
+        ],
+        [
+          "reward_return_stub",
+          1
+        ],
+        [
+          "field",
+          "Border",
+          true
+        ],
+        [
+          "talk_stub"
+        ],
+        [
+          "field",
+          "Warp",
+          false
+        ],
+        [
+          "work91",
+          100
+        ],
+        [
+          "clear_stub",
+          90
+        ],
+        [
+          "free_stub"
+        ]
+      ],
+      "expected_score": 100,
+      "floor": 812,
+      "free_requested": true,
+      "reward_mode": 1,
+      "score": 100,
+      "score_before": 99,
+      "selector_score": 100,
+      "session_unchanged_except_score": true,
+      "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+      "status": "return",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_external_boundary",
+          "_getStringFromIndexWithDelim_body"
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 820,
+      "free_requested": false,
+      "reward_mode": "native_boundary",
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "4c32926e9a8bbd00df05b444ce75e7ee65dedf216b9ed41de49194d8a67eb137",
+      "status": "before_reward_external",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_return_stub",
+          0
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 820,
+      "free_requested": false,
+      "reward_mode": 0,
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "4c32926e9a8bbd00df05b444ce75e7ee65dedf216b9ed41de49194d8a67eb137",
+      "status": "return",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": true,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_return_stub",
+          1
+        ],
+        [
+          "field",
+          "Border",
+          true
+        ],
+        [
+          "talk_stub"
+        ],
+        [
+          "field",
+          "Warp",
+          true
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "clear_stub",
+          90
+        ],
+        [
+          "free_stub"
+        ],
+        [
+          "before_warp",
+          820,
+          29,
+          15
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 820,
+      "free_requested": true,
+      "reward_mode": 1,
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "4c32926e9a8bbd00df05b444ce75e7ee65dedf216b9ed41de49194d8a67eb137",
+      "status": "before_warp",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_external_boundary",
+          "_getStringFromIndexWithDelim_body"
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 840,
+      "free_requested": false,
+      "reward_mode": "native_boundary",
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "452a5e596dc118b977b499443492e7eed0ab4d8c071c530b38a085defd7f261e",
+      "status": "before_reward_external",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": false,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_return_stub",
+          0
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 840,
+      "free_requested": false,
+      "reward_mode": 0,
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "452a5e596dc118b977b499443492e7eed0ab4d8c071c530b38a085defd7f261e",
+      "status": "return",
+      "work63": 0
+    },
+    {
+      "answer_fields": [
+        87,
+        88,
+        90
+      ],
+      "callback_copies": [
+        "from_session",
+        "to_session"
+      ],
+      "cleared": true,
+      "distance_calls": 1,
+      "events": [
+        [
+          "branch",
+          2
+        ],
+        [
+          "work63",
+          0
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "field",
+          "GetItem",
+          true
+        ],
+        [
+          "reward_candidates",
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          "before_reward",
+          2754
+        ],
+        [
+          "reward_return_stub",
+          1
+        ],
+        [
+          "field",
+          "Border",
+          true
+        ],
+        [
+          "talk_stub"
+        ],
+        [
+          "field",
+          "Warp",
+          true
+        ],
+        [
+          "work91",
+          1
+        ],
+        [
+          "clear_stub",
+          90
+        ],
+        [
+          "free_stub"
+        ],
+        [
+          "before_warp",
+          840,
+          29,
+          15
+        ]
+      ],
+      "expected_score": 1,
+      "floor": 840,
+      "free_requested": true,
+      "reward_mode": 1,
+      "score": 1,
+      "score_before": 0,
+      "selector_score": 1,
+      "session_unchanged_except_score": true,
+      "source_sha256": "452a5e596dc118b977b499443492e7eed0ab4d8c071c530b38a085defd7f261e",
+      "status": "before_warp",
+      "work63": 0
+    }
+  ],
+  "actual_reward_helper_external_executed": false,
+  "actual_inventory_changed": false,
+  "save_modified": false,
+  "synthetic_returns": true
+}
