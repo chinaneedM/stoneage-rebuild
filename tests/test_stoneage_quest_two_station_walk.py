@@ -1023,13 +1023,14 @@ class QuizFinalResultTests(unittest.TestCase):
             for mode in d.MODES:
                 events = [["factory_stub", item, -1 if mode == "factory_minus1" else d.HANDLE]]
                 status = "return"
-                if mode != "factory_minus1":
-                    events.append(["insert_stub", 5 if mode == "insert5" else 20])
-                if mode == "insert20":
-                    events.append(["before_cleanup", d.HANDLE])
-                    status = "before_cleanup"
+                if mode in d.CONTROLS:
+                    slot, guard = d.CONTROLS[mode]
+                    events.extend([["insert_stub", slot], ["slot_guard_stub", slot, guard]])
+                    if guard == 0:
+                        events.append(["before_cleanup", d.HANDLE])
+                        status = "before_cleanup"
                 rows.append(dict(item=item, mode=mode, status=status, events=events,
-                                 actual_factory=False, actual_insert=False, actual_cleanup=False,
+                                 returned=0 if status == "return" else None, actual_factory=False, actual_insert=False, actual_cleanup=False,
                                  original_inventory_modified=False))
         self.assertTrue(d.verify(rows))
         for i, row in enumerate(rows):
@@ -1043,12 +1044,18 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(d.verify([rows[1], rows[0], *rows[2:]]))
         # Incomplete post-insert service frontier is separately labelled.
         row = rows[1]
-        self.assertTrue(d.matches(dict(row, status="before_external",
+        self.assertTrue(d.matches(dict(row, status="before_external", returned=None,
                                       events=row["events"]+[["before_external", "_synthetic_notification"]]),
                                   row["item"], row["mode"]))
-        self.assertFalse(d.matches(dict(row, status="before_external",
+        self.assertFalse(d.matches(dict(row, status="before_external", returned=None,
                                        events=row["events"]+[["before_external", "_rand"]]),
                                    row["item"], row["mode"]))
+        self.assertFalse(d.matches(dict(row, returned=None), row["item"], row["mode"]))
+        # Same slot 5, independent guard 0: cleanup is not inferred from the slot number.
+        failed = rows[3]
+        self.assertEqual(failed["events"][-2:], [["slot_guard_stub", 5, 0], ["before_cleanup", d.HANDLE]])
+        self.assertFalse(d.matches(dict(failed, events=failed["events"][:-2]+[["before_cleanup", d.HANDLE]]),
+                                   failed["item"], failed["mode"]))
 
 
     def test_accepted_reward_followup_receipt(self):
