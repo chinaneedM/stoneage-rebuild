@@ -895,3 +895,53 @@ class QuizJoinedScoreTests(unittest.TestCase):
                 q.check_last_answers(probe, source, choices, pools, invalid)
         with self.assertRaises(ValueError):
             q.check_last_answers(probe, source, choices, [dict(pools[0], indices_sha256=""), *pools[1:]], fields)
+
+
+class QuizFinalResultTests(unittest.TestCase):
+    def test_release_order_and_exact_requested_destination(self):
+        from tools import stoneage_quest_quiz_result_observation as q
+        rows = []
+        for floor in (809, 829, 849):
+            for score in (9, 10):
+                point = [floor, 18, 15] if score == 10 else [floor-8, 27, 21]
+                events = [["branch", 2], ["work63", 0], ["work91", 10], ["field", "Warp", True], ["clear_stub", 90],
+                          ["free_stub"], ["before_warp", *point]]
+                rows.append(dict(floor=floor, expected_score=score, score=score, status="before_warp",
+                                 events=events, session_unchanged_except_score=True, distance_calls=1,
+                                 score_before=9, selector_score=score, answer_fields=[87, 88, 90],
+                                 callback_copies=["from_session", "to_session"], cleared=True, free_requested=True))
+        result = q.qualify(rows)
+        self.assertEqual(result["exact_requests"], 6)
+        self.assertFalse(result["actual_warp"])
+        self.assertFalse(result["actual_free"])
+        base = rows[0]["events"]
+        for change in (dict(status="return"), dict(score=10), dict(free_requested=False),
+                       dict(events=base[:1]+base),
+                       dict(events=base+[["unmeasured_field", "person", 89]]),
+                       dict(events=base[:3]+base[4:]+base[3:4]),
+                       dict(events=base[:1]+[["work63", 1]]+base[2:]),
+                       dict(events=rows[1]["events"]), dict(events=rows[2]["events"]),
+                       dict(score_before=8), dict(selector_score=10), dict(answer_fields=[87, 88, 89]),
+                       dict(events=base[:4]+[base[5],base[4],base[-1]])):
+            with self.subTest(change=change):
+                self.assertFalse(q.qualify([dict(rows[0], **change), *rows[1:]])["all_requests_observed"])
+        with self.assertRaises(ValueError):
+            q.qualify(rows[:-1])
+
+    def test_initialized_count_and_distinct_field63_contrast(self):
+        from tools import stoneage_quest_quiz_result_observation as q
+        writes = [[k, -1] for k in range(83, 91)] + [[91, 10]]
+        start = dict(status="return", returned=1, writes=writes, fields=[["Quiznum", True]])
+        self.assertTrue(q.initialized(start, 10))
+        for damage in (dict(returned=0), dict(fields=[]), dict(status="unmeasured"),
+                       dict(writes=writes[:-1]), dict(writes=writes+[writes[0]])):
+            self.assertFalse(q.initialized(dict(start, **damage), 10))
+        self.assertFalse(q.initialized(start, 100))
+        controls = [dict(work63=1, floor=f, expected_score=n, selector_score=n, score=n,
+                         cleared=False, free_requested=False, status="before_branch4",
+                         events=[["branch", 2], ["work63", 1], ["before_branch", 4]])
+                    for f in (809, 829, 849) for n in (9, 10)]
+        self.assertTrue(q.contrast_verified(controls))
+        for change in (dict(cleared=True), dict(status="return"), dict(work63=0),
+                       dict(score=10), dict(events=controls[0]["events"][:-1])):
+            self.assertFalse(q.contrast_verified([dict(controls[0], **change), *controls[1:]]))
