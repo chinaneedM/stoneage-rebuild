@@ -1028,6 +1028,23 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.frontier_valid(["_NPC_QuizAddItem"]))
 
 
+    def test_in_caller_pool_receipt_and_frontier_guard(self):
+        from tools import stoneage_quest_quiz_next_pool as q
+        baseline = q.n.accepted_observation()["rows"][0]
+        independent = dict(status="returned", eligible=baseline["eligible"], indices_sha256="test-digest",
+                           original_return_size=baseline["eligible"]+1, fields=[["Type", True]])
+        read = {k: v for k, v in independent.items() if k != "status"}
+        events = baseline["events"][:-1] + [["pool_enter", "npc"],
+                   ["pool_return", read["eligible"], read["indices_sha256"]], ["next_frontier", "_rand"]]
+        row = dict(baseline, events=events, frontier=["_rand"], pool_read=read, original_random_draw=False)
+        self.assertTrue(q.matches(row, baseline, independent))
+        for change in (dict(pool_read=None), dict(original_random_draw=True), dict(score_after=2),
+                       dict(history_count=99), dict(frontier=["_NPC_GetQuestion", "npc"]),
+                       dict(events=events[:-1]+[["clear_stub", 90], events[-1]]),
+                       dict(events=events[1:])):
+            self.assertFalse(q.matches(dict(row, **change), baseline, independent))
+        self.assertFalse(q.matches(row, baseline, dict(independent, indices_sha256="changed")))
+
     def test_reward_followups_keep_native_and_synthetic_boundaries_separate(self):
         from tools import stoneage_quest_quiz_result_observation as q
         receipt, baseline = q.archived_rows()
@@ -1060,6 +1077,30 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.verify_reward_followups(rows[:-1], baseline, configs))
         self.assertFalse(q.verify_reward_followups([rows[0], rows[2], rows[1], *rows[3:]], baseline, configs))
 
+
+    def test_reward_success_preserves_allowed_slot_prefix(self):
+        from tools import stoneage_quest_quiz_reward_success as s
+        d = s.d
+        prior, rows = [], []
+        for item in d.ITEMS:
+            base = dict(item=item, mode="insert5", status="before_external", returned=None,
+                        events=s.prefix(item) + [["before_external", d.ITEM_READ]],
+                        item_read=[d.HANDLE, 0], actual_factory=False, actual_insert=False,
+                        actual_cleanup=False, original_inventory_modified=False)
+            prior.append(base)
+            rows.append(dict(base, status="return", returned=1,
+                             events=s.prefix(item) + [["item_int_stub", 0, item],
+                                                       ["log_stub"], ["notice_stub", 5]]))
+        self.assertTrue(s.verify(rows, prior))
+        self.assertFalse(s.verify(rows[:-1], prior))
+        self.assertFalse(s.verify(rows[::-1], prior))
+        for changes in (dict(returned=0), dict(actual_insert=True), dict(item_read=[d.HANDLE, 1]),
+                        dict(events=rows[0]["events"][:-1]),
+                        dict(events=rows[0]["events"]+[["cleanup_stub", d.HANDLE, 1]]),
+                        dict(events=rows[0]["events"]+[["notice_stub", 5]]),
+                        dict(events=rows[0]["events"]+[["before_external", "_rand"]])):
+            self.assertFalse(s.verify([dict(rows[0], **changes), rows[1]], prior))
+        self.assertFalse(s.verify(rows, prior[:-1]))
 
     def test_delivery_factory_and_insertion_synthetic_outcomes(self):
         from tools import stoneage_quest_quiz_reward_delivery as d

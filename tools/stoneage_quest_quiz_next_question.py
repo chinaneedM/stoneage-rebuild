@@ -157,6 +157,22 @@ def verify(rows, configs):
     return True
 
 
+def accepted_observation():
+    archived = _load("STONEAGE-QUEST-QUIZ-NEXT-QUESTION-20261230.json",
+                     "9834275c082b4a1013c536877573afc02082c1c0")
+    observation = archived["observation"]
+    require(archived["workflow_conclusion"] == "success" and observation["verified"]
+            and observation["carrier_sha256"] == EXE_EXPECTED_SHA
+            and digest(observation["rows"]) == archived["rows_sha256"]
+            and all(r["frontier"] == [pool.POOL, "npc"] for r in observation["rows"])
+            and verify(observation["rows"], _load(SCORE_SOURCE, SCORE_BLOB)["configurations"])
+            and not any(observation[k] for k in ("original_question_generated", "actual_random_draw",
+                                                "actual_network", "actual_session", "save_modified",
+                                                "question_text_exported")),
+            "unqualified accepted nonterminal receipt")
+    return observation
+
+
 def private_check(root, receipt, shuffles, terminal):
     root = Path(root).resolve()
     evidence = _load(SCORE_SOURCE, SCORE_BLOB)

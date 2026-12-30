@@ -296,6 +296,14 @@ def _station_check(app, facade, pack, workspace, npc):
     require(quiz_delivery["verified"] and not quiz_delivery["original_item_services_executed"]
             and not quiz_delivery["actual_reward"] and not quiz_delivery["save_modified"],
             "original quiz reward service frontier incomplete")
+    from tools import stoneage_quest_quiz_reward_success
+    quiz_success=stoneage_quest_quiz_reward_success.private_check(
+        Path(npc).resolve().parent.parent,quiz_delivery)
+    print(json.dumps({"quiz_reward_success":quiz_success}, sort_keys=True), flush=True)
+    require(quiz_success["verified"] and not quiz_success["actual_reward"]
+            and not quiz_success["original_item_services_executed"]
+            and not quiz_success["actual_notification"] and not quiz_success["save_modified"],
+            "original allowed-slot reward continuation incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
@@ -326,6 +334,15 @@ def _station_check(app, facade, pack, workspace, npc):
     require(next_question["verified"] and not next_question["original_question_generated"]
             and not next_question["actual_random_draw"] and not next_question["save_modified"],
             "original nonterminal continuation service boundary incomplete")
+    require(next_question==stoneage_quest_quiz_next_question.accepted_observation(),
+            "nonterminal receipt changed")
+    from tools import stoneage_quest_quiz_next_pool
+    next_pool=stoneage_quest_quiz_next_pool.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles,next_question)
+    print(json.dumps({"quiz_next_pool":next_pool}, sort_keys=True), flush=True)
+    require(next_pool["verified"] and not next_pool["actual_random_draw"]
+            and not next_pool["actual_question_generated"] and not next_pool["save_modified"],
+            "original in-caller question pool continuation incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

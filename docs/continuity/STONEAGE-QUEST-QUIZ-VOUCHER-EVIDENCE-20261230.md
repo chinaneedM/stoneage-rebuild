@@ -74,3 +74,9 @@
 [#1534](https://github.com/chinaneedM/stoneage-rebuild/pull/1534) 的[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52789066137/job/163397258553) 七项适用检查全部通过，候选 `1600843f95e0358048d8a19653b3fb3da6c4f4ca`、合并预览 `181a41b85966fe578a49ae722ac10c1c187fb600`，合入 `8280d2574c42d88b6fc2e092cc8a833e0d6a97dc`，树 `d338dce43f024fdbcabe734afc7bf71267e947ca` 完全一致。两种候选物品各四组，均重复对照：生成替身 -1 的两组和槽位检查替身 0 的四组返回 0，后者依次发出诊断、清理、提示请求；允许槽位的两组仍停于物品字段 0。完整八组验收观测附在既有诊断收据中，新 blob `d88a203b6ead9e8ac9e7fafb70f51a2ac7206d61`，重放必须等于验收记录且保留之前两份失败观察。未执行真实服务或到账。续查允许槽位的原函数完成路径，与已测结算选择器返回分流分开。
 
 [#1535](https://github.com/chinaneedM/stoneage-rebuild/pull/1535) 独立候选 `fb77ddb` 的[第一次联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52789102264/job/163397380057) 在构造预期答题后会话时失败：原先的输入夹具检查分数不得超过已有历史数，首题答对后的 1 分不满足该答题前条件。未产生完整 70 组记录。现保留原输入验证，通过仅修改得分字段构造预期答题后字节，并新增首题正误回归；不放宽原选择器、历史或题池门禁。候选以 #1534 新 main 为基线重新组合验收，仍只测下一服务边界，不代表实际随机出题或连贯游玩。
+
+## 非末题接续验收
+
+[#1535](https://github.com/chinaneedM/stoneage-rebuild/pull/1535) 修订候选 `4f41e46ca5d5a206749c3ea75855dfa0cc35642b`、合并预览 `7bbd7fa7732c5e7b20e6c7ce1cd8fd913375a905` 的[原始联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52790430749/job/163401935495) 七项检查全通过，合入 `5a54bb322e73a56bb622e70e082f915418ec2d1d`，树 `cfcd9e2ca96361f8b7c9be8f1c68100a0deeb6c4` 一致。19 处多题配置的 70 组原回调均按分数更新并进入 `_NPC_GetQuestion`，参数为合成 NPC，选择器入口快照完全匹配。未执行该调用，不是实际出题、自然游戏或真实会话。完整[数值收据](../../research/recovered/STONEAGE-QUEST-QUIZ-NEXT-QUESTION-20261230.json) 固定 blob `9834275c082b4a1013c536877573afc02082c1c0`，70 组紧凑排序 JSON SHA256 `fbe5720cbc3ff987b3cb6631014e2fc0bb509f2f38c2b466408a5c19002ac6ac`。后续必须原样复现。
+
+接续候选分别继续两个真实入口：允许槽位奖励使用物品字段 0 的合成编号，并沿既有原调用点提供受限字段读取、日志及通知替身，核验返回寄存器；非末题选择器直接执行已经独立验收的原题池函数，立即核对真实返回的数组、计数、掩码字段和下一个调用边界，不修复原指针，不提供随机值，不生成真实问题。两项均保留独立前缀及保护门禁。
