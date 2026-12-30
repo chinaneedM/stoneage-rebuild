@@ -1014,3 +1014,38 @@ class QuizFinalResultTests(unittest.TestCase):
             self.assertFalse(q.verify_reward_followups([dict(rows[0], **change), *rows[1:]], baseline, configs))
         self.assertFalse(q.verify_reward_followups(rows[:-1], baseline, configs))
         self.assertFalse(q.verify_reward_followups([rows[0], rows[2], rows[1], *rows[3:]], baseline, configs))
+
+
+    def test_delivery_factory_and_insertion_synthetic_outcomes(self):
+        from tools import stoneage_quest_quiz_reward_delivery as d
+        rows = []
+        for item in d.ITEMS:
+            for mode in d.MODES:
+                events = [["factory_stub", item, -1 if mode == "factory_minus1" else d.HANDLE]]
+                status = "return"
+                if mode != "factory_minus1":
+                    events.append(["insert_stub", 5 if mode == "insert5" else 20])
+                if mode == "insert20":
+                    events.append(["before_cleanup", d.HANDLE])
+                    status = "before_cleanup"
+                rows.append(dict(item=item, mode=mode, status=status, events=events,
+                                 actual_factory=False, actual_insert=False, actual_cleanup=False,
+                                 original_inventory_modified=False))
+        self.assertTrue(d.verify(rows))
+        for i, row in enumerate(rows):
+            for change in (dict(actual_factory=True), dict(actual_insert=True),
+                           dict(actual_cleanup=True), dict(original_inventory_modified=True),
+                           dict(item=1), dict(mode="unknown"), dict(events=[]),
+                           dict(events=row["events"]+[["insert_stub", 20]])):
+                self.assertFalse(d.verify([dict(r, **change) if j == i else r
+                                           for j, r in enumerate(rows)]))
+        self.assertFalse(d.verify(rows[:-1]))
+        self.assertFalse(d.verify([rows[1], rows[0], *rows[2:]]))
+        # Incomplete post-insert service frontier is separately labelled.
+        row = rows[1]
+        self.assertTrue(d.matches(dict(row, status="before_external",
+                                      events=row["events"]+[["before_external", "_synthetic_notification"]]),
+                                  row["item"], row["mode"]))
+        self.assertFalse(d.matches(dict(row, status="before_external",
+                                       events=row["events"]+[["before_external", "_rand"]]),
+                                   row["item"], row["mode"]))
