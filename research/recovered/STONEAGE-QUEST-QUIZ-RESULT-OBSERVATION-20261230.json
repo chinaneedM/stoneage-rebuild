@@ -1,0 +1,133 @@
+{
+  "schema": "stoneage.quest.quiz.result-observations.r1",
+  "provenance": {
+    "pr": 1530,
+    "head": "84705a6e6bb9825922e42e36376d983a52338696",
+    "base": "b1a1e3e936cef9ae0463dba34ee589b44fc2b9ca",
+    "checkout": "8bf53940c33eef5a522582aab5ea656424ef0dbe",
+    "tree": "b979dd921742a95ec0e42631fcc51698e989e09e",
+    "main": "8b6b99375a49df3bab4c3fd72c7685a67b28fa15",
+    "run_id": 52681782468,
+    "job_id": 163037354148,
+    "source": "Numeric observations in the joint job log. No private file content."
+  },
+  "origin": "PC preserved 2.5 carrier, isolated callback observations under synthetic conditions",
+  "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "score_source": "STONEAGE-QUEST-QUIZ-SCORE-COVERAGE-20261230.json",
+  "score_source_git_blob": "b68c032903221b41a93f37ddada66ba913ad672d",
+  "initializer_sha256": "23de89be5dcd7028ca270b48fea93cc8f449f2dede4f93cac077cc2d5d1f57b4",
+  "unchanged_sha256": {
+    "rows": "c9771f14d0e15ad13d4e7bfa66deba81e44417fc9c236db38ee6799d4388b9bc",
+    "work63_one_controls": "098f582b5ec667cf3ecc20f6d2190d9dd0af09d9e3a8418d1a04ce507583142a",
+    "initializations": "cc2f832fb2c9756c84a909afd612fc5dc8560a723adab8691add76cf40f4bba9"
+  },
+  "earlier_controls_included_in_main_rows": 6,
+  "additional_work63_one_controls": 6,
+  "initializations": 22,
+  "digest_format": "SHA256 of compact key-sorted JSON. Arrays retain their original order.",
+  "all_sites_sha256": "af7ae5bc81acddb51f9cab84ae2a235d77bc0076a9596c558526085e09beb7b0",
+  "common": {
+    "callback_copies": [
+      "from_session",
+      "to_session"
+    ],
+    "answer_fields": [
+      87,
+      88,
+      90
+    ],
+    "distance_calls": 1,
+    "work63": 0,
+    "session_unchanged_except_score": true
+  },
+  "counts": {
+    "return": 7,
+    "before_reward": 4,
+    "before_warp": 33
+  },
+  "comparison_order": [
+    "threshold_minus_one",
+    "threshold"
+  ],
+  "columns": [
+    "floor",
+    "score",
+    "status",
+    "pattern_index_zero_based",
+    "cleared_and_free_requested",
+    "terminal_operands"
+  ],
+  "reconstruction": {
+    "score_before": "threshold - 1",
+    "expected_score": "score",
+    "selector_score": "score",
+    "source_sha256": "from score_source by floor",
+    "work91": "append questions from score_source",
+    "before_reward_or_before_warp": "append terminal_operands",
+    "cleared_and_free_requested": "same value for cleared and free_requested"
+  },
+  "synthetic_prior_history": true,
+  "synthetic_player_state": true,
+  "synthetic_release": true,
+  "synthetic_message": true,
+  "effect_implementation_executed": false,
+  "actual_reward": false,
+  "actual_session_release": false,
+  "actual_warp": false,
+  "live_question_selection": false,
+  "player_save_modified": false,
+  "question_text_exported": false,
+  "event_patterns": [
+    [["branch", 2], ["work63", 0], ["work91"], ["field", "GetItem", true], ["field", "Border", true], ["talk_stub"], ["field", "Warp", true], ["work91"], ["clear_stub", 90], ["free_stub"]],
+    [["branch", 2], ["work63", 0], ["work91"], ["field", "GetItem", true], ["reward_candidates", [0], [1]], ["before_reward"]],
+    [["branch", 2], ["work63", 0], ["work91"], ["field", "GetItem", false], ["field", "Border", true], ["talk_stub"], ["field", "Warp", true], ["work91"], ["clear_stub", 90], ["free_stub"]],
+    [["branch", 2], ["work63", 0], ["work91"], ["field", "GetItem", false], ["field", "Border", true], ["talk_stub"], ["field", "Warp", true], ["work91"], ["clear_stub", 90], ["free_stub"], ["before_warp"]],
+    [["branch", 2], ["work63", 0], ["work91"], ["field", "GetItem", true], ["field", "Border", true], ["talk_stub"], ["field", "Warp", false], ["work91"], ["clear_stub", 90], ["free_stub"]]
+  ],
+  "observations": [
+    [800, 0, "return", 0, true, []],
+    [800, 1, "before_reward", 1, false, [2754]],
+    [801, 1, "return", 2, true, []],
+    [801, 2, "before_warp", 3, true, [801, 18, 15]],
+    [803, 1, "before_warp", 3, true, [802, 20, 22]],
+    [803, 2, "before_warp", 3, true, [803, 18, 15]],
+    [805, 2, "before_warp", 3, true, [804, 20, 22]],
+    [805, 3, "before_warp", 3, true, [805, 18, 15]],
+    [806, 2, "before_warp", 3, true, [805, 27, 21]],
+    [806, 3, "before_warp", 3, true, [806, 29, 15]],
+    [808, 4, "before_warp", 3, true, [806, 20, 22]],
+    [808, 5, "before_warp", 3, true, [808, 29, 15]],
+    [809, 9, "before_warp", 3, true, [801, 27, 21]],
+    [809, 10, "before_warp", 3, true, [809, 18, 15]],
+    [812, 99, "return", 4, true, []],
+    [812, 100, "before_reward", 1, false, [2759]],
+    [820, 0, "return", 0, true, []],
+    [820, 1, "before_reward", 1, false, [2754]],
+    [821, 1, "return", 2, true, []],
+    [821, 2, "before_warp", 3, true, [821, 18, 15]],
+    [823, 1, "before_warp", 3, true, [822, 20, 22]],
+    [823, 2, "before_warp", 3, true, [823, 18, 15]],
+    [825, 2, "before_warp", 3, true, [824, 20, 22]],
+    [825, 3, "before_warp", 3, true, [825, 18, 15]],
+    [826, 2, "before_warp", 3, true, [825, 27, 21]],
+    [826, 3, "before_warp", 3, true, [826, 29, 15]],
+    [828, 4, "before_warp", 3, true, [826, 20, 22]],
+    [828, 5, "before_warp", 3, true, [828, 29, 15]],
+    [829, 9, "before_warp", 3, true, [821, 27, 21]],
+    [829, 10, "before_warp", 3, true, [829, 18, 15]],
+    [840, 0, "return", 0, true, []],
+    [840, 1, "before_reward", 1, false, [2754]],
+    [841, 1, "return", 2, true, []],
+    [841, 2, "before_warp", 3, true, [841, 18, 15]],
+    [843, 1, "before_warp", 3, true, [842, 20, 22]],
+    [843, 2, "before_warp", 3, true, [843, 18, 15]],
+    [845, 2, "before_warp", 3, true, [844, 20, 22]],
+    [845, 3, "before_warp", 3, true, [845, 18, 15]],
+    [846, 2, "before_warp", 3, true, [845, 27, 21]],
+    [846, 3, "before_warp", 3, true, [846, 29, 15]],
+    [848, 4, "before_warp", 3, true, [846, 20, 22]],
+    [848, 5, "before_warp", 3, true, [848, 29, 15]],
+    [849, 9, "before_warp", 3, true, [841, 27, 21]],
+    [849, 10, "before_warp", 3, true, [849, 18, 15]]
+  ]
+}

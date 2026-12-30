@@ -328,13 +328,8 @@ def terminal_match(row, config, score):
     if expected[0] == "before_reward":
         # Matches identify candidates at helper entry, not the calling
         # convention, execution of the helper, or an inventory transaction.
-        if len(events) != 6 or len(events[4]) != 3 or events[4][0] != "reward_candidates":
-            return False
-        actor, item = events[4][1:]
-        return (not row["cleared"] and not row["free_requested"] and events[-1] == expected
-                and bool(actor and item) and actor == sorted(set(actor)) and item == sorted(set(item))
-                and set(actor).isdisjoint(item)
-                and all(type(k) is int and 0 <= k < 5 for k in actor+item))
+        return (not row["cleared"] and not row["free_requested"]
+                and events[4:] == [["reward_candidates", [0], [1]], expected])
     suffix = [["field", "Border", True], ["talk_stub"],
               ["field", "Warp", config["warp_indices"] is not None], ["work91", count],
               ["clear_stub", 83+SLOT], ["free_stub"]]
@@ -347,6 +342,40 @@ def verify_sites(rows, configs):
     keys = [(c, s) for c in configs for s in (c["threshold"]-1, c["threshold"])]
     return (len(keys) == len(rows) == 44 and len({c["floor"] for c in configs}) == 22
             and all(terminal_match(row, config, score) for row, (config, score) in zip(rows, keys)))
+
+
+def archived_rows():
+    """Expand the fixed numeric observations without private test inputs."""
+    receipt = _load("STONEAGE-QUEST-QUIZ-RESULT-OBSERVATION-20261230.json",
+                    "34c03a521034d43f64f35f98fa664ed2151f9d30")
+    evidence = _load(receipt["score_source"], receipt["score_source_git_blob"])
+    configs = evidence["configurations"]
+    by_floor = {c["floor"]: c for c in configs}
+    require(receipt["carrier_sha256"] == evidence["carrier_sha256"] == EXE_EXPECTED_SHA
+            and receipt["initializer_sha256"] == INIT_HASH, "different result source")
+    rows = []
+    for floor, score, status, pattern, released, operands in receipt["observations"]:
+        config = by_floor[floor]
+        events = []
+        for event in receipt["event_patterns"][pattern]:
+            if event[0] == "work91":
+                event = [*event, config["questions"]]
+            elif event[0] in ("before_warp", "before_reward"):
+                event = [*event, *operands]
+            events.append(event)
+        rows.append(dict(**receipt["common"], floor=floor, score=score, expected_score=score,
+                         selector_score=score, score_before=config["threshold"]-1, status=status,
+                         cleared=released, free_requested=released, source_sha256=config["source_sha256"],
+                         events=events))
+    require(digest(rows) == receipt["all_sites_sha256"] and verify_sites(rows, configs),
+            "unreproducible result observations")
+    return receipt, rows
+
+
+def compare_archive(observation):
+    receipt, rows = archived_rows()
+    return (observation["all_sites"] == rows and digest(observation["all_sites"]) == receipt["all_sites_sha256"]
+            and all(digest(observation[k]) == v for k, v in receipt["unchanged_sha256"].items()))
 
 
 def private_check(root, receipt, shuffles, answers):

@@ -954,33 +954,17 @@ class QuizFinalResultTests(unittest.TestCase):
     def test_pinned_all_site_controls_and_false_positive_guards(self):
         from collections import Counter
         from tools import stoneage_quest_quiz_result_observation as q
-        configs = q._load("STONEAGE-QUEST-QUIZ-SCORE-COVERAGE-20261230.json",
-                          "b68c032903221b41a93f37ddada66ba913ad672d")["configurations"]
-        rows = []
-        for config in configs:
-            count = config["questions"]
-            low = config["threshold"]-1
-            for i, score in enumerate((low, low+1)):
-                has_item = bool(config["reward_literal"])
-                groups = config["warp_literal_groups"]
-                events = [["branch", 2], ["work63", 0], ["work91", count], ["field", "GetItem", has_item]]
-                if has_item and i:
-                    status = "before_reward"
-                    events += [["reward_candidates", [0], [1]], [status, 2759 if count == 100 else 2754]]
-                else:
-                    status = "return"
-                    events += [["field", "Border", True], ["talk_stub"], ["field", "Warp", bool(groups)],
-                               ["work91", count], ["clear_stub", 90], ["free_stub"]]
-                    if len(groups) == 2 or (groups and i):
-                        status = "before_warp"
-                        events.append([status, *groups[1-i][1:]])
-                rows.append(dict(floor=config["floor"], source_sha256=config["source_sha256"], work63=0,
-                                 expected_score=score, score=score, status=status, events=events,
-                                 session_unchanged_except_score=True, distance_calls=1,
-                                 score_before=low, selector_score=score, answer_fields=[87, 88, 90],
-                                 callback_copies=["from_session", "to_session"],
-                                 cleared=status != "before_reward", free_requested=status != "before_reward"))
-        self.assertEqual(Counter(r["status"] for r in rows), {"before_reward": 4, "before_warp": 33, "return": 7})
+        receipt, rows = q.archived_rows()
+        configs = q._load(receipt["score_source"], receipt["score_source_git_blob"])["configurations"]
+        self.assertEqual(Counter(r["status"] for r in rows), receipt["counts"])
+        self.assertEqual(receipt["counts"], {"before_reward": 4, "before_warp": 33, "return": 7})
+        self.assertEqual(q.digest([row for row in rows if row["floor"] in q.FLOORS]),
+                         receipt["unchanged_sha256"]["rows"])
+        self.assertEqual([(r["floor"], r["score"], r["events"][-1][1]) for r in rows
+                          if r["status"] == "before_reward"], [(800, 1, 2754), (812, 100, 2759),
+                                                              (820, 1, 2754), (840, 1, 2754)])
+        self.assertEqual([(r["floor"], r["score"]) for r in rows if r["status"] == "return"],
+                         [(800, 0), (801, 1), (812, 99), (820, 0), (821, 1), (840, 0), (841, 1)])
         self.assertTrue(q.verify_sites(rows, configs))
         for bad in (rows[:-1], rows*2, rows[2:]+rows[:2], rows[:2]*22):
             self.assertFalse(q.verify_sites(bad, configs))
@@ -991,6 +975,7 @@ class QuizFinalResultTests(unittest.TestCase):
                            dict(session_unchanged_except_score=False), dict(cleared=not row["cleared"]),
                            dict(events=events[:4]+[["field", "GetItem", False]]+events[4:]),
                            dict(events=events[:-1]+[["before_reward", 0]]),
+                           dict(events=events[:4]+[["reward_candidates", [1], [0]]]+events[5:]),
                            dict(events=events[:2]+[["work91", 999]]+events[3:]),
                            dict(events=events[:-2]+events[-2:][::-1]),
                            dict(events=events+[["unmeasured_field", "npc", 91]])):
