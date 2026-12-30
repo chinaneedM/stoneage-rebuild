@@ -31,12 +31,18 @@ SCORE0=2
 HISTORY=100
 
 
-def session(index,history_position,displayed,score=SCORE0):
+def session(index,history_position,displayed,score=SCORE0,*,prior=None):
     require(type(index) is int and -1<=index<=149 and
             type(history_position) is int and 1<=history_position<=HISTORY and
             type(displayed) is int and 1<=displayed<=3 and
             type(score) is int and 0<=score<=100,"unqualified session fixture")
     old=[-1]*HISTORY
+    if prior is not None:
+        require(len(prior)==history_position-1 and len(set(prior))==len(prior)
+                and all(type(i) is int and 0<=i<149 for i in prior)
+                and 0<=index<149 and index not in prior and score<=len(prior),
+                "unqualified synthetic quiz history")
+        old[:len(prior)]=prior
     old[history_position-1]=index
     return struct.pack("<4i100iI",PERSON,history_position,score,displayed,*old,SESSION)
 
@@ -174,7 +180,7 @@ class _Answers(pool._Questions):
         cpu.reg_write(self.sp,sp+4)
         cpu.reg_write(self.ip,ret)
 
-    def sample(self,index,position,displayed,select,operand,slot):
+    def sample(self,index,position,displayed,select,operand,slot,*,score=SCORE0,prior=None):
         from unicorn import UcError
         require(type(slot) is int and slot in (0,3,7) and select in (0,OK,CANCEL)
                 and len(operand)<512 and b"\0" not in operand,"unqualified answer case")
@@ -188,7 +194,7 @@ class _Answers(pool._Questions):
         self.slot_field,self.npc_field,self.history_field=None,None,None
         self.reads_work,self.work_writes,self.copies=[],[],[]
         self.last=WINDOW
-        before=session(index,position,displayed)
+        before=session(index,position,displayed,score,prior=prior)
         self.write(SESSION,before)
         self.write(DATA,operand+b"\0")
         try:
@@ -201,7 +207,7 @@ class _Answers(pool._Questions):
         require(sha256(bytes(self.cpu.mem_read(pool.TABLE,self.table_extent))).hexdigest()==self.table_digest,
                 "original answer callback changed question table")
         return dict(status=status,entered=self.entered,session_slot=slot,history_position=position,
-                    score_before=SCORE0,score_after=score,only_score_changed=before[:8]==after[:8]
+                    score_before=struct.unpack_from("<i",before,8)[0],score_after=score,only_score_changed=before[:8]==after[:8]
                     and before[12:]==after[12:],reads=self.reads_work,work_writes=self.work_writes,
                     copies=self.copies,distance_calls=self.distance_calls,released=self.released,
                     freed_stub=self.freed,slot_field=self.slot_field,npc_field=self.npc_field,
@@ -232,7 +238,133 @@ def qualify(rows):
                 actual_score_settlement=False,actual_warp=False)
 
 
-def private_check(root,receipt):
+def check_advance(got, slot, position, start, expected):
+    delta = got["score_after"] - got["score_before"]
+    require(got["status"] == "before_next_question" and got["entered"]
+            and got["only_score_changed"] and got["score_before"] == start
+            and got["distance_calls"] == 1 and not got["released"] and not got["freed_stub"]
+            and got["copies"] == ["from_session", "to_session"] and not got["work_writes"]
+            and (got["slot_field"], got["history_field"], got["npc_field"]) == (87, 88, 83 + slot)
+            and got["session_slot"] == slot and got["history_position"] == position
+            and delta == int(expected), "quiz callback score or side effect mismatch")
+    return delta
+
+
+def check_all_rows(probe, rows, observations):
+    """Join measured source ordinals to isolated callback scores.
+
+    The bridge supplies one synthetic history entry and the original
+    shuffle's return. No live session, rendered question or text export.
+    """
+    from tools.stoneage_quest_quiz_choice_permutation import controls
+
+    shuffled = iter(observations)
+    results = []
+    totals = {"numeric": [0, 0], "text": [0, 0]}
+    for index, (meta, texts) in enumerate(rows):
+        source, _, _, kind, correct = meta
+        slot = (0, 3, 7)[index % 3]
+        group = "text" if kind == 4 else "numeric"
+
+        def observe(displayed, operand, expected, label):
+            got = probe.sample(index, 1, displayed, OK if kind == 4 else 0, operand, slot)
+            delta = check_advance(got, slot, 1, SCORE0, expected)
+            totals[group][0] += 1
+            totals[group][1] += delta
+            results.append((index, source, slot, label, displayed, delta))
+
+        if kind == 4:
+            answer = texts[1]
+            wrong = b"!" if answer != b"!" else b"?"
+            require(answer and len(answer) < 128 and answer not in wrong and b"\0" not in answer,
+                    f"unqualified free-text controls at source row {source}")
+            observe(1, answer, True, "exact")
+            observe(1, b"prefix " + answer + b" suffix", True, "contains")
+            observe(1, wrong, False, "wrong")
+            observe(1, b"", False, "empty")
+            continue
+
+        mode = {1: 2, 2: 3}[kind]
+        for draws in controls(mode):
+            row = next(shuffled, None)
+            require(row and (row["source_row"], row["mode"], row["correct_source_position"],
+                             tuple(row["draws"])) == (source, mode, correct, draws)
+                    and row["status"] == "return" and row["private_output_bytes_match"]
+                    and sorted(row["permutation"]) == list(range(1, mode + 1))
+                    and 1 <= row["returned"] <= mode,
+                    f"unmatched original shuffle at source row {source}")
+            for position, ordinal in enumerate(row["permutation"], 1):
+                # Independent oracle: the selected source ordinal, not the
+                # returned index that we put in the synthetic session.
+                observe(row["returned"], str(position).encode(), ordinal == correct, (draws, position))
+    require(next(shuffled, None) is None, "excess original choice observations")
+    return dict(loaded_rows=len(rows), numeric_controls=totals["numeric"][0],
+                numeric_scored=totals["numeric"][1], text_controls=totals["text"][0],
+                text_scored=totals["text"][1], next_question_boundaries=len(results),
+                outcomes_sha256=digest(results), synthetic_session=True,
+                original_question_generated=False, actual_score_settlement=False,
+                question_text_exported=False)
+
+
+def check_last_answers(probe, rows, observations, pools, thresholds):
+    """Measure the final answer and join its score to separate helper results.
+
+    The prior history and count are test inputs, not generated by a live quiz.
+    No selector continuation, coordinate request or item service is executed.
+    """
+    fields = {(entry["path"], entry["kind"]): entry for entry in thresholds}
+    paths = {p["path"] for p in pools}
+    require(len(paths) == len(pools) == 22 and len(fields) == len(thresholds) == 43
+            and {path for path, kind in fields if kind == "border"} == paths
+            and {path for path, kind in fields if kind == "warp"} == paths - {"genout/quz_812_28_14"},
+            "different last-answer configuration scope")
+    by_source = {r["source_row"]: r for r in observations}
+    meta = [n for n, _ in rows]
+    outcomes = []
+    for pool_row in pools:
+        path = pool_row["path"]
+        count = pool_row["required_questions"]
+        indices = pool.expected_pool(meta, pool_row["masks"])
+        require(pool_row["status"] == "returned" and digest(indices) == pool_row["indices_sha256"]
+                and len(indices) == pool_row["eligible"] and 1 <= count <= len(indices),
+                "different original last-answer pool")
+        # Last measured permutation of the first eligible numeric question.
+        # The prior entries are distinct, eligible and omit that question.
+        index = next((i for i in indices if meta[i][0] in by_source), None)
+        require(index is not None, "missing eligible numeric control")
+        choice = by_source[meta[index][0]]
+        prior = tuple(i for i in indices if i != index)[:count-1]
+        limit = fields[path, "border"]["thresholds"][0]
+        require(1 <= limit <= count <= HISTORY, "unattainable last-answer control")
+        correct = choice["permutation"].index(meta[index][4]) + 1
+        for answer in (1 if correct != 1 else 2, correct):
+            got = probe.sample(index, count, choice["returned"], 0, str(answer).encode(), 7,
+                               score=limit-1, prior=prior)
+            score = got["score_after"]
+            check_advance(got, 7, count, limit-1, answer == correct)
+            aligned = {}
+            for kind in ("border", "warp"):
+                field = fields.get((path, kind))
+                if field is None:
+                    continue
+                matches = [z for z in field["rows"] if z["score"] == score]
+                single = kind == "warp" and count in (1, 2)
+                expected_index = 1 if score == limit else (-1 if single else 3)
+                require(field["thresholds"] == ([limit] if single else [limit, 0])
+                        and len(matches) == 1 and matches[0]["status"] == "returned"
+                        and matches[0]["result"] == matches[0]["expected"] == expected_index,
+                        "missing measured threshold comparison")
+                aligned[kind] = matches[0]["result"]
+            outcomes.append(dict(path=path, questions=count, score=score, helper_indices=aligned))
+    below = [r["helper_indices"].get("warp") for r in outcomes[::2]]
+    require((below.count(-1), below.count(3), below.count(None)) == (6, 15, 1),
+            "different below-threshold warp scope")
+    return dict(controls=len(outcomes), configurations=len(paths), rows=outcomes,
+                prior_answers_synthetic=True, thresholds_measured_separately=True,
+                actual_settlement=False, actual_warp=False, actual_reward=False)
+
+
+def private_check(root,receipt,*,shuffles=None,entry=None):
     root=Path(root).resolve()
     require(receipt["summary"]["original_loader_verified"] and receipt["summary"]["original_pool_verified"]
             and receipt["loader"]["exact_text_field_matches"]==596,"unqualified native question evidence")
@@ -256,8 +388,14 @@ def private_check(root,receipt):
                     "nondeterministic original answer callback")
             observations.append(dict(case=label,source_row=rows[index][0][0] if 0<=index<149 else None,
                                      expect=dict(advance=advance,delta=delta,cancel=cancel),**actual))
-    return dict(carrier_sha256=EXE_EXPECTED_SHA,question_sha256=pool.QUESTION[1],
+    result=dict(carrier_sha256=EXE_EXPECTED_SHA,question_sha256=pool.QUESTION[1],
                 loaded_meta_sha256=loaded["numeric_meta_sha256"],fingerprints=probe.answer_fingerprints,
                 rows=observations,summary=qualify(observations),synthetic_session=True,
                 question_text_exported=False,original_files_modified=False,
                 production_handler_enabled=False,save_modified=False)
+    if shuffles is not None:
+        require(entry and entry["carrier_sha256"]==receipt["carrier_sha256"]==EXE_EXPECTED_SHA
+                and entry["summary"]["threshold_all_returned"],"unqualified threshold receipt")
+        result["coverage"]=check_all_rows(probe,rows,shuffles)
+        result["last_answers"]=check_last_answers(probe,rows,shuffles,receipt["pools"],entry["threshold_cases"])
+    return result
