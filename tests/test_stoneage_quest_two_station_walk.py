@@ -895,3 +895,28 @@ class QuizJoinedScoreTests(unittest.TestCase):
                 q.check_last_answers(probe, source, choices, pools, invalid)
         with self.assertRaises(ValueError):
             q.check_last_answers(probe, source, choices, [dict(pools[0], indices_sha256=""), *pools[1:]], fields)
+
+
+class QuizFinalResultTests(unittest.TestCase):
+    def test_release_order_and_exact_requested_destination(self):
+        from tools import stoneage_quest_quiz_result_observation as q
+        rows = []
+        for floor in (809, 829, 849):
+            for score in (9, 10):
+                point = [floor, 18, 15] if score == 10 else [floor-8, 27, 21]
+                events = [["branch", 2], ["field", "Warp", True], ["clear_stub", 90],
+                          ["free_stub"], ["before_warp", *point]]
+                rows.append(dict(floor=floor, expected_score=score, score=score, status="before_warp",
+                                 events=events, session_unchanged_except_score=True, distance_calls=1,
+                                 callback_copies=["from_session", "to_session"], cleared=True, free_requested=True))
+        result = q.qualify(rows)
+        self.assertEqual(result["exact_requests"], 6)
+        self.assertFalse(result["actual_warp"])
+        self.assertFalse(result["actual_free"])
+        for change in (dict(status="return"), dict(score=10), dict(free_requested=False),
+                       dict(events=rows[1]["events"]), dict(events=rows[2]["events"]),
+                       dict(events=events[:2]+[events[3],events[2],rows[0]["events"][-1]])):
+            with self.subTest(change=change):
+                self.assertFalse(q.qualify([dict(rows[0], **change), *rows[1:]])["all_requests_observed"])
+        with self.assertRaises(ValueError):
+            q.qualify(rows[:-1])
