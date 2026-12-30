@@ -128,10 +128,11 @@ class _Result(answer._Answers):
             value = int(self.reward_literal)
             self.events.append(["reward_atoi_stub", value])
         elif name == "___chkstk":
-            value = cpu.reg_read(self.ax)
-            require(0 < value < 65536 and sp-value > LOWER, "reward frame extent")
-            sp -= value
-            self.events.append(["reward_stack_stub", value])
+            length = cpu.reg_read(self.ax)
+            require(0 < length < 65536 and sp-length > LOWER, "reward frame extent")
+            sp -= length
+            self.events.append(["reward_stack_stub", length])
+            value = 0
         else:
             self.events.append(["reward_external_boundary", self.last])
             self.boundary = "before_reward_external"
@@ -256,8 +257,9 @@ class _Result(answer._Answers):
             self.events.append(["free_stub"])
             self.freed = True
         elif name == "_NPC_QuizAddItem":
-            # Only compare the supplied actor and known literal. Do not
-            # execute the item helper or inject a success/failure response.
+            # Default mode preserves the archived entry boundary. Separate
+            # modes may run the helper to its first external call, or inject
+            # a labelled synthetic return without executing any item service.
             raw = field(self.script, b"GetItem")
             require(raw in (b"1,2754", b"100,2759"), "unknown reward source")
             literal = raw.partition(b",")[2]
@@ -489,6 +491,19 @@ def compare_archive(observation):
     receipt, rows = archived_rows()
     return (observation["all_sites"] == rows and digest(observation["all_sites"]) == receipt["all_sites_sha256"]
             and all(digest(observation[k]) == v for k, v in receipt["unchanged_sha256"].items()))
+
+
+def compare_reward_archive(observation):
+    archive = _load("STONEAGE-QUEST-QUIZ-REWARD-FOLLOWUP-20261230.json",
+                    "517208f4b459dfe0998f95da19de5a0b0ea69234")
+    rows = observation["reward_followups"]
+    return (archive["carrier_sha256"] == observation["carrier_sha256"] == EXE_EXPECTED_SHA
+            and archive["reward_helper_sha256"] == observation["reward_helper_sha256"]
+            and rows == archive["rows"] and digest(rows) == archive["rows_sha256"]
+            and digest(observation["all_sites"]) == archive["prior_all_sites_sha256"]
+            and observation["reward_followups_verified"]
+            and not any(archive[k] or observation[k] for k in
+                        ("actual_reward_helper_external_executed", "actual_inventory_changed")))
 
 
 def private_check(root, receipt, shuffles, answers):

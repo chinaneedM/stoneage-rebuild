@@ -285,6 +285,7 @@ def _station_check(app, facade, pack, workspace, npc):
     require(stoneage_quest_quiz_result_observation.compare_archive(quiz_result),
             "quiz result observations differ from the accepted 22-site record")
     require(quiz_result["reward_followups_verified"]
+            and stoneage_quest_quiz_result_observation.compare_reward_archive(quiz_result)
             and not quiz_result["actual_reward_helper_external_executed"]
             and not quiz_result["actual_inventory_changed"],
             "reward helper frontier or synthetic return not qualified")

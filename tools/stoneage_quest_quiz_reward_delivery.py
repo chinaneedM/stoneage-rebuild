@@ -14,7 +14,7 @@ from tools import stoneage_quiz_item_source as static
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_inputs import checked
 from tools.stoneage_quest_exchange_probe import (
-    END, EXE_EXPECTED_SHA, PERSON, RAM, SIZE, STACK, Probe, digest, symbols,
+    EXE_EXPECTED_SHA, PERSON, RAM, SIZE, Probe, digest, symbols,
 )
 from tools.stoneage_quest_exchange_sites import _load
 
@@ -30,7 +30,7 @@ SOURCE = "STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-25-QUIZ-ITEM-ROLE-R1.json"
 SOURCE_BLOB = "781f9de204d11c2181e28b0c9dbd3a44ca2e837e"
 
 
-class _Delivery(Probe):
+class _Delivery(native._Parser):
     def __init__(self, raw, funcs):
         from unicorn import UC_HOOK_MEM_WRITE
 
@@ -38,7 +38,7 @@ class _Delivery(Probe):
         require(HELPER in self.native_functions, "missing original reward helper")
         helper, = [f for f in funcs if f["symbol"] == HELPER]
         self.reward_hash = digest(helper["instructions"])
-        super().__init__(raw, funcs)
+        Probe.__init__(self, raw, funcs)
         self.callsites = {}
         for address, target, purpose in static.CALLS:
             if purpose in ("attempt_make_reward_item", "attempt_add_reward_to_inventory",

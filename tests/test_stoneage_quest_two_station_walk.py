@@ -1049,3 +1049,30 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(d.matches(dict(row, status="before_external",
                                        events=row["events"]+[["before_external", "_rand"]]),
                                    row["item"], row["mode"]))
+
+
+    def test_accepted_reward_followup_receipt(self):
+        from tools import stoneage_quest_quiz_result_observation as q
+        receipt, base = q.archived_rows()
+        configs = q._load(receipt["score_source"], receipt["score_source_git_blob"])["configurations"]
+        accepted = q._load("STONEAGE-QUEST-QUIZ-REWARD-FOLLOWUP-20261230.json",
+                           "517208f4b459dfe0998f95da19de5a0b0ea69234")
+        rows = accepted["rows"]
+        self.assertTrue(q.verify_reward_followups(rows, base, configs))
+        observation = dict(reward_followups=rows, all_sites=base, reward_followups_verified=True,
+                           carrier_sha256=accepted["carrier_sha256"],
+                           reward_helper_sha256=accepted["reward_helper_sha256"],
+                           actual_reward_helper_external_executed=False, actual_inventory_changed=False)
+        self.assertTrue(q.compare_reward_archive(observation))
+        self.assertEqual([r["floor"] for r in rows if r["reward_mode"] == 0 and
+                          r["status"] == "return" and not r["cleared"] and not r["free_requested"]],
+                         [800, 812, 820, 840])
+        self.assertEqual([r["events"][-1] for r in rows if r["reward_mode"] == 1 and
+                          r["status"] == "before_warp"],
+                         [["before_warp", 800, 29, 15], ["before_warp", 820, 29, 15],
+                          ["before_warp", 840, 29, 15]])
+        for damage in (dict(reward_followups=rows[:-1]), dict(reward_followups=rows[1:]+rows[:1]),
+                       dict(all_sites=base[:-1]), dict(reward_helper_sha256="wrong"),
+                       dict(actual_reward_helper_external_executed=True),
+                       dict(actual_inventory_changed=True)):
+            self.assertFalse(q.compare_reward_archive(dict(observation, **damage)))
