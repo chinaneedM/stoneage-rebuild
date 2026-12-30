@@ -284,6 +284,10 @@ def _station_check(app, facade, pack, workspace, npc):
     require(quiz_result["all_sites_verified"], "original all-site result boundaries not established")
     require(stoneage_quest_quiz_result_observation.compare_archive(quiz_result),
             "quiz result observations differ from the accepted 22-site record")
+    require(quiz_result["reward_followups_verified"]
+            and not quiz_result["actual_reward_helper_external_executed"]
+            and not quiz_result["actual_inventory_changed"],
+            "reward helper frontier or synthetic return not qualified")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)

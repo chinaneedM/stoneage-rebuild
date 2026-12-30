@@ -45,6 +45,16 @@ class _Result(answer._Answers):
                 self.direct.setdefault(match[1], set()).add(ins[i+1][0])
         self.tails = {m[1] for _, op in ins if op.startswith("jmp") and
                       (m := re.search(r"<([^>]+)>$", op))}
+        helper, = [f for f in functions if f["symbol"] == "_NPC_QuizAddItem"]
+        code = helper["instructions"]
+        self.reward_pcs = {pc for pc, _ in code}
+        self.reward_calls = {}
+        for i, (_, op) in enumerate(code[:-1]):
+            match = re.search(r"<([^>]+)>$", op)
+            if op.startswith("call") and match:
+                self.reward_calls.setdefault(match[1], set()).add(code[i+1][0])
+        self.reward_hash = digest(code)
+        self.reward_mode, self.reward_inside = None, False
         super().__init__(raw, functions, questions, filename)
 
     def initialize(self, script):
@@ -97,7 +107,43 @@ class _Result(answer._Answers):
         cpu.reg_write(self.sp, sp+4)
         cpu.reg_write(self.ip, ret)
 
+    def reward_step(self, cpu, pc):
+        # The native reward function alone may run. All external effects stop
+        # before their first instruction. Only two bounded pure C stubs are
+        # allowed; no item allocator, inventory, network or save service.
+        name = self.names.get(pc)
+        if pc == self.reward_ret:
+            self.events.append(["reward_native_return"])
+            self.boundary = "reward_native_return"
+            cpu.emu_stop()
+            return
+        if pc in self.reward_pcs:
+            return
+        sp = cpu.reg_read(self.sp)
+        ret, arg = struct.unpack("<2I", cpu.mem_read(sp, 8))
+        self.last = name if name and re.fullmatch(r"[A-Za-z0-9_@$?.]+", name) else "unknown"
+        require(ret in self.reward_calls.get(name, ()), "unqualified reward external call")
+        if name == "_atoi":
+            require(self.string(arg) == self.reward_literal, "unexpected reward numeric input")
+            value = int(self.reward_literal)
+            self.events.append(["reward_atoi_stub", value])
+        elif name == "___chkstk":
+            value = cpu.reg_read(self.ax)
+            require(0 < value < 65536 and sp-value > LOWER, "reward frame extent")
+            sp -= value
+            self.events.append(["reward_stack_stub", value])
+        else:
+            self.events.append(["reward_external_boundary", self.last])
+            self.boundary = "before_reward_external"
+            cpu.emu_stop()
+            return
+        cpu.reg_write(self.ax, value)
+        cpu.reg_write(self.sp, sp+4)
+        cpu.reg_write(self.ip, ret)
+
     def visit(self, cpu, pc, size, user):
+        if self.phase == "answer" and self.reward_inside:
+            return self.reward_step(cpu, pc)
         if self.phase == "pool":
             name = self.names.get(pc)
             if name in ("__CHAR_getWorkInt", "__CHAR_setWorkInt", "_NPC_Util_GetStrFromStrWithDelim"):
@@ -222,9 +268,21 @@ class _Result(answer._Answers):
             self.events.append(["reward_candidates", actor, item])
             require(actor and item, "unqualified reward candidates")
             self.events.append(["before_reward", int(literal)])
-            self.boundary = "before_reward"
-            cpu.emu_stop()
-            return
+            if self.reward_mode == "native_boundary":
+                require(not self.reward_inside and actor == [0] and item == [1],
+                        "different native reward entry")
+                self.reward_ret, self.reward_literal = ret, literal
+                self.reward_inside = True
+                return
+            if type(self.reward_mode) is int and self.reward_mode in (0, 1):
+                require(sum(e[0] == "before_reward" for e in self.events) == 1,
+                        "repeated synthetic reward")
+                result = self.reward_mode
+                self.events.append(["reward_return_stub", result])
+            else:
+                self.boundary = "before_reward"
+                cpu.emu_stop()
+                return
         elif name == WARP:
             require(c == PERSON and all(0 <= n <= 65535 for n in (d, e, f)), "invalid coordinate request")
             self.events.append(["before_warp", d, e, f])
@@ -238,7 +296,10 @@ class _Result(answer._Answers):
         cpu.reg_write(self.sp, sp+4)
         cpu.reg_write(self.ip, ret)
 
-    def observe(self, script, index, prior, choice, value, work63, count, start):
+    def observe(self, script, index, prior, choice, value, work63, count, start, reward_mode=None):
+        require(reward_mode is None or reward_mode == "native_boundary"
+                or (type(reward_mode) is int and reward_mode in (0, 1)), "unknown reward mode")
+        self.reward_mode, self.reward_inside = reward_mode, False
         self.script = script
         self.branches, self.events = [], []
         self.entry_score = None
@@ -344,6 +405,58 @@ def verify_sites(rows, configs):
             and all(terminal_match(row, config, score) for row, (config, score) in zip(rows, keys)))
 
 
+def reward_followup_match(row, baseline, config):
+    """Only accept isolated effects with exact prior entry and explicit mode."""
+    score = config["threshold"]
+    if not (terminal_match(baseline, config, score) and baseline["status"] == "before_reward"
+            and row["floor"] == baseline["floor"] and row["source_sha256"] == baseline["source_sha256"]
+            and row["work63"] == 0 and row["expected_score"] == score
+            and callback_match(row, score-1, score)):
+        return False
+    prefix = baseline["events"]
+    if row["events"][:len(prefix)] != prefix:
+        return False
+    suffix = row["events"][len(prefix):]
+    mode = row["reward_mode"]
+    if mode == "native_boundary":
+        if row["cleared"] or row["free_requested"] or not suffix:
+            return False
+        for event in suffix[:-1]:
+            if not (len(event) == 2 and
+                    ((event[0] == "reward_atoi_stub" and event[1] == config["reward_literal"][1])
+                     or (event[0] == "reward_stack_stub" and type(event[1]) is int and 0 < event[1] < 65536))):
+                return False
+        last = suffix[-1]
+        return ((row["status"] == "reward_native_return" and last == ["reward_native_return"])
+                or (row["status"] == "before_reward_external" and len(last) == 2
+                    and last[0] == "reward_external_boundary" and isinstance(last[1], str)
+                    and last[1] not in ("unknown", "_atoi", "___chkstk")
+                    and re.fullmatch(r"[A-Za-z0-9_@$?.]+", last[1]) is not None))
+    if type(mode) is not int or mode not in (0, 1) or suffix[:1] != [["reward_return_stub", mode]]:
+        return False
+    # The value is deliberately synthetic, not an assumed success code.
+    suffix = suffix[1:]
+    if not suffix:
+        return row["status"] == "return" and not row["cleared"] and not row["free_requested"]
+    expected = expected_boundary(dict(config, reward_literal=None), score)
+    normal = [["field", "Border", True], ["talk_stub"],
+              ["field", "Warp", config["warp_indices"] is not None],
+              ["work91", config["questions"]], ["clear_stub", 83+SLOT], ["free_stub"]]
+    if expected[0] == "before_warp":
+        normal.append(expected)
+    return (row["status"] == expected[0] and row["cleared"] and row["free_requested"]
+            and suffix == normal)
+
+
+def verify_reward_followups(rows, baselines, configs):
+    reward_configs = [c for c in configs if c["reward_literal"] is not None]
+    source = {r["floor"]: r for r in baselines if r["status"] == "before_reward"}
+    expected = [(c, mode) for c in reward_configs for mode in ("native_boundary", 0, 1)]
+    return (len(reward_configs) == len(source) == 4 and len(rows) == len(expected) == 12
+            and all(r["reward_mode"] == mode and reward_followup_match(r, source[c["floor"]], c)
+                    for r, (c, mode) in zip(rows, expected)))
+
+
 def archived_rows():
     """Expand the fixed numeric observations without private test inputs."""
     receipt = _load("STONEAGE-QUEST-QUIZ-RESULT-OBSERVATION-20261230.json",
@@ -409,7 +522,7 @@ def private_check(root, receipt, shuffles, answers):
             and digest(shuffles) == evidence["unchanged_arrays_sha256"]["choice_permutation"],
             "different verified answer inputs")
     require(all_initialized, "unverified original initialization")
-    rows, contrasts, all_sites = [], [], []
+    rows, contrasts, all_sites, reward_followups = [], [], [], []
     for config in evidence["configurations"]:
         floor = config["floor"]
         path = "genout/quz_{}_{}_{}".format(floor, *config["site"])
@@ -443,9 +556,20 @@ def private_check(root, receipt, shuffles, answers):
                     if floor in FLOORS:
                         rows.append(data)
                     all_sites.append(data)
+                    if row["status"] == "before_reward":
+                        for mode in ("native_boundary", 0, 1):
+                            follow = probe.observe(*args, reward_mode=mode)
+                            require(follow == probe.observe(*args, reward_mode=mode),
+                                    "different repeated reward followup")
+                            reward_followups.append(dict(floor=floor, expected_score=score, work63=0,
+                                                         source_sha256=p["source_sha256"],
+                                                         reward_mode=mode, **follow))
     complete = verify_sites(all_sites, evidence["configurations"])
     return dict(carrier_sha256=EXE_EXPECTED_SHA, rows=rows, work63_one_controls=contrasts, summary=qualify(rows),
                 all_sites=all_sites, all_sites_verified=complete,
                 initializer_sha256=INIT_HASH, initializations=inits, all_initialized=all_initialized,
                 work63_one_verified=contrast_verified(contrasts),
+                reward_followups=reward_followups, reward_helper_sha256=probe.reward_hash,
+                reward_followups_verified=verify_reward_followups(reward_followups, all_sites, evidence["configurations"]),
+                actual_reward_helper_external_executed=False, actual_inventory_changed=False,
                 original_files_modified=False, production_handler_enabled=False, text_exported=False)

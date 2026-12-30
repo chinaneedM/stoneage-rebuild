@@ -981,3 +981,36 @@ class QuizFinalResultTests(unittest.TestCase):
                            dict(events=events+[["unmeasured_field", "npc", 91]])):
                 with self.subTest(index=j, change=damage):
                     self.assertFalse(q.terminal_match(dict(row, **damage), configs[j//2], row["score"]))
+
+
+    def test_reward_followups_keep_native_and_synthetic_boundaries_separate(self):
+        from tools import stoneage_quest_quiz_result_observation as q
+        receipt, baseline = q.archived_rows()
+        configs = q._load(receipt["score_source"], receipt["score_source_git_blob"])["configurations"]
+        rows = []
+        for config in configs:
+            if config["reward_literal"] is None:
+                continue
+            row, = [r for r in baseline if r["floor"] == config["floor"] and r["status"] == "before_reward"]
+            prefix = row["events"]
+            # Illustrative external name only, not an original symbol claim.
+            rows.append(dict(row, reward_mode="native_boundary", status="before_reward_external",
+                             events=prefix+[["reward_atoi_stub", config["reward_literal"][1]],
+                                            ["reward_external_boundary", "_synthetic_item_service"]]))
+            want = q.expected_boundary(dict(config, reward_literal=None), config["threshold"])
+            tail = [["field", "Border", True], ["talk_stub"],
+                    ["field", "Warp", config["warp_indices"] is not None],
+                    ["work91", config["questions"]], ["clear_stub", 90], ["free_stub"]]
+            if want[0] == "before_warp":
+                tail.append(want)
+            for mode in (0, 1):
+                rows.append(dict(row, reward_mode=mode, status=want[0], cleared=True, free_requested=True,
+                                 events=prefix+[["reward_return_stub", mode]]+tail))
+        self.assertTrue(q.verify_reward_followups(rows, baseline, configs))
+        for change in (dict(cleared=True), dict(free_requested=True), dict(reward_mode=0),
+                       dict(events=rows[0]["events"][:-1]+[["reward_external_boundary", "unknown"]]),
+                       dict(events=rows[0]["events"][:-1]+[["reward_external_boundary", "_atoi"]]),
+                       dict(events=rows[0]["events"]+[["clear_stub", 90]])):
+            self.assertFalse(q.verify_reward_followups([dict(rows[0], **change), *rows[1:]], baseline, configs))
+        self.assertFalse(q.verify_reward_followups(rows[:-1], baseline, configs))
+        self.assertFalse(q.verify_reward_followups([rows[0], rows[2], rows[1], *rows[3:]], baseline, configs))
