@@ -327,6 +327,22 @@ def _station_check(app, facade, pack, workspace, npc):
             and session_allocator["summary"]["exact_controls"]==11
             and not session_allocator["summary"]["actual_session"],
             "original quiz session allocator evidence incomplete")
+    from tools import stoneage_quest_quiz_next_question
+    next_question=stoneage_quest_quiz_next_question.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles,quiz_result)
+    print(json.dumps({"quiz_next_question":next_question}, sort_keys=True), flush=True)
+    require(next_question["verified"] and not next_question["original_question_generated"]
+            and not next_question["actual_random_draw"] and not next_question["save_modified"],
+            "original nonterminal continuation service boundary incomplete")
+    require(next_question==stoneage_quest_quiz_next_question.accepted_observation(),
+            "nonterminal receipt changed")
+    from tools import stoneage_quest_quiz_next_pool
+    next_pool=stoneage_quest_quiz_next_pool.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles,next_question)
+    print(json.dumps({"quiz_next_pool":next_pool}, sort_keys=True), flush=True)
+    require(next_pool["verified"] and not next_pool["actual_random_draw"]
+            and not next_pool["actual_question_generated"] and not next_pool["save_modified"],
+            "original in-caller question pool continuation incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
