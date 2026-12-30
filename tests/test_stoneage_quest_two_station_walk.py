@@ -790,3 +790,108 @@ class QuizOriginalSessionAllocatorTests(unittest.TestCase):
             changed=rows.copy()
             changed[i]=dict(rows[i],**change)
             self.assertFalse(q.qualify(changed)["all_original_allocator_verified"],change)
+
+
+class QuizJoinedScoreTests(unittest.TestCase):
+    def test_original_ordinal_and_score_are_independent(self):
+        from tools import stoneage_quest_quiz_answer_callback as q
+        from tools import stoneage_quest_quiz_choice_permutation as order
+        import json
+
+        # Source row 8 is absent. Repeated labels must not collapse ordinals.
+        source = [((7, 1, 1, 1, 2), [b"q", b"x", b"x", b""]),
+                  ((9, 1, 2, 2, 3), [b"q", b"x", b"y", b"z"]),
+                  ((10, 1, 4, 4, 1), [b"q", b"private-value", b"", b""])]
+        shuffles = []
+        for row, mode, correct in ((7, 2, 2), (9, 3, 3)):
+            for draws in order.controls(mode):
+                shuffles.append(dict(source_row=row, mode=mode, correct_source_position=correct,
+                                     draws=list(draws), returned=draws[0]+1, status="return",
+                                     permutation=order.descendant_order(mode, correct, draws),
+                                     private_output_bytes_match=True))
+
+        def sample(index, position, displayed, select, operand, slot):
+            self.assertEqual(index, {0: 0, 3: 1, 7: 2}[slot])
+            self.assertEqual(select, q.OK if index == 2 else 0)
+            match = b"private-value" in operand if index == 2 else int(operand) == displayed
+            return dict(status="before_next_question", entered=True, distance_calls=1,
+                        only_score_changed=True, score_before=q.SCORE0, score_after=q.SCORE0+match,
+                        released=False, freed_stub=False, copies=["from_session", "to_session"],
+                        work_writes=[], slot_field=87, history_field=88, npc_field=83+slot,
+                        session_slot=slot, history_position=position)
+
+        probe = SimpleNamespace(sample=sample)
+        report = q.check_all_rows(probe, source, shuffles)
+        self.assertEqual((report["numeric_controls"], report["numeric_scored"]), (22, 8))
+        self.assertEqual((report["text_controls"], report["text_scored"]), (4, 2))
+        self.assertEqual(report["next_question_boundaries"], 26)
+        self.assertNotIn("private-value", json.dumps(report))
+        self.assertFalse(report["actual_score_settlement"])
+        for change in (dict(returned=2), dict(source_row=8), dict(permutation=[1, 2]),
+                       dict(private_output_bytes_match=False), dict(draws=[1])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                q.check_all_rows(probe, source, [dict(shuffles[0], **change), *shuffles[1:]])
+        for changed in (shuffles[:-1], shuffles + shuffles[:1]):
+            with self.assertRaises(ValueError):
+                q.check_all_rows(probe, source, changed)
+        for damage in (dict(copies=["from_session"]), dict(history_field=87),
+                       dict(released=True), dict(status="return"), dict(score_after=q.SCORE0)):
+            def corrupt(*args):
+                return dict(sample(*args), **damage)
+            with self.subTest(damage=damage), self.assertRaises(ValueError):
+                q.check_all_rows(SimpleNamespace(sample=corrupt), source, shuffles)
+
+    def test_final_answer_uses_valid_history_and_distinguishes_absent_warp(self):
+        from tools import stoneage_quest_quiz_answer_callback as q
+        from tools.stoneage_quest_exchange_probe import digest
+        import struct
+
+        source = [((i+1, 1, 1, 1, 1), []) for i in range(100)]
+        choices = [dict(source_row=1, permutation=[2, 1], returned=2)]
+        pools, fields = [], []
+        for i in range(22):
+            path = "genout/quz_812_28_14" if i == 21 else str(i)
+            n = 100 if i == 21 else (1, 2, 3, 5, 5, 7, 10)[i % 7]
+            pools.append(dict(path=path, status="returned", required_questions=n,
+                              masks=[1, 1, 1], eligible=100, indices_sha256=digest(list(range(100)))))
+            for kind in ("border", "warp"):
+                if i == 21 and kind == "warp":
+                    continue
+                single = kind == "warp" and n <= 2
+                below = -1 if single else 3
+                fields.append(dict(path=path, kind=kind, thresholds=[n] if single else [n, 0], rows=[
+                    dict(score=n-1, result=below, expected=below, status="returned"),
+                    dict(score=n, result=1, expected=1, status="returned")]))
+
+        def sample(index, position, displayed, select, operand, slot, *, score, prior):
+            self.assertEqual((index, position, displayed, slot, prior),
+                             (0, score+1, 2, 7, tuple(range(1, position))))
+            data = q.session(index, position, displayed, score, prior=prior)
+            self.assertEqual(struct.unpack_from("<100i", data, 16),
+                             prior + (index,) + (-1,)*(100-position))
+            return dict(status="before_next_question", entered=True, distance_calls=1,
+                        only_score_changed=True, score_before=score, score_after=score+(operand == b"2"),
+                        released=False, freed_stub=False, copies=["from_session", "to_session"],
+                        work_writes=[], slot_field=87, history_field=88, npc_field=90,
+                        session_slot=slot, history_position=position)
+
+        probe = SimpleNamespace(sample=sample)
+        result = q.check_last_answers(probe, source, choices, pools, fields)
+        self.assertEqual(result["controls"], 44)
+        self.assertEqual(result["rows"][-1]["helper_indices"], {"border": 1})
+        self.assertEqual(result["rows"][0]["helper_indices"], {"border": 3, "warp": -1})
+        self.assertEqual(result["rows"][4]["helper_indices"], {"border": 3, "warp": 3})
+        self.assertEqual(result["rows"][5]["helper_indices"], {"border": 1, "warp": 1})
+        # An internally consistent but incorrect pair must not validate itself.
+        damaged = dict(fields[1], rows=[dict(fields[1]["rows"][0], result=3, expected=3)])
+        with self.assertRaises(ValueError):
+            q.check_last_answers(probe, source, choices, pools, [fields[0], damaged, *fields[2:]])
+        self.assertFalse(result["actual_settlement"])
+        for prior in ((1,), (1, 0), (1, 1), (1, 149)):
+            with self.assertRaises(ValueError):
+                q.session(0, 3, 2, 2, prior=prior)
+        for invalid in (fields[:-1], fields + fields[:1], [dict(fields[0], rows=[]), *fields[1:]]):
+            with self.assertRaises(ValueError):
+                q.check_last_answers(probe, source, choices, pools, invalid)
+        with self.assertRaises(ValueError):
+            q.check_last_answers(probe, source, choices, [dict(pools[0], indices_sha256=""), *pools[1:]], fields)

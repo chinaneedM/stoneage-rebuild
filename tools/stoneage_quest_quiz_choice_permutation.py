@@ -164,7 +164,7 @@ def compare(rows):
                 actual_score=False,actual_ticket_consumed=False,actual_warp=False)
 
 
-def private_check(root,receipt):
+def measure(root,receipt):
     root=Path(root).resolve()
     require(receipt["summary"]["original_loader_verified"] and receipt["summary"]["original_pool_verified"]
             and receipt["loader"]["exact_text_field_matches"]==596,"unqualified question loader evidence")
@@ -195,4 +195,8 @@ def private_check(root,receipt):
                 shuffle_instruction_sha256=HASH,numeric_meta_sha256=loaded["numeric_meta_sha256"],
                 observation_sha256=digest(observations),summary=compare(observations),
                 synthetic_random_residues=True,question_text_exported=False,
-                production_handler_enabled=False,save_modified=False)
+                production_handler_enabled=False,save_modified=False),observations
+
+
+def private_check(root,receipt):
+    return measure(root,receipt)[0]

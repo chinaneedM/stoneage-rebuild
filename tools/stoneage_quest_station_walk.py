@@ -245,16 +245,8 @@ def _station_check(app, facade, pack, workspace, npc):
             and question_pool["loader"]["exact_text_field_matches"]==question_pool["loader"]["total_text_fields"]==596
             and not question_pool["summary"]["original_question_sessions"],
             "original quiz question pool evidence incomplete")
-    from tools import stoneage_quest_quiz_answer_callback
-    answers=stoneage_quest_quiz_answer_callback.private_check(Path(npc).resolve().parent.parent,question_pool)
-    print(json.dumps({"quiz_answer_callback":answers}, sort_keys=True), flush=True)
-    require(answers["summary"]["all_original_answers_verified"]
-            and answers["summary"]["session_fields"]=={"slot":87,"history":88,"npc_base":83}
-            and answers["summary"]["exact_controls"]==57
-            and not answers["summary"]["actual_score_settlement"],
-            "original quiz answer callback evidence incomplete")
     from tools import stoneage_quest_quiz_choice_permutation
-    choice_permutation=stoneage_quest_quiz_choice_permutation.private_check(Path(npc).resolve().parent.parent,question_pool)
+    choice_permutation,shuffles=stoneage_quest_quiz_choice_permutation.measure(Path(npc).resolve().parent.parent,question_pool)
     print(json.dumps({"quiz_choice_permutation":choice_permutation}, sort_keys=True), flush=True)
     choices=choice_permutation["summary"]
     require(choices["all_original_choices_verified"] and choices["exact_permutation_controls"]==548
@@ -264,6 +256,24 @@ def _station_check(app, facade, pack, workspace, npc):
                 "487e7a8a7936f80d53e2f3dfe87ccfdc0e57184537e9030222391cf762ace121"
             and not choices["real_random_distribution_verified"] and not choices["actual_question_generated"],
             "original quiz choice permutation evidence incomplete")
+    from tools import stoneage_quest_quiz_answer_callback
+    answers=stoneage_quest_quiz_answer_callback.private_check(Path(npc).resolve().parent.parent,question_pool,shuffles=shuffles,entry=quiz_entry)
+    print(json.dumps({"quiz_answer_callback":answers}, sort_keys=True), flush=True)
+    require(answers["summary"]["all_original_answers_verified"]
+            and answers["summary"]["session_fields"]=={"slot":87,"history":88,"npc_base":83}
+            and answers["summary"]["exact_controls"]==57
+            and not answers["summary"]["actual_score_settlement"],
+            "original quiz answer callback evidence incomplete")
+    coverage=answers["coverage"]
+    require(coverage["loaded_rows"]==149 and coverage["next_question_boundaries"]==1772
+            and (coverage["numeric_controls"],coverage["numeric_scored"])==(1600,548)
+            and (coverage["text_controls"],coverage["text_scored"])==(172,86)
+            and not coverage["original_question_generated"] and not coverage["actual_score_settlement"],
+            "original quiz cross-check incomplete")
+    last=answers["last_answers"]
+    require(last["controls"]==44 and last["configurations"]==22 and last["thresholds_measured_separately"]
+            and not any(last[k] for k in ("actual_settlement","actual_reward","actual_warp")),
+            "original last-answer evidence incomplete")
     from tools import stoneage_quest_quiz_entry_deletion
     quiz_del=stoneage_quest_quiz_entry_deletion.private_check(Path(npc).resolve().parent.parent,quiz_entry)
     print(json.dumps({"quiz_entry_deletion":quiz_del}, sort_keys=True), flush=True)
