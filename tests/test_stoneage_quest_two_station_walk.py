@@ -990,6 +990,13 @@ class QuizFinalResultTests(unittest.TestCase):
         keys = q.cases(configs)
         self.assertEqual(len(keys), 70)
         self.assertEqual(len({k[0] for k in keys}), 19)
+        import struct
+        for position, prior in ((1, ()), (2, (2,))):
+            before = q.answer.session(1, position, 1, 0, prior=prior)
+            for correct in (False, True):
+                after = q.answered_snapshot(1, position, 1, prior, correct)
+                self.assertEqual(after[:8] + after[12:], before[:8] + before[12:])
+                self.assertEqual(struct.unpack_from("<i", after, 8)[0], int(correct))
         self.assertEqual([k for k in keys if k[0] == 812],
                          [(812, 100, 1, False), (812, 100, 1, True),
                           (812, 100, 99, False), (812, 100, 99, True)])
@@ -1052,3 +1059,76 @@ class QuizFinalResultTests(unittest.TestCase):
             self.assertFalse(q.verify_reward_followups([dict(rows[0], **change), *rows[1:]], baseline, configs))
         self.assertFalse(q.verify_reward_followups(rows[:-1], baseline, configs))
         self.assertFalse(q.verify_reward_followups([rows[0], rows[2], rows[1], *rows[3:]], baseline, configs))
+
+
+    def test_delivery_factory_and_insertion_synthetic_outcomes(self):
+        from tools import stoneage_quest_quiz_reward_delivery as d
+        rows = []
+        for item in d.ITEMS:
+            for mode in d.MODES:
+                events = [["factory_stub", item, -1 if mode == "factory_minus1" else d.HANDLE]]
+                status, returned, read = "return", 0, None
+                if mode in d.CONTROLS:
+                    slot, guard = d.CONTROLS[mode]
+                    events.extend([["insert_stub", slot], ["slot_guard_stub", slot, guard]])
+                    if guard == 0:
+                        events.extend([["diagnostic_stub", "___getreent"],
+                                       ["diagnostic_stub", "_fprintf"],
+                                       ["cleanup_stub", d.HANDLE, 1], ["talk_stub"]])
+                    else:
+                        events.append(["before_external", d.ITEM_READ])
+                        status, returned, read = "before_external", None, [d.HANDLE, 0]
+                rows.append(dict(item=item, mode=mode, status=status, events=events, returned=returned,
+                                 item_read=read, actual_factory=False, actual_insert=False,
+                                 actual_cleanup=False, original_inventory_modified=False))
+        self.assertTrue(d.verify(rows))
+        self.assertTrue(d.matches_guard_receipt(rows))
+        for i, row in enumerate(rows):
+            for change in (dict(actual_factory=True), dict(actual_insert=True),
+                           dict(actual_cleanup=True), dict(original_inventory_modified=True),
+                           dict(item=1), dict(mode="unknown"), dict(events=[]),
+                           dict(events=row["events"]+[["insert_stub", 20]])):
+                self.assertFalse(d.verify([dict(r, **change) if j == i else r
+                                           for j, r in enumerate(rows)]))
+        self.assertFalse(d.verify(rows[:-1]))
+        self.assertFalse(d.verify([rows[1], rows[0], *rows[2:]]))
+        self.assertFalse(d.matches(dict(rows[0], returned=1), d.ITEMS[0], "factory_minus1"))
+        self.assertFalse(d.matches(dict(rows[1], item_read=[d.HANDLE+1, 0]), d.ITEMS[0], "insert5"))
+        self.assertFalse(d.matches(dict(rows[1], item_read=None), d.ITEMS[0], "insert5"))
+        self.assertFalse(d.matches(dict(rows[1], item_read=[d.HANDLE, 1]), d.ITEMS[0], "insert5"))
+        self.assertFalse(d.matches(dict(rows[3], events=rows[3]["events"][:-1]), d.ITEMS[0], "insert5_guard0"))
+        self.assertFalse(d.matches(dict(rows[1], events=rows[1]["events"][:-1]+
+                                       [["before_external", "_rand"]]), d.ITEMS[0], "insert5"))
+        failed = rows[3]
+        self.assertEqual(failed["events"][-2:], [["cleanup_stub", d.HANDLE, 1], ["talk_stub"]])
+        self.assertFalse(d.matches(dict(failed, returned=1), failed["item"], failed["mode"]))
+        self.assertFalse(d.matches(dict(failed, events=failed["events"][:3]+
+                                       [["cleanup_stub", d.HANDLE, 1]]),
+                                   failed["item"], failed["mode"]))
+
+
+    def test_accepted_reward_followup_receipt(self):
+        from tools import stoneage_quest_quiz_result_observation as q
+        receipt, base = q.archived_rows()
+        configs = q._load(receipt["score_source"], receipt["score_source_git_blob"])["configurations"]
+        accepted = q._load("STONEAGE-QUEST-QUIZ-REWARD-FOLLOWUP-20261230.json",
+                           "517208f4b459dfe0998f95da19de5a0b0ea69234")
+        rows = accepted["rows"]
+        self.assertTrue(q.verify_reward_followups(rows, base, configs))
+        observation = dict(reward_followups=rows, all_sites=base, reward_followups_verified=True,
+                           carrier_sha256=accepted["carrier_sha256"],
+                           reward_helper_sha256=accepted["reward_helper_sha256"],
+                           actual_reward_helper_external_executed=False, actual_inventory_changed=False)
+        self.assertTrue(q.compare_reward_archive(observation))
+        self.assertEqual([r["floor"] for r in rows if r["reward_mode"] == 0 and
+                          r["status"] == "return" and not r["cleared"] and not r["free_requested"]],
+                         [800, 812, 820, 840])
+        self.assertEqual([r["events"][-1] for r in rows if r["reward_mode"] == 1 and
+                          r["status"] == "before_warp"],
+                         [["before_warp", 800, 29, 15], ["before_warp", 820, 29, 15],
+                          ["before_warp", 840, 29, 15]])
+        for damage in (dict(reward_followups=rows[:-1]), dict(reward_followups=rows[1:]+rows[:1]),
+                       dict(all_sites=base[:-1]), dict(reward_helper_sha256="wrong"),
+                       dict(actual_reward_helper_external_executed=True),
+                       dict(actual_inventory_changed=True)):
+            self.assertFalse(q.compare_reward_archive(dict(observation, **damage)))

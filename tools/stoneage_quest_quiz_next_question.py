@@ -35,6 +35,14 @@ def cases(configs):
             for position in sorted({1, c["questions"]-1}) for correct in (False, True)]
 
 
+def answered_snapshot(index, position, displayed, prior, correct):
+    """Keep the input-history contract; update only the score after the answer."""
+    require(type(correct) is bool, "unqualified answer expectation")
+    state = bytearray(answer.session(index, position, displayed, 0, prior=prior))
+    struct.pack_into("<i", state, 8, int(correct))
+    return bytes(state)
+
+
 class _Next(result._Result):
     def visit(self, cpu, pc, size, user):
         name = self.names.get(pc)
@@ -94,7 +102,7 @@ class _Next(result._Result):
                      (NPC, 91): total}
         row = self.sample(index, position, displayed, 0, str(operand).encode(), result.SLOT,
                           score=0, prior=prior)
-        expected = answer.session(index, position, displayed, int(correct), prior=prior)
+        expected = answered_snapshot(index, position, displayed, prior, correct)
         return dict(status=row["status"], frontier=self.frontier, events=self.events,
                     score_before=row["score_before"], score_after=row["score_after"],
                     selector_score=self.entry_score, selector_snapshot_exact=self.selector_snapshot == expected,
