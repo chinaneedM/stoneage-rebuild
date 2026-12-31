@@ -1092,6 +1092,78 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_corridor_native_diagnostic_preserves_completed_and_partial_prefix(self):
+        from copy import deepcopy
+        from tools import stoneage_quest_quiz_corridor_callbacks as q
+        old=q.diagnostic()["observations"][0]
+        new=deepcopy(old)
+        def decorate(row):
+            refused=(row.get("case") in ("missing","wrong","equipment_only")
+                     and row["checks"]==[[q.PASS,0],[q.DELETE,0]])
+            row.update(log_actor_reads=[],actor_checks=[[5144275,q.PERSON]] if refused else [],
+                       time_ticket_checks=[])
+        decorate(new["cancel"])
+        for k in ("confirmations","invalid_coordinates","extra_cleanup"):
+            for row in new[k]:decorate(row)
+        self.assertTrue(q.extends_diagnostic(old,new))
+        new["confirmations"][0]["effects"]=[]
+        self.assertFalse(q.extends_diagnostic(old,new))
+        new=deepcopy(old)
+        decorate(new["cancel"])
+        for k in ("confirmations","invalid_coordinates","extra_cleanup"):
+            for row in new[k]:decorate(row)
+        new["selectors"][0]["passed"]=1
+        self.assertFalse(q.extends_diagnostic(old,new))
+        self.assertEqual(len(q.LOG_READ_RETURNS),6)
+        observed=q.complete_diagnostic()
+        self.assertEqual(sum(x["verified"] for x in observed["observations"]),6)
+        first=observed["observations"][0]
+        self.assertTrue(q.extends_diagnostic(old,first))
+        bad=deepcopy(first)
+        refusal=next(x for x in bad["confirmations"] if x["case"]=="missing")
+        refusal["actor_checks"]=[]
+        self.assertFalse(q.extends_diagnostic(old,bad))
+        refusal["actor_checks"]=[[5144275,q.NPC]]
+        self.assertFalse(q.extends_diagnostic(old,bad))
+        refusal["actor_checks"]=[[5144275,q.PERSON],[5144275,q.PERSON]]
+        self.assertFalse(q.extends_diagnostic(old,bad))
+
+    def test_corridor_selector_count_format_exact_source_only(self):
+        from tools import stoneage_quest_quiz_corridor_callbacks as q
+        source=b"fixture %4d"
+        self.assertEqual(q.format_count_message(source,0,{source}),b"fixture    0")
+        self.assertEqual(q.format_count_message(source,0xffffffff,{source}),b"fixture   -1")
+        self.assertEqual(q.format_count_message(source,12345,{source}),b"fixture 12345")
+        for bad in (b"fixture %n",b"fixture %4d %4d",b"fixture %8d",b"fixture %4d\0"):
+            with self.assertRaises(ValueError):q.format_count_message(bad,1,{bad})
+        with self.assertRaises(ValueError):q.format_count_message(source,1,{b"another %4d"})
+        with self.assertRaises(ValueError):q.format_count_message(source,-1,{source})
+
+    def test_quiz_corridor_callback_scope_and_independent_deletion_rules(self):
+        from tools import stoneage_quest_quiz_corridor_callbacks as q
+        from tools import stoneage_quest_quiz_issuer_world as issuer
+        old=q.accepted_issuer_world()
+        self.assertEqual(old["controls"],102)
+        self.assertEqual(old["protected_failed_issuance"],12)
+        free=issuer.accepted_free()
+        configs=[c for c in free["configurations"] if c["kind"]!="event_held"]
+        self.assertEqual(len(configs),11)
+        self.assertEqual(sum(len(q.free.cases(c)) for c in configs),73)
+        self.assertEqual(sum(x[3] for c in configs for x in q.free.cases(c)),43)
+        entry=next(c for c in configs if c["kind"]=="entrance")
+        item=int(entry["delitem"].split("*")[0])
+        self.assertEqual(q.expected_deletion(entry,{4:item,6:item,19:item}),[6])
+        self.assertEqual(q.expected_deletion(entry,{4:item}),[])
+        cleanup=next(c for c in configs if c["kind"]=="cleanup")
+        self.assertEqual(q.expected_deletion(cleanup,{0:2751,4:2754,5:2755,6:2756,
+                        7:2752,8:2752,12:2757,13:2754,19:2754}),[7,8,13,19])
+        self.assertEqual(q.split_one(b"2755*1",b"*",2),b"1")
+        self.assertIsNone(q.split_one(b"2751,2752,2754",b",",4))
+        with self.assertRaises(ValueError):q.split_one(b"1;2",b";",1)
+        with self.assertRaises(ValueError):q.allowed_items(next(c for c in free["configurations"]
+                                                    if c["kind"]=="event_held"))
+        self.assertFalse(q.verify_observation(entry,{},dict(key=[],source_sha256="")))
+
     def test_quiz_issuer_detached_purchase_and_one_use_confirmation(self):
         from tools import stoneage_quest_quiz_issuer_world as q
         from dataclasses import replace
