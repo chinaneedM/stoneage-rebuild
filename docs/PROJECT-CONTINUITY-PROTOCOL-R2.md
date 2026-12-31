@@ -2,7 +2,7 @@
 
 QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池，抽题210组、窗口70组、连续答题140组、末题及奖励分流已核；续查确认、分配、扣票至首题。旧入口的完整任务索引保留于前序提交及上述记录。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池，抽题210组、窗口70组、连续答题140组、入场至首题66组、末题及奖励分流已核；续查完整回合与正式单机接入。旧入口的完整任务索引保留于前序提交及上述记录。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 

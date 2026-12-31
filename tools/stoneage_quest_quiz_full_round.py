@@ -256,7 +256,7 @@ def verify(rows,configs,baselines,pools):
     expected=[(c,mode) for c in configs for mode in MODES]
     by_first={(r["floor"],r["answer_type"]):r for r in baselines}
     by_path={r["path"]:r for r in pools}
-    if len(rows)!=len(expected)!=44 or len(rows)!=44 or len(by_first)!=66 or len(by_path)!=22:
+    if len(rows)!=44 or len(expected)!=44 or len(by_first)!=66 or len(by_path)!=22:
         return False
     for row,(c,mode) in zip(rows,expected,strict=True):
         path="genout/quz_{}_{}_{}".format(c["floor"],*c["site"])
@@ -265,9 +265,26 @@ def verify(rows,configs,baselines,pools):
     return sum(r["answer_count"] for r in rows)==398
 
 
+FIRST_ARCHIVE="STONEAGE-QUEST-QUIZ-FIRST-ADMISSION-20261231.json"
+FIRST_BLOB="f40dec56ed0bf4ca223d28a7d3013351ab08a537"
+
+
+def accepted_first():
+    receipt=n._load(FIRST_ARCHIVE,FIRST_BLOB)
+    accepted=receipt["observation"]
+    diagnostic=first.diagnostic()
+    evidence=n._load(n.SCORE_SOURCE,n.SCORE_BLOB)
+    require(receipt["workflow_conclusion"]=="success" and accepted["verified"]
+            and accepted==dict(diagnostic["observation"],verified=True)
+            and first.verify_scope(accepted["rows"],accepted["scope"],evidence["configurations"],
+                                   diagnostic["independent_pools"]),
+            "different accepted first admission")
+    return accepted
+
+
 def private_check(root,receipt,shuffles,first_admission):
     root=Path(root).resolve()
-    accepted=dict(first.diagnostic()["observation"],verified=True)
+    accepted=accepted_first()
     require(first_admission==accepted,"different verified first admission replay")
     evidence=n._load(n.SCORE_SOURCE,n.SCORE_BLOB)
     require(digest(receipt["pools"])==evidence["unchanged_arrays_sha256"]["question_pool"]
