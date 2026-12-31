@@ -105,12 +105,14 @@ class _Draw(previous._NextPool):
                     local_index=struct.unpack_from("<i", state, 16+self.position*4)[0],
                     local_snapshot_exact=state == bytes(expected),
                     original_session_unchanged=bytes(cpu.mem_read(answer.SESSION, answer.SIZE)) == self.selector_snapshot)
-                self.frontier = [name, "person", d, e]
-                self.events.append(["before_history_write", d, e])
-                self.boundary = "before_history_write"
-                cpu.emu_stop()
-                return
+                return self.reached_history(cpu, sp, ret, d, e)
         return super().visit(cpu, pc, size, user)
+
+    def reached_history(self, cpu, sp, ret, field, value):
+        self.frontier = ["__CHAR_setWorkInt", "person", field, value]
+        self.events.append(["before_history_write", field, value])
+        self.boundary = "before_history_write"
+        cpu.emu_stop()
 
     def measure(self, script, eligible, index, prior, displayed, operand, total, position, correct, mode):
         self.control = plan(eligible, [*prior, index], mode)

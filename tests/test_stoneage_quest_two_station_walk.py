@@ -1028,6 +1028,35 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.frontier_valid(["_NPC_QuizAddItem"]))
 
 
+    def test_question_window_exact_draw_prefix_and_synthetic_commit(self):
+        from tools import stoneage_quest_quiz_question_window as q
+        baseline=q.archived()["rows"][0]
+        pos=baseline["position"]+1
+        idx=baseline["control"]["expected_index"]
+        before=q.answer.session(1,1,2,0,prior=())
+        after=q.snapshot(before,1,idx,3)
+        self.assertEqual(q.struct.unpack_from("<4i",after), (q.draw.PERSON,2,0,3))
+        self.assertEqual(q.struct.unpack_from("<i",after,20)[0],idx)
+        window=[1,2,2,q.answer.MAIN,0]
+        row=dict(baseline,status="before_window_send",frontier=[q.confirmation.SEND,*window],
+                 only_score_changed=False,answer_type=2,
+                 shuffle=dict(slot=7,mode=3,draws=[1,1],returned=2,permutation=[1,2,3],
+                              private_output_bytes_match=True),
+                 extra_selector_draws=[2],question_copy_verified=True,format_verified=True,
+                 synthetic_history_write=True,
+                 synthetic_session_copy=dict(exact=True,count=pos,index=idx,displayed=2,
+                                             score=baseline["score_after"]),
+                 window=window,actual_network_send=False,question_text_exported=False,
+                 events=baseline["events"]+[["history_count_stub",88,pos],["question_copy",idx],
+                    ["format_stub",2,pos],["session_copy_stub",pos,idx,2],["before_window_send",*window]])
+        self.assertTrue(q.matches(row,baseline))
+        for change in (dict(actual_network_send=True),dict(question_text_exported=True),
+                       dict(synthetic_history_write=False),dict(format_verified=False),
+                       dict(window=[1,0,1,284,0]),dict(synthetic_session_copy=None),
+                       dict(only_score_changed=True),dict(events=row["events"][1:]),
+                       dict(shuffle=dict(row["shuffle"],permutation=[1,1,3]))):
+            self.assertFalse(q.matches(dict(row,**change),baseline))
+
     def test_controlled_draw_history_and_exact_precommit_boundary(self):
         from tools import stoneage_quest_quiz_draw_history as q
         baseline = q.archived()["next_pool"]["rows"][0]
