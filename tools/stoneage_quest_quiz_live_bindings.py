@@ -84,6 +84,25 @@ def source_sites(root):
     return MappingProxyType(out)
 
 
+def visual_service_identity(row,service,source):
+    key=source["key"]
+    p=source["position"]
+    geometry=(p.floor_id,p.x,p.y,source["graphic"])
+    return (isinstance(row,dict) and isinstance(service,dict)
+            and tuple(row.get("key",()))==tuple(service.get("key",()))==key
+            and row.get("role")=="npcgen_quiz" and service.get("role")=="Quiz"
+            and tuple(row.get(k) for k in ("floor","x","y","graphic"))==geometry
+            and tuple(service.get(k) for k in ("floor","x","y","graphic"))==geometry
+            and all(type(v) is int for v in geometry)
+            and all(type(r.get(k)) is int for r in (row,service)
+                    for k in ("floor","x","y","graphic"))
+            and service.get("template_readonly") is True
+            and service.get("argument_status")=="EXACT_FILE"
+            and service.get("parse_status")=="CP950_STRICT"
+            and service.get("record_disposition") in
+                ("template_readonly_held","additive_readonly_held"))
+
+
 def live_owner(pack,registry,source):
     key=source["key"]
     gate=pack.live_gate
@@ -94,8 +113,11 @@ def live_owner(pack,registry,source):
         return None,"missing_or_ambiguous_visual"
     row=matches[0]
     p=source["position"]
-    require(row["role"]=="Quiz" and (row["floor"],row["x"],row["y"],row["graphic"])==
-            (p.floor_id,p.x,p.y,source["graphic"]),"different quiz visual identity")
+    # Frozen template/additive visual rows retain the template token;
+    # their independently qualified read-only services use the functionset.
+    # Both identities are required, never a role alias or case-fold fallback.
+    service=pack.services.get(key)
+    require(visual_service_identity(row,service,source),"different quiz visual/service identity")
     if int(key in gate.seeds)+int(key in gate.additions)!=1:
         return None,"missing_or_ambiguous_live_binding"
     obj=gate.additions[key] if key in gate.additions else expected_object(gate.seeds[key])

@@ -1047,6 +1047,24 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_quiz_visual_template_and_functionset_are_separate_identities(self):
+        from tools import stoneage_quest_quiz_live_bindings as q
+        source=dict(key=("genout/quizman.create",0),position=q.MapPosition(800,29,19),
+                    graphic=100060)
+        visual=dict(key=source["key"],role="npcgen_quiz",floor=800,x=29,y=19,graphic=100060)
+        service=dict(visual,role="Quiz",template_readonly=True,argument_status="EXACT_FILE",
+                     parse_status="CP950_STRICT",record_disposition="additive_readonly_held")
+        self.assertTrue(q.visual_service_identity(visual,service,source))
+        self.assertTrue(q.visual_service_identity(visual,dict(service,record_disposition="template_readonly_held"),source))
+        for change in (dict(role="Quiz"),dict(role="npcgen_janken"),dict(graphic=60),
+                       dict(x=30),dict(key=("genout/quizman.create",1)),dict(floor=800.0)):
+            self.assertFalse(q.visual_service_identity(dict(visual,**change),service,source))
+        for change in (dict(role="npcgen_quiz"),dict(template_readonly=False),
+                       dict(argument_status="HELD"),dict(parse_status="ENCODING_HELD"),
+                       dict(record_disposition="unqualified"),dict(graphic=60),dict(x=30)):
+            self.assertFalse(q.visual_service_identity(visual,dict(service,**change),source))
+        self.assertFalse(q.visual_service_identity(visual,None,source))
+
     def test_quiz_landing_gate_requires_clear_bidirectional_cell(self):
         from tools import stoneage_quest_quiz_live_bindings as q
         from types import SimpleNamespace
