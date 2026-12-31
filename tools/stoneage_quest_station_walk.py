@@ -421,6 +421,22 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(quiz_live[k] for k in ("production_handler_enabled","registry_modified","map_modified",
                 "actual_warp","natural_route_verified","player_save_modified")),
             "quiz owner and destination qualification incomplete")
+    from tools import stoneage_quest_quiz_owner_inputs
+    quiz_owner_inputs=stoneage_quest_quiz_owner_inputs.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"quiz_owner_inputs":quiz_owner_inputs},sort_keys=True),flush=True)
+    require(quiz_owner_inputs["verified"] and quiz_owner_inputs["configurations"]==22
+            and quiz_owner_inputs["loaded_rows"]==149 and quiz_owner_inputs["items"]==4
+            and not any(quiz_owner_inputs[k] for k in
+                ("production_handler_enabled","actual_install","raw_published","save_modified")),
+            "compact owner-local quiz source binding incomplete")
+    from tools import stoneage_quest_quiz_world_transaction
+    quiz_world=stoneage_quest_quiz_world_transaction.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,quiz_live)
+    print(json.dumps({"quiz_world_transactions":quiz_world},sort_keys=True),flush=True)
+    require(quiz_world["verified"] and not any(quiz_world[k] for k in
+        ("production_handler_enabled","natural_route_verified","natural_ticket_obtained",
+         "player_save_modified","registry_modified","map_modified","question_text_exported")),
+        "source-bound quiz world transaction incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

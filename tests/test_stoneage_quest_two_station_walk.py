@@ -1065,6 +1065,123 @@ class QuizFinalResultTests(unittest.TestCase):
             self.assertFalse(q.visual_service_identity(visual,dict(service,**change),source))
         self.assertFalse(q.visual_service_identity(visual,None,source))
 
+    def test_quiz_owner_local_question_install_is_exact_nonoverwriting(self):
+        from tools import stoneage_quest_quiz_owner_inputs as q
+        from tools import stoneage_map_world_portable_npc as extraction
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        from hashlib import sha256
+        self.assertEqual(len(q.manifest()["sites"]),22)
+        data=b"synthetic input fixture only"
+        pin=(len(data),sha256(data).hexdigest())
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            old=root/"untouched.save"
+            old.write_bytes(b"preserved")
+            carrier=root/"fixture.rar";carrier.write_bytes(b"carrier fixture")
+            seven=root/"extractor";seven.write_bytes(b"extractor fixture")
+            def extract(seven_arg,carrier_arg,rows,suffix,expected,target):
+                self.assertEqual((seven_arg,carrier_arg,suffix,expected),
+                                 (seven,carrier,"/gmsv/data/question.txt",pin))
+                target.write_bytes(data)
+            with (patch.object(extraction,"archive_members",return_value=[("fixture",len(data))]) as members,
+                  patch.object(extraction,"extract_exact",side_effect=extract) as stream):
+                self.assertTrue(q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt"))
+                self.assertFalse(q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt"))
+                self.assertEqual(members.call_count,1)
+                self.assertEqual(stream.call_count,1)
+                target=q.validate_question_dir(root/q.DIRECTORY,pin)
+                self.assertEqual(target.read_bytes(),data)
+                target.write_bytes(b"tampered")
+                with self.assertRaises(ValueError):
+                    q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt")
+                self.assertEqual(target.read_bytes(),b"tampered")
+                self.assertEqual(stream.call_count,1)
+                self.assertEqual(old.read_bytes(),b"preserved")
+                self.assertFalse((root/".quiz-install-lock").exists())
+            target.unlink()
+            (root/q.DIRECTORY).rmdir()
+            with (patch.object(extraction,"archive_members",return_value=[]),
+                  patch.object(extraction,"extract_exact",side_effect=ValueError("missing member"))):
+                with self.assertRaises(ValueError):
+                    q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt")
+            self.assertFalse((root/q.DIRECTORY).exists())
+            self.assertFalse((root/".quiz-install-lock").exists())
+
+    def test_quiz_world_settlement_holds_changed_landing_atomically(self):
+        from tools import stoneage_quest_quiz_world_transaction as q
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from tools.stoneage_runtime_occupancy_registry import RuntimeDynamicOccupancyRegistry
+        from tools.stoneage_character_npc_live_visual import LiveVisualGate
+        x=q.tx
+        p=q.MapPosition(800,29,19)
+        stand=q.MapPosition(800,29,20)
+        target=q.MapPosition(800,29,15)
+        key=("fixture.create",0)
+        registry=RuntimeDynamicOccupancyRegistry()
+        actor=registry.register_character(object_id="fixture-quiz",position=p,
+                                           overable=False,provenance="fixture")
+        gate=LiveVisualGate({},lambda:registry)
+        gate.additions[key]=actor
+        visual=dict(key=key,role="npcgen_quiz",floor=800,x=29,y=19,graphic=100)
+        service=dict(visual,role="Quiz",template_readonly=True,argument_status="EXACT_FILE",
+                     parse_status="CP950_STRICT",record_disposition="additive_readonly_held")
+        pack=SimpleNamespace(live_gate=gate,source_present=gate.allows,
+                             rows=[visual],services={key:service})
+        top=SimpleNamespace(is_valid_position=lambda r:r.floor_id==800 and
+                              0<=r.x<50 and 0<=r.y<50,active_warp_at=lambda r:None)
+        facade=SimpleNamespace(coordinator=SimpleNamespace(topology=top,occupancy_registry=registry),
+                              read_viewport=lambda s,**kw:SimpleNamespace(
+                                  request=SimpleNamespace(floor_id=s.player_position.floor_id)))
+        rule=q.model.Rule(800,"fixture",1,2752,(0,),((1,b"pass"),(0,b"fail")),
+                           (1,2754),((1,800,29,15),))
+        book=q.model.Book((((1,1,1,4,1),(b"text",b"yes",b"",b"")),),(rule,))
+        views={i:dict(name=str(i),image_alias=i,raw_type=16,raw_level=0,
+                      source_row_sha256="fixture-"+str(i)) for i in x.ITEM_IDS}
+        sites={800:x.Site(800,29,19,"fixture")}
+        sources={800:dict(key=key,position=p,graphic=100,source_sha256="fixture",
+                          create_sha256="create",warps=((800,29,15),))}
+        receipt=dict(contacts=[dict(floor=800,key=list(key),position=q.bindings.xyz(p),
+                      source_sha256="fixture",create_sha256="create",contact_verified=True,
+                      owner_status="exact_live_owner",qualified_stands=[q.bindings.xyz(stand)])],
+                     landings=[dict(floor=800,position=q.bindings.xyz(target),
+                                    status="local_cell_verified",bidirectional=[[800,29,16]])])
+        a=q.WorldController(facade,pack,book,sites,views,sources,receipt)
+        start=x._fixture(a._base,800,0)
+        before=q.encode_local_runtime_session(start)
+        with patch.object(q.bindings,"collision",return_value=SimpleNamespace(allowed=True)):
+            self.assertIsNone(a.open(key,start,set()))
+            quote=a.open(key,start,{key})
+            self.assertIsNotNone(quote)
+            occupied=registry.register_character(object_id="fixture-obstacle",position=target,
+                                                  overable=False,provenance="fixture")
+            self.assertEqual(a.confirm(key,start,{key},quote,True,lambda:1),(start,"contact_held"))
+            self.assertTrue(a.save_allowed())
+            registry.remove(occupied.object_id)
+            quote=a.open(key,start,{key})
+            admitted,token=a.confirm(key,start,{key},quote,True,lambda:1)
+            self.assertIsInstance(token,x.Turn)
+            self.assertFalse(a.save_allowed())
+            _,finish=a.answer(key,admitted,{key},token,"yes",lambda:0)
+            registry.upsert(occupied)
+            self.assertEqual(a.settle(key,admitted,{key},finish),(admitted,"warp_held"))
+            self.assertNotIn(x.InventorySlot(0),admitted.player_state.inventory)
+            self.assertFalse(a.save_allowed())
+            registry.remove(occupied.object_id)
+            with patch.object(facade,"read_viewport",side_effect=ValueError("fixture viewport")):
+                self.assertEqual(a.settle(key,admitted,{key},finish),(admitted,"viewport_held"))
+            self.assertFalse(a.save_allowed())
+            updated,status=a.settle(key,admitted,{key},finish)
+            self.assertEqual(status,"settled")
+            self.assertTrue(a.save_allowed())
+            self.assertEqual(updated.player_position,target)
+            self.assertEqual(updated.player_state.inventory[x.InventorySlot(0)].template_id.value,2754)
+            self.assertEqual(a.settle(key,admitted,{key},finish),(admitted,"stale"))
+            self.assertEqual(q.encode_local_runtime_session(start),before)
+            self.assertEqual(tuple(registry.objects),(actor.object_id,))
+
     def test_quiz_landing_gate_requires_clear_bidirectional_cell(self):
         from tools import stoneage_quest_quiz_live_bindings as q
         from types import SimpleNamespace
