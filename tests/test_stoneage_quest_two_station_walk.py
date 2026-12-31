@@ -1065,6 +1065,23 @@ class QuizFinalResultTests(unittest.TestCase):
             self.assertFalse(q.visual_service_identity(visual,dict(service,**change),source))
         self.assertFalse(q.visual_service_identity(visual,None,source))
 
+    def test_unbound_desktop_quiz_guard_never_imports_research_dependencies(self):
+        import builtins
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from tools.stoneage_map_world_desktop import MapWorldDesktop
+        app=object.__new__(MapWorldDesktop)
+        real_import=builtins.__import__
+        def guarded(name,*args,**kwargs):
+            if name.startswith("tools.stoneage_quest_quiz_"):
+                raise AssertionError("unbound mode imported quiz research")
+            return real_import(name,*args,**kwargs)
+        with patch("builtins.__import__",side_effect=guarded):
+            for pack in (None,SimpleNamespace(),SimpleNamespace(quest_quiz_desktop=None)):
+                app.npc_visuals=pack
+                self.assertFalse(app._quiz_guard())
+                self.assertFalse(app._visit_quiz(("fixture",0)))
+
     def test_quiz_desktop_guard_does_not_enable_unbound_reference(self):
         from tools import stoneage_quest_quiz_desktop as q
         from types import SimpleNamespace
