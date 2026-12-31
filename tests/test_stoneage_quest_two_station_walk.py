@@ -1127,6 +1127,32 @@ class QuizFinalResultTests(unittest.TestCase):
         del edges[back]
         self.assertIsNone(q.portal_pair(c,top))
 
+    def test_continuous_corridor_exact_branch_sources_and_no_approach_portal_shortcut(self):
+        from tools import stoneage_quest_quiz_corridor_continuous as q
+        from types import SimpleNamespace
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        by={c["key"][1]:c for c in (q.gates.free.config(s) for s in q.gates.free.SPECS)}
+        self.assertEqual([r["first"] for r in q.BRANCHES],[800,820,840])
+        self.assertEqual([by[r["exit"]]["target"][0] for r in q.BRANCHES],[811,811,851])
+        for r in q.BRANCHES:
+            self.assertEqual(by[r["entry"]]["target"][0],r["first"])
+            self.assertEqual(by[r["entry"]]["delitem"],str(r["external"])+"*1")
+            script=q.issuer.original.A if r["seller"]==7 else q.issuer.original.B
+            self.assertEqual(q.issuer.original.branch(script,r["level"])[1],r["external"])
+        self.assertEqual(q.Counter(q.FIXTURE_BAG.values()),{2752:8,2751:4,2479:1})
+        p=q.MapPosition(800,0,1);goal=q.MapPosition(800,2,1)
+        portal=q.MapPosition(800,1,1)
+        edge=LegacyWarpEdge(portal,q.MapPosition(811,29,13))
+        graph=SimpleNamespace(is_valid_position=lambda x:x.floor_id==800 and 0<=x.x<3 and 0<=x.y<3,
+                    active_warp_at=lambda x:edge if x==portal else None)
+        path,end,_=q.same_floor_path(graph,p,[goal],lambda a,b:True)
+        self.assertEqual(end,goal)
+        self.assertNotIn(portal,path)
+        self.assertEqual(path[-1],goal)
+        self.assertEqual(q.same_floor_path(graph,goal,[goal],lambda a,b:False),((),goal,1))
+        with self.assertRaises(ValueError):q.same_floor_path(graph,p,[portal],lambda a,b:True)
+        with self.assertRaises(ValueError):q.same_floor_path(graph,p,[goal],lambda a,b:False)
+
     def test_internal_ticket_random_literals_keep_empty_and_duplicate_positions(self):
         from tools import stoneage_quest_quiz_internal_ticket_sources as q
         from hashlib import sha256
