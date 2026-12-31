@@ -1,0 +1,9023 @@
+{
+  "schema": "stoneage.quest.quiz.continuous_answer.r1",
+  "candidate_head": "1b7830a0e64e33ee2789719fae1d65e83884c3ab",
+  "merge_preview": "4b968f57cad8572b96c90bdca6c054be2caee7e7",
+  "accepted_main": "6a4fcd1b00c886e443f540a722fb23514806f914",
+  "accepted_tree": "07af10c622f534f679c32ecaded915c99092f20b",
+  "run_id": 52900129553,
+  "job_id": 163772622846,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_free": false,
+    "actual_network_send": false,
+    "actual_random_draw": false,
+    "actual_reward": false,
+    "actual_session_committed": false,
+    "actual_warp": false,
+    "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "configurations": 19,
+    "question_text_exported": false,
+    "rows": [
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 0,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 801,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 0,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 801,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 1,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 801,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 1,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            801,
+            18,
+            15
+          ]
+        ],
+        "floor": 801,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 2,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 2,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 3,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 3,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 4,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            802,
+            20,
+            22
+          ]
+        ],
+        "floor": 803,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 4,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            802,
+            20,
+            22
+          ]
+        ],
+        "floor": 803,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 5,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            802,
+            20,
+            22
+          ]
+        ],
+        "floor": 803,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 5,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            803,
+            18,
+            15
+          ]
+        ],
+        "floor": 803,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 6,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 6,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 7,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 7,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 8,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            804,
+            20,
+            22
+          ]
+        ],
+        "floor": 805,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 8,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            804,
+            20,
+            22
+          ]
+        ],
+        "floor": 805,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 9,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            804,
+            20,
+            22
+          ]
+        ],
+        "floor": 805,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 9,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            804,
+            20,
+            22
+          ]
+        ],
+        "floor": 805,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 10,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 10,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 11,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 11,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 12,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            805,
+            27,
+            21
+          ]
+        ],
+        "floor": 806,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 12,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            805,
+            27,
+            21
+          ]
+        ],
+        "floor": 806,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 13,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            805,
+            27,
+            21
+          ]
+        ],
+        "floor": 806,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 13,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            805,
+            27,
+            21
+          ]
+        ],
+        "floor": 806,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 14,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 14,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 15,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 15,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 16,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            806,
+            20,
+            22
+          ]
+        ],
+        "floor": 808,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 16,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            806,
+            20,
+            22
+          ]
+        ],
+        "floor": 808,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 17,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            806,
+            20,
+            22
+          ]
+        ],
+        "floor": 808,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 17,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            806,
+            20,
+            22
+          ]
+        ],
+        "floor": 808,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 18,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 18,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 19,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 19,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 20,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            801,
+            27,
+            21
+          ]
+        ],
+        "floor": 809,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 20,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            801,
+            27,
+            21
+          ]
+        ],
+        "floor": 809,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 21,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            801,
+            27,
+            21
+          ]
+        ],
+        "floor": 809,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 21,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            801,
+            27,
+            21
+          ]
+        ],
+        "floor": 809,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 22,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 1,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 22,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 1,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 23,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 1,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 23,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 1,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 24,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "field",
+            "GetItem",
+            true
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            false
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 100,
+        "question_index": 99,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 24,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "field",
+            "GetItem",
+            true
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            false
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 100,
+        "question_index": 99,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 25,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "field",
+            "GetItem",
+            true
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            false
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 100,
+        "question_index": 99,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 25,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "field",
+            "GetItem",
+            true
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            false
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 100,
+        "question_index": 99,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 26,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 821,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 26,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 821,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 27,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 821,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 27,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            821,
+            18,
+            15
+          ]
+        ],
+        "floor": 821,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 28,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 28,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 29,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 29,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 30,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            822,
+            20,
+            22
+          ]
+        ],
+        "floor": 823,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 30,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            822,
+            20,
+            22
+          ]
+        ],
+        "floor": 823,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 31,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            822,
+            20,
+            22
+          ]
+        ],
+        "floor": 823,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 31,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            823,
+            18,
+            15
+          ]
+        ],
+        "floor": 823,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 32,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 32,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 33,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 33,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 34,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            824,
+            20,
+            22
+          ]
+        ],
+        "floor": 825,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 34,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            824,
+            20,
+            22
+          ]
+        ],
+        "floor": 825,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 35,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            824,
+            20,
+            22
+          ]
+        ],
+        "floor": 825,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 35,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            824,
+            20,
+            22
+          ]
+        ],
+        "floor": 825,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 36,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 36,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 37,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 37,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 38,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            825,
+            27,
+            21
+          ]
+        ],
+        "floor": 826,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 38,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            825,
+            27,
+            21
+          ]
+        ],
+        "floor": 826,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 39,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            825,
+            27,
+            21
+          ]
+        ],
+        "floor": 826,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 39,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            825,
+            27,
+            21
+          ]
+        ],
+        "floor": 826,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 40,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 40,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 41,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 41,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 42,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            826,
+            20,
+            22
+          ]
+        ],
+        "floor": 828,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 42,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            826,
+            20,
+            22
+          ]
+        ],
+        "floor": 828,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 43,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            826,
+            20,
+            22
+          ]
+        ],
+        "floor": 828,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 43,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            826,
+            20,
+            22
+          ]
+        ],
+        "floor": 828,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 44,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 44,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 45,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 45,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 46,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            821,
+            27,
+            21
+          ]
+        ],
+        "floor": 829,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 46,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            821,
+            27,
+            21
+          ]
+        ],
+        "floor": 829,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 47,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            821,
+            27,
+            21
+          ]
+        ],
+        "floor": 829,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 47,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            821,
+            27,
+            21
+          ]
+        ],
+        "floor": 829,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 48,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 841,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 48,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 841,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 49,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ]
+        ],
+        "floor": 841,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "return"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 49,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            841,
+            18,
+            15
+          ]
+        ],
+        "floor": 841,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 2,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 50,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 50,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 51,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 51,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 52,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            842,
+            20,
+            22
+          ]
+        ],
+        "floor": 843,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 52,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            842,
+            20,
+            22
+          ]
+        ],
+        "floor": 843,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 53,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            842,
+            20,
+            22
+          ]
+        ],
+        "floor": 843,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 53,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            843,
+            18,
+            15
+          ]
+        ],
+        "floor": 843,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 3,
+        "question_index": 13,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 54,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 54,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 55,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 55,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 56,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            844,
+            20,
+            22
+          ]
+        ],
+        "floor": 845,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 56,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            844,
+            20,
+            22
+          ]
+        ],
+        "floor": 845,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 57,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            844,
+            20,
+            22
+          ]
+        ],
+        "floor": 845,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 57,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            844,
+            20,
+            22
+          ]
+        ],
+        "floor": 845,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 58,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 58,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 59,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 59,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 12,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 60,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            845,
+            27,
+            21
+          ]
+        ],
+        "floor": 846,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 60,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            845,
+            27,
+            21
+          ]
+        ],
+        "floor": 846,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 61,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            845,
+            27,
+            21
+          ]
+        ],
+        "floor": 846,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 61,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            845,
+            27,
+            21
+          ]
+        ],
+        "floor": 846,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 5,
+        "question_index": 16,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 62,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 62,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 63,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 2,
+        "association_retained": true,
+        "baseline_index": 63,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 9,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 64,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            846,
+            20,
+            22
+          ]
+        ],
+        "floor": 848,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 64,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            846,
+            20,
+            22
+          ]
+        ],
+        "floor": 848,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 65,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            846,
+            20,
+            22
+          ]
+        ],
+        "floor": 848,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 65,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            846,
+            20,
+            22
+          ]
+        ],
+        "floor": 848,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 7,
+        "question_index": 32,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 66,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 66,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 67,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 4,
+        "association_retained": true,
+        "baseline_index": 67,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": false,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "before_pool",
+            "npc"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "input_exact": true,
+        "position": 2,
+        "question_index": 14,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_pool"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 68,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            841,
+            27,
+            21
+          ]
+        ],
+        "floor": 849,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 0,
+        "score_before": 0,
+        "second_correct": false,
+        "selector_score": 0,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 68,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            841,
+            27,
+            21
+          ]
+        ],
+        "floor": 849,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 0,
+        "second_correct": true,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 69,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            841,
+            27,
+            21
+          ]
+        ],
+        "floor": 849,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 1,
+        "score_before": 1,
+        "second_correct": false,
+        "selector_score": 1,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      },
+      {
+        "actual_network_send": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "answer_type": 1,
+        "association_retained": true,
+        "baseline_index": 69,
+        "callback_copies": [
+          "from_session",
+          "to_session"
+        ],
+        "cleared": true,
+        "distance_calls": 1,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "field",
+            "GetItem",
+            false
+          ],
+          [
+            "field",
+            "Border",
+            true
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "field",
+            "Warp",
+            true
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "clear_stub",
+            90
+          ],
+          [
+            "free_stub"
+          ],
+          [
+            "before_warp",
+            841,
+            27,
+            21
+          ]
+        ],
+        "floor": 849,
+        "free_requested": true,
+        "input_exact": true,
+        "position": 10,
+        "question_index": 51,
+        "question_text_exported": false,
+        "score_after": 2,
+        "score_before": 1,
+        "second_correct": true,
+        "selector_score": 2,
+        "session_reused": true,
+        "session_unchanged_except_score": true,
+        "status": "before_warp"
+      }
+    ],
+    "save_modified": false,
+    "verified": true
+  }
+}

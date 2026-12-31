@@ -44,8 +44,10 @@ def archived():
 
 
 def snapshot(before, position, index, displayed):
-    require(len(before) == answer.SIZE and 1 <= position < answer.HISTORY
-            and 0 <= index < 149 and 1 <= displayed <= 3, "unqualified snapshot")
+    require(len(before) == answer.SIZE and 0 <= position < answer.HISTORY
+            and 0 <= index < 149
+            and (1 <= displayed <= 3 or (position == 0 and displayed == 0)),
+            "unqualified snapshot")
     expected = bytearray(before)
     struct.pack_into("<i", expected, 4, position+1)
     struct.pack_into("<i", expected, 12, displayed)

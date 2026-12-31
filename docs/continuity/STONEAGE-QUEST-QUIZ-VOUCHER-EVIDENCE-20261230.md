@@ -98,3 +98,15 @@
 [#1538](https://github.com/chinaneedM/stoneage-rebuild/pull/1538) 候选 `6d4700e55e19f4a678337da8ff910a742c9757a5`、合并预览 `a4daee68dc81c179337125e86abe07150bffaf9f` 的[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52895142224/job/163756391294) 七项检查通过，合入 `8c58ad886a4762243b50b8a6f7ff7a049e368b25`，树 `76b32c4551e1777d24cd33b9645e8beea39ed336` 一致。70组原选择器接续至发送入口：二选一6组、三选一34组均为窗口参数 (1,2,2,285,0)，文字输入30组为 (1,1,1,285,0)。原重排执行、受限格式化和420字节隔离会话回写均通过。保存[完整数值收据](../../research/recovered/STONEAGE-QUEST-QUIZ-QUESTION-WINDOW-20261231.json) blob `bc3a595afb00ec48d139dffdd3d9635a5b4a0a58`；原210组抽题记录及70组窗口记录必须精确复现。
 
 下一步以每份实际生成的隔离会话为输入，原样保留会话字节、人物历史计数与NPC关联，再调用原公开答题回调。每个窗口分别正确及错误两组，共140组；按真实第二次得分区分再次获取题池、末题退出、奖励或传送请求。不得手工重建第二会话，不实际发送窗口、发放物品、传送、释放或修改玩家存档。最初历史仍是合成夹具，故不是从接票开始的完整原版游戏通关。
+
+## 连续答题验收
+
+[#1539](https://github.com/chinaneedM/stoneage-rebuild/pull/1539) 候选 `1b7830a0e64e33ee2789719fae1d65e83884c3ab`、合并预览 `4b968f57cad8572b96c90bdca6c054be2caee7e7` 的[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52900129553/job/163772622846) 七项通过，合入 `6a4fcd1b00c886e443f540a722fb23514806f914`，树 `07af10c622f534f679c32ecaded915c99092f20b` 一致。140组全部复用原选择器留下的420字节隔离会话与关联：64组继续题池，63组传送请求，13组结算返回。完整[数值收据](../../research/recovered/STONEAGE-QUEST-QUIZ-CONTINUOUS-ANSWER-20261231.json) blob `d4912520e1668b2ef8b718905510ca1aaacccd7a`；后续必须精确重放。原始第一段历史仍为合成夹具，不是从真实玩家入场起的完整通关。
+
+## 首题入场接续候选
+
+在连续答题候选基础上，下一工作包将原确认回调、原 NPC 初始化、原 EntryItemCheck、原 PlayerCheck 与原 EntryItemDel 接续至原首题窗口。复用已验证槽7的七占用合成 roster，420字节记录必须由原分配器复制产生并留在同一隔离内存，后续不构造替代记录。对22处配置的实际可选答题类型各择一题，记录来源范围与分母；槽0等其他条件未纳入这一接续对照。清理、分配、扣票、日志、随机和发送为明确替身；不修改真实玩家存档或库存。候选尚待联合验收，不是已经完成的游戏功能。
+
+## 首题入场首次联合运行：字段重复读取差异
+
+[候选 dd316db 的联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52901169395/job/163776038996) 未通过，不能标为验收。实际66组均到达首题窗口，22处均覆盖二选一、三选一、文字输入；63组使用2752、3组使用2753。两次依次读取 EntryItem 存在、EntryStone 不存在，原断言仅允许一次，因而全部不匹配。另逐项比较入场分支、分配扫描及五次工作字段写入、初始记录、扣除请求、题池、抽题、会话、窗口及保护标记，未发现其他不匹配。完整[失败收据](../../research/recovered/STONEAGE-QUEST-QUIZ-FIRST-ADMISSION-DIAGNOSTIC-20261231.json) blob `250dcc7ad4602bb5f614fbf7289db29b33677593` 保留原 verified=false 以及同次独立22题池数组。修订断言要求恰好两次相同字段序列，不能只凭最后读取值放行；全66组按原配置和答题类型顺序逐项核对，并要求原样复现失败观测后才将新运行标记为 verified。未增加真实外部服务调用。
