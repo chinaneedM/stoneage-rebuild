@@ -1092,6 +1092,41 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_corridor_portal_arrival_only_exact_reciprocal_pairs(self):
+        from types import SimpleNamespace
+        from dataclasses import replace
+        from tools import stoneage_quest_quiz_corridor_world as q
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        self.assertTrue(q.portal_source_pin())
+        self.assertEqual(q.diagnostic()["temporary_save_readbacks"],18)
+        c=next(q.free.config(s) for s in q.free.SPECS if s[0]==12)
+        p=q.MapPosition(800,14,26);back=q.MapPosition(811,29,13)
+        edges={p:LegacyWarpEdge(p,back),back:LegacyWarpEdge(back,p)}
+        top=SimpleNamespace(active_warp_at=lambda x:edges.get(x),
+                            is_valid_position=lambda x:True)
+        reg=SimpleNamespace(query=lambda x:SimpleNamespace(objects=[]))
+        self.assertEqual(q.portal_pair(c,top),(p,back))
+        proof=q.portal_landing(c,top,reg,lambda a,b:True)
+        self.assertEqual(proof["status"],"exact_portal_arrival_verified")
+        self.assertEqual(proof["reciprocal"],[811,29,13])
+        self.assertEqual(proof["source_placements"],[3099,3098])
+        self.assertEqual(len(proof["bidirectional"]),4)
+        self.assertEqual(q.portal_landing(c,top,reg,lambda a,b:False)["status"],
+                         "no_bidirectional_edge")
+        for bad in (dict(c,key=[q.free.CREATE,13]),dict(c,kind="exit"),dict(c,target=[800,15,26])):
+            self.assertIsNone(q.portal_pair(bad,top))
+        for occupied in (p,back):
+            reg.query=lambda x:SimpleNamespace(objects=[1] if x==occupied else [])
+            self.assertEqual(q.portal_landing(c,top,reg,lambda a,b:True)["status"],"occupied_held")
+        reg.query=lambda x:SimpleNamespace(objects=[])
+        for wrong in (replace(edges[p],destination=q.MapPosition(831,29,13)),
+                      replace(edges[p],time_token="1"),replace(edges[p],active=False)):
+            old=edges[p];edges[p]=wrong
+            self.assertIsNone(q.portal_pair(c,top))
+            edges[p]=old
+        del edges[back]
+        self.assertIsNone(q.portal_pair(c,top))
+
     def test_corridor_modern_debit_plan_atomic_position_and_scope(self):
         from tools import stoneage_quest_quiz_corridor_world as q
         from dataclasses import replace

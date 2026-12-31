@@ -18,7 +18,7 @@ from tools import stoneage_quest_quiz_local_transaction as tx
 from tools import stoneage_quest_quiz_world_transaction as world
 from tools import stoneage_quest_quiz_live_bindings as cells
 from tools import stoneage_quest_exchange_runtime as exchange
-from tools.stoneage_quest_exchange_audit import Site,require
+from tools.stoneage_quest_exchange_audit import Site,require,ROOT,REC,git_blob
 from tools.stoneage_quest_exchange_sites import _load
 from tools.stoneage_map_world_chatroom_approach import front_cell
 from tools.stoneage_singleplayer_domain import MapPosition,InventorySlot,InventoryItem,ItemTemplateId
@@ -30,6 +30,93 @@ WARP_BLOB="006f47a7aed7a565a643d6bf0d1f477a584d63db"
 CLEAN_IDS=frozenset((2751,2752,2754))
 EXTERNAL=frozenset((2755,2756,2757))
 ALL_IDS=CLEAN_IDS|EXTERNAL
+
+# The only active-overlap arrival targets qualified here.  These are
+# source-pinned reciprocal legacy edges, NOT newly created transitions.
+PORTAL_GEOMETRY="STONEAGE-25-MATERIALIZABLE-WORLD-WARP-GEOMETRY-R1.txt"
+PORTAL_BLOB="41d900714e2b302e4563ed7399fa7b20d7ad9a7b"
+ARRIVAL_PAIRS={
+    (800,14,26):((811,29,13),3099,3098),
+    (820,14,26):((831,29,13),3157,3156),
+    (840,14,26):((851,29,13),3225,3224),
+}
+ENTRY_KEYS={12:(800,14,26),13:(820,14,26),73:(800,14,26),
+            74:(820,14,26),134:(840,14,26)}
+LANDING_OK=("local_cell_verified","exact_portal_arrival_verified")
+DIAGNOSTIC_ARCHIVE="STONEAGE-QUEST-QUIZ-CORRIDOR-WORLD-DIAGNOSTIC-20261231.json"
+DIAGNOSTIC_BLOB="87fcbd02c4edabc0ab3f7100d9b38c484702a60a"
+
+
+def diagnostic():
+    r=_load(DIAGNOSTIC_ARCHIVE,DIAGNOSTIC_BLOB);o=r["observation"]
+    require(r["workflow_conclusion"]=="failure" and o["verified"] is False
+            and len(o["contacts"])==11 and all(x["owner_verified"] for x in o["contacts"])
+            and {tuple(x) for x in o["held_keys"]}=={(free.CREATE,i) for i in ENTRY_KEYS}
+            and all(x["landing"]["status"]=="active_portal_held" and not x["qualified"]
+                    for x in o["contacts"] if x["key"][1] in ENTRY_KEYS)
+            and all(x["qualified"] and x["landing"]["status"]=="local_cell_verified"
+                    for x in o["contacts"] if x["key"][1] not in ENTRY_KEYS)
+            and o["controls"]==len(o["rows"])==o["temporary_save_readbacks"]==18
+            and o["blocked_landing_protections"]==o["failed_viewport_protections"]==18
+            and all(x["readback"] and x["prior_save_unchanged"] and x["status"]=="transferred"
+                    for x in o["rows"])
+            and not any(o[k] for k in ("production_handler_enabled","natural_route_verified",
+                "natural_ticket_obtained","actual_ticket_consumed","actual_transfer_executed",
+                "player_save_modified","registry_modified","private_text_exported")),
+            "different first modern corridor diagnostic")
+    return o
+
+
+def portal_source_pin():
+    raw=(ROOT/REC/PORTAL_GEOMETRY).read_bytes()
+    require(git_blob(raw)==PORTAL_BLOB,"different frozen geometry receipt")
+    lines=raw.decode("utf-8").splitlines()
+    for point,(back,a,b) in ARRIVAL_PAIRS.items():
+        for p,q,n in ((point,back,a),(back,point,b)):
+            source=",".join(map(str,p));target=",".join(map(str,q))
+            literal=f"MATERIALIZABLE_WARP|source={source}|placement={n}|destination={target}|conditional_time=0"
+            require(lines.count(literal)==1,"different exact reciprocal portal source")
+    return True
+
+
+def portal_pair(c,topology):
+    """Only the five confirmed gate owners and three fixed arrival pairs."""
+    point=tuple(c["target"]);key=tuple(c["key"])
+    if (c["kind"]!="entrance" or len(key)!=2 or key[0]!=free.CREATE
+            or ENTRY_KEYS.get(key[1])!=point or point not in ARRIVAL_PAIRS):
+        return None
+    p=MapPosition(*point);back,_,_=ARRIVAL_PAIRS[point];q=MapPosition(*back)
+    if not all(topology.is_valid_position(x) for x in (p,q)):return None
+    for x,y in ((p,q),(q,p)):
+        e=topology.active_warp_at(x)
+        if e is None or not e.active or e.time_token is not None or e.source!=x or e.destination!=y:
+            return None
+    return p,q
+
+
+def portal_landing(c,topology,registry,edge):
+    """Arrival on a portal is not a step onto one.
+
+    This special proof is restricted to the exact source-bound gate
+    destination. Preserve ordinary stand/landing restrictions elsewhere.
+    """
+    p=MapPosition(*c["target"])
+    result=dict(position=cells.xyz(p),status="portal_identity_held",
+                incoming=[],outgoing=[],bidirectional=[])
+    pair=portal_pair(c,topology)
+    if pair is None:return result
+    _,back=pair
+    if registry.query(p).objects or registry.query(back).objects:
+        return dict(result,status="occupied_held")
+    incoming=[];outgoing=[]
+    for q in cells.neighbors(p):
+        if cells.clear_point(topology,registry,q)!="clear":continue
+        if edge(q,p):incoming.append(cells.xyz(q))
+        if edge(p,q):outgoing.append(cells.xyz(q))
+    both=[x for x in incoming if x in outgoing]
+    return dict(result,status="exact_portal_arrival_verified" if both else "no_bidirectional_edge",
+                incoming=incoming,outgoing=outgoing,bidirectional=both,
+                reciprocal=cells.xyz(back),source_placements=list(ARRIVAL_PAIRS[tuple(c["target"])][1:]))
 
 
 CALLBACK_ARCHIVE="STONEAGE-QUEST-QUIZ-CORRIDOR-CALLBACKS-20261231.json"
@@ -56,6 +143,7 @@ def accepted_callbacks():
 
 def bindings(root,configs):
     """Whole original CREATE/parameter validation; exact frozen WarpMan reference."""
+    portal_source_pin()
     originals=[c for c,_ in free.sources(root)]
     require(originals==configs,"different gate source scope")
     index=_load(free.INDEX,free.INDEX_BLOB)
@@ -178,6 +266,15 @@ class Controller:
         top,registry=self._world()
         return cells.cell(top,registry,p,lambda a,b:cells.collision(self.facade.coordinator,a,b).allowed)
 
+    def _landing(self,c):
+        # Keep the generic non-portal cell gate intact, including any
+        # occupied/invalid result. Specialise ONLY its explicit portal hold.
+        p=MapPosition(*c["target"])
+        result=self._cell(p)
+        if result["status"]!="active_portal_held":return result
+        top,reg=self._world()
+        return portal_landing(c,top,reg,lambda a,b:cells.collision(self.facade.coordinator,a,b).allowed)
+
     def _owner(self,key):
         b=self.source.get(key)
         if b is None:return None
@@ -208,7 +305,7 @@ class Controller:
         if not self._contact(key,state,visible):return None
         c=self.source[key]["config"]
         debits=debit_plan(c,state,self.views)
-        if debits is None or self._cell(MapPosition(*c["target"]))["status"]!="local_cell_verified":
+        if debits is None or self._landing(c)["status"] not in LANDING_OK:
             return None
         q=Quote(key,exchange.revision(state),debits,tuple(c["target"]))
         self.pending=(state,q)
@@ -225,7 +322,7 @@ class Controller:
         if debit_plan(c,state,self.views)!=quote.debits or tuple(c["target"])!=quote.target:
             return state,"stale_or_held"
         target=MapPosition(*quote.target)
-        if self._cell(target)["status"]!="local_cell_verified":return state,"warp_held"
+        if self._landing(c)["status"] not in LANDING_OK:return state,"warp_held"
         before=encode_local_runtime_session(state);_,reg=self._world();occupancy=dict(reg.objects)
         try:
             updated=detached_move(state,c,quote.debits,self.views)
@@ -260,6 +357,33 @@ def controls(c):
     return rows
 
 
+def arrival_replay(facade,session,c,proof):
+    """Actual existing facade walks on a detached, already saved arrival.
+
+    Read/load kept the precise portal position; stepping away cannot
+    trigger it, and stepping back must trigger the unchanged reciprocal
+    classic edge. Neither step is part of the committed gate transaction.
+    """
+    p=MapPosition(*c["target"]);back=MapPosition(*proof["reciprocal"])
+    q=MapPosition(*proof["bidirectional"][0])
+    require(proof["status"]=="exact_portal_arrival_verified"
+            and session.player_position==p,"different exact portal arrival")
+    before=encode_local_runtime_session(session)
+    leave=facade.move_one_cell(session,destination=q)
+    require(leave.resolution.moved and not leave.resolution.warp_triggered
+            and leave.session.player_position==q
+            and replace(leave.session,player_position=p)==session,
+            "portal arrival cannot leave normally")
+    step=facade.move_one_cell(leave.session,destination=p)
+    require(step.resolution.moved and step.resolution.warp_triggered
+            and step.resolution.encounter_suppressed and step.session.player_position==back
+            and replace(step.session,player_position=p)==session
+            and encode_local_runtime_session(session)==before,
+            "portal reentry or detached arrival changed original session")
+    return dict(arrival=cells.xyz(p),ordinary_leave=cells.xyz(q),walk_reentry=cells.xyz(back),
+                no_immediate_return=True,walk_return_verified=True)
+
+
 def verify(app,facade,pack,workspace,root,free_receipt,callback_receipt):
     from unittest.mock import patch
     from tools.stoneage_quest_exchange_joint_smoke import _disposable_only
@@ -273,12 +397,13 @@ def verify(app,facade,pack,workspace,root,free_receipt,callback_receipt):
     a=Controller(facade,pack,source,{k:all_views[k] for k in ALL_IDS})
     _,registry=a._world();occupancy=dict(registry.objects);saved=facade.save_revision(SAVE_KEY)
     old={tuple(x["key"]):x for x in callback_receipt["observations"]}
-    contacts=[];rows=[];held=[]
+    prior_world=diagnostic()
+    contacts=[];rows=[];held=[];arrival_replays=[]
     for key,b in source.items():
         c=b["config"];s=b["site"];stand=a.stands(key)
-        landing=a._cell(MapPosition(*c["target"]))
+        landing=a._landing(c)
         owner=a._owner(key) is not None
-        good=owner and bool(stand) and landing["status"]=="local_cell_verified"
+        good=owner and bool(stand) and landing["status"] in LANDING_OK
         contacts.append(dict(key=list(key),position=c["position"],target=c["target"],
             owner_verified=owner,stands=[cells.xyz(p) for p in stand],landing=landing,qualified=good))
         if not good:
@@ -294,7 +419,8 @@ def verify(app,facade,pack,workspace,root,free_receipt,callback_receipt):
             require(a.open(key,initial,set()) is None,"invisible gate authorized")
             q=a.open(key,initial,visible)
             if not want:
-                require(q is None,"original stale-level/missing-ticket bypass copied")
+                require(q is None and encode_local_runtime_session(initial)==before
+                        and a.pending is None,"original stale-level/missing-ticket bypass copied")
                 rows.append(dict(key=list(key),case=label,status="condition_held",
                     before=sorted([k,v] for k,v in bag.items()),after=sorted([k,v] for k,v in bag.items()),
                     removed=[],destination=None,readback=False,prior_save_unchanged=True))
@@ -339,14 +465,32 @@ def verify(app,facade,pack,workspace,root,free_receipt,callback_receipt):
             reopened=readback(facade,f"quiz-corridor-{key[1]}-{label}",updated)
             require(reopened==updated and facade.save_revision(SAVE_KEY)==saved
                     and dict(registry.objects)==occupancy,"different temporary gate save")
+            if c["kind"]=="entrance":
+                proof=a._landing(c)
+                arrival_replays.append(dict(key=list(key),case=label,
+                                           **arrival_replay(facade,reopened,c,proof)))
+                require(facade.save_revision(SAVE_KEY)==saved and dict(registry.objects)==occupancy
+                        and facade.continue_game(f"quiz-corridor-{key[1]}-{label}")==updated,
+                        "walk reentry changed committed arrival or prior save")
             rows.append(dict(key=list(key),case=label,status=status,
                 before=sorted([k,v] for k,v in bag.items()),after=want_after,
                 removed=[[i,bag[i]] for i in expected],destination=c["target"],readback=True,
                 prior_save_unchanged=True))
     success=sum(r["readback"] for r in rows)
     rejected=sum(r["status"]=="condition_held" for r in rows)
-    return dict(verified=len(contacts)==11 and not held and len(rows)==67 and success==48 and rejected==19,
+    stable_contacts=[x for x in contacts if x["key"][1] not in ENTRY_KEYS]
+    stable_rows=[x for x in rows if x["key"][1] not in ENTRY_KEYS]
+    require(stable_contacts==[x for x in prior_world["contacts"] if x["qualified"]]
+            and stable_rows==prior_world["rows"],"different six accepted diagnostic settlements")
+    for old_contact,new_contact in zip(prior_world["contacts"],contacts,strict=True):
+        require(all(old_contact[k]==new_contact[k] for k in
+                    ("key","position","target","owner_verified","stands")),
+                "different first-run owner/contact identity")
+    return dict(verified=len(contacts)==11 and not held and len(rows)==67 and success==48 and rejected==19
+                and len(arrival_replays)==30 and dict(registry.objects)==occupancy
+                and facade.save_revision(SAVE_KEY)==saved,
         contacts=contacts,held_keys=held,rows=rows,controls=len(rows),
+        portal_arrival_replays=arrival_replays,prior_diagnostic_preserved=True,
         temporary_save_readbacks=success,condition_refusals=rejected,
         blocked_landing_protections=success,failed_viewport_protections=success,
         original_unsafe_condition_bypass_copied=False,position_fixture=True,
