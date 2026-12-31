@@ -1,0 +1,1710 @@
+{
+  "schema": "stoneage.quest.quiz.corridor.world.diagnostic.r1",
+  "candidate_head": "adc95cfd49c66661aa66383f496ce0e684f8f8d8",
+  "merge_preview": "a1c35704faaec8fca5e06576ec78af3dd1182971",
+  "candidate_tree": "8abaab8988affc916d66af16faa3dabf523188e8",
+  "run_id": 52963061986,
+  "job_id": 163980387725,
+  "workflow_conclusion": "failure",
+  "observation": {
+    "actual_ticket_consumed": false,
+    "actual_transfer_executed": false,
+    "blocked_landing_protections": 18,
+    "condition_refusals": 0,
+    "contacts": [
+      {
+        "key": [
+          "genout/quiz.create",
+          12
+        ],
+        "landing": {
+          "bidirectional": [],
+          "incoming": [],
+          "outgoing": [],
+          "position": [
+            800,
+            14,
+            26
+          ],
+          "status": "active_portal_held"
+        },
+        "owner_verified": true,
+        "position": [
+          811,
+          30,
+          20
+        ],
+        "qualified": false,
+        "stands": [
+          [
+            811,
+            30,
+            22
+          ]
+        ],
+        "target": [
+          800,
+          14,
+          26
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          13
+        ],
+        "landing": {
+          "bidirectional": [],
+          "incoming": [],
+          "outgoing": [],
+          "position": [
+            820,
+            14,
+            26
+          ],
+          "status": "active_portal_held"
+        },
+        "owner_verified": true,
+        "position": [
+          811,
+          28,
+          20
+        ],
+        "qualified": false,
+        "stands": [
+          [
+            811,
+            28,
+            22
+          ]
+        ],
+        "target": [
+          820,
+          14,
+          26
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          14
+        ],
+        "landing": {
+          "bidirectional": [
+            [
+              811,
+              34,
+              14
+            ],
+            [
+              811,
+              34,
+              16
+            ],
+            [
+              811,
+              35,
+              15
+            ]
+          ],
+          "incoming": [
+            [
+              811,
+              33,
+              15
+            ],
+            [
+              811,
+              34,
+              14
+            ],
+            [
+              811,
+              34,
+              16
+            ],
+            [
+              811,
+              35,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              811,
+              34,
+              14
+            ],
+            [
+              811,
+              34,
+              16
+            ],
+            [
+              811,
+              35,
+              15
+            ]
+          ],
+          "position": [
+            811,
+            34,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        "owner_verified": true,
+        "position": [
+          811,
+          32,
+          15
+        ],
+        "qualified": true,
+        "stands": [
+          [
+            811,
+            31,
+            15
+          ],
+          [
+            811,
+            30,
+            15
+          ]
+        ],
+        "target": [
+          811,
+          34,
+          15
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          17
+        ],
+        "landing": {
+          "bidirectional": [
+            [
+              811,
+              31,
+              26
+            ],
+            [
+              811,
+              32,
+              25
+            ],
+            [
+              811,
+              32,
+              27
+            ],
+            [
+              811,
+              33,
+              26
+            ]
+          ],
+          "incoming": [
+            [
+              811,
+              31,
+              26
+            ],
+            [
+              811,
+              32,
+              25
+            ],
+            [
+              811,
+              32,
+              27
+            ],
+            [
+              811,
+              33,
+              26
+            ]
+          ],
+          "outgoing": [
+            [
+              811,
+              31,
+              26
+            ],
+            [
+              811,
+              32,
+              25
+            ],
+            [
+              811,
+              32,
+              27
+            ],
+            [
+              811,
+              33,
+              26
+            ]
+          ],
+          "position": [
+            811,
+            32,
+            26
+          ],
+          "status": "local_cell_verified"
+        },
+        "owner_verified": true,
+        "position": [
+          810,
+          33,
+          17
+        ],
+        "qualified": true,
+        "stands": [
+          [
+            810,
+            32,
+            17
+          ],
+          [
+            810,
+            31,
+            17
+          ]
+        ],
+        "target": [
+          811,
+          32,
+          26
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          73
+        ],
+        "landing": {
+          "bidirectional": [],
+          "incoming": [],
+          "outgoing": [],
+          "position": [
+            800,
+            14,
+            26
+          ],
+          "status": "active_portal_held"
+        },
+        "owner_verified": true,
+        "position": [
+          831,
+          30,
+          20
+        ],
+        "qualified": false,
+        "stands": [
+          [
+            831,
+            30,
+            22
+          ]
+        ],
+        "target": [
+          800,
+          14,
+          26
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          74
+        ],
+        "landing": {
+          "bidirectional": [],
+          "incoming": [],
+          "outgoing": [],
+          "position": [
+            820,
+            14,
+            26
+          ],
+          "status": "active_portal_held"
+        },
+        "owner_verified": true,
+        "position": [
+          831,
+          28,
+          20
+        ],
+        "qualified": false,
+        "stands": [
+          [
+            831,
+            28,
+            22
+          ]
+        ],
+        "target": [
+          820,
+          14,
+          26
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          75
+        ],
+        "landing": {
+          "bidirectional": [
+            [
+              811,
+              34,
+              14
+            ],
+            [
+              811,
+              34,
+              16
+            ],
+            [
+              811,
+              35,
+              15
+            ]
+          ],
+          "incoming": [
+            [
+              811,
+              33,
+              15
+            ],
+            [
+              811,
+              34,
+              14
+            ],
+            [
+              811,
+              34,
+              16
+            ],
+            [
+              811,
+              35,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              811,
+              34,
+              14
+            ],
+            [
+              811,
+              34,
+              16
+            ],
+            [
+              811,
+              35,
+              15
+            ]
+          ],
+          "position": [
+            811,
+            34,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        "owner_verified": true,
+        "position": [
+          831,
+          32,
+          15
+        ],
+        "qualified": true,
+        "stands": [
+          [
+            831,
+            31,
+            15
+          ],
+          [
+            831,
+            30,
+            15
+          ]
+        ],
+        "target": [
+          811,
+          34,
+          15
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          78
+        ],
+        "landing": {
+          "bidirectional": [
+            [
+              811,
+              31,
+              26
+            ],
+            [
+              811,
+              32,
+              25
+            ],
+            [
+              811,
+              32,
+              27
+            ],
+            [
+              811,
+              33,
+              26
+            ]
+          ],
+          "incoming": [
+            [
+              811,
+              31,
+              26
+            ],
+            [
+              811,
+              32,
+              25
+            ],
+            [
+              811,
+              32,
+              27
+            ],
+            [
+              811,
+              33,
+              26
+            ]
+          ],
+          "outgoing": [
+            [
+              811,
+              31,
+              26
+            ],
+            [
+              811,
+              32,
+              25
+            ],
+            [
+              811,
+              32,
+              27
+            ],
+            [
+              811,
+              33,
+              26
+            ]
+          ],
+          "position": [
+            811,
+            32,
+            26
+          ],
+          "status": "local_cell_verified"
+        },
+        "owner_verified": true,
+        "position": [
+          830,
+          33,
+          17
+        ],
+        "qualified": true,
+        "stands": [
+          [
+            830,
+            32,
+            17
+          ],
+          [
+            830,
+            31,
+            17
+          ]
+        ],
+        "target": [
+          811,
+          32,
+          26
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          134
+        ],
+        "landing": {
+          "bidirectional": [],
+          "incoming": [],
+          "outgoing": [],
+          "position": [
+            840,
+            14,
+            26
+          ],
+          "status": "active_portal_held"
+        },
+        "owner_verified": true,
+        "position": [
+          851,
+          29,
+          20
+        ],
+        "qualified": false,
+        "stands": [
+          [
+            851,
+            29,
+            22
+          ]
+        ],
+        "target": [
+          840,
+          14,
+          26
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          135
+        ],
+        "landing": {
+          "bidirectional": [
+            [
+              851,
+              34,
+              14
+            ],
+            [
+              851,
+              34,
+              16
+            ],
+            [
+              851,
+              35,
+              15
+            ]
+          ],
+          "incoming": [
+            [
+              851,
+              33,
+              15
+            ],
+            [
+              851,
+              34,
+              14
+            ],
+            [
+              851,
+              34,
+              16
+            ],
+            [
+              851,
+              35,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              851,
+              34,
+              14
+            ],
+            [
+              851,
+              34,
+              16
+            ],
+            [
+              851,
+              35,
+              15
+            ]
+          ],
+          "position": [
+            851,
+            34,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        "owner_verified": true,
+        "position": [
+          851,
+          32,
+          15
+        ],
+        "qualified": true,
+        "stands": [
+          [
+            851,
+            31,
+            15
+          ],
+          [
+            851,
+            30,
+            15
+          ]
+        ],
+        "target": [
+          851,
+          34,
+          15
+        ]
+      },
+      {
+        "key": [
+          "genout/quiz.create",
+          138
+        ],
+        "landing": {
+          "bidirectional": [
+            [
+              851,
+              31,
+              26
+            ],
+            [
+              851,
+              32,
+              25
+            ],
+            [
+              851,
+              32,
+              27
+            ],
+            [
+              851,
+              33,
+              26
+            ]
+          ],
+          "incoming": [
+            [
+              851,
+              31,
+              26
+            ],
+            [
+              851,
+              32,
+              25
+            ],
+            [
+              851,
+              32,
+              27
+            ],
+            [
+              851,
+              33,
+              26
+            ]
+          ],
+          "outgoing": [
+            [
+              851,
+              31,
+              26
+            ],
+            [
+              851,
+              32,
+              25
+            ],
+            [
+              851,
+              32,
+              27
+            ],
+            [
+              851,
+              33,
+              26
+            ]
+          ],
+          "position": [
+            851,
+            32,
+            26
+          ],
+          "status": "local_cell_verified"
+        },
+        "owner_verified": true,
+        "position": [
+          850,
+          33,
+          17
+        ],
+        "qualified": true,
+        "stands": [
+          [
+            850,
+            32,
+            17
+          ],
+          [
+            850,
+            31,
+            17
+          ]
+        ],
+        "target": [
+          851,
+          32,
+          26
+        ]
+      }
+    ],
+    "controls": 18,
+    "event_gate_executed": false,
+    "failed_viewport_protections": 18,
+    "held_keys": [
+      [
+        "genout/quiz.create",
+        12
+      ],
+      [
+        "genout/quiz.create",
+        13
+      ],
+      [
+        "genout/quiz.create",
+        73
+      ],
+      [
+        "genout/quiz.create",
+        74
+      ],
+      [
+        "genout/quiz.create",
+        134
+      ]
+    ],
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "original_unsafe_condition_bypass_copied": false,
+    "player_save_modified": false,
+    "position_fixture": true,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "registry_modified": false,
+    "rows": [
+      {
+        "after": [],
+        "before": [],
+        "case": "empty",
+        "destination": [
+          811,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          14
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [
+          [
+            5,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "mixed",
+        "destination": [
+          811,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          14
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            5,
+            2751
+          ],
+          [
+            19,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            12,
+            2757
+          ]
+        ],
+        "before": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            12,
+            2757
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "case": "external_and_repeated",
+        "destination": [
+          811,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          14
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [],
+        "case": "empty",
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          17
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [
+          [
+            5,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "mixed",
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          17
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            5,
+            2751
+          ],
+          [
+            19,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            12,
+            2757
+          ]
+        ],
+        "before": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            12,
+            2757
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "case": "external_and_repeated",
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          17
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [],
+        "case": "empty",
+        "destination": [
+          811,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          75
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [
+          [
+            5,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "mixed",
+        "destination": [
+          811,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          75
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            5,
+            2751
+          ],
+          [
+            19,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            12,
+            2757
+          ]
+        ],
+        "before": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            12,
+            2757
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "case": "external_and_repeated",
+        "destination": [
+          811,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          75
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [],
+        "case": "empty",
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          78
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [
+          [
+            5,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "mixed",
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          78
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            5,
+            2751
+          ],
+          [
+            19,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            12,
+            2757
+          ]
+        ],
+        "before": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            12,
+            2757
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "case": "external_and_repeated",
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          78
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [],
+        "case": "empty",
+        "destination": [
+          851,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          135
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [
+          [
+            5,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "mixed",
+        "destination": [
+          851,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          135
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            5,
+            2751
+          ],
+          [
+            19,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            12,
+            2757
+          ]
+        ],
+        "before": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            12,
+            2757
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "case": "external_and_repeated",
+        "destination": [
+          851,
+          34,
+          15
+        ],
+        "key": [
+          "genout/quiz.create",
+          135
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [],
+        "case": "empty",
+        "destination": [
+          851,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          138
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [],
+        "status": "transferred"
+      },
+      {
+        "after": [],
+        "before": [
+          [
+            5,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "mixed",
+        "destination": [
+          851,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          138
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            5,
+            2751
+          ],
+          [
+            19,
+            2751
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            13,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      },
+      {
+        "after": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            12,
+            2757
+          ]
+        ],
+        "before": [
+          [
+            5,
+            2755
+          ],
+          [
+            6,
+            2756
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            12,
+            2757
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "case": "external_and_repeated",
+        "destination": [
+          851,
+          32,
+          26
+        ],
+        "key": [
+          "genout/quiz.create",
+          138
+        ],
+        "prior_save_unchanged": true,
+        "readback": true,
+        "removed": [
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            13,
+            2754
+          ],
+          [
+            19,
+            2754
+          ]
+        ],
+        "status": "transferred"
+      }
+    ],
+    "temporary_save_readbacks": 18,
+    "verified": false
+  }
+}
