@@ -356,6 +356,17 @@ def _station_check(app, facade, pack, workspace, npc):
             and not draw_history["actual_question_generated"]
             and not draw_history["actual_history_committed"] and not draw_history["save_modified"],
             "original controlled draw and pre-commit history incomplete")
+    from tools import stoneage_quest_quiz_question_window
+    require(draw_history==stoneage_quest_quiz_question_window.archived(),
+            "accepted draw receipt changed")
+    quiz_window=stoneage_quest_quiz_question_window.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles,draw_history)
+    print(json.dumps({"quiz_question_window":quiz_window}, sort_keys=True), flush=True)
+    require(quiz_window["verified"] and not quiz_window["actual_random_draw"]
+            and not quiz_window["actual_network_send"] and not quiz_window["actual_session_committed"]
+            and not quiz_window["actual_question_generated"] and not quiz_window["question_text_exported"]
+            and not quiz_window["save_modified"],
+            "original question window and synthetic session continuation incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
