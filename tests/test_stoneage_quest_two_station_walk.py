@@ -1047,6 +1047,24 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_quiz_visual_template_and_functionset_are_separate_identities(self):
+        from tools import stoneage_quest_quiz_live_bindings as q
+        source=dict(key=("genout/quizman.create",0),position=q.MapPosition(800,29,19),
+                    graphic=100060)
+        visual=dict(key=source["key"],role="npcgen_quiz",floor=800,x=29,y=19,graphic=100060)
+        service=dict(visual,role="Quiz",template_readonly=True,argument_status="EXACT_FILE",
+                     parse_status="CP950_STRICT",record_disposition="additive_readonly_held")
+        self.assertTrue(q.visual_service_identity(visual,service,source))
+        self.assertTrue(q.visual_service_identity(visual,dict(service,record_disposition="template_readonly_held"),source))
+        for change in (dict(role="Quiz"),dict(role="npcgen_janken"),dict(graphic=60),
+                       dict(x=30),dict(key=("genout/quizman.create",1)),dict(floor=800.0)):
+            self.assertFalse(q.visual_service_identity(dict(visual,**change),service,source))
+        for change in (dict(role="npcgen_quiz"),dict(template_readonly=False),
+                       dict(argument_status="HELD"),dict(parse_status="ENCODING_HELD"),
+                       dict(record_disposition="unqualified"),dict(graphic=60),dict(x=30)):
+            self.assertFalse(q.visual_service_identity(visual,dict(service,**change),source))
+        self.assertFalse(q.visual_service_identity(visual,None,source))
+
     def test_quiz_owner_local_question_install_is_exact_nonoverwriting(self):
         from tools import stoneage_quest_quiz_owner_inputs as q
         from tools import stoneage_map_world_portable_npc as extraction
@@ -1067,8 +1085,8 @@ class QuizFinalResultTests(unittest.TestCase):
                 self.assertEqual((seven_arg,carrier_arg,suffix,expected),
                                  (seven,carrier,"/gmsv/data/question.txt",pin))
                 target.write_bytes(data)
-            with patch.object(extraction,"archive_members",return_value=[("fixture",len(data))]) as members, \\
-                 patch.object(extraction,"extract_exact",side_effect=extract) as stream:
+            with (patch.object(extraction,"archive_members",return_value=[("fixture",len(data))]) as members,
+                  patch.object(extraction,"extract_exact",side_effect=extract) as stream):
                 self.assertTrue(q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt"))
                 self.assertFalse(q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt"))
                 self.assertEqual(members.call_count,1)
@@ -1084,8 +1102,8 @@ class QuizFinalResultTests(unittest.TestCase):
                 self.assertFalse((root/".quiz-install-lock").exists())
             target.unlink()
             (root/q.DIRECTORY).rmdir()
-            with patch.object(extraction,"archive_members",return_value=[]), \\
-                 patch.object(extraction,"extract_exact",side_effect=ValueError("missing member")):
+            with (patch.object(extraction,"archive_members",return_value=[]),
+                  patch.object(extraction,"extract_exact",side_effect=ValueError("missing member"))):
                 with self.assertRaises(ValueError):
                     q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt")
             self.assertFalse((root/q.DIRECTORY).exists())
@@ -1107,8 +1125,11 @@ class QuizFinalResultTests(unittest.TestCase):
                                            overable=False,provenance="fixture")
         gate=LiveVisualGate({},lambda:registry)
         gate.additions[key]=actor
+        visual=dict(key=key,role="npcgen_quiz",floor=800,x=29,y=19,graphic=100)
+        service=dict(visual,role="Quiz",template_readonly=True,argument_status="EXACT_FILE",
+                     parse_status="CP950_STRICT",record_disposition="additive_readonly_held")
         pack=SimpleNamespace(live_gate=gate,source_present=gate.allows,
-             rows=[dict(key=key,role="Quiz",floor=800,x=29,y=19,graphic=100)])
+                             rows=[visual],services={key:service})
         top=SimpleNamespace(is_valid_position=lambda r:r.floor_id==800 and
                               0<=r.x<50 and 0<=r.y<50,active_warp_at=lambda r:None)
         facade=SimpleNamespace(coordinator=SimpleNamespace(topology=top,occupancy_registry=registry),
@@ -1182,6 +1203,22 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"active_portal_held")
         points.remove(p)
         self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"outside_topology")
+
+    def test_quiz_transaction_receipt_is_json_native(self):
+        import json
+        from tools import stoneage_quest_quiz_local_transaction as q
+        from tools import stoneage_quest_quiz_live_bindings as live
+        receipt=live.accepted_transactions()
+        for row in receipt["rows"]:
+            token=q.Completion(0,False,row["reward_intent"],row["prospective_reward_slot"],
+                               tuple(row["warp_intent"]) if row["warp_intent"] is not None else None,
+                               row["reward_intent"] is not None,None)
+            got=q.numeric_intent(token)
+            self.assertEqual(got,{k:row[k] for k in got})
+            self.assertEqual(got,json.loads(json.dumps(got)))
+            if token.warp is not None:
+                self.assertIsInstance(token.warp,tuple)
+                self.assertIsInstance(got["warp_intent"],list)
 
     def test_quiz_transaction_stale_cancel_reward_and_held_warp(self):
         from tools import stoneage_quest_quiz_local_transaction as q

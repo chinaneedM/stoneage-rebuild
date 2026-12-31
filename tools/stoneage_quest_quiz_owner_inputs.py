@@ -236,3 +236,32 @@ def private_check(root):
                 items=len(compact._views),manifest_bytes=(ROOT/"research/recovered"/NAME).stat().st_size,
                 compact_blob=BLOB,production_handler_enabled=False,actual_install=False,
                 raw_published=False,save_modified=False)
+
+
+def main(argv=None):
+    """Explicit owner-local resource command; does not enable a handler."""
+    import argparse
+    import json
+    from tools.stoneage_map_world_bundle import default_bundle
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bundle",type=Path,default=default_bundle())
+    parser.add_argument("--extractor",type=Path)
+    parser.add_argument("--install",action="store_true",
+                        help="install the exact original question table from the owner carrier")
+    args=parser.parse_args(argv)
+    if args.bundle is None:
+        parser.error("specify --bundle")
+    if args.install:
+        receipt=install_question(args.bundle,args.extractor)
+    else:
+        paths=owner_paths(args.bundle)
+        controller,sources=load_private(**paths)
+        receipt=dict(verified=True,configurations=len(sources),
+                     loaded_rows=len(controller._book._questions),items=len(controller._views),
+                     installed=False,save_modified=False,raw_published=False)
+    print(json.dumps(receipt,sort_keys=True))
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

@@ -143,6 +143,14 @@
 
 不新增NPC、不修改冻结地图。基于22个精确CREATE区间、配置原件及图像行，核验现有统一占用注册表的唯一活体对象，排除共享/缺失/不一致的绑定。对源点四邻格及配置中每个原传送目标，使用现有地图拓扑和动态碰撞路由验证：不接纳活动传送触发格、占用格、越界或无双向局部碰撞边的目标。记录全部受阻原因，局部合格不等于自然可达；此次只读准入候选不会执行传送、实际扣票、地图写入或正式NPC启用。
 
+## 地图准入首次联合运行：事务收据内存类型差异
+
+候选 `b1a9875036b974e8ed2bf8c634d1453d02be30cd`、树 `68286ad55af980d18e6dffce8781e48ff6795733`、[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52906504986/job/163793487850) 在准入函数入口 `transactions==accepted_transactions()` 失败，尚未测得地图与NPC结果。精确比较同次日志中的 `quiz_local_transactions` JSON与既有成功收据 blob `effe20238b72538d4d43a0e25777020128fa9316` 的44组及全部标记，逐字段相同。此前事务模块 blob `14482a2d4ab8d1404657933cccb1854e1275057f` 在内存收据中使用 `warp_intent=token.warp`（tuple），JSON归档读回为list。修订只在生成收据时显式输出JSON原生数组，不改变模型及结算行为；新单测覆盖44组数组/空值输出并比较JSON往返。失败运行和完整原成功收据独立保留，准入检查仍要求完整内存结构相等。
+
+## 地图准入第二次联合运行：冻结视觉模板与功能名分层
+
+候选 `0b83070240a4971deb69e1294aecba8a5371ee4d`、树 `cb08cb0e50d33090b07f60e115efd1845a2bc72a`、[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52907619455/job/163797126880) 已通过44组事务收据内存精确复验，继续至 `live_owner` 的视觉身份断言后失败（原 `row["role"]=="Quiz"`）。尚未输出地图准入结果。核对冻结模块 `stoneage_character_npc_template_unified_visual.py`、`stoneage_character_npc_additive_unified_visual.py`：模板视觉保留原模板标识 `npcgen_quiz`，`stoneage_character_npc_template_service_reference.py`、`stoneage_character_npc_additive_service_reference.py` 从固定原参数及源角色收据构造功能名 `Quiz` 的只读服务；22处功能/图号连接见 NPC MODULE-04 blob `1c564b07e829bce8360f57e63d32866c03e225e3`。修订只在任务模块绑定处区分两层，要求视觉模板、功能服务、两份来源键、两份完整坐标和图号、精确参数与CP950只读服务标记全部一致；不改冻结NPC或用宽松别名。单测拒绝互换模板/功能、图号短别名、错误坐标、错误来源及失格服务。原失败运行保留，重新联合验证。
+
 ## 现有世界中的现代答题结算候选
 
 使用已经核对的现有唯一NPC、可见键、四邻站立格和原配置的全部可能结算目标作为入场前置条件；任一目标未通过局部准入则在扣票前保持该站点。每次确认、答题、结算重新检查当前场景，结算目标新占用或视野构建失败时保持原待结算状态，不先发奖。合格候选将奖励、位置变化构造为同一不可变现代Session，校验现有视野及存档编码后才返回；原活体注册表不变。取消活动题目保留已扣票，不凭空退票。联合临时存档中按已验收原44回合仅执行合格站点，其他明确记录为未入场；由位置/票券夹具开始，不宣称自然可达、真实获票或正式桌面入口启用。候选须在准入记录验收后再组合测试。
@@ -150,3 +158,7 @@
 ## 便携版原题库及精简私有来源绑定候选
 
 新增22,108字节的[数值来源索引](../../research/recovered/STONEAGE-QUEST-QUIZ-OWNER-INPUTS-R1.json) blob `11aa313cdc88cbe8b85bbeb40eaafd5ffde94fc7`，由已固定的原CREATE、配置、独立题池及四物品来源合成，不包含题目、答案或对话原文。按已有便携版独立路径（runtime/setup.cf、runtime/npc、npc-extension/itemset.txt、quiz-extension/question.txt）加载，核验完整文件、CREATE区间、题池及单位物品，并与既有完整研究加载器逐项比较。题库安装仅对用户提供的合格保存载体提取原 `gmsv/data/question.txt`，固定10,821字节和原SHA，单文件新目录、无覆盖、无下载；先以合成文件测试重复安装、篡改拒绝及失败清理，不声称已在用户机器运行。精简索引尚未加入正式发布包，亦未启用桌面交互。
+
+## 世界结算候选静态复核
+
+同步 #1544 修订候选 `388dacdbd37a0b77d30200691cb0ea06cbcc9d65` 的JSON原生收据及冻结视觉/功能双身份门禁。世界适配器的合成夹具改用 `npcgen_quiz` 视觉和 `Quiz` 已核只读服务的独立记录；不把旧错误的视觉角色放行。题库安装测试多上下文管理器改为括号形式，避免续行转义引起语法错误。候选仍须基于最终已验收的主线对齐后提交联合验收。
