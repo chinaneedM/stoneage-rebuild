@@ -449,6 +449,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(quiz_desktop[k] for k in ("pixel_viewport_rendered","production_handler_enabled",
                 "natural_route_verified","natural_ticket_obtained","player_save_modified","question_text_exported")),
             "quiz Tk dialog acceptance incomplete")
+    from tools import stoneage_quest_janken_native
+    janken=stoneage_quest_janken_native.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"janken_original_helpers":janken},sort_keys=True),flush=True)
+    require(janken["verified"] and len(janken["configurations"])==9
+            and len(janken["inventory_controls"])==10 and len(janken["destination_controls"])==18
+            and not any(janken[k] for k in ("original_callback_executed","actual_ticket_consumed",
+                 "actual_warp","actual_random_draw","actual_network","production_handler_enabled",
+                 "save_modified","private_text_exported")),
+            "original Janken helper acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
