@@ -1098,7 +1098,10 @@ class QuizFinalResultTests(unittest.TestCase):
         old=q.diagnostic()["observations"][0]
         new=deepcopy(old)
         def decorate(row):
-            row.update(log_actor_reads=[],actor_checks=[],time_ticket_checks=[])
+            refused=(row.get("case") in ("missing","wrong","equipment_only")
+                     and row["checks"]==[[q.PASS,0],[q.DELETE,0]])
+            row.update(log_actor_reads=[],actor_checks=[[5144275,q.PERSON]] if refused else [],
+                       time_ticket_checks=[])
         decorate(new["cancel"])
         for k in ("confirmations","invalid_coordinates","extra_cleanup"):
             for row in new[k]:decorate(row)
@@ -1112,6 +1115,18 @@ class QuizFinalResultTests(unittest.TestCase):
         new["selectors"][0]["passed"]=1
         self.assertFalse(q.extends_diagnostic(old,new))
         self.assertEqual(len(q.LOG_READ_RETURNS),6)
+        observed=q.complete_diagnostic()
+        self.assertEqual(sum(x["verified"] for x in observed["observations"]),6)
+        first=observed["observations"][0]
+        self.assertTrue(q.extends_diagnostic(old,first))
+        bad=deepcopy(first)
+        refusal=next(x for x in bad["confirmations"] if x["case"]=="missing")
+        refusal["actor_checks"]=[]
+        self.assertFalse(q.extends_diagnostic(old,bad))
+        refusal["actor_checks"]=[[5144275,q.NPC]]
+        self.assertFalse(q.extends_diagnostic(old,bad))
+        refusal["actor_checks"]=[[5144275,q.PERSON],[5144275,q.PERSON]]
+        self.assertFalse(q.extends_diagnostic(old,bad))
 
     def test_corridor_selector_count_format_exact_source_only(self):
         from tools import stoneage_quest_quiz_corridor_callbacks as q

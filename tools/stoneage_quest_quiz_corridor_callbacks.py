@@ -120,7 +120,17 @@ def extends_diagnostic(old,new):
         if a is None or b is None:return False
         p={k:v for k,v in b.items() if k not in extra}
         if not a["boundary"].startswith("unmeasured:"):
-            return p==a and all(not b[k] for k in extra)
+            # The earlier probe already provided this actor-index service,
+            # but did not log it. Only the exact fifteen counted-item
+            # refusal cases may gain this one observation; all old fields
+            # and the other added arrays must still be identical/empty.
+            refused=(a["boundary"]=="RETURN" and a.get("case") in
+                     ("missing","wrong","equipment_only") and a["choice"]==4
+                     and a["checks"]==[[PASS,0],[DELETE,0]] and not a["removed"]
+                     and a["after"]==a["items"])
+            actor=[[5144275,PERSON]] if refused else []
+            return (p==a and b["actor_checks"]==actor
+                    and not b["log_actor_reads"] and not b["time_ticket_checks"])
         fixed=("case","choice","valid","level","items","events")
         lists=("effects","checks","removed","retired","slots","item_reads","actor_reads",
                "work_reads","work_writes","coordinate_requests","suppressed","hits",
@@ -137,6 +147,41 @@ def extends_diagnostic(old,new):
         if len(old[key])!=len(new[key]) or not all(check(a,b) for a,b in zip(old[key],new[key],strict=True)):
             return False
     return True
+
+
+COMPLETE_DIAGNOSTIC_ARCHIVE="STONEAGE-QUEST-QUIZ-CORRIDOR-CALLBACK-COMPLETE-DIAGNOSTIC-20261231.json"
+COMPLETE_DIAGNOSTIC_BLOB="7d26cac88e3a602c45f211f0eaca0256b78fe688"
+
+
+def complete_diagnostic():
+    r=_load(COMPLETE_DIAGNOSTIC_ARCHIVE,COMPLETE_DIAGNOSTIC_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="failure" and r["early_joint_identical"]
+            and r["stats"]==dict(warp=64,returned=64,failed_condition_warp=15,
+                failed_condition_debit=9,invalid=49,invalid_deleted=43,total_deleted=167,
+                time_ticket_floors=[800,811,820,840,851],all_time_zero=True)
+            and o["verified"] is False and len(o["observations"])==11
+            and o["selector_controls"]==o["confirm_controls"]==73
+            and o["cancel_controls"]==11 and o["invalid_coordinate_controls"]==43
+            and o["additional_cleanup_controls"]==12
+            and sum(x["verified"] for x in o["observations"])==6
+            and not any(o[k] for k in ("actual_ticket_consumed","actual_transfer_executed",
+                "actual_currency_debited","event_gate_executed","production_handler_enabled",
+                "player_save_modified","private_text_exported")),"different complete fourth diagnostic")
+    # Re-evaluate the fourth observed payload with the corrected strict
+    # prefix comparator and the independently declared numeric oracle.
+    third={tuple(x["key"]):x for x in diagnostic()["observations"]}
+    free_receipt=issuer.accepted_free()
+    specs={tuple(c["key"]):c for c in free_receipt["configurations"] if c["kind"]!="event_held"}
+    selectors={tuple(x["key"]):x for x in free_receipt["observations"]}
+    require(set(specs)==set(third)==set(selectors)=={tuple(x["key"]) for x in o["observations"]},
+            "different archived gate identities")
+    for x in o["observations"]:
+        k=tuple(x["key"])
+        require(extends_diagnostic(third[k],x)
+                and verify_observation(specs[k],selectors[k],x),
+                "different archived original observations")
+    return o
 
 
 def replay(raw, functions, script, config, predicate):
@@ -328,7 +373,7 @@ def replay(raw, functions, script, config, predicate):
         elif in_response and name=="__CHAR_CHECKINDEX":
             if ret==BAD_POINT_ACTOR_RETURN:
                 require(direct.get((CALLBACK,ret))==name and not state["valid"]
-                        and c in (NPC,PERSON)
+                        and c==NPC
                         and state["response"]["coordinate_requests"]==[config["target"]+[False]],
                         "unqualified invalid-coordinate actor check")
             else:
@@ -604,7 +649,8 @@ def verify_observation(c,old,observed):
                 and row["logs"]==len(slots) and row["events"]==1
                 and row["boundary"]==("__CHAR_warpToSpecificPoint" if rc and valid else "RETURN")
                 and row["time_ticket_checks"]==([[c["target"][0],0]] if rc and valid else [])
-                and len(row["log_actor_reads"])==3*len(slots)):
+                and len(row["log_actor_reads"])==3*len(slots)
+                and row["actor_checks"]==[[5144275,PERSON]]+([[BAD_POINT_ACTOR_RETURN,NPC]] if rc and not valid else [])):
             return False
         e=[["delete_enter"]]
         for i in slots:
@@ -649,7 +695,7 @@ def private_check(root,free_receipt,issuer_world):
     verified=(len(rows)==11 and count("selectors")==count("confirmations")==73
               and count("invalid_coordinates")==43 and count("extra_cleanup")==12
               and all(x["verified"] for x in rows))
-    return dict(verified=verified,observations=rows,selector_controls=count("selectors"),
+    result=dict(verified=verified,observations=rows,selector_controls=count("selectors"),
                 confirm_controls=count("confirmations"),cancel_controls=sum(x["cancel"] is not None for x in rows),
                 invalid_coordinate_controls=count("invalid_coordinates"),
                 additional_cleanup_controls=count("extra_cleanup"),
@@ -658,6 +704,13 @@ def private_check(root,free_receipt,issuer_world):
                 actual_transfer_executed=False,actual_currency_debited=False,
                 event_gate_executed=False,production_handler_enabled=False,
                 player_save_modified=False,private_text_exported=False)
+    previous=complete_diagnostic()
+    expected=dict(previous,verified=True,observations=[dict(x,verified=True,prior_prefix_verified=True)
+                                                      for x in previous["observations"]])
+    # No changes to execution or outcomes are accepted under the corrected
+    # comparison. Only the prior-prefix and aggregate verdict can change.
+    result["verified"]=verified and result==expected
+    return result
 
 
 if __name__=="__main__":
