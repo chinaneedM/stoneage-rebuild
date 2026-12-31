@@ -295,7 +295,26 @@ def replay(raw, funcs, script, config):
                 selector_sha256=records[SELECT]["sha256"])
 
 
-def private_check(root):
+ISSUER_ARCHIVE="STONEAGE-QUEST-QUIZ-EXTERNAL-TICKET-CALLBACKS-20261231.json"
+ISSUER_BLOB="95b517e2d9fa332aab523f44ee5d264582cd3c75"
+
+
+def accepted_issuer():
+    from tools import stoneage_quest_quiz_admission_ticket as issuer
+    r=_load(ISSUER_ARCHIVE,ISSUER_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and r["checks_passed"]==7
+            and o["verified"] and not o["mismatches"] and issuer.verify(o["rows"])
+            and o==dict(issuer.diagnostic(),verified=True,mismatches=[])
+            and o["carrier_sha256"]==EXE_EXPECTED_SHA
+            and not any(o[k] for k in ("actual_ticket_issued","actual_currency_debited",
+                "actual_network","actual_warp","production_handler_enabled","player_save_modified",
+                "private_text_exported")),"different accepted original issuer receipt")
+    return o
+
+
+def private_check(root,issuer):
+    require(issuer==accepted_issuer(),"different accepted original issuer replay")
     root=Path(root).resolve()
     raw=checked(root,"gmsv.exe",(EXE_BYTES,EXE_EXPECTED_SHA))
     funcs=symbols(raw)

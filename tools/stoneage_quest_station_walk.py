@@ -489,7 +489,7 @@ def _station_check(app, facade, pack, workspace, npc):
                  "actual_network","actual_warp","production_handler_enabled","player_save_modified",
                  "private_text_exported")),"original outside ticket callback acceptance incomplete")
     from tools import stoneage_quest_quiz_corridor_gates
-    corridor_gates=stoneage_quest_quiz_corridor_gates.private_check(Path(npc).resolve().parent.parent)
+    corridor_gates=stoneage_quest_quiz_corridor_gates.private_check(Path(npc).resolve().parent.parent,outside_tickets)
     print(json.dumps({"quiz_corridor_free_selectors":corridor_gates},sort_keys=True),flush=True)
     require(corridor_gates["verified"] and len(corridor_gates["configurations"])==14
             and len(corridor_gates["observations"])==11 and corridor_gates["controls"]==73
