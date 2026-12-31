@@ -240,46 +240,70 @@ def verify_row(case,row):
     phases=row["phases"]
     ordinal,item,fee=branch(case.path,case.level)
     before=slots(inventory(case.ids))
-    if "partial" in row or not phases or phases[0]["selected"]!=[ordinal,1 if ordinal>=0 else -1] or not row["terminated"]:
+    if ("partial" in row or not phases or phases[0]["selected"]!=[ordinal,1 if ordinal>=0 else -1]
+            or not row["terminated"] or phases[-1]["header"] is not None
+            or row["drift_applied"]!=(case.drift is not None)):
         return False
     def flat(k):return [v for p in phases for v in p[k]]
     def returns(k):return [v for p in phases for v in p["returns"].get(k,[])]
-    if any(flat(k) for k in ("cleared","retired")) or phases[0]["before"]!=before:
-        return False
-    if any(p["stop"]!="return" for p in phases) and not (ordinal==-1 and len(phases)==1 and phases[0]["stop"]=="_rand"):
+    # Exact carried state and wallet continuity, with a single explicit
+    # synthetic external wallet change at the specified callback boundary.
+    bag=before
+    balance=case.gold
+    for i,p in enumerate(phases):
+        if i==case.drift_at:balance=case.drift
+        if p["before"]!=bag or p["gold_before"]!=balance or p["cleared"]:
+            return False
+        bag,balance=p["after"],p["gold_after"]
+    if row["after"]!=bag or row["gold"]!=balance:return False
+    if any(p["stop"]!="return" for p in phases) and not (
+            ordinal==-1 and len(phases)==1 and phases[0]["stop"]=="_rand"):
         return False
     headers=[p["header"] for p in phases[:-1]]
+    replies=[p["response"] for p in phases]
     if item is None:
-        return (headers in ([],[MESSAGE],[NOTICE]) and row["after"]==before and row["gold"]==case.gold
-                and not any(flat(k) for k in ("writes","prices","requested","inserted","ops"))
+        want=[] if ordinal==-1 else [MESSAGE]
+        return (headers==want and replies==([None] if ordinal==-1 else [None,4])
+                and row["after"]==before and row["gold"]==case.gold
+                and not any(flat(k) for k in ("writes","prices","requested","inserted","ops","retired"))
+                and returns("ItemFullCheck")==returns("AcceptDel")==([] if ordinal==-1 else [1])
+                and not returns("EventAddItem")
                 and all(p["before"]==p["after"] and p["gold_before"]==p["gold_after"] for p in phases))
     if not (headers and headers[0]==OFFER and phases[0]["prices"]==[fee]
             and phases[0]["before"]==phases[0]["after"] and phases[0]["gold_before"]==phases[0]["gold_after"]):
         return False
     if case.decline:
-        return (headers==[OFFER] and phases[1]["response"]==NO
-                and not any(flat(k) for k in ("writes","requested","inserted","ops"))
-                and row["after"]==before and row["gold"]==case.gold)
+        return (headers==[OFFER] and replies==[None,NO]
+                and not any(flat(k) for k in ("writes","requested","inserted","ops","retired"))
+                and not any(returns(k) for k in ("ItemFullCheck","AcceptDel","EventAddItem"))
+                and flat("prices")==[fee] and row["after"]==before and row["gold"]==case.gold)
     if not (len(headers)>=2 and headers[1]==FINAL and phases[1]["response"]==YES
             and phases[2]["response"]==1 and phases[2]["selected"]==[ordinal,1]
-            and not any(p["writes"] or p["requested"] or p["inserted"] for p in phases[:2])):
+            and not any(p[k] for p in phases[:2] for k in ("writes","requested","inserted","retired","ops"))
+            and all(p["before"]==p["after"] and p["gold_before"]==p["gold_after"] for p in phases[:2])):
         return False
-    balance=case.drift if row["drift_applied"] else case.gold
-    # Prior original currency callback evidence: one-item check permits a
-    # completely full bag; the debit precedes award, failures do not refund.
-    # These are independently declared hypotheses, not pre-filled receipts.
-    enough=balance>=fee
-    if not enough:
-        return (row["after"]==before and row["gold"]==balance and
-                not any(flat(k) for k in ("writes","requested","inserted")) and returns("AcceptDel")==[0])
+    initial_balance=case.drift if case.drift is not None else case.gold
+    space=len(case.ids)<15
+    if initial_balance<fee or not space:
+        return (headers==[OFFER,FINAL,NOTICE] and replies==[None,YES,1,1]
+                and row["after"]==before and row["gold"]==initial_balance
+                and not any(flat(k) for k in ("writes","requested","inserted","retired","ops"))
+                and returns("ItemFullCheck")==[int(space)] and returns("AcceptDel")==[0]
+                and not returns("EventAddItem") and flat("prices")==[fee])
     expected_slot=5+len(case.ids)
-    granted=case.fault is None and expected_slot<20
+    granted=case.fault is None
     want=before+([[expected_slot,item]] if granted else [])
-    return (flat("writes")==[balance-fee] and flat("requested")==[item]
+    # Original single-item purchase checks capacity before the fee, but a
+    # later factory/insert failure leaves the debit. Failed insertion
+    # retires only the synthetic new handle; it is not a player item.
+    return (headers==[OFFER,FINAL] and replies==[None,YES,1]
+            and flat("writes")==[initial_balance-fee] and flat("requested")==[item]
             and flat("inserted")==([expected_slot] if granted else [])
-            and row["after"]==want and row["gold"]==balance-fee
-            and returns("EventAddItem")==[int(granted)] and returns("AcceptDel")==[1]
-            and flat("prices")==[fee,fee] and row["drift_applied"]==(case.drift is not None))
+            and flat("retired")==([2001] if case.fault=="insert" else [])
+            and flat("ops")==([["create"]] if case.fault=="factory" else [["create"],["insert"]])
+            and row["after"]==want and row["gold"]==initial_balance-fee
+            and returns("ItemFullCheck")==[1] and returns("EventAddItem")==[int(granted)]
+            and returns("AcceptDel")==[1] and flat("prices")==[fee,fee])
 
 
 def verify(rows):
@@ -313,6 +337,24 @@ def accepted_world():
     return o
 
 
+DIAGNOSTIC_ARCHIVE="STONEAGE-QUEST-QUIZ-EXTERNAL-TICKET-DIAGNOSTIC-20261231.json"
+DIAGNOSTIC_BLOB="133919ce9d8bdec3d8c5c90e2245b99e610b0989"
+
+
+def diagnostic():
+    r=_load(DIAGNOSTIC_ARCHIVE,DIAGNOSTIC_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="failure" and o["verified"] is False
+            and o["mismatches"]==[32,33,39,40,46,47]
+            and o["carrier_sha256"]==EXE_EXPECTED_SHA
+            and verify(o["rows"]) and len(o["scope"]["owners"])==4
+            and len(o["scope"]["sections"])==7 and len(o["scope"]["items"])==3
+            and not any(o[k] for k in ("actual_ticket_issued","actual_currency_debited",
+                "actual_network","actual_warp","production_handler_enabled","player_save_modified",
+                "private_text_exported")),"different archived issuer diagnostic")
+    return o
+
+
 def private_check(root,world):
     require(world==accepted_world(),"different accepted world replay")
     raw,scripts,scope=sources(root)
@@ -323,10 +365,14 @@ def private_check(root,world):
         require(row==probe.measure(scripts[case.path],case),"nondeterministic original issuer callback")
         data=asdict(case);data["ids"]=list(data["ids"])
         rows.append(dict(case=data,observation=row))
-    return dict(verified=verify(rows),carrier_sha256=EXE_EXPECTED_SHA,scope=scope,rows=rows,
+    o=dict(verified=False,carrier_sha256=EXE_EXPECTED_SHA,scope=scope,rows=rows,
                 mismatches=[i for i,(r,c) in enumerate(zip(rows,cases(),strict=True))
                             if not verify_row(c,r["observation"])],
                 original_public_callbacks_executed=True,synthetic_inventory=True,synthetic_wallet=True,
                 actual_ticket_issued=False,actual_currency_debited=False,actual_network=False,
                 actual_warp=False,production_handler_enabled=False,player_save_modified=False,
                 private_text_exported=False)
+    old=diagnostic()
+    o["verified"]=(not o["mismatches"] and verify(rows)
+                   and o==dict(old,mismatches=[]))
+    return o
