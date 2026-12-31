@@ -1028,6 +1028,44 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.frontier_valid(["_NPC_QuizAddItem"]))
 
 
+    def test_continuous_answer_uses_generated_session_and_exact_terminal_branch(self):
+        from tools import stoneage_quest_quiz_continuous_answer as q
+        import struct
+        baseline=q.archived()["rows"][0]
+        h=baseline["control"]["history"]+[baseline["control"]["expected_index"]]
+        c=baseline["synthetic_session_copy"]
+        state=struct.pack("<4i100iI",q.PERSON,len(h),c["score"],c["displayed"],
+                          *h,*([-1]*(100-len(h))),q.answer.SESSION)
+        self.assertTrue(q.check_input(state,baseline))
+        for off in (0,4,8,12,16,20,416):
+            changed=bytearray(state)
+            changed[off]^=1
+            self.assertFalse(q.check_input(bytes(changed),baseline))
+        config=q.n._load(q.n.SCORE_SOURCE,q.n.SCORE_BLOB)["configurations"]
+        config=next(x for x in config if x["floor"]==baseline["floor"])
+        row=dict(second_correct=False,session_reused=True,input_exact=True,
+                 association_retained=True,question_index=h[-1],answer_type=baseline["answer_type"],
+                 position=c["count"],status="return",score_before=c["score"],score_after=c["score"],
+                 selector_score=c["score"],session_unchanged_except_score=True,
+                 callback_copies=["from_session","to_session"],answer_fields=[87,88,90],
+                 distance_calls=1,cleared=True,free_requested=True,actual_network_send=False,
+                 question_text_exported=False,
+                 events=[["branch",2],["work63",0],["work91",config["questions"]],
+                         ["field","GetItem",False],["field","Border",True],["talk_stub"],
+                         ["field","Warp",True],["work91",config["questions"]],
+                         ["clear_stub",90],["free_stub"]])
+        self.assertTrue(q.outcome(row,baseline,config,False))
+        for change in (dict(session_reused=False),dict(input_exact=False),dict(association_retained=False),
+                       dict(score_after=9),dict(actual_network_send=True),dict(question_text_exported=True),
+                       dict(events=row["events"][:-1]),dict(free_requested=False)):
+            self.assertFalse(q.outcome(dict(row,**change),baseline,config,False))
+        longer=dict(config,questions=config["questions"]+1)
+        advance=dict(row,status="before_pool",cleared=False,free_requested=False,
+                     events=[["branch",2],["work63",0],["work91",longer["questions"]],
+                             ["before_pool","npc"]])
+        self.assertTrue(q.outcome(advance,baseline,longer,False))
+        self.assertFalse(q.outcome(dict(advance,cleared=True),baseline,longer,False))
+
     def test_question_window_exact_draw_prefix_and_synthetic_commit(self):
         from tools import stoneage_quest_quiz_question_window as q
         baseline=q.archived()["rows"][0]
