@@ -28,9 +28,9 @@ BASE = {EXE, PUBLIC, "_internal", *LAUNCHERS, "VerifyMaps.cmd", "VerifyExpandedM
         "InstallNPC.cmd", "StartNPC.cmd", "InstallNPCFullVisuals.cmd",
         "InstallNPCReferenceMaterials.cmd", "StartNPCFull.cmd"}
 PRIVATE_DIRS = {"runtime", "assets", "expansion", "observations", "npc-extension",
-                "npc-reference-full", "npc-reference-materials", "saves"}
+                "npc-reference-full", "npc-reference-materials", "quiz-extension", "saves"}
 PRIVATE_FILES = {"setup.cf", "itemset.txt", "petskill.txt", "mapset.txt", "mapwarp.txt",
-                 "enemy.txt", "enemy2.txt", "enemybase.txt", "enemybase2.txt"}
+                 "enemy.txt", "enemy2.txt", "enemybase.txt", "enemybase2.txt", "question.txt"}
 GUIDE = """石器时代｜Windows 组合任务参考版
 
 首次使用
@@ -118,6 +118,8 @@ def _check_build(out, rows):
     require(metadata and _encode(metadata) == _encode(_read(out/PUBLIC)), "packaged public metadata mismatch")
     from tools.stoneage_quest_portable_metadata import metadata_manifest
     metadata_manifest(out/"_internal")
+    from tools.stoneage_quest_quiz_portable import metadata_manifest as quiz_metadata
+    quiz_metadata(out/"_internal")
 
 
 def _check_archives(out):

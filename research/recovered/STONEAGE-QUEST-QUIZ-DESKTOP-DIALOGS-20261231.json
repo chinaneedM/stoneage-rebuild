@@ -1,0 +1,89 @@
+{
+  "schema": "stoneage.quest.quiz.desktop_dialogs.r1",
+  "candidate_head": "9853b190308580335c3c81cd2745bd0ee70aac98",
+  "merge_preview": "95591c8484323a9ee9002960bcfb616b10aaf780",
+  "accepted_main": "e2c3e8eed9804341f7b4cabdcb409f3cdd5951bb",
+  "accepted_tree": "8670ec33ff7b00ee0117d2768b5f529bfb4849ea",
+  "run_id": 52927915833,
+  "job_id": 163863368263,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_tk_widgets": true,
+    "answers": 6,
+    "dialogs": 6,
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "pixel_viewport_rendered": false,
+    "player_save_modified": false,
+    "production_handler_enabled": false,
+    "question_text_exported": false,
+    "rows": [
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 1,
+        "kinds": [
+          1
+        ],
+        "mode": "met",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 2,
+        "kinds": [
+          2
+        ],
+        "mode": "met",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 4,
+        "kinds": [
+          4
+        ],
+        "mode": "met",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 2,
+        "kinds": [
+          2
+        ],
+        "mode": "missed",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 0,
+        "floor": 800,
+        "kind": 4,
+        "mode": "cancel",
+        "readback": false,
+        "status": "cancelled"
+      },
+      {
+        "answers": 2,
+        "floor": 801,
+        "kind": 4,
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "multiple",
+        "readback": true,
+        "status": "settled"
+      }
+    ],
+    "temporary_save_readbacks": 5,
+    "verified": true
+  }
+}

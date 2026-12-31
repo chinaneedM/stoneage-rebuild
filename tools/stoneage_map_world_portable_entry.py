@@ -215,6 +215,19 @@ def main():
         with portable_png_encoding():
             quest_joint()
         return 0
+    if sys.argv[1:2]==["--quiz-metadata-selftest"]:
+        if len(sys.argv)!=3:raise ValueError("receipt path required")
+        from tools.stoneage_quest_quiz_portable import frozen_selftest as quiz_check
+        quiz_check(sys.argv[2]);return 0
+    if sys.argv[1:2]==["--install-quiz-questions"]:
+        if len(sys.argv)!=2:raise ValueError("fixed owner-local quiz install")
+        from tools.stoneage_quest_quiz_owner_inputs import install_question
+        print(json.dumps(install_question(default_bundle()),sort_keys=True));return 0
+    if sys.argv[1:2]==["--start-quest-quiz-candidate"]:
+        if len(sys.argv)!=2:raise ValueError("fixed owner-local quiz candidate entry")
+        from tools.stoneage_quest_quiz_portable import owner_start_args
+        sys.argv[1:]=owner_start_args(default_bundle())
+        return launch()
     if sys.argv[1:2]==["--start-quest-combined"]:
         if len(sys.argv)!=2:raise ValueError("fixed owner-local quest entry")
         from tools.stoneage_quest_portable_metadata import owner_start_args

@@ -96,7 +96,8 @@ class QuestDelivery(unittest.TestCase):
                 if name.endswith(".cmd"):
                     (self.out/name).write_bytes(ast.literal_eval(node.args[0]))
         metadata = {}
-        for name in metadata_manifest():
+        from tools.stoneage_quest_quiz_portable import metadata_manifest as quiz_metadata
+        for name in set(metadata_manifest())|set(quiz_metadata()):
             data = (package.ROOT/name).read_bytes()
             target = internal/name
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -12,6 +12,7 @@ from tools.stoneage_map_world_owner_provision import generation_metadata
 from tools.stoneage_map_world_portable_npc import metadata_files as npc_metadata_files
 from tools.stoneage_map_world_npc_full_desktop import metadata_files as full_npc_metadata_files
 from tools.stoneage_quest_portable_metadata import metadata_files as quest_metadata_files
+from tools.stoneage_quest_quiz_portable import metadata_manifest as quiz_metadata_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=[
@@ -42,7 +43,7 @@ def main():
     metadata={}
     args=["--noconfirm","--clean","--onedir","--console","--name","StoneAgeMap","--paths","."]
     expansion=desktop_runtime_metadata(ROOT)
-    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|npc_metadata_files()|full_npc_metadata_files()|quest_metadata_files(ROOT)|{MANIFEST}):
+    for name in sorted(set(DATA)|set(expansion)|set(observation_metadata(ROOT))|set(generation_metadata(ROOT))|npc_metadata_files()|full_npc_metadata_files()|quest_metadata_files(ROOT)|set(quiz_metadata_manifest(ROOT))|{MANIFEST}):
         p=ROOT/name
         raw=p.read_bytes()
         blob=subprocess.check_output(["git","show","HEAD:"+name],cwd=ROOT)

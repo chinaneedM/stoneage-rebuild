@@ -438,7 +438,8 @@ def _station_check(app, facade, pack, workspace, npc):
          "player_save_modified","registry_modified","map_modified","question_text_exported")),
         "source-bound quiz world transaction incomplete")
     from tools import stoneage_quest_quiz_desktop_joint
-    require(quiz_owner_inputs==stoneage_quest_quiz_desktop_joint.accepted_world()["compact_owner_inputs"],
+    require(stoneage_quest_quiz_owner_inputs.historical_projection(quiz_owner_inputs)
+            ==stoneage_quest_quiz_desktop_joint.accepted_world()["compact_owner_inputs"],
             "different compact owner input replay")
     quiz_desktop=stoneage_quest_quiz_desktop_joint.verify(
         app,facade,pack,workspace,Path(npc).resolve().parent.parent,quiz_live,quiz_world)

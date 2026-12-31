@@ -32,13 +32,28 @@ def accepted_world():
             and o["answers"]==398 and o["reward_credits"]==4 and o["position_changes"]==36
             and all(x["status"]=="settled" and x["readback"] for x in o["rows"])
             and c["configurations"]==22 and c["loaded_rows"]==149 and c["items"]==4
-            and c["compact_blob"]==ui.owner.BLOB and c["manifest_bytes"]==22108
+            and c["compact_blob"]==ui.owner.R1_BLOB and c["manifest_bytes"]==22108
             and not any(o[k] for k in ("production_handler_enabled","natural_route_verified",
                 "natural_ticket_obtained","player_save_modified","registry_modified",
                 "map_modified","question_text_exported"))
             and not any(c[k] for k in ("production_handler_enabled","actual_install",
                 "raw_published","save_modified")),"different accepted world receipt")
     return r
+
+
+DESKTOP_ARCHIVE="STONEAGE-QUEST-QUIZ-DESKTOP-DIALOGS-20261231.json"
+DESKTOP_BLOB="cff9872b0e1cf822e62c357fea230072ae339da6"
+
+
+def accepted_desktop():
+    r=world.bindings.n._load(DESKTOP_ARCHIVE,DESKTOP_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and o["verified"] and o["actual_tk_widgets"]
+            and o["dialogs"]==len(o["rows"])==6 and o["answers"]==6 and o["temporary_save_readbacks"]==5
+            and not any(o[k] for k in ("pixel_viewport_rendered","production_handler_enabled",
+                "natural_route_verified","natural_ticket_obtained","player_save_modified","question_text_exported")),
+            "different accepted desktop receipt")
+    return o
 
 
 def verify(app,facade,pack,workspace,root,live,world_receipt):
@@ -58,7 +73,6 @@ def verify(app,facade,pack,workspace,root,live,world_receipt):
     require(getattr(pack,"quest_quiz_desktop",None) is None,"quiz already bound")
     rows=[]
     def trial(floor,kind,mode,original=None):
-        a=world.WorldController(facade,pack,base._book,base._sites,base._views,sources,live)
         baseline=next(r for r in accepted if r["floor"]==floor and r["answer_type"]==kind)
         if original is None:
             eligible=base._book.rules[floor].eligible
@@ -66,8 +80,13 @@ def verify(app,facade,pack,workspace,root,live,world_receipt):
             if baseline["shuffle"] is not None:draws.extend(baseline["shuffle"]["draws"])
         else:draws=model._inputs(original,baseline)
         values=iter(draws)
-        b=ui.DesktopBinding(a,start_text,lambda:next(values))
-        pack.quest_quiz_desktop=b
+        from tools import stoneage_quest_quiz_portable as portable
+        b=portable.bind(facade,pack,root/"setup.cf",root/"data/npc",root/"data/itemset.txt",
+                        root/"data/question.txt",source=lambda:next(values))
+        a=b.controller
+        require(a._base._book._questions==base._book._questions
+                and dict(a._base._book.rules)==dict(base._book.rules)
+                and dict(b.starts)==dict(start_text),"different compact desktop binding")
         key=sources[floor]["key"];stand=world.MapPosition(*contacts[floor]["qualified_stands"][0])
         start=replace(tx._fixture(base,floor,0),player_position=stand)
         prior=encode_local_runtime_session(start)
@@ -159,7 +178,9 @@ def verify(app,facade,pack,workspace,root,live,world_receipt):
                 and registry==dict(facade.coordinator.occupancy_registry.objects)
                 and before_save==facade.save_revision(SAVE_KEY),"different Tk coverage")
     finally:app.session,app.ready,app.dirty,app.npc_visible_keys=initial_app
-    return dict(verified=True,rows=rows,dialogs=6,answers=6,temporary_save_readbacks=5,
+    receipt=dict(verified=True,rows=rows,dialogs=6,answers=6,temporary_save_readbacks=5,
                 actual_tk_widgets=True,pixel_viewport_rendered=False,production_handler_enabled=False,
                 natural_route_verified=False,natural_ticket_obtained=False,player_save_modified=False,
                 question_text_exported=False)
+    require(receipt==accepted_desktop(),"different Tk controls via compact startup binding")
+    return receipt

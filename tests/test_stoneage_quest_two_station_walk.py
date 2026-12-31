@@ -1092,6 +1092,22 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_quiz_owner_manifest_r2_corrects_only_pinned_carrier_typo(self):
+        from tools import stoneage_quest_quiz_owner_inputs as q
+        from tools.stoneage_private_scene_source_r2 import BUNDLE_SIZE,BUNDLE_SHA
+        m=q.manifest()
+        self.assertEqual(m["carrier"],dict(bytes=BUNDLE_SIZE,sha256=BUNDLE_SHA))
+        self.assertEqual(len(m["carrier"]["sha256"]),64)
+        old=q.n._load(q.R1_NAME,q.R1_BLOB)
+        self.assertEqual(old["carrier"]["sha256"],BUNDLE_SHA+"f")
+        self.assertEqual(m,dict(old,schema="stoneage.quest.quiz.owner_inputs.r2",
+                                carrier=dict(bytes=BUNDLE_SIZE,sha256=BUNDLE_SHA)))
+        observation=dict(verified=True,compact_blob=q.BLOB,manifest_bytes=22107)
+        self.assertEqual(q.historical_projection(observation),
+                         dict(verified=True,compact_blob=q.R1_BLOB,manifest_bytes=22108))
+        with self.assertRaises(ValueError):
+            q.historical_projection(dict(observation,compact_blob=q.R1_BLOB))
+
     def test_quiz_owner_local_question_install_is_exact_nonoverwriting(self):
         from tools import stoneage_quest_quiz_owner_inputs as q
         from tools import stoneage_map_world_portable_npc as extraction
