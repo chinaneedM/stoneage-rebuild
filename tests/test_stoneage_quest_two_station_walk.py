@@ -1069,6 +1069,22 @@ class QuizFinalResultTests(unittest.TestCase):
         points.remove(p)
         self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"outside_topology")
 
+    def test_quiz_transaction_receipt_is_json_native(self):
+        import json
+        from tools import stoneage_quest_quiz_local_transaction as q
+        from tools import stoneage_quest_quiz_live_bindings as live
+        receipt=live.accepted_transactions()
+        for row in receipt["rows"]:
+            token=q.Completion(0,False,row["reward_intent"],row["prospective_reward_slot"],
+                               tuple(row["warp_intent"]) if row["warp_intent"] is not None else None,
+                               row["reward_intent"] is not None,None)
+            got=q.numeric_intent(token)
+            self.assertEqual(got,{k:row[k] for k in got})
+            self.assertEqual(got,json.loads(json.dumps(got)))
+            if token.warp is not None:
+                self.assertIsInstance(token.warp,tuple)
+                self.assertIsInstance(got["warp_intent"],list)
+
     def test_quiz_transaction_stale_cancel_reward_and_held_warp(self):
         from tools import stoneage_quest_quiz_local_transaction as q
         from dataclasses import replace

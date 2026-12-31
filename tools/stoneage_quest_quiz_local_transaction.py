@@ -112,6 +112,13 @@ class Completion:
     message:str|None=field(repr=False)
 
 
+def numeric_intent(token):
+    """Keep the receipt JSON-native before exact comparison, not only after print."""
+    require(type(token) is Completion,"unqualified completion receipt")
+    return dict(reward_intent=token.reward,prospective_reward_slot=token.credit_slot,
+                warp_intent=None if token.warp is None else list(token.warp))
+
+
 def _view_ok(actual,expected):
     return (all(type(actual.get(k)) is type(v) for k,v in expected.items())
             and any(actual==dict(expected,**{tag:True}) and actual.get(tag) is True for tag in INPUT_TAGS))
@@ -392,8 +399,7 @@ def private_check(root,modern):
             require(store.load(key)==original_payload and payload(start)==original_payload
                     and updated.player_position==start.player_position,"changed original save or location")
             rows.append(dict(floor=row["floor"],mode=row["mode"],answers=row["answer_count"],
-                             ticket_slot=ticket_slot,ticket_debited=True,reward_intent=token.reward,
-                             prospective_reward_slot=token.credit_slot,warp_intent=token.warp,
+                             ticket_slot=ticket_slot,ticket_debited=True,**numeric_intent(token),
                              status=status,credited=token.reward is not None and status=="settled",
                              readback=readback,prior_save_unchanged=True))
     require(len(rows)==44 and sum(r["answers"] for r in rows)==398
