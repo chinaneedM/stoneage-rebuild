@@ -421,6 +421,14 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(quiz_live[k] for k in ("production_handler_enabled","registry_modified","map_modified",
                 "actual_warp","natural_route_verified","player_save_modified")),
             "quiz owner and destination qualification incomplete")
+    from tools import stoneage_quest_quiz_world_transaction
+    quiz_world=stoneage_quest_quiz_world_transaction.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,quiz_live)
+    print(json.dumps({"quiz_world_transactions":quiz_world},sort_keys=True),flush=True)
+    require(quiz_world["verified"] and not any(quiz_world[k] for k in
+        ("production_handler_enabled","natural_route_verified","natural_ticket_obtained",
+         "player_save_modified","registry_modified","map_modified","question_text_exported")),
+        "source-bound quiz world transaction incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

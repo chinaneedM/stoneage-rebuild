@@ -1047,6 +1047,76 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_quiz_world_settlement_holds_changed_landing_atomically(self):
+        from tools import stoneage_quest_quiz_world_transaction as q
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from tools.stoneage_runtime_occupancy_registry import RuntimeDynamicOccupancyRegistry
+        from tools.stoneage_character_npc_live_visual import LiveVisualGate
+        x=q.tx
+        p=q.MapPosition(800,29,19)
+        stand=q.MapPosition(800,29,20)
+        target=q.MapPosition(800,29,15)
+        key=("fixture.create",0)
+        registry=RuntimeDynamicOccupancyRegistry()
+        actor=registry.register_character(object_id="fixture-quiz",position=p,
+                                           overable=False,provenance="fixture")
+        gate=LiveVisualGate({},lambda:registry)
+        gate.additions[key]=actor
+        pack=SimpleNamespace(live_gate=gate,source_present=gate.allows,
+             rows=[dict(key=key,role="Quiz",floor=800,x=29,y=19,graphic=100)])
+        top=SimpleNamespace(is_valid_position=lambda r:r.floor_id==800 and
+                              0<=r.x<50 and 0<=r.y<50,active_warp_at=lambda r:None)
+        facade=SimpleNamespace(coordinator=SimpleNamespace(topology=top,occupancy_registry=registry),
+                              read_viewport=lambda s,**kw:SimpleNamespace(
+                                  request=SimpleNamespace(floor_id=s.player_position.floor_id)))
+        rule=q.model.Rule(800,"fixture",1,2752,(0,),((1,b"pass"),(0,b"fail")),
+                           (1,2754),((1,800,29,15),))
+        book=q.model.Book((((1,1,1,4,1),(b"text",b"yes",b"",b"")),),(rule,))
+        views={i:dict(name=str(i),image_alias=i,raw_type=16,raw_level=0,
+                      source_row_sha256="fixture-"+str(i)) for i in x.ITEM_IDS}
+        sites={800:x.Site(800,29,19,"fixture")}
+        sources={800:dict(key=key,position=p,graphic=100,source_sha256="fixture",
+                          create_sha256="create",warps=((800,29,15),))}
+        receipt=dict(contacts=[dict(floor=800,key=list(key),position=q.bindings.xyz(p),
+                      source_sha256="fixture",create_sha256="create",contact_verified=True,
+                      owner_status="exact_live_owner",qualified_stands=[q.bindings.xyz(stand)])],
+                     landings=[dict(floor=800,position=q.bindings.xyz(target),
+                                    status="local_cell_verified",bidirectional=[[800,29,16]])])
+        a=q.WorldController(facade,pack,book,sites,views,sources,receipt)
+        start=x._fixture(a._base,800,0)
+        before=q.encode_local_runtime_session(start)
+        with patch.object(q.bindings,"collision",return_value=SimpleNamespace(allowed=True)):
+            self.assertIsNone(a.open(key,start,set()))
+            quote=a.open(key,start,{key})
+            self.assertIsNotNone(quote)
+            occupied=registry.register_character(object_id="fixture-obstacle",position=target,
+                                                  overable=False,provenance="fixture")
+            self.assertEqual(a.confirm(key,start,{key},quote,True,lambda:1),(start,"contact_held"))
+            self.assertTrue(a.save_allowed())
+            registry.remove(occupied.object_id)
+            quote=a.open(key,start,{key})
+            admitted,token=a.confirm(key,start,{key},quote,True,lambda:1)
+            self.assertIsInstance(token,x.Turn)
+            self.assertFalse(a.save_allowed())
+            _,finish=a.answer(key,admitted,{key},token,"yes",lambda:0)
+            registry.upsert(occupied)
+            self.assertEqual(a.settle(key,admitted,{key},finish),(admitted,"warp_held"))
+            self.assertNotIn(x.InventorySlot(0),admitted.player_state.inventory)
+            self.assertFalse(a.save_allowed())
+            registry.remove(occupied.object_id)
+            with patch.object(facade,"read_viewport",side_effect=ValueError("fixture viewport")):
+                self.assertEqual(a.settle(key,admitted,{key},finish),(admitted,"viewport_held"))
+            self.assertFalse(a.save_allowed())
+            updated,status=a.settle(key,admitted,{key},finish)
+            self.assertEqual(status,"settled")
+            self.assertTrue(a.save_allowed())
+            self.assertEqual(updated.player_position,target)
+            self.assertEqual(updated.player_state.inventory[x.InventorySlot(0)].template_id.value,2754)
+            self.assertEqual(a.settle(key,admitted,{key},finish),(admitted,"stale"))
+            self.assertEqual(q.encode_local_runtime_session(start),before)
+            self.assertEqual(tuple(registry.objects),(actor.object_id,))
+
     def test_quiz_landing_gate_requires_clear_bidirectional_cell(self):
         from tools import stoneage_quest_quiz_live_bindings as q
         from types import SimpleNamespace
