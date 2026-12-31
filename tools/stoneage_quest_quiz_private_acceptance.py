@@ -253,13 +253,18 @@ def main(argv=None):
     for name in ("expansion-carrier","client-dat-dir","npc-dir","server-map-root",
                  "setup","mapset","client-adrn","pack","activity","itemset","data","question"):
         p.add_argument("--"+name,type=Path)
+    p.add_argument("--viewport-real",type=Path)
+    p.add_argument("--viewport-palette",type=Path)
     p.add_argument("--receipt",type=Path,required=True)
     a=p.parse_args(argv)
     manual=("expansion_carrier","client_dat_dir","npc_dir","server_map_root",
             "setup","mapset","client_adrn","pack","activity","itemset","data","question")
     require(not a.receipt.exists(),"receipt must be a new file")
+    exact_pixels=(a.viewport_real is not None or a.viewport_palette is not None)
+    require(not exact_pixels or (a.viewport_real is not None and a.viewport_palette is not None),
+            "both exact viewport inputs required")
     if a.owner_bundle is not None:
-        require(all(getattr(a,k) is None for k in manual),"mixed owner and manual inputs")
+        require(not exact_pixels and all(getattr(a,k) is None for k in manual),"mixed owner and manual inputs")
         result=owner_run(a.owner_bundle)
         install=None
     else:
@@ -267,7 +272,15 @@ def main(argv=None):
                 and all(getattr(a,k) is not None for k in manual),
                 "explicit frozen private Windows check required")
         install=portable.private_install_check(a.expansion_carrier,a.npc_dir,a.setup,a.itemset)
-        result=run(a)
+        if exact_pixels:
+            from tools.stoneage_quest_quiz_viewport_probe import QuizViewport
+            viewport=QuizViewport(a.client_dat_dir,a.server_map_root,a.client_adrn,
+                                  a.viewport_real,a.viewport_palette)
+            try:
+                result=run(a,viewport=viewport)
+                result["pixel_proof"]=viewport.proof()
+            finally:viewport.close()
+        else:result=run(a)
     result.update(frozen=bool(getattr(sys,"frozen",False)),private_install=install)
     with a.receipt.open("x",encoding="utf-8") as stream:json.dump(result,stream,sort_keys=True)
 

@@ -27,6 +27,60 @@ ROUND_RECEIPT="STONEAGE-QUEST-QUIZ-FULL-ROUND-20261231.json"
 ROUND_BLOB="5483eb4c2f02596e8e68e982cbe3bf59ba441fde"
 
 
+FROZEN_ARCHIVE="STONEAGE-QUEST-QUIZ-FROZEN-PRIVATE-20261231.json"
+FROZEN_BLOB="dd577707ba1361ba94da16172ad4c5a0b7da69e3"
+
+
+def accepted_frozen():
+    r=_load(FROZEN_ARCHIVE,FROZEN_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and r["checks_passed"]==6
+            and o["verified"] and o["frozen"] and not o["pixel_viewport_rendered"]
+            and not o["verified_pixel_positions"] and o["rounds"]==len(o["rows"])==44
+            and o["answers"]==398 and o["reward_credits"]==4 and o["position_changes"]==36
+            and o["temporary_save_readbacks"]==44,"different accepted frozen receipt")
+    return o
+
+
+def verify_pixel_receipt(data):
+    from tools import stoneage_quest_quiz_viewport_probe as v
+    import re
+    proof=data["pixel_proof"]
+    expected_positions=[list(p) for _,_,p in v.plan()]
+    require(data["pixel_viewport_rendered"] is True
+            and data["verified_pixel_positions"]==expected_positions,
+            "different actual pixel scope")
+    summary=dict(verified=True,positions=61,map_floors=28,source_images=50,
+                 prior_map09_images=45,strict_gap_images=5,local_812_frames_matched=4,
+                 independent_composition_matched=61,production_renderer=True,
+                 restricted_test_source=True,player_marker_only=True,original_renderer=False,
+                 full_owner_pack_verified=False,raw_published=False)
+    rows=proof["rows"]
+    require(set(proof)==set(summary)|{"rows"} and all(proof[k]==x for k,x in summary.items())
+            and len(rows)==61 and [r["position"] for r in rows]==expected_positions,
+            "different actual pixel proof")
+    canonical=v.canonical_server_pins()
+    for row,(role,owner,p) in zip(rows,v.plan(),strict=True):
+        f,x,y=p
+        require((row["role"],row["owner"])==(role,owner)
+                and row["source_sha256"]==(v.DAT_SHA if f==812 else canonical[f][2])
+                and row["source_kind"]==(v.CLIENT_DAT_THREE_PLANE if f==812 else v.SERVER_LS2MAP_TWO_PLANE)
+                and row["rectangle"]==[max(0,x-8),max(0,y-8),min(49,x+8),min(49,y+8)]
+                and type(row["draw_positions"]) is int and row["draw_positions"]>0
+                and type(row["aliases"]) is int and 0<row["aliases"]<=50
+                and re.fullmatch("[0-9a-f]{64}",row["frame_sha256"])
+                and re.fullmatch("[0-9a-f]{64}",row["marker_frame_sha256"])
+                and (p not in v.FOUR or row["frame_sha256"]==v.FOUR[p]),
+                "different original frame identity")
+    check=[[r["role"],r["owner"],r["position"],r["rectangle"],r["plane_sha256"],r["prior_missing"]] for r in rows]
+    require(v.numeric_hash(check)==v.PLAN_SHA,"different independent local plane witness")
+    old={k:x for k,x in data.items() if k!="pixel_proof"}
+    old.update(pixel_viewport_rendered=False,verified_pixel_positions=[])
+    require(old==accepted_frozen(),"different frozen behavior with actual source frames")
+    verify_receipt(old)
+    return summary
+
+
 def verify_receipt(data):
     p=_load(PORTABLE_RECEIPT,PORTABLE_BLOB)
     world=_load(WORLD_RECEIPT,WORLD_BLOB)["observation"]
@@ -111,7 +165,8 @@ def main():
         receipt=work/"quiz-private-windows.json"
         options=dict(expansion_carrier=carrier,client_dat_dir=client,npc_dir=npc,server_map_root=server,
                      setup=setup,mapset=mapset,client_adrn=adrn,pack=pack,activity=reports/"npc-activity-catalogue.json",
-                     itemset=item,data=npc.parent,question=question,receipt=receipt)
+                     itemset=item,data=npc.parent,question=question,receipt=receipt,
+                     viewport_real=real,viewport_palette=pals[0])
         cmd=[str(exe),"--quiz-private-joint-selftest"]
         for k,v in options.items():cmd.extend(("--"+k.replace("_","-"),str(v)))
         proc=subprocess.run(cmd,cwd=work,capture_output=True,timeout=2400)
@@ -119,9 +174,9 @@ def main():
             safe_diagnostic(proc)
             raise ValueError("frozen private quiz process failed")
         result=json.loads(receipt.read_bytes())
-        checked=verify_receipt(result)
-        print(json.dumps({"quiz_frozen_private":result},sort_keys=True),flush=True)
-        require(checked["frozen"],"different frozen private proof")
+        checked=verify_pixel_receipt(result)
+        print(json.dumps({"quiz_frozen_pixel":result},sort_keys=True),flush=True)
+        require(checked["verified"] and result["frozen"],"different frozen private pixel proof")
     require(all(not (out/n).exists() for n in ("runtime","assets","expansion","npc-extension",
         "npc-reference-full","npc-reference-materials","quiz-extension","saves")),
         "private material escaped temporary workspace")

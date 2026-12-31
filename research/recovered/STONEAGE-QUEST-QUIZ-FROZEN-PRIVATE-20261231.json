@@ -1,0 +1,1459 @@
+{
+  "schema": "stoneage.quest.quiz.frozen_private.r1",
+  "candidate_head": "61d0baee7658d1d4d41f2f61412c9a70c24f609b",
+  "merge_preview": "653f3fd4e24630ba6eb8e6ec26bee812f6c69b2d",
+  "accepted_main": "b5840f5d9ba82f173a227d9c5c9f68f7460e51d5",
+  "accepted_tree": "c8a950a5c553e4a28b60ac88231b0481ada69ea0",
+  "windows_run": 52933220765,
+  "windows_job": 163880896215,
+  "linux_run": 52933220627,
+  "linux_job": 163880895776,
+  "checks_passed": 6,
+  "workflow_conclusion": "success",
+  "observation": {
+    "active_cancel_verified": true,
+    "actual_tk_widgets": true,
+    "answers": 398,
+    "decline_verified": true,
+    "frozen": true,
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "pixel_viewport_rendered": false,
+    "player_save_modified": false,
+    "position_changes": 36,
+    "position_fixture": true,
+    "private_install": {
+      "actual_extraction": true,
+      "configurations": 22,
+      "exact_bytes": 10821,
+      "items": 4,
+      "layout_fixture": true,
+      "loaded_rows": 149,
+      "owner_pc_verified": false,
+      "player_save_modified": false,
+      "raw_published": false,
+      "reused": true,
+      "tampered_refused": true,
+      "verified": true
+    },
+    "question_text_exported": false,
+    "raw_published": false,
+    "reward_credits": 4,
+    "rounds": 44,
+    "rows": [
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          800,
+          29,
+          15
+        ],
+        "floor": 800,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "kinds": [
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          800,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          800,
+          29,
+          20
+        ],
+        "floor": 800,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "kinds": [
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 0,
+        "source": [
+          800,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          801,
+          18,
+          15
+        ],
+        "floor": 801,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          801,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          801,
+          18,
+          20
+        ],
+        "floor": 801,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "kinds": [
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 1,
+        "source": [
+          801,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          803,
+          18,
+          15
+        ],
+        "floor": 803,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "kinds": [
+          4,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          803,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          802,
+          20,
+          22
+        ],
+        "floor": 803,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "kinds": [
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          803,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          805,
+          18,
+          15
+        ],
+        "floor": 805,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          805,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          804,
+          20,
+          22
+        ],
+        "floor": 805,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          805,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          806,
+          29,
+          15
+        ],
+        "floor": 806,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "kinds": [
+          4,
+          2,
+          2,
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          806,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          805,
+          27,
+          21
+        ],
+        "floor": 806,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "kinds": [
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          806,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          808,
+          29,
+          15
+        ],
+        "floor": 808,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 5,
+        "source": [
+          808,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          806,
+          20,
+          22
+        ],
+        "floor": 808,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "kinds": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 4,
+        "source": [
+          808,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          809,
+          18,
+          15
+        ],
+        "floor": 809,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 10,
+        "source": [
+          809,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          801,
+          27,
+          21
+        ],
+        "floor": 809,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 9,
+        "source": [
+          809,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 100,
+        "credited": true,
+        "destination": [
+          812,
+          27,
+          14
+        ],
+        "floor": 812,
+        "history_sha256": "3e6cdcbbaaa7ac1dbb4802b54ea4b020cb6656f98f020a8b6e9e6ef9b474ced8",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          4,
+          1,
+          2,
+          4,
+          2,
+          2,
+          1,
+          4,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          1,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": false,
+        "readback": true,
+        "score": 100,
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 100,
+        "credited": false,
+        "destination": [
+          812,
+          27,
+          14
+        ],
+        "floor": 812,
+        "history_sha256": "9dd50adbd73bc58bb391efca85d1436fcc4c19cb0bc2495ec0eeb4c1e42f6952",
+        "kinds": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          4,
+          1,
+          2,
+          4,
+          2,
+          2,
+          1,
+          4,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          1,
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 99,
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          820,
+          29,
+          15
+        ],
+        "floor": 820,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "kinds": [
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          820,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          820,
+          29,
+          20
+        ],
+        "floor": 820,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "kinds": [
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 0,
+        "source": [
+          820,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          821,
+          18,
+          15
+        ],
+        "floor": 821,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          821,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          821,
+          18,
+          20
+        ],
+        "floor": 821,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "kinds": [
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 1,
+        "source": [
+          821,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          823,
+          18,
+          15
+        ],
+        "floor": 823,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "kinds": [
+          4,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          823,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          822,
+          20,
+          22
+        ],
+        "floor": 823,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "kinds": [
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          823,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          825,
+          18,
+          15
+        ],
+        "floor": 825,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          825,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          824,
+          20,
+          22
+        ],
+        "floor": 825,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          825,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          826,
+          29,
+          15
+        ],
+        "floor": 826,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "kinds": [
+          4,
+          2,
+          2,
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          826,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          825,
+          27,
+          21
+        ],
+        "floor": 826,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "kinds": [
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          826,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          828,
+          29,
+          15
+        ],
+        "floor": 828,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 5,
+        "source": [
+          828,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          826,
+          20,
+          22
+        ],
+        "floor": 828,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "kinds": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 4,
+        "source": [
+          828,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          829,
+          18,
+          15
+        ],
+        "floor": 829,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 10,
+        "source": [
+          829,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          821,
+          27,
+          21
+        ],
+        "floor": 829,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 9,
+        "source": [
+          829,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          840,
+          29,
+          15
+        ],
+        "floor": 840,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "kinds": [
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          840,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          840,
+          29,
+          20
+        ],
+        "floor": 840,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "kinds": [
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 0,
+        "source": [
+          840,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          841,
+          18,
+          15
+        ],
+        "floor": 841,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          841,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          841,
+          18,
+          20
+        ],
+        "floor": 841,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "kinds": [
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 1,
+        "source": [
+          841,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          843,
+          18,
+          15
+        ],
+        "floor": 843,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "kinds": [
+          4,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          843,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          842,
+          20,
+          22
+        ],
+        "floor": 843,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "kinds": [
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          843,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          845,
+          18,
+          15
+        ],
+        "floor": 845,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          845,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          844,
+          20,
+          22
+        ],
+        "floor": 845,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          845,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          846,
+          29,
+          15
+        ],
+        "floor": 846,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "kinds": [
+          4,
+          2,
+          2,
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          846,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          845,
+          27,
+          21
+        ],
+        "floor": 846,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "kinds": [
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          846,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          848,
+          29,
+          15
+        ],
+        "floor": 848,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 5,
+        "source": [
+          848,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          846,
+          20,
+          22
+        ],
+        "floor": 848,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "kinds": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 4,
+        "source": [
+          848,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          849,
+          18,
+          15
+        ],
+        "floor": 849,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 10,
+        "source": [
+          849,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          841,
+          27,
+          21
+        ],
+        "floor": 849,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 9,
+        "source": [
+          849,
+          18,
+          20
+        ],
+        "status": "settled"
+      }
+    ],
+    "temporary_save_readbacks": 44,
+    "verified": true,
+    "verified_pixel_positions": []
+  }
+}

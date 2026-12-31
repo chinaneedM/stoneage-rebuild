@@ -9,6 +9,42 @@ from unittest.mock import patch
 from tools import stoneage_quest_portable_metadata as meta
 
 
+class QuizViewportSourceScope(unittest.TestCase):
+    def test_exact_accepted_scope(self):
+        from tools import stoneage_quest_quiz_viewport_probe as v
+        rows=v.plan()
+        self.assertEqual(len(rows),61)
+        self.assertEqual(len({p for _,_,p in rows}),61)
+        self.assertEqual(len({p[0] for _,_,p in rows}),28)
+        self.assertEqual(len(v.BASE_INDEX),45)
+        self.assertEqual(len(v.GAP_IDS),5)
+        self.assertFalse(set(v.BASE_INDEX)&v.GAP_IDS)
+        self.assertEqual({p for _,_,p in rows if p[0]==812},set(v.FOUR))
+
+    def test_restricted_reader_refuses_unqualified_pixels(self):
+        from tools import stoneage_quest_quiz_viewport_probe as v
+        source=object.__new__(v.RestrictedSource)
+        source.images={100:object()};source.records={100:dict(width=1,height=1)}
+        self.assertEqual(source.qualified_image_keys(),{100})
+        self.assertEqual(set(source.load({100})[0]),{100})
+        with self.assertRaises(ValueError):
+            source.load({100,9420})
+
+    def test_independent_composition_known_binary_pixel(self):
+        from types import SimpleNamespace
+        from PIL import Image
+        from tools import stoneage_quest_quiz_viewport_probe as v
+        p=SimpleNamespace(x1=0,y1=0,x2=0,y2=0,tile_ids=(100,),object_ids=(101,))
+        pos=SimpleNamespace(x=0,y=0)
+        images={100:Image.new("RGBA",(2,1),(5,6,7,255)),
+                101:Image.new("RGBA",(1,1),(0,0,0,0))}
+        records={i:dict(xoff=0,yoff=0) for i in images}
+        result,count=v.independent(p,pos,images,records)
+        self.assertEqual(count,2)
+        self.assertEqual(result.getpixel((480,320)),(5,6,7,255))
+        self.assertEqual(result.getpixel((479,320)),(17,35,42,255))
+
+
 class QuizFrozenPrivateReceipt(unittest.TestCase):
     def test_exact_original_and_world_rows_required(self):
         from tools import stoneage_map_world_portable_quiz_joint_ci as q
