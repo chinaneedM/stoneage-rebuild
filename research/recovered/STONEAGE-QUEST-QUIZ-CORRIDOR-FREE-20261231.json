@@ -1,0 +1,4144 @@
+{
+  "schema": "stoneage.quest.quiz.corridor.free.r1",
+  "candidate_head": "8aa6ad7bc7ef78c8a43f582bd7405d5e694604e5",
+  "merge_preview": "0d8b1d01e48e693638b36e3a517e6186a1fbef69",
+  "accepted_main": "ed487a5935c7b41f3e3124f75b98c1574110c2b5",
+  "accepted_tree": "ca2c091bfd70c72e62912ab007f96c11d105fc97",
+  "run_id": 52948040094,
+  "job_id": 163930455326,
+  "checks_passed": 7,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_currency_debited": false,
+    "actual_ticket_consumed": false,
+    "actual_transfer_executed": false,
+    "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "configurations": [
+      {
+        "create_sha256": "91d042e5067c67fc46753e9c66f8f69cdad56588e272f4e5173179b7a0c7ab2d",
+        "delitem": "2755*1",
+        "floor_list": [
+          800,
+          801,
+          802,
+          803,
+          804,
+          805,
+          806,
+          807,
+          808,
+          809,
+          810
+        ],
+        "free": "LV>29&LV<50&ITEM=2755",
+        "graphic": 16202,
+        "key": [
+          "genout/quiz.create",
+          12
+        ],
+        "kind": "entrance",
+        "money": -1,
+        "path": "genout/wpm_811_30_20",
+        "position": [
+          811,
+          30,
+          20
+        ],
+        "source_bytes": 755,
+        "source_sha256": "1423d6b5edfd53062a8cec5c9a63c0c22b059ad721cdbb022f12eefe10233f75",
+        "target": [
+          800,
+          14,
+          26
+        ]
+      },
+      {
+        "create_sha256": "cf3a8e03189c4907903f81f30fe303dfef89f83ba508e8b4653367b8e8098401",
+        "delitem": "2756*1",
+        "floor_list": [
+          820,
+          821,
+          822,
+          823,
+          824,
+          825,
+          826,
+          827,
+          828,
+          829,
+          810
+        ],
+        "free": "LV>49&LV<70&ITEM=2756",
+        "graphic": 16202,
+        "key": [
+          "genout/quiz.create",
+          13
+        ],
+        "kind": "entrance",
+        "money": -1,
+        "path": "genout/wpm_811_28_20",
+        "position": [
+          811,
+          28,
+          20
+        ],
+        "source_bytes": 755,
+        "source_sha256": "52535980470856d009d9545677aa13fdc3eec8aa9c9f5d010dfa34a440abd778",
+        "target": [
+          820,
+          14,
+          26
+        ]
+      },
+      {
+        "create_sha256": "60d3b04fefbcc2e1a903de9454f96dd1f695e41493a1ddf4f73320651246a11e",
+        "delitem": "2751,2752,2754",
+        "floor_list": null,
+        "free": "LV>0",
+        "graphic": 16206,
+        "key": [
+          "genout/quiz.create",
+          14
+        ],
+        "kind": "cleanup",
+        "money": -1,
+        "path": "genout/wpm_811_32_15",
+        "position": [
+          811,
+          32,
+          15
+        ],
+        "source_bytes": 202,
+        "source_sha256": "94aa6bfe9a796b22b0921266793bef64dd08448dcf2259b0b121a000596b3402",
+        "target": [
+          811,
+          34,
+          15
+        ]
+      },
+      {
+        "create_sha256": "dcdecd0c90ffbc948b2bdb184e63f4271a7789b44ff77197191777e7a7a66065",
+        "delitem": null,
+        "floor_list": null,
+        "free": "LV>0&ENDEV=44&NOWEV=47&ITEM=2753,LV>0&ENDEV=44&NOWEV=47&ITEM=2759",
+        "graphic": 16011,
+        "key": [
+          "genout/quiz.create",
+          16
+        ],
+        "kind": "event_held",
+        "money": -1,
+        "path": "genout/wpm_810_28_13",
+        "position": [
+          810,
+          28,
+          13
+        ],
+        "source_bytes": 278,
+        "source_sha256": "3f4d619f4193cc66e6fd90b76bded1d5da292eba53d77c9a4371abfbd6eb61b2",
+        "target": [
+          812,
+          29,
+          20
+        ]
+      },
+      {
+        "create_sha256": "6414f202d2de900d4ef8242ca3e0c5646bde23008e776c84fd9428429f6a2868",
+        "delitem": "2751,2752,2754",
+        "floor_list": null,
+        "free": "LV>0",
+        "graphic": 16009,
+        "key": [
+          "genout/quiz.create",
+          17
+        ],
+        "kind": "exit",
+        "money": -1,
+        "path": "genout/wpm_810_33_17",
+        "position": [
+          810,
+          33,
+          17
+        ],
+        "source_bytes": 207,
+        "source_sha256": "1d1cd0a971c956d1934655f6b83d19c432e46c12bb2fc51e0d470b7cd940f68d",
+        "target": [
+          811,
+          32,
+          26
+        ]
+      },
+      {
+        "create_sha256": "71e03fad8e6d3ec36cc0cfaa68934d87d68f1d9284ef62c3f03050f1c91db211",
+        "delitem": "2755*1",
+        "floor_list": [
+          800,
+          801,
+          802,
+          803,
+          804,
+          805,
+          806,
+          807,
+          808,
+          809,
+          810
+        ],
+        "free": "LV>29&LV<50&ITEM=2755",
+        "graphic": 16202,
+        "key": [
+          "genout/quiz.create",
+          73
+        ],
+        "kind": "entrance",
+        "money": -1,
+        "path": "genout/wpm_831_30_20",
+        "position": [
+          831,
+          30,
+          20
+        ],
+        "source_bytes": 753,
+        "source_sha256": "adbf4b37d47fecb3f61aed05b5104736706f2b6a4efaf22b4e7eb22536a27330",
+        "target": [
+          800,
+          14,
+          26
+        ]
+      },
+      {
+        "create_sha256": "0d4571ebb48ed8d5087489a7befb18437772ad296c90fad8bf28639bb67016d1",
+        "delitem": "2756*1",
+        "floor_list": [
+          820,
+          821,
+          822,
+          823,
+          824,
+          825,
+          826,
+          827,
+          828,
+          829,
+          810
+        ],
+        "free": "LV>49&LV<70&ITEM=2756",
+        "graphic": 16202,
+        "key": [
+          "genout/quiz.create",
+          74
+        ],
+        "kind": "entrance",
+        "money": -1,
+        "path": "genout/wpm_831_28_20",
+        "position": [
+          831,
+          28,
+          20
+        ],
+        "source_bytes": 753,
+        "source_sha256": "58e915eaba9d2e0c5aed5c943e3969de0805dd01292edfbecfe305deba8a6335",
+        "target": [
+          820,
+          14,
+          26
+        ]
+      },
+      {
+        "create_sha256": "f416c60e653853b77bcb48d916c089b37e5e8e3bf9f6cc2dbbbe8ba231d76baa",
+        "delitem": "2751,2752,2754",
+        "floor_list": null,
+        "free": "LV>0",
+        "graphic": 16206,
+        "key": [
+          "genout/quiz.create",
+          75
+        ],
+        "kind": "cleanup",
+        "money": -1,
+        "path": "genout/wpm_831_32_15",
+        "position": [
+          831,
+          32,
+          15
+        ],
+        "source_bytes": 202,
+        "source_sha256": "94aa6bfe9a796b22b0921266793bef64dd08448dcf2259b0b121a000596b3402",
+        "target": [
+          811,
+          34,
+          15
+        ]
+      },
+      {
+        "create_sha256": "ce0b110aac531a36ebd4d2f716d15505c23806dabd0acc25ce3a51d7f750a82b",
+        "delitem": null,
+        "floor_list": null,
+        "free": "LV>0&ENDEV=44&NOWEV=47&ITEM=2753,LV>0&ENDEV=44&NOWEV=47&ITEM=2759",
+        "graphic": 16011,
+        "key": [
+          "genout/quiz.create",
+          77
+        ],
+        "kind": "event_held",
+        "money": -1,
+        "path": "genout/wpm_830_28_13",
+        "position": [
+          830,
+          28,
+          13
+        ],
+        "source_bytes": 278,
+        "source_sha256": "3f4d619f4193cc66e6fd90b76bded1d5da292eba53d77c9a4371abfbd6eb61b2",
+        "target": [
+          812,
+          29,
+          20
+        ]
+      },
+      {
+        "create_sha256": "97f22e20746e9ac56cfa4b5456adca2df610affa44e493bde96c5d181727ba7e",
+        "delitem": "2751,2752,2754",
+        "floor_list": null,
+        "free": "LV>0",
+        "graphic": 16009,
+        "key": [
+          "genout/quiz.create",
+          78
+        ],
+        "kind": "exit",
+        "money": -1,
+        "path": "genout/wpm_830_33_17",
+        "position": [
+          830,
+          33,
+          17
+        ],
+        "source_bytes": 195,
+        "source_sha256": "66a2671a10de906580250f699658d3554b163a3f81fa065198de64542279db4a",
+        "target": [
+          811,
+          32,
+          26
+        ]
+      },
+      {
+        "create_sha256": "97ea3ae2cf106cc9140ed611a3efe5d18c20ecf408aae3efbf6c30cb6ca8ecc9",
+        "delitem": "2757*1",
+        "floor_list": [
+          840,
+          841,
+          842,
+          843,
+          844,
+          845,
+          846,
+          847,
+          848,
+          849,
+          850
+        ],
+        "free": "LV>69&ITEM=2757",
+        "graphic": 16202,
+        "key": [
+          "genout/quiz.create",
+          134
+        ],
+        "kind": "entrance",
+        "money": -1,
+        "path": "genout/wpm_851_29_20",
+        "position": [
+          851,
+          29,
+          20
+        ],
+        "source_bytes": 749,
+        "source_sha256": "134be1c82b042cab7108d1be1893be8f082d7b8a28de8fd3e4e593054b4da6c6",
+        "target": [
+          840,
+          14,
+          26
+        ]
+      },
+      {
+        "create_sha256": "15d58e281b43957cd1580ec13700eb50643af186182b30b0bcf0001e268da668",
+        "delitem": "2751,2752,2754",
+        "floor_list": null,
+        "free": "LV>0",
+        "graphic": 16206,
+        "key": [
+          "genout/quiz.create",
+          135
+        ],
+        "kind": "cleanup",
+        "money": -1,
+        "path": "genout/wpm_851_32_15",
+        "position": [
+          851,
+          32,
+          15
+        ],
+        "source_bytes": 202,
+        "source_sha256": "3669158d6399a76bf50e2c552d832d99f4b7194ee57879f30228526678bda8df",
+        "target": [
+          851,
+          34,
+          15
+        ]
+      },
+      {
+        "create_sha256": "a9243616f1cd4860795ca244c78703e99cea8679d412e79d552fa6fac05c31f8",
+        "delitem": null,
+        "floor_list": null,
+        "free": "LV>0&ENDEV=44&NOWEV=47&ITEM=2753,LV>0&ENDEV=44&NOWEV=47&ITEM=2759",
+        "graphic": 16011,
+        "key": [
+          "genout/quiz.create",
+          137
+        ],
+        "kind": "event_held",
+        "money": -1,
+        "path": "genout/wpm_850_28_13",
+        "position": [
+          850,
+          28,
+          13
+        ],
+        "source_bytes": 278,
+        "source_sha256": "3f4d619f4193cc66e6fd90b76bded1d5da292eba53d77c9a4371abfbd6eb61b2",
+        "target": [
+          812,
+          29,
+          20
+        ]
+      },
+      {
+        "create_sha256": "442c46a33ad072423241ea5184d1d2df84f18d4cd4623a6c8bdae9dab68c3946",
+        "delitem": "2751,2752,2754",
+        "floor_list": null,
+        "free": "LV>0",
+        "graphic": 16009,
+        "key": [
+          "genout/quiz.create",
+          138
+        ],
+        "kind": "exit",
+        "money": -1,
+        "path": "genout/wpm_850_33_17",
+        "position": [
+          850,
+          33,
+          17
+        ],
+        "source_bytes": 195,
+        "source_sha256": "fff06dc0077b19b4cd0c977c95ef28eb3c362b644ef3a76d99ef6481b11a8f7f",
+        "target": [
+          851,
+          32,
+          26
+        ]
+      }
+    ],
+    "confirmation_callback_executed": false,
+    "controls": 73,
+    "counts": {
+      "cleanup": 3,
+      "entrance": 5,
+      "event_held": 3,
+      "exit": 3
+    },
+    "event_gate_executed": false,
+    "observations": [
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          12
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "below",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 29,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "lower",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "upper_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 49,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "above_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 50,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "missing",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 30,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "wrong",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ]
+            ],
+            "level": 30,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "equipment_only",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                4,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "tail",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              19
+            ],
+            "items": [
+              [
+                19,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "duplicate",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              6
+            ],
+            "items": [
+              [
+                6,
+                2755
+              ],
+              [
+                19,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2755
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "full",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2752
+              ],
+              [
+                14,
+                2752
+              ],
+              [
+                15,
+                2752
+              ],
+              [
+                16,
+                2752
+              ],
+              [
+                17,
+                2752
+              ],
+              [
+                18,
+                2752
+              ],
+              [
+                19,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "1423d6b5edfd53062a8cec5c9a63c0c22b059ad721cdbb022f12eefe10233f75",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          13
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "below",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 49,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "lower",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "upper_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 69,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "above_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 70,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "missing",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 50,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "wrong",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ]
+            ],
+            "level": 50,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "equipment_only",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                4,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "tail",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              19
+            ],
+            "items": [
+              [
+                19,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "duplicate",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              6
+            ],
+            "items": [
+              [
+                6,
+                2756
+              ],
+              [
+                19,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2756
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "full",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2752
+              ],
+              [
+                14,
+                2752
+              ],
+              [
+                15,
+                2752
+              ],
+              [
+                16,
+                2752
+              ],
+              [
+                17,
+                2752
+              ],
+              [
+                18,
+                2752
+              ],
+              [
+                19,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "52535980470856d009d9545677aa13fdc3eec8aa9c9f5d010dfa34a440abd778",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          14
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "zero",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 0,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "empty",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2751
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                13,
+                2754
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 99,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "94aa6bfe9a796b22b0921266793bef64dd08448dcf2259b0b121a000596b3402",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          17
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "zero",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 0,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "empty",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2751
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                13,
+                2754
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 99,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "1d1cd0a971c956d1934655f6b83d19c432e46c12bb2fc51e0d470b7cd940f68d",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          73
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "below",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 29,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "lower",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "upper_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 49,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "above_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2755
+              ]
+            ],
+            "level": 50,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "missing",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 30,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "wrong",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ]
+            ],
+            "level": 30,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "equipment_only",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                4,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "tail",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              19
+            ],
+            "items": [
+              [
+                19,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "duplicate",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              6
+            ],
+            "items": [
+              [
+                6,
+                2755
+              ],
+              [
+                19,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2755
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "full",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2752
+              ],
+              [
+                14,
+                2752
+              ],
+              [
+                15,
+                2752
+              ],
+              [
+                16,
+                2752
+              ],
+              [
+                17,
+                2752
+              ],
+              [
+                18,
+                2752
+              ],
+              [
+                19,
+                2755
+              ]
+            ],
+            "level": 30,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "adbf4b37d47fecb3f61aed05b5104736706f2b6a4efaf22b4e7eb22536a27330",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          74
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "below",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 49,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "lower",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "upper_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 69,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "above_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2756
+              ]
+            ],
+            "level": 70,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "missing",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 50,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "wrong",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ]
+            ],
+            "level": 50,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "equipment_only",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                4,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "tail",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              19
+            ],
+            "items": [
+              [
+                19,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "duplicate",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              6
+            ],
+            "items": [
+              [
+                6,
+                2756
+              ],
+              [
+                19,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2756
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8,
+              8
+            ],
+            "case": "full",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2752
+              ],
+              [
+                14,
+                2752
+              ],
+              [
+                15,
+                2752
+              ],
+              [
+                16,
+                2752
+              ],
+              [
+                17,
+                2752
+              ],
+              [
+                18,
+                2752
+              ],
+              [
+                19,
+                2756
+              ]
+            ],
+            "level": 50,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "58e915eaba9d2e0c5aed5c943e3969de0805dd01292edfbecfe305deba8a6335",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          75
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "zero",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 0,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "empty",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2751
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                13,
+                2754
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 99,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "94aa6bfe9a796b22b0921266793bef64dd08448dcf2259b0b121a000596b3402",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          78
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "zero",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 0,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "empty",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2751
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                13,
+                2754
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 99,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "66a2671a10de906580250f699658d3554b163a3f81fa065198de64542279db4a",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          134
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "below",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2757
+              ]
+            ],
+            "level": 69,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "lower",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2757
+              ]
+            ],
+            "level": 70,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "upper_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2757
+              ]
+            ],
+            "level": 99,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "above_control",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2757
+              ]
+            ],
+            "level": 100,
+            "result": 1,
+            "slots": [
+              5
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "missing",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 70,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "wrong",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ]
+            ],
+            "level": 70,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "equipment_only",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                4,
+                2757
+              ]
+            ],
+            "level": 70,
+            "result": 0,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "tail",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              19
+            ],
+            "items": [
+              [
+                19,
+                2757
+              ]
+            ],
+            "level": 70,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "duplicate",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              6
+            ],
+            "items": [
+              [
+                6,
+                2757
+              ],
+              [
+                19,
+                2757
+              ]
+            ],
+            "level": 70,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2757
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 70,
+            "result": 1,
+            "slots": [
+              5,
+              6
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "full",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "items": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2752
+              ],
+              [
+                14,
+                2752
+              ],
+              [
+                15,
+                2752
+              ],
+              [
+                16,
+                2752
+              ],
+              [
+                17,
+                2752
+              ],
+              [
+                18,
+                2752
+              ],
+              [
+                19,
+                2757
+              ]
+            ],
+            "level": 70,
+            "result": 1,
+            "slots": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "134be1c82b042cab7108d1be1893be8f082d7b8a28de8fd3e4e593054b4da6c6",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          135
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "zero",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 0,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "empty",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2751
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                13,
+                2754
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 99,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "3669158d6399a76bf50e2c552d832d99f4b7194ee57879f30228526678bda8df",
+        "verified": true
+      },
+      {
+        "fingerprints": {
+          "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+          "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+          "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+          "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+          "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+          "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+        },
+        "key": [
+          "genout/quiz.create",
+          138
+        ],
+        "rows": [
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "zero",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 0,
+            "result": 0,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                0
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "empty",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [],
+            "level": 1,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          },
+          {
+            "actor_reads": [
+              8
+            ],
+            "case": "mixed",
+            "fields": [
+              "free"
+            ],
+            "item_reads": [],
+            "items": [
+              [
+                5,
+                2751
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                13,
+                2754
+              ],
+              [
+                19,
+                2751
+              ]
+            ],
+            "level": 99,
+            "result": 1,
+            "slots": [],
+            "status": "returned",
+            "visited": [
+              "_NPC_ActionPassCheck",
+              "_NPC_ActionBigSmallCheck",
+              "_NPC_ActionFreeIfCheck"
+            ],
+            "work": [
+              [
+                29,
+                96,
+                1
+              ]
+            ]
+          }
+        ],
+        "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+        "source_sha256": "fff06dc0077b19b4cd0c977c95ef28eb3c362b644ef3a76d99ef6481b11a8f7f",
+        "verified": true
+      }
+    ],
+    "original_free_selector_executed": true,
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "synthetic_actor": true,
+    "synthetic_inventory": true,
+    "verified": true
+  }
+}

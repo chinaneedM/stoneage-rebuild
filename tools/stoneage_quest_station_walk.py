@@ -499,7 +499,7 @@ def _station_check(app, facade, pack, workspace, npc):
                 "private_text_exported")),"original corridor FREE selector acceptance incomplete")
     from tools import stoneage_quest_quiz_issuer_world
     issuer_world=stoneage_quest_quiz_issuer_world.verify(
-        app,facade,pack,workspace,Path(npc).resolve().parent.parent,outside_tickets)
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,outside_tickets,corridor_gates)
     print(json.dumps({"quiz_issuer_world_transactions":issuer_world},sort_keys=True),flush=True)
     require(issuer_world["verified"] and issuer_world["controls"]==102
             and issuer_world["temporary_save_readbacks"]==30

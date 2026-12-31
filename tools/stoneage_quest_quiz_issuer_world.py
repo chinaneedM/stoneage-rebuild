@@ -230,7 +230,33 @@ def numeric_bag(state):
     return [[k.value+5,v.template_id.value] for k,v in sorted(state.player_state.inventory.items())]
 
 
-def verify(app,facade,pack,workspace,root,issuer_receipt):
+FREE_ARCHIVE="STONEAGE-QUEST-QUIZ-CORRIDOR-FREE-20261231.json"
+FREE_BLOB="0cce3a956dc884dc1567b38b6365340d21e7407a"
+
+
+def accepted_free():
+    from tools.stoneage_quest_exchange_sites import _load
+    r=_load(FREE_ARCHIVE,FREE_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and r["checks_passed"]==7
+            and o["verified"] and o["controls"]==73
+            and o["counts"]==dict(cleanup=3,entrance=5,event_held=3,exit=3)
+            and len(o["configurations"])==14 and len(o["observations"])==11
+            and all(x["verified"] for x in o["observations"])
+            and sum(len(x["rows"]) for x in o["observations"])==73
+            and sum(y["result"]==1 for x in o["observations"] for y in x["rows"])==43
+            and not any(o[k] for k in ("confirmation_callback_executed",
+                "actual_ticket_consumed","actual_transfer_executed","actual_currency_debited",
+                "event_gate_executed","production_handler_enabled","player_save_modified",
+                "private_text_exported")),"different accepted FREE receipt")
+    by={tuple(c["key"]):c for c in o["configurations"]}
+    require(all(corridor.verify_cases(by[tuple(x["key"])],x["rows"]) for x in o["observations"]),
+            "different accepted selector controls")
+    return o
+
+
+def verify(app,facade,pack,workspace,root,issuer_receipt,free_receipt):
+    require(free_receipt==accepted_free(),"different accepted FREE replay")
     """102 real isolated source-bound controls; no production desk attached."""
     from unittest.mock import patch
     from tools import stoneage_quest_exchange_joint_smoke as joint
