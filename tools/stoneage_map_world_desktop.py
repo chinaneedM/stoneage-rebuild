@@ -625,6 +625,7 @@ class MapWorldDesktop:
             self.paid_return_button.pack_forget()
 
     def _paid_return_dialogue(self,*,npc_key=None):
+        if self._quiz_guard():return
         if not self.ready or self.session is None or self.frame_receipt is None:return
         rows=self._paid_return_sites()
         if len(rows)!=1:return
@@ -674,6 +675,7 @@ class MapWorldDesktop:
             self.priority_button.pack_forget()
 
     def _priority_dialogue(self):
+        if self._quiz_guard():return
         if not self.ready or self.session is None or self.frame_receipt is None:return
         rows=self._priority_interactions()
         if len(rows)!=1:return
@@ -783,6 +785,7 @@ class MapWorldDesktop:
             self.shop_panel = self.shop_table = self.shop_detail_button = self.shop_buy_button = self.shop_balance = self.shop_sale_quote_button = None
 
     def _open_shop(self, _event=None):
+        if self._quiz_guard():return
         self._hide_shop()
         if (not self.ready or self.shop is None or self.session is None
                 or self.frame_receipt is None or not self.canvas.find_withtag("shop_counter")):
@@ -857,6 +860,7 @@ class MapWorldDesktop:
         return f"石币 {stone_amount(self.session)}    背包 {len(self.session.player_state.inventory)}/15 格"
 
     def _buy_shop_item(self):
+        if self._quiz_guard():return
         if protect_handover(self):return
         if (not self.ready or self.shop is None or self.session is None
                 or self.shop_table is None or self.frame_receipt is None):
@@ -943,8 +947,25 @@ class MapWorldDesktop:
             return
         show_enemy(self.root,row)
 
+    def _quiz_guard(self):
+        # Unbound map/NPC modes must not import private quiz research
+        # modules (or require their optional archive dependencies).
+        pack=getattr(self,"npc_visuals",None)
+        if getattr(pack,"quest_quiz_desktop",None) is None:
+            return False
+        from tools.stoneage_quest_quiz_desktop import guard
+        return guard(self)
+
+    def _visit_quiz(self,key):
+        pack=getattr(self,"npc_visuals",None)
+        if getattr(pack,"quest_quiz_desktop",None) is None:
+            return False
+        from tools.stoneage_quest_quiz_desktop import visit
+        return visit(self,key)
+
     def _open_original_service(self,key):
         if not self.ready or self.session is None or self.npc_visuals is None:return
+        if self._visit_quiz(key) or self._quiz_guard():return
         from tools.stoneage_character_npc_text_reference import can_read
         from tools.stoneage_character_npc_service_reference import show_service
         row=self.npc_visuals.services.get(key)
@@ -955,6 +976,7 @@ class MapWorldDesktop:
         show_service(self.root,row,recover_mp=lambda:self._recover_original_mp(key),register_point=lambda:self._register_original_point(key),learn_skill=lambda:self._learn_original_skill(key),sell_pet=lambda:self._sell_original_pet(key),board_pet=lambda:self._board_original_pet(key))
 
     def _board_original_pet(self,key):
+        if self._quiz_guard():return
         from tools.stoneage_character_npc_pet_boarding import (
             policy_options,boarding_choices,deposit,retrieve,CONFIG_LITERAL,fee,
         )
@@ -1002,6 +1024,7 @@ class MapWorldDesktop:
         self.status.set(self._position_label()+" | 宠物寄存／领回完成（尚未存档）");self.canvas.focus_set()
 
     def _sell_original_pet(self,key):
+        if self._quiz_guard():return
         from tools.stoneage_character_npc_pet_sale import quote,sell
         from tools.stoneage_character_npc_text_reference import can_read
         def live():
@@ -1030,6 +1053,7 @@ class MapWorldDesktop:
         self.status.set(self._position_label()+" | 已出售宠物（尚未存档）");self.canvas.focus_set()
 
     def _learn_original_skill(self,key):
+        if self._quiz_guard():return
         from tools.stoneage_character_npc_petskill_learning import quote,learn
         from tools.stoneage_character_npc_text_reference import can_read
         def live():
@@ -1060,6 +1084,7 @@ class MapWorldDesktop:
         self.status.set(self._position_label()+" | 技能学习完成（尚未存档）");self.canvas.focus_set()
 
     def _register_original_point(self,key):
+        if self._quiz_guard():return
         from tools.stoneage_character_npc_recordpoint_runtime import record_quote,register
         from tools.stoneage_character_npc_text_reference import can_read
         def live():
@@ -1088,6 +1113,7 @@ class MapWorldDesktop:
         self.canvas.focus_set()
 
     def _recover_original_mp(self,key):
+        if self._quiz_guard():return
         from tools.stoneage_character_npc_recovery_runtime import quote_mp,recover_mp
         from tools.stoneage_character_npc_text_reference import can_read
         def current_row():
@@ -1132,6 +1158,7 @@ class MapWorldDesktop:
             self._refresh_details_art()
 
     def _open_original_warp(self,key):
+        if self._quiz_guard():return
         if not self.ready or self.session is None or self.npc_visuals is None:return
         from tools.stoneage_quest_seventeen_runtime import visit_gate
         try:
@@ -1271,6 +1298,7 @@ class MapWorldDesktop:
         return True
 
     def _open_original_exchange(self,key):
+        if self._quiz_guard():return
         if not self.ready or self.session is None or self.npc_visuals is None:return
         from tools.stoneage_character_npc_text_reference import can_read
         from tools.stoneage_character_npc_exchange_reference import show_exchange
@@ -1382,6 +1410,7 @@ class MapWorldDesktop:
         show_exchange(self.root,row)
 
     def _open_original_shop(self,key):
+        if self._quiz_guard():return
         if not self.ready or self.session is None or self.npc_visuals is None:return
         from tools.stoneage_character_npc_text_reference import can_read
         from tools.stoneage_character_npc_shop_reference import show_stock
@@ -1393,6 +1422,7 @@ class MapWorldDesktop:
         show_stock(self.root,row,buy=lambda:self._buy_original_item(key),sell=lambda:self._sell_original_item(key))
 
     def _sell_original_item(self,key):
+        if self._quiz_guard():return
         from tools.stoneage_character_npc_sale_runtime import sale_quotes,sale_quote,sell
         from tools.stoneage_character_npc_text_reference import can_read
         def live():
@@ -1426,6 +1456,7 @@ class MapWorldDesktop:
         self.canvas.focus_set()
 
     def _buy_original_item(self,key):
+        if self._quiz_guard():return
         if protect_handover(self):return
         from tools.stoneage_character_npc_purchase_runtime import quote,purchase
         from tools.stoneage_character_npc_text_reference import can_read
@@ -1460,6 +1491,7 @@ class MapWorldDesktop:
         self.canvas.focus_set()
 
     def _open_quest_courier_reference(self,key):
+        if self._quiz_guard():return
         if not self.ready or self.session is None or self.npc_visuals is None:return
         from tools.stoneage_quest_courier_reference import eligible,reference_text
         row=eligible(self.npc_visuals,key,self.session.player_position,self.npc_visible_keys)
@@ -1624,6 +1656,7 @@ class MapWorldDesktop:
         self._open(legacy=True)
 
     def _open(self, *, start=False, legacy=False):
+        if self._quiz_guard():return
         if getattr(self, "_switching", False) or getattr(self, "_saving", False):
             return
         self._switching = True
@@ -1697,6 +1730,7 @@ class MapWorldDesktop:
         self.canvas.focus_set()
 
     def save(self):
+        if self._quiz_guard():return
         # A modal Tk question runs a nested event loop. Its answer belongs
         # only to this session, intended snapshot and on-disk revision.
         if (not self.ready or self.session is None or getattr(self, "_saving", False)
@@ -1735,6 +1769,7 @@ class MapWorldDesktop:
             self._saving = False
 
     def move(self,key):
+        if self._quiz_guard():return
         if not self.ready or self.session is None or key not in DIRECTIONS:return
         previous=self.session
         p=previous.player_position
@@ -1762,6 +1797,7 @@ class MapWorldDesktop:
             self.status.set(self._position_label()+" | 移动未完成："+str(exc))
 
     def close(self):
+        if self._quiz_guard():return
         if self._confirm_discard():
             self._stop_npc_animation()
             self.viewport.close()
