@@ -9,6 +9,63 @@ from unittest.mock import patch
 from tools import stoneage_quest_portable_metadata as meta
 
 
+class QuizPortableMetadata(unittest.TestCase):
+    def test_compact_exact_pins_and_isolated_saves(self):
+        from tools import stoneage_quest_quiz_portable as q
+        r=q.source_preflight()
+        self.assertEqual(r,dict(metadata_files=2,metadata_bytes=115399,
+            configurations=22,loaded_rows=149,items=4,targets=36,
+            private_resources_loaded=False,gameplay_verified=False))
+        self.assertTrue(q.isolated_save_selftest())
+        with TemporaryDirectory() as folder:
+            with self.assertRaises((ValueError,OSError)):
+                q.metadata_manifest(folder)
+
+    def test_quiz_only_metadata_fresh_process(self):
+        from tools import stoneage_quest_quiz_portable as q
+        script="""import os,sys,json
+from pathlib import Path
+from tools import stoneage_quest_quiz_portable as q
+root=(q.ROOT/q.REC).resolve()
+allowed={(q.ROOT/name).resolve() for name in q.PINS}
+def audit(event,args):
+    if event=='open' and isinstance(args[0],(str,bytes)):
+        p=Path(os.fsdecode(args[0])).resolve()
+        if p.is_relative_to(root) and p not in allowed:
+            raise ValueError('unlisted quiz evidence')
+sys.addaudithook(audit)
+print(json.dumps(q.source_preflight(),sort_keys=True))
+"""
+        data=json.loads(subprocess.check_output([sys.executable,"-c",script],cwd=q.ROOT,text=True))
+        self.assertEqual(data,q.source_preflight())
+
+    def test_explicit_candidate_entry_and_install_never_accept_extra_flags(self):
+        from tools import stoneage_quest_quiz_portable as q
+        from tools import stoneage_map_world_portable_entry as e
+        root=Path("fixture folder")
+        args=["--bundle",str(root),"--quest-exchange-runtime","--quiz-question","private question"]
+        with (patch.object(e,"default_bundle",return_value=root),
+              patch.object(q,"owner_start_args",return_value=args) as fixed,
+              patch.object(q.owner,"install_question",return_value=dict(verified=True)) as install,
+              patch.object(e,"launch",return_value=0) as launch):
+            for flag in ("--start-quest-quiz-candidate","--install-quiz-questions"):
+                for extra in ("--saves","--bundle","--help"):
+                    with patch.object(sys,"argv",["exe",flag,extra]),self.assertRaises(ValueError):
+                        e.main()
+            fixed.assert_not_called();install.assert_not_called();launch.assert_not_called()
+            with patch.object(sys,"argv",["exe","--start-quest-quiz-candidate"]):
+                self.assertEqual(e.main(),0)
+                self.assertEqual(sys.argv,["exe",*args])
+            fixed.assert_called_once_with(root);launch.assert_called_once_with()
+            with patch.object(sys,"argv",["exe","--install-quiz-questions"]):
+                self.assertEqual(e.main(),0)
+            install.assert_called_once_with(root)
+        with patch.object(q,"frozen_selftest") as check:
+            with patch.object(sys,"argv",["exe","--quiz-metadata-selftest","receipt file.json"]):
+                self.assertEqual(e.main(),0)
+            check.assert_called_once_with("receipt file.json")
+
+
 class QuestPortableMetadata(unittest.TestCase):
     def test_exact_package_metadata(self):
         rows=meta.metadata_manifest()

@@ -178,3 +178,11 @@
 ## 桌面候选首次全适用回归：默认入口依赖隔离
 
 候选 `f9908352d37ebdf670c82f52d1bdadccc9d9377a`，树 `96d01c52e6790505639eabce2dec1896ef02bb1d`，实际地图原四出生/移动/武器店[回归](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52927192632/job/163861025455) 的Tk武器店点击失败：普通模式执行新增guard前导入答题研究模块，间接要求本模式未安装的rarfile；日志明确 `ModuleNotFoundError: No module named 'rarfile'`。不安装不必要依赖、不改冻结武器店或放宽原测试。修订为桌面轻量 `_quiz_guard` / `_visit_quiz`，未显式绑定时直接返回，不加载任何答题模块；19个冲突操作沿用该门禁。新增阻断答题导入的回归单测；全部适用检查须重新通过。
+
+## 桌面答题窗口与旧入口兼容验收通过
+
+[#1546](https://github.com/chinaneedM/stoneage-rebuild/pull/1546) 修订候选 `9853b190308580335c3c81cd2745bd0ee70aac98`、预览 `95591c8484323a9ee9002960bcfb616b10aaf780` 的[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52927915833/job/163863368263) 全17项成功，合入 `e2c3e8eed9804341f7b4cabdcb409f3cdd5951bb`，树 `8670ec33ff7b00ee0117d2768b5f529bfb4849ea` 一致。6组真实Tk窗口、6次答题及5次临时R2读回，精确复现首版答题通过记录；四出生、武器店及冻结NPC全部回归通过。[数值成功收据](../../research/recovered/STONEAGE-QUEST-QUIZ-DESKTOP-DIALOGS-20261231.json) blob `cff9872b0e1cf822e62c357fea230072ae339da6`。最终像素渲染仍是实际视野替身，未绑定正式启动或用户自然获票。
+
+## 显式便携答题启动候选
+
+仅额外携带两份已固定数值索引（共115399字节），无需打包原题文或全部研究收据。候选支持独立 `--install-quiz-questions` 和 `--start-quest-quiz-candidate` 参数，必须使用完整联合NPC及已有私有来源，启动选择独立 `quest-quiz-reference-1067-r1` 存档目录；既有默认、地图、NPC、送信及组合任务入口均保持。正式运行用现代随机源，不声称复现原随机概率。联合测试通过真实紧凑加载器绑定原22处并重放先前Tk结果；另用合格RAR与真实7z在临时布局提取题库、重复安装及拒绝篡改。冻结Windows本轮仅测试数值元数据和隔离路径，未执行Windows私人游戏或用户机器安装；不增加正式快捷启动脚本、不触发既有交付分支、不发布软件。待真实私人Windows及像素验收后另行交付。

@@ -6,6 +6,7 @@ on:
       - '.github/workflows/map-world-portable-windows.yml'
       - 'tools/stoneage_map_world_portable_*.py'
       - 'tools/stoneage_quest_portable_metadata.py'
+      - 'tools/stoneage_quest_quiz_portable.py'
       - 'tools/stoneage_quest_exchange_empty_tickets.py'
       - 'tools/stoneage_quest_exchange_guide.py'
       - 'tools/stoneage_quest_ticket_walk.py'
@@ -131,6 +132,16 @@ jobs:
           Get-Content $receipt
           if (-not (Test-Path "dist/StoneAgeMap/StartQuestCombined.cmd")) { exit 1 }
           Copy-Item $receipt "dist/StoneAgeMap/quest-metadata-frozen-receipt.json"
+      - name: Verify frozen quiz compact metadata and isolated candidate layout
+        shell: pwsh
+        run: |
+          $receipt=Join-Path $env:RUNNER_TEMP "quiz-metadata-frozen-receipt.json"
+          $exe=(Resolve-Path "dist/StoneAgeMap/StoneAgeMap.exe").Path
+          $process=Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList "--quiz-metadata-selftest", ('"'+$receipt+'"') -PassThru -Wait
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(metadata_files=2,metadata_bytes=115399,configurations=22,loaded_rows=149,items=4,targets=36,private_resources_loaded=False,gameplay_verified=False,frozen=True,quiz_save_isolated=True,owner_install_verified=False,actual_windows_private_gameplay=False)" $receipt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content $receipt
       - name: Actual frozen Windows Tk, Pillow, metadata and layout selftest
         shell: pwsh
         run: |

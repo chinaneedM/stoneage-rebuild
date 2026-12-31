@@ -65,6 +65,11 @@ def quest_exchange_saves():
     return default_saves().with_name("quest-combined-reference-1067-r1")
 
 
+def quiz_saves():
+    # Explicit isolated candidate: never reuse an earlier map/quest save key.
+    return default_saves().with_name("quest-quiz-reference-1067-r1")
+
+
 def full_reference_requested(a):
     return any(getattr(a,k,None) is not None for k in ("npc_raw8_client","npc_raw8_spr_index","npc_raw8_spr"))
 
@@ -92,6 +97,12 @@ def resolve_expansion_arguments(a,bundle):
 def configure_expansion(a):
     selected=bool(getattr(a,"expansion_1067",False))
     exchange=bool(getattr(a,"quest_exchange_runtime",False))
+    question=getattr(a,"quiz_question",None)
+    quiz=question is not None
+    if quiz and not (selected and exchange and getattr(a,"npc_fixed_reference",False)
+                     and getattr(a,"npc_live_reference",False) and full_reference_requested(a)
+                     and Path(question).is_file()):
+        raise ValueError("答题候选需要完整独立任务及原始题库")
     if exchange and not (selected and getattr(a,"quest_runtime",False)):
         raise ValueError("交换候选须同时启用1067隔离及任务运行模式")
     resources=tuple(getattr(a,k,None) for k in ("expansion_carrier","expansion_first","expansion_residual"))
@@ -107,8 +118,8 @@ def configure_expansion(a):
         quest=bool(getattr(a,"quest_runtime",False))
         if quest and not (fixed and getattr(a,"quest_reference",None) is not None):
             raise ValueError("任务运行模式须使用独立NPC模式及精确任务源索引")
-        selected_path=quest_exchange_saves() if exchange else quest_courier_saves() if quest else full_npc_saves() if full else fixed_npc_saves() if fixed else expansion_saves()
-        others=(default_saves(),expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves(),quest_exchange_saves())
+        selected_path=quiz_saves() if quiz else quest_exchange_saves() if exchange else quest_courier_saves() if quest else full_npc_saves() if full else fixed_npc_saves() if fixed else expansion_saves()
+        others=(default_saves(),expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves(),quest_exchange_saves(),quiz_saves())
         a.saves=selected_path
         if any(overlapping_paths(a.saves,p) for p in others if p!=selected_path):
             raise ValueError("隔离存档目录与正式目录重叠")
@@ -119,7 +130,7 @@ def configure_expansion(a):
         a.saves=a.saves or default_saves()
         if getattr(a,"quest_runtime",False):
             raise ValueError("任务运行模式只允许1067隔离入口")
-        if any(overlapping_paths(a.saves,p) for p in (expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves(),quest_exchange_saves())):
+        if any(overlapping_paths(a.saves,p) for p in (expansion_saves(),fixed_npc_saves(),full_npc_saves(),quest_courier_saves(),quest_exchange_saves(),quiz_saves())):
             raise ValueError("正式存档目录与隔离目录重叠")
         if a.priority_ingress is None:a.priority_ingress=True
     return selected
@@ -288,6 +299,7 @@ def main():
     p.add_argument("--quest-reference",type=Path,help="opt-in exact courier source index; read-only unless explicit quest runtime")
     p.add_argument("--quest-runtime",action="store_true",help="opt-in isolated modern courier transaction; no original callback, no EXP grant")
     p.add_argument("--quest-exchange-runtime",action="store_true",help="explicit isolated combined quest candidate; exact archived unit-bag exchanges only")
+    p.add_argument("--quiz-question",type=Path,help="explicit isolated quiz candidate; exact owner-local question table")
     p.add_argument("--npc-shop-itemset",type=Path,help="exact private original configured itemset.txt")
     p.add_argument("--npc-shop-catalogue",type=Path,help="exact accepted derived activity catalogue JSON")
     p.add_argument("--npc-enemy-data",type=Path,help="private directory containing four exact original enemy tables")
@@ -394,11 +406,14 @@ def main():
                     if coverage["bound_cases"]==55 and coverage["bound_sites"]==12:
                         from tools.stoneage_quest_first_counter import attach_counter
                         shop=attach_counter(shop,npc_visuals,a.npc_shop_itemset)
+        if a.quiz_question is not None:
+            from tools.stoneage_quest_quiz_portable import bind as bind_quiz
+            bind_quiz(facade,npc_visuals,a.setup,a.npc_dir,a.npc_shop_itemset,a.quiz_question)
         app=MapWorldDesktop(root,facade,viewport,classic_ui=a.classic_ui,
                             npc_references=npc_references,npc_preview=a.npc_preview,shop=shop,
                             paid_return=paid,allow_legacy=not isolated,npc_visuals=npc_visuals)
         if isolated:
-            root.title("石器时代 · 1067地图隔离候选 R2"+(" · 任务交换隔离候选" if a.quest_exchange_runtime else " · 新人委托单机参考" if a.quest_runtime else " · 完整NPC参考" if raw8_assets is not None else " · NPC独立占位" if a.npc_fixed_reference else " · NPC原图参考" if npc_visuals is not None else ""))
+            root.title("石器时代 · 1067地图隔离候选 R2"+(" · 答题隔离候选" if a.quiz_question is not None else " · 任务交换隔离候选" if a.quest_exchange_runtime else " · 新人委托单机参考" if a.quest_runtime else " · 完整NPC参考" if raw8_assets is not None else " · NPC独立占位" if a.npc_fixed_reference else " · NPC原图参考" if npc_visuals is not None else ""))
             app.legacy_button.configure(state="disabled")
         root.deiconify()
         root.mainloop()

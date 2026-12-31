@@ -7,6 +7,7 @@ on:
       - 'tools/stoneage_quest_first_counter*.py'
       - 'tools/stoneage_quest_exchange_empty_tickets.py'
       - 'tools/stoneage_quest_station_*.py'
+      - 'tools/stoneage_quest_quiz_*.py'
       - 'tests/test_stoneage_quest_exchange_confirmation.py'
       - 'tools/stoneage_quest_regional_shop_*.py'
       - 'tests/test_stoneage_quest_regional_shop_*.py'
@@ -65,7 +66,7 @@ jobs:
           python -m unittest tests.test_stoneage_quest_exchange_station_routes tests.test_stoneage_quest_station_access tests.test_stoneage_quest_station_walk tests.test_stoneage_quest_exchange_supply_check
           python -m unittest tests.test_stoneage_quest_exchange_confirmation tests.test_stoneage_quest_ticket_handoff_walk tests.test_stoneage_quest_regional_shop_walk tests.test_stoneage_quest_regional_shop_controls
           python -m tools.stoneage_quest_exchange_supply_check
-      - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk
+      - run: sudo apt-get update && sudo apt-get install -y unar msitools xvfb xauth python3-tk p7zip-full
       - name: Recover verified preservation bundle
         run: |
           set -euo pipefail
@@ -151,6 +152,14 @@ jobs:
           T="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/itemset.txt' -print -quit)"
           test -n "$T"
           xvfb-run -a python -m tools.stoneage_quest_station_walk --bundle /tmp/sa25/bundle.rar --client "$D" --npc "$N" --server "$S" --setup "$C" --mapset "$M" --adrn "$A" --pack "$RUNNER_TEMP/npc-private-visuals.zip" --activity "$RUNNER_TEMP/npc-activity-accepted/npc-activity-catalogue.json" --itemset "$T" --data "$(dirname "$N")" --receipt "$RUNNER_TEMP/quest-exchange-private-receipt.json"
+      - name: Verify actual private quiz question installation without owner saves
+        run: |
+          set -euo pipefail
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          T="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/itemset.txt' -print -quit)"
+          test -n "$N"; test -n "$C"; test -n "$T"
+          python -m tools.stoneage_quest_quiz_portable --carrier /tmp/sa25/bundle.rar --npc "$N" --setup "$C" --itemset "$T"
       - name: Recheck the numeric-only receipt before publishing
         run: |
           python - <<'PY'
