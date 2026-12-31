@@ -477,6 +477,17 @@ def _station_check(app, facade, pack, workspace, npc):
                 "actual_random_draw","actual_action","natural_ticket_obtained","natural_route_verified",
                 "production_handler_enabled","map_modified","registry_modified","player_save_modified",
                 "private_text_exported")),"modern Janken world transaction incomplete")
+    from tools import stoneage_quest_quiz_admission_ticket
+    outside_tickets=stoneage_quest_quiz_admission_ticket.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"quiz_external_ticket_callbacks":outside_tickets},sort_keys=True),flush=True)
+    require(outside_tickets["verified"] and len(outside_tickets["rows"])==51
+            and not outside_tickets["mismatches"]
+            and len(outside_tickets["scope"]["owners"])==4
+            and len(outside_tickets["scope"]["sections"])==7
+            and len(outside_tickets["scope"]["items"])==3
+            and not any(outside_tickets[k] for k in ("actual_ticket_issued","actual_currency_debited",
+                 "actual_network","actual_warp","production_handler_enabled","player_save_modified",
+                 "private_text_exported")),"original outside ticket callback acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

@@ -1092,6 +1092,31 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_quiz_external_ticket_source_order_and_51_controls(self):
+        from tools import stoneage_quest_quiz_admission_ticket as q
+        self.assertEqual([q.branch(q.A,i) for i in (0,1,29,30,49,50,69,70,99)],
+            [(-1,None,0),(3,None,0),(3,None,0),(2,2755,600),(2,2755,980),
+             (1,2756,2000),(1,2756,2760),(0,None,0),(0,None,0)])
+        self.assertEqual([q.branch(q.B,i) for i in (0,29,30,69,70,99)],
+            [(-1,None,0),(2,None,0),(1,None,0),(1,None,0),(0,2757,2800),(0,2757,3960)])
+        controls=list(q.cases())
+        self.assertEqual(len(controls),51)
+        self.assertEqual(len({(c.path,c.label) for c in controls}),51)
+        self.assertEqual(sum(c.fault is not None for c in controls),6)
+        self.assertEqual(sum(c.drift_at is not None for c in controls),6)
+        self.assertEqual(sum(c.decline for c in controls),3)
+        raw=(b"TYPE:MESSAGE\nEVENT:LV>69\nEventEnd\n"
+             b"TYPE:ACCEPT\nEVENT:LV>49\nDelStone:LV*40\nGetItem:2756\nEventEnd\n"
+             b"TYPE:ACCEPT\nEVENT:LV>29\nDelStone:LV*20\nGetItem:2755\nEventEnd\n"
+             b"TYPE:MESSAGE\nEVENT:LV>0\nEventEnd\n")
+        self.assertEqual([x["item"] for x in q.source_sections(raw,q.A)],[None,2756,2755,None])
+        for bad in (raw.replace(b"LV*20",b"LV*40"),
+                    raw.replace(b"GetItem:2755",b"GetItem:2752"),
+                    raw.replace(b"GetItem:2755",b"GetItem:2755\nDelItem:2751")):
+            with self.assertRaises(ValueError):q.source_sections(bad,q.A)
+        self.assertFalse(q.verify([]))
+        self.assertFalse(q.verify_row(controls[0],dict(phases=[],terminated=False,partial={})))
+
     def test_janken_modern_ticket_debit_and_one_use_hand_tokens(self):
         from tools import stoneage_quest_janken_world as j
         from dataclasses import replace
