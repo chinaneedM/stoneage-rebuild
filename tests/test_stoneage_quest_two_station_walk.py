@@ -1092,6 +1092,57 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_janken_modern_ticket_debit_and_one_use_hand_tokens(self):
+        from tools import stoneage_quest_janken_world as j
+        from dataclasses import replace
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        self.assertEqual(len(j.accepted()["rounds"]),81)
+        p=j.MapPosition(802,29,19)
+        source=dict(key=("fixture.create",0),position=p,source_sha256="fixture",
+                    create_sha256="fixture",graphic=100120,warps=((802,29,15),(801,27,21)))
+        sites={f:dict(source,position=j.MapPosition(f,29,19)) for f in j.native.FLOORS}
+        row=dict(key=source["key"],role="npcgen_janken",floor=802,x=29,y=19,graphic=100120)
+        service=dict(row,role="Janken",template_readonly=True,argument_status="EXACT_FILE",
+                     parse_status="CP950_STRICT",record_disposition="additive_readonly_held")
+        self.assertTrue(j.visual_service_identity(row,service,source))
+        self.assertFalse(j.visual_service_identity(dict(row,role="npcgen_quiz"),service,source))
+        self.assertFalse(j.visual_service_identity(row,dict(service,role="Quiz"),source))
+        view=dict(name="fixture",image_alias=24314,raw_type=16,raw_level=0,source_row_sha256=j.ITEM_SHA)
+        other=dict(view,source_row_sha256="fixture-other")
+        a=j.Controller(SimpleNamespace(),SimpleNamespace(),sites,view)
+        stand=j.MapPosition(802,29,20)
+        start=j.fixture(stand,view,other)
+        empty=j.fixture(stand,view,other,tickets=False)
+        key=source["key"]
+        original=j.encode_local_runtime_session(start)
+        with patch.object(a,"_contact",return_value=True):
+            self.assertIsNone(a.open(key,empty,{key}))
+            q=a.open(key,start,{key})
+            self.assertEqual(q.slot,1)
+            self.assertEqual(a.confirm(key,start,{key},q,False),(start,"cancelled"))
+            q=a.open(key,start,{key})
+            self.assertEqual(a.confirm(key,replace(start),{key},q,True),(replace(start),"stale_or_held"))
+            admitted,token=a.confirm(key,start,{key},a.open(key,start,{key}),True)
+            self.assertIsInstance(token,j.Hand)
+            self.assertFalse(a.save_allowed())
+            self.assertNotIn(j.InventorySlot(1),admitted.player_state.inventory)
+            self.assertIn(j.InventorySlot(13),admitted.player_state.inventory)
+            with self.assertRaises(ValueError):
+                a.play(key,admitted,{key},token,4,lambda:0)
+            with self.assertRaises(ValueError):
+                a.play(key,admitted,{key},token,3,lambda:-1)
+            same,tie=a.play(key,admitted,{key},token,3,lambda:0)
+            self.assertIs(same,admitted)
+            self.assertEqual(tie.ties,1)
+            self.assertEqual(a.play(key,admitted,{key},token,3,lambda:1),(admitted,"stale"))
+            same,finish=a.play(key,admitted,{key},tie,3,lambda:1)
+            self.assertIs(same,admitted)
+            self.assertEqual((finish.verdict,finish.target,finish.action),("win",(802,29,15),13))
+            self.assertEqual(a.cancel(key,admitted,finish),(admitted,"stale"))
+            self.assertEqual(j.encode_local_runtime_session(start),original)
+        self.assertFalse(a.save_allowed())
+
     def test_janken_public_callback_gates_and_tie_replay_controls(self):
         from tools import stoneage_quest_janken_callbacks as j
         accepted=j.accepted()
