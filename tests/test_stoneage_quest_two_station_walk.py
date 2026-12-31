@@ -1047,6 +1047,50 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_quiz_owner_local_question_install_is_exact_nonoverwriting(self):
+        from tools import stoneage_quest_quiz_owner_inputs as q
+        from tools import stoneage_map_world_portable_npc as extraction
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        from hashlib import sha256
+        self.assertEqual(len(q.manifest()["sites"]),22)
+        data=b"synthetic input fixture only"
+        pin=(len(data),sha256(data).hexdigest())
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            old=root/"untouched.save"
+            old.write_bytes(b"preserved")
+            carrier=root/"fixture.rar";carrier.write_bytes(b"carrier fixture")
+            seven=root/"extractor";seven.write_bytes(b"extractor fixture")
+            def extract(seven_arg,carrier_arg,rows,suffix,expected,target):
+                self.assertEqual((seven_arg,carrier_arg,suffix,expected),
+                                 (seven,carrier,"/gmsv/data/question.txt",pin))
+                target.write_bytes(data)
+            with patch.object(extraction,"archive_members",return_value=[("fixture",len(data))]) as members, \\
+                 patch.object(extraction,"extract_exact",side_effect=extract) as stream:
+                self.assertTrue(q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt"))
+                self.assertFalse(q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt"))
+                self.assertEqual(members.call_count,1)
+                self.assertEqual(stream.call_count,1)
+                target=q.validate_question_dir(root/q.DIRECTORY,pin)
+                self.assertEqual(target.read_bytes(),data)
+                target.write_bytes(b"tampered")
+                with self.assertRaises(ValueError):
+                    q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt")
+                self.assertEqual(target.read_bytes(),b"tampered")
+                self.assertEqual(stream.call_count,1)
+                self.assertEqual(old.read_bytes(),b"preserved")
+                self.assertFalse((root/".quiz-install-lock").exists())
+            target.unlink()
+            (root/q.DIRECTORY).rmdir()
+            with patch.object(extraction,"archive_members",return_value=[]), \\
+                 patch.object(extraction,"extract_exact",side_effect=ValueError("missing member")):
+                with self.assertRaises(ValueError):
+                    q._install_one(root,carrier,seven,pin,"gmsv/data/question.txt")
+            self.assertFalse((root/q.DIRECTORY).exists())
+            self.assertFalse((root/".quiz-install-lock").exists())
+
     def test_quiz_world_settlement_holds_changed_landing_atomically(self):
         from tools import stoneage_quest_quiz_world_transaction as q
         from types import SimpleNamespace
