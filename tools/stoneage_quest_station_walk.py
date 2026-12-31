@@ -458,6 +458,14 @@ def _station_check(app, facade, pack, workspace, npc):
                  "actual_warp","actual_random_draw","actual_network","production_handler_enabled",
                  "save_modified","private_text_exported")),
             "original Janken helper acceptance incomplete")
+    from tools import stoneage_quest_janken_callbacks
+    janken_callbacks=stoneage_quest_janken_callbacks.private_check(Path(npc).resolve().parent.parent,janken)
+    print(json.dumps({"janken_original_callbacks":janken_callbacks},sort_keys=True),flush=True)
+    require(janken_callbacks["verified"] and janken_callbacks["original_public_callbacks_executed"]
+            and len(janken_callbacks["admissions"])==108 and len(janken_callbacks["rounds"])==81
+            and not any(janken_callbacks[k] for k in ("actual_ticket_consumed","actual_random_draw",
+                  "actual_network","actual_warp","production_handler_enabled","save_modified","private_text_exported")),
+            "original Janken admission and continued hand callbacks incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
