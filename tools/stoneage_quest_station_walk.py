@@ -437,6 +437,15 @@ def _station_check(app, facade, pack, workspace, npc):
         ("production_handler_enabled","natural_route_verified","natural_ticket_obtained",
          "player_save_modified","registry_modified","map_modified","question_text_exported")),
         "source-bound quiz world transaction incomplete")
+    from tools import stoneage_quest_quiz_desktop_joint
+    quiz_desktop=stoneage_quest_quiz_desktop_joint.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,quiz_live,quiz_world)
+    print(json.dumps({"quiz_desktop_dialogs":quiz_desktop},sort_keys=True),flush=True)
+    require(quiz_desktop["verified"] and quiz_desktop["actual_tk_widgets"]
+            and quiz_desktop["answers"]==6 and quiz_desktop["temporary_save_readbacks"]==5
+            and not any(quiz_desktop[k] for k in ("pixel_viewport_rendered","production_handler_enabled",
+                "natural_route_verified","natural_ticket_obtained","player_save_modified","question_text_exported")),
+            "quiz Tk dialog acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

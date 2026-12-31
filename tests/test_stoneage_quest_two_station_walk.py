@@ -1065,6 +1065,16 @@ class QuizFinalResultTests(unittest.TestCase):
             self.assertFalse(q.visual_service_identity(visual,dict(service,**change),source))
         self.assertFalse(q.visual_service_identity(visual,None,source))
 
+    def test_quiz_desktop_guard_does_not_enable_unbound_reference(self):
+        from tools import stoneage_quest_quiz_desktop as q
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        a=SimpleNamespace(npc_visuals=SimpleNamespace(),status=SimpleNamespace(set=Mock()))
+        self.assertIsNone(q.binding(a))
+        self.assertFalse(q.guard(a))
+        self.assertFalse(q.visit(a,("fixture",0)))
+        a.status.set.assert_not_called()
+
     def test_quiz_owner_local_question_install_is_exact_nonoverwriting(self):
         from tools import stoneage_quest_quiz_owner_inputs as q
         from tools import stoneage_map_world_portable_npc as extraction
