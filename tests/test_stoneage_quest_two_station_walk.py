@@ -1028,6 +1028,26 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.frontier_valid(["_NPC_QuizAddItem"]))
 
 
+    def test_first_admission_initial_record_and_first_snapshot(self):
+        from tools import stoneage_quest_quiz_first_admission as q
+        before=q.struct.pack("<4i100iI",q.PERSON,0,0,0,*([-1]*100),q.answer.SESSION)
+        self.assertTrue(q.initial_record(before))
+        for off in (0,4,8,12,16,416):
+            changed=bytearray(before)
+            changed[off]^=1
+            self.assertFalse(q.initial_record(bytes(changed)))
+        for displayed in (0,2):
+            after=q.window.snapshot(before,0,9,displayed)
+            self.assertEqual(q.struct.unpack_from("<4i",after),(q.PERSON,1,0,displayed))
+            self.assertEqual(q.struct.unpack_from("<i",after,16)[0],9)
+            self.assertEqual(after[20:],before[20:])
+        with self.assertRaises(ValueError):
+            q.window.snapshot(before,1,9,0)
+        self.assertEqual(q.first_control([3,8,9],9),
+            dict(mode="fresh_first",expected_index=9,target_position=3,pool_header=4,history=[],draws=[3]))
+        with self.assertRaises(ValueError):
+            q.first_control([3,8],9)
+
     def test_continuous_answer_uses_generated_session_and_exact_terminal_branch(self):
         from tools import stoneage_quest_quiz_continuous_answer as q
         import struct

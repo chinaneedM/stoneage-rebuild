@@ -379,6 +379,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not quiz_continuous["actual_free"] and not quiz_continuous["question_text_exported"]
             and not quiz_continuous["save_modified"],
             "original consecutive answer continuation incomplete")
+    from tools import stoneage_quest_quiz_first_admission
+    first_admission=stoneage_quest_quiz_first_admission.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles)
+    print(json.dumps({"quiz_first_admission":first_admission}, sort_keys=True), flush=True)
+    require(first_admission["verified"] and not first_admission["actual_random_draw"]
+            and not first_admission["actual_network_send"] and not first_admission["actual_ticket_consumed"]
+            and not first_admission["actual_allocation"] and not first_admission["actual_session_committed"]
+            and not first_admission["question_text_exported"] and not first_admission["save_modified"],
+            "original confirmation to first question continuation incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
