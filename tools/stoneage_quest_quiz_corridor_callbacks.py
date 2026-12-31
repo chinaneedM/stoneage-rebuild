@@ -54,6 +54,27 @@ def split_one(value,delimiter,index):
     return parts[index-1] if index<=len(parts) else None
 
 
+def signed32(value):
+    require(type(value) is int and 0<=value<=0xffffffff,"invalid original integer")
+    return value if value<0x80000000 else value-0x100000000
+
+
+def format_count_message(fmt,value,source_messages):
+    """One exact original source message with one signed %4d.
+
+    The synthetic frame begins at the accepted FREE anchor, after the
+    floor-count preparation. The operand is NOT a measured population.
+    """
+    require(type(fmt) is bytes and fmt in source_messages
+            and fmt.count(b"%4d")==1 and fmt.count(b"%")==1
+            and b"\0" not in fmt and len(fmt)<1024,
+            "unqualified original count format")
+    number=signed32(value)
+    result=fmt.replace(b"%4d",("%4d"%number).encode("ascii"))
+    require(len(result)<1024,"different count message extent")
+    return result
+
+
 def allowed_items(c):
     if c["kind"]=="entrance":return {int(c["delitem"].split("*")[0])}
     require(c["kind"] in ("exit","cleanup"),"event gate held")
@@ -102,6 +123,23 @@ def replay(raw, functions, script, config, predicate):
             for address, op in fn["instructions"]:
                 require(probe <= address < probe+128 and not op.startswith("call"), "stack helper scope")
                 response_allowed.add(address)
+    source_messages={v for k,values in key_fields(script).items()
+                     if k in (b"freemsg",b"paymsg",b"moneymsg") for v in values}
+    # Some original fields can have the same text. Count fields, not unique messages.
+    require(sum(b"%4d" in v for k,values in key_fields(script).items()
+                if k in (b"freemsg",b"paymsg",b"moneymsg") for v in values)==
+            (3 if config["kind"]=="entrance" else 0),"different source count-message scope")
+    selector_fn,=[f for f in functions if f["symbol"]==SELECT]
+    require(_fingerprint(selector_fn)=="f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+            "different accepted selector identity")
+    direct={}
+    for fn in [selector_fn,response,dispatch,extra_points,warp,deletion,
+               *[f for f in functions if f["symbol"] in predicates]]:
+        ins=fn["instructions"]
+        for i,(pc,op) in enumerate(ins[:-1]):
+            hit=re.fullmatch(r"call\s+[0-9a-fA-F]+\s+<([^>]+)>",op)
+            if hit:
+                direct[fn["symbol"],ins[i+1][0]]=hit[1]
     state = {}
 
     def string(p):
@@ -152,7 +190,8 @@ def replay(raw, functions, script, config, predicate):
             return
         sp = uc.reg_read(UC_X86_REG_ESP)
         ret, a, b, c, d, e, f, g = struct.unpack("<8I", uc.mem_read(sp, 32))
-        require(ret in active, f"unexpected call {name} at {ret:x}")
+        state["last_external"]=[name if name and re.fullmatch(r"[A-Za-z0-9_@$?.]+",name) else "unknown",pc,ret]
+        require(ret in active, "unexpected original call site")
         if in_response and name == "_getfdFromCharaIndex":
             require(a == PERSON, "fixture actor")
             result = FD
@@ -233,6 +272,8 @@ def replay(raw, functions, script, config, predicate):
                     "unexpected private log operand")
             result=SCRATCH+128
         elif in_response and name=="_sprintf":
+            require(direct.get((DELETE,ret))=="_sprintf" and len(string(b))<1024,
+                    "unqualified deletion log format")
             copy(a,b"isolated",1024);result=8
         elif in_response and name=="_LogItem":
             state["response"]["logs"]+=1
@@ -274,6 +315,15 @@ def replay(raw, functions, script, config, predicate):
             result = int(left > right) - int(left < right)
         elif name == "_atoi":
             result = int(string(a))
+        elif name=="_sprintf" and not in_response:
+            require(config["kind"]=="entrance" and direct.get((SELECT,ret))=="_sprintf",
+                    "unqualified selector count format call")
+            fmt=string(b)
+            formatted=format_count_message(fmt,c,source_messages)
+            copy(a,formatted,1024)
+            state["formats"].append(dict(direct_return=ret,value=signed32(c),
+                source_sha256=sha256(fmt).hexdigest(),result_sha256=sha256(formatted).hexdigest()))
+            result=len(formatted)
         elif name == "_strcpy":
             copy(a, string(b), 1024)
             result = a
@@ -343,11 +393,17 @@ def replay(raw, functions, script, config, predicate):
             cpu.reg_write(reg, value)
         state.clear()
         state.update(fields_in=fields, level=level, items=items, slots=[], item_reads=[], flags=[],
-                     reads=[], work=[], fields=[], visited=[], minus_test=False)
+                     reads=[], work=[], fields=[], visited=[], minus_test=False,formats=[],last=SELECT)
         state["floor"]=floor
-        cpu.emu_start(START, 0, count=30000)
-        require("window" in state and state.get("passed") in (0, 1), "no window request or result")
-        return {k: v for k, v in state.items() if k not in ("fields_in", "items", "floor")}
+        from unicorn import UcError
+        try:
+            cpu.emu_start(START,0,count=60000)
+            require("window" in state and state.get("passed") in (0,1),"no window request or result")
+            status="window"
+        except (ValueError,UnicodeError,UcError):
+            status="unmeasured:"+state["last"]
+        return dict(status=status,**{k:v for k,v in state.items()
+                    if k not in ("fields_in","items","floor","last")})
 
     def respond(script, chosen, items, choice, destination, *, level=None, floor=10202, valid=True):
         require(chosen["passed"] == 1 and chosen["window"] == [0, 12, 271], "non-confirming window")
@@ -376,6 +432,8 @@ def replay(raw, functions, script, config, predicate):
             result["boundary"]="unmeasured:"+state["last"]
         result["after"]=sorted([k,v] for k,v in state["items"].items())
         result["valid"]=valid
+        if result["boundary"].startswith("unmeasured:"):
+            result["last_external"]=state.get("last_external")
         result.update(field_queries=len(state["keys"]), item_reads=state["item_reads"],
                       delitem_queried=b"delitem" in [key.lower() for key in state["keys"]],
                       point_keys=[key.decode() for key in state["keys"] if key in (b"NPC_POINT", b"WARPPOINT")],
@@ -401,12 +459,14 @@ def replay(raw, functions, script, config, predicate):
         row=sample(script,level,bag,floor=floor)
         require(row==sample(script,level,bag,floor=floor),"nondeterministic selector")
         selectors.append(dict(case=label,**row))
-        confirmations.append(dict(case=label,**repeated(level,bag,4)))
-        if want:invalid.append(dict(case=label,**repeated(level,bag,4,False)))
-    if config["kind"]!="entrance":
+        if chosen["status"]=="window" and chosen["passed"]==1 and chosen["window"]==[0,12,271]:
+            confirmations.append(dict(case=label,**repeated(level,bag,4)))
+            if want:invalid.append(dict(case=label,**repeated(level,bag,4,False)))
+    qualified=(chosen["status"]=="window" and chosen["passed"]==1 and chosen["window"]==[0,12,271])
+    if qualified and config["kind"]!="entrance":
         bag={0:2751,4:2754,5:2755,6:2756,7:2752,8:2752,12:2757,13:2754,19:2754}
         extra=[dict(case="equipped_and_external",**repeated(99,bag,4,v)) for v in (True,False)]
-    cancel=repeated(good[1],good[2],8)
+    cancel=repeated(good[1],good[2],8) if qualified else None
     return dict(key=config["key"],source_sha256=config["source_sha256"],
                 selectors=selectors,confirmations=confirmations,invalid_coordinates=invalid,
                 extra_cleanup=extra,cancel=cancel,
@@ -419,14 +479,15 @@ def verify_observation(c,old,observed):
     if observed["key"]!=c["key"] or observed["source_sha256"]!=c["source_sha256"]:return False
     if len(observed["selectors"])!=len(controls) or len(observed["confirmations"])!=len(controls):return False
     for a,b,(label,level,bag,want) in zip(observed["selectors"],old["rows"],controls,strict=True):
-        if not (a["case"]==b["case"]==label and a["passed"]==want
+        if not (a["status"]=="window" and a["case"]==b["case"]==label and a["passed"]==want
                 and a["slots"]==b["slots"] and a["item_reads"]==b["item_reads"]
                 and a["reads"]==b["actor_reads"] and a["window"]==[0,12 if want else 1,271]
+                and len(a["formats"])==(1 if c["kind"]=="entrance" else 0)
                 and a["fields"]==(["free","freemsg"] if want else ["free","paymsg","money"])
                 and a["work"]==([[PERSON,96,1],[PERSON,89,-1],[PERSON,87,2]] if want else [[PERSON,96,0]])):
             return False
     cancel=observed["cancel"]
-    if not (cancel["choice"]==8 and cancel["boundary"]=="RETURN"
+    if not (cancel is not None and cancel["choice"]==8 and cancel["boundary"]=="RETURN"
             and cancel["events"]==cancel["point_checks"]==cancel["field_queries"]==0
             and cancel["work_writes"]==[[PERSON,87,-1]]
             and cancel["after"]==cancel["items"] and not cancel["effects"] and not cancel["checks"]):
@@ -490,11 +551,22 @@ def private_check(root,free_receipt,issuer_world):
               and count("invalid_coordinates")==43 and count("extra_cleanup")==12
               and all(x["verified"] for x in rows))
     return dict(verified=verified,observations=rows,selector_controls=count("selectors"),
-                confirm_controls=count("confirmations"),cancel_controls=len(rows),
+                confirm_controls=count("confirmations"),cancel_controls=sum(x["cancel"] is not None for x in rows),
                 invalid_coordinate_controls=count("invalid_coordinates"),
                 additional_cleanup_controls=count("extra_cleanup"),
-                original_public_callback_executed=True,synthetic_inventory=True,
+                original_public_callback_executed=bool(count("confirmations")),synthetic_inventory=True,
                 synthetic_coordinate_service=True,actual_ticket_consumed=False,
                 actual_transfer_executed=False,actual_currency_debited=False,
                 event_gate_executed=False,production_handler_enabled=False,
                 player_save_modified=False,private_text_exported=False)
+
+
+if __name__=="__main__":
+    # Early diagnostics use already accepted predecessors. The full joint
+    # run remains mandatory, including fresh predecessor replays.
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root",type=Path,required=True)
+    args=parser.parse_args()
+    result=private_check(args.root,issuer.accepted_free(),accepted_issuer_world())
+    print(json.dumps({"quiz_corridor_callbacks_early":result},sort_keys=True),flush=True)

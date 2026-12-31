@@ -1092,6 +1092,17 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_corridor_selector_count_format_exact_source_only(self):
+        from tools import stoneage_quest_quiz_corridor_callbacks as q
+        source=b"fixture %4d"
+        self.assertEqual(q.format_count_message(source,0,{source}),b"fixture    0")
+        self.assertEqual(q.format_count_message(source,0xffffffff,{source}),b"fixture   -1")
+        self.assertEqual(q.format_count_message(source,12345,{source}),b"fixture 12345")
+        for bad in (b"fixture %n",b"fixture %4d %4d",b"fixture %8d",b"fixture %4d\0"):
+            with self.assertRaises(ValueError):q.format_count_message(bad,1,{bad})
+        with self.assertRaises(ValueError):q.format_count_message(source,1,{b"another %4d"})
+        with self.assertRaises(ValueError):q.format_count_message(source,-1,{source})
+
     def test_quiz_corridor_callback_scope_and_independent_deletion_rules(self):
         from tools import stoneage_quest_quiz_corridor_callbacks as q
         from tools import stoneage_quest_quiz_issuer_world as issuer
