@@ -381,7 +381,7 @@ def _station_check(app, facade, pack, workspace, npc):
             "original consecutive answer continuation incomplete")
     from tools import stoneage_quest_quiz_first_admission
     first_admission=stoneage_quest_quiz_first_admission.private_check(
-        Path(npc).resolve().parent.parent,question_pool,shuffles)
+        Path(npc).resolve().parent.parent,question_pool,shuffles,quiz_continuous)
     print(json.dumps({"quiz_first_admission":first_admission}, sort_keys=True), flush=True)
     require(first_admission["verified"] and not first_admission["actual_random_draw"]
             and not first_admission["actual_network_send"] and not first_admission["actual_ticket_consumed"]

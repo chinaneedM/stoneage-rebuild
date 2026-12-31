@@ -272,7 +272,7 @@ class _First(window._Window):
     def measure_first(self,script,config,eligible,index):
         from unicorn import UcError
         self.admitting=False
-        self.in_pool=False
+        self.in_pool,self.in_shuffle,self.history_stub,self.reward_inside=False,False,False,False
         init=self.initialize(script)
         require(result.initialized(init,config["questions"]),"different original quiz initialization")
         self.script,self.floor=script,config["floor"]
@@ -381,9 +381,26 @@ def matches(row,config,independent,kind,index):
             and not any(e[0] in ("before_reward","before_warp","clear_stub","free_stub","before_unreviewed") for e in events))
 
 
-def private_check(root,receipt,shuffles):
+CONTINUOUS_ARCHIVE="STONEAGE-QUEST-QUIZ-CONTINUOUS-ANSWER-20261231.json"
+CONTINUOUS_BLOB="d4912520e1668b2ef8b718905510ca1aaacccd7a"
+
+
+def accepted_continuous():
+    r=n._load(CONTINUOUS_ARCHIVE,CONTINUOUS_BLOB)
+    o=r["observation"]
+    configs=n._load(n.SCORE_SOURCE,n.SCORE_BLOB)["configurations"]
+    require(r["workflow_conclusion"]=="success" and o["verified"]
+            and o["carrier_sha256"]==EXE_EXPECTED_SHA
+            and continuous.verify(o["rows"],continuous.archived()["rows"],configs)
+            and not any(o[k] for k in ("actual_random_draw","actual_session_committed","actual_network_send",
+                                      "actual_reward","actual_warp","actual_free","question_text_exported","save_modified")),
+            "unqualified continuous answer receipt")
+    return o
+
+
+def private_check(root,receipt,shuffles,quiz_continuous):
     root=Path(root).resolve()
-    continuous.archived()
+    require(quiz_continuous==accepted_continuous(),"different accepted continuous replay")
     evidence=n._load(n.SCORE_SOURCE,n.SCORE_BLOB)
     require(digest(receipt["pools"])==evidence["unchanged_arrays_sha256"]["question_pool"]
             and digest(shuffles)==evidence["unchanged_arrays_sha256"]["choice_permutation"],
