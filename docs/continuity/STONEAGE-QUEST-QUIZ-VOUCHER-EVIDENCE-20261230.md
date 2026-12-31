@@ -190,3 +190,11 @@
 ## 便携候选首次安装失败及索引 R2 修正
 
 候选 `1a8d3774c67a7150883a1bc666480c8f5e038166`、树 `7083b078bee0418e36b1d800a6059e7efa268379`，24/25 检查通过。冻结Windows代码元数据/隔离路径 run 52930030546/job 163870301484 通过；[Linux联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52930030538/job/163870301127) 的完整世界事务、紧凑绑定与6组Tk答题、5次R2读回全部复现，但实际题库安装步骤在 `qualify_carrier(carrier)==m["carrier"]` 处拒绝。权威载体校验先成功，原 `STONEAGE-O89-ORIGINAL-150-QUESTION-SOURCE-R1.json` 的 `rar_sha256` 误含末尾额外 f，65字符。旧 R1 索引 blob `11aa313cdc88cbe8b85bbeb40eaafd5ffde94fc7` 继承该笔误。保留原档及失败运行；新[紧凑索引 R2](../../research/recovered/STONEAGE-QUEST-QUIZ-OWNER-INPUTS-R2.json) blob `da9e11904dc9521e2e37126f0b21f7c36d35d5a8`，仅改 schema 与载体摘要为既有权威 `stoneage_private_scene_source_r2.BUNDLE_SHA` 的64字符精确值，361255180字节保持。原题库/CREATE/配置/物品、所有数值站点与题池不变。运行时必须核对整个 RAR 及严格64位摘要，不接受任意截断或别名。研究回放须比较R1与R2的唯一修正后才投影旧成功收据；冻结程序只携带新索引与原准入收据共115398字节。重新运行所有适用验收，尚未实际提取成功或发布。
+
+## 便携答题启动与实际题库安装验收通过
+
+[#1547](https://github.com/chinaneedM/stoneage-rebuild/pull/1547) 修订候选 `846058d7ed68f7986a41907da8e84de8dcf08977`、预览 `90b84ed51e83f339eb304d1759034252b107c45d`，全25项检查成功，合入 `f212e9fda131e13cca01992fd07ca2552ad5061e`，树 `a675f41fe1d5f83ae959044335d39823c104b512` 一致。[Linux联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52931575841/job/163875485063) 精确复现6组Tk/5次R2读回，并使用真实7z提取10821字节原题库、复用安装及拒绝篡改、重新绑定149题22处4物品。冻结Windows[代码元数据/存档隔离](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52931575962/job/163875485284) 通过，新两份索引115398字节。[成功收据](../../research/recovered/STONEAGE-QUEST-QUIZ-PORTABLE-START-20261231.json) blob `91febbd97dccbbef82318583c00d6cff0d8b197c`。尚非私人Windows实际玩法验收，无原资料发布或用户存档修改。
+
+## 下一包：冻结Windows私人资料与真实画面入口候选
+
+冻结程序独立私有验收入口只使用紧凑索引及现有联合世界/真实原NPC数据，不在发布包携带全部历史研究收据。Windows CI 静态提取原RAR、生成经既有证据固定的临时NPC图包，执行真实题库安装与44回合398次Tk按钮输入、4次奖励、36次位置变化、44次临时R2读回。主机端按已合入的完整原回合及世界事务逐行比较得分、历史、题型序列及位置，不在冻结程序构造替代成功记录。实际像素视野需完整私人MAP09、基础补充与扩展资源：所涉27张图中812为MAP09完整收录，其余26不在241张扩展图成员中，不能按缺完整MAP09记录就认作扩展。单独 `--quiz-private-joint-selftest --owner-bundle ... --receipt ...` 使用现有 SourceMapViewport 实际验证25个站立格和36个落点（61个视野）并渲染答题及结算，始终使用临时存档；缺实际资源时不替换画面、不标记通过。Windows CI 不宣称像素通过，不启用正式交付分支，不上传私人文件。自然2752票来源与战斗依赖待解，当前仅用显式夹具，不改冻结战斗及地图/NPC。
