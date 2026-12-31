@@ -534,12 +534,15 @@ def _station_check(app, facade, pack, workspace, npc):
             "modern corridor world transaction acceptance incomplete")
     from tools import stoneage_quest_quiz_internal_ticket_sources
     internal_tickets=stoneage_quest_quiz_internal_ticket_sources.private_check(
-        Path(npc).resolve().parent.parent,quiz_entry,ticket_origin)
+        Path(npc).resolve().parent.parent,quiz_entry,ticket_origin,corridor_world)
     print(json.dumps({"quiz_internal_ticket_sources":internal_tickets},sort_keys=True),flush=True)
     require(internal_tickets["verified"] and internal_tickets["positive_control_2752_exact"]
             and len(internal_tickets["definitions"])==4
             and internal_tickets["scope"]["npc_files"]==2205
             and internal_tickets["scope"]["shop_occurrences"]==2385
+            and internal_tickets["scope"]["random_literals"]["physical_declarations"]==55
+            and internal_tickets["scope"]["random_literals"]["literal_positions"]==1041
+            and not internal_tickets["scope"]["random_literals"]["ticket_literal_hits"]
             and set(internal_tickets["chains"])=={"2751","2752"}
             and not any(internal_tickets[k] for k in ("actual_battle","actual_drop","actual_ticket_obtained",
                 "natural_route_verified","production_handler_enabled","player_save_modified","private_text_exported")),

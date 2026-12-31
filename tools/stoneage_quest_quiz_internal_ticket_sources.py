@@ -205,7 +205,34 @@ def npc_and_stock(root):
         random_literals=random_scope(root,random_rows,index))
 
 
-def private_check(root,quiz_entry,ticket_origin):
+WORLD_ARCHIVE="STONEAGE-QUEST-QUIZ-CORRIDOR-WORLD-20270101.json"
+WORLD_BLOB="a16c088101c4c64af41add5d8753c96ee417ae98"
+
+
+def accepted_corridor_world():
+    from tools import stoneage_quest_quiz_corridor_world as gates
+    r=_load(WORLD_ARCHIVE,WORLD_BLOB);o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and r["checks_passed"]==7
+            and o["verified"] and len(o["contacts"])==11
+            and all(x["qualified"] and x["owner_verified"] for x in o["contacts"])
+            and o["controls"]==len(o["rows"])==67
+            and o["condition_refusals"]==19 and o["temporary_save_readbacks"]==48
+            and o["blocked_landing_protections"]==o["failed_viewport_protections"]==48
+            and len(o["portal_arrival_replays"])==30
+            and all(x["no_immediate_return"] and x["walk_return_verified"] for x in o["portal_arrival_replays"])
+            and o["prior_diagnostic_preserved"]
+            and not any(o[k] for k in ("production_handler_enabled","natural_route_verified",
+                "natural_ticket_obtained","actual_ticket_consumed","actual_transfer_executed",
+                "event_gate_executed","player_save_modified","registry_modified","private_text_exported")),
+            "different accepted modern corridor world")
+    prior=gates.diagnostic()
+    require([x for x in o["rows"] if x["key"][1] not in gates.ENTRY_KEYS]==prior["rows"],
+            "different initial six-gate transaction projection")
+    return o
+
+
+def private_check(root,quiz_entry,ticket_origin,corridor_world):
+    require(corridor_world==accepted_corridor_world(),"different accepted corridor world replay")
     root=Path(root).resolve()
     require(quiz_entry["summary"]["entry_all_returned"] and quiz_entry["summary"]["threshold_all_returned"]
             and ticket_origin["ticket"]==2752 and not ticket_origin["actual_ticket_obtained"]
