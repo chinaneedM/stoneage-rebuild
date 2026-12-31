@@ -80,3 +80,9 @@
 [#1535](https://github.com/chinaneedM/stoneage-rebuild/pull/1535) 修订候选 `4f41e46ca5d5a206749c3ea75855dfa0cc35642b`、合并预览 `7bbd7fa7732c5e7b20e6c7ce1cd8fd913375a905` 的[原始联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52790430749/job/163401935495) 七项检查全通过，合入 `5a54bb322e73a56bb622e70e082f915418ec2d1d`，树 `cfcd9e2ca96361f8b7c9be8f1c68100a0deeb6c4` 一致。19 处多题配置的 70 组原回调均按分数更新并进入 `_NPC_GetQuestion`，参数为合成 NPC，选择器入口快照完全匹配。未执行该调用，不是实际出题、自然游戏或真实会话。完整[数值收据](../../research/recovered/STONEAGE-QUEST-QUIZ-NEXT-QUESTION-20261230.json) 固定 blob `9834275c082b4a1013c536877573afc02082c1c0`，70 组紧凑排序 JSON SHA256 `fbe5720cbc3ff987b3cb6631014e2fc0bb509f2f38c2b466408a5c19002ac6ac`。后续必须原样复现。
 
 接续候选分别继续两个真实入口：允许槽位奖励使用物品字段 0 的合成编号，并沿既有原调用点提供受限字段读取、日志及通知替身，核验返回寄存器；非末题选择器直接执行已经独立验收的原题池函数，立即核对真实返回的数组、计数、掩码字段和下一个调用边界，不修复原指针，不提供随机值，不生成真实问题。两项均保留独立前缀及保护门禁。
+
+## 题池返回与允许槽位奖励验收
+
+[#1536](https://github.com/chinaneedM/stoneage-rebuild/pull/1536) 候选 `660cc24d76924724770a7362cc1f35b1e0fa9a9b`、合并预览 `f5378c3d62c3f1232a9d7f1800d6195d5e935df8` 的[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52792258989/job/163408255743) 七项检查通过，合入 `fc27ffcd6629e1e7586364f681ab9e977eb90db8`，树 `194781845a07da8fba4c9c2574d98be3f8d11149` 一致。2754、2759 两组允许槽位均从字段0读取合成物品号，再依次读取物品字段0、9，角色整数6、5、4，角色文本2、0，请求日志，读取物品文本0、格式化、玩家提示与槽5背包通知，原函数返回1。服务均隔离替身；不存在真实物品到账。70组非末题原题池实际返回数组与独立验收逐项一致，均到达 `_rand` 边界。保存[完整数值收据](../../research/recovered/STONEAGE-QUEST-QUIZ-POOL-REWARD-SUCCESS-20261230.json) blob `2f5ab0d97fe2717e55ae0779a0617a8c54f10169`，逐项复现。
+
+下一工作包将固定后继源的抽题索引、零位跳过和历史去重作为待证假说（iriselia/StoneAge 固定提交 9e6c8ce2cd8ed532a7157773acd1c61582c178b5，Source/gmsv/npc/npc_quiz.c 354–525 行），以原程序独立测量。对上述70组分别提供直接未用题、先0后已用题再未用题、越过题池头计数的三种合成随机序列，共210组；严格核对原抽题调用点、抽中索引和本地会话历史字段，停在人物历史计数写入入口。候选未验收；不调用真实随机源，不执行历史提交、窗口发送和用户存档，若不符即记录原观测并修正假说。

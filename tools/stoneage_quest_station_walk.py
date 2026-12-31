@@ -343,6 +343,19 @@ def _station_check(app, facade, pack, workspace, npc):
     require(next_pool["verified"] and not next_pool["actual_random_draw"]
             and not next_pool["actual_question_generated"] and not next_pool["save_modified"],
             "original in-caller question pool continuation incomplete")
+    from tools import stoneage_quest_quiz_draw_history
+    accepted_pool_reward=stoneage_quest_quiz_draw_history.archived()
+    require(quiz_success==accepted_pool_reward["reward_success"]
+            and next_pool==accepted_pool_reward["next_pool"],
+            "accepted reward or pool receipt changed")
+    draw_history=stoneage_quest_quiz_draw_history.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles,next_pool)
+    print(json.dumps({"quiz_draw_history":draw_history}, sort_keys=True), flush=True)
+    require(draw_history["verified"] and draw_history["original_draw_selection_verified"]
+            and not draw_history["actual_random_draw"]
+            and not draw_history["actual_question_generated"]
+            and not draw_history["actual_history_committed"] and not draw_history["save_modified"],
+            "original controlled draw and pre-commit history incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

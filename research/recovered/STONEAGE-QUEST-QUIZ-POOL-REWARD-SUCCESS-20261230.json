@@ -1,0 +1,6019 @@
+{
+  "schema": "stoneage.quest.quiz.pool_reward_success.r1",
+  "candidate_head": "660cc24d76924724770a7362cc1f35b1e0fa9a9b",
+  "merge_preview": "f5378c3d62c3f1232a9d7f1800d6195d5e935df8",
+  "candidate_tree": "194781845a07da8fba4c9c2574d98be3f8d11149",
+  "accepted_main": "fc27ffcd6629e1e7586364f681ab9e977eb90db8",
+  "run_id": 52792258989,
+  "job_id": 163408255743,
+  "workflow_conclusion": "success",
+  "reward_success": {
+    "actual_notification": false,
+    "actual_reward": false,
+    "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "helper_sha256": "67c39cab8c66069523221c60b8ab260c644866f3c6c37d64209c94cff6fb224a",
+    "original_item_services_executed": false,
+    "rows": [
+      {
+        "actual_cleanup": false,
+        "actual_factory": false,
+        "actual_insert": false,
+        "events": [
+          [
+            "factory_stub",
+            2754,
+            2001
+          ],
+          [
+            "insert_stub",
+            5
+          ],
+          [
+            "slot_guard_stub",
+            5,
+            1
+          ],
+          [
+            "item_int_stub",
+            0,
+            2754
+          ],
+          [
+            "text_stub",
+            "item",
+            0
+          ],
+          [
+            "text_stub",
+            "item",
+            9
+          ],
+          [
+            "actor_int_stub",
+            6,
+            20
+          ],
+          [
+            "actor_int_stub",
+            5,
+            18
+          ],
+          [
+            "actor_int_stub",
+            4,
+            809
+          ],
+          [
+            "text_stub",
+            "character",
+            2
+          ],
+          [
+            "text_stub",
+            "character",
+            0
+          ],
+          [
+            "log_stub"
+          ],
+          [
+            "text_stub",
+            "item",
+            0
+          ],
+          [
+            "format_stub"
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "notice_stub",
+            5
+          ]
+        ],
+        "item": 2754,
+        "item_read": [
+          2001,
+          0
+        ],
+        "mode": "insert5",
+        "original_inventory_modified": false,
+        "returned": 1,
+        "status": "return"
+      },
+      {
+        "actual_cleanup": false,
+        "actual_factory": false,
+        "actual_insert": false,
+        "events": [
+          [
+            "factory_stub",
+            2759,
+            2001
+          ],
+          [
+            "insert_stub",
+            5
+          ],
+          [
+            "slot_guard_stub",
+            5,
+            1
+          ],
+          [
+            "item_int_stub",
+            0,
+            2759
+          ],
+          [
+            "text_stub",
+            "item",
+            0
+          ],
+          [
+            "text_stub",
+            "item",
+            9
+          ],
+          [
+            "actor_int_stub",
+            6,
+            20
+          ],
+          [
+            "actor_int_stub",
+            5,
+            18
+          ],
+          [
+            "actor_int_stub",
+            4,
+            809
+          ],
+          [
+            "text_stub",
+            "character",
+            2
+          ],
+          [
+            "text_stub",
+            "character",
+            0
+          ],
+          [
+            "log_stub"
+          ],
+          [
+            "text_stub",
+            "item",
+            0
+          ],
+          [
+            "format_stub"
+          ],
+          [
+            "talk_stub"
+          ],
+          [
+            "notice_stub",
+            5
+          ]
+        ],
+        "item": 2759,
+        "item_read": [
+          2001,
+          0
+        ],
+        "mode": "insert5",
+        "original_inventory_modified": false,
+        "returned": 1,
+        "status": "return"
+      }
+    ],
+    "save_modified": false,
+    "verified": true
+  },
+  "next_pool": {
+    "actual_network": false,
+    "actual_question_generated": false,
+    "actual_random_draw": false,
+    "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "configurations": 19,
+    "original_pointer_retained": false,
+    "rows": [
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 67,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            67,
+            "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9"
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 801,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 67,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9",
+          "original_return_size": 68
+        },
+        "position": 1,
+        "questions": 2,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "f5f57af6b442593628f5c2f03f366f6367fe3a010fa9b533da02b51f49377d1b",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 67,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            67,
+            "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9"
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 801,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 67,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9",
+          "original_return_size": 68
+        },
+        "position": 1,
+        "questions": 2,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "f5f57af6b442593628f5c2f03f366f6367fe3a010fa9b533da02b51f49377d1b",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 1,
+        "questions": 3,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "4c22a872bcfeb31a06ec877711b257bdd76ddbc87c6bba3d4c7c86c48398e672",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 1,
+        "questions": 3,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "4c22a872bcfeb31a06ec877711b257bdd76ddbc87c6bba3d4c7c86c48398e672",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 2,
+        "history_sha256": "08be4ce8720d2e5517e0b0be8c26ba61684be348c253de35353f9658d9cc5819",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 2,
+        "questions": 3,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "4c22a872bcfeb31a06ec877711b257bdd76ddbc87c6bba3d4c7c86c48398e672",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 803,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 2,
+        "history_sha256": "08be4ce8720d2e5517e0b0be8c26ba61684be348c253de35353f9658d9cc5819",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 2,
+        "questions": 3,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "4c22a872bcfeb31a06ec877711b257bdd76ddbc87c6bba3d4c7c86c48398e672",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e3f1506f7e37135c70578a780b2553a037ce4c53f2581828ebea80eaed513b95",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e3f1506f7e37135c70578a780b2553a037ce4c53f2581828ebea80eaed513b95",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "1854933889fb9166143ded6395197964caff478e5ab47d2de00767d756899ff8",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e3f1506f7e37135c70578a780b2553a037ce4c53f2581828ebea80eaed513b95",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 805,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "1854933889fb9166143ded6395197964caff478e5ab47d2de00767d756899ff8",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e3f1506f7e37135c70578a780b2553a037ce4c53f2581828ebea80eaed513b95",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "2ed3a89e76d237349cce4260accc905baeeffb52ef4669a3d91d5090c0c020df",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "2ed3a89e76d237349cce4260accc905baeeffb52ef4669a3d91d5090c0c020df",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "7b8094dda5e1473ce0ad8301d70e860f43ad22e757e54512913742d592665ec2",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "2ed3a89e76d237349cce4260accc905baeeffb52ef4669a3d91d5090c0c020df",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 806,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "7b8094dda5e1473ce0ad8301d70e860f43ad22e757e54512913742d592665ec2",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "2ed3a89e76d237349cce4260accc905baeeffb52ef4669a3d91d5090c0c020df",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 1,
+        "questions": 7,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "163bcaf83fdef9788d9601cfd514773a3c089a09aba276f5b43065a29742730c",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 1,
+        "questions": 7,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "163bcaf83fdef9788d9601cfd514773a3c089a09aba276f5b43065a29742730c",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 6,
+        "history_sha256": "8a59ca6aa177c1e33279ea633fb48436e6f512b41983971379b1742025a9b22f",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 6,
+        "questions": 7,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "163bcaf83fdef9788d9601cfd514773a3c089a09aba276f5b43065a29742730c",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 808,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 6,
+        "history_sha256": "8a59ca6aa177c1e33279ea633fb48436e6f512b41983971379b1742025a9b22f",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 6,
+        "questions": 7,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "163bcaf83fdef9788d9601cfd514773a3c089a09aba276f5b43065a29742730c",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 10,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "8a8759cbd659132cf4c3520286f590e749555b940b6c49fbd2eb7050afc7a1eb",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 10,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "8a8759cbd659132cf4c3520286f590e749555b940b6c49fbd2eb7050afc7a1eb",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 9,
+        "history_sha256": "af26281cb794a9dad45c7123427a6c642e01c89f9ab86da2aac0a28a80054379",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 9,
+        "questions": 10,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "8a8759cbd659132cf4c3520286f590e749555b940b6c49fbd2eb7050afc7a1eb",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 809,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 9,
+        "history_sha256": "af26281cb794a9dad45c7123427a6c642e01c89f9ab86da2aac0a28a80054379",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 9,
+        "questions": 10,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "8a8759cbd659132cf4c3520286f590e749555b940b6c49fbd2eb7050afc7a1eb",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 149,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            149,
+            "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd"
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 149,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd",
+          "original_return_size": 150
+        },
+        "position": 1,
+        "questions": 100,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 149,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            149,
+            "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd"
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 149,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd",
+          "original_return_size": 150
+        },
+        "position": 1,
+        "questions": 100,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 149,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            149,
+            "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd"
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 99,
+        "history_sha256": "c8841d09e1ac6627aa12001fb19e8a81ba1170730fbf46a49ed41220a29bab34",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 149,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd",
+          "original_return_size": 150
+        },
+        "position": 99,
+        "questions": 100,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 149,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            149,
+            "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd"
+          ],
+          [
+            "work91",
+            100
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 812,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 99,
+        "history_sha256": "c8841d09e1ac6627aa12001fb19e8a81ba1170730fbf46a49ed41220a29bab34",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 149,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c88bb6e7ea2a742ada47300e8b8e8ec4e72f2d1b15b493302c9ebdcfef6a7bdd",
+          "original_return_size": 150
+        },
+        "position": 99,
+        "questions": 100,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 67,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            67,
+            "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9"
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 821,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 67,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9",
+          "original_return_size": 68
+        },
+        "position": 1,
+        "questions": 2,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "bfa66840bf0e307cfcfbf9e947a8e3e0632e13f8cfa33a8b516efb4290816e93",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 67,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            67,
+            "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9"
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 821,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 67,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9",
+          "original_return_size": 68
+        },
+        "position": 1,
+        "questions": 2,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "bfa66840bf0e307cfcfbf9e947a8e3e0632e13f8cfa33a8b516efb4290816e93",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 1,
+        "questions": 3,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "6100f980b5092a65da23d05e89574975b6872001c2e25d78eea357755ad17875",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 1,
+        "questions": 3,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "6100f980b5092a65da23d05e89574975b6872001c2e25d78eea357755ad17875",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 2,
+        "history_sha256": "08be4ce8720d2e5517e0b0be8c26ba61684be348c253de35353f9658d9cc5819",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 2,
+        "questions": 3,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "6100f980b5092a65da23d05e89574975b6872001c2e25d78eea357755ad17875",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 823,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 2,
+        "history_sha256": "08be4ce8720d2e5517e0b0be8c26ba61684be348c253de35353f9658d9cc5819",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 2,
+        "questions": 3,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "6100f980b5092a65da23d05e89574975b6872001c2e25d78eea357755ad17875",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e40ec6d216a977f1a5e0916759b66008cee5ecba1bcbac2aacc6a2e09324ad8e",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e40ec6d216a977f1a5e0916759b66008cee5ecba1bcbac2aacc6a2e09324ad8e",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "1854933889fb9166143ded6395197964caff478e5ab47d2de00767d756899ff8",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e40ec6d216a977f1a5e0916759b66008cee5ecba1bcbac2aacc6a2e09324ad8e",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 825,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "1854933889fb9166143ded6395197964caff478e5ab47d2de00767d756899ff8",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "e40ec6d216a977f1a5e0916759b66008cee5ecba1bcbac2aacc6a2e09324ad8e",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "10fe6512c7a405364a34d78f2171aaf2e75f91172547ce1393da9794d1a5e9e0",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "10fe6512c7a405364a34d78f2171aaf2e75f91172547ce1393da9794d1a5e9e0",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "7b8094dda5e1473ce0ad8301d70e860f43ad22e757e54512913742d592665ec2",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "10fe6512c7a405364a34d78f2171aaf2e75f91172547ce1393da9794d1a5e9e0",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 826,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "7b8094dda5e1473ce0ad8301d70e860f43ad22e757e54512913742d592665ec2",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "10fe6512c7a405364a34d78f2171aaf2e75f91172547ce1393da9794d1a5e9e0",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 1,
+        "questions": 7,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "7acd7e5d931a13a6c8bdc305788433760257de4875aab2e6e0324dbcbc45d8c2",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 1,
+        "questions": 7,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "7acd7e5d931a13a6c8bdc305788433760257de4875aab2e6e0324dbcbc45d8c2",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 6,
+        "history_sha256": "8a59ca6aa177c1e33279ea633fb48436e6f512b41983971379b1742025a9b22f",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 6,
+        "questions": 7,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "7acd7e5d931a13a6c8bdc305788433760257de4875aab2e6e0324dbcbc45d8c2",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 828,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 6,
+        "history_sha256": "8a59ca6aa177c1e33279ea633fb48436e6f512b41983971379b1742025a9b22f",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 6,
+        "questions": 7,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "7acd7e5d931a13a6c8bdc305788433760257de4875aab2e6e0324dbcbc45d8c2",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 10,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "b16f2e972c9b655402612e0ab4c91399c4a209f8e99cc149fe21a58e2b3b53c1",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 10,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "b16f2e972c9b655402612e0ab4c91399c4a209f8e99cc149fe21a58e2b3b53c1",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 9,
+        "history_sha256": "af26281cb794a9dad45c7123427a6c642e01c89f9ab86da2aac0a28a80054379",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 9,
+        "questions": 10,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "b16f2e972c9b655402612e0ab4c91399c4a209f8e99cc149fe21a58e2b3b53c1",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 829,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 9,
+        "history_sha256": "af26281cb794a9dad45c7123427a6c642e01c89f9ab86da2aac0a28a80054379",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 9,
+        "questions": 10,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "b16f2e972c9b655402612e0ab4c91399c4a209f8e99cc149fe21a58e2b3b53c1",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 67,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            67,
+            "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9"
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 841,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 67,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9",
+          "original_return_size": 68
+        },
+        "position": 1,
+        "questions": 2,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "2e867669a4e96bd414fcbdd046f02e77f8fb30b12da9174293114ba1ac0586ff",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 67,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            67,
+            "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9"
+          ],
+          [
+            "work91",
+            2
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 841,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 67,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "d2a1151e3b540e00f8828a63dff4c5366399239a2ac2581b396c646cf3d10bd9",
+          "original_return_size": 68
+        },
+        "position": 1,
+        "questions": 2,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "2e867669a4e96bd414fcbdd046f02e77f8fb30b12da9174293114ba1ac0586ff",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 1,
+        "questions": 3,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "99383ca086f114582e691c53756491847740690c5e28a1878c7bce28347275d8",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 1,
+        "questions": 3,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "99383ca086f114582e691c53756491847740690c5e28a1878c7bce28347275d8",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 2,
+        "history_sha256": "08be4ce8720d2e5517e0b0be8c26ba61684be348c253de35353f9658d9cc5819",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 2,
+        "questions": 3,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "99383ca086f114582e691c53756491847740690c5e28a1878c7bce28347275d8",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 55,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            55,
+            "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4"
+          ],
+          [
+            "work91",
+            3
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 843,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 2,
+        "history_sha256": "08be4ce8720d2e5517e0b0be8c26ba61684be348c253de35353f9658d9cc5819",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 55,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "b917f8afb3fa46ecef5bbbcf18e0cda60c4602220784469da875615709a695e4",
+          "original_return_size": 56
+        },
+        "position": 2,
+        "questions": 3,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "99383ca086f114582e691c53756491847740690c5e28a1878c7bce28347275d8",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "efbb4ef299b363177019f37b44251ab6be0114f1c064fc4fe700c01ccda974f5",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "efbb4ef299b363177019f37b44251ab6be0114f1c064fc4fe700c01ccda974f5",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "1854933889fb9166143ded6395197964caff478e5ab47d2de00767d756899ff8",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "efbb4ef299b363177019f37b44251ab6be0114f1c064fc4fe700c01ccda974f5",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 845,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "1854933889fb9166143ded6395197964caff478e5ab47d2de00767d756899ff8",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "efbb4ef299b363177019f37b44251ab6be0114f1c064fc4fe700c01ccda974f5",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "c30e6efcb5a18396d0fec7871753f2e112c150e4515e5a7c2d1f9c124160c022",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 1,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "c30e6efcb5a18396d0fec7871753f2e112c150e4515e5a7c2d1f9c124160c022",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "7b8094dda5e1473ce0ad8301d70e860f43ad22e757e54512913742d592665ec2",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "c30e6efcb5a18396d0fec7871753f2e112c150e4515e5a7c2d1f9c124160c022",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 84,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            84,
+            "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27"
+          ],
+          [
+            "work91",
+            5
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 846,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 4,
+        "history_sha256": "7b8094dda5e1473ce0ad8301d70e860f43ad22e757e54512913742d592665ec2",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 84,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "9df00d105c2505aadc197d64dadc081e440b1ed9396d86ca4bb8fb8aa1538d27",
+          "original_return_size": 85
+        },
+        "position": 4,
+        "questions": 5,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "c30e6efcb5a18396d0fec7871753f2e112c150e4515e5a7c2d1f9c124160c022",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 1,
+        "questions": 7,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "5d012fe918074f30c430fc28e747c19a58ec8a1bd2f7a9c9fa6006e721ea9a4b",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 1,
+        "questions": 7,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "5d012fe918074f30c430fc28e747c19a58ec8a1bd2f7a9c9fa6006e721ea9a4b",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 6,
+        "history_sha256": "8a59ca6aa177c1e33279ea633fb48436e6f512b41983971379b1742025a9b22f",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 6,
+        "questions": 7,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "5d012fe918074f30c430fc28e747c19a58ec8a1bd2f7a9c9fa6006e721ea9a4b",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 82,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            82,
+            "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb"
+          ],
+          [
+            "work91",
+            7
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 848,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 6,
+        "history_sha256": "8a59ca6aa177c1e33279ea633fb48436e6f512b41983971379b1742025a9b22f",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 82,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "662f6a599e91b05dc7b00000c38a15ded7647d5da241f07f2754bd6bf73491eb",
+          "original_return_size": 83
+        },
+        "position": 6,
+        "questions": 7,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "5d012fe918074f30c430fc28e747c19a58ec8a1bd2f7a9c9fa6006e721ea9a4b",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 10,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "04859491a2a49bed72e3c7529cb0ad64b052a2c849037709cb683219beead91f",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 1,
+        "history_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 1,
+        "questions": 10,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "04859491a2a49bed72e3c7529cb0ad64b052a2c849037709cb683219beead91f",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": false,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 9,
+        "history_sha256": "af26281cb794a9dad45c7123427a6c642e01c89f9ab86da2aac0a28a80054379",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 9,
+        "questions": 10,
+        "score_after": 0,
+        "score_before": 0,
+        "selector_score": 0,
+        "selector_snapshot_exact": true,
+        "source_sha256": "04859491a2a49bed72e3c7529cb0ad64b052a2c849037709cb683219beead91f",
+        "status": "before_next_service"
+      },
+      {
+        "actual_question_generated": false,
+        "answer_fields": [
+          87,
+          88,
+          90
+        ],
+        "cleared": false,
+        "copies": [
+          "from_session",
+          "to_session"
+        ],
+        "correct": true,
+        "distance_calls": 1,
+        "eligible": 59,
+        "events": [
+          [
+            "branch",
+            2
+          ],
+          [
+            "work63",
+            0
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "pool_enter",
+            "npc"
+          ],
+          [
+            "pool_return",
+            59,
+            "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628"
+          ],
+          [
+            "work91",
+            10
+          ],
+          [
+            "next_frontier",
+            "_rand"
+          ]
+        ],
+        "floor": 849,
+        "free_requested": false,
+        "frontier": [
+          "_rand"
+        ],
+        "history_count": 9,
+        "history_sha256": "af26281cb794a9dad45c7123427a6c642e01c89f9ab86da2aac0a28a80054379",
+        "only_score_changed": true,
+        "original_random_draw": false,
+        "pool_read": {
+          "eligible": 59,
+          "fields": [
+            [
+              "Type",
+              true
+            ],
+            [
+              "Answer",
+              true
+            ],
+            [
+              "Level",
+              true
+            ]
+          ],
+          "indices_sha256": "c78700dd20c68e99d96bffee862cbffe0e445eea25ccf38f2a9f7a2633aa4628",
+          "original_return_size": 60
+        },
+        "position": 9,
+        "questions": 10,
+        "score_after": 1,
+        "score_before": 0,
+        "selector_score": 1,
+        "selector_snapshot_exact": true,
+        "source_sha256": "04859491a2a49bed72e3c7529cb0ad64b052a2c849037709cb683219beead91f",
+        "status": "before_next_service"
+      }
+    ],
+    "save_modified": false,
+    "verified": true
+  }
+}
