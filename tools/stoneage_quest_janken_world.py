@@ -23,7 +23,6 @@ from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_exchange_inputs import checked,EXPECTED
 from tools.stoneage_quest_exchange_sites import _load
 from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject,CHARACTER
-from tools.stoneage_character_npc_live_source_binding import expected_object
 from tools.stoneage_singleplayer_domain import MapPosition,InventorySlot,InventoryItem,ItemTemplateId,PersistentPlayerState,PlayerState
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState,encode_local_runtime_session,decode_local_runtime_session
 
@@ -67,13 +66,59 @@ def ticket_view(root):
     return dict(name=name,image_alias=24314,raw_type=16,raw_level=0,source_row_sha256=ITEM_SHA)
 
 
+FIXED_ROLE_ARCHIVE="STONEAGE-CHARACTER-NPC-FIXED-ROLE-CANDIDATE-CI-20261223.json"
+FIXED_ROLE_BLOB="a5488108993c13a2ab3a804248b2d490e603230e"
+DIAGNOSTIC_ARCHIVE="STONEAGE-QUEST-JANKEN-WORLD-DIAGNOSTIC-20261231.json"
+DIAGNOSTIC_BLOB="20e529314be40eddfb366e3746a8fdf09e10f522"
+
+
+def diagnostic():
+    r=_load(DIAGNOSTIC_ARCHIVE,DIAGNOSTIC_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="failure" and o["verified"] is False
+            and o["qualified_sites"]==o["modern_admissions"]==0
+            and len(o["rows"])==81 and all(x["status"]=="site_held" for x in o["rows"])
+            and len(o["live"]["contacts"])==9
+            and all(x["owner_status"]=="visual_service_identity_held" for x in o["live"]["contacts"])
+            and o["live"]["qualified_targets"]==len(o["live"]["landings"])==18
+            and not any(o[k] for k in ("map_modified","registry_modified","player_save_modified")),
+            "different original fixed-role diagnostic")
+    return o
+
+
+def fixed_roles():
+    r=_load(FIXED_ROLE_ARCHIVE,FIXED_ROLE_BLOB)
+    o=r["result"]
+    rows=[x for x in o["rows"] if x["role"]=="Janken"]
+    require(r["run_id"]==51283952690 and r["job_id"]==158418167506
+            and len(rows)==len({x["floor"] for x in rows})==9
+            and {x["floor"] for x in rows}==set(native.FLOORS)
+            and all(x["status"]=="QUALIFIED_TEMPORARY_ADDITION" for x in rows)
+            and o["candidate_visuals"]==25 and o["held"]==0
+            and o["production_admissions"]==0 and not o["native_callbacks_enabled"],
+            "different frozen fixed role receipt")
+    return {x["floor"]:x for x in rows}
+
+
 def sources(root):
-    rows=native.sources(Path(root).resolve())
+    from tools.stoneage_character_npc_service_reference import parameter_summary
+    root=Path(root).resolve()
+    rows=native.sources(root)
     require([c for c,_,_ in rows]==cb.accepted()["configurations"],"different original owner scope")
-    return MappingProxyType({c["floor"]:dict(key=(native.CREATE,c["ordinal"]),
-        position=MapPosition(*c["position"]),source_sha256=c["source_sha256"],
-        create_sha256=c["create_sha256"],graphic=c["graphic"],
-        warps=(tuple(c["win"]),tuple(c["lose"]))) for c,_,_ in rows})
+    proof=fixed_roles()
+    out={}
+    for c,_,_ in rows:
+        f=c["floor"];key=(native.CREATE,c["ordinal"])
+        require(proof[f]["key"]==list(key) and proof[f]["point"]==c["position"][1:],
+                "different frozen fixed role placement")
+        raw=(root/"data/npc"/c["path"]).read_bytes()
+        require(sha256(raw).hexdigest()==c["source_sha256"],"different source service bytes")
+        fields,opaque,status=parameter_summary(raw)
+        require(status=="CP950_STRICT","different source service parse")
+        out[f]=dict(key=key,position=MapPosition(*c["position"]),
+            source_sha256=c["source_sha256"],create_sha256=c["create_sha256"],graphic=c["graphic"],
+            warps=(tuple(c["win"]),tuple(c["lose"])),service_fields=fields,opaque_tokens=opaque)
+    return MappingProxyType(out)
 
 
 def visual_service_identity(row,service,source):
@@ -81,14 +126,19 @@ def visual_service_identity(row,service,source):
     geometry=(p.floor_id,p.x,p.y,source["graphic"])
     return (isinstance(row,dict) and isinstance(service,dict)
             and tuple(row.get("key",()))==tuple(service.get("key",()))==key
-            and row.get("role")=="npcgen_janken" and service.get("role")=="Janken"
+            and row.get("role")==service.get("role")=="Janken"
             and all(tuple(r.get(k) for k in ("floor","x","y","graphic"))==geometry
                     and all(type(r.get(k)) is int for k in ("floor","x","y","graphic"))
                     for r in (row,service))
-            and service.get("template_readonly") is True
+            # Janken belongs to the fixed-role additions, not the later
+            # template-visual service schema. Do not accept either schema.
+            and "template_readonly" not in service and "record_disposition" not in service
+            and "model" in service and service["model"] is None
             and service.get("argument_status")=="EXACT_FILE"
             and service.get("parse_status")=="CP950_STRICT"
-            and service.get("record_disposition") in ("template_readonly_held","additive_readonly_held"))
+            and service.get("fields")==source["service_fields"]
+            and type(service.get("opaque_tokens")) is int
+            and service["opaque_tokens"]==source["opaque_tokens"])
 
 
 def live_owner(pack,registry,source):
@@ -98,10 +148,13 @@ def live_owner(pack,registry,source):
     if len(matches)!=1:return None,"missing_or_ambiguous_visual"
     if not visual_service_identity(matches[0],pack.services.get(key),source):
         return None,"visual_service_identity_held"
-    if int(key in gate.seeds)+int(key in gate.additions)!=1:
-        return None,"missing_or_ambiguous_live_binding"
-    obj=gate.additions[key] if key in gate.additions else expected_object(gate.seeds[key])
+    provenance=[r[-1] for r in gate.source_rows if tuple(r[:2])==key]
+    if (key in gate.seeds or key not in gate.additions
+            or provenance!=["no_existing_key_unresolved_role"]):
+        return None,"fixed_role_addition_held"
+    obj=gate.additions[key]
     if (not isinstance(obj,LiveRuntimeObject) or obj.kind!=CHARACTER or obj.position!=source["position"]
+            or not obj.overable
             or not pack.source_present(key) or obj not in registry.query(obj.position).objects):
         return None,"live_identity_held"
     return obj,"exact_live_owner"
@@ -291,6 +344,12 @@ def verify(app,facade,pack,workspace,root,callbacks):
     site_sources=sources(root);view=ticket_view(root);other=tx.private_views(root)[2752]
     a=Controller(facade,pack,site_sources,view)
     live=inspect(a)
+    held=diagnostic()["live"]
+    require(live["landings"]==held["landings"] and live["qualified_targets"]==18,
+            "different previously observed exact landings")
+    require([{k:r[k] for k in ("floor","key","position","source_sha256")} for r in live["contacts"]]
+            ==[{k:r[k] for k in ("floor","key","position","source_sha256")} for r in held["contacts"]],
+            "different previously observed owner identities")
     contacts={r["floor"]:r for r in live["contacts"]}
     good={r["floor"] for r in live["contacts"] if r["contact_verified"] and
           all(x["status"]=="local_cell_verified" for x in live["landings"] if x["floor"]==r["floor"])}

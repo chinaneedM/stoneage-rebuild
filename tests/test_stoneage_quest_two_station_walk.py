@@ -1100,14 +1100,21 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertEqual(len(j.accepted()["rounds"]),81)
         p=j.MapPosition(802,29,19)
         source=dict(key=("fixture.create",0),position=p,source_sha256="fixture",
-                    create_sha256="fixture",graphic=100120,warps=((802,29,15),(801,27,21)))
+                    create_sha256="fixture",graphic=100120,warps=((802,29,15),(801,27,21)),
+                    service_fields=[("EntryItem",None),("WinWarp","802,29,15")],opaque_tokens=0)
         sites={f:dict(source,position=j.MapPosition(f,29,19)) for f in j.native.FLOORS}
-        row=dict(key=source["key"],role="npcgen_janken",floor=802,x=29,y=19,graphic=100120)
-        service=dict(row,role="Janken",template_readonly=True,argument_status="EXACT_FILE",
-                     parse_status="CP950_STRICT",record_disposition="additive_readonly_held")
+        row=dict(key=source["key"],role="Janken",floor=802,x=29,y=19,graphic=100120)
+        service=dict(row,argument_status="EXACT_FILE",parse_status="CP950_STRICT",model=None,
+                     fields=source["service_fields"],opaque_tokens=0)
         self.assertTrue(j.visual_service_identity(row,service,source))
-        self.assertFalse(j.visual_service_identity(dict(row,role="npcgen_quiz"),service,source))
-        self.assertFalse(j.visual_service_identity(row,dict(service,role="Quiz"),source))
+        for changed in (dict(role="npcgen_janken"),dict(role="npcgen_quiz"),dict(x=30),dict(graphic=120)):
+            self.assertFalse(j.visual_service_identity(dict(row,**changed),service,source))
+        for changed in (dict(role="Quiz"),dict(template_readonly=True),
+                        dict(record_disposition="additive_readonly_held"),dict(model="fixture"),
+                        dict(fields=[]),dict(opaque_tokens=1),dict(argument_status="MISSING_FILE")):
+            self.assertFalse(j.visual_service_identity(row,dict(service,**changed),source))
+        self.assertEqual(len(j.fixed_roles()),9)
+        self.assertEqual(j.diagnostic()["live"]["qualified_targets"],18)
         view=dict(name="fixture",image_alias=24314,raw_type=16,raw_level=0,source_row_sha256=j.ITEM_SHA)
         other=dict(view,source_row_sha256="fixture-other")
         a=j.Controller(SimpleNamespace(),SimpleNamespace(),sites,view)
