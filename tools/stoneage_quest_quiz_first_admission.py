@@ -345,7 +345,8 @@ def matches(row,config,independent,kind,index):
             and row["admission"]==[["branch",1],["predicate_entry",item],["predicate_return",1],
                                   ["allocation_entry"],["allocation_return",1],
                                   ["deletion_entry",item],["deletion_return",1],["branch",2]]
-            and row["admission_fields"]==[["EntryItem",True],["EntryStone",False]]
+            and row["admission_fields"]==[["EntryItem",True],["EntryStone",False],
+                                          ["EntryItem",True],["EntryStone",False]]
             and row["allocator_scan"]==list(range(8)) and row["allocator_writes"]==ALLOC_WRITES
             and row["allocator_copy"]==1 and row["initial_exact"]
             and row["removed_slots"]==[5] and row["deletion_log_calls"]==1 and row["distance_calls"]==1
@@ -398,6 +399,40 @@ def accepted_continuous():
     return o
 
 
+DIAGNOSTIC_ARCHIVE="STONEAGE-QUEST-QUIZ-FIRST-ADMISSION-DIAGNOSTIC-20261231.json"
+DIAGNOSTIC_BLOB="250dcc7ad4602bb5f614fbf7289db29b33677593"
+
+
+def diagnostic():
+    r=n._load(DIAGNOSTIC_ARCHIVE,DIAGNOSTIC_BLOB)
+    o=r["observation"]
+    evidence=n._load(n.SCORE_SOURCE,n.SCORE_BLOB)
+    require(r["workflow_conclusion"]=="failure" and o["verified"] is False
+            and o["carrier_sha256"]==EXE_EXPECTED_SHA
+            and digest(r["independent_pools"])==evidence["unchanged_arrays_sha256"]["question_pool"]
+            and verify_scope(o["rows"],o["scope"],evidence["configurations"],r["independent_pools"])
+            and not any(o[k] for k in ("actual_random_draw","actual_network_send",
+                "actual_ticket_consumed","actual_allocation","actual_session_committed",
+                "save_modified","question_text_exported")),
+            "different archived first admission diagnostic")
+    return r
+
+
+def verify_scope(rows,scope,configs,pools):
+    by_path={r["path"]:r for r in pools}
+    expected=[(c,kind) for c in configs for kind in KINDS]
+    if len(configs)!=22 or len(by_path)!=22 or len(rows)!=len(scope) or len(rows)!=66:
+        return False
+    for row,key,(config,kind) in zip(rows,scope,expected,strict=True):
+        if len(key)!=3 or key[:2]!=[config["floor"],kind]:
+            return False
+        path="genout/quz_{}_{}_{}".format(config["floor"],*config["site"])
+        if path not in by_path or not matches(row,dict(config,item=config["entry_item"]),
+                                            by_path[path],kind,key[2]):
+            return False
+    return True
+
+
 def private_check(root,receipt,shuffles,quiz_continuous):
     root=Path(root).resolve()
     require(quiz_continuous==accepted_continuous(),"different accepted continuous replay")
@@ -441,10 +476,13 @@ def private_check(root,receipt,shuffles,quiz_continuous):
             require(row==probe.measure_first(*args),"nondeterministic first admission")
             passed.append(matches(row,config,original,kind,index))
             rows.append(row)
-    return dict(carrier_sha256=EXE_EXPECTED_SHA,configurations=22,scope=scope,rows=rows,
-                verified=all(passed) and len({r[0] for r in scope})==22
-                    and {r[1] for r in scope}==set(KINDS),
+    o=dict(carrier_sha256=EXE_EXPECTED_SHA,configurations=22,scope=scope,rows=rows,
+                verified=False,
                 actual_random_draw=False,actual_network_send=False,actual_ticket_consumed=False,
                 actual_allocation=False,actual_session_committed=False,save_modified=False,
                 question_text_exported=False,allocator_slot=result.SLOT,
                 helper_instruction_sha256=probe.helper_hashes)
+    previous=diagnostic()
+    o["verified"]=(all(passed) and verify_scope(rows,scope,evidence["configurations"],receipt["pools"])
+                   and o==previous["observation"] and receipt["pools"]==previous["independent_pools"])
+    return o

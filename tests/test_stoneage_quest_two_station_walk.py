@@ -1028,6 +1028,25 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.frontier_valid(["_NPC_QuizAddItem"]))
 
 
+    def test_first_admission_observed_double_field_read_and_exact_scope(self):
+        from tools import stoneage_quest_quiz_first_admission as q
+        archive=q.diagnostic()
+        observed=archive["observation"]
+        configs=q.n._load(q.n.SCORE_SOURCE,q.n.SCORE_BLOB)["configurations"]
+        rows,scope,pools=observed["rows"],observed["scope"],archive["independent_pools"]
+        self.assertFalse(observed["verified"])
+        self.assertTrue(q.verify_scope(rows,scope,configs,pools))
+        self.assertEqual(len(rows),66)
+        self.assertFalse(q.verify_scope(rows[:-1],scope[:-1],configs,pools))
+        self.assertFalse(q.verify_scope([rows[1],rows[0],*rows[2:]],scope,configs,pools))
+        for fields in ([["EntryItem",True],["EntryStone",False]],
+                       rows[0]["admission_fields"]+[["EntryItem",True]],
+                       [["EntryStone",False],["EntryItem",True]]*2):
+            self.assertFalse(q.verify_scope([dict(rows[0],admission_fields=fields),*rows[1:]],scope,configs,pools))
+        for changed in (dict(removed_slots=[]),dict(initial_exact=False),
+                        dict(question_copy_verified=False),dict(actual_allocation=True)):
+            self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
+
     def test_first_admission_initial_record_and_first_snapshot(self):
         from tools import stoneage_quest_quiz_first_admission as q
         before=q.struct.pack("<4i100iI",q.PERSON,0,0,0,*([-1]*100),q.answer.SESSION)
