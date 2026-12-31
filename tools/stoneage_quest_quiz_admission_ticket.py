@@ -291,7 +291,30 @@ def verify(rows):
     return True
 
 
-def private_check(root):
+WORLD_ARCHIVE="STONEAGE-QUEST-JANKEN-WORLD-20261231.json"
+WORLD_BLOB="8b7cee32d341ef9c84e78a9852001df487633806"
+
+
+def accepted_world():
+    r=_load(WORLD_ARCHIVE,WORLD_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and r["checks_passed"]==7 and o["verified"]
+            and o["qualified_sites"]==o["live"]["qualified_contacts"]==9
+            and o["live"]["qualified_targets"]==len(o["live"]["landings"])==18
+            and o["modern_admissions"]==len(o["rows"])==81 and o["controlled_hands"]==162
+            and o["temporary_save_readbacks"]==54
+            and sum(x["status"]=="tie_cancelled" for x in o["rows"])==27
+            and sum(x["readback"] for x in o["rows"])==54
+            and all(x["remaining_tickets"]==1 and x["prior_save_unchanged"] for x in o["rows"])
+            and not any(o[k] for k in ("modern_missing_ticket_bypass","actual_ticket_consumed",
+                "actual_random_draw","actual_action","natural_ticket_obtained","natural_route_verified",
+                "production_handler_enabled","map_modified","registry_modified","player_save_modified",
+                "private_text_exported")),"different accepted Janken world")
+    return o
+
+
+def private_check(root,world):
+    require(world==accepted_world(),"different accepted world replay")
     raw,scripts,scope=sources(root)
     probe=TicketProbe(raw,symbols(raw))
     rows=[]

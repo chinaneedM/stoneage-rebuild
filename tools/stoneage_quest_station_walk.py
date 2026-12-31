@@ -478,7 +478,7 @@ def _station_check(app, facade, pack, workspace, npc):
                 "production_handler_enabled","map_modified","registry_modified","player_save_modified",
                 "private_text_exported")),"modern Janken world transaction incomplete")
     from tools import stoneage_quest_quiz_admission_ticket
-    outside_tickets=stoneage_quest_quiz_admission_ticket.private_check(Path(npc).resolve().parent.parent)
+    outside_tickets=stoneage_quest_quiz_admission_ticket.private_check(Path(npc).resolve().parent.parent,janken_world)
     print(json.dumps({"quiz_external_ticket_callbacks":outside_tickets},sort_keys=True),flush=True)
     require(outside_tickets["verified"] and len(outside_tickets["rows"])==51
             and not outside_tickets["mismatches"]
