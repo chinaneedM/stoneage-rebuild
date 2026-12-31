@@ -1047,6 +1047,31 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_full_round_threshold_and_same_session_record(self):
+        from tools import stoneage_quest_quiz_full_round as q
+        import struct
+        c={"threshold":3,"questions":5}
+        self.assertEqual(q.score_target(c,"threshold_met"),3)
+        self.assertEqual(q.score_target(c,"threshold_missed"),2)
+        with self.assertRaises(ValueError):
+            q.score_target(c,"other")
+        initial=struct.pack("<4i100iI",q.PERSON,0,0,0,*([-1]*100),q.answer.SESSION)
+        one=q.window.snapshot(initial,0,9,0)
+        self.assertTrue(q.check_record(one,[9],0,0))
+        two=q.window.snapshot(one,1,8,0)
+        self.assertTrue(q.check_record(two,[9,8],0,0))
+        for pos in (0,4,8,12,16,20,416):
+            changed=bytearray(two)
+            changed[pos]^=1
+            self.assertFalse(q.check_record(bytes(changed),[9,8],0,0))
+        self.assertFalse(q.check_record(two,[9,9],0,0))
+        self.assertFalse(q.check_record(two,[9,8],1,0))
+        with self.assertRaises(ValueError):
+            q.window.snapshot(one,0,8,0)
+        numeric=q.window.snapshot(one,1,8,2)
+        with self.assertRaises(ValueError):
+            q.window.snapshot(numeric,2,7,0)
+
     def test_first_admission_initial_record_and_first_snapshot(self):
         from tools import stoneage_quest_quiz_first_admission as q
         before=q.struct.pack("<4i100iI",q.PERSON,0,0,0,*([-1]*100),q.answer.SESSION)
