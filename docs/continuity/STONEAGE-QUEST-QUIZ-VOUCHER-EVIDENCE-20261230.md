@@ -186,3 +186,7 @@
 ## 显式便携答题启动候选
 
 仅额外携带两份已固定数值索引（共115399字节），无需打包原题文或全部研究收据。候选支持独立 `--install-quiz-questions` 和 `--start-quest-quiz-candidate` 参数，必须使用完整联合NPC及已有私有来源，启动选择独立 `quest-quiz-reference-1067-r1` 存档目录；既有默认、地图、NPC、送信及组合任务入口均保持。正式运行用现代随机源，不声称复现原随机概率。联合测试通过真实紧凑加载器绑定原22处并重放先前Tk结果；另用合格RAR与真实7z在临时布局提取题库、重复安装及拒绝篡改。冻结Windows本轮仅测试数值元数据和隔离路径，未执行Windows私人游戏或用户机器安装；不增加正式快捷启动脚本、不触发既有交付分支、不发布软件。待真实私人Windows及像素验收后另行交付。
+
+## 便携候选首次安装失败及索引 R2 修正
+
+候选 `1a8d3774c67a7150883a1bc666480c8f5e038166`、树 `7083b078bee0418e36b1d800a6059e7efa268379`，24/25 检查通过。冻结Windows代码元数据/隔离路径 run 52930030546/job 163870301484 通过；[Linux联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52930030538/job/163870301127) 的完整世界事务、紧凑绑定与6组Tk答题、5次R2读回全部复现，但实际题库安装步骤在 `qualify_carrier(carrier)==m["carrier"]` 处拒绝。权威载体校验先成功，原 `STONEAGE-O89-ORIGINAL-150-QUESTION-SOURCE-R1.json` 的 `rar_sha256` 误含末尾额外 f，65字符。旧 R1 索引 blob `11aa313cdc88cbe8b85bbeb40eaafd5ffde94fc7` 继承该笔误。保留原档及失败运行；新[紧凑索引 R2](../../research/recovered/STONEAGE-QUEST-QUIZ-OWNER-INPUTS-R2.json) blob `da9e11904dc9521e2e37126f0b21f7c36d35d5a8`，仅改 schema 与载体摘要为既有权威 `stoneage_private_scene_source_r2.BUNDLE_SHA` 的64字符精确值，361255180字节保持。原题库/CREATE/配置/物品、所有数值站点与题池不变。运行时必须核对整个 RAR 及严格64位摘要，不接受任意截断或别名。研究回放须比较R1与R2的唯一修正后才投影旧成功收据；冻结程序只携带新索引与原准入收据共115398字节。重新运行所有适用验收，尚未实际提取成功或发布。

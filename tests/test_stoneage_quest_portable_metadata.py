@@ -13,7 +13,7 @@ class QuizPortableMetadata(unittest.TestCase):
     def test_compact_exact_pins_and_isolated_saves(self):
         from tools import stoneage_quest_quiz_portable as q
         r=q.source_preflight()
-        self.assertEqual(r,dict(metadata_files=2,metadata_bytes=115399,
+        self.assertEqual(r,dict(metadata_files=2,metadata_bytes=115398,
             configurations=22,loaded_rows=149,items=4,targets=36,
             private_resources_loaded=False,gameplay_verified=False))
         self.assertTrue(q.isolated_save_selftest())

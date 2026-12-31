@@ -23,17 +23,22 @@ from tools.stoneage_map_world_owner_migrate import ordinary
 from tools.stoneage_singleplayer_domain import MapPosition
 from tools.stoneage_quiz_usage_probe import field
 
-NAME="STONEAGE-QUEST-QUIZ-OWNER-INPUTS-R1.json"
-BLOB="11aa313cdc88cbe8b85bbeb40eaafd5ffde94fc7"
+R1_NAME="STONEAGE-QUEST-QUIZ-OWNER-INPUTS-R1.json"
+R1_BLOB="11aa313cdc88cbe8b85bbeb40eaafd5ffde94fc7"
+NAME="STONEAGE-QUEST-QUIZ-OWNER-INPUTS-R2.json"
+BLOB="da9e11904dc9521e2e37126f0b21f7c36d35d5a8"
 DIRECTORY="quiz-extension"
 QUESTION_NAME="question.txt"
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def manifest():
+    from tools.stoneage_private_scene_source_r2 import BUNDLE_SIZE,BUNDLE_SHA
     doc=n._load(NAME,BLOB)
     sites=doc["sites"]
-    require(doc["schema"]=="stoneage.quest.quiz.owner_inputs.r1"
+    require(doc["schema"]=="stoneage.quest.quiz.owner_inputs.r2"
+            and re.fullmatch(r"[0-9a-f]{64}",doc["carrier"]["sha256"]) is not None
+            and doc["carrier"]=={"bytes":BUNDLE_SIZE,"sha256":BUNDLE_SHA}
             and tuple(doc["pins"]["question"])==pool.QUESTION
             and tuple(doc["pins"]["setup"])==EXPECTED["setup.cf"]
             and tuple(doc["pins"]["itemset"])==EXPECTED["data/itemset.txt"]
@@ -218,6 +223,25 @@ def owner_paths(bundle):
     question=validate_question_dir(root/DIRECTORY,manifest()["pins"]["question"])
     return dict(setup=paths["setup"],npc_dir=paths["npc_dir"],
                 itemset=extension["npc_shop_itemset"],question=question)
+
+
+def historical_projection(receipt):
+    """Prove the corrected input differs from R1 only at the carrier typo/schema.
+
+    Research replay only; the owner runtime reads just the corrected file.
+    Never accept a truncated or otherwise altered hash as a carrier identity.
+    """
+    old=n._load(R1_NAME,R1_BLOB)
+    current=manifest()
+    require(old["schema"]=="stoneage.quest.quiz.owner_inputs.r1"
+            and old["carrier"]=={"bytes":current["carrier"]["bytes"],
+                                "sha256":current["carrier"]["sha256"]+"f"}
+            and current==dict(old,schema="stoneage.quest.quiz.owner_inputs.r2",
+                             carrier=current["carrier"]),
+            "different compact manifest correction")
+    require(receipt["compact_blob"]==BLOB and receipt["manifest_bytes"]==22107,
+            "different corrected compact receipt")
+    return dict(receipt,compact_blob=R1_BLOB,manifest_bytes=22108)
 
 
 def private_check(root):

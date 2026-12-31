@@ -32,7 +32,7 @@ def accepted_world():
             and o["answers"]==398 and o["reward_credits"]==4 and o["position_changes"]==36
             and all(x["status"]=="settled" and x["readback"] for x in o["rows"])
             and c["configurations"]==22 and c["loaded_rows"]==149 and c["items"]==4
-            and c["compact_blob"]==ui.owner.BLOB and c["manifest_bytes"]==22108
+            and c["compact_blob"]==ui.owner.R1_BLOB and c["manifest_bytes"]==22108
             and not any(o[k] for k in ("production_handler_enabled","natural_route_verified",
                 "natural_ticket_obtained","player_save_modified","registry_modified",
                 "map_modified","question_text_exported"))
