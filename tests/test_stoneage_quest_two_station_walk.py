@@ -1047,6 +1047,62 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_quiz_transaction_stale_cancel_reward_and_held_warp(self):
+        from tools import stoneage_quest_quiz_local_transaction as q
+        from dataclasses import replace
+        questions=(((1,1,1,4,1),(b"text",b"yes",b"",b"")),)
+        views={i:dict(name=str(i),image_alias=i,raw_type=16,raw_level=0,
+                      source_row_sha256="fixture-"+str(i)) for i in q.ITEM_IDS}
+        def fixture(warp=()):
+            rule=q.model.Rule(800,"fixture",1,2752,(0,),((1,b"pass"),(0,b"fail")),
+                              (1,2754),warp)
+            b=q.model.Book(questions,(rule,))
+            a=q.Controller(b,{800:q.Site(800,29,19,"fixture")},views)
+            return a,q._fixture(a,800,0)
+        a,s=fixture()
+        before=q.encode_local_runtime_session(s)
+        self.assertIsNone(a.open(replace(s,player_position=q.MapPosition(800,29,19))))
+        quote=a.open(s)
+        self.assertEqual(a.confirm(s,quote,False,lambda:1),(s,"cancelled"))
+        quote=a.open(s)
+        with self.assertRaises(ValueError):
+            a.confirm(s,quote,True,lambda:0)
+        self.assertTrue(a.save_allowed())
+        quote=a.open(s)
+        admitted,token=a.confirm(s,quote,True,lambda:1)
+        self.assertIsInstance(token,q.Turn)
+        self.assertNotIn(q.InventorySlot(0),admitted.player_state.inventory)
+        self.assertEqual(q.encode_local_runtime_session(s),before)
+        self.assertFalse(a.save_allowed())
+        self.assertEqual(a.answer(replace(admitted),token,"yes",lambda:1),(replace(admitted),"stale"))
+        self.assertEqual(a.cancel(admitted,token),(admitted,"cancelled"))
+        self.assertTrue(a.save_allowed())
+        self.assertNotIn(q.InventorySlot(0),admitted.player_state.inventory)
+        self.assertIsNone(a.open(admitted))
+        quote=a.open(s)
+        admitted,token=a.confirm(s,quote,True,lambda:1)
+        same,finish=a.answer(admitted,token,"prefix yes suffix",lambda:0)
+        self.assertIs(same,admitted)
+        self.assertIsInstance(finish,q.Completion)
+        self.assertEqual((finish.reward,finish.credit_slot),(2754,0))
+        self.assertEqual(a.answer(admitted,token,"yes",lambda:0),(admitted,"stale"))
+        self.assertEqual(a.cancel(admitted,finish),(admitted,"stale"))
+        updated,status=a.settle(admitted,finish)
+        self.assertEqual(status,"settled")
+        self.assertTrue(a.save_allowed())
+        self.assertEqual(updated.player_state.inventory[q.InventorySlot(0)].template_id.value,2754)
+        self.assertEqual(a.settle(admitted,finish),(admitted,"stale"))
+        self.assertEqual(q.encode_local_runtime_session(s),before)
+        a,s=fixture(((1,800,29,15),))
+        admitted,token=a.confirm(s,a.open(s),True,lambda:1)
+        _,finish=a.answer(admitted,token,"yes",lambda:0)
+        self.assertEqual(finish.warp,(800,29,15))
+        self.assertEqual(a.settle(admitted,finish),(admitted,"warp_held"))
+        self.assertFalse(a.save_allowed())
+        self.assertNotIn(q.InventorySlot(0),admitted.player_state.inventory)
+        self.assertEqual(a.settle(admitted,finish),(admitted,"warp_held"))
+        self.assertIsNone(a.open(s))
+
     def test_modern_quiz_model_pure_transitions_and_settlement_intent(self):
         from tools import stoneage_quest_quiz_local_model as q
         questions=(((1,1,1,4,1),(b"text",b"yes",b"",b"")),

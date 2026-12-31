@@ -1,0 +1,566 @@
+{
+  "schema": "stoneage.quest.quiz.local_model.r1",
+  "candidate_head": "c620ab9b52de5396472c2ddb243eaec88b15151d",
+  "merge_preview": "45bbce93b5c3c2130748db663817e351744070af",
+  "accepted_main": "0d0243bd7b280c6165ee4e2d59bb143d0f903bd8",
+  "accepted_tree": "59853f15062d7ef26f46cb05c004eacad4869471",
+  "run_id": 52904472199,
+  "job_id": 163786848440,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_reward": false,
+    "actual_ticket_consumed": false,
+    "actual_warp": false,
+    "answers": 398,
+    "configurations": 22,
+    "production_handler_enabled": false,
+    "question_text_exported": false,
+    "rounds": [
+      {
+        "answers": 1,
+        "boundary": [
+          "before_reward",
+          2754
+        ],
+        "floor": 800,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "mode": "threshold_met",
+        "score": 1
+      },
+      {
+        "answers": 1,
+        "boundary": [
+          "return"
+        ],
+        "floor": 800,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "mode": "threshold_missed",
+        "score": 0
+      },
+      {
+        "answers": 2,
+        "boundary": [
+          "before_warp",
+          801,
+          18,
+          15
+        ],
+        "floor": 801,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "mode": "threshold_met",
+        "score": 2
+      },
+      {
+        "answers": 2,
+        "boundary": [
+          "return"
+        ],
+        "floor": 801,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "mode": "threshold_missed",
+        "score": 1
+      },
+      {
+        "answers": 3,
+        "boundary": [
+          "before_warp",
+          803,
+          18,
+          15
+        ],
+        "floor": 803,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "mode": "threshold_met",
+        "score": 2
+      },
+      {
+        "answers": 3,
+        "boundary": [
+          "before_warp",
+          802,
+          20,
+          22
+        ],
+        "floor": 803,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "mode": "threshold_missed",
+        "score": 1
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          805,
+          18,
+          15
+        ],
+        "floor": 805,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "mode": "threshold_met",
+        "score": 3
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          804,
+          20,
+          22
+        ],
+        "floor": 805,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "mode": "threshold_missed",
+        "score": 2
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          806,
+          29,
+          15
+        ],
+        "floor": 806,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "mode": "threshold_met",
+        "score": 3
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          805,
+          27,
+          21
+        ],
+        "floor": 806,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "mode": "threshold_missed",
+        "score": 2
+      },
+      {
+        "answers": 7,
+        "boundary": [
+          "before_warp",
+          808,
+          29,
+          15
+        ],
+        "floor": 808,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "mode": "threshold_met",
+        "score": 5
+      },
+      {
+        "answers": 7,
+        "boundary": [
+          "before_warp",
+          806,
+          20,
+          22
+        ],
+        "floor": 808,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "mode": "threshold_missed",
+        "score": 4
+      },
+      {
+        "answers": 10,
+        "boundary": [
+          "before_warp",
+          809,
+          18,
+          15
+        ],
+        "floor": 809,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "mode": "threshold_met",
+        "score": 10
+      },
+      {
+        "answers": 10,
+        "boundary": [
+          "before_warp",
+          801,
+          27,
+          21
+        ],
+        "floor": 809,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "mode": "threshold_missed",
+        "score": 9
+      },
+      {
+        "answers": 100,
+        "boundary": [
+          "before_reward",
+          2759
+        ],
+        "floor": 812,
+        "history_sha256": "3e6cdcbbaaa7ac1dbb4802b54ea4b020cb6656f98f020a8b6e9e6ef9b474ced8",
+        "mode": "threshold_met",
+        "score": 100
+      },
+      {
+        "answers": 100,
+        "boundary": [
+          "return"
+        ],
+        "floor": 812,
+        "history_sha256": "9dd50adbd73bc58bb391efca85d1436fcc4c19cb0bc2495ec0eeb4c1e42f6952",
+        "mode": "threshold_missed",
+        "score": 99
+      },
+      {
+        "answers": 1,
+        "boundary": [
+          "before_reward",
+          2754
+        ],
+        "floor": 820,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "mode": "threshold_met",
+        "score": 1
+      },
+      {
+        "answers": 1,
+        "boundary": [
+          "return"
+        ],
+        "floor": 820,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "mode": "threshold_missed",
+        "score": 0
+      },
+      {
+        "answers": 2,
+        "boundary": [
+          "before_warp",
+          821,
+          18,
+          15
+        ],
+        "floor": 821,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "mode": "threshold_met",
+        "score": 2
+      },
+      {
+        "answers": 2,
+        "boundary": [
+          "return"
+        ],
+        "floor": 821,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "mode": "threshold_missed",
+        "score": 1
+      },
+      {
+        "answers": 3,
+        "boundary": [
+          "before_warp",
+          823,
+          18,
+          15
+        ],
+        "floor": 823,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "mode": "threshold_met",
+        "score": 2
+      },
+      {
+        "answers": 3,
+        "boundary": [
+          "before_warp",
+          822,
+          20,
+          22
+        ],
+        "floor": 823,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "mode": "threshold_missed",
+        "score": 1
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          825,
+          18,
+          15
+        ],
+        "floor": 825,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "mode": "threshold_met",
+        "score": 3
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          824,
+          20,
+          22
+        ],
+        "floor": 825,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "mode": "threshold_missed",
+        "score": 2
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          826,
+          29,
+          15
+        ],
+        "floor": 826,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "mode": "threshold_met",
+        "score": 3
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          825,
+          27,
+          21
+        ],
+        "floor": 826,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "mode": "threshold_missed",
+        "score": 2
+      },
+      {
+        "answers": 7,
+        "boundary": [
+          "before_warp",
+          828,
+          29,
+          15
+        ],
+        "floor": 828,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "mode": "threshold_met",
+        "score": 5
+      },
+      {
+        "answers": 7,
+        "boundary": [
+          "before_warp",
+          826,
+          20,
+          22
+        ],
+        "floor": 828,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "mode": "threshold_missed",
+        "score": 4
+      },
+      {
+        "answers": 10,
+        "boundary": [
+          "before_warp",
+          829,
+          18,
+          15
+        ],
+        "floor": 829,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "mode": "threshold_met",
+        "score": 10
+      },
+      {
+        "answers": 10,
+        "boundary": [
+          "before_warp",
+          821,
+          27,
+          21
+        ],
+        "floor": 829,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "mode": "threshold_missed",
+        "score": 9
+      },
+      {
+        "answers": 1,
+        "boundary": [
+          "before_reward",
+          2754
+        ],
+        "floor": 840,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "mode": "threshold_met",
+        "score": 1
+      },
+      {
+        "answers": 1,
+        "boundary": [
+          "return"
+        ],
+        "floor": 840,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "mode": "threshold_missed",
+        "score": 0
+      },
+      {
+        "answers": 2,
+        "boundary": [
+          "before_warp",
+          841,
+          18,
+          15
+        ],
+        "floor": 841,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "mode": "threshold_met",
+        "score": 2
+      },
+      {
+        "answers": 2,
+        "boundary": [
+          "return"
+        ],
+        "floor": 841,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "mode": "threshold_missed",
+        "score": 1
+      },
+      {
+        "answers": 3,
+        "boundary": [
+          "before_warp",
+          843,
+          18,
+          15
+        ],
+        "floor": 843,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "mode": "threshold_met",
+        "score": 2
+      },
+      {
+        "answers": 3,
+        "boundary": [
+          "before_warp",
+          842,
+          20,
+          22
+        ],
+        "floor": 843,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "mode": "threshold_missed",
+        "score": 1
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          845,
+          18,
+          15
+        ],
+        "floor": 845,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "mode": "threshold_met",
+        "score": 3
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          844,
+          20,
+          22
+        ],
+        "floor": 845,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "mode": "threshold_missed",
+        "score": 2
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          846,
+          29,
+          15
+        ],
+        "floor": 846,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "mode": "threshold_met",
+        "score": 3
+      },
+      {
+        "answers": 5,
+        "boundary": [
+          "before_warp",
+          845,
+          27,
+          21
+        ],
+        "floor": 846,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "mode": "threshold_missed",
+        "score": 2
+      },
+      {
+        "answers": 7,
+        "boundary": [
+          "before_warp",
+          848,
+          29,
+          15
+        ],
+        "floor": 848,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "mode": "threshold_met",
+        "score": 5
+      },
+      {
+        "answers": 7,
+        "boundary": [
+          "before_warp",
+          846,
+          20,
+          22
+        ],
+        "floor": 848,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "mode": "threshold_missed",
+        "score": 4
+      },
+      {
+        "answers": 10,
+        "boundary": [
+          "before_warp",
+          849,
+          18,
+          15
+        ],
+        "floor": 849,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "mode": "threshold_met",
+        "score": 10
+      },
+      {
+        "answers": 10,
+        "boundary": [
+          "before_warp",
+          841,
+          27,
+          21
+        ],
+        "floor": 849,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "mode": "threshold_missed",
+        "score": 9
+      }
+    ],
+    "save_modified": false,
+    "verified": true
+  }
+}
