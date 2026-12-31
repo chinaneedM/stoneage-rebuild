@@ -1,0 +1,878 @@
+{
+  "schema": "stoneage.quest.quiz.world_transactions.r1",
+  "candidate_head": "3898de08609c50a624f1fcf45c667c7a16b7863b",
+  "merge_preview": "7c04a649bdcc755f6361194cae71bde54df92f0f",
+  "accepted_main": "05dcf44ff50f81bc111f751d161ef04f74839258",
+  "accepted_tree": "421b43eeeec47a9a8030de0a120d62324394b6e4",
+  "run_id": 52925925834,
+  "job_id": 163856897458,
+  "workflow_conclusion": "success",
+  "observation": {
+    "answers": 398,
+    "held_sites": 0,
+    "map_modified": false,
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "player_save_modified": false,
+    "position_changes": 36,
+    "position_fixture": true,
+    "production_handler_enabled": false,
+    "qualified_sites": 22,
+    "question_text_exported": false,
+    "registry_modified": false,
+    "reward_credits": 4,
+    "rounds_settled": 44,
+    "rows": [
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          800,
+          29,
+          15
+        ],
+        "floor": 800,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          800,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          800,
+          29,
+          20
+        ],
+        "floor": 800,
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "source": [
+          800,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          801,
+          18,
+          15
+        ],
+        "floor": 801,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          801,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          801,
+          18,
+          20
+        ],
+        "floor": 801,
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "source": [
+          801,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          803,
+          18,
+          15
+        ],
+        "floor": 803,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          803,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          802,
+          20,
+          22
+        ],
+        "floor": 803,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          803,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          805,
+          18,
+          15
+        ],
+        "floor": 805,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          805,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          804,
+          20,
+          22
+        ],
+        "floor": 805,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          805,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          806,
+          29,
+          15
+        ],
+        "floor": 806,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          806,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          805,
+          27,
+          21
+        ],
+        "floor": 806,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          806,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          808,
+          29,
+          15
+        ],
+        "floor": 808,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          808,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          806,
+          20,
+          22
+        ],
+        "floor": 808,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          808,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          809,
+          18,
+          15
+        ],
+        "floor": 809,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          809,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          801,
+          27,
+          21
+        ],
+        "floor": 809,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          809,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 100,
+        "credited": true,
+        "destination": [
+          812,
+          27,
+          14
+        ],
+        "floor": 812,
+        "mode": "threshold_met",
+        "moved": false,
+        "readback": true,
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 100,
+        "credited": false,
+        "destination": [
+          812,
+          27,
+          14
+        ],
+        "floor": 812,
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          820,
+          29,
+          15
+        ],
+        "floor": 820,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          820,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          820,
+          29,
+          20
+        ],
+        "floor": 820,
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "source": [
+          820,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          821,
+          18,
+          15
+        ],
+        "floor": 821,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          821,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          821,
+          18,
+          20
+        ],
+        "floor": 821,
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "source": [
+          821,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          823,
+          18,
+          15
+        ],
+        "floor": 823,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          823,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          822,
+          20,
+          22
+        ],
+        "floor": 823,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          823,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          825,
+          18,
+          15
+        ],
+        "floor": 825,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          825,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          824,
+          20,
+          22
+        ],
+        "floor": 825,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          825,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          826,
+          29,
+          15
+        ],
+        "floor": 826,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          826,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          825,
+          27,
+          21
+        ],
+        "floor": 826,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          826,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          828,
+          29,
+          15
+        ],
+        "floor": 828,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          828,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          826,
+          20,
+          22
+        ],
+        "floor": 828,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          828,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          829,
+          18,
+          15
+        ],
+        "floor": 829,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          829,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          821,
+          27,
+          21
+        ],
+        "floor": 829,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          829,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          840,
+          29,
+          15
+        ],
+        "floor": 840,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          840,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          840,
+          29,
+          20
+        ],
+        "floor": 840,
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "source": [
+          840,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          841,
+          18,
+          15
+        ],
+        "floor": 841,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          841,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          841,
+          18,
+          20
+        ],
+        "floor": 841,
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "source": [
+          841,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          843,
+          18,
+          15
+        ],
+        "floor": 843,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          843,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          842,
+          20,
+          22
+        ],
+        "floor": 843,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          843,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          845,
+          18,
+          15
+        ],
+        "floor": 845,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          845,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          844,
+          20,
+          22
+        ],
+        "floor": 845,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          845,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          846,
+          29,
+          15
+        ],
+        "floor": 846,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          846,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          845,
+          27,
+          21
+        ],
+        "floor": 846,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          846,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          848,
+          29,
+          15
+        ],
+        "floor": 848,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          848,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          846,
+          20,
+          22
+        ],
+        "floor": 848,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          848,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          849,
+          18,
+          15
+        ],
+        "floor": 849,
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "source": [
+          849,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          841,
+          27,
+          21
+        ],
+        "floor": 849,
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "source": [
+          849,
+          18,
+          20
+        ],
+        "status": "settled"
+      }
+    ],
+    "temporary_save_readbacks": 44,
+    "verified": true
+  },
+  "compact_owner_inputs": {
+    "actual_install": false,
+    "compact_blob": "11aa313cdc88cbe8b85bbeb40eaafd5ffde94fc7",
+    "configurations": 22,
+    "items": 4,
+    "loaded_rows": 149,
+    "manifest_bytes": 22108,
+    "production_handler_enabled": false,
+    "raw_published": false,
+    "save_modified": false,
+    "verified": true
+  }
+}

@@ -18,9 +18,33 @@ from tools.stoneage_quest_first_counter_walk import readback
 from tools.stoneage_map_world_desktop import SAVE_KEY
 
 
+WORLD_ARCHIVE="STONEAGE-QUEST-QUIZ-WORLD-TRANSACTIONS-20261231.json"
+WORLD_BLOB="14a7fa644001a073a59e48f24871d5e0980761eb"
+
+
+def accepted_world():
+    r=world.bindings.n._load(WORLD_ARCHIVE,WORLD_BLOB)
+    o=r["observation"]
+    c=r["compact_owner_inputs"]
+    require(r["workflow_conclusion"]=="success" and o["verified"] and c["verified"]
+            and o["qualified_sites"]==22 and o["held_sites"]==0
+            and o["rounds_settled"]==len(o["rows"])==o["temporary_save_readbacks"]==44
+            and o["answers"]==398 and o["reward_credits"]==4 and o["position_changes"]==36
+            and all(x["status"]=="settled" and x["readback"] for x in o["rows"])
+            and c["configurations"]==22 and c["loaded_rows"]==149 and c["items"]==4
+            and c["compact_blob"]==ui.owner.BLOB and c["manifest_bytes"]==22108
+            and not any(o[k] for k in ("production_handler_enabled","natural_route_verified",
+                "natural_ticket_obtained","player_save_modified","registry_modified",
+                "map_modified","question_text_exported"))
+            and not any(c[k] for k in ("production_handler_enabled","actual_install",
+                "raw_published","save_modified")),"different accepted world receipt")
+    return r
+
+
 def verify(app,facade,pack,workspace,root,live,world_receipt):
     from tools import stoneage_quest_exchange_joint_smoke as existing
     existing._disposable_only(app,facade,workspace)
+    require(world_receipt==accepted_world()["observation"],"different world transaction replay")
     require(world_receipt["verified"] and world_receipt["rounds_settled"]==44
             and world_receipt["answers"]==398 and live==world.accepted_live(),
             "unqualified world transaction predecessor")
