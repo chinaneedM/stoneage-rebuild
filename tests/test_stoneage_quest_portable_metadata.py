@@ -9,6 +9,53 @@ from unittest.mock import patch
 from tools import stoneage_quest_portable_metadata as meta
 
 
+class QuizFrozenPrivateReceipt(unittest.TestCase):
+    def test_exact_original_and_world_rows_required(self):
+        from tools import stoneage_map_world_portable_quiz_joint_ci as q
+        p=q._load(q.PORTABLE_RECEIPT,q.PORTABLE_BLOB)
+        w=q._load(q.WORLD_RECEIPT,q.WORLD_BLOB)["observation"]
+        original=q._load(q.ROUND_RECEIPT,q.ROUND_BLOB)["observation"]
+        by={(r["floor"],r["mode"]):r for r in original["rows"]}
+        rows=[]
+        for row in w["rows"]:
+            o=by[row["floor"],row["mode"]]
+            rows.append(dict(row,score=o["score"],history_sha256=o["history_sha256"],
+                             kinds=[s["kind"] for s in o["steps"]]))
+        got=dict(verified=True,rounds=44,answers=398,reward_credits=4,
+            position_changes=36,temporary_save_readbacks=44,actual_tk_widgets=True,
+            decline_verified=True,active_cancel_verified=True,pixel_viewport_rendered=False,
+            verified_pixel_positions=[],position_fixture=True,natural_ticket_obtained=False,
+            natural_route_verified=False,player_save_modified=False,raw_published=False,
+            question_text_exported=False,frozen=True,private_install=p["private_install"],rows=rows)
+        self.assertTrue(q.verify_receipt(got)["verified"])
+        for changes in (dict(pixel_viewport_rendered=True),dict(natural_ticket_obtained=True),
+                        dict(rows=rows[:-1]),dict(rows=[dict(rows[0],score=99),*rows[1:]]),
+                        dict(rows=[dict(rows[0],destination=[800,0,0]),*rows[1:]]),
+                        dict(rows=[dict(rows[0],history_sha256="wrong"),*rows[1:]]),
+                        dict(private_install=dict(p["private_install"],tampered_refused=False))):
+            with self.assertRaises(ValueError):
+                q.verify_receipt(dict(got,**changes))
+
+    def test_controlled_draws_are_independent_and_unique(self):
+        from tools import stoneage_quest_quiz_private_acceptance as q
+        from types import SimpleNamespace
+        b=SimpleNamespace(rules={800:SimpleNamespace(eligible=(0,1,2,3),
+                                count=3,border=((2,b"fixture"),(0,b"fixture")))},
+                          _questions=tuple(((i,0,0,k,1),()) for i,k in enumerate((1,2,4,2))))
+        self.assertEqual(q.controls(b,800,"threshold_met"),
+                         ((2,0,1),(4,1,2),[3,1,1,2,2,1,1],2))
+        self.assertEqual(q.controls(b,800,"threshold_missed"),
+                         ((1,0,2),(2,1,4),[2,2,1,1,1,1,3],1))
+
+    def test_private_selftest_dispatch_is_explicit(self):
+        from tools import stoneage_map_world_portable_entry as e
+        from tools import stoneage_quest_quiz_private_acceptance as q
+        with patch.object(q,"main") as check:
+            with patch.object(sys,"argv",["exe","--quiz-private-joint-selftest","--receipt","temp.json"]):
+                self.assertEqual(e.main(),0)
+            check.assert_called_once_with(["--receipt","temp.json"])
+
+
 class QuizPortableMetadata(unittest.TestCase):
     def test_compact_exact_pins_and_isolated_saves(self):
         from tools import stoneage_quest_quiz_portable as q

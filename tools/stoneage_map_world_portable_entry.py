@@ -215,6 +215,12 @@ def main():
         with portable_png_encoding():
             quest_joint()
         return 0
+    if sys.argv[1:2]==["--quiz-private-joint-selftest"]:
+        from tools.stoneage_quest_quiz_private_acceptance import main as quiz_private
+        from tools.stoneage_item06_mixed25_item_pixels import portable_png_encoding
+        with portable_png_encoding():
+            quiz_private(sys.argv[2:])
+        return 0
     if sys.argv[1:2]==["--quiz-metadata-selftest"]:
         if len(sys.argv)!=3:raise ValueError("receipt path required")
         from tools.stoneage_quest_quiz_portable import frozen_selftest as quiz_check

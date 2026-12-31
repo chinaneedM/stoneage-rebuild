@@ -7,6 +7,7 @@ on:
       - 'tools/stoneage_map_world_portable_*.py'
       - 'tools/stoneage_quest_portable_metadata.py'
       - 'tools/stoneage_quest_quiz_portable.py'
+      - 'tools/stoneage_quest_quiz_private_acceptance.py'
       - 'tools/stoneage_quest_exchange_empty_tickets.py'
       - 'tools/stoneage_quest_exchange_guide.py'
       - 'tools/stoneage_quest_ticket_walk.py'
@@ -395,6 +396,16 @@ jobs:
           path: dist/StoneAgeMap/
           if-no-files-found: error
           retention-days: 30
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'agent/quest-quiz-windows-private-20261231'
+        with:
+          name: npc-complete-reference-derived-inputs
+          run-id: 51743747466
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/quiz-joint-derived
+      - name: Actual frozen Windows private quiz install and 44 Tk round replays
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'agent/quest-quiz-windows-private-20261231'
+        run: python -m tools.stoneage_map_world_portable_quiz_joint_ci
       # The existing release push retains its full replay before any upload.
       # Other PRs validate the executable without retrieving source carriers.
       - name: Actual frozen recovered25 map runtime replay

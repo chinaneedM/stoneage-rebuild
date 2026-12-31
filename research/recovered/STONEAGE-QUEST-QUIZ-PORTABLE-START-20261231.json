@@ -1,0 +1,132 @@
+{
+  "schema": "stoneage.quest.quiz.portable_start.r2",
+  "candidate_head": "846058d7ed68f7986a41907da8e84de8dcf08977",
+  "merge_preview": "90b84ed51e83f339eb304d1759034252b107c45d",
+  "accepted_main": "f212e9fda131e13cca01992fd07ca2552ad5061e",
+  "accepted_tree": "a675f41fe1d5f83ae959044335d39823c104b512",
+  "checks_passed": 25,
+  "joint_run": 52931575841,
+  "joint_job": 163875485063,
+  "windows_run": 52931575962,
+  "windows_job": 163875485284,
+  "workflow_conclusion": "success",
+  "compact_owner_inputs": {
+    "actual_install": false,
+    "compact_blob": "da9e11904dc9521e2e37126f0b21f7c36d35d5a8",
+    "configurations": 22,
+    "items": 4,
+    "loaded_rows": 149,
+    "manifest_bytes": 22107,
+    "production_handler_enabled": false,
+    "raw_published": false,
+    "save_modified": false,
+    "verified": true
+  },
+  "desktop": {
+    "actual_tk_widgets": true,
+    "answers": 6,
+    "dialogs": 6,
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "pixel_viewport_rendered": false,
+    "player_save_modified": false,
+    "production_handler_enabled": false,
+    "question_text_exported": false,
+    "rows": [
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 1,
+        "kinds": [
+          1
+        ],
+        "mode": "met",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 2,
+        "kinds": [
+          2
+        ],
+        "mode": "met",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 4,
+        "kinds": [
+          4
+        ],
+        "mode": "met",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "floor": 800,
+        "kind": 2,
+        "kinds": [
+          2
+        ],
+        "mode": "missed",
+        "readback": true,
+        "status": "settled"
+      },
+      {
+        "answers": 0,
+        "floor": 800,
+        "kind": 4,
+        "mode": "cancel",
+        "readback": false,
+        "status": "cancelled"
+      },
+      {
+        "answers": 2,
+        "floor": 801,
+        "kind": 4,
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "multiple",
+        "readback": true,
+        "status": "settled"
+      }
+    ],
+    "temporary_save_readbacks": 5,
+    "verified": true
+  },
+  "private_install": {
+    "actual_extraction": true,
+    "configurations": 22,
+    "exact_bytes": 10821,
+    "items": 4,
+    "layout_fixture": true,
+    "loaded_rows": 149,
+    "owner_pc_verified": false,
+    "player_save_modified": false,
+    "raw_published": false,
+    "reused": true,
+    "tampered_refused": true,
+    "verified": true
+  },
+  "frozen_metadata": {
+    "actual_windows_private_gameplay": false,
+    "configurations": 22,
+    "frozen": true,
+    "gameplay_verified": false,
+    "items": 4,
+    "loaded_rows": 149,
+    "metadata_bytes": 115398,
+    "metadata_files": 2,
+    "owner_install_verified": false,
+    "private_resources_loaded": false,
+    "quiz_save_isolated": true,
+    "targets": 36
+  }
+}
