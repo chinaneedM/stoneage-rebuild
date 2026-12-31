@@ -1092,6 +1092,30 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_quiz_corridor_exact_source_coordinates_and_free_controls(self):
+        from tools import stoneage_quest_quiz_corridor_gates as q
+        configs=[q.config(s) for s in q.SPECS]
+        self.assertEqual(len(configs),14)
+        self.assertEqual(len({tuple(c["key"]) for c in configs}),14)
+        self.assertEqual(sum(len(q.cases(c)) for c in configs if c["kind"]!="event_held"),73)
+        by={tuple(c["position"]):c for c in configs}
+        self.assertEqual(by[830,33,17]["target"],[811,32,26])
+        self.assertEqual(by[831,32,15]["target"],[811,34,15])
+        self.assertEqual(by[831,28,20]["floor_list"],[*range(820,830),810])
+        self.assertEqual(by[851,29,20]["floor_list"],list(range(840,851)))
+        c=by[811,30,20]
+        self.assertEqual([q.expected(c,lv,{5:2755}) for lv in (29,30,49,50)],[0,1,1,0])
+        self.assertEqual(q.expected(c,30,{4:2755}),0)
+        self.assertEqual(q.expected(c,30,{19:2755}),1)
+        self.assertEqual(q.expected(c,30,{5:2756}),0)
+        raw=b"WARP:800,14,26\nFREE:LV>29&LV<50&ITEM=2755\nMONEY:-1\nDelItem:2755*1\nFloor:800,801,802,803,804,805,806,807,808,809,810"
+        q.check_fields(raw,c)
+        for bad in (raw.replace(b"2755*1",b"2755"),raw.replace(b"800,14,26",b"820,14,26"),
+                    raw+b"\nMONEY:0",raw+b"\nGetItem:2751"):
+            with self.assertRaises(ValueError):q.check_fields(bad,c)
+        with self.assertRaises(ValueError):q.cases(by[810,28,13])
+        self.assertFalse(q.verify_cases(c,[]))
+
     def test_quiz_external_ticket_source_order_and_51_controls(self):
         from tools import stoneage_quest_quiz_admission_ticket as q
         self.assertEqual([q.branch(q.A,i) for i in (0,1,29,30,49,50,69,70,99)],

@@ -488,6 +488,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(outside_tickets[k] for k in ("actual_ticket_issued","actual_currency_debited",
                  "actual_network","actual_warp","production_handler_enabled","player_save_modified",
                  "private_text_exported")),"original outside ticket callback acceptance incomplete")
+    from tools import stoneage_quest_quiz_corridor_gates
+    corridor_gates=stoneage_quest_quiz_corridor_gates.private_check(Path(npc).resolve().parent.parent)
+    print(json.dumps({"quiz_corridor_free_selectors":corridor_gates},sort_keys=True),flush=True)
+    require(corridor_gates["verified"] and len(corridor_gates["configurations"])==14
+            and len(corridor_gates["observations"])==11 and corridor_gates["controls"]==73
+            and not any(corridor_gates[k] for k in ("confirmation_callback_executed",
+                "actual_ticket_consumed","actual_transfer_executed","actual_currency_debited",
+                "event_gate_executed","production_handler_enabled","player_save_modified",
+                "private_text_exported")),"original corridor FREE selector acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
