@@ -1116,6 +1116,35 @@ class QuizFinalResultTests(unittest.TestCase):
         with self.assertRaises(ValueError):q.cases(by[810,28,13])
         self.assertFalse(q.verify_cases(c,[]))
 
+    def test_external_ticket_exact_full_bag_refusal_and_failed_handle_retirement(self):
+        from tools import stoneage_quest_quiz_admission_ticket as q
+        from copy import deepcopy
+        old=q.diagnostic()
+        self.assertFalse(old["verified"])
+        self.assertTrue(q.verify(old["rows"]))
+        for i in (32,39,46):
+            r=old["rows"][i]
+            c=list(q.cases())[i]
+            v=r["observation"]
+            self.assertEqual(v["phases"][-1]["retired"],[2001])
+            self.assertEqual(v["gold"],1)
+            bad=deepcopy(v)
+            bad["phases"][-1]["retired"]=[]
+            self.assertFalse(q.verify_row(c,bad))
+        for i in (33,40,47):
+            r=old["rows"][i]
+            c=list(q.cases())[i]
+            v=r["observation"]
+            self.assertEqual(v["gold"],c.gold)
+            self.assertEqual(v["phases"][2]["returns"]["ItemFullCheck"],[0])
+            bad=deepcopy(v)
+            bad["phases"][2]["returns"]["ItemFullCheck"]=[1]
+            self.assertFalse(q.verify_row(c,bad))
+            bad=deepcopy(v)
+            bad["phases"][2]["gold_after"]-=1
+            self.assertFalse(q.verify_row(c,bad))
+        self.assertFalse(q.verify(old["rows"][:-1]))
+
     def test_quiz_external_ticket_source_order_and_51_controls(self):
         from tools import stoneage_quest_quiz_admission_ticket as q
         self.assertEqual([q.branch(q.A,i) for i in (0,1,29,30,49,50,69,70,99)],
