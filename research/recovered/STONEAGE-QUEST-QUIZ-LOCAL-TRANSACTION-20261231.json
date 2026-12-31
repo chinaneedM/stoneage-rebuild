@@ -1,0 +1,789 @@
+{
+  "schema": "stoneage.quest.quiz.local_transaction.r1",
+  "candidate_head": "1535719969fe0f74574c50b0fb338729ac81dfe2",
+  "merge_preview": "a3fa4d8e230908b3e71b5fb10c3bd34083e99071",
+  "accepted_main": "c27bf3a583c3cf93f20b0fc16d62441f936237c2",
+  "accepted_tree": "39e722cb93cb7f95d4dc0a72284b9cddbd499139",
+  "run_id": 52905611019,
+  "job_id": 163790562328,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_reward": false,
+    "actual_ticket_consumed": false,
+    "actual_warp": false,
+    "admissions": 44,
+    "answers": 398,
+    "completed": 8,
+    "credited": 1,
+    "live_npc_bound": false,
+    "player_save_modified": false,
+    "production_handler_enabled": false,
+    "question_text_exported": false,
+    "reward_intents": 4,
+    "rows": [
+      {
+        "answers": 1,
+        "credited": false,
+        "floor": 800,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": 0,
+        "readback": false,
+        "reward_intent": 2754,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          800,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "floor": 800,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": true,
+        "reward_intent": null,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": null
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "floor": 801,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          801,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "floor": 801,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": true,
+        "reward_intent": null,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": null
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "floor": 803,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          803,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "floor": 803,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          802,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 805,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          805,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 805,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          804,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 806,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          806,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 806,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          805,
+          27,
+          21
+        ]
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "floor": 808,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          808,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "floor": 808,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          806,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "floor": 809,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          809,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "floor": 809,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          801,
+          27,
+          21
+        ]
+      },
+      {
+        "answers": 100,
+        "credited": true,
+        "floor": 812,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": 0,
+        "readback": true,
+        "reward_intent": 2759,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": null
+      },
+      {
+        "answers": 100,
+        "credited": false,
+        "floor": 812,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": true,
+        "reward_intent": null,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": null
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "floor": 820,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": 0,
+        "readback": false,
+        "reward_intent": 2754,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          820,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "floor": 820,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": true,
+        "reward_intent": null,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": null
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "floor": 821,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          821,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "floor": 821,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": true,
+        "reward_intent": null,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": null
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "floor": 823,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          823,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "floor": 823,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          822,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 825,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          825,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 825,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          824,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 826,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          826,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 826,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          825,
+          27,
+          21
+        ]
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "floor": 828,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          828,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "floor": 828,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          826,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "floor": 829,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          829,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "floor": 829,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          821,
+          27,
+          21
+        ]
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "floor": 840,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": 0,
+        "readback": false,
+        "reward_intent": 2754,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          840,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "floor": 840,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": true,
+        "reward_intent": null,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": null
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "floor": 841,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          841,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "floor": 841,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": true,
+        "reward_intent": null,
+        "status": "settled",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": null
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "floor": 843,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          843,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "floor": 843,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          842,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 845,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          845,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 845,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          844,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 846,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          846,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "floor": 846,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          845,
+          27,
+          21
+        ]
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "floor": 848,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          848,
+          29,
+          15
+        ]
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "floor": 848,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          846,
+          20,
+          22
+        ]
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "floor": 849,
+        "mode": "threshold_met",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 0,
+        "warp_intent": [
+          849,
+          18,
+          15
+        ]
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "floor": 849,
+        "mode": "threshold_missed",
+        "prior_save_unchanged": true,
+        "prospective_reward_slot": null,
+        "readback": false,
+        "reward_intent": null,
+        "status": "warp_held",
+        "ticket_debited": true,
+        "ticket_slot": 14,
+        "warp_intent": [
+          841,
+          27,
+          21
+        ]
+      }
+    ],
+    "temporary_save_readbacks": 8,
+    "verified": true,
+    "warp_held": 36
+  }
+}

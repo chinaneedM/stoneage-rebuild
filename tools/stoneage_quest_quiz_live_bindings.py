@@ -105,7 +105,33 @@ def live_owner(pack,registry,source):
     return obj,"exact_live_owner"
 
 
+TRANSACTION_ARCHIVE="STONEAGE-QUEST-QUIZ-LOCAL-TRANSACTION-20261231.json"
+TRANSACTION_BLOB="effe20238b72538d4d43a0e25777020128fa9316"
+
+
+def accepted_transactions():
+    r=n._load(TRANSACTION_ARCHIVE,TRANSACTION_BLOB)
+    o=r["observation"]
+    modern=tx.accepted_model()
+    require(r["workflow_conclusion"]=="success" and o["verified"] and o["admissions"]==44
+            and o["answers"]==398 and o["warp_held"]==36 and o["completed"]==8
+            and o["credited"]==1 and o["temporary_save_readbacks"]==8
+            and len(o["rows"])==len(modern["rounds"])==44
+            and all((a["floor"],a["mode"],a["answers"])==(b["floor"],b["mode"],b["answers"])
+                    and a["ticket_debited"] and a["prior_save_unchanged"]
+                    and (a["status"]=="warp_held")==bool(a["warp_intent"])
+                    and (a["status"]=="settled")==a["readback"]
+                    and a["credited"]==(a["reward_intent"] is not None and a["status"]=="settled")
+                    for a,b in zip(o["rows"],modern["rounds"],strict=True))
+            and not any(o[k] for k in ("production_handler_enabled","live_npc_bound",
+                       "actual_ticket_consumed","actual_reward","actual_warp",
+                       "player_save_modified","question_text_exported")),
+            "different accepted isolated transaction")
+    return o
+
+
 def inspect(facade,pack,root,transactions):
+    require(transactions==accepted_transactions(),"different accepted transaction replay")
     require(transactions["verified"] and transactions["admissions"]==44
             and not transactions["production_handler_enabled"] and not transactions["live_npc_bound"],
             "unqualified isolated transaction")
