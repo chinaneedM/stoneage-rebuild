@@ -388,6 +388,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not first_admission["actual_allocation"] and not first_admission["actual_session_committed"]
             and not first_admission["question_text_exported"] and not first_admission["save_modified"],
             "original confirmation to first question continuation incomplete")
+    from tools import stoneage_quest_quiz_full_round
+    full_round=stoneage_quest_quiz_full_round.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles,first_admission)
+    print(json.dumps({"quiz_full_round":full_round}, sort_keys=True), flush=True)
+    require(full_round["verified"] and full_round["answers"]==398
+            and not any(full_round[k] for k in ("actual_random_draw","actual_allocation",
+                "actual_session_committed","actual_network_send","actual_ticket_consumed",
+                "actual_reward","actual_warp","actual_free","question_text_exported","save_modified")),
+            "original admission to full quiz settlement continuation incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
