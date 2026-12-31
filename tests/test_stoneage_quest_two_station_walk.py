@@ -1127,6 +1127,53 @@ class QuizFinalResultTests(unittest.TestCase):
         del edges[back]
         self.assertIsNone(q.portal_pair(c,top))
 
+    def test_internal_ticket_random_literals_keep_empty_and_duplicate_positions(self):
+        from tools import stoneage_quest_quiz_internal_ticket_sources as q
+        from hashlib import sha256
+        raw=b"GetRandItem:11807,,11817,11817\nMessage:2751\n  GetRandItem:2751,2752"
+        rows=q.literal_random_rows(raw,"fixture")
+        self.assertEqual(rows,[["fixture",1,[11807,None,11817,11817],
+                                sha256(b"11807,,11817,11817").hexdigest()],
+                               ["fixture",3,[2751,2752],sha256(b"2751,2752").hexdigest()]])
+        for bad in (b"GetRandItem:",b"GetRandItem:,,",b"GetRandItem:1*2",
+                    b"GetRandItem:-1",b"GetRandItem:1, 2"):
+            with self.assertRaises(ValueError):q.literal_random_rows(bad,"fixture")
+        self.assertEqual(len(q.EXTRA_RANDOM),5)
+
+    def test_internal_ticket_source_distinguishes_drop_slots_and_other_numeric_cells(self):
+        from tools import stoneage_quest_quiz_internal_ticket_sources as q
+        from unittest.mock import patch
+        for name,prefix in q.previous.SCHEMAS.items():
+            f=[b""]*(prefix+31)
+            f[0]=b"fixture 2751"
+            f[prefix:prefix+6]=[b"100",b"2751",b"1",b"9",b"2",b"1"]
+            f[prefix+11]=b"2751";f[prefix+12]=b"2752";f[prefix+13]=b"2751"
+            f[prefix+21]=b"800";f[prefix+22]=b"200";f[prefix+23]=b"0"
+            raw=b",".join(f)
+            rows=q.variant_rows(raw,name,2751)
+            self.assertEqual([(x["item_slot"],x["item_column"],x["companion_column"],
+                              x["companion_value"]) for x in rows],
+                             [(1,prefix+12,prefix+22,800),(3,prefix+14,prefix+24,0)])
+            self.assertEqual([x["template"] for x in rows],[2751,2751])
+            self.assertEqual(len(q.variant_rows(raw,name,2752)),1)
+            hit=q.numeric_hits(raw)[0]
+            self.assertEqual(hit["tokens"],[[2751,4],[2752,1]])
+            self.assertEqual(hit["exact_cells"],[[2751,[prefix+2,prefix+12,prefix+14]],
+                                                 [2752,[prefix+13]]])
+            with self.assertRaises(ValueError):q.variant_rows(raw+b"\n"+raw,name,2751)
+            with self.assertRaises(ValueError):q.variant_rows(raw,name,2753)
+            with (patch.object(q.previous,"templates",return_value=[dict(template=2751)]),
+                  patch.object(q.previous,"groups",return_value=[dict(group=10,appear_item=None,
+                      notappear_item=None,variants=[dict(variant=100,weight=2)])]),
+                  patch.object(q.previous,"encounters",return_value=[dict(encounter=20,floor=800,
+                      rectangle=[0,0,1,1],event_now=None,event_end=None,groups=[dict(group=10,weight=1)])])):
+                result=q.table_chain(raw,name,b"",b"",b"",2751)
+                self.assertEqual([p["item_slot"] for p in result["paths"]],[1,3])
+                self.assertEqual([p["item_slot"] for p in result["positive_weight_paths"]],[1])
+                self.assertTrue(all(p["item_id"]==2751 for p in result["paths"]))
+                self.assertFalse(result["actual_drop"])
+        self.assertEqual(q.numeric_hits(b"12751,27511"),[])
+
     def test_corridor_modern_debit_plan_atomic_position_and_scope(self):
         from tools import stoneage_quest_quiz_corridor_world as q
         from dataclasses import replace
