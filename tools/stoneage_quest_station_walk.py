@@ -466,6 +466,17 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(janken_callbacks[k] for k in ("actual_ticket_consumed","actual_random_draw",
                   "actual_network","actual_warp","production_handler_enabled","save_modified","private_text_exported")),
             "original Janken admission and continued hand callbacks incomplete")
+    from tools import stoneage_quest_janken_world
+    janken_world=stoneage_quest_janken_world.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,janken_callbacks)
+    print(json.dumps({"janken_world_transactions":janken_world},sort_keys=True),flush=True)
+    require(janken_world["verified"] and janken_world["qualified_sites"]==9
+            and janken_world["modern_admissions"]==81 and janken_world["controlled_hands"]==162
+            and janken_world["temporary_save_readbacks"]==54
+            and not any(janken_world[k] for k in ("modern_missing_ticket_bypass","actual_ticket_consumed",
+                "actual_random_draw","actual_action","natural_ticket_obtained","natural_route_verified",
+                "production_handler_enabled","map_modified","registry_modified","player_save_modified",
+                "private_text_exported")),"modern Janken world transaction incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)

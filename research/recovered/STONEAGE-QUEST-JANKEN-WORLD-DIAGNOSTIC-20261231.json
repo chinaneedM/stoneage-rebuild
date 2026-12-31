@@ -1,0 +1,2109 @@
+{
+  "schema": "stoneage.quest.janken.world.diagnostic.r1",
+  "candidate_head": "dc5ccc452bfdd32018c6dd7aef62c23e1c8f6dc2",
+  "merge_preview": "1961b4bbef440df22c88d7c6afc9a8821124ff23",
+  "candidate_tree": "6273bb3a1689c9e29d119c6188c85ee271b8de80",
+  "run_id": 52942438376,
+  "job_id": 163911708869,
+  "workflow_conclusion": "failure",
+  "observation": {
+    "action_intent_only": true,
+    "actual_action": false,
+    "actual_random_draw": false,
+    "actual_ticket_consumed": false,
+    "controlled_hands": 0,
+    "live": {
+      "contacts": [
+        {
+          "contact_verified": false,
+          "floor": 802,
+          "key": [
+            "genout/janken.create",
+            0
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            802,
+            29,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "462dfee571fb03d7e2da5585684614a5a4983793f986502d61ceafe5944ae4e4",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 804,
+          "key": [
+            "genout/janken.create",
+            1
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            804,
+            29,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "83eadc8466bfb3b06bd852531406e6c1f7c60ebef5fa0e14d7531090abd7f28c",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 807,
+          "key": [
+            "genout/janken.create",
+            2
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            807,
+            18,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "0d0a177d60cb9f5ebd8e373cd564939bda0c0428ca210eac8639cf2d9397fb4d",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 822,
+          "key": [
+            "genout/janken.create",
+            3
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            822,
+            29,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "af7cf7cca8e397f3378750fe54f09fe469071f29ab6251cedc6c8abb33f2260e",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 824,
+          "key": [
+            "genout/janken.create",
+            4
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            824,
+            29,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "8f2a38e784216344357fa3df9d063df56266fb196c219f783e9a4cfd80b2d2b6",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 827,
+          "key": [
+            "genout/janken.create",
+            5
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            827,
+            18,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "319e4dfa39c30a1670f6b9b410d022ffee07c8c1422fd25516c0933a1fa80689",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 842,
+          "key": [
+            "genout/janken.create",
+            6
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            842,
+            29,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "554cd53518cd864451900f0a67a0b6c127324f677b79f814c930ae0ca7b06b1a",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 844,
+          "key": [
+            "genout/janken.create",
+            7
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            844,
+            29,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "531c245b264eb507dc6a913cee493d28a0fcccd0ea34aeaabc55d59aaeeea0fe",
+          "stand_controls": []
+        },
+        {
+          "contact_verified": false,
+          "floor": 847,
+          "key": [
+            "genout/janken.create",
+            8
+          ],
+          "owner_status": "visual_service_identity_held",
+          "position": [
+            847,
+            18,
+            19
+          ],
+          "qualified_stands": [],
+          "source_sha256": "6584416f5a06d5ac90c333515e8965d8915d3218bf6a1ba3f499520c9ba0fb03",
+          "stand_controls": []
+        }
+      ],
+      "landings": [
+        {
+          "bidirectional": [
+            [
+              802,
+              28,
+              15
+            ],
+            [
+              802,
+              29,
+              14
+            ],
+            [
+              802,
+              29,
+              16
+            ],
+            [
+              802,
+              30,
+              15
+            ]
+          ],
+          "floor": 802,
+          "incoming": [
+            [
+              802,
+              28,
+              15
+            ],
+            [
+              802,
+              29,
+              14
+            ],
+            [
+              802,
+              29,
+              16
+            ],
+            [
+              802,
+              30,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              802,
+              28,
+              15
+            ],
+            [
+              802,
+              29,
+              14
+            ],
+            [
+              802,
+              29,
+              16
+            ],
+            [
+              802,
+              30,
+              15
+            ]
+          ],
+          "position": [
+            802,
+            29,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              801,
+              26,
+              21
+            ],
+            [
+              801,
+              27,
+              20
+            ],
+            [
+              801,
+              27,
+              22
+            ],
+            [
+              801,
+              28,
+              21
+            ]
+          ],
+          "floor": 802,
+          "incoming": [
+            [
+              801,
+              26,
+              21
+            ],
+            [
+              801,
+              27,
+              20
+            ],
+            [
+              801,
+              27,
+              22
+            ],
+            [
+              801,
+              28,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              801,
+              26,
+              21
+            ],
+            [
+              801,
+              27,
+              20
+            ],
+            [
+              801,
+              27,
+              22
+            ],
+            [
+              801,
+              28,
+              21
+            ]
+          ],
+          "position": [
+            801,
+            27,
+            21
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              804,
+              28,
+              15
+            ],
+            [
+              804,
+              29,
+              14
+            ],
+            [
+              804,
+              29,
+              16
+            ],
+            [
+              804,
+              30,
+              15
+            ]
+          ],
+          "floor": 804,
+          "incoming": [
+            [
+              804,
+              28,
+              15
+            ],
+            [
+              804,
+              29,
+              14
+            ],
+            [
+              804,
+              29,
+              16
+            ],
+            [
+              804,
+              30,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              804,
+              28,
+              15
+            ],
+            [
+              804,
+              29,
+              14
+            ],
+            [
+              804,
+              29,
+              16
+            ],
+            [
+              804,
+              30,
+              15
+            ]
+          ],
+          "position": [
+            804,
+            29,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              803,
+              26,
+              21
+            ],
+            [
+              803,
+              27,
+              20
+            ],
+            [
+              803,
+              27,
+              22
+            ],
+            [
+              803,
+              28,
+              21
+            ]
+          ],
+          "floor": 804,
+          "incoming": [
+            [
+              803,
+              26,
+              21
+            ],
+            [
+              803,
+              27,
+              20
+            ],
+            [
+              803,
+              27,
+              22
+            ],
+            [
+              803,
+              28,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              803,
+              26,
+              21
+            ],
+            [
+              803,
+              27,
+              20
+            ],
+            [
+              803,
+              27,
+              22
+            ],
+            [
+              803,
+              28,
+              21
+            ]
+          ],
+          "position": [
+            803,
+            27,
+            21
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              807,
+              17,
+              15
+            ],
+            [
+              807,
+              18,
+              14
+            ],
+            [
+              807,
+              18,
+              16
+            ],
+            [
+              807,
+              19,
+              15
+            ]
+          ],
+          "floor": 807,
+          "incoming": [
+            [
+              807,
+              17,
+              15
+            ],
+            [
+              807,
+              18,
+              14
+            ],
+            [
+              807,
+              18,
+              16
+            ],
+            [
+              807,
+              19,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              807,
+              17,
+              15
+            ],
+            [
+              807,
+              18,
+              14
+            ],
+            [
+              807,
+              18,
+              16
+            ],
+            [
+              807,
+              19,
+              15
+            ]
+          ],
+          "position": [
+            807,
+            18,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              806,
+              19,
+              22
+            ],
+            [
+              806,
+              20,
+              21
+            ],
+            [
+              806,
+              20,
+              23
+            ],
+            [
+              806,
+              21,
+              22
+            ]
+          ],
+          "floor": 807,
+          "incoming": [
+            [
+              806,
+              19,
+              22
+            ],
+            [
+              806,
+              20,
+              21
+            ],
+            [
+              806,
+              20,
+              23
+            ],
+            [
+              806,
+              21,
+              22
+            ]
+          ],
+          "outgoing": [
+            [
+              806,
+              19,
+              22
+            ],
+            [
+              806,
+              20,
+              21
+            ],
+            [
+              806,
+              20,
+              23
+            ],
+            [
+              806,
+              21,
+              22
+            ]
+          ],
+          "position": [
+            806,
+            20,
+            22
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              822,
+              28,
+              15
+            ],
+            [
+              822,
+              29,
+              14
+            ],
+            [
+              822,
+              29,
+              16
+            ],
+            [
+              822,
+              30,
+              15
+            ]
+          ],
+          "floor": 822,
+          "incoming": [
+            [
+              822,
+              28,
+              15
+            ],
+            [
+              822,
+              29,
+              14
+            ],
+            [
+              822,
+              29,
+              16
+            ],
+            [
+              822,
+              30,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              822,
+              28,
+              15
+            ],
+            [
+              822,
+              29,
+              14
+            ],
+            [
+              822,
+              29,
+              16
+            ],
+            [
+              822,
+              30,
+              15
+            ]
+          ],
+          "position": [
+            822,
+            29,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              821,
+              26,
+              21
+            ],
+            [
+              821,
+              27,
+              20
+            ],
+            [
+              821,
+              27,
+              22
+            ],
+            [
+              821,
+              28,
+              21
+            ]
+          ],
+          "floor": 822,
+          "incoming": [
+            [
+              821,
+              26,
+              21
+            ],
+            [
+              821,
+              27,
+              20
+            ],
+            [
+              821,
+              27,
+              22
+            ],
+            [
+              821,
+              28,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              821,
+              26,
+              21
+            ],
+            [
+              821,
+              27,
+              20
+            ],
+            [
+              821,
+              27,
+              22
+            ],
+            [
+              821,
+              28,
+              21
+            ]
+          ],
+          "position": [
+            821,
+            27,
+            21
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              824,
+              28,
+              15
+            ],
+            [
+              824,
+              29,
+              14
+            ],
+            [
+              824,
+              29,
+              16
+            ],
+            [
+              824,
+              30,
+              15
+            ]
+          ],
+          "floor": 824,
+          "incoming": [
+            [
+              824,
+              28,
+              15
+            ],
+            [
+              824,
+              29,
+              14
+            ],
+            [
+              824,
+              29,
+              16
+            ],
+            [
+              824,
+              30,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              824,
+              28,
+              15
+            ],
+            [
+              824,
+              29,
+              14
+            ],
+            [
+              824,
+              29,
+              16
+            ],
+            [
+              824,
+              30,
+              15
+            ]
+          ],
+          "position": [
+            824,
+            29,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              823,
+              26,
+              21
+            ],
+            [
+              823,
+              27,
+              20
+            ],
+            [
+              823,
+              27,
+              22
+            ],
+            [
+              823,
+              28,
+              21
+            ]
+          ],
+          "floor": 824,
+          "incoming": [
+            [
+              823,
+              26,
+              21
+            ],
+            [
+              823,
+              27,
+              20
+            ],
+            [
+              823,
+              27,
+              22
+            ],
+            [
+              823,
+              28,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              823,
+              26,
+              21
+            ],
+            [
+              823,
+              27,
+              20
+            ],
+            [
+              823,
+              27,
+              22
+            ],
+            [
+              823,
+              28,
+              21
+            ]
+          ],
+          "position": [
+            823,
+            27,
+            21
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              827,
+              17,
+              15
+            ],
+            [
+              827,
+              18,
+              14
+            ],
+            [
+              827,
+              18,
+              16
+            ],
+            [
+              827,
+              19,
+              15
+            ]
+          ],
+          "floor": 827,
+          "incoming": [
+            [
+              827,
+              17,
+              15
+            ],
+            [
+              827,
+              18,
+              14
+            ],
+            [
+              827,
+              18,
+              16
+            ],
+            [
+              827,
+              19,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              827,
+              17,
+              15
+            ],
+            [
+              827,
+              18,
+              14
+            ],
+            [
+              827,
+              18,
+              16
+            ],
+            [
+              827,
+              19,
+              15
+            ]
+          ],
+          "position": [
+            827,
+            18,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              826,
+              19,
+              22
+            ],
+            [
+              826,
+              20,
+              21
+            ],
+            [
+              826,
+              20,
+              23
+            ],
+            [
+              826,
+              21,
+              22
+            ]
+          ],
+          "floor": 827,
+          "incoming": [
+            [
+              826,
+              19,
+              22
+            ],
+            [
+              826,
+              20,
+              21
+            ],
+            [
+              826,
+              20,
+              23
+            ],
+            [
+              826,
+              21,
+              22
+            ]
+          ],
+          "outgoing": [
+            [
+              826,
+              19,
+              22
+            ],
+            [
+              826,
+              20,
+              21
+            ],
+            [
+              826,
+              20,
+              23
+            ],
+            [
+              826,
+              21,
+              22
+            ]
+          ],
+          "position": [
+            826,
+            20,
+            22
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              842,
+              28,
+              15
+            ],
+            [
+              842,
+              29,
+              14
+            ],
+            [
+              842,
+              29,
+              16
+            ],
+            [
+              842,
+              30,
+              15
+            ]
+          ],
+          "floor": 842,
+          "incoming": [
+            [
+              842,
+              28,
+              15
+            ],
+            [
+              842,
+              29,
+              14
+            ],
+            [
+              842,
+              29,
+              16
+            ],
+            [
+              842,
+              30,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              842,
+              28,
+              15
+            ],
+            [
+              842,
+              29,
+              14
+            ],
+            [
+              842,
+              29,
+              16
+            ],
+            [
+              842,
+              30,
+              15
+            ]
+          ],
+          "position": [
+            842,
+            29,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              841,
+              26,
+              21
+            ],
+            [
+              841,
+              27,
+              20
+            ],
+            [
+              841,
+              27,
+              22
+            ],
+            [
+              841,
+              28,
+              21
+            ]
+          ],
+          "floor": 842,
+          "incoming": [
+            [
+              841,
+              26,
+              21
+            ],
+            [
+              841,
+              27,
+              20
+            ],
+            [
+              841,
+              27,
+              22
+            ],
+            [
+              841,
+              28,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              841,
+              26,
+              21
+            ],
+            [
+              841,
+              27,
+              20
+            ],
+            [
+              841,
+              27,
+              22
+            ],
+            [
+              841,
+              28,
+              21
+            ]
+          ],
+          "position": [
+            841,
+            27,
+            21
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              844,
+              28,
+              15
+            ],
+            [
+              844,
+              29,
+              14
+            ],
+            [
+              844,
+              29,
+              16
+            ],
+            [
+              844,
+              30,
+              15
+            ]
+          ],
+          "floor": 844,
+          "incoming": [
+            [
+              844,
+              28,
+              15
+            ],
+            [
+              844,
+              29,
+              14
+            ],
+            [
+              844,
+              29,
+              16
+            ],
+            [
+              844,
+              30,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              844,
+              28,
+              15
+            ],
+            [
+              844,
+              29,
+              14
+            ],
+            [
+              844,
+              29,
+              16
+            ],
+            [
+              844,
+              30,
+              15
+            ]
+          ],
+          "position": [
+            844,
+            29,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              843,
+              26,
+              21
+            ],
+            [
+              843,
+              27,
+              20
+            ],
+            [
+              843,
+              27,
+              22
+            ],
+            [
+              843,
+              28,
+              21
+            ]
+          ],
+          "floor": 844,
+          "incoming": [
+            [
+              843,
+              26,
+              21
+            ],
+            [
+              843,
+              27,
+              20
+            ],
+            [
+              843,
+              27,
+              22
+            ],
+            [
+              843,
+              28,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              843,
+              26,
+              21
+            ],
+            [
+              843,
+              27,
+              20
+            ],
+            [
+              843,
+              27,
+              22
+            ],
+            [
+              843,
+              28,
+              21
+            ]
+          ],
+          "position": [
+            843,
+            27,
+            21
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              847,
+              17,
+              15
+            ],
+            [
+              847,
+              18,
+              14
+            ],
+            [
+              847,
+              18,
+              16
+            ],
+            [
+              847,
+              19,
+              15
+            ]
+          ],
+          "floor": 847,
+          "incoming": [
+            [
+              847,
+              17,
+              15
+            ],
+            [
+              847,
+              18,
+              14
+            ],
+            [
+              847,
+              18,
+              16
+            ],
+            [
+              847,
+              19,
+              15
+            ]
+          ],
+          "outgoing": [
+            [
+              847,
+              17,
+              15
+            ],
+            [
+              847,
+              18,
+              14
+            ],
+            [
+              847,
+              18,
+              16
+            ],
+            [
+              847,
+              19,
+              15
+            ]
+          ],
+          "position": [
+            847,
+            18,
+            15
+          ],
+          "status": "local_cell_verified"
+        },
+        {
+          "bidirectional": [
+            [
+              846,
+              19,
+              22
+            ],
+            [
+              846,
+              20,
+              21
+            ],
+            [
+              846,
+              20,
+              23
+            ],
+            [
+              846,
+              21,
+              22
+            ]
+          ],
+          "floor": 847,
+          "incoming": [
+            [
+              846,
+              19,
+              22
+            ],
+            [
+              846,
+              20,
+              21
+            ],
+            [
+              846,
+              20,
+              23
+            ],
+            [
+              846,
+              21,
+              22
+            ]
+          ],
+          "outgoing": [
+            [
+              846,
+              19,
+              22
+            ],
+            [
+              846,
+              20,
+              21
+            ],
+            [
+              846,
+              20,
+              23
+            ],
+            [
+              846,
+              21,
+              22
+            ]
+          ],
+          "position": [
+            846,
+            20,
+            22
+          ],
+          "status": "local_cell_verified"
+        }
+      ],
+      "qualified_contacts": 0,
+      "qualified_targets": 18
+    },
+    "map_modified": false,
+    "modern_admissions": 0,
+    "modern_missing_ticket_bypass": false,
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "player_save_modified": false,
+    "position_fixture": true,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "qualified_sites": 0,
+    "registry_modified": false,
+    "rows": [
+      {
+        "draw": 0,
+        "floor": 802,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 802,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 802,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 802,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 802,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 802,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 802,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 802,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 802,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 804,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 804,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 804,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 804,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 804,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 804,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 804,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 804,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 804,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 807,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 807,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 807,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 807,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 807,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 807,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 807,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 807,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 807,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 822,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 822,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 822,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 822,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 822,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 822,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 822,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 822,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 822,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 824,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 824,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 824,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 824,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 824,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 824,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 824,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 824,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 824,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 827,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 827,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 827,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 827,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 827,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 827,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 827,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 827,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 827,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 842,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 842,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 842,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 842,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 842,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 842,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 842,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 842,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 842,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 844,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 844,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 844,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 844,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 844,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 844,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 844,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 844,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 844,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 847,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 847,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 847,
+        "readback": false,
+        "selection": 3,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 847,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 847,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 847,
+        "readback": false,
+        "selection": 5,
+        "status": "site_held"
+      },
+      {
+        "draw": 0,
+        "floor": 847,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 1,
+        "floor": 847,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      },
+      {
+        "draw": 2,
+        "floor": 847,
+        "readback": false,
+        "selection": 7,
+        "status": "site_held"
+      }
+    ],
+    "temporary_save_readbacks": 0,
+    "verified": false
+  }
+}
