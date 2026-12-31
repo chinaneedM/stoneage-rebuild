@@ -134,3 +134,19 @@
 ## 隔离单机事务候选
 
 绑定原配置、题库及四种物品的完整原表行，明确现代背包0–14格与原携带槽5–19的差异。候选使用既有单机Session和存档编码，确认入场只扣首个匹配且来源单件视图合格的票券；先成功生成首题再构造扣票事务。用对象身份及完整会话revision拒绝过期确认、重复答题、重复结算。取消进行中答题保留已扣票券；已完成待结算不能用取消绕过。原奖励请求和传送请求分开生成，尚无正式地图目的地准入时整笔结算保持待处理，不先发奖；无传送的结果可在隔离会话中结算。现代保护暂不支持装备、携宠或其他世界进度角色，非原版限制。活动会话与待结算不得保存，尚待桌面真实接线；候选不直接写玩家存档。原44回合分别使用合成背包票券，实测现代Session与临时R2文件读回，不开放真实NPC、地图传送、自然获票或战斗。待验收。
+
+## 隔离事务验收通过
+
+[#1543](https://github.com/chinaneedM/stoneage-rebuild/pull/1543) 候选 `1535719969fe0f74574c50b0fb338729ac81dfe2`、合并预览 `a3fa4d8e230908b3e71b5fb10c3bd34083e99071` 的[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52905611019/job/163790562328) 七项通过，合入 `c27bf3a583c3cf93f20b0fc16d62441f936237c2`，树 `39e722cb93cb7f95d4dc0a72284b9cddbd499139` 一致。44组隔离入场、398次答题，36组传送结果保持待处理，8组无传送结算及临时R2存档读回（含一组奖励入包），原临时保存键不变。[成功收据](../../research/recovered/STONEAGE-QUEST-QUIZ-LOCAL-TRANSACTION-20261231.json) blob `effe20238b72538d4d43a0e25777020128fa9316`，后续必须精确复验。未绑定正式NPC、实际玩家、自然获票或执行传送。
+
+## 现有地图与答题NPC准入候选
+
+不新增NPC、不修改冻结地图。基于22个精确CREATE区间、配置原件及图像行，核验现有统一占用注册表的唯一活体对象，排除共享/缺失/不一致的绑定。对源点四邻格及配置中每个原传送目标，使用现有地图拓扑和动态碰撞路由验证：不接纳活动传送触发格、占用格、越界或无双向局部碰撞边的目标。记录全部受阻原因，局部合格不等于自然可达；此次只读准入候选不会执行传送、实际扣票、地图写入或正式NPC启用。
+
+## 地图准入首次联合运行：事务收据内存类型差异
+
+候选 `b1a9875036b974e8ed2bf8c634d1453d02be30cd`、树 `68286ad55af980d18e6dffce8781e48ff6795733`、[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52906504986/job/163793487850) 在准入函数入口 `transactions==accepted_transactions()` 失败，尚未测得地图与NPC结果。精确比较同次日志中的 `quiz_local_transactions` JSON与既有成功收据 blob `effe20238b72538d4d43a0e25777020128fa9316` 的44组及全部标记，逐字段相同。此前事务模块 blob `14482a2d4ab8d1404657933cccb1854e1275057f` 在内存收据中使用 `warp_intent=token.warp`（tuple），JSON归档读回为list。修订只在生成收据时显式输出JSON原生数组，不改变模型及结算行为；新单测覆盖44组数组/空值输出并比较JSON往返。失败运行和完整原成功收据独立保留，准入检查仍要求完整内存结构相等。
+
+## 地图准入第二次联合运行：冻结视觉模板与功能名分层
+
+候选 `0b83070240a4971deb69e1294aecba8a5371ee4d`、树 `cb08cb0e50d33090b07f60e115efd1845a2bc72a`、[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52907619455/job/163797126880) 已通过44组事务收据内存精确复验，继续至 `live_owner` 的视觉身份断言后失败（原 `row["role"]=="Quiz"`）。尚未输出地图准入结果。核对冻结模块 `stoneage_character_npc_template_unified_visual.py`、`stoneage_character_npc_additive_unified_visual.py`：模板视觉保留原模板标识 `npcgen_quiz`，`stoneage_character_npc_template_service_reference.py`、`stoneage_character_npc_additive_service_reference.py` 从固定原参数及源角色收据构造功能名 `Quiz` 的只读服务；22处功能/图号连接见 NPC MODULE-04 blob `1c564b07e829bce8360f57e63d32866c03e225e3`。修订只在任务模块绑定处区分两层，要求视觉模板、功能服务、两份来源键、两份完整坐标和图号、精确参数与CP950只读服务标记全部一致；不改冻结NPC或用宽松别名。单测拒绝互换模板/功能、图号短别名、错误坐标、错误来源及失格服务。原失败运行保留，重新联合验证。

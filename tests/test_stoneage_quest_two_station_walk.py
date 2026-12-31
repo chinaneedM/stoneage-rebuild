@@ -1047,6 +1047,62 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_quiz_visual_template_and_functionset_are_separate_identities(self):
+        from tools import stoneage_quest_quiz_live_bindings as q
+        source=dict(key=("genout/quizman.create",0),position=q.MapPosition(800,29,19),
+                    graphic=100060)
+        visual=dict(key=source["key"],role="npcgen_quiz",floor=800,x=29,y=19,graphic=100060)
+        service=dict(visual,role="Quiz",template_readonly=True,argument_status="EXACT_FILE",
+                     parse_status="CP950_STRICT",record_disposition="additive_readonly_held")
+        self.assertTrue(q.visual_service_identity(visual,service,source))
+        self.assertTrue(q.visual_service_identity(visual,dict(service,record_disposition="template_readonly_held"),source))
+        for change in (dict(role="Quiz"),dict(role="npcgen_janken"),dict(graphic=60),
+                       dict(x=30),dict(key=("genout/quizman.create",1)),dict(floor=800.0)):
+            self.assertFalse(q.visual_service_identity(dict(visual,**change),service,source))
+        for change in (dict(role="npcgen_quiz"),dict(template_readonly=False),
+                       dict(argument_status="HELD"),dict(parse_status="ENCODING_HELD"),
+                       dict(record_disposition="unqualified"),dict(graphic=60),dict(x=30)):
+            self.assertFalse(q.visual_service_identity(visual,dict(service,**change),source))
+        self.assertFalse(q.visual_service_identity(visual,None,source))
+
+    def test_quiz_landing_gate_requires_clear_bidirectional_cell(self):
+        from tools import stoneage_quest_quiz_live_bindings as q
+        from types import SimpleNamespace
+        p=q.MapPosition(800,29,15)
+        neighbor=q.MapPosition(800,29,16)
+        points={p,neighbor}
+        portals=set()
+        occupied=set()
+        topology=SimpleNamespace(is_valid_position=lambda v:v in points,
+                                 active_warp_at=lambda v:object() if v in portals else None)
+        registry=SimpleNamespace(query=lambda v:SimpleNamespace(objects=[object()] if v in occupied else []))
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["bidirectional"],[q.xyz(neighbor)])
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:a==neighbor)["status"],"no_bidirectional_edge")
+        occupied.add(neighbor)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"no_bidirectional_edge")
+        occupied.add(p)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"occupied_held")
+        portals.add(p)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"active_portal_held")
+        points.remove(p)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"outside_topology")
+
+    def test_quiz_transaction_receipt_is_json_native(self):
+        import json
+        from tools import stoneage_quest_quiz_local_transaction as q
+        from tools import stoneage_quest_quiz_live_bindings as live
+        receipt=live.accepted_transactions()
+        for row in receipt["rows"]:
+            token=q.Completion(0,False,row["reward_intent"],row["prospective_reward_slot"],
+                               tuple(row["warp_intent"]) if row["warp_intent"] is not None else None,
+                               row["reward_intent"] is not None,None)
+            got=q.numeric_intent(token)
+            self.assertEqual(got,{k:row[k] for k in got})
+            self.assertEqual(got,json.loads(json.dumps(got)))
+            if token.warp is not None:
+                self.assertIsInstance(token.warp,tuple)
+                self.assertIsInstance(got["warp_intent"],list)
+
     def test_quiz_transaction_stale_cancel_reward_and_held_warp(self):
         from tools import stoneage_quest_quiz_local_transaction as q
         from dataclasses import replace
