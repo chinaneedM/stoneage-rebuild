@@ -497,6 +497,16 @@ def _station_check(app, facade, pack, workspace, npc):
                 "actual_ticket_consumed","actual_transfer_executed","actual_currency_debited",
                 "event_gate_executed","production_handler_enabled","player_save_modified",
                 "private_text_exported")),"original corridor FREE selector acceptance incomplete")
+    from tools import stoneage_quest_quiz_issuer_world
+    issuer_world=stoneage_quest_quiz_issuer_world.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,outside_tickets)
+    print(json.dumps({"quiz_issuer_world_transactions":issuer_world},sort_keys=True),flush=True)
+    require(issuer_world["verified"] and issuer_world["controls"]==102
+            and issuer_world["temporary_save_readbacks"]==30
+            and issuer_world["protected_failed_issuance"]==12
+            and not any(issuer_world[k] for k in ("production_handler_enabled","natural_ticket_obtained",
+                "natural_route_verified","actual_wallet_debited","actual_ticket_issued","player_save_modified",
+                "registry_modified","private_text_exported")),"modern atomic issuer transaction acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
