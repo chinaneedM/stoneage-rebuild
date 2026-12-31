@@ -1092,6 +1092,27 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_corridor_native_diagnostic_preserves_completed_and_partial_prefix(self):
+        from copy import deepcopy
+        from tools import stoneage_quest_quiz_corridor_callbacks as q
+        old=q.diagnostic()["observations"][0]
+        new=deepcopy(old)
+        def decorate(row):
+            row.update(log_actor_reads=[],actor_checks=[],time_ticket_checks=[])
+        decorate(new["cancel"])
+        for k in ("confirmations","invalid_coordinates","extra_cleanup"):
+            for row in new[k]:decorate(row)
+        self.assertTrue(q.extends_diagnostic(old,new))
+        new["confirmations"][0]["effects"]=[]
+        self.assertFalse(q.extends_diagnostic(old,new))
+        new=deepcopy(old)
+        decorate(new["cancel"])
+        for k in ("confirmations","invalid_coordinates","extra_cleanup"):
+            for row in new[k]:decorate(row)
+        new["selectors"][0]["passed"]=1
+        self.assertFalse(q.extends_diagnostic(old,new))
+        self.assertEqual(len(q.LOG_READ_RETURNS),6)
+
     def test_corridor_selector_count_format_exact_source_only(self):
         from tools import stoneage_quest_quiz_corridor_callbacks as q
         source=b"fixture %4d"

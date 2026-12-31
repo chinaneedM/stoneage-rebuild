@@ -23,6 +23,10 @@ from tools import stoneage_quest_quiz_corridor_gates as free
 from tools import stoneage_quest_quiz_issuer_world as issuer
 
 DELETE="_NPC_ActionDelItem"
+TIME_CHECK="_check_TimeTicketMap"
+TIME_RETURN=4874318
+LOG_READ_RETURNS=frozenset((5145067,5145098,5145124,5145690,5145716,5145735))
+BAD_POINT_ACTOR_RETURN=4879234
 ARCHIVE="STONEAGE-QUEST-QUIZ-ISSUER-WORLD-20261231.json"
 ARCHIVE_BLOB="4f17a3415e94e64311ba9471b5c0cbf0e6c372ad"
 
@@ -87,6 +91,54 @@ def expected_deletion(c,bag):
     return (slots[:1] if c["kind"]=="entrance" else slots)
 
 
+DIAGNOSTIC_ARCHIVE="STONEAGE-QUEST-QUIZ-CORRIDOR-CALLBACK-DIAGNOSTIC-20261231.json"
+DIAGNOSTIC_BLOB="a5aa453cdb060c6b5b8a896684d696b69440a697"
+
+
+def diagnostic():
+    r=_load(DIAGNOSTIC_ARCHIVE,DIAGNOSTIC_BLOB);o=r["observation"]
+    require(r["workflow_conclusion"]=="failure" and r["early_joint_identical"]
+            and r["boundary_counts"]=={"RETURN":15,"unmeasured:_CHAR_getInt":95,
+                 "unmeasured:__CHAR_CHECKINDEX":6,"unmeasured:_check_TimeTicketMap":12}
+            and o["verified"] is False and o["selector_controls"]==o["confirm_controls"]==73
+            and o["cancel_controls"]==11 and o["invalid_coordinate_controls"]==43
+            and o["additional_cleanup_controls"]==12 and len(o["observations"])==11
+            and not any(o[k] for k in ("actual_ticket_consumed","actual_transfer_executed",
+                "actual_currency_debited","event_gate_executed","production_handler_enabled",
+                "player_save_modified","private_text_exported")),"different third corridor diagnostic")
+    return o
+
+
+def extends_diagnostic(old,new):
+    """All old completed rows remain exact; incomplete rows retain their observed prefix."""
+    if (old["key"]!=new["key"] or old["source_sha256"]!=new["source_sha256"]
+            or old["selectors"]!=new["selectors"]
+            or any(new["callback_fingerprints"].get(k)!=v for k,v in old["callback_fingerprints"].items())):
+        return False
+    extra=("log_actor_reads","actor_checks","time_ticket_checks")
+    def check(a,b):
+        if a is None or b is None:return False
+        p={k:v for k,v in b.items() if k not in extra}
+        if not a["boundary"].startswith("unmeasured:"):
+            return p==a and all(not b[k] for k in extra)
+        fixed=("case","choice","valid","level","items","events")
+        lists=("effects","checks","removed","retired","slots","item_reads","actor_reads",
+               "work_reads","work_writes","coordinate_requests","suppressed","hits",
+               "item_notices","point_keys")
+        counts=("field_queries","point_checks","logs","talks")
+        return (all(a.get(k)==b.get(k) for k in fixed)
+                and all(b[k][:len(a[k])]==a[k] for k in lists)
+                and all(b[k]>=a[k] for k in counts)
+                and all(k not in a or a[k]==b.get(k) for k in ("literal_point","requested"))
+                and (not a["delitem_queried"] or b["delitem_queried"])
+                and all(pair in a["after"] for pair in b["after"]))
+    if not check(old["cancel"],new["cancel"]):return False
+    for key in ("confirmations","invalid_coordinates","extra_cleanup"):
+        if len(old[key])!=len(new[key]) or not all(check(a,b) for a,b in zip(old[key],new[key],strict=True)):
+            return False
+    return True
+
+
 def replay(raw, functions, script, config, predicate):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_PROT_READ, UC_PROT_EXEC, UC_PROT_WRITE
     from unicorn.x86_const import (
@@ -113,10 +165,12 @@ def replay(raw, functions, script, config, predicate):
     warp, = (fn for fn in functions if fn["symbol"] == "_NPC_WarpMsg")
     extra_points, = (fn for fn in functions if fn["symbol"] == "_ActionNpc_WarpPoint")
     deletion, = (fn for fn in functions if fn["symbol"] == DELETE)
+    time_check, = (fn for fn in functions if fn["symbol"] == TIME_CHECK)
+    require(time_check["va"]==4413776 and 1<=len(time_check["instructions"])<=300,"different original time-ticket function")
     require(_fingerprint(deletion)==PINS[DELETE] and _fingerprint(response)==PINS[CALLBACK]
             and _fingerprint(dispatch)==PINS[action],"different original callback/deletion functions")
     probe, = (fn["va"] for fn in functions if fn["symbol"] == "___chkstk")
-    response_allowed = common | {pc for fn in (response, dispatch, extra_points, warp, deletion)
+    response_allowed = common | {pc for fn in (response, dispatch, extra_points, warp, deletion,time_check)
                                  for pc, _ in fn["instructions"]}
     for fn in functions:
         if fn["symbol"] in {"___chkstk", "probe", "last", "done"} and probe <= fn["va"] < probe+128:
@@ -133,13 +187,17 @@ def replay(raw, functions, script, config, predicate):
     require(_fingerprint(selector_fn)=="f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
             "different accepted selector identity")
     direct={}
-    for fn in [selector_fn,response,dispatch,extra_points,warp,deletion,
+    for fn in [selector_fn,response,dispatch,extra_points,warp,deletion,time_check,
                *[f for f in functions if f["symbol"] in predicates]]:
         ins=fn["instructions"]
         for i,(pc,op) in enumerate(ins[:-1]):
             hit=re.fullmatch(r"call\s+[0-9a-fA-F]+\s+<([^>]+)>",op)
             if hit:
                 direct[fn["symbol"],ins[i+1][0]]=hit[1]
+    require(direct.get(("_NPC_WarpMsg",TIME_RETURN))==TIME_CHECK
+            and all(direct.get((DELETE,ret))=="_CHAR_getInt" for ret in LOG_READ_RETURNS)
+            and direct.get((CALLBACK,BAD_POINT_ACTOR_RETURN))=="__CHAR_CHECKINDEX",
+            "different observed external call anchors")
     state = {}
 
     def string(p):
@@ -172,10 +230,25 @@ def replay(raw, functions, script, config, predicate):
                 value=uc.reg_read(UC_X86_REG_EAX)
                 state["checks"].append([tested,value])
                 if tested==DELETE:state["response"]["effects"].append(["delete_return",value])
-            if name in (PASS, "_NPC_ActionItemCheck", "_NPC_ActionLevelCheck", DELETE):
+                if tested==TIME_CHECK:
+                    require(value in (0,1),"unexpected original time-ticket predicate")
+                    state["response"]["time_ticket_checks"].append([config["target"][0],value])
+                    state["response"]["effects"].append(["time_ticket_check",value])
+                    if value:
+                        # A required ticket is a new dependency, not permission.
+                        state["response"]["boundary"]="time_ticket_required_held"
+                        uc.emu_stop()
+                        return
+            if name in (PASS, "_NPC_ActionItemCheck", "_NPC_ActionLevelCheck", DELETE, TIME_CHECK):
                 caller, = struct.unpack("<I", uc.mem_read(uc.reg_read(UC_X86_REG_ESP), 4))
                 require(caller in response_allowed, "predicate outside response")
                 state["pending"].append((caller, name))
+                if name==TIME_CHECK:
+                    ret,floor=struct.unpack("<2I",uc.mem_read(uc.reg_read(UC_X86_REG_ESP),8))
+                    require(ret==TIME_RETURN and floor==config["target"][0]
+                            and state["response"]["coordinate_requests"]==[config["target"]+[True]]
+                            and not state["response"]["time_ticket_checks"],
+                            "unqualified original time-ticket call")
                 if name==DELETE:
                     _,a,b=struct.unpack("<3I",uc.mem_read(uc.reg_read(UC_X86_REG_ESP),12))
                     require(a==PERSON and string(b)==config["delitem"].encode("ascii"),"different original delete operand")
@@ -244,7 +317,8 @@ def replay(raw, functions, script, config, predicate):
             result=int(state["valid"])
         elif in_response and name=="__CHAR_warpToSpecificPoint":
             require(c==PERSON and [d,e,f]==config["target"] and state["valid"]
-                    and state["response"]["coordinate_requests"]==[[d,e,f,True]],
+                    and state["response"]["coordinate_requests"]==[[d,e,f,True]]
+                    and state["response"]["time_ticket_checks"]==[[d,0]],
                     "different original warp request")
             state["response"]["requested"]=[d,e,f]
             state["response"]["effects"].append(["warp_request",d,e,f])
@@ -252,7 +326,15 @@ def replay(raw, functions, script, config, predicate):
             uc.emu_stop()
             return
         elif in_response and name=="__CHAR_CHECKINDEX":
-            require(c==PERSON,"unexpected actor lookup");result=1
+            if ret==BAD_POINT_ACTOR_RETURN:
+                require(direct.get((CALLBACK,ret))==name and not state["valid"]
+                        and c in (NPC,PERSON)
+                        and state["response"]["coordinate_requests"]==[config["target"]+[False]],
+                        "unqualified invalid-coordinate actor check")
+            else:
+                require(c==PERSON and direct.get((DELETE,ret))==name,"unexpected actor lookup")
+            state["response"]["actor_checks"].append([ret,c])
+            result=1
         elif in_response and name in ("__CHAR_setItemIndex","__CHAR_DelItem"):
             require(c==PERSON and 5<=d<=19 and d in state["items"]
                     and state["items"][d] in allowed_items(config)
@@ -332,9 +414,16 @@ def replay(raw, functions, script, config, predicate):
             copy(a, string(b), 1024)
             result = a
         elif name == "_CHAR_getInt":
-            require(a == PERSON and b in (4, 8), f"actor field {a} {b}")
-            state["reads"].append(b)
-            result = state["level"] if b == 8 else state["floor"]
+            if in_response and ret in LOG_READ_RETURNS:
+                require(a==PERSON and b in (4,5,6) and direct.get((DELETE,ret))==name,
+                        "unqualified original deletion actor log")
+                floor,x,y=config["position"]
+                result={4:floor,5:x-1,6:y}[b]
+                state["response"]["log_actor_reads"].append([ret,b,result])
+            else:
+                require(a==PERSON and b in (4,8),"unexpected original actor field")
+                state["reads"].append(b)
+                result=state["level"] if b==8 else state["floor"]
         elif name == "__CHAR_getItemIndex":
             require(c == PERSON and d < 128, f"unexpected actor or slot {c} {d}")
             state["slots"].append(d)
@@ -420,7 +509,8 @@ def replay(raw, functions, script, config, predicate):
         state.clear()
         copy(SCRATCH+128,b"isolated",32)
         result = dict(choice=choice, suppressed=[], events=0, point_checks=0, hits=[], work_reads=[],
-                      effects=[],removed=[],retired=[],logs=0,item_notices=[],talks=0,coordinate_requests=[])
+                      effects=[],removed=[],retired=[],logs=0,item_notices=[],talks=0,coordinate_requests=[],
+                      log_actor_reads=[],actor_checks=[],time_ticket_checks=[])
         state.update(response=result, destination=destination, script=script, keys=[],
                      level=chosen["level"] if level is None else level,
                      measure=level is not None, pending=[], checks=[], floor=floor,
@@ -476,7 +566,7 @@ def replay(raw, functions, script, config, predicate):
                 selectors=selectors,confirmations=confirmations,invalid_coordinates=invalid,
                 extra_cleanup=extra,cancel=cancel,
                 callback_fingerprints={fn["symbol"]:_fingerprint(fn)
-                  for fn in (response,dispatch,extra_points,warp,deletion)})
+                  for fn in (response,dispatch,extra_points,warp,deletion,time_check)})
 
 def verify_observation(c,old,observed):
     """First-run hypotheses, separately record any original discrepancy."""
@@ -507,12 +597,14 @@ def verify_observation(c,old,observed):
         removed=[[i,bag[i]] for i in slots]
         if not (row["choice"]==4 and row["level"]==level and row["valid"] is valid
                 and row["items"]==sorted([i,v] for i,v in bag.items())
-                and row["checks"]==[[PASS,want],[DELETE,rc]]
+                and row["checks"]==([[PASS,want],[DELETE,rc]]+([[TIME_CHECK,0]] if rc and valid else []))
                 and row["removed"]==removed
                 and row["after"]==sorted([i,v] for i,v in bag.items() if i not in slots)
                 and row["retired"]==([1000+i for i in slots] if c["kind"]=="entrance" else [])
                 and row["logs"]==len(slots) and row["events"]==1
-                and row["boundary"]==("__CHAR_warpToSpecificPoint" if rc and valid else "RETURN")):
+                and row["boundary"]==("__CHAR_warpToSpecificPoint" if rc and valid else "RETURN")
+                and row["time_ticket_checks"]==([[c["target"][0],0]] if rc and valid else [])
+                and len(row["log_actor_reads"])==3*len(slots)):
             return False
         e=[["delete_enter"]]
         for i in slots:
@@ -520,7 +612,7 @@ def verify_observation(c,old,observed):
             if c["kind"]=="entrance":e.append(["retire",1000+i])
         e.append(["delete_return",rc])
         if rc:e.append(["coordinate",valid])
-        if rc and valid:e.append(["warp_request",*c["target"]])
+        if rc and valid:e.extend([["time_ticket_check",0],["warp_request",*c["target"]]])
         return (row["effects"]==e and row["coordinate_requests"]==([c["target"]+[valid]] if rc else [])
                 and row.get("requested")== (c["target"] if rc and valid else None))
     for row,(label,lv,bag,want) in zip(observed["confirmations"],controls,strict=True):
@@ -545,12 +637,14 @@ def private_check(root,free_receipt,issuer_world):
     require([c for c,_ in specs]==old["configurations"],"different gate sources")
     raw=checked(root,"gmsv.exe",(free.EXE_BYTES,free.EXE_EXPECTED_SHA));functions=symbols(raw)
     old_by={tuple(x["key"]):x for x in old["observations"]}
+    prior={tuple(x["key"]):x for x in diagnostic()["observations"]}
     rows=[]
     for c,script in specs:
         if c["kind"]=="event_held":continue
         p=old_by[tuple(c["key"])]
         r=replay(raw,functions,script,c,p)
-        rows.append(dict(verified=verify_observation(c,p,r),**r))
+        prefix=extends_diagnostic(prior[tuple(c["key"])],r)
+        rows.append(dict(verified=prefix and verify_observation(c,p,r),prior_prefix_verified=prefix,**r))
     count=lambda k:sum(len(x[k]) for x in rows)
     verified=(len(rows)==11 and count("selectors")==count("confirmations")==73
               and count("invalid_coordinates")==43 and count("extra_cleanup")==12
