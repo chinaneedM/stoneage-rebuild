@@ -1047,6 +1047,28 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_quiz_landing_gate_requires_clear_bidirectional_cell(self):
+        from tools import stoneage_quest_quiz_live_bindings as q
+        from types import SimpleNamespace
+        p=q.MapPosition(800,29,15)
+        neighbor=q.MapPosition(800,29,16)
+        points={p,neighbor}
+        portals=set()
+        occupied=set()
+        topology=SimpleNamespace(is_valid_position=lambda v:v in points,
+                                 active_warp_at=lambda v:object() if v in portals else None)
+        registry=SimpleNamespace(query=lambda v:SimpleNamespace(objects=[object()] if v in occupied else []))
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["bidirectional"],[q.xyz(neighbor)])
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:a==neighbor)["status"],"no_bidirectional_edge")
+        occupied.add(neighbor)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"no_bidirectional_edge")
+        occupied.add(p)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"occupied_held")
+        portals.add(p)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"active_portal_held")
+        points.remove(p)
+        self.assertEqual(q.cell(topology,registry,p,lambda a,b:True)["status"],"outside_topology")
+
     def test_quiz_transaction_stale_cancel_reward_and_held_warp(self):
         from tools import stoneage_quest_quiz_local_transaction as q
         from dataclasses import replace

@@ -413,6 +413,14 @@ def _station_check(app, facade, pack, workspace, npc):
                 "actual_ticket_consumed","actual_reward","actual_warp","player_save_modified",
                 "question_text_exported")),
             "isolated quiz transaction acceptance incomplete")
+    from tools import stoneage_quest_quiz_live_bindings
+    quiz_live=stoneage_quest_quiz_live_bindings.inspect(
+        facade,pack,Path(npc).resolve().parent.parent,quiz_transactions)
+    print(json.dumps({"quiz_live_bindings":quiz_live},sort_keys=True),flush=True)
+    require(quiz_live["verified"] and quiz_live["configurations"]==22
+            and not any(quiz_live[k] for k in ("production_handler_enabled","registry_modified","map_modified",
+                "actual_warp","natural_route_verified","player_save_modified")),
+            "quiz owner and destination qualification incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
