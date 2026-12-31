@@ -367,6 +367,18 @@ def _station_check(app, facade, pack, workspace, npc):
             and not quiz_window["actual_question_generated"] and not quiz_window["question_text_exported"]
             and not quiz_window["save_modified"],
             "original question window and synthetic session continuation incomplete")
+    from tools import stoneage_quest_quiz_continuous_answer
+    require(quiz_window==stoneage_quest_quiz_continuous_answer.archived(),
+            "accepted window receipt changed")
+    quiz_continuous=stoneage_quest_quiz_continuous_answer.private_check(
+        Path(npc).resolve().parent.parent,question_pool,shuffles,quiz_window)
+    print(json.dumps({"quiz_continuous_answer":quiz_continuous}, sort_keys=True), flush=True)
+    require(quiz_continuous["verified"] and not quiz_continuous["actual_random_draw"]
+            and not quiz_continuous["actual_session_committed"] and not quiz_continuous["actual_network_send"]
+            and not quiz_continuous["actual_reward"] and not quiz_continuous["actual_warp"]
+            and not quiz_continuous["actual_free"] and not quiz_continuous["question_text_exported"]
+            and not quiz_continuous["save_modified"],
+            "original consecutive answer continuation incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
