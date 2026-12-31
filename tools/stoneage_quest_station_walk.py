@@ -397,6 +397,13 @@ def _station_check(app, facade, pack, workspace, npc):
                 "actual_session_committed","actual_network_send","actual_ticket_consumed",
                 "actual_reward","actual_warp","actual_free","question_text_exported","save_modified")),
             "original admission to full quiz settlement continuation incomplete")
+    from tools import stoneage_quest_quiz_local_model
+    modern_quiz=stoneage_quest_quiz_local_model.private_check(Path(npc).resolve().parent.parent,full_round)
+    print(json.dumps({"quiz_local_model":modern_quiz}, sort_keys=True), flush=True)
+    require(modern_quiz["verified"] and modern_quiz["answers"]==398
+            and not any(modern_quiz[k] for k in ("production_handler_enabled","question_text_exported",
+                "save_modified","actual_ticket_consumed","actual_reward","actual_warp")),
+            "modern private quiz model differs from original full rounds")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
