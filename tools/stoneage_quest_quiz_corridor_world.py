@@ -32,6 +32,28 @@ EXTERNAL=frozenset((2755,2756,2757))
 ALL_IDS=CLEAN_IDS|EXTERNAL
 
 
+CALLBACK_ARCHIVE="STONEAGE-QUEST-QUIZ-CORRIDOR-CALLBACKS-20261231.json"
+CALLBACK_BLOB="16711dfde739785654d3b14b64462817d99248f6"
+
+
+def accepted_callbacks():
+    r=_load(CALLBACK_ARCHIVE,CALLBACK_BLOB)
+    o=r["observation"]
+    prior=native.complete_diagnostic()
+    expected=dict(prior,verified=True,
+        observations=[dict(x,verified=True,prior_prefix_verified=True) for x in prior["observations"]])
+    require(r["workflow_conclusion"]=="success" and r["checks_passed"]==7
+            and o==expected and o["verified"]
+            and len(o["observations"])==11 and o["selector_controls"]==o["confirm_controls"]==73
+            and o["cancel_controls"]==11 and o["invalid_coordinate_controls"]==43
+            and o["additional_cleanup_controls"]==12
+            and not any(o[k] for k in ("actual_ticket_consumed","actual_transfer_executed",
+                "actual_currency_debited","event_gate_executed","production_handler_enabled",
+                "player_save_modified","private_text_exported")),
+            "different accepted original corridor callbacks")
+    return o
+
+
 def bindings(root,configs):
     """Whole original CREATE/parameter validation; exact frozen WarpMan reference."""
     originals=[c for c,_ in free.sources(root)]
@@ -246,12 +268,7 @@ def verify(app,facade,pack,workspace,root,free_receipt,callback_receipt):
     _disposable_only(app,facade,workspace)
     require(free_receipt==issuer.accepted_free() and callback_receipt["verified"],
             "unaccepted original gate predecessor")
-    # The fourth actual payload is immutable. The fifth candidate only
-    # changes its verdict. This is a scratch-only successor, not a release.
-    prior=native.complete_diagnostic()
-    require(callback_receipt==dict(prior,verified=True,
-        observations=[dict(x,verified=True,prior_prefix_verified=True) for x in prior["observations"]]),
-        "different accepted original callback observations")
+    require(callback_receipt==accepted_callbacks(),"different accepted original callback replay")
     source=bindings(root,free_receipt["configurations"]);all_views=views(root)
     a=Controller(facade,pack,source,{k:all_views[k] for k in ALL_IDS})
     _,registry=a._world();occupancy=dict(registry.objects);saved=facade.save_revision(SAVE_KEY)
