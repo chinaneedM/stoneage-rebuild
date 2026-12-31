@@ -1092,6 +1092,78 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_corridor_portal_arrival_only_exact_reciprocal_pairs(self):
+        from types import SimpleNamespace
+        from dataclasses import replace
+        from tools import stoneage_quest_quiz_corridor_world as q
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        self.assertTrue(q.portal_source_pin())
+        self.assertEqual(q.diagnostic()["temporary_save_readbacks"],18)
+        c=next(q.free.config(s) for s in q.free.SPECS if s[0]==12)
+        p=q.MapPosition(800,14,26);back=q.MapPosition(811,29,13)
+        edges={p:LegacyWarpEdge(p,back),back:LegacyWarpEdge(back,p)}
+        top=SimpleNamespace(active_warp_at=lambda x:edges.get(x),
+                            is_valid_position=lambda x:True)
+        reg=SimpleNamespace(query=lambda x:SimpleNamespace(objects=[]))
+        self.assertEqual(q.portal_pair(c,top),(p,back))
+        proof=q.portal_landing(c,top,reg,lambda a,b:True)
+        self.assertEqual(proof["status"],"exact_portal_arrival_verified")
+        self.assertEqual(proof["reciprocal"],[811,29,13])
+        self.assertEqual(proof["source_placements"],[3099,3098])
+        self.assertEqual(len(proof["bidirectional"]),4)
+        self.assertEqual(q.portal_landing(c,top,reg,lambda a,b:False)["status"],
+                         "no_bidirectional_edge")
+        for bad in (dict(c,key=[q.free.CREATE,13]),dict(c,kind="exit"),dict(c,target=[800,15,26])):
+            self.assertIsNone(q.portal_pair(bad,top))
+        for occupied in (p,back):
+            reg.query=lambda x:SimpleNamespace(objects=[1] if x==occupied else [])
+            self.assertEqual(q.portal_landing(c,top,reg,lambda a,b:True)["status"],"occupied_held")
+        reg.query=lambda x:SimpleNamespace(objects=[])
+        for wrong in (replace(edges[p],destination=q.MapPosition(831,29,13)),
+                      replace(edges[p],time_token="1"),replace(edges[p],active=False)):
+            old=edges[p];edges[p]=wrong
+            self.assertIsNone(q.portal_pair(c,top))
+            edges[p]=old
+        del edges[back]
+        self.assertIsNone(q.portal_pair(c,top))
+
+    def test_corridor_modern_debit_plan_atomic_position_and_scope(self):
+        from tools import stoneage_quest_quiz_corridor_world as q
+        from dataclasses import replace
+        configs=[q.free.config(s) for s in q.free.SPECS if q.free.config(s)["kind"]!="event_held"]
+        self.assertEqual(len(configs),11)
+        controls=[x for c in configs for x in q.controls(c)]
+        self.assertEqual(len(controls),67)
+        self.assertEqual(sum(x[3] for x in controls),48)
+        views={n:dict(name="fixture",image_alias=24314,raw_type=16,raw_level=0,
+                      source_row_sha256=str(n)) for n in q.ALL_IDS}
+        c=next(c for c in configs if c["kind"]=="entrance")
+        point=q.MapPosition(811,30,21)
+        start=q.fixture(point,30,{5:2752,6:2755,19:2755},views)
+        before=q.encode_local_runtime_session(start)
+        self.assertEqual(q.debit_plan(c,start,views),((1,2755),))
+        result=q.detached_move(start,c,((1,2755),),views)
+        self.assertEqual(q.native_bag(result),{5:2752,19:2755})
+        self.assertEqual(result.player_position,q.MapPosition(*c["target"]))
+        self.assertEqual(result.player_state.character,start.player_state.character)
+        self.assertEqual(q.encode_local_runtime_session(start),before)
+        self.assertIsNone(q.debit_plan(c,q.fixture(point,29,{5:2755},views),views))
+        self.assertIsNone(q.debit_plan(c,q.fixture(point,50,{5:2755},views),views))
+        self.assertIsNone(q.debit_plan(c,q.fixture(point,30,{5:2756},views),views))
+        with self.assertRaises(ValueError):q.detached_move(start,c,((14,2755),),views)
+        p=q.exchange.clone_transaction_state(start.player_state)
+        k=q.InventorySlot(1);old=p.inventory[k]
+        p.inventory[k]=q.InventoryItem(k,old.template_id,dict(old.view,unqualified=True))
+        self.assertIsNone(q.debit_plan(c,replace(start,player_state=p),views))
+        cleanup=next(c for c in configs if c["kind"]=="cleanup")
+        bag={5:2755,6:2751,7:2752,8:2752,13:2754,19:2754}
+        initial=q.fixture(q.MapPosition(*cleanup["position"]),99,bag,views)
+        plan=q.debit_plan(cleanup,initial,views)
+        self.assertEqual(plan,((1,2751),(2,2752),(3,2752),(8,2754),(14,2754)))
+        self.assertEqual(q.native_bag(q.detached_move(initial,cleanup,plan,views)),{5:2755})
+        special=next(q.free.config(x) for x in q.free.SPECS if q.free.config(x)["kind"]=="event_held")
+        self.assertIsNone(q.debit_plan(special,initial,views))
+
     def test_corridor_native_diagnostic_preserves_completed_and_partial_prefix(self):
         from copy import deepcopy
         from tools import stoneage_quest_quiz_corridor_callbacks as q
