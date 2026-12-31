@@ -1047,6 +1047,43 @@ class QuizFinalResultTests(unittest.TestCase):
                         dict(question_copy_verified=False),dict(actual_allocation=True)):
             self.assertFalse(q.verify_scope([dict(rows[0],**changed),*rows[1:]],scope,configs,pools))
 
+    def test_modern_quiz_model_pure_transitions_and_settlement_intent(self):
+        from tools import stoneage_quest_quiz_local_model as q
+        questions=(((1,1,1,4,1),(b"text",b"yes",b"",b"")),
+                   ((2,1,1,1,1),(b"two",b"right",b"wrong",b"")),
+                   ((3,1,1,2,3),(b"three",b"A",b"B",b"C")))
+        rule=q.Rule(800,"source",3,2752,(0,1,2),((2,b"passed"),(0,b"missed")),
+                    (2,2754),((2,800,29,15),))
+        book=q.Book(questions,(rule,))
+        # Initial text, then zero and duplicate rejection, two choices,
+        # finally a three-choice draw with the observed duplicate order.
+        values=iter([1,0,1,2,1,3,0,0,1])
+        start=book.begin(800,lambda:next(values))
+        self.assertEqual(start.shown.displayed,0)
+        self.assertEqual(book.present(start).options,())
+        two=book.advance(start,"prefix yes suffix",lambda:next(values))
+        self.assertEqual((two.history,two.score,two.shown.displayed),((0,1),1,2))
+        self.assertEqual(book.present(two).options,("wrong","right"))
+        three=book.advance(two,2,lambda:next(values))
+        self.assertEqual(three.shown.permutation,(3,1,2))
+        done=book.advance(three,2,lambda:next(values))
+        self.assertEqual((done.done,done.score,done.history),(True,2,(0,1,2)))
+        self.assertEqual(book.settlement(done),q.Settlement(2,True,2754,(800,29,15),True,"passed"))
+        self.assertEqual((start.history,start.score),((0,),0))
+        self.assertEqual((two.history,two.score),((0,1),1))
+        self.assertIsNone(next(values,None))
+        for bad in (True,0,3,"2"):
+            with self.assertRaises(ValueError):
+                book.advance(two,bad,lambda:1)
+        with self.assertRaises(ValueError):
+            book.advance(start,"yes",lambda:0)
+        with self.assertRaises(ValueError):
+            book.settlement(two)
+        with self.assertRaises(ValueError):
+            book.advance(done,1,lambda:0)
+        with self.assertRaises(ValueError):
+            book.begin(999,lambda:1)
+
     def test_full_round_threshold_and_same_session_record(self):
         from tools import stoneage_quest_quiz_full_round as q
         import struct
