@@ -404,6 +404,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(modern_quiz[k] for k in ("production_handler_enabled","question_text_exported",
                 "save_modified","actual_ticket_consumed","actual_reward","actual_warp")),
             "modern private quiz model differs from original full rounds")
+    from tools import stoneage_quest_quiz_local_transaction
+    quiz_transactions=stoneage_quest_quiz_local_transaction.private_check(
+        Path(npc).resolve().parent.parent,modern_quiz)
+    print(json.dumps({"quiz_local_transactions":quiz_transactions}, sort_keys=True), flush=True)
+    require(quiz_transactions["verified"] and quiz_transactions["answers"]==398
+            and not any(quiz_transactions[k] for k in ("production_handler_enabled","live_npc_bound",
+                "actual_ticket_consumed","actual_reward","actual_warp","player_save_modified",
+                "question_text_exported")),
+            "isolated quiz transaction acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
