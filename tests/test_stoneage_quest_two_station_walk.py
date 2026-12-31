@@ -1133,6 +1133,9 @@ class QuizFinalResultTests(unittest.TestCase):
         from tools.stoneage_singleplayer_world import LegacyWarpEdge
         by={c["key"][1]:c for c in (q.gates.free.config(s) for s in q.gates.free.SPECS)}
         self.assertEqual([r["first"] for r in q.BRANCHES],[800,820,840])
+        self.assertEqual([r["hall"] for r in q.BRANCHES],[811,811,851])
+        self.assertEqual([r["entry"] for r in q.BRANCHES],[12,13,134])
+        self.assertEqual(len(q.accepted_internal_sources()["chains"]["2751"]["enemy.txt"]["positive_weight_paths"]),90)
         self.assertEqual([by[r["exit"]]["target"][0] for r in q.BRANCHES],[811,811,851])
         for r in q.BRANCHES:
             self.assertEqual(by[r["entry"]]["target"][0],r["first"])

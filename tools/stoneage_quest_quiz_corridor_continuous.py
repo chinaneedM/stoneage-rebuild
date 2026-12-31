@@ -30,7 +30,7 @@ from tools.stoneage_local_runtime_core import encode_local_runtime_session
 # branch exits to 811 as in the original, not to its entry lobby 831.
 BRANCHES=(
     dict(level=30,seller=7,hall=811,entry=12,first=800,exit=17,external=2755),
-    dict(level=50,seller=7,hall=831,entry=74,first=820,exit=78,external=2756),
+    dict(level=50,seller=7,hall=811,entry=13,first=820,exit=78,external=2756),
     dict(level=70,seller=9,hall=851,entry=134,first=840,exit=138,external=2757),
 )
 FIXTURE_GOLD=10000
@@ -56,6 +56,39 @@ def _accepted(name,blob):
     else:
         require(r["checks_passed"]==7,"different predecessor check count")
     return r["observation"]
+
+
+INTERNAL_ARCHIVE="STONEAGE-QUEST-QUIZ-INTERNAL-TICKET-SOURCES-20270101.json"
+INTERNAL_BLOB="7722ca824e23f2f68577e33872c73ac14c472f81"
+
+
+def accepted_internal_sources():
+    r=_load(INTERNAL_ARCHIVE,INTERNAL_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and r["checks_passed"]==7
+            and o["verified"] and o["positive_control_2752_exact"]
+            and len(o["definitions"])==4 and o["scope"]["npc_files"]==2205
+            and o["scope"]["shop_occurrences"]==2385
+            and not o["scope"]["shop_hits"] and not o["scope"]["numeric_grant_hits"]
+            and o["scope"]["random_literals"]["physical_declarations"]==55
+            and o["scope"]["random_literals"]["literal_positions"]==1041
+            and not o["scope"]["random_literals"]["ticket_literal_hits"]
+            and not any(o[k] for k in ("actual_battle","actual_drop","actual_ticket_obtained",
+                "natural_route_verified","production_handler_enabled","player_save_modified",
+                "private_text_exported")),"different accepted internal source evidence")
+    floors=[f for first in (800,820,840) for f in range(first,first+10)]
+    require(set(o["chains"])=={"2751","2752"},"different ticket population")
+    for tables in o["chains"].values():
+        require(set(tables)=={"enemy.txt","enemy2.txt"},"different original table scope")
+        for name,literal in (("enemy.txt",600),("enemy2.txt",60)):
+            row=tables[name]
+            require(len(row["variants"])==9 and len(row["groups"])==3
+                    and len(row["encounters"])==30 and len(row["paths"])==90
+                    and len(row["positive_weight_paths"])==90
+                    and row["source_floors"]==floors and not row["template_ids_missing"]
+                    and all(x["companion_value"]==literal for x in row["variants"]),
+                    "different accepted encounter chains")
+    return o
 
 
 def numeric_bag(state):
@@ -291,6 +324,10 @@ class Journey:
         self.phase="purchase"
         self.purchase()
         self.phase="walk_to_entry_lobby"
+        # The source geometry has a direct classic edge from 2020 to
+        # 811 and from 4020 to 851. Do not invent a 2020->831 edge.
+        require((self.state.player_position.floor_id,spec["hall"]) in ((2020,811),(4020,851)),
+                "different exact seller lobby pair")
         self.transfer_floor(spec["hall"])
         self.phase="entrance"
         self.gate((gates.free.CREATE,spec["entry"]),"entrance")
@@ -328,11 +365,9 @@ def verify(app,facade,pack,workspace,root,free_receipt,issuer_receipt,corridor_w
     _disposable_only(app,facade,workspace)
     require(free_receipt==issuer.accepted_free() and issuer_receipt==issuer.corridor.accepted_issuer(),
             "different original corridor/issuer receipts")
-    require(corridor_world==tickets.accepted_corridor_world() and internal_tickets["verified"]
-            and internal_tickets["positive_control_2752_exact"]
-            and set(internal_tickets["chains"])=={"2751","2752"}
-            and not internal_tickets["actual_ticket_obtained"] and not internal_tickets["actual_battle"],
-            "unqualified continuous predecessors")
+    require(corridor_world==tickets.accepted_corridor_world()
+            and internal_tickets==accepted_internal_sources(),
+            "different exact continuous predecessors")
     before=dict(facade.coordinator.occupancy_registry.objects);saved=facade.save_revision(SAVE_KEY)
     rows=[]
     for spec in BRANCHES:
