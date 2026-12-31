@@ -10,6 +10,7 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 import re
+import json
 
 from tools import stoneage_quest_quiz_ticket_origin as previous
 from tools import stoneage_quest_quiz_entry_prerequisite as entry
@@ -18,6 +19,7 @@ from tools import stoneage_item05_shop_stock as shop
 from tools import stoneage_quest_request_collection_sources as stock
 from tools import stoneage_quest_request_flag_encounters as pinned
 from tools import stoneage_quest_request_two_inputs as birth
+from tools import stoneage_quest_request_random_operands as random_args
 from tools.stoneage_quest_exchange_audit import NPC,read,require,frozen_catalogue
 from tools.stoneage_quest_exchange_inputs import checked,EXPECTED,check_setup
 from tools.stoneage_quest_exchange_sites import _load
@@ -94,6 +96,67 @@ def table_chain(raw,name,group_raw,base,enc,item):
     return dict(variants=v,configured_base_templates=t,groups=g,encounters=e,**result)
 
 
+RANDOM_LITERAL_SHA="8fbbd81359bfe00b4d287897512584fa8a02367396835c6e29e0f503fa898196"
+EXTRA_RANDOM={("extra/event/omikuji",22),("extra/event/omikuji2",21),
+              ("extra/event/takara",10),("extra/event/takara",22),("extra/event/takara",34)}
+
+
+def literal_random_rows(raw,path):
+    """Physical source declarations, not original runtime parser semantics."""
+    out=[]
+    for line,value in enumerate(raw.splitlines(),1):
+        value=value.strip()
+        if not value.startswith(b"GetRandItem:"):continue
+        operand=value.partition(b":")[2]
+        slots=operand.split(b",")
+        require(any(slots) and all(not v or re.fullmatch(rb"[1-9][0-9]*",v) for v in slots),
+                "different original literal random operand")
+        out.append([path,line,[int(v) if v else None for v in slots],sha256(operand).hexdigest()])
+    return out
+
+
+def random_scope(root,rows,index):
+    # First independent positive control: every previously qualified
+    # catalogue operand, including duplicate and empty literal positions.
+    old=random_args.by_section(root)
+    expected=sorted([[r["script"],r["line"],r["slots"],r["argument_sha256"]]
+                     for r in old.values()],key=lambda r:(r[0],r[1]))
+    rows=sorted(rows,key=lambda r:(r[0],r[1]))
+    require(len(expected)==50 and len({r[0] for r in expected})==33
+            and sum(len(r[2]) for r in expected)==960,
+            "different accepted random catalogue scope")
+    actual={(r[0],r[1]):r for r in rows}
+    require(len(rows)==len(actual)==55 and len({r[0] for r in rows})==36
+            and all(actual.get((r[0],r[1]))==r for r in expected)
+            and set(actual)-{(r[0],r[1]) for r in expected}==EXTRA_RANDOM
+            and sha256(json.dumps(rows,separators=(",",":")).encode()).hexdigest()==RANDOM_LITERAL_SHA,
+            "different complete original random literal scope")
+    extras=[]
+    for k in sorted(EXTRA_RANDOM):
+        path,line,slots,h=actual[k]
+        require(not any(x[0]==path for r in index["create_rows"] for x in r[15]),
+                "new exact CREATE reference to extra random declaration")
+        extras.append(dict(path=path,line=line,slot_count=len(slots),argument_sha256=h,
+                           exact_create_argument_reference=False))
+    empty=[dict(path=p,line=i,empty_positions=[j+1 for j,n in enumerate(v) if n is None],
+                argument_sha256=h) for p,i,v,h in rows if None in v]
+    require(empty==[dict(path="quiz/equiz_03",line=15,empty_positions=[2],
+                         argument_sha256="3c6790f9a479fca0ff5ee524c6b428fb34edd2d14891f0ee2d60872659b716f6")],
+            "different unresolved empty literal")
+    slots=[n for _,_,v,_ in rows for n in v]
+    hits=[dict(path=p,line=i,position=j+1,item=n) for p,i,v,_ in rows
+          for j,n in enumerate(v) if n in IDS]
+    repeats=sum(sum(n is not None for n in v)-len(set(v)-{None}) for _,_,v,_ in rows)
+    require(len(slots)==1041 and slots.count(None)==1 and repeats==259 and not hits,
+            "different ticket literal random references")
+    return dict(physical_declarations=55,physical_files=36,catalogue_declarations=50,
+                catalogue_files=33,literal_positions=1041,numeric_positions=1040,
+                repeated_positions=259,empty_sources=empty,extra_declarations=extras,
+                literal_sha256=RANDOM_LITERAL_SHA,catalogue_exact=True,
+                ticket_literal_hits=hits,native_empty_slot_semantics_verified=False,
+                actual_random_draw=False,actual_grant=False)
+
+
 def npc_and_stock(root):
     index=read(NPC)
     pins={r[0]:(r[1],r[2]) for r in index["source_files"]}
@@ -101,11 +164,12 @@ def npc_and_stock(root):
     archived=_load(shop.REPORT.name,stock.STOCK)
     require(archived["source_archive_sha256"]==stock.CARRIER
             and len(archived["ordered_argument_tokens"])==224,"different shop receipt")
-    inventory={};hits=[]
+    inventory={};hits=[];random_rows=[]
     for path,pin in sorted(pins.items()):
         raw=checked(root,"data/npc/"+path,pin)
         a=shop.parse_argument(raw)
         if a is not None:inventory[path]=a
+        random_rows.extend(literal_random_rows(raw,path))
         for line,value in enumerate(raw.splitlines(),1):
             found=Counter(map(int,PATTERN.findall(value)))
             if not found:continue
@@ -137,7 +201,8 @@ def npc_and_stock(root):
     return dict(npc_files=len(pins),npc_hits=hits,
         field_counts={str(n):dict(Counter(x["field"] or "unclassified" for x in hits if x["item"]==n)) for n in IDS},
         shop_arguments=len(inventory),shop_occurrences=count,shop_hits=expanded,
-        numeric_grant_hits=grants,unresolved_grant_operands=unresolved)
+        numeric_grant_hits=grants,unresolved_grant_operands=unresolved,
+        random_literals=random_scope(root,random_rows,index))
 
 
 def private_check(root,quiz_entry,ticket_origin):

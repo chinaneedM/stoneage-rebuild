@@ -1127,6 +1127,19 @@ class QuizFinalResultTests(unittest.TestCase):
         del edges[back]
         self.assertIsNone(q.portal_pair(c,top))
 
+    def test_internal_ticket_random_literals_keep_empty_and_duplicate_positions(self):
+        from tools import stoneage_quest_quiz_internal_ticket_sources as q
+        from hashlib import sha256
+        raw=b"GetRandItem:11807,,11817,11817\nMessage:2751\n  GetRandItem:2751,2752"
+        rows=q.literal_random_rows(raw,"fixture")
+        self.assertEqual(rows,[["fixture",1,[11807,None,11817,11817],
+                                sha256(b"11807,,11817,11817").hexdigest()],
+                               ["fixture",3,[2751,2752],sha256(b"2751,2752").hexdigest()]])
+        for bad in (b"GetRandItem:",b"GetRandItem:,,",b"GetRandItem:1*2",
+                    b"GetRandItem:-1",b"GetRandItem:1, 2"):
+            with self.assertRaises(ValueError):q.literal_random_rows(bad,"fixture")
+        self.assertEqual(len(q.EXTRA_RANDOM),5)
+
     def test_internal_ticket_source_distinguishes_drop_slots_and_other_numeric_cells(self):
         from tools import stoneage_quest_quiz_internal_ticket_sources as q
         from unittest.mock import patch
