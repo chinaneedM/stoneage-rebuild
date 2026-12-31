@@ -1092,6 +1092,54 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_quiz_issuer_detached_purchase_and_one_use_confirmation(self):
+        from tools import stoneage_quest_quiz_issuer_world as q
+        from dataclasses import replace
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from tools.stoneage_quest_exchange_audit import Site
+        views={i:dict(name="fixture",image_alias=24314,raw_type=16,raw_level=0,
+                    source_row_sha256=h) for i,h in q.original.ITEM_SHA.items()}
+        site=Site(("fixture",0),"file","block",2020,18,13,16065)
+        bindings={("fixture",i):(replace(site,key=("fixture",i)),q.original.A,())
+                  for i in range(4)}
+        a=q.Controller(SimpleNamespace(),SimpleNamespace(),bindings,views)
+        point=q.MapPosition(2020,17,13)
+        key=site.key
+        state=q.fixture(point,30,601,(),views)
+        prior=q.encode_local_runtime_session(state)
+        with patch.object(a,"_contact",side_effect=lambda k,s,v:k in v and q.actor_ok(s)):
+            self.assertIsNone(a.open(key,state,set()))
+            token=a.open(key,state,{key})
+            self.assertEqual((token.item,token.fee,token.phase),(2755,600,1))
+            self.assertEqual(a.confirm(key,state,{key},token,False),(state,"cancelled"))
+            token=a.open(key,state,{key})
+            changed=q._wallet(state,599)
+            self.assertEqual(a.confirm(key,changed,{key},token,True),(changed,"stale_or_held"))
+            token=a.open(key,state,{key})
+            same,final=a.confirm(key,state,{key},token,True)
+            self.assertIs(same,state)
+            self.assertEqual(final.phase,2)
+            with patch.object(q.tx,"_changed_bag",side_effect=ValueError("fixture credit fault")):
+                self.assertEqual(a.commit(key,state,{key},final),(state,"transaction_held"))
+            token=a.open(key,state,{key})
+            _,final=a.confirm(key,state,{key},token,True)
+            with patch.object(q,"_wallet",side_effect=ValueError("fixture purse fault")):
+                self.assertEqual(a.commit(key,state,{key},final),(state,"transaction_held"))
+            token=a.open(key,state,{key})
+            _,final=a.confirm(key,state,{key},token,True)
+            updated,status=a.commit(key,state,{key},final)
+            self.assertEqual(status,"purchased")
+            self.assertEqual(updated.player_state.character.fields["gold"],1)
+            self.assertEqual(q.numeric_bag(updated),[[5,2755]])
+            self.assertEqual(a.commit(key,state,{key},final),(state,"stale_or_held"))
+        self.assertEqual(q.encode_local_runtime_session(state),prior)
+        self.assertIsNone(a.pending)
+        with self.assertRaises(ValueError):
+            q.purchase(state,2755,602,0,views[2755])
+        with self.assertRaises(ValueError):
+            q.purchase(state,2755,600,15,views[2755])
+
     def test_quiz_corridor_exact_source_coordinates_and_free_controls(self):
         from tools import stoneage_quest_quiz_corridor_gates as q
         configs=[q.config(s) for s in q.SPECS]
