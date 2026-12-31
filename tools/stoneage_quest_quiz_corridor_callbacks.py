@@ -192,6 +192,7 @@ def replay(raw, functions, script, config, predicate):
         ret, a, b, c, d, e, f, g = struct.unpack("<8I", uc.mem_read(sp, 32))
         state["last_external"]=[name if name and re.fullmatch(r"[A-Za-z0-9_@$?.]+",name) else "unknown",pc,ret]
         require(ret in active, "unexpected original call site")
+        result=None
         if in_response and name == "_getfdFromCharaIndex":
             require(a == PERSON, "fixture actor")
             result = FD
@@ -278,13 +279,16 @@ def replay(raw, functions, script, config, predicate):
         elif in_response and name=="_LogItem":
             state["response"]["logs"]+=1
             require(state["response"]["logs"]<=15,"unexpected repeated item logging")
+            result=0
         elif in_response and name=="_CHAR_sendItemDataOne":
             require(a==PERSON and 5<=b<=19,"unexpected isolated inventory refresh")
             state["response"]["item_notices"].append(b)
+            result=0
         elif in_response and name=="_CHAR_talkToCli":
             require(a==PERSON,"unexpected dialogue actor")
             state["response"]["talks"]+=1
             require(state["response"]["talks"]<=16,"unexpected dialogue count")
+            result=0
         elif in_response and name in ("___getreent","_fprintf","_fwrite"):
             # Only fixed original call sites; no diagnostic strings exported.
             result=SCRATCH+256 if name=="___getreent" else 0
@@ -368,6 +372,7 @@ def replay(raw, functions, script, config, predicate):
             return
         else:
             raise ValueError("unmeasured original callback service")
+        require(type(result) is int,"unmeasured service return")
         uc.reg_write(UC_X86_REG_EAX, result & 0xffffffff)
         uc.reg_write(UC_X86_REG_ESP, sp+4)
         uc.reg_write(UC_X86_REG_EIP, ret)

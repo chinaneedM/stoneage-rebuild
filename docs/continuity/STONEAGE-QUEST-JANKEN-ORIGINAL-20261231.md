@@ -79,3 +79,7 @@
 候选 `5da991db435d8d669098b46bfc9b7d5e8c831778`、预览 `7cd1481c145414487a229f310ba0b15ae760147f`、树 `0adc223d7505b0c8488b9363fd34efff7f0b6d63`，[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52951201423/job/163941019407) 六项其他检查通过；原资料联合在首个合格入口 `sample` 的原窗口生成阶段退出，异常为 unmeasured original callback service（行320）；尚无走廊完整回调收据，不宣称任何新确认、清票或传送测试通过。原日志未记录实际callee，不能确认具体失败函数。此前 #1555 的102组现代售票成功收据已经通过本次前置重放。
 
 实际私人原运行包中的11份普通传送脚本逐件SHA复核：5处入口的FreeMsg/PayMsg/MoneyMsg各含唯一 %4d，6处出口/清票无格式占位。固定后期参考 BismarckDD/Stoneage@2f736808ff4361f5429ee919b718c88fabb60346 的 npc_warpman.c 同类窗口分支用sprintf格式化人数；本次仍以固定原PC二进制及精确源为权威。补充受限原选择器的已知直接sprintf调用点、单一有符号%4d格式及原消息完全匹配，记录数值操作数及输入/输出摘要（不输出原消息）；当前frame从FREE锚点开始，人数准备未执行，因此其数值只是隔离frame，不是实际楼层人口或并发容量。原删除日志sprintf限于固定原删除函数直接调用。加入失败时原callee符号和数字地址、返回位置、已执行数值事件的诊断；未取得合格确认窗的站点不伪造确认；可继续收集其余独立站点。增加原件解包后的早期纯数值探针，使用已固定成功前序收据，不能替代完整联合运行的新鲜前序复验和全部适用检查。未知调用仍保持未测状态，旧失败保留。无冻结模块或真实存档修改。
+
+## 第二次原件早期诊断：已进入确认回调，测试替身返回值遗漏
+
+候选 `a567095f8a59fc233671cc888d68def30e8dea9b`、树 `7c3d0de3b21f075906b568851a091fbdb1febf0d`、预览 `39c97051826f615ce41a58a49a52d5ee3e88f76a`，[早期原件运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52953469096/job/163948528613) 首个合格入口已经取得原选择器窗口（进入 `confirmations.append -> respond`；该路径仅在pass=1、window=[0,12,271]时执行），格式修订后越过上次窗口边界。但隔离visit在设置EAX前出现Python UnboundLocalError，尚未打印完整数值收据，不能宣称扣票或任何完整确认通过。静态复核发现仅新加入的三处inert服务 _LogItem、_CHAR_sendItemDataOne、_CHAR_talkToCli 缺显式result赋值；修订三处为0，不改变其有界参数/计数/日志隔离门禁。同时每次外部调用先置未测返回None，只有分支明确赋整数才返回给CPU，避免未赋值异常或默认成功。仍不推定具体首次触发的三个服务中的哪一个；旧运行留存，新早期诊断及完整联合均待实测。不修改原件、正式处理器或玩家状态。
