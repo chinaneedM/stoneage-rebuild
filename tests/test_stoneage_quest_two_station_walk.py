@@ -1092,6 +1092,31 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_quiz_corridor_callback_scope_and_independent_deletion_rules(self):
+        from tools import stoneage_quest_quiz_corridor_callbacks as q
+        from tools import stoneage_quest_quiz_issuer_world as issuer
+        old=q.accepted_issuer_world()
+        self.assertEqual(old["controls"],102)
+        self.assertEqual(old["protected_failed_issuance"],12)
+        free=issuer.accepted_free()
+        configs=[c for c in free["configurations"] if c["kind"]!="event_held"]
+        self.assertEqual(len(configs),11)
+        self.assertEqual(sum(len(q.free.cases(c)) for c in configs),73)
+        self.assertEqual(sum(x[3] for c in configs for x in q.free.cases(c)),43)
+        entry=next(c for c in configs if c["kind"]=="entrance")
+        item=int(entry["delitem"].split("*")[0])
+        self.assertEqual(q.expected_deletion(entry,{4:item,6:item,19:item}),[6])
+        self.assertEqual(q.expected_deletion(entry,{4:item}),[])
+        cleanup=next(c for c in configs if c["kind"]=="cleanup")
+        self.assertEqual(q.expected_deletion(cleanup,{0:2751,4:2754,5:2755,6:2756,
+                        7:2752,8:2752,12:2757,13:2754,19:2754}),[7,8,13,19])
+        self.assertEqual(q.split_one(b"2755*1",b"*",2),b"1")
+        self.assertIsNone(q.split_one(b"2751,2752,2754",b",",4))
+        with self.assertRaises(ValueError):q.split_one(b"1;2",b";",1)
+        with self.assertRaises(ValueError):q.allowed_items(next(c for c in free["configurations"]
+                                                    if c["kind"]=="event_held"))
+        self.assertFalse(q.verify_observation(entry,{},dict(key=[],source_sha256="")))
+
     def test_quiz_issuer_detached_purchase_and_one_use_confirmation(self):
         from tools import stoneage_quest_quiz_issuer_world as q
         from dataclasses import replace

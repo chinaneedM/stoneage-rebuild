@@ -507,6 +507,17 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(issuer_world[k] for k in ("production_handler_enabled","natural_ticket_obtained",
                 "natural_route_verified","actual_wallet_debited","actual_ticket_issued","player_save_modified",
                 "registry_modified","private_text_exported")),"modern atomic issuer transaction acceptance incomplete")
+    from tools import stoneage_quest_quiz_corridor_callbacks
+    gate_callbacks=stoneage_quest_quiz_corridor_callbacks.private_check(
+        Path(npc).resolve().parent.parent,corridor_gates,issuer_world)
+    print(json.dumps({"quiz_corridor_callbacks":gate_callbacks},sort_keys=True),flush=True)
+    require(gate_callbacks["verified"] and gate_callbacks["selector_controls"]==73
+            and gate_callbacks["confirm_controls"]==73 and gate_callbacks["cancel_controls"]==11
+            and gate_callbacks["invalid_coordinate_controls"]==43
+            and gate_callbacks["additional_cleanup_controls"]==12
+            and not any(gate_callbacks[k] for k in ("actual_ticket_consumed","actual_transfer_executed",
+                "actual_currency_debited","event_gate_executed","production_handler_enabled",
+                "player_save_modified","private_text_exported")),"original corridor callback acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
