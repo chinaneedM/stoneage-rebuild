@@ -186,11 +186,34 @@ def _visible(facade,pack,session,size):
     return {tuple(row["key"]) for row,*_ in pack.visible(p,rect,size)}
 
 
+LIVE_ARCHIVE="STONEAGE-QUEST-QUIZ-LIVE-BINDINGS-20261231.json"
+LIVE_BLOB="3dfc1ae02d3cf003e74432aa914db3074e595770"
+
+
+def accepted_live():
+    r=bindings.n._load(LIVE_ARCHIVE,LIVE_BLOB)
+    o=r["observation"]
+    require(r["workflow_conclusion"]=="success" and o["verified"]
+            and o["configurations"]==o["qualified_contacts"]==len(o["contacts"])==22
+            and len({c["floor"] for c in o["contacts"]})==22
+            and all(c["owner_status"]=="exact_live_owner" and c["contact_verified"]
+                    and c["qualified_stands"] for c in o["contacts"])
+            and sum(len(c["qualified_stands"]) for c in o["contacts"])==25
+            and o["target_requests"]==o["locally_verified_targets"]==
+                o["jointly_qualified_targets"]==len(o["landings"])==36
+            and all(r["status"]=="local_cell_verified" and r["bidirectional"] for r in o["landings"])
+            and not any(o[k] for k in ("production_handler_enabled","registry_modified","map_modified",
+                       "actual_warp","natural_route_verified","player_save_modified")),
+            "different accepted live binding receipt")
+    return o
+
+
 def verify(app,facade,pack,workspace,root,live):
     from tools import stoneage_quest_exchange_joint_smoke as joint
     from tools.stoneage_quest_first_counter_walk import readback
     from tools.stoneage_map_world_desktop import SAVE_KEY
     joint._disposable_only(app,facade,workspace)
+    require(live==accepted_live(),"different accepted live binding replay")
     require(app.npc_visuals is pack and live["verified"] and not live["production_handler_enabled"]
             and not live["actual_warp"],"unqualified world evidence")
     sources=bindings.source_sites(root)
@@ -277,7 +300,10 @@ def verify(app,facade,pack,workspace,root,live):
                          credited=token.reward is not None,moved=token.warp is not None,readback=True,
                          source=bindings.xyz(stand),destination=bindings.xyz(destination)))
     admitted={r["floor"] for r in rows if r["status"]=="settled"}
-    require(len(rows)==44 and len(admitted)>0 and
+    require(len(rows)==44 and len(admitted)==22
+            and sum(r["answers"] for r in rows)==398
+            and sum(r["credited"] for r in rows)==4
+            and sum(r["moved"] for r in rows)==36 and
             admitted==set(WorldController(facade,pack,base._book,base._sites,base._views,sources,live).admitted_floors)
             and sum(r["readback"] for r in rows)==2*len(admitted)
             and all(r["status"] in ("settled","site_held") for r in rows)
