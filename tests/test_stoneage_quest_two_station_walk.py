@@ -1092,6 +1092,33 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_janken_source_fields_and_exact_original_helper_controls(self):
+        from tools import stoneage_quest_janken_native as j
+        self.assertEqual(j.accepted_pixel()["pixel_proof"]["positions"],61)
+        raw=b"MainMsg:fixture\nEntryItem:2751*1\nNoItem:fixture\nWinWarp:802,29,15\nLoseWarp:801,27,21"
+        self.assertEqual(j.warp(j.fields(raw)[b"WinWarp"]),[802,29,15])
+        for bad in (raw+b"\nEntryItem:2751*1",raw+b"\nWinItem:2751",raw.replace(b"2751*1",b"2751*2")):
+            with self.assertRaises(ValueError):j.fields(bad)
+        for bad in (b"802,29",b"802.29.15",b"802,29,15junk"):
+            with self.assertRaises(ValueError):j.warp(bad)
+        configs=[dict(floor=f,source_sha256=str(f),win=[f,29,15],lose=[f-1,27,21]) for f in j.FLOORS]
+        targets=[dict(floor=c["floor"],source_sha256=c["source_sha256"],judge=i,status="returned",
+                      fields=[("WinWarp","LoseWarp")[i]],target=c[("win","lose")[i]])
+                 for c in configs for i in (0,1)]
+        rows=[]
+        for case,bag,fault in j.cases():
+            want=sorted(k for k,v in bag.items() if v==j.TICKET)[:1]
+            before=[list(v) for v in sorted(bag.items())]
+            removed=[] if fault else want
+            pred=dict(status="returned",result=int(bool(want)),requests=[],removed=[],after=before)
+            deletion=dict(status="returned",result=1,requests=want,removed=removed,
+                          after=[v for v in before if v[0] not in removed])
+            rows.append(dict(case=case,bag=before,fault=fault,predicate=pred,deletion=deletion))
+        self.assertTrue(j.qualify(rows,targets,configs))
+        self.assertFalse(j.qualify(rows[:-1],targets,configs))
+        self.assertFalse(j.qualify(rows,[dict(targets[0],target=[800,0,0]),*targets[1:]],configs))
+        self.assertFalse(j.qualify([dict(rows[0],predicate=dict(rows[0]["predicate"],result=1)),*rows[1:]],targets,configs))
+
     def test_quiz_owner_manifest_r2_corrects_only_pinned_carrier_typo(self):
         from tools import stoneage_quest_quiz_owner_inputs as q
         from tools.stoneage_private_scene_source_r2 import BUNDLE_SIZE,BUNDLE_SHA

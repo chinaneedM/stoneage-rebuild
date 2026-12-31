@@ -1,0 +1,3528 @@
+{
+  "schema": "stoneage.quest.quiz.frozen_pixel.r1",
+  "candidate_head": "da2a913f3b79f8886b13bda3933abd887dd0e03c",
+  "merge_preview": "f0e1cc0b3e8f129d6e0e988a1de1119878daceaa",
+  "accepted_main": "96b6d803dc0ae387d822489010873a6d6d2d4e1e",
+  "accepted_tree": "b71a2e573e85e147261ffc955d8a5449ae2d91fe",
+  "windows_run": 52937380306,
+  "windows_job": 163894783924,
+  "linux_run": 52937380366,
+  "linux_job": 163894783759,
+  "checks_passed": 6,
+  "workflow_conclusion": "success",
+  "observation": {
+    "active_cancel_verified": true,
+    "actual_tk_widgets": true,
+    "answers": 398,
+    "decline_verified": true,
+    "frozen": true,
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "pixel_proof": {
+      "full_owner_pack_verified": false,
+      "independent_composition_matched": 61,
+      "local_812_frames_matched": 4,
+      "map_floors": 28,
+      "original_renderer": false,
+      "player_marker_only": true,
+      "positions": 61,
+      "prior_map09_images": 45,
+      "production_renderer": true,
+      "raw_published": false,
+      "restricted_test_source": true,
+      "rows": [
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 800,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            800,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "82cd89469dc4306653b411809ea08c9251d6a3620c6694fa80eaf83346af8823"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 801,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            801,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "76e19ca5c978843bfe2432c8e7501386c2bc248e1d24d2b75c22fb29bc8cf4bb"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 803,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            803,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "3906b59b1e187c91d407c479367ffc4ad35c52e0860913b8aff8f76c4dbfb175"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 805,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            805,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "0eed15d3cc2f04a679aa22e8419f1b7c8cedfdc9f772f2785166fd2dc65c96ee"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 806,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            806,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "dd7c975a802102afb4a0b9141553afd8d44229856d1a9afb9fe5137a34b81ec7"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 808,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            808,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "545ed8929d0d509d337dd22acb8316dafdf7d032d357cd83a26ddd650425352d"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 809,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            809,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "b03de613985bebdb6725d7287c7eea2443d02ee73180c3a4c1df061fda8847e4"
+        },
+        {
+          "aliases": 30,
+          "draw_positions": 210,
+          "frame_sha256": "b9fbc259de1dd6677bed74acaab5c0e486a199e07749d6610c71f516f6b85cef",
+          "marker_frame_sha256": "54e3511c09fa3d06693d994a5ca7e9accef62b3a4a32c8579696a940b4a60118",
+          "owner": 812,
+          "plane_sha256": [
+            "ee22d2bf7f4502bae52bb86b968bbc48ccc840c5ca9635d8e3559fb8134d6deb",
+            "1d244634301e0aa3de17decdafa4d51195ed28639b7116d2364c4452c6c327e0"
+          ],
+          "position": [
+            812,
+            27,
+            14
+          ],
+          "prior_missing": [],
+          "rectangle": [
+            19,
+            6,
+            35,
+            22
+          ],
+          "role": "stand",
+          "source_kind": "CLIENT_DAT_THREE_PLANE",
+          "source_sha256": "500841e03f43f3e171266b47e09658eee32917fd363790370033b82b8320056a"
+        },
+        {
+          "aliases": 34,
+          "draw_positions": 210,
+          "frame_sha256": "5f7204259079a1cecf3b1cf52b189fc334daf469470c4df0191b6d70929c3645",
+          "marker_frame_sha256": "4b74760bb7cd1eab9e7a1cf5b83ce33a70504034fe1c97e29d718571c108d712",
+          "owner": 812,
+          "plane_sha256": [
+            "9fc9872b1b440f0da6360bb1518b0035d6846ab61ccfc1665a97fdf28df48d61",
+            "33b8e41ce452a78722fa5788c05dc87b7df197d3def81434671e12af379e007c"
+          ],
+          "position": [
+            812,
+            28,
+            13
+          ],
+          "prior_missing": [],
+          "rectangle": [
+            20,
+            5,
+            36,
+            21
+          ],
+          "role": "stand",
+          "source_kind": "CLIENT_DAT_THREE_PLANE",
+          "source_sha256": "500841e03f43f3e171266b47e09658eee32917fd363790370033b82b8320056a"
+        },
+        {
+          "aliases": 38,
+          "draw_positions": 246,
+          "frame_sha256": "3d0dd4b6b5eb3fe363d2053daafc157ddb3301cdb9f629cd2e2e5994151f7a1d",
+          "marker_frame_sha256": "110d30ccf538444e361a1fa64319442ed02a2ed1a6ead2daebab5f1395a7d423",
+          "owner": 812,
+          "plane_sha256": [
+            "6fcc71f12f7503e385073081d3fd4272b4c8688b6f37d0a1ea1ca089f2f61570",
+            "1a65cbb98038f09b74e7a0c838e08955e7532557114f142a82f0d3f5e4d0e47a"
+          ],
+          "position": [
+            812,
+            28,
+            15
+          ],
+          "prior_missing": [],
+          "rectangle": [
+            20,
+            7,
+            36,
+            23
+          ],
+          "role": "stand",
+          "source_kind": "CLIENT_DAT_THREE_PLANE",
+          "source_sha256": "500841e03f43f3e171266b47e09658eee32917fd363790370033b82b8320056a"
+        },
+        {
+          "aliases": 38,
+          "draw_positions": 229,
+          "frame_sha256": "e35d4ef7a25884ba0ad0d31e1e685fef7ac4731d3e2cc0e39356e6ae1e0d1cb1",
+          "marker_frame_sha256": "7d98f775dba5d320316a853ec12fccf7fd5f617968d9a464d929a6d31e5ef266",
+          "owner": 812,
+          "plane_sha256": [
+            "cfd2ca9337254ea415185d72676f8ade7ca6fc2477d5b7eeee1bd943486bbe21",
+            "a3e2598b34418480fde342087fdac4c31f5d8f72c34e0d6c8cd898cc248c8d49"
+          ],
+          "position": [
+            812,
+            29,
+            14
+          ],
+          "prior_missing": [],
+          "rectangle": [
+            21,
+            6,
+            37,
+            22
+          ],
+          "role": "stand",
+          "source_kind": "CLIENT_DAT_THREE_PLANE",
+          "source_sha256": "500841e03f43f3e171266b47e09658eee32917fd363790370033b82b8320056a"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 820,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            820,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "e43fe7045a7ebdd68fd121ca07621b4e8a8bbe2f6807561322e835c690d6cc00"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 821,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            821,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "a2179ef748f76cc5ba6251bbb56529d6495c6c7ce68199118e9cb685231592c5"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 823,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            823,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "f65cbc2e784e1b8b479c486532d2e100f8040d4637679ef8df3440b8730a392b"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 825,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            825,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "8fd247c576e0bfd0dccb8b513b3179fb389640708ac3057c28e76ac14d0bb94d"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 826,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            826,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "9248c85dcb5d1e836fef7defc295320169eb1140391a054237add377cc14d8a9"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 828,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            828,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "983fc2e239322f1e91cea5bc48b1e62b4bd200c8510365a97d98ffec4595a7b8"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 829,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            829,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "1ca3aedce757aa3dc1b5a017cc3906ba8cc9d7d10681ffbd2d6ef8eeb8c3f2f9"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 840,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            840,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "0c1eaad2b83fce5cdc302682d38aa3e90ca60635eb84401e59f5a72ecc0ee9e8"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 841,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            841,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "b00b9684cb79d2c8d468128588a96daaf802af9a9813e6b8c8eb9d5fc38742ed"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 843,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            843,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "ef2abf10cd7ee8c9e19d13961e915cd872c7aef1f3db8b4fe817062fea621cda"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 845,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            845,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "20ad0d63abab2c10e8da21030fd9d42d8714da56a8a2ab2df283553e26edc787"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 846,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            846,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "783bdff988d8fff86f2085e57fc3f455f7dcaa68d84951e2b9248c3c54205b45"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 309,
+          "frame_sha256": "33ad93144d6aad6e58d543d13b878d949a6b09195dca4e0abcf4da83ed917bab",
+          "marker_frame_sha256": "4ecf00f908ffb1f0b0d9664f4d3f6d8569da478697abeba842f03152302a9f9f",
+          "owner": 848,
+          "plane_sha256": [
+            "906a0b81986c202a47ed51d1fd6b23c247165f764969634fa660f7ac86174b77",
+            "ad48dd1731a02c3b3184ce28451a70ef1ddea69ccb8464de35597844946baeb3"
+          ],
+          "position": [
+            848,
+            29,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            12,
+            37,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "c49b671bb3240229593942db5424abe792be0f6c38d93b1e5be553cd2335bb05"
+        },
+        {
+          "aliases": 16,
+          "draw_positions": 283,
+          "frame_sha256": "759766b82b3fa2efce3f5fa60bed580872f4b258871db17119d44b485c416edd",
+          "marker_frame_sha256": "363fc414ac9eb744344a549a8d616f22da5349075d15cc4f3848f6152bd14f40",
+          "owner": 849,
+          "plane_sha256": [
+            "a6fe392461f73b2a82c5686f01e01b06d5ce047881701f14213d19f14c68f003",
+            "7f489c7a06674407afae44cd87226b11500a915a53eda3bde86b05c310e5c653"
+          ],
+          "position": [
+            849,
+            18,
+            20
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            12,
+            26,
+            28
+          ],
+          "role": "stand",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "90694b71fa90c902e359627e3e9ce9ee7e1ea04c70ddb1281cefbff3c06fdf00"
+        },
+        {
+          "aliases": 31,
+          "draw_positions": 265,
+          "frame_sha256": "f5818f5b97d07e9f47a6973213818f06027a6a53a3a7682c420f6d855606e903",
+          "marker_frame_sha256": "133de52b263ebf09ffaffd297bb6144aa70e3f5f7e283b1487f661ac25065319",
+          "owner": 800,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "66892e72dd0c4bdcb87aa917fa78d2e019df1998f3f2795da98b9c176b199a3f"
+          ],
+          "position": [
+            800,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "82cd89469dc4306653b411809ea08c9251d6a3620c6694fa80eaf83346af8823"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 801,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            801,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "76e19ca5c978843bfe2432c8e7501386c2bc248e1d24d2b75c22fb29bc8cf4bb"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 803,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            803,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "3906b59b1e187c91d407c479367ffc4ad35c52e0860913b8aff8f76c4dbfb175"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 803,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            802,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "30bd5b4418ac5ed1dee05af3b518cfa30425bf3d804ba0fdfbf957cd749f7505"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 805,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            805,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "0eed15d3cc2f04a679aa22e8419f1b7c8cedfdc9f772f2785166fd2dc65c96ee"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 805,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            804,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "35468b195a93b45bf0146bb692b2aabddab553255d8221b37dbb4b2c8568d23a"
+        },
+        {
+          "aliases": 32,
+          "draw_positions": 266,
+          "frame_sha256": "482772022136b20be84d2cb75a7829ab41148090917e36aa10a13ded6476106e",
+          "marker_frame_sha256": "656dcb9226a9f1e48001eb39ea08ead5a28087fea5b0ea5a47ba50c11514aa5c",
+          "owner": 806,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "583f92946ae3be4c133b44532ce6df6d6c4478925d7abcdb3645261e0fd1450a"
+          ],
+          "position": [
+            806,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "dd7c975a802102afb4a0b9141553afd8d44229856d1a9afb9fe5137a34b81ec7"
+        },
+        {
+          "aliases": 15,
+          "draw_positions": 284,
+          "frame_sha256": "5144ee55df868db4fe563a339d8d0af7a4922c2867f0b9131f1643a130500085",
+          "marker_frame_sha256": "7abac2c0a7f162108b6070451a5de7896cf0d616abf715dfeadee7a8104bbd66",
+          "owner": 806,
+          "plane_sha256": [
+            "e8ef4ff42b3958f157b630f5bf874038b742f077f93f1dcc95c76ffd5365e180",
+            "297a3b16974112ac8d3b6b5b0d89f3e758f40d4b5c628058b16b6dbbf5e5cbdd"
+          ],
+          "position": [
+            805,
+            27,
+            21
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            19,
+            13,
+            35,
+            29
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "0eed15d3cc2f04a679aa22e8419f1b7c8cedfdc9f772f2785166fd2dc65c96ee"
+        },
+        {
+          "aliases": 31,
+          "draw_positions": 265,
+          "frame_sha256": "f5818f5b97d07e9f47a6973213818f06027a6a53a3a7682c420f6d855606e903",
+          "marker_frame_sha256": "133de52b263ebf09ffaffd297bb6144aa70e3f5f7e283b1487f661ac25065319",
+          "owner": 808,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "66892e72dd0c4bdcb87aa917fa78d2e019df1998f3f2795da98b9c176b199a3f"
+          ],
+          "position": [
+            808,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "545ed8929d0d509d337dd22acb8316dafdf7d032d357cd83a26ddd650425352d"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 808,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            806,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "dd7c975a802102afb4a0b9141553afd8d44229856d1a9afb9fe5137a34b81ec7"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 809,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            809,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "b03de613985bebdb6725d7287c7eea2443d02ee73180c3a4c1df061fda8847e4"
+        },
+        {
+          "aliases": 15,
+          "draw_positions": 284,
+          "frame_sha256": "5144ee55df868db4fe563a339d8d0af7a4922c2867f0b9131f1643a130500085",
+          "marker_frame_sha256": "7abac2c0a7f162108b6070451a5de7896cf0d616abf715dfeadee7a8104bbd66",
+          "owner": 809,
+          "plane_sha256": [
+            "e8ef4ff42b3958f157b630f5bf874038b742f077f93f1dcc95c76ffd5365e180",
+            "297a3b16974112ac8d3b6b5b0d89f3e758f40d4b5c628058b16b6dbbf5e5cbdd"
+          ],
+          "position": [
+            801,
+            27,
+            21
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            19,
+            13,
+            35,
+            29
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "76e19ca5c978843bfe2432c8e7501386c2bc248e1d24d2b75c22fb29bc8cf4bb"
+        },
+        {
+          "aliases": 31,
+          "draw_positions": 265,
+          "frame_sha256": "f5818f5b97d07e9f47a6973213818f06027a6a53a3a7682c420f6d855606e903",
+          "marker_frame_sha256": "133de52b263ebf09ffaffd297bb6144aa70e3f5f7e283b1487f661ac25065319",
+          "owner": 820,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "66892e72dd0c4bdcb87aa917fa78d2e019df1998f3f2795da98b9c176b199a3f"
+          ],
+          "position": [
+            820,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "e43fe7045a7ebdd68fd121ca07621b4e8a8bbe2f6807561322e835c690d6cc00"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 821,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            821,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "a2179ef748f76cc5ba6251bbb56529d6495c6c7ce68199118e9cb685231592c5"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 823,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            823,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "f65cbc2e784e1b8b479c486532d2e100f8040d4637679ef8df3440b8730a392b"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 823,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            822,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "961eb710f55871e5f4c5b1d19476adbc99f9537d89307a629495ac6bb5f678b8"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 825,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            825,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "8fd247c576e0bfd0dccb8b513b3179fb389640708ac3057c28e76ac14d0bb94d"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 825,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            824,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "54a11fb0a1b89ecc968d5d1040fc8524357d1a7b9b39fc56579e331065b20d14"
+        },
+        {
+          "aliases": 32,
+          "draw_positions": 266,
+          "frame_sha256": "482772022136b20be84d2cb75a7829ab41148090917e36aa10a13ded6476106e",
+          "marker_frame_sha256": "656dcb9226a9f1e48001eb39ea08ead5a28087fea5b0ea5a47ba50c11514aa5c",
+          "owner": 826,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "583f92946ae3be4c133b44532ce6df6d6c4478925d7abcdb3645261e0fd1450a"
+          ],
+          "position": [
+            826,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "9248c85dcb5d1e836fef7defc295320169eb1140391a054237add377cc14d8a9"
+        },
+        {
+          "aliases": 15,
+          "draw_positions": 284,
+          "frame_sha256": "5144ee55df868db4fe563a339d8d0af7a4922c2867f0b9131f1643a130500085",
+          "marker_frame_sha256": "7abac2c0a7f162108b6070451a5de7896cf0d616abf715dfeadee7a8104bbd66",
+          "owner": 826,
+          "plane_sha256": [
+            "e8ef4ff42b3958f157b630f5bf874038b742f077f93f1dcc95c76ffd5365e180",
+            "297a3b16974112ac8d3b6b5b0d89f3e758f40d4b5c628058b16b6dbbf5e5cbdd"
+          ],
+          "position": [
+            825,
+            27,
+            21
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            19,
+            13,
+            35,
+            29
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "8fd247c576e0bfd0dccb8b513b3179fb389640708ac3057c28e76ac14d0bb94d"
+        },
+        {
+          "aliases": 31,
+          "draw_positions": 265,
+          "frame_sha256": "f5818f5b97d07e9f47a6973213818f06027a6a53a3a7682c420f6d855606e903",
+          "marker_frame_sha256": "133de52b263ebf09ffaffd297bb6144aa70e3f5f7e283b1487f661ac25065319",
+          "owner": 828,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "66892e72dd0c4bdcb87aa917fa78d2e019df1998f3f2795da98b9c176b199a3f"
+          ],
+          "position": [
+            828,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "983fc2e239322f1e91cea5bc48b1e62b4bd200c8510365a97d98ffec4595a7b8"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 828,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            826,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "9248c85dcb5d1e836fef7defc295320169eb1140391a054237add377cc14d8a9"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 829,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            829,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "1ca3aedce757aa3dc1b5a017cc3906ba8cc9d7d10681ffbd2d6ef8eeb8c3f2f9"
+        },
+        {
+          "aliases": 15,
+          "draw_positions": 284,
+          "frame_sha256": "5144ee55df868db4fe563a339d8d0af7a4922c2867f0b9131f1643a130500085",
+          "marker_frame_sha256": "7abac2c0a7f162108b6070451a5de7896cf0d616abf715dfeadee7a8104bbd66",
+          "owner": 829,
+          "plane_sha256": [
+            "e8ef4ff42b3958f157b630f5bf874038b742f077f93f1dcc95c76ffd5365e180",
+            "297a3b16974112ac8d3b6b5b0d89f3e758f40d4b5c628058b16b6dbbf5e5cbdd"
+          ],
+          "position": [
+            821,
+            27,
+            21
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            19,
+            13,
+            35,
+            29
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "a2179ef748f76cc5ba6251bbb56529d6495c6c7ce68199118e9cb685231592c5"
+        },
+        {
+          "aliases": 31,
+          "draw_positions": 265,
+          "frame_sha256": "f5818f5b97d07e9f47a6973213818f06027a6a53a3a7682c420f6d855606e903",
+          "marker_frame_sha256": "133de52b263ebf09ffaffd297bb6144aa70e3f5f7e283b1487f661ac25065319",
+          "owner": 840,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "66892e72dd0c4bdcb87aa917fa78d2e019df1998f3f2795da98b9c176b199a3f"
+          ],
+          "position": [
+            840,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "0c1eaad2b83fce5cdc302682d38aa3e90ca60635eb84401e59f5a72ecc0ee9e8"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 841,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            841,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "b00b9684cb79d2c8d468128588a96daaf802af9a9813e6b8c8eb9d5fc38742ed"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 843,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            843,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "ef2abf10cd7ee8c9e19d13961e915cd872c7aef1f3db8b4fe817062fea621cda"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 843,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            842,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "f0f6b15826bb699bedea28e625c147a39e6ce6d52e959e36b2f05d7763b10877"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 845,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            845,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "20ad0d63abab2c10e8da21030fd9d42d8714da56a8a2ab2df283553e26edc787"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 845,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            844,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "7ec413f3c5ca076dfbd406a1dfb1ee36181349f7117ff4c4c5eca05a1c369729"
+        },
+        {
+          "aliases": 32,
+          "draw_positions": 266,
+          "frame_sha256": "482772022136b20be84d2cb75a7829ab41148090917e36aa10a13ded6476106e",
+          "marker_frame_sha256": "656dcb9226a9f1e48001eb39ea08ead5a28087fea5b0ea5a47ba50c11514aa5c",
+          "owner": 846,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "583f92946ae3be4c133b44532ce6df6d6c4478925d7abcdb3645261e0fd1450a"
+          ],
+          "position": [
+            846,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "783bdff988d8fff86f2085e57fc3f455f7dcaa68d84951e2b9248c3c54205b45"
+        },
+        {
+          "aliases": 15,
+          "draw_positions": 284,
+          "frame_sha256": "5144ee55df868db4fe563a339d8d0af7a4922c2867f0b9131f1643a130500085",
+          "marker_frame_sha256": "7abac2c0a7f162108b6070451a5de7896cf0d616abf715dfeadee7a8104bbd66",
+          "owner": 846,
+          "plane_sha256": [
+            "e8ef4ff42b3958f157b630f5bf874038b742f077f93f1dcc95c76ffd5365e180",
+            "297a3b16974112ac8d3b6b5b0d89f3e758f40d4b5c628058b16b6dbbf5e5cbdd"
+          ],
+          "position": [
+            845,
+            27,
+            21
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            19,
+            13,
+            35,
+            29
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "20ad0d63abab2c10e8da21030fd9d42d8714da56a8a2ab2df283553e26edc787"
+        },
+        {
+          "aliases": 31,
+          "draw_positions": 265,
+          "frame_sha256": "f5818f5b97d07e9f47a6973213818f06027a6a53a3a7682c420f6d855606e903",
+          "marker_frame_sha256": "133de52b263ebf09ffaffd297bb6144aa70e3f5f7e283b1487f661ac25065319",
+          "owner": 848,
+          "plane_sha256": [
+            "3b89ecd157d13b60c2d81e14cae0f3f74f9af3955096c8c3b66ae2f1e2a945c5",
+            "66892e72dd0c4bdcb87aa917fa78d2e019df1998f3f2795da98b9c176b199a3f"
+          ],
+          "position": [
+            848,
+            29,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            21,
+            7,
+            37,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "c49b671bb3240229593942db5424abe792be0f6c38d93b1e5be553cd2335bb05"
+        },
+        {
+          "aliases": 17,
+          "draw_positions": 266,
+          "frame_sha256": "3ca55e935152d14d076d9c096221620734951809cc5ac252e4422b351d8887e6",
+          "marker_frame_sha256": "553f421ecbf640d8b787b7fad7f1c329119ecf0403cb68c262ceb02a12f6d851",
+          "owner": 848,
+          "plane_sha256": [
+            "1a3220a79138ce225c9eeff7bbc70129d54e7bf6e9b831253ed020f0e88f658e",
+            "49fcc99c4994e2521d9a8e30c6c243df5a7a1cee7fdcc0d336a6467eda44c618"
+          ],
+          "position": [
+            846,
+            20,
+            22
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "783bdff988d8fff86f2085e57fc3f455f7dcaa68d84951e2b9248c3c54205b45"
+        },
+        {
+          "aliases": 23,
+          "draw_positions": 245,
+          "frame_sha256": "d158c0d03fa84d2d5ef478081eed822ecdb94c2a4d6a5d9d5f03f6aa515d2b82",
+          "marker_frame_sha256": "a63b218611ee1e9eaa455538bbba65c26e46862abf4b231228e84c39bfeb9371",
+          "owner": 849,
+          "plane_sha256": [
+            "3bb58562bcfbc0d14e78c8d2e2c399a4ec997cea60072fdb2fc94f5cc799fd10",
+            "58e21e8a2f131ce37144ffdd64c98fdcc24bfb05748642feddda0fa3432e317f"
+          ],
+          "position": [
+            849,
+            18,
+            15
+          ],
+          "prior_missing": [
+            10940
+          ],
+          "rectangle": [
+            10,
+            7,
+            26,
+            23
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "90694b71fa90c902e359627e3e9ce9ee7e1ea04c70ddb1281cefbff3c06fdf00"
+        },
+        {
+          "aliases": 15,
+          "draw_positions": 284,
+          "frame_sha256": "5144ee55df868db4fe563a339d8d0af7a4922c2867f0b9131f1643a130500085",
+          "marker_frame_sha256": "7abac2c0a7f162108b6070451a5de7896cf0d616abf715dfeadee7a8104bbd66",
+          "owner": 849,
+          "plane_sha256": [
+            "e8ef4ff42b3958f157b630f5bf874038b742f077f93f1dcc95c76ffd5365e180",
+            "297a3b16974112ac8d3b6b5b0d89f3e758f40d4b5c628058b16b6dbbf5e5cbdd"
+          ],
+          "position": [
+            841,
+            27,
+            21
+          ],
+          "prior_missing": [
+            9420,
+            9421,
+            9422,
+            9423
+          ],
+          "rectangle": [
+            19,
+            13,
+            35,
+            29
+          ],
+          "role": "landing",
+          "source_kind": "SERVER_LS2MAP_TWO_PLANE",
+          "source_sha256": "b00b9684cb79d2c8d468128588a96daaf802af9a9813e6b8c8eb9d5fc38742ed"
+        }
+      ],
+      "source_images": 50,
+      "strict_gap_images": 5,
+      "verified": true
+    },
+    "pixel_viewport_rendered": true,
+    "player_save_modified": false,
+    "position_changes": 36,
+    "position_fixture": true,
+    "private_install": {
+      "actual_extraction": true,
+      "configurations": 22,
+      "exact_bytes": 10821,
+      "items": 4,
+      "layout_fixture": true,
+      "loaded_rows": 149,
+      "owner_pc_verified": false,
+      "player_save_modified": false,
+      "raw_published": false,
+      "reused": true,
+      "tampered_refused": true,
+      "verified": true
+    },
+    "question_text_exported": false,
+    "raw_published": false,
+    "reward_credits": 4,
+    "rounds": 44,
+    "rows": [
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          800,
+          29,
+          15
+        ],
+        "floor": 800,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "kinds": [
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          800,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          800,
+          29,
+          20
+        ],
+        "floor": 800,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "kinds": [
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 0,
+        "source": [
+          800,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          801,
+          18,
+          15
+        ],
+        "floor": 801,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          801,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          801,
+          18,
+          20
+        ],
+        "floor": 801,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "kinds": [
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 1,
+        "source": [
+          801,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          803,
+          18,
+          15
+        ],
+        "floor": 803,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "kinds": [
+          4,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          803,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          802,
+          20,
+          22
+        ],
+        "floor": 803,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "kinds": [
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          803,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          805,
+          18,
+          15
+        ],
+        "floor": 805,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          805,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          804,
+          20,
+          22
+        ],
+        "floor": 805,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          805,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          806,
+          29,
+          15
+        ],
+        "floor": 806,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "kinds": [
+          4,
+          2,
+          2,
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          806,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          805,
+          27,
+          21
+        ],
+        "floor": 806,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "kinds": [
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          806,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          808,
+          29,
+          15
+        ],
+        "floor": 808,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 5,
+        "source": [
+          808,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          806,
+          20,
+          22
+        ],
+        "floor": 808,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "kinds": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 4,
+        "source": [
+          808,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          809,
+          18,
+          15
+        ],
+        "floor": 809,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 10,
+        "source": [
+          809,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          801,
+          27,
+          21
+        ],
+        "floor": 809,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 9,
+        "source": [
+          809,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 100,
+        "credited": true,
+        "destination": [
+          812,
+          27,
+          14
+        ],
+        "floor": 812,
+        "history_sha256": "3e6cdcbbaaa7ac1dbb4802b54ea4b020cb6656f98f020a8b6e9e6ef9b474ced8",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          4,
+          1,
+          2,
+          4,
+          2,
+          2,
+          1,
+          4,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          1,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": false,
+        "readback": true,
+        "score": 100,
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 100,
+        "credited": false,
+        "destination": [
+          812,
+          27,
+          14
+        ],
+        "floor": 812,
+        "history_sha256": "9dd50adbd73bc58bb391efca85d1436fcc4c19cb0bc2495ec0eeb4c1e42f6952",
+        "kinds": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          4,
+          1,
+          2,
+          4,
+          2,
+          2,
+          1,
+          4,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          1,
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 99,
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          820,
+          29,
+          15
+        ],
+        "floor": 820,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "kinds": [
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          820,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          820,
+          29,
+          20
+        ],
+        "floor": 820,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "kinds": [
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 0,
+        "source": [
+          820,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          821,
+          18,
+          15
+        ],
+        "floor": 821,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          821,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          821,
+          18,
+          20
+        ],
+        "floor": 821,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "kinds": [
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 1,
+        "source": [
+          821,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          823,
+          18,
+          15
+        ],
+        "floor": 823,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "kinds": [
+          4,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          823,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          822,
+          20,
+          22
+        ],
+        "floor": 823,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "kinds": [
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          823,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          825,
+          18,
+          15
+        ],
+        "floor": 825,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          825,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          824,
+          20,
+          22
+        ],
+        "floor": 825,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          825,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          826,
+          29,
+          15
+        ],
+        "floor": 826,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "kinds": [
+          4,
+          2,
+          2,
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          826,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          825,
+          27,
+          21
+        ],
+        "floor": 826,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "kinds": [
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          826,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          828,
+          29,
+          15
+        ],
+        "floor": 828,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 5,
+        "source": [
+          828,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          826,
+          20,
+          22
+        ],
+        "floor": 828,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "kinds": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 4,
+        "source": [
+          828,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          829,
+          18,
+          15
+        ],
+        "floor": 829,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 10,
+        "source": [
+          829,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          821,
+          27,
+          21
+        ],
+        "floor": 829,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 9,
+        "source": [
+          829,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": true,
+        "destination": [
+          840,
+          29,
+          15
+        ],
+        "floor": 840,
+        "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+        "kinds": [
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          840,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 1,
+        "credited": false,
+        "destination": [
+          840,
+          29,
+          20
+        ],
+        "floor": 840,
+        "history_sha256": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+        "kinds": [
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 0,
+        "source": [
+          840,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          841,
+          18,
+          15
+        ],
+        "floor": 841,
+        "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+        "kinds": [
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          841,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 2,
+        "credited": false,
+        "destination": [
+          841,
+          18,
+          20
+        ],
+        "floor": 841,
+        "history_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "kinds": [
+          2,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": false,
+        "readback": true,
+        "score": 1,
+        "source": [
+          841,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          843,
+          18,
+          15
+        ],
+        "floor": 843,
+        "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+        "kinds": [
+          4,
+          2,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          843,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 3,
+        "credited": false,
+        "destination": [
+          842,
+          20,
+          22
+        ],
+        "floor": 843,
+        "history_sha256": "b0bec9aca0e3f540a89dc5dfed0208d7909b01e02d40df589c7ff2899eeb1ccb",
+        "kinds": [
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 1,
+        "source": [
+          843,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          845,
+          18,
+          15
+        ],
+        "floor": 845,
+        "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          845,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          844,
+          20,
+          22
+        ],
+        "floor": 845,
+        "history_sha256": "f0fb3d7dad13c077fe83579244bdb4d182f2885cbf7b131462445a88731ddbf7",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          845,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          846,
+          29,
+          15
+        ],
+        "floor": 846,
+        "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+        "kinds": [
+          4,
+          2,
+          2,
+          4,
+          2
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 3,
+        "source": [
+          846,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 5,
+        "credited": false,
+        "destination": [
+          845,
+          27,
+          21
+        ],
+        "floor": 846,
+        "history_sha256": "afb8c76ec603fcab4ab58aa40267aafa6a8834ae75fc8c317aad38fbacb13c12",
+        "kinds": [
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 2,
+        "source": [
+          846,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          848,
+          29,
+          15
+        ],
+        "floor": 848,
+        "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 5,
+        "source": [
+          848,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 7,
+        "credited": false,
+        "destination": [
+          846,
+          20,
+          22
+        ],
+        "floor": 848,
+        "history_sha256": "c550ecdafeaf522aafcd3c51d280a74e5b724dc6a69fe91ed66b2aee62037c5a",
+        "kinds": [
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 4,
+        "source": [
+          848,
+          29,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          849,
+          18,
+          15
+        ],
+        "floor": 849,
+        "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+        "kinds": [
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_met",
+        "moved": true,
+        "readback": true,
+        "score": 10,
+        "source": [
+          849,
+          18,
+          20
+        ],
+        "status": "settled"
+      },
+      {
+        "answers": 10,
+        "credited": false,
+        "destination": [
+          841,
+          27,
+          21
+        ],
+        "floor": 849,
+        "history_sha256": "d30ae0c373c1da7b172e1f8fa104892e94d04738830894ff906a3dc57f4d006f",
+        "kinds": [
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mode": "threshold_missed",
+        "moved": true,
+        "readback": true,
+        "score": 9,
+        "source": [
+          849,
+          18,
+          20
+        ],
+        "status": "settled"
+      }
+    ],
+    "temporary_save_readbacks": 44,
+    "verified": true,
+    "verified_pixel_positions": [
+      [
+        800,
+        29,
+        20
+      ],
+      [
+        801,
+        18,
+        20
+      ],
+      [
+        803,
+        18,
+        20
+      ],
+      [
+        805,
+        18,
+        20
+      ],
+      [
+        806,
+        29,
+        20
+      ],
+      [
+        808,
+        29,
+        20
+      ],
+      [
+        809,
+        18,
+        20
+      ],
+      [
+        812,
+        27,
+        14
+      ],
+      [
+        812,
+        28,
+        13
+      ],
+      [
+        812,
+        28,
+        15
+      ],
+      [
+        812,
+        29,
+        14
+      ],
+      [
+        820,
+        29,
+        20
+      ],
+      [
+        821,
+        18,
+        20
+      ],
+      [
+        823,
+        18,
+        20
+      ],
+      [
+        825,
+        18,
+        20
+      ],
+      [
+        826,
+        29,
+        20
+      ],
+      [
+        828,
+        29,
+        20
+      ],
+      [
+        829,
+        18,
+        20
+      ],
+      [
+        840,
+        29,
+        20
+      ],
+      [
+        841,
+        18,
+        20
+      ],
+      [
+        843,
+        18,
+        20
+      ],
+      [
+        845,
+        18,
+        20
+      ],
+      [
+        846,
+        29,
+        20
+      ],
+      [
+        848,
+        29,
+        20
+      ],
+      [
+        849,
+        18,
+        20
+      ],
+      [
+        800,
+        29,
+        15
+      ],
+      [
+        801,
+        18,
+        15
+      ],
+      [
+        803,
+        18,
+        15
+      ],
+      [
+        802,
+        20,
+        22
+      ],
+      [
+        805,
+        18,
+        15
+      ],
+      [
+        804,
+        20,
+        22
+      ],
+      [
+        806,
+        29,
+        15
+      ],
+      [
+        805,
+        27,
+        21
+      ],
+      [
+        808,
+        29,
+        15
+      ],
+      [
+        806,
+        20,
+        22
+      ],
+      [
+        809,
+        18,
+        15
+      ],
+      [
+        801,
+        27,
+        21
+      ],
+      [
+        820,
+        29,
+        15
+      ],
+      [
+        821,
+        18,
+        15
+      ],
+      [
+        823,
+        18,
+        15
+      ],
+      [
+        822,
+        20,
+        22
+      ],
+      [
+        825,
+        18,
+        15
+      ],
+      [
+        824,
+        20,
+        22
+      ],
+      [
+        826,
+        29,
+        15
+      ],
+      [
+        825,
+        27,
+        21
+      ],
+      [
+        828,
+        29,
+        15
+      ],
+      [
+        826,
+        20,
+        22
+      ],
+      [
+        829,
+        18,
+        15
+      ],
+      [
+        821,
+        27,
+        21
+      ],
+      [
+        840,
+        29,
+        15
+      ],
+      [
+        841,
+        18,
+        15
+      ],
+      [
+        843,
+        18,
+        15
+      ],
+      [
+        842,
+        20,
+        22
+      ],
+      [
+        845,
+        18,
+        15
+      ],
+      [
+        844,
+        20,
+        22
+      ],
+      [
+        846,
+        29,
+        15
+      ],
+      [
+        845,
+        27,
+        21
+      ],
+      [
+        848,
+        29,
+        15
+      ],
+      [
+        846,
+        20,
+        22
+      ],
+      [
+        849,
+        18,
+        15
+      ],
+      [
+        841,
+        27,
+        21
+      ]
+    ]
+  }
+}
