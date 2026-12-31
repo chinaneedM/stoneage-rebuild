@@ -1,0 +1,1646 @@
+{
+  "schema": "stoneage.quest.janken.helpers.r1",
+  "candidate_head": "ef4bf1d24aa302adb468ba54690dc3f989129d3f",
+  "merge_preview": "328465457b41cd4136492973d6de678b2dd4df9a",
+  "accepted_main": "8c9b7e06c787345eecc6ac6f431da0958ab93c4e",
+  "accepted_tree": "eee2d614004d342a77658d0063316312ea0060a4",
+  "run_id": 52939229898,
+  "job_id": 163900955980,
+  "checks_passed": 7,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_network": false,
+    "actual_random_draw": false,
+    "actual_ticket_consumed": false,
+    "actual_warp": false,
+    "carrier_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "configurations": [
+      {
+        "create_sha256": "64818df07b895275780b6aec6e8cb9fb40199c20e4c20114ad2b220ffeeed0a3",
+        "entry_item": 2751,
+        "floor": 802,
+        "graphic": 100120,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          801,
+          27,
+          21
+        ],
+        "ordinal": 0,
+        "path": "genout/jan_802_29_19",
+        "position": [
+          802,
+          29,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "462dfee571fb03d7e2da5585684614a5a4983793f986502d61ceafe5944ae4e4",
+        "win": [
+          802,
+          29,
+          15
+        ]
+      },
+      {
+        "create_sha256": "523472e5de88371b352f9a04e56c37d5b93eca8d94395a9d626dc67885616343",
+        "entry_item": 2751,
+        "floor": 804,
+        "graphic": 100125,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          803,
+          27,
+          21
+        ],
+        "ordinal": 1,
+        "path": "genout/jan_804_29_19",
+        "position": [
+          804,
+          29,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "83eadc8466bfb3b06bd852531406e6c1f7c60ebef5fa0e14d7531090abd7f28c",
+        "win": [
+          804,
+          29,
+          15
+        ]
+      },
+      {
+        "create_sha256": "5cd4dd3c6356b39707f908e9263d8299215b12bf0a5b12933031cd24a4ba9e41",
+        "entry_item": 2751,
+        "floor": 807,
+        "graphic": 100130,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          806,
+          20,
+          22
+        ],
+        "ordinal": 2,
+        "path": "genout/jan_807_18_19",
+        "position": [
+          807,
+          18,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "0d0a177d60cb9f5ebd8e373cd564939bda0c0428ca210eac8639cf2d9397fb4d",
+        "win": [
+          807,
+          18,
+          15
+        ]
+      },
+      {
+        "create_sha256": "ad97220ebef7fb6046d2f3d7101574c234479eab8511b558bb7ba0d2bea15c81",
+        "entry_item": 2751,
+        "floor": 822,
+        "graphic": 100120,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          821,
+          27,
+          21
+        ],
+        "ordinal": 3,
+        "path": "genout/jan_822_29_19",
+        "position": [
+          822,
+          29,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "af7cf7cca8e397f3378750fe54f09fe469071f29ab6251cedc6c8abb33f2260e",
+        "win": [
+          822,
+          29,
+          15
+        ]
+      },
+      {
+        "create_sha256": "7a51a3b053f192199645c4c04326c92029b26c9f2cca2c564ed73c662ebcb3af",
+        "entry_item": 2751,
+        "floor": 824,
+        "graphic": 100125,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          823,
+          27,
+          21
+        ],
+        "ordinal": 4,
+        "path": "genout/jan_824_29_19",
+        "position": [
+          824,
+          29,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "8f2a38e784216344357fa3df9d063df56266fb196c219f783e9a4cfd80b2d2b6",
+        "win": [
+          824,
+          29,
+          15
+        ]
+      },
+      {
+        "create_sha256": "bbd3233772c5f375959afc8c507c881e07c6ffd7d7ae1f08983e8668295f69d8",
+        "entry_item": 2751,
+        "floor": 827,
+        "graphic": 100130,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          826,
+          20,
+          22
+        ],
+        "ordinal": 5,
+        "path": "genout/jan_827_18_19",
+        "position": [
+          827,
+          18,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "319e4dfa39c30a1670f6b9b410d022ffee07c8c1422fd25516c0933a1fa80689",
+        "win": [
+          827,
+          18,
+          15
+        ]
+      },
+      {
+        "create_sha256": "1787c3cb8ffc61dcabfb169c8424a0a45a411403e7ab9ae84644bac6470b9c7c",
+        "entry_item": 2751,
+        "floor": 842,
+        "graphic": 100120,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          841,
+          27,
+          21
+        ],
+        "ordinal": 6,
+        "path": "genout/jan_842_29_19",
+        "position": [
+          842,
+          29,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "554cd53518cd864451900f0a67a0b6c127324f677b79f814c930ae0ca7b06b1a",
+        "win": [
+          842,
+          29,
+          15
+        ]
+      },
+      {
+        "create_sha256": "6dabca9efc7e134cf71b8025d642ac52e2f447e0fb74aab4fad205c5c198e7f2",
+        "entry_item": 2751,
+        "floor": 844,
+        "graphic": 100125,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          843,
+          27,
+          21
+        ],
+        "ordinal": 7,
+        "path": "genout/jan_844_29_19",
+        "position": [
+          844,
+          29,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "531c245b264eb507dc6a913cee493d28a0fcccd0ea34aeaabc55d59aaeeea0fe",
+        "win": [
+          844,
+          29,
+          15
+        ]
+      },
+      {
+        "create_sha256": "8b1ac2951d6cdf2368413484d1c470957f3e41e2ee22b8ba3af13e9bb56e8fb2",
+        "entry_item": 2751,
+        "floor": 847,
+        "graphic": 100130,
+        "has_lose_item": false,
+        "has_win_item": false,
+        "lose": [
+          846,
+          20,
+          22
+        ],
+        "ordinal": 8,
+        "path": "genout/jan_847_18_19",
+        "position": [
+          847,
+          18,
+          19
+        ],
+        "quantity": 1,
+        "source_sha256": "6584416f5a06d5ac90c333515e8965d8915d3218bf6a1ba3f499520c9ba0fb03",
+        "win": [
+          847,
+          18,
+          15
+        ]
+      }
+    ],
+    "destination_controls": [
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 802,
+        "judge": 0,
+        "source_sha256": "462dfee571fb03d7e2da5585684614a5a4983793f986502d61ceafe5944ae4e4",
+        "status": "returned",
+        "target": [
+          802,
+          29,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 802,
+        "judge": 1,
+        "source_sha256": "462dfee571fb03d7e2da5585684614a5a4983793f986502d61ceafe5944ae4e4",
+        "status": "returned",
+        "target": [
+          801,
+          27,
+          21
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 804,
+        "judge": 0,
+        "source_sha256": "83eadc8466bfb3b06bd852531406e6c1f7c60ebef5fa0e14d7531090abd7f28c",
+        "status": "returned",
+        "target": [
+          804,
+          29,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 804,
+        "judge": 1,
+        "source_sha256": "83eadc8466bfb3b06bd852531406e6c1f7c60ebef5fa0e14d7531090abd7f28c",
+        "status": "returned",
+        "target": [
+          803,
+          27,
+          21
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 807,
+        "judge": 0,
+        "source_sha256": "0d0a177d60cb9f5ebd8e373cd564939bda0c0428ca210eac8639cf2d9397fb4d",
+        "status": "returned",
+        "target": [
+          807,
+          18,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 807,
+        "judge": 1,
+        "source_sha256": "0d0a177d60cb9f5ebd8e373cd564939bda0c0428ca210eac8639cf2d9397fb4d",
+        "status": "returned",
+        "target": [
+          806,
+          20,
+          22
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 822,
+        "judge": 0,
+        "source_sha256": "af7cf7cca8e397f3378750fe54f09fe469071f29ab6251cedc6c8abb33f2260e",
+        "status": "returned",
+        "target": [
+          822,
+          29,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 822,
+        "judge": 1,
+        "source_sha256": "af7cf7cca8e397f3378750fe54f09fe469071f29ab6251cedc6c8abb33f2260e",
+        "status": "returned",
+        "target": [
+          821,
+          27,
+          21
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 824,
+        "judge": 0,
+        "source_sha256": "8f2a38e784216344357fa3df9d063df56266fb196c219f783e9a4cfd80b2d2b6",
+        "status": "returned",
+        "target": [
+          824,
+          29,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 824,
+        "judge": 1,
+        "source_sha256": "8f2a38e784216344357fa3df9d063df56266fb196c219f783e9a4cfd80b2d2b6",
+        "status": "returned",
+        "target": [
+          823,
+          27,
+          21
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 827,
+        "judge": 0,
+        "source_sha256": "319e4dfa39c30a1670f6b9b410d022ffee07c8c1422fd25516c0933a1fa80689",
+        "status": "returned",
+        "target": [
+          827,
+          18,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 827,
+        "judge": 1,
+        "source_sha256": "319e4dfa39c30a1670f6b9b410d022ffee07c8c1422fd25516c0933a1fa80689",
+        "status": "returned",
+        "target": [
+          826,
+          20,
+          22
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 842,
+        "judge": 0,
+        "source_sha256": "554cd53518cd864451900f0a67a0b6c127324f677b79f814c930ae0ca7b06b1a",
+        "status": "returned",
+        "target": [
+          842,
+          29,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 842,
+        "judge": 1,
+        "source_sha256": "554cd53518cd864451900f0a67a0b6c127324f677b79f814c930ae0ca7b06b1a",
+        "status": "returned",
+        "target": [
+          841,
+          27,
+          21
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 844,
+        "judge": 0,
+        "source_sha256": "531c245b264eb507dc6a913cee493d28a0fcccd0ea34aeaabc55d59aaeeea0fe",
+        "status": "returned",
+        "target": [
+          844,
+          29,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 844,
+        "judge": 1,
+        "source_sha256": "531c245b264eb507dc6a913cee493d28a0fcccd0ea34aeaabc55d59aaeeea0fe",
+        "status": "returned",
+        "target": [
+          843,
+          27,
+          21
+        ]
+      },
+      {
+        "fields": [
+          "WinWarp"
+        ],
+        "floor": 847,
+        "judge": 0,
+        "source_sha256": "6584416f5a06d5ac90c333515e8965d8915d3218bf6a1ba3f499520c9ba0fb03",
+        "status": "returned",
+        "target": [
+          847,
+          18,
+          15
+        ]
+      },
+      {
+        "fields": [
+          "LoseWarp"
+        ],
+        "floor": 847,
+        "judge": 1,
+        "source_sha256": "6584416f5a06d5ac90c333515e8965d8915d3218bf6a1ba3f499520c9ba0fb03",
+        "status": "returned",
+        "target": [
+          846,
+          20,
+          22
+        ]
+      }
+    ],
+    "inventory_controls": [
+      {
+        "bag": [],
+        "case": "missing",
+        "deletion": {
+          "after": [],
+          "item_reads": [],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [],
+          "item_reads": [],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 0,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            5,
+            2752
+          ]
+        ],
+        "case": "wrong",
+        "deletion": {
+          "after": [
+            [
+              5,
+              2752
+            ]
+          ],
+          "item_reads": [
+            5
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              5,
+              2752
+            ]
+          ],
+          "item_reads": [
+            5
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 0,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            5,
+            2751
+          ]
+        ],
+        "case": "first",
+        "deletion": {
+          "after": [],
+          "item_reads": [
+            5,
+            5
+          ],
+          "log_calls": 1,
+          "removed": [
+            5
+          ],
+          "requests": [
+            5
+          ],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              5,
+              2751
+            ]
+          ],
+          "item_reads": [
+            5
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "tail",
+        "deletion": {
+          "after": [],
+          "item_reads": [
+            19,
+            19
+          ],
+          "log_calls": 1,
+          "removed": [
+            19
+          ],
+          "requests": [
+            19
+          ],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              19,
+              2751
+            ]
+          ],
+          "item_reads": [
+            19
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            0,
+            2751
+          ]
+        ],
+        "case": "equipped_zero",
+        "deletion": {
+          "after": [],
+          "item_reads": [
+            0,
+            0
+          ],
+          "log_calls": 1,
+          "removed": [
+            0
+          ],
+          "requests": [
+            0
+          ],
+          "result": 1,
+          "slot_reads": [
+            0
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              0,
+              2751
+            ]
+          ],
+          "item_reads": [
+            0
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            4,
+            2751
+          ]
+        ],
+        "case": "equipped_four",
+        "deletion": {
+          "after": [],
+          "item_reads": [
+            4,
+            4
+          ],
+          "log_calls": 1,
+          "removed": [
+            4
+          ],
+          "requests": [
+            4
+          ],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              4,
+              2751
+            ]
+          ],
+          "item_reads": [
+            4
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            6,
+            2751
+          ],
+          [
+            18,
+            2751
+          ]
+        ],
+        "case": "duplicate",
+        "deletion": {
+          "after": [
+            [
+              18,
+              2751
+            ]
+          ],
+          "item_reads": [
+            6,
+            6
+          ],
+          "log_calls": 1,
+          "removed": [
+            6
+          ],
+          "requests": [
+            6
+          ],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              6,
+              2751
+            ],
+            [
+              18,
+              2751
+            ]
+          ],
+          "item_reads": [
+            6
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            4,
+            2751
+          ],
+          [
+            5,
+            2751
+          ]
+        ],
+        "case": "mixed",
+        "deletion": {
+          "after": [
+            [
+              5,
+              2751
+            ]
+          ],
+          "item_reads": [
+            4,
+            4
+          ],
+          "log_calls": 1,
+          "removed": [
+            4
+          ],
+          "requests": [
+            4
+          ],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              4,
+              2751
+            ],
+            [
+              5,
+              2751
+            ]
+          ],
+          "item_reads": [
+            4
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            0,
+            2752
+          ],
+          [
+            1,
+            2752
+          ],
+          [
+            2,
+            2752
+          ],
+          [
+            3,
+            2752
+          ],
+          [
+            4,
+            2752
+          ],
+          [
+            5,
+            2752
+          ],
+          [
+            6,
+            2752
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            9,
+            2752
+          ],
+          [
+            10,
+            2752
+          ],
+          [
+            11,
+            2752
+          ],
+          [
+            12,
+            2752
+          ],
+          [
+            13,
+            2752
+          ],
+          [
+            14,
+            2752
+          ],
+          [
+            15,
+            2752
+          ],
+          [
+            16,
+            2752
+          ],
+          [
+            17,
+            2752
+          ],
+          [
+            18,
+            2752
+          ],
+          [
+            19,
+            2751
+          ]
+        ],
+        "case": "full",
+        "deletion": {
+          "after": [
+            [
+              0,
+              2752
+            ],
+            [
+              1,
+              2752
+            ],
+            [
+              2,
+              2752
+            ],
+            [
+              3,
+              2752
+            ],
+            [
+              4,
+              2752
+            ],
+            [
+              5,
+              2752
+            ],
+            [
+              6,
+              2752
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              8,
+              2752
+            ],
+            [
+              9,
+              2752
+            ],
+            [
+              10,
+              2752
+            ],
+            [
+              11,
+              2752
+            ],
+            [
+              12,
+              2752
+            ],
+            [
+              13,
+              2752
+            ],
+            [
+              14,
+              2752
+            ],
+            [
+              15,
+              2752
+            ],
+            [
+              16,
+              2752
+            ],
+            [
+              17,
+              2752
+            ],
+            [
+              18,
+              2752
+            ]
+          ],
+          "item_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            19
+          ],
+          "log_calls": 1,
+          "removed": [
+            19
+          ],
+          "requests": [
+            19
+          ],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        },
+        "fault": false,
+        "predicate": {
+          "after": [
+            [
+              0,
+              2752
+            ],
+            [
+              1,
+              2752
+            ],
+            [
+              2,
+              2752
+            ],
+            [
+              3,
+              2752
+            ],
+            [
+              4,
+              2752
+            ],
+            [
+              5,
+              2752
+            ],
+            [
+              6,
+              2752
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              8,
+              2752
+            ],
+            [
+              9,
+              2752
+            ],
+            [
+              10,
+              2752
+            ],
+            [
+              11,
+              2752
+            ],
+            [
+              12,
+              2752
+            ],
+            [
+              13,
+              2752
+            ],
+            [
+              14,
+              2752
+            ],
+            [
+              15,
+              2752
+            ],
+            [
+              16,
+              2752
+            ],
+            [
+              17,
+              2752
+            ],
+            [
+              18,
+              2752
+            ],
+            [
+              19,
+              2751
+            ]
+          ],
+          "item_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "status": "returned"
+        }
+      },
+      {
+        "bag": [
+          [
+            5,
+            2751
+          ]
+        ],
+        "case": "service_failure",
+        "deletion": {
+          "after": [
+            [
+              5,
+              2751
+            ]
+          ],
+          "item_reads": [
+            5,
+            5
+          ],
+          "log_calls": 1,
+          "removed": [],
+          "requests": [
+            5
+          ],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "status": "returned"
+        },
+        "fault": true,
+        "predicate": {
+          "after": [
+            [
+              5,
+              2751
+            ]
+          ],
+          "item_reads": [
+            5
+          ],
+          "log_calls": 0,
+          "removed": [],
+          "requests": [],
+          "result": 1,
+          "slot_reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "status": "returned"
+        }
+      }
+    ],
+    "native_functions": [
+      {
+        "direct_targets": {
+          "__CHAR_setInt": 1
+        },
+        "instruction_sha256": "67974638cb8bf751e4e344745f40240a8c11240b272f75555457fdac2ac19048",
+        "instructions_count": 18,
+        "symbol": "_NPC_JankenInit",
+        "va": 4970656
+      },
+      {
+        "direct_targets": {
+          "_NPC_Util_GetArgStr": 1,
+          "_NPC_Util_GetStrFromStrWithDelim": 1,
+          "___chkstk": 1,
+          "___getreent": 1,
+          "_atoi": 3,
+          "_fwrite": 1,
+          "_getStringFromIndexWithDelim_body": 3
+        },
+        "instruction_sha256": "e46b248d75e01e6a60d5b4ecd43de33e690ecf118b75ac74d0a3d5355700936d",
+        "instructions_count": 103,
+        "symbol": "_NPC_WarpPointGet",
+        "va": 4970720
+      },
+      {
+        "direct_targets": {
+          "_NPC_JankenEntryItemCheck+0x14b": 1,
+          "_NPC_JankenEntryItemCheck+0x17": 1,
+          "_NPC_JankenEntryItemCheck+0x1cd": 1,
+          "_NPC_JankenEntryItemCheck+0x1f6": 1,
+          "__CHAR_getItemIndex": 2,
+          "__ITEM_CHECKINDEX": 2,
+          "__ITEM_getInt": 2,
+          "_atoi": 3,
+          "_getStringFromIndexWithDelim_body": 3,
+          "_strchr": 1
+        },
+        "instruction_sha256": "b5a15a316dd5bfb10f0da2ca3cfbe07114ef33e07e8f31e73fb75da2dea4d678",
+        "instructions_count": 155,
+        "symbol": "_NPC_JankenEntryItemCheck",
+        "va": 4971120
+      },
+      {
+        "direct_targets": {
+          "_CHAR_getInt": 6,
+          "_ITEM_getChar": 4,
+          "_LogItem": 2,
+          "_NPC_JankenEntryItemDel+0x14f": 1,
+          "_NPC_JankenEntryItemDel+0x17": 1,
+          "_NPC_JankenEntryItemDel+0x360": 1,
+          "_NPC_JankenEntryItemDel+0x373": 1,
+          "__CHAR_DelItem": 2,
+          "__CHAR_getChar": 4,
+          "__CHAR_getItemIndex": 2,
+          "__ITEM_CHECKINDEX": 2,
+          "__ITEM_getInt": 4,
+          "_atoi": 3,
+          "_getStringFromIndexWithDelim_body": 3,
+          "_strchr": 1
+        },
+        "instruction_sha256": "7893cf7f3a0a5860d17d07a44b470c95b4a27c36c063907377556a15d50161c7",
+        "instructions_count": 321,
+        "symbol": "_NPC_JankenEntryItemDel",
+        "va": 4971744
+      },
+      {
+        "direct_targets": {
+          "_NPC_JankenEntryItemCheck": 1,
+          "_NPC_JankenEntryItemDel": 1,
+          "_NPC_JankenTalked": 1,
+          "_NPC_Janken_selectWindow": 1,
+          "_NPC_Janken_selectWindow+0x20c": 1,
+          "_NPC_Janken_selectWindow+0x224": 1,
+          "_NPC_Janken_selectWindow+0x2b8": 1,
+          "_NPC_Janken_selectWindow+0x9b": 2,
+          "_NPC_Janken_selectWindow+0xf7": 1,
+          "_NPC_Util_GetArgStr": 1,
+          "_NPC_Util_GetStrFromStrWithDelim": 3,
+          "__CHAR_getChar": 1,
+          "__CHAR_getWorkInt": 1,
+          "___chkstk": 1,
+          "___getreent": 3,
+          "_fprintf": 1,
+          "_fwrite": 2,
+          "_getfdFromCharaIndex": 1,
+          "_lssproto_WN_send": 1,
+          "_memcpy": 1
+        },
+        "instruction_sha256": "9b7a021d63640b62ef70aa063faa63e30baa25c15e0a5c8449ccde26895c00ec",
+        "instructions_count": 197,
+        "symbol": "_NPC_Janken_selectWindow",
+        "va": 4973168
+      },
+      {
+        "direct_targets": {
+          "_CHAR_getInt": 1,
+          "_NPC_Janken_selectWindow": 1,
+          "_NPC_Util_CharDistance": 1
+        },
+        "instruction_sha256": "6d8ea9b44ba11e11c61147d34606a52a080cdbb79c4409b3d66885365ddff2d6",
+        "instructions_count": 33,
+        "symbol": "_NPC_JankenTalked",
+        "va": 4973968
+      },
+      {
+        "direct_targets": {
+          "_NPC_EventAddItem": 1,
+          "_NPC_JankenItemGet+0x97": 1,
+          "_NPC_Util_GetArgStr": 1,
+          "_NPC_Util_GetStrFromStrWithDelim": 1,
+          "___chkstk": 1,
+          "___getreent": 1,
+          "_fwrite": 1
+        },
+        "instruction_sha256": "c98c9c42e04b2a948a69703a1d477834ff969961d4301aafeefa69f7516db799",
+        "instructions_count": 55,
+        "symbol": "_NPC_JankenItemGet",
+        "va": 4974064
+      },
+      {
+        "direct_targets": {
+          "_CHAR_sendWatchEvent": 2,
+          "_NPC_EventAddItem": 2,
+          "_NPC_Janken_selectWindow": 1,
+          "_NPC_JnakenJudge+0x105": 2,
+          "_NPC_JnakenJudge+0x157": 1,
+          "_NPC_JnakenJudge+0x2e2": 1,
+          "_NPC_JnakenJudge+0x357": 1,
+          "_NPC_JnakenJudge+0x4d1": 1,
+          "_NPC_JnakenJudge+0x96": 2,
+          "_NPC_Util_GetArgStr": 2,
+          "_NPC_Util_GetStrFromStrWithDelim": 2,
+          "_NPC_WarpPointGet": 2,
+          "__CHAR_getChar": 6,
+          "__CHAR_getWorkInt": 3,
+          "__CHAR_setWorkInt": 1,
+          "__CHAR_warpToSpecificPoint": 2,
+          "___chkstk": 1,
+          "___getreent": 2,
+          "_fwrite": 2,
+          "_getfdFromCharaIndex": 1,
+          "_lssproto_WN_send": 1,
+          "_rand": 1,
+          "_snprintf": 2
+        },
+        "instruction_sha256": "cc3ba3f70096aa9eb98ad73805c749e8656b45422d8ca1798b1b4e05dcfea867",
+        "instructions_count": 363,
+        "symbol": "_NPC_JnakenJudge",
+        "va": 4974256
+      },
+      {
+        "direct_targets": {
+          "_NPC_Janken_selectWindow": 1,
+          "_NPC_JnakenJudge": 1,
+          "_NPC_Util_CharDistance": 1,
+          "_atoi": 2
+        },
+        "instruction_sha256": "50259b7d7e8b6b1eb8255790534cb82b82e5871ab7c7bf651c3544a24c1646ef",
+        "instructions_count": 65,
+        "symbol": "_NPC_JankenWindowTalked",
+        "va": 4975808
+      }
+    ],
+    "original_callback_executed": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "save_modified": false,
+    "synthetic_inventory": true,
+    "verified": true
+  }
+}

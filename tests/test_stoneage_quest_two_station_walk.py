@@ -1092,6 +1092,37 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertFalse(q.visit(a,("fixture",0)))
         a.status.set.assert_not_called()
 
+    def test_janken_public_callback_gates_and_tie_replay_controls(self):
+        from tools import stoneage_quest_janken_callbacks as j
+        accepted=j.accepted()
+        self.assertEqual(len(j.admission_cases()),12)
+        self.assertEqual([j.outcome(s,d) for s in j.HANDS for d in j.DRAWS],
+                         ["tie","win","lose","lose","tie","win","win","lose","tie"])
+        with self.assertRaises(ValueError):j.outcome(4,0)
+        before=[[6,2751],[18,2751]]
+        case=next(c for c in j.admission_cases() if c[0]=="duplicate")
+        helper=next(c for c in accepted["inventory_controls"] if c["case"]=="duplicate")
+        cfg=accepted["configurations"][0]
+        row=dict(status="returned",distance_calls=1,draw_values=[],warps=[],watch=[],action_writes=[],
+                 before=before,after=[[18,2751]],selectors=[1],fields=[["EntryItem",True]],source_reads=1,
+                 windows=[j.SELECT_WINDOW],helper_returns=[[j.j.CHECK,1],[j.j.DELETE,1]],
+                 slot_reads=helper["predicate"]["slot_reads"]+helper["deletion"]["slot_reads"],
+                 item_reads=helper["predicate"]["item_reads"]+helper["deletion"]["item_reads"],
+                 requests=[6],removed=[6],log_calls=1,events=[["selector",1],["field","EntryItem",True],
+                 ["check_enter"],["check_return",1],["delete_enter"],["delete_return",1],["window",j.MAIN]])
+        self.assertTrue(j.matches_admission(row,helper,case))
+        self.assertFalse(j.matches_admission(dict(row,removed=[6,18]),helper,case))
+        self.assertFalse(j.matches_admission(dict(row,windows=[]),helper,case))
+        bag=row["after"]
+        tie=dict(status="returned",distance_calls=1,before=bag,after=bag,slot_reads=[],item_reads=[],
+                 requests=[],removed=[],log_calls=0,draw_values=[0],selectors=[2],fields=[],
+                 windows=[j.SELECT_WINDOW],source_reads=1,helper_returns=[],warps=[],watch=[],
+                 action_writes=[],events=[["judge",3],["draw",0],["selector",2],["window",j.MAIN]])
+        self.assertTrue(j.matches_hand(tie,cfg,3,0,bag))
+        self.assertFalse(j.matches_hand(dict(tie,removed=[18]),cfg,3,0,bag))
+        self.assertFalse(j.matches_hand(dict(tie,warps=[cfg["win"]]),cfg,3,0,bag))
+        self.assertFalse(j.matches_hand(tie,cfg,3,1,bag))
+
     def test_janken_source_fields_and_exact_original_helper_controls(self):
         from tools import stoneage_quest_janken_native as j
         self.assertEqual(j.accepted_pixel()["pixel_proof"]["positions"],61)
