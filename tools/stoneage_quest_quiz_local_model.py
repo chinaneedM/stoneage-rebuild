@@ -289,7 +289,27 @@ def _inputs(row,baseline):
     return sequence
 
 
+FULL_ARCHIVE="STONEAGE-QUEST-QUIZ-FULL-ROUND-20261231.json"
+FULL_BLOB="5483eb4c2f02596e8e68e982cbe3bf59ba441fde"
+
+
+def accepted_full():
+    receipt=n._load(FULL_ARCHIVE,FULL_BLOB)
+    o=receipt["observation"]
+    evidence=n._load(n.SCORE_SOURCE,n.SCORE_BLOB)
+    require(receipt["workflow_conclusion"]=="success" and o["verified"]
+            and o["carrier_sha256"]==EXE_EXPECTED_SHA and o["answers"]==398
+            and full.verify(o["rows"],evidence["configurations"],full.accepted_first()["rows"],
+                            first.diagnostic()["independent_pools"])
+            and not any(o[k] for k in ("actual_random_draw","actual_allocation","actual_session_committed",
+                "actual_network_send","actual_ticket_consumed","actual_reward","actual_warp","actual_free",
+                "question_text_exported","save_modified")),
+            "different accepted full round")
+    return o
+
+
 def private_check(root,full_round):
+    require(full_round==accepted_full(),"different original full round replay")
     accepted=full.accepted_first()
     old=first.diagnostic()
     evidence=n._load(n.SCORE_SOURCE,n.SCORE_BLOB)
