@@ -20,3 +20,28 @@ python -m unittest tests.test_stoneage_quest_lifecycle_frontier
 ```
 
 下一工作包优先从14个原观察背包重放段寻找足够证据、可共享的安全运行准入；对确缺原址或服务返回的条目保留阻碍，不能以重复对照无限延长任务。该索引不是全游戏完成率，也不覆盖其他函数族（WarpMan、Quiz、TimeMan 等）的全部事件。按现有报告精确引用，不再复制大量源数据。
+
+## 2027-01-01｜按来源区分 22 个异常段
+
+基线 [#1578](https://github.com/chinaneedM/stoneage-rebuild/pull/1578) 合入主线 `81cb58b816c61d3fcca707de8831081686597b44`，树 `90dbf0ded2f70477e4c9adbe4e7ad1dda57f4426`。候选同树四项检查通过，主线检查 53091216554 通过。以上是前序验收。
+
+旧索引把没有分组、缺编号、缺结束标记的段都指向 `source_exception`。本次按脚本路径、段序、脚本和段摘要、创建引用与 [PC 参考目录](../../research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json) 逐段对齐。22 段落在 14 个脚本上，涉及 18 个不同条件摘要和 17 条独立创建引用。展开是 33 对段与创建引用的关联。一个脚本有多个创建位置时，试验只按段计一次。
+
+| 原因 | 段数 | 可核对的记录 | 仍缺的证据 |
+| --- | ---: | --- | --- |
+| 时间条件 | 10 | 9 个交付、1 个消息。每段 16 次开窗和 4 次未开窗，另有 54 次交付选择 | 其中 27 次出现模拟入格但未清旧物，不能视为真实发奖 |
+| 票务 DR | 5 | 五段条件摘要相同，原段摘要各异。每段测试 5 个等级，1、9、10 级选中首组 | 每段第 2 至 4 组仍无选中证据，DR 含义待证 |
+| 条件文本异常 | 5 | 1 个交付、4 个消息，共 8 处缺陷 | 不按猜测断句或执行 |
+| 缺 EventNo | 1 | giiru/event/garunaev6 第 3 段，脚本 15 段只有 14 个编号 | 保留空值，不套用相邻的 -1 |
+| 缺 EventEnd | 1 | poru/titan 第 7 段，脚本 8 段只有 7 个结束标记 | 同条件的其余 8 段均为编号 -1 的消息，不能替 65 号接取段作证 |
+
+原 2732 组已经包含最后两行的条件。与[时钟记录](STONEAGE-QUEST-REQUEST-TIME-WINDOWS-20261226.md)和[票务结构记录](../../research/recovered/STONEAGE-QUEST-REQUEST-TICKET-GROUPS-20261226.json)对齐后，另计 10 个时间组和 20 个票务组，结构口径共 2762 组，其中仍含 15 个未解 DR 组。两个口径均保留，未改写原索引和运行资格。
+
+```sh
+python -m tools.stoneage_quest_lifecycle_frontier --exceptions
+python -m tools.stoneage_quest_lifecycle_frontier --exceptions --script poru/titan
+python -m tools.stoneage_quest_lifecycle_frontier --exceptions --script sainasu/event/nevent01_2
+python -m unittest tests.test_stoneage_quest_lifecycle_frontier
+```
+
+查询不带脚本时返回总数及来源，指定脚本后返回全部对应异常段。下标从零开始，lifecycle_index 指向原索引 entries，catalogue_index 与 equal_condition_indices 指向目录 source_event_blocks，create_indices 指向 source_creation_references。time_indices 和 ticket_index 分别指向 time_windows、ticket_groups 的 collect 返回明细，defect_index 指向 [条件缺陷记录](../../research/recovered/STONEAGE-QUEST-REQUEST-CONDITION-EXCEPTIONS-20261226.json) 的 entries。下一步对照 65 号接取与同号交付，区分已有独立回复与实际连续证据。回退可单独撤销本次查询、测试、触发路径及入口更新，原始记录及存档均未改动。

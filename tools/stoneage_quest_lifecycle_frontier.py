@@ -409,15 +409,26 @@ def report():
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     group=p.add_mutually_exclusive_group()
-    group.add_argument("--script")
+    p.add_argument("--script")
+    group.add_argument("--exceptions", action="store_true", help="explain source holds, optionally by script")
     group.add_argument("--frontier",choices=("source_exception","service_boundary","archive_replay_to_runtime_gate","fixture_contradiction_hold",
                            "exact_request_reply","exact_accept_reply_or_selection","message_selection_or_service",
                            "integration_review"))
     group.add_argument("--runtime",action="store_true")
     p.add_argument("--limit",type=int,default=20)
     args=p.parse_args()
+    if args.script is not None and (args.frontier or args.runtime):
+        p.error("--script may only be combined with --exceptions")
     d=report()
-    if args.script:
+    if args.exceptions:
+        from tools import stoneage_quest_request_source_exceptions as exceptions
+        view=exceptions.report(d)
+        out={k:v for k,v in view.items() if k!="entries"}
+        if args.script is not None:
+            rows=[r for r in view["entries"] if r["script"]==args.script]
+            require(rows,"no source exceptions for script")
+            out=dict(entries=rows,sources=view["sources"],scope_sha256=view["sha256"],limits=view["limits"])
+    elif args.script:
         rows=[r for r in d["entries"] if r["script"]==args.script]
         source_only=[r for r in d["source_only"] if r["script"]==args.script]
         require(rows or source_only,"unknown script")
