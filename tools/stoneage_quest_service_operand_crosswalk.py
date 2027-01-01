@@ -64,6 +64,25 @@ def _warp_points(operands):
     return result
 
 
+def _operand_inventory(rows):
+    result = {}
+    for service in ("add_pet", "random_item"):
+        groups = [r for r in rows if r["service"] == service
+                  and r["operand_shape"] == "COMMA_NUMERIC_ID_LIST"]
+        ids = [n for r in groups for values in r["candidate_id_lists"] for n in values]
+        unique = sorted(set(ids))
+        result[service] = dict(parseable_groups=len(groups), groups=len([r for r in rows if r["service"] == service]),
+                               candidate_occurrences=len(ids), unique_candidate_ids=len(unique),
+                               candidate_ids_sha256=trace_digest(unique))
+    transfer = [r for r in rows if r["service"] == "transfer"]
+    groups = [r for r in transfer if r["operand_shape"] == "FLOOR_X_Y_LIST"]
+    points = [p for r in groups for values in r["warp_candidate_points"] for p in values]
+    result["transfer"] = dict(parseable_groups=len(groups), groups=len(transfer),
+                              point_occurrences=len(points), unique_floor_ids=sorted({p[0] for p in points}),
+                              points_sha256=trace_digest(points))
+    return result
+
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
