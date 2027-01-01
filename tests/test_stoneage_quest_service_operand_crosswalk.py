@@ -96,8 +96,8 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         for row in rows:
             for group in row["pet_instance_candidates"]:
                 for candidate in group:
-                    if candidate["resolved"]:
-                        by_instance[candidate["instance_id"]] = candidate["template_id"]
+                    self.assertTrue(candidate["resolved"], candidate)
+                    by_instance[candidate["instance_id"]] = candidate["template_id"]
         self.assertEqual(by_instance[44], 63)
         self.assertEqual(by_instance[47], 72)
         exact = {c["instance_id"]: c for row in rows for group in row["pet_instance_candidates"]
