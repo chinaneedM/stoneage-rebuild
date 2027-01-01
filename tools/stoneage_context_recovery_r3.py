@@ -332,4 +332,4 @@ if __name__ == "__main__":
         print(receipt(a.root, a.head, a.pet_root, a.pet_head, startup=a.startup,
                       work_scope=a.work_scope))
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
-        p.exit(1, "RECOVERY_UNVERIFIED " + type(exc).__name__ + "\n")
+        p.exit(1, "RECOVERY_UNVERIFIED " + type(exc).__name__ + ": " + str(exc) + "\n")
