@@ -44,6 +44,11 @@ jobs:
               "operand_shapes": r["operand_shapes"],
               "operand_inventory": r["operand_inventory"],
               "warp_point_candidates": r["warp_point_candidates"],
+              "pet_service_candidates": [
+                  {"script": x["script"], "ordinal": x["ordinal"], "group": x["group"],
+                   "candidate_id_lists": x["candidate_id_lists"]}
+                  for x in r["rows"] if x["service"] == "add_pet"
+              ],
               "rows_sha256": r["rows_sha256"],
               "service_returns": r["limits"]["service_returns"],
               "task_completions": r["limits"]["completed_tasks"],
