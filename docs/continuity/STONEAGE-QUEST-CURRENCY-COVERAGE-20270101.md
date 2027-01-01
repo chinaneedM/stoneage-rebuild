@@ -72,3 +72,10 @@ python -m unittest tests.test_stoneage_quest_currency_coverage
 该专项将“报价显示→用户确认→余额写入→容量检查/物品请求→创建→插入→句柄清理”拆成不同可观察阶段。原脚本分支与调用顺序有证据；服务器是否有事务回滚、真实账户的原子性、实际玩家是否遭遇故障，仍为 OPEN。回执本身标明未实际扣款、未发票、未传送、未修改玩家存档。
 
 复核来源：`tools/stoneage_quest_quiz_admission_ticket.py` 的 `branch`、`measure`、`verify_row`；`research/recovered/STONEAGE-QUEST-QUIZ-EXTERNAL-TICKET-CALLBACKS-20261231.json`（240,408 字节，SHA 与程序固定 pin 见源文件）。本轮对 51 条回执逐条重算：六个故障样本均是 `fault=factory|insert`，无其他扣款未入格样本。
+
+
+### 同日补充：CREATE 引用数量与回调先后措辞校正
+
+上段“四个独立原始 CREATE 引用位置”指两份脚本合计四个 CREATE 源位置（A 两处、B 两处），不是“每个物品各有四处”。三项物品的模板/物品表身份分别核对；CREATE 位置按脚本路径、块序和原始 SHA 独立绑定，不能把四处复制成每项四处。
+
+另将“余额写入发生于物品创建/插入之前，随后才请求物品”收紧为：**最终确认所在阶段同时观察到余额写入、GetItem 请求及创建/插入操作；故障注入结果证明扣款已发生而后续创建或插入未完成。** 当前回执将这些字段按阶段记录，并未保存可证明余额写入与 GetItem 请求之间逐指令先后的独立时间戳，因此不声称两者的严格先后。可证的顺序边界是：报价/确认在前；满包检查在扣款前阻止操作；故障控制中扣款已经写入而创建/插入失败。原生服务端事务与回滚仍 OPEN。
