@@ -641,6 +641,13 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(prefix[k] for k in ("reward_service_executed","voucher_committed","reward_granted",
                 "natural_route_verified","player_save_modified","private_text_exported","production_handler_enabled")),
             "carried voucher interrupted prefix incomplete")
+    from tools import stoneage_quest_relay_renewal
+    renewal=stoneage_quest_relay_renewal.verify(Path(npc).resolve().parent.parent)
+    print(json.dumps({"relay_renewal":renewal},sort_keys=True),flush=True)
+    require(renewal["verified"] and len(renewal["rows"])==5 and renewal["repeat_count"]==2
+            and not any(renewal[k] for k in ("sentinel_semantics_proven","travel_verified",
+                "random_service_executed","reward_granted","player_save_modified",
+                "production_handler_enabled","private_text_exported")), "relay observations incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
