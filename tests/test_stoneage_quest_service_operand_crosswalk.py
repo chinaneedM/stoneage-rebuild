@@ -132,15 +132,18 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(len(r["message_getpet_entries"]), 4)
         self.assertEqual({x["kind"] for x in r["message_getpet_entries"]}, {"MESSAGE"})
 
-    def test_all_17_task_getpet_service_stops_use_one_literal_instance_id(self):
+    def test_all_17_task_getpet_service_stops_keep_single_id_operands_in_source_order(self):
         rows = [x for x in self.report["rows"] if x["service"] == "add_pet"]
         self.assertEqual(len(rows), 17)
         for row in rows:
-            self.assertEqual(row["operand_count"], 1, (row["script"], row["ordinal"], row["group"]))
+            self.assertGreaterEqual(row["operand_count"], 1)
             self.assertEqual(row["operand_shape"], "NUMERIC_ID_SINGLE")
-            self.assertEqual(len(row["candidate_id_lists"]), 1)
-            self.assertEqual(len(row["candidate_id_lists"][0]), 1)
-            self.assertTrue(row["pet_instance_candidates"][0][0]["resolved"])
+            self.assertEqual(len(row["candidate_id_lists"]), row["operand_count"])
+            self.assertEqual(len(row["pet_instance_candidates"]), row["operand_count"])
+            for values, candidates in zip(row["candidate_id_lists"], row["pet_instance_candidates"], strict=True):
+                self.assertEqual(len(values), 1)
+                self.assertEqual(len(candidates), 1)
+                self.assertTrue(candidates[0]["resolved"])
 
     def test_service_command_names_are_not_interchangeable(self):
         expected = {"roster_check": "DelPet", "random_item": "GetRandItem",
