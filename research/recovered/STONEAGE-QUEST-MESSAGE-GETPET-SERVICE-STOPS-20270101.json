@@ -556,5 +556,147 @@
     "reason": "All four lists contain at least four candidates, while the first free pet slot index is at most 4; the compiled scan counter reaches N before random selection when s<=N.",
     "selection_probability_measured": false,
     "actual_selected_candidate_observed": false
-  }
+  },
+  "source_reaccess": {
+    "archive_name": "StoneAge-CHAR01-mixed25-all-npc-original-private.zip",
+    "archive_bytes": 995176,
+    "archive_sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+    "archive_members": 2205,
+    "all_member_crc_passed": true,
+    "scope": "private source re-read in this work unit; no original dialogue text or asset bytes published"
+  },
+  "source_field_layout": [
+    {
+      "script": "jaruga/event/oev_ed1",
+      "ordinal": 0,
+      "type_line": 12,
+      "standalone_fields": [
+        [
+          "NomalWindowMsg",
+          14
+        ],
+        [
+          "ItemFullMsg",
+          15
+        ],
+        [
+          "PetFullMsg",
+          16
+        ],
+        [
+          "DelItem",
+          17
+        ],
+        [
+          "GetRandItem",
+          18
+        ],
+        [
+          "GetPet",
+          19
+        ]
+      ],
+      "inline_field_tokens": []
+    },
+    {
+      "script": "jaruga/event/oev_edb",
+      "ordinal": 0,
+      "type_line": 14,
+      "standalone_fields": [
+        [
+          "NomalWindowMsg",
+          16
+        ],
+        [
+          "ItemFullMsg",
+          17
+        ],
+        [
+          "PetFullMsg",
+          18
+        ],
+        [
+          "DelItem",
+          19
+        ],
+        [
+          "GetRandItem",
+          20
+        ],
+        [
+          "GetPet",
+          21
+        ]
+      ],
+      "inline_field_tokens": []
+    },
+    {
+      "script": "sainasu/event/oev_edc",
+      "ordinal": 0,
+      "type_line": 12,
+      "standalone_fields": [
+        [
+          "NomalWindowMsg",
+          14
+        ],
+        [
+          "ItemFullMsg",
+          15
+        ],
+        [
+          "PetFullMsg",
+          16
+        ],
+        [
+          "DelItem",
+          17
+        ],
+        [
+          "GetRandItem",
+          18
+        ],
+        [
+          "GetPet",
+          19
+        ]
+      ],
+      "inline_field_tokens": []
+    },
+    {
+      "script": "sainasu/event/oev_edd",
+      "ordinal": 1,
+      "type_line": 21,
+      "standalone_fields": [
+        [
+          "NomalWindowMsg",
+          23
+        ],
+        [
+          "ItemFullMsg",
+          24
+        ],
+        [
+          "DelItem",
+          25
+        ],
+        [
+          "GetRandItem",
+          26
+        ],
+        [
+          "GetPet",
+          27
+        ]
+      ],
+      "inline_field_tokens": [
+        {
+          "field": "PetFullMsg",
+          "embedded_in": "ItemFullMsg",
+          "physical_line": 24,
+          "line_bytes": 159,
+          "line_sha256": "f5e662d1b7247bbbd7111b17c730f3cbe98d279773158319d66e24b2c6a13e54"
+        }
+      ]
+    }
+  ]
 }
