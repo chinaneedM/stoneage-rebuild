@@ -306,3 +306,8 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 - tools/stoneage_map_world_event40_access.py 的 controls() 明确把 NpcWarp 坐标作为“未选择的候选”，不视为玩家传送门；它只做地图可达性和任务路径分析，不调用服务、不模拟 NPC/玩家搬动。
 
 这两项旧工作支持本轮的保守边界：NpcWarp 字面坐标可用于候选地图位置研究，但不能直接转换成玩家 Portal/传送边。后续公开 NPC_EventWarpNpc 源码把移动对象写为 meindex，进一步支持“NPC 自身位置变更”的候选解释；但其与 mixed25 原编译版本是否同构仍未证明。70组 ACCEPT NpcWarp 的原编译函数返回和 NPC 实际位置变化仍保持 OPEN。
+
+
+### 70组 NpcWarp 坐标库存的机器验收
+
+交叉索引的 CI 回执现额外输出70组 NpcWarp 中可按 floor.x.y 解析的候选点出现次数及唯一 floor ID 集合。回归测试逐项检查三元坐标为非负整数，并强制所有行的 player_destination_verified、npc_position_effect_verified、task_completion 维持 false。此步骤只建立可供后续地图 DAT 核对的候选清单，不创建玩家传送图、不证明 NPC 已移动，也不证明候选地图点可达。
