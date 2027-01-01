@@ -71,7 +71,7 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
                          sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
                          census["source_sections_sha256"])
         self.assertEqual(receipt["malformed_or_incomplete_source_token"]["script"],
-                         "npc/quiz/equiz_03")
+                         "quiz/equiz_03")
         self.assertFalse(receipt["relation_to_service_stops"]["random_candidate_selected"])
         self.assertFalse(receipt["relation_to_service_stops"]["item_created"])
         self.assertFalse(receipt["relation_to_service_stops"]["player_inventory_write_observed"])
