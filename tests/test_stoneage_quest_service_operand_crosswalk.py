@@ -76,6 +76,11 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(rows[1]["get_pet"], [338, 360, 366, 482, 482, 78])
         self.assertEqual(rows[2]["get_pet"], [48, 94, 350, 482])
         self.assertEqual(rows[3]["get_pet"], [76, 309, 361, 96])
+        independent = receipt["message_openings_independent_sample"]
+        self.assertEqual((independent["callsite"], independent["return_address"],
+                          independent["mode_argument"], independent["event_flag_path"]),
+                         ("0x4b0d90", "0x4b0d95", 1, "skipped"))
+        self.assertIn("caller 4b0d95", independent["service_stop_signature"])
         for row in rows:
             conditional = row["candidate_selection_if_first_free_slot_index_zero"]
             self.assertTrue(conditional["first_candidate_excluded"])
