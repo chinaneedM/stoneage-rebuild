@@ -1,0 +1,806 @@
+{
+  "schema": "stoneage.quest.quiz.return-access.r1",
+  "candidate_head": "c1b984e2447f08c70e6208352f17b1aaf0d71cb2",
+  "merge_preview": "7a0e236770e419e7d131526044a6b6739e315a75",
+  "accepted_main": "6e62bfd2b798e3a5fbb998ee47e5481b9cef5f20",
+  "accepted_tree": "88d795f956ffa8ddf85ed06bb7ad3120bf6cc762",
+  "run_id": 53084590879,
+  "job_id": 164381915546,
+  "checks_passed": 5,
+  "workflow_conclusion": "success",
+  "observation": {
+    "battle_executed": false,
+    "controlled_predecessors": true,
+    "event_triggered": false,
+    "natural_route_verified": false,
+    "player_save_modified": false,
+    "position_replaced": false,
+    "production_handler_enabled": false,
+    "resupply": false,
+    "rows": [
+      {
+        "bag": [
+          [
+            5,
+            2759
+          ]
+        ],
+        "events": [
+          {
+            "command_sha256": "ca69a128b339b81de1bf1a6ff4cd222460ed5124d1293b7e49ecf100d3891b7d",
+            "commands": 4,
+            "destination": [
+              811,
+              30,
+              22
+            ],
+            "expanded": 47,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              32,
+              26
+            ]
+          },
+          {
+            "command_sha256": "d4365116ec08186495f0877ebf663119c3f7c7d6bb5a16b6e2de0d39f82fed4b",
+            "commands": 2,
+            "destination": [
+              811,
+              28,
+              22
+            ],
+            "expanded": 10,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              30,
+              22
+            ]
+          },
+          {
+            "command_sha256": "6649b915bca286986462beb34cbb56f6ebf8fb77c4ec34e7717101778593e9d8",
+            "commands": 7,
+            "destination": [
+              2020,
+              12,
+              9
+            ],
+            "expanded": 61,
+            "kind": "classic_transfer",
+            "source": [
+              811,
+              28,
+              22
+            ]
+          },
+          {
+            "command_sha256": "1c9e81f9890e17cbc16abaf0928e4014e2662b3fb233cdf6c015c89d06e735d2",
+            "commands": 4,
+            "destination": [
+              2020,
+              16,
+              13
+            ],
+            "expanded": 34,
+            "kind": "ordinary_approach",
+            "source": [
+              2020,
+              12,
+              9
+            ]
+          },
+          {
+            "command_sha256": "2be9adb1dce3213c51e55df300015e1efdb12643f9b5c8ee1d167a87746ebb9e",
+            "commands": 2,
+            "destination": [
+              2020,
+              16,
+              11
+            ],
+            "expanded": 11,
+            "kind": "ordinary_approach",
+            "source": [
+              2020,
+              16,
+              13
+            ]
+          }
+        ],
+        "final": [
+          2020,
+          16,
+          11
+        ],
+        "gates": [
+          {
+            "key": [
+              "genout/quiz.create",
+              12
+            ],
+            "refused": true,
+            "stand": [
+              811,
+              30,
+              22
+            ]
+          },
+          {
+            "key": [
+              "genout/quiz.create",
+              13
+            ],
+            "refused": true,
+            "stand": [
+              811,
+              28,
+              22
+            ]
+          }
+        ],
+        "gold": 99,
+        "mode": "threshold_met",
+        "readbacks": 1,
+        "searches": [
+          {
+            "commands": 0,
+            "expanded": 150,
+            "status": "EXHAUSTED",
+            "target": 800
+          },
+          {
+            "commands": 0,
+            "expanded": 150,
+            "status": "EXHAUSTED",
+            "target": 820
+          }
+        ],
+        "sellers": [
+          {
+            "key": [
+              "quiz/quiz.create",
+              7
+            ],
+            "refused": true,
+            "stand": [
+              2020,
+              16,
+              13
+            ]
+          },
+          {
+            "key": [
+              "quiz/quiz.create",
+              8
+            ],
+            "refused": true,
+            "stand": [
+              2020,
+              16,
+              11
+            ]
+          }
+        ],
+        "source_save": "quiz-812-exit-14",
+        "steps": 19
+      },
+      {
+        "bag": [],
+        "events": [
+          {
+            "command_sha256": "ca69a128b339b81de1bf1a6ff4cd222460ed5124d1293b7e49ecf100d3891b7d",
+            "commands": 4,
+            "destination": [
+              811,
+              30,
+              22
+            ],
+            "expanded": 47,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              32,
+              26
+            ]
+          },
+          {
+            "command_sha256": "d4365116ec08186495f0877ebf663119c3f7c7d6bb5a16b6e2de0d39f82fed4b",
+            "commands": 2,
+            "destination": [
+              811,
+              28,
+              22
+            ],
+            "expanded": 10,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              30,
+              22
+            ]
+          },
+          {
+            "command_sha256": "6649b915bca286986462beb34cbb56f6ebf8fb77c4ec34e7717101778593e9d8",
+            "commands": 7,
+            "destination": [
+              2020,
+              12,
+              9
+            ],
+            "expanded": 61,
+            "kind": "classic_transfer",
+            "source": [
+              811,
+              28,
+              22
+            ]
+          },
+          {
+            "command_sha256": "1c9e81f9890e17cbc16abaf0928e4014e2662b3fb233cdf6c015c89d06e735d2",
+            "commands": 4,
+            "destination": [
+              2020,
+              16,
+              13
+            ],
+            "expanded": 34,
+            "kind": "ordinary_approach",
+            "source": [
+              2020,
+              12,
+              9
+            ]
+          },
+          {
+            "command_sha256": "2be9adb1dce3213c51e55df300015e1efdb12643f9b5c8ee1d167a87746ebb9e",
+            "commands": 2,
+            "destination": [
+              2020,
+              16,
+              11
+            ],
+            "expanded": 11,
+            "kind": "ordinary_approach",
+            "source": [
+              2020,
+              16,
+              13
+            ]
+          }
+        ],
+        "final": [
+          2020,
+          16,
+          11
+        ],
+        "gates": [
+          {
+            "key": [
+              "genout/quiz.create",
+              12
+            ],
+            "refused": true,
+            "stand": [
+              811,
+              30,
+              22
+            ]
+          },
+          {
+            "key": [
+              "genout/quiz.create",
+              13
+            ],
+            "refused": true,
+            "stand": [
+              811,
+              28,
+              22
+            ]
+          }
+        ],
+        "gold": 99,
+        "mode": "threshold_missed",
+        "readbacks": 1,
+        "searches": [
+          {
+            "commands": 0,
+            "expanded": 150,
+            "status": "EXHAUSTED",
+            "target": 800
+          },
+          {
+            "commands": 0,
+            "expanded": 150,
+            "status": "EXHAUSTED",
+            "target": 820
+          }
+        ],
+        "sellers": [
+          {
+            "key": [
+              "quiz/quiz.create",
+              7
+            ],
+            "refused": true,
+            "stand": [
+              2020,
+              16,
+              13
+            ]
+          },
+          {
+            "key": [
+              "quiz/quiz.create",
+              8
+            ],
+            "refused": true,
+            "stand": [
+              2020,
+              16,
+              11
+            ]
+          }
+        ],
+        "source_save": "quiz-812-exit-15",
+        "steps": 19
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 800,
+        "events": [
+          {
+            "command_sha256": "1bca7335f29897297e86974e5cfb22cf4a429e745c91862b8133fa488f0f2081",
+            "commands": 3,
+            "destination": [
+              2020,
+              11,
+              9
+            ],
+            "expanded": 19,
+            "kind": "classic_transfer",
+            "source": [
+              811,
+              32,
+              26
+            ]
+          },
+          {
+            "command_sha256": "f36d317a98e0e72de971682db33a29c76c447a338f2264bb97fd4886adef897f",
+            "commands": 5,
+            "destination": [
+              2020,
+              16,
+              13
+            ],
+            "expanded": 49,
+            "kind": "ordinary_approach",
+            "source": [
+              2020,
+              11,
+              9
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2755
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "fee": 600,
+            "item": 2755,
+            "key": [
+              "quiz/quiz.create",
+              7
+            ],
+            "kind": "purchase",
+            "wallet_after": 8800
+          },
+          {
+            "command_sha256": "fb9bc922467369ac18d05402eaaf6dda18a3ec75f4ed2b73be9a3316ded0a2c7",
+            "commands": 4,
+            "destination": [
+              811,
+              28,
+              29
+            ],
+            "expanded": 24,
+            "kind": "classic_transfer",
+            "source": [
+              2020,
+              16,
+              13
+            ]
+          },
+          {
+            "command_sha256": "7b8a4140acdbd276f7afed9f6e9f3613a764134d3a2d5f42631c2b2cf19869d6",
+            "commands": 7,
+            "destination": [
+              811,
+              30,
+              22
+            ],
+            "expanded": 68,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              28,
+              29
+            ]
+          },
+          {
+            "after": [
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              800,
+              14,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              12
+            ],
+            "kind": "entrance",
+            "removed": [
+              [
+                5,
+                2755
+              ]
+            ]
+          },
+          {
+            "command_sha256": "eab1a473d94d2873e7f9cc30a38645db011663b79a971ca32d72f5b1af6c2f79",
+            "commands": 16,
+            "destination": [
+              800,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              800,
+              14,
+              26
+            ]
+          }
+        ],
+        "final": [
+          800,
+          29,
+          20
+        ],
+        "gold": 8800,
+        "missing": 2752,
+        "mode": "repeat",
+        "readbacks": 3,
+        "refused_at": [
+          800,
+          29,
+          20
+        ],
+        "source_save": "quiz-continuous-800-22-exit",
+        "steps": 35
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 820,
+        "events": [
+          {
+            "command_sha256": "1bca7335f29897297e86974e5cfb22cf4a429e745c91862b8133fa488f0f2081",
+            "commands": 3,
+            "destination": [
+              2020,
+              11,
+              9
+            ],
+            "expanded": 19,
+            "kind": "classic_transfer",
+            "source": [
+              811,
+              32,
+              26
+            ]
+          },
+          {
+            "command_sha256": "f36d317a98e0e72de971682db33a29c76c447a338f2264bb97fd4886adef897f",
+            "commands": 5,
+            "destination": [
+              2020,
+              16,
+              13
+            ],
+            "expanded": 49,
+            "kind": "ordinary_approach",
+            "source": [
+              2020,
+              11,
+              9
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2756
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "fee": 2000,
+            "item": 2756,
+            "key": [
+              "quiz/quiz.create",
+              7
+            ],
+            "kind": "purchase",
+            "wallet_after": 6000
+          },
+          {
+            "command_sha256": "fb9bc922467369ac18d05402eaaf6dda18a3ec75f4ed2b73be9a3316ded0a2c7",
+            "commands": 4,
+            "destination": [
+              811,
+              28,
+              29
+            ],
+            "expanded": 24,
+            "kind": "classic_transfer",
+            "source": [
+              2020,
+              16,
+              13
+            ]
+          },
+          {
+            "command_sha256": "59d5aec75380141b61b21037ed24017570a736830b29102f10681f2e7cde485b",
+            "commands": 7,
+            "destination": [
+              811,
+              28,
+              22
+            ],
+            "expanded": 65,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              28,
+              29
+            ]
+          },
+          {
+            "after": [
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              820,
+              14,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              13
+            ],
+            "kind": "entrance",
+            "removed": [
+              [
+                5,
+                2756
+              ]
+            ]
+          },
+          {
+            "command_sha256": "1b4da5d0673bb877aab67261284efdbd2f4307f4be3fd94363a7c3a6c6fc7302",
+            "commands": 16,
+            "destination": [
+              820,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              820,
+              14,
+              26
+            ]
+          }
+        ],
+        "final": [
+          820,
+          29,
+          20
+        ],
+        "gold": 6000,
+        "missing": 2752,
+        "mode": "repeat",
+        "readbacks": 3,
+        "refused_at": [
+          820,
+          29,
+          20
+        ],
+        "source_save": "quiz-continuous-820-22-exit",
+        "steps": 35
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 840,
+        "events": [
+          {
+            "command_sha256": "c782bbac3aefae52a1194892adb98e6e502b5dc9f88b0c3ce3890c75c6045c3f",
+            "commands": 3,
+            "destination": [
+              4020,
+              11,
+              9
+            ],
+            "expanded": 19,
+            "kind": "classic_transfer",
+            "source": [
+              851,
+              32,
+              26
+            ]
+          },
+          {
+            "command_sha256": "d652f847de128384ace73d427aa07cce432aec97b8c9db404805b54fc553b342",
+            "commands": 5,
+            "destination": [
+              4020,
+              16,
+              13
+            ],
+            "expanded": 49,
+            "kind": "ordinary_approach",
+            "source": [
+              4020,
+              11,
+              9
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2757
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "fee": 2800,
+            "item": 2757,
+            "key": [
+              "quiz/quiz.create",
+              9
+            ],
+            "kind": "purchase",
+            "wallet_after": 4400
+          },
+          {
+            "command_sha256": "2c49438af38b74813cd6f33dd3085f1f1220947498e1d49b9ade70a851dff2a0",
+            "commands": 4,
+            "destination": [
+              851,
+              28,
+              29
+            ],
+            "expanded": 24,
+            "kind": "classic_transfer",
+            "source": [
+              4020,
+              16,
+              13
+            ]
+          },
+          {
+            "command_sha256": "a24a6213901328dbc416fbc3f747b613de104def481ae6498b085fe508cd4eec",
+            "commands": 7,
+            "destination": [
+              851,
+              29,
+              22
+            ],
+            "expanded": 66,
+            "kind": "ordinary_approach",
+            "source": [
+              851,
+              28,
+              29
+            ]
+          },
+          {
+            "after": [
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              840,
+              14,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              134
+            ],
+            "kind": "entrance",
+            "removed": [
+              [
+                5,
+                2757
+              ]
+            ]
+          },
+          {
+            "command_sha256": "4afe81f6f1e09cec200e49b5c49e8b62b6da9bd2bab0073a3869a32e00f622b2",
+            "commands": 16,
+            "destination": [
+              840,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              840,
+              14,
+              26
+            ]
+          }
+        ],
+        "final": [
+          840,
+          29,
+          20
+        ],
+        "gold": 4400,
+        "missing": 2752,
+        "mode": "repeat",
+        "readbacks": 3,
+        "refused_at": [
+          840,
+          29,
+          20
+        ],
+        "source_save": "quiz-continuous-840-22-exit",
+        "steps": 35
+      }
+    ],
+    "temporary_readbacks": 11,
+    "verified": true,
+    "walk_commands": 143
+  }
+}

@@ -304,6 +304,57 @@ def retry_summary(report, prior):
                 first_issue_reproduced=True, no_grant=10, natural_route_verified=False)
 
 
+def return_receipt():
+    record = pinned("STONEAGE-QUEST-QUIZ-RETURN-ACCESS-20270101.json",
+                    "70b691f5e9cad0afbe36f21f128b0945ac376c63")
+    require(record["workflow_conclusion"] == "success" and record["checks_passed"] == 5,
+            "unaccepted return access")
+    return record["observation"]
+
+
+def return_summary(data):
+    exits = exit_receipt()["observation"]["outcomes"]
+    first = pinned("STONEAGE-QUEST-QUIZ-CONTINUOUS-20270101.json",
+                   "eae9f7a8c9dde05906584f4d549cc40edb688726")["observation"]
+    rows = data["rows"]
+    require(len(rows) == 5 and data["verified"] and data["controlled_predecessors"]
+            and not any(data[k] for k in ("resupply","position_replaced","event_triggered","battle_executed",
+                                          "natural_route_verified","player_save_modified","production_handler_enabled"))
+            and sum(r["steps"] for r in rows) == data["walk_commands"] == 143
+            and sum(r["readbacks"] for r in rows) == data["temporary_readbacks"] == 11,
+            "return scope mismatch")
+    for r in rows:
+        require(sum(e.get("commands",0) for e in r["events"]) == r["steps"], "return movement mismatch")
+    for prior in exits:
+        row = one(rows, mode=prior["mode"])
+        require(row["source_save"] == f"quiz-812-exit-{prior['source_readback']}"
+                and row["events"][0]["source"] == prior["destination"] and row["bag"] == prior["after"]
+                and row["gold"] == 99 and row["readbacks"] == 1 and row["steps"] == 19
+                and [g["key"][1] for g in row["gates"]] == [12,13]
+                and [g["key"][1] for g in row["sellers"]] == [7,8]
+                and all(g["refused"] for g in row["gates"] + row["sellers"])
+                and row["searches"] == [dict(commands=0, expanded=150, status="EXHAUSTED", target=t)
+                                        for t in (800,820)], "wrong low-level return")
+    balances = []
+    for prior in first["branches"]:
+        branch = prior["branch"]
+        row = one(rows, mode="repeat", branch=branch)
+        sale = one(row["events"], kind="purchase")
+        entry = one(row["events"], kind="entrance")
+        original_sale = one(prior["events"], kind="purchase")
+        require(row["source_save"] == f"quiz-continuous-{branch}-22-exit"
+                and row["events"][0]["source"] == prior["final_position"]
+                and row["steps"] == 35 and row["readbacks"] == 3
+                and sale["item"] == original_sale["item"] and sale["fee"] == original_sale["fee"]
+                and row["gold"] == prior["final_gold"] - sale["fee"] == sale["wallet_after"]
+                and entry["removed"] == [[5,sale["item"]]] and entry["destination"][0] == branch
+                and entry["after"] == row["bag"] == prior["final_bag"] and row["missing"] == 2752
+                and row["final"] == row["refused_at"] == [branch,29,20], "repeat entry accounting")
+        balances.append(row["gold"])
+    return dict(saved_returns=5, walk_commands=143, readbacks=11, repeat_balances=balances,
+                first_missing_item=2752, natural_resupply=False)
+
+
 def inspect(d):
     msg = blocks(d)
     req, credit, gates = d["request"], d["credit"], d["gates"]
@@ -362,6 +413,7 @@ def inspect(d):
                                       "slots": [5,19], "full_bag_changed": False},
         "held_gate_floors": sorted(g["position"][0] for g in special),
         "gate_alternatives": [2753,2759], "quiz_entry": 2753, "quiz_success_item": 2759,
+        "return_access": return_summary(return_receipt()),
         "event47_retry": retry_summary(reissue_receipt(), row),
         "reward_sources": reward_sources(d, row["roster"]),
         "delivery_offer": delivery_offer(d["offer"], req["carrier"]),

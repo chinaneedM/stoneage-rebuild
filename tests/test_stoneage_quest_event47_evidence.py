@@ -78,6 +78,25 @@ class EventEvidence(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     evidence.retry_summary(data, prior)
 
+    def test_return_accounting(self):
+        summary = evidence.return_summary(evidence.return_receipt())
+        self.assertEqual(summary["repeat_balances"], [8800,6000,4400])
+        self.assertEqual(summary["first_missing_item"], 2752)
+
+    def test_no_substitution_of_success_and_miss(self):
+        record = evidence.return_receipt()
+        evidence.one(record["rows"], mode="threshold_missed")["source_save"] = "quiz-812-exit-14"
+        with self.assertRaisesRegex(ValueError, "low-level return"):
+            evidence.return_summary(record)
+
+    def test_repeat_requires_exact_fee_and_no_resupply(self):
+        for edit in (dict(gold=9400), dict(missing=2751), dict(bag=[[5,2752],[17,2479]])):
+            with self.subTest(edit=edit):
+                record = evidence.return_receipt()
+                next(r for r in record["rows"] if r.get("branch")==800).update(edit)
+                with self.assertRaisesRegex(ValueError, "repeat entry"):
+                    evidence.return_summary(record)
+
     def test_both_lookup_paths_and_backup(self):
         report = evidence.inspect(self.d)["reward_sources"]
         rows = report["rows"]

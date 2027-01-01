@@ -29,7 +29,7 @@
 
 ## 可复核性
 
-在仓库根目录执行以下命令。主核对读取仓库中的 15 份固定资料，另核对 812 实走、退出和 47 重领三份收据，不需私人素材，不读写玩家存档。
+在仓库根目录执行以下命令。主核对读取仓库中的 15 份固定资料，另核对连续通关、812 实走与退出、47 重领和回程五份收据，不需私人素材，不读写玩家存档。
 
 ```sh
 python -m tools.stoneage_quest_event47_evidence
@@ -38,7 +38,7 @@ python -m unittest discover -s tests -p 'test_stoneage_quest_event47_evidence.py
 
 [核对工具](../../tools/stoneage_quest_event47_evidence.py) 的 PINS 固定了文件名及 Git blob。先校验文件，再以脚本路径和段序关联 1349 个交换段、原始条件摘要、物品、任务号和发宠参数。对照[44 接取](../../research/recovered/STONEAGE-QUEST-REQUEST-QUIZ-20261226.json)、[47 开窗](../../research/recovered/STONEAGE-QUEST-REQUEST-MESSAGE-CREDITS-20261226.json)、[交付反例](../../research/recovered/STONEAGE-QUEST-REQUEST-OTHER-ACCEPT-20261226.json)、[入口](../../research/recovered/STONEAGE-QUEST-QUIZ-CORRIDOR-FREE-20261231.json)、[本地结算](../../research/recovered/STONEAGE-QUEST-QUIZ-LOCAL-TRANSACTION-20261231.json)和[世界事务](../../research/recovered/STONEAGE-QUEST-QUIZ-WORLD-TRANSACTIONS-20261231.json)。原始压缩包和可执行文件分别核验身份。工具输出的是记录间能成立的对应关系，不会调用游戏。
 
-[二十项本地测试](../../tests/test_stoneage_quest_event47_evidence.py)覆盖基线与错误替换，包括把拒绝改成任务完成、满包误登记、重复入口、错误清票、错用 2759 入题、把随机停点当成交付，以及误用备用发宠号。结论只限于上述存档观察和脚本声明。
+[二十三项本地测试](../../tests/test_stoneage_quest_event47_evidence.py)覆盖基线与错误替换，包括把拒绝改成任务完成、满包误登记、重复入口、错误清票、错用 2759 入题、把随机停点当成交付，以及误用备用发宠号。结论只限于上述存档观察和脚本声明。
 
 ## 812 结算后步行验收
 
@@ -72,10 +72,19 @@ python -m unittest discover -s tests -p 'test_stoneage_quest_event47_evidence.py
 
 同一组其他条件下，76 和 78 都未通过，不能据此写成“至少 77”。这里验证了缺票开窗行为，未证明 44 自然完成、实际队伍形成、字段 67 的含义或失败后从 811 走回领票人的连续路线。
 
-## 接续
+## 五份退出档的实际回程
 
-继续查 47 已接取者从 811 返回 810 或 850 的实际约束，分别检查入口资格、普通步行与内部票券补给。既有 812 退出对照的等级和任务位为隔离输入，不能直接接作自然角色。特殊入口、确认交付、发宠及战斗获票仍待证。冻结与存档约束不变。
+[#1566](https://github.com/chinaneedM/stoneage-rebuild/pull/1566) 已在 `73746ca2f83b7270df23d114ab478bc6505d3df6` 固定重领记录。随后 [#1567](https://github.com/chinaneedM/stoneage-rebuild/pull/1567) 候选 `c1b984e2447f08c70e6208352f17b1aaf0d71cb2`、预览 `7a0e236770e419e7d131526044a6b6739e315a75` 五项通过，合入 `6e62bfd2b798e3a5fbb998ee47e5481b9cef5f20`、树 `88d795f956ffa8ddf85ed06bb7ad3120bf6cc762` 一致。[联合运行](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53084590879/job/164381915546) 完整重现 14 组重领观察。[五档数值收据](../../research/recovered/STONEAGE-QUEST-QUIZ-RETURN-ACCESS-20270101.json) 的 Git blob 为 `70b691f5e9cad0afbe36f21f128b0945ac376c63`。合计 143 步、11 次新读回，未替换位置、调整等级或补发内部票券。
 
-## 退出后返回与补给边界候选
+| 已有临时档 | 回程结果 | 剩余石币 |
+| --- | --- | ---: |
+| 812 达标及未达标各一份 | 各 19 步，两处门、两位售票人均真实接触后拒绝。各自保持退出后的背包。 | 各 99 |
+| 800 普通通关 | 35 步，复购 2755 扣 600，再入场后缺 2752。 | 8800 |
+| 820 普通通关 | 35 步，复购 2756 扣 2000，再入场后缺 2752。 | 6000 |
+| 840 普通通关 | 35 步，复购 2757 扣 2800，再入场后缺 2752。 | 4400 |
 
-[#1566](https://github.com/chinaneedM/stoneage-rebuild/pull/1566) 已合入 `73746ca2f83b7270df23d114ab478bc6505d3df6`，重领 14 组与 20 项本地证据检查固定。后续候选直接重开两份 812 经出口到 811 的临时档和三份普通退出档，禁止改位置、等级、余额或补票。前两份等级 1、余额 99，分别从 (32,26) 搜索单层普通步行到 800/820、实走核对两个入口及 2020 两处售票。后三份从普通退出后的原状态回到相应售票人，复查再次消费和入场后缺 2752 的保护。两类档案不能互相替换。等待实际结果。
+两份 812 档在 811(32,26) 分别对 800 和 820 作单层步行搜索，每次穷尽 150 个可达位置，未见可直接步行通过的路径。未排除经其他楼层或交互返回。两档采用等级 1，不能据此推断正常等级玩家也会被拒。其余三份档保留原等级，二次入场第一关均在 (29,20) 被拒，读回后再次被拒。它们没有从 812 开始，不能拼接为一次自然重试。
+
+## 接续和真实依赖
+
+本轮普通通关、重领条件和五档回程的隔离验收闭合。自然连续重试仍缺实得 2752、2751 的服务记录，以及与 44、47 同一角色的队伍和任务位。怪物表关联不能替代战斗获票，仍按战斗锁定和 PET 冻结处理。下一独立事项为 810、830、850 三处特殊入口的条件与拒绝行为，先在隔离输入下核对，不启用正式入口、发宠或战斗。不得把 830 的存在算成第二支已经抵达。
