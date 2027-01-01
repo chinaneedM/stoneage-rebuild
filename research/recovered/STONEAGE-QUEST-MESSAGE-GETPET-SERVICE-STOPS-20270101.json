@@ -1,0 +1,237 @@
+{
+  "schema": "stoneage.quest.message.getpet-service-stops.r1",
+  "date": "2027-01-01",
+  "source_scope": "four mixed25 MESSAGE sections with DelItem/GetRandItem/GetPet declarations; separate from 241 ACCEPT service groups",
+  "private_npc_zip_sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+  "catalogue_git_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
+  "pet10_table_git_blob": "25a37aeb134fb180e322e7dc335029b7374452d8",
+  "message_debit_receipt_git_blob": "a28594d7546c1ead6a930aee79ba2b5fdba15d13",
+  "message_debit_primary_service_stop_indices": [
+    33,
+    34,
+    71,
+    72
+  ],
+  "message_debit_control_with17": {
+    "index": 73,
+    "script": "sainasu/event/oev_edd",
+    "ordinal": 1,
+    "group": 1,
+    "stop": "return",
+    "status": "alternate"
+  },
+  "message_openings_independent_sample": {
+    "receipt_git_blob": "ac5b8b1dcdfc38ba2920ca0ac77be63c91858832",
+    "pattern_index": 106,
+    "case_index": 489,
+    "input": [
+      [
+        2564
+      ],
+      [],
+      [
+        2
+      ],
+      1
+    ],
+    "selected_script": "jaruga/event/oev_ed1",
+    "ordinal": 0,
+    "group": 1,
+    "stop": "_NPC_EventAddPet"
+  },
+  "summary": {
+    "message_sections": 4,
+    "primary_service_stops": 4,
+    "alternate_with17": 1,
+    "service_returns": 0,
+    "pre_service_mutations_observed": 0
+  },
+  "entries": [
+    {
+      "script": "jaruga/event/oev_ed1",
+      "ordinal": 0,
+      "group": 1,
+      "section_sha256": "a9443841b91b4b20d46a70c8dbd625723b9a78529a7eb9936593d2c4a189f300",
+      "source_file_sha256": "169693318607445365974327825fbd4c491b6161a68b7e1e552ca04a69bf2cc5",
+      "condition": "LV>0&ITEM=2564",
+      "condition_sha256": "3d437e04aa54a8fbb45b35b7f2f3ccf5ca29f308dd35a4283d67b47fd7111c9a",
+      "del_item": [
+        2564
+      ],
+      "get_rand_item": [
+        254,
+        351,
+        770,
+        1061,
+        1062,
+        69,
+        59,
+        269,
+        2565,
+        2566
+      ],
+      "get_pet": [
+        358,
+        96,
+        328,
+        309,
+        365
+      ],
+      "enemy_template_ids": [
+        321,
+        174,
+        243,
+        193,
+        333
+      ],
+      "message_debit_observation_index": 33,
+      "kind": "MESSAGE",
+      "event_number": -1,
+      "primary_stop": "_NPC_EventAddPet",
+      "service_return_observed": false,
+      "player_write_observed": false,
+      "task_completion_observed": false
+    },
+    {
+      "script": "jaruga/event/oev_edb",
+      "ordinal": 0,
+      "group": 1,
+      "section_sha256": "9a59feed916e2f3315c0ca395fb7419a4f1ae2509ebfdbbb5a1316d4d785a28a",
+      "source_file_sha256": "0fd527bd0817d0362b1cab22828b8f2c963e4ca88b088af6f736a6a4a254b423",
+      "condition": "LV>0&ITEM=2564&ENDEV=2",
+      "condition_sha256": "f7502209b61ea1e633463a05349a2897ea83fd00819e7282d41031c1060eabaa",
+      "del_item": [
+        2564
+      ],
+      "get_rand_item": [
+        255,
+        352,
+        769,
+        1062,
+        68,
+        1063,
+        58,
+        68,
+        2565,
+        2566
+      ],
+      "get_pet": [
+        338,
+        360,
+        366,
+        482,
+        482,
+        78
+      ],
+      "enemy_template_ids": [
+        271,
+        323,
+        334,
+        175,
+        175,
+        144
+      ],
+      "message_debit_observation_index": 34,
+      "kind": "MESSAGE",
+      "event_number": -1,
+      "primary_stop": "_NPC_EventAddPet",
+      "service_return_observed": false,
+      "player_write_observed": false,
+      "task_completion_observed": false
+    },
+    {
+      "script": "sainasu/event/oev_edc",
+      "ordinal": 0,
+      "group": 1,
+      "section_sha256": "1fa802b6c27d467fe7b767a8a24ad6ea9ae4fad94d2c2db3941721cfad148b49",
+      "source_file_sha256": "a1891aef372be0012df9f830560f513c41e8334a62ff31f26b2da0124632f037",
+      "condition": "LV>0&ITEM=2587&ENDEV=17",
+      "condition_sha256": "105d7d0c9622b0372eef4fbc82477974bfdd7628f98cb92037f08873c0906817",
+      "del_item": [
+        2587
+      ],
+      "get_rand_item": [
+        254,
+        351,
+        770,
+        1061,
+        1062,
+        69,
+        59,
+        269,
+        2565,
+        2566
+      ],
+      "get_pet": [
+        48,
+        94,
+        350,
+        482
+      ],
+      "enemy_template_ids": [
+        73,
+        172,
+        301,
+        175
+      ],
+      "message_debit_observation_index": 71,
+      "kind": "MESSAGE",
+      "event_number": -1,
+      "primary_stop": "_NPC_EventAddPet",
+      "service_return_observed": false,
+      "player_write_observed": false,
+      "task_completion_observed": false
+    },
+    {
+      "script": "sainasu/event/oev_edd",
+      "ordinal": 1,
+      "group": 1,
+      "section_sha256": "b99b713393e71ce1c7ba649c5b1f772a7e36e7b8239ef52d53d4ace20cecd21a",
+      "source_file_sha256": "e36d22aa365dae29b57eded4bb3b8dd3ed3edab0f069186ae6041e4eb45a4537",
+      "condition": "LV>0&ITEM=2587",
+      "condition_sha256": "ebb3019b413f65f20a542eec507a19dee34a1828465c6b216622f8730ce005e9",
+      "del_item": [
+        2587
+      ],
+      "get_rand_item": [
+        255,
+        352,
+        769,
+        1062,
+        68,
+        1063,
+        58,
+        68,
+        2565,
+        2566
+      ],
+      "get_pet": [
+        76,
+        309,
+        361,
+        96
+      ],
+      "enemy_template_ids": [
+        142,
+        193,
+        324,
+        174
+      ],
+      "message_debit_observation_index": 72,
+      "kind": "MESSAGE",
+      "event_number": -1,
+      "primary_stop": "_NPC_EventAddPet",
+      "service_return_observed": false,
+      "player_write_observed": false,
+      "task_completion_observed": false
+    }
+  ],
+  "limits": {
+    "these_are_accept_task_groups": false,
+    "service_return_observed": false,
+    "random_choice_observed": false,
+    "player_pet_write_observed": false,
+    "player_item_write_observed": false,
+    "task_completion_observed": false
+  }
+}
