@@ -1,0 +1,95 @@
+{
+  "schema": "stoneage.quest.getranditem-source-itemset-join.r1",
+  "date": "2027-01-01",
+  "source": {
+    "npc_zip": {
+      "name": "StoneAge-CHAR01-mixed25-all-npc-original-private.zip",
+      "bytes": 995176,
+      "sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+      "members": 2205,
+      "all_crc_passed": true
+    },
+    "item_catalog_zip": {
+      "name": "StoneAge-ITEM01-private-two-itemsets-832-original-RD-icon-observer.zip",
+      "bytes": 5868386,
+      "sha256": "cb88d0a837686edae507910bdc11fcf6abb35df9aa43819fd80c741c51b755aa",
+      "members": 838,
+      "all_crc_passed": true
+    },
+    "selected_item_table": {
+      "path": "gmsv/data/itemset.txt",
+      "bytes": 3392473,
+      "sha256": "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688",
+      "rows": 13254
+    },
+    "alternate_item_table": {
+      "path": "gmsv/data/itemset0710.txt",
+      "bytes": 3668487,
+      "sha256": "6d6d63fda59c6bda2f239fe18c9361b5c9da18c84f678b7cc95bde24544292fb",
+      "rows": 13915
+    },
+    "setup_cf_sha256": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d",
+    "setup_selection": {
+      "itemset3file": "data/itemset.txt",
+      "itemset4file": "data/itemset.txt",
+      "itemset5file": "data/itemset.txt",
+      "itemset6file": "data/itemset.txt"
+    }
+  },
+  "census": {
+    "source_sections": 55,
+    "types": {
+      "ACCEPT": 51,
+      "MESSAGE": 4
+    },
+    "numeric_candidate_occurrences": 1040,
+    "unique_candidate_item_ids": 369,
+    "candidate_ids_sha256": "68886d6878d5f241ddef9ba9b74440775cd390a40a8f0f00305d69ac359ed19e",
+    "candidate_table_row_pins_sha256": "c23c7c299899c3c07a684c4e957e0cba497e29d67293f18e0e0c734760aa8501",
+    "matched_numeric_occurrences": 1040,
+    "unmatched_numeric_occurrences": 0,
+    "empty_tokens": 1,
+    "nonnumeric_tokens": 0,
+    "by_type": {
+      "ACCEPT": {
+        "sections": 51,
+        "numeric_occurrences": 1000,
+        "unique_ids": 359
+      },
+      "MESSAGE": {
+        "sections": 4,
+        "numeric_occurrences": 40,
+        "unique_ids": 16
+      }
+    },
+    "unique_ids_overlap_between_types": 6
+  },
+  "malformed_or_incomplete_source_token": {
+    "script": "npc/quiz/equiz_03",
+    "ordinal": 0,
+    "type": "ACCEPT",
+    "event_number": -1,
+    "source_file_sha256": "0145c8ecf3fab4136fbd1814991291b2586b0b2c5c1a1be585033394b4d623b9",
+    "raw_section_sha256": "4349fcbdcac662a7070ddb5999579c0bea08a83d636b872cbd55b3ec74d6bd4b",
+    "condition_sha256": "fc6b6ec3908577f9cbfda7b6201ed8a262afe5e149ce80b19f88bd901373e937",
+    "operand_sha256": "3c6790f9a479fca0ff5ee524c6b428fb34edd2d14891f0ee2d60872659b716f6",
+    "empty_candidate_token_count": 1,
+    "interpretation": "one empty comma-delimited token retained as malformed/unresolved; not treated as an item ID"
+  },
+  "relation_to_service_stops": {
+    "observed_random_item_service_stop_groups": 76,
+    "source_ACCEPT_sections_with_GetRandItem": 51,
+    "source_MESSAGE_sections_with_GetRandItem": 4,
+    "exact_76_group_to_55_section_join_verified": false,
+    "service_return_observed": false,
+    "random_candidate_selected": false,
+    "item_created": false,
+    "player_inventory_write_observed": false
+  },
+  "limits": {
+    "itemset_source_membership_verified": true,
+    "final_random_choice_verified": false,
+    "later_public_source_randitem_semantics_not_same_build_proof": true,
+    "official_early_deployment_proven": false
+  }
+}
