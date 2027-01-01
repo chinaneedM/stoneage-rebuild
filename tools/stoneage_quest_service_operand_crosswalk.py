@@ -240,7 +240,9 @@ def report():
                   "service crosswalk scope changed")
     message_stops = _message_getpet_receipt()
     return dict(schema="stoneage.quest.service-operand-crosswalk.r1",
-                message_getpet_service_stops=message_stops,
+                message_getpet_summary=message_stops["summary"],
+                message_getpet_entries=message_stops["entries"],
+                message_getpet_receipt_git_blob=message_stops["receipt_git_blob"],
                 source_evidence_sha256=evidence["sha256"],
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
