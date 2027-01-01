@@ -86,7 +86,7 @@ def _operand_inventory(rows):
     result = {}
     for service in ("add_pet", "random_item"):
         groups = [r for r in rows if r["service"] == service
-                  and r["operand_shape"] == "COMMA_NUMERIC_ID_LIST"]
+                  and r["operand_shape"] in ("NUMERIC_ID_SINGLE", "COMMA_NUMERIC_ID_LIST")]
         ids = [n for r in groups for values in r["candidate_id_lists"] for n in values]
         unique = sorted(set(ids))
         result[service] = dict(parseable_groups=len(groups), groups=len([r for r in rows if r["service"] == service]),
@@ -138,7 +138,10 @@ def report():
         if stop["service"] == "transfer":
             operand_shape = "FLOOR_X_Y_LIST" if warp_points is not None else "UNPARSED"
         elif stop["service"] in ("random_item", "add_pet"):
-            operand_shape = "COMMA_NUMERIC_ID_LIST" if comma_ids is not None else "UNPARSED"
+            operand_shape = ("UNPARSED" if comma_ids is None else
+                             "NUMERIC_ID_SINGLE" if len(operands) == 1 and len(comma_ids) == 1
+                             and len(comma_ids[0]) == 1 and "," not in operands[0]
+                             else "COMMA_NUMERIC_ID_LIST")
         else:
             operand_shape = "PET_CONDITION_OPERAND"
         rows.append(dict(
