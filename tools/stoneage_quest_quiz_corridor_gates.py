@@ -79,7 +79,12 @@ def check_fields(raw,c):
     require(fields==expected,"different original gate numeric fields")
 
 
-def sources(root):
+# Keep this separately bound exit out of the archived 14-gate population.
+EXIT_812=(0,(812,29,28),16003,203,"cf2807c12d693903754d0383265794ca07fc54813f9e8eaeca58d93f875788c3",
+          "exit",(811,32,26),"LV>0",CLEAN,None)
+
+
+def _sources(root,specs):
     root=Path(root).resolve()
     doc=_load(INDEX,INDEX_BLOB)
     files={r[0]:tuple(r[1:3]) for r in doc["source_files"]}
@@ -87,7 +92,7 @@ def sources(root):
     require(files[CREATE]==CREATE_PIN,"different original corridor CREATE")
     source={(r[0],r[1]):r for r in doc["create_rows"]}
     out=[]
-    for spec in SPECS:
+    for spec in specs:
         c=config(spec)
         r=source[tuple(c["key"])]
         pin=(c["source_bytes"],c["source_sha256"])
@@ -103,6 +108,16 @@ def sources(root):
         script=merge_file(root/"data/npc"/c["path"])
         require(0<len(script)<4096 and b"\0" not in script,"different gate script extent")
         out.append((c,script))
+    return out
+
+
+def terminal_source(root):
+    row,=_sources(root,(EXIT_812,))
+    return row
+
+
+def sources(root):
+    out=_sources(root,SPECS)
     require(len(out)==14 and len({tuple(c["key"]) for c,_ in out})==14,
             "different corridor gate population")
     return out
