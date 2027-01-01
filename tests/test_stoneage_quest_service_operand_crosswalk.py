@@ -390,5 +390,51 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                               for r in rows}), 241)
 
 
+    def test_getranditem_candidates_join_selected_original_itemset_without_runtime_claims(self):
+        import json
+        from tools import stoneage_quest_exchange_audit as audit
+
+        path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
+        raw = path.read_bytes()
+        self.assertEqual(audit.git_blob(raw), "5f22e5295fa1fe4df4b6bb3ec31270dc372bfbf3")
+        receipt = json.loads(raw)
+        source = receipt["source"]
+        self.assertEqual(source["npc_zip"]["sha256"],
+                         "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f")
+        self.assertEqual(source["item_catalog_zip"]["sha256"],
+                         "cb88d0a837686edae507910bdc11fcf6abb35df9aa43819fd80c741c51b755aa")
+        selected = source["selected_item_table"]
+        self.assertEqual((selected["path"], selected["bytes"], selected["sha256"], selected["rows"]),
+                         ("gmsv/data/itemset.txt", 3392473,
+                          "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688", 13254))
+        setup = source["setup_selection"]
+        self.assertEqual([setup[k] for k in ("itemset3file", "itemset4file", "itemset5file", "itemset6file")],
+                         ["data/itemset.txt"] * 4)
+        census = receipt["census"]
+        self.assertEqual(census["source_sections"], 55)
+        self.assertEqual(census["types"], {"ACCEPT": 51, "MESSAGE": 4})
+        self.assertEqual((census["numeric_candidate_occurrences"], census["unique_candidate_item_ids"],
+                          census["matched_numeric_occurrences"], census["unmatched_numeric_occurrences"]),
+                         (1040, 369, 1040, 0))
+        self.assertEqual((census["empty_tokens"], census["nonnumeric_tokens"]), (1, 0))
+        self.assertEqual(census["by_type"]["ACCEPT"]["numeric_occurrences"], 1000)
+        self.assertEqual(census["by_type"]["MESSAGE"]["numeric_occurrences"], 40)
+        malformed = receipt["malformed_or_incomplete_source_token"]
+        self.assertEqual((malformed["script"], malformed["ordinal"], malformed["empty_candidate_token_count"]),
+                         ("npc/quiz/equiz_03", 0, 1))
+        relation = receipt["relation_to_service_stops"]
+        self.assertEqual(relation["observed_random_item_service_stop_groups"], 76)
+        self.assertFalse(relation["exact_76_group_to_55_section_join_verified"])
+        self.assertFalse(relation["service_return_observed"])
+        self.assertFalse(relation["random_candidate_selected"])
+        self.assertFalse(relation["item_created"])
+        self.assertFalse(relation["player_inventory_write_observed"])
+        limits = receipt["limits"]
+        self.assertTrue(limits["itemset_source_membership_verified"])
+        self.assertFalse(limits["final_random_choice_verified"])
+        self.assertTrue(limits["later_public_source_randitem_semantics_not_same_build_proof"])
+        self.assertFalse(limits["official_early_deployment_proven"])
+
+
 if __name__ == "__main__":
     unittest.main()
