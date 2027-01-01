@@ -370,6 +370,21 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(row["service_return_observed"])
             self.assertFalse(row["task_completion"])
 
+    def test_all_76_randitem_service_groups_bind_exactly_to_51_itemset_source_sections(self):
+        summary = self.report["getranditem_source_join"]
+        self.assertEqual(summary["service_groups"], 76)
+        self.assertEqual(summary["source_sections"], 51)
+        self.assertEqual(summary["source_candidate_occurrences"], 1000)
+        self.assertEqual(summary["itemset_source_verified_groups"], 76)
+        self.assertEqual(summary["source_itemset_table_sha256"],
+                         "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688")
+        rows = [x for x in self.report["rows"] if x["service"] == "random_item"]
+        self.assertEqual(len(rows), 76)
+        self.assertTrue(all(x["itemset_candidate_source_verified"] for x in rows))
+        malformed = [x for x in rows if x["script"] == "npc/quiz/equiz_03" and x["ordinal"] == 0]
+        self.assertTrue(malformed)
+        self.assertTrue(all(x["operand_shape"] == "UNPARSED" for x in malformed))
+
     def test_operand_inventory_is_only_a_source_literal_summary(self):
         inventory = self.report["operand_inventory"]
         for service in ("add_pet", "random_item"):
