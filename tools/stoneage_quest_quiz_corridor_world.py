@@ -146,6 +146,12 @@ def bindings(root,configs):
     portal_source_pin()
     originals=[c for c,_ in free.sources(root)]
     require(originals==configs,"different gate source scope")
+    out=_bound_sources(originals)
+    require(len(out)==11,"different ordinary gate population")
+    return out
+
+
+def _bound_sources(originals):
     index=_load(free.INDEX,free.INDEX_BLOB)
     src={tuple(r[:2]):r for r in index["create_rows"]}
     catalogue=_load(WARP_ARCHIVE,WARP_BLOB)
@@ -156,7 +162,7 @@ def bindings(root,configs):
         if c["kind"]=="event_held":continue
         key=tuple(c["key"]);f,x,y=c["position"]
         r=src[key];link=links[key]
-        direction=4 if c["kind"]=="entrance" else 6
+        direction=0 if key==(free.CREATE,0) else (4 if c["kind"]=="entrance" else 6)
         require(r[9:12]==[1,direction,"npcgen_warpman"]
                 and link["original_source_script_path"]==c["path"]
                 and link["original_source_script_sha256"]==c["source_sha256"]
@@ -177,7 +183,6 @@ def bindings(root,configs):
                 "different gate numeric operand set")
         site=Site(key,free.CREATE_PIN[1],c["create_sha256"],f,x,y,c["graphic"])
         out[key]=dict(site=site,config=c,direction=direction,sections=[branch])
-    require(len(out)==11,"different ordinary gate population")
     return MappingProxyType(out)
 
 
@@ -251,6 +256,9 @@ class Quote:
 class Controller:
     def __init__(self,facade,pack,source,qualified_views):
         require(len(source)==11 and set(qualified_views)==ALL_IDS,"different modern corridor scope")
+        self._bind(facade,pack,source,qualified_views)
+
+    def _bind(self,facade,pack,source,qualified_views):
         self.facade,self.pack=facade,pack
         self.source=MappingProxyType(dict(source))
         self.views=MappingProxyType({k:MappingProxyType(dict(v)) for k,v in qualified_views.items()})
@@ -335,6 +343,17 @@ class Controller:
                     "failed gate settlement changed predecessor")
             return state,"transaction_held"
         return updated,"transferred"
+
+
+class TerminalExit(Controller):
+    """Only for isolated readbacks from the accepted 812 outcome trials."""
+    def __init__(self,facade,pack,root):
+        portal_source_pin()
+        config,_=free.terminal_source(root)
+        source=_bound_sources([config])
+        require(set(source)=={(free.CREATE,0)},"different isolated 812 exit")
+        items=views(root)
+        self._bind(facade,pack,source,{k:items[k] for k in ALL_IDS})
 
 
 def fixture(point,level,bag,qualified_views):

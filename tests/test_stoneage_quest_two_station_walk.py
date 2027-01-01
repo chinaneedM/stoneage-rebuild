@@ -1127,6 +1127,21 @@ class QuizFinalResultTests(unittest.TestCase):
         del edges[back]
         self.assertIsNone(q.portal_pair(c,top))
 
+    def test_812_exit_isolated_from_ordinary_population_and_keeps_quest_proofs(self):
+        from tools import stoneage_quest_quiz_corridor_gates as gates
+        from tools import stoneage_quest_quiz_corridor_callbacks as callbacks
+        from tools import stoneage_quest_quiz_corridor_world as world
+        config = gates.config(gates.EXIT_812)
+        self.assertEqual(config["position"], [812,29,28])
+        self.assertEqual(config["target"], [811,32,26])
+        self.assertEqual(len(gates.SPECS), 14)
+        self.assertNotIn(0, {s[0] for s in gates.SPECS})
+        self.assertEqual(callbacks.expected_deletion(config, {4:2752,5:2759,6:2753,12:2752}), [12])
+        self.assertEqual(callbacks.expected_deletion(config, {5:2753,19:2759}), [])
+        self.assertEqual([r[-1] for r in gates.cases(config)], [0,1,1])
+        with self.assertRaises(ValueError):
+            world.Controller(None, None, {(gates.CREATE,0):config}, {k:{} for k in world.ALL_IDS})
+
     def test_quest_terminal_owners_reject_wrong_floor_and_shifted_stand(self):
         from tools import stoneage_quest_quiz_ticket_budget as budget
         from tools.stoneage_quest_exchange_sites import _load

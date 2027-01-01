@@ -581,6 +581,14 @@ def _station_check(app, facade, pack, workspace, npc):
     require(terminal["verified"] and terminal["approach_readbacks"]==4 and len(terminal["rows"])==2
             and not any(terminal[k] for k in ("event_triggered","gate_executed","player_save_modified",
                 "private_text_exported","pet_granted")), "812 post-settlement contacts incomplete")
+    from tools import stoneage_quest_quiz_812_exit
+    exit812=stoneage_quest_quiz_812_exit.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,terminal)
+    print(json.dumps({"quiz_812_exit":exit812},sort_keys=True),flush=True)
+    require(exit812["original_verified"] and len(exit812["outcomes"])==2
+            and exit812["temporary_exit_readbacks"]==2
+            and not any(exit812[k] for k in ("event_triggered","pet_granted","player_save_modified",
+                "production_handler_enabled","private_text_exported")), "812 isolated exit incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
