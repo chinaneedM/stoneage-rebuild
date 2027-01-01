@@ -1,0 +1,48 @@
+name: Verify QUEST 241 service source operand crosswalk
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/quest-service-crosswalk.yml'
+      - 'tools/stoneage_quest_service_operand_crosswalk.py'
+      - 'tests/test_stoneage_quest_service_operand_crosswalk.py'
+      - 'tools/stoneage_quest_delivery_service_evidence.py'
+      - 'tools/stoneage_quest_request_service_decisions.py'
+      - 'tools/stoneage_quest_exchange_audit.py'
+      - 'tools/stoneage_character_npc_exchange_reference.py'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
+permissions:
+  contents: read
+jobs:
+  crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned static-audit dependencies
+        run: python -m pip install --quiet Pillow==12.3.0 rarfile==4.2
+      - name: Verify all 241 source groups and prior compiled stop joins
+        run: python -m unittest tests.test_stoneage_quest_service_operand_crosswalk
+      - name: Emit bounded crosswalk receipt
+        run: |
+          python - <<'PY'
+          import json
+          from tools.stoneage_quest_service_operand_crosswalk import report
+          r = report()
+          print(json.dumps({
+              "schema": r["schema"],
+              "target_groups": r["target_groups"],
+              "services": r["services"],
+              "prior_compiled_stop_overlap": r["prior_compiled_stop_overlap"],
+              "prior_debit_observations": r["prior_debit_observations"],
+              "rows_sha256": r["rows_sha256"],
+              "service_returns": r["limits"]["service_returns"],
+              "task_completions": r["limits"]["completed_tasks"],
+          }, sort_keys=True))
+          PY
