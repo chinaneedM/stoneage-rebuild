@@ -174,6 +174,13 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertTrue(helper["observed_index_semantics"]["zero_based"])
         self.assertTrue(helper["inference"]["first_candidate_excluded_for_comma_lists"])
         self.assertFalse(helper["inference"]["applies_to_single_value_task_stops"])
+        self.assertEqual(helper["inference"]["candidate_scan_initial_index"],
+                         "first free player pet slot index s")
+        self.assertIn("if s>N", helper["inference"]["out_of_range_condition"])
+        self.assertEqual(receipt["function"]["direct_call_symbol_basis"]["0x407090"],
+                         "_getStringFromIndexWithDelim_body")
+        self.assertEqual(receipt["function"]["direct_call_symbol_basis"]["0x46d470"],
+                         "_ENEMY_createPetFromEnemyIndex")
         self.assertEqual(receipt["function"]["symbol_receipt_git_blob"],
                          "2a45004916ed0f41c37d2c49f48db79127bba289")
         symbol_path = audit.ROOT / "research/pets/PET-HIGH-FIRST-54-EGG-ROLE-AND-FUNCTION-ACCEPTED-R1.json"
