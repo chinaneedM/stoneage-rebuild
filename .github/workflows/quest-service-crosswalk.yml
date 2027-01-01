@@ -10,6 +10,13 @@ on:
       - 'tools/stoneage_quest_request_service_decisions.py'
       - 'tools/stoneage_quest_exchange_audit.py'
       - 'tools/stoneage_character_npc_exchange_reference.py'
+      - 'tools/stoneage_character_npc_world_census.py'
+      - 'tools/stoneage_character_npc_visual_layer.py'
+      - 'tools/stoneage_quest32_module_audit.py'
+      - 'tools/stoneage_quest_request_probe.py'
+      - 'tools/stoneage_quest_request_relay.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-QUEST*.json'
       - 'research/recovered/STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json'
       - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
 permissions:
