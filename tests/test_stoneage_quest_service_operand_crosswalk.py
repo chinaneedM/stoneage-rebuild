@@ -51,7 +51,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "0682598e59b49dfb2b9644df6440120f27e227d6")
+        self.assertEqual(audit.git_blob(raw), "828d4d883f125e05f690e949c7574663a35b61d8")
         receipt = json.loads(raw)
         self.assertEqual(receipt["summary"],
                          {"message_sections": 4, "primary_service_stops": 4,
