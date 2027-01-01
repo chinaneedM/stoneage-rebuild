@@ -111,7 +111,9 @@ def _message_getpet_receipt():
     audit.require(len(rows) == 4 and doc["summary"]["primary_service_stops"] == 4
                   and doc["summary"]["service_returns"] == 0
                   and all(r["kind"] == "MESSAGE" and r["primary_stop"] == "_NPC_EventAddPet"
-                          and r["service_return_observed"] is False for r in rows),
+                          and r["service_return_observed"] is False for r in rows)
+                  and doc["caller_binding"]["message_stop_to_caller_mapping_verified"] is False
+                  and doc["caller_binding"]["message_mode_values_verified"] is False,
                   "MESSAGE GetPet stop scope changed")
     return dict(summary=doc["summary"], entries=rows,
                 receipt_git_blob=audit.git_blob(raw))
