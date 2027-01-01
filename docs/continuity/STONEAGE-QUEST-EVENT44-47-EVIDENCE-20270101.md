@@ -161,6 +161,19 @@ python -m unittest tests.test_stoneage_quest_event47_evidence tests.test_stoneag
 
 其中 24109、24110 跨越第 0、1 段。不能按图号合并物品，也不能从位置数量推出中奖率。检查命令为 `python -m tools.stoneage_quest_voucher_catalogue` 和 `python -m unittest tests.test_stoneage_quest_voucher_catalogue`。无新增物品、地图、图片或奖励实现。
 
-## 剩余依赖
+## 相同的二十个位置，交付物不同
 
-普通走廊、终点站位、兑换中断和奖励物品身份的核对至此闭合。后续先查同一来源的随机发物服务对空字段的处理和可核验的返回记录。缺乏返回记录时不提交扣券、不推断发奖或回滚。44 的真实完成和队伍、47 交付、特殊入口实际判定及自然取得 2751、2752 仍各自保留，不以其他档代补。
+[#1573](https://github.com/chinaneedM/stoneage-rebuild/pull/1573) 四项检查通过，合入 `cbb1d894fdce813817c42e803bdf8518a28299c5`，树 `d49d3beb1a9ed44ec653df069b29b61b00f9814e`。将[原字段](../../research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-23-NPC-ITEM-TRANSFERS-R1.json)中的 55 处随机发物声明与[脚本目录内的 50 处记录](../../research/recovered/STONEAGE-QUEST-REQUEST-RANDOM-OPERANDS-20261226.json)逐行比对，50 处内容及摘要一致，共 34 种不同参数。只对目录内的 50 处作此统计。
+
+| 脚本 | 楼层 | 原行 | 脚本段序号 | 物品操作记录中的上下文序号 | 扣除物品 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| quiz/equiz_03 | 810、850 | 25 | 1 | 1 | 2754 |
+| seimu/event/event01_2 | 41、42 | 58 | 4 | 3 | 2603 |
+
+两行给出的 20 个位置顺序完全相同。两处条件分别随原段摘要核对，地点、交付物和任务身份均须分开。后者的脚本段序号 4 与物品操作上下文序号 3 也不可互换。其余两组兑换清单在 55 处中未见完全相同的参数。
+
+## 原始服务证据的终点
+
+[63 组确认观察](../../research/recovered/STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json)中，34 组停在随机发物调用处。[111 组变体](../../research/recovered/STONEAGE-QUEST-REQUEST-SERVICE-VARIANTS-20261226.json)也没有经验证的服务返回。两者与物品字段使用同一资料来源。另一份较晚代码的静态说明不能证明本批程序如何处理第 0 段第 2 位空字段。三份到站档的 6 次独立中断同样止于服务入口。实际返回、概率、发奖和原生回滚均未证实。单机临时档没有提交扣券。
+
+普通走廊、特殊入口接触、三支末关往返、持券到站、兑换中断与物品清单核对到此闭合。新证据须能区分服务入口和服务返回，并同时核验输入位置及返回后的背包。44 的完成与队伍、47 的交付、特殊入口实际判定、自然取得 2751 和 2752 都保留独立缺口。没有新证据时不重复做同一清单比对，后续按任务断点查其他可独立验收的任务。战斗与宠物边界保持不变。
