@@ -606,6 +606,16 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(returning[k] for k in ("position_replaced","resupply","event_triggered","battle_executed",
                 "natural_route_verified","player_save_modified","production_handler_enabled")),
             "quiz return access incomplete")
+    from tools import stoneage_quest_quiz_special_access
+    special=stoneage_quest_quiz_special_access.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,
+        corridor_gates,outside_tickets,budget,terminal)
+    print(json.dumps({"quiz_special_access":special},sort_keys=True),flush=True)
+    require(special["verified"] and special["temporary_readbacks"]==7
+            and not any(special[k] for k in ("special_selector_executed","special_warp_executed",
+                "event_triggered","natural_route_verified","production_handler_enabled",
+                "player_save_modified","registry_modified","private_text_exported")),
+            "special approach and 812 internal checks incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
