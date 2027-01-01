@@ -1,0 +1,66 @@
+{
+  "schema": "stoneage.quest.later-source.randitem-warpnpc-semantics.r1",
+  "date": "2027-01-01",
+  "comparison_source": {
+    "repository": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "file": "gmsv/src/npc/npc_exchangeman.c",
+    "source_scope": "later public source snapshot; comparison only, not proven identical to preserved mixed25 GMSV build"
+  },
+  "functions": {
+    "NPC_RandItemGet": {
+      "lines": [
+        2890,
+        2936
+      ],
+      "input_contract": {
+        "rand_j": "number of comma-delimited item candidates",
+        "buf": "candidate item ID list"
+      },
+      "control_flow": [
+        "If rand_j == 0, return FALSE before selection.",
+        "Select randitem = rand() % rand_j; if the result is zero, replace it with rand_j.",
+        "Read the one-based comma-delimited candidate at randitem and convert it with atoi.",
+        "Create/register the item; if creation returns -1, return FALSE.",
+        "Attempt to add the created item to the player's inventory.",
+        "If add result is outside [0, CHAR_MAXITEMHAVE), destroy the created item and return FALSE.",
+        "On success, log the item, notify the player, send item data, and return TRUE."
+      ],
+      "selection_semantics": "For positive N, the source requests one-based indices 1..N. The source uses rand()%N, so modulo bias depends on the underlying rand range; no empirical distribution is established.",
+      "transactional_limit": "This later source has explicit cleanup when inventory insertion fails, but this is not proof of atomic rollback in the original mixed25 binary."
+    },
+    "NPC_EventWarpNpc": {
+      "lines": [
+        228,
+        265
+      ],
+      "input_contract": {
+        "buf": "comma-separated floor.x.y candidate points",
+        "counter": "CHAR_WORK_EVENTWARP on meindex"
+      },
+      "control_flow": [
+        "Count comma-delimited candidate points as dcnt.",
+        "Read the NPC's CHAR_WORK_EVENTWARP counter as cnt.",
+        "If dcnt <= cnt, reset cnt to 1.",
+        "Iterate candidates beginning at cnt; parse floor, x, and y from each dot-delimited token.",
+        "On the first parseable candidate, store the incremented counter back on meindex and call CHAR_warpToSpecificPoint(meindex,floor,x,y).",
+        "Return TRUE after that call; return FALSE if no candidate can be parsed."
+      ],
+      "target_identity": "The function passes meindex to CHAR_warpToSpecificPoint. In this source, the moved character is the NPC/entity represented by meindex, not the talker/player.",
+      "selection_semantics": "This is counter-based sequential candidate rotation, not random selection. It is stateful per NPC work counter."
+    }
+  },
+  "crosswalk_implications": {
+    "GetPet_comma_branch": "Do not generalize its first-candidate exclusion to GetRandItem. The two later-source functions use different selection logic.",
+    "NpcWarp": "The 70 NpcWarp source operands must remain NPC-position candidates unless original mixed25 compiled evidence contradicts this later-source interpretation.",
+    "version_identity": "No same-build equivalence proven."
+  },
+  "limits": {
+    "original_mixed25_RandItemGet_body_static_verified": false,
+    "original_mixed25_EventWarpNpc_body_static_verified": false,
+    "original_mixed25_function_returns_observed": false,
+    "actual_player_item_write_observed": false,
+    "actual_NPC_position_change_observed": false,
+    "same_build_as_mixed25_proven": false
+  }
+}
