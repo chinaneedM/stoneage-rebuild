@@ -41,6 +41,29 @@ def _action_operands(q, event, name):
     return list(values) if isinstance(values, list) else [values]
 
 
+def _comma_ids(operands):
+    result = []
+    for value in operands:
+        tokens = value.split(",")
+        if not tokens or any(not re.fullmatch(r"[0-9]+", token) for token in tokens):
+            return None
+        result.append([int(token) for token in tokens])
+    return result
+
+
+def _warp_points(operands):
+    result = []
+    for value in operands:
+        points = []
+        for token in value.split(","):
+            match = re.fullmatch(r"([0-9]+)\\.([0-9]+)\\.([0-9]+)", token)
+            if not match:
+                return None
+            points.append([int(match[1]), int(match[2]), int(match[3])])
+        result.append(points)
+    return result
+
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
@@ -73,6 +96,14 @@ def report():
                       "service command absent or operand count differs")
         audit.require(all(type(v) is str and v != "" for v in operands),
                       "empty or non-text operand")
+        comma_ids = _comma_ids(operands) if stop["service"] in ("random_item", "add_pet") else None
+        warp_points = _warp_points(operands) if stop["service"] == "transfer" else None
+        if stop["service"] == "transfer":
+            operand_shape = "FLOOR_X_Y_LIST" if warp_points is not None else "UNPARSED"
+        elif stop["service"] in ("random_item", "add_pet"):
+            operand_shape = "COMMA_NUMERIC_ID_LIST" if comma_ids is not None else "UNPARSED"
+        else:
+            operand_shape = "PET_CONDITION_OPERAND"
         rows.append(dict(
             script=stop["script"], ordinal=stop["ordinal"], group=stop["group"],
             section_sha256=stop["section"],
@@ -84,7 +115,9 @@ def report():
             command_occurrences=block["source_operations"][command],
             operand_sha256=_sha("\\n".join(operands)),
             operand_utf8_bytes=sum(len(v.encode("utf-8")) for v in operands),
-            operand_count=len(operands),
+            operand_count=len(operands), operand_shape=operand_shape,
+            candidate_id_lists=comma_ids, warp_candidate_points=warp_points,
+            player_destination_verified=False, npc_position_effect_verified=False,
             operand_numeric_literals=[n for v in operands for n in _numbers(v)],
             prior_observation_count=len(stop["observations"]),
             observation_sources=[v["source"] for v in stop["observations"]],
@@ -134,7 +167,7 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, prior_compiled_stop_overlap=dict(overlap),\n                prior_debit_observations=dict(prior_debits), rows_sha256=delivery.digest(rows),
+                services=counts, prior_compiled_stop_overlap=dict(overlap),\n                operand_shapes=dict(Counter(r["operand_shape"] for r in rows)),\n                warp_point_candidates=sum(len(points) for r in rows for points in (r["warp_candidate_points"] or [])),\n                prior_debit_observations=dict(prior_debits), rows_sha256=delivery.digest(rows),
                 limits=dict(service_returns=0, destinations=0, player_writes=0,
                             completed_tasks=0, original_native_runtime=False),
                 rows=rows)
