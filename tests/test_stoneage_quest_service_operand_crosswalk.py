@@ -322,7 +322,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-INSTANCE-TABLE-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "8c6e7a12ddab35bcaeec38e0a05f20c55c7a31e6")
+        self.assertEqual(audit.git_blob(raw), "e7cfeb705f8061ab5c161bf37b6768e7ab2de8cb")
         receipt = json.loads(raw)
         scan = receipt["full_npc_zip_scan"]
         self.assertEqual(scan["getpet_numeric_occurrences"], 43)
