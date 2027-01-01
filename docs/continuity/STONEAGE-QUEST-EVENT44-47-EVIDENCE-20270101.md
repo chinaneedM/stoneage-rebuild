@@ -177,3 +177,16 @@ python -m unittest tests.test_stoneage_quest_event47_evidence tests.test_stoneag
 [63 组确认观察](../../research/recovered/STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json)中，34 组停在随机发物调用处。[111 组变体](../../research/recovered/STONEAGE-QUEST-REQUEST-SERVICE-VARIANTS-20261226.json)也没有经验证的服务返回。两者与物品字段使用同一资料来源。另一份较晚代码的静态说明不能证明本批程序如何处理第 0 段第 2 位空字段。三份到站档的 6 次独立中断同样止于服务入口。实际返回、概率、发奖和原生回滚均未证实。单机临时档没有提交扣券。
 
 普通走廊、特殊入口接触、三支末关往返、持券到站、兑换中断与物品清单核对到此闭合。新证据须能区分服务入口和服务返回，并同时核验输入位置及返回后的背包。44 的完成与队伍、47 的交付、特殊入口实际判定、自然取得 2751 和 2752 都保留独立缺口。没有新证据时不重复做同一清单比对，后续按任务断点查其他可独立验收的任务。战斗与宠物边界保持不变。
+
+
+## 2027-01-02｜2753 首次发放来源闭合（静态原件）
+
+新增[2753 首次发放来源收据](../../research/recovered/STONEAGE-QUEST-QUIZ-2753-FIRST-ISSUE-SOURCE-R1.json)，Git blob `0b491bf2c4e475ea12526b34e6d2ed0b23e3b07f`。完整 NPC ZIP 2,205 成员 CRC 复验通过，`quiz/equiz_01`、`quiz/equiz_02` 与 `quiz/quiz.create` 的原始文件 SHA、段摘要、条件摘要、操作行摘要均独立复算。
+
+- `quiz/quiz.create` 的 CREATE 1、4 分别在 810、850 层 (29,16) 创建“魁司”，引用 `quiz/equiz_01`。
+- `quiz/equiz_01` 的 EventNo 44 / TYPE REQUEST / `EVENT:LV>0` 在原始行 38 声明 `GetItem:2753`。这首次识别出 2753 的原始剧情发放路径；不再把它列为完全未知的自然来源。
+- 同一创建文件的 CREATE 2、5 在 810、850 层 (28,16) 创建“伊那多”，引用 `quiz/equiz_02`。
+- `quiz/equiz_02` 的 EventNo 44 / TYPE ACCEPT 要求 `NOWEV=44&ITEM=2753`，原始命令顺序为 `GetPet:14`、`DelItem:2753`、`EndSetFlg:44`。
+- 同文件 EventNo 47 / TYPE MESSAGE 另有条件 `LV>0&ENDEV=44&PET=77-12&ITEM!=2759&ITEM!=2753`，并声明 `GetItem:2753`，与已有的 14 组缺票重领测试相互印证。
+
+因此，2753 的证据链现在可分为：魁司首次发放 → 伊那多事件44接取并请求宠物14、消耗凭证、设置标志44 → 满足后续条件时存在事件47的再次发放分支。以上是原始源码与 CREATE 的静态关系；原客户端的 REQUEST 确认、服务返回、背包写入和自然实机连续路线仍未观测，不能写成实际玩家已成功取得。
