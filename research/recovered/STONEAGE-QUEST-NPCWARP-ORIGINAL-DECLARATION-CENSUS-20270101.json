@@ -97,5 +97,237 @@
     "NpcWarp_service_executed": false,
     "original_mixed25_compiled_EventWarpNpc_body_static_verified": false,
     "same_build_as_later_public_source_proven": false
+  },
+  "client_DAT_floor_join": {
+    "manifest_path": "research/recovered/STONEAGE-MAP-SCENE-MODULE-01-ORIGINAL-SOURCE-MANIFEST-R1.json",
+    "manifest_git_blob": "03675ee98d391f9ef0246315b2426f2a8b721fd3",
+    "manifest_scope": "mixed25 community archive client DAT/MAP source inventory; not proof of same deployed server or official release",
+    "matched_DAT_floors": [
+      {
+        "floor": 118,
+        "bytes": 270008,
+        "sha256": "f4116dbcd8625bc81270a6215748c2ef46d67f0098161365669eb385f5798f9e",
+        "dimensions": [
+          250,
+          180
+        ]
+      },
+      {
+        "floor": 122,
+        "bytes": 360008,
+        "sha256": "64217be4a7e96959099e8872e332cfdabcbdfd71ed9420c4fe1086ba3ee35438",
+        "dimensions": [
+          300,
+          200
+        ]
+      },
+      {
+        "floor": 777,
+        "bytes": 15008,
+        "sha256": "464b188708d9a3240789fe6e91dcb50376391831a824b5271216bd7b7db924b0",
+        "dimensions": [
+          50,
+          50
+        ]
+      },
+      {
+        "floor": 2000,
+        "bytes": 135008,
+        "sha256": "d75231434c69118a518a8d5dd34f266264b8551fe4f2d55a20cdfa11b46584b3",
+        "dimensions": [
+          150,
+          150
+        ]
+      },
+      {
+        "floor": 20309,
+        "bytes": 100808,
+        "sha256": "b1e727dc62a0abc818e2aa68eae29d7910f8bfd3086fb36dfc675f24b06cadfd",
+        "dimensions": [
+          120,
+          140
+        ]
+      },
+      {
+        "floor": 30001,
+        "bytes": 15008,
+        "sha256": "4963ea77f3701aa196b0f2f4071c4d41ac275bad51bc3c6edd7a80e628a1dd9c",
+        "dimensions": [
+          50,
+          50
+        ]
+      },
+      {
+        "floor": 30002,
+        "bytes": 9008,
+        "sha256": "f11894d5ce6b3ed637461a56d20a61ea626fc573b4e7b22f57315404fc00deba",
+        "dimensions": [
+          30,
+          50
+        ]
+      },
+      {
+        "floor": 30006,
+        "bytes": 9608,
+        "sha256": "ab507eefb87f133ada3827d7130b532d31883840d56fff790ac6dd196a58097f",
+        "dimensions": [
+          40,
+          40
+        ]
+      },
+      {
+        "floor": 30008,
+        "bytes": 60008,
+        "sha256": "eaac94a32343b5b70136ce4b3555affdd6eea94283859aee3a91ee3bbd7b8eca",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "floor": 30010,
+        "bytes": 9008,
+        "sha256": "94b4bf6c5e62bcf6fb6cd5a0b6091346ee39b8c080f29a2f7276314d52ff1cde",
+        "dimensions": [
+          30,
+          50
+        ]
+      },
+      {
+        "floor": 30011,
+        "bytes": 14408,
+        "sha256": "4eef2c9363f80376550ec5f87d7998e3d2387ead6d7b35d932b0758d4d0e4711",
+        "dimensions": [
+          60,
+          40
+        ]
+      },
+      {
+        "floor": 30012,
+        "bytes": 14408,
+        "sha256": "61cd538f4c1600d193e869613f4b4a4e4d7c02b662198063a31796d724e5fde8",
+        "dimensions": [
+          40,
+          60
+        ]
+      },
+      {
+        "floor": 4000,
+        "bytes": 135008,
+        "sha256": "9d327505c74ccb27b62bcce7259be246c9c4a0477c6ee0fceb78f921e7a0dfa5",
+        "dimensions": [
+          150,
+          150
+        ]
+      },
+      {
+        "floor": 5105,
+        "bytes": 5408,
+        "sha256": "3a9f5ad51f2ec29522df6a99609bd6fd882c3668e6c899e74e3f76c7aece5385",
+        "dimensions": [
+          30,
+          30
+        ]
+      },
+      {
+        "floor": 5501,
+        "bytes": 21608,
+        "sha256": "a364ba7b4694c32ce4c303bdd085b30226fbb6747dfa1e5fe701e07d6eb8763a",
+        "dimensions": [
+          60,
+          60
+        ]
+      },
+      {
+        "floor": 5502,
+        "bytes": 21608,
+        "sha256": "cf0a209bfbc6680f7e8ab871fd9be31e7dee7e929abd4396977d7805388a1aa0",
+        "dimensions": [
+          60,
+          60
+        ]
+      },
+      {
+        "floor": 5503,
+        "bytes": 36008,
+        "sha256": "b1d4bb8f734c7661ff90b056d4f2f9b9cbaa45790887f62a9922baabeb76a78b",
+        "dimensions": [
+          60,
+          100
+        ]
+      },
+      {
+        "floor": 5505,
+        "bytes": 36008,
+        "sha256": "0e274d4781adb1be090a98866bc9f6b0740b5b07ecf2cafba15b95b3e41dd68e",
+        "dimensions": [
+          60,
+          100
+        ]
+      },
+      {
+        "floor": 5506,
+        "bytes": 21608,
+        "sha256": "a048985c2666f1d19fad54c0f4bc7ed0dc758e65504f18845b6869d4c78bc710",
+        "dimensions": [
+          60,
+          60
+        ]
+      },
+      {
+        "floor": 5507,
+        "bytes": 60008,
+        "sha256": "fb64ed0efc7bab08ccabf06fba68cbf525036190fc79ffcb7b5877a750b3be07",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "floor": 5508,
+        "bytes": 21608,
+        "sha256": "c4d214fb65fedd38140f1ef70e1d5a32dc8048274071b3f5b64eb8cecd7f1b2c",
+        "dimensions": [
+          60,
+          60
+        ]
+      }
+    ],
+    "unresolved_floors": [
+      {
+        "floor": 200,
+        "exact_DAT": false,
+        "exact_MAP": false
+      },
+      {
+        "floor": 500,
+        "exact_DAT": false,
+        "exact_MAP": false
+      },
+      {
+        "floor": 6000,
+        "exact_DAT": false,
+        "exact_MAP": true,
+        "map_bytes": 21536,
+        "map_sha256": "37361c4bc739bb7595e176262358bae43ed04710d5bbe039b7bde5baa4b6530f"
+      },
+      {
+        "floor": 7777,
+        "exact_DAT": false,
+        "exact_MAP": false
+      }
+    ],
+    "counts": {
+      "candidate_floor_ids": 25,
+      "matched_exact_DAT": 21,
+      "unresolved_exact_DAT": 4,
+      "unresolved_but_MAP_exists": 1
+    },
+    "limits": {
+      "tile_coordinate_validation_performed": false,
+      "walkability_checked": false,
+      "server_map_identity_proven": false,
+      "warp_executed": false
+    }
   }
 }
