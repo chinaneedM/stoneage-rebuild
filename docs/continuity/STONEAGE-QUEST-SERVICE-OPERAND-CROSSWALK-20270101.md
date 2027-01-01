@@ -330,3 +330,10 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 唯一正编号段已定位为 npc/extra/event/hougyoku#0，条件摘要、原文件 SHA、原始段 SHA、NpcWarp 参数 SHA 和4个坐标均写入机器收据。当前70个服务停点与既有69个普通传送前缀试验的交叉测试进一步要求：69个旧组全部重合，唯一未匹配组必须是此 EventNo=45 段。按分母关系，76个原始声明中剩余6个 EventNo=-1 段没有进入70个已确认服务停点；它们仍保留在原始声明清点中，不冒充实际服务调用。
 
 机器收据：research/recovered/STONEAGE-QUEST-NPCWARP-ORIGINAL-DECLARATION-CENSUS-20270101.json。该收据只发布数值坐标及摘要，不发布原始对白/完整脚本。所有坐标仍是 NPC Warp 候选，不是玩家传送点，也不证明 NPC 已经移动。
+
+
+### NpcWarp 候选楼层与原客户端 DAT 源目录的交叉核对
+
+将25个候选 floor ID 与原始混合25客户端 DAT/MAP 来源清单（manifest Git blob 03675ee98d391f9ef0246315b2426f2a8b721fd3）逐 ID 对照，21个 floor ID 找到精确 DAT 原件记录及 SHA/尺寸/几何，4个未找到同号 DAT。未匹配项为200、500、6000、7777；其中6000仅找到同号 MAP 文件（21,536 B，SHA-256 37361c4b…b6530f），没有同号 DAT。其余三个在该 manifest 中既无同号 DAT 也无同号 MAP。
+
+这只是“候选 floor ID → 同号客户端 DAT/MAP 文件”来源核对。尚未逐点检查 x/y 是否落在 DAT 几何范围内，也没有对地形、碰撞、可走性、服务端 mapset 或地图运行时身份作结论。尤其同号 MAP 存在不等于同号 DAT 地图格可解析。四个未闭合楼层不得补造地图或按相邻编号推断。
