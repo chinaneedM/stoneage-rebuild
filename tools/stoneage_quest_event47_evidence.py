@@ -62,6 +62,45 @@ def receipt_812():
     return record["observation"]
 
 
+def exit_receipt():
+    return pinned("STONEAGE-QUEST-QUIZ-812-EXIT-20270101.json",
+                  "5381bd41e228aa25674f5f668b5eda43176ee186")
+
+
+def exit_results(receipt, visits):
+    """Keep original service observations separate from modern filesystem outcomes."""
+    original, observed = receipt["original"], receipt["observation"]
+    encoded = json.dumps(original, sort_keys=True, separators=(",", ":")).encode()
+    require(receipt["checks_passed"] == 7 and receipt["workflow_conclusion"] == "success"
+            and original["verified"] and observed["original_verified"]
+            and hashlib.sha256(encoded).hexdigest() == observed["original_digest"],
+            "different exit source observation")
+    cb = original["callback"]
+    require(cb["key"] == ["genout/quiz.create",0] and cb["source_sha256"] == original["source_sha256"]
+            and [(r["case"],r["passed"]) for r in cb["selectors"]] == [("zero",0),("empty",1),("mixed",1)]
+            and cb["cancel"]["choice"] == 8 and not cb["cancel"]["effects"], "original exit controls")
+    bad = one(cb["invalid_coordinates"], case="mixed")
+    require(bad["effects"][-2:] == [["delete_return",1],["coordinate",False]]
+            and bad["removed"] == [[5,2751],[19,2751],[7,2752],[13,2754]]
+            and not bad["after"] and not bad.get("requested"), "invalid target cleanup evidence")
+    outcomes = observed["outcomes"]
+    require(len(outcomes) == observed["temporary_exit_readbacks"] == 2
+            and not any(observed[k] for k in ("actual_original_warp", "event_triggered", "pet_granted",
+                                              "production_handler_enabled", "player_save_modified")),
+            "different exit scope")
+    for mode in ("threshold_met", "threshold_missed"):
+        prior = one(visits["rows"], mode=mode)
+        result = one(outcomes, mode=mode)
+        require(result["source_readback"] == prior["source_readback"] and result["before"] == prior["inventory"]
+                and prior["legs"][-1]["owner"] == cb["key"] and result["destination"] == [811,32,26]
+                and result["after"] == ([[5,2759]] if mode == "threshold_met" else [])
+                and all(result[k] for k in ("hidden_refused","cancelled","occupied_held","viewport_held",
+                                            "replay_refused","prior_unchanged","readback")),
+                "exit lost its predecessor, item or failure guard")
+    return dict(modern_readbacks=2, original_warp_executed=False, original_cleanup_before_invalid_target=True,
+                destination=[811,32,26], passed_inventory=[[5,2759]], missed_inventory=[])
+
+
 def sources():
     result = {}
     for key, (filename, blob) in PINS.items():
@@ -277,8 +316,9 @@ def inspect(d):
         "reward_sources": reward_sources(d, row["roster"]),
         "delivery_offer": delivery_offer(d["offer"], req["carrier"]),
         "exit_declaration": exit_record,
+        "exit_evidence": exit_results(exit_receipt(), receipt_812()),
         "quiz_miss_debited": True, "quiz_auto_transfer": False,
-        "open": ["event44_completion_and_roster", "special_gate_execution", "812_exit_execution",
+        "open": ["event44_completion_and_roster", "special_gate_execution",
                  "812_retry_after_miss", "event47_delivery_and_pet"],
         "natural_route_verified": False, "player_save_modified": False,
     }

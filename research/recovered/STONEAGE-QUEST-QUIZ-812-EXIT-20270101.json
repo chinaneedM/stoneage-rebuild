@@ -1,0 +1,2292 @@
+{
+  "schema": "stoneage.quest.quiz.812-exit.r1",
+  "candidate_head": "fa13439892079f8139bb811f83ccf13bfb99d114",
+  "merge_preview": "ebd32a6fe02d1c5c45e86fac5b11ad1ffff86ecf",
+  "accepted_main": "bd6f115dbccb0a8ffa926c8b512156fe2ce41b0b",
+  "accepted_tree": "15425ea32017a6187a9d57ecd8b5d5639e86ccf2",
+  "run_id": 53081835095,
+  "job_id": 164373162375,
+  "checks_passed": 7,
+  "workflow_conclusion": "success",
+  "original": {
+    "callback": {
+      "callback_fingerprints": {
+        "_ActionNpc_WarpPoint": "80d845434b26166b12989cadd26f0589c6137e990ef763c837bf82e685545948",
+        "_Action_RunDoEventAction": "43d6b2d9f8a3884812b6bfb8463314bb30c8a1781cf2373692f37e2bc617bc7d",
+        "_NPC_ActionDelItem": "ff73d9fc374a60864ac6abbd14635a8712ac0c48ef0647e13436c2172be83202",
+        "_NPC_WarpManWindowTalked": "2f3d849fdead2a1eb7236ffe1547d8f32d74e9696a8189f0aa35844e26cf122a",
+        "_NPC_WarpMsg": "9b1ed7fda87fe42939b1da92d30ccacac961eb939e334eb6f9382c5f9b7b5d79",
+        "_check_TimeTicketMap": "26f76079c9edb072fb15f10384080b152298716447b69c0f4b41c05279120455"
+      },
+      "cancel": {
+        "actor_checks": [],
+        "actor_reads": [],
+        "after": [],
+        "boundary": "RETURN",
+        "checks": [],
+        "choice": 8,
+        "coordinate_requests": [],
+        "delitem_queried": false,
+        "effects": [],
+        "events": 0,
+        "field_queries": 0,
+        "hits": [],
+        "item_notices": [],
+        "item_reads": [],
+        "items": [],
+        "level": 1,
+        "log_actor_reads": [],
+        "logs": 0,
+        "point_checks": 0,
+        "point_keys": [],
+        "removed": [],
+        "retired": [],
+        "slots": [],
+        "suppressed": [],
+        "talks": 0,
+        "time_ticket_checks": [],
+        "valid": true,
+        "work_reads": [
+          [
+            29,
+            87,
+            2
+          ]
+        ],
+        "work_writes": [
+          [
+            29,
+            87,
+            -1
+          ]
+        ]
+      },
+      "confirmations": [
+        {
+          "actor_checks": [
+            [
+              5144275,
+              29
+            ]
+          ],
+          "actor_reads": [
+            8
+          ],
+          "after": [],
+          "boundary": "__CHAR_warpToSpecificPoint",
+          "case": "zero",
+          "checks": [
+            [
+              "_NPC_ActionPassCheck",
+              0
+            ],
+            [
+              "_NPC_ActionDelItem",
+              1
+            ],
+            [
+              "_check_TimeTicketMap",
+              0
+            ]
+          ],
+          "choice": 4,
+          "coordinate_requests": [
+            [
+              811,
+              32,
+              26,
+              true
+            ]
+          ],
+          "delitem_queried": true,
+          "effects": [
+            [
+              "delete_enter"
+            ],
+            [
+              "delete_return",
+              1
+            ],
+            [
+              "coordinate",
+              true
+            ],
+            [
+              "time_ticket_check",
+              0
+            ],
+            [
+              "warp_request",
+              811,
+              32,
+              26
+            ]
+          ],
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "DelItem",
+            "WARP"
+          ],
+          "item_notices": [],
+          "item_reads": [],
+          "items": [],
+          "level": 0,
+          "literal_point": [
+            811,
+            32,
+            26
+          ],
+          "log_actor_reads": [],
+          "logs": 0,
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "removed": [],
+          "requested": [
+            811,
+            32,
+            26
+          ],
+          "retired": [],
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "talks": 0,
+          "time_ticket_checks": [
+            [
+              811,
+              0
+            ]
+          ],
+          "valid": true,
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ],
+            [
+              29,
+              63,
+              0
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              0
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        {
+          "actor_checks": [
+            [
+              5144275,
+              29
+            ]
+          ],
+          "actor_reads": [
+            8
+          ],
+          "after": [],
+          "boundary": "__CHAR_warpToSpecificPoint",
+          "case": "empty",
+          "checks": [
+            [
+              "_NPC_ActionPassCheck",
+              1
+            ],
+            [
+              "_NPC_ActionDelItem",
+              1
+            ],
+            [
+              "_check_TimeTicketMap",
+              0
+            ]
+          ],
+          "choice": 4,
+          "coordinate_requests": [
+            [
+              811,
+              32,
+              26,
+              true
+            ]
+          ],
+          "delitem_queried": true,
+          "effects": [
+            [
+              "delete_enter"
+            ],
+            [
+              "delete_return",
+              1
+            ],
+            [
+              "coordinate",
+              true
+            ],
+            [
+              "time_ticket_check",
+              0
+            ],
+            [
+              "warp_request",
+              811,
+              32,
+              26
+            ]
+          ],
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "DelItem",
+            "WARP"
+          ],
+          "item_notices": [],
+          "item_reads": [],
+          "items": [],
+          "level": 1,
+          "literal_point": [
+            811,
+            32,
+            26
+          ],
+          "log_actor_reads": [],
+          "logs": 0,
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "removed": [],
+          "requested": [
+            811,
+            32,
+            26
+          ],
+          "retired": [],
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "talks": 0,
+          "time_ticket_checks": [
+            [
+              811,
+              0
+            ]
+          ],
+          "valid": true,
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ],
+            [
+              29,
+              63,
+              0
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        {
+          "actor_checks": [
+            [
+              5144275,
+              29
+            ]
+          ],
+          "actor_reads": [
+            8
+          ],
+          "after": [],
+          "boundary": "__CHAR_warpToSpecificPoint",
+          "case": "mixed",
+          "checks": [
+            [
+              "_NPC_ActionPassCheck",
+              1
+            ],
+            [
+              "_NPC_ActionDelItem",
+              1
+            ],
+            [
+              "_check_TimeTicketMap",
+              0
+            ]
+          ],
+          "choice": 4,
+          "coordinate_requests": [
+            [
+              811,
+              32,
+              26,
+              true
+            ]
+          ],
+          "delitem_queried": true,
+          "effects": [
+            [
+              "delete_enter"
+            ],
+            [
+              "delete_service",
+              5,
+              2751
+            ],
+            [
+              "delete_service",
+              19,
+              2751
+            ],
+            [
+              "delete_service",
+              7,
+              2752
+            ],
+            [
+              "delete_service",
+              13,
+              2754
+            ],
+            [
+              "delete_return",
+              1
+            ],
+            [
+              "coordinate",
+              true
+            ],
+            [
+              "time_ticket_check",
+              0
+            ],
+            [
+              "warp_request",
+              811,
+              32,
+              26
+            ]
+          ],
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "DelItem",
+            "WARP"
+          ],
+          "item_notices": [],
+          "item_reads": [
+            5,
+            5,
+            7,
+            13,
+            19,
+            19,
+            7,
+            7,
+            13,
+            13,
+            13
+          ],
+          "items": [
+            [
+              5,
+              2751
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              13,
+              2754
+            ],
+            [
+              19,
+              2751
+            ]
+          ],
+          "level": 99,
+          "literal_point": [
+            811,
+            32,
+            26
+          ],
+          "log_actor_reads": [
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ]
+          ],
+          "logs": 4,
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "removed": [
+            [
+              5,
+              2751
+            ],
+            [
+              19,
+              2751
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              13,
+              2754
+            ]
+          ],
+          "requested": [
+            811,
+            32,
+            26
+          ],
+          "retired": [],
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "talks": 4,
+          "time_ticket_checks": [
+            [
+              811,
+              0
+            ]
+          ],
+          "valid": true,
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ],
+            [
+              29,
+              63,
+              0
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        }
+      ],
+      "extra_cleanup": [
+        {
+          "actor_checks": [
+            [
+              5144275,
+              29
+            ]
+          ],
+          "actor_reads": [
+            8
+          ],
+          "after": [
+            [
+              0,
+              2751
+            ],
+            [
+              4,
+              2754
+            ],
+            [
+              5,
+              2755
+            ],
+            [
+              6,
+              2756
+            ],
+            [
+              12,
+              2757
+            ]
+          ],
+          "boundary": "__CHAR_warpToSpecificPoint",
+          "case": "equipped_and_external",
+          "checks": [
+            [
+              "_NPC_ActionPassCheck",
+              1
+            ],
+            [
+              "_NPC_ActionDelItem",
+              1
+            ],
+            [
+              "_check_TimeTicketMap",
+              0
+            ]
+          ],
+          "choice": 4,
+          "coordinate_requests": [
+            [
+              811,
+              32,
+              26,
+              true
+            ]
+          ],
+          "delitem_queried": true,
+          "effects": [
+            [
+              "delete_enter"
+            ],
+            [
+              "delete_service",
+              7,
+              2752
+            ],
+            [
+              "delete_service",
+              8,
+              2752
+            ],
+            [
+              "delete_service",
+              13,
+              2754
+            ],
+            [
+              "delete_service",
+              19,
+              2754
+            ],
+            [
+              "delete_return",
+              1
+            ],
+            [
+              "coordinate",
+              true
+            ],
+            [
+              "time_ticket_check",
+              0
+            ],
+            [
+              "warp_request",
+              811,
+              32,
+              26
+            ]
+          ],
+          "events": 1,
+          "field_queries": 24,
+          "hits": [
+            "FREE",
+            "DelItem",
+            "WARP"
+          ],
+          "item_notices": [],
+          "item_reads": [
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            19,
+            5,
+            6,
+            7,
+            7,
+            8,
+            8,
+            12,
+            13,
+            19,
+            5,
+            6,
+            12,
+            13,
+            13,
+            19,
+            19
+          ],
+          "items": [
+            [
+              0,
+              2751
+            ],
+            [
+              4,
+              2754
+            ],
+            [
+              5,
+              2755
+            ],
+            [
+              6,
+              2756
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              8,
+              2752
+            ],
+            [
+              12,
+              2757
+            ],
+            [
+              13,
+              2754
+            ],
+            [
+              19,
+              2754
+            ]
+          ],
+          "level": 99,
+          "literal_point": [
+            811,
+            32,
+            26
+          ],
+          "log_actor_reads": [
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ]
+          ],
+          "logs": 4,
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "removed": [
+            [
+              7,
+              2752
+            ],
+            [
+              8,
+              2752
+            ],
+            [
+              13,
+              2754
+            ],
+            [
+              19,
+              2754
+            ]
+          ],
+          "requested": [
+            811,
+            32,
+            26
+          ],
+          "retired": [],
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "talks": 4,
+          "time_ticket_checks": [
+            [
+              811,
+              0
+            ]
+          ],
+          "valid": true,
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ],
+            [
+              29,
+              63,
+              0
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        {
+          "actor_checks": [
+            [
+              5144275,
+              29
+            ],
+            [
+              4879234,
+              17
+            ]
+          ],
+          "actor_reads": [
+            8
+          ],
+          "after": [
+            [
+              0,
+              2751
+            ],
+            [
+              4,
+              2754
+            ],
+            [
+              5,
+              2755
+            ],
+            [
+              6,
+              2756
+            ],
+            [
+              12,
+              2757
+            ]
+          ],
+          "boundary": "RETURN",
+          "case": "equipped_and_external",
+          "checks": [
+            [
+              "_NPC_ActionPassCheck",
+              1
+            ],
+            [
+              "_NPC_ActionDelItem",
+              1
+            ]
+          ],
+          "choice": 4,
+          "coordinate_requests": [
+            [
+              811,
+              32,
+              26,
+              false
+            ]
+          ],
+          "delitem_queried": true,
+          "effects": [
+            [
+              "delete_enter"
+            ],
+            [
+              "delete_service",
+              7,
+              2752
+            ],
+            [
+              "delete_service",
+              8,
+              2752
+            ],
+            [
+              "delete_service",
+              13,
+              2754
+            ],
+            [
+              "delete_service",
+              19,
+              2754
+            ],
+            [
+              "delete_return",
+              1
+            ],
+            [
+              "coordinate",
+              false
+            ]
+          ],
+          "events": 1,
+          "field_queries": 25,
+          "hits": [
+            "FREE",
+            "DelItem",
+            "WARP"
+          ],
+          "item_notices": [],
+          "item_reads": [
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            19,
+            5,
+            6,
+            7,
+            7,
+            8,
+            8,
+            12,
+            13,
+            19,
+            5,
+            6,
+            12,
+            13,
+            13,
+            19,
+            19
+          ],
+          "items": [
+            [
+              0,
+              2751
+            ],
+            [
+              4,
+              2754
+            ],
+            [
+              5,
+              2755
+            ],
+            [
+              6,
+              2756
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              8,
+              2752
+            ],
+            [
+              12,
+              2757
+            ],
+            [
+              13,
+              2754
+            ],
+            [
+              19,
+              2754
+            ]
+          ],
+          "level": 99,
+          "literal_point": [
+            811,
+            32,
+            26
+          ],
+          "log_actor_reads": [
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ]
+          ],
+          "logs": 4,
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "removed": [
+            [
+              7,
+              2752
+            ],
+            [
+              8,
+              2752
+            ],
+            [
+              13,
+              2754
+            ],
+            [
+              19,
+              2754
+            ]
+          ],
+          "retired": [],
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "talks": 4,
+          "time_ticket_checks": [],
+          "valid": false,
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        }
+      ],
+      "invalid_coordinates": [
+        {
+          "actor_checks": [
+            [
+              5144275,
+              29
+            ],
+            [
+              4879234,
+              17
+            ]
+          ],
+          "actor_reads": [
+            8
+          ],
+          "after": [],
+          "boundary": "RETURN",
+          "case": "empty",
+          "checks": [
+            [
+              "_NPC_ActionPassCheck",
+              1
+            ],
+            [
+              "_NPC_ActionDelItem",
+              1
+            ]
+          ],
+          "choice": 4,
+          "coordinate_requests": [
+            [
+              811,
+              32,
+              26,
+              false
+            ]
+          ],
+          "delitem_queried": true,
+          "effects": [
+            [
+              "delete_enter"
+            ],
+            [
+              "delete_return",
+              1
+            ],
+            [
+              "coordinate",
+              false
+            ]
+          ],
+          "events": 1,
+          "field_queries": 25,
+          "hits": [
+            "FREE",
+            "DelItem",
+            "WARP"
+          ],
+          "item_notices": [],
+          "item_reads": [],
+          "items": [],
+          "level": 1,
+          "literal_point": [
+            811,
+            32,
+            26
+          ],
+          "log_actor_reads": [],
+          "logs": 0,
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "removed": [],
+          "retired": [],
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "talks": 0,
+          "time_ticket_checks": [],
+          "valid": false,
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        {
+          "actor_checks": [
+            [
+              5144275,
+              29
+            ],
+            [
+              4879234,
+              17
+            ]
+          ],
+          "actor_reads": [
+            8
+          ],
+          "after": [],
+          "boundary": "RETURN",
+          "case": "mixed",
+          "checks": [
+            [
+              "_NPC_ActionPassCheck",
+              1
+            ],
+            [
+              "_NPC_ActionDelItem",
+              1
+            ]
+          ],
+          "choice": 4,
+          "coordinate_requests": [
+            [
+              811,
+              32,
+              26,
+              false
+            ]
+          ],
+          "delitem_queried": true,
+          "effects": [
+            [
+              "delete_enter"
+            ],
+            [
+              "delete_service",
+              5,
+              2751
+            ],
+            [
+              "delete_service",
+              19,
+              2751
+            ],
+            [
+              "delete_service",
+              7,
+              2752
+            ],
+            [
+              "delete_service",
+              13,
+              2754
+            ],
+            [
+              "delete_return",
+              1
+            ],
+            [
+              "coordinate",
+              false
+            ]
+          ],
+          "events": 1,
+          "field_queries": 25,
+          "hits": [
+            "FREE",
+            "DelItem",
+            "WARP"
+          ],
+          "item_notices": [],
+          "item_reads": [
+            5,
+            5,
+            7,
+            13,
+            19,
+            19,
+            7,
+            7,
+            13,
+            13,
+            13
+          ],
+          "items": [
+            [
+              5,
+              2751
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              13,
+              2754
+            ],
+            [
+              19,
+              2751
+            ]
+          ],
+          "level": 99,
+          "literal_point": [
+            811,
+            32,
+            26
+          ],
+          "log_actor_reads": [
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ],
+            [
+              5145690,
+              6,
+              28
+            ],
+            [
+              5145716,
+              5,
+              28
+            ],
+            [
+              5145735,
+              4,
+              812
+            ]
+          ],
+          "logs": 4,
+          "point_checks": 1,
+          "point_keys": [
+            "NPC_POINT",
+            "WARPPOINT"
+          ],
+          "removed": [
+            [
+              5,
+              2751
+            ],
+            [
+              19,
+              2751
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              13,
+              2754
+            ]
+          ],
+          "retired": [],
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "suppressed": [
+            "__CHAR_complianceParameter",
+            "_CHAR_send_P_StatusString"
+          ],
+          "talks": 4,
+          "time_ticket_checks": [],
+          "valid": false,
+          "work_reads": [
+            [
+              29,
+              87,
+              2
+            ],
+            [
+              29,
+              63,
+              0
+            ],
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              29,
+              89,
+              -1
+            ]
+          ],
+          "work_writes": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        }
+      ],
+      "key": [
+        "genout/quiz.create",
+        0
+      ],
+      "selectors": [
+        {
+          "case": "zero",
+          "fields": [
+            "free",
+            "paymsg",
+            "money"
+          ],
+          "flags": [
+            [
+              "_CONNECT_set_pass",
+              0
+            ],
+            [
+              "_CONNECT_set_first_warp",
+              0
+            ]
+          ],
+          "formats": [],
+          "item_reads": [],
+          "last_external": [
+            "_lssproto_WN_send",
+            4356592,
+            4871962
+          ],
+          "level": 0,
+          "minus_test": true,
+          "passed": 0,
+          "reads": [
+            8
+          ],
+          "slots": [],
+          "status": "window",
+          "visited": [
+            "_NPC_ActionPassCheck",
+            "_NPC_ActionBigSmallCheck",
+            "_NPC_ActionFreeIfCheck"
+          ],
+          "window": [
+            0,
+            1,
+            271
+          ],
+          "work": [
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        {
+          "case": "empty",
+          "fields": [
+            "free",
+            "freemsg"
+          ],
+          "flags": [
+            [
+              "_CONNECT_set_pass",
+              1
+            ],
+            [
+              "_CONNECT_set_first_warp",
+              1
+            ]
+          ],
+          "formats": [],
+          "item_reads": [],
+          "last_external": [
+            "_lssproto_WN_send",
+            4356592,
+            4871962
+          ],
+          "level": 1,
+          "minus_test": false,
+          "passed": 1,
+          "reads": [
+            8
+          ],
+          "slots": [],
+          "status": "window",
+          "visited": [
+            "_NPC_ActionPassCheck",
+            "_NPC_ActionBigSmallCheck",
+            "_NPC_ActionFreeIfCheck"
+          ],
+          "window": [
+            0,
+            12,
+            271
+          ],
+          "work": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              89,
+              -1
+            ],
+            [
+              29,
+              87,
+              2
+            ]
+          ]
+        },
+        {
+          "case": "mixed",
+          "fields": [
+            "free",
+            "freemsg"
+          ],
+          "flags": [
+            [
+              "_CONNECT_set_pass",
+              1
+            ],
+            [
+              "_CONNECT_set_first_warp",
+              1
+            ]
+          ],
+          "formats": [],
+          "item_reads": [],
+          "last_external": [
+            "_lssproto_WN_send",
+            4356592,
+            4871962
+          ],
+          "level": 99,
+          "minus_test": false,
+          "passed": 1,
+          "reads": [
+            8
+          ],
+          "slots": [],
+          "status": "window",
+          "visited": [
+            "_NPC_ActionPassCheck",
+            "_NPC_ActionBigSmallCheck",
+            "_NPC_ActionFreeIfCheck"
+          ],
+          "window": [
+            0,
+            12,
+            271
+          ],
+          "work": [
+            [
+              29,
+              96,
+              1
+            ],
+            [
+              29,
+              89,
+              -1
+            ],
+            [
+              29,
+              87,
+              2
+            ]
+          ]
+        }
+      ],
+      "source_sha256": "cf2807c12d693903754d0383265794ca07fc54813f9e8eaeca58d93f875788c3"
+    },
+    "predicate": {
+      "fingerprints": {
+        "_NPC_ActionBigSmallCheck": "e0d4482bd38f39697b58cca00b314f64c9cdccae71402b75267f3ada5c563f4f",
+        "_NPC_ActionBigSmallLastCheck": "dde79897ba44046cfd1f04430c0f03ef26464a823e5095700499b5aa4b3c08f6",
+        "_NPC_ActionFreeIfCheck": "089ae4cbfa9ea6ce6ae351c2f0a8cd58eaf9c3f1d4767863eb9172dd17622d9d",
+        "_NPC_ActionItemCheck": "15a703efbed7ba451600c6db62ddc3dedd4ae01299abbd78592a413b628f20b6",
+        "_NPC_ActionLevelCheck": "dc69a3038695c944346fed7d8e4781a2a52c9f0043628a431a139380422d15ba",
+        "_NPC_ActionPassCheck": "f414a1a13700412fea87569c4f58a4196ccaa9d4fb3f33ce4407e11c34b05038"
+      },
+      "rows": [
+        {
+          "actor_reads": [
+            8
+          ],
+          "case": "zero",
+          "fields": [
+            "free"
+          ],
+          "item_reads": [],
+          "items": [],
+          "level": 0,
+          "result": 0,
+          "slots": [],
+          "status": "returned",
+          "visited": [
+            "_NPC_ActionPassCheck",
+            "_NPC_ActionBigSmallCheck",
+            "_NPC_ActionFreeIfCheck"
+          ],
+          "work": [
+            [
+              29,
+              96,
+              0
+            ]
+          ]
+        },
+        {
+          "actor_reads": [
+            8
+          ],
+          "case": "empty",
+          "fields": [
+            "free"
+          ],
+          "item_reads": [],
+          "items": [],
+          "level": 1,
+          "result": 1,
+          "slots": [],
+          "status": "returned",
+          "visited": [
+            "_NPC_ActionPassCheck",
+            "_NPC_ActionBigSmallCheck",
+            "_NPC_ActionFreeIfCheck"
+          ],
+          "work": [
+            [
+              29,
+              96,
+              1
+            ]
+          ]
+        },
+        {
+          "actor_reads": [
+            8
+          ],
+          "case": "mixed",
+          "fields": [
+            "free"
+          ],
+          "item_reads": [],
+          "items": [
+            [
+              5,
+              2751
+            ],
+            [
+              7,
+              2752
+            ],
+            [
+              13,
+              2754
+            ],
+            [
+              19,
+              2751
+            ]
+          ],
+          "level": 99,
+          "result": 1,
+          "slots": [],
+          "status": "returned",
+          "visited": [
+            "_NPC_ActionPassCheck",
+            "_NPC_ActionBigSmallCheck",
+            "_NPC_ActionFreeIfCheck"
+          ],
+          "work": [
+            [
+              29,
+              96,
+              1
+            ]
+          ]
+        }
+      ],
+      "selector_sha256": "f89462dfa68559bc2c7726d7b0813a15e251a7af56276554b05483c4431e6a49",
+      "verified": true
+    },
+    "source_sha256": "cf2807c12d693903754d0383265794ca07fc54813f9e8eaeca58d93f875788c3",
+    "verified": true
+  },
+  "observation": {
+    "actual_original_warp": false,
+    "event_triggered": false,
+    "original_digest": "e75de606780b648cc96175c5707f4a8454d095a91d69b7789bca6d176a2fd170",
+    "original_verified": true,
+    "outcomes": [
+      {
+        "after": [
+          [
+            5,
+            2759
+          ]
+        ],
+        "before": [
+          [
+            5,
+            2759
+          ],
+          [
+            12,
+            2752
+          ]
+        ],
+        "cancelled": true,
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "hidden_refused": true,
+        "mode": "threshold_met",
+        "occupied_held": true,
+        "prior_unchanged": true,
+        "readback": true,
+        "replay_refused": true,
+        "source_readback": 14,
+        "viewport_held": true
+      },
+      {
+        "after": [],
+        "before": [
+          [
+            12,
+            2752
+          ]
+        ],
+        "cancelled": true,
+        "destination": [
+          811,
+          32,
+          26
+        ],
+        "hidden_refused": true,
+        "mode": "threshold_missed",
+        "occupied_held": true,
+        "prior_unchanged": true,
+        "readback": true,
+        "replay_refused": true,
+        "source_readback": 15,
+        "viewport_held": true
+      }
+    ],
+    "pet_granted": false,
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "synthetic_inventory": true,
+    "temporary_exit_readbacks": 2
+  }
+}
