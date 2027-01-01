@@ -128,7 +128,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(r["message_getpet_summary"]["primary_service_stops"], 4)
         self.assertEqual(r["message_getpet_summary"]["service_returns"], 0)
         self.assertEqual(r["message_getpet_receipt_git_blob"],
-                         "0682598e59b49dfb2b9644df6440120f27e227d6")
+                         "828d4d883f125e05f690e949c7574663a35b61d8")
         self.assertEqual(len(r["message_getpet_entries"]), 4)
         self.assertEqual({x["kind"] for x in r["message_getpet_entries"]}, {"MESSAGE"})
 
