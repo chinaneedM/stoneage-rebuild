@@ -42,6 +42,7 @@ jobs:
               "prior_compiled_stop_overlap": r["prior_compiled_stop_overlap"],
               "prior_debit_observations": r["prior_debit_observations"],
               "operand_shapes": r["operand_shapes"],
+              "operand_inventory": r["operand_inventory"],
               "warp_point_candidates": r["warp_point_candidates"],
               "rows_sha256": r["rows_sha256"],
               "service_returns": r["limits"]["service_returns"],
