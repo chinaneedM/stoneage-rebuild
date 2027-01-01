@@ -51,7 +51,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "2062a69211c0cf4f7549472d00634a063f8fd4b6")
+        self.assertEqual(audit.git_blob(raw), "b8e7d5a628232ed4afbc4645c990036da97ecee7")
         receipt = json.loads(raw)
         self.assertEqual(receipt["summary"],
                          {"message_sections": 4, "primary_service_stops": 4,
@@ -76,6 +76,13 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(rows[1]["get_pet"], [338, 360, 366, 482, 482, 78])
         self.assertEqual(rows[2]["get_pet"], [48, 94, 350, 482])
         self.assertEqual(rows[3]["get_pet"], [76, 309, 361, 96])
+        for row in rows:
+            conditional = row["candidate_selection_if_first_free_slot_index_zero"]
+            self.assertTrue(conditional["first_candidate_excluded"])
+            self.assertFalse(conditional["actual_first_free_slot_index_observed"])
+            self.assertFalse(conditional["random_selection_observed"])
+            self.assertEqual(conditional["candidate_instance_ids"], row["get_pet"][1:])
+            self.assertEqual(conditional["candidate_template_ids"], row["enemy_template_ids"][1:])
         pet10_path = audit.ROOT / audit.REC / "STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json"
         pet10_raw = pet10_path.read_bytes()
         self.assertEqual(audit.git_blob(pet10_raw), "25a37aeb134fb180e322e7dc335029b7374452d8")
@@ -105,7 +112,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(r["message_getpet_summary"]["primary_service_stops"], 4)
         self.assertEqual(r["message_getpet_summary"]["service_returns"], 0)
         self.assertEqual(r["message_getpet_receipt_git_blob"],
-                         "2062a69211c0cf4f7549472d00634a063f8fd4b6")
+                         "b8e7d5a628232ed4afbc4645c990036da97ecee7")
         self.assertEqual(len(r["message_getpet_entries"]), 4)
         self.assertEqual({x["kind"] for x in r["message_getpet_entries"]}, {"MESSAGE"})
 
