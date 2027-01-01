@@ -46,6 +46,33 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(prior["service_return_observed"])
             self.assertFalse(prior["post_state_observed"])
 
+    def test_four_message_getpet_service_stops_are_separate_from_accept_scope(self):
+        import json
+        from tools import stoneage_quest_exchange_audit as audit
+        path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
+        raw = path.read_bytes()
+        self.assertEqual(audit.git_blob(raw), "df9b36cf5887d27a0974fff7381b3c067d35d78d")
+        receipt = json.loads(raw)
+        self.assertEqual(receipt["summary"],
+                         {"message_sections": 4, "primary_service_stops": 4,
+                          "alternate_with17": 1, "service_returns": 0,
+                          "pre_service_mutations_observed": 0})
+        rows = receipt["entries"]
+        self.assertEqual(len(rows), 4)
+        self.assertEqual({x["script"] for x in rows},
+                         {"jaruga/event/oev_ed1", "jaruga/event/oev_edb",
+                          "sainasu/event/oev_edc", "sainasu/event/oev_edd"})
+        for row in rows:
+            self.assertEqual(row["kind"], "MESSAGE")
+            self.assertEqual(row["primary_stop"], "_NPC_EventAddPet")
+            self.assertEqual(len(row["get_pet"]), len(row["enemy_template_ids"]))
+            self.assertFalse(row["service_return_observed"])
+            self.assertFalse(row["player_write_observed"])
+            self.assertFalse(row["task_completion_observed"])
+        self.assertEqual(rows[1]["get_pet"].count(482), 2)
+        self.assertEqual(rows[1]["enemy_template_ids"].count(175), 2)
+        self.assertFalse(receipt["limits"]["these_are_accept_task_groups"])
+
     def test_all_17_task_getpet_service_stops_use_one_literal_instance_id(self):
         rows = [x for x in self.report["rows"] if x["service"] == "add_pet"]
         self.assertEqual(len(rows), 17)
