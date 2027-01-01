@@ -46,6 +46,16 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(prior["service_return_observed"])
             self.assertFalse(prior["post_state_observed"])
 
+    def test_all_17_task_getpet_service_stops_use_one_literal_instance_id(self):
+        rows = [x for x in self.report["rows"] if x["service"] == "add_pet"]
+        self.assertEqual(len(rows), 17)
+        for row in rows:
+            self.assertEqual(row["operand_count"], 1, (row["script"], row["ordinal"], row["group"]))
+            self.assertEqual(row["operand_shape"], "COMMA_NUMERIC_ID_LIST")
+            self.assertEqual(len(row["candidate_id_lists"]), 1)
+            self.assertEqual(len(row["candidate_id_lists"][0]), 1)
+            self.assertTrue(row["pet_instance_candidates"][0][0]["resolved"])
+
     def test_service_command_names_are_not_interchangeable(self):
         expected = {"roster_check": "DelPet", "random_item": "GetRandItem",
                     "transfer": "NpcWarp", "add_pet": "GetPet"}
