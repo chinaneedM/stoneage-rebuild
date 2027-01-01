@@ -140,12 +140,70 @@ def _message_getpet_receipt():
                 receipt_git_blob=audit.git_blob(raw))
 
 
+def _o70_delpet_details(blocks, scripts, existing):
+    """Add exact DelPet source details from the already accepted O70 pet-handover audit."""
+    path = audit.ROOT / audit.REC / "STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-27-PET-HANDOVER-QUEST-BRANCHES-R1.json"
+    raw = path.read_bytes()
+    expected_blob = "0a058e859d08c2a3ee72933193e2983cdf7fec4e"
+    audit.require(audit.git_blob(raw) == expected_blob, "O70 DelPet source report changed")
+    doc = __import__("json").loads(raw)
+    supplemental, overlap = {}, 0
+    seen_lines = set()
+    for source in doc["source_scripts"]:
+        script = source["path"]
+        if not script.startswith("extra/event/M_"):
+            continue
+        audit.require(script in scripts and source["source_sha256"] == scripts[script],
+                      "O70 source script identity mismatch")
+        for branch in source["branches"]:
+            command = branch["command"]
+            if command["key"] != "DelPet":
+                continue
+            type_line = branch["type_line"]
+            matches = [(key, block) for key, block in blocks.items()
+                       if key[0] == script and block["source_type_line"] == type_line]
+            audit.require(len(matches) == 1, "O70 DelPet section is not uniquely keyed")
+            key, block = matches[0]
+            audit.require(key not in seen_lines, "duplicate O70 DelPet source line")
+            seen_lines.add(key)
+            condition = branch["event_predicate_literal"]
+            audit.require(branch["type_literal"] == block["raw_type"] == "ACCEPT"
+                          and branch["source_EventEnd_found"] is True == block["source_End_found"]
+                          and sha256(condition.encode("ascii")).hexdigest()
+                              == block["condition_expression_decoded_cp950_UTF8_sha256"]
+                          and branch["command"]["line"] > type_line
+                          and branch["command"]["source_line_sha256"]
+                              == next(field["source_line_sha256"] for field in branch["ordered_control_fields"]
+                                      if field["key"] == "DelPet"),
+                          "O70 DelPet line or predicate identity mismatch")
+            event = dict(type="ACCEPT", event_number=block["event_number"],
+                         section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                         controls={"DelPet": [command["value"]]})
+            detail = ("O70", event, condition, doc)
+            if key in existing:
+                q, prior_event, prior_condition, _ = existing[key]
+                audit.require(prior_condition == condition
+                              and _action_operands(q, prior_event, "DelPet") == [command["value"]],
+                              "O70 DelPet supplement conflicts with existing detail")
+                overlap += 1
+            else:
+                supplemental[key] = detail
+    audit.require(len(seen_lines) == 23, "O70 DelPet source denominator changed")
+    return supplemental, dict(source_sections=len(seen_lines), added=len(supplemental),
+                              independently_overlapped=overlap, report_git_blob=expected_blob)
+
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
               for b in cat["source_event_blocks"]}
     scripts = {r["path"]: r["original_sha256"] for r in cat["source_scripts"]}
     details, coverage, extra = audit.detail_index(blocks, scripts)
+    supplemental, o70_coverage = _o70_delpet_details(blocks, scripts, details)
+    details.update(supplemental)
+    coverage = dict(coverage, o70_delpet_source_sections=o70_coverage["source_sections"],
+                   o70_delpet_details_added=o70_coverage["added"],
+                   o70_delpet_details_overlapped=o70_coverage["independently_overlapped"])
     evidence = delivery.report()
     rows = []
     seen = set()
@@ -188,6 +246,7 @@ def report():
             script=stop["script"], ordinal=stop["ordinal"], group=stop["group"],
             section_sha256=stop["section"],
             source_file_sha256=block["source_file_sha"],
+            detail_source=q,
             event_number=block["event_number"], event_type=event["type"],
             condition_sha256=_sha(condition),
             condition_numeric_literals=_numbers(condition),
