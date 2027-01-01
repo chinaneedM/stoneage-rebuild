@@ -176,11 +176,20 @@ def _o70_delpet_details(blocks, scripts, existing):
                               == next(field["source_line_sha256"] for field in branch["ordered_control_fields"]
                                       if field["key"] == "DelPet"),
                           "O70 DelPet line or predicate identity mismatch")
+            controls, source_lines = {}, {}
+            for field in branch["ordered_control_fields"]:
+                if field["key"] in ("EventNo", "TYPE", "EVENT"):
+                    continue
+                controls.setdefault(field["key"], []).append(field["value"])
+                source_lines[field["key"]] = dict(line=field["line"],
+                                                  sha256=field["source_line_sha256"])
+            for name, count in block["source_operations"].items():
+                if name not in ("EventNo", "TYPE", "EVENT"):
+                    audit.require(len(controls.get(name, [])) == count,
+                                  "O70 ordered control-field count mismatch")
             event = dict(type="ACCEPT", event_number=block["event_number"],
                          section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
-                         controls={"DelPet": [command["value"]]},
-                         operand_source_line=command["line"],
-                         operand_source_line_sha256=command["source_line_sha256"])
+                         controls=controls, operand_source_lines=source_lines)
             detail = ("O70", event, condition, doc)
             if key in existing:
                 q, prior_event, prior_condition, _ = existing[key]
@@ -221,6 +230,10 @@ def report():
         q, event, condition, source_report = detail
         command = SERVICE_COMMAND[stop["service"]]
         operands = _action_operands(q, event, command)
+        operand_line = event.get("operand_source_lines", {}).get(command)
+        if operand_line is None and "operand_source_line" in event:
+            operand_line = dict(line=event["operand_source_line"],
+                                sha256=event["operand_source_line_sha256"])
         audit.require(event["type"] == "ACCEPT"
                       and event.get("event_number", event.get("event_no")) == block["event_number"]
                       and block["source_End_found"]
@@ -249,8 +262,8 @@ def report():
             section_sha256=stop["section"],
             source_file_sha256=block["source_file_sha"],
             detail_source=q,
-            operand_source_line=event.get("operand_source_line"),
-            operand_source_line_sha256=event.get("operand_source_line_sha256"),
+            operand_source_line=operand_line["line"] if operand_line else None,
+            operand_source_line_sha256=operand_line["sha256"] if operand_line else None,
             event_number=block["event_number"], event_type=event["type"],
             condition_sha256=_sha(condition),
             condition_numeric_literals=_numbers(condition),
