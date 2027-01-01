@@ -44,7 +44,8 @@
     "mode_argument": 1,
     "event_flag_path": "skipped",
     "evidence_source": "tools/stoneage_quest_request_message_openings.py SERVICE constant",
-    "scope_note": "This callsite attribution is specific to the independent MESSAGE-OPENINGS sample at index 489; do not assign it to all four MESSAGE-DEBITS rows without their own caller traces."
+    "scope_note": "This callsite attribution is specific to the independent MESSAGE-OPENINGS sample at index 489; do not assign it to all four MESSAGE-DEBITS rows without their own caller traces.",
+    "service_signature_source_git_blob": "fad9a4c28d8c19f83b05e07aeeb737509dd0e89d"
   },
   "summary": {
     "message_sections": 4,
