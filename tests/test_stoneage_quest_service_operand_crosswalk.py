@@ -81,6 +81,18 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                          "a28594d7546c1ead6a930aee79ba2b5fdba15d13")
         self.assertFalse(receipt["limits"]["these_are_accept_task_groups"])
 
+    def test_report_keeps_message_getpet_stops_outside_241_accept_groups(self):
+        r = self.report
+        self.assertEqual(r["target_groups"], 241)
+        self.assertEqual(r["services"]["add_pet"], 17)
+        self.assertEqual(r["message_getpet_summary"]["message_sections"], 4)
+        self.assertEqual(r["message_getpet_summary"]["primary_service_stops"], 4)
+        self.assertEqual(r["message_getpet_summary"]["service_returns"], 0)
+        self.assertEqual(r["message_getpet_receipt_git_blob"],
+                         "df9b36cf5887d27a0974fff7381b3c067d35d78d")
+        self.assertEqual(len(r["message_getpet_entries"]), 4)
+        self.assertEqual({x["kind"] for x in r["message_getpet_entries"]}, {"MESSAGE"})
+
     def test_all_17_task_getpet_service_stops_use_one_literal_instance_id(self):
         rows = [x for x in self.report["rows"] if x["service"] == "add_pet"]
         self.assertEqual(len(rows), 17)
