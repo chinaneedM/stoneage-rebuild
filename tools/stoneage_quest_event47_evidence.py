@@ -1,0 +1,213 @@
+"""Read-only cross-check of archived event 44/47 receipts and the 812 gate.
+
+No native execution or inferred event transitions. Run from the repository root
+with python -m tools.stoneage_quest_event47_evidence.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "research" / "recovered"
+PINS = {
+    "offer": ("STONEAGE-QUEST-REQUEST-OTHER-ACCEPT-20261226.json",
+              "b5a2f900028e7fd94cc1ba5aa1839dfca645b68e"),
+    "warp": ("STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json",
+             "006f47a7aed7a565a643d6bf0d1f477a584d63db"),
+    "legacy": ("STONEAGE-INTEGRATION36-QUIZ-THREE-BROTHERS-ORIGINAL-SOURCE-R1.json",
+                  "21c1ad6a2f69891d93adbc9869230a8a5c0c9e48"),
+    "credit": ("STONEAGE-QUEST-REQUEST-MESSAGE-CREDITS-20261226.json",
+                  "751d991d1cdbf0fa1c6ff2a2c267a2c4688dba1a"),
+    "catalogue": ("STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json",
+                  "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2"),
+    "request": ("STONEAGE-QUEST-REQUEST-QUIZ-20261226.json",
+                  "b48d21a9146b8cee5c5ff07ee13ec66c52428431"),
+    "gates": ("STONEAGE-QUEST-QUIZ-CORRIDOR-FREE-20261231.json",
+                  "0cce3a956dc884dc1567b38b6365340d21e7407a"),
+    "params": ("STONEAGE-QUEST-STORY-MODULE-03-QUIZ-TIMEMAN-ORIGINAL-SOURCE-R1.json",
+                  "f5f3581460e642c64a3dc71626cf0cba3d4a768e"),
+    "local": ("STONEAGE-QUEST-QUIZ-LOCAL-TRANSACTION-20261231.json",
+                  "effe20238b72538d4d43a0e25777020128fa9316"),
+    "world": ("STONEAGE-QUEST-QUIZ-WORLD-TRANSACTIONS-20261231.json",
+                  "14a7fa644001a073a59e48f24871d5e0980761eb"),
+    "score": ("STONEAGE-QUEST-QUIZ-SCORE-COVERAGE-20261230.json",
+                  "b68c032903221b41a93f37ddada66ba913ad672d"),
+}
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def sources():
+    result = {}
+    for key, (filename, blob) in PINS.items():
+        raw = (ROOT / filename).read_bytes()
+        header = f"blob {len(raw)}\0".encode()
+        require(hashlib.sha1(header + raw).hexdigest() == blob, f"archive drift: {key}")
+        data = json.loads(raw)
+        if key in ("local", "world", "gates"):
+            require(data["workflow_conclusion"] == "success", "unaccepted observation")
+            data = data["observation"]
+        result[key] = data
+    return result
+
+
+def one(rows, **wanted):
+    matches = [row for row in rows if all(row[k] == value for k, value in wanted.items())]
+    require(len(matches) == 1, f"ambiguous evidence for {wanted}")
+    return matches[0]
+
+
+def blocks(d):
+    rows = d["catalogue"]["source_event_blocks"]
+    require(len(rows) == 1349, "exchange catalogue size")
+    targets = {
+        ("quiz/equiz_01", 3): ("REQUEST", 44, "GetItem", 2753, None),
+        ("quiz/equiz_02", 4): ("ACCEPT", 44, "DelItem", 2753, 14),
+        ("quiz/equiz_02", 2): ("MESSAGE", 47, "GetItem", 2753, None),
+        ("quiz/equiz_04", 1): ("ACCEPT", 47, "DelItem", 2759, 351),
+    }
+    refs = d["legacy"]["eleven_CREATE_refs"]
+    fragments = d["legacy"]["exact_original_ascii_control_fragments"]
+    subset = [r for r in rows if r["event_number"] in (44, 47)]
+    require(len(subset) == len(targets), "changed numbered event population")
+    for (script, ordinal), (role, number, action, item, pet) in targets.items():
+        block = one(subset, script_path=script, script_block_ordinal=ordinal)
+        ctrl = one(fragments, path=script, ordinal=ordinal)
+        digest = hashlib.sha256(ctrl["event"].encode("ascii")).hexdigest()
+        require(block["raw_type"] == ctrl["type"] == role and block["event_number"] == number
+                and block["condition_expression_decoded_cp950_UTF8_sha256"] == digest
+                and block["item_numeric_refs"][action] == [item] and ctrl[action] == str(item),
+                "mismatched script, condition, role or item")
+        if pet is not None:
+            require(ctrl["GetPet"] == str(pet) and block["source_operations"]["GetPet"] == 1
+                    and block["end_set_flags"] == [number] and ctrl["EndSetFlg"] == str(number),
+                    "wrong active reward or end flag")
+        owners = [r for r in refs if r["original_script_path"] == script]
+        require(sorted(r["floorid"] for r in owners) == ([812] if script.endswith("04") else [810,850])
+                and all(r["original_script_sha"] == block["source_file_sha"] for r in owners),
+                "wrong owner scope")
+    return one(subset, raw_type="MESSAGE", event_number=47)
+
+
+def warp_links(archive, gates):
+    segments = archive["source_control_segments"]
+    owners = archive["source_create_references"]
+    entrances = [r for r in segments if any(p[0] == 812 for p in r["source_warp_coordinate_triples"])]
+    require(sorted(s["script_path"] for s in entrances) == sorted(g["path"] for g in gates),
+            "target 812 has a different WarpMan population")
+    for gate in gates:
+        segment = one(segments, script_path=gate["path"])
+        owner = one(owners, source_create_path=gate["key"][0], source_create_brace_ordinal=gate["key"][1])
+        require(owner["original_source_script_path"] == gate["path"]
+                and owner["floor_id"] == gate["position"][0]
+                and owner["original_source_script_sha256"] == segment["original_file_sha256"] == gate["source_sha256"]
+                and segment["original_FREE_decoded_cp950_utf8_sha256"] ==
+                    hashlib.sha256(gate["free"].encode("ascii")).hexdigest()
+                and segment["source_warp_coordinate_triples"] == [gate["target"]]
+                and segment["source_item_numbers_by_operation"] == {"condition_ITEM": [2753,2759]}
+                and not segment["source_unparsed_numeric_fields"], "special gate source mismatch")
+    owner = one(owners, floor_id=812)
+    out = one(segments, script_path=owner["original_source_script_path"])
+    require(owner["original_source_script_sha256"] == out["original_file_sha256"]
+            and out["original_FREE_decoded_cp950_utf8_sha256"] == hashlib.sha256(b"LV>0").hexdigest()
+            and out["source_warp_coordinate_triples"] == [[811,32,26]]
+            and out["source_item_numbers_by_operation"] == {"DelItem": [2751,2752,2754], "condition_ITEM": []}
+            and out["source_misc_numeric_fields"] == {"MONEY": -1}
+            and not out["source_unparsed_numeric_fields"], "812 exit scope mismatch")
+    return {"target": out["source_warp_coordinate_triples"][0],
+            "delete_literals": out["source_item_numbers_by_operation"]["DelItem"], "executed": False}
+
+
+def delivery_offer(receipt, carrier):
+    path = "quiz/equiz_04"
+    terms = receipt["supplements"][path]
+    require(receipt["carrier_sha256"] == carrier
+            and terms == [["ENDEV", "=", 44, None, None], ["NOWEV", "=", 47, None, None],
+                          ["ITEM", "=", 2759, None, None]], "delivery prerequisites changed")
+    samples = [(case[3], obs) for case, obs in zip(receipt["cases"], receipt["observations"], strict=True)
+               if case[:3] == [path,1,1]]
+    require([name for name, _ in samples] == ["full", "miss-0", "miss-1", "miss-2"],
+            "incomplete delivery controls")
+    full = samples[0][1]
+    require(full["selected"] == [1,1] and full["headers"] == [[0,12,235]]
+            and full["declined"] and full["stop"] == "return"
+            and not any(receipt["limits"][k] for k in ("confirmed", "material_debit", "pet_transfer")),
+            "delivery is an offer and decline only")
+    for _, miss in samples[1:]:
+        require(miss["selected"] == [-1,-1] and miss["stop"] == "_rand"
+                and not miss["declined"] and miss["headers"] == [None],
+                "missing term did not stop before observed offer")
+    return {"declined": True, "single_omission_random_stops": 3, "confirmed": False}
+
+
+def inspect(d):
+    msg = blocks(d)
+    req, credit, gates = d["request"], d["credit"], d["gates"]
+    require(d["catalogue"]["source"]["original_RAR_sha256"] == req["carrier"]
+            == credit["carrier_sha256"] == d["params"]["source"]["previous_parent_RAR_sha256_not_reread_here"]
+            and credit["catalogue_blob"] == PINS["catalogue"][1]
+            and gates["carrier_sha256"] == d["score"]["carrier_sha256"], "mixed source identities")
+    for n in (0, 14):
+        issued, declined, repeat = req["observations"]["trials"][str(n)]
+        require(issued["post"] == declined["post"] == repeat["post"] and declined == repeat
+                and issued["post"][1:3] == [[44], []] and issued["post"][0][-1] == [5+n,2753]
+                and issued["inserted"] == [5+n] and declined["replies"] == [8]
+                and not declined["changes"] and not req["limits"]["pet_grant"],
+                "event 44 refusal cannot prove completion")
+    row = one(credit["entries"], script=msg["script_path"], ordinal=msg["script_block_ordinal"])
+    require(row["section"] == msg["source_section_decoded_cp950_normalized_UTF8_sha256"]
+            and row["input"] == [[], [], [44], 1, 20] and row["roster"] == [[12,0,77]]
+            and not credit["limits"]["natural_inputs"], "wrong synthetic roster or precondition")
+    for sample, slot in ((row, 5), (row["one_free"], 19)):
+        require(sample["selected"] == [2,1] and sample["requested"] == [2753]
+                and sample["ops"] == [["create"], ["insert"], ["take",47]]
+                and sample["inserted"] == [slot] and sample["post"][0][-1] == [slot,2753]
+                and sample["post"][1:3] == [[47],[44]], "event 47 issue mismatch")
+    full = row["full"]
+    require(full["selected"] == [2,1] and not full["ops"] and not full["requested"]
+            and not full["inserted"] and full["post"] == [[[i,2479] for i in range(5,20)],[],[44],1,20],
+            "full inventory is not a successful event 47 opening")
+
+    special = [g for g in gates["configurations"] if g["kind"] == "event_held"]
+    require(sorted(g["position"][0] for g in special) == [810,830,850]
+            and not gates["event_gate_executed"], "special gate scope")
+    # Compare only the two archived clauses. No call into a gate or gameplay code.
+    clauses = ["LV>0&ENDEV=44&NOWEV=47&ITEM=" + str(item) for item in (2753,2759)]
+    for gate in special:
+        require(gate["target"] == [812,29,20] and gate["free"].split(",") == clauses
+                and gate["delitem"] is None, "different 812 gate declaration")
+    exit_record = warp_links(d["warp"], special)
+    source = one(d["params"]["source_parameter_files"], source_parameter_path="genout/quz_812_28_14")
+    score = one(d["score"]["configurations"], floor=812)
+    require(score["source_sha256"] == source["original_sha256"]
+            and source["original_entryitem_literal_digit_sequence"] == [2753,1]
+            and score["entry_item"] == 2753 and score["questions"] == score["threshold"] == 100
+            and score["reward_literal"] == source["original_getitem_literal_digit_sequence"] == [100,2759]
+            and not source["source_has_warp_literal"], "different 812 admission or result")
+    for mode, reward in (("threshold_met", 2759), ("threshold_missed", None)):
+        local = one(d["local"]["rows"], floor=812, mode=mode)
+        world = one(d["world"]["rows"], floor=812, mode=mode)
+        require(local["ticket_debited"] and local["reward_intent"] == reward
+                and local["credited"] == world["credited"] == (reward is not None)
+                and local["readback"] and world["readback"] and local["answers"] == world["answers"] == 100
+                and not world["moved"] and world["source"] == world["destination"] == [812,27,14]
+                and not d["world"]["natural_route_verified"], "different isolated 812 outcome")
+    return {
+        "event44_after_decline": {"active": [44], "ended": [], "item": 2753},
+        "event47_synthetic_opening": {"active": [47], "ended": [44], "item": 2753,
+                                      "slots": [5,19], "full_bag_changed": False},
+        "held_gate_floors": sorted(g["position"][0] for g in special),
+        "gate_alternatives": [2753,2759], "quiz_entry": 2753, "quiz_success_item": 2759,
+        "delivery_offer": delivery_offer(d["offer"], req["carrier"]),
+        "exit_declaration": exit_record,
+        "quiz_miss_debited": True, "quiz_auto_transfer": False,
+        "open": ["event44_completion_and_roster", "special_gate_execution", "812_exit_execution",
+                 "812_retry_after_miss", "event47_delivery_and_pet"],
+        "natural_route_verified": False, "player_save_modified": False,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(inspect(sources()), sort_keys=True, indent=2))

@@ -572,6 +572,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(budget[k] for k in ("natural_ticket_obtained","actual_battle","actual_drop",
                 "production_handler_enabled","registry_modified","player_save_modified","private_text_exported")),
             "ticket shortage and exact-budget acceptance incomplete")
+    previous_budget=stoneage_quest_quiz_ticket_budget.accepted_budget()
+    require(budget==previous_budget, "different accepted ticket or owner walk")
+    from tools import stoneage_quest_quiz_812_walk
+    terminal=stoneage_quest_quiz_812_walk.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,quiz_world)
+    print(json.dumps({"quiz_812_contacts":terminal},sort_keys=True),flush=True)
+    require(terminal["verified"] and terminal["approach_readbacks"]==4 and len(terminal["rows"])==2
+            and not any(terminal[k] for k in ("event_triggered","gate_executed","player_save_modified",
+                "private_text_exported","pet_granted")), "812 post-settlement contacts incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
