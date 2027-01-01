@@ -51,7 +51,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "df9b36cf5887d27a0974fff7381b3c067d35d78d")
+        self.assertEqual(audit.git_blob(raw), "2062a69211c0cf4f7549472d00634a063f8fd4b6")
         receipt = json.loads(raw)
         self.assertEqual(receipt["summary"],
                          {"message_sections": 4, "primary_service_stops": 4,
@@ -76,6 +76,22 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(rows[1]["get_pet"], [338, 360, 366, 482, 482, 78])
         self.assertEqual(rows[2]["get_pet"], [48, 94, 350, 482])
         self.assertEqual(rows[3]["get_pet"], [76, 309, 361, 96])
+        pet10_path = audit.ROOT / audit.REC / "STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json"
+        pet10_raw = pet10_path.read_bytes()
+        self.assertEqual(audit.git_blob(pet10_raw), "25a37aeb134fb180e322e7dc335029b7374452d8")
+        pet10 = json.loads(pet10_raw)
+        instances = {int(x[1]): x for x in pet10["source_rows"]["enemy.txt"]}
+        templates = {int(x[1]): x for x in pet10["source_rows"]["enemybase.txt"]}
+        for row in rows:
+            self.assertEqual([x["instance_id"] for x in row["pet_instance_template_rows"]], row["get_pet"])
+            for candidate in row["pet_instance_template_rows"]:
+                instance = instances[candidate["instance_id"]]
+                template = templates[int(instance[2])]
+                self.assertEqual(candidate["instance_line"], instance[0])
+                self.assertEqual(candidate["template_id"], instance[2])
+                self.assertEqual(candidate["template_line"], template[0])
+                self.assertEqual(candidate["instance_row_sha256"], instance[4])
+                self.assertEqual(candidate["template_row_sha256"], template[-1])
         debit_path = audit.ROOT / audit.REC / "STONEAGE-QUEST-REQUEST-MESSAGE-DEBITS-20261226.json"
         self.assertEqual(audit.git_blob(debit_path.read_bytes()),
                          "a28594d7546c1ead6a930aee79ba2b5fdba15d13")
