@@ -248,7 +248,7 @@ def _hougyoku_warp_detail(blocks, scripts, existing):
                   and source_lines["NpcWarp"]["sha256"] == "36deac718930bbdd9d1a82ada81999ff4ea5317906e134838af46d0cf400446f",
                   "Hougyoku original command or NpcWarp line identity mismatch")
     detail = ("11", dict(type="ACCEPT", event_number=45, commands=commands,
-                         operand_source_lines=source_lines),
+                         operand_source_lines=source_lines, detail_source_label="INTEGRATION64"),
               next(cmd["numeric_literal"] for cmd in source_row["commands"] if cmd["op"] == "EVENT"),
               doc)
     if key in existing:
@@ -324,7 +324,7 @@ def report():
             script=stop["script"], ordinal=stop["ordinal"], group=stop["group"],
             section_sha256=stop["section"],
             source_file_sha256=block["source_file_sha"],
-            detail_source=q,
+            detail_source=event.get("detail_source_label", q),
             operand_source_line=operand_line["line"] if operand_line else None,
             operand_source_line_sha256=operand_line["sha256"] if operand_line else None,
             event_number=block["event_number"], event_type=event["type"],
