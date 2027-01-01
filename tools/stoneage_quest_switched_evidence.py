@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 
 from tools import stoneage_quest_issue_evidence as issued
+from tools import stoneage_quest_lifecycle_frontier as lifecycle
 from tools import stoneage_quest_currency_returns as currency
 from tools import stoneage_quest_redirect_evidence as links
 from tools import stoneage_quest_station_switched_inputs as changes
@@ -80,7 +81,7 @@ def report():
     others = _load(links.REDIRECT,links.REDIRECT_PIN)
     require(all(receipt[k] == others[k] for k in ("commit","run","job")), "unrelated input batch")
     extra = _additional(receipt)
-    previous = {r["index"]:r for r in issued.report()["entries"]}
+    previous = {r["index"]:r for r in issued.report(lifecycle.report())["entries"]}
     deliveries = {r["index"]:r for r in links.ordinary.report()["entries"]}
     records = []
     for label, group in (("REQUEST",changes.issues),("ACCEPT",changes.deliveries)):
