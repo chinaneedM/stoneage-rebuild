@@ -488,6 +488,14 @@
     "random_choice_observed": false,
     "player_pet_write_observed": false,
     "player_item_write_observed": false,
-    "task_completion_observed": false
+    "task_completion_observed": false,
+    "message_stop_caller_binding": false
+  },
+  "caller_binding": {
+    "mode0_caller": "_NPC_EventAdd at 0x4adb56",
+    "mode1_caller": "_NPC_AcceptDel at 0x4b0d90",
+    "message_stop_to_caller_mapping_verified": false,
+    "message_mode_values_verified": false,
+    "reason": "MESSAGE opening probes stop at the unresolved NPC_EventAddPet service boundary and do not record the caller return address or fourth argument"
   }
 }
