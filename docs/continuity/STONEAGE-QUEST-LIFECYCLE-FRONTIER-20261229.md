@@ -70,3 +70,83 @@ python -m tools.stoneage_quest_request_fault_credits
 python -m tools.stoneage_quest_request_fault_credits --route supplied-65
 python -m unittest tests.test_stoneage_quest_request_fault_credits
 ```
+
+## 3,432 对比较的复核结果
+
+[#1579](https://github.com/chinaneedM/stoneage-rebuild/pull/1579) 合入主线 `c8d0be0c73f6296de29355078dff20174f436c63`，树 `ad3604bab84fd0b90ee2c07af14702932fc7249c`，与最终候选同树。五项工作流通过，任务检查 12 个作业全部通过。按日志中 unittest 的运行次数合计 3229 次，未按用例名称去重。[主线检查 53093491434](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53093491434) 通过。
+
+[任务检查 53092656846，作业 164407545883](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53092656846/job/164407545883) 对应候选 `9ad095721db04ee455331608e31f1165ebd24035`。3 项故障比对测试和 15 项生命周期测试通过，比对明细摘要为 `61ae299c640d457157deed17d3cf321067380b5098371c7dcedbf2c6deec6d65`。故障位置包括创建及插入失败。计数单位是故障与对照组成的记录对。
+
+- 56 对的故障后态与对照输入五项相同，其中 54 对的对照结果与对应正常目标不同。只有 2 对的结果与目标五项相同，这 2 对也都满足输入相同。
+- 仅比较两端背包时共有 24 对。加查进行标记、完成标记、等级、字段 17 后排除 22 对。剩下的两对都引用同一个独立补领输入，不能理解成两次故障后接续成功。
+
+| 故障来源与步骤（从 0 起） | 独立对照 | 两端背包一致 | 五项均一致 | 区分依据 |
+| --- | --- | ---: | ---: | --- |
+| [2 号](../../research/recovered/STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json) field-2 步骤 0、field-1 步骤 1 | 消息 3、5 | 8 | 0 | 同为 2414。接取与对照的进行标记不同，交付还多出完成 2 |
+| [23、24 号](../../research/recovered/STONEAGE-QUEST-REQUEST-SEQUENCE-20261225.json) origin-23、origin-24 步骤 0 | 消息 3、5 | 8 | 0 | 同为 2414。故障试验等级 31，对照等级 1，起始进行标记也不同 |
+| [18、19 号](../../research/recovered/STONEAGE-QUEST-REQUEST-JARUGA-20261225.json) jaruga-18-19 步骤 0、1 | 依次为消息 17、16 | 4 | 0 | 分别涉及 2466、2463。等级 15 与 1 不同，第二步还保留首件 |
+| 65 号 supplied-65 步骤 1 | 消息 27 | 2 | 0 | 进行 64、完成 63 两项差异 |
+| 65 号 supplied-65 步骤 1 | PORU 的 65 号 refill | 2 | 2 | 前后五项相同，独立初态 |
+
+上述消息下标均指 MESSAGE-CREDITS 的 entries。单独核对这 7 个步骤的创建、插入两类故障，得到 14 个故障位置。它们对应 462 对比较，已覆盖全部 24 对两端背包相同的结果。未将其他步骤中只有输入相同的记录计入该表。
+
+**原试验重试与独立对照要分开。** 23、24 号的 [origin 记录](../../tools/stoneage_quest_request_origin_handoffs.py) 各有两组在原故障之后继续尝试的记录。连续重试与正常接取结果一致。上表的 0 指另外两个消息对照没有五项一致的结果，不能据此否认那四次实际重试。同样，65 号独立补领虽有两对相符，也不能据此确认故障后连续重试。
+
+另核 [MESSAGE-FLAGS](../../research/recovered/STONEAGE-QUEST-REQUEST-MESSAGE-FLAGS-20261226.json) 的 observations 100、103、106。前两处各保留第 5 格的一件材料，18553 入第 6 格。第 106 处与消息 27 的选择、首窗、操作、请求、入格、后态、停止原因七项一致，仍缺进行 64 与完成 63。三处都没有追加进 33 个输入。
+
+### 其余 54 对为何起点相同
+
+将故障后的五项状态去重，54 对实际只有一种起点。背包为空、无进行和完成标记、等级 1、字段 17 为 20。该输入来自 3 个接取位置各自的创建和插入失败，共 6 条故障记录。正常目标如下。
+
+| 来源 | 正常第 5 格 | 新增进行标记 |
+| --- | ---: | ---: |
+| 2 号 field-1 步骤 0 | 2415 | 2 |
+| 2 号 field-2 步骤 0 | 2414 | 2 |
+| [3 号](../../research/recovered/STONEAGE-QUEST-REQUEST-CHAIN-20261225.json) early-3-5 步骤 0 | 2416 | 3 |
+
+9 个消息输入与空状态相同。下标 8 至 11、12 至 15 均选第 1 段第 1 组，分别入格 2528 至 2531、2771 至 2774。下标 30 选第 0 段第 1 组，入格 2471。九者都没有新增任务标记。六条故障分别与九个输入匹配，得到 54 对，全部在物品和进行标记两项不同。这些对照可从补领候选中排除，不能把不同人物处的同一空状态当作接续。
+
+合并两次定向复算后，9 个不同步骤、18 条故障记录覆盖了全量比对中所有起点相同或前后背包相同的记录对。field-2 步骤 0 同时出现在两个集合，按原位置去重。
+
+### 在仓库根目录复算
+
+```python
+from collections import Counter
+from tools.stoneage_quest_request_fault_credits import report
+
+d = report()
+assert d["summary"] == dict(faults=104, controls=33, pairs=3432, same_input=56,
+                            same_output=2, same_bags=24, same_bags_only=22, same_both=2)
+counts = Counter()
+for row in d["entries"]:
+    name, step, mode, target = row["fault"]
+    for c in row["comparisons"]:
+        diff = c["input_difference"] + c["output_difference"]
+        if "slots" not in diff:
+            counts[name, step, c["source"], c["index"], not diff] += 1
+
+expected = {(name, step, "message_credits", i, False): 2
+            for name, step in (("field-2", 0), ("field-1", 1), ("origin-23", 0), ("origin-24", 0))
+            for i in (3, 5)}
+expected.update({("jaruga-18-19", 0, "message_credits", 17, False): 2,
+                 ("jaruga-18-19", 1, "message_credits", 16, False): 2,
+                 ("supplied-65", 1, "message_credits", 27, False): 2,
+                 ("supplied-65", 1, "poru_refill", 65, True): 2})
+assert counts == expected
+
+starts = Counter()
+for row in d["entries"]:
+    for c in row["comparisons"]:
+        if c["input_difference"] or not c["output_difference"]:
+            continue
+        assert row["failed"] == [[], [], [], 1, 20]
+        assert c["output_difference"] == ["slots", "active"]
+        assert c["source"] == "message_credits" and c["status"] == "selected"
+        assert c["selected"] == ([0, 1] if c["index"] == 30 else [1, 1])
+        starts[tuple(row["fault"]), c["index"]] += 1
+assert starts == {((name, 0, mode, 1), i): 1
+                  for name in ("field-1", "field-2", "early-3-5")
+                  for mode in ("factory", "insert") for i in (*range(8, 16), 30)}
+```
+
+当前 33 个对照的相同输入与相同背包已核完。65 号尚缺同次故障后实际重访，保留待证。后续优先检查尚无同输入直接记录的接取分支，已有独立对照不重复拼接。
