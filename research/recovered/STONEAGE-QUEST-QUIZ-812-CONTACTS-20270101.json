@@ -1,0 +1,113 @@
+{
+  "schema": "stoneage.quest.quiz.812-contacts.r1",
+  "candidate_head": "9838ab3b697d0379971f12aa78dfef5b102ca59c",
+  "merge_preview": "a08d38c1ccc74e98677b708dd3fb7e22e48684c0",
+  "accepted_main": "b9fb46c0afa9426a517b59687c29256ea3207423",
+  "accepted_tree": "7e89e067a208aba5d9718e6c21cc209650ca3256",
+  "run_id": 53080527122,
+  "job_id": 164368949164,
+  "checks_passed": 5,
+  "workflow_conclusion": "success",
+  "observation": {
+    "approach_readbacks": 4,
+    "controlled_predecessors": true,
+    "event_triggered": false,
+    "gate_executed": false,
+    "pet_granted": false,
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "rows": [
+      {
+        "inventory": [
+          [
+            5,
+            2759
+          ],
+          [
+            12,
+            2752
+          ]
+        ],
+        "legs": [
+          {
+            "commands": 10,
+            "owner": [
+              "quiz/quiz.create",
+              0
+            ],
+            "path_sha256": "5d0ea3237826e84c01d1884e9cde3d772809a1c78e7acecc074cd4067554f9f4",
+            "stand": [
+              812,
+              31,
+              24
+            ]
+          },
+          {
+            "commands": 3,
+            "owner": [
+              "genout/quiz.create",
+              0
+            ],
+            "path_sha256": "00c8704f81be58d74dba69917f1d0b340d7d41eea017f366e4b8748538af371d",
+            "stand": [
+              812,
+              29,
+              27
+            ]
+          }
+        ],
+        "mode": "threshold_met",
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "source_readback": 14
+      },
+      {
+        "inventory": [
+          [
+            12,
+            2752
+          ]
+        ],
+        "legs": [
+          {
+            "commands": 10,
+            "owner": [
+              "quiz/quiz.create",
+              0
+            ],
+            "path_sha256": "5d0ea3237826e84c01d1884e9cde3d772809a1c78e7acecc074cd4067554f9f4",
+            "stand": [
+              812,
+              31,
+              24
+            ]
+          },
+          {
+            "commands": 3,
+            "owner": [
+              "genout/quiz.create",
+              0
+            ],
+            "path_sha256": "00c8704f81be58d74dba69917f1d0b340d7d41eea017f366e4b8748538af371d",
+            "stand": [
+              812,
+              29,
+              27
+            ]
+          }
+        ],
+        "mode": "threshold_missed",
+        "source": [
+          812,
+          27,
+          14
+        ],
+        "source_readback": 15
+      }
+    ],
+    "verified": true
+  }
+}
