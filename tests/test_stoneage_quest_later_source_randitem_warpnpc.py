@@ -59,6 +59,13 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         self.assertEqual(census["matched_numeric_occurrences"], 1040)
         self.assertEqual(census["unmatched_numeric_occurrences"], 0)
         self.assertEqual(census["empty_tokens"], 1)
+        source_sections = receipt["source_sections"]
+        self.assertEqual(len(source_sections), 55)
+        self.assertEqual(sum(x[2] == "ACCEPT" for x in source_sections), 51)
+        self.assertEqual(sum(x[2] == "MESSAGE" for x in source_sections), 4)
+        self.assertEqual(len({(x[0], x[1]) for x in source_sections}), 55)
+        self.assertEqual(sum(x[6] for x in source_sections), 1040)
+        self.assertEqual(sum(x[7] for x in source_sections), 1)
         self.assertEqual(receipt["malformed_or_incomplete_source_token"]["script"],
                          "npc/quiz/equiz_03")
         self.assertFalse(receipt["relation_to_service_stops"]["random_candidate_selected"])
