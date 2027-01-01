@@ -362,3 +362,6 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 
 
 另对同一451个已匹配 DAT 的坐标采用一基范围 1≤x≤width、1≤y≤height 复核，结果同样是451/451在界内、越界0。因此该结论不依赖将客户端坐标误读为零基或一基；但仍只限矩形边界，不包含地形可走性或碰撞判断。
+
+
+路径联接统一使用任务目录的规范化相对路径（去掉 NPC ZIP 根目录前缀 npc/）；机器收据同时保留 source_zip_path_prefix，异常示例的 ZIP 原路径 npc/quiz/equiz_03 对应目录键 quiz/equiz_03。NpcWarp 正编号段同理：ZIP 原路径 npc/extra/event/hougyoku，目录键 extra/event/hougyoku。所有逐段联接仍以脚本文件 SHA、段序、条件摘要和参数摘要为准，不按文件名近似匹配。
