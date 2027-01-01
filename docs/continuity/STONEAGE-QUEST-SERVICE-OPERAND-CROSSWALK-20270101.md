@@ -111,3 +111,12 @@ PET 表静态读取工具 `stoneage_pet_high_first_51_accept.py` 以 `enemy.txt`
 
 
 可公开复核的字段映射方法见[PET 原表字段解析器](https://github.com/chinaneedM/stoneage-rebuild/blob/main/tools/stoneage_pet_high_first_51_accept.py)；后续源码中的候选服务语义见[NPC_EventAddPet 固定版本函数体](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L3390)。两者分别证明原始表字段读取方法和后续源码实现，不替代当前原编译函数体证据。
+
+
+### 全 NPC ZIP 的 GetPet 参数命名空间复核
+
+我对私人 NPC ZIP 的2,205个成员执行了完整 CRC 检验，并逐个读取 NPC 配置中可解析的 `GetPet` 数值参数：共43次出现、36个不同 instance ID。43/43 均命中 PET10 `enemy.txt` 字段3，且每条实例记录引用的 template ID 均命中 `enemybase.txt`，未解析数0。排序后的36个唯一实例 ID 集合摘要为 `32dd11974a972fa65fdaa4ca99c90fe9f13a5fee5395902f0cdb1055e1addeb7`。
+
+本轮交叉索引中的17组 GetPet 停点将各自参数列表逐项回连到这两张原表，并保存实例行号/行 SHA、模板行号/行 SHA。示例 `GetPet:44` 对应实例44（enemy.txt第32行）→模板63（enemybase.txt第63行）；`GetPet:47` 对应实例47（第35行）→模板72（第72行）。这说明参数数值首先属于实例命名空间，而不是可直接当作模板 ID 使用。
+
+固定摘要收据：`research/recovered/STONEAGE-QUEST-GETPET-INSTANCE-TABLE-JOIN-20270101.json`。CI 对其 Git blob、43/43覆盖及未验证边界做固定检查。该发现解释原脚本参数与 PET 数据表之间的静态引用，不证明 GetPet 服务实际选择、创建、发放或加入队伍；也不证明所有早期版本的同名服务采用相同语义。
