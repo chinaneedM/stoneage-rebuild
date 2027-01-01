@@ -125,12 +125,13 @@ jobs:
           run-id: 51743747466
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-complete-derived
-      - name: Capture early numeric corridor callback diagnostics
+      - name: Check numeric corridor and REQUEST observations
         run: |
           set -euo pipefail
           N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
           test -n "$N"
           python -m tools.stoneage_quest_quiz_corridor_callbacks --root "$(dirname "$(dirname "$N")")"
+          python -m tools.stoneage_quest_station_issue_replies --root "$(dirname "$(dirname "$N")")"
       - name: Reopen exact accepted derived NPC inputs
         run: python -m tools.stoneage_character_npc_ci_derived_inputs --source "$RUNNER_TEMP/npc-complete-derived" --target "$RUNNER_TEMP"
       - name: Verify exact source exchange dialogs and actual temporary filesystem saves
