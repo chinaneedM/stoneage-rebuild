@@ -52,6 +52,25 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         for row in self.report["rows"]:
             self.assertEqual(row["command"], expected[row["service"]])
 
+    def test_operand_shapes_remain_candidates_not_destinations_or_rewards(self):
+        for row in self.report["rows"]:
+            if row["service"] == "transfer":
+                self.assertIn(row["operand_shape"], ("FLOOR_X_Y_LIST", "UNPARSED"))
+                self.assertIsNone(row["candidate_id_lists"])
+            elif row["service"] in ("random_item", "add_pet"):
+                self.assertIn(row["operand_shape"], ("COMMA_NUMERIC_ID_LIST", "UNPARSED"))
+                self.assertIsNone(row["warp_candidate_points"])
+            else:
+                self.assertEqual(row["operand_shape"], "PET_CONDITION_OPERAND")
+            self.assertFalse(row["player_destination_verified"])
+            self.assertFalse(row["npc_position_effect_verified"])
+            if row["operand_shape"] == "COMMA_NUMERIC_ID_LIST":
+                self.assertEqual(len(row["candidate_id_lists"]), row["operand_count"])
+                self.assertTrue(all(type(n) is int for group in row["candidate_id_lists"] for n in group))
+            if row["operand_shape"] == "FLOOR_X_Y_LIST":
+                self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
+                self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
+
     def test_duplicate_or_moved_target_rejected_by_source_binding(self):
         # Exact source hashes and script/section identity are required before
         # a target is admitted; the production report is the positive control.
