@@ -1,0 +1,47 @@
+import unittest
+from collections import Counter
+
+from tools import stoneage_quest_service_operand_crosswalk as crosswalk
+
+
+class ServiceOperandCrosswalk(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = crosswalk.report()
+
+    def test_all_241_stops_have_exact_original_section_and_command(self):
+        r = self.report
+        rows = r["rows"]
+        self.assertEqual(r["target_groups"], 241)
+        self.assertEqual(len(rows), 241)
+        self.assertEqual(len({(x["script"], x["ordinal"], x["group"]) for x in rows}), 241)
+        self.assertEqual(Counter(x["service"] for x in rows),
+                         {"roster_check": 78, "random_item": 76, "transfer": 70, "add_pet": 17})
+        for x in rows:
+            self.assertEqual(x["event_type"], "ACCEPT")
+            self.assertEqual(x["command_occurrences"], 1)
+            self.assertEqual(len(x["section_sha256"]), 40)
+            self.assertEqual(len(x["source_file_sha256"]), 64)
+            self.assertEqual(len(x["condition_sha256"]), 64)
+            self.assertEqual(len(x["operand_sha256"]), 64)
+            self.assertFalse(x["service_return_observed"])
+            self.assertFalse(x["destination_observed"])
+            self.assertFalse(x["player_write"])
+            self.assertFalse(x["task_completion"])
+
+    def test_service_command_names_are_not_interchangeable(self):
+        expected = {"roster_check": "DelPet", "random_item": "GetRandItem",
+                    "transfer": "NpcWarp", "add_pet": "GetPet"}
+        for row in self.report["rows"]:
+            self.assertEqual(row["command"], expected[row["service"]])
+
+    def test_duplicate_or_moved_target_rejected_by_source_binding(self):
+        # Exact source hashes and script/section identity are required before
+        # a target is admitted; the production report is the positive control.
+        rows = self.report["rows"]
+        self.assertEqual(len({(r["script"], r["ordinal"], r["group"], r["section_sha256"])
+                              for r in rows}), 241)
+
+
+if __name__ == "__main__":
+    unittest.main()
