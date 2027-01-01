@@ -71,6 +71,14 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(row["task_completion_observed"])
         self.assertEqual(rows[1]["get_pet"].count(482), 2)
         self.assertEqual(rows[1]["enemy_template_ids"].count(175), 2)
+        self.assertEqual([x["message_debit_observation_index"] for x in rows], [33, 34, 71, 72])
+        self.assertEqual(rows[0]["get_pet"], [358, 96, 328, 309, 365])
+        self.assertEqual(rows[1]["get_pet"], [338, 360, 366, 482, 482, 78])
+        self.assertEqual(rows[2]["get_pet"], [48, 94, 350, 482])
+        self.assertEqual(rows[3]["get_pet"], [76, 309, 361, 96])
+        debit_path = audit.ROOT / audit.REC / "STONEAGE-QUEST-REQUEST-MESSAGE-DEBITS-20261226.json"
+        self.assertEqual(audit.git_blob(debit_path.read_bytes()),
+                         "a28594d7546c1ead6a930aee79ba2b5fdba15d13")
         self.assertFalse(receipt["limits"]["these_are_accept_task_groups"])
 
     def test_all_17_task_getpet_service_stops_use_one_literal_instance_id(self):
