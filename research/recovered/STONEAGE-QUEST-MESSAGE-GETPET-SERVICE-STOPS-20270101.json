@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.quest.message.getpet-service-stops.r1",
   "date": "2027-01-01",
-  "source_scope": "four mixed25 MESSAGE sections with DelItem/GetRandItem/GetPet declarations; separate from 241 ACCEPT service groups",
+  "source_scope": "four mixed25 MESSAGE sections with DelItem/GetRandItem/GetPet declarations; separate from 241 ACCEPT service groups; GetPet candidate lists in MESSAGE fields are literal multi-candidate parameters and their ID-to-template mappings are static PET10 table joins only",
   "private_npc_zip_sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
   "catalogue_git_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
   "pet10_table_git_blob": "25a37aeb134fb180e322e7dc335029b7374452d8",
@@ -90,7 +90,49 @@
       "primary_stop": "_NPC_EventAddPet",
       "service_return_observed": false,
       "player_write_observed": false,
-      "task_completion_observed": false
+      "task_completion_observed": false,
+      "pet_instance_template_rows": [
+        {
+          "instance_id": 358,
+          "instance_line": 205,
+          "template_id": 321,
+          "template_line": 242,
+          "instance_row_sha256": "a175e87211a0c101cf26c008263234eff4503976f47076678393ccfc7ca25cc8",
+          "template_row_sha256": "87a6cc35fc270018e393c80324a740aecbb2b36b77850d647b5c5161758c5d4e"
+        },
+        {
+          "instance_id": 96,
+          "instance_line": 61,
+          "template_id": 174,
+          "template_line": 174,
+          "instance_row_sha256": "f1344b625b50f8525fe62d5eb3748533845adff2d8486a75c33c679ae689bad8",
+          "template_row_sha256": "72715e6b0c58fbd7f8e61c385b825308c7277912f09911f5de1ff4beb41a3fb3"
+        },
+        {
+          "instance_id": 328,
+          "instance_line": 179,
+          "template_id": 243,
+          "template_line": 211,
+          "instance_row_sha256": "c803cb8bfab894c370c25337b6d891f0b51187a18c07bf112273868b44675f18",
+          "template_row_sha256": "b8bbd276ee7c46abcdc0bed0d2cbbbfb480f9faa8cf0b2edef5ed23ef42b3716"
+        },
+        {
+          "instance_id": 309,
+          "instance_line": 164,
+          "template_id": 193,
+          "template_line": 186,
+          "instance_row_sha256": "c3e42000e8ab0ae249da337835080e7304be9a9fbc6bc2d38ad17f6b794926f8",
+          "template_row_sha256": "eb872db644b4397180f4c0685d85b5169c4409e6f24ea208a99ed731f289b161"
+        },
+        {
+          "instance_id": 365,
+          "instance_line": 212,
+          "template_id": 333,
+          "template_line": 249,
+          "instance_row_sha256": "9e8a54345d83e05cd0a8b10092be9fa77d8a05fe3d7b6c01315467d137c3f797",
+          "template_row_sha256": "16ef0a7e7cd3c78b48d7d05f5ce61c6891fb5531b16e0eebf48c790ad14bf6e0"
+        }
+      ]
     },
     {
       "script": "jaruga/event/oev_edb",
@@ -137,7 +179,57 @@
       "primary_stop": "_NPC_EventAddPet",
       "service_return_observed": false,
       "player_write_observed": false,
-      "task_completion_observed": false
+      "task_completion_observed": false,
+      "pet_instance_template_rows": [
+        {
+          "instance_id": 338,
+          "instance_line": 189,
+          "template_id": 271,
+          "template_line": 224,
+          "instance_row_sha256": "f81c1bdc7144a568eac9277ec1ab9cff49f6839f2407e46367d110fbf9e887e0",
+          "template_row_sha256": "a4da2665e1feb587bb8b924f25ba3e2cf8748637bcf653c1b4198f7dfe687e6a"
+        },
+        {
+          "instance_id": 360,
+          "instance_line": 207,
+          "template_id": 323,
+          "template_line": 244,
+          "instance_row_sha256": "4acc82b0f954e4de764640511b4272349368f2e002792b75f41e6cbdadabedea",
+          "template_row_sha256": "148c493f1ce6ed1e21ef2b2e1f8ba5829255e696c93ae922ee04cd3f8ed57110"
+        },
+        {
+          "instance_id": 366,
+          "instance_line": 213,
+          "template_id": 334,
+          "template_line": 250,
+          "instance_row_sha256": "c7757e2de864371eefb2d0cb80ecc7d72ced9cce47608924868b949f5961f0df",
+          "template_row_sha256": "4d551e350e0be57c38444c127f9789d0279e034d99753cee2d76b68adb5b89a9"
+        },
+        {
+          "instance_id": 482,
+          "instance_line": 321,
+          "template_id": 175,
+          "template_line": 175,
+          "instance_row_sha256": "d39ad4c0f5a88f020e49f43c668b415029cfe817de847c67a5602c257a76a56e",
+          "template_row_sha256": "90a5e0ae295c659dfb12f9f5eb0e1b0ce8b091b849d400076ca98af20d0b8b86"
+        },
+        {
+          "instance_id": 482,
+          "instance_line": 321,
+          "template_id": 175,
+          "template_line": 175,
+          "instance_row_sha256": "d39ad4c0f5a88f020e49f43c668b415029cfe817de847c67a5602c257a76a56e",
+          "template_row_sha256": "90a5e0ae295c659dfb12f9f5eb0e1b0ce8b091b849d400076ca98af20d0b8b86"
+        },
+        {
+          "instance_id": 78,
+          "instance_line": 57,
+          "template_id": 144,
+          "template_line": 144,
+          "instance_row_sha256": "81867e0628dd4c81e5e0c10b01a4c2d89f323ab99c3c5dcb120d1ccdf7e6154a",
+          "template_row_sha256": "43dd64da8ab4df55e0a8e96c51e95afc0cc6aacf552fafd1c78ab18b64071266"
+        }
+      ]
     },
     {
       "script": "sainasu/event/oev_edc",
@@ -180,7 +272,41 @@
       "primary_stop": "_NPC_EventAddPet",
       "service_return_observed": false,
       "player_write_observed": false,
-      "task_completion_observed": false
+      "task_completion_observed": false,
+      "pet_instance_template_rows": [
+        {
+          "instance_id": 48,
+          "instance_line": 36,
+          "template_id": 73,
+          "template_line": 73,
+          "instance_row_sha256": "cf8ecc55f3ac4b78aa27881bc1d98529e3f76a0f88755ac8e2b3093c733a432f",
+          "template_row_sha256": "03b49f79349d8340fbdd508cbfab0a57ad883981ad1eb0836733f49eac2d7322"
+        },
+        {
+          "instance_id": 94,
+          "instance_line": 59,
+          "template_id": 172,
+          "template_line": 172,
+          "instance_row_sha256": "235a0c7fd6a5d53058a711ff40aabb2061ff932d31b9fe1d5f3c61b2f205a075",
+          "template_row_sha256": "dd312f5c1eb8755bec754522022bf49545e1ad7579b5a00e3e2f7737f66c3049"
+        },
+        {
+          "instance_id": 350,
+          "instance_line": 197,
+          "template_id": 301,
+          "template_line": 233,
+          "instance_row_sha256": "91fffdaa096b33faf55f9d877c88bc21a03848164229130954849547a64ca29d",
+          "template_row_sha256": "1f7c3a9f57e4d208743ba7b22fcfd2087b9f32b8d9927fa3edb0e78b8a800302"
+        },
+        {
+          "instance_id": 482,
+          "instance_line": 321,
+          "template_id": 175,
+          "template_line": 175,
+          "instance_row_sha256": "d39ad4c0f5a88f020e49f43c668b415029cfe817de847c67a5602c257a76a56e",
+          "template_row_sha256": "90a5e0ae295c659dfb12f9f5eb0e1b0ce8b091b849d400076ca98af20d0b8b86"
+        }
+      ]
     },
     {
       "script": "sainasu/event/oev_edd",
@@ -223,7 +349,41 @@
       "primary_stop": "_NPC_EventAddPet",
       "service_return_observed": false,
       "player_write_observed": false,
-      "task_completion_observed": false
+      "task_completion_observed": false,
+      "pet_instance_template_rows": [
+        {
+          "instance_id": 76,
+          "instance_line": 55,
+          "template_id": 142,
+          "template_line": 142,
+          "instance_row_sha256": "f13a16eb17bb2120e7450d30c190a73c8ae8bf587db76a865075761a8b52fbbd",
+          "template_row_sha256": "5f79bfc4b7e4fb5b431b68f587151b3cf8c8c0eb0eff9f2f637e513d49fa8fec"
+        },
+        {
+          "instance_id": 309,
+          "instance_line": 164,
+          "template_id": 193,
+          "template_line": 186,
+          "instance_row_sha256": "c3e42000e8ab0ae249da337835080e7304be9a9fbc6bc2d38ad17f6b794926f8",
+          "template_row_sha256": "eb872db644b4397180f4c0685d85b5169c4409e6f24ea208a99ed731f289b161"
+        },
+        {
+          "instance_id": 361,
+          "instance_line": 208,
+          "template_id": 324,
+          "template_line": 245,
+          "instance_row_sha256": "8de9a4acc926065e7f6fcd6ccddab23d893a5ea12bec092435366d034ccac07c",
+          "template_row_sha256": "cd38572dc6f8f03d4d701e7ff51fc0e1c9c71e33a7ed44fcdb80f5fda262a2ef"
+        },
+        {
+          "instance_id": 96,
+          "instance_line": 61,
+          "template_id": 174,
+          "template_line": 174,
+          "instance_row_sha256": "f1344b625b50f8525fe62d5eb3748533845adff2d8486a75c33c679ae689bad8",
+          "template_row_sha256": "72715e6b0c58fbd7f8e61c385b825308c7277912f09911f5de1ff4beb41a3fb3"
+        }
+      ]
     }
   ],
   "limits": {
