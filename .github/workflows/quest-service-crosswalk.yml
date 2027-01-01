@@ -62,6 +62,7 @@ jobs:
               "target_groups": r["target_groups"],
               "services": r["services"],
               "message_getpet_summary": r["message_getpet_summary"],
+              "getranditem_source_join": r["getranditem_source_join"],
               "transfer_prefix_overlap": r["transfer_prefix_overlap"],
               "transfer_prefix_unmatched": r["transfer_prefix_unmatched"],
               "prior_compiled_stop_overlap": r["prior_compiled_stop_overlap"],
