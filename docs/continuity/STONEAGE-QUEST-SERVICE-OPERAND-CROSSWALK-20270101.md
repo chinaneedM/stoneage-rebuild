@@ -249,3 +249,27 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 
 
 本轮四个 PE 段 SHA 的独立资格来源是既有 [WORLD37 R2A 静态收据](../../research/recovered/STONEAGE-STAGE-A-WORLD37-R2A-ORIGINAL-COMPILED-CAPTURE-TAIL-STATIC-R1.json)，Git blob 1c375275ad814472de2b93182cd7bb56ffc7483d。新增 GetPet 收据和 CI 测试逐段比较 .text/.data/.rdata/.idata 四个 SHA 与该收据一致；这只资格化这些完整文件内容段，不资格化本轮部分解压得到的完整 EXE 成员。
+
+
+## 本阶段验收边界与续接工作包
+
+### 已完成的静态证据
+
+- 241个 ACCEPT 服务停点已与原脚本段、操作数和既有63组原编译停点试验交叉绑定；分项为 DelPet 78、GetRandItem 76、NpcWarp 70、GetPet 17。既有63组试验中，GetPet 17、GetRandItem 34、PetLvCheck 12；服务返回仍为0。
+- 全 NPC ZIP 的43个 GetPet 数值字面量全部映射到 PET10 enemy 实例表及 enemybase 模板表；当前17个 ACCEPT GetPet 停点都是单值。
+- 另有4个 MESSAGE GetPet 多候选服务停点，独立于241个 ACCEPT 统计；候选表、PET10逐行SHA映射、MESSAGE-DEBITS观察位置及 MESSAGE-OPENINGS 独立样本均已固定。四组候选列表的首项会被原编译逗号分支排除；四组长度为5/6/4/4，均不会触发 s>N 越界边界。
+- 原 GMSV GetPet 函数体在四个完整 PE 文件内容段上静态复核：1,104字节、307条指令、33个直接调用、19个分支；helper、两个调用点、mode参数和返回续接均有固定摘要。
+- 原编译 mode=0 调用路径确认 GetPet 成功续接后才读取 DelItem，随后读取 GetRandItem；字段解析顺序不等于操作成功或实际写入。
+
+### 尚未通过的门禁
+
+- 完整 GMSV 成员本轮仍未取得 CRC/SHA 合格副本；仅四个 PE 文件内容段与此前独立合格原件逐段 SHA 一致。因此当前是**文件段限定静态证据**，不宣称完整 EXE 合格或原函数已运行。
+- 四个 MESSAGE 服务停点尚未唯一绑定 mode=0 的 _NPC_EventAdd 或 mode=1 的 _NPC_AcceptDel；不能把 mode=0 的 DelItem/GetRandItem 后续顺序外推到全部 MESSAGE 组。
+- 没有服务返回、实际宠物创建/入栏、道具扣除/增加、任务完成或事务回滚的原程序观察。
+- PR #1599 的 GitHub Actions 当前持续处于 queued；在所有必需检查成功前不合并、不将其报告为主线已验收。
+
+### 下一工作包
+
+1. 先将4个 MESSAGE 停点逐一与原编译调用者上下文绑定；若无法从现有文件段与事件分派链唯一绑定，明确保持 OPEN，不猜测。
+2. 继续对照同一 GMSV 的 _NPC_RandItemGet 与 _NPC_EventWarpNpc 原编译函数，先恢复符号/函数边界，再按同样标准做参数、调用点、返回路径静态审计；不以后代源码代替原编译证据。
+3. 只有重新取得完整 CRC/SHA 合格 GMSV 和隔离 x86 回放环境后，才设计受控测试；任何动态实验只使用一次性合成状态，不接触真实玩家存档。
