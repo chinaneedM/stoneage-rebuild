@@ -17,6 +17,9 @@ on:
       - 'tests/test_stoneage_quest_currency_owners.py'
       - 'research/recovered/STONEAGE-QUEST-CREDIT-RETURNS-20270101.json'
       - 'research/recovered/STONEAGE-QUEST-FIXED-FEE-RETURNS-20270101.json'
+      - 'research/recovered/STONEAGE-QUEST-TRANSFER-PREFIXES-20270101.json'
+      - 'tools/stoneage_quest_transfer_evidence.py'
+      - 'tests/test_stoneage_quest_transfer_evidence.py'
       - 'tools/stoneage_quest_currency_coverage.py'
       - 'tests/test_stoneage_quest_currency_coverage.py'
       - 'research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-22-QUEST-CURRENCY-SOURCE-R1.json'
@@ -453,7 +456,7 @@ jobs:
           python -m unittest tests.test_stoneage_quest_request_fault_credits
           python -m tools.stoneage_quest_request_fault_credits
           python -m unittest tests.test_stoneage_quest_lifecycle_frontier tests.test_stoneage_quest_issue_evidence tests.test_stoneage_quest_current_coverage tests.test_stoneage_quest_ordinary_evidence tests.test_stoneage_quest_currency_coverage
-          python -m unittest tests.test_stoneage_quest_currency_owners tests.test_stoneage_quest_currency_returns
+          python -m unittest tests.test_stoneage_quest_currency_owners tests.test_stoneage_quest_currency_returns tests.test_stoneage_quest_transfer_evidence
           python -m tools.stoneage_quest_lifecycle_frontier
           python -m unittest tests.test_stoneage_quest_accept_evidence tests.test_stoneage_quest_station_material_revisits
           python -m tools.stoneage_quest_accept_evidence

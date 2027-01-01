@@ -144,6 +144,12 @@ jobs:
           test "$credit_rc" -eq 0 && test "$fee_rc" -eq 0 || exit 1
           python -m unittest tests.test_stoneage_quest_station_transfer_inputs
           python -m tools.stoneage_quest_station_transfer_inputs --root "$(dirname "$(dirname "$N")")"
+          python -m unittest tests.test_stoneage_quest_station_remaining_inputs
+          quoted_rc=0
+          roster_rc=0
+          python -m tools.stoneage_quest_station_quoted_fees --root "$(dirname "$(dirname "$N")")" || quoted_rc=$?
+          python -m tools.stoneage_quest_station_roster_inputs --root "$(dirname "$(dirname "$N")")" || roster_rc=$?
+          test "$quoted_rc" -eq 0 && test "$roster_rc" -eq 0 || exit 1
           python -m tools.stoneage_quest_station_empty_offer --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_accept_replies --root "$(dirname "$(dirname "$N")")"
       - name: Reopen exact accepted derived NPC inputs
