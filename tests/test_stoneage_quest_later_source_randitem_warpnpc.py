@@ -42,11 +42,15 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = ROOT / "research/recovered/STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "64c8e3fb26f72adf826f1e861a594e6b08e83eee")
+        self.assertEqual(audit.git_blob(raw), "4c4987f8e21cbd3b4e072bd1d379dcf46fee42ce")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["selected_item_table"]["sha256"],
                          "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688")
         self.assertEqual(receipt["source"]["setup_selection"]["itemset3file"], "data/itemset.txt")
+        self.assertTrue(receipt["source"]["private_catalogue"]["all_crc_verified_this_turn"])
+        self.assertFalse(receipt["source"]["raw_itemset_member_reextracted_this_turn"])
+        self.assertEqual(receipt["source"]["private_catalogue"]["embedded_catalogue_sha256"],
+                         "0438c4fc9bf945223d46c24e9d374de436f2ac981c23fa282776281c2e772e60")
         census = receipt["census"]
         self.assertEqual(census["source_sections"], 55)
         self.assertEqual(census["types"], {"ACCEPT": 51, "MESSAGE": 4})
