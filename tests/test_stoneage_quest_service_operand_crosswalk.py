@@ -150,7 +150,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "80d295973b3772190e78843db95d770a7c1c20a6")
+        self.assertEqual(audit.git_blob(raw), "bbc7afcf69d456b073767873dfb8dae32b625d74")
         receipt = json.loads(raw)
         fn = receipt["function"]
         self.assertEqual((fn["start_va"], fn["end_va_exclusive"], fn["bytes"]),
