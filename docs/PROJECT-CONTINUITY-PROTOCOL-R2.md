@@ -2,7 +2,7 @@
 
 QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池、Windows及61视野已核；九处猜拳、现代售票/普通走廊及2751/2752原30层来源已核；[三支内票与44站位](continuity/STONEAGE-QUEST-JANKEN-ORIGINAL-20261231.md)已核，[44、47与812结算后接触](continuity/STONEAGE-QUEST-EVENT44-47-EVIDENCE-20270101.md)已核，812单独退出与47缺票重领开窗已核，五档回程已核，复入缺2752。特殊入口接触和812复答已核，原生放行待证。末关双格回程和2754持券到站已核，829经810回809。2754兑换中断已核，续查三组奖励清单与物品表，空位及实际发放待证。旧入口的完整任务索引保留于前序提交及上述记录。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池、Windows及61视野已核；九处猜拳、现代售票/普通走廊及2751/2752原30层来源已核；[三支内票与44站位](continuity/STONEAGE-QUEST-JANKEN-ORIGINAL-20261231.md)已核，[44、47与812结算后接触](continuity/STONEAGE-QUEST-EVENT44-47-EVIDENCE-20270101.md)已核，812单独退出与47缺票重领开窗已核，五档回程已核，复入缺2752。特殊入口接触和812复答已核，原生放行待证。末关双格回程和2754持券到站已核，829经810回809。2754兑换中断及三组49个候选物品已核。续查原随机发物的空位处理与服务返回，未证不发奖。旧入口的完整任务索引保留于前序提交及上述记录。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
