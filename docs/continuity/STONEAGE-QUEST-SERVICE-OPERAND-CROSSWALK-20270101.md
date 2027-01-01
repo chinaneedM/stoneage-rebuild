@@ -385,3 +385,12 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 其中 `M_1000#0` 的原条件摘要为 `3ac0df01b7e4227546ac087dcc9b51a76b3dcd0f2829afde21091f87320ca10c`，原 DelPet 字段行 SHA 为 `c9331f9bf7b869513913bc576e85464e534a8af81d5e19986777f46c910a8c1b`。它的条件与扣宠字段均保留两个 PET 选择项及原数量，不推断宠物是否实际删除、服务是否返回或玩家存档是否变化。
 
 该补充只解决原来源详细字段缺口，不提升后续源码语义或运行结果；O70 原报告的版本、部署与执行限制继续有效。
+
+
+### Hougyoku EventNo 45 的独立原始 WarpNpc 参数补充
+
+交叉索引下一次失败定位到唯一正编号 WarpNpc 段：`extra/event/hougyoku#0`。旧 QUEST08–31 详细报告未覆盖该段，但它已有独立原件研究，不能用邻近普通 EventNo=-1 段替代。
+
+本轮接入 `STONEAGE-INTEGRATION64-HOUGYOKU-SIX-ITEMS-ORIGINAL-SOURCE-R1.json`（Git blob `e30d42ef610f76b427777318bdc41261e663f7a7`），按原 NPC ZIP SHA、脚本 SHA、TYPE 物理行、EventNo、EVENT 条件摘要和每条操作字段物理行 SHA 回连原段。该段为 ACCEPT / EventNo 45；NpcWarp 原字段在第14行，行 SHA `36deac718930bbdd9d1a82ada81999ff4ea5317906e134838af46d0cf400446f`。其四个数值三元组仅保留为原始 NPC Warp 参数候选，不解释为玩家传送点或已执行目的地。
+
+补充与原始声明清点的正编号段一致：脚本 `extra/event/hougyoku`，段序0，原文件 SHA `fbc23c845a63a4fd126f5f0b8aefd85802210950db5818d2f56ab4588aa22888`，条件 SHA `a49ef21363f1bc8d22bd3dfdf63120c20fca59f87cc1ae44d1be8ea0eabb240c`。本补充只解决来源参数索引，不证明服务返回、NPC移动、玩家移动、地图到达或任务标记变化；Hougyoku 原研究中部署与实际执行限制继续有效。
