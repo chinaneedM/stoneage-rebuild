@@ -251,11 +251,16 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-INSTANCE-TABLE-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "2eac4f1d5d5e83b03da59fe58bc35637c37d6ab3")
+        self.assertEqual(audit.git_blob(raw), "8c6e7a12ddab35bcaeec38e0a05f20c5")
         receipt = json.loads(raw)
         scan = receipt["full_npc_zip_scan"]
         self.assertEqual(scan["getpet_numeric_occurrences"], 43)
         self.assertEqual(scan["unique_instance_ids"], 36)
+        self.assertEqual(scan["sections_with_getpet"], 28)
+        self.assertEqual(scan["accept_sections_with_getpet"], 23)
+        self.assertEqual(scan["accept_parameter_occurrences"], 24)
+        self.assertEqual(scan["comma_list_sections"], 4)
+        self.assertTrue(scan["all_comma_list_sections_are_message_type"])
         self.assertTrue(scan["all_43_matched_enemy_txt_field3"])
         self.assertTrue(scan["all_43_instance_template_refs_matched_enemybase_txt"])
         self.assertEqual(scan["unresolved_occurrences"], 0)
