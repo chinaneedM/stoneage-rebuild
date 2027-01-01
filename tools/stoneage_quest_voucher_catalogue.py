@@ -102,10 +102,77 @@ def compare(physical, early, catalogue, items, visits):
                 empty_slot_meaning_known=False, probability_inferred=False, actual_reward_verified=False)
 
 
+def crosscheck(physical, catalogue, operands, decisions, variants):
+    """A matching list cannot establish who accepts a voucher or gives a reward."""
+    require(physical["parent_RAR_sha256"] == operands["carrier"] == decisions["carrier"]
+            == variants["carrier"] and operands["catalogue"] == evidence.PINS["catalogue"][1]
+            and operands["world09"] == EARLY[1], "different carrier")
+    files = {r[0]:r for r in physical["files"]}
+    lines = {(r[0],op[0]):op for r in physical["files"] for op in r[6] if op[1] == "GetRandItem"}
+    require(len(lines) == 55 and len(operands["rows"]) == 50, "different random declaration scope")
+    matched, hashes, empty = set(), set(), []
+    for i,line,slots,digest in operands["rows"]:
+        block = catalogue["source_event_blocks"][i]
+        path = block["script_path"]
+        op = lines[path,line]
+        require((path,line) not in matched and files[path][2] == block["source_file_sha"]
+                and positions(op, line, "GetRandItem", op[4]) == slots
+                and sha256(op[2].encode("ascii")).hexdigest() == digest
+                and sorted(set(slots)-{None}) == block["item_numeric_refs"]["GetRandItem"],
+                "physical argument or source mismatch")
+        matched.add((path,line))
+        hashes.add(digest)
+        empty.extend([path,line,j] for j,value in enumerate(slots,1) if value is None)
+    require(len(hashes) == 34 and empty == [[SCRIPT,15,2]], "different physical arguments")
+    # Use the physical context at the line, not the script block ordinal.
+    other = "seimu/event/event01_2"
+    matches = {n:sorted(k for k,v in lines.items() if v[2] == lines[SCRIPT,n][2]) for n in (15,25,35)}
+    require(matches == {15:[(SCRIPT,15)],25:[(SCRIPT,25),(other,58)],35:[(SCRIPT,35)]},
+            "different shared reward declarations")
+    contacts = []
+    for path, number, ordinal, context, item, floors in (
+        (SCRIPT,25,1,1,2754,[810,850]), (other,58,4,3,2603,[41,42])
+    ):
+        block = evidence.one(catalogue["source_event_blocks"], script_path=path, script_block_ordinal=ordinal)
+        owners, contexts, operations = files[path][4:]
+        ctx = contexts[context]
+        debit, = [r for r in operations if r[4] == context and r[1] == "DelItem"]
+        condition, = [r[2] for r in ctx["ordered_other_control_fields"] if r[1] == "EVENT"]
+        require(lines[path,number][4] == context and sorted(r[3] for r in owners) == floors
+                and block["source_type_line"] == ctx["type_line"] and ctx["type"] == "ACCEPT"
+                and sha256(condition.encode("ascii")).hexdigest() ==
+                    block["condition_expression_decoded_cp950_UTF8_sha256"]
+                and positions(debit,debit[0],"DelItem",context) == block["item_numeric_refs"]["DelItem"] == [item],
+                "shared list with wrong obligation")
+        contacts.append(dict(script=path, section=ordinal, line=number, debit=item, floors=floors))
+    random_stops = sum(t[0][-1][4] == "_NPC_RandItemGet" for t in decisions["trials"])
+    require(random_stops == 34 and decisions["summary"]["verified_returns"] == 0
+            and variants["summary"]["inputs"] == 111 and variants["summary"]["verified_service_returns"] == 0
+            and not any(d["limits"]["service_return"] for d in (decisions,variants))
+            and not decisions["limits"]["award"] and not decisions["limits"]["rollback"]
+            and not variants["limits"]["reward"] and not variants["limits"]["native_rollback"],
+            "service evidence changed")
+    return dict(physical_fields=len(lines), matched_declarations=len(matched), unique_arguments=len(hashes),
+                shared_twenty_positions=contacts, random_stops=random_stops, variant_inputs=111,
+                verified_returns=0, rollback_proven=False)
+
+
+def service_scope(physical, catalogue):
+    return crosscheck(physical, catalogue,
+        evidence.pinned("STONEAGE-QUEST-REQUEST-RANDOM-OPERANDS-20261226.json",
+                        "105b601ec0b800e923c608720fd09730533d1327"),
+        evidence.pinned("STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json",
+                        "dd110114ec810447b541d713a0fba389a13abc53"),
+        evidence.pinned("STONEAGE-QUEST-REQUEST-SERVICE-VARIANTS-20261226.json",
+                        "dd481eda6c1f2e6e6e869379361c1c2b21420b0d"))
+
+
 def report():
     physical = evidence.pinned(*TRANSFER)
-    return compare(physical, evidence.pinned(*EARLY), evidence.pinned(*evidence.PINS["catalogue"]),
-                   index(physical), evidence.voucher_visits())
+    catalogue = evidence.pinned(*evidence.PINS["catalogue"])
+    result = compare(physical, evidence.pinned(*EARLY), catalogue, index(physical), evidence.voucher_visits())
+    result["service_scope"] = service_scope(physical, catalogue)
+    return result
 
 
 if __name__ == "__main__":

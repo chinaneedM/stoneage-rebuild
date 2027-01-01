@@ -1,6 +1,7 @@
 """Source-only controls for the ordinary voucher reward lists."""
 from copy import deepcopy
 import unittest
+from unittest.mock import patch
 from tools import stoneage_quest_voucher_catalogue as audit
 
 
@@ -61,6 +62,43 @@ class VoucherCatalogue(unittest.TestCase):
         self.data["item01_joins"] = list(pairs.items())
         with self.assertRaisesRegex(ValueError, "item identity"):
             self.compare()
+
+    def test_shared_list_does_not_merge_two_different_tasks(self):
+        scope = audit.service_scope(self.physical,self.catalogue)
+        self.assertEqual(scope["matched_declarations"], 50)
+        self.assertEqual(scope["unique_arguments"], 34)
+        self.assertEqual([c["debit"] for c in scope["shared_twenty_positions"]],[2754,2603])
+        self.assertEqual(scope["verified_returns"],0)
+        self.assertFalse(scope["rollback_proven"])
+
+    def test_shared_list_does_not_authorize_the_other_voucher(self):
+        data = deepcopy(self.physical)
+        other = next(r for r in data["files"] if r[0] == "seimu/event/event01_2")
+        op = next(r for r in other[6] if r[0] == 57)
+        op[2] = "2754"
+        op[3] = audit.sha256(b"DelItem:2754").hexdigest()
+        op[5] = [[1,"2754",[[1,"2754","BARE_ITEM_INTEGER",2754,None]]]]
+        with self.assertRaisesRegex(ValueError, "wrong obligation"):
+            audit.service_scope(data,self.catalogue)
+
+    def test_physical_context_is_not_the_catalogue_ordinal(self):
+        data = deepcopy(self.physical)
+        other = next(r for r in data["files"] if r[0] == "seimu/event/event01_2")
+        next(r for r in other[6] if r[0] == 58)[4] = 4
+        with self.assertRaisesRegex(ValueError, "wrong obligation"):
+            audit.service_scope(data,self.catalogue)
+
+    def test_unverified_service_return_is_not_a_reward(self):
+        real = audit.evidence.pinned
+        with patch.object(audit.evidence, "pinned") as read:
+            def changed(name, blob):
+                doc = real(name, blob)
+                if "SERVICE-VARIANTS" in name:
+                    doc["limits"]["service_return"] = True
+                return doc
+            read.side_effect = changed
+            with self.assertRaisesRegex(ValueError, "service evidence"):
+                audit.service_scope(self.physical,self.catalogue)
 
     def test_wrong_level_contact_rejected(self):
         self.visits["rows"][0]["level"] = 50
