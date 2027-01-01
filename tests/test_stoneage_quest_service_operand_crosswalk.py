@@ -47,6 +47,9 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                          "e562e1ef3cf56031c49af5b5bc5b6a1a4e79947c867f687d3594be7a32e775d4")
         self.assertEqual(row["operand_count"], 1)
         self.assertEqual(row["operand_shape"], "PET_CONDITION_OPERAND")
+        self.assertEqual(row["operand_source_line"], 10)
+        self.assertEqual(row["operand_source_line_sha256"],
+                         "c9331f9bf7b869513913bc576e85464e534a8af81d5e19986777f46c910a8c1b")
         self.assertEqual(row["operand_numeric_literals"], [0, 113, 2, 0, 114, 2])
         self.assertFalse(row["service_return_observed"])
         self.assertFalse(row["player_write"])
