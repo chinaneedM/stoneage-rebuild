@@ -589,6 +589,14 @@ def _station_check(app, facade, pack, workspace, npc):
             and exit812["temporary_exit_readbacks"]==2
             and not any(exit812[k] for k in ("event_triggered","pet_granted","player_save_modified",
                 "production_handler_enabled","private_text_exported")), "812 isolated exit incomplete")
+    from tools import stoneage_quest_quiz_reissue
+    reissue=stoneage_quest_quiz_reissue.verify(Path(npc).resolve().parent.parent)
+    print(json.dumps({"quiz_47_reissue":reissue},sort_keys=True),flush=True)
+    require(reissue["verified"] and len(reissue["rows"])==14
+            and len({r["case"] for r in reissue["rows"]})==14
+            and not any(reissue[k] for k in ("reply_sent","battle_executed","player_save_modified",
+                "natural_acquisition","pet_granted","special_gate_executed","production_handler_enabled",
+                "private_text_exported")), "event 47 opening controls incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
