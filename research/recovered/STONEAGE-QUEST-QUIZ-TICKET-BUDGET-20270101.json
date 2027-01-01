@@ -1,0 +1,494 @@
+{
+  "schema": "stoneage.quest.quiz.ticket-budget.r1",
+  "candidate_head": "59063397eb8ea757ae762d160cc3be6bfa7de159",
+  "merge_preview": "083020c1e68769c160f2ce39c02afdb2b913ef7a",
+  "accepted_main": "7e9f3a1339b8144ee93136c4da6ac55c425d68fe",
+  "accepted_tree": "89167c8dcd943e339f73302e2daea7282c40524e",
+  "run_id": 53079588183,
+  "job_id": 164365877579,
+  "checks_passed": 7,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_battle": false,
+    "actual_drop": false,
+    "controlled_outcomes": true,
+    "initial_fixtures": true,
+    "natural_ticket_obtained": false,
+    "owner_readbacks": 6,
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "readbacks": 192,
+    "refusals": 18,
+    "registry_modified": false,
+    "rows": [
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 800,
+        "case": "exact",
+        "commands": 196,
+        "completed": 10,
+        "event_sha256": "e3af00bef83d1e543452d22247117d4158aed2a26761cf803bbfdad5982c1f60",
+        "gold": 9400,
+        "initial_janken": 3,
+        "initial_quiz": 7,
+        "position": [
+          811,
+          32,
+          26
+        ],
+        "readbacks": 23,
+        "refusals": 0,
+        "refused_item": null,
+        "visit": {
+          "branch": 800,
+          "event_changed": false,
+          "interaction": false,
+          "legs": [
+            {
+              "command_sha256": "d273fb2b32e7ff70fab469f037936efdb4acef7a866cc2f268a45c1458c9f19d",
+              "commands": 10,
+              "key": [
+                "quiz/quiz.create",
+                1
+              ],
+              "stand": [
+                810,
+                29,
+                17
+              ]
+            },
+            {
+              "command_sha256": "5db5064bf41d64d4dacdcbb8205f56cd3cd9427f05a2f2c39c83fa75bfa971da",
+              "commands": 1,
+              "key": [
+                "quiz/quiz.create",
+                2
+              ],
+              "stand": [
+                810,
+                28,
+                17
+              ]
+            }
+          ],
+          "pet_granted": false,
+          "readbacks": 2,
+          "start": [
+            810,
+            28,
+            27
+          ]
+        }
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 800,
+        "case": "quiz",
+        "commands": 184,
+        "completed": 9,
+        "event_sha256": "9d76e85efc213a07bc671ad1b100cda2c11e09d2762423e2672d36d401485e2a",
+        "gold": 9400,
+        "initial_janken": 3,
+        "initial_quiz": 6,
+        "position": [
+          809,
+          18,
+          20
+        ],
+        "readbacks": 21,
+        "refusals": 2,
+        "refused_item": 2752,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            10,
+            2752
+          ],
+          [
+            11,
+            2752
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 800,
+        "case": "hand",
+        "commands": 149,
+        "completed": 7,
+        "event_sha256": "6709a4f5933be4791d9e4d4d5ffb195ab7b88a738bdb81be89b64a9310945260",
+        "gold": 9400,
+        "initial_janken": 2,
+        "initial_quiz": 7,
+        "position": [
+          807,
+          18,
+          20
+        ],
+        "readbacks": 17,
+        "refusals": 2,
+        "refused_item": 2751,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 800,
+        "case": "empty",
+        "commands": 27,
+        "completed": 0,
+        "event_sha256": "a7d2c3e0ddc8508aa039fbbb2e4e3638b97972c4b11e10f9ffb73011318025f3",
+        "gold": 9400,
+        "initial_janken": 0,
+        "initial_quiz": 0,
+        "position": [
+          800,
+          29,
+          20
+        ],
+        "readbacks": 3,
+        "refusals": 2,
+        "refused_item": 2752,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 820,
+        "case": "exact",
+        "commands": 196,
+        "completed": 10,
+        "event_sha256": "010241ac3ebcde8b6830dbcbc3dfe1c75f6e5851308467150432b7b9534335dc",
+        "gold": 8000,
+        "initial_janken": 3,
+        "initial_quiz": 7,
+        "position": [
+          811,
+          32,
+          26
+        ],
+        "readbacks": 23,
+        "refusals": 0,
+        "refused_item": null,
+        "visit": {
+          "branch": 820,
+          "event_changed": false,
+          "interaction": false,
+          "legs": [
+            {
+              "command_sha256": "d273fb2b32e7ff70fab469f037936efdb4acef7a866cc2f268a45c1458c9f19d",
+              "commands": 10,
+              "key": [
+                "quiz/quiz.create",
+                1
+              ],
+              "stand": [
+                810,
+                29,
+                17
+              ]
+            },
+            {
+              "command_sha256": "5db5064bf41d64d4dacdcbb8205f56cd3cd9427f05a2f2c39c83fa75bfa971da",
+              "commands": 1,
+              "key": [
+                "quiz/quiz.create",
+                2
+              ],
+              "stand": [
+                810,
+                28,
+                17
+              ]
+            }
+          ],
+          "pet_granted": false,
+          "readbacks": 2,
+          "start": [
+            810,
+            28,
+            27
+          ]
+        }
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 820,
+        "case": "quiz",
+        "commands": 184,
+        "completed": 9,
+        "event_sha256": "8a26b9d288792a7fb0b8ec1225903dcf50836fe7f9782f0f19def9804f95467f",
+        "gold": 8000,
+        "initial_janken": 3,
+        "initial_quiz": 6,
+        "position": [
+          829,
+          18,
+          20
+        ],
+        "readbacks": 21,
+        "refusals": 2,
+        "refused_item": 2752,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            10,
+            2752
+          ],
+          [
+            11,
+            2752
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 820,
+        "case": "hand",
+        "commands": 149,
+        "completed": 7,
+        "event_sha256": "9f20c3355265a18869e8c4183e68c881d97565c9d128fb3c4a63575398ae0029",
+        "gold": 8000,
+        "initial_janken": 2,
+        "initial_quiz": 7,
+        "position": [
+          827,
+          18,
+          20
+        ],
+        "readbacks": 17,
+        "refusals": 2,
+        "refused_item": 2751,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 820,
+        "case": "empty",
+        "commands": 27,
+        "completed": 0,
+        "event_sha256": "a849b4c1d84c112def9d8b34412cd0d6c6f5c56d6d34772ed5fcc76d71a0ed7c",
+        "gold": 8000,
+        "initial_janken": 0,
+        "initial_quiz": 0,
+        "position": [
+          820,
+          29,
+          20
+        ],
+        "readbacks": 3,
+        "refusals": 2,
+        "refused_item": 2752,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 840,
+        "case": "exact",
+        "commands": 196,
+        "completed": 10,
+        "event_sha256": "9f0a27ec02f1da6939c306602e920040db718a82bb814e8a0b76283330e103df",
+        "gold": 7200,
+        "initial_janken": 3,
+        "initial_quiz": 7,
+        "position": [
+          851,
+          32,
+          26
+        ],
+        "readbacks": 23,
+        "refusals": 0,
+        "refused_item": null,
+        "visit": {
+          "branch": 840,
+          "event_changed": false,
+          "interaction": false,
+          "legs": [
+            {
+              "command_sha256": "7f23f31230342d7f41b54f3edd68eff741768f50a75ca928cc71c520e8cdcf09",
+              "commands": 10,
+              "key": [
+                "quiz/quiz.create",
+                4
+              ],
+              "stand": [
+                850,
+                29,
+                17
+              ]
+            },
+            {
+              "command_sha256": "56a4918234d56026169a15568a09a2e30141e4d815bc3c51743ae1b8f72b234f",
+              "commands": 1,
+              "key": [
+                "quiz/quiz.create",
+                5
+              ],
+              "stand": [
+                850,
+                28,
+                17
+              ]
+            }
+          ],
+          "pet_granted": false,
+          "readbacks": 2,
+          "start": [
+            850,
+            28,
+            27
+          ]
+        }
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 840,
+        "case": "quiz",
+        "commands": 184,
+        "completed": 9,
+        "event_sha256": "cc390d115e928ba8cca5c934bf3669598bb9d1ab8ce0ba4fc9ade39159aa56a7",
+        "gold": 7200,
+        "initial_janken": 3,
+        "initial_quiz": 6,
+        "position": [
+          849,
+          18,
+          20
+        ],
+        "readbacks": 21,
+        "refusals": 2,
+        "refused_item": 2752,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            10,
+            2752
+          ],
+          [
+            11,
+            2752
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 840,
+        "case": "hand",
+        "commands": 149,
+        "completed": 7,
+        "event_sha256": "8dfeacefbdc7b98250b011994ffa7cdda9a21cd2de8564687cc7546b424160e3",
+        "gold": 7200,
+        "initial_janken": 2,
+        "initial_quiz": 7,
+        "position": [
+          847,
+          18,
+          20
+        ],
+        "readbacks": 17,
+        "refusals": 2,
+        "refused_item": 2751,
+        "visit": null
+      },
+      {
+        "bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 840,
+        "case": "empty",
+        "commands": 27,
+        "completed": 0,
+        "event_sha256": "3ec36c8c2ad727cc6ce28cb6e143620763f9ae6ff79a74cd073c188d0ef17b99",
+        "gold": 7200,
+        "initial_janken": 0,
+        "initial_quiz": 0,
+        "position": [
+          840,
+          29,
+          20
+        ],
+        "readbacks": 3,
+        "refusals": 2,
+        "refused_item": 2752,
+        "visit": null
+      }
+    ],
+    "successful_exits": 3,
+    "verified": true
+  }
+}

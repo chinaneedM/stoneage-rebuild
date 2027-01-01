@@ -33,6 +33,15 @@ def accepted():
     return ref
 
 
+def accepted_budget():
+    from tools.stoneage_quest_exchange_sites import _load
+    record = _load("STONEAGE-QUEST-QUIZ-TICKET-BUDGET-20270101.json",
+                   "4e81df568f3591158d1d3d6414e69108f1111b95")
+    check(record["workflow_conclusion"] == "success" and record["checks_passed"] == 7
+          and record["observation"]["verified"], "unaccepted ticket budget")
+    return record["observation"]
+
+
 def initial_bag(quiz, hands):
     return {**{5+i: 2752 for i in range(quiz)},
             **{13+i: 2751 for i in range(hands)}, 17: 2479}
