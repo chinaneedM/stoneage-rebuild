@@ -597,6 +597,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(reissue[k] for k in ("reply_sent","battle_executed","player_save_modified",
                 "natural_acquisition","pet_granted","special_gate_executed","production_handler_enabled",
                 "private_text_exported")), "event 47 opening controls incomplete")
+    from tools import stoneage_quest_quiz_return_access
+    returning=stoneage_quest_quiz_return_access.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,
+        corridor_gates,outside_tickets,continuous,exit812)
+    print(json.dumps({"quiz_return_access":returning},sort_keys=True),flush=True)
+    require(returning["verified"] and returning["temporary_readbacks"]==11
+            and not any(returning[k] for k in ("position_replaced","resupply","event_triggered","battle_executed",
+                "natural_route_verified","player_save_modified","production_handler_enabled")),
+            "quiz return access incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
