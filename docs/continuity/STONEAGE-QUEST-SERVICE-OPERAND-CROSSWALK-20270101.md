@@ -90,3 +90,21 @@ R3 工作流新增独立步骤，对241组唯一键、服务类别计数、原�
 1. 优先恢复并核验原 mixed25 GMSV 可执行文件（历史固定 SHA-256：`d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00`）的可用只读副本；仅有符号地址或后续 C 源码，不足以证明当前编译版本的函数体。
 2. 先从原编译 `_NPC_EventAddPet`（已观察入口 `0x4abba0`）和调用者 `0x4b0d95` 复核函数边界、参数解析、候选选择、敌人表查找、宠物槽写入及返回路径；同样方法再分别处理 `_NPC_RandItemGet`、`_NPC_PetLvCheckType2`、`_NPC_EventWarpNpc`。
 3. 只有在原编译函数体可复算、调用参数可与本索引逐组绑定、返回值和调用后状态均可读回时，才可把某个服务组从 OPEN 提升为已验证返回。任何缺失都继续保持只读停点，不执行生产玩家档写入。
+
+
+## GetPet 参数的原表候选映射（只读交叉核对）
+
+从 Library 中受控读取的 `StoneAge-CHAR01-mixed25-all-npc-original-private.zip` 已做完整 ZIP CRC 测试：995,176 bytes、2,205 members，SHA-256 `c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f`。其中 `jaruga/event/event06_1` 原始成员为 1,297 bytes，SHA-256 `3ac3d3388f7914e497eb884de310633e5386f9aaaa784c66cc54b9ad1bbf4aae`，与主仓 NPC 源索引同路径记录一致。该文件的两个 ACCEPT 段分别含 `GetPet:44` 和 `GetPet:47`。
+
+另以同一原始 RAR 的 PET10 只读目录记录核对服务端表：
+- 原始 RAR SHA-256：`d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5`；
+- `enemy.txt` SHA-256：`cc7418d3b6726f1c458fef9e44a24696d05f076b67c62a56ed2293e26ae63bb6`；
+- `enemybase.txt` SHA-256：`1be7d5226798f7abaabe1f1e74aa1533fcd10e3eaf43f6497d63afa91df3e8b7`。
+
+PET 表静态读取工具 `stoneage_pet_high_first_51_accept.py` 以 `enemy.txt` 字段3作为 instance ID、字段4作为 template ID，再以 `enemybase.txt` 字段6定位模板记录。按这一**表结构映射**：
+- 数值44 → `enemy.txt` 第32行 → 模板63 → `enemybase.txt` 第63行“特洛昆”；
+- 数值47 → `enemy.txt` 第35行 → 模板72 → `enemybase.txt` 第72行“呼拔拔”。
+
+对 NPC ZIP 中所有可解析的 `GetPet` 数值字面量做只读扫描，43/43 均能匹配 `enemy.txt` 字段3，涉及36个不同数值及36个不同模板。该全档扫描包含 ACCEPT 以外的 MESSAGE/REQUEST 及非当前任务来源，不能等同于241索引中的17个发宠组。
+
+**解释边界：**后续公开源码的 `NPC_EventAddPet` 使用 `ENEMY_ID` 搜索敌人表；与上述原始表结构及43/43匹配结果相互支持“GetPet 参数可能是 enemy instance ID，而非 enemybase 模板 ID”的竞争假说。因此 `GetPet:44` 的候选解释是模板63“特洛昆”，而不是模板44；但当前 mixed25 原编译 `NPC_EventAddPet` 函数体尚未执行/反汇编闭合，不能把该映射升级为原服务已证返回或已发宠。保持 OPEN，待17个实际服务组逐一绑定后再作最终结论。
