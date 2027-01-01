@@ -104,3 +104,23 @@
 服务操作分型保持独立：队伍检查→`DelPet` 条件入口；随机物品→`GetRandItem`；WarpNpc→`NpcWarp`；发宠→`GetPet`。重复操作数按原出现顺序保留，不压成单值。索引明确标记所有241组均无已观察服务返回、目的地、玩家写入或任务完成证明。
 
 配套 `tests/test_stoneage_quest_service_operand_crosswalk.py` 已接入 R3 工作流。待该工作流对当前 HEAD 实际运行并通过后，才将此交叉索引登记为已验收；失败时按原脚本版本、操作数数量或字段差异逐项修正，不放宽来源身份门禁。
+
+
+## 2027-01-01｜服务停点交叉核查扩展：NpcWarp 与 GetRandItem
+
+在241个服务停点的原脚本操作数索引基础上，继续补充两类服务的源数据联接：
+
+### NpcWarp
+- 从原 NPC ZIP 逐段清点76个 NpcWarp ACCEPT 声明：75个 EventNo=-1，1个 EventNo=45；477个坐标出现位置、109个不同坐标、25个 floor ID。
+- 70个已确认服务停点与既有69个普通 transfer-prefix 组逐键联接；唯一新增组应为 EventNo45 的 extra/event/hougyoku#0。剩余6个普通原声明不混入70个服务停点。
+- 25个候选 floor 中21个找到同号原客户端 DAT，4个未闭合（200、500、6000、7777；6000仅有 MAP）。451个可按 DAT 几何检查的坐标在零基和一基矩形边界内；26个坐标属于未闭合 floor。未做可走性/碰撞/服务执行。
+- 后续公开源码 NPC_EventWarpNpc 以 meindex 作为移动对象并按 NPC 工作计数器轮转候选点；只作为版本受限的对照，不提升为 mixed25 原编译结论。
+
+### GetRandItem
+- 原 NPC ZIP 共有55个含 GetRandItem 的源事件段（51 ACCEPT、4 MESSAGE），1040个数值候选位置、369个不同 item ID。
+- 按此前已验 setup.cf，四个 itemset selector 均选 data/itemset.txt；1040/1040 数值候选在该原表目录中找到记录，未匹配0。一个空逗号字段保留 UNPARSED。
+- 76个 GetRandItem 服务停点现增加逐段回连：要求匹配51个 ACCEPT 源段的规范化路径、EventNo、条件 SHA 与参数 SHA，并校验原 itemset 来源摘要。此逐组回连仍待 QUEST 专用 CI 实际执行。
+- 后续公开源码 NPC_RandItemGet 以 rand()%N 并将0映射为N，使用一基索引1..N；与 GetPet 逗号分支不同，不可套用首项排除规则。原 mixed25 编译函数体仍未通过完整原件符号/函数边界验证。
+
+### 当前发布与门禁
+所有新增机器收据、工具、测试和文档均在 PR #1599 的工作分支 qa/quest-service-crosswalk-r2。PR 基于 main 343b562，当前 mergeable，但所有必需 Actions 仍为 queued；不得合并或登记为 main 已验收。PET、NPC、地图、装备及战斗冻结保持不变；QUEST_STORY 仍是唯一活动模块。
