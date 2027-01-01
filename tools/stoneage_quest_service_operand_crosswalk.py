@@ -244,6 +244,8 @@ def report():
                   and all(r["service"] == "transfer" for r in rows if
                           (r["script"], r["ordinal"], r["group"]) in transfer_by_key),
                   "transfer-prefix crosswalk scope changed")
+    transfer_keys = {(r["script"], r["ordinal"], r["group"]) for r in rows if r["service"] == "transfer"}
+    audit.require(set(transfer_by_key) <= transfer_keys, "unmatched prior transfer-prefix group")
     transfer_overlap = 0
     for row in rows:
         key = (row["script"], row["ordinal"], row["group"])
