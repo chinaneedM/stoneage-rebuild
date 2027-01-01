@@ -17,10 +17,14 @@
 ## 如何看条件组数据
 
 - 92 个可解析接取组中，62 个正编号组有同输入接取结果。另 30 个无编号组中，21 个发物，9 个没有发物。11 个联合输入另计。见[接取复验](STONEAGE-QUEST-ISSUE-REPLIES-20270101.md)。
-- 654 个可解析交付组中，367 个确认后返回。另有 [241 个确认后服务停点](STONEAGE-QUEST-DELIVERY-SERVICES-20270101.md)，涉及 78 个队伍检查、76 个随机物品、70 个传送和 17 个发宠条件组。367 个返回中包括余额不足后提示返回等情况。即使能打开交付窗口，也不能据此推断已结算。见[报价和队伍](STONEAGE-QUEST-REMAINING-EVIDENCE-20270101.md)及[转选复验](STONEAGE-QUEST-REDIRECT-EVIDENCE-20270101.md)。
+- 654 个可解析交付组中，[367 个确认后返回](STONEAGE-QUEST-DELIVERY-RETURNS-20270101.md)。另有 [241 个确认后服务停点](STONEAGE-QUEST-DELIVERY-SERVICES-20270101.md)，涉及 78 个队伍检查、76 个随机物品、70 个传送和 17 个发宠条件组。367 个返回中包括余额不足后提示返回等情况。即使能打开交付窗口，也不能据此推断已结算。见[报价和队伍](STONEAGE-QUEST-REMAINING-EVIDENCE-20270101.md)及[转选复验](STONEAGE-QUEST-REDIRECT-EVIDENCE-20270101.md)。
 - 1,979 个可解析消息条件组中，[普通及长条件消息](STONEAGE-QUEST-LONG-REPLIES-20270101.md)有 1,453 组命中并应答，55 组无窗返回，320 组转选，3 组待定，1 组止于服务。[另 147 组](STONEAGE-QUEST-MESSAGE-EFFECTS-20270101.md)单列标记、物品及特殊入口。7 个清理组有受控返回记录。见[生命周期索引](STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)。
 
 上述四类合计 2,732 个可解析条件组。一次任务可以用到多个组，同一组也可能被不同阶段共用。当前没有定义并验收过的全部独立任务链清单，因此不报整套任务的完成百分比。另有 15 个交付和 5 个消息的不可解析例外段保留在索引之外。
+
+## 交接冲突
+
+触发受保护的操作时，按读档后的当前步骤提示。详见[交接保护](STONEAGE-QUEST-HANDOVER-GUIDANCE-20270101.md)。这项改动不新增已完成任务。
 
 ## 四次联合测试与复查方法
 
@@ -39,3 +43,7 @@
 - 从 6000 到 41、42 已做分段核验，时间及战斗服务仍未接通。另已核对 22 个异常段和 104 × 33 组对照。
 
 这些检查只说明各段行为。另见[普通消息核验](STONEAGE-QUEST-MESSAGE-REPLIES-20270101.md)。以上均未计入新增通关任务。
+
+## 交付分段依据
+
+[交付72项](STONEAGE-QUEST-ACCEPT-REPLIES-20270101.md)已核。178 个位置中有 165 个返回。[材料差异与46号复访](STONEAGE-QUEST-MATERIAL-REVISITS-20270101.md)已核。[无编号普通组](STONEAGE-QUEST-ORDINARY-INPUTS-20270101.md)124项、[金额回执](STONEAGE-QUEST-CURRENCY-RETURNS-20270101.md)已核。[传送前](STONEAGE-QUEST-TRANSFER-EVIDENCE-20270101.md)69组及[报价和队伍](STONEAGE-QUEST-REMAINING-EVIDENCE-20270101.md)43项已核。[转选与条件变化](STONEAGE-QUEST-REDIRECT-EVIDENCE-20270101.md)已核。交付654组中367组确认返回，241组止于服务。

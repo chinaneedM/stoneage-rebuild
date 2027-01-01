@@ -644,6 +644,9 @@ class CarriedChainRuntimeTests(unittest.TestCase):
             self.assertIsNotNone(row)
             self.assertEqual(row.phase,phase)
             self.assertEqual(len(row.route),7-phase)
+            if 1<=phase<=6:
+                from tools.stoneage_quest_in_progress import _guidance
+                self.assertIn(row.route[0].title,_guidance(self.pack,state))
             self.assertIn("6号发宠尚未开放","\n".join(line for line,_ in chain_lines(row)))
             before=encode(state)
             with patch.object(self.chain,"transition",side_effect=AssertionError), \
@@ -725,6 +728,20 @@ class CarriedChainRuntimeTests(unittest.TestCase):
             self.assertIsNone(e.request(self.rt.seventeen,loaded))
             row=journal.entry(self.pack,loaded)
             self.assertEqual((row.phase,row.followup),(7,"active"))
+            from tools.stoneage_quest_in_progress import protect
+            old_revision=self.facade.save_revision(f"event17-{home}")
+            with patch.object(self.app,"status",Mock()) as status, patch.object(
+                    self.facade,"save_game",side_effect=AssertionError):
+                self.assertTrue(protect(self.app))
+                status.set.assert_called_once()
+                note=status.set.call_args.args[0]
+                self.assertIn("17 号已接取",note)
+                self.assertIn("、".join(map(str,e.missing_materials(loaded))),note)
+                self.assertNotIn("接取17号",note)
+            self.assertIs(self.app.session,loaded)
+            self.assertFalse(self.app.dirty)
+            self.assertEqual(encode(loaded),encode(result))
+            self.assertEqual(self.facade.save_revision(f"event17-{home}"),old_revision)
             self.assertIn("缺少2457、2458、2459","\n".join(line for line,_ in chain_lines(row)))
             self.app.session=replace(loaded,player_position=MapPosition(*e.GATE_STAND))
             self.app.npc_visible_keys={e.GATE}
