@@ -1,0 +1,95 @@
+"""Join the 241 observed service stops to exact original ACCEPT sections.
+
+This is a source/operand crosswalk only. It never invokes a service or infers
+its return, player state, inventory state, or task completion.
+"""
+from collections import Counter
+from hashlib import sha256
+import re
+
+from tools import stoneage_quest_delivery_service_evidence as delivery
+from tools import stoneage_quest_exchange_audit as audit
+
+SERVICE_COMMAND = {
+    "roster_check": "DelPet",
+    "random_item": "GetRandItem",
+    "transfer": "NpcWarp",
+    "add_pet": "GetPet",
+}
+
+
+def _sha(text):
+    return sha256(text.encode("utf-8")).hexdigest()
+
+
+def _numbers(text):
+    return [int(x) for x in re.findall(r"(?<![A-Za-z])\d+", text)]
+
+
+def report():
+    cat = audit.frozen_catalogue()
+    blocks = {(b["script_path"], b["script_block_ordinal"]): b
+              for b in cat["source_event_blocks"]}
+    scripts = {r["path"]: r["original_sha256"] for r in cat["source_scripts"]}
+    details, coverage, extra = audit.detail_index(blocks, scripts)
+    evidence = delivery.report()
+    rows = []
+    seen = set()
+    for stop in evidence["entries"]:
+        key = (stop["script"], stop["ordinal"])
+        group_key = (*key, stop["group"])
+        audit.require(group_key not in seen, "duplicate service target group")
+        seen.add(group_key)
+        block = blocks.get(key)
+        detail = details.get(key)
+        audit.require(block is not None and detail is not None, "missing exact source section")
+        q, event, condition, source_report = detail
+        command = SERVICE_COMMAND[stop["service"]]
+        actions = audit.operands(q, event)
+        audit.require(event["type"] == "ACCEPT"
+                      and event.get("event_number", event.get("event_no")) == block["event_number"]
+                      and block["source_End_found"]
+                      and block["source_file_sha"] == scripts[stop["script"]]
+                      and event.get("section_sha256", block["source_section_decoded_cp950_normalized_UTF8_sha256"])
+                          == block["source_section_decoded_cp950_normalized_UTF8_sha256"]
+                      and _sha(condition) == block["condition_expression_decoded_cp950_UTF8_sha256"],
+                      "source section identity mismatch")
+        audit.require(command in actions and block["source_operations"].get(command) == 1,
+                      "service command absent or ambiguous")
+        operand = actions[command]
+        audit.require(type(operand) is str and operand != "", "empty or non-text operand")
+        rows.append(dict(
+            script=stop["script"], ordinal=stop["ordinal"], group=stop["group"],
+            section_sha256=stop["section"],
+            source_file_sha256=block["source_file_sha"],
+            event_number=block["event_number"], event_type=event["type"],
+            condition_sha256=_sha(condition),
+            condition_numeric_literals=_numbers(condition),
+            service=stop["service"], command=command,
+            command_occurrences=block["source_operations"][command],
+            operand_sha256=_sha(operand), operand_utf8_bytes=len(operand.encode("utf-8")),
+            operand_numeric_literals=_numbers(operand),
+            prior_observation_count=len(stop["observations"]),
+            observation_sources=[v["source"] for v in stop["observations"]],
+            service_return_observed=False, destination_observed=False,
+            player_write=False, task_completion=False,
+        ))
+    counts = dict(Counter(r["service"] for r in rows))
+    audit.require(len(rows) == len(seen) == 241
+                  and counts == {"roster_check": 78, "random_item": 76,
+                                 "transfer": 70, "add_pet": 17},
+                  "service crosswalk scope changed")
+    return dict(schema="stoneage.quest.service-operand-crosswalk.r1",
+                source_evidence_sha256=evidence["sha256"],
+                catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
+                matched_source_sections=len(details), detail_coverage=coverage,
+                additional_command_counts=extra, target_groups=len(rows),
+                services=counts, rows_sha256=delivery.digest(rows),
+                limits=dict(service_returns=0, destinations=0, player_writes=0,
+                            completed_tasks=0, original_native_runtime=False),
+                rows=rows)
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(report(), ensure_ascii=False, sort_keys=True, separators=(",", ":")))
