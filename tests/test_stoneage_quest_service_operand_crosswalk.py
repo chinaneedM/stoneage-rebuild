@@ -157,7 +157,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "eddb4ad7932bf2e765e01abc3ab7efbdbe988226")
+        self.assertEqual(audit.git_blob(raw), "44ce8467bfcf9040825bb5f9a49cd41004db0975")
         receipt = json.loads(raw)
         fn = receipt["function"]
         self.assertEqual((fn["start_va"], fn["end_va_exclusive"], fn["bytes"]),
@@ -204,6 +204,9 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(receipt["callers"][1]["args"]["mode"], 1)
         self.assertEqual(receipt["callers"][1]["on_return_true"], "0x4b0d9d")
         self.assertEqual(receipt["callers"][1]["on_return_false"], "0x4b1587")
+        self.assertEqual(receipt["callers"][0]["post_service_static_sequence"][-1]["literal"],
+                         "DelItem")
+        self.assertFalse(receipt["limits"]["post_service_delitem_execution_observed"])
         targets = set(fn["direct_call_targets"])
         self.assertTrue({"0x46a210", "0x46a100", "0x46d470", "0x55af70", "0x55b030", "0x55afe0"} <= targets)
         self.assertTrue(all(v["matched_prior_qualified_section"]
