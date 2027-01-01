@@ -29,11 +29,59 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(x["player_write"])
             self.assertFalse(x["task_completion"])
 
+    def test_prior_compiled_stop_trials_are_joined_once_without_inventing_returns(self):
+        r = self.report
+        self.assertEqual(r["prior_compiled_stop_overlap"],
+                         {"roster_check": 12, "random_item": 34, "add_pet": 17})
+        self.assertEqual(r["prior_debit_observations"],
+                         {"not_entered": 32, "slot_cleared": 26, "returned_without_clear": 5})
+        joined = [x for x in r["rows"] if x["prior_compiled_stop"] is not None]
+        self.assertEqual(len(joined), 63)
+        self.assertEqual(sum(x["prior_compiled_stop"]["phase_count"] for x in joined), 261)
+        expected = {"roster_check": "_NPC_PetLvCheckType2", "random_item": "_NPC_RandItemGet", "add_pet": "_NPC_EventAddPet"}
+        for x in joined:
+            prior = x["prior_compiled_stop"]
+            self.assertEqual(prior["stop"], expected[x["service"]])
+            self.assertEqual(len(prior["scans_sha256"]), 64)
+            self.assertFalse(prior["service_return_observed"])
+            self.assertFalse(prior["post_state_observed"])
+
     def test_service_command_names_are_not_interchangeable(self):
         expected = {"roster_check": "DelPet", "random_item": "GetRandItem",
                     "transfer": "NpcWarp", "add_pet": "GetPet"}
         for row in self.report["rows"]:
             self.assertEqual(row["command"], expected[row["service"]])
+
+    def test_operand_shapes_remain_candidates_not_destinations_or_rewards(self):
+        for row in self.report["rows"]:
+            if row["service"] == "transfer":
+                self.assertIn(row["operand_shape"], ("FLOOR_X_Y_LIST", "UNPARSED"))
+                self.assertIsNone(row["candidate_id_lists"])
+            elif row["service"] in ("random_item", "add_pet"):
+                self.assertIn(row["operand_shape"], ("COMMA_NUMERIC_ID_LIST", "UNPARSED"))
+                self.assertIsNone(row["warp_candidate_points"])
+            else:
+                self.assertEqual(row["operand_shape"], "PET_CONDITION_OPERAND")
+            self.assertFalse(row["player_destination_verified"])
+            self.assertFalse(row["npc_position_effect_verified"])
+            if row["operand_shape"] == "COMMA_NUMERIC_ID_LIST":
+                self.assertEqual(len(row["candidate_id_lists"]), row["operand_count"])
+                self.assertTrue(all(type(n) is int for group in row["candidate_id_lists"] for n in group))
+            if row["operand_shape"] == "FLOOR_X_Y_LIST":
+                self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
+                self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
+
+    def test_operand_inventory_is_only_a_source_literal_summary(self):
+        inventory = self.report["operand_inventory"]
+        for service in ("add_pet", "random_item"):
+            row = inventory[service]
+            self.assertLessEqual(row["parseable_groups"], row["groups"])
+            self.assertGreaterEqual(row["candidate_occurrences"], row["unique_candidate_ids"])
+            self.assertEqual(len(row["candidate_ids_sha256"]), 64)
+        transfer = inventory["transfer"]
+        self.assertLessEqual(transfer["parseable_groups"], transfer["groups"])
+        self.assertEqual(transfer["unique_floor_ids"], sorted(set(transfer["unique_floor_ids"])))
+        self.assertEqual(len(transfer["points_sha256"]), 64)
 
     def test_duplicate_or_moved_target_rejected_by_source_binding(self):
         # Exact source hashes and script/section identity are required before
