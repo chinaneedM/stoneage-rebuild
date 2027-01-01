@@ -234,6 +234,10 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                          "1c375275ad814472de2b93182cd7bb56ffc7483d")
         self.assertEqual(receipt["prior_section_qualification_receipt"]["git_blob"],
                          "1c375275ad814472de2b93182cd7bb56ffc7483d")
+        prior = json.loads(prior_path.read_text())
+        prior_sections = prior["source_qualification"]["four_file_backed_section_sha256_equal_previously_independently_verified_WORLD34_R2_R3"]
+        for name, section in receipt["pe_file_backed_sections"].items():
+            self.assertEqual(section["sha256"], prior_sections[name])
         self.assertFalse(receipt["gmsv_member"]["full_member_sha_pass_this_turn"])
         self.assertFalse(receipt["limits"]["function_executed"])
         self.assertFalse(receipt["limits"]["service_return_observed"])
