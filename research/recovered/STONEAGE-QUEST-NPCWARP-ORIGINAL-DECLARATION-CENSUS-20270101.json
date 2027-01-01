@@ -7,7 +7,8 @@
     "sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
     "members": 2205,
     "zip_crc_all_members_passed": true,
-    "source_class": "community-preserved mixed25 NPC archive, not authenticated official historical deployment"
+    "source_class": "community-preserved mixed25 NPC archive, not authenticated official historical deployment",
+    "source_zip_path_prefix": "npc/"
   },
   "census": {
     "source_event_sections_with_npcwarp": 76,
@@ -50,7 +51,7 @@
     "canonical_rows_sha256": "58c5fbb2284af209448495ff7ba52721a993a32185542732a515b6654fc660e2"
   },
   "positive_numbered_section": {
-    "script": "npc/extra/event/hougyoku",
+    "script": "extra/event/hougyoku",
     "ordinal": 0,
     "event_number": 45,
     "source_file_sha256": "fbc23c845a63a4fd126f5f0b8aefd85802210950db5818d2f56ab4588aa22888",
@@ -78,7 +79,8 @@
         58,
         44
       ]
-    ]
+    ],
+    "source_zip_path": "npc/extra/event/hougyoku"
   },
   "relation_to_service_stops": {
     "observed_service_stop_groups": 70,
