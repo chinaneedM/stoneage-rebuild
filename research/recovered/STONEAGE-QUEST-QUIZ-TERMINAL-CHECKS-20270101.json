@@ -1,0 +1,365 @@
+{
+  "schema": "stoneage.quest.quiz.terminal-checks.r1",
+  "candidate_head": "645a26b0b46b516c5f1b6068e776e5026e231c6c",
+  "merge_preview": "f40beb8d852b4a4357f5c4c838560695774ff2e2",
+  "accepted_main": "4b56df82c9d7ccdc4749239123cbf99956dc31e7",
+  "accepted_tree": "de42bfd932a8c34d75b7572d048d521042603318",
+  "run_id": 53086707612,
+  "job_id": 164388661550,
+  "checks_passed": 5,
+  "workflow_conclusion": "success",
+  "observation": {
+    "lanes": {
+      "event_triggered": false,
+      "modified_topology": false,
+      "natural_route_verified": false,
+      "player_save_modified": false,
+      "private_text_exported": false,
+      "production_handler_enabled": false,
+      "readbacks": 12,
+      "rows": [
+        {
+          "approach": [
+            809,
+            18,
+            13
+          ],
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "forward": 3138,
+          "gold": 9400,
+          "landing": [
+            810,
+            28,
+            27
+          ],
+          "outbound": {
+            "command_sha256": "f0a1b07708489123fdbf169b9d7809e5c7e45bc6348136ea70627e1b669921af",
+            "steps": 2
+          },
+          "reciprocal": 3139,
+          "returned": [
+            809,
+            18,
+            13
+          ],
+          "reverse": {
+            "command_sha256": "642af7ac61238f8618960b35c9d3ee18e8e807d84d094060061ff3a5c649cff6",
+            "steps": 2
+          },
+          "selected": 3139,
+          "source_save": "quiz-budget-exact-800-20-quiz-809"
+        },
+        {
+          "approach": [
+            809,
+            19,
+            13
+          ],
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "forward": 3140,
+          "gold": 9400,
+          "landing": [
+            810,
+            29,
+            27
+          ],
+          "outbound": {
+            "command_sha256": "e3691989594f2129b81b5e9e85e24b74b228b85eb12310e21524d372af6e0d76",
+            "steps": 2
+          },
+          "reciprocal": 3141,
+          "returned": [
+            809,
+            19,
+            13
+          ],
+          "reverse": {
+            "command_sha256": "0c2ffd08412b0c43df4c5ff04c4123a96bdbfeac7123ad7a353fc8581be5f8b1",
+            "steps": 2
+          },
+          "selected": 3141,
+          "source_save": "quiz-budget-exact-800-20-quiz-809"
+        },
+        {
+          "approach": [
+            829,
+            18,
+            13
+          ],
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "forward": 3196,
+          "gold": 8000,
+          "landing": [
+            810,
+            28,
+            27
+          ],
+          "outbound": {
+            "command_sha256": "b6f9c59fc93c9e9a1d8025c75650ef410178067c07b11036a29ff247ec10d2ec",
+            "steps": 2
+          },
+          "reciprocal": 3197,
+          "returned": [
+            809,
+            18,
+            13
+          ],
+          "reverse": {
+            "command_sha256": "642af7ac61238f8618960b35c9d3ee18e8e807d84d094060061ff3a5c649cff6",
+            "steps": 2
+          },
+          "selected": 3139,
+          "source_save": "quiz-budget-exact-820-20-quiz-829"
+        },
+        {
+          "approach": [
+            829,
+            19,
+            13
+          ],
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "forward": 3198,
+          "gold": 8000,
+          "landing": [
+            810,
+            29,
+            27
+          ],
+          "outbound": {
+            "command_sha256": "424684e054c4a5896debde242aafd692eff78fb82f2f608903db4730820f08fd",
+            "steps": 2
+          },
+          "reciprocal": 3199,
+          "returned": [
+            809,
+            19,
+            13
+          ],
+          "reverse": {
+            "command_sha256": "0c2ffd08412b0c43df4c5ff04c4123a96bdbfeac7123ad7a353fc8581be5f8b1",
+            "steps": 2
+          },
+          "selected": 3141,
+          "source_save": "quiz-budget-exact-820-20-quiz-829"
+        },
+        {
+          "approach": [
+            849,
+            18,
+            13
+          ],
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "forward": 3264,
+          "gold": 7200,
+          "landing": [
+            850,
+            28,
+            27
+          ],
+          "outbound": {
+            "command_sha256": "d81c2c6cdb888f9122ee28f59b5c3203d8afc8762363abc7eb7f5ac7c53c2df1",
+            "steps": 2
+          },
+          "reciprocal": 3265,
+          "returned": [
+            849,
+            18,
+            13
+          ],
+          "reverse": {
+            "command_sha256": "837ace2e3c2a788331455cdc2b8ca4df4c3c260c9bad83878f055244b39a2adc",
+            "steps": 2
+          },
+          "selected": 3265,
+          "source_save": "quiz-budget-exact-840-20-quiz-849"
+        },
+        {
+          "approach": [
+            849,
+            19,
+            13
+          ],
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "forward": 3266,
+          "gold": 7200,
+          "landing": [
+            850,
+            29,
+            27
+          ],
+          "outbound": {
+            "command_sha256": "fb6d789ab9342fe6dd1d7d62991723cd5810f526bd25a41a6c1aaa0443af70db",
+            "steps": 2
+          },
+          "reciprocal": 3267,
+          "returned": [
+            849,
+            19,
+            13
+          ],
+          "reverse": {
+            "command_sha256": "7cd73997d575ebc05d1046e8edb4b211be0b9e989e0f146af2aae36b1b581e47",
+            "steps": 2
+          },
+          "selected": 3267,
+          "source_save": "quiz-budget-exact-840-20-quiz-849"
+        }
+      ],
+      "verified": true
+    },
+    "voucher": {
+      "natural_route_verified": false,
+      "player_save_modified": false,
+      "private_text_exported": false,
+      "production_handler_enabled": false,
+      "random_service_called": false,
+      "reward_granted": false,
+      "rows": [
+        {
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "branch": 800,
+          "comparable_level_trials": 4,
+          "comparison_section": 2,
+          "exact_bag_trials": 0,
+          "level": 30,
+          "owner": [
+            "quiz/quiz.create",
+            3
+          ],
+          "readback": true,
+          "source_save": "quiz-owners-800-1",
+          "stand": [
+            810,
+            27,
+            17
+          ],
+          "steps": 1
+        },
+        {
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "branch": 820,
+          "comparable_level_trials": 4,
+          "comparison_section": 1,
+          "exact_bag_trials": 0,
+          "level": 50,
+          "owner": [
+            "quiz/quiz.create",
+            3
+          ],
+          "readback": true,
+          "source_save": "quiz-owners-820-1",
+          "stand": [
+            810,
+            27,
+            17
+          ],
+          "steps": 1
+        },
+        {
+          "bag": [
+            [
+              5,
+              2754
+            ],
+            [
+              17,
+              2479
+            ]
+          ],
+          "branch": 840,
+          "comparable_level_trials": 4,
+          "comparison_section": 0,
+          "exact_bag_trials": 0,
+          "level": 70,
+          "owner": [
+            "quiz/quiz.create",
+            6
+          ],
+          "readback": true,
+          "source_save": "quiz-owners-840-1",
+          "stand": [
+            850,
+            27,
+            17
+          ],
+          "steps": 1
+        }
+      ],
+      "temporary_readbacks": 3,
+      "verified": true,
+      "voucher_debited": false
+    }
+  }
+}

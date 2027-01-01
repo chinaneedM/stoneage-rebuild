@@ -17,6 +17,33 @@ class EventEvidence(unittest.TestCase):
         self.d[key] = deepcopy(self.original[key])
         return self.d[key]
 
+    def test_second_corridor_does_not_return_to_829(self):
+        receipt = evidence.terminal_receipt()
+        special = evidence.special_receipt()
+        result = evidence.terminal_summary(receipt, special)
+        self.assertEqual(result["return_floors"]["829"], 809)
+        for delta in (dict(returned=[829,18,13]), dict(landing=[830,28,27]),
+                      dict(selected=3197), dict(reverse={"steps":1})):
+            with self.subTest(delta=delta):
+                data = deepcopy(receipt)
+                evidence.one(data["lanes"]["rows"], approach=[829,18,13]).update(delta)
+                with self.assertRaisesRegex(ValueError, "terminal lane"):
+                    evidence.terminal_summary(data, special)
+
+    def test_contact_is_not_voucher_exchange(self):
+        special = evidence.special_receipt()
+        for delta in (dict(bag=[[5,2754]]),dict(stand=[830,27,17]),dict(exact_bag_trials=1),
+                      dict(source_save="quiz-owners-800-1"),dict(comparison_section=0)):
+            with self.subTest(delta=delta):
+                data = evidence.terminal_receipt()
+                evidence.one(data["voucher"]["rows"], branch=820).update(delta)
+                with self.assertRaisesRegex(ValueError, "voucher contact"):
+                    evidence.terminal_summary(data, special)
+        data = evidence.terminal_receipt()
+        data["voucher"]["random_service_called"] = True
+        with self.assertRaisesRegex(ValueError, "voucher contact"):
+            evidence.terminal_summary(data, special)
+
     def test_recorded_states_are_not_admissions(self):
         result = evidence.inspect(self.d)["special_declarations"]
         self.assertFalse(result["native_selector_executed"])

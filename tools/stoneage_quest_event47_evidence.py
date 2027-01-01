@@ -355,6 +355,56 @@ def return_summary(data):
                 first_missing_item=2752, natural_resupply=False)
 
 
+def terminal_receipt():
+    record = pinned("STONEAGE-QUEST-QUIZ-TERMINAL-CHECKS-20270101.json",
+                    "a03b32407ba6e7c6a510ba7cabb4978ea666200e")
+    require(record["workflow_conclusion"] == "success" and record["checks_passed"] == 5
+            and record["observation"]["lanes"]["verified"]
+            and record["observation"]["voucher"]["verified"], "unaccepted terminal checks")
+    return record["observation"]
+
+
+def voucher_visits():
+    return terminal_receipt()["voucher"]
+
+
+def lane_receipt():
+    return terminal_receipt()["lanes"]
+
+
+def terminal_summary(observations, special):
+    lanes, vouchers = observations["lanes"], observations["voucher"]
+    require(len(lanes["rows"]) == 6 and lanes["readbacks"] == 12 and lanes["verified"]
+            and not any(lanes[k] for k in ("modified_topology","natural_route_verified",
+                                            "player_save_modified","event_triggered")),
+            "terminal walk scope changed")
+    require(vouchers["verified"] and vouchers["temporary_readbacks"] == len(vouchers["rows"]) == 3
+            and not any(vouchers[k] for k in ("voucher_debited","reward_granted","random_service_called",
+                                              "player_save_modified","natural_route_verified")),
+            "voucher contact scope changed")
+    for branch, source, end, back, owner, level, gold, section in (
+        (800,809,810,809,3,30,9400,2), (820,829,810,809,3,50,8000,1), (840,849,850,849,6,70,7200,0)
+    ):
+        desk = one(vouchers["rows"], branch=branch)
+        prior = one(special["approaches"], branch=branch)
+        require(desk["stand"] == [end,27,17] and desk["steps"] == 1 and desk["readback"]
+                and desk["owner"] == ["quiz/quiz.create", owner] and desk["level"] == level
+                and desk["source_save"] == prior["source_save"] == f"quiz-owners-{branch}-1"
+                and desk["bag"] == prior["bag"] == [[5,2754],[17,2479]]
+                and desk["comparison_section"] == section and desk["comparable_level_trials"] == 4
+                and desk["exact_bag_trials"] == 0, "different voucher contact or control")
+        for offset in (0,1):
+            row = one(lanes["rows"], approach=[source,18+offset,13])
+            require(row["source_save"] == f"quiz-budget-exact-{branch}-20-quiz-{source}"
+                    and row["bag"] == desk["bag"] and row["gold"] == gold
+                    and row["landing"] == [end,28+offset,27] and row["returned"] == [back,18+offset,13]
+                    and (row["reciprocal"] == row["selected"]) == (branch != 820)
+                    and row["outbound"]["steps"] > 0 and row["reverse"]["steps"] >= 2,
+                    "different terminal lane or reverse direction")
+    return dict(terminal_lane_readbacks=12, return_floors={"809":809,"829":809,"849":849},
+                voucher_desk_readbacks=3, voucher_contact_only=True, exact_old_bag_trials=0)
+
+
 def special_receipt():
     record = pinned("STONEAGE-QUEST-QUIZ-SPECIAL-ACCESS-20270101.json",
                     "8996bbcd1f9697f0ec1b13ae5c570dc8de9489c7")
@@ -444,6 +494,7 @@ def inspect(d):
         "held_gate_floors": sorted(g["position"][0] for g in special),
         "gate_alternatives": [2753,2759], "quiz_entry": 2753, "quiz_success_item": 2759,
         "return_access": return_summary(return_receipt()),
+        "terminal_checks": terminal_summary(terminal_receipt(), special_receipt()),
         "event47_retry": retry_summary(reissue_receipt(), row),
         "reward_sources": reward_sources(d, row["roster"]),
         "delivery_offer": delivery_offer(d["offer"], req["carrier"]),
