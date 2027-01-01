@@ -56,7 +56,7 @@ jobs:
               "warp_point_candidates": r["warp_point_candidates"],
               "pet_service_candidates": [
                   {"script": x["script"], "ordinal": x["ordinal"], "group": x["group"],
-                   "candidate_id_lists": x["candidate_id_lists"]}
+                   "candidate_id_lists": x["candidate_id_lists"], "pet_instance_candidates": x["pet_instance_candidates"]}
                   for x in r["rows"] if x["service"] == "add_pet"
               ],
               "rows_sha256": r["rows_sha256"],
