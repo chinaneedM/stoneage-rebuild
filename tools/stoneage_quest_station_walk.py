@@ -616,6 +616,22 @@ def _station_check(app, facade, pack, workspace, npc):
                 "event_triggered","natural_route_verified","production_handler_enabled",
                 "player_save_modified","registry_modified","private_text_exported")),
             "special approach and 812 internal checks incomplete")
+    from tools import stoneage_quest_event47_evidence as special_evidence
+    require(special==special_evidence.special_receipt(), "different five-save special access results")
+    from tools import stoneage_quest_quiz_return_lanes, stoneage_quest_quiz_voucher_contact
+    lanes=stoneage_quest_quiz_return_lanes.verify(app,facade,pack,workspace,budget)
+    print(json.dumps({"quiz_return_lanes":lanes},sort_keys=True),flush=True)
+    require(lanes["verified"] and lanes["readbacks"]==12 and len(lanes["rows"])==6
+            and not any(lanes[k] for k in ("natural_route_verified","modified_topology","player_save_modified",
+                "event_triggered","production_handler_enabled","private_text_exported")),
+            "terminal lane checks incomplete")
+    voucher=stoneage_quest_quiz_voucher_contact.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,budget)
+    print(json.dumps({"quiz_voucher_contact":voucher},sort_keys=True),flush=True)
+    require(voucher["verified"] and voucher["temporary_readbacks"]==3 and len(voucher["rows"])==3
+            and not any(voucher[k] for k in ("voucher_debited","reward_granted","random_service_called",
+                "player_save_modified","private_text_exported","production_handler_enabled","natural_route_verified")),
+            "carried voucher coverage incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)

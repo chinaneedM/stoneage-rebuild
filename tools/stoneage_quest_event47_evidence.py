@@ -355,6 +355,35 @@ def return_summary(data):
                 first_missing_item=2752, natural_resupply=False)
 
 
+def special_receipt():
+    record = pinned("STONEAGE-QUEST-QUIZ-SPECIAL-ACCESS-20270101.json",
+                    "8996bbcd1f9697f0ec1b13ae5c570dc8de9489c7")
+    require(record["workflow_conclusion"] == "success" and record["checks_passed"] == 5
+            and record["observation"]["verified"], "unaccepted special access")
+    return record["observation"]
+
+
+def opening_comparison(request, reissue, gates):
+    """Compare recorded post-states against declarations, not native decisions."""
+    require(len(gates) == 3 and all(g["free"].split(",") ==
+            [f"LV>0&ENDEV=44&NOWEV=47&ITEM={n}" for n in (2753,2759)] for g in gates),
+            "unknown special entrance conditions")
+    states = [(f"44_slot_{i+5}", request["observations"]["trials"][str(i)][0]["post"]) for i in (0,14)]
+    states.extend((r["case"], r["observation"]["post"]) for r in reissue["rows"])
+    groups = {"neither": [], "ticket": [], "proof": [], "both": []}
+    for name, (bag, now, ended, level, _) in states:
+        ids = {v for k,v in bag if 5 <= k <= 19}
+        flags = 44 in ended and 47 in now
+        slot = (int(2753 in ids) + 2*int(2759 in ids)) if flags and level > 0 else 0
+        groups[("neither", "ticket", "proof", "both")[slot]].append(name)
+    require(len(states) == len({name for name,_ in states}) == 16
+            and sorted(groups["ticket"]) == ["active","fifth","initial","last_free","ticket_present"]
+            and groups["proof"] == ["proof_present"] and groups["both"] == ["both_present"]
+            and len(groups["neither"]) == 9, "unexpected state-to-clause comparison")
+    return dict(groups=groups, recorded_states=len(states), per_gate=True,
+                native_selector_executed=False, admission_inferred=False)
+
+
 def inspect(d):
     msg = blocks(d)
     req, credit, gates = d["request"], d["credit"], d["gates"]
@@ -411,6 +440,7 @@ def inspect(d):
         "event44_after_decline": {"active": [44], "ended": [], "item": 2753},
         "event47_synthetic_opening": {"active": [47], "ended": [44], "item": 2753,
                                       "slots": [5,19], "full_bag_changed": False},
+        "special_declarations": opening_comparison(req, reissue_receipt(), special),
         "held_gate_floors": sorted(g["position"][0] for g in special),
         "gate_alternatives": [2753,2759], "quiz_entry": 2753, "quiz_success_item": 2759,
         "return_access": return_summary(return_receipt()),

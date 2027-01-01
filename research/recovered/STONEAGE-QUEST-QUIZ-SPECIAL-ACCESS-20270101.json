@@ -1,0 +1,260 @@
+{
+  "schema": "stoneage.quest.quiz.special-access.r1",
+  "candidate_head": "b99a7c5c8ce128e2efb21f632d2566b77aadeb1f",
+  "merge_preview": "05d6e24e1f233c687e951cf0f9f847a838593687",
+  "accepted_main": "5b2567160ec18dfa3efe130c8a8f12889deac37a",
+  "accepted_tree": "32d7f5513bc2ce25c71ae2eea966a741fa350d43",
+  "run_id": 53085952532,
+  "job_id": 164386231967,
+  "checks_passed": 5,
+  "workflow_conclusion": "success",
+  "observation": {
+    "approaches": [
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 800,
+        "events": [
+          {
+            "command_sha256": "8444672a47b78254106ec0a21a1e85f8c818221196a8969e8fd21be31930bcde",
+            "commands": 3,
+            "destination": [
+              810,
+              28,
+              14
+            ],
+            "expanded": 38,
+            "kind": "ordinary_approach",
+            "source": [
+              810,
+              28,
+              17
+            ]
+          }
+        ],
+        "ordinary_scope_holds": 2,
+        "owner": [
+          "genout/quiz.create",
+          16
+        ],
+        "readbacks": 1,
+        "source_save": "quiz-owners-800-1",
+        "stand": [
+          810,
+          28,
+          14
+        ],
+        "steps": 3
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 820,
+        "events": [
+          {
+            "command_sha256": "8444672a47b78254106ec0a21a1e85f8c818221196a8969e8fd21be31930bcde",
+            "commands": 3,
+            "destination": [
+              810,
+              28,
+              14
+            ],
+            "expanded": 38,
+            "kind": "ordinary_approach",
+            "source": [
+              810,
+              28,
+              17
+            ]
+          }
+        ],
+        "ordinary_scope_holds": 2,
+        "owner": [
+          "genout/quiz.create",
+          16
+        ],
+        "readbacks": 1,
+        "source_save": "quiz-owners-820-1",
+        "stand": [
+          810,
+          28,
+          14
+        ],
+        "steps": 3
+      },
+      {
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 840,
+        "events": [
+          {
+            "command_sha256": "efd8da6968492fdcf2861c04bbfe5f2fa8ce7b4b5c68918441e76c44410e8591",
+            "commands": 3,
+            "destination": [
+              850,
+              28,
+              14
+            ],
+            "expanded": 38,
+            "kind": "ordinary_approach",
+            "source": [
+              850,
+              28,
+              17
+            ]
+          }
+        ],
+        "ordinary_scope_holds": 2,
+        "owner": [
+          "genout/quiz.create",
+          137
+        ],
+        "readbacks": 1,
+        "source_save": "quiz-owners-840-1",
+        "stand": [
+          850,
+          28,
+          14
+        ],
+        "steps": 3
+      }
+    ],
+    "event_triggered": false,
+    "inside": [
+      {
+        "bag": [
+          [
+            5,
+            2759
+          ],
+          [
+            12,
+            2752
+          ]
+        ],
+        "events": [
+          {
+            "command_sha256": "99cc368e5849d8e78e71a5e6b8833ff571abc70d871c70ecc75be8db2e680df8",
+            "commands": 6,
+            "destination": [
+              812,
+              29,
+              20
+            ],
+            "expanded": 59,
+            "kind": "ordinary_approach",
+            "source": [
+              812,
+              27,
+              14
+            ]
+          },
+          {
+            "command_sha256": "de60bc6b024cf45179b5d6dd8d56fd78b209e66eb1a01d2b110707ed83ff0437",
+            "commands": 6,
+            "destination": [
+              812,
+              27,
+              14
+            ],
+            "expanded": 121,
+            "kind": "ordinary_approach",
+            "source": [
+              812,
+              29,
+              20
+            ]
+          }
+        ],
+        "mode": "threshold_met",
+        "quiz_refusals": 2,
+        "readbacks": 2,
+        "source_save": "quiz-world-fixture-14",
+        "steps": 12
+      },
+      {
+        "bag": [
+          [
+            12,
+            2752
+          ]
+        ],
+        "events": [
+          {
+            "command_sha256": "99cc368e5849d8e78e71a5e6b8833ff571abc70d871c70ecc75be8db2e680df8",
+            "commands": 6,
+            "destination": [
+              812,
+              29,
+              20
+            ],
+            "expanded": 59,
+            "kind": "ordinary_approach",
+            "source": [
+              812,
+              27,
+              14
+            ]
+          },
+          {
+            "command_sha256": "de60bc6b024cf45179b5d6dd8d56fd78b209e66eb1a01d2b110707ed83ff0437",
+            "commands": 6,
+            "destination": [
+              812,
+              27,
+              14
+            ],
+            "expanded": 121,
+            "kind": "ordinary_approach",
+            "source": [
+              812,
+              29,
+              20
+            ]
+          }
+        ],
+        "mode": "threshold_missed",
+        "quiz_refusals": 2,
+        "readbacks": 2,
+        "source_save": "quiz-world-fixture-15",
+        "steps": 12
+      }
+    ],
+    "natural_route_verified": false,
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "registry_modified": false,
+    "source_only": [
+      830
+    ],
+    "special_selector_executed": false,
+    "special_warp_executed": false,
+    "temporary_readbacks": 7,
+    "verified": true
+  }
+}

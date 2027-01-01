@@ -17,6 +17,23 @@ class EventEvidence(unittest.TestCase):
         self.d[key] = deepcopy(self.original[key])
         return self.d[key]
 
+    def test_recorded_states_are_not_admissions(self):
+        result = evidence.inspect(self.d)["special_declarations"]
+        self.assertFalse(result["native_selector_executed"])
+        self.assertFalse(result["admission_inferred"])
+        self.assertEqual([len(result["groups"][k]) for k in ("neither","ticket","proof","both")],
+                         [9,5,1,1])
+        self.assertTrue({"44_slot_5","44_slot_19"} <= set(result["groups"]["neither"]))
+
+    def test_holder_also_needs_both_flags_and_positive_level(self):
+        gates = [g for g in self.d["gates"]["configurations"] if g["kind"] == "event_held"]
+        for index, bad in ((1,[]), (2,[]), (3,0), (0,[[4,2759]])):
+            with self.subTest(index=index):
+                retry = evidence.reissue_receipt()
+                evidence.one(retry["rows"], case="proof_present")["observation"]["post"][index] = bad
+                with self.assertRaisesRegex(ValueError, "state-to-clause"):
+                    evidence.opening_comparison(self.d["request"], retry, gates)
+
     def test_observed_states_stay_separate(self):
         report = evidence.inspect(self.d)
         self.assertEqual(report["event44_after_decline"]["active"], [44])
