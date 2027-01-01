@@ -96,6 +96,14 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                          "faa7c7d003cd455bb76512e429a77726a25ae8530f67cfa72954426fd24de60d")
         self.assertEqual((fn["instructions"], fn["direct_calls"], fn["branch_instructions"]),
                          (307, 33, 19))
+        helper = receipt["delimiter_helper"]
+        self.assertEqual((helper["start_va"], helper["end_va_exclusive"], helper["bytes"]),
+                         ("0x407090", "0x407350", 704))
+        self.assertEqual(helper["sha256"],
+                         "f54335e65300d7a1325d43902a0e8db54cc33813e77c48eef84f1f44a4e43ba4")
+        self.assertTrue(helper["observed_index_semantics"]["zero_based"])
+        self.assertTrue(helper["inference"]["first_candidate_excluded_for_comma_lists"])
+        self.assertFalse(helper["inference"]["applies_to_single_value_task_stops"])
         self.assertEqual(receipt["function"]["symbol_receipt_git_blob"],
                          "2a45004916ed0f41c37d2c49f48db79127bba289")
         symbol_path = audit.ROOT / "research/pets/PET-HIGH-FIRST-54-EGG-ROLE-AND-FUNCTION-ACCEPTED-R1.json"
