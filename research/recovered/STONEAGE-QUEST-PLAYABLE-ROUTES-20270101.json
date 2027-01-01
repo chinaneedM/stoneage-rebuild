@@ -1,0 +1,146 @@
+{
+  "observed": {
+    "continuation": [
+      {
+        "birth": 3,
+        "carried_slots": 4,
+        "chain": {
+          "active": [
+            6
+          ],
+          "completed": [
+            1,
+            7,
+            8
+          ],
+          "held_reward_contacts": 1,
+          "journal_views": 8,
+          "save_readbacks": 7,
+          "transactions": 7,
+          "walk_steps": 2110
+        },
+        "seventeen": {
+          "active": [
+            6,
+            17
+          ],
+          "completed": [
+            1,
+            7,
+            8
+          ],
+          "gate_readonly": 1,
+          "journal_views": 3,
+          "readbacks": 2,
+          "total_steps": 1668,
+          "transactions": 1
+        }
+      },
+      {
+        "birth": 4,
+        "carried_slots": 4,
+        "chain": {
+          "active": [
+            6
+          ],
+          "completed": [
+            1,
+            7,
+            8
+          ],
+          "held_reward_contacts": 1,
+          "journal_views": 8,
+          "save_readbacks": 7,
+          "transactions": 7,
+          "walk_steps": 1934
+        },
+        "seventeen": {
+          "active": [
+            6,
+            17
+          ],
+          "completed": [
+            1,
+            7,
+            8
+          ],
+          "gate_readonly": 1,
+          "journal_views": 3,
+          "readbacks": 2,
+          "total_steps": 1666,
+          "transactions": 1
+        }
+      }
+    ],
+    "exchanges": {
+      "cases": 55,
+      "keywords": 6,
+      "sections": 14,
+      "settled_and_reloaded": 55,
+      "sites": 12
+    },
+    "one": {
+      "births": [
+        3,
+        4
+      ],
+      "deliveries": 2,
+      "injected_items": 0,
+      "position_substitutions": 0,
+      "receipts": 2,
+      "requests": 2,
+      "returns": [
+        3,
+        4
+      ],
+      "save_reloads": 8,
+      "timed_entries": 0,
+      "wallet_changes": 0
+    },
+    "two": {
+      "births": [
+        1,
+        2
+      ],
+      "deliveries": 2,
+      "injected_items": 0,
+      "position_substitutions": 0,
+      "requests": 2,
+      "save_reloads": 4,
+      "timed_entries": 0,
+      "wallet_changes": 0
+    }
+  },
+  "schema": "stoneage.quest.playable-routes.r1",
+  "sha256": "f23c349e8cb86bff2228c240aff956272ab431ab8ce2ce128a90a1223ce2a6b2",
+  "sources": [
+    {
+      "commit": "0a8c35d815d513a606b68969f1b44578f6e4c074",
+      "job": 164485134668,
+      "pr": 1591,
+      "run": 53117539848,
+      "source_digest": "f9e1d4c6f4a7bfeeb4017bd85f386d58f5ccacac8b7886f5c9535e6dee212dbe"
+    },
+    {
+      "commit": "369d7de49fe7c6dbc8e90135d6bda889db72727e",
+      "job": 164496292080,
+      "pr": 1592,
+      "run": 53121086148,
+      "source_digest": "f9e1d4c6f4a7bfeeb4017bd85f386d58f5ccacac8b7886f5c9535e6dee212dbe"
+    },
+    {
+      "commit": "4c1a6282e5cb4cc0dc9df053fa2d77abdc8b1151",
+      "job": 164510144468,
+      "pr": 1593,
+      "run": 53125512682,
+      "source_digest": "f9e1d4c6f4a7bfeeb4017bd85f386d58f5ccacac8b7886f5c9535e6dee212dbe"
+    },
+    {
+      "commit": "40ccf487bbf6d5f14fcd7ceb46b8d2da2137061e",
+      "job": 164530238364,
+      "pr": 1594,
+      "run": 53131941421,
+      "source_digest": "f9e1d4c6f4a7bfeeb4017bd85f386d58f5ccacac8b7886f5c9535e6dee212dbe"
+    }
+  ]
+}
