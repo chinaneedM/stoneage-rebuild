@@ -1,0 +1,101 @@
+{
+  "schema": "stoneage.quest.npcwarp-original-declaration-census.r1",
+  "date": "2027-01-01",
+  "source": {
+    "name": "StoneAge-CHAR01-mixed25-all-npc-original-private.zip",
+    "bytes": 995176,
+    "sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+    "members": 2205,
+    "zip_crc_all_members_passed": true,
+    "source_class": "community-preserved mixed25 NPC archive, not authenticated official historical deployment"
+  },
+  "census": {
+    "source_event_sections_with_npcwarp": 76,
+    "types": {
+      "ACCEPT": 76
+    },
+    "event_numbers": {
+      "45": 1,
+      "-1": 75
+    },
+    "coordinate_occurrences": 477,
+    "unique_coordinate_triples": 109,
+    "unique_floor_ids": [
+      118,
+      122,
+      200,
+      500,
+      777,
+      2000,
+      4000,
+      5105,
+      5501,
+      5502,
+      5503,
+      5505,
+      5506,
+      5507,
+      5508,
+      6000,
+      7777,
+      20309,
+      30001,
+      30002,
+      30006,
+      30008,
+      30010,
+      30011,
+      30012
+    ],
+    "canonical_rows_sha256": "58c5fbb2284af209448495ff7ba52721a993a32185542732a515b6654fc660e2"
+  },
+  "positive_numbered_section": {
+    "script": "npc/extra/event/hougyoku",
+    "ordinal": 0,
+    "event_number": 45,
+    "source_file_sha256": "fbc23c845a63a4fd126f5f0b8aefd85802210950db5818d2f56ab4588aa22888",
+    "raw_section_sha256": "3a25c95a6afd96289e1c22c967fe45391f7adcb687a568a2f2e3435ed315e2bd",
+    "event_condition_sha256": "a49ef21363f1bc8d22bd3dfdf63120c20fca59f87cc1ae44d1be8ea0eabb240c",
+    "argument_sha256": "ccadf1b3b970129d004a961a0a656287935aa3d7cef92e9de32bc7c40bc22468",
+    "candidate_points": [
+      [
+        4000,
+        53,
+        101
+      ],
+      [
+        2000,
+        44,
+        39
+      ],
+      [
+        5105,
+        14,
+        3
+      ],
+      [
+        6000,
+        58,
+        44
+      ]
+    ]
+  },
+  "relation_to_service_stops": {
+    "observed_service_stop_groups": 70,
+    "prior_transfer_prefix_groups": 69,
+    "prior_transfer_prefix_scope": "un-numbered ordinary ACCEPT conditions",
+    "positive_numbered_event45_is_expected_additional_group": true,
+    "six_un_numbered_source_sections_not_in_service_stop_denominator": true,
+    "exact_69_group_key_join_verified_by_this_receipt": false,
+    "service_return_observed": false,
+    "actual_npc_position_change_observed": false,
+    "player_destination_observed": false
+  },
+  "limits": {
+    "coordinates_are_candidate_literals_only": true,
+    "map_DAT_reachability_checked": false,
+    "NpcWarp_service_executed": false,
+    "original_mixed25_compiled_EventWarpNpc_body_static_verified": false,
+    "same_build_as_later_public_source_proven": false
+  }
+}
