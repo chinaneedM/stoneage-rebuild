@@ -15,6 +15,39 @@ class RelayEvidence(unittest.TestCase):
     def inspect(self):
         return relay.inspect(self.data,self.catalogue)
 
+    def test_later_trial_preserves_every_predecessor(self):
+        observed = relay.renewal_summary(self.data, relay.renewal_receipt())
+        self.assertEqual(observed["carried_slots"],dict(relay=8,before_interlock=8,
+                                                     relay_first=9,interlock_first=9))
+        self.assertTrue(observed["issuer_opening_removed"])
+        self.assertFalse(observed["recipient_service_return"])
+
+    def test_different_prior_slot_order_not_interchangeable(self):
+        result = relay.renewal_receipt()
+        a = relay.evidence.one(result["rows"],case="relay_first")
+        b = relay.evidence.one(result["rows"],case="interlock_first")
+        a["accepted"] = b["accepted"]
+        with self.assertRaisesRegex(ValueError,"renewal slot"):
+            relay.renewal_summary(self.data,result)
+
+    def test_debit_and_interruption_are_distinct_branches(self):
+        for change in (dict(issuer_open_removed=[]),dict(recipient_successor=True),
+                       dict(recipient_stopped=False),dict(recipient_confirm_removed=[5]),
+                       dict(decline_unchanged=False)):
+            with self.subTest(change=change):
+                result = relay.renewal_receipt()
+                relay.evidence.one(result["rows"],case="relay").update(change)
+                with self.assertRaises(ValueError):
+                    relay.renewal_summary(self.data,result)
+
+    def test_no_inferred_sentinel_or_service_result(self):
+        for key in ("sentinel_semantics_proven","travel_verified","reward_granted","random_service_executed"):
+            with self.subTest(key=key):
+                result = relay.renewal_receipt()
+                result[key] = True
+                with self.assertRaisesRegex(ValueError,"renewal scope"):
+                    relay.renewal_summary(self.data,result)
+
     def test_same_end_flags_do_not_prove_same_bag(self):
         result = self.inspect()
         first,last = result["observed_level_30_orders"]

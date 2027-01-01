@@ -105,8 +105,51 @@ def inspect(d, catalogue):
                 alternate_live_contact_verified=False, player_save_written=False)
 
 
+def renewal_receipt():
+    record = evidence.pinned("STONEAGE-QUEST-RELAY-RENEWAL-20270101.json",
+                             "b5751c562cd636da12ce3135b4f73ec0e55a4829")
+    require(record["workflow_conclusion"] == "success" and record["checks_passed"] == 5,
+            "unaccepted renewal")
+    return record["observation"]
+
+
+def renewal_summary(d, result):
+    """Compare both independent contact outcomes with the exact pre-grant bag."""
+    require(result["verified"] and result["repeat_count"] == 2 and result["synthetic_services"]
+            and not any(result[k] for k in ("sentinel_semantics_proven","travel_verified",
+                "random_service_executed","reward_granted","player_save_modified",
+                "production_handler_enabled","private_text_exported")), "renewal scope")
+    chains = d["sequence"]["observation"]["entrance"]["chains"]
+    before = {
+        "control": [[],[],[4,32,33,34],1,20],
+        "relay": d["relay"]["observation"]["main"][-1]["post"],
+        "before_interlock": chains["relay_first"][6]["post"],
+        "relay_first": chains["relay_first"][-1]["post"],
+        "interlock_first": chains["interlock_first"][-1]["post"],
+    }
+    require(len(result["rows"]) == len(before), "renewal case count")
+    slots = {}
+    for name, state in before.items():
+        row = evidence.one(result["rows"], case=name)
+        slot = len(state[0])+5
+        after = [state[0]+[[slot,2603]],*state[1:]]
+        require(row["before"] == state and row["accepted"] == after and row["inserted"] == slot
+                and row["decline_unchanged"], "wrong renewal slot, predecessor or flags")
+        require(row["issuer_open_removed"] == [slot] and row["issuer_post"] == state,
+                "wrong issuer opening debit")
+        require(row["recipient_declined"] and row["recipient_confirm_removed"] == [slot]
+                and row["recipient_stopped"] and not row["recipient_successor"],
+                "interrupted recipient cannot supply a successor")
+        slots[name] = slot
+    return dict(control_slot=slots.pop("control"), carried_slots=slots, repetitions=2,
+                issuer_opening_removed=True, recipient_service_return=False, real_route_verified=False)
+
+
 def report():
-    return inspect(records(), evidence.pinned(*evidence.PINS["catalogue"]))
+    data = records()
+    earlier = inspect(data, evidence.pinned(*evidence.PINS["catalogue"]))
+    return dict(earlier_observations=earlier,
+                later_isolated_renewal=renewal_summary(data, renewal_receipt()))
 
 
 if __name__ == "__main__":
