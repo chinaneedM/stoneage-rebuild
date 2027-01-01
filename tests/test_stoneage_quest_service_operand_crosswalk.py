@@ -71,6 +71,18 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
                 self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
 
+    def test_operand_inventory_is_only_a_source_literal_summary(self):
+        inventory = self.report["operand_inventory"]
+        for service in ("add_pet", "random_item"):
+            row = inventory[service]
+            self.assertLessEqual(row["parseable_groups"], row["groups"])
+            self.assertGreaterEqual(row["candidate_occurrences"], row["unique_candidate_ids"])
+            self.assertEqual(len(row["candidate_ids_sha256"]), 64)
+        transfer = inventory["transfer"]
+        self.assertLessEqual(transfer["parseable_groups"], transfer["groups"])
+        self.assertEqual(transfer["unique_floor_ids"], sorted(set(transfer["unique_floor_ids"])))
+        self.assertEqual(len(transfer["points_sha256"]), 64)
+
     def test_duplicate_or_moved_target_rejected_by_source_binding(self):
         # Exact source hashes and script/section identity are required before
         # a target is admitted; the production report is the positive control.
