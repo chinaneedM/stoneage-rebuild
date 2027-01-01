@@ -1,0 +1,493 @@
+{
+  "schema": "stoneage.quest.relay-renewal.r1",
+  "candidate_head": "2efb8aedd28c910c5e61473d9c0284797ad9b7b9",
+  "merge_preview": "dbcd00444382d5f901e5e6989ad6b13126da7aea",
+  "accepted_main": "074ef50dd43278b3cbc9237bcef36dde2bb5e2b4",
+  "accepted_tree": "ab0f2669b141c601cfe0ec9977d165c29fa9a845",
+  "run_id": 53090015710,
+  "job_id": 164399158660,
+  "checks_passed": 5,
+  "workflow_conclusion": "success",
+  "observation": {
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "random_service_executed": false,
+    "repeat_count": 2,
+    "reward_granted": false,
+    "rows": [
+      {
+        "accepted": [
+          [
+            [
+              5,
+              2603
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          1,
+          20
+        ],
+        "before": [
+          [],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          1,
+          20
+        ],
+        "case": "control",
+        "decline_unchanged": true,
+        "inserted": 5,
+        "issuer_open_removed": [
+          5
+        ],
+        "issuer_post": [
+          [],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          1,
+          20
+        ],
+        "recipient_confirm_removed": [
+          5
+        ],
+        "recipient_declined": true,
+        "recipient_stopped": true,
+        "recipient_successor": false,
+        "trace_sha256": "6a49485359bc05524ad1c9c656523ea50aeef3fd73220b82427cd8082c09eb9e"
+      },
+      {
+        "accepted": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ],
+            [
+              8,
+              2603
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          1,
+          20
+        ],
+        "before": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          1,
+          20
+        ],
+        "case": "relay",
+        "decline_unchanged": true,
+        "inserted": 8,
+        "issuer_open_removed": [
+          8
+        ],
+        "issuer_post": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          1,
+          20
+        ],
+        "recipient_confirm_removed": [
+          8
+        ],
+        "recipient_declined": true,
+        "recipient_stopped": true,
+        "recipient_successor": false,
+        "trace_sha256": "18df77ea0028b05f7c6ddf73130e84ec1cd107fbcecee7d702af64ad640d7ad0"
+      },
+      {
+        "accepted": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ],
+            [
+              8,
+              2603
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          30,
+          20
+        ],
+        "before": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          30,
+          20
+        ],
+        "case": "before_interlock",
+        "decline_unchanged": true,
+        "inserted": 8,
+        "issuer_open_removed": [
+          8
+        ],
+        "issuer_post": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34
+          ],
+          30,
+          20
+        ],
+        "recipient_confirm_removed": [
+          8
+        ],
+        "recipient_declined": true,
+        "recipient_stopped": true,
+        "recipient_successor": false,
+        "trace_sha256": "2997d043537018814cb40a309f448025d146faa2f9259914fe88be08f75e682a"
+      },
+      {
+        "accepted": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ],
+            [
+              8,
+              2735
+            ],
+            [
+              9,
+              2603
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34,
+            41,
+            42
+          ],
+          30,
+          22
+        ],
+        "before": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ],
+            [
+              8,
+              2735
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34,
+            41,
+            42
+          ],
+          30,
+          22
+        ],
+        "case": "relay_first",
+        "decline_unchanged": true,
+        "inserted": 9,
+        "issuer_open_removed": [
+          9
+        ],
+        "issuer_post": [
+          [
+            [
+              5,
+              2606
+            ],
+            [
+              6,
+              2605
+            ],
+            [
+              7,
+              2604
+            ],
+            [
+              8,
+              2735
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34,
+            41,
+            42
+          ],
+          30,
+          22
+        ],
+        "recipient_confirm_removed": [
+          9
+        ],
+        "recipient_declined": true,
+        "recipient_stopped": true,
+        "recipient_successor": false,
+        "trace_sha256": "1ea206c92e6505312dfe692098a7a989d95129433354dacdec23349c53be7f6f"
+      },
+      {
+        "accepted": [
+          [
+            [
+              5,
+              2735
+            ],
+            [
+              6,
+              2606
+            ],
+            [
+              7,
+              2605
+            ],
+            [
+              8,
+              2604
+            ],
+            [
+              9,
+              2603
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34,
+            41,
+            42
+          ],
+          30,
+          22
+        ],
+        "before": [
+          [
+            [
+              5,
+              2735
+            ],
+            [
+              6,
+              2606
+            ],
+            [
+              7,
+              2605
+            ],
+            [
+              8,
+              2604
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34,
+            41,
+            42
+          ],
+          30,
+          22
+        ],
+        "case": "interlock_first",
+        "decline_unchanged": true,
+        "inserted": 9,
+        "issuer_open_removed": [
+          9
+        ],
+        "issuer_post": [
+          [
+            [
+              5,
+              2735
+            ],
+            [
+              6,
+              2606
+            ],
+            [
+              7,
+              2605
+            ],
+            [
+              8,
+              2604
+            ]
+          ],
+          [],
+          [
+            4,
+            32,
+            33,
+            34,
+            41,
+            42
+          ],
+          30,
+          22
+        ],
+        "recipient_confirm_removed": [
+          9
+        ],
+        "recipient_declined": true,
+        "recipient_stopped": true,
+        "recipient_successor": false,
+        "trace_sha256": "d28a96723cc459d12a79e719e39e3ae385b49fc1f233902fb22483ef4acd51e7"
+      }
+    ],
+    "sentinel_semantics_proven": false,
+    "synthetic_services": true,
+    "travel_verified": false,
+    "verified": true
+  }
+}
