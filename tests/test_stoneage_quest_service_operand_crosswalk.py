@@ -71,6 +71,24 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
                 self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
 
+    def test_full_npc_archive_getpet_join_receipt_is_pinned_and_bounded(self):
+        from pathlib import Path
+        import json
+        from tools import stoneage_quest_exchange_audit as audit
+        path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-INSTANCE-TABLE-JOIN-20270101.json"
+        raw = path.read_bytes()
+        self.assertEqual(audit.git_blob(raw), "2eac4f1d5d5e83b03da59fe58bc35637c37d6ab3")
+        receipt = json.loads(raw)
+        scan = receipt["full_npc_zip_scan"]
+        self.assertEqual(scan["getpet_numeric_occurrences"], 43)
+        self.assertEqual(scan["unique_instance_ids"], 36)
+        self.assertTrue(scan["all_43_matched_enemy_txt_field3"])
+        self.assertTrue(scan["all_43_instance_template_refs_matched_enemybase_txt"])
+        self.assertEqual(scan["unresolved_occurrences"], 0)
+        self.assertFalse(receipt["limits"]["service_return_observed"])
+        self.assertFalse(receipt["limits"]["pet_award_verified"])
+        self.assertFalse(receipt["limits"]["task_completion_verified"])
+
     def test_getpet_literals_join_to_original_enemy_instance_and_template_tables(self):
         rows = [x for x in self.report["rows"] if x["service"] == "add_pet"]
         self.assertEqual(len(rows), 17)
