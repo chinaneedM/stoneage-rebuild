@@ -11,6 +11,9 @@ on:
       - 'tools/stoneage_quest_exchange_*.py'
       - 'tests/test_stoneage_quest_exchange.py'
       - 'tests/test_stoneage_quest_exchange_*.py'
+      - 'tools/stoneage_quest_issue_evidence.py'
+      - 'tests/test_stoneage_quest_issue_evidence.py'
+      - 'research/recovered/STONEAGE-QUEST-ISSUE-REPLIES-*.json'
       - 'tools/stoneage_quest_lifecycle_frontier.py'
       - 'tests/test_stoneage_quest_lifecycle_frontier.py'
       - 'tools/stoneage_quest_request_*.py'
@@ -429,7 +432,7 @@ jobs:
           set -euo pipefail
           python -m unittest tests.test_stoneage_quest_request_fault_credits
           python -m tools.stoneage_quest_request_fault_credits
-          python -m unittest tests.test_stoneage_quest_lifecycle_frontier
+          python -m unittest tests.test_stoneage_quest_lifecycle_frontier tests.test_stoneage_quest_issue_evidence
           python -m tools.stoneage_quest_lifecycle_frontier
   transaction:
     runs-on: ubuntu-latest
