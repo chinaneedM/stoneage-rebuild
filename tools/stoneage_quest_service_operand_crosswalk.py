@@ -26,6 +26,19 @@ def _numbers(text):
     return [int(x) for x in re.findall(r"(?<![A-Za-z])\d+", text)]
 
 
+def _action_operands(q, event, name):
+    """Read all source-recorded operands without collapsing repeated commands."""
+    if q == "08":
+        return [str(cmd["item_id"]) + (f"*{cmd['explicit_quantity']}"
+                if cmd.get("explicit_quantity") is not None else "")
+                for cmd in event["commands"] if cmd["name"] == name]
+    if q == "11":
+        return [cmd["raw_operand"] for cmd in event["commands"] if cmd["name"] == name]
+    raw = event["controls"] if q == "16" else event["commands"]
+    values = raw.get(name, [])
+    return list(values) if isinstance(values, list) else [values]
+
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
@@ -45,7 +58,7 @@ def report():
         audit.require(block is not None and detail is not None, "missing exact source section")
         q, event, condition, source_report = detail
         command = SERVICE_COMMAND[stop["service"]]
-        actions = audit.operands(q, event)
+        operands = _action_operands(q, event, command)
         audit.require(event["type"] == "ACCEPT"
                       and event.get("event_number", event.get("event_no")) == block["event_number"]
                       and block["source_End_found"]
@@ -54,10 +67,10 @@ def report():
                           == block["source_section_decoded_cp950_normalized_UTF8_sha256"]
                       and _sha(condition) == block["condition_expression_decoded_cp950_UTF8_sha256"],
                       "source section identity mismatch")
-        audit.require(command in actions and block["source_operations"].get(command) == 1,
-                      "service command absent or ambiguous")
-        operand = actions[command]
-        audit.require(type(operand) is str and operand != "", "empty or non-text operand")
+        audit.require(operands and block["source_operations"].get(command) == len(operands),
+                      "service command absent or operand count differs")
+        audit.require(all(type(v) is str and v != "" for v in operands),
+                      "empty or non-text operand")
         rows.append(dict(
             script=stop["script"], ordinal=stop["ordinal"], group=stop["group"],
             section_sha256=stop["section"],
@@ -67,8 +80,10 @@ def report():
             condition_numeric_literals=_numbers(condition),
             service=stop["service"], command=command,
             command_occurrences=block["source_operations"][command],
-            operand_sha256=_sha(operand), operand_utf8_bytes=len(operand.encode("utf-8")),
-            operand_numeric_literals=_numbers(operand),
+            operand_sha256=_sha("\\n".join(operands)),
+            operand_utf8_bytes=sum(len(v.encode("utf-8")) for v in operands),
+            operand_count=len(operands),
+            operand_numeric_literals=[n for v in operands for n in _numbers(v)],
             prior_observation_count=len(stop["observations"]),
             observation_sources=[v["source"] for v in stop["observations"]],
             service_return_observed=False, destination_observed=False,
