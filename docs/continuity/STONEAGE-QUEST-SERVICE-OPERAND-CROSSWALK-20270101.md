@@ -349,3 +349,6 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 其中 npc/quiz/equiz_03#0 有一个空逗号字段，保留为 malformed/unresolved，不伪造 item ID；除此之外没有非数字候选。这个结果把 GetRandItem 的原始数值候选与配置选中的物品主表接起来，但不证明任何一次随机选中、ITEM_makeItemAndRegist 成功、背包加入或玩家获得物品。55个源事件段与76个服务停点组也尚未逐组完成精确连接；不把1040个候选出现位置当作76次奖励。
 
 机器收据：research/recovered/STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json。该收据只公开候选数量、哈希和异常位置，不公开原物品名称、完整94列或图像。
+
+
+物品表映射的证据层级也已明确：本轮重新 CRC 核验了私人 ITEM01 ZIP（838/838 成员），并读取其中32,057,594 B 的 private-full-catalog.json（SHA-256 0438c4fc…2e60）；原 itemset.txt 完整成员 SHA 与 setup.cf 选择关系沿用先前 ITEM05 已接受的原 RAR 成员收据，本轮没有重新从361MB父 RAR 提取 itemset.txt 原始字节。因此这轮是“新读 NPC ZIP + 新读已验私有目录 + 既有原 itemset 成员身份 pin”的交叉核对，不冒称本轮重新抽取原 itemset 成员。
