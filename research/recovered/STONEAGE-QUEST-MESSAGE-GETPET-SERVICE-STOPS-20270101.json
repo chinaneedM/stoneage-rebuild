@@ -163,7 +163,14 @@
         "first_candidate_excluded": true,
         "actual_first_free_slot_index_observed": false,
         "random_selection_observed": false
-      }
+      },
+      "getpet_selectable_candidate_ids": [
+        96,
+        328,
+        309,
+        365
+      ],
+      "first_candidate_excluded_by_compiled_comma_branch": true
     },
     {
       "script": "jaruga/event/oev_edb",
@@ -286,7 +293,15 @@
         "first_candidate_excluded": true,
         "actual_first_free_slot_index_observed": false,
         "random_selection_observed": false
-      }
+      },
+      "getpet_selectable_candidate_ids": [
+        360,
+        366,
+        482,
+        482,
+        78
+      ],
+      "first_candidate_excluded_by_compiled_comma_branch": true
     },
     {
       "script": "sainasu/event/oev_edc",
@@ -383,7 +398,13 @@
         "first_candidate_excluded": true,
         "actual_first_free_slot_index_observed": false,
         "random_selection_observed": false
-      }
+      },
+      "getpet_selectable_candidate_ids": [
+        94,
+        350,
+        482
+      ],
+      "first_candidate_excluded_by_compiled_comma_branch": true
     },
     {
       "script": "sainasu/event/oev_edd",
@@ -480,7 +501,13 @@
         "first_candidate_excluded": true,
         "actual_first_free_slot_index_observed": false,
         "random_selection_observed": false
-      }
+      },
+      "getpet_selectable_candidate_ids": [
+        309,
+        361,
+        96
+      ],
+      "first_candidate_excluded_by_compiled_comma_branch": true
     }
   ],
   "limits": {
@@ -498,5 +525,36 @@
     "message_stop_to_caller_mapping_verified": false,
     "message_mode_values_verified": false,
     "reason": "MESSAGE opening probes stop at the unresolved NPC_EventAddPet service boundary and do not record the caller return address or fourth argument"
+  },
+  "compiled_candidate_selection": {
+    "candidate_list_lengths": [
+      {
+        "script": "jaruga/event/oev_ed1",
+        "ordinal": 0,
+        "count": 5
+      },
+      {
+        "script": "jaruga/event/oev_edb",
+        "ordinal": 0,
+        "count": 6
+      },
+      {
+        "script": "sainasu/event/oev_edc",
+        "ordinal": 0,
+        "count": 4
+      },
+      {
+        "script": "sainasu/event/oev_edd",
+        "ordinal": 1,
+        "count": 4
+      }
+    ],
+    "min_candidate_count": 4,
+    "max_first_free_pet_slot_index": 4,
+    "first_candidate_excluded": true,
+    "out_of_range_possible_for_these_four_lists": false,
+    "reason": "All four lists contain at least four candidates, while the first free pet slot index is at most 4; the compiled scan counter reaches N before random selection when s<=N.",
+    "selection_probability_measured": false,
+    "actual_selected_candidate_observed": false
   }
 }
