@@ -9,6 +9,8 @@ import re
 
 from tools import stoneage_quest_delivery_service_evidence as delivery
 from tools import stoneage_quest_exchange_audit as audit
+from tools import stoneage_quest_request_service_decisions as decisions
+from tools.stoneage_quest_request_probe import digest as trace_digest
 
 SERVICE_COMMAND = {
     "roster_check": "DelPet",
@@ -89,6 +91,39 @@ def report():
             service_return_observed=False, destination_observed=False,
             player_write=False, task_completion=False,
         ))
+    prior_rows = decisions.report()["entries"]
+    prior_by_key = {(r["script"], r["ordinal"], r["group"]): r for r in prior_rows}
+    audit.require(len(prior_rows) == len(prior_by_key) == 63, "prior service decision scope changed")
+    expected_stops = {
+        "roster_check": "_NPC_PetLvCheckType2",
+        "random_item": "_NPC_RandItemGet",
+        "add_pet": "_NPC_EventAddPet",
+    }
+    overlap = Counter()
+    prior_debits = Counter()
+    for row in rows:
+        key = (row["script"], row["ordinal"], row["group"])
+        prior = prior_by_key.get(key)
+        if prior is None:
+            row["prior_compiled_stop"] = None
+            continue
+        audit.require(prior["section"] == row["section_sha256"]
+                      and prior["stop"] == expected_stops[row["service"]]
+                      and prior["status"] in ("team_stop", "service_stop")
+                      and prior["debit"] in ("not_entered", "returned_without_clear", "slot_cleared"),
+                      "prior compiled stop does not match exact service group")
+        row["prior_compiled_stop"] = dict(
+            stop=prior["stop"], status=prior["status"], debit=prior["debit"],
+            phase_count=len(prior["scans"]), scans_sha256=trace_digest(prior["scans"]),
+            service_return_observed=False, post_state_observed=False,
+        )
+        overlap[row["service"]] += 1
+        prior_debits[prior["debit"]] += 1
+    audit.require(overlap == Counter({"roster_check": 12, "random_item": 34, "add_pet": 17})
+                  and len(prior_by_key.keys() & seen) == 63
+                  and prior_debits == Counter({"not_entered": 32, "slot_cleared": 26,
+                                               "returned_without_clear": 5}),
+                  "prior compiled-stop overlap changed")
     counts = dict(Counter(r["service"] for r in rows))
     audit.require(len(rows) == len(seen) == 241
                   and counts == {"roster_check": 78, "random_item": 76,
@@ -99,7 +134,7 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, rows_sha256=delivery.digest(rows),
+                services=counts, prior_compiled_stop_overlap=dict(overlap),\n                prior_debit_observations=dict(prior_debits), rows_sha256=delivery.digest(rows),
                 limits=dict(service_returns=0, destinations=0, player_writes=0,
                             completed_tasks=0, original_native_runtime=False),
                 rows=rows)
