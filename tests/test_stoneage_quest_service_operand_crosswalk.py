@@ -20,7 +20,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         for x in rows:
             self.assertEqual(x["event_type"], "ACCEPT")
             self.assertEqual(x["command_occurrences"], 1)
-            self.assertEqual(len(x["section_sha256"]), 40)
+            self.assertEqual(len(x["section_sha256"]), 64)
             self.assertEqual(len(x["source_file_sha256"]), 64)
             self.assertEqual(len(x["condition_sha256"]), 64)
             self.assertEqual(len(x["operand_sha256"]), 64)
