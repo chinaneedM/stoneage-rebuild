@@ -169,7 +169,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "377cc247534bcda7cbfb5de838b6f2cbc6969c73")
+        self.assertEqual(audit.git_blob(raw), "bba04effe6aefe7b2d4ae79e9dcf10b2db58232b")
         receipt = json.loads(raw)
         fn = receipt["function"]
         self.assertEqual((fn["start_va"], fn["end_va_exclusive"], fn["bytes"]),
@@ -225,6 +225,11 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertTrue({"0x46a210", "0x46a100", "0x46d470", "0x55af70", "0x55b030", "0x55afe0"} <= targets)
         self.assertTrue(all(v["matched_prior_qualified_section"]
                             for v in receipt["pe_file_backed_sections"].values()))
+        prior_path = audit.ROOT / "research/recovered/STONEAGE-STAGE-A-WORLD37-R2A-ORIGINAL-COMPILED-CAPTURE-TAIL-STATIC-R1.json"
+        self.assertEqual(audit.git_blob(prior_path.read_bytes()),
+                         "1c375275ad814472de2b93182cd7bb56ffc7483d")
+        self.assertEqual(receipt["prior_section_qualification_receipt"]["git_blob"],
+                         "1c375275ad814472de2b93182cd7bb56ffc7483d")
         self.assertFalse(receipt["gmsv_member"]["full_member_sha_pass_this_turn"])
         self.assertFalse(receipt["limits"]["function_executed"])
         self.assertFalse(receipt["limits"]["service_return_observed"])
