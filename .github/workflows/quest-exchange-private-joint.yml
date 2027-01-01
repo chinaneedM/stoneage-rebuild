@@ -136,6 +136,12 @@ jobs:
           python -m tools.stoneage_quest_station_material_revisits --root "$(dirname "$(dirname "$N")")"
           python -m unittest tests.test_stoneage_quest_station_ordinary_inputs
           python -m tools.stoneage_quest_station_ordinary_inputs --root "$(dirname "$(dirname "$N")")"
+          python -m unittest tests.test_stoneage_quest_station_credit_inputs tests.test_stoneage_quest_station_fixed_fees
+          credit_rc=0
+          fee_rc=0
+          python -m tools.stoneage_quest_station_credit_inputs --root "$(dirname "$(dirname "$N")")" || credit_rc=$?
+          python -m tools.stoneage_quest_station_fixed_fees --root "$(dirname "$(dirname "$N")")" || fee_rc=$?
+          test "$credit_rc" -eq 0 && test "$fee_rc" -eq 0 || exit 1
           python -m tools.stoneage_quest_station_empty_offer --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_accept_replies --root "$(dirname "$(dirname "$N")")"
       - name: Reopen exact accepted derived NPC inputs

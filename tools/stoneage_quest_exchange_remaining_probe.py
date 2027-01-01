@@ -160,6 +160,8 @@ def sources(root, report):
 
 
 class RemainingProbe(HandoffProbe):
+    display_numbers = (33, 36, 1149)
+
     def reset(self, script, bag, failure=None):
         super().reset(script, bag, failure)
         self.writes, self.prices, self.fields = [], [], set()
@@ -186,7 +188,7 @@ class RemainingProbe(HandoffProbe):
             value = 100000
         elif name == "_sprintf" and not re.fullmatch(rb"[A-Za-z]+%d", self.string(b)) and (
                 re.findall(rb"%[0-9]*[A-Za-z]", self.string(b)) in ([b"%d"], [b"%8d"])):
-            require(c in (33, 36, 1149), "unrecognized display number")
+            require(c in self.display_numbers, "unrecognized display number")
             self.prices.append(c)
             self.write(a, b"\0")
             value = 0
