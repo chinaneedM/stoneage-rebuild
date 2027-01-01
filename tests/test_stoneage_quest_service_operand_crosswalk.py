@@ -68,6 +68,31 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(random_row["candidate_id_lists"], [list(range(13061, 13074))])
         self.assertTrue(random_row["itemset_candidate_source_verified"])
 
+    def test_hougyoku_event45_warpnpc_joins_its_exact_original_source_bridge(self):
+        coverage = self.report["detail_coverage"]
+        self.assertEqual(coverage["hougyoku_warp_source_sections"], 1)
+        self.assertEqual(coverage["hougyoku_warp_details_added"]
+                         + coverage["hougyoku_warp_details_overlapped"], 1)
+        rows = [x for x in self.report["rows"]
+                if (x["script"], x["ordinal"], x["service"])
+                == ("extra/event/hougyoku", 0, "transfer")]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(row["detail_source"], "INTEGRATION64")
+        self.assertEqual(row["event_number"], 45)
+        self.assertEqual(row["command"], "NpcWarp")
+        self.assertEqual(row["operand_source_line"], 14)
+        self.assertEqual(row["operand_source_line_sha256"],
+                         "36deac718930bbdd9d1a82ada81999ff4ea5317906e134838af46d0cf400446f")
+        self.assertEqual(row["operand_shape"], "FLOOR_X_Y_LIST")
+        self.assertEqual(row["warp_candidate_points"],
+                         [[[4000, 53, 101], [2000, 44, 39],
+                           [5105, 14, 3], [6000, 58, 44]]])
+        self.assertFalse(row["player_destination_verified"])
+        self.assertFalse(row["npc_position_effect_verified"])
+        self.assertFalse(row["service_return_observed"])
+        self.assertFalse(row["task_completion"])
+
     def test_prior_compiled_stop_trials_are_joined_once_without_inventing_returns(self):
         r = self.report
         self.assertEqual(r["prior_compiled_stop_overlap"],
