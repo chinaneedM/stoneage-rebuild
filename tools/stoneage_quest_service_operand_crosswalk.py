@@ -178,7 +178,9 @@ def _o70_delpet_details(blocks, scripts, existing):
                           "O70 DelPet line or predicate identity mismatch")
             event = dict(type="ACCEPT", event_number=block["event_number"],
                          section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
-                         controls={"DelPet": [command["value"]]})
+                         controls={"DelPet": [command["value"]]},
+                         operand_source_line=command["line"],
+                         operand_source_line_sha256=command["source_line_sha256"])
             detail = ("O70", event, condition, doc)
             if key in existing:
                 q, prior_event, prior_condition, _ = existing[key]
@@ -247,6 +249,8 @@ def report():
             section_sha256=stop["section"],
             source_file_sha256=block["source_file_sha"],
             detail_source=q,
+            operand_source_line=event.get("operand_source_line"),
+            operand_source_line_sha256=event.get("operand_source_line_sha256"),
             event_number=block["event_number"], event_type=event["type"],
             condition_sha256=_sha(condition),
             condition_numeric_literals=_numbers(condition),
