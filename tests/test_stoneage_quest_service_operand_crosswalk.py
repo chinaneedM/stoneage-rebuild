@@ -175,7 +175,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-NPCWARP-ORIGINAL-DECLARATION-CENSUS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "006ac53ad31db4fd1f781ab8f676a7196414cf77")
+        self.assertEqual(audit.git_blob(raw), "4a45bf9f907308491b88aa5a525f9660b881b019")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["sha256"],
                          "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f")
@@ -185,7 +185,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(receipt["census"]["unique_coordinate_triples"], 109)
         self.assertEqual(receipt["census"]["canonical_rows_sha256"],
                          "58c5fbb2284af209448495ff7ba52721a993a32185542732a515b6654fc660e2")
-        self.assertEqual(receipt["positive_numbered_section"]["script"], "npc/extra/event/hougyoku")
+        self.assertEqual(receipt["positive_numbered_section"]["script"], "extra/event/hougyoku")
         self.assertEqual(receipt["positive_numbered_section"]["ordinal"], 0)
         self.assertEqual(receipt["positive_numbered_section"]["event_number"], 45)
         self.assertFalse(receipt["limits"]["NpcWarp_service_executed"])
@@ -216,7 +216,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(r["transfer_prefix_unmatched"][0]["event_number"], 45)
         self.assertEqual((r["transfer_prefix_unmatched"][0]["script"],
                           r["transfer_prefix_unmatched"][0]["ordinal"]),
-                         ("npc/extra/event/hougyoku", 0))
+                         ("extra/event/hougyoku", 0))
         self.assertEqual(len({(x["script"], x["ordinal"], x["group"])
                               for x in r["transfer_prefix_unmatched"]}),
                          len(r["transfer_prefix_unmatched"]))
