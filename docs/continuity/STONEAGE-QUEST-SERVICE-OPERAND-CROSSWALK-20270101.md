@@ -148,3 +148,13 @@ PET 表静态读取工具 `stoneage_pet_high_first_51_accept.py` 以 `enemy.txt`
 后续公开源码 NPC_EventAddPet 的结构包含：宠物栏空位检查、逗号列表随机选择、atoi、按 ENEMY_ID 查找、ENEMY_createPetFromEnemyIndex、宠物索引回读、K%d/W%d 状态通知、EventGet(任务得到)日志及 mode==0 的事件标志。原编译机器码的调用/分支轮廓与这些结构相容，但这是**跨版本源码比较**，不把后代源码函数名直接标成原编译 helper 的已证符号。
 
 静态收据：research/recovered/STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json。当前证据提升为“原编译 GetPet 函数体的文件段限定静态控制流已复核”，仍不是函数执行、服务返回、玩家宠物写入或任务完成证据。接下来应先解决 helper 符号/参数绑定和候选列表索引反例，再决定能否安全构造隔离回放。
+
+
+### 17个任务发宠停点不走逗号随机分支
+
+对完整 NPC ZIP 的全部28处 GetPet 字面指令做 CP950 行扫描并按 EventEnd 分段复核 TYPE：
+- 17个当前服务交叉索引中的 ACCEPT 发宠组，操作数全部是单一数值；
+- 原 ZIP 中发现的4处逗号列表 GetPet 均属于 MESSAGE 段，不属于这17个 ACCEPT 服务停点；
+- 因而本轮17组候选 ID 到 PET10 实例表的映射是一对一，不需要把随机候选算法应用到任务奖励上。
+
+原编译函数静态窗口确实含逗号列表的随机选择分支；该分支是 NPC 服务的一般能力，但不适用于当前17组单值 ACCEPT。其候选索引寄存器复用仍需单独审计，不能借此改写17组单值任务证据。
