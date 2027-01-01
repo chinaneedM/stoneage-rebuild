@@ -42,7 +42,7 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = ROOT / "research/recovered/STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "4c4987f8e21cbd3b4e072bd1d379dcf46fee42ce")
+        self.assertEqual(audit.git_blob(raw), "ec1c91b5db078eaa06e1935946c2ac2791aaa16c")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["selected_item_table"]["sha256"],
                          "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688")
