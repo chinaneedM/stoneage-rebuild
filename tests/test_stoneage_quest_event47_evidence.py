@@ -17,6 +17,37 @@ class EventEvidence(unittest.TestCase):
         self.d[key] = deepcopy(self.original[key])
         return self.d[key]
 
+    def test_interruption_never_proves_a_reward_or_a_persisted_debit(self):
+        result = evidence.voucher_prefix_summary()
+        self.assertEqual(result["repeated_stops"], 6)
+        self.assertEqual(result["issued_rewards"], 0)
+        self.assertEqual(result["committed_debits"], 0)
+        for key in ("voucher_committed","reward_granted","reward_service_executed","player_save_modified"):
+            with self.subTest(key=key):
+                probe = evidence.voucher_prefix_receipt()
+                probe[key] = True
+                with self.assertRaisesRegex(ValueError, "voucher service scope"):
+                    evidence.interrupted_vouchers(probe, evidence.voucher_visits(), {})
+
+    def test_sparse_bag_and_stop_must_match_the_contact(self):
+        decisions = evidence.pinned("STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json",
+                                    "dd110114ec810447b541d713a0fba389a13abc53")
+        for delta in (dict(bag=[[5,2754],[6,2479]]),dict(cleared_before_stop=[17]),
+                      dict(attempts=1),dict(declined_without_effect=False),dict(save_unchanged=False),
+                      dict(successor_available=True),dict(reference_index=49),dict(level=70)):
+            with self.subTest(delta=delta):
+                probe = evidence.voucher_prefix_receipt()
+                evidence.one(probe["rows"], branch=800).update(delta)
+                with self.assertRaisesRegex(ValueError, "voucher"):
+                    evidence.interrupted_vouchers(probe, evidence.voucher_visits(), decisions)
+
+    def test_wrong_original_service_stop_rejected(self):
+        decisions = evidence.pinned("STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json",
+                                    "dd110114ec810447b541d713a0fba389a13abc53")
+        decisions["trials"][49][0][-1][4] = "return"
+        with self.assertRaisesRegex(ValueError, "voucher interruption"):
+            evidence.interrupted_vouchers(evidence.voucher_prefix_receipt(), evidence.voucher_visits(), decisions)
+
     def test_second_corridor_does_not_return_to_829(self):
         receipt = evidence.terminal_receipt()
         special = evidence.special_receipt()
