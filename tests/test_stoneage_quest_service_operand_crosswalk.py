@@ -175,7 +175,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-NPCWARP-ORIGINAL-DECLARATION-CENSUS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "036294edb1e2972fbc42b76aa817d021ed204fae")
+        self.assertEqual(audit.git_blob(raw), "006ac53ad31db4fd1f781ab8f676a7196414cf77")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["sha256"],
                          "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f")
@@ -203,6 +203,8 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(extent["matched_DAT_point_occurrences"], 451)
         self.assertEqual(extent["matched_DAT_points_within_declared_geometry"], 451)
         self.assertEqual(extent["matched_DAT_points_outside_declared_geometry"], 0)
+        self.assertEqual(extent["one_based_coordinate_points_within_declared_geometry"], 451)
+        self.assertEqual(extent["one_based_coordinate_points_outside_declared_geometry"], 0)
         self.assertEqual(extent["points_on_unresolved_floors"], 26)
         self.assertFalse(extent["limits"]["collision_checked"])
 
