@@ -29,6 +29,21 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(x["player_write"])
             self.assertFalse(x["task_completion"])
 
+    def test_prior_compiled_stop_trials_are_joined_once_without_inventing_returns(self):
+        r = self.report
+        self.assertEqual(r["prior_compiled_stop_overlap"],
+                         {"roster_check": 12, "random_item": 34, "add_pet": 17})
+        self.assertEqual(r["prior_debit_observations"],
+                         {"not_entered": 32, "slot_cleared": 26, "returned_without_clear": 5})
+        joined = [x for x in r["rows"] if x["prior_compiled_stop"] is not None]
+        self.assertEqual(len(joined), 63)
+        self.assertEqual(sum(x["prior_compiled_stop"]["phase_count"] for x in joined), 261)
+        for x in joined:
+            prior = x["prior_compiled_stop"]
+            self.assertEqual(len(prior["scans_sha256"]), 64)
+            self.assertFalse(prior["service_return_observed"])
+            self.assertFalse(prior["post_state_observed"])
+
     def test_service_command_names_are_not_interchangeable(self):
         expected = {"roster_check": "DelPet", "random_item": "GetRandItem",
                     "transfer": "NpcWarp", "add_pet": "GetPet"}
