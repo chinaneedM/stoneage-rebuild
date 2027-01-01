@@ -167,3 +167,21 @@ PET 表静态读取工具 `stoneage_pet_high_first_51_accept.py` 以 `enemy.txt`
 GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数取模并加1，形成索引范围 1..N-1。结合 helper 的零基语义，**首个候选在该逗号分支中不会被选中**。若宠物栏首个空位索引已经大于候选项数，前置扫描还可能以该索引作为初值，导致后续随机索引超出实际列表范围；具体失败路径仍需独立隔离回放。
 
 这是一项原编译指令级的静态边界发现，不是概率测量或真实发宠结果。它不影响当前17个任务 ACCEPT 停点：这17组全部是单一 GetPet 数值参数，不进入逗号随机分支。全档发现的4个逗号列表 GetPet 都属于 MESSAGE 段，另行保留，不混入17组任务发宠统计。
+
+
+## 四个 MESSAGE 类型的逗号列表发宠停点（独立于241个 ACCEPT）
+
+另外发现4个 MESSAGE 段也声明了 DelItem、GetRandItem、GetPet，并在既有 MESSAGE 扣物开窗试验中分别到达 _NPC_EventAddPet。它们不是前述241个 ACCEPT 服务组，不能混入78/76/70/17的计数：
+
+| 原脚本段 | 条件 | DelItem | GetPet 原始候选实例 ID | 对应模板 ID |
+|---|---|---:|---|---|
+| jaruga/event/oev_ed1#0 | LV>0 & ITEM=2564 | 2564 | 358, 96, 328, 309, 365 | 321, 174, 243, 193, 333 |
+| jaruga/event/oev_edb#0 | LV>0 & ITEM=2564 & ENDEV=2 | 2564 | 338, 360, 366, 482, 482, 78 | 271, 323, 334, 175, 175, 144 |
+| sainasu/event/oev_edc#0 | LV>0 & ITEM=2587 & ENDEV=17 | 2587 | 48, 94, 350, 482 | 73, 172, 301, 175 |
+| sainasu/event/oev_edd#1 | LV>0 & ITEM=2587 | 2587 | 76, 309, 361, 96 | 142, 193, 324, 174 |
+
+四个主输入观察位置是 MESSAGE-DEBITS 回执的 33、34、71、72；同一 oev_edd 段另有一个 with17 对照（位置73）返回普通路径，而非发宠服务停点。更广的 MESSAGE-OPENINGS 样本另在位置489独立选中 oev_ed1#0，输入含物品2564、等级2。四个 MESSAGE 段的条件、原文件 SHA、段 SHA、GetPet 列表和 PET10 模板映射均固定于 research/recovered/STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json。
+
+这些 MESSAGE-DEBITS 服务停点在最后一次受控扫描前未观察到物品扣除、随机物品申请或其他玩家写入；没有任何一个服务返回或调用后宠物状态。虽然脚本同时声明 DelItem 与 GetRandItem，不得根据字段顺序推断它们已执行，也不得将其视为完成奖励。
+
+原编译 GetPet 逗号候选算法的静态分析显示首候选排除问题；因此上表仅是原始候选表，不是最终可发宠列表。oev_edb 的实例482重复两次，对应模板175也重复两次，必须保留重复位置，不能按唯一 ID 去重。实际抽取结果仍 OPEN。
