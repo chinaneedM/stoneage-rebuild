@@ -105,7 +105,7 @@ PET 表静态读取工具 `stoneage_pet_high_first_51_accept.py` 以 `enemy.txt`
 - 数值44 → `enemy.txt` 第32行 → 模板63 → `enemybase.txt` 第63行“特洛昆”；
 - 数值47 → `enemy.txt` 第35行 → 模板72 → `enemybase.txt` 第72行“呼拔拔”。
 
-对 NPC ZIP 中所有可解析的 `GetPet` 数值字面量做只读扫描，43/43 均能匹配 `enemy.txt` 字段3，涉及36个不同数值及36个不同模板。该全档扫描包含 ACCEPT 以外的 MESSAGE/REQUEST 及非当前任务来源，不能等同于241索引中的17个发宠组。
+对 NPC ZIP 中所有可解析的 `GetPet` 数值字面量做只读扫描，43/43 均能匹配 `enemy.txt` 字段3，并经字段4映射到模板 ID；36/36 个模板 ID 均能在 `enemybase.txt` 字段6找到对应记录。涉及36个不同数值及36个不同模板。该全档扫描包含 ACCEPT 以外的 MESSAGE/REQUEST 及非当前任务来源，不能等同于241索引中的17个发宠组。
 
 **解释边界：**后续公开源码的 `NPC_EventAddPet` 使用 `ENEMY_ID` 搜索敌人表；与上述原始表结构及43/43匹配结果相互支持“GetPet 参数可能是 enemy instance ID，而非 enemybase 模板 ID”的竞争假说。因此 `GetPet:44` 的候选解释是模板63“特洛昆”，而不是模板44；但当前 mixed25 原编译 `NPC_EventAddPet` 函数体尚未执行/反汇编闭合，不能把该映射升级为原服务已证返回或已发宠。保持 OPEN，待17个实际服务组逐一绑定后再作最终结论。
 
