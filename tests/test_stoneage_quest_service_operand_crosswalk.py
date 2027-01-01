@@ -71,6 +71,29 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
                 self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
 
+    def test_original_gmsv_getpet_function_window_is_pinned_to_verified_pe_sections(self):
+        from pathlib import Path
+        import json
+        from tools import stoneage_quest_exchange_audit as audit
+        path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json"
+        raw = path.read_bytes()
+        self.assertEqual(audit.git_blob(raw), "cf4b9e56ee6a8e98590a23972edc9afb0447de50")
+        receipt = json.loads(raw)
+        fn = receipt["function"]
+        self.assertEqual((fn["start_va"], fn["end_va_exclusive"], fn["bytes"]),
+                         ("0x4abba0", "0x4abff0", 1104))
+        self.assertEqual(fn["sha256"],
+                         "faa7c7d003cd455bb76512e429a77726a25ae8530f67cfa72954426fd24de60d")
+        self.assertEqual((fn["instructions"], fn["direct_calls"], fn["branch_instructions"]),
+                         (307, 33, 19))
+        self.assertEqual(receipt["function"]["symbol_receipt_git_blob"],
+                         "2a45004916ed0f41c37d2c49f48db79127bba289")
+        self.assertTrue(all(v["matched_prior_qualified_section"]
+                            for v in receipt["pe_file_backed_sections"].values()))
+        self.assertFalse(receipt["gmsv_member"]["full_member_sha_pass_this_turn"])
+        self.assertFalse(receipt["limits"]["function_executed"])
+        self.assertFalse(receipt["limits"]["service_return_observed"])
+
     def test_full_npc_archive_getpet_join_receipt_is_pinned_and_bounded(self):
         from pathlib import Path
         import json
