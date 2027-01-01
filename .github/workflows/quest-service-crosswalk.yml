@@ -69,6 +69,8 @@ jobs:
               "operand_shapes": r["operand_shapes"],
               "operand_inventory": r["operand_inventory"],
               "warp_point_candidates": r["warp_point_candidates"],
+              "warp_candidate_floor_ids": r["operand_inventory"]["transfer"]["unique_floor_ids"],
+              "warp_candidate_point_occurrences": r["operand_inventory"]["transfer"]["point_occurrences"],
               "pet_service_candidates": [
                   {"script": x["script"], "ordinal": x["ordinal"], "group": x["group"],
                    "candidate_id_lists": x["candidate_id_lists"], "pet_instance_candidates": x["pet_instance_candidates"]}
