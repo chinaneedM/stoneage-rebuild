@@ -547,6 +547,20 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(internal_tickets[k] for k in ("actual_battle","actual_drop","actual_ticket_obtained",
                 "natural_route_verified","production_handler_enabled","player_save_modified","private_text_exported")),
             "original internal ticket source acceptance incomplete")
+    from tools import stoneage_quest_quiz_corridor_continuous
+    continuous=stoneage_quest_quiz_corridor_continuous.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,
+        corridor_gates,outside_tickets,corridor_world,internal_tickets)
+    print(json.dumps({"quiz_continuous_corridors":continuous},sort_keys=True),flush=True)
+    require(continuous["verified"] and len(continuous["branches"])==3
+            and continuous["successful_purchases"]==continuous["successful_ingress"]==continuous["successful_exits"]==3
+            and continuous["quiz_rounds"]==21 and continuous["answers"]==99
+            and continuous["janken_rounds"]==9 and continuous["controlled_hands"]==18
+            and continuous["temporary_save_readbacks"]==69 and continuous["walk_commands"]>0
+            and not any(continuous[k] for k in ("position_replacement_between_rounds","actual_random_draw",
+                "actual_battle","actual_drop","natural_ticket_obtained","natural_route_verified",
+                "event_gate_executed","production_handler_enabled","player_save_modified",
+                "registry_modified","private_text_exported")),"continuous three-corridor acceptance incomplete")
     from pathlib import Path
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
