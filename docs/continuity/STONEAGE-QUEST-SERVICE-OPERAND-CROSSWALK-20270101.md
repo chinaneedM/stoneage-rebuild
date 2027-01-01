@@ -73,3 +73,13 @@ R3 工作流新增独立步骤，对241组唯一键、服务类别计数、原�
 既有原 GMSV 试验固定程序 SHA-256 `d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00`。独立消息开窗探针记录到未建模调用：`_NPC_EventAddPet` 入口 `0x4abba0`，调用者 `0x4b0d95`。服务决策探针在原编译 `_NPC_AcceptDel` 路径上到达该调用后立即停机，验证返回栈仍等待 `_NPC_AcceptDel`、服务窗口没有返回、未发生奖励写入。17个 `GetPet` 停点的组键与本交叉索引17组一一对应。
 
 这属于**原编译调用边界已到达**，不是 `NPC_EventAddPet` 函数体已执行。不得把后续源码 `NPC_EventAddPet` 的 `ENEMY_ID` 查找、宠物创建或入栏流程移植成原混合25已验证结果。原服务的候选选择、失败返回、宠物槽变化和后续事件标记仍为 OPEN。
+
+
+## 操作数字面形状（不升级语义）
+
+交叉索引另按原字面形状做无损分类：
+- `GetPet`、`GetRandItem`：仅当每个逗号项都是十进制整数时，记录候选 ID 列表；不解释为宠物模板、ENEMY_ID 或最终奖励。
+- `NpcWarp`：仅当每个逗号项符合 `floor.x.y` 三整数形式时，记录候选点；不解释为玩家目的地、NPC 实际落点或地图可达性。
+- 不符合形状的值保留 `UNPARSED`，不猜测分隔符、参数顺序或隐式默认值。
+
+`warp_candidate_points` 只是原脚本参数候选点数量；`player_destination_verified` 和 `npc_position_effect_verified` 在所有行中固定为 false。后续源码的 `NPC_EventWarpNpc` 只作为候选解释，必须与原编译函数或原运行后态独立对照。
