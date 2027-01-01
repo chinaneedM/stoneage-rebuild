@@ -365,3 +365,12 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 
 
 路径联接统一使用任务目录的规范化相对路径（去掉 NPC ZIP 根目录前缀 npc/）；机器收据同时保留 source_zip_path_prefix，异常示例的 ZIP 原路径 npc/quiz/equiz_03 对应目录键 quiz/equiz_03。NpcWarp 正编号段同理：ZIP 原路径 npc/extra/event/hougyoku，目录键 extra/event/hougyoku。所有逐段联接仍以脚本文件 SHA、段序、条件摘要和参数摘要为准，不按文件名近似匹配。
+
+
+### 四个 MESSAGE 发宠段的原字段行边界（本轮重新读取原件）
+
+本轮从私人 NPC ZIP 重新读取四份原脚本，整包 995,176 B / SHA-256 `c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f`，2,205/2,205 成员 CRC 全通过。四份脚本的完整 SHA 与现有收据一致；未将原对白写入公开文件。
+
+前三段（`oev_ed1#0`、`oev_edb#0`、`oev_edc#0`）各自有独立的 `NomalWindowMsg → ItemFullMsg → PetFullMsg → DelItem → GetRandItem → GetPet` 字段行。第四段 `sainasu/event/oev_edd#1` 不同：独立字段顺序为 `NomalWindowMsg → ItemFullMsg → DelItem → GetRandItem → GetPet`；字面 `PetFullMsg:` 出现在第24物理行的 `ItemFullMsg` 同一行内，不是独立字段行。该行仅公开 159 字节长度及 SHA-256 `f5e662d1b7247bbbd7111b17c730f3cbe98d279773158319d66e24b2c6a13e54`，不公开原文。
+
+因此不能把第四段的宠物满提示当作独立的 `PetFullMsg` 字段或独立失败分支；也不能据字段字面断言运行时会解析该内嵌文本。四段仍各自止于 `_NPC_EventAddPet`，没有服务返回、玩家写入或任务完成证据。字段行身份和内嵌异常已加入机器收据及回归测试。
