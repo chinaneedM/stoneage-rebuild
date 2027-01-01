@@ -104,3 +104,39 @@
 服务操作分型保持独立：队伍检查→`DelPet` 条件入口；随机物品→`GetRandItem`；WarpNpc→`NpcWarp`；发宠→`GetPet`。重复操作数按原出现顺序保留，不压成单值。索引明确标记所有241组均无已观察服务返回、目的地、玩家写入或任务完成证明。
 
 配套 `tests/test_stoneage_quest_service_operand_crosswalk.py` 已接入 R3 工作流。待该工作流对当前 HEAD 实际运行并通过后，才将此交叉索引登记为已验收；失败时按原脚本版本、操作数数量或字段差异逐项修正，不放宽来源身份门禁。
+
+
+## 2027-01-01｜服务停点交叉核查扩展：NpcWarp 与 GetRandItem
+
+在241个服务停点的原脚本操作数索引基础上，继续补充两类服务的源数据联接：
+
+### NpcWarp
+- 从原 NPC ZIP 逐段清点76个 NpcWarp ACCEPT 声明：75个 EventNo=-1，1个 EventNo=45；477个坐标出现位置、109个不同坐标、25个 floor ID。
+- 70个已确认服务停点与既有69个普通 transfer-prefix 组逐键联接；唯一新增组应为 EventNo45 的 extra/event/hougyoku#0。剩余6个普通原声明不混入70个服务停点。
+- 25个候选 floor 中21个找到同号原客户端 DAT，4个未闭合（200、500、6000、7777；6000仅有 MAP）。451个可按 DAT 几何检查的坐标在零基和一基矩形边界内；26个坐标属于未闭合 floor。未做可走性/碰撞/服务执行。
+- 后续公开源码 NPC_EventWarpNpc 以 meindex 作为移动对象并按 NPC 工作计数器轮转候选点；只作为版本受限的对照，不提升为 mixed25 原编译结论。
+
+### GetRandItem
+- 原 NPC ZIP 共有55个含 GetRandItem 的源事件段（51 ACCEPT、4 MESSAGE），1040个数值候选位置、369个不同 item ID。
+- 按此前已验 setup.cf，四个 itemset selector 均选 data/itemset.txt；1040/1040 数值候选在该原表目录中找到记录，未匹配0。一个空逗号字段保留 UNPARSED。
+- 76个 GetRandItem 服务停点现增加逐段回连：要求匹配51个 ACCEPT 源段的规范化路径、EventNo、条件 SHA 与参数 SHA，并校验原 itemset 来源摘要。此逐组回连仍待 QUEST 专用 CI 实际执行。
+- 后续公开源码 NPC_RandItemGet 以 rand()%N 并将0映射为N，使用一基索引1..N；与 GetPet 逗号分支不同，不可套用首项排除规则。原 mixed25 编译函数体仍未通过完整原件符号/函数边界验证。
+
+### 当前发布与门禁
+所有新增机器收据、工具、测试和文档均在 PR #1599 的工作分支 qa/quest-service-crosswalk-r2。PR 基于 main 343b562，当前 mergeable，但所有必需 Actions 仍为 queued；不得合并或登记为 main 已验收。PET、NPC、地图、装备及战斗冻结保持不变；QUEST_STORY 仍是唯一活动模块。
+
+
+### Quizman 2753 会员凭证与 812 号场景的既有证据关联
+
+2027-01-02 复核发现，不能把 2753 描述成一张尚未研究的“第三种普通掉落票”。原 Quizman 控制源码把 2753 作为 MEMBER 凭证使用；原始 `genout/quz_812_28_14`（469 B，SHA-256 `802ffa66b9000402c08fd6f04e147aec10976c0e500a3596a96f2c8c6ac70047`）由 `genout/quizman.create` 第 21 个 CREATE 引用，floor 812、原出生点 (28,14)，ENTRYITEM=2753*1、QUIZNUM=100、LEVEL=31，且没有 WARP 字段。该场景的 GETITEM 数字序列含 100 与 2759；这些字段本身不证明奖励发放。
+
+2753 已由既有事件44/47研究覆盖：44 的确认输入使用 2753，47 的缺票重领分支可再次发放 2753；已有 14 组隔离重领对照。它与 2752 的普通答题入场券、2754 的兑换输入、2759 的 812 满分奖励候选必须分开。2753 与 2754 的物品图号虽同为 24222，完整物品行摘要不同，不能按图号合并。详见 `STONEAGE-QUEST-EVENT44-47-EVIDENCE-20270101.md`、`STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md` 与 `STONEAGE-QUEST-QUIZ-812-CONTACTS-20270101.json`。
+
+此关联只闭合“会员凭证—任务44/47—812准入配置”的来源关系；不证明会员凭证的自然取得、44/47 服务返回、真实发宠、812 原生答题成功或自然连续重试。
+
+
+### 2753 首次发放来源已定位
+
+对完整 NPC ZIP 复查后，2753 的首次发放来源不再是未知：810/850 层的魁司（CREATE 1/4，`quiz/equiz_01`）有 EventNo 44、TYPE REQUEST、条件 `LV>0`，并在原始第 38 行声明 `GetItem:2753`。810/850 层的伊那多（CREATE 2/5，`quiz/equiz_02`）承接该凭证：EventNo 44 接取条件 `NOWEV=44&ITEM=2753`，后续原命令为 `GetPet:14`、`DelItem:2753`、`EndSetFlg:44`。同一脚本的 EventNo 47 MESSAGE 还保留一条带 `PET=77-12`、完成44标志及物品缺失条件的 `GetItem:2753` 再发放分支。
+
+完整数值证据见 `STONEAGE-QUEST-QUIZ-2753-FIRST-ISSUE-SOURCE-R1.json`。本发现把“会员凭证来源”从 OPEN 更新为“原始剧情来源已定位”；但 REQUEST 实际确认、服务返回、真实库存写入及完整自然路线仍未实机观察，故运行时获取状态继续保持未验证。

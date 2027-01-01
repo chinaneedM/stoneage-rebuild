@@ -1,0 +1,277 @@
+{
+  "schema": "stoneage.quest.getpet.native-function-static.r1",
+  "date": "2027-01-01",
+  "source_scope": "later community-preserved mixed25 GMSV original PE file-backed sections; not an authenticated early official deployment",
+  "original_archive": {
+    "sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "bytes": 361255180
+  },
+  "gmsv_member": {
+    "expected_bytes": 1897867,
+    "historically_pinned_full_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "this_extraction_bytes": 1835008,
+    "this_extraction_sha256": "363201c00f57bd1b12e777d0c30e47d4151cebab78239970b2ed8d25a615f72d",
+    "full_member_crc_pass_this_turn": false,
+    "full_member_sha_pass_this_turn": false,
+    "extraction_error": "libarchive returned a prefix and then reported RAR member File CRC error; prefix was not treated as a complete executable"
+  },
+  "pe_file_backed_sections": {
+    ".text": {
+      "rva": "0x1000",
+      "raw_offset": 1024,
+      "bytes": 1418752,
+      "sha256": "2a42c0ce1951b0963898e2a5c95be920b8eb3b42bf329b012ba03a6d4ebcd11d",
+      "matched_prior_qualified_section": true
+    },
+    ".data": {
+      "rva": "0x15c000",
+      "raw_offset": 1419776,
+      "bytes": 213504,
+      "sha256": "f30026ba6ed6212b59cdf580fed718610c70af47f03c6d41ac65f35fc5a5ae95",
+      "matched_prior_qualified_section": true
+    },
+    ".rdata": {
+      "rva": "0x191000",
+      "raw_offset": 1633280,
+      "bytes": 105984,
+      "sha256": "c2740af5992a885b4d4ba14c988525ff7fa3b3329e973d87d628a28d6b5c0611",
+      "matched_prior_qualified_section": true
+    },
+    ".idata": {
+      "rva": "0x1c32000",
+      "raw_offset": 1739264,
+      "bytes": 3072,
+      "sha256": "4838a3158456bd0a8eee76a8a666fa67222d5e3b432a87f50906f0b2c64ae0d4",
+      "matched_prior_qualified_section": true
+    }
+  },
+  "function": {
+    "symbol": "_NPC_EventAddPet",
+    "attribution_basis": "previously verified original COFF symbol map, pinned by PET-HIGH-FIRST-54 accepted receipt; this partial extraction did not contain the complete COFF string table",
+    "start_va": "0x4abba0",
+    "end_va_exclusive": "0x4abff0",
+    "bytes": 1104,
+    "sha256": "faa7c7d003cd455bb76512e429a77726a25ae8530f67cfa72954426fd24de60d",
+    "disassembler": "GNU objdump -D -b binary -m i386, VMA 0x401000",
+    "instructions": 307,
+    "direct_calls": 33,
+    "branch_instructions": 19,
+    "conditional_branches": 14,
+    "unconditional_branches": 5,
+    "direct_call_targets": [
+      "0x42ea10",
+      "0x55af70",
+      "0x407090",
+      "0x55b030",
+      "0x55afe0",
+      "0x46a210",
+      "0x46a100",
+      "0x46d470",
+      "0x42d960",
+      "0x438840",
+      "0x55ae20",
+      "0x4387d0",
+      "0x42dc30",
+      "0x471f90",
+      "0x42db90",
+      "0x418210",
+      "0x42dcf0",
+      "0x433750"
+    ],
+    "observed_control_flow_facts": [
+      "Checks player pet slots using indices 0 through 4; the full-slot branch returns zero.",
+      "Reads the third argument as a candidate string and searches for a comma delimiter.",
+      "The comma-list branch calls a random-number routine and an integer-conversion routine before enemy-table lookup.",
+      "The register holding the first available pet slot is reused as the comma-list scan index; do not infer exact candidate probability or indexing semantics without validating the delimiter helper.",
+      "Searches the enemy table using a count/read call pair; a no-match branch returns zero.",
+      "After the enemy lookup it calls a separate creation-related routine at 0x46d470.",
+      "Later branches read back a pet index, call status/compliance-related routines, and emit status/log-related calls.",
+      "The fourth argument controls a separate post-creation branch before the success return."
+    ],
+    "symbol_receipt_path": "research/pets/PET-HIGH-FIRST-54-EGG-ROLE-AND-FUNCTION-ACCEPTED-R1.json",
+    "symbol_receipt_git_blob": "2a45004916ed0f41c37d2c49f48db79127bba289",
+    "previous_symbol_anchor": {
+      "previous_function": "_NPC_EventAddEgg",
+      "start_va": "0x4ab580",
+      "next_symbol": "_NPC_EventAddPet",
+      "next_symbol_va": "0x4abba0"
+    },
+    "direct_call_symbol_basis": {
+      "0x407090": "_getStringFromIndexWithDelim_body",
+      "0x55afe0": "_atoi",
+      "0x55b030": "_rand",
+      "0x46a210": "_ENEMY_getEnemyNum",
+      "0x46a100": "_ENEMY_getInt",
+      "0x46d470": "_ENEMY_createPetFromEnemyIndex",
+      "symbol_receipt_git_blob": "2a45004916ed0f41c37d2c49f48db79127bba289"
+    },
+    "fourth_argument_control": {
+      "stack_offset": "[ebp+0x14]",
+      "test_site": "0x4abf70",
+      "zero_branch_target": "0x4abf95",
+      "nonzero_branch_target": "0x4abf77",
+      "zero_behavior": "calls 0x42dcf0 with field key 0x0c08 and value 1, then returns 1",
+      "nonzero_behavior": "skips the 0x42dcf0 event-flag write path and returns 1",
+      "source_comparison": "later NPC_EventAddPet uses mode==0 to set CHAR_ENDEVENT",
+      "same_build_symbol_names_proven": false
+    }
+  },
+  "callers": [
+    {
+      "callsite": "0x4adb56",
+      "containing_symbol": "_NPC_EventAdd",
+      "args": {
+        "meindex": "caller arg1",
+        "talker": "caller arg2",
+        "candidate_buffer": "caller local buffer",
+        "mode": 0
+      },
+      "on_return_true": "0x4ad3d9",
+      "on_return_false": "0x4adb63 then 0x4ad259",
+      "window_start": "0x4adb39",
+      "window_end_exclusive": "0x4adb63",
+      "window_sha256": "a860ca8a107e2ca150c5e09cbf139ed383260c269cb1130860457433644f4ff6",
+      "mode_argument": 0,
+      "event_flag_path": "entered",
+      "post_service_static_sequence": [
+        {
+          "address": "0x4ad3d9",
+          "fact": "nonzero return continuation"
+        },
+        {
+          "address": "0x4ad3fe",
+          "fact": "field lookup parser call"
+        },
+        {
+          "address": "0x59e041",
+          "literal": "DelItem"
+        },
+        {
+          "address": "0x4ad6a6",
+          "fact": "later field lookup parser setup"
+        },
+        {
+          "address": "0x59e056",
+          "literal": "GetRandItem"
+        }
+      ],
+      "ordering_conclusion": "On the _NPC_EventAdd mode=0 path, a nonzero EventAddPet return continues into DelItem field lookup, and later into GetRandItem field lookup. This establishes static parsing/control-flow order only; it does not prove either subsequent operation returns success or mutates player inventory."
+    },
+    {
+      "callsite": "0x4b0d90",
+      "containing_symbol": "_NPC_AcceptDel",
+      "args": {
+        "meindex": "caller arg1",
+        "talker": "caller arg2",
+        "candidate_buffer": "caller local buffer",
+        "mode": 1
+      },
+      "on_return_true": "0x4b0d9d",
+      "on_return_false": "0x4b1587",
+      "window_start": "0x4b0d70",
+      "window_end_exclusive": "0x4b0d9d",
+      "window_sha256": "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354",
+      "mode_argument": 1,
+      "event_flag_path": "skipped"
+    }
+  ],
+  "embedded_strings": [
+    {
+      "va": "0x59dfc4",
+      "value": ","
+    },
+    {
+      "va": "0x59e14d",
+      "value": "K%d"
+    },
+    {
+      "va": "0x59e198",
+      "value": ";"
+    },
+    {
+      "va": "0x59e1ac",
+      "value": "W%d"
+    },
+    {
+      "va": "0x59e087",
+      "value": "拿到%s。"
+    },
+    {
+      "va": "0x59e1c6",
+      "value": "EventGet(任务得到)"
+    }
+  ],
+  "later_source_comparison": {
+    "repository": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "file": "gmsv/src/npc/npc_exchangeman.c",
+    "function": "NPC_EventAddPet",
+    "comparison_only": true,
+    "matching_concepts": [
+      "five-slot capacity precheck",
+      "comma-separated candidate selection",
+      "atoi",
+      "enemy ID lookup",
+      "createPetFromEnemyIndex",
+      "pet index readback",
+      "K/W status updates",
+      "EventGet log",
+      "mode==0 event flag"
+    ],
+    "same_build_proven": false
+  },
+  "limits": {
+    "full_gmsv_member_recovered_and_verified_this_turn": false,
+    "function_executed": false,
+    "helper_symbols_recovered_from_this_turn": false,
+    "service_return_observed": false,
+    "player_pet_write_observed": false,
+    "pet_award_verified": false,
+    "task_completion_verified": false,
+    "official_early_deployment_proven": false,
+    "random_probability_measured": false,
+    "caller_continuations_executed": false,
+    "post_service_delitem_execution_observed": false,
+    "post_service_randitem_execution_observed": false
+  },
+  "delimiter_helper": {
+    "start_va": "0x407090",
+    "end_va_exclusive": "0x407350",
+    "bytes": 704,
+    "sha256": "f54335e65300d7a1325d43902a0e8db54cc33813e77c48eef84f1f44a4e43ba4",
+    "instructions": 228,
+    "called_from_function_sites": [
+      "0x4abc30",
+      "0x4abc72"
+    ],
+    "observed_index_semantics": {
+      "zero_based": true,
+      "index_0_starts_at_first_token": true,
+      "index_1_skips_first_delimiter_and_starts_at_second_token": true,
+      "helper_identity": "_getStringFromIndexWithDelim_body",
+      "identity_basis": "same GMSV build's prior PET54 accepted COFF symbol map and disassembly call-site map"
+    },
+    "inference": {
+      "comma_branch_detected_by_strchr": true,
+      "candidate_scan_initial_index": "first free player pet slot index s",
+      "candidate_scan_termination": "helper is called at s,s+1,... until no token is returned; when s<=N the final scan counter reaches N",
+      "random_choice_index_range_when_s_le_N": "1..N-1",
+      "first_candidate_excluded_for_comma_lists": true,
+      "single_value_branch": "calls atoi directly; does not use the comma-list helper or random selection",
+      "applies_to_single_value_task_stops": false,
+      "out_of_range_condition": "if s>N, the first helper call fails immediately, but the counter remains s; random selection can then request an index in 1..s-1, some of which exceed the available token indices 0..N-1",
+      "exact_random_probability_measured": false
+    },
+    "limits": {
+      "helper_executed": false,
+      "random_distribution_measured": false,
+      "service_return_observed": false
+    }
+  },
+  "prior_section_qualification_receipt": {
+    "path": "research/recovered/STONEAGE-STAGE-A-WORLD37-R2A-ORIGINAL-COMPILED-CAPTURE-TAIL-STATIC-R1.json",
+    "git_blob": "1c375275ad814472de2b93182cd7bb56ffc7483d",
+    "qualification_field": "source_qualification.four_file_backed_section_sha256_equal_previously_independently_verified_WORLD34_R2_R3",
+    "same_four_sections": true
+  }
+}
