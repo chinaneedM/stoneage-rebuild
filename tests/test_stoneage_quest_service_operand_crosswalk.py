@@ -88,6 +88,17 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                          (307, 33, 19))
         self.assertEqual(receipt["function"]["symbol_receipt_git_blob"],
                          "2a45004916ed0f41c37d2c49f48db79127bba289")
+        symbol_path = audit.ROOT / "research/pets/PET-HIGH-FIRST-54-EGG-ROLE-AND-FUNCTION-ACCEPTED-R1.json"
+        self.assertEqual(audit.git_blob(symbol_path.read_bytes()),
+                         "2a45004916ed0f41c37d2c49f48db79127bba289")
+        self.assertEqual(receipt["callers"][0]["callsite"], "0x4adb56")
+        self.assertEqual(receipt["callers"][0]["caller_window_sha256"],
+                         "a860ca8a107e2ca150c5e09cbf139ed383260c269cb1130860457433644f4ff6")
+        self.assertEqual(receipt["callers"][1]["callsite"], "0x4b0d90")
+        self.assertEqual(receipt["callers"][1]["caller_window_sha256"],
+                         "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354")
+        targets = set(fn["direct_call_targets"])
+        self.assertTrue({"0x46a210", "0x46a100", "0x46d470", "0x55af70", "0x55b030", "0x55afe0"} <= targets)
         self.assertTrue(all(v["matched_prior_qualified_section"]
                             for v in receipt["pe_file_backed_sections"].values()))
         self.assertFalse(receipt["gmsv_member"]["full_member_sha_pass_this_turn"])
