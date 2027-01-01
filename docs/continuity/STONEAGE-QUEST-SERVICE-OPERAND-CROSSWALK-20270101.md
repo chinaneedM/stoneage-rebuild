@@ -246,3 +246,6 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 | sainasu/event/oev_edd#1 | 4 | 309, 361, 96 |
 
 四组候选列表最短长度为4；角色最多有5个宠物槽，因此第一个空槽索引 s 最大为4。按原编译扫描规则，s>N 才会出现随机索引越界；本组 N 均大于等于4，故**这四个 MESSAGE 列表不会触发该越界边界**。首项排除仍然存在，重复项也继续保留（oev_edb 的实例482出现两次）。实际随机数、选中项、创建结果及发放均未观察。
+
+
+本轮四个 PE 段 SHA 的独立资格来源是既有 [WORLD37 R2A 静态收据](../../research/recovered/STONEAGE-STAGE-A-WORLD37-R2A-ORIGINAL-COMPILED-CAPTURE-TAIL-STATIC-R1.json)，Git blob 1c375275ad814472de2b93182cd7bb56ffc7483d。新增 GetPet 收据和 CI 测试逐段比较 .text/.data/.rdata/.idata 四个 SHA 与该收据一致；这只资格化这些完整文件内容段，不资格化本轮部分解压得到的完整 EXE 成员。
