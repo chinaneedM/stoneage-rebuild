@@ -51,7 +51,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(len(rows), 17)
         for row in rows:
             self.assertEqual(row["operand_count"], 1, (row["script"], row["ordinal"], row["group"]))
-            self.assertEqual(row["operand_shape"], "COMMA_NUMERIC_ID_LIST")
+            self.assertEqual(row["operand_shape"], "NUMERIC_ID_SINGLE")
             self.assertEqual(len(row["candidate_id_lists"]), 1)
             self.assertEqual(len(row["candidate_id_lists"][0]), 1)
             self.assertTrue(row["pet_instance_candidates"][0][0]["resolved"])
@@ -68,7 +68,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertIn(row["operand_shape"], ("FLOOR_X_Y_LIST", "UNPARSED"))
                 self.assertIsNone(row["candidate_id_lists"])
             elif row["service"] in ("random_item", "add_pet"):
-                self.assertIn(row["operand_shape"], ("COMMA_NUMERIC_ID_LIST", "UNPARSED"))
+                self.assertIn(row["operand_shape"], ("NUMERIC_ID_SINGLE", "COMMA_NUMERIC_ID_LIST", "UNPARSED"))
                 self.assertIsNone(row["warp_candidate_points"])
             else:
                 self.assertEqual(row["operand_shape"], "PET_CONDITION_OPERAND")
