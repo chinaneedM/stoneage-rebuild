@@ -1,0 +1,55 @@
+{
+  "schema": "stoneage.quest.getpet-instance-template-join.r1",
+  "date": "2027-01-01",
+  "source_scope": "later community-preserved mixed25 private NPC ZIP and mixed25 original server PET10 tables; not proof of early official deployment",
+  "private_npc_zip": {
+    "name": "StoneAge-CHAR01-mixed25-all-npc-original-private.zip",
+    "bytes": 995176,
+    "sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2",
+    "members": 2205,
+    "all_crc_verified": true
+  },
+  "parent_rar_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "pet10_tables": {
+    "receipt_path": "research/recovered/STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json",
+    "git_blob": "25a37aeb134fb180e322e7dc335029b7374452d8",
+    "enemy_txt_sha256": "cc7418d3b6726f1c458fef9e44a24696d05f076b67c62a56ed2293e26ae63bb6",
+    "enemybase_txt_sha256": "1be7d5226798f7abaabe1f1e74aa1533fcd10e3eaf43f6497d63afa91df3e8b7"
+  },
+  "full_npc_zip_scan": {
+    "getpet_numeric_occurrences": 43,
+    "unique_instance_ids": 36,
+    "all_43_matched_enemy_txt_field3": true,
+    "all_43_instance_template_refs_matched_enemybase_txt": true,
+    "unresolved_occurrences": 0,
+    "sorted_unique_instance_ids_sha256": "32dd11974a972fa65fdaa4ca99c90fe9f13a5fee5395902f0cdb1055e1addeb7"
+  },
+  "exact_examples": [
+    {
+      "getpet_operand": 44,
+      "enemy_txt_line": 32,
+      "enemy_instance_id": 44,
+      "template_id": 63,
+      "enemy_row_sha256": "dc4dc0802da9b0eefedc5070b2a35af0a40b778b660782e69791046e39bc3a5e",
+      "enemybase_line": 63,
+      "enemybase_row_sha256": "c4e96276ae26af1167c257d66210c2950c81bab89bb63295d911ba151fb711f4"
+    },
+    {
+      "getpet_operand": 47,
+      "enemy_txt_line": 35,
+      "enemy_instance_id": 47,
+      "template_id": 72,
+      "enemy_row_sha256": "333c3e609d3d53adbfae0c552746ad736f02f6c46a20e6880ba84aac9a3968bb",
+      "enemybase_line": 72,
+      "enemybase_row_sha256": "cb9e6705cc1a079793df2529ee24fa631ed7375d735d50f70e2dcd055ebb6e2a"
+    }
+  ],
+  "limits": {
+    "native_getpet_function_body_executed": false,
+    "service_return_observed": false,
+    "pet_award_verified": false,
+    "pet_joined_player_team_verified": false,
+    "task_completion_verified": false,
+    "official_early_deployment_proven": false
+  }
+}
