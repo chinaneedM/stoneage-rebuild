@@ -175,7 +175,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-NPCWARP-ORIGINAL-DECLARATION-CENSUS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "60027c834d627a3a7fb12f5e349d909176028e9f")
+        self.assertEqual(audit.git_blob(raw), "036294edb1e2972fbc42b76aa817d021ed204fae")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["sha256"],
                          "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f")
@@ -199,6 +199,12 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual([x["floor"] for x in floor_join["unresolved_floors"]], [200, 500, 6000, 7777])
         self.assertTrue(floor_join["unresolved_floors"][2]["exact_MAP"])
         self.assertFalse(floor_join["limits"]["walkability_checked"])
+        extent = receipt["coordinate_extent_check"]
+        self.assertEqual(extent["matched_DAT_point_occurrences"], 451)
+        self.assertEqual(extent["matched_DAT_points_within_declared_geometry"], 451)
+        self.assertEqual(extent["matched_DAT_points_outside_declared_geometry"], 0)
+        self.assertEqual(extent["points_on_unresolved_floors"], 26)
+        self.assertFalse(extent["limits"]["collision_checked"])
 
     def test_npcwarp_70_groups_join_existing_69_transfer_prefix_trials_without_destination(self):
         r = self.report
