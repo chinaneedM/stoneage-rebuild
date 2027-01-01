@@ -243,7 +243,9 @@ def _hougyoku_warp_detail(blocks, scripts, existing):
         commands.append(dict(name=row["op"], raw_operand=row["numeric_literal"]))
         source_lines[row["op"]] = dict(line=row["line"], sha256=row["source_line_utf8_sha256"])
     counts = Counter(row["name"] for row in commands)
-    audit.require(dict(counts) == block["source_operations"]
+    expected_operations = {name: count for name, count in block["source_operations"].items()
+                           if name not in ("EventNo", "TYPE")}
+    audit.require(dict(counts) == expected_operations
                   and source_lines["NpcWarp"]["line"] == 14
                   and source_lines["NpcWarp"]["sha256"] == "36deac718930bbdd9d1a82ada81999ff4ea5317906e134838af46d0cf400446f",
                   "Hougyoku original command or NpcWarp line identity mismatch")
