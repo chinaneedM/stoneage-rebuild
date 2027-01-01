@@ -21,11 +21,11 @@ class CurrentCoverage(unittest.TestCase):
 
     def test_counts_include_all_unpaired_groups_and_exceptions(self):
         acc = self.summary["ACCEPT"]
-        self.assertEqual((acc["sections"], acc["groups"], acc["holds"], acc["changed"]), (494, 654, 15, 28))
+        self.assertEqual((acc["sections"], acc["groups"], acc["holds"], acc["changed"]), (494, 654, 15, 141))
         self.assertEqual((acc["earlier"]["returned"], acc["earlier"]["opening_only"]), (135, 240))
-        self.assertEqual(acc["current"], dict(returned=162, service_stop=141, declined=3,
-                         comparison_only=93, opening_only=213, masked=23, redirected=16, before_open=2,
-                         observer_stop=1))
+        self.assertEqual(acc["current"], dict(returned=271, service_stop=141, declined=3,
+                         comparison_only=32, opening_only=161, masked=23, redirected=16, before_open=2,
+                         observer_stop=1, notice=3, charge_preview=1))
 
     def test_178_openings_accounted_for_once(self):
         selected = [g for r in self.rows if r["role"] == "ACCEPT" for g in r["groups"] if g["inputs"]]
@@ -59,3 +59,13 @@ class CurrentCoverage(unittest.TestCase):
             coverage._accept_index(groups, old, extra)
         with self.assertRaisesRegex(ValueError, "duplicate opening"):
             coverage._accept_index(groups, old[:-1]+[old[0]], extra)
+
+    def test_ordinary_scan_addresses_are_not_positive_opening_indices(self):
+        linked = [g for r in self.rows if r["role"] == "ACCEPT" for g in r["groups"] if "ordinary_scan" in g]
+        self.assertEqual(len(linked), 124)
+        self.assertTrue(all(not g["inputs"] for g in linked))
+        scans = {g["ordinary_scan"]:g["status"] for g in linked}
+        self.assertEqual(len(scans), 124)
+        self.assertEqual(scans[321], "charge_preview")
+        self.assertEqual(scans[162], "returned")
+        self.assertEqual([i for i in sorted(scans) if scans[i] == "notice"], [210, 211, 212])
