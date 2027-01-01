@@ -21,6 +21,21 @@ class MessageFlow(unittest.TestCase):
         with self.assertRaises(ValueError):
             batch._flow(self.target,self.phases[:-1])
 
+    def test_rechecked_selection_only_on_page_turn(self):
+        phases = deepcopy(self.phases)
+        phases[0].update(checks=[0],returns=dict(ExChangeManEventCheck=[1]))
+        target = self.target[:2]+([[0],[1],[0,32,231],"return",None],)
+        for n in (1,2):
+            phases[1].update(checks=[0]*n,returns=dict(ExChangeManEventCheck=[1]*n))
+            self.assertEqual(batch._flow(target,phases),[32,4])
+        phases[1]["returns"]["ExChangeManEventCheck"][-1]=2
+        with self.assertRaisesRegex(ValueError,"different page selection"):
+            batch._flow(target,phases)
+        phases[1].update(checks=[0],returns=dict(ExChangeManEventCheck=[1]))
+        phases[-1].update(checks=[0],returns=dict(ExChangeManEventCheck=[1]))
+        with self.assertRaises(ValueError):
+            batch._flow(target,phases)
+
     def test_unsupported_reply_and_mutation(self):
         for change in (dict(response=8),dict(writes=[0]),dict(cleared=[5]),dict(ops=[["remove"]]),
                        dict(header=[0,12,235]),dict(checks=[0]),dict(stop="blocked")):
