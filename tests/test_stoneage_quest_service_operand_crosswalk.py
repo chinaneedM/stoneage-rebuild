@@ -195,6 +195,10 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(r["transfer_prefix_overlap"], 69)
         self.assertEqual(len(r["transfer_prefix_unmatched"]), 1)
         self.assertGreaterEqual(r["transfer_prefix_unmatched"][0]["event_number"], 0)
+        self.assertEqual(r["transfer_prefix_unmatched"][0]["event_number"], 45)
+        self.assertEqual((r["transfer_prefix_unmatched"][0]["script"],
+                          r["transfer_prefix_unmatched"][0]["ordinal"]),
+                         ("npc/extra/event/hougyoku", 0))
         self.assertEqual(len({(x["script"], x["ordinal"], x["group"])
                               for x in r["transfer_prefix_unmatched"]}),
                          len(r["transfer_prefix_unmatched"]))
