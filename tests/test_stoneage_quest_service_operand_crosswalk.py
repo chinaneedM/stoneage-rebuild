@@ -29,6 +29,24 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(x["player_write"])
             self.assertFalse(x["task_completion"])
 
+    def test_original_private_source_replay_fills_all_77_missing_sections(self):
+        coverage = self.report["detail_coverage"]
+        self.assertEqual(coverage["original_replay_source_sections"], 77)
+        self.assertEqual(coverage["original_replay_details_added"]
+                         + coverage["original_replay_details_overlapped"], 77)
+        self.assertEqual(coverage["original_replay_details_overlapped"], 0)
+        rows = [x for x in self.report["rows"]
+                if x["detail_source"] == "ORIGINAL-SOURCE-REPLAY-R1"]
+        self.assertGreaterEqual(len(rows), 77)
+        for row in rows:
+            self.assertIn(row["command"], ("GetRandItem", "GetPet", "DelPet", "NpcWarp"))
+            self.assertEqual(row["event_type"], "ACCEPT")
+            self.assertTrue(row["operand_source_line"] > 0)
+            self.assertEqual(len(row["operand_source_line_sha256"]), 64)
+            self.assertFalse(row["service_return_observed"])
+            self.assertFalse(row["player_write"])
+            self.assertFalse(row["task_completion"])
+
     def test_o70_delpet_source_fills_the_missing_exact_roster_detail(self):
         coverage = self.report["detail_coverage"]
         self.assertEqual(coverage["o70_delpet_source_sections"], 23)
