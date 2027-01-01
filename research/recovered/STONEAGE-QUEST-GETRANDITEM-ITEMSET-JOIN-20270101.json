@@ -46,7 +46,8 @@
       "embedded_catalogue_sha256": "0438c4fc9bf945223d46c24e9d374de436f2ac981c23fa282776281c2e772e60"
     },
     "raw_itemset_member_reextracted_this_turn": false,
-    "itemset_source_hash_basis": "prior accepted ITEM05 original RAR member receipt plus the current private catalog row pins; not a new raw RAR member extraction in this turn"
+    "itemset_source_hash_basis": "prior accepted ITEM05 original RAR member receipt plus the current private catalog row pins; not a new raw RAR member extraction in this turn",
+    "source_zip_path_prefix": "npc/"
   },
   "census": {
     "source_sections": 55,
@@ -75,10 +76,10 @@
       }
     },
     "unique_ids_overlap_between_types": 6,
-    "source_sections_sha256": "e6ca219daefaf7f834d7d754a36a12fb5b23567da40b9affbfeb209b510134cf"
+    "source_sections_sha256": "b4f520c75710381895bbb93dc0e0f2d5aa95428938362728c2f10eed833a11c3"
   },
   "malformed_or_incomplete_source_token": {
-    "script": "npc/quiz/equiz_03",
+    "script": "quiz/equiz_03",
     "ordinal": 0,
     "type": "ACCEPT",
     "event_number": -1,
@@ -87,7 +88,8 @@
     "condition_sha256": "fc6b6ec3908577f9cbfda7b6201ed8a262afe5e149ce80b19f88bd901373e937",
     "operand_sha256": "3c6790f9a479fca0ff5ee524c6b428fb34edd2d14891f0ee2d60872659b716f6",
     "empty_candidate_token_count": 1,
-    "interpretation": "one empty comma-delimited token retained as malformed/unresolved; not treated as an item ID"
+    "interpretation": "one empty comma-delimited token retained as malformed/unresolved; not treated as an item ID",
+    "source_zip_path": "npc/quiz/equiz_03"
   },
   "relation_to_service_stops": {
     "observed_random_item_service_stop_groups": 76,
@@ -107,7 +109,7 @@
   },
   "source_sections": [
     [
-      "npc/extra/event/M_1000",
+      "extra/event/M_1000",
       4,
       "ACCEPT",
       -1,
@@ -117,7 +119,7 @@
       0
     ],
     [
-      "npc/extra/event/M_4000",
+      "extra/event/M_4000",
       4,
       "ACCEPT",
       -1,
@@ -127,7 +129,7 @@
       0
     ],
     [
-      "npc/extra/event/marju",
+      "extra/event/marju",
       1,
       "ACCEPT",
       38,
@@ -137,7 +139,7 @@
       0
     ],
     [
-      "npc/extra/event/marju02",
+      "extra/event/marju02",
       0,
       "ACCEPT",
       -1,
@@ -147,7 +149,7 @@
       0
     ],
     [
-      "npc/extra/event/marju02a",
+      "extra/event/marju02a",
       0,
       "ACCEPT",
       -1,
@@ -157,7 +159,7 @@
       0
     ],
     [
-      "npc/extra/event/marju03",
+      "extra/event/marju03",
       0,
       "ACCEPT",
       -1,
@@ -167,7 +169,7 @@
       0
     ],
     [
-      "npc/extra/event/marju03a",
+      "extra/event/marju03a",
       0,
       "ACCEPT",
       -1,
@@ -177,7 +179,7 @@
       0
     ],
     [
-      "npc/extra/event/marju04",
+      "extra/event/marju04",
       0,
       "ACCEPT",
       -1,
@@ -187,7 +189,7 @@
       0
     ],
     [
-      "npc/extra/event/marju04a",
+      "extra/event/marju04a",
       0,
       "ACCEPT",
       -1,
@@ -197,7 +199,7 @@
       0
     ],
     [
-      "npc/extra/event/marju05",
+      "extra/event/marju05",
       0,
       "ACCEPT",
       -1,
@@ -207,7 +209,7 @@
       0
     ],
     [
-      "npc/extra/event/marju05a",
+      "extra/event/marju05a",
       0,
       "ACCEPT",
       -1,
@@ -217,7 +219,7 @@
       0
     ],
     [
-      "npc/extra/event/marju06",
+      "extra/event/marju06",
       0,
       "ACCEPT",
       -1,
@@ -227,7 +229,7 @@
       0
     ],
     [
-      "npc/extra/event/marju06a",
+      "extra/event/marju06a",
       0,
       "ACCEPT",
       -1,
@@ -237,7 +239,7 @@
       0
     ],
     [
-      "npc/extra/event/omikuji",
+      "extra/event/omikuji",
       1,
       "ACCEPT",
       -1,
@@ -247,7 +249,7 @@
       0
     ],
     [
-      "npc/extra/event/omikuji2",
+      "extra/event/omikuji2",
       1,
       "ACCEPT",
       -1,
@@ -257,7 +259,7 @@
       0
     ],
     [
-      "npc/extra/event/takara",
+      "extra/event/takara",
       0,
       "ACCEPT",
       -1,
@@ -267,7 +269,7 @@
       0
     ],
     [
-      "npc/extra/event/takara",
+      "extra/event/takara",
       1,
       "ACCEPT",
       -1,
@@ -277,7 +279,7 @@
       0
     ],
     [
-      "npc/extra/event/takara",
+      "extra/event/takara",
       2,
       "ACCEPT",
       -1,
@@ -287,7 +289,7 @@
       0
     ],
     [
-      "npc/giiru/event/nev1_5",
+      "giiru/event/nev1_5",
       0,
       "ACCEPT",
       -1,
@@ -297,7 +299,7 @@
       0
     ],
     [
-      "npc/giiru/event/sink/sink06",
+      "giiru/event/sink/sink06",
       3,
       "ACCEPT",
       -1,
@@ -307,7 +309,7 @@
       0
     ],
     [
-      "npc/giiru/event/sink/sink06",
+      "giiru/event/sink/sink06",
       4,
       "ACCEPT",
       -1,
@@ -317,7 +319,7 @@
       0
     ],
     [
-      "npc/giiru/event/sink/sink06",
+      "giiru/event/sink/sink06",
       5,
       "ACCEPT",
       -1,
@@ -327,7 +329,7 @@
       0
     ],
     [
-      "npc/giiru/event/sink/sink06",
+      "giiru/event/sink/sink06",
       6,
       "ACCEPT",
       -1,
@@ -337,7 +339,7 @@
       0
     ],
     [
-      "npc/giiru/event/sink/sink06",
+      "giiru/event/sink/sink06",
       7,
       "ACCEPT",
       -1,
@@ -347,7 +349,7 @@
       0
     ],
     [
-      "npc/giiru/event/sink/sink06",
+      "giiru/event/sink/sink06",
       8,
       "ACCEPT",
       -1,
@@ -357,7 +359,7 @@
       0
     ],
     [
-      "npc/giiru/event/sink/sink06",
+      "giiru/event/sink/sink06",
       9,
       "ACCEPT",
       -1,
@@ -367,7 +369,7 @@
       0
     ],
     [
-      "npc/jaruga/event/event20_4",
+      "jaruga/event/event20_4",
       1,
       "ACCEPT",
       22,
@@ -377,7 +379,7 @@
       0
     ],
     [
-      "npc/jaruga/event/hekisei05",
+      "jaruga/event/hekisei05",
       0,
       "ACCEPT",
       -1,
@@ -387,7 +389,7 @@
       0
     ],
     [
-      "npc/jaruga/event/hekisei06",
+      "jaruga/event/hekisei06",
       0,
       "ACCEPT",
       -1,
@@ -397,7 +399,7 @@
       0
     ],
     [
-      "npc/jaruga/event/kikukuev",
+      "jaruga/event/kikukuev",
       0,
       "ACCEPT",
       -1,
@@ -407,7 +409,7 @@
       0
     ],
     [
-      "npc/jaruga/event/oev_0",
+      "jaruga/event/oev_0",
       2,
       "ACCEPT",
       -1,
@@ -417,7 +419,7 @@
       0
     ],
     [
-      "npc/jaruga/event/oev_ed1",
+      "jaruga/event/oev_ed1",
       0,
       "MESSAGE",
       -1,
@@ -427,7 +429,7 @@
       0
     ],
     [
-      "npc/jaruga/event/oev_ed1",
+      "jaruga/event/oev_ed1",
       2,
       "ACCEPT",
       -1,
@@ -437,7 +439,7 @@
       0
     ],
     [
-      "npc/jaruga/event/oev_edb",
+      "jaruga/event/oev_edb",
       0,
       "MESSAGE",
       -1,
@@ -447,7 +449,7 @@
       0
     ],
     [
-      "npc/jaruga/event/oev_edb",
+      "jaruga/event/oev_edb",
       1,
       "ACCEPT",
       -1,
@@ -457,7 +459,7 @@
       0
     ],
     [
-      "npc/jaruga/event/ruri05",
+      "jaruga/event/ruri05",
       0,
       "ACCEPT",
       -1,
@@ -467,7 +469,7 @@
       0
     ],
     [
-      "npc/jaruga/event/ruri06",
+      "jaruga/event/ruri06",
       0,
       "ACCEPT",
       -1,
@@ -477,7 +479,7 @@
       0
     ],
     [
-      "npc/king/event69_14",
+      "king/event69_14",
       3,
       "ACCEPT",
       -1,
@@ -487,7 +489,7 @@
       0
     ],
     [
-      "npc/king/event69_7",
+      "king/event69_7",
       7,
       "ACCEPT",
       -1,
@@ -497,7 +499,7 @@
       0
     ],
     [
-      "npc/king/event69_7",
+      "king/event69_7",
       8,
       "ACCEPT",
       -1,
@@ -507,7 +509,7 @@
       0
     ],
     [
-      "npc/king/event69_7",
+      "king/event69_7",
       9,
       "ACCEPT",
       -1,
@@ -517,7 +519,7 @@
       0
     ],
     [
-      "npc/king/event69_7",
+      "king/event69_7",
       10,
       "ACCEPT",
       -1,
@@ -527,7 +529,7 @@
       0
     ],
     [
-      "npc/quiz/equiz_03",
+      "quiz/equiz_03",
       0,
       "ACCEPT",
       -1,
@@ -537,7 +539,7 @@
       1
     ],
     [
-      "npc/quiz/equiz_03",
+      "quiz/equiz_03",
       1,
       "ACCEPT",
       -1,
@@ -547,7 +549,7 @@
       0
     ],
     [
-      "npc/quiz/equiz_03",
+      "quiz/equiz_03",
       2,
       "ACCEPT",
       -1,
@@ -557,7 +559,7 @@
       0
     ],
     [
-      "npc/sainasu/event/event15_1",
+      "sainasu/event/event15_1",
       0,
       "ACCEPT",
       15,
@@ -567,7 +569,7 @@
       0
     ],
     [
-      "npc/sainasu/event/genou_2",
+      "sainasu/event/genou_2",
       0,
       "ACCEPT",
       -1,
@@ -577,7 +579,7 @@
       0
     ],
     [
-      "npc/sainasu/event/genou_2",
+      "sainasu/event/genou_2",
       1,
       "ACCEPT",
       -1,
@@ -587,7 +589,7 @@
       0
     ],
     [
-      "npc/sainasu/event/genou_2",
+      "sainasu/event/genou_2",
       2,
       "ACCEPT",
       -1,
@@ -597,7 +599,7 @@
       0
     ],
     [
-      "npc/sainasu/event/oev_0cd",
+      "sainasu/event/oev_0cd",
       2,
       "ACCEPT",
       -1,
@@ -607,7 +609,7 @@
       0
     ],
     [
-      "npc/sainasu/event/oev_edc",
+      "sainasu/event/oev_edc",
       0,
       "MESSAGE",
       -1,
@@ -617,7 +619,7 @@
       0
     ],
     [
-      "npc/sainasu/event/oev_edc",
+      "sainasu/event/oev_edc",
       2,
       "ACCEPT",
       -1,
@@ -627,7 +629,7 @@
       0
     ],
     [
-      "npc/sainasu/event/oev_edd",
+      "sainasu/event/oev_edd",
       1,
       "MESSAGE",
       -1,
@@ -637,7 +639,7 @@
       0
     ],
     [
-      "npc/sainasu/event/oev_edd",
+      "sainasu/event/oev_edd",
       2,
       "ACCEPT",
       -1,
@@ -647,7 +649,7 @@
       0
     ],
     [
-      "npc/seimu/event/event01_2",
+      "seimu/event/event01_2",
       4,
       "ACCEPT",
       -1,
