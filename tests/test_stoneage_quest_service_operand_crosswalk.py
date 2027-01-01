@@ -170,6 +170,26 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
                 self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
 
+    def test_original_npcwarp_declaration_census_accounts_for_positive_event45(self):
+        import json
+        from tools import stoneage_quest_exchange_audit as audit
+        path = audit.ROOT / audit.REC / "STONEAGE-QUEST-NPCWARP-ORIGINAL-DECLARATION-CENSUS-20270101.json"
+        raw = path.read_bytes()
+        self.assertEqual(audit.git_blob(raw), "c9ad7b6cae9caa079d78e9ce80fb6d4c6c38ec36")
+        receipt = json.loads(raw)
+        self.assertEqual(receipt["source"]["sha256"],
+                         "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f")
+        self.assertEqual(receipt["census"]["source_event_sections_with_npcwarp"], 76)
+        self.assertEqual(receipt["census"]["event_numbers"], {"-1": 75, "45": 1})
+        self.assertEqual(receipt["census"]["coordinate_occurrences"], 477)
+        self.assertEqual(receipt["census"]["unique_coordinate_triples"], 109)
+        self.assertEqual(receipt["census"]["canonical_rows_sha256"],
+                         "58c5fbb2284af209448495ff7ba52721a993a32185542732a515b6654fc660e2")
+        self.assertEqual(receipt["positive_numbered_section"]["script"], "npc/extra/event/hougyoku")
+        self.assertEqual(receipt["positive_numbered_section"]["ordinal"], 0)
+        self.assertEqual(receipt["positive_numbered_section"]["event_number"], 45)
+        self.assertFalse(receipt["limits"]["NpcWarp_service_executed"])
+
     def test_npcwarp_70_groups_join_existing_69_transfer_prefix_trials_without_destination(self):
         r = self.report
         self.assertEqual(r["transfer_prefix_overlap"], 69)
