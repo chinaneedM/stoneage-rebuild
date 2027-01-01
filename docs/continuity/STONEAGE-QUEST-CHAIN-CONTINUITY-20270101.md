@@ -67,3 +67,15 @@
 3. 另有 63 组任务请求服务决策，`_NPC_PetLvCheckType2` 有 9 个不同段位置、12 次停点观察；它们与上述 30 组不同范围，不相加为独立任务数。当前回执中三类服务（发宠、队伍检查、随机物品）均为 0 个已验证服务返回。
 
 这使队伍检查具备了**部分原条件与受控输入边界**，但没有获得原服务的返回契约。不得将现代谓词夹具直接实现为生产服务，也不得仅凭函数名把字段 8 解释成等级、字段 53 解释成宠物模板或把字段 67 解释成固定标记。
+
+
+## PET 服务的后续源码比较：仅作竞争假说，不提升原任务证据
+
+复用既有 PET43 派生审计（工具 `tools/stoneage_pet_high_first_43_source.py`、独立验收 `tools/stoneage_pet_high_first_43_accept.py`），其比较对象是后期公开源码仓库固定提交 `1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56`，文件 blob 分别为 `npc_exchangeman.c=5d74290ed6f27163e0698b4375d5dc5e187c77c4`、`enemy.c=65e5a2e352253a214407f07425427f539db5e863`、`util.c=c1e0530194839585281288750fd37a566997f812`。这不是当前任务来源所认证的同一编译版本或同一官方部署。
+
+这份比较代码能支持的有限事实：
+- 后续源码的 `NPC_AcceptDel` 路径包含 `EVDEL` 分支，并调用 `NPC_PetLvCheckType2`、`NPC_EventDelPet` 与 `NPC_EventAddPet`；不能据此确认当前原任务的每个 `DelPet` 都成功执行。
+- 后续源码中的 `NPC_PetLvCheck` 使用角色宠物字段、`E_T_TEMPNO`、完成事件字段和等级字段进行计数/比较；审计还观察到 `NPC_EventBigSmallLastCheck`。但该审计没有反编译或验证 `NPC_PetLvCheckType2` 的完整函数体，不能把 `PET>14-74` 直接翻译成“宠物模板74且等级大于14”的确定语义。
+- 后续源码中的 `NPC_EventAddPet` 以随机列表位置选择候选，再按 `ENEMY_ID` 查找并调用 `ENEMY_createPetFromEnemyIndex`。这是后续源码的候选实现语义，不是当前 `GetPet:44` 参数的已证解释。
+
+因此，第 6 号任务 `GetPet:44` 仍不能解释为“发放宠物模板44”，也不能据后续源码计算随机概率、确定候选池或声称宠物已入队。PET 冻结保持不变；只有取得当前来源对应的原始函数/参数绑定及可验证的服务后态，才可将这些比较假说升级为任务实现依据。
