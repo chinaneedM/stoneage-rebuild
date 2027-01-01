@@ -213,14 +213,14 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 
 ### mode=0 调用路径：GetPet 成功续接后才进入 DelItem 字段
 
-原编译 _NPC_EventAdd 调用点 0x4adb56 的非零返回目标为 0x4ad3d9。该位置后续解析调用位于 0x4ad3fe，传入的原只读字符串地址 0x59e041 经同一 .rdata 段解码为字面量 DelItem。因此 mode=0 路径的静态顺序是：
+原编译 _NPC_EventAdd 调用点 0x4adb56 的非零返回目标为 0x4ad3d9。该位置后续解析调用位于 0x4ad3fe，传入的原只读字符串地址 0x59e041 经同一 .rdata 段解码为字面量 DelItem；再往后 0x4ad6a6 设置下一字段查找，传入 0x59e056，对应字面量 GetRandItem。因此 mode=0 路径的静态字段顺序是：
 
 1. 调用 NPC_EventAddPet；
 2. 检查返回值；
 3. 只有非零返回进入成功续接；
-4. 后续才读取 DelItem 字段并继续其分支。
+4. 后续读取 DelItem 字段；再后续读取 GetRandItem 字段。
 
-这与后代源码 NPC_EventAdd 的顺序一致，但原编译路径本身已经给出该字段顺序证据。它仍不证明 DelItem 的条件、数量、执行成功、实际扣除或事务原子性；也不能自动套用到 mode=1 的 _NPC_AcceptDel 调用点。尤其对四个 MESSAGE 多候选发宠段，当前尚未把每个段与两个调用点中的哪一个做唯一绑定。
+这与后代源码 NPC_EventAdd 的顺序一致，但原编译路径本身已经给出该字段顺序证据。它仍不证明 DelItem 或 GetRandItem 的实际服务调用、条件、数量、执行成功、背包写入或事务原子性；也不能自动套用到 mode=1 的 _NPC_AcceptDel 调用点。尤其对四个 MESSAGE 多候选发宠段，当前尚未把每个段与两个调用点中的哪一个做唯一绑定。
 
 
 ### 两个原编译调用点的 mode 参数不同
