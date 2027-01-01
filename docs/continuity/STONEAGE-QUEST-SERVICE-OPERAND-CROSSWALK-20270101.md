@@ -340,3 +340,12 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 
 
 在21个有同号 DAT 的 floor 上，对全部候选坐标做了纯几何范围检查：451个坐标出现位置中451个满足 0≤x<width、0≤y<height，越界0。另26个坐标属于4个未闭合 floor（200:20、500:0、6000:1、7777:5），不能进行 DAT 几何检查。这个结果只证明坐标数值没有超出已匹配 DAT 的矩形边界；不证明格子可走、无碰撞、无动态占用或 NPC Warp 服务会成功。
+
+
+## GetRandItem 候选 ID 与配置选中原 itemset 表的静态交叉核对
+
+本轮从原 NPC ZIP 中逐段扫描 GetRandItem 字段：55个源事件段（51 ACCEPT、4 MESSAGE），共1040个数值候选位置、369个不同 item ID。按原 setup.cf 的四个 itemset selector 均指向 data/itemset.txt，逐一联接同一混合25保存包的原 itemset.txt 94列目录：1040/1040 个数值候选均找到对应原表记录，未匹配0。对应原 itemset.txt 为3,392,473 B、SHA-256 a415e78f…6688；候选ID集合和逐行源摘要分别固定在机器收据。
+
+其中 npc/quiz/equiz_03#0 有一个空逗号字段，保留为 malformed/unresolved，不伪造 item ID；除此之外没有非数字候选。这个结果把 GetRandItem 的原始数值候选与配置选中的物品主表接起来，但不证明任何一次随机选中、ITEM_makeItemAndRegist 成功、背包加入或玩家获得物品。55个源事件段与76个服务停点组也尚未逐组完成精确连接；不把1040个候选出现位置当作76次奖励。
+
+机器收据：research/recovered/STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json。该收据只公开候选数量、哈希和异常位置，不公开原物品名称、完整94列或图像。
