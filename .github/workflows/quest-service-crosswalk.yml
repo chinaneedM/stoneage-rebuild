@@ -55,6 +55,7 @@ jobs:
               "schema": r["schema"],
               "target_groups": r["target_groups"],
               "services": r["services"],
+              "message_getpet_summary": r["message_getpet_summary"],
               "prior_compiled_stop_overlap": r["prior_compiled_stop_overlap"],
               "prior_debit_observations": r["prior_debit_observations"],
               "operand_shapes": r["operand_shapes"],
