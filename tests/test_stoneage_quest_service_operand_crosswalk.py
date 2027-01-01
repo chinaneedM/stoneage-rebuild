@@ -51,7 +51,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "828d4d883f125e05f690e949c7574663a35b61d8")
+        self.assertEqual(audit.git_blob(raw), "29a4ec5efa8833ab81dbf61d21848b3cd380d90d")
         receipt = json.loads(raw)
         self.assertEqual(receipt["summary"],
                          {"message_sections": 4, "primary_service_stops": 4,
@@ -76,6 +76,26 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(rows[1]["get_pet"], [338, 360, 366, 482, 482, 78])
         self.assertEqual(rows[2]["get_pet"], [48, 94, 350, 482])
         self.assertEqual(rows[3]["get_pet"], [76, 309, 361, 96])
+        self.assertEqual(receipt["source_reaccess"]["archive_sha256"],
+                         "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f")
+        self.assertEqual(receipt["source_reaccess"]["archive_members"], 2205)
+        self.assertTrue(receipt["source_reaccess"]["all_member_crc_passed"])
+        layouts = receipt["source_field_layout"]
+        self.assertEqual([(x["script"], x["ordinal"]) for x in layouts],
+                         [("jaruga/event/oev_ed1", 0), ("jaruga/event/oev_edb", 0),
+                          ("sainasu/event/oev_edc", 0), ("sainasu/event/oev_edd", 1)])
+        expected_fields = ["NomalWindowMsg", "ItemFullMsg", "PetFullMsg", "DelItem", "GetRandItem", "GetPet"]
+        for layout in layouts[:3]:
+            self.assertEqual([x[0] for x in layout["standalone_fields"]], expected_fields)
+            self.assertEqual(layout["inline_field_tokens"], [])
+        last = layouts[3]
+        self.assertEqual([x[0] for x in last["standalone_fields"]],
+                         ["NomalWindowMsg", "ItemFullMsg", "DelItem", "GetRandItem", "GetPet"])
+        self.assertEqual(last["inline_field_tokens"], [{
+            "field": "PetFullMsg", "embedded_in": "ItemFullMsg", "physical_line": 24,
+            "line_bytes": 159,
+            "line_sha256": "f5e662d1b7247bbbd7111b17c730f3cbe98d279773158319d66e24b2c6a13e54"
+        }])
         independent = receipt["message_openings_independent_sample"]
         self.assertEqual((independent["callsite"], independent["return_address"],
                           independent["mode_argument"], independent["event_flag_path"]),
