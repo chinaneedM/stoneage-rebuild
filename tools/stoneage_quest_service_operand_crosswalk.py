@@ -64,6 +64,24 @@ def _warp_points(operands):
     return result
 
 
+def _pet_instance_template_index():
+    path = audit.ROOT / audit.REC / "STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json"
+    raw = path.read_bytes()
+    audit.require(audit.git_blob(raw) == "25a37aeb134fb180e322e7dc335029b7374452d8",
+                  "PET10 source table receipt changed")
+    doc = __import__("json").loads(raw)
+    instances = {int(row[1]): dict(line=row[0], instance_id=row[1],
+                                  template_id=row[2], pet_flag=row[3], row_sha256=row[4])
+                 for row in doc["source_rows"]["enemy.txt"]}
+    templates = {int(row[1]): dict(line=row[0], template_id=row[1],
+                                  pet_id=row[2], pet_flag=row[3], row_sha256=row[-1])
+                 for row in doc["source_rows"]["enemybase.txt"]}
+    audit.require(len(instances) == len(doc["source_rows"]["enemy.txt"])
+                  and len(templates) == len(doc["source_rows"]["enemybase.txt"]),
+                  "duplicate PET10 table key")
+    return instances, templates
+
+
 def _operand_inventory(rows):
     result = {}
     for service in ("add_pet", "random_item"):
@@ -143,6 +161,26 @@ def report():
             service_return_observed=False, destination_observed=False,
             player_write=False, task_completion=False,
         ))
+    instances, templates = _pet_instance_template_index()
+    for row in rows:
+        if row["service"] != "add_pet":
+            row["pet_instance_candidates"] = []
+            continue
+        candidates = []
+        for group in row["candidate_id_lists"] or []:
+            mapped = []
+            for instance_id in group:
+                instance = instances.get(instance_id)
+                template = templates.get(instance["template_id"]) if instance else None
+                mapped.append(dict(instance_id=instance_id,
+                                   instance_line=instance["line"] if instance else None,
+                                   instance_row_sha256=instance["row_sha256"] if instance else None,
+                                   template_id=instance["template_id"] if instance else None,
+                                   template_line=template["line"] if template else None,
+                                   template_row_sha256=template["row_sha256"] if template else None,
+                                   resolved=bool(instance and template)))
+            candidates.append(mapped)
+        row["pet_instance_candidates"] = candidates
     prior_rows = decisions.report()["entries"]
     prior_by_key = {(r["script"], r["ordinal"], r["group"]): r for r in prior_rows}
     audit.require(len(prior_rows) == len(prior_by_key) == 63, "prior service decision scope changed")
