@@ -175,7 +175,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-NPCWARP-ORIGINAL-DECLARATION-CENSUS-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "c9ad7b6cae9caa079d78e9ce80fb6d4c6c38ec36")
+        self.assertEqual(audit.git_blob(raw), "60027c834d627a3a7fb12f5e349d909176028e9f")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["sha256"],
                          "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f")
@@ -189,6 +189,16 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(receipt["positive_numbered_section"]["ordinal"], 0)
         self.assertEqual(receipt["positive_numbered_section"]["event_number"], 45)
         self.assertFalse(receipt["limits"]["NpcWarp_service_executed"])
+        floor_join = receipt["client_DAT_floor_join"]
+        self.assertEqual(floor_join["counts"],
+                         {"candidate_floor_ids": 25, "matched_exact_DAT": 21,
+                          "unresolved_exact_DAT": 4, "unresolved_but_MAP_exists": 1})
+        self.assertEqual({x["floor"] for x in floor_join["matched_DAT_floors"]},
+                         set(receipt["census"]["unique_floor_ids"]) -
+                         {x["floor"] for x in floor_join["unresolved_floors"]})
+        self.assertEqual([x["floor"] for x in floor_join["unresolved_floors"]], [200, 500, 6000, 7777])
+        self.assertTrue(floor_join["unresolved_floors"][2]["exact_MAP"])
+        self.assertFalse(floor_join["limits"]["walkability_checked"])
 
     def test_npcwarp_70_groups_join_existing_69_transfer_prefix_trials_without_destination(self):
         r = self.report
