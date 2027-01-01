@@ -165,6 +165,7 @@ class Journey:
         self.phase="initial"
         self.events=[]
         self.saves=0
+        self.save_prefix="quiz-continuous"
         self.commands=0
         self.answers=0
         self.hands=0
@@ -182,7 +183,7 @@ class Journey:
     def _save(self,label):
         from tools.stoneage_quest_first_counter_walk import readback
         self._idle()
-        key=f"quiz-continuous-{self.spec['first']}-{self.saves}-{label}"
+        key=f"{self.save_prefix}-{self.spec['first']}-{self.saves}-{label}"
         previous=self.state
         self.state=readback(self.facade,key,previous)
         require(self.state==previous and dict(self.registry.objects)==self.registry_before,
@@ -237,7 +238,7 @@ class Journey:
         self.events.append(dict(kind="purchase",key=list(key),item=quote.item,fee=quote.fee,
                                 wallet_after=gold-quote.fee,after=numeric_bag(self.state)))
 
-    def gate(self,key,kind):
+    def gate(self,key,kind,*,cleanup=(2751,2752,2754)):
         self._idle();self.approach(self.gates.stands(key));visible=self._visible(key)
         before=self.state;q=self.gates.open(key,before,visible)
         require(type(q) is gates.Quote,"different continuous gate quote")
@@ -251,17 +252,21 @@ class Journey:
             require([item for _,item in q.debits]==[self.spec["external"]],
                     "different purchased ticket debit")
         else:
-            require(Counter(item for _,item in q.debits)==Counter({2751:1,2752:1,2754:1}),
+            require(Counter(item for _,item in q.debits)==Counter(cleanup),
                     "different final cleanup")
         self.state=updated;self._save(kind)
         self.events.append(dict(kind=kind,key=list(key),destination=quiz.bindings.xyz(updated.player_position),
                                 removed=[[slot+5,item] for slot,item in q.debits],after=numeric_bag(updated)))
 
-    def do_quiz(self,floor):
+    def quiz_contact(self,floor):
         self._idle();a=self.quiz
         key=a._sources[floor]["key"]
         self.approach([MapPosition(*p) for p in a._contacts[floor]["qualified_stands"]])
-        visible=self._visible(key);before=self.state;row=self.qrows[floor];expected=self.qold[floor]
+        return a,key,self._visible(key)
+
+    def do_quiz(self,floor):
+        a,key,visible=self.quiz_contact(floor)
+        before=self.state;row=self.qrows[floor];expected=self.qold[floor]
         require(row["answer_count"]==expected["answers"],"different original success control")
         quote=a.open(key,before,visible)
         require(type(quote) is tx.Admission and quote.item==2752,"different continuous quiz ticket")
@@ -302,10 +307,14 @@ class Journey:
                 score=token.score,history_sha256=row["history_sha256"],reward=token.reward,
                 destination=expected["destination"],after=numeric_bag(updated)))
 
-    def do_janken(self,floor):
+    def janken_contact(self,floor):
         self._idle();a=self.janken
         key=a.sources[floor]["key"];self.approach(self.jstands[floor])
-        visible=self._visible(key);before=self.state;expected=self.jold[floor]
+        return a,key,self._visible(key)
+
+    def do_janken(self,floor):
+        a,key,visible=self.janken_contact(floor)
+        before=self.state;expected=self.jold[floor]
         quote=a.open(key,before,visible)
         require(type(quote) is janken.Quote,"different continuous Janken quote")
         admitted,token=a.confirm(key,before,visible,quote,True)
@@ -327,13 +336,13 @@ class Journey:
         self.events.append(dict(kind="janken",floor=floor,selection=3,draws=[0,1],ties=1,
                 verdict=finish.verdict,destination=expected["destination"],after=numeric_bag(updated)))
 
-    def run(self,spec):
+    def enter(self,spec,bag):
         self.spec=spec
         floors=corridor_floors(spec,self.configs)
         key=(issuer.original.CREATE,spec["seller"])
         stands=self.issuer.stands(key)
         require(stands,"no qualified source issuer stand")
-        self.state=issuer._wallet(gates.fixture(stands[0],spec["level"],FIXTURE_BAG,self.all_views),
+        self.state=issuer._wallet(gates.fixture(stands[0],spec["level"],bag,self.all_views),
                                   FIXTURE_GOLD)
         initial=self.state;first=spec["first"]
         initial_position=quiz.bindings.xyz(initial.player_position)
@@ -349,14 +358,22 @@ class Journey:
         self.phase="entrance"
         self.gate((gates.free.CREATE,spec["entry"]),"entrance")
         require(self.state.player_position.floor_id==first,"different branch entry")
+        return floors,initial,initial_position,initial_bytes
+
+    def advance(self,floor,next_floor):
+        self.phase=f"round_{floor}"
+        require(self.state.player_position.floor_id==floor,"different continuous floor")
+        if floor in self.jold:self.do_janken(floor)
+        else:self.do_quiz(floor)
+        self.phase=f"classic_transfer_{floor}"
+        self.transfer_floor(next_floor);self._save(f"floor-{next_floor}")
+
+    def run(self,spec):
+        floors,initial,initial_position,initial_bytes=self.enter(spec,FIXTURE_BAG)
+        first=spec["first"]
         visited=[first]
         for floor,next_floor in zip(floors,floors[1:]):
-            self.phase=f"round_{floor}"
-            require(self.state.player_position.floor_id==floor,"different continuous floor")
-            if floor in self.jold:self.do_janken(floor)
-            else:self.do_quiz(floor)
-            self.phase=f"classic_transfer_{floor}"
-            self.transfer_floor(next_floor);self._save(f"floor-{next_floor}")
+            self.advance(floor,next_floor)
             visited.append(self.state.player_position.floor_id)
         self.phase="exit"
         self.gate((gates.free.CREATE,spec["exit"]),"exit")
