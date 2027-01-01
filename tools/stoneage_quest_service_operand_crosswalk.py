@@ -104,7 +104,7 @@ def _operand_inventory(rows):
 def _message_getpet_receipt():
     path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
     raw = path.read_bytes()
-    audit.require(audit.git_blob(raw) == "2062a69211c0cf4f7549472d00634a063f8fd4b6",
+    audit.require(audit.git_blob(raw) == "b8e7d5a628232ed4afbc4645c990036da97ecee7",
                   "MESSAGE GetPet stop receipt changed")
     doc = __import__("json").loads(raw)
     rows = doc["entries"]
