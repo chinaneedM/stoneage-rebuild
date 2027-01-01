@@ -2,7 +2,7 @@ QUEST_STORY 唯一活动模块，写入仅限 chinaneedM/stoneage-rebuild main�
 
 [任务链连续性](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)汇总1→6（6号发宠只读停点）→7→8及17号材料门；[可玩进度](continuity/STONEAGE-QUEST-PLAYABLE-CHECKPOINT-20270101.md)保留四轮联合回执。交付654组中241组止于服务入口：队伍78、随机物品76、WarpNpc70、发宠17；不视为服务返回或任务完成率。
 
-当前任务专项已形成241个ACCEPT服务停点的原脚本参数交叉索引，并继续核对63组既有原编译停点；另独立记录4个MESSAGE发宠停点，不混入241组。GetPet原编译函数窗口与分隔符helper已有文件段限定静态复核，17个ACCEPT发宠参数均为单值并回连PET10实例/模板表。详见[服务参数交叉索引](continuity/STONEAGE-QUEST-SERVICE-OPERAND-CROSSWALK-20270101.md)、[GetPet静态函数收据](../research/recovered/STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json)及[MESSAGE发宠停点收据](../research/recovered/STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json)。下一步：以原编译函数/辅助函数为中心，验证服务调用参数、返回边界与失败路径，再分别扩展随机物品、WarpNpc和队伍检查；任何未验证返回、玩家写入或任务完成均保持OPEN。PET、NPC、地图、装备冻结及战斗锁不变；不填假返回，不写生产玩家档，保护原件、存档和历史回退。
+当前任务专项已形成241个ACCEPT服务停点的原脚本参数交叉索引，并继续核对63组既有原编译停点；另独立记录4个MESSAGE发宠停点，不混入241组。GetPet原编译函数窗口与分隔符helper已有文件段限定静态复核，17个ACCEPT发宠参数均为单值并回连PET10实例/模板表。详见[服务参数交叉索引](continuity/STONEAGE-QUEST-SERVICE-OPERAND-CROSSWALK-20270101.md)、[GetPet静态函数收据](../research/recovered/STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json)及[MESSAGE发宠停点收据](../research/recovered/STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json)。下一步：以原编译函数/辅助函数为中心，精确验证服务调用参数、返回边界与失败路径，再分别扩展随机物品、WarpNpc和队伍检查；任何未验证返回、玩家写入或任务完成均保持OPEN。PET、NPC、地图、装备冻结及战斗锁不变；不填假返回，不写生产玩家档，保护原件、存档和历史回退；未证部分继续暂缓。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
