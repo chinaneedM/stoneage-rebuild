@@ -101,6 +101,22 @@ def _operand_inventory(rows):
     return result
 
 
+def _message_getpet_receipt():
+    path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
+    raw = path.read_bytes()
+    audit.require(audit.git_blob(raw) == "df9b36cf5887d27a0974fff7381b3c067d35d78d",
+                  "MESSAGE GetPet stop receipt changed")
+    doc = __import__("json").loads(raw)
+    rows = doc["entries"]
+    audit.require(len(rows) == 4 and doc["summary"]["primary_service_stops"] == 4
+                  and doc["summary"]["service_returns"] == 0
+                  and all(r["kind"] == "MESSAGE" and r["primary_stop"] == "_NPC_EventAddPet"
+                          and r["service_return_observed"] is False for r in rows),
+                  "MESSAGE GetPet stop scope changed")
+    return dict(summary=doc["summary"], entries=rows,
+                receipt_git_blob=audit.git_blob(raw))
+
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
