@@ -31,3 +31,14 @@ python -m tools.stoneage_quest_currency_coverage --script chatroom/ticket1000
 python -m tools.stoneage_quest_currency_coverage --script poru/mary11
 python -m unittest tests.test_stoneage_quest_currency_coverage
 ```
+
+
+## 2027-01-01｜确认返回中的余额与物品效果分离复核
+
+复用同一隔离作业 [#1589](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53108736222)，将原始 87 个 GetStone 输入与两个固定 DelStone 位置的 14 个边界/故障输入分开核对。原始回执 SHA256：GetStone `77bde82ce07f80baca7d52196d626775da65719ad10216ceb79be9e24c75a561`；固定费用 `560bd85f75ecaf81984ef8b358056faf9bdbe3551e868d067441ec721e1578bc`。两份回执均重复两次，未连接真实钱包、未写玩家存档。
+
+- **GetStone：** 87/87 个确认输入均在最终确认阶段增加声明金额；249 个格位被清除，但仅 1 件物品实际入格。数量明确写为 1 的 48 个输入均未清格；数量省略的 39 个输入发生清格。另有 13 个输入所声明的物品在初态缺失，12 个对照中补入一个额外单位后确实清除该单位；第 165 项是未声明物品的负对照。第 14 项为明确数量 2、初态仅持有 1 件的短缺例，未清格。不能将金额入账视为物品交付，也不能从这批不同条件推导通用扣物规则。
+- **固定 DelStone：** 14 个试验中 9 个发生扣款，5 个未扣款；其中 4 个“已扣款但未入格”来自创建失败或插入失败控制。余额不足的三个边界输入（111 号初始 99/999 对 1000；321 号初始 49 对 50）均未扣款、未请求物品、未入格。足额和多 1 的正常输入均按对应确认阶段扣款并入格；拒绝输入不变。
+- **语义边界：** 这证明受控 PC 社区参考载体的脚本回调路径存在“钱与物品分离”及“扣款与插入非原子”的观察结果；不证明官方原服必然如此，也不证明玩家实机、服务端事务回滚或自然任务路线。不得把故障注入结果改写成常规玩家遭遇。
+
+独立复核：`tools/stoneage_quest_currency_returns.py` 与 `tests/test_stoneage_quest_currency_returns.py`；#1589 的 `joint-exchange` 作业通过。验收断言包括 87 组/78 段/11 脚本、53 个既有对照、87 次金额增加、249 次清格、1 次入格、9/14 次扣款及 4 次扣款未入格。后续分析必须继续区分“窗口返回、余额写入、物品请求、物品插入、任务标记和服务返回”，不可将它们合并为一个“交付成功”字段。
