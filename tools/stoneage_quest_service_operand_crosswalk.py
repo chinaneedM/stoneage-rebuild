@@ -221,7 +221,7 @@ def _hougyoku_warp_detail(blocks, scripts, existing):
                   and source["source_NPC_private_archive_sha256"]
                       == "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
                   "Hougyoku original script or carrier identity mismatch")
-    candidates = [row for row in doc["events"]["four_original_TYPE_blocks"]
+    candidates = [row for row in doc["four_original_TYPE_blocks"]
                   if row["ordinal"] == 0 and row["type"] == "ACCEPT"
                   and row["event_number_literal"] == "45"]
     audit.require(len(candidates) == 1, "Hougyoku positive ACCEPT source is ambiguous")
