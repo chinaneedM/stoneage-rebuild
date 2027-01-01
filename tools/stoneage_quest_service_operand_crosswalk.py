@@ -33,10 +33,10 @@ def _action_operands(q, event, name):
     if q == "08":
         return [str(cmd["item_id"]) + (f"*{cmd['explicit_quantity']}"
                 if cmd.get("explicit_quantity") is not None else "")
-                for cmd in event["commands"] if cmd["name"] == name]
+                for cmd in next(event[k] for k in ("commands", "actions") if k in event) if cmd["name"] == name]
     if q == "11":
         return [cmd["raw_operand"] for cmd in event["commands"] if cmd["name"] == name]
-    raw = event["controls"] if q == "16" else event["commands"]
+    raw = event["controls"] if q == "16" else next(event[k] for k in ("commands", "actions", "controls") if k in event)
     values = raw.get(name, [])
     return list(values) if isinstance(values, list) else [values]
 
