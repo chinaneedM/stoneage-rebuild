@@ -38,6 +38,37 @@ def targets():
     return rows
 
 
+def _empty(raw, names, script, target):
+    """Keep the exact rejected input and last returned page. Never infer a final actor."""
+    ref, state, scan = target
+    station = accept.openings.stations.StationProbe
+    decline = accept._observe(station(raw, names), script, target, 8)
+    probe = station(raw, names)
+    bag, work = probe.start(state)
+    completed = []
+    header = reply = None
+    for _ in range(12):
+        try:
+            row, bag, work = probe.stage(script, bag, work, header, reply)
+        except ValueError as exc:
+            if str(exc) != "unexpected nonnumeric operand" or not completed:
+                raise
+            require(any(step[1] == [0, 12, 235] for step in completed) and reply in (4, 1, 32),
+                    "unrelated boundary")
+            return [162, digest([ref, scan]), dict(stop="nonnumeric_operand", pages=completed,
+                                                   pending=[header, reply]), decline]
+        selection = accept.openings._selected(row)
+        if not completed:
+            opening = [selection, row["header"], row["checks"], row["returns"]["ExChangeManEventCheck"]]
+            require(serialize(opening) == serialize(scan), "empty scan changed")
+        require(not row["ops"] and row["state"] == ref["before"]
+                and row["header"] in ([0, 12, 235], [0, 32, 430], [0, 1, 430]), "review new returned page")
+        header = row["header"]
+        completed.append([selection, header, reply])
+        reply = 4 if header[1] == 12 else header[1]
+    raise ValueError("missing empty boundary")
+
+
 def verify(root):
     inputs = targets()
     path = inputs[162][0]["script"]
@@ -48,6 +79,9 @@ def verify(root):
         ref, _, scan = target
         repeats = []
         for _ in range(2):
+            if i == 162:
+                repeats.append(_empty(raw, names, scripts[path], target))
+                continue
             probe = accept.openings.stations.StationProbe(raw, names)
             pair = [accept._observe(probe, scripts[path], target, option) for option in (4, 8)]
             repeats.append([i, digest([ref, scan]), *pair])
