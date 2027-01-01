@@ -132,7 +132,22 @@
       "window_end_exclusive": "0x4adb63",
       "window_sha256": "a860ca8a107e2ca150c5e09cbf139ed383260c269cb1130860457433644f4ff6",
       "mode_argument": 0,
-      "event_flag_path": "entered"
+      "event_flag_path": "entered",
+      "post_service_static_sequence": [
+        {
+          "address": "0x4ad3d9",
+          "fact": "nonzero return continuation"
+        },
+        {
+          "address": "0x4ad3fe",
+          "fact": "next parser call receives rdata literal at 0x59e041"
+        },
+        {
+          "address": "0x59e041",
+          "literal": "DelItem"
+        }
+      ],
+      "ordering_conclusion": "On the _NPC_EventAdd mode=0 path, the compiled control flow continues from successful EventAddPet into a subsequent DelItem field lookup. This establishes call ordering only; it does not prove DelItem succeeds or that any inventory mutation follows."
     },
     {
       "callsite": "0x4b0d90",
@@ -207,7 +222,8 @@
     "task_completion_verified": false,
     "official_early_deployment_proven": false,
     "random_probability_measured": false,
-    "caller_continuations_executed": false
+    "caller_continuations_executed": false,
+    "post_service_delitem_execution_observed": false
   },
   "delimiter_helper": {
     "start_va": "0x407090",
