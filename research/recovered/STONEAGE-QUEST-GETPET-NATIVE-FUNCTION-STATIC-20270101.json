@@ -104,6 +104,16 @@
       "0x46a100": "_ENEMY_getInt",
       "0x46d470": "_ENEMY_createPetFromEnemyIndex",
       "symbol_receipt_git_blob": "2a45004916ed0f41c37d2c49f48db79127bba289"
+    },
+    "fourth_argument_control": {
+      "stack_offset": "[ebp+0x14]",
+      "test_site": "0x4abf70",
+      "zero_branch_target": "0x4abf95",
+      "nonzero_branch_target": "0x4abf77",
+      "zero_behavior": "calls 0x42dcf0 with field key 0x0c08 and value 1, then returns 1",
+      "nonzero_behavior": "skips the 0x42dcf0 event-flag write path and returns 1",
+      "source_comparison": "later NPC_EventAddPet uses mode==0 to set CHAR_ENDEVENT",
+      "same_build_symbol_names_proven": false
     }
   },
   "callers": [
@@ -120,7 +130,9 @@
       "on_return_false": "0x4adb63 then 0x4ad259",
       "window_start": "0x4adb39",
       "window_end_exclusive": "0x4adb63",
-      "window_sha256": "a860ca8a107e2ca150c5e09cbf139ed383260c269cb1130860457433644f4ff6"
+      "window_sha256": "a860ca8a107e2ca150c5e09cbf139ed383260c269cb1130860457433644f4ff6",
+      "mode_argument": 0,
+      "event_flag_path": "entered"
     },
     {
       "callsite": "0x4b0d90",
@@ -135,7 +147,9 @@
       "on_return_false": "0x4b1587",
       "window_start": "0x4b0d70",
       "window_end_exclusive": "0x4b0d9d",
-      "window_sha256": "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354"
+      "window_sha256": "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354",
+      "mode_argument": 1,
+      "event_flag_path": "skipped"
     }
   ],
   "embedded_strings": [
