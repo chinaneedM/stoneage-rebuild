@@ -81,3 +81,14 @@
 - `NPC_EventDelPet` 在该实现中会处理骑乘/默认宠物状态，并在战斗状态下拒绝删除；`NPC_EventAddPet` 会先检查宠物栏空位，再将参数按候选列表处理，以 `ENEMY_ID` 搜索敌人记录并调用 `ENEMY_createPetFromEnemyIndex`。因此该实现的 `GetPet` 参数属于 `ENEMY_ID` 命名空间，**不能直接当作 enemybase 宠物模板 ID**。对当前任务的 `GetPet:44`，仍缺同版本 ENEMY_ID→enemybase 模板的绑定与实际返回。
 
 因此，第 6 号任务 `GetPet:44` 仍不能解释为“发放宠物模板44”，也不能据后续源码计算随机概率、确定候选池或声称宠物已入队。PET 冻结保持不变；只有取得当前来源对应的原始函数/参数绑定及可验证的服务后态，才可将这些比较假说升级为任务实现依据。
+
+
+## 随机物品与 WarpNpc 服务的后续源码比较
+
+继续读取同一固定后续源码文件的 `NPC_RandItemGet`、`NPC_EventAddItem` 与 `NPC_EventWarpNpc` 完整函数体：
+
+- 后续 `NPC_RandItemGet`：按 `GetRandItem` 候选数量生成一个 1-based 列表位置，取对应条目；先创建物品，再加入玩家物品栏。候选数为 0、创建失败或插入失败会返回失败；插入失败路径会销毁刚创建的物品。此实现不能给当前 76 个 `_NPC_RandItemGet` 停点补随机结果，也不能只凭列表长度推导原部署概率。
+- 后续 `NPC_EventAddItem`：按逗号列表逐件创建并加入玩家物品栏；带 `*` 的项按数量循环；创建或插入失败会返回失败，插入失败会清理新物品。它与随机物品服务是不同函数，不得混为同一奖励类型。
+- 后续 `NPC_EventWarpNpc`：读取 NPC 自身的 `CHAR_WORK_EVENTWARP`，从 `floor.x.y` 逗号列表中选择下一项，更新 NPC 自身的工作计数，并调用 `CHAR_warpToSpecificPoint(meindex, floor, x, y)`。该函数参数是 NPC 的 `meindex`，不是玩家 `talker`；在这份后续实现中，它移动的是 NPC，不是玩家。
+
+因此，本项目 70 个 `transfer` 停点暂统一称为 **WarpNpc 服务入口**，只代表到达该调用前；不得把它们解释成玩家传送、目的地已确认或地图状态已改变。76 个随机物品停点仍没有服务返回或随机物品后态。以上全部是后续源码比较，不证明当前 PC 混合25载体或官方 1.82 使用了完全相同实现。
