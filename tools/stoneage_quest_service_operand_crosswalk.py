@@ -186,7 +186,11 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, prior_compiled_stop_overlap=dict(overlap),\n                operand_shapes=dict(Counter(r["operand_shape"] for r in rows)),\n                warp_point_candidates=sum(len(points) for r in rows for points in (r["warp_candidate_points"] or [])),\n                prior_debit_observations=dict(prior_debits), rows_sha256=delivery.digest(rows),
+                services=counts, prior_compiled_stop_overlap=dict(overlap),
+                operand_shapes=dict(Counter(r["operand_shape"] for r in rows)),
+                operand_inventory=_operand_inventory(rows),
+                warp_point_candidates=sum(len(points) for r in rows for points in (r["warp_candidate_points"] or [])),
+                prior_debit_observations=dict(prior_debits), rows_sha256=delivery.digest(rows),
                 limits=dict(service_returns=0, destinations=0, player_writes=0,
                             completed_tasks=0, original_native_runtime=False),
                 rows=rows)
