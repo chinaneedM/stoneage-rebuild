@@ -83,3 +83,10 @@ R3 工作流新增独立步骤，对241组唯一键、服务类别计数、原�
 - 不符合形状的值保留 `UNPARSED`，不猜测分隔符、参数顺序或隐式默认值。
 
 `warp_candidate_points` 只是原脚本参数候选点数量；`player_destination_verified` 和 `npc_position_effect_verified` 在所有行中固定为 false。后续源码的 `NPC_EventWarpNpc` 只作为候选解释，必须与原编译函数或原运行后态独立对照。
+
+
+## 下一阶段准入条件
+
+1. 优先恢复并核验原 mixed25 GMSV 可执行文件（历史固定 SHA-256：`d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00`）的可用只读副本；仅有符号地址或后续 C 源码，不足以证明当前编译版本的函数体。
+2. 先从原编译 `_NPC_EventAddPet`（已观察入口 `0x4abba0`）和调用者 `0x4b0d95` 复核函数边界、参数解析、候选选择、敌人表查找、宠物槽写入及返回路径；同样方法再分别处理 `_NPC_RandItemGet`、`_NPC_PetLvCheckType2`、`_NPC_EventWarpNpc`。
+3. 只有在原编译函数体可复算、调用参数可与本索引逐组绑定、返回值和调用后状态均可读回时，才可把某个服务组从 OPEN 提升为已验证返回。任何缺失都继续保持只读停点，不执行生产玩家档写入。
