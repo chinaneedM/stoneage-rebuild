@@ -1,0 +1,113 @@
+{
+  "schema": "stoneage.quest.quiz.voucher-prefix.r1",
+  "candidate_head": "28e06cc2fd2b0e52a836a3c2b0e19d280cf389e5",
+  "merge_preview": "c0f30a865ff987387ec4397aa32f1dd775c37098",
+  "accepted_main": "3c8036418b2b8348a9bd5529fdadd50a733bb3f1",
+  "accepted_tree": "dca873ec9b7c7ef86287788804639814117337ca",
+  "run_id": 53087571591,
+  "job_id": 164391410856,
+  "checks_passed": 5,
+  "workflow_conclusion": "success",
+  "observation": {
+    "interrupted_trials": 6,
+    "natural_route_verified": false,
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "reference_trials": 3,
+    "reward_granted": false,
+    "reward_service_executed": false,
+    "rows": [
+      {
+        "attempts": 2,
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 800,
+        "cleared_before_stop": [
+          5
+        ],
+        "declined_without_effect": true,
+        "level": 30,
+        "ordinal": 2,
+        "owner": [
+          "quiz/quiz.create",
+          3
+        ],
+        "reference_index": 50,
+        "save_unchanged": true,
+        "stopped_before_service": true,
+        "successor_available": false,
+        "trace_sha256": "18022c02b266606d8cfb2e8a84824b3fd8c0864e1402ed4fdd722b3e64f5ef9d"
+      },
+      {
+        "attempts": 2,
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 820,
+        "cleared_before_stop": [
+          5
+        ],
+        "declined_without_effect": true,
+        "level": 50,
+        "ordinal": 1,
+        "owner": [
+          "quiz/quiz.create",
+          3
+        ],
+        "reference_index": 49,
+        "save_unchanged": true,
+        "stopped_before_service": true,
+        "successor_available": false,
+        "trace_sha256": "970e7ae23ddbf3dda8901042558f7a785fa3bc4027f440168cffce4d8bd4d025"
+      },
+      {
+        "attempts": 2,
+        "bag": [
+          [
+            5,
+            2754
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "branch": 840,
+        "cleared_before_stop": [
+          5
+        ],
+        "declined_without_effect": true,
+        "level": 70,
+        "ordinal": 0,
+        "owner": [
+          "quiz/quiz.create",
+          6
+        ],
+        "reference_index": 48,
+        "save_unchanged": true,
+        "stopped_before_service": true,
+        "successor_available": false,
+        "trace_sha256": "b9bd1daee43e8681a3edcc0bd301b76d7b87b3a7d1218605778bec61ed239326"
+      }
+    ],
+    "synthetic_non_inventory_fields": true,
+    "verified": true,
+    "voucher_committed": false
+  }
+}

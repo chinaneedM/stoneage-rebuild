@@ -355,6 +355,50 @@ def return_summary(data):
                 first_missing_item=2752, natural_resupply=False)
 
 
+def voucher_prefix_receipt():
+    record = pinned("STONEAGE-QUEST-QUIZ-VOUCHER-PREFIX-20270101.json",
+                    "9febc63e0fca75e9a79b78ed9a1cdc74d7797ffb")
+    require(record["workflow_conclusion"] == "success" and record["checks_passed"] == 5,
+            "unaccepted voucher prefix")
+    return record["observation"]
+
+
+def interrupted_vouchers(observed, visits, decisions):
+    """The interrupted service cannot supply a successor bag or a reward."""
+    require(observed["verified"] and observed["reference_trials"] == len(observed["rows"]) == 3
+            and observed["interrupted_trials"] == 6 and observed["synthetic_non_inventory_fields"]
+            and not any(observed[k] for k in ("reward_service_executed","voucher_committed",
+                "reward_granted","natural_route_verified","player_save_modified","private_text_exported",
+                "production_handler_enabled")), "voucher service scope")
+    traces = set()
+    for branch, level, ordinal in ((800,30,2), (820,50,1), (840,70,0)):
+        desk = one(visits["rows"], branch=branch)
+        trial = one(observed["rows"], branch=branch)
+        require(trial["owner"] == desk["owner"] and trial["level"] == level == desk["level"]
+                and trial["ordinal"] == ordinal == desk["comparison_section"]
+                and trial["bag"] == desk["bag"] == [[5,2754],[17,2479]]
+                and trial["reference_index"] == 48 + ordinal, "interrupted voucher input")
+        original, _ = decisions["trials"][trial["reference_index"]]
+        require([s[0] for s in original] == [None,8,4,1] and original[1][3:] == [None,"return",[],[],[]]
+                and original[-1][4:] == ["_NPC_RandItemGet", [["remove"]],[5],[1005]]
+                and trial["cleared_before_stop"] == [5] and trial["attempts"] == 2
+                and trial["save_unchanged"] and trial["declined_without_effect"]
+                and trial["stopped_before_service"] and not trial["successor_available"],
+                "voucher interruption or decline")
+        trace = trial["trace_sha256"]
+        require(len(trace) == 64 and set(trace) <= set("0123456789abcdef") and trace not in traces,
+                "duplicate or malformed voucher trace")
+        traces.add(trace)
+    return dict(reference_trials=3, repeated_stops=6, interrupted_clear_slot=5,
+                carried_slot_17_preserved_on_disk=True, issued_rewards=0, committed_debits=0)
+
+
+def voucher_prefix_summary():
+    return interrupted_vouchers(voucher_prefix_receipt(), voucher_visits(),
+        pinned("STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json",
+               "dd110114ec810447b541d713a0fba389a13abc53"))
+
+
 def terminal_receipt():
     record = pinned("STONEAGE-QUEST-QUIZ-TERMINAL-CHECKS-20270101.json",
                     "a03b32407ba6e7c6a510ba7cabb4978ea666200e")
@@ -495,6 +539,7 @@ def inspect(d):
         "gate_alternatives": [2753,2759], "quiz_entry": 2753, "quiz_success_item": 2759,
         "return_access": return_summary(return_receipt()),
         "terminal_checks": terminal_summary(terminal_receipt(), special_receipt()),
+        "voucher_interruption": voucher_prefix_summary(),
         "event47_retry": retry_summary(reissue_receipt(), row),
         "reward_sources": reward_sources(d, row["roster"]),
         "delivery_offer": delivery_offer(d["offer"], req["carrier"]),
@@ -502,7 +547,8 @@ def inspect(d):
         "exit_evidence": exit_results(exit_receipt(), receipt_812()),
         "quiz_miss_debited": True, "quiz_auto_transfer": False,
         "open": ["event44_completion_and_roster", "special_gate_execution",
-                 "natural_return_to_issuer_after_miss", "event47_delivery_and_pet"],
+                 "natural_return_to_issuer_after_miss", "event47_delivery_and_pet",
+                 "voucher_random_service_result", "natural_internal_ticket_acquisition"],
         "natural_route_verified": False, "player_save_modified": False,
     }
 
