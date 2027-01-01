@@ -331,7 +331,7 @@
     }
   },
   "coordinate_extent_check": {
-    "basis": "original client DAT dimensions from pinned source manifest; inclusive lower bound 0 and exclusive upper bound width/height",
+    "basis": "original client DAT dimensions from pinned source manifest; inclusive lower bound 0 and exclusive upper bound width/height; the same points also satisfy 1<=x<=width and 1<=y<=height",
     "matched_DAT_point_occurrences": 451,
     "matched_DAT_points_within_declared_geometry": 451,
     "matched_DAT_points_outside_declared_geometry": 0,
@@ -347,6 +347,8 @@
       "collision_checked": false,
       "server_map_geometry_proven": false,
       "warp_executed": false
-    }
+    },
+    "one_based_coordinate_points_within_declared_geometry": 451,
+    "one_based_coordinate_points_outside_declared_geometry": 0
   }
 }
