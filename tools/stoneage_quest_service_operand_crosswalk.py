@@ -9,6 +9,8 @@ import re
 
 from tools import stoneage_quest_delivery_service_evidence as delivery
 from tools import stoneage_quest_exchange_audit as audit
+from tools import stoneage_quest_request_service_decisions as decisions
+from tools.stoneage_quest_request_probe import digest as trace_digest
 
 SERVICE_COMMAND = {
     "roster_check": "DelPet",
@@ -31,12 +33,54 @@ def _action_operands(q, event, name):
     if q == "08":
         return [str(cmd["item_id"]) + (f"*{cmd['explicit_quantity']}"
                 if cmd.get("explicit_quantity") is not None else "")
-                for cmd in event["commands"] if cmd["name"] == name]
+                for cmd in next(event[k] for k in ("commands", "actions") if k in event) if cmd["name"] == name]
     if q == "11":
-        return [cmd["raw_operand"] for cmd in event["commands"] if cmd["name"] == name]
-    raw = event["controls"] if q == "16" else event["commands"]
+        return [cmd["raw_operand"] for cmd in next(event[k] for k in ("commands", "actions") if k in event) if cmd["name"] == name]
+    raw = event["controls"] if q == "16" else next(event[k] for k in ("commands", "actions", "controls") if k in event)
     values = raw.get(name, [])
     return list(values) if isinstance(values, list) else [values]
+
+
+def _comma_ids(operands):
+    result = []
+    for value in operands:
+        tokens = value.split(",")
+        if not tokens or any(not re.fullmatch(r"[0-9]+", token) for token in tokens):
+            return None
+        result.append([int(token) for token in tokens])
+    return result
+
+
+def _warp_points(operands):
+    result = []
+    for value in operands:
+        points = []
+        for token in value.split(","):
+            match = re.fullmatch(r"([0-9]+)\\.([0-9]+)\\.([0-9]+)", token)
+            if not match:
+                return None
+            points.append([int(match[1]), int(match[2]), int(match[3])])
+        result.append(points)
+    return result
+
+
+def _operand_inventory(rows):
+    result = {}
+    for service in ("add_pet", "random_item"):
+        groups = [r for r in rows if r["service"] == service
+                  and r["operand_shape"] == "COMMA_NUMERIC_ID_LIST"]
+        ids = [n for r in groups for values in r["candidate_id_lists"] for n in values]
+        unique = sorted(set(ids))
+        result[service] = dict(parseable_groups=len(groups), groups=len([r for r in rows if r["service"] == service]),
+                               candidate_occurrences=len(ids), unique_candidate_ids=len(unique),
+                               candidate_ids_sha256=trace_digest(unique))
+    transfer = [r for r in rows if r["service"] == "transfer"]
+    groups = [r for r in transfer if r["operand_shape"] == "FLOOR_X_Y_LIST"]
+    points = [p for r in groups for values in r["warp_candidate_points"] for p in values]
+    result["transfer"] = dict(parseable_groups=len(groups), groups=len(transfer),
+                              point_occurrences=len(points), unique_floor_ids=sorted({p[0] for p in points}),
+                              points_sha256=trace_digest(points))
+    return result
 
 
 def report():
@@ -71,6 +115,14 @@ def report():
                       "service command absent or operand count differs")
         audit.require(all(type(v) is str and v != "" for v in operands),
                       "empty or non-text operand")
+        comma_ids = _comma_ids(operands) if stop["service"] in ("random_item", "add_pet") else None
+        warp_points = _warp_points(operands) if stop["service"] == "transfer" else None
+        if stop["service"] == "transfer":
+            operand_shape = "FLOOR_X_Y_LIST" if warp_points is not None else "UNPARSED"
+        elif stop["service"] in ("random_item", "add_pet"):
+            operand_shape = "COMMA_NUMERIC_ID_LIST" if comma_ids is not None else "UNPARSED"
+        else:
+            operand_shape = "PET_CONDITION_OPERAND"
         rows.append(dict(
             script=stop["script"], ordinal=stop["ordinal"], group=stop["group"],
             section_sha256=stop["section"],
@@ -82,13 +134,48 @@ def report():
             command_occurrences=block["source_operations"][command],
             operand_sha256=_sha("\\n".join(operands)),
             operand_utf8_bytes=sum(len(v.encode("utf-8")) for v in operands),
-            operand_count=len(operands),
+            operand_count=len(operands), operand_shape=operand_shape,
+            candidate_id_lists=comma_ids, warp_candidate_points=warp_points,
+            player_destination_verified=False, npc_position_effect_verified=False,
             operand_numeric_literals=[n for v in operands for n in _numbers(v)],
             prior_observation_count=len(stop["observations"]),
             observation_sources=[v["source"] for v in stop["observations"]],
             service_return_observed=False, destination_observed=False,
             player_write=False, task_completion=False,
         ))
+    prior_rows = decisions.report()["entries"]
+    prior_by_key = {(r["script"], r["ordinal"], r["group"]): r for r in prior_rows}
+    audit.require(len(prior_rows) == len(prior_by_key) == 63, "prior service decision scope changed")
+    expected_stops = {
+        "roster_check": "_NPC_PetLvCheckType2",
+        "random_item": "_NPC_RandItemGet",
+        "add_pet": "_NPC_EventAddPet",
+    }
+    overlap = Counter()
+    prior_debits = Counter()
+    for row in rows:
+        key = (row["script"], row["ordinal"], row["group"])
+        prior = prior_by_key.get(key)
+        if prior is None:
+            row["prior_compiled_stop"] = None
+            continue
+        audit.require(prior["section"] == row["section_sha256"]
+                      and prior["stop"] == expected_stops[row["service"]]
+                      and prior["status"] in ("team_stop", "service_stop")
+                      and prior["debit"] in ("not_entered", "returned_without_clear", "slot_cleared"),
+                      "prior compiled stop does not match exact service group")
+        row["prior_compiled_stop"] = dict(
+            stop=prior["stop"], status=prior["status"], debit=prior["debit"],
+            phase_count=len(prior["scans"]), scans_sha256=trace_digest(prior["scans"]),
+            service_return_observed=False, post_state_observed=False,
+        )
+        overlap[row["service"]] += 1
+        prior_debits[prior["debit"]] += 1
+    audit.require(overlap == Counter({"roster_check": 12, "random_item": 34, "add_pet": 17})
+                  and len(prior_by_key.keys() & seen) == 63
+                  and prior_debits == Counter({"not_entered": 32, "slot_cleared": 26,
+                                               "returned_without_clear": 5}),
+                  "prior compiled-stop overlap changed")
     counts = dict(Counter(r["service"] for r in rows))
     audit.require(len(rows) == len(seen) == 241
                   and counts == {"roster_check": 78, "random_item": 76,
@@ -99,7 +186,7 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, rows_sha256=delivery.digest(rows),
+                services=counts, prior_compiled_stop_overlap=dict(overlap),\n                operand_shapes=dict(Counter(r["operand_shape"] for r in rows)),\n                warp_point_candidates=sum(len(points) for r in rows for points in (r["warp_candidate_points"] or [])),\n                prior_debit_observations=dict(prior_debits), rows_sha256=delivery.digest(rows),
                 limits=dict(service_returns=0, destinations=0, player_writes=0,
                             completed_tasks=0, original_native_runtime=False),
                 rows=rows)
