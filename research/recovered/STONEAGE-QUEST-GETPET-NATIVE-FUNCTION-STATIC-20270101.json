@@ -184,10 +184,11 @@
       "index_1_skips_first_delimiter_and_starts_at_second_token": true
     },
     "inference": {
-      "random_choice_index_range": "1..N-1",
+      "random_choice_index_range_when_first_free_slot_index_p_is_below_candidate_count_N": "1..N-1",
+      "random_choice_index_range_when_p_is_at_or_above_N": "1..p-1",
       "first_candidate_excluded_for_comma_lists": true,
       "applies_to_single_value_task_stops": false,
-      "if_initial_pet_slot_index_exceeds_candidate_count": "selection may point beyond available tokens; exact return depends on empty-token conversion and enemy lookup"
+      "if_p_is_at_or_above_N": "the generated range can include indexes beyond the available token list; exact return depends on empty-token conversion and enemy lookup"
     },
     "limits": {
       "helper_executed": false,
