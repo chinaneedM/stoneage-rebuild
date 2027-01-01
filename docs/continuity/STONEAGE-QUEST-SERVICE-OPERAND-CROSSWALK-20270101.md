@@ -296,3 +296,13 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 1. 为70组 NpcWarp 参数建立 floor、x、y 的字面值清单和地图 DAT 来源核对；只证明坐标对应地图格，不推断 NPC 实际移动。
 2. 继续寻找原 GMSV 的 RandItem 与 EventWarpNpc 函数边界/COFF 符号锚点；没有完整原程序或可用符号表时不伪造地址。
 3. 将四个 MESSAGE GetPet 停点的 mode/caller 绑定继续保留为 OPEN，不以这份后续源码补齐原编译调用关系。
+
+
+### 与既有 QUEST21 / EVENT40 NpcWarp 研究的去重与交叉约束
+
+本轮检索发现仓库已有两个相关先例，故不重复建立“NpcWarp 等于玩家传送门”的解释：
+
+- tools/stoneage_quest_request_ruri_gate.py 已将 QUEST21 的9个 NpcWarp 坐标按原 NPC 脚本、CREATE、参数文件逐字节绑定；其中 floor=200，9次出现、8个不同点，[200,115,1011] 重复两次，目标 [200,158,1005] 位于列表末尾。报告明确 destination=None、transfer_executed=False、actor_moved=False、weighting_verified=False。
+- tools/stoneage_map_world_event40_access.py 的 controls() 明确把 NpcWarp 坐标作为“未选择的候选”，不视为玩家传送门；它只做地图可达性和任务路径分析，不调用服务、不模拟 NPC/玩家搬动。
+
+这两项旧工作支持本轮的保守边界：NpcWarp 字面坐标可用于候选地图位置研究，但不能直接转换成玩家 Portal/传送边。后续公开 NPC_EventWarpNpc 源码把移动对象写为 meindex，进一步支持“NPC 自身位置变更”的候选解释；但其与 mixed25 原编译版本是否同构仍未证明。70组 ACCEPT NpcWarp 的原编译函数返回和 NPC 实际位置变化仍保持 OPEN。
