@@ -60,6 +60,24 @@ class EventEvidence(unittest.TestCase):
         self.assertFalse(record["event_triggered"])
         self.assertFalse(record["gate_executed"])
 
+    def test_reissue_is_not_first_issue(self):
+        data = evidence.reissue_receipt()
+        prior = evidence.one(self.d["credit"]["entries"], script="quiz/equiz_02", ordinal=2)
+        self.assertEqual(evidence.retry_summary(data, prior)["reissued"], ["active","last_free","fifth"])
+        evidence.one(data["rows"], case="active")["before"][1].clear()
+        with self.assertRaisesRegex(ValueError, "reissue input"):
+            evidence.retry_summary(data, prior)
+
+    def test_reissue_control_mutations(self):
+        prior = evidence.one(self.d["credit"]["entries"], script="quiz/equiz_02", ordinal=2)
+        for case, change in (("level78", {"requested":[2753]}), ("full", {"inserted":[20]}),
+                             ("fifth", {"inserted":[]}), ("last_free", {"inserted":[5]})):
+            with self.subTest(case=case):
+                data = evidence.reissue_receipt()
+                evidence.one(data["rows"], case=case)["observation"].update(change)
+                with self.assertRaises(ValueError):
+                    evidence.retry_summary(data, prior)
+
     def test_both_lookup_paths_and_backup(self):
         report = evidence.inspect(self.d)["reward_sources"]
         rows = report["rows"]

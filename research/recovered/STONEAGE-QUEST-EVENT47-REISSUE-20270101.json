@@ -1,0 +1,1089 @@
+{
+  "schema": "stoneage.quest.event47.reissue.r1",
+  "candidate_head": "e0cb540320de33adefa03f3803d6185acb62ba87",
+  "merge_preview": "27c39f0bba7effbc3e017922270ddc43af924bc8",
+  "accepted_main": "9473742fb8c8f3412b83956ef0db7043dd473a86",
+  "accepted_tree": "543a6b94653f9619cdfdd042310e87b9bd2cd460",
+  "run_id": 53083415896,
+  "job_id": 164378223903,
+  "checks_passed": 5,
+  "workflow_conclusion": "success",
+  "observation": {
+    "battle_executed": false,
+    "natural_acquisition": false,
+    "pet_granted": false,
+    "player_save_modified": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "reply_sent": false,
+    "rows": [
+      {
+        "before": [
+          [],
+          [],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "initial",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [
+            5
+          ],
+          "ops": [
+            [
+              "create"
+            ],
+            [
+              "insert"
+            ],
+            [
+              "take",
+              47
+            ]
+          ],
+          "post": [
+            [
+              [
+                5,
+                2753
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [
+            2753
+          ],
+          "selected": [
+            2,
+            1
+          ],
+          "status": "selected",
+          "stop": "return",
+          "trace_sha256": "bb228e63de1721da9b0915df07f7837026c16ab7e6879f5de84cdd072d7f3eb9"
+        },
+        "outcome": "initial_issue",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "active",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [
+            5
+          ],
+          "ops": [
+            [
+              "create"
+            ],
+            [
+              "insert"
+            ],
+            [
+              "take",
+              47
+            ]
+          ],
+          "post": [
+            [
+              [
+                5,
+                2753
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [
+            2753
+          ],
+          "selected": [
+            2,
+            1
+          ],
+          "status": "selected",
+          "stop": "return",
+          "trace_sha256": "ff42b7751ccc4d66ad0b610ab72a2a46d64de47602de7c15922e8b73ee69a1e0"
+        },
+        "outcome": "reissued",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [
+            [
+              5,
+              2479
+            ],
+            [
+              6,
+              2479
+            ],
+            [
+              7,
+              2479
+            ],
+            [
+              8,
+              2479
+            ],
+            [
+              9,
+              2479
+            ],
+            [
+              10,
+              2479
+            ],
+            [
+              11,
+              2479
+            ],
+            [
+              12,
+              2479
+            ],
+            [
+              13,
+              2479
+            ],
+            [
+              14,
+              2479
+            ],
+            [
+              15,
+              2479
+            ],
+            [
+              16,
+              2479
+            ],
+            [
+              17,
+              2479
+            ],
+            [
+              18,
+              2479
+            ]
+          ],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "last_free",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [
+            19
+          ],
+          "ops": [
+            [
+              "create"
+            ],
+            [
+              "insert"
+            ],
+            [
+              "take",
+              47
+            ]
+          ],
+          "post": [
+            [
+              [
+                5,
+                2479
+              ],
+              [
+                6,
+                2479
+              ],
+              [
+                7,
+                2479
+              ],
+              [
+                8,
+                2479
+              ],
+              [
+                9,
+                2479
+              ],
+              [
+                10,
+                2479
+              ],
+              [
+                11,
+                2479
+              ],
+              [
+                12,
+                2479
+              ],
+              [
+                13,
+                2479
+              ],
+              [
+                14,
+                2479
+              ],
+              [
+                15,
+                2479
+              ],
+              [
+                16,
+                2479
+              ],
+              [
+                17,
+                2479
+              ],
+              [
+                18,
+                2479
+              ],
+              [
+                19,
+                2753
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [
+            2753
+          ],
+          "selected": [
+            2,
+            1
+          ],
+          "status": "selected",
+          "stop": "return",
+          "trace_sha256": "ff42b7751ccc4d66ad0b610ab72a2a46d64de47602de7c15922e8b73ee69a1e0"
+        },
+        "outcome": "reissued",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [
+            [
+              5,
+              2479
+            ],
+            [
+              6,
+              2479
+            ],
+            [
+              7,
+              2479
+            ],
+            [
+              8,
+              2479
+            ],
+            [
+              9,
+              2479
+            ],
+            [
+              10,
+              2479
+            ],
+            [
+              11,
+              2479
+            ],
+            [
+              12,
+              2479
+            ],
+            [
+              13,
+              2479
+            ],
+            [
+              14,
+              2479
+            ],
+            [
+              15,
+              2479
+            ],
+            [
+              16,
+              2479
+            ],
+            [
+              17,
+              2479
+            ],
+            [
+              18,
+              2479
+            ],
+            [
+              19,
+              2479
+            ]
+          ],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "full",
+        "observation": {
+          "header": [
+            0,
+            1,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [
+              [
+                5,
+                2479
+              ],
+              [
+                6,
+                2479
+              ],
+              [
+                7,
+                2479
+              ],
+              [
+                8,
+                2479
+              ],
+              [
+                9,
+                2479
+              ],
+              [
+                10,
+                2479
+              ],
+              [
+                11,
+                2479
+              ],
+              [
+                12,
+                2479
+              ],
+              [
+                13,
+                2479
+              ],
+              [
+                14,
+                2479
+              ],
+              [
+                15,
+                2479
+              ],
+              [
+                16,
+                2479
+              ],
+              [
+                17,
+                2479
+              ],
+              [
+                18,
+                2479
+              ],
+              [
+                19,
+                2479
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            2,
+            1
+          ],
+          "status": "selected",
+          "stop": "return",
+          "trace_sha256": "4afc726cd26dcc4d7489585df1958d1cb3a5a6545e39a1243c8c703d16eebac4"
+        },
+        "outcome": "selected_no_grant",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [
+            [
+              5,
+              2753
+            ]
+          ],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "ticket_present",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [
+              [
+                5,
+                2753
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            3,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "cc711ad891f604163c1460dac0b3c8ee3ef1ff5216132e833533d180017a174f"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [
+            [
+              5,
+              2759
+            ]
+          ],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "proof_present",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [
+              [
+                5,
+                2759
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            1,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "2cd0396e5da881e10800abda8b264d2b6ee8f42415b16914761a9aaf1b5b8277"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [
+            [
+              5,
+              2753
+            ],
+            [
+              6,
+              2759
+            ]
+          ],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "both_present",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [
+              [
+                5,
+                2753
+              ],
+              [
+                6,
+                2759
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            1,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "2cd0396e5da881e10800abda8b264d2b6ee8f42415b16914761a9aaf1b5b8277"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [],
+          [],
+          [
+            44,
+            47
+          ],
+          1,
+          20
+        ],
+        "case": "ended",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [],
+            [],
+            [
+              44,
+              47
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            0,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "038e2845ce8187ab2a9b6ddfa7b38d2a8757e841c57771e117af0a2a69ae59db"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "no_member",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            3,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "0dcf37cc9990cc4d91a2a0dc69b9a237da54792ef1f5d2429cdaad84940e6d1b"
+        },
+        "outcome": "other_section",
+        "roster": []
+      },
+      {
+        "before": [
+          [],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "direct_template_control",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            3,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "257f34da0adbfab10f301c304fab5dee2306748e3168150b314b0148fe9833b5"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            14,
+            0,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "field67_one",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            3,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "68b2116ce86fe7bd831468b9846bcff9cdac3edcf87d2f35e157d8f3cae5fe72"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            12,
+            1,
+            77
+          ]
+        ]
+      },
+      {
+        "before": [
+          [],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "level76",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            3,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "cc711ad891f604163c1460dac0b3c8ee3ef1ff5216132e833533d180017a174f"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            12,
+            0,
+            76
+          ]
+        ]
+      },
+      {
+        "before": [
+          [],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "level78",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [],
+          "ops": [],
+          "post": [
+            [],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [],
+          "selected": [
+            3,
+            1
+          ],
+          "status": "redirected",
+          "stop": "return",
+          "trace_sha256": "cc711ad891f604163c1460dac0b3c8ee3ef1ff5216132e833533d180017a174f"
+        },
+        "outcome": "other_section",
+        "roster": [
+          [
+            12,
+            0,
+            78
+          ]
+        ]
+      },
+      {
+        "before": [
+          [],
+          [
+            47
+          ],
+          [
+            44
+          ],
+          1,
+          20
+        ],
+        "case": "fifth",
+        "observation": {
+          "header": [
+            0,
+            4,
+            231
+          ],
+          "inserted": [
+            5
+          ],
+          "ops": [
+            [
+              "create"
+            ],
+            [
+              "insert"
+            ],
+            [
+              "take",
+              47
+            ]
+          ],
+          "post": [
+            [
+              [
+                5,
+                2753
+              ]
+            ],
+            [
+              47
+            ],
+            [
+              44
+            ],
+            1,
+            20
+          ],
+          "requested": [
+            2753
+          ],
+          "selected": [
+            2,
+            1
+          ],
+          "status": "selected",
+          "stop": "return",
+          "trace_sha256": "f3fe05c1058fc97b04269d3c8a1e72de0184f4cc436b352dda986a5e49eda6dc"
+        },
+        "outcome": "reissued",
+        "roster": [
+          [
+            14,
+            0,
+            77
+          ],
+          [
+            14,
+            0,
+            77
+          ],
+          [
+            14,
+            0,
+            77
+          ],
+          [
+            14,
+            0,
+            77
+          ],
+          [
+            12,
+            0,
+            77
+          ]
+        ]
+      }
+    ],
+    "special_gate_executed": false,
+    "synthetic_inventory": true,
+    "synthetic_roster": true,
+    "verified": true
+  }
+}
