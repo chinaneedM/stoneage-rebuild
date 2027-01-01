@@ -10,6 +10,7 @@ import re
 from tools import stoneage_quest_delivery_service_evidence as delivery
 from tools import stoneage_quest_exchange_audit as audit
 from tools import stoneage_quest_request_service_decisions as decisions
+from tools import stoneage_quest_transfer_evidence as transfers
 from tools.stoneage_quest_request_probe import digest as trace_digest
 
 SERVICE_COMMAND = {
@@ -237,6 +238,33 @@ def report():
                   and prior_debits == Counter({"not_entered": 32, "slot_cleared": 26,
                                                "returned_without_clear": 5}),
                   "prior compiled-stop overlap changed")
+    transfer_rows = transfers.report()["entries"]
+    transfer_by_key = {(r["script"], r["ordinal"], r["group"]): r for r in transfer_rows}
+    audit.require(len(transfer_rows) == len(transfer_by_key) == 69
+                  and all(r["service"] == "transfer" for r in rows if
+                          (r["script"], r["ordinal"], r["group"]) in transfer_by_key),
+                  "transfer-prefix crosswalk scope changed")
+    transfer_overlap = 0
+    for row in rows:
+        key = (row["script"], row["ordinal"], row["group"])
+        prior_transfer = transfer_by_key.get(key)
+        if row["service"] == "transfer":
+            row["transfer_prefix"] = None if prior_transfer is None else dict(
+                section=prior_transfer["section"], prior=prior_transfer["prior"],
+                requested=prior_transfer["requested"], stop=prior_transfer["stop"],
+                cleared_count=sum(len(v["removed"]) for v in prior_transfer["results"].values()),
+                result_tags=sorted(prior_transfer["results"]))
+            if prior_transfer is not None:
+                audit.require(prior_transfer["section"] == row["section_sha256"]
+                              and prior_transfer["stop"] == transfers.inputs.SERVICE
+                              and prior_transfer["destination"] is None if "destination" in prior_transfer else True,
+                              "transfer-prefix section or stop mismatch")
+                transfer_overlap += 1
+        else:
+            row["transfer_prefix"] = None
+    transfer_unmatched = [r for r in rows if r["service"] == "transfer" and r["transfer_prefix"] is None]
+    audit.require(transfer_overlap + len(transfer_unmatched) == 70,
+                  "transfer-prefix join denominator changed")
     counts = dict(Counter(r["service"] for r in rows))
     audit.require(len(rows) == len(seen) == 241
                   and counts == {"roster_check": 78, "random_item": 76,
@@ -251,7 +279,7 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, prior_compiled_stop_overlap=dict(overlap),
+                services=counts, transfer_prefix_overlap=transfer_overlap,\n                transfer_prefix_unmatched=[dict(script=r["script"], ordinal=r["ordinal"], group=r["group"], section=r["section_sha256"]) for r in transfer_unmatched],\n                prior_compiled_stop_overlap=dict(overlap),
                 operand_shapes=dict(Counter(r["operand_shape"] for r in rows)),
                 operand_inventory=_operand_inventory(rows),
                 warp_point_candidates=sum(len(points) for r in rows for points in (r["warp_candidate_points"] or [])),
