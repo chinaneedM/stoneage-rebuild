@@ -208,6 +208,60 @@ def _o70_delpet_details(blocks, scripts, existing):
                               independently_overlapped=overlap, report_git_blob=expected_blob)
 
 
+def _hougyoku_warp_detail(blocks, scripts, existing):
+    """Join the single positive-EventNo WarpNpc section to its accepted original source bridge."""
+    path = audit.ROOT / audit.REC / "STONEAGE-INTEGRATION64-HOUGYOKU-SIX-ITEMS-ORIGINAL-SOURCE-R1.json"
+    raw = path.read_bytes()
+    expected_blob = "e30d42ef610f76b427777318bdc41261e663f7a7"
+    audit.require(audit.git_blob(raw) == expected_blob, "Hougyoku original source bridge changed")
+    doc = __import__("json").loads(raw)
+    source = doc["source"]
+    audit.require(source["original_event_script_path"] == "npc/extra/event/hougyoku"
+                  and source["original_event_script_sha256"] == scripts["extra/event/hougyoku"]
+                  and source["source_NPC_private_archive_sha256"]
+                      == "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+                  "Hougyoku original script or carrier identity mismatch")
+    candidates = [row for row in doc["events"]["four_original_TYPE_blocks"]
+                  if row["ordinal"] == 0 and row["type"] == "ACCEPT"
+                  and row["event_number_literal"] == "45"]
+    audit.require(len(candidates) == 1, "Hougyoku positive ACCEPT source is ambiguous")
+    source_row = candidates[0]
+    matches = [(key, block) for key, block in blocks.items()
+               if key == ("extra/event/hougyoku", 0)]
+    audit.require(len(matches) == 1, "Hougyoku catalogue section is missing")
+    key, block = matches[0]
+    audit.require(block["source_type_line"] == source_row["source_TYPE_line"]
+                  and block["event_number"] == int(source_row["event_number_literal"])
+                  and block["raw_type"] == source_row["type"]
+                  and block["condition_expression_decoded_cp950_UTF8_sha256"]
+                      == __import__("hashlib").sha256(next(
+                          cmd["numeric_literal"] for cmd in source_row["commands"]
+                          if cmd["op"] == "EVENT").encode("ascii")).hexdigest(),
+                  "Hougyoku TYPE, EventNo or condition identity mismatch")
+    commands, source_lines = [], {}
+    for row in source_row["commands"]:
+        commands.append(dict(name=row["op"], raw_operand=row["numeric_literal"]))
+        source_lines[row["op"]] = dict(line=row["line"], sha256=row["source_line_utf8_sha256"])
+    counts = Counter(row["name"] for row in commands)
+    audit.require(dict(counts) == block["source_operations"]
+                  and source_lines["NpcWarp"]["line"] == 14
+                  and source_lines["NpcWarp"]["sha256"] == "36deac718930bbdd9d1a82ada81999ff4ea5317906e134838af46d0cf400446f",
+                  "Hougyoku original command or NpcWarp line identity mismatch")
+    detail = ("11", dict(type="ACCEPT", event_number=45, commands=commands,
+                         operand_source_lines=source_lines),
+              next(cmd["numeric_literal"] for cmd in source_row["commands"] if cmd["op"] == "EVENT"),
+              doc)
+    if key in existing:
+        audit.require(existing[key][2] == detail[2]
+                      and _action_operands(existing[key][0], existing[key][1], "NpcWarp")
+                          == _action_operands(detail[0], detail[1], "NpcWarp"),
+                      "Hougyoku source detail conflicts with existing report")
+        return {}, dict(source_sections=1, added=0, independently_overlapped=1,
+                        report_git_blob=expected_blob)
+    return {key: detail}, dict(source_sections=1, added=1, independently_overlapped=0,
+                               report_git_blob=expected_blob)
+
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
@@ -216,9 +270,14 @@ def report():
     details, coverage, extra = audit.detail_index(blocks, scripts)
     supplemental, o70_coverage = _o70_delpet_details(blocks, scripts, details)
     details.update(supplemental)
+    hougyoku, hougyoku_coverage = _hougyoku_warp_detail(blocks, scripts, details)
+    details.update(hougyoku)
     coverage = dict(coverage, o70_delpet_source_sections=o70_coverage["source_sections"],
                    o70_delpet_details_added=o70_coverage["added"],
-                   o70_delpet_details_overlapped=o70_coverage["independently_overlapped"])
+                   o70_delpet_details_overlapped=o70_coverage["independently_overlapped"],
+                   hougyoku_warp_source_sections=hougyoku_coverage["source_sections"],
+                   hougyoku_warp_details_added=hougyoku_coverage["added"],
+                   hougyoku_warp_details_overlapped=hougyoku_coverage["independently_overlapped"])
     evidence = delivery.report()
     rows = []
     seen = set()
