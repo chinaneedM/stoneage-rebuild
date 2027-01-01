@@ -274,7 +274,11 @@ def _original_source_replay_details(blocks, scripts, existing):
     expected_blob = "7bae275df3aaadd800e56f27e3abc755b007a220"
     audit.require(audit.git_blob(raw) == expected_blob,
                   "original service source replay receipt changed")
-    doc = __import__("json").loads(lzma.decompress(base64.b64decode(raw, validate=True)))
+    compact = lzma.decompress(base64.b64decode(raw, validate=True))
+    audit.require(sha256(compact).hexdigest()
+                  == "6953fcf072a944bfe622de2ca1b604d5d38116cc36e013d64cc3db0b90646c83",
+                  "original service source replay payload digest changed")
+    doc = __import__("json").loads(compact)
     audit.require(doc["v"] == 1
                   and doc["a"] == [995176,
                       "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f", 2205]
@@ -316,9 +320,12 @@ def _original_source_replay_details(blocks, scripts, existing):
             commands.append(dict(name=name, raw_operand=operand))
             source_lines[name] = dict(line=line, sha256=line_sha)
             counts[name] += 1
-        audit.require(commands and all(block["source_operations"].get(name) == count
-                                       for name, count in counts.items()),
-                      "original replay operation cardinality mismatch")
+        expected_service_ops = {name: count for name, count in block["source_operations"].items()
+                                if name in SERVICE_COMMAND.values()}
+        audit.require(commands and dict(counts) == expected_service_ops
+                      and [x["line"] for x in source_lines.values()]
+                          == sorted(x["line"] for x in source_lines.values()),
+                      "original replay operation cardinality or order mismatch")
         event = dict(type="ACCEPT", event_number=block["event_number"],
                      section_sha256=section_sha, commands=commands,
                      operand_source_lines=source_lines,
