@@ -11,7 +11,7 @@
     "NPC_RandItemGet": {
       "lines": [
         2890,
-        2936
+        2949
       ],
       "input_contract": {
         "rand_j": "number of comma-delimited item candidates",
@@ -32,7 +32,7 @@
     "NPC_EventWarpNpc": {
       "lines": [
         228,
-        265
+        279
       ],
       "input_contract": {
         "buf": "comma-separated floor.x.y candidate points",
