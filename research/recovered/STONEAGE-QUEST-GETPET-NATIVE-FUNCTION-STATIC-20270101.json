@@ -95,6 +95,15 @@
       "start_va": "0x4ab580",
       "next_symbol": "_NPC_EventAddPet",
       "next_symbol_va": "0x4abba0"
+    },
+    "direct_call_symbol_basis": {
+      "0x407090": "_getStringFromIndexWithDelim_body",
+      "0x55afe0": "_atoi",
+      "0x55b030": "_rand",
+      "0x46a210": "_ENEMY_getEnemyNum",
+      "0x46a100": "_ENEMY_getInt",
+      "0x46d470": "_ENEMY_createPetFromEnemyIndex",
+      "symbol_receipt_git_blob": "2a45004916ed0f41c37d2c49f48db79127bba289"
     }
   },
   "callers": [
@@ -166,7 +175,8 @@
     "player_pet_write_observed": false,
     "pet_award_verified": false,
     "task_completion_verified": false,
-    "official_early_deployment_proven": false
+    "official_early_deployment_proven": false,
+    "random_probability_measured": false
   },
   "delimiter_helper": {
     "start_va": "0x407090",
@@ -181,14 +191,20 @@
     "observed_index_semantics": {
       "zero_based": true,
       "index_0_starts_at_first_token": true,
-      "index_1_skips_first_delimiter_and_starts_at_second_token": true
+      "index_1_skips_first_delimiter_and_starts_at_second_token": true,
+      "helper_identity": "_getStringFromIndexWithDelim_body",
+      "identity_basis": "same GMSV build's prior PET54 accepted COFF symbol map and disassembly call-site map"
     },
     "inference": {
-      "random_choice_index_range_when_first_free_slot_index_p_is_below_candidate_count_N": "1..N-1",
-      "random_choice_index_range_when_p_is_at_or_above_N": "1..p-1",
+      "comma_branch_detected_by_strchr": true,
+      "candidate_scan_initial_index": "first free player pet slot index s",
+      "candidate_scan_termination": "helper is called at s,s+1,... until no token is returned; when s<=N the final scan counter reaches N",
+      "random_choice_index_range_when_s_le_N": "1..N-1",
       "first_candidate_excluded_for_comma_lists": true,
+      "single_value_branch": "calls atoi directly; does not use the comma-list helper or random selection",
       "applies_to_single_value_task_stops": false,
-      "if_p_is_at_or_above_N": "the generated range can include indexes beyond the available token list; exact return depends on empty-token conversion and enemy lookup"
+      "out_of_range_condition": "if s>N, the first helper call fails immediately, but the counter remains s; random selection can then request an index in 1..s-1, some of which exceed the available token indices 0..N-1",
+      "exact_random_probability_measured": false
     },
     "limits": {
       "helper_executed": false,
