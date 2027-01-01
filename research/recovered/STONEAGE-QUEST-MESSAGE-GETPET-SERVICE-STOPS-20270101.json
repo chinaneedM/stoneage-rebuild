@@ -132,7 +132,30 @@
           "instance_row_sha256": "9e8a54345d83e05cd0a8b10092be9fa77d8a05fe3d7b6c01315467d137c3f797",
           "template_row_sha256": "16ef0a7e7cd3c78b48d7d05f5ce61c6891fb5531b16e0eebf48c790ad14bf6e0"
         }
-      ]
+      ],
+      "candidate_selection_if_first_free_slot_index_zero": {
+        "candidate_position_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "candidate_instance_ids": [
+          96,
+          328,
+          309,
+          365
+        ],
+        "candidate_template_ids": [
+          174,
+          243,
+          193,
+          333
+        ],
+        "first_candidate_excluded": true,
+        "actual_first_free_slot_index_observed": false,
+        "random_selection_observed": false
+      }
     },
     {
       "script": "jaruga/event/oev_edb",
@@ -229,7 +252,33 @@
           "instance_row_sha256": "81867e0628dd4c81e5e0c10b01a4c2d89f323ab99c3c5dcb120d1ccdf7e6154a",
           "template_row_sha256": "43dd64da8ab4df55e0a8e96c51e95afc0cc6aacf552fafd1c78ab18b64071266"
         }
-      ]
+      ],
+      "candidate_selection_if_first_free_slot_index_zero": {
+        "candidate_position_indices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "candidate_instance_ids": [
+          360,
+          366,
+          482,
+          482,
+          78
+        ],
+        "candidate_template_ids": [
+          323,
+          334,
+          175,
+          175,
+          144
+        ],
+        "first_candidate_excluded": true,
+        "actual_first_free_slot_index_observed": false,
+        "random_selection_observed": false
+      }
     },
     {
       "script": "sainasu/event/oev_edc",
@@ -306,7 +355,27 @@
           "instance_row_sha256": "d39ad4c0f5a88f020e49f43c668b415029cfe817de847c67a5602c257a76a56e",
           "template_row_sha256": "90a5e0ae295c659dfb12f9f5eb0e1b0ce8b091b849d400076ca98af20d0b8b86"
         }
-      ]
+      ],
+      "candidate_selection_if_first_free_slot_index_zero": {
+        "candidate_position_indices": [
+          1,
+          2,
+          3
+        ],
+        "candidate_instance_ids": [
+          94,
+          350,
+          482
+        ],
+        "candidate_template_ids": [
+          172,
+          301,
+          175
+        ],
+        "first_candidate_excluded": true,
+        "actual_first_free_slot_index_observed": false,
+        "random_selection_observed": false
+      }
     },
     {
       "script": "sainasu/event/oev_edd",
@@ -383,7 +452,27 @@
           "instance_row_sha256": "f1344b625b50f8525fe62d5eb3748533845adff2d8486a75c33c679ae689bad8",
           "template_row_sha256": "72715e6b0c58fbd7f8e61c385b825308c7277912f09911f5de1ff4beb41a3fb3"
         }
-      ]
+      ],
+      "candidate_selection_if_first_free_slot_index_zero": {
+        "candidate_position_indices": [
+          1,
+          2,
+          3
+        ],
+        "candidate_instance_ids": [
+          309,
+          361,
+          96
+        ],
+        "candidate_template_ids": [
+          193,
+          324,
+          174
+        ],
+        "first_candidate_excluded": true,
+        "actual_first_free_slot_index_observed": false,
+        "random_selection_observed": false
+      }
     }
   ],
   "limits": {
