@@ -13,3 +13,13 @@ Exact base 76833b74640d53dc12e8d5f8696421f2a6498102; #1519 merged after seven ch
 ## Accepted ticket source chain
 
 [#1521](https://github.com/chinaneedM/stoneage-rebuild/pull/1521) merged `4009fa3767aeef6496774d1e802fbe1fa1388340`; [52606869241](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/52606869241) on exact head `fd4cb33307263394c71452a7273bcc88e40f458c`, 7/7 workflows. Configured/alternate ticket rows join all nine variants 1287/1289/1291,1293/1295/1297,1299/1301/1303 to templates672/674/676 and groups708/709/710. Encounters524–553, floor ranges800–809,820–829,840–849; 90 positive-weight source paths, rectangle0,0,49,49, raw group and variant weight1, appear/notappear -1, no event fields. Configured raw first item companion600, alternate60; no probability scale or real ticket receipt inferred. Actual combat remains locked.
+
+
+## 2027-01-02｜2751、2752 与 2753 来源分层更新
+
+原文档中的 2752 遭遇表来源链保持有效。后续全源核对补充：
+- 2751（Janken）与 2752（Quizman）均有九条配置敌人变体、三组、30 条遭遇行及 90 条正权重数值连接；实际配置表与备用 enemy2 表的伴随字段不同（600 与 60），不能混用。
+- 2751 在九个 Janken NPC 配置中作为 EntryItem；2752 在二十一个 Quizman 配置中作为 EntryItem。NPC 脚本扫描未发现两者的 GetItem/GetRandItem 有效发放命令；源码中的遭遇表路径已定位，但实际战斗、掉落、概率及背包取得未验证。
+- 2753 不属于上述敌人票券链。其首次来源为 810/850 层魁司 Event44 REQUEST 的 GetItem:2753，后续由伊那多 Event44 接取消耗，另有 Event47 条件补领。完整证据见 `STONEAGE-QUEST-QUIZ-2753-FIRST-ISSUE-SOURCE-R1.json`。
+
+因此，将三件物品区分为：2751 Janken 入场凭证、2752 Quizman 入场凭证、2753 会员证。源码路径已定位不等于自然实机取得，所有实际战斗/发放及存档边界继续保持未验证。
