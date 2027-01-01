@@ -38,8 +38,10 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         joined = [x for x in r["rows"] if x["prior_compiled_stop"] is not None]
         self.assertEqual(len(joined), 63)
         self.assertEqual(sum(x["prior_compiled_stop"]["phase_count"] for x in joined), 261)
+        expected = {"roster_check": "_NPC_PetLvCheckType2", "random_item": "_NPC_RandItemGet", "add_pet": "_NPC_EventAddPet"}
         for x in joined:
             prior = x["prior_compiled_stop"]
+            self.assertEqual(prior["stop"], expected[x["service"]])
             self.assertEqual(len(prior["scans_sha256"]), 64)
             self.assertFalse(prior["service_return_observed"])
             self.assertFalse(prior["post_state_observed"])
