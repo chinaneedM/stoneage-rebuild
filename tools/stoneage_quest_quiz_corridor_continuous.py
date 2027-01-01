@@ -27,10 +27,10 @@ from tools.stoneage_singleplayer_domain import MapPosition,InventorySlot,Invento
 from tools.stoneage_local_runtime_core import encode_local_runtime_session
 
 # Choose one exact source seller/entrance/exit per corridor. The second
-# branch exits to 811 as in the original, not to its entry lobby 831.
+# branch shares floor 810 and exit 17 with the first (both use lobby 811).
 BRANCHES=(
     dict(level=30,seller=7,hall=811,entry=12,first=800,exit=17,external=2755),
-    dict(level=50,seller=7,hall=811,entry=13,first=820,exit=78,external=2756),
+    dict(level=50,seller=7,hall=811,entry=13,first=820,exit=17,external=2756),
     dict(level=70,seller=9,hall=851,entry=134,first=840,exit=138,external=2757),
 )
 FIXTURE_GOLD=10000
@@ -116,6 +116,21 @@ def same_floor_path(graph,start,goals,allowed,limit=65536):
     raise ValueError("no bounded ordinary route to qualified stand")
 
 
+def corridor_floors(spec,configs):
+    """Read the verified entrance Floor list including its non-arithmetic terminal."""
+    by={tuple(c["key"]):c for c in configs}
+    entry=by[(gates.free.CREATE,spec["entry"])]
+    exit_gate=by[(gates.free.CREATE,spec["exit"])]
+    first=spec["first"]
+    floors=entry["floor_list"]
+    require(entry["kind"]=="entrance" and entry["position"][0]==spec["hall"]
+            and entry["target"][0]==first and entry["delitem"]==f'{spec["external"]}*1'
+            and exit_gate["kind"]=="exit" and exit_gate["target"][0]==spec["hall"]
+            and floors==[*range(first,first+10),exit_gate["position"][0]],
+            "different corridor entrance, itinerary or exit")
+    return tuple(floors)
+
+
 class Journey:
     def __init__(self,app,facade,pack,root,free_receipt,issuer_receipt):
         self.app,self.facade,self.pack=app,facade,pack
@@ -146,6 +161,7 @@ class Journey:
         self.qfirst={(r["floor"],r["answer_type"]):r for r in full.accepted_first()["rows"]}
         require(len(self.qold)==len(self.qrows)==22 and len(self.jold)==len(self.jstands)==9,
                 "different old floor population")
+        self.configs=free_receipt["configurations"]
         self.phase="initial"
         self.events=[]
         self.saves=0
@@ -313,6 +329,7 @@ class Journey:
 
     def run(self,spec):
         self.spec=spec
+        floors=corridor_floors(spec,self.configs)
         key=(issuer.original.CREATE,spec["seller"])
         stands=self.issuer.stands(key)
         require(stands,"no qualified source issuer stand")
@@ -333,19 +350,19 @@ class Journey:
         self.gate((gates.free.CREATE,spec["entry"]),"entrance")
         require(self.state.player_position.floor_id==first,"different branch entry")
         visited=[first]
-        for floor in range(first,first+10):
+        for floor,next_floor in zip(floors,floors[1:]):
             self.phase=f"round_{floor}"
             require(self.state.player_position.floor_id==floor,"different continuous floor")
             if floor in self.jold:self.do_janken(floor)
             else:self.do_quiz(floor)
             self.phase=f"classic_transfer_{floor}"
-            self.transfer_floor(floor+1);self._save(f"floor-{floor+1}")
+            self.transfer_floor(next_floor);self._save(f"floor-{next_floor}")
             visited.append(self.state.player_position.floor_id)
         self.phase="exit"
         self.gate((gates.free.CREATE,spec["exit"]),"exit")
         end=self.state
         fee=spec["level"]*(20 if spec["external"]==2755 else 40)
-        require(visited==list(range(first,first+11)) and self.answers==33 and self.hands==6
+        require(tuple(visited)==floors and self.answers==33 and self.hands==6
                 and self.saves==23 and counts(end)==Counter({2479:1})
                 and end.player_state.character.fields["gold"]==FIXTURE_GOLD-fee
                 and encode_local_runtime_session(initial)==initial_bytes,

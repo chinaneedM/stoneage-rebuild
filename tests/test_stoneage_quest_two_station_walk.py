@@ -1137,6 +1137,16 @@ class QuizFinalResultTests(unittest.TestCase):
         self.assertEqual([r["entry"] for r in q.BRANCHES],[12,13,134])
         self.assertEqual(len(q.accepted_internal_sources()["chains"]["2751"]["enemy.txt"]["positive_weight_paths"]),90)
         self.assertEqual([by[r["exit"]]["target"][0] for r in q.BRANCHES],[811,811,851])
+        self.assertEqual([r["exit"] for r in q.BRANCHES],[17,17,138])
+        for spec,last in zip(q.BRANCHES,(810,810,850)):
+            first=spec["first"]
+            self.assertEqual(q.corridor_floors(spec,by.values()),(*range(first,first+10),last))
+        with self.assertRaises(ValueError):
+            q.corridor_floors(dict(q.BRANCHES[1],exit=78),by.values())
+        for wrong in ([*range(820,830),830],[*range(820,828),827,829,810]):
+            with self.assertRaises(ValueError):
+                q.corridor_floors(q.BRANCHES[1],
+                                  [dict(v,floor_list=wrong) if k==13 else v for k,v in by.items()])
         for r in q.BRANCHES:
             self.assertEqual(by[r["entry"]]["target"][0],r["first"])
             self.assertEqual(by[r["entry"]]["delitem"],str(r["external"])+"*1")
