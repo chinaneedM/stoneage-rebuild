@@ -133,6 +133,7 @@ jobs:
           python -m tools.stoneage_quest_quiz_corridor_callbacks --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_poru_revisit --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_issue_replies --root "$(dirname "$(dirname "$N")")"
+          python -m tools.stoneage_quest_station_empty_offer --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_accept_replies --root "$(dirname "$(dirname "$N")")"
       - name: Reopen exact accepted derived NPC inputs
         run: python -m tools.stoneage_character_npc_ci_derived_inputs --source "$RUNNER_TEMP/npc-complete-derived" --target "$RUNNER_TEMP"
