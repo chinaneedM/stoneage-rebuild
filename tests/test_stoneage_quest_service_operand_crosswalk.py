@@ -71,6 +71,29 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
                 self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
 
+    def test_getpet_literals_join_to_original_enemy_instance_and_template_tables(self):
+        rows = [x for x in self.report["rows"] if x["service"] == "add_pet"]
+        self.assertEqual(len(rows), 17)
+        by_instance = {}
+        for row in rows:
+            for group in row["pet_instance_candidates"]:
+                for candidate in group:
+                    if candidate["resolved"]:
+                        by_instance[candidate["instance_id"]] = candidate["template_id"]
+        self.assertEqual(by_instance[44], 63)
+        self.assertEqual(by_instance[47], 72)
+        for row in rows:
+            self.assertEqual(len(row["pet_instance_candidates"]), row["operand_count"])
+            for group in row["pet_instance_candidates"]:
+                for candidate in group:
+                    if candidate["resolved"]:
+                        self.assertEqual(len(candidate["instance_row_sha256"]), 64)
+                        self.assertEqual(len(candidate["template_row_sha256"]), 64)
+        # This table join is a candidate namespace resolution, never a grant.
+        for row in rows:
+            self.assertFalse(row["service_return_observed"])
+            self.assertFalse(row["task_completion"])
+
     def test_operand_inventory_is_only_a_source_literal_summary(self):
         inventory = self.report["operand_inventory"]
         for service in ("add_pet", "random_item"):
