@@ -47,7 +47,7 @@
   },
   "function": {
     "symbol": "_NPC_EventAddPet",
-    "attribution_basis": "previously verified original COFF symbol map; this partial extraction did not contain the complete COFF string table",
+    "attribution_basis": "previously verified original COFF symbol map, pinned by PET-HIGH-FIRST-54 accepted receipt; this partial extraction did not contain the complete COFF string table",
     "start_va": "0x4abba0",
     "end_va_exclusive": "0x4abff0",
     "bytes": 1104,
@@ -87,7 +87,15 @@
       "After the enemy lookup it calls a separate creation-related routine at 0x46d470.",
       "Later branches read back a pet index, call status/compliance-related routines, and emit status/log-related calls.",
       "The fourth argument controls a separate post-creation branch before the success return."
-    ]
+    ],
+    "symbol_receipt_path": "research/pets/PET-HIGH-FIRST-54-EGG-ROLE-AND-FUNCTION-ACCEPTED-R1.json",
+    "symbol_receipt_git_blob": "2a45004916ed0f41c37d2c49f48db79127bba289",
+    "previous_symbol_anchor": {
+      "previous_function": "_NPC_EventAddEgg",
+      "start_va": "0x4ab580",
+      "next_symbol": "_NPC_EventAddPet",
+      "next_symbol_va": "0x4abba0"
+    }
   },
   "callers": [
     {
