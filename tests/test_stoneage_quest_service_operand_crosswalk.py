@@ -387,7 +387,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         rows = [x for x in self.report["rows"] if x["service"] == "random_item"]
         self.assertEqual(len(rows), 76)
         self.assertTrue(all(x["itemset_candidate_source_verified"] for x in rows))
-        malformed = [x for x in rows if x["script"] == "npc/quiz/equiz_03" and x["ordinal"] == 0]
+        malformed = [x for x in rows if x["script"] == "quiz/equiz_03" and x["ordinal"] == 0]
         self.assertTrue(malformed)
         self.assertTrue(all(x["operand_shape"] == "UNPARSED" for x in malformed))
 
