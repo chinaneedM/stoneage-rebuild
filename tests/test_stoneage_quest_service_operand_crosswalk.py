@@ -115,6 +115,10 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertFalse(receipt["limits"]["these_are_accept_task_groups"])
         self.assertFalse(receipt["caller_binding"]["message_stop_to_caller_mapping_verified"])
         self.assertFalse(receipt["caller_binding"]["message_mode_values_verified"])
+        self.assertFalse(receipt["compiled_candidate_selection"]["out_of_range_possible_for_these_four_lists"])
+        self.assertTrue(receipt["compiled_candidate_selection"]["first_candidate_excluded"])
+        for row in rows:
+            self.assertEqual(row["getpet_selectable_candidate_ids"], row["get_pet"][1:])
 
     def test_report_keeps_message_getpet_stops_outside_241_accept_groups(self):
         r = self.report
