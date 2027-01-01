@@ -34,7 +34,19 @@
       "itemset4file": "data/itemset.txt",
       "itemset5file": "data/itemset.txt",
       "itemset6file": "data/itemset.txt"
-    }
+    },
+    "private_catalogue": {
+      "archive_name": "StoneAge-ITEM01-private-two-itemsets-832-original-RD-icon-observer.zip",
+      "archive_bytes": 5868386,
+      "archive_sha256": "cb88d0a837686edae507910bdc11fcf6abb35df9aa43819fd80c741c51b755aa",
+      "archive_members": 838,
+      "all_crc_verified_this_turn": true,
+      "embedded_catalogue_name": "private-full-catalog.json",
+      "embedded_catalogue_bytes": 32057594,
+      "embedded_catalogue_sha256": "0438c4fc9bf945223d46c24e9d374de436f2ac981c23fa282776281c2e772e60"
+    },
+    "raw_itemset_member_reextracted_this_turn": false,
+    "itemset_source_hash_basis": "prior accepted ITEM05 original RAR member receipt plus the current private catalog row pins; not a new raw RAR member extraction in this turn"
   },
   "census": {
     "source_sections": 55,
