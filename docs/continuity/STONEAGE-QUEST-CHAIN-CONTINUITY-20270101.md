@@ -95,3 +95,12 @@
 
 
 固定源码的逐函数定位（同一 commit `1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56`）：[NPC_EventWarpNpc L228](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L228)、[NPC_RandItemGet L2890](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L2890)、[NPC_AcceptDel L2951](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L2951)、[NPC_EventDelPet L3318](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L3318)、[NPC_EventAddPet L3390](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L3390)、[NPC_PetLvCheck L1087](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L1087)、[NPC_PetLvCheckType2 L1188](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L1188)、[NPC_EventAddItem L3876](https://github.com/gavinlinasd/StoneAge/blob/1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56/gmsv/src/npc/npc_exchangeman.c#L3876)。行号只定位固定后续源码，不构成当前原始二进制的版本等同性证明。
+
+
+## 2027-01-01｜241个服务停点原脚本参数交叉索引（待CI复验）
+
+新增 `tools/stoneage_quest_service_operand_crosswalk.py`，将每个停点以 `(script, ordinal, group)` 唯一键回连到冻结任务目录的原脚本段，并再次核对源文件 SHA、段序、EventNo、ACCEPT 类型、条件摘要及服务操作字段。索引只输出操作数 SHA、字节长度、数值字面量、条件摘要和来源观察位置，不公开原任务对白或整段原文。
+
+服务操作分型保持独立：队伍检查→`DelPet` 条件入口；随机物品→`GetRandItem`；WarpNpc→`NpcWarp`；发宠→`GetPet`。重复操作数按原出现顺序保留，不压成单值。索引明确标记所有241组均无已观察服务返回、目的地、玩家写入或任务完成证明。
+
+配套 `tests/test_stoneage_quest_service_operand_crosswalk.py` 已接入 R3 工作流。待该工作流对当前 HEAD 实际运行并通过后，才将此交叉索引登记为已验收；失败时按原脚本版本、操作数数量或字段差异逐项修正，不放宽来源身份门禁。
