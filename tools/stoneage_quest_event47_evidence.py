@@ -255,6 +255,55 @@ def reward_sources(d, roster):
                 actual_pet_created=False, natural_roster_verified=False)
 
 
+def reissue_receipt():
+    record = pinned("STONEAGE-QUEST-EVENT47-REISSUE-20270101.json",
+                    "7fc3fa37df3b0339ee51cb829d0ae95f0e941a9c")
+    require(record["workflow_conclusion"] == "success" and record["checks_passed"] == 5,
+            "unaccepted reissue record")
+    return record["observation"]
+
+
+def retry_summary(report, prior):
+    rows = report["rows"]
+    require(report["verified"] and len(rows) == 14 and report["synthetic_roster"]
+            and report["synthetic_inventory"] and not report["natural_acquisition"]
+            and not report["player_save_modified"], "wrong reissue scope")
+    lookup = {r["case"]: r for r in rows}
+    initial = lookup["initial"]
+    require(initial["before"] == prior["input"] and initial["roster"] == prior["roster"]
+            and all(v == prior[k] for k,v in initial["observation"].items()),
+            "initial issue did not reproduce")
+    good = [[12,0,77]]
+    member = {"no_member": [], "direct_template_control": [[14,0,77]], "field67_one": [[12,1,77]],
+              "level76": [[12,0,76]], "level78": [[12,0,78]], "fifth": [[14,0,77]]*4 + good}
+    bags = {"last_free": [2479]*14, "full": [2479]*15, "ticket_present": [2753],
+            "proof_present": [2759], "both_present": [2753,2759]}
+    issue = {"initial": 5, "active": 5, "last_free": 19, "fifth": 5}
+    other = {"ended": 0, "proof_present": 1, "both_present": 1, "ticket_present": 3,
+             "level76": 3, "level78": 3, "no_member": 3, "direct_template_control": 3, "field67_one": 3}
+    require(set(lookup) == set(issue) | set(other) | {"full"}, "wrong reissue controls")
+    for name, row in lookup.items():
+        bag = [[i,v] for i,v in enumerate(bags.get(name, []), 5)]
+        now = [] if name in ("initial","ended") else [47]
+        end = [44,47] if name == "ended" else [44]
+        obs = row["observation"]
+        require(row["before"] == [bag,now,end,1,20] and row["roster"] == member.get(name,good)
+                and obs["stop"] == "return" and obs["selected"] == [other.get(name,2),1],
+                "different reissue input or selected section")
+        if name in issue:
+            slot = issue[name]
+            require(row["outcome"] == ("initial_issue" if name == "initial" else "reissued")
+                    and obs["ops"] == [["create"],["insert"],["take",47]] and obs["requested"] == [2753]
+                    and obs["inserted"] == [slot] and obs["post"] == [bag+[[slot,2753]],[47],[44],1,20],
+                    "wrong reissue delta")
+        else:
+            require(row["outcome"] == ("selected_no_grant" if name == "full" else "other_section")
+                    and obs["post"] == row["before"] and not obs["inserted"]
+                    and not obs["requested"] and not obs["ops"], "unexpected reissue side effect")
+    return dict(reissued=["active","last_free","fifth"], adjacent_levels_without_issue=[76,78],
+                first_issue_reproduced=True, no_grant=10, natural_route_verified=False)
+
+
 def inspect(d):
     msg = blocks(d)
     req, credit, gates = d["request"], d["credit"], d["gates"]
@@ -313,13 +362,14 @@ def inspect(d):
                                       "slots": [5,19], "full_bag_changed": False},
         "held_gate_floors": sorted(g["position"][0] for g in special),
         "gate_alternatives": [2753,2759], "quiz_entry": 2753, "quiz_success_item": 2759,
+        "event47_retry": retry_summary(reissue_receipt(), row),
         "reward_sources": reward_sources(d, row["roster"]),
         "delivery_offer": delivery_offer(d["offer"], req["carrier"]),
         "exit_declaration": exit_record,
         "exit_evidence": exit_results(exit_receipt(), receipt_812()),
         "quiz_miss_debited": True, "quiz_auto_transfer": False,
         "open": ["event44_completion_and_roster", "special_gate_execution",
-                 "812_retry_after_miss", "event47_delivery_and_pet"],
+                 "natural_return_to_issuer_after_miss", "event47_delivery_and_pet"],
         "natural_route_verified": False, "player_save_modified": False,
     }
 
