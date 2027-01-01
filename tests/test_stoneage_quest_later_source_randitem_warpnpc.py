@@ -38,6 +38,29 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         self.assertFalse(self.doc["limits"]["original_mixed25_EventWarpNpc_body_static_verified"])
         self.assertFalse(self.doc["limits"]["actual_NPC_position_change_observed"])
 
+    def test_randitem_candidates_join_selected_original_itemset_without_claiming_award(self):
+        from tools import stoneage_quest_exchange_audit as audit
+        path = ROOT / "research/recovered/STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
+        raw = path.read_bytes()
+        self.assertEqual(audit.git_blob(raw), "64c8e3fb26f72adf826f1e861a594e6b08e83eee")
+        receipt = json.loads(raw)
+        self.assertEqual(receipt["source"]["selected_item_table"]["sha256"],
+                         "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688")
+        self.assertEqual(receipt["source"]["setup_selection"]["itemset3file"], "data/itemset.txt")
+        census = receipt["census"]
+        self.assertEqual(census["source_sections"], 55)
+        self.assertEqual(census["types"], {"ACCEPT": 51, "MESSAGE": 4})
+        self.assertEqual(census["numeric_candidate_occurrences"], 1040)
+        self.assertEqual(census["unique_candidate_item_ids"], 369)
+        self.assertEqual(census["matched_numeric_occurrences"], 1040)
+        self.assertEqual(census["unmatched_numeric_occurrences"], 0)
+        self.assertEqual(census["empty_tokens"], 1)
+        self.assertEqual(receipt["malformed_or_incomplete_source_token"]["script"],
+                         "npc/quiz/equiz_03")
+        self.assertFalse(receipt["relation_to_service_stops"]["random_candidate_selected"])
+        self.assertFalse(receipt["relation_to_service_stops"]["item_created"])
+        self.assertFalse(receipt["relation_to_service_stops"]["player_inventory_write_observed"])
+
     def test_pet_random_branch_is_not_generalized_to_randitem(self):
         self.assertIn("Do not generalize", self.doc["crosswalk_implications"]["GetPet_comma_branch"])
         self.assertIn("NPC-position", self.doc["crosswalk_implications"]["NpcWarp"])
