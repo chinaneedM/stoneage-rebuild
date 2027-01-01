@@ -29,6 +29,20 @@ def targets():
     return selected
 
 
+def check_path(ref,scans):
+    # Permit a page turn only when the preceding result actually offered it.
+    turns = len(scans)-4
+    require(0 <= turns <= 3 and [s[0] for s in scans] == [None,8,4]+[32]*turns+[1]
+            and [s[3] for s in scans] == [ref["header"],None]+[[0,32,430]]*turns+[decisions.FINAL,None]
+            and [s[4] for s in scans] == ["return"]*(3+turns)+[decisions.TEAM]
+            and scans[1][1:3] == [[],{}], "unexpected page or stop")
+    for step in (scans[0],*scans[2:]):
+        checks, matches = step[1],step[2].get("ExChangeManEventCheck",[])
+        require(checks and len(checks)==len(matches) and [checks[-1],matches[-1]] == ref["selected"]
+                and all(n==-1 or [k,n]==ref["selected"] for k,n in zip(checks,matches)),
+                "other selection")
+
+
 def verify(root):
     refs = targets()
     raw,scripts = sources(root, (r["script"] for r in refs.values()))
@@ -45,9 +59,12 @@ def verify(root):
             require(serialize([scans,reads]) == serialize(trial()), "different repeat")
         except ValueError:
             raise ValueError(f"unverified other-number position {i}") from None
-        require([s[0] for s in scans] == [None,8,4,1] and scans[0][3] == ref["header"]
-                and scans[-1][4] == decisions.TEAM and all([s[1][-1],s[2]["ExChangeManEventCheck"][-1]]
-                == ref["selected"] for s in (scans[0],scans[2],scans[3])), "other selection or service")
+        try:
+            check_path(ref,scans)
+        except ValueError:
+            print("UNPAIRED_UNRESOLVED",i,serialize([[r[0],r[1],r[2].get("ExChangeManEventCheck"),r[3],r[4]]
+                                                    for r in scans]),flush=True)
+            raise
         row = [i,digest(ref),scans,reads]
         records.append(row)
         print("UNPAIRED_PREFIX "+serialize(row),flush=True)

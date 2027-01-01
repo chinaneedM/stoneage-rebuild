@@ -95,3 +95,22 @@ class MessageSelections(unittest.TestCase):
         self.assertEqual(Counter(inputs.values()),{1:51,2:1,3:1})
         for positions in ([113,120],[163,167,171]):
             self.assertEqual(len({messages.digest(refs[i][2]) for i in positions}),1)
+
+
+class OfferedPages(unittest.TestCase):
+    def test_require_actual_turn_and_same_selection(self):
+        ref = dict(selected=[3,1],header=[0,12,235])
+        def step(reply,header,stop="return"):
+            return [reply,[3],{"ExChangeManEventCheck":[1]},header,stop,[],[],[]]
+        first = step(None,ref["header"])
+        decline = [8,[],{},None,"return",[],[],[]]
+        end = step(1,None,teams.decisions.TEAM)
+        direct = [first,decline,step(4,teams.decisions.FINAL),end]
+        paged = [first,decline,step(4,[0,32,430]),step(32,teams.decisions.FINAL),end]
+        teams.check_path(ref,direct)
+        teams.check_path(ref,paged)
+        with self.assertRaises(ValueError):
+            teams.check_path(ref,paged[:3]+[end])
+        paged[3][1]=[2]
+        with self.assertRaises(ValueError):
+            teams.check_path(ref,paged)
