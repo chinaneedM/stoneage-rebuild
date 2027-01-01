@@ -94,7 +94,7 @@ R3 工作流新增独立步骤，对241组唯一键、服务类别计数、原�
 
 ## GetPet 参数的原表候选映射（只读交叉核对）
 
-从 Library 中受控读取的 `StoneAge-CHAR01-mixed25-all-npc-original-private.zip` 已做完整 ZIP CRC 测试：995,176 bytes、2,205 members，SHA-256 `c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f`。其中 `jaruga/event/event06_1` 原始成员为 1,297 bytes，SHA-256 `3ac3d3388f7914e497eb884de310633e5386f9aaaa784c66cc54b9ad1bbf4aae`，与主仓 NPC 源索引同路径记录一致。该文件的两个 ACCEPT 段分别含 `GetPet:44` 和 `GetPet:47`。
+从 Library 中受控读取的 `StoneAge-CHAR01-mixed25-all-npc-original-private.zip` 已做完整 ZIP CRC 测试：995,176 bytes、2,205 members，SHA-256 `c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f`。其中 `jaruga/event/event06_1` 原始成员为 1,297 bytes，SHA-256 `3ac3d3388f7914e497eb884de310633e5386f9aaaa784c66cc54b9ad1bbf4aae`，与主仓 NPC 源索引同路径记录一致。该文件的两个 ACCEPT 段分别在物理行14含 `GetPet:44`、物理行25含 `GetPet:47`，两段均标记为 ACCEPT/EventNo 6。
 
 另以同一原始 RAR 的 PET10 只读目录记录核对服务端表：
 - 原始 RAR SHA-256：`d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5`；
