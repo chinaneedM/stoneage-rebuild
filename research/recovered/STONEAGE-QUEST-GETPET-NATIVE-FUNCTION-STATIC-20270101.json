@@ -167,5 +167,32 @@
     "pet_award_verified": false,
     "task_completion_verified": false,
     "official_early_deployment_proven": false
+  },
+  "delimiter_helper": {
+    "start_va": "0x407090",
+    "end_va_exclusive": "0x407350",
+    "bytes": 704,
+    "sha256": "f54335e65300d7a1325d43902a0e8db54cc33813e77c48eef84f1f44a4e43ba4",
+    "instructions": 228,
+    "called_from_function_sites": [
+      "0x4abc30",
+      "0x4abc72"
+    ],
+    "observed_index_semantics": {
+      "zero_based": true,
+      "index_0_starts_at_first_token": true,
+      "index_1_skips_first_delimiter_and_starts_at_second_token": true
+    },
+    "inference": {
+      "random_choice_index_range": "1..N-1",
+      "first_candidate_excluded_for_comma_lists": true,
+      "applies_to_single_value_task_stops": false,
+      "if_initial_pet_slot_index_exceeds_candidate_count": "selection may point beyond available tokens; exact return depends on empty-token conversion and enemy lookup"
+    },
+    "limits": {
+      "helper_executed": false,
+      "random_distribution_measured": false,
+      "service_return_observed": false
+    }
   }
 }
