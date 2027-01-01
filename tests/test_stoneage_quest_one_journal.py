@@ -90,6 +90,13 @@ class Progress(unittest.TestCase):
                         patch.object(Path, "read_bytes", side_effect=AssertionError):
                     row = journal.entry(self.pack, loaded)
                     text = display(row)
+                    if i in (1, 2):
+                        from tools.stoneage_quest_in_progress import _guidance
+                        message = _guidance(self.pack, loaded)
+                        self.assertIn(row.status, message)
+                        self.assertIn(row.route[0].title, message)
+                        if i == 2:
+                            self.assertNotIn("取件", message)
                 self.assertEqual(row.status, ("可接取", "待取件", "待交付", "已完成")[i])
                 self.assertEqual(tuple(leg.title for leg in row.route), ("接取", "取件", "交付", "回家")[i:])
                 self.assertIn(("空包", "领取", "交付", "2427")[i], text)

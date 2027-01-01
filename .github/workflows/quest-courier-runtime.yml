@@ -42,6 +42,10 @@ on:
       - 'tests/test_stoneage_quest_playable_routes.py'
       - 'tools/stoneage_quest_delivery_service_evidence.py'
       - 'tests/test_stoneage_quest_delivery_service_evidence.py'
+      - 'tools/stoneage_quest_delivery_return_evidence.py'
+      - 'tests/test_stoneage_quest_delivery_return_evidence.py'
+      - 'tools/stoneage_quest_in_progress.py'
+      - 'tests/test_stoneage_quest_in_progress.py'
       - 'tools/stoneage_quest_remaining_evidence.py'
       - 'tests/test_stoneage_quest_remaining_evidence.py'
       - 'tools/stoneage_quest_transfer_evidence.py'
@@ -486,6 +490,7 @@ jobs:
           python -m unittest tests.test_stoneage_quest_redirect_evidence tests.test_stoneage_quest_condition_responses tests.test_stoneage_quest_message_reply_evidence
           python -m unittest tests.test_stoneage_quest_long_reply_evidence tests.test_stoneage_quest_message_effect_evidence tests.test_stoneage_quest_playable_routes
           python -m unittest tests.test_stoneage_quest_delivery_service_evidence
+          python -m unittest tests.test_stoneage_quest_in_progress tests.test_stoneage_quest_delivery_return_evidence
           python -m tools.stoneage_quest_lifecycle_frontier
           python -m unittest tests.test_stoneage_quest_accept_evidence tests.test_stoneage_quest_station_material_revisits
           python -m tools.stoneage_quest_accept_evidence
