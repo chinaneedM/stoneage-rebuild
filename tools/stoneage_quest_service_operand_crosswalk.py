@@ -323,6 +323,8 @@ def report():
                 services=counts, getranditem_source_join=dict(service_groups=76, source_sections=len(rand_section_keys),
                     source_candidate_occurrences=sum(rand_sections[k][6] for k in rand_section_keys),
                     source_itemset_table_sha256=rand_census["source"]["selected_item_table"]["sha256"],
+                    source_candidate_ids_sha256=rand_census["census"]["candidate_ids_sha256"],
+                    source_sections_sha256=rand_census["census"]["source_sections_sha256"],
                     itemset_source_verified_groups=sum(r["service"] == "random_item" and r.get("itemset_candidate_source_verified", False) for r in rows)),
                 transfer_prefix_overlap=transfer_overlap,
                 transfer_prefix_unmatched=[dict(script=r["script"], ordinal=r["ordinal"], group=r["group"], event_number=r["event_number"], section=r["section_sha256"]) for r in transfer_unmatched],
