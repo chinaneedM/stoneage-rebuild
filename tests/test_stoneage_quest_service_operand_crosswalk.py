@@ -54,6 +54,19 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertFalse(row["service_return_observed"])
         self.assertFalse(row["player_write"])
         self.assertFalse(row["task_completion"])
+        random_rows = [x for x in self.report["rows"]
+                       if (x["script"], x["ordinal"], x["service"])
+                       == ("extra/event/M_1000", 4, "random_item")]
+        self.assertEqual(len(random_rows), 1)
+        random_row = random_rows[0]
+        self.assertEqual(random_row["detail_source"], "O70")
+        self.assertEqual(random_row["command"], "GetRandItem")
+        self.assertEqual(random_row["operand_source_line"], 55)
+        self.assertEqual(random_row["operand_source_line_sha256"],
+                         "cce0d720166c3a2a8d5e8e7ce112b0fc31e38fa890954fa9bdc9b53e36467ad4")
+        self.assertEqual(random_row["operand_shape"], "COMMA_NUMERIC_ID_LIST")
+        self.assertEqual(random_row["candidate_id_lists"], [list(range(13061, 13074))])
+        self.assertTrue(random_row["itemset_candidate_source_verified"])
 
     def test_prior_compiled_stop_trials_are_joined_once_without_inventing_returns(self):
         r = self.report
