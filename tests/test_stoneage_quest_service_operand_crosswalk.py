@@ -157,7 +157,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "a94f9a9013d26141bef04946a1ed3938ea433e92")
+        self.assertEqual(audit.git_blob(raw), "eddb4ad7932bf2e765e01abc3ab7efbdbe988226")
         receipt = json.loads(raw)
         fn = receipt["function"]
         self.assertEqual((fn["start_va"], fn["end_va_exclusive"], fn["bytes"]),
@@ -192,6 +192,12 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(receipt["callers"][1]["callsite"], "0x4b0d90")
         self.assertEqual(receipt["callers"][1]["caller_window_sha256"],
                          "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354")
+        self.assertEqual(receipt["callers"][0]["args"]["mode"], 0)
+        self.assertEqual(receipt["callers"][0]["on_return_true"], "0x4ad3d9")
+        self.assertEqual(receipt["callers"][0]["on_return_false"], "0x4adb63 then 0x4ad259")
+        self.assertEqual(receipt["callers"][1]["args"]["mode"], 1)
+        self.assertEqual(receipt["callers"][1]["on_return_true"], "0x4b0d9d")
+        self.assertEqual(receipt["callers"][1]["on_return_false"], "0x4b1587")
         targets = set(fn["direct_call_targets"])
         self.assertTrue({"0x46a210", "0x46a100", "0x46d470", "0x55af70", "0x55b030", "0x55afe0"} <= targets)
         self.assertTrue(all(v["matched_prior_qualified_section"]
