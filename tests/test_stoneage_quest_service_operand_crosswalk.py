@@ -108,6 +108,8 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(audit.git_blob(debit_path.read_bytes()),
                          "a28594d7546c1ead6a930aee79ba2b5fdba15d13")
         self.assertFalse(receipt["limits"]["these_are_accept_task_groups"])
+        self.assertFalse(receipt["caller_binding"]["message_stop_to_caller_mapping_verified"])
+        self.assertFalse(receipt["caller_binding"]["message_mode_values_verified"])
 
     def test_report_keeps_message_getpet_stops_outside_241_accept_groups(self):
         r = self.report
