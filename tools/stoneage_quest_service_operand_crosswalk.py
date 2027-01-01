@@ -187,6 +187,10 @@ def _o70_delpet_details(blocks, scripts, existing):
                 if name not in ("EventNo", "TYPE", "EVENT"):
                     audit.require(len(controls.get(name, [])) == count,
                                   "O70 ordered control-field count mismatch")
+            audit.require(controls.get("DelPet") == [command["value"]]
+                          and source_lines.get("DelPet") == dict(
+                              line=command["line"], sha256=command["source_line_sha256"]),
+                          "O70 DelPet command and ordered field differ")
             event = dict(type="ACCEPT", event_number=block["event_number"],
                          section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
                          controls=controls, operand_source_lines=source_lines)
