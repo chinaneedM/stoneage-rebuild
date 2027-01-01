@@ -104,7 +104,7 @@ def _operand_inventory(rows):
 def _message_getpet_receipt():
     path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
     raw = path.read_bytes()
-    audit.require(audit.git_blob(raw) == "df9b36cf5887d27a0974fff7381b3c067d35d78d",
+    audit.require(audit.git_blob(raw) == "2062a69211c0cf4f7549472d00634a063f8fd4b6",
                   "MESSAGE GetPet stop receipt changed")
     doc = __import__("json").loads(raw)
     rows = doc["entries"]
@@ -238,7 +238,9 @@ def report():
                   and counts == {"roster_check": 78, "random_item": 76,
                                  "transfer": 70, "add_pet": 17},
                   "service crosswalk scope changed")
+    message_stops = _message_getpet_receipt()
     return dict(schema="stoneage.quest.service-operand-crosswalk.r1",
+                message_getpet_service_stops=message_stops,
                 source_evidence_sha256=evidence["sha256"],
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
