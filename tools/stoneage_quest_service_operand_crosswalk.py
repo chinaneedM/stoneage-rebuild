@@ -102,6 +102,22 @@ def _operand_inventory(rows):
     return result
 
 
+def _getranditem_source_census():
+    path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
+    raw = path.read_bytes()
+    audit.require(audit.git_blob(raw) == "ec1c91b5db078eaa06e1935946c2ac2791aaa16c",
+                  "GetRandItem itemset source census changed")
+    doc = __import__("json").loads(raw)
+    rows = doc["source_sections"]
+    index = {(r[0], r[1]): r for r in rows}
+    audit.require(len(rows) == len(index) == 55
+                  and Counter(r[2] for r in rows) == Counter({"ACCEPT": 51, "MESSAGE": 4})
+                  and doc["census"]["matched_numeric_occurrences"] == 1040
+                  and doc["census"]["unmatched_numeric_occurrences"] == 0,
+                  "GetRandItem source census denominator changed")
+    return doc, index
+
+
 def _message_getpet_receipt():
     path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
     raw = path.read_bytes()
@@ -185,6 +201,28 @@ def report():
             service_return_observed=False, destination_observed=False,
             player_write=False, task_completion=False,
         ))
+    rand_census, rand_sections = _getranditem_source_census()
+    rand_section_keys = set()
+    rand_source_candidate_occurrences = 0
+    for row in rows:
+        if row["service"] != "random_item":
+            continue
+        source = rand_sections.get((row["script"], row["ordinal"]))
+        audit.require(source is not None and source[2] == "ACCEPT"
+                      and source[3] == row["event_number"]
+                      and source[4] == row["condition_sha256"]
+                      and source[5] == row["operand_sha256"],
+                      "GetRandItem source section or operand does not match pinned itemset census")
+        audit.require(source[7] == 0 or row["operand_shape"] == "UNPARSED",
+                      "malformed GetRandItem source token was silently normalized")
+        row["itemset_candidate_source_verified"] = True
+        row["itemset_source_table_sha256"] = rand_census["source"]["selected_item_table"]["sha256"]
+        row["itemset_source_section_candidate_occurrences"] = source[6]
+        rand_section_keys.add((row["script"], row["ordinal"]))
+    audit.require(len([r for r in rows if r["service"] == "random_item"]) == 76
+                  and len(rand_section_keys) == 51
+                  and sum(rand_sections[k][6] for k in rand_section_keys) == 1000,
+                  "GetRandItem service-group/source-section join changed")
     instances, templates = _pet_instance_template_index()
     for row in rows:
         if row["service"] != "add_pet":
@@ -281,7 +319,7 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, transfer_prefix_overlap=transfer_overlap,
+                services=counts, getranditem_source_join=dict(service_groups=76, source_sections=len(rand_section_keys),\n                    source_candidate_occurrences=rand_source_candidate_occurrences + sum(rand_sections[k][6] for k in rand_section_keys),\n                    source_itemset_table_sha256=rand_census["source"]["selected_item_table"]["sha256"],\n                    itemset_source_verified_groups=sum(r["service"] == "random_item" and r.get("itemset_candidate_source_verified", False) for r in rows)),\n                transfer_prefix_overlap=transfer_overlap,
                 transfer_prefix_unmatched=[dict(script=r["script"], ordinal=r["ordinal"], group=r["group"], event_number=r["event_number"], section=r["section_sha256"]) for r in transfer_unmatched],
                 prior_compiled_stop_overlap=dict(overlap),
                 operand_shapes=dict(Counter(r["operand_shape"] for r in rows)),
