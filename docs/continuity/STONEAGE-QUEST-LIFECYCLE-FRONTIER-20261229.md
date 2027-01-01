@@ -45,3 +45,28 @@ python -m unittest tests.test_stoneage_quest_lifecycle_frontier
 ```
 
 查询不带脚本时返回总数及来源，指定脚本后返回全部对应异常段。下标从零开始，lifecycle_index 指向原索引 entries，catalogue_index 与 equal_condition_indices 指向目录 source_event_blocks，create_indices 指向 source_creation_references。time_indices 和 ticket_index 分别指向 time_windows、ticket_groups 的 collect 返回明细，defect_index 指向 [条件缺陷记录](../../research/recovered/STONEAGE-QUEST-REQUEST-CONDITION-EXCEPTIONS-20261226.json) 的 entries。下一步对照 65 号接取与同号交付，区分已有独立回复与实际连续证据。回退可单独撤销本次查询、测试、触发路径及入口更新，原始记录及存档均未改动。
+
+## 65 号交付失败后，能否补到同一件物品
+
+已有[三次接触记录](../../tools/stoneage_quest_request_poru_handoffs.py)限定了可以连续读的部分。预先带入两件材料后，依次选第 7 段接取、第 3 段交付、第 2 段重访。交付清除第 5、6 格，18553 放入第 5 格，重访未再发物。另从空包接取的分支在材料来源处停在服务调用，两次调用都没有返回记录。第二次试验单独带入首件。不能从这两次试验推导出两件材料已经自然到手。
+
+### 故障与补领的两种对照
+
+创建失败、插入失败都留下空包、进行 64、完成 63 和 65、等级 1、字段 17 为 20。对每次故障，把该后态与独立补领的初态比较，再把对应正常交付的后态与补领后态比较。格号也是背包的一部分。
+
+| 对照 | 入格 | 补领前后与故障、正常目标的差别 |
+| --- | --- | --- |
+| [PORU](../../research/recovered/STONEAGE-QUEST-REQUEST-PORU-20261226.json) 的 65 号 controls.refill | 第 5 格，18553 | 前后五项均一致。开窗时已请求创建和插入，随后应答 |
+| [MESSAGE-CREDITS](../../research/recovered/STONEAGE-QUEST-REQUEST-MESSAGE-CREDITS-20261226.json) 的 entries[27] | 第 5 格，18553 | 两端都少进行 64 和完成 63，仅核背包会误判 |
+
+两份补领观察各自从指定初态开始。PORU 的输入取自生成试验时的 [controls(65)](../../tools/stoneage_quest_request_poru.py)，已有回执校验该组输入的摘要。五项相符并未证明沿用原故障会话，也没有证明原生存档可恢复。既有临时档对不完整写入的拒绝与正常重试保持独立。
+
+### 扩大比对
+
+[比较工具](../../tools/stoneage_quest_request_fault_credits.py)读取[交接试验里的 104 个故障位置](STONEAGE-QUEST-REQUEST-FAULT-OVERLAP-20261227.md)，逐个对照 31 个消息发物主输入和 63、65 号两份独立补领，共 3432 对。使用原始物理格位，保留失败类型、件次、实际选择、转选及队伍标记。不把预置、填包、同脚本或同物品当成同一输入。每对分别统计初态相同、结果相同、两端背包相同、两端背包相同但其余字段有差异、两端五项均相同。各列有交集，不能相加。完整状态、后续回访与真实补领仍需独立证据。
+
+```sh
+python -m tools.stoneage_quest_request_fault_credits
+python -m tools.stoneage_quest_request_fault_credits --route supplied-65
+python -m unittest tests.test_stoneage_quest_request_fault_credits
+```

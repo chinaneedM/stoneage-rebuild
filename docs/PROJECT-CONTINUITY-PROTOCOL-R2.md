@@ -2,7 +2,7 @@
 
 QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池、Windows及61视野已核；九处猜拳、现代售票/普通走廊及2751/2752原30层来源已核；[三支内票与44站位](continuity/STONEAGE-QUEST-JANKEN-ORIGINAL-20261231.md)已核，[44、47与812结算后接触](continuity/STONEAGE-QUEST-EVENT44-47-EVIDENCE-20270101.md)已核，812单独退出与47缺票重领开窗已核，五档回程已核，复入缺2752。特殊入口接触和812复答已核，原生放行待证。末关双格回程和2754持券到站已核，829经810回809。2754兑换中断及三组49个候选物品已核。共用清单已分离，随机发物无返回证据，空位与发奖暂缓。[2603三次交付与4号前置](continuity/STONEAGE-QUEST-RELAY-EVIDENCE-20270101.md)已核，第四件续领、重访清物和交付中断已核。6000至41、42分段已核，时间入口及战斗服务未接通。任务断点已按原址对照22个来源异常段，计时和票务独立观察保留，未补写缺失控制。下一步核对65号接取与同号交付的证据边界。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池、Windows及61视野已核；九处猜拳、现代售票/普通走廊及2751/2752原30层来源已核；[三支内票与44站位](continuity/STONEAGE-QUEST-JANKEN-ORIGINAL-20261231.md)已核，[44、47与812结算后接触](continuity/STONEAGE-QUEST-EVENT44-47-EVIDENCE-20270101.md)已核，812单独退出与47缺票重领开窗已核，五档回程已核，复入缺2752。特殊入口接触和812复答已核，原生放行待证。末关双格回程和2754持券到站已核，829经810回809。2754兑换中断及三组49个候选物品已核。共用清单已分离，随机发物无返回证据，空位与发奖暂缓。[2603三次交付与4号前置](continuity/STONEAGE-QUEST-RELAY-EVIDENCE-20270101.md)已核，第四件续领、重访清物和交付中断已核。6000至41、42分段已核，时间入口及战斗服务未接通。任务断点已按原址对照22个来源异常段，计时和票务独立观察保留，未补写缺失控制。65号预置接交及两类故障已对照，独立补领未接续原会话。下一步从104条故障与发物输入比对中查同物不同状态。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
