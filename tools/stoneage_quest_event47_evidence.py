@@ -9,6 +9,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "research" / "recovered"
 PINS = {
+    "tables": ("STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json",
+                  "25a37aeb134fb180e322e7dc335029b7374452d8"),
+    "links": ("STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-05-GETPET-INSTANCE-TEMPLATE-SPR-R1.json",
+                  "e4496d75236ef1050c4761fab8dcb3a2719da884"),
+    "later": ("STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-07-GETPET-HANDLER-SOURCE-SEMANTICS-R1.json",
+                  "766e58f36ae93965cb26e866ae609aef08cdcecf"),
+    "scripts": ("STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-21-GETPET-QUEST-BRANCHES-R1.json",
+                  "f8614b9e90e548efb6d61e269d725d17ea173a74"),
     "offer": ("STONEAGE-QUEST-REQUEST-OTHER-ACCEPT-20261226.json",
               "b5a2f900028e7fd94cc1ba5aa1839dfca645b68e"),
     "warp": ("STONEAGE-QUEST-STORY-MODULE-02-ORIGINAL-WARPMAN-CONDITION-SOURCE-R1.json",
@@ -39,13 +47,25 @@ def require(ok, why):
         raise ValueError(why)
 
 
+def pinned(filename, blob):
+    raw = (ROOT / filename).read_bytes()
+    header = f"blob {len(raw)}\0".encode()
+    require(hashlib.sha1(header + raw).hexdigest() == blob, f"archive drift: {filename}")
+    return json.loads(raw)
+
+
+def receipt_812():
+    record = pinned("STONEAGE-QUEST-QUIZ-812-CONTACTS-20270101.json",
+                    "db701b9993a36ff6695312e85b8412ba6e178211")
+    require(record["workflow_conclusion"] == "success" and record["checks_passed"] == 5
+            and record["observation"]["verified"], "812 visits not accepted")
+    return record["observation"]
+
+
 def sources():
     result = {}
     for key, (filename, blob) in PINS.items():
-        raw = (ROOT / filename).read_bytes()
-        header = f"blob {len(raw)}\0".encode()
-        require(hashlib.sha1(header + raw).hexdigest() == blob, f"archive drift: {key}")
-        data = json.loads(raw)
+        data = pinned(filename, blob)
         if key in ("local", "world", "gates"):
             require(data["workflow_conclusion"] == "success", "unaccepted observation")
             data = data["observation"]
@@ -142,6 +162,60 @@ def delivery_offer(receipt, carrier):
     return {"declined": True, "single_omission_random_stops": 3, "confirmed": False}
 
 
+def reward_sources(d, roster):
+    """Compare identifiers across both instance tables and their paired templates."""
+    graph, scripts, later = d["links"], d["scripts"], d["later"]
+    tables = d["tables"]["source_rows"]
+    require(d["tables"]["preserved_original_rar"]["sha256"] ==
+            scripts["upstream_private_original_RAR_sha256"] == d["request"]["carrier"]
+            and later["source_derived_crosscheck"]["prior_WORLD05_source_Git_blob_sha"] == PINS["links"][1]
+            and later["critical_boundaries"]["no_mixed25_original_server_GETPET_handler_disassembly_verified"]
+            and not scripts["boundaries"]["GetPet_reward_delivered_in_original_runtime"],
+            "cross-carrier or unqualified execution claim")
+    rows = []
+    for path, number, literal, template, graphic, floors in (
+        ("quiz/equiz_02", 44, 14, 12, 100255, [810,850]),
+        ("quiz/equiz_04", 47, 351, 302, 100372, [812]),
+        ("quiz/equiz_04.BAK", 45, 352, 303, 100373, []),
+    ):
+        script = one(scripts["source_GetPet_scripts_and_event_blocks"], path=path)
+        cmd, = script["commands"]
+        fields = cmd["raw_action_and_gate_fields"]
+        line = one(later["original_GETPET_source_lines"], original_source_path=path)
+        owners = [o for o in graph["CREATE_QUEST_GETPET_rows"] if o["QUEST_script_path"] == path]
+        require(script["is_named_backup"] == (not floors)
+                and sorted(o["CREATE_floor_id"] for o in owners) == floors
+                and all(o["QUEST_script_original_sha256"] == script["source_sha256"] for o in owners)
+                and line["original_file_sha256"] == script["source_sha256"]
+                and line["original_line_1based"] == cmd["getpet_line"]
+                and line["original_line_sha256"] == cmd["getpet_line_sha256"]
+                and line["original_GETPET_integer_literals_in_order"] == cmd["raw_integer_tokens_in_order"] == [literal],
+                "wrong source placement, backup or command")
+        require(one(fields, field="EventNo")["value"] == one(fields, field="EndSetFlg")["value"] == str(number)
+                and one(fields, field="GetPet")["value"] == str(literal)
+                and f"NOWEV={number}" in one(fields, field="EVENT")["value"].split("&"),
+                "event and reward must belong to the same block")
+        primary = one(scripts["original_enemy_instance_to_template_lookups"], getpet_integer=literal)
+        require(primary["template_id_via_enemy_field4"] == template
+                and primary["original_template_graphic_id"] == graphic, "primary lookup mismatch")
+        link = one(graph["GETPET_instance_template_graph"], source_GETPET_literal_numeric=literal)
+        for label, suffix in (("A", ""), ("B", "2")):
+            instance, = [r for r in tables[f"enemy{suffix}.txt"] if r[1] == literal]
+            target, = [r for r in tables[f"enemybase{suffix}.txt"] if r[1] == instance[2]]
+            a, b = link["enemy_instance_" + label], link["template_" + label]
+            require(instance[2:4] == [template,1] and target[1:4] == [template,graphic,1]
+                    and instance[0] == a["source_row_1based"] and target[0] == b["source_row_1based"]
+                    and instance[-1] == a["normalized_fields_sha256"]
+                    and target[-1] == b["normalized_fields_sha256"], "instance/template pairing mismatch")
+        direct, = [r for r in tables["enemybase.txt"] if r[1] == literal]
+        require(direct[2] != graphic, "direct template control is no longer distinct")
+        rows.append(dict(event=number, instance=literal, template=template, graphic=graphic,
+                         direct_template_graphic=direct[2], owner_floors=floors, backup=not floors))
+    require(rows[0]["template"] == roster[0][0], "roster number mismatch")
+    return dict(rows=rows, template_matches_roster_number=True, field53_identity_proved=False,
+                actual_pet_created=False, natural_roster_verified=False)
+
+
 def inspect(d):
     msg = blocks(d)
     req, credit, gates = d["request"], d["credit"], d["gates"]
@@ -200,6 +274,7 @@ def inspect(d):
                                       "slots": [5,19], "full_bag_changed": False},
         "held_gate_floors": sorted(g["position"][0] for g in special),
         "gate_alternatives": [2753,2759], "quiz_entry": 2753, "quiz_success_item": 2759,
+        "reward_sources": reward_sources(d, row["roster"]),
         "delivery_offer": delivery_offer(d["offer"], req["carrier"]),
         "exit_declaration": exit_record,
         "quiz_miss_debited": True, "quiz_auto_transfer": False,

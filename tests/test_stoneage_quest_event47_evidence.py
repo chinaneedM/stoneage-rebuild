@@ -25,6 +25,50 @@ class EventEvidence(unittest.TestCase):
         self.assertFalse(report["exit_declaration"]["executed"])
         self.assertFalse(report["natural_route_verified"])
 
+    def test_post_quiz_visits_preserve_the_two_distinct_results(self):
+        record = evidence.receipt_812()
+        rows = record["rows"]
+        passed = evidence.one(rows, mode="threshold_met")
+        missed = evidence.one(rows, mode="threshold_missed")
+        self.assertEqual(passed["inventory"], [[5,2759],[12,2752]])
+        self.assertEqual(missed["inventory"], [[12,2752]])
+        self.assertEqual(passed["legs"], missed["legs"])
+        self.assertEqual([r["commands"] for r in passed["legs"]], [10, 3])
+        self.assertEqual([r["stand"] for r in passed["legs"]], [[812,31,24], [812,29,27]])
+        self.assertEqual(record["approach_readbacks"], 4)
+        self.assertFalse(record["event_triggered"])
+        self.assertFalse(record["gate_executed"])
+
+    def test_both_lookup_paths_and_backup(self):
+        report = evidence.inspect(self.d)["reward_sources"]
+        rows = report["rows"]
+        self.assertEqual([(r["event"], r["instance"], r["template"], r["graphic"]) for r in rows],
+                         [(44,14,12,100255), (47,351,302,100372), (45,352,303,100373)])
+        self.assertEqual([r["direct_template_graphic"] for r in rows], [100257,100040,100040])
+        self.assertFalse(report["field53_identity_proved"])
+        self.assertFalse(report["actual_pet_created"])
+
+    def test_same_number_in_template_table_is_a_different_record(self):
+        tables = self.edit("tables")["source_rows"]
+        row, = [r for r in tables["enemy2.txt"] if r[1] == 14]
+        row[2] = 14
+        with self.assertRaisesRegex(ValueError, "instance/template"):
+            evidence.inspect(self.d)
+
+    def test_backup_is_a_different_event(self):
+        scripts = self.edit("scripts")["source_GetPet_scripts_and_event_blocks"]
+        fields = evidence.one(scripts, path="quiz/equiz_04.BAK")["commands"][0]["raw_action_and_gate_fields"]
+        evidence.one(fields, field="EndSetFlg")["value"] = "47"
+        with self.assertRaisesRegex(ValueError, "same block"):
+            evidence.inspect(self.d)
+
+    def test_no_backup_owner_in_active_pair(self):
+        links = self.edit("links")["CREATE_QUEST_GETPET_rows"]
+        record = evidence.one(links, QUEST_script_path="quiz/equiz_04")
+        links.append(dict(record, QUEST_script_path="quiz/equiz_04.BAK"))
+        with self.assertRaisesRegex(ValueError, "source placement"):
+            evidence.inspect(self.d)
+
     def test_wrong_reward_from_alternate_script(self):
         controls = self.edit("legacy")["exact_original_ascii_control_fragments"]
         evidence.one(controls, path="quiz/equiz_04", ordinal=1)["GetPet"] = "352"
