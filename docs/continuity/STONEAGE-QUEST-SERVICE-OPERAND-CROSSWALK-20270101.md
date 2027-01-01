@@ -394,3 +394,20 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 本轮接入 `STONEAGE-INTEGRATION64-HOUGYOKU-SIX-ITEMS-ORIGINAL-SOURCE-R1.json`（Git blob `e30d42ef610f76b427777318bdc41261e663f7a7`），按原 NPC ZIP SHA、脚本 SHA、TYPE 物理行、EventNo、EVENT 条件摘要和每条操作字段物理行 SHA 回连原段。该段为 ACCEPT / EventNo 45；NpcWarp 原字段在第14行，行 SHA `36deac718930bbdd9d1a82ada81999ff4ea5317906e134838af46d0cf400446f`。其四个数值三元组仅保留为原始 NPC Warp 参数候选，不解释为玩家传送点或已执行目的地。
 
 补充与原始声明清点的正编号段一致：脚本 `extra/event/hougyoku`，段序0，原文件 SHA `fbc23c845a63a4fd126f5f0b8aefd85802210950db5818d2f56ab4588aa22888`，条件 SHA `a49ef21363f1bc8d22bd3dfdf63120c20fca59f87cc1ae44d1be8ea0eabb240c`。本补充只解决来源参数索引，不证明服务返回、NPC移动、玩家移动、地图到达或任务标记变化；Hougyoku 原研究中部署与实际执行限制继续有效。
+
+
+### 2027-01-02｜全量 CI 暴露的剩余原始段缺口
+
+本轮在修正 Hougyoku 收据顶层字段名后，QUEST 专项 CI 实际运行 62 秒并失败。失败不是 241 组总数变化，而是来源索引尚未覆盖的详细段：诊断列出 **77 个原始 TYPE 段，分布在 32 个脚本文件**，对应 100 个服务目标组（同一段可能有多个条件组）。不得将此前 O70 的 23 个 DelPet 分支或 Hougyoku Event45 的单段补充误认为已覆盖全部缺口。
+
+缺口按原始脚本家族归类：
+- Marju：11 段，主要为 GetRandItem；
+- Giiru：50 段，包含 ev28 发宠、nev1_5 随机发物及 sink01/sink044 系列/sink055 系列/sink06；
+- Jaruga：2 段；
+- Poru：5 段；
+- Quiz：5 段；
+- Sainasu：4 段。
+
+本轮重新读取私人 NPC ZIP（995,176 B，SHA-256 `c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f`），2,205 个成员 CRC 全通过；对上述 32 个脚本已在隔离环境解析出 77 段的 TYPE/EventNo/EVENT、对应服务操作字段和物理行位置。仅提取数字操作字段，不输出对白或私有文本。原件解析结果尚未发布为机器收据，尚未接入交叉索引；当前 CI 因此仍为失败状态，不能宣称 241 组已通过。
+
+下一步必须将该 77 段派生结果做成可复核的数值收据，按原脚本 SHA、段序、TYPE/EventNo 行、条件 SHA、规范化段 SHA 和目标操作字段逐一对照冻结目录，再补入 100 个服务组；任何字段或哈希不一致都保留 OPEN，不放宽覆盖门禁。当前失败运行：`53167823598`；失败 job：`164642795491`。
