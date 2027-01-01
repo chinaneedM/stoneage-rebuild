@@ -5,6 +5,7 @@ import argparse
 from tools import stoneage_quest_accept_evidence as delivery
 from tools import stoneage_quest_issue_evidence as issue
 from tools import stoneage_quest_lifecycle_frontier as archive
+from tools import stoneage_quest_ordinary_evidence as ordinary
 from tools.stoneage_quest_exchange_audit import require
 from tools.stoneage_quest_request_probe import digest
 from tools.stoneage_quest_request_relay import serialize
@@ -52,6 +53,23 @@ def _accept_index(groups, observations, extra):
     return bound
 
 
+def _ordinary_index(groups, extra):
+    links = {}
+    table = {_key(r): (i, r) for i, r in enumerate(groups) if r["source"] == "ordinary"}
+    for observation in extra["entries"]:
+        key = _key(observation)
+        require(key in table and key not in links, "duplicate or foreign ordinary condition")
+        offset, old = table[key]
+        anchor = old["references"][0]
+        require(old["section"] == observation["section"] and old["result"] == observation["earlier"]
+                and anchor["source"] == "minus" and anchor["index"] == observation["index"],
+                "different ordinary scan owner")
+        links[key] = dict(offset=offset, trace=digest(old), status=observation["status"],
+                          scan=observation["index"], evidence=digest(observation))
+    require(len(links) == 124, "missing ordinary input")
+    return links
+
+
 def report():
     base = archive.report()
     before = base["sha256"]
@@ -60,6 +78,8 @@ def report():
     groups = archive.accepts.report()
     require(groups["sha256"] == base["sources"]["accept_group_outcomes"], "different ACCEPT baseline")
     updates = _accept_index(groups["entries"], delivery.outcomes.report()["entries"], acc)
+    extra = ordinary.report()
+    scans = _ordinary_index(groups["entries"], extra)
     answers = {_key(r): r for r in req["entries"]}
     require(len(answers) == 21, "duplicate REQUEST answer")
     entries = []
@@ -81,6 +101,12 @@ def report():
                 require(anchor["offset"] == addition["offset"] and anchor["trace"] == addition["trace"],
                         "different group anchor")
                 view.update(status=addition["status"], inputs=addition["links"])
+            if role == "ACCEPT" and k in scans:
+                mark = scans.pop(k)
+                anchor, = group["observations"]
+                require(not view["inputs"] and anchor["offset"] == mark["offset"] and anchor["trace"] == mark["trace"],
+                        "different unnumbered group")
+                view.update(status=mark["status"], ordinary_scan=mark["scan"], evidence=mark["evidence"])
             if role == "REQUEST" and k in answers:
                 result = answers.pop(k)
                 require(old == "different_input_only" and result["status"] == "positive_take"
@@ -92,10 +118,11 @@ def report():
             require(result["lifecycle_index"] == index, "different joint anchor")
             item["joint"] = dict(index=result["index"], status=result["status"], trace=digest(result))
         entries.append(item)
-    require(not updates and not answers and len(entries) == 575 and
+    require(not scans and not updates and not answers and len(entries) == 575 and
             digest([base[k] for k in ("entries", "source_only", "runtime")]) == before, "altered source set")
     return dict(schema="stoneage.quest.current-coverage.r1", entries=entries, sha256=digest(entries),
-                summary=summary(entries), sources=dict(frontier=before, request=req["sha256"], accept=acc["sha256"]),
+                summary=summary(entries), sources=dict(frontier=before, request=req["sha256"], accept=acc["sha256"],
+                                                      ordinary=extra["sha256"]),
                 limits=dict(all_inputs=False, player_progress=False, live_route=False, service_return=False))
 
 
