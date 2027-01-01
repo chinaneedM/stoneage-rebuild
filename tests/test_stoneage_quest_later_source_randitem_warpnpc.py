@@ -42,7 +42,7 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = ROOT / "research/recovered/STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "ec1c91b5db078eaa06e1935946c2ac2791aaa16c")
+        self.assertEqual(audit.git_blob(raw), "3be7a02b22e5b9b970523858f6264fb154c0f730")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["selected_item_table"]["sha256"],
                          "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688")
@@ -66,6 +66,10 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         self.assertEqual(len({(x[0], x[1]) for x in source_sections}), 55)
         self.assertEqual(sum(x[6] for x in source_sections), 1040)
         self.assertEqual(sum(x[7] for x in source_sections), 1)
+        import hashlib
+        self.assertEqual(hashlib.sha256(json.dumps(source_sections, ensure_ascii=False,
+                         sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                         census["source_sections_sha256"])
         self.assertEqual(receipt["malformed_or_incomplete_source_token"]["script"],
                          "npc/quiz/equiz_03")
         self.assertFalse(receipt["relation_to_service_stops"]["random_candidate_selected"])
