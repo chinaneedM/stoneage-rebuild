@@ -632,6 +632,15 @@ def _station_check(app, facade, pack, workspace, npc):
             and not any(voucher[k] for k in ("voucher_debited","reward_granted","random_service_called",
                 "player_save_modified","private_text_exported","production_handler_enabled","natural_route_verified")),
             "carried voucher coverage incomplete")
+    require(lanes==special_evidence.lane_receipt(), "different terminal lane observations")
+    from tools import stoneage_quest_quiz_voucher_prefix
+    prefix=stoneage_quest_quiz_voucher_prefix.verify(
+        app,facade,pack,workspace,Path(npc).resolve().parent.parent,voucher)
+    print(json.dumps({"quiz_voucher_prefix":prefix},sort_keys=True),flush=True)
+    require(prefix["verified"] and prefix["reference_trials"]==3 and prefix["interrupted_trials"]==6
+            and not any(prefix[k] for k in ("reward_service_executed","voucher_committed","reward_granted",
+                "natural_route_verified","player_save_modified","private_text_exported","production_handler_enabled")),
+            "carried voucher interrupted prefix incomplete")
     from tools import stoneage_quest_seventeen_predicate
     material = stoneage_quest_seventeen_predicate.private_check(Path(npc).resolve().parent.parent)
     print(json.dumps({"seventeen_material_predicate":material}, sort_keys=True), flush=True)
