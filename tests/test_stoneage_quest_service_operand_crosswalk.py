@@ -172,8 +172,9 @@ class ServiceOperandCrosswalk(unittest.TestCase):
 
     def test_npcwarp_70_groups_join_existing_69_transfer_prefix_trials_without_destination(self):
         r = self.report
-        self.assertEqual(r["transfer_prefix_overlap"] + len(r["transfer_prefix_unmatched"]), 70)
-        self.assertLessEqual(r["transfer_prefix_overlap"], 69)
+        self.assertEqual(r["transfer_prefix_overlap"], 69)
+        self.assertEqual(len(r["transfer_prefix_unmatched"]), 1)
+        self.assertGreaterEqual(r["transfer_prefix_unmatched"][0]["event_number"], 0)
         self.assertEqual(len({(x["script"], x["ordinal"], x["group"])
                               for x in r["transfer_prefix_unmatched"]}),
                          len(r["transfer_prefix_unmatched"]))
