@@ -170,6 +170,21 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
                 self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
 
+    def test_npcwarp_70_groups_join_existing_69_transfer_prefix_trials_without_destination(self):
+        r = self.report
+        self.assertEqual(r["transfer_prefix_overlap"] + len(r["transfer_prefix_unmatched"]), 70)
+        self.assertLessEqual(r["transfer_prefix_overlap"], 69)
+        self.assertEqual(len({(x["script"], x["ordinal"], x["group"])
+                              for x in r["transfer_prefix_unmatched"]}),
+                         len(r["transfer_prefix_unmatched"]))
+        joined = [x for x in r["rows"] if x["service"] == "transfer" and x["transfer_prefix"]]
+        self.assertEqual(len(joined), r["transfer_prefix_overlap"])
+        for row in joined:
+            self.assertEqual(row["transfer_prefix"]["stop"], "_NPC_EventWarpNpc")
+            self.assertEqual(set(row["transfer_prefix"]["result_tags"]), {"ordinary", "factory", "insert"})
+            self.assertFalse(row["player_destination_verified"])
+            self.assertFalse(row["npc_position_effect_verified"])
+
     def test_npcwarp_coordinate_inventory_is_not_a_player_portal_graph(self):
         rows = [x for x in self.report["rows"] if x["service"] == "transfer"]
         self.assertEqual(len(rows), 70)
