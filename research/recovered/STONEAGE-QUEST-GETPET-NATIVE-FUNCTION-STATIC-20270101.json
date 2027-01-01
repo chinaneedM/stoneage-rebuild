@@ -109,17 +109,33 @@
   "callers": [
     {
       "callsite": "0x4adb56",
-      "caller_window_start": "0x4adb39",
-      "caller_window_end_exclusive": "0x4adb63",
-      "caller_window_bytes": 42,
-      "caller_window_sha256": "a860ca8a107e2ca150c5e09cbf139ed383260c269cb1130860457433644f4ff6"
+      "containing_symbol": "_NPC_EventAdd",
+      "args": {
+        "meindex": "caller arg1",
+        "talker": "caller arg2",
+        "candidate_buffer": "caller local buffer",
+        "mode": 0
+      },
+      "on_return_true": "0x4ad3d9",
+      "on_return_false": "0x4adb63 then 0x4ad259",
+      "window_start": "0x4adb39",
+      "window_end_exclusive": "0x4adb63",
+      "window_sha256": "a860ca8a107e2ca150c5e09cbf139ed383260c269cb1130860457433644f4ff6"
     },
     {
       "callsite": "0x4b0d90",
-      "caller_window_start": "0x4b0d70",
-      "caller_window_end_exclusive": "0x4b0d9d",
-      "caller_window_bytes": 45,
-      "caller_window_sha256": "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354"
+      "containing_symbol": "_NPC_AcceptDel",
+      "args": {
+        "meindex": "caller arg1",
+        "talker": "caller arg2",
+        "candidate_buffer": "caller local buffer",
+        "mode": 1
+      },
+      "on_return_true": "0x4b0d9d",
+      "on_return_false": "0x4b1587",
+      "window_start": "0x4b0d70",
+      "window_end_exclusive": "0x4b0d9d",
+      "window_sha256": "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354"
     }
   ],
   "embedded_strings": [
@@ -176,7 +192,8 @@
     "pet_award_verified": false,
     "task_completion_verified": false,
     "official_early_deployment_proven": false,
-    "random_probability_measured": false
+    "random_probability_measured": false,
+    "caller_continuations_executed": false
   },
   "delimiter_helper": {
     "start_va": "0x407090",
