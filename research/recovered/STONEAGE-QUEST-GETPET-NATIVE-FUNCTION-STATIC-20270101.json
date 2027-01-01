@@ -140,14 +140,22 @@
         },
         {
           "address": "0x4ad3fe",
-          "fact": "next parser call receives rdata literal at 0x59e041"
+          "fact": "field lookup parser call"
         },
         {
           "address": "0x59e041",
           "literal": "DelItem"
+        },
+        {
+          "address": "0x4ad6a6",
+          "fact": "later field lookup parser setup"
+        },
+        {
+          "address": "0x59e056",
+          "literal": "GetRandItem"
         }
       ],
-      "ordering_conclusion": "On the _NPC_EventAdd mode=0 path, the compiled control flow continues from successful EventAddPet into a subsequent DelItem field lookup. This establishes call ordering only; it does not prove DelItem succeeds or that any inventory mutation follows."
+      "ordering_conclusion": "On the _NPC_EventAdd mode=0 path, a nonzero EventAddPet return continues into DelItem field lookup, and later into GetRandItem field lookup. This establishes static parsing/control-flow order only; it does not prove either subsequent operation returns success or mutates player inventory."
     },
     {
       "callsite": "0x4b0d90",
@@ -223,7 +231,8 @@
     "official_early_deployment_proven": false,
     "random_probability_measured": false,
     "caller_continuations_executed": false,
-    "post_service_delitem_execution_observed": false
+    "post_service_delitem_execution_observed": false,
+    "post_service_randitem_execution_observed": false
   },
   "delimiter_helper": {
     "start_va": "0x407090",
