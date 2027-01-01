@@ -6,6 +6,8 @@ its return, player state, inventory state, or task completion.
 from collections import Counter
 from hashlib import sha256
 import re
+import base64
+import lzma
 
 from tools import stoneage_quest_delivery_service_evidence as delivery
 from tools import stoneage_quest_exchange_audit as audit
@@ -264,6 +266,79 @@ def _hougyoku_warp_detail(blocks, scripts, existing):
                                report_git_blob=expected_blob)
 
 
+
+def _original_source_replay_details(blocks, scripts, existing):
+    """Join 77 independently replayed private source sections to the frozen catalogue."""
+    path = audit.ROOT / audit.REC / "STONEAGE-QUEST-SERVICE-OPERAND-ORIGINAL-SOURCE-REPLAY-20270102-R1.lzma.b64"
+    raw = path.read_bytes()
+    expected_blob = "7bae275df3aaadd800e56f27e3abc755b007a220"
+    audit.require(audit.git_blob(raw) == expected_blob,
+                  "original service source replay receipt changed")
+    doc = __import__("json").loads(lzma.decompress(base64.b64decode(raw, validate=True)))
+    audit.require(doc["v"] == 1
+                  and doc["a"] == [995176,
+                      "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f", 2205]
+                  and len(doc["f"]) == 32 and len(doc["s"]) == 77,
+                  "original service source replay scope changed")
+    file_paths = {}
+    for row in doc["f"]:
+        audit.require(len(row) == 2 and row[0] in scripts
+                      and row[0] not in file_paths and row[1] == scripts[row[0]],
+                      "original service source file identity mismatch")
+        file_paths[row[0]] = row[1]
+    command_names = {"R": "GetRandItem", "P": "GetPet", "D": "DelPet", "W": "NpcWarp"}
+    supplemental, seen, overlap = {}, set(), 0
+    for row in doc["s"]:
+        audit.require(len(row) == 5, "malformed original source replay section")
+        file_index, ordinal, condition, section_sha, raw_commands = row
+        audit.require(type(file_index) is int and 0 <= file_index < len(doc["f"]),
+                      "original source replay file index")
+        script = doc["f"][file_index][0]
+        key = (script, ordinal)
+        audit.require(key not in seen and key in blocks, "missing or duplicate replay section")
+        seen.add(key)
+        block = blocks[key]
+        audit.require(block["raw_type"] == "ACCEPT" and block["source_End_found"]
+                      and block["source_file_sha"] == scripts[script]
+                      and block["source_section_decoded_cp950_normalized_UTF8_sha256"] == section_sha
+                      and _sha(condition) == block["condition_expression_decoded_cp950_UTF8_sha256"],
+                      "original replay section does not match frozen source catalogue")
+        commands, source_lines = [], {}
+        counts = Counter()
+        for command in raw_commands:
+            audit.require(len(command) == 4 and command[0] in command_names,
+                          "unqualified original replay operation")
+            name, line, operand, line_sha = command_names[command[0]], command[1], command[2], command[3]
+            audit.require(type(line) is int and line > block["source_type_line"]
+                          and type(operand) is str and operand
+                          and re.fullmatch(r"[0-9a-f]{64}", line_sha),
+                          "malformed original replay operand row")
+            commands.append(dict(name=name, raw_operand=operand))
+            source_lines[name] = dict(line=line, sha256=line_sha)
+            counts[name] += 1
+        audit.require(commands and all(block["source_operations"].get(name) == count
+                                       for name, count in counts.items()),
+                      "original replay operation cardinality mismatch")
+        event = dict(type="ACCEPT", event_number=block["event_number"],
+                     section_sha256=section_sha, commands=commands,
+                     operand_source_lines=source_lines,
+                     detail_source_label="ORIGINAL-SOURCE-REPLAY-R1")
+        detail = ("11", event, condition, doc)
+        if key in existing:
+            prior_q, prior_event, prior_condition, _ = existing[key]
+            audit.require(prior_condition == condition
+                          and all(_action_operands(prior_q, prior_event, name)
+                                  == _action_operands("11", event, name)
+                                  for name in counts),
+                          "original replay conflicts with an existing detail")
+            overlap += 1
+        else:
+            supplemental[key] = detail
+    audit.require(len(seen) == 77, "original replay section denominator changed")
+    return supplemental, dict(source_sections=len(seen), added=len(supplemental),
+                               independently_overlapped=overlap,
+                               report_git_blob=expected_blob)
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
@@ -274,12 +349,17 @@ def report():
     details.update(supplemental)
     hougyoku, hougyoku_coverage = _hougyoku_warp_detail(blocks, scripts, details)
     details.update(hougyoku)
+    original_replay, replay_coverage = _original_source_replay_details(blocks, scripts, details)
+    details.update(original_replay)
     coverage = dict(coverage, o70_delpet_source_sections=o70_coverage["source_sections"],
                    o70_delpet_details_added=o70_coverage["added"],
                    o70_delpet_details_overlapped=o70_coverage["independently_overlapped"],
                    hougyoku_warp_source_sections=hougyoku_coverage["source_sections"],
                    hougyoku_warp_details_added=hougyoku_coverage["added"],
-                   hougyoku_warp_details_overlapped=hougyoku_coverage["independently_overlapped"])
+                   hougyoku_warp_details_overlapped=hougyoku_coverage["independently_overlapped"],
+                   original_replay_source_sections=replay_coverage["source_sections"],
+                   original_replay_details_added=replay_coverage["added"],
+                   original_replay_details_overlapped=replay_coverage["independently_overlapped"])
     evidence = delivery.report()
     missing_details = [
         (stop["script"], stop["ordinal"], stop["group"], stop["service"])
