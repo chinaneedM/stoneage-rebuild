@@ -192,6 +192,12 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(receipt["callers"][1]["callsite"], "0x4b0d90")
         self.assertEqual(receipt["callers"][1]["caller_window_sha256"],
                          "26b8d7274fa97b39f715760f8bad1aa1cfee57aea329452f7b485da80ab47354")
+        self.assertEqual((receipt["callers"][0]["mode_argument"], receipt["callers"][0]["event_flag_path"]),
+                         (0, "entered"))
+        self.assertEqual((receipt["callers"][1]["mode_argument"], receipt["callers"][1]["event_flag_path"]),
+                         (1, "skipped"))
+        self.assertEqual(receipt["function"]["fourth_argument_control"]["zero_branch_target"], "0x4abf95")
+        self.assertEqual(receipt["function"]["fourth_argument_control"]["nonzero_branch_target"], "0x4abf77")
         self.assertEqual(receipt["callers"][0]["args"]["mode"], 0)
         self.assertEqual(receipt["callers"][0]["on_return_true"], "0x4ad3d9")
         self.assertEqual(receipt["callers"][0]["on_return_false"], "0x4adb63 then 0x4ad259")
