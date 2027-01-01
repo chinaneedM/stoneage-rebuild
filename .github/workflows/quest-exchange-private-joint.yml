@@ -125,6 +125,17 @@ jobs:
           run-id: 51743747466
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-complete-derived
+      - name: Check price and roster inputs against the recorded first windows
+        run: |
+          set -euo pipefail
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          test -n "$N"
+          python -m unittest tests.test_stoneage_quest_station_remaining_inputs
+          quoted_rc=0
+          roster_rc=0
+          python -m tools.stoneage_quest_station_quoted_fees --root "$(dirname "$(dirname "$N")")" || quoted_rc=$?
+          python -m tools.stoneage_quest_station_roster_inputs --root "$(dirname "$(dirname "$N")")" || roster_rc=$?
+          test "$quoted_rc" -eq 0 && test "$roster_rc" -eq 0 || exit 1
       - name: Check numeric corridor and REQUEST observations
         run: |
           set -euo pipefail
