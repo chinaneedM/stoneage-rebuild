@@ -281,6 +281,13 @@ def report():
                    hougyoku_warp_details_added=hougyoku_coverage["added"],
                    hougyoku_warp_details_overlapped=hougyoku_coverage["independently_overlapped"])
     evidence = delivery.report()
+    missing_details = [
+        (stop["script"], stop["ordinal"], stop["group"], stop["service"])
+        for stop in evidence["entries"]
+        if (stop["script"], stop["ordinal"]) not in details
+    ]
+    audit.require(not missing_details,
+                  "missing exact source sections for service groups: " + repr(missing_details))
     rows = []
     seen = set()
     for stop in evidence["entries"]:
