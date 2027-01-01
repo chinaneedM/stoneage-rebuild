@@ -383,7 +383,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(summary["source_candidate_ids_sha256"],
                          "68886d6878d5f241ddef9ba9b74440775cd390a40a8f0f00305d69ac359ed19e")
         self.assertEqual(summary["source_sections_sha256"],
-                         "e6ca219daefaf7f834d7d754a36a12fb5b23567da40b9affbfeb209b510134cf")
+                         "b4f520c75710381895bbb93dc0e0f2d5aa95428938362728c2f10eed833a11c3")
         rows = [x for x in self.report["rows"] if x["service"] == "random_item"]
         self.assertEqual(len(rows), 76)
         self.assertTrue(all(x["itemset_candidate_source_verified"] for x in rows))
