@@ -374,3 +374,14 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 前三段（`oev_ed1#0`、`oev_edb#0`、`oev_edc#0`）各自有独立的 `NomalWindowMsg → ItemFullMsg → PetFullMsg → DelItem → GetRandItem → GetPet` 字段行。第四段 `sainasu/event/oev_edd#1` 不同：独立字段顺序为 `NomalWindowMsg → ItemFullMsg → DelItem → GetRandItem → GetPet`；字面 `PetFullMsg:` 出现在第24物理行的 `ItemFullMsg` 同一行内，不是独立字段行。该行仅公开 159 字节长度及 SHA-256 `f5e662d1b7247bbbd7111b17c730f3cbe98d279773158319d66e24b2c6a13e54`，不公开原文。
 
 因此不能把第四段的宠物满提示当作独立的 `PetFullMsg` 字段或独立失败分支；也不能据字段字面断言运行时会解析该内嵌文本。四段仍各自止于 `_NPC_EventAddPet`，没有服务返回、玩家写入或任务完成证据。字段行身份和内嵌异常已加入机器收据及回归测试。
+
+
+### O70 四村委托的 23 个 DelPet 字段补充
+
+241 组停点交叉时，发现旧 QUEST08–31 详细事件报告没有覆盖 `extra/event/M_1000#0`；冻结原目录仍有该段的准确脚本 SHA、段序、条件摘要和 `DelPet` 操作声明。不能因此把它当作缺失或删除的任务段。
+
+本轮接入既有 O70 原始来源报告 `STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-27-PET-HANDOVER-QUEST-BRANCHES-R1.json`（Git blob `0a058e859d08c2a3ee72933193e2983cdf7fec4e`），按原脚本 SHA、TYPE 物理行、条件字面及 DelPet 物理行 SHA，回连四村 `M_1000/M_2000/M_3000/M_4000` 的 23 个 DelPet 分支。只有在原详细报告未覆盖时才补入；若已有报告覆盖，则逐字比较条件与 DelPet 操作数字面，不覆盖旧证据。
+
+其中 `M_1000#0` 的原条件摘要为 `3ac0df01b7e4227546ac087dcc9b51a76b3dcd0f2829afde21091f87320ca10c`，原 DelPet 字段行 SHA 为 `c9331f9bf7b869513913bc576e85464e534a8af81d5e19986777f46c910a8c1b`。它的条件与扣宠字段均保留两个 PET 选择项及原数量，不推断宠物是否实际删除、服务是否返回或玩家存档是否变化。
+
+该补充只解决原来源详细字段缺口，不提升后续源码语义或运行结果；O70 原报告的版本、部署与执行限制继续有效。
