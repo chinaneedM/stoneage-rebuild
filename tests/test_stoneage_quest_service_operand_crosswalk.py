@@ -170,6 +170,21 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                 self.assertEqual(len(row["warp_candidate_points"]), row["operand_count"])
                 self.assertTrue(all(len(point) == 3 for group in row["warp_candidate_points"] for point in group))
 
+    def test_npcwarp_coordinate_inventory_is_not_a_player_portal_graph(self):
+        rows = [x for x in self.report["rows"] if x["service"] == "transfer"]
+        self.assertEqual(len(rows), 70)
+        points = [p for row in rows for group in (row["warp_candidate_points"] or []) for p in group]
+        self.assertEqual(len(points), self.report["operand_inventory"]["transfer"]["point_occurrences"])
+        self.assertTrue(all(len(p) == 3 and all(type(v) is int and v >= 0 for v in p)
+                            for p in points))
+        floors = sorted({p[0] for p in points})
+        self.assertEqual(floors, self.report["operand_inventory"]["transfer"]["unique_floor_ids"])
+        self.assertGreaterEqual(len(floors), 1)
+        for row in rows:
+            self.assertFalse(row["player_destination_verified"])
+            self.assertFalse(row["npc_position_effect_verified"])
+            self.assertFalse(row["task_completion"])
+
     def test_original_gmsv_getpet_function_window_is_pinned_to_verified_pe_sections(self):
         from pathlib import Path
         import json
