@@ -273,3 +273,26 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 1. 先将4个 MESSAGE 停点逐一与原编译调用者上下文绑定；若无法从现有文件段与事件分派链唯一绑定，明确保持 OPEN，不猜测。
 2. 继续对照同一 GMSV 的 _NPC_RandItemGet 与 _NPC_EventWarpNpc 原编译函数，先恢复符号/函数边界，再按同样标准做参数、调用点、返回路径静态审计；不以后代源码代替原编译证据。
 3. 只有重新取得完整 CRC/SHA 合格 GMSV 和隔离 x86 回放环境后，才设计受控测试；任何动态实验只使用一次性合成状态，不接触真实玩家存档。
+
+
+## 后续公开源码对 RandItem 与 NpcWarp 的语义对照（非原编译证明）
+
+固定对照源码：gavinlinasd/StoneAge，commit 1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56，gmsv/src/npc/npc_exchangeman.c。对应函数为 NPC_EventWarpNpc（L228–279）与 NPC_RandItemGet（L2890–2949）。本节仅描述该后续源码快照，不声称它与本项目保存的 mixed25 GMSV 是同一构建。
+
+### NPC_RandItemGet
+
+后续源码以 GetRandItem 候选数 rand_j 为参数：N=0 返回失败；否则计算 rand()%N，结果为0时改为N，再按一基索引读取候选 ID。随后创建道具、尝试加入玩家背包；加入失败时销毁刚创建的道具并返回失败，成功后记录日志、通知客户端并返回成功。
+
+这与 GetPet 的逗号候选分支不同：GetPet 的一基随机索引实际排除了首项；RandItem 的后续源码分支把0映射为N，候选索引覆盖1..N。不能把 GetPet 的首项排除错误泛化到 GetRandItem。rand()%N 仍可能存在取模偏差，源码本身没有证明严格概率均匀。后续源码的“加入失败后销毁临时道具”也不能当作原 mixed25 已验证回滚。
+
+### NPC_EventWarpNpc
+
+后续源码先读取 NPC 自身的 CHAR_WORK_EVENTWARP 计数器，再按 floor.x.y 解析候选点。它从计数器指定的候选项开始，遇到第一个可解析点后，把递增后的计数器写回 **meindex**，并调用 CHAR_warpToSpecificPoint(meindex,floor,x,y)。
+
+因此在这份源码中，NpcWarp 的移动对象是 **NPC（meindex）**，不是玩家 talker；候选点按计数器顺序轮转，不是随机抽取。此前将70组归类为泛称“传送服务”过于宽泛，现将其研究解释收敛为“NPC位置变更候选”，但仍保留版本限定：必须由原 mixed25 编译函数或原运行后态确认后，才能把此语义应用到70组任务。
+
+### 当前下一步
+
+1. 为70组 NpcWarp 参数建立 floor、x、y 的字面值清单和地图 DAT 来源核对；只证明坐标对应地图格，不推断 NPC 实际移动。
+2. 继续寻找原 GMSV 的 RandItem 与 EventWarpNpc 函数边界/COFF 符号锚点；没有完整原程序或可用符号表时不伪造地址。
+3. 将四个 MESSAGE GetPet 停点的 mode/caller 绑定继续保留为 OPEN，不以这份后续源码补齐原编译调用关系。
