@@ -159,8 +159,8 @@ def report():
             operand_shape = "FLOOR_X_Y_LIST" if warp_points is not None else "UNPARSED"
         elif stop["service"] in ("random_item", "add_pet"):
             operand_shape = ("UNPARSED" if comma_ids is None else
-                             "NUMERIC_ID_SINGLE" if len(operands) == 1 and len(comma_ids) == 1
-                             and len(comma_ids[0]) == 1 and "," not in operands[0]
+                             "NUMERIC_ID_SINGLE" if all(len(values) == 1 and "," not in value
+                                                         for value, values in zip(operands, comma_ids, strict=True))
                              else "COMMA_NUMERIC_ID_LIST")
         else:
             operand_shape = "PET_CONDITION_OPERAND"
