@@ -56,7 +56,7 @@ def _warp_points(operands):
     for value in operands:
         points = []
         for token in value.split(","):
-            match = re.fullmatch(r"([0-9]+)\\.([0-9]+)\\.([0-9]+)", token)
+            match = re.fullmatch(r"([0-9]+)\.([0-9]+)\.([0-9]+)", token)
             if not match:
                 return None
             points.append([int(match[1]), int(match[2]), int(match[3])])
