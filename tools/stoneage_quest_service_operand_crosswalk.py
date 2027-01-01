@@ -257,7 +257,7 @@ def report():
             if prior_transfer is not None:
                 audit.require(prior_transfer["section"] == row["section_sha256"]
                               and prior_transfer["stop"] == transfers.inputs.SERVICE
-                              and prior_transfer["destination"] is None if "destination" in prior_transfer else True,
+                              and prior_transfer["results"].keys() == {"ordinary", "factory", "insert"},
                               "transfer-prefix section or stop mismatch")
                 transfer_overlap += 1
         else:
