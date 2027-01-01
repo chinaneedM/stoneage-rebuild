@@ -107,18 +107,25 @@ class QuestLifecycleFrontier(unittest.TestCase):
 
     def test_exception_join_rejects_loss_repair_and_cross_binding(self):
         rows = self.view["entries"]
-        index = {exceptions._key(r): r for r in rows}
+        # Reconstruct the pre-join projection, excluding lifecycle-only fields.
+        added = {"lifecycle_index", "number", "holds", "group_states"}
+        index = {exceptions._key(r): {k: v for k, v in r.items() if k not in added} for r in rows}
         originals = [self.doc["entries"][r["lifecycle_index"]] for r in rows]
         missing = next(r for r in originals if r["number"] is None)
         ticket = next(r for r in originals if r["syntax"] == "dr")
         other = next(r for r in originals if r["syntax"] == "dr" and r != ticket)
         cat = audit.frozen_catalogue()
-        for broken in (originals[:-1], originals + originals[:1],
-                       [dict(r, number=-1) if r is missing else r for r in originals],
-                       [dict(r, section=other["section"]) if r is ticket else r for r in originals],
-                       [dict(r, owners=r["owners"][:1]) if r["syntax"] == "time" else r
-                        for r in originals]):
-            with self.assertRaises(ValueError):
+        self.assertEqual(len(exceptions._bind(originals, index, cat)), 22)
+        for reason, broken in (
+            ("missing lifecycle exception", originals[:-1]),
+            ("unexpected lifecycle exception", originals + originals[:1]),
+            ("lifecycle mismatch", [dict(r, number=-1) if r is missing else r for r in originals]),
+            ("lifecycle mismatch", [dict(r, section=other["section"]) if r is ticket else r
+                                    for r in originals]),
+            ("lifecycle mismatch", [dict(r, owners=r["owners"][:1]) if r["syntax"] == "time" else r
+                                    for r in originals]),
+        ):
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
                 exceptions._bind(broken, index, cat)
 
     def test_runtime_contracts_separate(self):
