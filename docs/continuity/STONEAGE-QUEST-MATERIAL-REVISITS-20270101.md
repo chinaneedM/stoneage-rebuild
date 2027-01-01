@@ -33,7 +33,7 @@
 
 旧记录中创建失败和插入失败的末态均与 from39 取得进行标志之后的输入相同。这只能提出重访问题。隔离复验采用五种正常起点和两种故障起点，分别独立重复两次。每次仅初始化一次，保留背包及工作区，沿用同一观察器和上次返回状态。每条在首次交换后连续重访两次，再核对后续交付。故障只施加在首次交换，不给重访预置物品。
 
-[公开测试](../../tests/test_stoneage_quest_station_material_revisits.py)只验证输入、比较逻辑和原档预期，无法代替连续运行。连续结果取自联合验收的 MATERIAL_REVISIT 记录。此处未验证原生存档、玩家自然路线、战斗或通用物品规则。
+[公开测试](../../tests/test_stoneage_quest_station_material_revisits.py)验证输入、比较逻辑和原档预期，无法代替连续运行。连续结果取自联合验收的 MATERIAL_REVISIT 记录。公开测试还复查该记录与逐项预期是否相同。此处未验证原生存档、玩家自然路线、战斗或通用物品规则。
 
 ```sh
 python -m tools.stoneage_quest_station_material_revisits
@@ -55,3 +55,17 @@ python -m unittest tests.test_stoneage_quest_current_coverage
 - 178 个指定输入实际落在其中 132 组。取得返回的输入 165 个，涉及 119 组。不同的背包排列可指向同一组。以上数字仅衡量档案证据覆盖，不能用来计算游戏完成率。
 
 基线 [#1584](https://github.com/chinaneedM/stoneage-rebuild/pull/1584) 候选 `574a701f056d5557d6e721c2c6a09dd88a46f5fa`，预览 `1069fd7d055ff105b42f84cc4cb6834b7cddfa27`，五项检查通过，[任务回归](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53101332783) 12 个作业通过。合入 `0957e488bd8145b75aea697fdba675a1c08766ca`，文件树 `9133a8aeb27f40578caf87482b542a76c08fc5ad` 与候选相同。
+
+## 46 号连续观察结果
+
+[作业 164437526427](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53102220505/job/164437526427)与[数字档案](../../research/recovered/STONEAGE-QUEST-MATERIAL-REVISITS-20270101.json)，Git blob `6543213d2ad53aac1757cf432158ef680bb01358`。七种过程各观察两遍，按顺序核对每次接触的选择、页面、回复、操作、物品和后态。每轮 30 次接触，其中两条过程各多出一个前置步骤。两轮完全一致。
+
+| 首次交换 | 首次交换时入格 | 首次重访入格 | 再次重访入格 | 后续交付 |
+| --- | --- | --- | --- | --- |
+| 五种正常路径 | 格 5 放入 2769 | 无 | 无 | 清格 5，放入 2770 |
+| 创建失败 | 无 | 格 5 放入 2769 | 无 | 清格 5，放入 2770 |
+| 插入失败 | 无 | 格 5 放入 2769 | 无 | 清格 5，放入 2770 |
+
+两种故障首次均清格 5、6，失败点不同。后续交付完成时全部只在格 5 持有 2770，进行标志为空，完成标志为 4、39、46，等级 65，字段 17 为 21。没有重新初始化故障后的角色，也没有据此推定玩家实地重访、重启或跨存档的结果。
+
+[#1585](https://github.com/chinaneedM/stoneage-rebuild/pull/1585) 候选 `99831a87bdf0895af7b3990501d25748d71d8e11`，预览 `0755bd1d008c586fc080596218abd8ab585557d4`，六项检查通过。[公开任务检查](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53102220548) 12 个作业通过。合入 `69c275db94af8456c7b06b9afca5a8ccbb2e3883`，文件树 `6db4376c2351138fa3495ba5fb9dcb814187ca7c` 与候选相同。

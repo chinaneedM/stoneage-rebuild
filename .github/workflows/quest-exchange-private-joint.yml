@@ -134,6 +134,8 @@ jobs:
           python -m tools.stoneage_quest_station_poru_revisit --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_issue_replies --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_material_revisits --root "$(dirname "$(dirname "$N")")"
+          python -m unittest tests.test_stoneage_quest_station_ordinary_inputs
+          python -m tools.stoneage_quest_station_ordinary_inputs --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_empty_offer --root "$(dirname "$(dirname "$N")")"
           python -m tools.stoneage_quest_station_accept_replies --root "$(dirname "$(dirname "$N")")"
       - name: Reopen exact accepted derived NPC inputs

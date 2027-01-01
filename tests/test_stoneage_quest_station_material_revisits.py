@@ -1,4 +1,6 @@
 from copy import deepcopy
+import json
+from pathlib import Path
 import unittest
 
 from tools import stoneage_quest_station_material_revisits as review
@@ -41,7 +43,7 @@ class MaterialComparisons(unittest.TestCase):
         self.assertEqual(len({review.digest(r["before"]) for r in group}), 4)
         self.assertTrue(all(r["post"] == [[[5, 2769]], [46], [4, 39], 65, 20] for r in group))
 
-    def test_fixture_expectation_is_not_a_live_revisit(self):
+    def test_recorded_sequences_match_each_expected_contact(self):
         controls = []
         for tag in review.SCENARIOS:
             expected = list(self.old[tag][:2] if tag == "from39" else self.old[tag])
@@ -53,6 +55,15 @@ class MaterialComparisons(unittest.TestCase):
             controls.append(row)
         self.assertEqual(review.digest(controls),
                          "24c05a3095c1eabf4fc25dd8c5fa9bf39ea136774213850eacc49fb0f9b44d5e")
+
+        path = Path(__file__).resolve().parents[1] / "research/recovered/STONEAGE-QUEST-MATERIAL-REVISITS-20270101.json"
+        receipt = json.loads(path.read_bytes())
+        self.assertEqual(receipt["schema"], "stoneage.quest.material-revisits.r1")
+        self.assertEqual((receipt["job"], receipt["repeat"], receipt["prior"]),
+                         (164437526427, 2, review.prior.BLOB))
+        self.assertEqual(receipt["entries"], controls)
+        self.assertEqual(receipt["sha256"], review.digest(controls))
+        self.assertTrue(all(receipt[k] is False for k in ("natural_route", "original_save", "player_write", "gameplay")))
 
     def test_fault_calls_and_repeat_not_interchangeable(self):
         trace = [self.old["swap_factory"][0], self.old["from39"][1],
