@@ -123,7 +123,7 @@ def _getranditem_source_census():
 def _message_getpet_receipt():
     path = audit.ROOT / audit.REC / "STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json"
     raw = path.read_bytes()
-    audit.require(audit.git_blob(raw) == "828d4d883f125e05f690e949c7574663a35b61d8",
+    audit.require(audit.git_blob(raw) == "29a4ec5efa8833ab81dbf61d21848b3cd380d90d",
                   "MESSAGE GetPet stop receipt changed")
     doc = __import__("json").loads(raw)
     rows = doc["entries"]
