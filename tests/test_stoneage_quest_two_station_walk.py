@@ -1127,6 +1127,47 @@ class QuizFinalResultTests(unittest.TestCase):
         del edges[back]
         self.assertIsNone(q.portal_pair(c,top))
 
+    def test_quest_terminal_owners_reject_wrong_floor_and_shifted_stand(self):
+        from tools import stoneage_quest_quiz_ticket_budget as budget
+        from tools.stoneage_quest_exchange_sites import _load
+        walk = _load("STONEAGE-QUEST-REQUEST-QUIZ-WALK-20261226.json",
+                     "5ec93a53188c218651e87b1ddcd57acd3e1310ec")
+        for floor, numbers in ((810, [1, 2]), (850, [4, 5])):
+            self.assertEqual([r["number"] for r in budget.owner_pair(walk, floor)], numbers)
+        with self.assertRaises(ValueError):
+            budget.owner_pair(walk, 830)
+        bad = [dict(r, stand=[810, 30, 17]) if r["number"]==1 else r for r in walk["sites"]]
+        with self.assertRaises(ValueError):
+            budget.owner_pair({"sites": bad}, 810)
+
+    def test_continuous_ticket_budget_exact_slots_and_first_refusal(self):
+        from tools import stoneage_quest_quiz_ticket_budget as budget
+        from copy import deepcopy
+        ref = budget.accepted()
+        original = deepcopy(ref)
+        for row in ref["branches"]:
+            branch = row["branch"]
+            self.assertEqual(budget.projection(row, budget.initial_bag(8, 4)), (row["events"], None))
+            for quiz, hands, blocked, left in (
+                (7, 3, None, [[17, 2479]]),
+                (6, 3, (branch+9, 2752), [[5, 2754], [17, 2479]]),
+                (7, 2, (branch+7, 2751), [[5, 2754], [10, 2752], [11, 2752], [17, 2479]]),
+                (0, 0, (branch, 2752), [[17, 2479]]),
+            ):
+                bag = budget.initial_bag(quiz, hands)
+                events, stop = budget.projection(row, bag)
+                self.assertEqual(bag, budget.initial_bag(quiz, hands))
+                self.assertEqual(stop, blocked)
+                self.assertEqual(next(e["after"] for e in reversed(events) if "after" in e), left)
+                if stop is None:
+                    self.assertEqual(events[-1]["removed"], [[5, 2754]])
+                else:
+                    self.assertEqual(events[-1]["kind"], "ordinary_approach")
+                    self.assertEqual(events[-1]["destination"][0], blocked[0])
+            with self.assertRaises(ValueError):
+                budget.projection(dict(row, events=row["events"][:-1]), budget.initial_bag(7, 3))
+        self.assertEqual(ref, original)
+
     def test_continuous_corridor_exact_branch_sources_and_no_approach_portal_shortcut(self):
         from tools import stoneage_quest_quiz_corridor_continuous as q
         from types import SimpleNamespace

@@ -2,7 +2,7 @@
 
 QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池、Windows及61视野已核；九处猜拳、现代售票/普通走廊及2751/2752原30层来源已核；续查[三支连续会话](continuity/STONEAGE-QUEST-JANKEN-ORIGINAL-20261231.md)，自然掉落待战斗依赖。旧入口的完整任务索引保留于前序提交及上述记录。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
+[任务断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)、[答题结算与凭证](continuity/STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)。原题149题22池、Windows及61视野已核；九处猜拳、现代售票/普通走廊及2751/2752原30层来源已核；三支连续会话已核，续查[内票实际用量与缺票存读档](continuity/STONEAGE-QUEST-JANKEN-ORIGINAL-20261231.md)，自然掉落待战斗依赖。旧入口的完整任务索引保留于前序提交及上述记录。只限PC，保护原件及存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
 
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 

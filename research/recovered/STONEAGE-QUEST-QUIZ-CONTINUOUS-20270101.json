@@ -1,0 +1,3446 @@
+{
+  "schema": "stoneage.quest.quiz.continuous.r1",
+  "candidate_head": "1a298ee54ff8bfe6201ef7dce0def778452e025f",
+  "merge_preview": "6059326ddcd0ad92cbca987d249d9d54640e8291",
+  "accepted_main": "28aa46eb72a20afd6f152185c2b6528328ac2f84",
+  "accepted_tree": "a769cbc63c5d9432a1e51e9b8e2974abc60a71c9",
+  "run_id": 53078836154,
+  "job_id": 164363474378,
+  "checks_passed": 7,
+  "workflow_conclusion": "success",
+  "observation": {
+    "actual_battle": false,
+    "actual_drop": false,
+    "actual_random_draw": false,
+    "answers": 99,
+    "branches": [
+      {
+        "answers": 33,
+        "branch": 800,
+        "controlled_hands": 6,
+        "events": [
+          {
+            "after": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ],
+              [
+                18,
+                2755
+              ]
+            ],
+            "fee": 600,
+            "item": 2755,
+            "key": [
+              "quiz/quiz.create",
+              7
+            ],
+            "kind": "purchase",
+            "wallet_after": 9400
+          },
+          {
+            "command_sha256": "fb9bc922467369ac18d05402eaaf6dda18a3ec75f4ed2b73be9a3316ded0a2c7",
+            "commands": 4,
+            "destination": [
+              811,
+              28,
+              29
+            ],
+            "expanded": 24,
+            "kind": "classic_transfer",
+            "source": [
+              2020,
+              16,
+              13
+            ]
+          },
+          {
+            "command_sha256": "7b8a4140acdbd276f7afed9f6e9f3613a764134d3a2d5f42631c2b2cf19869d6",
+            "commands": 7,
+            "destination": [
+              811,
+              30,
+              22
+            ],
+            "expanded": 68,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              28,
+              29
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              800,
+              14,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              12
+            ],
+            "kind": "entrance",
+            "removed": [
+              [
+                18,
+                2755
+              ]
+            ]
+          },
+          {
+            "command_sha256": "eab1a473d94d2873e7f9cc30a38645db011663b79a971ca32d72f5b1af6c2f79",
+            "commands": 16,
+            "destination": [
+              800,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              800,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 1,
+            "destination": [
+              800,
+              29,
+              15
+            ],
+            "floor": 800,
+            "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+            "kind": "quiz",
+            "reward": 2754,
+            "score": 1
+          },
+          {
+            "command_sha256": "5a97c60b4cab469c79423a063547726148fe88ca36b7fe56eb7c439e5b1cd394",
+            "commands": 2,
+            "destination": [
+              801,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              800,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "d0858112b04918ff748cbb07610d9a5f045db1e8a2ce36917a25ab0a6bb548e9",
+            "commands": 15,
+            "destination": [
+              801,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              801,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 2,
+            "destination": [
+              801,
+              18,
+              15
+            ],
+            "floor": 801,
+            "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+            "kind": "quiz",
+            "reward": null,
+            "score": 2
+          },
+          {
+            "command_sha256": "d0440edca38fb132c0fa9fe59b408c81c746c176ab2ada644c88ec2ee3c41725",
+            "commands": 2,
+            "destination": [
+              802,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              801,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "2d387bf7dc188453585b71dc98de3d0a924c989f553f013dc28998dcc2289a90",
+            "commands": 16,
+            "destination": [
+              802,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              802,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              802,
+              29,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 802,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "2270699226bed9342b055b3610f2f3387e9c16a8242bd02bc3d5cd407cb720bc",
+            "commands": 2,
+            "destination": [
+              803,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              802,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "0f8e81f3dc78f9c139517c23509a9161b31f3ec7fd42d0021c99f50ba0535ff6",
+            "commands": 15,
+            "destination": [
+              803,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              803,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 3,
+            "destination": [
+              803,
+              18,
+              15
+            ],
+            "floor": 803,
+            "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+            "kind": "quiz",
+            "reward": null,
+            "score": 2
+          },
+          {
+            "command_sha256": "db5bf49e8c3b771636b875b8a810eff15c862648de48130cf4a34e3519c9408d",
+            "commands": 2,
+            "destination": [
+              804,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              803,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "908f2591faa4a1c707f6a9ce9b0369a51bda37bbec52370799433978bab6b2df",
+            "commands": 16,
+            "destination": [
+              804,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              804,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              804,
+              29,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 804,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "52cdf7edfde88700e7bdf1577199864f1a4df7be32b8e0cdd0d2f40b0a603198",
+            "commands": 2,
+            "destination": [
+              805,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              804,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "ee707e3d23143c204a147255471b6f2c83395e13c1b4a5653b5e756087d7c43f",
+            "commands": 15,
+            "destination": [
+              805,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              805,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 5,
+            "destination": [
+              805,
+              18,
+              15
+            ],
+            "floor": 805,
+            "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+            "kind": "quiz",
+            "reward": null,
+            "score": 3
+          },
+          {
+            "command_sha256": "e24d0144f7542391f8ce191ed5e623e4236bd57bd84c18ce34fd61bd9c505416",
+            "commands": 2,
+            "destination": [
+              806,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              805,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "0e90bfad2e32b198b80460648446ee4c85903d61c1b9e655ff10b5866b0a2228",
+            "commands": 16,
+            "destination": [
+              806,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              806,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 5,
+            "destination": [
+              806,
+              29,
+              15
+            ],
+            "floor": 806,
+            "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+            "kind": "quiz",
+            "reward": null,
+            "score": 3
+          },
+          {
+            "command_sha256": "9e77e47eff54a4013f3a8476d49581a3b9e401c02b3421bc03f52093ea68ab14",
+            "commands": 2,
+            "destination": [
+              807,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              806,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "f29ca4d0a6b3ae2761cf2d9440e983a5009ef4c2e856545a8c3a924457bec968",
+            "commands": 15,
+            "destination": [
+              807,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              807,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              807,
+              18,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 807,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "bdb16eed1a3281b4d70d1430f82b39db6bd993f30993b9104b2541a2082ea291",
+            "commands": 2,
+            "destination": [
+              808,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              807,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "1adce0e3be52ba7da28578b7f9897679d9d9fc9a7fd1fbc6c397062ab9593b4a",
+            "commands": 16,
+            "destination": [
+              808,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              808,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 7,
+            "destination": [
+              808,
+              29,
+              15
+            ],
+            "floor": 808,
+            "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+            "kind": "quiz",
+            "reward": null,
+            "score": 5
+          },
+          {
+            "command_sha256": "99089534e650f37b12d3bb78dae60a2e4122448145024d6df504c4820a267c2e",
+            "commands": 2,
+            "destination": [
+              809,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              808,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "b2efd6ea77120e1a30d6b73c99b30c2ceeec8e013250d299c65da823b3aba319",
+            "commands": 15,
+            "destination": [
+              809,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              809,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 10,
+            "destination": [
+              809,
+              18,
+              15
+            ],
+            "floor": 809,
+            "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+            "kind": "quiz",
+            "reward": null,
+            "score": 10
+          },
+          {
+            "command_sha256": "f0a1b07708489123fdbf169b9d7809e5c7e45bc6348136ea70627e1b669921af",
+            "commands": 2,
+            "destination": [
+              810,
+              28,
+              27
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              809,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "421817a3863074953d085dc9651478e0ef42bdbd7df2cd63c03f39f2155b3380",
+            "commands": 10,
+            "destination": [
+              810,
+              31,
+              17
+            ],
+            "expanded": 138,
+            "kind": "ordinary_approach",
+            "source": [
+              810,
+              28,
+              27
+            ]
+          },
+          {
+            "after": [
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              811,
+              32,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              17
+            ],
+            "kind": "exit",
+            "removed": [
+              [
+                16,
+                2751
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                5,
+                2754
+              ]
+            ]
+          }
+        ],
+        "final_bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "final_gold": 9400,
+        "final_position": [
+          811,
+          32,
+          26
+        ],
+        "initial_bag": [
+          [
+            5,
+            2752
+          ],
+          [
+            6,
+            2752
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            9,
+            2752
+          ],
+          [
+            10,
+            2752
+          ],
+          [
+            11,
+            2752
+          ],
+          [
+            12,
+            2752
+          ],
+          [
+            13,
+            2751
+          ],
+          [
+            14,
+            2751
+          ],
+          [
+            15,
+            2751
+          ],
+          [
+            16,
+            2751
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "initial_gold": 10000,
+        "level": 30,
+        "start": [
+          2020,
+          16,
+          13
+        ],
+        "temporary_save_readbacks": 23,
+        "verified": true,
+        "visited_floors": [
+          800,
+          801,
+          802,
+          803,
+          804,
+          805,
+          806,
+          807,
+          808,
+          809,
+          810
+        ],
+        "walk_commands": 196
+      },
+      {
+        "answers": 33,
+        "branch": 820,
+        "controlled_hands": 6,
+        "events": [
+          {
+            "after": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ],
+              [
+                18,
+                2756
+              ]
+            ],
+            "fee": 2000,
+            "item": 2756,
+            "key": [
+              "quiz/quiz.create",
+              7
+            ],
+            "kind": "purchase",
+            "wallet_after": 8000
+          },
+          {
+            "command_sha256": "fb9bc922467369ac18d05402eaaf6dda18a3ec75f4ed2b73be9a3316ded0a2c7",
+            "commands": 4,
+            "destination": [
+              811,
+              28,
+              29
+            ],
+            "expanded": 24,
+            "kind": "classic_transfer",
+            "source": [
+              2020,
+              16,
+              13
+            ]
+          },
+          {
+            "command_sha256": "59d5aec75380141b61b21037ed24017570a736830b29102f10681f2e7cde485b",
+            "commands": 7,
+            "destination": [
+              811,
+              28,
+              22
+            ],
+            "expanded": 65,
+            "kind": "ordinary_approach",
+            "source": [
+              811,
+              28,
+              29
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              820,
+              14,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              13
+            ],
+            "kind": "entrance",
+            "removed": [
+              [
+                18,
+                2756
+              ]
+            ]
+          },
+          {
+            "command_sha256": "1b4da5d0673bb877aab67261284efdbd2f4307f4be3fd94363a7c3a6c6fc7302",
+            "commands": 16,
+            "destination": [
+              820,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              820,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 1,
+            "destination": [
+              820,
+              29,
+              15
+            ],
+            "floor": 820,
+            "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+            "kind": "quiz",
+            "reward": 2754,
+            "score": 1
+          },
+          {
+            "command_sha256": "d473d18bbbe10cd3856c69db6c995846bdb55f55d2bccd8f61bb9a1659e539f7",
+            "commands": 2,
+            "destination": [
+              821,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              820,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "a356b9617d345645b75863cef494ed0f4019f0fc1859d5e50c7948e0351c6504",
+            "commands": 15,
+            "destination": [
+              821,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              821,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 2,
+            "destination": [
+              821,
+              18,
+              15
+            ],
+            "floor": 821,
+            "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+            "kind": "quiz",
+            "reward": null,
+            "score": 2
+          },
+          {
+            "command_sha256": "f9702e8a07dda4b99fbd447478dd9a4df9db464d63c847e7c266b263be4740b0",
+            "commands": 2,
+            "destination": [
+              822,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              821,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "9cf1981289343039d57c696d6940daa111a10dc2283cd5671b99adda44dbc211",
+            "commands": 16,
+            "destination": [
+              822,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              822,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              822,
+              29,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 822,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "4c192969e125dadedb7f090f0e6f76c1532c014962745016b44bff8c1cbbddb3",
+            "commands": 2,
+            "destination": [
+              823,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              822,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "9776188ff6a4cb2da95db235ee0dbbcfc70b4def864e71ae4ada53f8a2ad90c8",
+            "commands": 15,
+            "destination": [
+              823,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              823,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 3,
+            "destination": [
+              823,
+              18,
+              15
+            ],
+            "floor": 823,
+            "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+            "kind": "quiz",
+            "reward": null,
+            "score": 2
+          },
+          {
+            "command_sha256": "b82ed8333a6d286f1699d157dc8e55abfd79e1c6eee6752fdd453d19092975c0",
+            "commands": 2,
+            "destination": [
+              824,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              823,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "315aef0c456c18f154964df2f29e76e04bdca73800efd13f743e9b47cebb1f3c",
+            "commands": 16,
+            "destination": [
+              824,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              824,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              824,
+              29,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 824,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "ff8b668704ffd5b482eb3d62f77e55c6dff9530c1704e509c44fb65aaf0e21fc",
+            "commands": 2,
+            "destination": [
+              825,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              824,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "fa4a4b76744d26c59a07f9337e7cbd0142c749af65bf45469cf7640cb1ceb909",
+            "commands": 15,
+            "destination": [
+              825,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              825,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 5,
+            "destination": [
+              825,
+              18,
+              15
+            ],
+            "floor": 825,
+            "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+            "kind": "quiz",
+            "reward": null,
+            "score": 3
+          },
+          {
+            "command_sha256": "5a79a4e3331779e89b959a87f46596e982fc5aa75492df28fef6fb5f5fa7e420",
+            "commands": 2,
+            "destination": [
+              826,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              825,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "e3ca20d220ad5e570e974e98108d5c57cb30d0130647a7e5a4f3472bdcef4b05",
+            "commands": 16,
+            "destination": [
+              826,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              826,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 5,
+            "destination": [
+              826,
+              29,
+              15
+            ],
+            "floor": 826,
+            "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+            "kind": "quiz",
+            "reward": null,
+            "score": 3
+          },
+          {
+            "command_sha256": "cac3aecc5e26627cf7f2d094d87dedf13b2f13e6f3763bb7de47f3e652999128",
+            "commands": 2,
+            "destination": [
+              827,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              826,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "3e22db21d8db120f972b0981d87b4ce24f275e23d930ddb9bc0ec02dcb8af81a",
+            "commands": 15,
+            "destination": [
+              827,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              827,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              827,
+              18,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 827,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "258fa8f7f8cd932c56e6c5c23f44cb606a4730b854d1bbcac665c16bbd895ed9",
+            "commands": 2,
+            "destination": [
+              828,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              827,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "fc6f83ecd6e7ac5c80bde9f4d2c98337b1ae3810c89b2138373809578dc4cc30",
+            "commands": 16,
+            "destination": [
+              828,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              828,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 7,
+            "destination": [
+              828,
+              29,
+              15
+            ],
+            "floor": 828,
+            "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+            "kind": "quiz",
+            "reward": null,
+            "score": 5
+          },
+          {
+            "command_sha256": "525ce472b8d1faa0f2b5c0b9d02129c004798ee2c44fb041c573aec7ec3cdf00",
+            "commands": 2,
+            "destination": [
+              829,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              828,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "f79490ddbc5b0b209d72981269e090e964d66345133a200112833fe0db549151",
+            "commands": 15,
+            "destination": [
+              829,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              829,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 10,
+            "destination": [
+              829,
+              18,
+              15
+            ],
+            "floor": 829,
+            "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+            "kind": "quiz",
+            "reward": null,
+            "score": 10
+          },
+          {
+            "command_sha256": "b6f9c59fc93c9e9a1d8025c75650ef410178067c07b11036a29ff247ec10d2ec",
+            "commands": 2,
+            "destination": [
+              810,
+              28,
+              27
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              829,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "421817a3863074953d085dc9651478e0ef42bdbd7df2cd63c03f39f2155b3380",
+            "commands": 10,
+            "destination": [
+              810,
+              31,
+              17
+            ],
+            "expanded": 138,
+            "kind": "ordinary_approach",
+            "source": [
+              810,
+              28,
+              27
+            ]
+          },
+          {
+            "after": [
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              811,
+              32,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              17
+            ],
+            "kind": "exit",
+            "removed": [
+              [
+                16,
+                2751
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                5,
+                2754
+              ]
+            ]
+          }
+        ],
+        "final_bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "final_gold": 8000,
+        "final_position": [
+          811,
+          32,
+          26
+        ],
+        "initial_bag": [
+          [
+            5,
+            2752
+          ],
+          [
+            6,
+            2752
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            9,
+            2752
+          ],
+          [
+            10,
+            2752
+          ],
+          [
+            11,
+            2752
+          ],
+          [
+            12,
+            2752
+          ],
+          [
+            13,
+            2751
+          ],
+          [
+            14,
+            2751
+          ],
+          [
+            15,
+            2751
+          ],
+          [
+            16,
+            2751
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "initial_gold": 10000,
+        "level": 50,
+        "start": [
+          2020,
+          16,
+          13
+        ],
+        "temporary_save_readbacks": 23,
+        "verified": true,
+        "visited_floors": [
+          820,
+          821,
+          822,
+          823,
+          824,
+          825,
+          826,
+          827,
+          828,
+          829,
+          810
+        ],
+        "walk_commands": 196
+      },
+      {
+        "answers": 33,
+        "branch": 840,
+        "controlled_hands": 6,
+        "events": [
+          {
+            "after": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ],
+              [
+                18,
+                2757
+              ]
+            ],
+            "fee": 2800,
+            "item": 2757,
+            "key": [
+              "quiz/quiz.create",
+              9
+            ],
+            "kind": "purchase",
+            "wallet_after": 7200
+          },
+          {
+            "command_sha256": "2c49438af38b74813cd6f33dd3085f1f1220947498e1d49b9ade70a851dff2a0",
+            "commands": 4,
+            "destination": [
+              851,
+              28,
+              29
+            ],
+            "expanded": 24,
+            "kind": "classic_transfer",
+            "source": [
+              4020,
+              16,
+              13
+            ]
+          },
+          {
+            "command_sha256": "a24a6213901328dbc416fbc3f747b613de104def481ae6498b085fe508cd4eec",
+            "commands": 7,
+            "destination": [
+              851,
+              29,
+              22
+            ],
+            "expanded": 66,
+            "kind": "ordinary_approach",
+            "source": [
+              851,
+              28,
+              29
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2752
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              840,
+              14,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              134
+            ],
+            "kind": "entrance",
+            "removed": [
+              [
+                18,
+                2757
+              ]
+            ]
+          },
+          {
+            "command_sha256": "4afe81f6f1e09cec200e49b5c49e8b62b6da9bd2bab0073a3869a32e00f622b2",
+            "commands": 16,
+            "destination": [
+              840,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              840,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                6,
+                2752
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 1,
+            "destination": [
+              840,
+              29,
+              15
+            ],
+            "floor": 840,
+            "history_sha256": "b0d939fe538f1949286b919bd2f533ff3e2eb9d4d3e315fd5649a6cfe63cf946",
+            "kind": "quiz",
+            "reward": 2754,
+            "score": 1
+          },
+          {
+            "command_sha256": "8535d6160f5d1d178b4fa129c71323c548bb9f95519e125ae2bd55610d17cf98",
+            "commands": 2,
+            "destination": [
+              841,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              840,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "eec8ad9ff3c21097cbdd6358c80cb86aecf891e190a84533a5b2e20aed933dd4",
+            "commands": 15,
+            "destination": [
+              841,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              841,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                13,
+                2751
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 2,
+            "destination": [
+              841,
+              18,
+              15
+            ],
+            "floor": 841,
+            "history_sha256": "db330abad0e2872cd06a1e11e0a3a32402ca43f38f8e81905fa549b2fd459a1a",
+            "kind": "quiz",
+            "reward": null,
+            "score": 2
+          },
+          {
+            "command_sha256": "9beb9ec0f64a6ccf1acf5f06caf700a04137d2583dae315719024752b05e834d",
+            "commands": 2,
+            "destination": [
+              842,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              841,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "e8a25c7fd3af6e53b5039a0d908b7964d187fb79da9584341f00175c0caafe13",
+            "commands": 16,
+            "destination": [
+              842,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              842,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                7,
+                2752
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              842,
+              29,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 842,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "5b7cf58af7598841326e0bfe25e066398e2a588f555c95def1c69be2efb88608",
+            "commands": 2,
+            "destination": [
+              843,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              842,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "6dbccfdf81d0dbad405619303ef31bf2ee654a0e82e067cb73c013c806e1ec83",
+            "commands": 15,
+            "destination": [
+              843,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              843,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                14,
+                2751
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 3,
+            "destination": [
+              843,
+              18,
+              15
+            ],
+            "floor": 843,
+            "history_sha256": "45bd0351f177c80d832e9989ed04bac93e2c5d945832dd484e2c414f753013d8",
+            "kind": "quiz",
+            "reward": null,
+            "score": 2
+          },
+          {
+            "command_sha256": "26e0908374ce40f392fada5f2764fb601bcc762d7b2ed1caabf8a124d56ec883",
+            "commands": 2,
+            "destination": [
+              844,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              843,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "c85e6950817e9eec5cd33c7bf73886a777c6f717747a63dc6b3981c13da46927",
+            "commands": 16,
+            "destination": [
+              844,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              844,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                8,
+                2752
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              844,
+              29,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 844,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "0fe87ab3b636eb02d2ac04fece6247b74139c6180fead7b0c26f700810254ff5",
+            "commands": 2,
+            "destination": [
+              845,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              844,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "2b196f30e22eb87bca6d3b48d56338eba51b01f1bbd689867f088e06d93b5699",
+            "commands": 15,
+            "destination": [
+              845,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              845,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                9,
+                2752
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 5,
+            "destination": [
+              845,
+              18,
+              15
+            ],
+            "floor": 845,
+            "history_sha256": "b0503d2c701eace73e344435db78ae68b5f9d600624d350f63c88688d0a4b1f2",
+            "kind": "quiz",
+            "reward": null,
+            "score": 3
+          },
+          {
+            "command_sha256": "11ebe8ccb45976ddfcfaae86a6b4a6fe96c3c7a77788b300d5879019dcb2ca64",
+            "commands": 2,
+            "destination": [
+              846,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              845,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "e72e02fed0871c9bcce8d2d9355e0b4311e90c3cc82839fd0446e4302110ea79",
+            "commands": 16,
+            "destination": [
+              846,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              846,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                15,
+                2751
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 5,
+            "destination": [
+              846,
+              29,
+              15
+            ],
+            "floor": 846,
+            "history_sha256": "045a26b81278923a59fae0ff2639c3e0ef51f137427b3f9144ae23642fb0cb41",
+            "kind": "quiz",
+            "reward": null,
+            "score": 3
+          },
+          {
+            "command_sha256": "c72692996e4809972de7d2d13405f53a9d2e16e0576899ac580d53d7b745df2e",
+            "commands": 2,
+            "destination": [
+              847,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              846,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "ed4f560eabcccab910ab8232268c97edd7b16793d483eed01006fef9ff9c1b6b",
+            "commands": 15,
+            "destination": [
+              847,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              847,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                10,
+                2752
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              847,
+              18,
+              15
+            ],
+            "draws": [
+              0,
+              1
+            ],
+            "floor": 847,
+            "kind": "janken",
+            "selection": 3,
+            "ties": 1,
+            "verdict": "win"
+          },
+          {
+            "command_sha256": "adddc5f770e528e5883de899dc113d7b6bdb3d875e4f9a9ce0084f237ffd8ed3",
+            "commands": 2,
+            "destination": [
+              848,
+              14,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              847,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "cd3c11169590342f9e5273704abf13c866bda3457fa276bf90ea877a90fca6d1",
+            "commands": 16,
+            "destination": [
+              848,
+              29,
+              20
+            ],
+            "expanded": 274,
+            "kind": "ordinary_approach",
+            "source": [
+              848,
+              14,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                11,
+                2752
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 7,
+            "destination": [
+              848,
+              29,
+              15
+            ],
+            "floor": 848,
+            "history_sha256": "2da16158b9b415d56b2565b03c021e01144f4dbbccf5ed1c3bccecd7da6ba42f",
+            "kind": "quiz",
+            "reward": null,
+            "score": 5
+          },
+          {
+            "command_sha256": "d83c60cbe1a75b858784e06c62b7865beefeed45460abee9081de37c01b3de4a",
+            "commands": 2,
+            "destination": [
+              849,
+              32,
+              26
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              848,
+              29,
+              15
+            ]
+          },
+          {
+            "command_sha256": "7367fcd12f720399d391fa096ab6799979e46da71101f23f0abed1ede350c7c3",
+            "commands": 15,
+            "destination": [
+              849,
+              18,
+              20
+            ],
+            "expanded": 273,
+            "kind": "ordinary_approach",
+            "source": [
+              849,
+              32,
+              26
+            ]
+          },
+          {
+            "after": [
+              [
+                5,
+                2754
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                16,
+                2751
+              ],
+              [
+                17,
+                2479
+              ]
+            ],
+            "answers": 10,
+            "destination": [
+              849,
+              18,
+              15
+            ],
+            "floor": 849,
+            "history_sha256": "218a671bfc0ee700066814a6833f28011a181abd27ed76efc1277ce1bb199253",
+            "kind": "quiz",
+            "reward": null,
+            "score": 10
+          },
+          {
+            "command_sha256": "d81c2c6cdb888f9122ee28f59b5c3203d8afc8762363abc7eb7f5ac7c53c2df1",
+            "commands": 2,
+            "destination": [
+              850,
+              28,
+              27
+            ],
+            "expanded": 5,
+            "kind": "classic_transfer",
+            "source": [
+              849,
+              18,
+              15
+            ]
+          },
+          {
+            "command_sha256": "9d624f2c9c155e79d1876bf8bace4868c982a0b5d89c7fd07a48dfc2383a98f5",
+            "commands": 10,
+            "destination": [
+              850,
+              31,
+              17
+            ],
+            "expanded": 138,
+            "kind": "ordinary_approach",
+            "source": [
+              850,
+              28,
+              27
+            ]
+          },
+          {
+            "after": [
+              [
+                17,
+                2479
+              ]
+            ],
+            "destination": [
+              851,
+              32,
+              26
+            ],
+            "key": [
+              "genout/quiz.create",
+              138
+            ],
+            "kind": "exit",
+            "removed": [
+              [
+                16,
+                2751
+              ],
+              [
+                12,
+                2752
+              ],
+              [
+                5,
+                2754
+              ]
+            ]
+          }
+        ],
+        "final_bag": [
+          [
+            17,
+            2479
+          ]
+        ],
+        "final_gold": 7200,
+        "final_position": [
+          851,
+          32,
+          26
+        ],
+        "initial_bag": [
+          [
+            5,
+            2752
+          ],
+          [
+            6,
+            2752
+          ],
+          [
+            7,
+            2752
+          ],
+          [
+            8,
+            2752
+          ],
+          [
+            9,
+            2752
+          ],
+          [
+            10,
+            2752
+          ],
+          [
+            11,
+            2752
+          ],
+          [
+            12,
+            2752
+          ],
+          [
+            13,
+            2751
+          ],
+          [
+            14,
+            2751
+          ],
+          [
+            15,
+            2751
+          ],
+          [
+            16,
+            2751
+          ],
+          [
+            17,
+            2479
+          ]
+        ],
+        "initial_gold": 10000,
+        "level": 70,
+        "start": [
+          4020,
+          16,
+          13
+        ],
+        "temporary_save_readbacks": 23,
+        "verified": true,
+        "visited_floors": [
+          840,
+          841,
+          842,
+          843,
+          844,
+          845,
+          846,
+          847,
+          848,
+          849,
+          850
+        ],
+        "walk_commands": 196
+      }
+    ],
+    "controlled_answers": true,
+    "controlled_hands": 18,
+    "controlled_janken": true,
+    "event_gate_executed": false,
+    "initial_internal_ticket_fixtures": true,
+    "initial_position_fixtures": 3,
+    "initial_wallet_level_fixtures": true,
+    "janken_rounds": 9,
+    "natural_route_verified": false,
+    "natural_ticket_obtained": false,
+    "player_save_modified": false,
+    "position_replacement_between_rounds": false,
+    "private_text_exported": false,
+    "production_handler_enabled": false,
+    "quiz_rounds": 21,
+    "registry_modified": false,
+    "successful_exits": 3,
+    "successful_ingress": 3,
+    "successful_purchases": 3,
+    "temporary_save_readbacks": 69,
+    "verified": true,
+    "walk_commands": 588
+  }
+}
