@@ -44,7 +44,7 @@ permissions:
 jobs:
   joint-exchange:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -125,6 +125,13 @@ jobs:
           run-id: 51743747466
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/npc-complete-derived
+      - name: Check shared inputs of long message groups
+        run: |
+          set -euo pipefail
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          test -n "$N"
+          python -m unittest tests.test_stoneage_quest_station_long_messages
+          python -m tools.stoneage_quest_station_long_messages --root "$(dirname "$(dirname "$N")")"
       - name: Check ordinary message replies without changing the actor
         run: |
           set -euo pipefail

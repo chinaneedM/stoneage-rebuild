@@ -29,6 +29,9 @@ on:
       - 'tools/stoneage_quest_switched_evidence.py'
       - 'tools/stoneage_quest_condition_responses.py'
       - 'tests/test_stoneage_quest_condition_responses.py'
+      - 'research/recovered/STONEAGE-QUEST-MESSAGE-REPLIES-20270101.json'
+      - 'tools/stoneage_quest_message_reply_evidence.py'
+      - 'tests/test_stoneage_quest_message_reply_evidence.py'
       - 'tools/stoneage_quest_remaining_evidence.py'
       - 'tests/test_stoneage_quest_remaining_evidence.py'
       - 'tools/stoneage_quest_transfer_evidence.py'
@@ -470,7 +473,7 @@ jobs:
           python -m tools.stoneage_quest_request_fault_credits
           python -m unittest tests.test_stoneage_quest_lifecycle_frontier tests.test_stoneage_quest_issue_evidence tests.test_stoneage_quest_current_coverage tests.test_stoneage_quest_ordinary_evidence tests.test_stoneage_quest_currency_coverage
           python -m unittest tests.test_stoneage_quest_currency_owners tests.test_stoneage_quest_currency_returns tests.test_stoneage_quest_transfer_evidence tests.test_stoneage_quest_remaining_evidence
-          python -m unittest tests.test_stoneage_quest_redirect_evidence tests.test_stoneage_quest_condition_responses
+          python -m unittest tests.test_stoneage_quest_redirect_evidence tests.test_stoneage_quest_condition_responses tests.test_stoneage_quest_message_reply_evidence
           python -m tools.stoneage_quest_lifecycle_frontier
           python -m unittest tests.test_stoneage_quest_accept_evidence tests.test_stoneage_quest_station_material_revisits
           python -m tools.stoneage_quest_accept_evidence

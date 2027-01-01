@@ -27,3 +27,11 @@
 以实际提交成功的联合测试记录为准，在 `one_journey`、`two_journey`、`chain_live_journey`、`seventeen_live_journey` 中核对出生点、交付或完成列表、进行列表及读档次数。另看最终交换回执的 `settled_and_reloaded`。只更新观测到的结果，保留服务前停止、材料未取得和战斗未运行的标记。没有用户存档写入。
 
 核验来源为 [#1591 联合测试](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53117539848/job/164485134668) 与 [#1592 联合测试](https://github.com/chinaneedM/stoneage-rebuild/actions/runs/53121086148/job/164496292080)。两个作业的上述出生点、任务记录、读档次数和交换结算数字一致。主线核验位置为 `8eb81c7d3a88c094c8040f745238ca2ffbc38afe`。
+
+## 已核验的分段记录
+
+- [答题结算与凭证](STONEAGE-QUEST-QUIZ-VOUCHER-EVIDENCE-20261230.md)已核对 149 题、22 个题池和 30 层。另见[事件 44、47 和 812](STONEAGE-QUEST-EVENT44-47-EVIDENCE-20270101.md)。复入仍缺 2752。
+- 已核对 2754 到站、兑换中断和三组共 49 个候选物品。[2603](STONEAGE-QUEST-RELAY-EVIDENCE-20270101.md)已核对续领、重访和交付中断。
+- 从 6000 到 41、42 已做分段核验，时间及战斗服务仍未接通。另已核对 22 个异常段和 104 × 33 组对照。
+
+这些检查只说明各段行为。另见[普通消息核验](STONEAGE-QUEST-MESSAGE-REPLIES-20270101.md)。以上均未计入新增通关任务。
