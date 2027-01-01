@@ -7,6 +7,8 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+from tools import stoneage_quest_request_debit_exceptions as exceptions
+from tools import stoneage_quest_request_grant_operands as operands
 from tools import stoneage_quest_request_minus_openings as openings
 from tools import stoneage_quest_request_minus_positions as positions
 from tools import stoneage_quest_request_minus_other_evidence as other
@@ -17,6 +19,25 @@ from tools.stoneage_quest_request_relay import serialize
 PIN = "2326c2b9cbdcaafc51da302289ab7c6f805165e37e76f2e499a6f58a53885bf0"
 EXCLUDED = (0, 2, 4, 6, 8, 334, 335, 336)
 NOTICES = (210, 211, 212)
+
+
+def currency_controls(selected):
+    """Cross-check separate currency declarations before any final answer."""
+    tables = operands._load(operands.NAME, operands.BLOB)["files"]
+    blocks = frozen_catalogue()["source_event_blocks"]
+    lines = {}
+    for script in tables:
+        for block in script[5]:
+            fields = block["ordered_other_control_fields"]
+            lines[script[0], block["type_line"]] = [r[:3] for r in fields if r[1] in ("DelStone", "GetStone")]
+    hits = {}
+    for i, (ref, _, _, _) in selected.items():
+        block = blocks[ref["catalogue_index"]]
+        key = (ref["script"], block["source_type_line"])
+        if lines.get(key):
+            hits[i] = lines[key]
+    require(hits == {321:[[13, "DelStone", "50"]]}, "different currency declaration")
+    return hits
 
 
 def targets():
@@ -53,6 +74,7 @@ def targets():
     require(len(remaining) == 72 and len(selected) == 124 and tuple(displayed) == EXCLUDED
             and tuple(i for i, (r, *_) in selected.items() if r["header"] == [0, 1, 231]) == NOTICES
             and digest(pins) == PIN, "changed opening population")
+    currency_controls(selected)
     return selected, data
 
 
@@ -61,6 +83,18 @@ def _trial(probe, script, target, option, word):
     probe.word = word
     probe.display = None
     require(bool(word) == ref["keyword"], "wrong keyword scope")
+    if ref["index"] == 321 and option == 4:
+        # The separate charge line is absent from the section operation counts.
+        # Stop before the final response. Never infer the debit from its text.
+        opening, bag, work = probe.stage(script, *probe.start(actor))
+        require(opening["header"] == scan[2] == [0, 12, 235]
+                and opening["checks"] == scan[0]*2 and openings._selected(opening) == ref["physical_selected"]
+                and not opening["ops"] and opening["state"] == ref["before"], "different charge offer")
+        page, _, _ = probe.stage(script, bag, work, opening["header"], 4)
+        require(page["header"] in ([0, 1, 430], [0, 32, 430]) and page["state"] == ref["before"]
+                and not page["ops"] and probe.gold == probe.fixture_gold, "different charge preview")
+        return dict(stop="before_charge_response", header=page["header"], reply=4,
+                    source_line=13, declared=50, initial=probe.fixture_gold)
     trace, _, _ = talk(probe, script, *probe.start(actor), option=option)
     row = compact(trace, reads="pages")
     phases = trace["phases"]
@@ -98,6 +132,10 @@ def verify(root):
         ref, _, scan, earlier = target
         probe = openings.OpeningProbe(raw, names)
         probe.allowed_flags = allowed
+        if i == 277:
+            require((ref["script"], ref["ordinal"]) == (exceptions.KING, 1), "different flag control")
+            # Only the existing KING inputs include these additional reviewed flags.
+            probe.allowed_flags = frozenset((4, 69, 70, 71, 122, 123))
         word = words[ref["script"], ref["ordinal"]] if ref["keyword"] else b""
         print("ORDINARY case", i, flush=True)
 

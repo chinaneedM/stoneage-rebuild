@@ -36,3 +36,9 @@ class OrdinaryInputs(unittest.TestCase):
             self.assertEqual(status, "comparison_only")
             self.assertEqual(r["before"][0], [[s, item] for s in range(5, 19)])
         self.assertEqual([i for i, (r, *_) in self.rows.items() if r["keyword"]], [85, 87, 89, 346])
+
+    def test_no_display_is_not_proof_of_no_charge(self):
+        self.assertEqual(check.currency_controls(self.rows), {321:[[13, "DelStone", "50"]]})
+        self.assertEqual(self.rows[321][0]["display"], [])
+        self.assertEqual(self.rows[277][0]["script"], check.exceptions.KING)
+        self.assertEqual(self.rows[277][0]["before"][1:3], [[71], [4, 69, 70]])
