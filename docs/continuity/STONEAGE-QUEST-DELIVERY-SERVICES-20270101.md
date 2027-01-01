@@ -31,3 +31,10 @@
 运行 `python -m tools.stoneage_quest_delivery_service_evidence` 获取汇总。在命令后添加 `--service roster_check`、`--service transfer`、`--service add_pet` 或 `--service random_item` 可查看相应目标的来源、位置和观测摘要。脚本按脚本名、段序、组序与段摘要连接已验证的记录，仅采用明确记录的中断原因。历史输入变更、故障对照、仅拒绝的输入和后续服务试验不能代替原确认记录。
 
 本次沿用 PC 社区参考档的受控观察，未接入游戏服务或更改用户存档。桌面实际可操作的路线见[任务进度表](STONEAGE-QUEST-PLAYABLE-CHECKPOINT-20270101.md)。
+
+
+## 2027-01-01｜70 个 WarpNpc 停点的语义限定
+
+本表的 70 个“传送”观察实际绑定 `tools/stoneage_quest_station_transfer_inputs.py` 所用服务常量 `_NPC_EventWarpNpc`。它们只证明原任务回放到达该调用前，回执明确没有服务返回、目的地或调用后状态。
+
+后续公开源码的同名 `NPC_EventWarpNpc` 实现接收 NPC `meindex`，并以 NPC 自身工作计数选择 `floor.x.y` 列表后调用 `CHAR_warpToSpecificPoint(meindex,...)`；在该后续实现中移动对象是 NPC 而非玩家。该比较不是当前 PC 参考载体同版本证明。故这 70 组统一称为 **WarpNpc 服务入口**，不得据此宣称玩家已传送、目标地图已到达或地图状态已改变。完整版本边界见[任务链连续性记录](STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)。
