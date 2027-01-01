@@ -25,6 +25,27 @@ class EventEvidence(unittest.TestCase):
         self.assertFalse(report["exit_declaration"]["executed"])
         self.assertFalse(report["natural_route_verified"])
 
+    def test_original_and_modern_exit_observations_are_distinct(self):
+        report = evidence.exit_results(evidence.exit_receipt(), evidence.receipt_812())
+        self.assertTrue(report["original_cleanup_before_invalid_target"])
+        self.assertFalse(report["original_warp_executed"])
+        self.assertEqual(report["modern_readbacks"], 2)
+
+    def test_cannot_drop_success_reward_or_weaken_failed_transfer(self):
+        for changes in (dict(after=[]), dict(occupied_held=False), dict(viewport_held=False),
+                        dict(source_readback=15), dict(replay_refused=False)):
+            with self.subTest(changes=changes):
+                data = evidence.exit_receipt()
+                evidence.one(data["observation"]["outcomes"], mode="threshold_met").update(changes)
+                with self.assertRaisesRegex(ValueError, "exit lost"):
+                    evidence.exit_results(data, evidence.receipt_812())
+
+    def test_changed_original_is_not_a_new_positive_control(self):
+        data = evidence.exit_receipt()
+        data["original"]["callback"]["invalid_coordinates"] = []
+        with self.assertRaisesRegex(ValueError, "different exit source"):
+            evidence.exit_results(data, evidence.receipt_812())
+
     def test_post_quiz_visits_preserve_the_two_distinct_results(self):
         record = evidence.receipt_812()
         rows = record["rows"]
