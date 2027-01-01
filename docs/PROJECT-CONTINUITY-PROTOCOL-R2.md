@@ -1,11 +1,8 @@
-# 2027-01-01 当前生效｜任务剧情
+QUEST_STORY 唯一活动模块，写入仅限 chinaneedM/stoneage-rebuild main；按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。NPC、PET、地图、装备保持冻结，发宠暂缓，战斗锁定。
 
-QUEST_STORY 唯一活跃，主仓写入。PET、地图、装备、NPC 阶段冻结，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
+[任务链连续性](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)汇总1→6（6号发宠只读停点）→7→8及17号材料门；[可玩进度](continuity/STONEAGE-QUEST-PLAYABLE-CHECKPOINT-20270101.md)保留四轮联合回执。交付654组中241组止于服务入口：队伍78、随机物品76、WarpNpc70、发宠17；不视为服务返回或任务完成率。
 
-本轮联合路线与服务边界的精确汇总见[任务链连续性记录](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)；下一工作包按该记录处理241个服务停点，优先推进无需解除冻结模块的来源与返回证据，不把服务入口视为成功返回。
-
-[可玩进度](continuity/STONEAGE-QUEST-PLAYABLE-CHECKPOINT-20270101.md)、[断点](continuity/STONEAGE-QUEST-LIFECYCLE-FRONTIER-20261229.md)。答题、凭证、事件与站点记录见进度表。[接取](continuity/STONEAGE-QUEST-ISSUE-REPLIES-20270101.md)已核。单组62、联合11已核。[交付72项](continuity/STONEAGE-QUEST-ACCEPT-REPLIES-20270101.md)已核。165/178返回。[材料差异与46号复访](continuity/STONEAGE-QUEST-MATERIAL-REVISITS-20270101.md)已核。[无编号普通组](continuity/STONEAGE-QUEST-ORDINARY-INPUTS-20270101.md)124项、[金额回执](continuity/STONEAGE-QUEST-CURRENCY-RETURNS-20270101.md)已核。[传送前](continuity/STONEAGE-QUEST-TRANSFER-EVIDENCE-20270101.md)69组及[报价和队伍](continuity/STONEAGE-QUEST-REMAINING-EVIDENCE-20270101.md)43项已核。[转选与条件变化](continuity/STONEAGE-QUEST-REDIRECT-EVIDENCE-20270101.md)已核。交付654组中367组确认返回，241组止于服务。[普通消息](continuity/STONEAGE-QUEST-MESSAGE-REPLIES-20270101.md)982项应答、55项无窗口。[长条件](continuity/STONEAGE-QUEST-LONG-REPLIES-20270101.md)471组命中、315组转选。[另147组](continuity/STONEAGE-QUEST-MESSAGE-EFFECTS-20270101.md)和四轮桌面路线已核。[交付停点](continuity/STONEAGE-QUEST-DELIVERY-SERVICES-20270101.md)已按服务核对。续核返回中的余额不足与发物差异。只限PC，保护原件和存档；自然获票、发宠、战斗及实机暂缓待证。专项日常观察。精确核对HEAD/tree/CI，保留历史及回退。
-
+下一专项：精确交叉索引241停点，优先核查无需解除冻结的来源与服务返回。PET后续源码仅作比较，不填假返回；只限PC，保护原件与用户存档，保留历史、OPEN和回退。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
