@@ -82,6 +82,14 @@ class ServiceOperandCrosswalk(unittest.TestCase):
                         by_instance[candidate["instance_id"]] = candidate["template_id"]
         self.assertEqual(by_instance[44], 63)
         self.assertEqual(by_instance[47], 72)
+        exact = {c["instance_id"]: c for row in rows for group in row["pet_instance_candidates"]
+                 for c in group if c["resolved"] and c["instance_id"] in (44, 47)}
+        self.assertEqual((exact[44]["instance_line"], exact[44]["template_line"]), (32, 63))
+        self.assertEqual((exact[47]["instance_line"], exact[47]["template_line"]), (35, 72))
+        self.assertEqual(exact[44]["instance_row_sha256"],
+                         "dc4dc0802da9b0eefedc5070b2a35af0a40b778b660782e69791046e39bc3a5e")
+        self.assertEqual(exact[47]["instance_row_sha256"],
+                         "333c3e609d3d53adbfae0c552746ad736f02f6c46a20e6880ba84aac9a3968bb")
         for row in rows:
             self.assertEqual(len(row["pet_instance_candidates"]), row["operand_count"])
             for group in row["pet_instance_candidates"]:
