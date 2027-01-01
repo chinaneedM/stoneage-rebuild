@@ -190,7 +190,7 @@ def report():
             condition_numeric_literals=_numbers(condition),
             service=stop["service"], command=command,
             command_occurrences=block["source_operations"][command],
-            operand_sha256=_sha("\\n".join(operands)),
+            operand_sha256=_sha("\n".join(operands)),
             operand_utf8_bytes=sum(len(v.encode("utf-8")) for v in operands),
             operand_count=len(operands), operand_shape=operand_shape,
             candidate_id_lists=comma_ids, warp_candidate_points=warp_points,
