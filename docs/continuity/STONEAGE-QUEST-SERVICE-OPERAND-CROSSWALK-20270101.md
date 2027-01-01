@@ -352,3 +352,10 @@ GetPet 的逗号列表路径则在候选扫描后对计数减1，再以随机数
 
 
 物品表映射的证据层级也已明确：本轮重新 CRC 核验了私人 ITEM01 ZIP（838/838 成员），并读取其中32,057,594 B 的 private-full-catalog.json（SHA-256 0438c4fc…2e60）；原 itemset.txt 完整成员 SHA 与 setup.cf 选择关系沿用先前 ITEM05 已接受的原 RAR 成员收据，本轮没有重新从361MB父 RAR 提取 itemset.txt 原始字节。因此这轮是“新读 NPC ZIP + 新读已验私有目录 + 既有原 itemset 成员身份 pin”的交叉核对，不冒称本轮重新抽取原 itemset 成员。
+
+
+### 76个 GetRandItem 服务停点与51段原始声明的逐段绑定
+
+已将 GetRandItem 物品表收据扩展为55个原始声明段的索引（51 ACCEPT、4 MESSAGE），包含每段脚本路径、段序、TYPE、EventNo、条件 SHA、参数 SHA、候选出现数和异常空字段数。交叉工具现要求76个 GetRandItem 服务停点逐组回连到这51个 ACCEPT 源段，并同时匹配 EventNo、条件摘要及原始参数摘要；每组再标记其候选 ID 的 itemset 来源已核验。51段合计1,000个数值候选位置，全部映射到 setup.cf 选中的 itemset.txt。
+
+这一联接不会把1,000个候选位置解释为1,000次奖励，也不会把同一段内的多个条件组当成不同候选列表。唯一空字段异常仍固定在 npc/quiz/equiz_03#0，保持 UNPARSED，不被数字化。
