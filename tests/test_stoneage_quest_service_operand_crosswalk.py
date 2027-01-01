@@ -411,7 +411,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
 
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "ec1c91b5db078eaa06e1935946c2ac2791aaa16c")
+        self.assertEqual(audit.git_blob(raw), "3be7a02b22e5b9b970523858f6264fb154c0f730")
         receipt = json.loads(raw)
         source = receipt["source"]
         self.assertEqual(source["npc_zip"]["sha256"],
