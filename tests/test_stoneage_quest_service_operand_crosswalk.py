@@ -29,6 +29,29 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(x["player_write"])
             self.assertFalse(x["task_completion"])
 
+    def test_o70_delpet_source_fills_the_missing_exact_roster_detail(self):
+        coverage = self.report["detail_coverage"]
+        self.assertEqual(coverage["o70_delpet_source_sections"], 23)
+        self.assertEqual(coverage["o70_delpet_details_added"] + coverage["o70_delpet_details_overlapped"], 23)
+        rows = [x for x in self.report["rows"]
+                if (x["script"], x["ordinal"]) == ("extra/event/M_1000", 0)]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(row["detail_source"], "O70")
+        self.assertEqual(row["service"], "roster_check")
+        self.assertEqual(row["command"], "DelPet")
+        self.assertEqual(row["event_number"], -1)
+        self.assertEqual(row["condition_sha256"],
+                         "3ac0df01b7e4227546ac087dcc9b51a76b3dcd0f2829afde21091f87320ca10c")
+        self.assertEqual(row["source_file_sha256"],
+                         "e562e1ef3cf56031c49af5b5bc5b6a1a4e79947c867f687d3594be7a32e775d4")
+        self.assertEqual(row["operand_count"], 1)
+        self.assertEqual(row["operand_shape"], "PET_CONDITION_OPERAND")
+        self.assertEqual(row["operand_numeric_literals"], [0, 113, 2, 0, 114, 2])
+        self.assertFalse(row["service_return_observed"])
+        self.assertFalse(row["player_write"])
+        self.assertFalse(row["task_completion"])
+
     def test_prior_compiled_stop_trials_are_joined_once_without_inventing_returns(self):
         r = self.report
         self.assertEqual(r["prior_compiled_stop_overlap"],
