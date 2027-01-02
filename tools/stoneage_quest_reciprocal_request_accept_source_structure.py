@@ -14,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[1] / "research" / "recovered"
 Q13 = ("STONEAGE-QUEST13-GOA-ULI-LETTERS-ORIGINAL-SOURCE-R1.json", "660a9fb36e0ee5bb83d57e191c797c689b77314b")
 Q26 = ("STONEAGE-QUEST26-SHELL-FLOWER-FLAG2-SOURCE-R1.json", "c106547ab9228c9505d84f69d8198743a6c2c17c")
 
+def _file_blob(path):
+    return git_blob((ROOT.parent.parent / path).read_bytes())
+
+
 def _load(spec):
     name, expected_blob = spec
     raw = (ROOT / name).read_bytes()
@@ -52,6 +56,19 @@ def _endsetflg(event):
 
 
 def _sp_bit_crosswalk(q26):
+    require(
+        _file_blob("research/mechanics/STONEAGE-EXCHANGEMAN-CONDITION-CORE-R1.md")
+        == "01f52554813b8c702e31b5b53c97266c5ab2e0af"
+        and _file_blob("tools/stoneage_exchangeman_condition_model.py")
+        == "4479740184627fd31c7d474c58b73b3269f91ab7"
+        and _file_blob("tests/test_stoneage_exchangeman_condition_model.py")
+        == "274cbafae1f92bf67efd3583a63c1a83fdc77a6d"
+        and _file_blob("tools/stoneage_quest_two_station_evidence.py")
+        == "c5fa8c8f4ed365b0f817653f9b51a12a553ca8a4"
+        and _file_blob("tests/test_stoneage_quest_two_station_evidence.py")
+        == "e796250420851a05c0ce549c4748f5445cab45cd",
+        "fixed-descendant or controlled-fixture source blob changed",
+    )
     fixture = two_station.audit()
     expected_rows = [
         dict(birth=1, start=[1006, 15, 22], field30=1, sp=0,
@@ -128,6 +145,15 @@ def _sp_bit_crosswalk(q26):
 
 
 def _flag_mutation_crosswalk(q13, q26):
+    require(
+        _file_blob("research/mechanics/STONEAGE-EXCHANGEMAN-MUTATION-CORE-R1.md")
+        == "8e8d8603dec903cc81ad256dfbdbb7495e1fdd88"
+        and _file_blob("tools/stoneage_exchangeman_mutation_model.py")
+        == "205924bd24db6e642cc74abb1f68dfcb62e5f6e9"
+        and _file_blob("tests/test_stoneage_exchangeman_mutation_model.py")
+        == "99011d38d12a07093e269a33110e79666af2c6ea",
+        "fixed-descendant mutation source blob changed",
+    )
     # The source ACCEPT predicates themselves require NOWEV=N before EndSetFlg:N.
     # This synthetic transition checks the fixed-descendant mutation model only.
     q26_end = mutation.apply_flag_mutations(
