@@ -103,6 +103,11 @@ on:
       - 'research/recovered/STONEAGE-QUEST-TERMINAL-INPUT-MATCHES-20261227.json'
   workflow_dispatch:
 
+# Keep only the newest queued verification for this exact workflow/ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
