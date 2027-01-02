@@ -65,7 +65,7 @@ def report():
         ))
     return dict(schema="stoneage.quest.nonstation.quest12-source-branch-join.r1",
                 source_report_blob=QUEST12_BLOB, openings=len(rows),
-                direct_reply_witnesses=0, task_completion_proven=False, rows=[row])
+                direct_reply_witnesses=0, task_completion_proven=False, rows=rows)
 
 
 if __name__ == "__main__":
