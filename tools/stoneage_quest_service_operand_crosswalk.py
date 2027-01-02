@@ -170,7 +170,8 @@ def _getranditem_source_census():
         "matched": doc["census"].get("matched_numeric_occurrences"),
         "unmatched": doc["census"].get("unmatched_numeric_occurrences"),
         "actual_sections_sha256": actual_sections_sha,
-        "expected_sections_sha256": doc["census"].get("source_sections_sha256"),\n        "candidate_prefix_hashes": candidate_section_shas,
+        "expected_sections_sha256": doc["census"].get("source_sections_sha256"),
+        "candidate_prefix_hashes": candidate_section_shas,
     }))
     return doc, index
 
