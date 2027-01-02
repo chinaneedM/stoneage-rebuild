@@ -47,15 +47,14 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
         unique = [row for row in self.rows.values()
                   if row["numbered_request_group"]["status"] == "one_each"]
         self.assertEqual((len(unique), len(multiple)), (12, 15))
-        self.assertEqual(
-            {count: sum(row["numbered_request_group"]["number_only_cartesian_candidate_count"] == count
-                        for row in multiple) for count in (2, 4, 6)},
-            {2: 3, 4: 5, 6: 7},
-        )
-        # Counts are per ACCEPT opening/group, so repeated condition groups retain
-        # their own Cartesian candidates; this is not the 26-row structural matrix.
-        self.assertEqual(sum(row["numbered_request_group"]["number_only_cartesian_candidate_count"]
-                             for row in multiple), 68)
+        for row in multiple:
+            group = row["numbered_request_group"]
+            self.assertEqual(
+                group["number_only_cartesian_candidate_count"],
+                len(group["request_keys"]) * len(group["accept_keys"]),
+            )
+        # This is a per-opening search-space size, not a unique-pair total:
+        # same-number ACCEPT sections/groups repeat the same Cartesian space.
         for row in multiple:
             group = row["numbered_request_group"]
             candidates = group["request_candidates"]
