@@ -8,6 +8,9 @@ on:
       - 'tools/stoneage_quest_nonstation_opening_coverage.py'
       - 'tools/stoneage_quest_nonstation_quest11_source_branch_join.py'
       - 'tests/test_stoneage_quest_nonstation_quest11_source_branch_join.py'
+      - 'tools/stoneage_quest_nonstation_quest12_source_branch_join.py'
+      - 'tests/test_stoneage_quest_nonstation_quest12_source_branch_join.py'
+      - 'research/recovered/STONEAGE-QUEST12-MINING-COMPETITION-ORIGINAL-SOURCE-R1.json'
       - 'tools/stoneage_quest_nonstation_quest16_source_branch_join.py'
       - 'tests/test_stoneage_quest_nonstation_quest16_source_branch_join.py'
       - 'research/recovered/STONEAGE-QUEST16-AXE-WOOD-SOURCE-R1.json'
@@ -67,6 +70,8 @@ jobs:
         run: python -m tools.stoneage_quest_nonstation_opening_coverage
       - name: Verify QUEST11 source branches for four pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest11_source_branch_join -v
+      - name: Verify QUEST12 source branch for one pending opening
+        run: python -m unittest tests.test_stoneage_quest_nonstation_quest12_source_branch_join -v
       - name: Verify QUEST16 source branches for two pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest16_source_branch_join -v
       - name: Verify QUEST13 source branch for one pending opening
