@@ -55,8 +55,30 @@ def _q26_items(doc):
 
 
 def report():
-    q13 = _q13_items(_read(Q13))
-    q26 = _q26_items(_read(Q26))
+    q13_doc = _read(Q13)
+    q26_doc = _read(Q26)
+    q13 = _q13_items(q13_doc)
+    q26 = _q26_items(q26_doc)
+    carrier_identity = dict(
+        q13_carrier=q13_doc["carrier"],
+        q26_carrier=q26_doc["source_scope"],
+        q13_source_archive_sha256=q13_doc["source_archive_sha256"],
+        q26_source_archive_sha256=q26_doc["verified_private_carriers"]["NPC_ZIP_sha256"],
+        q13_private_item_archive_sha256=q13_doc["private_item_archive_sha256"],
+        q26_private_item_archive_sha256=q26_doc["verified_private_carriers"]["ITEM_ZIP_sha256"],
+        same_npc_source_archive=(
+            q13_doc["source_archive_sha256"]
+            == q26_doc["verified_private_carriers"]["NPC_ZIP_sha256"]
+        ),
+        same_private_item_archive=(
+            q13_doc["private_item_archive_sha256"]
+            == q26_doc["verified_private_carriers"]["ITEM_ZIP_sha256"]
+        ),
+        official_same_deployment_authenticated=False,
+    )
+    require(carrier_identity["same_npc_source_archive"]
+            and carrier_identity["same_private_item_archive"],
+            "QUEST13/QUEST26 do not resolve to the same preserved mixed25 carriers")
     require(2414 in q13 and 2424 in q13 and 2425 in q13 and 2426 in q13
             and 2414 in q26 and 2415 in q26, "collision item population changed")
 
@@ -91,6 +113,7 @@ def report():
         schema="stoneage.quest.collision-item-source-identity-crosswalk.r1",
         q13_report=dict(path=Q13[0], blob=Q13[1]),
         q26_report=dict(path=Q26[0], blob=Q26[1]),
+        carrier_identity=carrier_identity,
         exact_cross_report_identity=exact_2414,
         shared_image_alias_nonidentity_pairs=alias_pairs,
         limits=dict(
