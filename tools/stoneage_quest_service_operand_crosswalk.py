@@ -499,11 +499,23 @@ def report():
         if row["service"] != "random_item":
             continue
         source = rand_sections.get((row["script"], row["ordinal"]))
-        audit.require(source is not None and source[2] == "ACCEPT"
-                      and source[3] == row["event_number"]
-                      and source[4] == row["condition_sha256"]
-                      and source[5] == row["operand_sha256"],
-                      "GetRandItem source section or operand does not match pinned itemset census")
+        source_match = (source is not None and source[2] == "ACCEPT"
+                        and source[3] == row["event_number"]
+                        and source[4] == row["condition_sha256"])
+        operand_match = source is not None and source[5] == row["operand_sha256"]
+        audit.require(source_match and operand_match,
+                      "GetRandItem source section or operand mismatch: " + repr({
+                          "key": (row["script"], row["ordinal"], row["group"]),
+                          "source_present": source is not None,
+                          "source_type": source[2] if source else None,
+                          "source_event_number": source[3] if source else None,
+                          "row_event_number": row["event_number"],
+                          "source_condition_sha256": source[4] if source else None,
+                          "row_condition_sha256": row["condition_sha256"],
+                          "source_operand_sha256": source[5] if source else None,
+                          "row_operand_sha256": row["operand_sha256"],
+                          "operand_shape": row["operand_shape"],
+                      }))
         audit.require(source[7] == 0 or row["operand_shape"] == "UNPARSED",
                       "malformed GetRandItem source token was silently normalized")
         row["itemset_candidate_source_verified"] = True
