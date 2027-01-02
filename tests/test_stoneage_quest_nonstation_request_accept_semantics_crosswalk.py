@@ -63,7 +63,7 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
                 self.assertRegex(candidate["condition_sha256"], "^[0-9a-f]{64}$")
                 self.assertIsInstance(candidate["conditions"], list)
                 self.assertIsInstance(candidate["item_refs"], dict)
-                self.assertIsInstance(candidate["operations"], list)
+                self.assertIsInstance(candidate["operations"], dict)
         for row in unique:
             group = row["numbered_request_group"]
             self.assertEqual(group["number_only_cartesian_candidate_count"], 1)
