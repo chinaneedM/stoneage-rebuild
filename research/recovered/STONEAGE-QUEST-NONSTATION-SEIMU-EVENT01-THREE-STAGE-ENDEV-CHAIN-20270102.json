@@ -6,7 +6,8 @@
     "source_catalogue_git_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
     "priority_raw_condition_report_git_blob": "87c69ca409e2415e0cdb092c6b2bd915dce338c5",
     "controlled_request_chain_git_blob": "85b1a1587a69e621225c0c1db0b558c245aea448",
-    "controlled_request_chain_carrier_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+    "controlled_request_chain_carrier_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "integration72_item_name_crosswalk_git_blob": "ea741a92546924fceda7ee56a7ef33a7a3cdc6b5"
   },
   "npc_placements": {
     "request_npc": [
@@ -66,7 +67,8 @@
         ],
         "request_get_item_ids": [
           2603
-        ]
+        ],
+        "request_item_name_candidate": "先見之光"
       },
       "accept": {
         "script": "seimu/event/event01_2",
@@ -107,7 +109,8 @@
         ],
         "accept_get_item_ids": [
           2606
-        ]
+        ],
+        "accept_reward_item_name_candidate": "空想的豎琴"
       },
       "produces_end_flag": 32,
       "produces_item": 2606
@@ -143,7 +146,8 @@
         ],
         "request_get_item_ids": [
           2603
-        ]
+        ],
+        "request_item_name_candidate": "先見之光"
       },
       "accept": {
         "script": "seimu/event/event01_2",
@@ -185,7 +189,8 @@
         ],
         "accept_get_item_ids": [
           2605
-        ]
+        ],
+        "accept_reward_item_name_candidate": "空想的帽子"
       },
       "requires_prior_end_flags": [
         4,
@@ -226,7 +231,8 @@
         ],
         "request_get_item_ids": [
           2603
-        ]
+        ],
+        "request_item_name_candidate": "先見之光"
       },
       "accept": {
         "script": "seimu/event/event01_2",
@@ -269,7 +275,8 @@
         ],
         "accept_get_item_ids": [
           2604
-        ]
+        ],
+        "accept_reward_item_name_candidate": "空想的衣服"
       },
       "requires_prior_end_flags": [
         4,
@@ -534,7 +541,8 @@
     "stage33_requires_stage32": true,
     "stage34_requires_stages32and33": true,
     "endev4_has_two_competing_source_writers": true,
-    "priority_edges_59_60_resolved_by_this_chain": true
+    "priority_edges_59_60_explained_except_endev4_source": true,
+    "endev4_source_unresolved": true
   },
   "limits": {
     "request_accept_chain_is_static_source_logic": true,
@@ -547,5 +555,43 @@
     "task_completion_proven": false,
     "player_save_read_or_write": false,
     "gameplay_enabled": false
+  },
+  "item_name_candidates": {
+    "source_report": "STONEAGE-INTEGRATION72-DREAM-SAGE-FOUR-ITEM-TW1-ORIGINAL-PIXEL-SOURCE-R1.json",
+    "scope": "CROSS_CARRIER_SHORT_NAME_CANDIDATES_NOT_SAME_DEPLOYMENT_AUTHENTICATION",
+    "items": [
+      {
+        "item_id": 2603,
+        "source_item_short_name": "先見之光",
+        "source_a_full_94_field_row_sha256": "10faafea60aacc2a845c22de1be73924173effc45d82c654d6685579f98a26c4",
+        "source_b_full_94_field_row_sha256": "10faafea60aacc2a845c22de1be73924173effc45d82c654d6685579f98a26c4",
+        "pixel_source_existing_TW1_retail_decoded_candidate": true,
+        "source_item_and_TW1_graphics_authenticated_same_official_deployment": false
+      },
+      {
+        "item_id": 2604,
+        "source_item_short_name": "空想的衣服",
+        "source_a_full_94_field_row_sha256": "71535042770a5b599a30fc62c7e0af83d4e2107ea4e4252ab450fa4e1936367d",
+        "source_b_full_94_field_row_sha256": "71535042770a5b599a30fc62c7e0af83d4e2107ea4e4252ab450fa4e1936367d",
+        "pixel_source_existing_TW1_retail_decoded_candidate": true,
+        "source_item_and_TW1_graphics_authenticated_same_official_deployment": false
+      },
+      {
+        "item_id": 2605,
+        "source_item_short_name": "空想的帽子",
+        "source_a_full_94_field_row_sha256": "e1c02281f1f970b089af721a7a5b38e30f238dc14e40b1ede07ccadccd31be01",
+        "source_b_full_94_field_row_sha256": "e1c02281f1f970b089af721a7a5b38e30f238dc14e40b1ede07ccadccd31be01",
+        "pixel_source_existing_TW1_retail_decoded_candidate": true,
+        "source_item_and_TW1_graphics_authenticated_same_official_deployment": false
+      },
+      {
+        "item_id": 2606,
+        "source_item_short_name": "空想的豎琴",
+        "source_a_full_94_field_row_sha256": "60973204c881f073558d49e3227d283393e6ac30b69d5ab41369acac58a809c2",
+        "source_b_full_94_field_row_sha256": "60973204c881f073558d49e3227d283393e6ac30b69d5ab41369acac58a809c2",
+        "pixel_source_existing_TW1_retail_decoded_candidate": true,
+        "source_item_and_TW1_graphics_authenticated_same_official_deployment": false
+      }
+    ]
   }
 }
