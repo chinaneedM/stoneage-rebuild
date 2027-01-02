@@ -46,7 +46,16 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
                 self.assertIsNone(row["accept_flag_tests"])
             else:
                 self.assertIsInstance(row["accept_flag_tests"], list)
-            self.assertIsInstance(row["request_getitem_vs_accept_predicate_overlap"], list)
+            for field in (
+                "request_getitem_vs_accept_predicate_overlap",
+                "request_getitem_vs_accept_delitem_overlap",
+                "request_delitem_vs_accept_predicate_overlap",
+                "request_delitem_vs_accept_getitem_overlap",
+                "request_predicate_vs_accept_getitem_overlap",
+                "request_predicate_vs_accept_delitem_overlap",
+            ):
+                self.assertIsInstance(row[field], list)
+            self.assertIsInstance(row["request_delitem_ids"], list)
             self.assertIsInstance(row["shared_written_flags"], list)
             self.assertFalse(row["candidate_is_unique_identity"])
             self.assertFalse(row["direct_reply_witness"])
