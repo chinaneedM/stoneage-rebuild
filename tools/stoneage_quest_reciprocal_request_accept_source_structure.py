@@ -31,6 +31,24 @@ def _event(script, ordinal, kind, number):
                 condition=row.get("raw_condition", row.get("condition_literal")),
                 commands=row["commands"], section_sha256=row.get("source_block_sha256", row.get("section_sha256")))
 
+def _values(event, key):
+    commands = event["commands"]
+    if isinstance(commands, dict):
+        return commands.get(key, [])
+    return [
+        operand
+        for command in commands if command["key"] == key
+        for operand in command.get("operands", [])
+    ]
+
+
+def _endsetflg(event):
+    commands = event["commands"]
+    if isinstance(commands, dict):
+        return commands.get("EndSetFlg", [])
+    return [command["value"] for command in commands if command["key"] == "EndSetFlg"]
+
+
 def report():
     q13_doc, q26_doc = _load(Q13), _load(Q26)
     q13_a, q13_b = _script(q13_doc, "jaruga/event/event07_1"), _script(q13_doc, "jaruga/event/event07_2")
@@ -49,10 +67,10 @@ def report():
         "side_b_accept": _event(q26_b, 1, "ACCEPT", 2),
         "side_b_request": _event(q26_b, 2, "REQUEST", 2),
     }
-    require(q13["event7_request"]["commands"].get("GetItem") == [{"item_id": 2425, "explicit_quantity": None}], "QUEST13 event7 REQUEST changed")
-    require(q13["event7_accept"]["commands"].get("DelItem") == [{"item_id": 2425, "explicit_quantity": None}, {"item_id": 2424, "explicit_quantity": None}], "QUEST13 event7 ACCEPT changed")
-    require(q13["event8_request"]["commands"].get("GetItem") == [{"item_id": 2426, "explicit_quantity": None}], "QUEST13 event8 REQUEST changed")
-    require(q13["event8_accept"]["commands"].get("DelItem") == [{"item_id": 2426, "explicit_quantity": None}], "QUEST13 event8 ACCEPT changed")
+    require(_values(q13["event7_request"], "GetItem") == [{"item_id": 2425, "explicit_quantity": None}], "QUEST13 event7 REQUEST changed")
+    require(_values(q13["event7_accept"], "DelItem") == [{"item_id": 2425, "explicit_quantity": None}, {"item_id": 2424, "explicit_quantity": None}], "QUEST13 event7 ACCEPT changed")
+    require(_values(q13["event8_request"], "GetItem") == [{"item_id": 2426, "explicit_quantity": None}], "QUEST13 event8 REQUEST changed")
+    require(_values(q13["event8_accept"], "DelItem") == [{"item_id": 2426, "explicit_quantity": None}], "QUEST13 event8 ACCEPT changed")
     require(q26["side_a_request"]["commands"].get("GetItem") == ["2414"], "QUEST26 side A REQUEST changed")
     require(q26["side_b_accept"]["commands"].get("DelItem") == ["2414"], "QUEST26 side B ACCEPT changed")
     require(q26["side_b_request"]["commands"].get("GetItem") == ["2415"], "QUEST26 side B REQUEST changed")
@@ -60,10 +78,10 @@ def report():
     q26_structure = dict(
         a_request_to_b_accept_item=2414, b_accept_deletes_same_item=True,
         b_request_to_a_accept_item=2415, a_accept_deletes_same_item=True,
-        a_accept_getitem=q26["side_a_accept"]["commands"].get("GetItem"),
-        b_accept_getitem=q26["side_b_accept"]["commands"].get("GetItem"),
-        a_accept_endsetflg=q26["side_a_accept"]["commands"].get("EndSetFlg"),
-        b_accept_endsetflg=q26["side_b_accept"]["commands"].get("EndSetFlg"),
+        a_accept_getitem=_values(q26["side_a_accept"], "GetItem"),
+        b_accept_getitem=_values(q26["side_b_accept"], "GetItem"),
+        a_accept_endsetflg=_values(q26["side_a_accept"], "EndSetFlg"),
+        b_accept_endsetflg=_values(q26["side_b_accept"], "EndSetFlg"),
         a_request_sp=q26["side_a_request"]["condition"],
         b_request_sp=q26["side_b_request"]["condition"],
         a_clean_condition=q26["side_a_clean"]["condition"],
@@ -74,13 +92,13 @@ def report():
         event7_request_grant=2425, event7_accept_debit=2425,
         event7_accept_additional_debit=2424,
         event8_request_grant=2426, event8_accept_debit=2426,
-        event8_accept_grant=q13["event8_accept"]["commands"].get("GetItem"),
+        event8_accept_grant=_values(q13["event8_accept"], "GetItem"),
         event8_request_condition=q13["event8_request"]["condition"],
         event7_accept_condition=q13["event7_accept"]["condition"],
         event8_accept_condition=q13["event8_accept"]["condition"],
-        event7_accept_endsetflg=[row["value"] for row in q13["event7_accept"]["commands"] if row["key"] == "EndSetFlg"],
+        event7_accept_endsetflg=_endsetflg(q13["event7_accept"]),
         event8_request_endev_read="ENDEV=7",
-        event8_accept_endsetflg=[row["value"] for row in q13["event8_accept"]["commands"] if row["key"] == "EndSetFlg"],
+        event8_accept_endsetflg=_endsetflg(q13["event8_accept"]),
         same_numeric_event7_write_event8_read=True,
         endsetflg_endev_runtime_semantic_equivalence_verified=False,
         runtime_sequence_observed=False,
