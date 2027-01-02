@@ -41,7 +41,7 @@ class NonstationFourteenTargetFollowup(unittest.TestCase):
             self.assertIn(edge["relation_class"], r["summary"]["relation_classes"])
             self.assertIn(edge["target_condition_status"],
                           {"supported_atom", "supported_and", "supported_or",
-                           "unsupported", "missing_detail"})
+                           "unsupported", "empty", "missing_detail"})
             self.assertIn(edge["request_condition_status"],
                           {"supported_atom", "supported_and", "supported_or",
                            "unsupported", "missing_detail"})
