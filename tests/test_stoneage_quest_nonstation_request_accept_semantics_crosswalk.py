@@ -81,6 +81,22 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
             self.assertEqual((candidate["path"], candidate["ordinal"]),
                              (request["path"], request["ordinal"]))
 
+    def test_same_script_request_candidates_are_only_structural_hints(self):
+        multiple = [row for row in self.rows.values()
+                    if row["numbered_request_group"]["status"] == "multiple"]
+        distribution = {}
+        for row in multiple:
+            count = row["numbered_request_group"]["same_script_candidate_count"]
+            distribution[count] = distribution.get(count, 0) + 1
+        self.assertEqual(distribution, {0: 7, 1: 4, 2: 4})
+        for row in multiple:
+            group = row["numbered_request_group"]
+            self.assertEqual(group["same_script_candidate_count"],
+                             sum(candidate["path"] == row["script"]
+                                 for candidate in group["request_candidates"]))
+            self.assertTrue(group["same_script_match_is_not_identity_proof"])
+            self.assertIsNone(row["request_pair"]["request"])
+
     def test_all_accept_condition_groups_and_operations_bind_to_original_source(self):
         for row in self.rows.values():
             groups = row["accept_condition_groups"]
