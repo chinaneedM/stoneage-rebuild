@@ -178,8 +178,9 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
                     "accept_callback_sequence": [
                         ["remove"], ["create"], ["insert"], ["clear", 2], ["finish", 2]
                     ],
-                    "clear_helper": "_NPC_NowEventSetFlgCls",
-                    "finish_helper": "_NPC_EventSetFlg",
+                    "nowevent_toggle_helper": "_NPC_NowEventSetFlgCls",
+                    "endevent_set_helper": "_NPC_EventSetFlg",
+                    "raw_callback_clear_label_is_semantic_clear": False,
                     "helper_bodies_executed": False,
                 },
                 {
@@ -204,6 +205,14 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
                  "pre_stop_changes": [], "callee_body_executed": False},
             ],
         )
+        interpretation = row["interpretation"]
+        self.assertEqual(interpretation["nowevent_toggle_semantics"],
+                         "FIXED_DESCENDANT_SOURCE_COMPARISON_ONLY")
+        self.assertEqual(interpretation["endevent_set_semantics"],
+                         "FIXED_DESCENDANT_SOURCE_COMPARISON_ONLY")
+        self.assertEqual(interpretation["clean_helper_semantics"],
+                         "FIXED_DESCENDANT_SOURCE_COMPARISON_ONLY")
+        self.assertIn("instrumentation label only", interpretation["raw_callback_clear_label"])
         for value in row["limits"].values():
             self.assertFalse(value)
 
