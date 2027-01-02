@@ -1,0 +1,501 @@
+{
+  "schema": "stoneage.quest.mixed25_gmsv_static_semantics.r1",
+  "date": "2027-01-02",
+  "source_archive": {
+    "name": "stoneage-preserved-mixed25-original.rar",
+    "bytes": 361255180,
+    "sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "full_archive_sha256_reverified": true,
+    "format": "RAR4",
+    "solid": false
+  },
+  "extractor": {
+    "name": "7-Zip",
+    "version": "26.07",
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb",
+    "member_test_exit_code": 0,
+    "member_test_result": "Everything is Ok",
+    "test_scope": "single exact GMSV member; full parent archive was not exhaustively tested in this run"
+  },
+  "member": {
+    "path": "石器2.5客戶端+服務端+登入器/SA2.5服務端/gmsv/gmsv.exe",
+    "bytes": 1897867,
+    "rar_header_crc32": "6e31b63a",
+    "extracted_crc32": "6e31b63a",
+    "sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "packed_bytes": 605893,
+    "compression_method": "m5:22",
+    "version": 29,
+    "complete_member_verified": true
+  },
+  "pe": {
+    "machine": "0x14c",
+    "machine_name": "IMAGE_FILE_MACHINE_I386",
+    "optional_header": "PE32",
+    "image_base": "0x400000",
+    "size_of_image": 29569024,
+    "section_count": 5,
+    "sections": [
+      {
+        "name": ".text",
+        "rva": "0x1000",
+        "virtual_size": 1418648,
+        "raw_offset": 1024,
+        "raw_size": 1418752,
+        "raw_end": 1419776,
+        "sha256": "2a42c0ce1951b0963898e2a5c95be920b8eb3b42bf329b012ba03a6d4ebcd11d"
+      },
+      {
+        "name": ".data",
+        "rva": "0x15c000",
+        "virtual_size": 213100,
+        "raw_offset": 1419776,
+        "raw_size": 213504,
+        "raw_end": 1633280,
+        "sha256": "f30026ba6ed6212b59cdf580fed718610c70af47f03c6d41ac65f35fc5a5ae95"
+      },
+      {
+        "name": ".rdata",
+        "rva": "0x191000",
+        "virtual_size": 105864,
+        "raw_offset": 1633280,
+        "raw_size": 105984,
+        "raw_end": 1739264,
+        "sha256": "c2740af5992a885b4d4ba14c988525ff7fa3b3329e973d87d628a28d6b5c0611"
+      },
+      {
+        "name": ".bss",
+        "rva": "0x1ab000",
+        "virtual_size": 27814784,
+        "raw_offset": 0,
+        "raw_size": 0,
+        "raw_end": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": ".idata",
+        "rva": "0x1c32000",
+        "virtual_size": 2704,
+        "raw_offset": 1739264,
+        "raw_size": 3072,
+        "raw_end": 1742336,
+        "sha256": "4838a3158456bd0a8eee76a8a666fa67222d5e3b432a87f50906f0b2c64ae0d4"
+      }
+    ],
+    "coff_symbol_table_offset": 1742336,
+    "coff_symbol_count": 5210,
+    "coff_symbol_table_end": 1836116,
+    "coff_symbol_table_complete": true,
+    "string_table_offset": 1836116,
+    "string_table_length_field": 61751,
+    "string_table_bytes_available": 61751,
+    "string_table_complete": true
+  },
+  "symbol_windows": [
+    {
+      "name": "_NPC_MsgDisp",
+      "va": "0x4ae190",
+      "section_relative_offset": "0xad190",
+      "raw_file_offset": "0xad590",
+      "window_end_section_relative": "0xaf960",
+      "window_bytes": 10192,
+      "window_sha256": "e2928ffa984786c14a29fb679a6249cd23c8f98bc766de23314dd3322064f5e8"
+    },
+    {
+      "name": "_NPC_TypeCheck",
+      "va": "0x4b19b0",
+      "section_relative_offset": "0xb09b0",
+      "raw_file_offset": "0xb0db0",
+      "window_end_section_relative": "0xb1390",
+      "window_bytes": 2528,
+      "window_sha256": "4e3f4e8275e83980f17108a61ecfc510d23562f17f69c687274fc463d449f337"
+    },
+    {
+      "name": "_NPC_EventAdd",
+      "va": "0x4ad1d0",
+      "section_relative_offset": "0xac1d0",
+      "raw_file_offset": "0xac5d0",
+      "window_end_section_relative": "0xad190",
+      "window_bytes": 4032,
+      "window_sha256": "0c172f55578127c5663ccb6694fe01a2413b04301c60a011265d99ac954ff381"
+    },
+    {
+      "name": "_NPC_AcceptDel",
+      "va": "0x4b0960",
+      "section_relative_offset": "0xaf960",
+      "raw_file_offset": "0xafd60",
+      "window_end_section_relative": "0xb08f0",
+      "window_bytes": 3984,
+      "window_sha256": "7958b10debd6700b6bcf0babb45b69cc58ea3b0e19942a1f59b554e60b0ecbf7"
+    },
+    {
+      "name": "_NPC_EventAddItem",
+      "va": "0x4aa820",
+      "section_relative_offset": "0xa9820",
+      "raw_file_offset": "0xa9c20",
+      "window_end_section_relative": "0xa9e10",
+      "window_bytes": 1520,
+      "window_sha256": "df642b1ad92394e4cf5efb0edd673c6c1a14cde48be5006f81d610f35f03d82e"
+    },
+    {
+      "name": "_NPC_EventDelItem",
+      "va": "0x4acb10",
+      "section_relative_offset": "0xabb10",
+      "raw_file_offset": "0xabf10",
+      "window_end_section_relative": "0xac1d0",
+      "window_bytes": 1728,
+      "window_sha256": "f80f900dbda4028a2b8d17f9dcdd6da1ce9a25d1819a0075b928ee2b029345c0"
+    },
+    {
+      "name": "_NPC_ItemFullCheck",
+      "va": "0x4a9fd0",
+      "section_relative_offset": "0xa8fd0",
+      "raw_file_offset": "0xa93d0",
+      "window_end_section_relative": "0xa9820",
+      "window_bytes": 2128,
+      "window_sha256": "390c0e86bef82133339fdf3e28fe0a4087de9412ce8b08916de5369213cdad3c"
+    },
+    {
+      "name": "_NPC_NowEventSetFlg",
+      "va": "0x48fcc0",
+      "section_relative_offset": "0x8ecc0",
+      "raw_file_offset": "0x8f0c0",
+      "window_end_section_relative": "0x8ed40",
+      "window_bytes": 128,
+      "window_sha256": "2cce7c777a884ba2c46acdf0a1828c5df62da7214a0d3f3f5a8e646481ecfcdf"
+    },
+    {
+      "name": "_NPC_NowEventSetFlgCls",
+      "va": "0x48fd40",
+      "section_relative_offset": "0x8ed40",
+      "raw_file_offset": "0x8f140",
+      "window_end_section_relative": "0x8edc0",
+      "window_bytes": 128,
+      "window_sha256": "0e44776fd6272c4f07e096e9a77001bb0427c8bd16621c37a3395814248236f2"
+    },
+    {
+      "name": "_NPC_NowEventCheckFlg",
+      "va": "0x48fdc0",
+      "section_relative_offset": "0x8edc0",
+      "raw_file_offset": "0x8f1c0",
+      "window_end_section_relative": "0x8ee20",
+      "window_bytes": 96,
+      "window_sha256": "bcbaddac58785c79cc3a15fddc500b70467ec59ed96c1d171768464306dbdd24"
+    },
+    {
+      "name": "_NPC_NowEndEventSetFlgCls",
+      "va": "0x48fe20",
+      "section_relative_offset": "0x8ee20",
+      "raw_file_offset": "0x8f220",
+      "window_end_section_relative": "0x8ef50",
+      "window_bytes": 304,
+      "window_sha256": "b19df953af65b9dbb8d3baa2303ebde971067ec3587a2275e043f498b3c8ac8f"
+    },
+    {
+      "name": "_NPC_EventSetFlg",
+      "va": "0x4900d0",
+      "section_relative_offset": "0x8f0d0",
+      "raw_file_offset": "0x8f4d0",
+      "window_end_section_relative": "0x8f170",
+      "window_bytes": 160,
+      "window_sha256": "b35fd17eb499b2dc27161ee08db711775ae52fb1ecd84570da07acafae78d8bd"
+    },
+    {
+      "name": "_NPC_EventCheckFlg",
+      "va": "0x48fc60",
+      "section_relative_offset": "0x8ec60",
+      "raw_file_offset": "0x8f060",
+      "window_end_section_relative": "0x8ecc0",
+      "window_bytes": 96,
+      "window_sha256": "0671fdab6823dc64f088775ab1cd0fa749ab51f479dfdb7f547cd88a69161f8e"
+    },
+    {
+      "name": "_NPC_RequestMain",
+      "va": "0x4b1910",
+      "section_relative_offset": "0xb0910",
+      "raw_file_offset": "0xb0d10",
+      "window_end_section_relative": "0xb09b0",
+      "window_bytes": 160,
+      "window_sha256": "02a30f5394a397d86b52af9c23794b744fae4b11816c7de5959a81564f4ecfa9"
+    },
+    {
+      "name": "_NPC_AcceptMain",
+      "va": "0x4b1900",
+      "section_relative_offset": "0xb0900",
+      "raw_file_offset": "0xb0d00",
+      "window_end_section_relative": "0xb0910",
+      "window_bytes": 16,
+      "window_sha256": "05d42063aee6b233aae09959bb03c6e4fe76e009ceec8b476a7daa9efe4c4f92"
+    },
+    {
+      "name": "_NPC_CleanMain",
+      "va": "0x4b18f0",
+      "section_relative_offset": "0xb08f0",
+      "raw_file_offset": "0xb0cf0",
+      "window_end_section_relative": "0xb0900",
+      "window_bytes": 16,
+      "window_sha256": "33138b059a802172c3977508aed69e0bdbd7947e1e1b88ab9d4747aeddb56529"
+    }
+  ],
+  "priority_npc_source_files": [
+    {
+      "path": "gmsv/data/npc/giiru/event/garunaev2",
+      "bytes": 2606,
+      "rar_header_crc32": "39b51285",
+      "extracted_crc32": "39b51285",
+      "sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/giiru/event/garunaev3",
+      "bytes": 3068,
+      "rar_header_crc32": "87e1219b",
+      "extracted_crc32": "87e1219b",
+      "sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/giiru/event/garunaev5",
+      "bytes": 2601,
+      "rar_header_crc32": "7c3ee688",
+      "extracted_crc32": "7c3ee688",
+      "sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/giiru/event/garunaev6",
+      "bytes": 3704,
+      "rar_header_crc32": "42359721",
+      "extracted_crc32": "42359721",
+      "sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/jaruga/event/20501ev1",
+      "bytes": 2584,
+      "rar_header_crc32": "ee98f796",
+      "extracted_crc32": "ee98f796",
+      "sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/jaruga/event/event07_1",
+      "bytes": 1331,
+      "rar_header_crc32": "8c78fde3",
+      "extracted_crc32": "8c78fde3",
+      "sha256": "240b89e05ff0c40f36cae0200525560924b1693e1a08dc9bcc0aa1811df3c121",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/jaruga/event/event07_2",
+      "bytes": 982,
+      "rar_header_crc32": "db73bf74",
+      "extracted_crc32": "db73bf74",
+      "sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/jaruga/event/ruri01",
+      "bytes": 2285,
+      "rar_header_crc32": "1016c6e0",
+      "extracted_crc32": "1016c6e0",
+      "sha256": "c843bf8f2a57c3542ec922188f3ba0e380c298af87cc824b224fc62ccc58fa70",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/jaruga/event/ruri02",
+      "bytes": 1766,
+      "rar_header_crc32": "7353ffa8",
+      "extracted_crc32": "7353ffa8",
+      "sha256": "833bbeb1e88a83f1b72f71f50586177577f4824a5b135128976ae2bdf24ef71d",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/sainasu/event/event02_1",
+      "bytes": 1185,
+      "rar_header_crc32": "1f8535ba",
+      "extracted_crc32": "1f8535ba",
+      "sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/sainasu/event/event02_2",
+      "bytes": 1131,
+      "rar_header_crc32": "745d963a",
+      "extracted_crc32": "745d963a",
+      "sha256": "eb3f9a9c9bbf1776de7533f57c529c1948c2cc8c1fb22945c49d61950f153e9b",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/sainasu/event/event13_1",
+      "bytes": 1724,
+      "rar_header_crc32": "621fc922",
+      "extracted_crc32": "621fc922",
+      "sha256": "b876eb2967a97eaf82e68570c36aee123161febe31a45d7e65c28be9d205dd6b",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/seimu/event/event01_1",
+      "bytes": 4750,
+      "rar_header_crc32": "d55c4df9",
+      "extracted_crc32": "d55c4df9",
+      "sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "sha256_matches_prior_raw_condition_receipt": true
+    },
+    {
+      "path": "gmsv/data/npc/seimu/event/event01_2",
+      "bytes": 3079,
+      "rar_header_crc32": "712a1e19",
+      "extracted_crc32": "712a1e19",
+      "sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "sha256_matches_prior_raw_condition_receipt": true
+    }
+  ],
+  "control_flow": {
+    "request_like_thanksmsg_eventadd": {
+      "source_signature": "ThanksMsg plus GetItem declarations in TYPE:REQUEST event blocks",
+      "call_site": "0x4aea04",
+      "callee": "_NPC_EventAdd",
+      "return_test": "0x4aea09 test eax,eax",
+      "failure_branch": "0x4aea0b to failure path before NOWEVENT/ENDEVENT mutation",
+      "success_now_set": "0x4aea26 _NPC_NowEventSetFlg (idempotent OR)",
+      "optional_endset_toggle": "0x4aea62 _NPC_NowEventSetFlgCls (XOR on current EventNo)",
+      "optional_endset_write": "0x4aea82 _NPC_EventSetFlg (idempotent OR for each EndSetFlg operand)",
+      "clean_loop_helper": "0x4afd38 _NPC_NowEndEventSetFlgCls (conditional clear of both flag sets)"
+    },
+    "accept_like_thanksmsg_acceptdel": {
+      "source_signature": "ThanksMsg plus GetItem/DelItem declarations in TYPE:ACCEPT event blocks",
+      "call_site": "0x4ae4b1",
+      "callee": "_NPC_AcceptDel",
+      "return_test": "0x4ae4b6 test eax,eax",
+      "failure_branch": "0x4ae4b8 to failure path before EndSetFlg mutation",
+      "optional_endset_toggle": "0x4ae500 _NPC_NowEventSetFlgCls (XOR on current EventNo)",
+      "optional_endset_write": "0x4ae520 _NPC_EventSetFlg (idempotent OR for each EndSetFlg operand)",
+      "clean_loop_helper": "0x4afd38 _NPC_NowEndEventSetFlgCls (conditional clear of both flag sets)"
+    },
+    "request_main_gate": {
+      "function": "_NPC_RequestMain",
+      "va": "0x4b1910",
+      "eventno_parse": "0x4b194a _NPC_Util_GetStrFromStrWithDelim(EventNo)",
+      "flag_read": "0x4b195e _NPC_NowEventCheckFlg",
+      "when_now_absent": "calls _NPC_MsgDisp mode 5 at 0x4b1976",
+      "when_now_present": "calls _NPC_MsgDisp mode 0 at 0x4b1995",
+      "flag_mutation_in_wrapper": false
+    },
+    "eventadd_return_contract": {
+      "preflight": "0x4ad247 _NPC_ItemFullCheck; 0x4ad24c tests result",
+      "grant": "0x4ada24 _NPC_EventAddItem; 0x4ada29 tests result; 0x4ada2d aborts with zero return on failure",
+      "meaning": "REQUEST-like EventAdd failure prevents the caller from writing NOWEVENT/ENDEVENT flags"
+    },
+    "acceptdel_item_return_contract": {
+      "preflight": "0x4b09c9 _NPC_ItemFullCheck; 0x4b09ce tests result",
+      "grant": "0x4b187a _NPC_EventAddItem; next instruction at 0x4b187f jumps to continuation without testing EAX",
+      "debit": "0x4b18be _NPC_EventDelItem; next instruction at 0x4b18c3 jumps to continuation without testing EAX",
+      "meaning": "AcceptDel checks its preflight and returns success/failure to its caller, but the individual GetItem/DelItem helper return values are not propagated at these call sites"
+    },
+    "eventadditem_failure": {
+      "item_factory_failure": "0x4aab61 compares ITEM_makeItemAndRegist result with -1; 0x4aab6c returns zero",
+      "inventory_insert_failure": "0x4aa9a7 checks CHAR_addItemSpecificItemIndex result > 19; 0x4aad77 cleans only the current created item via ITEM_endExistItemsOne, then jumps to zero return",
+      "prior_success_rollback": "no prior-iteration rollback loop is present in this function window; partial prior grants are a static risk inference, not dynamically executed"
+    },
+    "type_dispatch": {
+      "function": "_NPC_TypeCheck",
+      "type_key_va": "0x59e551",
+      "request_token_va": "0x59e556",
+      "accept_token_va": "0x59e55e",
+      "request_token_compare": "0x4b1bf1",
+      "accept_token_compare": "0x4b1c10",
+      "request_eventno_gate": "0x4b1e59 reads EventNo then calls _NPC_NowEventCheckFlg at 0x4b1e8c; absent selects _NPC_MsgDisp mode 5; present selects mode 6",
+      "accept_prompt": "TYPE:ACCEPT selects _NPC_MsgDisp mode 6",
+      "scope_note": "This is prompt/dispatch selection, not proof that a user completed an interaction."
+    },
+    "normal_message_acceptdel_path": {
+      "source_key": "NomalMsg",
+      "call_site": "0x4b1eff",
+      "callee": "_NPC_AcceptDel",
+      "return_test": "0x4b1f06",
+      "success_now_set": "0x4b1f24 _NPC_NowEventSetFlg (idempotent OR)",
+      "optional_endset_toggle": "0x4b1fbb _NPC_NowEventSetFlgCls",
+      "optional_endset_write": "0x4b1fd8 _NPC_EventSetFlg",
+      "clean_loop_helper": "0x4b2069 _NPC_NowEndEventSetFlgCls"
+    },
+    "alternate_acceptmsg_eventadd_path": {
+      "source_key": "AcceptMsg",
+      "call_site": "0x4af0e1",
+      "callee": "_NPC_EventAdd",
+      "return_test": null,
+      "following_flag_helper": "0x4af0f0 _NPC_NowEventSetFlgCls",
+      "qualification": "A separate AcceptMsg path; do not conflate it with the ThanksMsg+EventAdd path whose return is checked at 0x4aea09."
+    }
+  },
+  "helper_runtime_probe": {
+    "path": "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-FLAG-HELPER-UNICORN-20270102.json",
+    "engine": "Unicorn 2.1.4",
+    "native_helper_functions_executed": [
+      "NPC_NowEventSetFlg",
+      "NPC_NowEventSetFlgCls",
+      "NPC_NowEventCheckFlg",
+      "NPC_NowEndEventSetFlgCls",
+      "NPC_EventSetFlg",
+      "NPC_EventCheckFlg",
+      "NPC_RequestMain"
+    ],
+    "flags_tested": [
+      0,
+      2,
+      13,
+      18,
+      19,
+      31,
+      32,
+      34,
+      63
+    ],
+    "controlled_actor_only": true,
+    "report_sha256": "acf53dd70c58b1869f4c0839089154a9de9a2d9e7be652bcfd747125faaee0b3",
+    "probe_script_sha256": "8c59e0030dabd28e311433a5084158534140dbce4b490d77dbfd9f47faa5b880",
+    "request_main_gate": {
+      "NOWEVENT_absent_message_mode": 5,
+      "NOWEVENT_present_message_mode": 0,
+      "flag_mutations": false
+    }
+  },
+  "limits": {
+    "whole_server_started": false,
+    "original_client_started": false,
+    "real_player_save_loaded": false,
+    "REQUEST_or_ACCEPT_whole_event_script_executed": false,
+    "GetItem_failure_branch_dynamically_executed": false,
+    "item_transaction_dynamically_executed": false,
+    "persistent_storage_verified": false,
+    "official_early_deployment_identity_authenticated": false,
+    "gameplay_verified": false
+  },
+  "interpretation": {
+    "confirmed": [
+      "NOWEVENT setter is idempotent OR; NOWEVENT SetFlgCls is unconditional XOR toggle.",
+      "ENDEVENT setter is idempotent OR and calls AddFMAdv only when the target bit was absent.",
+      "CleanFlg helper conditionally clears the selected bit from both NOWEVENT and ENDEVENT.",
+      "The ThanksMsg+EventAdd path checks EventAdd result before its flag mutations.",
+      "The ThanksMsg+AcceptDel path checks AcceptDel overall result, but AcceptDel does not check the individual EventAddItem/EventDelItem return values at the inspected call sites.",
+      "NPC_RequestMain is a message gate based on EventNo and NOWEVENT; it does not mutate flags."
+    ],
+    "static_risk_inferences": [
+      "NPC_EventAddItem can return failure after earlier loop iterations inserted items; no rollback of those earlier iterations is visible in its inspected function window.",
+      "NPC_AcceptDel may return success after individual GetItem/DelItem helper failure because those helper results are ignored; this can permit downstream flag updates if its other checks pass."
+    ],
+    "not_proven": [
+      "Exact behavior on every real inventory-full or item-factory failure scenario.",
+      "Whether every branch above is reached by the same official early deployment build.",
+      "Persistent player-save behavior or completed gameplay."
+    ]
+  },
+  "reproducibility": {
+    "static_recheck_tool": "tools/stoneage_quest_mixed25_gmsv_recheck.py",
+    "static_recheck_tool_sha256": "aa7059d7ba97d9398ad25ca5b242450a921f885d47383b4b6c0f5315ed0bf3fc",
+    "flag_helper_probe_tool": "tools/stoneage_quest_mixed25_gmsv_flag_helper_probe.py",
+    "flag_helper_probe_tool_sha256": "8c59e0030dabd28e311433a5084158534140dbce4b490d77dbfd9f47faa5b880",
+    "flag_helper_probe_report": "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-FLAG-HELPER-UNICORN-20270102.json",
+    "flag_helper_probe_report_sha256": "acf53dd70c58b1869f4c0839089154a9de9a2d9e7be652bcfd747125faaee0b3"
+  }
+}
