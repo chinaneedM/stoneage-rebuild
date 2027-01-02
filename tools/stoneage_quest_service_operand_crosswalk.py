@@ -643,7 +643,8 @@ def report():
                 additional_command_counts=extra, target_groups=len(rows),
                 services=counts, getranditem_source_join=dict(
                     service_groups=len(random_rows), source_sections=len(rand_section_keys),
-                    source_census_sections=len(rand_sections), source_census_accept_sections=len(all_accept_sections),\n                    source_census_message_sections=len(message_sections),
+                    source_census_sections=len(rand_sections), source_census_accept_sections=len(all_accept_sections),
+                    source_census_message_sections=len(message_sections),
                     unrepresented_accept_sections=len(unmatched_accept_sections),
                     unrepresented_accept_section_keys=sorted(unmatched_accept_sections),
                     unrepresented_accept_candidate_occurrences=unmatched_accept_candidate_occurrences,
