@@ -1,0 +1,551 @@
+{
+  "schema": "stoneage.quest.seimu.event01.three-stage-endev-dependency-chain.r1",
+  "date": "2027-01-02",
+  "source_scope": "LATER_COMMUNITY_PRESERVED_MIXED25_STATIC_SCRIPT_CHAIN_NOT_AUTHENTICATED_OFFICIAL_DEPLOYMENT",
+  "sources": {
+    "source_catalogue_git_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
+    "priority_raw_condition_report_git_blob": "87c69ca409e2415e0cdb092c6b2bd915dce338c5",
+    "controlled_request_chain_git_blob": "85b1a1587a69e621225c0c1db0b558c245aea448",
+    "controlled_request_chain_carrier_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+  },
+  "npc_placements": {
+    "request_npc": [
+      {
+        "create_source_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2"
+      }
+    ],
+    "accept_npcs": [
+      {
+        "create_source_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2"
+      },
+      {
+        "create_source_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "stage_order": 1,
+      "event_number": 32,
+      "request": {
+        "script": "seimu/event/event01_1",
+        "ordinal": 2,
+        "event_number": 32,
+        "type": "REQUEST",
+        "condition": "ENDEV=4",
+        "condition_sha256": "1a118fac30e350b88f2d50028ae20f1359608a05eadef43ffaf5c5a777c14b05",
+        "source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "section_sha256": "679d5a53c9a37e2eea943033b4266b5620d14815c515300f4990ecc980e8d1cb",
+        "item_numeric_refs": {
+          "GetItem": [
+            2603
+          ],
+          "predicate_ITEM": []
+        },
+        "source_operations": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "TYPE": 1
+        },
+        "end_set_flags": [],
+        "prerequisites_end_flags": [
+          4
+        ],
+        "request_get_item_ids": [
+          2603
+        ]
+      },
+      "accept": {
+        "script": "seimu/event/event01_2",
+        "ordinal": 3,
+        "event_number": 32,
+        "type": "ACCEPT",
+        "condition": "ENDEV=4&ITEM=2603",
+        "condition_sha256": "aac1bc9eb3e2aa72b1b15f34ebba2c926dbd5ef8a5dfec572215dce8c8805252",
+        "source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "section_sha256": "0e15675cfc38b01ae6f9bc3bdf5acdf0374025477822005a651f2a0cf92a4dfc",
+        "item_numeric_refs": {
+          "DelItem": [
+            2603
+          ],
+          "GetItem": [
+            2606
+          ],
+          "predicate_ITEM": [
+            2603
+          ]
+        },
+        "source_operations": {
+          "DelItem": 1,
+          "EVENT": 1,
+          "EndSetFlg": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "TYPE": 1
+        },
+        "end_set_flags": [
+          32
+        ],
+        "prerequisites_end_flags": [
+          4
+        ],
+        "accept_del_item_ids": [
+          2603
+        ],
+        "accept_get_item_ids": [
+          2606
+        ]
+      },
+      "produces_end_flag": 32,
+      "produces_item": 2606
+    },
+    {
+      "stage_order": 2,
+      "event_number": 33,
+      "request": {
+        "script": "seimu/event/event01_1",
+        "ordinal": 1,
+        "event_number": 33,
+        "type": "REQUEST",
+        "condition": "ENDEV=4&ENDEV=32",
+        "condition_sha256": "0171de8893a1251ef24aa31ebd614868cf374cb5dd496c1a25c29f77579b5181",
+        "source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "section_sha256": "2d16f98ab3ae18dc0a2f3cf84cfff89862da5394d383ba49036f3c6910f1a162",
+        "item_numeric_refs": {
+          "GetItem": [
+            2603
+          ],
+          "predicate_ITEM": []
+        },
+        "source_operations": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "TYPE": 1
+        },
+        "end_set_flags": [],
+        "prerequisites_end_flags": [
+          4,
+          32
+        ],
+        "request_get_item_ids": [
+          2603
+        ]
+      },
+      "accept": {
+        "script": "seimu/event/event01_2",
+        "ordinal": 2,
+        "event_number": 33,
+        "type": "ACCEPT",
+        "condition": "ENDEV=4&ITEM=2603&ENDEV=32",
+        "condition_sha256": "e20e4c72251a5656ba24786fc92b552fb6b4a625733fe55f0ee0307eec6991e4",
+        "source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "section_sha256": "0b52033c321d15c0fcfa41b4a7a2bb6cc5bd374c43858d16b59125ab5a01d4d1",
+        "item_numeric_refs": {
+          "DelItem": [
+            2603
+          ],
+          "GetItem": [
+            2605
+          ],
+          "predicate_ITEM": [
+            2603
+          ]
+        },
+        "source_operations": {
+          "DelItem": 1,
+          "EVENT": 1,
+          "EndSetFlg": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "TYPE": 1
+        },
+        "end_set_flags": [
+          33
+        ],
+        "prerequisites_end_flags": [
+          4,
+          32
+        ],
+        "accept_del_item_ids": [
+          2603
+        ],
+        "accept_get_item_ids": [
+          2605
+        ]
+      },
+      "requires_prior_end_flags": [
+        4,
+        32
+      ],
+      "produces_end_flag": 33,
+      "produces_item": 2605
+    },
+    {
+      "stage_order": 3,
+      "event_number": 34,
+      "request": {
+        "script": "seimu/event/event01_1",
+        "ordinal": 0,
+        "event_number": 34,
+        "type": "REQUEST",
+        "condition": "ENDEV=4&ENDEV=33&ENDEV=32",
+        "condition_sha256": "e852f8eb438de47b7698a2e4a5060a9624c2024708165a2d59c44156dbdf15e9",
+        "source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "section_sha256": "a154828d2b901286f80248a0f435cd1348461a4bf316cac86cb39e23d035335c",
+        "item_numeric_refs": {
+          "GetItem": [
+            2603
+          ],
+          "predicate_ITEM": []
+        },
+        "source_operations": {
+          "EVENT": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "TYPE": 1
+        },
+        "end_set_flags": [],
+        "prerequisites_end_flags": [
+          4,
+          33,
+          32
+        ],
+        "request_get_item_ids": [
+          2603
+        ]
+      },
+      "accept": {
+        "script": "seimu/event/event01_2",
+        "ordinal": 1,
+        "event_number": 34,
+        "type": "ACCEPT",
+        "condition": "ENDEV=4&ITEM=2603&ENDEV=33&ENDEV=32",
+        "condition_sha256": "ca6c45968ce511a7783f0f25c937d39ad43e0a638a11e361fa2992f66d9e0213",
+        "source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "section_sha256": "d054248de3c06ff8b1f0174259a5092a7b6c6ded7c298c15d89bf067105bef03",
+        "item_numeric_refs": {
+          "DelItem": [
+            2603
+          ],
+          "GetItem": [
+            2604
+          ],
+          "predicate_ITEM": [
+            2603
+          ]
+        },
+        "source_operations": {
+          "DelItem": 1,
+          "EVENT": 1,
+          "EndSetFlg": 1,
+          "EventNo": 1,
+          "GetItem": 1,
+          "TYPE": 1
+        },
+        "end_set_flags": [
+          34
+        ],
+        "prerequisites_end_flags": [
+          4,
+          33,
+          32
+        ],
+        "accept_del_item_ids": [
+          2603
+        ],
+        "accept_get_item_ids": [
+          2604
+        ]
+      },
+      "requires_prior_end_flags": [
+        4,
+        32,
+        33
+      ],
+      "produces_end_flag": 34,
+      "produces_item": 2604
+    }
+  ],
+  "prerequisite_flag_4_candidate_writers": [
+    {
+      "script": "jaruga/event/event04_1",
+      "ordinal": 0,
+      "event_number": 4,
+      "type": "ACCEPT",
+      "condition": "ITEM=2417*15",
+      "condition_sha256": "249a117938cf87f5c89543a5c7c8aec380fe524c2d2c87c2e70ce0f9429c2d38",
+      "source_file_sha256": "9785f553c3b47f85d131f3907bd005ceb32db38ab23df1241aded602071a9e66",
+      "section_sha256": "38130e66068ea536c717661dbd9ac748a41ee2686573afe140fd298f20505142",
+      "end_set_flags": [
+        4
+      ],
+      "item_numeric_refs": {
+        "DelItem": [
+          2417
+        ],
+        "GetItem": [
+          2418
+        ],
+        "predicate_ITEM": [
+          2417
+        ]
+      },
+      "candidate_role": "item_exchange_accept",
+      "npc_create_bindings": [
+        {
+          "create_source_path": "jaruga/event/event.create",
+          "create_ordinal": 2,
+          "floor_id": 10204,
+          "graphic_alias": 16001,
+          "source_create_file_sha256": "ef033da9cd7a7f51a89cdac065dddb64deed9ca01c39a17953cb21de76b80737"
+        }
+      ]
+    },
+    {
+      "script": "my/chengren/chengren.arg",
+      "ordinal": 0,
+      "event_number": 4,
+      "type": "ACCEPT",
+      "condition": "LV>29",
+      "condition_sha256": "dfe4c71868a5844f3e08b9d0f404a3256658a0acfed7ffa110b79bc55b456733",
+      "source_file_sha256": "4b92d0d20cca364a455ad6d2b89fb43fc5f2327fb04fdab6fd0558d84a3a890f",
+      "section_sha256": "bac20ba6e2deac49d68f8739f43703208fd580deb55984904ce332b31425ed91",
+      "end_set_flags": [
+        4
+      ],
+      "item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "candidate_role": "level_gate_accept",
+      "npc_create_bindings": [
+        {
+          "create_source_path": "my/chengren/chengren.create",
+          "create_ordinal": 0,
+          "floor_id": 2000,
+          "graphic_alias": 16001,
+          "source_create_file_sha256": "325b6eedec9c9a6430c851adb6e2c1c0b62c58ab3928e931151c812099a75a08"
+        }
+      ]
+    }
+  ],
+  "post_sequence_branches": {
+    "seimu_event01_1_request_minus1": {
+      "script": "seimu/event/event01_1",
+      "ordinal": 4,
+      "event_number": -1,
+      "type": "REQUEST",
+      "condition": "LV>34&ENDEV=4&ENDEV=33&ENDEV=32&ENDEV=34",
+      "condition_sha256": "87f33850133799b099c5a4068631f50aa3691ebe528a7ab7ad1537fb651a1e00",
+      "get_item_ids": [
+        2603
+      ],
+      "source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "section_sha256": "8bb70ef3d5e9b6d4a8bf22155d5b40e261c7ef4a5060108beedd15a17151074d"
+    },
+    "seimu_event01_1_message_minus1": {
+      "script": "seimu/event/event01_1",
+      "ordinal": 3,
+      "event_number": -1,
+      "type": "MESSAGE",
+      "condition": "LV>0&ITEM=2603,ENDEV=4&ENDEV=33&ENDEV=32&ENDEV=34&ITEM=2603",
+      "del_item_ids": [
+        2603
+      ],
+      "condition_sha256": "32df6bf8b1e79b34a174c32f15b95eac11eab842f8622b651686ffe552e5ebf3",
+      "section_sha256": "e9ce123dae8518cca85194414dbec79a7a79e35c9d2a9d97f4e0ca0874782ba8"
+    },
+    "seimu_event01_2_accept_minus1": {
+      "script": "seimu/event/event01_2",
+      "ordinal": 4,
+      "event_number": -1,
+      "type": "ACCEPT",
+      "condition": "ENDEV=4&ITEM=2603&ENDEV=34&ENDEV=33&ENDEV=32,LV>34&ITEM=2603",
+      "del_item_ids": [
+        2603
+      ],
+      "get_rand_item_ids": [
+        449,
+        450,
+        451,
+        543,
+        549,
+        552,
+        646,
+        653,
+        11803,
+        11814,
+        11824,
+        11833,
+        11843,
+        11853,
+        11895,
+        11926,
+        11936,
+        12052,
+        12623,
+        12648
+      ],
+      "condition_sha256": "d32808c86167152662d2e0184e6f1f79a62e830be9a120b180158b686c3d7dac",
+      "section_sha256": "d33de9a29c257118fb92459e7d822c6c689c5cfa62709ba968e3b5223c0e86b1"
+    },
+    "separate_high_gate_request": {
+      "script": "seimu/event/event01_2",
+      "ordinal": 0,
+      "event_number": 173,
+      "type": "REQUEST",
+      "condition": "ENDEV=4&ENDEV=34&ENDEV=33&ENDEV=32&ENDEV=105&NOWEV=172&ITEM=19550",
+      "condition_sha256": "e7e5e3ff820f80a29cde2ec4fb782af4328fe43d89963ffe2a49e08ce3fe77b8",
+      "section_sha256": "89384224cc9d4dc79e0a33d82e183888f966b0e86eb5585f730c625708b77f54",
+      "relation_to_three_stage_chain": "separate gated extension; not merged into stages 32/33/34"
+    }
+  },
+  "controlled_callback_pattern_from_other_pair": {
+    "report_git_blob": "85b1a1587a69e621225c0c1db0b558c245aea448",
+    "observed_routes": [
+      {
+        "type": "REQUEST",
+        "event_number": 3,
+        "changes": [
+          [
+            "create"
+          ],
+          [
+            "insert"
+          ],
+          [
+            "take",
+            3
+          ]
+        ],
+        "post_now": [
+          3
+        ],
+        "post_end": []
+      },
+      {
+        "type": "ACCEPT",
+        "event_number": 3,
+        "changes": [
+          [
+            "remove"
+          ],
+          [
+            "clear",
+            3
+          ],
+          [
+            "finish",
+            3
+          ]
+        ],
+        "post_now": [],
+        "post_end": [
+          3
+        ]
+      },
+      {
+        "type": "REQUEST",
+        "event_number": 5,
+        "changes": [
+          [
+            "create"
+          ],
+          [
+            "insert"
+          ],
+          [
+            "take",
+            5
+          ]
+        ],
+        "post_now": [
+          5
+        ],
+        "post_end": [
+          3
+        ]
+      },
+      {
+        "type": "ACCEPT",
+        "event_number": 5,
+        "changes": [
+          [
+            "remove"
+          ],
+          [
+            "create"
+          ],
+          [
+            "insert"
+          ],
+          [
+            "clear",
+            5
+          ],
+          [
+            "finish",
+            5
+          ]
+        ],
+        "post_now": [],
+        "post_end": [
+          3,
+          5
+        ]
+      }
+    ],
+    "interpretation": "The original mixed25 GMSV controlled probe intercepted helper callbacks: REQUEST success reached _NPC_NowEventSetFlg; ACCEPT success reached _NPC_NowEventSetFlgCls then _NPC_EventSetFlg. The Python probe applied the modelled state; native helper bodies/storage were not executed.",
+    "applies_to_event32_33_34_as_direct_observation": false
+  },
+  "summary": {
+    "ordered_stages": [
+      32,
+      33,
+      34
+    ],
+    "request_blocks": 3,
+    "accept_blocks": 3,
+    "each_request_gets_item2603": true,
+    "each_accept_deletes_item2603": true,
+    "accept_rewards": {
+      "32": 2606,
+      "33": 2605,
+      "34": 2604
+    },
+    "accept_end_set_flags": {
+      "32": 32,
+      "33": 33,
+      "34": 34
+    },
+    "stage33_requires_stage32": true,
+    "stage34_requires_stages32and33": true,
+    "endev4_has_two_competing_source_writers": true,
+    "priority_edges_59_60_resolved_by_this_chain": true
+  },
+  "limits": {
+    "request_accept_chain_is_static_source_logic": true,
+    "endev4_writer_identity_unresolved": true,
+    "exact_runtime_order_not_proven": true,
+    "generic_request_accept_callback_pattern_is_cross_sample_only": true,
+    "helper_bodies_and_native_flag_storage_not_executed": true,
+    "historical_player_reply_proven": false,
+    "service_return_proven": false,
+    "task_completion_proven": false,
+    "player_save_read_or_write": false,
+    "gameplay_enabled": false
+  }
+}
