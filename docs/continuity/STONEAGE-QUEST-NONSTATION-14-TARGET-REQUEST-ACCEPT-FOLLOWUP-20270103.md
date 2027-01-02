@@ -29,24 +29,40 @@
 
 ## 14个目标的原脚本与 CREATE 绑定
 
-| 目标 | ACCEPT 脚本／段 | EventNo | 候选 REQUEST 脚本 | 来源 CREATE 配置（段、楼层、坐标） |
-|---:|---|---:|---|---|
-| 7 | `giiru/event/garunaev1` #6 | 25 | `garunaev1`、`garunaev4`、`garunaev7` | `garunaev1.create` #0；31103；(18,10) |
-| 9 | `giiru/event/garunaev4` #6 | 26 | `garunaev1`、`garunaev4`、`garunaev8` | `garunaev1.create` #3；31003；(13,5) |
-| 12 | `giiru/event/giruev2_2` #3 | 27 | `giruev2_1`、`giruev2_2` | `giruev2.create` #1；31805；(33,23) |
-| 15 | `jaruga/event/20501ev3` #2 | 18 | `20501ev1`、`20501ev3`、`20501ev5` | `20501ev.create` #2；3300；(60,75) |
-| 31 | `jaruga/event/event20_1` #3 | 21 | `event20_2`、`event20_6` | `event20.create` #0；3400；(59,66) |
-| 36 | `jaruga/event/event20_6` #0 | 21 | `event20_6` | `event20.create` #5；20608；(9,3) |
-| 37 | `jaruga/event/event20_6` #1 | 21 | `event20_6` | `event20.create` #5；20608；(9,3) |
-| 38 | `jaruga/event/hekisei01` #0 | 46 | `hekisei` | `hekisei.create` #0；21215；(25,30) |
-| 39 | `jaruga/event/hekisei03` #1 | 46 | `hekisei` | `hekisei.create` #3；21308；(20,3) |
-| 40 | `jaruga/event/hekisei03` #1 | 46 | `hekisei` | `hekisei.create` #3；21308；(20,3) |
-| 51 | `sainasu/event/event09` #0 | 9 | `event09` | `event09-12.create` #0；1200；(97,75) |
-| 52 | `sainasu/event/event10` #0 | 10 | `event10` | `event09-12.create` #1；1300；(65,65) |
-| 55 | `sainasu/event/event11` #1 | 11 | `event11` | `event09-12.create` #2；1400；(71,76) |
-| 58 | `sainasu/event/genou_1` #0 | 42 | `genou_3` | `genou/genou.create` #0；11215；(10,10) |
+| 目标 | ACCEPT脚本／段 | EventNo | 条件语法 | 目标动作字段 | 候选REQUEST脚本 | 来源CREATE配置（段、楼层、坐标） |
+|---:|---|---:|---|---|---|---|
+| 7 | `giiru/event/garunaev1` #6 | 25 | supported_and | DelItem、EndSetFlg、GetItem | `garunaev1`、`garunaev4`、`garunaev7` | `garunaev1.create` #0；31103；(18,10) |
+| 9 | `giiru/event/garunaev4` #6 | 26 | supported_and | DelItem、EndSetFlg、GetItem | `garunaev1`、`garunaev4`、`garunaev8` | `garunaev1.create` #3；31003；(13,5) |
+| 12 | `giiru/event/giruev2_2` #3 | 27 | supported_and | DelItem、GetItem | `giruev2_1`、`giruev2_2` | `giruev2.create` #1；31805；(33,23) |
+| 15 | `jaruga/event/20501ev3` #2 | 18 | supported_and | DelItem、EndSetFlg、GetItem | `20501ev1`、`20501ev3`、`20501ev5` | `20501ev.create` #2；3300；(60,75) |
+| 31 | `jaruga/event/event20_1` #3 | 21 | supported_atom | DelItem | `event20_2`、`event20_6` | `event20.create` #0；3400；(59,66) |
+| 36 | `jaruga/event/event20_6` #0 | 21 | supported_and | GetItem | `event20_6` | `event20.create` #5；20608；(9,3) |
+| 37 | `jaruga/event/event20_6` #1 | 21 | supported_and | 无目录动作字段 | `event20_6` | `event20.create` #5；20608；(9,3) |
+| 38 | `jaruga/event/hekisei01` #0 | 46 | supported_and | DelItem、EndSetFlg、GetItem | `hekisei` | `hekisei.create` #0；21215；(25,30) |
+| 39 | `jaruga/event/hekisei03` #1 | 46 | supported_or | DelItem、GetItem | `hekisei` | `hekisei.create` #3；21308；(20,3) |
+| 40 | `jaruga/event/hekisei03` #1 | 46 | supported_or | DelItem、GetItem | `hekisei` | `hekisei.create` #3；21308；(20,3) |
+| 51 | `sainasu/event/event09` #0 | 9 | supported_and | EndSetFlg、GetItem | `event09` | `event09-12.create` #0；1200；(97,75) |
+| 52 | `sainasu/event/event10` #0 | 10 | supported_and | DelItem、EndSetFlg、GetItem | `event10` | `event09-12.create` #1；1300；(65,65) |
+| 55 | `sainasu/event/event11` #1 | 11 | supported_and | DelItem、EndSetFlg、GetItem | `event11` | `event09-12.create` #2；1400；(71,76) |
+| 58 | `sainasu/event/genou_1` #0 | 42 | missing_detail | DelItem、EndSetFlg、GetItem | `genou_3` | `genou/genou.create` #0；11215；(10,10) |
 
 路径表中的脚本简称均继承所在目录前缀。每一目标和 REQUEST 关系均有完整原脚本文件 SHA 与事件段 SHA 逐项核对；完整摘要保存在机器报告，不公开原脚本文字。
+
+### REQUEST 候选侧的条件/动作状态
+
+30条边的REQUEST侧条件/动作状态也已逐边连接：
+
+- 目标7：同脚本同EventNo 25候选为supported_or/GetItem；另两条EventNo=-1候选分别为supported_and/DelItem+GetItem、supported_or/GetItem。
+- 目标9：同脚本同EventNo 26候选为supported_or/GetItem；另两条EventNo=-1候选分别为supported_and/DelItem+GetItem、supported_or/GetItem。
+- 目标12：跨脚本同EventNo 27候选为supported_and、无目录动作字段；另有EventNo=-1候选为supported_atom/GetItem。
+- 目标15：同脚本同EventNo 18候选为supported_atom/GetItem；另两条EventNo=-1候选为supported_atom/DelItem+GetItem。
+- 目标31：EventNo 21跨脚本候选为supported_and/DelItem；EventNo 20另一候选为supported_atom/DelItem。
+- 目标36/37：同脚本同EventNo 21候选均为supported_and/DelItem。
+- 目标38/39/40：各自均有3条跨脚本同EventNo 46候选，REQUEST侧均为supported_and、无目录动作字段。
+- 目标51/52/55：同脚本同EventNo 9/10/11候选均为supported_and、无目录动作字段。
+- 目标58：跨脚本同EventNo 42候选的REQUEST侧也缺少条件细节，且无目录动作字段。
+
+“无目录动作字段”仅表示当前来源目录未记录对应动作命令，不等于实际执行路径没有副作用。上述状态只反映语法和目录字段，不证明条件兼容、事件派发或玩家状态结果。
 
 ## NPC CREATE 绑定的边界
 
