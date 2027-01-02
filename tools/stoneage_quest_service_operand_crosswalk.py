@@ -34,6 +34,10 @@ def _action_operands(q, event, name):
                 for cmd in event["commands"] if cmd["name"] == name]
     if q == "11":
         return [cmd["raw_operand"] for cmd in event["commands"] if cmd["name"] == name]
+    if q == "WORLD09":
+        raw = event["commands"]
+        values = raw.get(name, [])
+        return list(values) if isinstance(values, list) else [values]
     raw = event["controls"] if q == "16" else event["commands"]
     values = raw.get(name, [])
     return list(values) if isinstance(values, list) else [values]
@@ -59,13 +63,14 @@ def report():
         q, event, condition, source_report = detail
         command = SERVICE_COMMAND[stop["service"]]
         operands = _action_operands(q, event, command)
+        condition_sha = (event.get("condition_sha256") if condition is None else _sha(condition))
         audit.require(event["type"] == "ACCEPT"
                       and event.get("event_number", event.get("event_no")) == block["event_number"]
                       and block["source_End_found"]
                       and block["source_file_sha"] == scripts[stop["script"]]
                       and event.get("section_sha256", block["source_section_decoded_cp950_normalized_UTF8_sha256"])
                           == block["source_section_decoded_cp950_normalized_UTF8_sha256"]
-                      and _sha(condition) == block["condition_expression_decoded_cp950_UTF8_sha256"],
+                      and condition_sha == block["condition_expression_decoded_cp950_UTF8_sha256"],
                       "source section identity mismatch")
         audit.require(operands and block["source_operations"].get(command) == len(operands),
                       "service command absent or operand count differs")
