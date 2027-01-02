@@ -17,7 +17,7 @@ class QuestConditionActionGrammarInventory(unittest.TestCase):
         self.assertEqual(source["event_types"],
                          {"REQUEST": 81, "ACCEPT": 494, "MESSAGE": 769, "CLEAN": 5})
         self.assertEqual(len(self.report["condition_rows"]), 1349)
-        self.assertEqual(source["detail_sections"], len(set(
+        self.assertEqual(source["condition_sections"], len(set(
             (row["script"], row["ordinal"]) for row in self.report["condition_rows"]
             if row["family"] is not None)))
         self.assertEqual(len({(r["script"], r["ordinal"]) for r in self.report["condition_rows"]}), 1349)
