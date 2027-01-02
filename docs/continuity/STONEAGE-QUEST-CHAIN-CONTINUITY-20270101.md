@@ -253,3 +253,12 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 固定后期源码比较显示：`NPC_NowEventSetFlgCls` 对 NOWEVENT 位作盲切换（XOR），`NPC_EventSetFlg` 设置 ENDEVENT 位，`NPC_NowEndEventSetFlgCls` 才条件性清理 NOWEVENT/ENDEVENT 位。**这只是固定后期源码中的函数体语义，不是保存GMSV helper函数体的直接回放。** 当前可证的是同一保存载体中helper调用名、参数和顺序；旗标实际变化、存档持久化与任务完成仍未证。
 
 交叉表：`docs/continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md`。专项测试现加入回归，明确区分原始回调标签、helper身份和函数体语义来源；以最新 HEAD 的 QUEST_STORY 专项 Actions 后验为准。
+
+## 2027-01-02｜未决 ACCEPT 的条件谓词投影复核（新增候选层）
+
+既有回复差异表把六字段输入严格比较，字段不同即列为对照差异。本轮增加一层独立分析：将每个 ACCEPT 的原始条件表达式拆成 OR 分支及 AND 项，再检查最接近的同选段、同窗口头回复对照中，差异字段是否出现在该 ACCEPT 的显式谓词变量内。
+
+当前预期优先核验的候选开窗为 8、10、12、47、58：前四项分别涉及等级或 field30/SP 输入差异，而相应 ACCEPT 条件不显式读取这些变量；58号涉及 field17 差异，而目标 ACCEPT 的显式条件不含 field17。该分类只表示**已提取谓词上的投影等价候选**，并非完整六字段相同，也不证明原生调度器在该输入下必然派发。隐藏运行时输入、函数内部规则、会话连续性仍未覆盖。
+
+反例控制：24号物品槽差异涉及 ITEM 谓词；57号等级差异涉及 LV 谓词，不能因其余字段接近而提升为谓词等价。工具与专项测试：`tools/stoneage_quest_nonstation_accept_predicate_projection.py`、`tests/test_stoneage_quest_nonstation_accept_predicate_projection.py`。CI通过前，以上名单均作为待验分析候选；原27个开窗仍保持 opening-only，直接回复见证数不变。
+
