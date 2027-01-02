@@ -71,8 +71,14 @@ def report():
                 task_completion_proven=False,
             ))
     by_opening = Counter(row["opening_index"] for row in rows)
-    require(len(by_opening) == 15 and len(rows) == 52,
-            "collision matrix denominator changed")
+    candidate_counts = Counter(
+        len(row["numbered_request_group"]["request_candidates"])
+        for row in source["entries"]
+        if row["numbered_request_group"]["status"] == "multiple"
+    )
+    require(len(by_opening) == 15 and len(rows) == 26
+            and candidate_counts == {1: 7, 2: 5, 3: 3},
+            "pending-opening/request-candidate matrix denominator changed")
     require(all(not row["candidate_is_unique_identity"] and
                 not row["direct_reply_witness"] and
                 not row["service_return_observed"] and
@@ -80,8 +86,12 @@ def report():
             "candidate matrix promoted metadata to execution")
     summary = dict(
         collision_openings=len(by_opening),
-        request_accept_candidate_pairs=len(rows),
-        candidate_pairs_by_opening=dict(sorted(Counter(map(str, by_opening.values())).items())),
+        pending_opening_request_candidate_comparisons=len(rows),
+        request_candidates_per_opening=dict(sorted(Counter(
+            str(len(row["numbered_request_group"]["request_candidates"]))
+            for row in source["entries"]
+            if row["numbered_request_group"]["status"] == "multiple"
+        ).items())),
         same_script_pairs=sum(row["same_script"] for row in rows),
         pairs_with_exact_shared_condition_terms=sum(bool(row["exact_shared_condition_terms"]) for row in rows),
         pairs_with_item_reference_overlap=sum(bool(row["request_getitem_vs_accept_predicate_overlap"] or
