@@ -277,8 +277,9 @@ def _flag_mutation_crosswalk(q13, q26):
             field30=mask, issued_item=route[0]["requested"][0],
             accepted_item=route[1]["post"][0][0][1],
             accept_callback_sequence=route[1]["changes"][0][1],
-            clear_helper="_NPC_NowEventSetFlgCls",
-            finish_helper="_NPC_EventSetFlg",
+            nowevent_toggle_helper="_NPC_NowEventSetFlgCls",
+            endevent_set_helper="_NPC_EventSetFlg",
+            raw_callback_clear_label_is_semantic_clear=False,
             helper_bodies_executed=False,
         ))
     require(
@@ -366,6 +367,12 @@ def _flag_mutation_crosswalk(q13, q26):
             cleanup_test_git_blob="ea440b4b852e7e3a7215fd1f4377f254e5ecc9e3",
             limits=dict(clean_helper_body_executed=False, accept_helper_bodies_executed=False,
                         flag_mutations_observed=False, state_persistence_verified=False),
+            interpretation=dict(
+                raw_callback_clear_label="instrumentation label only; maps to a NOWEVENT toggle helper",
+                nowevent_toggle_semantics="FIXED_DESCENDANT_SOURCE_COMPARISON_ONLY",
+                endevent_set_semantics="FIXED_DESCENDANT_SOURCE_COMPARISON_ONLY",
+                clean_helper_semantics="FIXED_DESCENDANT_SOURCE_COMPARISON_ONLY",
+            ),
         ),
         source_observations=dict(
             quest26_accept_conditions=["NOWEV=2&ITEM=2415", "NOWEV=2&ITEM=2414"],
