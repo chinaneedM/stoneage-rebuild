@@ -147,6 +147,12 @@ def report():
     operand_shapes = dict(Counter(r["operand_shape"] for r in rows))
     service_operand_shapes = {service: dict(Counter(r["operand_shape"] for r in rows if r["service"] == service))
                               for service in sorted(counts)}
+    observation_sources = dict(Counter(source for row in rows for source in row["observation_sources"]))
+    service_observation_sources = {
+        service: dict(Counter(source for row in rows if row["service"] == service
+                              for source in row["observation_sources"]))
+        for service in sorted(counts)
+    }
     audit.require(len(rows) == len(seen) == 241
                   and counts == {"roster_check": 78, "random_item": 76,
                                  "transfer": 70, "add_pet": 17},
@@ -157,7 +163,10 @@ def report():
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
                 services=counts, operand_shapes=operand_shapes,
-                service_operand_shapes=service_operand_shapes, rows_sha256=delivery.digest(rows),
+                service_operand_shapes=service_operand_shapes,
+                observation_sources=observation_sources,
+                service_observation_sources=service_observation_sources,
+                rows_sha256=delivery.digest(rows),
                 limits=dict(service_returns=0, destinations=0, player_writes=0,
                             completed_tasks=0, original_native_runtime=False),
                 rows=rows)
