@@ -30,6 +30,17 @@ class SeimuEvent01EndevChainTests(unittest.TestCase):
         self.assertEqual({r["npc_create_bindings"][0]["floor_id"] for r in rows[1:2]}, {2000})
         self.assertTrue(self.doc["limits"]["endev4_writer_identity_unresolved"])
 
+    def test_dream_sage_item_names_are_cross_carrier_candidates_only(self):
+        rows = {row["item_id"]: row for row in self.doc["item_name_candidates"]["items"]}
+        self.assertEqual(rows[2603]["source_item_short_name"], "先見之光")
+        self.assertEqual(rows[2604]["source_item_short_name"], "空想的衣服")
+        self.assertEqual(rows[2605]["source_item_short_name"], "空想的帽子")
+        self.assertEqual(rows[2606]["source_item_short_name"], "空想的豎琴")
+        self.assertTrue(all(row["source_item_and_TW1_graphics_authenticated_same_official_deployment"] is False
+                            for row in rows.values()))
+        self.assertTrue(self.doc["summary"]["endev4_source_unresolved"])
+        self.assertTrue(self.doc["summary"]["priority_edges_59_60_explained_except_endev4_source"])
+
     def test_cross_sample_native_callback_pattern_is_not_direct_event32_evidence(self):
         rows = self.doc["controlled_callback_pattern_from_other_pair"]["observed_routes"]
         self.assertEqual(rows[0]["changes"], [["create"], ["insert"], ["take", 3]])
