@@ -11,6 +11,7 @@ import json
 from tools import stoneage_quest_nonstation_opening_coverage as coverage
 from tools import stoneage_quest_nonstation_request_accept_semantics_crosswalk as semantics
 from tools import stoneage_quest_request_reply_sources as reply_sources
+from tools import stoneage_quest_request_reply_gaps as reply_gaps
 from tools import stoneage_quest_request_index as request_index
 from tools.stoneage_quest_request_probe import digest
 from tools.stoneage_quest_exchange_audit import git_blob, require
@@ -213,48 +214,56 @@ def _predicate_equivalent_controlled_replays(base, crosswalk):
             STATE_FIELD_BY_TOKEN[token] for token in condition_tokens
         }
 
-        comparisons = target["reply_gap_review"]["comparison_rows"]
         expected_source_positions = {tuple(position) for position in pin["positions"]}
         matched = []
-        for row in comparisons:
-            if (row["source"] != pin["candidate_source"]
-                    or tuple(row["position"]) not in expected_source_positions
-                    or row.get("stop") != "return" or not row.get("replies")):
-                continue
-            if "same_header" in row:
-                require(row["same_header"], "predicate candidate lost exact header match")
-            differences = row.get("differences", {})
-            if not differences or any(key in predicate_state_fields for key in differences):
-                continue
-            if any(key not in STATE_INDEX and key != "field30" for key in differences):
-                continue
+        samples = {}
+        for sample in reply_sources.observations():
+            sample_path, module, position, before, field30, observation, label = sample
+            key = (sample_path, tuple(position))
+            if key in samples:
+                raise AssertionError("duplicate exact reply source position")
+            samples[key] = sample
+        for position in pin["positions"]:
+            sample = samples.get((pin["script"], tuple(position)))
+            require(sample is not None, "pinned controlled reply source position is absent")
+            sample_path, module, source_position, before, field30, observation, label = sample
+            require(observation.get("stop") == "return" and observation.get("replies"),
+                    "predicate candidate is not a returned controlled response")
+            require(observation.get("selected")
+                    and observation["selected"][0] == [pin["ordinal"], target["group"]],
+                    "predicate candidate selected a different ACCEPT branch")
+            require(reply_gaps._header(observation) == target["header"],
+                    "predicate candidate message header differs from the target opening")
+            loaded = {}
+            ref = reply_gaps._locate(loaded, module, source_position, observation)
+            diff = reply_gaps._difference(target, before, field30)
+            differences = diff["differences"]
+            require(set(differences) == set(pin["ignored_fields"]),
+                    "predicate candidate changed an unapproved input field")
             comparison_state, comparison_field30 = _candidate_state(
                 target["before"], target["field30"], differences
             )
             target_true = _predicate_matches(selected_group, target["before"], target["field30"])
             comparison_true = _predicate_matches(selected_group, comparison_state, comparison_field30)
-            if not target_true or not comparison_true:
-                continue
-            source_name = row["source"]
-            require(source_name in source_blobs,
-                    "predicate-equivalent comparison source is not pinned")
+            require(target_true and comparison_true,
+                    "target and controlled response do not both satisfy the selected ACCEPT predicate")
             matched.append(dict(
-                source=source_name, source_blob=source_blobs[source_name],
-                position=row["position"], trace=row["trace"],
-                differences=differences, replies=row["replies"], stop=row["stop"],
+                source=ref["source"], source_blob=ref["blob"],
+                position=source_position, trace=ref["trace"],
+                differences=differences, replies=observation["replies"], stop=observation["stop"],
                 target_predicate_true=target_true,
                 comparison_predicate_true=comparison_true,
             ))
 
-        require(matched, "expected predicate-equivalent controlled response not found")
+        require(len(matched) == len(expected_source_positions),
+                "predicate-equivalent controlled response position count changed")
         actual_source_positions = {tuple(row["position"]) for row in matched}
         require(actual_source_positions == expected_source_positions,
                 "predicate-equivalent response source positions changed")
         require(all(row["source"] == pin["candidate_source"]
                     and row["source_blob"] == pin["candidate_blob"]
-                    and set(row["differences"]) == set(pin["ignored_fields"])
                     for row in matched),
-                "predicate-equivalent response source/difference classification changed")
+                "predicate-equivalent response source/blob changed")
 
         grouped = {}
         for row in matched:
