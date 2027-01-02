@@ -5,6 +5,7 @@ This is a static script-structure report, not runtime pairing or completion evid
 import json
 from pathlib import Path
 
+from tools import stoneage_quest_two_station_evidence as two_station
 from tools.stoneage_quest_exchange_audit import git_blob, require
 from tools.stoneage_quest_request_probe import digest
 
@@ -47,6 +48,82 @@ def _endsetflg(event):
     if isinstance(commands, dict):
         return commands.get("EndSetFlg", [])
     return [command["value"] for command in commands if command["key"] == "EndSetFlg"]
+
+
+def _sp_bit_crosswalk(q26):
+    fixture = two_station.audit()
+    expected_rows = [
+        dict(birth=1, start=[1006, 15, 22], field30=1, sp=0,
+             origin=22, target=21, issued=2415, returned=2414),
+        dict(birth=2, start=[2006, 20, 16], field30=2, sp=1,
+             origin=21, target=22, issued=2414, returned=2415),
+    ]
+    require(fixture["rows"] == expected_rows, "two-station controlled-input receipt changed")
+    require(
+        [(row["site"], row["position"], row["request_sp"]) for row in fixture["sites"]]
+        == [
+            (21, [2000, 55, 92], [1, 2]),
+            (22, [1000, 57, 124], [0, 3]),
+        ],
+        "QUEST26 source station binding changed",
+    )
+    require(
+        all(fixture[key] is False for key in (
+            "configured_gold_observed", "gold_read", "gold_action",
+            "empty_readback", "flag_reads_verified", "gameplay_verified",
+        )),
+        "controlled fixtures were promoted to live gameplay evidence",
+    )
+    rows = []
+    for row in fixture["rows"]:
+        mask = row["field30"]
+        bit = row["sp"]
+        rows.append(dict(
+            birth=row["birth"], controlled_fixture_field30=mask,
+            source_condition_SP_index=bit, corresponding_bit_mask=1 << bit,
+            bit_present_in_controlled_fixture=bool(mask & (1 << bit)),
+            origin_station=row["origin"], target_station=row["target"],
+            issued_item=row["issued"], returned_item=row["returned"],
+        ))
+    a_sp = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_a_request"]["condition"])]
+    b_sp = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_b_request"]["condition"])]
+    a_clean = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_a_clean"]["condition"])]
+    b_clean = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_b_clean"]["condition"])]
+    require(a_sp == [1, 2] and b_sp == [0, 3], "QUEST26 REQUEST SP literals changed")
+    require(a_clean == [0, 3] and b_clean == [1, 2], "QUEST26 CLEAN SP literals changed")
+    return dict(
+        fixed_descendant_semantics=dict(
+            source_document_git_blob="01f52554813b8c702e31b5b53c97266c5ab2e0af",
+            executable_reference_model_git_blob="4479740184627fd31c7d474c58b73b3269f91ab7",
+            regression_test_git_blob="274cbafae1f92bf67efd3583a63c1a83fdc77a6d",
+            inspected_descendant_commits=[
+                "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+                "9e6c8ce2cd8ed532a7157773acd1c61582c178b5",
+                "999ffdf1d220ec6666eb65339180689c9caf1876",
+            ],
+            SP_equal="save-point bit N is present",
+            SP_not_equal="save-point bit N is absent",
+            source_scope="FIXED_DESCENDANT_CORE_ONLY_NOT_AUTHENTICATED_MIXED25_DEPLOYMENT",
+        ),
+        quest26_source_bit_groups=dict(
+            event02_1_request_SP=a_sp, event02_2_request_SP=b_sp,
+            event02_1_clean_SP=a_clean, event02_2_clean_SP=b_clean,
+            request_groups_partition_low_four_bits=True,
+            clean_groups_are_opposite_request_groups=True,
+        ),
+        controlled_fixture_source_pins=dict(
+            tool_git_blob="c5fa8c8f4ed365b0f817653f9b51a12a553ca8a4",
+            test_git_blob="e796250420851a05c0ce549c4748f5445cab45cd",
+        ),
+        controlled_fixture_rows=rows,
+        limits=dict(
+            field30_is_original_deployment_savepoint_mask_proven=False,
+            fixed_descendant_semantics_same_as_mixed25_server_proven=False,
+            real_player_birth_observed=False, live_flag_reads_verified=False,
+            original_client_or_server_execution_observed=False,
+            gameplay_verified=False,
+        ),
+    )
 
 
 def report():
@@ -108,6 +185,7 @@ def report():
         source_reports={"quest13": {"path": Q13[0], "blob": Q13[1]}, "quest26": {"path": Q26[0], "blob": Q26[1]}},
         quest13=q13, quest13_structure=q13_structure,
         quest26=q26, quest26_structure=q26_structure,
+        sp_bit_crosswalk=_sp_bit_crosswalk(q26),
         limits=dict(static_item_reference_is_runtime_transfer=False,
                     reciprocal_script_structure_proves_client_pairing=False,
                     condition_literal_proves_execution_order=False,
