@@ -563,7 +563,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(crosswalk._action_operands("09", {
             "commands": [{"name": "DelItem", "item_id": 2603, "explicit_quantity": None}],
             "extra_controls": [{"name": "GetRandItem", "values_in_source_order": [450, 451, 449]}],
-        }, "GetRandItem"), ["[450,451,449]"])
+        }, "GetRandItem"), ["450,451,449"])
         self.assertEqual(crosswalk._action_operands("10", {
             "commands": [{"name": "GetItem", "item_id": 2392, "explicit_quantity": 1}],
         }, "GetItem"), ["2392*1"])
