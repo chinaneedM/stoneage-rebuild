@@ -232,7 +232,7 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         self.assertIn("STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md", chain)
         self.assertIn("NPC_ExChangeManEventCheck", chain)
         self.assertIn("STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md", protocol)
-        self.assertIn("官方部署身份", protocol)
+        self.assertIn("官方早期部署", protocol)
 
     def test_all_events_retain_exact_file_and_section_sha(self):
         for family in ("quest13", "quest26"):
