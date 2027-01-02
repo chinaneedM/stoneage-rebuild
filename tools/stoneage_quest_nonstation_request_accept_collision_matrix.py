@@ -60,12 +60,10 @@ def report():
             request_predicate = set(candidate["item_refs"].get("predicate_ITEM", []))
             request_flags = set(candidate["end_flags"])
             accept_flags = set(opening["accept_end_flags"])
-            request_flag_tests = {
-                term[2] for term in request_terms if term[0] in ("ENDEV", "NOWEV")
-            }
-            accept_flag_tests = {
-                term[2] for term in accept_terms if term[0] in ("ENDEV", "NOWEV")
-            }
+            request_endev_tests = {term[2] for term in request_terms if term[0] == "ENDEV"}
+            request_nowev_tests = {term[2] for term in request_terms if term[0] == "NOWEV"}
+            accept_endev_tests = {term[2] for term in accept_terms if term[0] == "ENDEV"}
+            accept_nowev_tests = {term[2] for term in accept_terms if term[0] == "NOWEV"}
             rows.append(dict(
                 opening_index=opening["opening_index"],
                 event_number=opening["number"],
@@ -121,17 +119,29 @@ def report():
                 request_predicate_vs_accept_delitem_overlap=sorted(request_predicate & accept_delitem),
                 request_flag_writers=sorted(request_flags),
                 accept_flag_writers=sorted(accept_flags),
-                request_flag_tests=(
-                    sorted(request_flag_tests) if request_groups is not None else None
+                request_endev_tests=(
+                    sorted(request_endev_tests) if request_groups is not None else None
                 ),
-                accept_flag_tests=(
-                    sorted(accept_flag_tests) if accept_groups is not None else None
+                request_nowev_tests=(
+                    sorted(request_nowev_tests) if request_groups is not None else None
                 ),
-                request_writes_accept_reads=(
-                    sorted(request_flags & accept_flag_tests) if accept_groups is not None else None
+                accept_endev_tests=(
+                    sorted(accept_endev_tests) if accept_groups is not None else None
                 ),
-                accept_writes_request_reads=(
-                    sorted(accept_flags & request_flag_tests) if request_groups is not None else None
+                accept_nowev_tests=(
+                    sorted(accept_nowev_tests) if accept_groups is not None else None
+                ),
+                request_endflag_endev_numeric_overlap=(
+                    sorted(request_flags & accept_endev_tests) if accept_groups is not None else None
+                ),
+                request_endflag_nowev_numeric_overlap=(
+                    sorted(request_flags & accept_nowev_tests) if accept_groups is not None else None
+                ),
+                accept_endflag_endev_numeric_overlap=(
+                    sorted(accept_flags & request_endev_tests) if request_groups is not None else None
+                ),
+                accept_endflag_nowev_numeric_overlap=(
+                    sorted(accept_flags & request_nowev_tests) if request_groups is not None else None
                 ),
                 shared_written_flags=sorted(request_flags & accept_flags),
 
@@ -188,19 +198,27 @@ def report():
             bool(row["request_predicate_vs_accept_getitem_overlap"]) for row in rows
         ),
         pairs_with_shared_written_flags=sum(bool(row["shared_written_flags"]) for row in rows),
-        request_writes_matching_accept_read_flags=sum(
-            row["request_writes_accept_reads"] is not None and bool(row["request_writes_accept_reads"])
-            for row in rows
+        request_endflag_endev_numeric_overlaps=sum(
+            bool(row["request_endflag_endev_numeric_overlap"])
+            for row in rows if row["request_endflag_endev_numeric_overlap"] is not None
         ),
-        request_writes_accept_reads_unavailable=sum(
-            row["request_writes_accept_reads"] is None for row in rows
+        request_endflag_nowev_numeric_overlaps=sum(
+            bool(row["request_endflag_nowev_numeric_overlap"])
+            for row in rows if row["request_endflag_nowev_numeric_overlap"] is not None
         ),
-        accept_writes_matching_request_read_flags=sum(
-            row["accept_writes_request_reads"] is not None and bool(row["accept_writes_request_reads"])
-            for row in rows
+        accept_endflag_endev_numeric_overlaps=sum(
+            bool(row["accept_endflag_endev_numeric_overlap"])
+            for row in rows if row["accept_endflag_endev_numeric_overlap"] is not None
         ),
-        accept_writes_request_reads_unavailable=sum(
-            row["accept_writes_request_reads"] is None for row in rows
+        accept_endflag_nowev_numeric_overlaps=sum(
+            bool(row["accept_endflag_nowev_numeric_overlap"])
+            for row in rows if row["accept_endflag_nowev_numeric_overlap"] is not None
+        ),
+        accept_flag_read_fields_unavailable=sum(
+            row["accept_endev_tests"] is None for row in rows
+        ),
+        request_flag_read_fields_unavailable=sum(
+            row["request_endev_tests"] is None for row in rows
         ),
         direct_reply_witnesses=0,
         service_returns=0,
