@@ -121,10 +121,10 @@ QUEST26两侧原条件如下：
 
 ## 同一GMSV的旗标helper调用边界（不等于helper实际变更）
 
-现有原生请求回放还保存了接受路径的helper调用回调顺序：两侧REQUEST/ACCEPT受控路线在接受阶段均记录 `remove → create → insert → clear(2) → finish(2)`；探针将 `clear(2)` 绑定到 `_NPC_NowEventSetFlgCls`，将 `finish(2)` 绑定到 `_NPC_EventSetFlg`。这是**到达并记录helper调用**，helper函数体在该探针中由回调截获，没有执行。
+现有原生请求回放还保存了接受路径的helper调用回调顺序：两侧REQUEST/ACCEPT受控路线在接受阶段均记录 `remove → create → insert → clear(2) → finish(2)`；探针将原始回调标签 `clear(2)` 绑定到 `_NPC_NowEventSetFlgCls`，将 `finish(2)` 绑定到 `_NPC_EventSetFlg`。这里的 `clear` 只是探针回调标签，**不是已观察到的清除语义**；命名上明确记录为 NOWEVENT toggle helper 与 ENDEVENT set helper。该回放只证明到达并记录helper调用及参数，helper函数体在该探针中由回调截获，没有执行。
 
 另有独立CLEAN停点报告 `STONEAGE-QUEST-REQUEST-CLEANUP-20261226.json`（Git blob `c9bc6d5c2319f23aae750312a2abf44daec1d600`）：对 `event02_1` / `event02_2` 两个CLEAN段，分别在受控field30=1/2条件下确认流程到达 `_NPC_NowEndEventSetFlgCls`，操作数均为2，且调用前没有任何状态变化。探针明确停止在callee入口，**没有执行清理函数体**。
 
-这让证据分成三层：原脚本的 EndSetFlg/CleanFlg 字面；同一保存GMSV中的helper调用名、参数及调用顺序；固定后期源码中helper函数体的位操作语义。前两层来自保存GMSV受控回放，第三层来自固定后期源码。不能把第三层的函数体语义直接套成第一层/第二层的实测结果。
+这让证据分成三层：原脚本的 EndSetFlg/CleanFlg 字面；同一保存GMSV中的helper调用名、参数及调用顺序；固定后期源码中helper函数体的位操作语义。前两层来自保存GMSV受控回放，第三层来自固定后期源码。第三层比较显示 `NPC_NowEventSetFlgCls` 是 NOWEVENT 位的盲切换（XOR），`NPC_EventSetFlg` 设置 ENDEVENT 位，`NPC_NowEndEventSetFlgCls` 才是对 NOWEVENT/ENDEVENT 的条件清理。**这些函数体语义仍仅属于固定后期源码比较，不是保存GMSV helper函数体的直接执行结果。**不能把第三层的函数体语义直接套成第一层/第二层的实测结果。
 
-专项测试现已同时核对接受helper回调顺序、两侧CLEAN入口停点、flag=2操作数和无前置变更；报告边界仍明确 `accept_helper_bodies_executed=False`、`clean_helper_body_executed=False`、`flag_mutations_observed=False`。
+专项测试现已同时核对接受helper回调顺序、两侧CLEAN入口停点、flag=2操作数和无前置变更，并防止将探针的原始 `clear` 标签误读为清除语义；报告边界仍明确 `accept_helper_bodies_executed=False`、`clean_helper_body_executed=False`、`flag_mutations_observed=False`。
