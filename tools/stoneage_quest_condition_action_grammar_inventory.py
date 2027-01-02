@@ -99,11 +99,14 @@ def report():
     field_counts, operator_counts = Counter(), Counter()
     unsupported_examples = []
     for key, block in sorted(blocks.items()):
-        q, event, expression, source_report = details.get(key, (None, None, None, None))
+        detail_q, event, expression, source_report = details.get(key, (None, None, None, None))
+        condition_q = None
         if key in conditions:
             condition_q, expression = conditions[key]
-            require(q is None or q == condition_q, "condition family binding changed")
-            q = condition_q
+        family_binding = ("match" if detail_q == condition_q else
+                          "condition_override" if detail_q is not None and condition_q is not None else
+                          "condition_only" if condition_q is not None else "detail_only")
+        q = condition_q if condition_q is not None else detail_q
         if expression is None:
             status = "missing_detail"
             parsed = dict(groups=[], fields={}, operators={}, unsupported=[])
@@ -124,8 +127,9 @@ def report():
                 unsupported=parsed["unsupported"],
             ))
         condition_rows.append(dict(
-            script=key[0], ordinal=key[1], family=q, event_type=block["raw_type"],
-            event_number=block["event_number"],
+            script=key[0], ordinal=key[1], family=q, detail_family=detail_q,
+            condition_family=condition_q, family_binding=family_binding,
+            event_type=block["raw_type"], event_number=block["event_number"],
             condition_sha256=block["condition_expression_decoded_cp950_UTF8_sha256"],
             status=status, group_count=len(parsed["groups"]),
             term_count=sum(len(group) for group in parsed["groups"]),
@@ -184,6 +188,7 @@ def report():
                     detail_coverage=detail_coverage, additional_commands=extra,
                     report_blobs=REPORTS.copy()),
         condition_summary=dict(status=dict(condition_status),
+                               family_binding=dict(Counter(row["family_binding"] for row in condition_rows)),
                                by_event_type={k: dict(v) for k, v in sorted(condition_by_type.items())},
                                fields=dict(field_counts), operators=dict(operator_counts),
                                unsupported_sections=len(unsupported_examples)),
