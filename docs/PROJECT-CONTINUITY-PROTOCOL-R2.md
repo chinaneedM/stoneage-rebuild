@@ -1,10 +1,12 @@
-QUEST_STORY唯一活动模块；仅写入 chinaneedM/stoneage-rebuild main。PC端。NPC、PET、地图、装备冻结；发宠暂缓，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
+QUEST_STORY唯一活动模块；仅写入 chinaneedM/stoneage-rebuild main；PC端。NPC、PET、地图、装备冻结；发宠暂缓、战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)记录1→6→7→8及17号材料门；[可玩进度](continuity/STONEAGE-QUEST-PLAYABLE-CHECKPOINT-20270101.md)保存四轮联合回执。654组中241组止于服务入口（队伍78、随机物品76、WarpNpc70、发宠17），不代表服务成功或完成率。
+[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)记录1→6→7→8及17号门；[可玩进度](continuity/STONEAGE-QUEST-PLAYABLE-CHECKPOINT-20270101.md)保存四轮联合回执。654组中241组止于服务入口，不代表服务成功或完成率。
 
-2027-01-02：241停点原脚本/参数交叉索引已验收，241组映射246条观察引用（区分历史offset/index）。27个未决ACCEPT已精确绑定原始段SHA、条件SHA及操作数；12个编号组唯一候选、15个编号碰撞组。碰撞矩阵含15开窗/26条逐开窗候选比较；7个不同编号组去重后28个笛卡尔候选，重复累计68。另核对27个ACCEPT及38条REQUEST候选的原任务家族文件SHA；27个开窗的家族分支连接已由专项CI完整通过，仅证明静态来源与CREATE引用。QUEST13/24与QUEST26/47出现物品引用交集，仅作候选线索，不证明配对、回复、服务返回、转移或完成；文字未提取时保留NULL。详情及精确来源见任务连续性记录。
+2027-01-02：241停点已精确绑定原脚本/参数及246条观察引用；27个未决ACCEPT、38个REQUEST候选和15开窗/26候选矩阵均按原SHA建档，详见任务链。
 
-当前继续验收OR分支条件/标志读写矩阵、QUEST13/26物品原始行身份、互补REQUEST/ACCEPT结构，以及QUEST26同一保存GMSV的NPC_ExChangeManEventCheck、_NPC_SavePointCheck和接受/CLEAN旗标helper调用边界交叉表（报告：docs/continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md）。原始回调标签clear不等于实际清旗；接受helper与CLEAN helper函数体均未在保存GMSV探针中执行，固定后期源码位操作语义只作独立比较。失败按原始来源修复。已区分精确载体函数行为与官方部署身份；不把隔离回放写成真实服务器、真实玩家存档或实机交付。验收后继续查27个未决开窗的直接回复/服务返回证据，并按工作包回到有独立来源的任务剧情批量复原；不能以同号、同路径或操作数重合认定配对。再查新的非冻结PC证据；不重复搜索已确认缺失handler的混合25载体。保护原件与存档，保留历史和回退；PET后续源码只作比较，不填假返回。
+当前专项：验收OR条件/旗标矩阵、QUEST13/26物品原行及互补REQUEST/ACCEPT。详见[SP/GMSV交叉表](continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md)。固定保存GMSV的NPC_ExChangeManEventCheck与_NPC_SavePointCheck已作隔离回放；接受/CLEAN helper只到调用边界，函数体未执行。官方早期部署、真实玩家存档与任务完成未证，隔离回放不等实机。
+
+专项验收后继续27个未决开窗的直接回复/服务返回，再按工作包批量恢复有独立来源的任务剧情。保护原件、保留历史与回退；不重复搜索缺失handler，PET后续源码只作比较。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
