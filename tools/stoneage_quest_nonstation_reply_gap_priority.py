@@ -214,10 +214,15 @@ def _predicate_equivalent_controlled_replays(base, crosswalk):
         }
 
         comparisons = target["reply_gap_review"]["comparison_rows"]
+        expected_source_positions = {tuple(position) for position in pin["positions"]}
         matched = []
         for row in comparisons:
-            if row.get("category") != "ordinary" or row.get("stop") != "return" or not row.get("replies"):
+            if (row["source"] != pin["candidate_source"]
+                    or tuple(row["position"]) not in expected_source_positions
+                    or row.get("stop") != "return" or not row.get("replies")):
                 continue
+            if "same_header" in row:
+                require(row["same_header"], "predicate candidate lost exact header match")
             differences = row.get("differences", {})
             if not differences or any(key in predicate_state_fields for key in differences):
                 continue
@@ -242,9 +247,6 @@ def _predicate_equivalent_controlled_replays(base, crosswalk):
             ))
 
         require(matched, "expected predicate-equivalent controlled response not found")
-        expected_source_positions = {
-            tuple(position) for position in pin["positions"]
-        }
         actual_source_positions = {tuple(row["position"]) for row in matched}
         require(actual_source_positions == expected_source_positions,
                 "predicate-equivalent response source positions changed")
