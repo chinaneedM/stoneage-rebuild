@@ -176,7 +176,7 @@ def report():
             "quest event type census changed")
     return dict(
         schema="stoneage.quest.condition-action-grammar-inventory.r1",
-        source=dict(carrier_sha256=CARRIER, catalogue_blob=catalogue["catalogue_git_blob"],
+        source=dict(carrier_sha256=CARRIER, catalogue_blob=CATALOGUE_BLOB,
                     scripts=len(scripts), sections=len(blocks), event_types=event_types,
                     detail_sections=len(details), condition_sections=len(conditions),
                     detail_coverage=detail_coverage, additional_commands=extra,
