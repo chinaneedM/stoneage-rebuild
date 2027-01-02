@@ -135,6 +135,18 @@ def report():
             row["request_predicate_vs_accept_getitem_overlap"] or
             row["request_predicate_vs_accept_delitem_overlap"]
         ) for row in rows),
+        request_grants_overlapping_accept_predicates=sum(
+            bool(row["request_getitem_vs_accept_predicate_overlap"]) for row in rows
+        ),
+        request_grants_overlapping_accept_debits=sum(
+            bool(row["request_getitem_vs_accept_delitem_overlap"]) for row in rows
+        ),
+        request_debits_overlapping_accept_predicates=sum(
+            bool(row["request_delitem_vs_accept_predicate_overlap"]) for row in rows
+        ),
+        request_predicates_overlapping_accept_grants=sum(
+            bool(row["request_predicate_vs_accept_getitem_overlap"]) for row in rows
+        ),
         pairs_with_shared_written_flags=sum(bool(row["shared_written_flags"]) for row in rows),
         direct_reply_witnesses=0,
         service_returns=0,
