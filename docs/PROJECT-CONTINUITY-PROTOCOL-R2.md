@@ -2,6 +2,8 @@ QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC/PET/地图/�
 
 [任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)保存已验路线、服务停点及OPEN证据。
 
+[2012公开GMSV源码交叉核对](continuity/STONEAGE-QUEST-2012-GMSV-SOURCE-CROSSCHECK-20270103.md)新增独立历史源码比较对象；不认证大陆1.82，原件获取仍OPEN。
+
 2027-01-02专项精确复核：295/295脚本文件、1,349/1,349事件段/条件SHA匹配；EndSetFlg 76段、79操作数，含14个EventNo=-1、4个跨号及2个双目标段。唯一REQUEST写旗标为marju01 EventNo38→37。另从已验完整父RAR独立提取完整混合25 GMSV（1,897,867 B，RAR CRC32与提取CRC32均为6e31b63a，完整SHA-256已通过），完整COFF符号表5,210项及61,751 B字符串表可读；14份优先NPC脚本长度、CRC32、SHA-256全部逐项匹配。已对原生旗标helper执行隔离Unicorn探针，并复核REQUEST/ACCEPT交付调用与失败返回传播。QUEST13/QUEST26旗标位对照见[SP位语义交叉表](continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md)。详情见[混合25 GMSV语义复核](continuity/STONEAGE-QUEST-MIXED25-GMSV-REQUEST-ACCEPT-SEMANTICS-20270102.md)、任务链与SOURCE-OBSERVER报告。
 
 直接回复、服务返回、任务完成的历史证明仍为0；本轮完整混合25 GMSV及其符号表已验证，但该保存的社区混合25载体不等于官方大陆1.82部署认证；官方早期部署身份与官方版本谱系仍未认证。隔离探针只执行旗标helper与RequestMain提示门控，未启动服务端/客户端、未执行完整任务脚本、未加载玩家存档。已完成5个完整GMSV调用点的受控零返回指令级复验：ThanksMsg的EventAdd/AcceptDel失败会阻止后续旗标；AcceptMsg的EventAdd调用不检查零返回；AcceptDel内部EventAddItem/DelItem零返回均继续执行。完整函数、真实背包失败和任务脚本仍未执行。下一工作包优先取得并认证大陆1.82同版GMSV，对照相同函数与调用点；在此之前混合25结论严格分版，不提升为1.82事实。保护原件、存档与回退；PET继续冻结。
