@@ -47,8 +47,11 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
         unique = [row for row in self.rows.values()
                   if row["numbered_request_group"]["status"] == "one_each"]
         self.assertEqual((len(unique), len(multiple)), (12, 15))
+        self.assertEqual(self.doc["summary"]["distinct_multiple_number_groups"], 7)
+        self.assertEqual(self.doc["summary"]["number_only_cartesian_candidates_across_distinct_groups"], 28)
+        self.assertEqual(self.doc["summary"]["repeated_per_opening_cartesian_candidate_sum"], 68)
         self.assertEqual(sum(row["numbered_request_group"]["number_only_cartesian_candidate_count"]
-                                 for row in multiple), 52)
+                             for row in multiple), 68)
         for row in multiple:
             group = row["numbered_request_group"]
             candidates = group["request_candidates"]
