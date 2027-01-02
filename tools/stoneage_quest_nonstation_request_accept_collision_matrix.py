@@ -67,8 +67,14 @@ def report():
                 ordinal_delta=opening["ordinal"] - candidate["ordinal"]
                     if candidate["path"] == opening["script"] else None,
                 condition_comparison_status=condition_comparison_status,
-                request_condition_terms=len(request_terms) if request_groups is not None else None,
-                accept_condition_terms=len(accept_terms) if accept_groups is not None else None,
+                distinct_request_condition_terms=len(request_terms) if request_groups is not None else None,
+                distinct_accept_condition_terms=len(accept_terms) if accept_groups is not None else None,
+                request_condition_term_occurrences=(
+                    sum(len(branch) for branch in request_groups) if request_groups is not None else None
+                ),
+                accept_condition_term_occurrences=(
+                    sum(len(branch) for branch in accept_groups) if accept_groups is not None else None
+                ),
                 exact_shared_condition_terms=(
                     [list(term) for term in sorted(
                         request_terms & accept_terms,
