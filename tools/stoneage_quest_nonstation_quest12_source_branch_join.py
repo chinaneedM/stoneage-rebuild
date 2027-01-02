@@ -1,5 +1,6 @@
 """Bind unresolved non-station opening 12 to the audited QUEST12 mining-competition source."""
 from pathlib import Path
+from hashlib import sha256
 import json
 
 from tools import stoneage_quest_nonstation_opening_coverage as coverage
@@ -35,7 +36,9 @@ def report():
             and source_event["type"] == block["raw_type"] == "ACCEPT"
             and source_event["event_number"] == block["event_number"] == number
             and source_event["source_start_line"] == block["source_eventno_line"]
-            and source_event["source_block_sha256"],
+            and source_event["source_block_sha256"]
+            and sha256(source_event["raw_condition"].encode()).hexdigest()
+                == block["condition_expression_decoded_cp950_UTF8_sha256"],
             "QUEST12 source section identity changed")
     require(owners and all(row["original_script_sha"] == source["sha256"] for row in owners),
             "QUEST12 CREATE ownership does not bind the source script")
