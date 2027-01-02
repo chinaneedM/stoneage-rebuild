@@ -40,6 +40,34 @@
 4. 2012 源码中的 `NPC_EventDelItem` 末尾无条件 TRUE，是一个需要保留的版本差异候选；不能把它移植到混合 2.5，更不能据此解释 1.82。
 5. `NPC_EventWarpNpc` 在该源码中明确把 NPC 的 `meindex` 传给移动函数，支持“WarpNpc 命名不等于玩家传送”的比较线索；仍需对应部署原件才能认证目标版本。
 
+## 第二份独立比较对象：2026 多版本兼容 GMSV
+
+另固定一份持续维护的公开服务端源码：
+
+- 仓库：[BismarckDD/Stoneage](https://github.com/BismarckDD/Stoneage)
+- 固定提交：`2f736808ff4361f5429ee919b718c88fabb60346`（2026-09-20）
+- 文件：`server/gmsv/npc/npc_exchangeman.c`
+- Git blob：`019a9578b122773df90442719ece50ad79fbe1b4`
+- 文件长度：136,217 B
+- [固定提交原文件](https://github.com/BismarckDD/Stoneage/blob/2f736808ff4361f5429ee919b718c88fabb60346/server/gmsv/npc/npc_exchangeman.c)
+- [仓库 README](https://github.com/BismarckDD/Stoneage/blob/2f736808ff4361f5429ee919b718c88fabb60346/README.md) 声称其服务端 DATA 兼容官方 1.82–8.5；同时说明服务端为 x86_64、客户端为 x86_32 的现代工程配置。
+
+**证据分类：多版本 DATA 兼容的现代服务端实现，不是官方 1.82 原始源码或 1.82 同构建二进制。** README 的兼容性声明不能替代文件来源、编译版本与部署身份认证。
+
+固定源码中可直接复核：
+
+- `NPC_EventAdd` L2304 检查 `NPC_ItemFullCheck`；L2459 检查 `NPC_EventAddItem` 返回值；L2457、L2488 的 `NPC_RandItemGet` 调用不检查返回值；L2398、L2468 的 `NPC_EventDelItem` 调用不检查返回值。
+- `NPC_AcceptDel` L2749 检查 `NPC_ItemFullCheck`；L3049、L3078、L3084 对 `NPC_EventDelItem`、`NPC_RandItemGet`、`NPC_EventAddItem` 的调用均不检查返回值。
+- `NPC_EventAddItem` L3718 起的实现会在物品创建或当前物品入包失败时返回 FALSE，并清理当前新建物品；未见回滚之前循环已成功入包的物品。
+- `NPC_EventDelItem` L3431 起的实现末尾返回 TRUE；常规扫描分支没有将未找到足量物品转成 FALSE 的路径。启用 `_ITEM_PILENUMS` 时，非 Break 路径还可能转入堆叠删除函数，必须视编译宏而定。
+- `NPC_EventWarpNpc` L104 起仍以 NPC 的 `meindex` 调用 `CHAR_warpToSpecificPoint`；`NPC_RequestMain` L504 起检查 talker 的 NOWEVENT 并选择窗口 0/1。
+
+### 两份公开源码与混合 2.5 原生二进制的交叉结论
+
+2012 历史源码、2026 多版本兼容源码与已保存混合 2.5 GMSV 原生调用者证据，在以下方向上相互一致：AcceptDel 的多个物品 helper 返回值可能不向上层传播；EventAdd 的物品发放检查与随机物品调用检查并不统一；多物品发放缺少明显整体回滚路径；WarpNpc 实现移动 NPC 本体。
+
+但 2012 源码、2026 兼容源码和混合 2.5 保存二进制是三个不同来源层。相似的函数名和控制流不能证明它们属于同一官方版本，也不能补齐 1.82 的原始部署身份。特别是 DelItem 的缺件返回行为、堆叠分支和容量判定存在实现差异，必须留在各自来源层。
+
 ## 大陆 1.82 原件获取线索（尚未取得）
 
 找到石器时代 LA 论坛 2018-04-03 发布的主题《石器时代1.82客户端源代码+服务端源代码+DATA》：
