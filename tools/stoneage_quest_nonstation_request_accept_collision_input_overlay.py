@@ -48,7 +48,7 @@ def report():
     flag_summary = dict(
         request_writes_accept_tests=0, accept_writes_request_tests=0,
         shared_written_flags=0, shared_tested_flags=0,
-        getitem_predicate_overlap=0, getitem_debit_overlap=0,
+        request_getitem_vs_accept_predicate=0, request_getitem_vs_accept_debit=0,
     )
     for index in collision_indices:
         opening = pending[index]
