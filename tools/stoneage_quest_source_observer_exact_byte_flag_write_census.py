@@ -181,6 +181,31 @@ def verify():
                 and row["condition_sha256"] == block["condition_expression_decoded_cp950_UTF8_sha256"],
                 "EndSetFlg special class source identity changed")
 
+    writer = doc["flag_writer_observation_crosswalk"]
+    require(writer["source_tool_git_blob"] == "a32e2d4238c7d01600c72170bb844eecc419401b"
+            and writer["source_test_git_blob"] == "7f1660286cab0594e32b18886690135ddbf9e782",
+            "flag-writer observation source pins changed")
+    require(writer["summary"] == dict(
+        writers=76, operands=79, distinct_flags=61, numbered_request_targets=52,
+        without_declaration=[173], paired_return_positions=57,
+        boundaries=dict(returned_delta=33, roster_controls=3, service_stop=12,
+                        opening_only=4, conflicting_return=5, declined=6,
+                        foreign_opening=5, auxiliary_return=2, auxiliary_unverified=6),
+    ), "flag-writer observation summary changed")
+    special_writer = writer["sole_request_writer"]
+    require((special_writer["flag"], special_writer["script"], special_writer["ordinal"],
+             special_writer["event_number"], special_writer["boundary"],
+             special_writer["overlap_between_now_and_end_flags"]) ==
+            (37, "extra/event/marju01", 0, 38, "conflicting_return", [37])
+            and special_writer["historical_player_reply"] is False
+            and special_writer["live_server_execution"] is False,
+            "REQUEST flag37 overlap classification changed")
+    for rel, expected in (
+        ("tools/stoneage_quest_request_flag_writers.py", writer["source_tool_git_blob"]),
+        ("tests/test_stoneage_quest_request_flag_writers.py", writer["source_test_git_blob"]),
+    ):
+        require(git_blob((ROOT / rel).read_bytes()) == expected, "flag-writer source blob changed")
+
     require(doc["fixed_descendant_semantics_comparison"]["source_document_git_blob"]
             == "01f52554813b8c702e31b5b53c97266c5ab2e0af"
             and doc["fixed_descendant_semantics_comparison"]["mutation_model_git_blob"]
