@@ -4,7 +4,7 @@ QUEST_STORY唯一活动模块；仅写入 chinaneedM/stoneage-rebuild main；PC�
 
 2027-01-02：241停点已精确绑定原脚本/参数及246条观察引用；27个未决ACCEPT、38个REQUEST候选和15开窗/26候选矩阵均按原SHA建档，详见任务链。
 
-当前专项：验收OR条件/旗标矩阵、QUEST13/26物品原行及互补REQUEST/ACCEPT。详见[SP/GMSV交叉表](continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md)。固定保存GMSV的NPC_ExChangeManEventCheck与_NPC_SavePointCheck已作隔离回放；接受/CLEAN helper只到调用边界，函数体未执行。官方早期部署、真实玩家存档与任务完成未证，隔离回放不等实机。
+当前专项：验收OR条件/旗标矩阵、QUEST13/26物品原行及互补REQUEST/ACCEPT；另新增未决ACCEPT的显式谓词投影候选分析，仍不构成回复见证。详见[任务链连续性记录](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)及[SP/GMSV交叉表](continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md)。固定保存GMSV的NPC_ExChangeManEventCheck与_NPC_SavePointCheck已作隔离回放；接受/CLEAN helper只到调用边界，函数体未执行。官方早期部署、真实玩家存档与任务完成未证，隔离回放不等实机。
 
 专项验收后继续27个未决开窗的直接回复/服务返回，再按工作包批量恢复有独立来源的任务剧情。保护原件、保留历史与回退；不重复搜索缺失handler，PET后续源码只作比较。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
