@@ -94,6 +94,8 @@ QUEST26两侧原条件如下：
 
 证据边界仍须保持：这直接认证的是固定GMSV二进制中的 `_NPC_SavePointCheck` 对field30的行为，以及两个受控夹具的数值一致性；它没有直接证明该二进制的 `SP=N` 条件分支一定调用了这个函数，也没有证明该保存GMSV属于JSS1999、台湾1.0或大陆1.82官方同部署。SP条件解析器的位索引语义仍由固定后期ExChangeMan条件核独立支持；两层在数值上相互吻合，但不能合并成原始官方部署的实机证明。
 
+> **阶段性结论更新：** 上一节的 `_NPC_SavePointCheck` 回读最初只证明 field30 位掩码与保存点索引的对应，尚未单独证明 SP 条件分支的实现。紧接本节的 `NPC_ExChangeManEventCheck` 16掩码原函数回放已补上这一缺口；因此前一节“未直接证明 SP 条件分支”的限制仅适用于该阶段性证据，不再适用于本文件后续新增的直接回放结果。官方部署身份与真实玩家执行仍未证。
+
 ## 同一保存GMSV中直接回放SP条件分支（关键升级）
 
 再向前一步，现有 `tools/stoneage_quest_request_branching.py` 不只模拟位掩码：它将**同一固定SHA的GMSV PE**装入隔离x86模拟器，执行原生 `NPC_ExChangeManEventCheck`，并对两份原QUEST26脚本分别注入16种受控field30整数（0–15）。回执 `research/recovered/STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json` Git blob `121965f3fd5809768e6d864d2a801220d6ecf303`，专项来源工具 blob `fb6cb44455b633ffbb0cd5fd6677335010944393`、测试 blob `59849bc63ddd8b9c27903d5c4fc092a5de81d798`。双站工具调用 `_matrix` 对16×2共32个开窗结果作逐项校验，摘要 `field30_openings=32`。
