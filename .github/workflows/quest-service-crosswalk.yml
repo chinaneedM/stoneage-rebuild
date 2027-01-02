@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/quest-service-crosswalk.yml'
       - 'tools/stoneage_quest_service_operand_crosswalk.py'
+      - 'tools/stoneage_quest_condition_action_grammar_inventory.py'
+      - 'tests/test_stoneage_quest_condition_action_grammar_inventory.py'
       - 'tests/test_stoneage_quest_service_operand_crosswalk.py'
       - 'tests/test_stoneage_quest_quiz_2753_first_issue_source.py'
       - 'tests/test_stoneage_quest_later_source_randitem_warpnpc.py'
@@ -54,6 +56,8 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_quiz_2753_first_issue_source
       - name: Verify later-source RandItem and WarpNpc semantic boundaries
         run: python -m unittest tests.test_stoneage_quest_later_source_randitem_warpnpc
+      - name: Verify all 1,349 source condition and action syntax records
+        run: python -m unittest tests.test_stoneage_quest_condition_action_grammar_inventory
       - name: Emit bounded crosswalk receipt
         run: |
           python - <<'PY'
