@@ -94,7 +94,7 @@ def _check_groups(rows,groups):
 
 
 def _table(catalogue,rows,prior,groups,shapes):
-    require(len(rows)==len(shapes)==494 and len(prior)==221, "coverage inputs")
+    require(len(rows)==len(shapes)==494 and len(prior)==221, "coverage inputs: rows=" + str(len(rows)) + " shapes=" + str(len(shapes)) + " prior=" + str(len(prior)))
     paired = _check_groups(rows,groups)
     sites,_,_ = bindings(catalogue,read(NPC))
     refs = defaultdict(list)
