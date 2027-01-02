@@ -90,12 +90,18 @@ def report():
                 request_predicate_vs_accept_delitem_overlap=sorted(request_predicate & accept_delitem),
                 request_flag_writers=sorted(request_flags),
                 accept_flag_writers=sorted(accept_flags),
-                request_flag_tests=sorted(request_flag_tests),
+                request_flag_tests=(
+                    sorted(request_flag_tests) if request_groups is not None else None
+                ),
                 accept_flag_tests=(
                     sorted(accept_flag_tests) if accept_groups is not None else None
                 ),
-                request_writes_accept_reads=sorted(request_flags & accept_flag_tests),
-                accept_writes_request_reads=sorted(accept_flags & request_flag_tests),
+                request_writes_accept_reads=(
+                    sorted(request_flags & accept_flag_tests) if accept_groups is not None else None
+                ),
+                accept_writes_request_reads=(
+                    sorted(accept_flags & request_flag_tests) if request_groups is not None else None
+                ),
                 shared_written_flags=sorted(request_flags & accept_flags),
 
                 candidate_is_unique_identity=False,
