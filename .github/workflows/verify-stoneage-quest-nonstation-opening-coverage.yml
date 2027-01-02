@@ -14,6 +14,9 @@ on:
       - 'tools/stoneage_quest_nonstation_quest13_source_branch_join.py'
       - 'tests/test_stoneage_quest_nonstation_quest13_source_branch_join.py'
       - 'research/recovered/STONEAGE-QUEST13-GOA-ULI-LETTERS-ORIGINAL-SOURCE-R1.json'
+      - 'tools/stoneage_quest_nonstation_quest15_source_branch_join.py'
+      - 'tests/test_stoneage_quest_nonstation_quest15_source_branch_join.py'
+      - 'research/recovered/STONEAGE-QUEST15-BANDIT-EVENT20-ORIGINAL-SOURCE-R1.json'
       - 'tests/test_stoneage_quest_nonstation_opening_coverage.py'
       - 'tools/stoneage_quest_request_opening_outcomes.py'
       - 'tools/stoneage_quest_request_station_outcomes.py'
@@ -62,3 +65,5 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest16_source_branch_join -v
       - name: Verify QUEST13 source branch for one pending opening
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest13_source_branch_join -v
+      - name: Verify QUEST15 source branches for three pending openings
+        run: python -m unittest tests.test_stoneage_quest_nonstation_quest15_source_branch_join -v
