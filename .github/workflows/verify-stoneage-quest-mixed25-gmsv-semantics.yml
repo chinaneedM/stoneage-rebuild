@@ -8,6 +8,10 @@ on:
       - "tools/stoneage_quest_mixed25_gmsv_recheck.py"
       - "tools/stoneage_quest_mixed25_gmsv_flag_helper_probe.py"
       - "tests/test_stoneage_quest_mixed25_gmsv_semantics_receipt.py"
+      - "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-DELIVERY-RETURN-EDGE-UNICORN-20270102.json"
+      - "tools/stoneage_quest_mixed25_delivery_return_edges.py"
+      - "tests/test_stoneage_quest_mixed25_delivery_return_edges.py"
+      - "docs/continuity/STONEAGE-QUEST-MIXED25-GMSV-DELIVERY-RETURN-EDGE-UNICORN-20270102.md"
       - ".github/workflows/verify-stoneage-quest-mixed25-gmsv-semantics.yml"
   pull_request:
     paths:
@@ -16,6 +20,10 @@ on:
       - "tools/stoneage_quest_mixed25_gmsv_recheck.py"
       - "tools/stoneage_quest_mixed25_gmsv_flag_helper_probe.py"
       - "tests/test_stoneage_quest_mixed25_gmsv_semantics_receipt.py"
+      - "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-DELIVERY-RETURN-EDGE-UNICORN-20270102.json"
+      - "tools/stoneage_quest_mixed25_delivery_return_edges.py"
+      - "tests/test_stoneage_quest_mixed25_delivery_return_edges.py"
+      - "docs/continuity/STONEAGE-QUEST-MIXED25-GMSV-DELIVERY-RETURN-EDGE-UNICORN-20270102.md"
       - ".github/workflows/verify-stoneage-quest-mixed25-gmsv-semantics.yml"
   workflow_dispatch:
 
@@ -32,3 +40,5 @@ jobs:
           python-version: "3.12"
       - name: Verify complete mixed25 GMSV identity, symbol table, source CRCs, and control-flow boundaries
         run: python -m unittest -v tests.test_stoneage_quest_mixed25_gmsv_semantics_receipt
+      - name: Verify controlled zero-return caller edges and exact instruction windows
+        run: python -m unittest -v tests.test_stoneage_quest_mixed25_delivery_return_edges
