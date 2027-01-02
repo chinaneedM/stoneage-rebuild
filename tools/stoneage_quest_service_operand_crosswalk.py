@@ -38,9 +38,20 @@ def _action_operands(q, event, name):
         raw = event["commands"]
         values = raw.get(name, [])
         return list(values) if isinstance(values, list) else [values]
-    raw = event["controls"] if q == "16" else event["commands"]
-    values = raw.get(name, [])
-    return list(values) if isinstance(values, list) else [values]
+    raw = next((event[k] for k in ("commands", "actions", "controls") if k in event), None)
+    if isinstance(raw, dict):
+        values = raw.get(name, [])
+        return list(values) if isinstance(values, list) else [values]
+    if isinstance(raw, list):
+        values = []
+        for row in raw:
+            command_name = row.get("name", row.get("command", row.get("op", row.get("field"))))
+            if command_name == name:
+                operand = row.get("raw_operand", row.get("operand", row.get("value", row.get("numeric_literal"))))
+                if operand is not None:
+                    values.append(str(operand))
+        return values
+    raise ValueError("source report has no recognized command collection: " + q + " keys=" + repr(sorted(event)))
 
 
 def report():
