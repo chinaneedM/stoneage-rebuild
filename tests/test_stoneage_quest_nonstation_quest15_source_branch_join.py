@@ -10,9 +10,10 @@ class Quest15SourceBranchJoin(unittest.TestCase):
         cls.rows = {row["opening_index"]: row for row in cls.doc["rows"]}
 
     def test_three_openings_bind_exact_accept_sections(self):
-        self.assertEqual(self.doc["openings"], 3)
+        self.assertEqual(self.doc["openings"], 4)
         expected = {
             31: ("jaruga/event/event20_1", 3, 21),
+            32: ("jaruga/event/event20_2", 0, 21),
             36: ("jaruga/event/event20_6", 0, 21),
             37: ("jaruga/event/event20_6", 1, 21),
         }
