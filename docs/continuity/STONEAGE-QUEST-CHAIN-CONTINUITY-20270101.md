@@ -173,3 +173,14 @@
 
 
 进一步收紧标志语义：EndSetFlg写入引用与条件读取字段分开记录；ENDEV与NOWEV不再合并成一个标志集合。矩阵分别输出 REQUEST/ACCEPT 两侧的 ENDEV、NOWEV 数值引用交集，并把缺失条件文字导致的未知项单列。交集仅是数字引用比较，不声称 EndSetFlg 的真实运行语义，也不推断两个字段等价。
+
+
+## 2027-01-02｜QUEST13/QUEST26候选物品的原始itemset行身份复核（专项CI待验收）
+
+进一步对照两份来源家族报告的 `itemset.txt` 原始行SHA、图像别名与候选PNG：
+
+- QUEST13/QUEST26 的物品2414指向同一原始itemset行SHA、同一图像别名24130及同一候选PNG。这证明两份报告引用的是同一份保存载体中的同一物品行；不证明官方部署身份。
+- QUEST26物品2415与QUEST13物品2424共享图像别名24173及候选PNG，但原始itemset行SHA不同；不能因图像相同合并为同一物品记录。
+- QUEST13物品2425与2426共享图像别名24222及候选PNG，但原始itemset行SHA不同，同样保留为不同物品记录。
+
+新增 `tools/stoneage_quest_collision_item_source_identity_crosswalk.py` 与回归测试，核验上述原始行身份和“图像别名/预览PNG不等于物品身份”的边界，并接入专项CI。该结果补充物品引用候选的来源判别，不证明REQUEST/ACCEPT配对或物品转移。
