@@ -229,6 +229,12 @@ def _sp_bit_crosswalk(q26):
 
 
 def _flag_mutation_crosswalk(q13, q26):
+    birth_receipt = two_station.birth.report()
+    require(
+        birth_receipt["carrier_sha256"]
+        == "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+        "same-carrier flag helper probe identity changed",
+    )
     require(
         _file_blob("research/mechanics/STONEAGE-EXCHANGEMAN-MUTATION-CORE-R1.md")
         == "8e8d8603dec903cc81ad256dfbdbb7495e1fdd88"
