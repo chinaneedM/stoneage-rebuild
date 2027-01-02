@@ -11,6 +11,8 @@ on:
       - 'tools/stoneage_quest_nonstation_request_accept_semantics_crosswalk.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_semantics_crosswalk.py'
       - 'tools/stoneage_quest_nonstation_request_accept_collision_matrix.py'
+      - 'tools/stoneage_quest_nonstation_request_accept_collision_input_overlay.py'
+      - 'tests/test_stoneage_quest_nonstation_request_accept_collision_input_overlay.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_collision_matrix.py'
       - 'tools/stoneage_quest_nonstation_request_candidate_family_pins.py'
       - 'tests/test_stoneage_quest_nonstation_request_candidate_family_pins.py'
@@ -147,6 +149,10 @@ jobs:
         run: python -m tools.stoneage_quest_nonstation_request_accept_collision_matrix
       - name: Verify numbered REQUEST/ACCEPT collision candidate matrix
         run: python -m unittest tests.test_stoneage_quest_nonstation_request_accept_collision_matrix -v
+      - name: Print controlled-input overlay for REQUEST/ACCEPT collision candidates
+        run: python -m tools.stoneage_quest_nonstation_request_accept_collision_input_overlay
+      - name: Verify controlled-input overlay without assigning candidates
+        run: python -m unittest tests.test_stoneage_quest_nonstation_request_accept_collision_input_overlay -v
       - name: Print REQUEST candidates pinned to original source-family reports
         run: python -m tools.stoneage_quest_nonstation_request_candidate_family_pins
       - name: Verify REQUEST candidate source-family file pins
