@@ -168,6 +168,19 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         for value in row["limits"].values():
             self.assertFalse(value)
 
+    def test_current_continuity_entries_link_the_same_GMSV_evidence_and_limits(self):
+        root = audit.ROOT.parent.parent
+        doc = (root / "docs/continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md").read_text("utf8")
+        chain = (root / "docs/continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md").read_text("utf8")
+        protocol = (root / "docs/PROJECT-CONTINUITY-PROTOCOL-R2.md").read_text("utf8")
+        self.assertIn("d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00", doc)
+        self.assertIn("NPC_ExChangeManEventCheck", doc)
+        self.assertIn("official", doc.lower())
+        self.assertIn("STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md", chain)
+        self.assertIn("NPC_ExChangeManEventCheck", chain)
+        self.assertIn("STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md", protocol)
+        self.assertIn("官方部署身份", protocol)
+
     def test_all_events_retain_exact_file_and_section_sha(self):
         for family in ("quest13", "quest26"):
             for row in self.doc[family].values():
