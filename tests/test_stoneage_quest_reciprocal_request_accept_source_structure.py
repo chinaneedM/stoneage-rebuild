@@ -85,6 +85,28 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
                 },
             ],
         )
+        carrier = row["pinned_preserved_gmsv_field30_bitcheck"]
+        self.assertEqual(
+            carrier["carrier_sha256"],
+            "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+        )
+        self.assertEqual(carrier["carrier_bytes"], 1897867)
+        self.assertEqual(carrier["native_function"], "_NPC_SavePointCheck")
+        self.assertEqual(
+            carrier["isolated_draft_rows"],
+            [
+                {"birth": 1, "field30": 1, "_NPC_SavePointCheck_indices": [0],
+                 "_NPC_SavePointCheck_bits": [1, 0, 0, 0]},
+                {"birth": 2, "field30": 2, "_NPC_SavePointCheck_indices": [1],
+                 "_NPC_SavePointCheck_bits": [0, 1, 0, 0]},
+                {"birth": 3, "field30": 4, "_NPC_SavePointCheck_indices": [2],
+                 "_NPC_SavePointCheck_bits": [0, 0, 1, 0]},
+                {"birth": 4, "field30": 8, "_NPC_SavePointCheck_indices": [3],
+                 "_NPC_SavePointCheck_bits": [0, 0, 0, 1]},
+            ],
+        )
+        self.assertIn("ISOLATED_UNICORN", carrier["execution_scope"])
+        self.assertFalse(row["limits"]["pinned_GMSV_live_server_started"])
         self.assertEqual(
             row["controlled_fixture_source_pins"]["tool_git_blob"],
             "c5fa8c8f4ed365b0f817653f9b51a12a553ca8a4",
