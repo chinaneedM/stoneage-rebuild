@@ -70,6 +70,32 @@ def _sp_bit_crosswalk(q26):
         "fixed-descendant or controlled-fixture source blob changed",
     )
     fixture = two_station.audit()
+    birth_receipt = two_station.birth.report()
+    require(
+        birth_receipt["carrier_sha256"]
+        == "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
+        and birth_receipt["carrier_sha256"] == two_station.birth.EXE_EXPECTED_SHA,
+        "preserved GMSV carrier identity changed",
+    )
+    carrier_rows = []
+    for index, draft in enumerate(birth_receipt["drafts"]):
+        expected_mask = 1 << index
+        expected_bits = [int(index == bit) for bit in range(4)]
+        require(
+            draft["birth"] == index + 1
+            and draft["field30"] == expected_mask
+            and draft["bits"] == expected_bits,
+            "GMSV _NPC_SavePointCheck readback changed",
+        )
+        carrier_rows.append(dict(
+            birth=draft["birth"], field30=draft["field30"],
+            _NPC_SavePointCheck_indices=[i for i, value in enumerate(draft["bits"]) if value],
+            _NPC_SavePointCheck_bits=draft["bits"],
+        ))
+    require(
+        all(value is False for value in birth_receipt["limits"].values()),
+        "isolated GMSV draft was promoted to live player/save evidence",
+    )
     expected_rows = [
         dict(birth=1, start=[1006, 15, 22], field30=1, sp=0,
              origin=22, target=21, issued=2415, returned=2414),
@@ -133,10 +159,24 @@ def _sp_bit_crosswalk(q26):
             tool_git_blob="c5fa8c8f4ed365b0f817653f9b51a12a553ca8a4",
             test_git_blob="e796250420851a05c0ce549c4748f5445cab45cd",
         ),
+        pinned_preserved_gmsv_field30_bitcheck=dict(
+            carrier_sha256=birth_receipt["carrier_sha256"],
+            carrier_bytes=1897867,
+            carrier_identity_source_git_blob="3394df748ad12054548cedcc8e1c16238e5b1dcc",
+            birth_probe_tool_git_blob="fb88f284a6a00227102d23edabb1f17001f15cdc",
+            birth_probe_test_git_blob="80d41e768005288f9616a3c6cd3a0cdd43b55209",
+            exchange_probe_tool_git_blob="35a8b629b4b86ab694b71ced015434bc34fe5cc9",
+            native_function="_NPC_SavePointCheck",
+            executed_for_indices=[0, 1, 2, 3],
+            isolated_draft_rows=carrier_rows,
+            execution_scope="EXACT_PINNED_GMSV_BYTES_IN_ISOLATED_UNICORN_UP_TO_ARRAY_INSERTION_BOUNDARY",
+        ),
         controlled_fixture_rows=rows,
         limits=dict(
             field30_is_original_deployment_savepoint_mask_proven=False,
             fixed_descendant_semantics_same_as_mixed25_server_proven=False,
+            pinned_GMSV_live_server_started=False,
+            pinned_GMSV_native_savepoint_check_isolated_only=True,
             real_player_birth_observed=False, live_flag_reads_verified=False,
             original_client_or_server_execution_observed=False,
             gameplay_verified=False,
