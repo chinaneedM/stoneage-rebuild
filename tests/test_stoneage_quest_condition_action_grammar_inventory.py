@@ -51,7 +51,7 @@ class QuestConditionActionGrammarInventory(unittest.TestCase):
         allowed = {"empty", "integer", "integer_quantity", "integer_list",
                    "integer_quantity_list", "floor_coordinate_list",
                    "comma_delimited_opaque", "conjunctive_opaque",
-                   "range_or_hyphenated_opaque", "opaque"}
+                   "range_or_hyphenated_opaque", "opaque", "non_text"}
         for row in r["action_rows"]:
             self.assertIn(row["status"], {"operand_found", "operand_missing",
                                           "missing_detail", "unsupported_source_schema"})
