@@ -197,9 +197,18 @@ def _predicate_equivalent_controlled_replays(base, crosswalk):
                     and event13["original_ACCEPT_condition"] == pin["condition"],
                     "QUEST13 ACCEPT condition/source bridge changed")
             condition_status = "family_report_literal_hash_bound"
+        elif index in (11, 58):
+            # These two earlier source-family reports preserve the exact raw
+            # condition literal and script SHA, while the broad condition ledger
+            # does not carry an extracted expression for these sections.
+            require(pin["condition"] in family_text
+                    and pin["script"] in family_text
+                    and pin["source_sha256"] in family_text,
+                    "terminal/GENOU family report does not bind the raw ACCEPT condition")
+            condition_status = "family_report_literal_hash_bound"
         else:
             require(source["accept_condition_source_status"] == "extracted_and_hash_bound",
-                    "predicate candidate ACCEPT condition is not hash-bound")
+                    "predicate candidate ACCEPT condition is not hash-bound for opening " + str(index))
             condition_status = source["accept_condition_source_status"]
 
         condition_hash = sha256(pin["condition"].encode("utf-8")).hexdigest()
