@@ -1,0 +1,3018 @@
+{
+  "schema": "stoneage.quest.nonstation.request-accept-source-relation-candidates.r1",
+  "date": "2027-01-02",
+  "sources": {
+    "pending_targets_git_blob": "37a1d5fa947515336e22eae2d602496103cd465e",
+    "pending_targets_report_sha256": "dbb39f6ea72ac249ce2b8d51e454663428316d3e69cb8056065b8dab61aebbda",
+    "quest_catalogue_git_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
+    "private_npc_zip_sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+    "private_npc_zip_bytes": 995176,
+    "private_npc_zip_crc_verified": 2205
+  },
+  "selection_rule": {
+    "include_edge_if_same_event_number_or_any_numeric_item_reference_intersection": true,
+    "item_intersection_fields": [
+      "request_get_vs_accept_predicate",
+      "request_get_vs_accept_delete",
+      "request_get_vs_accept_reward",
+      "request_delete_vs_accept_predicate",
+      "request_delete_vs_accept_delete",
+      "request_delete_vs_accept_reward"
+    ],
+    "item_ids_are_numeric_references_not_identity_or_acquisition_proof": true
+  },
+  "summary": {
+    "candidate_edges": 64,
+    "unique_request_sections": 36,
+    "target_openings_with_candidates": 23,
+    "same_event_number_edges": 32,
+    "same_script_edges": 14,
+    "edges_with_item_intersections": 42,
+    "source_catalogue_request_sections": 81,
+    "source_catalogue_script_files": 295,
+    "source_catalogue_event_blocks": 1349
+  },
+  "edges": [
+    {
+      "target_index": 7,
+      "target_event_number": 25,
+      "target_script": "giiru/event/garunaev1",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+      "target_section_sha256": "39206f6b02b0290258ae77429ffd7db340b6b7a484d14021ef84079e5d3b16f8",
+      "target_predicate_item_refs": [
+        2502
+      ],
+      "target_del_item_refs": [
+        2502
+      ],
+      "target_get_item_refs": [
+        2504
+      ],
+      "request_script": "giiru/event/garunaev1",
+      "request_ordinal": 8,
+      "request_event_number": 25,
+      "request_source_file_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+      "request_section_sha256": "46d8711b79c3e76c41b87e6ed204a12e4fbfd57b8bb82503efe970fb12af0b44",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2499
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 7,
+      "target_event_number": 25,
+      "target_script": "giiru/event/garunaev1",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+      "target_section_sha256": "39206f6b02b0290258ae77429ffd7db340b6b7a484d14021ef84079e5d3b16f8",
+      "target_predicate_item_refs": [
+        2502
+      ],
+      "target_del_item_refs": [
+        2502
+      ],
+      "target_get_item_refs": [
+        2504
+      ],
+      "request_script": "giiru/event/garunaev4",
+      "request_ordinal": 3,
+      "request_event_number": -1,
+      "request_source_file_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+      "request_section_sha256": "b9f3f982eb5912b5911e23fb9aac88b12455f5192d09d9fa16eafd96a758a45f",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2499
+        ],
+        "GetItem": [
+          2502
+        ],
+        "predicate_ITEM": [
+          2499
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2502
+        ],
+        "request_get_vs_accept_delete": [
+          2502
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 7,
+      "target_event_number": 25,
+      "target_script": "giiru/event/garunaev1",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+      "target_section_sha256": "39206f6b02b0290258ae77429ffd7db340b6b7a484d14021ef84079e5d3b16f8",
+      "target_predicate_item_refs": [
+        2502
+      ],
+      "target_del_item_refs": [
+        2502
+      ],
+      "target_get_item_refs": [
+        2504
+      ],
+      "request_script": "giiru/event/garunaev7",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "c6901ac109007774c66bfd3bdd4951a206f9c8eeeee87815c4f524fef9d0c53d",
+      "request_section_sha256": "89da409a95d5d7506c07c17127e2c992144be2318d8f846b1554e7d661a7e5dc",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2504
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2504
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "target_source_file_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+      "target_section_sha256": "313f0f83c5f353c07e975d255d54775e57aec034e452997aa742122ad82d333d",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "c1ae245aab29e8a712fd5a58c4b0029757ef8f3381e369709eb2e50170af2a2a",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "target_source_file_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+      "target_section_sha256": "313f0f83c5f353c07e975d255d54775e57aec034e452997aa742122ad82d333d",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "438a458883d504722f13f8ee7c83ad2c54f3f4a5b624c3cab57571b657921beb",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "target_source_file_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+      "target_section_sha256": "313f0f83c5f353c07e975d255d54775e57aec034e452997aa742122ad82d333d",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "8830f3a700476d4de5b7b9e580ea76471b0b6999acbbe406353a7ab101f79eb5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "target_source_file_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+      "target_section_sha256": "313f0f83c5f353c07e975d255d54775e57aec034e452997aa742122ad82d333d",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "0f0132b4ccfd3f05da18f348ccab489a8bd4c2b89668f67d46736e4e03e1d409",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "target_source_file_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+      "target_section_sha256": "313f0f83c5f353c07e975d255d54775e57aec034e452997aa742122ad82d333d",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "request_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "request_section_sha256": "4d9baa75a0f0c93edee840a884b7ff7f30cc2b01136a58a03175268fbdc474a5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 9,
+      "target_event_number": 26,
+      "target_script": "giiru/event/garunaev4",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+      "target_section_sha256": "98c6582c9c18d68de3b43be31305154a5f7e971b3c17c99c4d665e8bcc818552",
+      "target_predicate_item_refs": [
+        2501
+      ],
+      "target_del_item_refs": [
+        2501
+      ],
+      "target_get_item_refs": [
+        2503
+      ],
+      "request_script": "giiru/event/garunaev1",
+      "request_ordinal": 3,
+      "request_event_number": -1,
+      "request_source_file_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+      "request_section_sha256": "5d2bce027e8e61545ca81db8343a48208023f9debf73a84ad90362cace05890b",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2500
+        ],
+        "GetItem": [
+          2501
+        ],
+        "predicate_ITEM": [
+          2500
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2501
+        ],
+        "request_get_vs_accept_delete": [
+          2501
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 9,
+      "target_event_number": 26,
+      "target_script": "giiru/event/garunaev4",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+      "target_section_sha256": "98c6582c9c18d68de3b43be31305154a5f7e971b3c17c99c4d665e8bcc818552",
+      "target_predicate_item_refs": [
+        2501
+      ],
+      "target_del_item_refs": [
+        2501
+      ],
+      "target_get_item_refs": [
+        2503
+      ],
+      "request_script": "giiru/event/garunaev4",
+      "request_ordinal": 8,
+      "request_event_number": 26,
+      "request_source_file_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+      "request_section_sha256": "a2b3a49afc83e06994555667588bd282241c97793a1748af1baf6ae9cc7411b4",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2500
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 9,
+      "target_event_number": 26,
+      "target_script": "giiru/event/garunaev4",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+      "target_section_sha256": "98c6582c9c18d68de3b43be31305154a5f7e971b3c17c99c4d665e8bcc818552",
+      "target_predicate_item_refs": [
+        2501
+      ],
+      "target_del_item_refs": [
+        2501
+      ],
+      "target_get_item_refs": [
+        2503
+      ],
+      "request_script": "giiru/event/garunaev8",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "016dd4d8d0e8d2f5ded9180f6560edfd7e0eeb0ae42d2371ff2ea97cebc7d39b",
+      "request_section_sha256": "9ae985865c4c76c82ca7d179590db7ed0dd4873f4b115edde6cbe0c7c16f8938",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2503
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2503
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+      "target_section_sha256": "1d7a3c61a400dc7f95faf1d734e6f5cfc966378c1e5d85364faa7495f52242c3",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "c1ae245aab29e8a712fd5a58c4b0029757ef8f3381e369709eb2e50170af2a2a",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+      "target_section_sha256": "1d7a3c61a400dc7f95faf1d734e6f5cfc966378c1e5d85364faa7495f52242c3",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "438a458883d504722f13f8ee7c83ad2c54f3f4a5b624c3cab57571b657921beb",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+      "target_section_sha256": "1d7a3c61a400dc7f95faf1d734e6f5cfc966378c1e5d85364faa7495f52242c3",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "8830f3a700476d4de5b7b9e580ea76471b0b6999acbbe406353a7ab101f79eb5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+      "target_section_sha256": "1d7a3c61a400dc7f95faf1d734e6f5cfc966378c1e5d85364faa7495f52242c3",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "0f0132b4ccfd3f05da18f348ccab489a8bd4c2b89668f67d46736e4e03e1d409",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "target_source_file_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+      "target_section_sha256": "1d7a3c61a400dc7f95faf1d734e6f5cfc966378c1e5d85364faa7495f52242c3",
+      "target_predicate_item_refs": [
+        2414
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "request_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "request_section_sha256": "4d9baa75a0f0c93edee840a884b7ff7f30cc2b01136a58a03175268fbdc474a5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 12,
+      "target_event_number": 27,
+      "target_script": "giiru/event/giruev2_2",
+      "target_ordinal": 3,
+      "target_source_file_sha256": "1e476a4d62e216fd891c527e1564dd70ad4e846f11c54a308f6f04381daf746f",
+      "target_section_sha256": "21a7e88f19eccbd03c0daad8201639e8fbf54fc9906852f7448156bdea71c2bb",
+      "target_predicate_item_refs": [
+        2534
+      ],
+      "target_del_item_refs": [
+        2534,
+        2536
+      ],
+      "target_get_item_refs": [
+        2535
+      ],
+      "request_script": "giiru/event/giruev2_1",
+      "request_ordinal": 3,
+      "request_event_number": 27,
+      "request_source_file_sha256": "e18cbf24d2f067bdcf6d797756e14c4b24d11f19b9698b5fc75e0f9405a86557",
+      "request_section_sha256": "3078a52b99d0c0e9ecdacaeb43ffb0c4cbb7d33ec56135e75797fac70823d5a8",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 12,
+      "target_event_number": 27,
+      "target_script": "giiru/event/giruev2_2",
+      "target_ordinal": 3,
+      "target_source_file_sha256": "1e476a4d62e216fd891c527e1564dd70ad4e846f11c54a308f6f04381daf746f",
+      "target_section_sha256": "21a7e88f19eccbd03c0daad8201639e8fbf54fc9906852f7448156bdea71c2bb",
+      "target_predicate_item_refs": [
+        2534
+      ],
+      "target_del_item_refs": [
+        2534,
+        2536
+      ],
+      "target_get_item_refs": [
+        2535
+      ],
+      "request_script": "giiru/event/giruev2_2",
+      "request_ordinal": 5,
+      "request_event_number": -1,
+      "request_source_file_sha256": "1e476a4d62e216fd891c527e1564dd70ad4e846f11c54a308f6f04381daf746f",
+      "request_section_sha256": "f59130023a3e496ff9f2627455aed392a8bcd69ed9d0913c3bb7002428f406c0",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2536
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [
+          2536
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 14,
+      "target_event_number": 19,
+      "target_script": "jaruga/event/20501ev1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+      "target_section_sha256": "5f175a1e1558b59873011b40e32a5538a13afd9b7545b3d45d986a13d690f848",
+      "target_predicate_item_refs": [
+        2464,
+        2466
+      ],
+      "target_del_item_refs": [
+        2463,
+        2464,
+        2466
+      ],
+      "target_get_item_refs": [
+        2465
+      ],
+      "request_script": "jaruga/event/20501ev1",
+      "request_ordinal": 4,
+      "request_event_number": 19,
+      "request_source_file_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+      "request_section_sha256": "f5df0a1f0d3237330d21bbdb82b664bedcc7e0b0b227b2cd47c8436aa215a889",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2463
+        ],
+        "predicate_ITEM": [
+          2466
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [
+          2463
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 14,
+      "target_event_number": 19,
+      "target_script": "jaruga/event/20501ev1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+      "target_section_sha256": "5f175a1e1558b59873011b40e32a5538a13afd9b7545b3d45d986a13d690f848",
+      "target_predicate_item_refs": [
+        2464,
+        2466
+      ],
+      "target_del_item_refs": [
+        2463,
+        2464,
+        2466
+      ],
+      "target_get_item_refs": [
+        2465
+      ],
+      "request_script": "jaruga/event/20501ev3",
+      "request_ordinal": 5,
+      "request_event_number": 18,
+      "request_source_file_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+      "request_section_sha256": "efc60485861325dc271f35b9b903668310621372a877b2c805049479e4218982",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2466
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2466
+        ],
+        "request_get_vs_accept_delete": [
+          2466
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 15,
+      "target_event_number": 18,
+      "target_script": "jaruga/event/20501ev3",
+      "target_ordinal": 2,
+      "target_source_file_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+      "target_section_sha256": "3586e3be9b83bb311d42dbcb5d25f10ba73fc3a38095d0fc3167578d08fea4ae",
+      "target_predicate_item_refs": [
+        2465
+      ],
+      "target_del_item_refs": [
+        2465
+      ],
+      "target_get_item_refs": [
+        2467,
+        2484
+      ],
+      "request_script": "jaruga/event/20501ev1",
+      "request_ordinal": 5,
+      "request_event_number": -1,
+      "request_source_file_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+      "request_section_sha256": "cbb704c14c3ac91afdc147ab08b12d7ae06d5a157542010d72bca2c65e20e464",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2484
+        ],
+        "GetItem": [
+          2485
+        ],
+        "predicate_ITEM": [
+          2484
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": [
+          2484
+        ]
+      }
+    },
+    {
+      "target_index": 15,
+      "target_event_number": 18,
+      "target_script": "jaruga/event/20501ev3",
+      "target_ordinal": 2,
+      "target_source_file_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+      "target_section_sha256": "3586e3be9b83bb311d42dbcb5d25f10ba73fc3a38095d0fc3167578d08fea4ae",
+      "target_predicate_item_refs": [
+        2465
+      ],
+      "target_del_item_refs": [
+        2465
+      ],
+      "target_get_item_refs": [
+        2467,
+        2484
+      ],
+      "request_script": "jaruga/event/20501ev3",
+      "request_ordinal": 5,
+      "request_event_number": 18,
+      "request_source_file_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+      "request_section_sha256": "efc60485861325dc271f35b9b903668310621372a877b2c805049479e4218982",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2466
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 15,
+      "target_event_number": 18,
+      "target_script": "jaruga/event/20501ev3",
+      "target_ordinal": 2,
+      "target_source_file_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+      "target_section_sha256": "3586e3be9b83bb311d42dbcb5d25f10ba73fc3a38095d0fc3167578d08fea4ae",
+      "target_predicate_item_refs": [
+        2465
+      ],
+      "target_del_item_refs": [
+        2465
+      ],
+      "target_get_item_refs": [
+        2467,
+        2484
+      ],
+      "request_script": "jaruga/event/20501ev5",
+      "request_ordinal": 16,
+      "request_event_number": -1,
+      "request_source_file_sha256": "e32ba569b6cfc3f430b5bf8b2d49a287c4a560fea74f912d0d85e35d921c24c0",
+      "request_section_sha256": "6a387bf814b6c70b2aee705cb5f824193c369ad0fe5c820abe447998549cb03a",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2467
+        ],
+        "GetItem": [
+          2478
+        ],
+        "predicate_ITEM": [
+          2467
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": [
+          2467
+        ]
+      }
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "target_section_sha256": "90c03112e5f73a2d30826e9a5f2aa0ae8405435e97d3eaba6aa280d95afd89b3",
+      "target_predicate_item_refs": [
+        2414,
+        2424,
+        2425
+      ],
+      "target_del_item_refs": [
+        2424,
+        2425
+      ],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "c1ae245aab29e8a712fd5a58c4b0029757ef8f3381e369709eb2e50170af2a2a",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "target_section_sha256": "90c03112e5f73a2d30826e9a5f2aa0ae8405435e97d3eaba6aa280d95afd89b3",
+      "target_predicate_item_refs": [
+        2414,
+        2424,
+        2425
+      ],
+      "target_del_item_refs": [
+        2424,
+        2425
+      ],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "438a458883d504722f13f8ee7c83ad2c54f3f4a5b624c3cab57571b657921beb",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "target_section_sha256": "90c03112e5f73a2d30826e9a5f2aa0ae8405435e97d3eaba6aa280d95afd89b3",
+      "target_predicate_item_refs": [
+        2414,
+        2424,
+        2425
+      ],
+      "target_del_item_refs": [
+        2424,
+        2425
+      ],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "8830f3a700476d4de5b7b9e580ea76471b0b6999acbbe406353a7ab101f79eb5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "target_section_sha256": "90c03112e5f73a2d30826e9a5f2aa0ae8405435e97d3eaba6aa280d95afd89b3",
+      "target_predicate_item_refs": [
+        2414,
+        2424,
+        2425
+      ],
+      "target_del_item_refs": [
+        2424,
+        2425
+      ],
+      "target_get_item_refs": [],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "0f0132b4ccfd3f05da18f348ccab489a8bd4c2b89668f67d46736e4e03e1d409",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "target_section_sha256": "90c03112e5f73a2d30826e9a5f2aa0ae8405435e97d3eaba6aa280d95afd89b3",
+      "target_predicate_item_refs": [
+        2414,
+        2424,
+        2425
+      ],
+      "target_del_item_refs": [
+        2424,
+        2425
+      ],
+      "target_get_item_refs": [],
+      "request_script": "jaruga/event/event07_1",
+      "request_ordinal": 1,
+      "request_event_number": 7,
+      "request_source_file_sha256": "240b89e05ff0c40f36cae0200525560924b1693e1a08dc9bcc0aa1811df3c121",
+      "request_section_sha256": "074457705c9710df8809449cfa11592a633e2e3069dde54bd740b2d1071ab230",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2425
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2425
+        ],
+        "request_get_vs_accept_delete": [
+          2425
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "target_section_sha256": "90c03112e5f73a2d30826e9a5f2aa0ae8405435e97d3eaba6aa280d95afd89b3",
+      "target_predicate_item_refs": [
+        2414,
+        2424,
+        2425
+      ],
+      "target_del_item_refs": [
+        2424,
+        2425
+      ],
+      "target_get_item_refs": [],
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "request_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "request_section_sha256": "4d9baa75a0f0c93edee840a884b7ff7f30cc2b01136a58a03175268fbdc474a5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 31,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_1",
+      "target_ordinal": 3,
+      "target_source_file_sha256": "c806042c53a95e23902131680b4e55a207de4597f529e6ddd0074252c287dfe9",
+      "target_section_sha256": "1c8ec13fd59f3c76ca49ff0277a16dcb68a66318343f289b1d8b431bea7bd0a2",
+      "target_predicate_item_refs": [
+        2486
+      ],
+      "target_del_item_refs": [
+        2486
+      ],
+      "target_get_item_refs": [],
+      "request_script": "jaruga/event/event20_2",
+      "request_ordinal": 1,
+      "request_event_number": 20,
+      "request_source_file_sha256": "3362f77b47e9c7c3a33babf8b2a15e60722c412a558a320790c19fbef7e83715",
+      "request_section_sha256": "111c2a30f7d610e6fabef95a36e0255377fdc56845463c8c0dabed4bcc5d6c50",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2486
+        ],
+        "predicate_ITEM": [
+          2486
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [
+          2486
+        ],
+        "request_delete_vs_accept_delete": [
+          2486
+        ],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 31,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_1",
+      "target_ordinal": 3,
+      "target_source_file_sha256": "c806042c53a95e23902131680b4e55a207de4597f529e6ddd0074252c287dfe9",
+      "target_section_sha256": "1c8ec13fd59f3c76ca49ff0277a16dcb68a66318343f289b1d8b431bea7bd0a2",
+      "target_predicate_item_refs": [
+        2486
+      ],
+      "target_del_item_refs": [
+        2486
+      ],
+      "target_get_item_refs": [],
+      "request_script": "jaruga/event/event20_6",
+      "request_ordinal": 2,
+      "request_event_number": 21,
+      "request_source_file_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+      "request_section_sha256": "b4847651779dd8c2f8f35bfe81ce6264f769f7e6ae1e36de13158bdbaf20cc10",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2487
+        ],
+        "predicate_ITEM": [
+          2487
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 36,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_6",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+      "target_section_sha256": "18d58fd7527c413645204a908fb9d6cd7125d42791ba22835d764645fc27b857",
+      "target_predicate_item_refs": [
+        2488
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [
+        2488
+      ],
+      "request_script": "jaruga/event/event20_6",
+      "request_ordinal": 2,
+      "request_event_number": 21,
+      "request_source_file_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+      "request_section_sha256": "b4847651779dd8c2f8f35bfe81ce6264f769f7e6ae1e36de13158bdbaf20cc10",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2487
+        ],
+        "predicate_ITEM": [
+          2487
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 37,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_6",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+      "target_section_sha256": "bac9dddf2c1c3fd4e9d07e54605d65773ce2e18b032345c52be9a36653892e7e",
+      "target_predicate_item_refs": [
+        2488
+      ],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [],
+      "request_script": "jaruga/event/event20_6",
+      "request_ordinal": 2,
+      "request_event_number": 21,
+      "request_source_file_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+      "request_section_sha256": "b4847651779dd8c2f8f35bfe81ce6264f769f7e6ae1e36de13158bdbaf20cc10",
+      "request_item_numeric_refs": {
+        "DelItem": [
+          2487
+        ],
+        "predicate_ITEM": [
+          2487
+        ]
+      },
+      "request_source_operations": {
+        "DelItem": 1,
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 38,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei01",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "f627b4bc1bee995caaf76127fac4335e7b08cb5db8b64f0702ab3c1b7f279449",
+      "target_section_sha256": "8d508dc707cbf2322e2d0d7b98a810248012da6baefdadd01a62bff8ec4a8b32",
+      "target_predicate_item_refs": [
+        2769
+      ],
+      "target_del_item_refs": [
+        2769
+      ],
+      "target_get_item_refs": [
+        2770
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 0,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "da692198bad8e44493982093d12f9800f503250f25210a9d00c8214ef08c11ff",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 38,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei01",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "f627b4bc1bee995caaf76127fac4335e7b08cb5db8b64f0702ab3c1b7f279449",
+      "target_section_sha256": "8d508dc707cbf2322e2d0d7b98a810248012da6baefdadd01a62bff8ec4a8b32",
+      "target_predicate_item_refs": [
+        2769
+      ],
+      "target_del_item_refs": [
+        2769
+      ],
+      "target_get_item_refs": [
+        2770
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 1,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "ab96578b460c054dbe813d0a6c4d5a79fc3f8f193eacdd6a3ccb74c9aa75e7ed",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 38,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei01",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "f627b4bc1bee995caaf76127fac4335e7b08cb5db8b64f0702ab3c1b7f279449",
+      "target_section_sha256": "8d508dc707cbf2322e2d0d7b98a810248012da6baefdadd01a62bff8ec4a8b32",
+      "target_predicate_item_refs": [
+        2769
+      ],
+      "target_del_item_refs": [
+        2769
+      ],
+      "target_get_item_refs": [
+        2770
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 2,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "d80089bb4c88d551bfaa803212b1550449710b4e420ea613c407cc7a04cede14",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 39,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+      "target_section_sha256": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "target_predicate_item_refs": [
+        2767,
+        2768,
+        2769
+      ],
+      "target_del_item_refs": [
+        2767,
+        2768
+      ],
+      "target_get_item_refs": [
+        2769
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 0,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "da692198bad8e44493982093d12f9800f503250f25210a9d00c8214ef08c11ff",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 39,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+      "target_section_sha256": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "target_predicate_item_refs": [
+        2767,
+        2768,
+        2769
+      ],
+      "target_del_item_refs": [
+        2767,
+        2768
+      ],
+      "target_get_item_refs": [
+        2769
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 1,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "ab96578b460c054dbe813d0a6c4d5a79fc3f8f193eacdd6a3ccb74c9aa75e7ed",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 39,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+      "target_section_sha256": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "target_predicate_item_refs": [
+        2767,
+        2768,
+        2769
+      ],
+      "target_del_item_refs": [
+        2767,
+        2768
+      ],
+      "target_get_item_refs": [
+        2769
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 2,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "d80089bb4c88d551bfaa803212b1550449710b4e420ea613c407cc7a04cede14",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 40,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+      "target_section_sha256": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "target_predicate_item_refs": [
+        2767,
+        2768,
+        2769
+      ],
+      "target_del_item_refs": [
+        2767,
+        2768
+      ],
+      "target_get_item_refs": [
+        2769
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 0,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "da692198bad8e44493982093d12f9800f503250f25210a9d00c8214ef08c11ff",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 40,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+      "target_section_sha256": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "target_predicate_item_refs": [
+        2767,
+        2768,
+        2769
+      ],
+      "target_del_item_refs": [
+        2767,
+        2768
+      ],
+      "target_get_item_refs": [
+        2769
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 1,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "ab96578b460c054dbe813d0a6c4d5a79fc3f8f193eacdd6a3ccb74c9aa75e7ed",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 40,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+      "target_section_sha256": "dc4d9fed98e82e1398c0a286605259b054e921c45b007e3110d4e661c0e05769",
+      "target_predicate_item_refs": [
+        2767,
+        2768,
+        2769
+      ],
+      "target_del_item_refs": [
+        2767,
+        2768
+      ],
+      "target_get_item_refs": [
+        2769
+      ],
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 2,
+      "request_event_number": 46,
+      "request_source_file_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+      "request_section_sha256": "d80089bb4c88d551bfaa803212b1550449710b4e420ea613c407cc7a04cede14",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 41,
+      "target_event_number": 39,
+      "target_script": "jaruga/event/ruri01",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "c843bf8f2a57c3542ec922188f3ba0e380c298af87cc824b224fc62ccc58fa70",
+      "target_section_sha256": "eefa8d7d6eca58c2562bc6002dc6afb642d97127e564e113ee885403fdaa5a5a",
+      "target_predicate_item_refs": [
+        2698,
+        2699
+      ],
+      "target_del_item_refs": [
+        2698,
+        2699
+      ],
+      "target_get_item_refs": [
+        2701
+      ],
+      "request_script": "jaruga/event/ruri02",
+      "request_ordinal": 1,
+      "request_event_number": 39,
+      "request_source_file_sha256": "833bbeb1e88a83f1b72f71f50586177577f4824a5b135128976ae2bdf24ef71d",
+      "request_section_sha256": "00e692318c53361b52bf36afa8a64d4245107ede053d574cd59baafe1180b045",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2699
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2699
+        ],
+        "request_get_vs_accept_delete": [
+          2699
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "target_section_sha256": "b2e5be3adf5a33d57e4366e8b710c012d5f272b0572f37e67f92fd54d7aad3de",
+      "target_predicate_item_refs": [
+        2415
+      ],
+      "target_del_item_refs": [
+        2415
+      ],
+      "target_get_item_refs": [
+        2414
+      ],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "c1ae245aab29e8a712fd5a58c4b0029757ef8f3381e369709eb2e50170af2a2a",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "target_section_sha256": "b2e5be3adf5a33d57e4366e8b710c012d5f272b0572f37e67f92fd54d7aad3de",
+      "target_predicate_item_refs": [
+        2415
+      ],
+      "target_del_item_refs": [
+        2415
+      ],
+      "target_get_item_refs": [
+        2414
+      ],
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "request_source_file_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "request_section_sha256": "438a458883d504722f13f8ee7c83ad2c54f3f4a5b624c3cab57571b657921beb",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "target_section_sha256": "b2e5be3adf5a33d57e4366e8b710c012d5f272b0572f37e67f92fd54d7aad3de",
+      "target_predicate_item_refs": [
+        2415
+      ],
+      "target_del_item_refs": [
+        2415
+      ],
+      "target_get_item_refs": [
+        2414
+      ],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "8830f3a700476d4de5b7b9e580ea76471b0b6999acbbe406353a7ab101f79eb5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": [
+          2414
+        ]
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "target_section_sha256": "b2e5be3adf5a33d57e4366e8b710c012d5f272b0572f37e67f92fd54d7aad3de",
+      "target_predicate_item_refs": [
+        2415
+      ],
+      "target_del_item_refs": [
+        2415
+      ],
+      "target_get_item_refs": [
+        2414
+      ],
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "request_source_file_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "request_section_sha256": "0f0132b4ccfd3f05da18f348ccab489a8bd4c2b89668f67d46736e4e03e1d409",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "target_section_sha256": "b2e5be3adf5a33d57e4366e8b710c012d5f272b0572f37e67f92fd54d7aad3de",
+      "target_predicate_item_refs": [
+        2415
+      ],
+      "target_del_item_refs": [
+        2415
+      ],
+      "target_get_item_refs": [
+        2414
+      ],
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "request_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "request_section_sha256": "4d9baa75a0f0c93edee840a884b7ff7f30cc2b01136a58a03175268fbdc474a5",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2414
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "target_section_sha256": "b2e5be3adf5a33d57e4366e8b710c012d5f272b0572f37e67f92fd54d7aad3de",
+      "target_predicate_item_refs": [
+        2415
+      ],
+      "target_del_item_refs": [
+        2415
+      ],
+      "target_get_item_refs": [
+        2414
+      ],
+      "request_script": "sainasu/event/event02_2",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "request_source_file_sha256": "eb3f9a9c9bbf1776de7533f57c529c1948c2cc8c1fb22945c49d61950f153e9b",
+      "request_section_sha256": "1de5f16a735eebde691694c23fac6aba193cdb895cc3e3bdd374543537bce735",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2415
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2415
+        ],
+        "request_get_vs_accept_delete": [
+          2415
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 51,
+      "target_event_number": 9,
+      "target_script": "sainasu/event/event09",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "f2a369bb9c9536d2c2fd83fd7d7b6a2a88fe5949250ba93eccd87f73f8ba747e",
+      "target_section_sha256": "9daff70b0c2f16c3a4a47cd59a36ee6cc50c45cc41005c41261acb7885ccce97",
+      "target_predicate_item_refs": [],
+      "target_del_item_refs": [],
+      "target_get_item_refs": [
+        1357
+      ],
+      "request_script": "sainasu/event/event09",
+      "request_ordinal": 1,
+      "request_event_number": 9,
+      "request_source_file_sha256": "f2a369bb9c9536d2c2fd83fd7d7b6a2a88fe5949250ba93eccd87f73f8ba747e",
+      "request_section_sha256": "fd99794b936dc9a55513e30669ddfe23cdffb9439212949244506ab7e7e776a3",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 52,
+      "target_event_number": 10,
+      "target_script": "sainasu/event/event10",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+      "target_section_sha256": "0717d66d01a3262012fa7428b9d929c44859a34782aeca325a138954766f94e8",
+      "target_predicate_item_refs": [
+        2419
+      ],
+      "target_del_item_refs": [
+        2419
+      ],
+      "target_get_item_refs": [
+        2421
+      ],
+      "request_script": "sainasu/event/event10",
+      "request_ordinal": 2,
+      "request_event_number": 10,
+      "request_source_file_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+      "request_section_sha256": "3b7088f13521fce7e2739e3c5b27392aa16d455f46210946021ed595274d64e3",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 52,
+      "target_event_number": 10,
+      "target_script": "sainasu/event/event10",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+      "target_section_sha256": "0717d66d01a3262012fa7428b9d929c44859a34782aeca325a138954766f94e8",
+      "target_predicate_item_refs": [
+        2419
+      ],
+      "target_del_item_refs": [
+        2419
+      ],
+      "target_get_item_refs": [
+        2421
+      ],
+      "request_script": "sainasu/event/event10",
+      "request_ordinal": 3,
+      "request_event_number": 10,
+      "request_source_file_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+      "request_section_sha256": "33fb9512997c99c48f56a9dab8b8797c077e258ada56c921f2fb310115b62711",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 55,
+      "target_event_number": 11,
+      "target_script": "sainasu/event/event11",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+      "target_section_sha256": "059a45cfa0ff201a41c71d13ba490fb760fec1384d8cd041dd4683253d62de7d",
+      "target_predicate_item_refs": [
+        2420
+      ],
+      "target_del_item_refs": [
+        2420
+      ],
+      "target_get_item_refs": [
+        1052
+      ],
+      "request_script": "sainasu/event/event11",
+      "request_ordinal": 2,
+      "request_event_number": 11,
+      "request_source_file_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+      "request_section_sha256": "97d190d9f18e1a8c75c289c79fa643cd6c0324dfe9bc625ec6b42fdc39c5980d",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 55,
+      "target_event_number": 11,
+      "target_script": "sainasu/event/event11",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+      "target_section_sha256": "059a45cfa0ff201a41c71d13ba490fb760fec1384d8cd041dd4683253d62de7d",
+      "target_predicate_item_refs": [
+        2420
+      ],
+      "target_del_item_refs": [
+        2420
+      ],
+      "target_get_item_refs": [
+        1052
+      ],
+      "request_script": "sainasu/event/event11",
+      "request_ordinal": 3,
+      "request_event_number": 11,
+      "request_source_file_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+      "request_section_sha256": "649935c7ccb1cf0970aec6229345f2c93a93cf10476086e95d3ad06315131842",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 57,
+      "target_event_number": 13,
+      "target_script": "sainasu/event/event13_1",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "b876eb2967a97eaf82e68570c36aee123161febe31a45d7e65c28be9d205dd6b",
+      "target_section_sha256": "58ec5ac959085a32519e38ec19ab9f4b6f37e82e6f06a650cf80e2e948f613fc",
+      "target_predicate_item_refs": [
+        2428,
+        2429,
+        2430
+      ],
+      "target_del_item_refs": [
+        2428,
+        2429,
+        2430,
+        2431
+      ],
+      "target_get_item_refs": [
+        2450
+      ],
+      "request_script": "sainasu/event/event13_1",
+      "request_ordinal": 2,
+      "request_event_number": 13,
+      "request_source_file_sha256": "b876eb2967a97eaf82e68570c36aee123161febe31a45d7e65c28be9d205dd6b",
+      "request_section_sha256": "3fffa52215c7b3b7d9c87862d942c0d85e29f935ed750a21d89ede8f17bfb141",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2431
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [
+          2431
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 58,
+      "target_event_number": 42,
+      "target_script": "sainasu/event/genou_1",
+      "target_ordinal": 0,
+      "target_source_file_sha256": "9b7c56bae69b7c4a4d6d000e838fa91e314ae00e0ce256acd37717b1cccb40d0",
+      "target_section_sha256": "6bc02a4e14f524ddcb3fcb68891bb6ee9e93cd73d300b74c3e247595068c21f4",
+      "target_predicate_item_refs": [
+        2736
+      ],
+      "target_del_item_refs": [
+        2736
+      ],
+      "target_get_item_refs": [
+        2735
+      ],
+      "request_script": "sainasu/event/genou_3",
+      "request_ordinal": 1,
+      "request_event_number": 42,
+      "request_source_file_sha256": "e9691b148781d9b2c9cf9d630f6f2a283f601283bea379ace21ff8f013e6e1f9",
+      "request_section_sha256": "da662a6265f5291cc9bb98503a6ac23b594c7d3f3f6e8308a2325d00945c3cc4",
+      "request_item_numeric_refs": {
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "d054248de3c06ff8b1f0174259a5092a7b6c6ded7c298c15d89bf067105bef03",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2604
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 0,
+      "request_event_number": 34,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "a154828d2b901286f80248a0f435cd1348461a4bf316cac86cb39e23d035335c",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "d054248de3c06ff8b1f0174259a5092a7b6c6ded7c298c15d89bf067105bef03",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2604
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 1,
+      "request_event_number": 33,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "2d16f98ab3ae18dc0a2f3cf84cfff89862da5394d383ba49036f3c6910f1a162",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "d054248de3c06ff8b1f0174259a5092a7b6c6ded7c298c15d89bf067105bef03",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2604
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 2,
+      "request_event_number": 32,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "679d5a53c9a37e2eea943033b4266b5620d14815c515300f4990ecc980e8d1cb",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "d054248de3c06ff8b1f0174259a5092a7b6c6ded7c298c15d89bf067105bef03",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2604
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 4,
+      "request_event_number": -1,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "8bb70ef3d5e9b6d4a8bf22155d5b40e261c7ef4a5060108beedd15a17151074d",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "0b52033c321d15c0fcfa41b4a7a2bb6cc5bd374c43858d16b59125ab5a01d4d1",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2605
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 0,
+      "request_event_number": 34,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "a154828d2b901286f80248a0f435cd1348461a4bf316cac86cb39e23d035335c",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "0b52033c321d15c0fcfa41b4a7a2bb6cc5bd374c43858d16b59125ab5a01d4d1",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2605
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 1,
+      "request_event_number": 33,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "2d16f98ab3ae18dc0a2f3cf84cfff89862da5394d383ba49036f3c6910f1a162",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "0b52033c321d15c0fcfa41b4a7a2bb6cc5bd374c43858d16b59125ab5a01d4d1",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2605
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 2,
+      "request_event_number": 32,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "679d5a53c9a37e2eea943033b4266b5620d14815c515300f4990ecc980e8d1cb",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "target_source_file_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "target_section_sha256": "0b52033c321d15c0fcfa41b4a7a2bb6cc5bd374c43858d16b59125ab5a01d4d1",
+      "target_predicate_item_refs": [
+        2603
+      ],
+      "target_del_item_refs": [
+        2603
+      ],
+      "target_get_item_refs": [
+        2605
+      ],
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 4,
+      "request_event_number": -1,
+      "request_source_file_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "request_section_sha256": "8bb70ef3d5e9b6d4a8bf22155d5b40e261c7ef4a5060108beedd15a17151074d",
+      "request_item_numeric_refs": {
+        "GetItem": [
+          2603
+        ],
+        "predicate_ITEM": []
+      },
+      "request_source_operations": {
+        "EVENT": 1,
+        "EventNo": 1,
+        "GetItem": 1,
+        "TYPE": 1
+      },
+      "request_end_set_flags": [],
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      }
+    }
+  ],
+  "limits": {
+    "edge_is_candidate_not_unique_task_chain": true,
+    "same_event_number_does_not_prove_same_dispatch": true,
+    "numeric_item_intersection_does_not_prove_item_transfer": true,
+    "source_file_relation_does_not_prove_historical_player_reply": true,
+    "native_dispatch_proven": false,
+    "service_return_proven": false,
+    "task_completion_proven": false,
+    "player_save_read_or_write": false,
+    "gameplay_enabled": false
+  }
+}
