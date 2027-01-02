@@ -21,8 +21,10 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
         for row in self.rows:
             self.assertRegex(row["accept_script"], r"^[a-z0-9_./-]+$")
             self.assertRegex(row["request_script"], r"^[a-z0-9_./-]+$")
+            self.assertRegex(row["accept_source_file_sha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(row["accept_section_sha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(row["accept_condition_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(row["request_source_file_sha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(row["request_section_sha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(row["request_condition_sha256"], r"^[0-9a-f]{64}$")
             self.assertIn(row["accept_condition_source_status"], (
@@ -70,11 +72,6 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
             else:
                 self.assertIsInstance(row["accept_flag_tests"], list)
                 self.assertIsInstance(row["request_writes_accept_reads"], list)
-            if row["accept_condition_source_status"] == "literal_not_in_prior_condition_ledger":
-                self.assertIsNone(row["accept_flag_tests"])
-                self.assertEqual(row["request_writes_accept_reads"], [])
-            else:
-                self.assertIsInstance(row["accept_flag_tests"], list)
             self.assertFalse(row["candidate_is_unique_identity"])
             self.assertFalse(row["direct_reply_witness"])
             self.assertFalse(row["service_return_observed"])
