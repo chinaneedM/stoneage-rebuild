@@ -317,3 +317,17 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 
 下一步不再重复增加静态候选计数，而是转向REQUEST/ACCEPT的实际分派机制与旗标写入契约：优先核实原生REQUEST/ACCEPT入口是否会自动设置NOWEV/ENDEV、GetItem的真实返回/失败处理、ACCEPT分支调用顺序。当前个人Library本轮可重新读取的是NPC ZIP；没有重新取得父RAR或同版本GMSV原二进制字节。因此在新原件或可认证的历史运行记录出现前，相关结论继续保持OPEN，不把假设状态当作游戏实测。
 
+## 2027-01-02｜295份原任务脚本精确重建与事件旗标写入全量复核
+
+本轮读取个人Library中的私有观察包 StoneAge-QUEST01-private-original-source-observer.zip（100,574B，SHA-256 920e431fd972c58b2f94aba2997ce9415f77d71baf14d6e07fd26914b9729818；ZIP CRC通过），其中HTML成员577,177B，SHA-256 b69d1275ca1596fe4c0e7aab7af61d222996afeb754b2f2246894a996847b15d。将295份嵌入脚本文本重新编码为CP950后，**295/295文件大小与原SHA-256完全匹配**；按原EventNo/TYPE/EventEnd边界复核，**1,349/1,349事件段SHA、条件SHA、TYPE和EventNo全部匹配**，0差异。该观察包声明源自后期社区混合25保存RAR，不等于官方版本认证；本轮没有重新提取父RAR，也没有重新取得完整GMSV原二进制。
+
+全量事件类型：REQUEST81、ACCEPT494、MESSAGE769、CLEAN5。EndSetFlg实际出现于**76个事件段**（REQUEST1、ACCEPT75），总计79个数字旗标操作数。先前“80段/79个ACCEPT”的说法把操作数和事件段混为一谈，现已纠正。另发现原目录的标量解析器漏掉3个双值CSV ACCEPT：king/event69_11的[122,123]、sainasu/event/event10的[10,12]、sainasu/event/event11的[11,12]；原文均为有效数字，不是非整数。既有request flag writers工具已为这3项保留multi_setters来源，本轮新增独立CP950精确字节复核确认其原始文本与目录一致。
+
+REQUEST侧唯一EndSetFlg写入为extra/event/marju01的EventNo38、EndSetFlg37；它要求NOWEV=37并扣除2687、发放2697。QUEST19原报告已保存其跨NPC链：extra/event/marju的EventNo37 REQUEST提供2687，EventNo38 ACCEPT要求ENDEV37并写入38；marju01的EventNo38 REQUEST再写入37；下游marju02等袋子NPC要求2697并扣除。各NPC静态创建楼层分别为1300、119、122。该链说明源文件中确有REQUEST写旗标的例外，但不证明这些NPC交互的实际顺序、旗标自动生命周期或服务成功。
+
+回看本轮10组高优先级REQUEST/ACCEPT候选：10个REQUEST均无EndSetFlg，10个ACCEPT均写入与自身EventNo相同的EndSetFlg；其中8个ACCEPT条件含NOWEV=EventNo，2个含ENDEV条件。固定后期源码对EndSetFlg的NOWEVENT XOR/ENDEVENT写入规则仅作比较，不得直接套作混合25服务端事实。
+
+新增精确复核报告：research/recovered/STONEAGE-QUEST-SOURCE-OBSERVER-EXACT-BYTE-AND-FLAG-WRITE-CENSUS-20270102.json；工具/测试 stoneage_quest_source_observer_exact_byte_flag_write_census 已纳入专项CI。source inventory run 53303876657（22步）与治理run 53303876685均success。直接回复见证、服务返回、任务完成证明仍为0；未读写玩家存档、未启动游戏或服务端。
+
+下一工作包：停止继续堆叠静态候选数，专查混合25的NOWEVENT/ENDEVENT自动设置与清除入口、REQUEST返回前后的旗标写入顺序，以及EndSetFlg对EventNo=-1和跨事件旗标的处理。先复核既有flag-writer索引与QUEST19/QUEST26受控材料，再寻找可认证的同版原生调用链；没有原二进制或历史运行见证时，保持OPEN，不把固定后期源码语义当成混合25实测。
+
