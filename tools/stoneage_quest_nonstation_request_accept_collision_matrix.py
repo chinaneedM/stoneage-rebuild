@@ -236,6 +236,30 @@ def report():
         request_predicates_overlapping_accept_grants=sum(
             bool(row["request_predicate_vs_accept_getitem_overlap"]) for row in rows
         ),
+        flag_group_pair_comparisons=sum(
+            len(row["flag_group_comparisons"]) for row in rows
+            if row["flag_group_comparisons"] is not None
+        ),
+        flag_group_pairs_request_endflag_vs_accept_endev=sum(
+            bool(pair["request_endflag_vs_accept_endev_numbers"])
+            for row in rows if row["flag_group_comparisons"] is not None
+            for pair in row["flag_group_comparisons"]
+        ),
+        flag_group_pairs_request_endflag_vs_accept_nowev=sum(
+            bool(pair["request_endflag_vs_accept_nowev_numbers"])
+            for row in rows if row["flag_group_comparisons"] is not None
+            for pair in row["flag_group_comparisons"]
+        ),
+        flag_group_pairs_accept_endflag_vs_request_endev=sum(
+            bool(pair["accept_endflag_vs_request_endev_numbers"])
+            for row in rows if row["flag_group_comparisons"] is not None
+            for pair in row["flag_group_comparisons"]
+        ),
+        flag_group_pairs_accept_endflag_vs_request_nowev=sum(
+            bool(pair["accept_endflag_vs_request_nowev_numbers"])
+            for row in rows if row["flag_group_comparisons"] is not None
+            for pair in row["flag_group_comparisons"]
+        ),
         pairs_with_shared_written_flags=sum(bool(row["shared_written_flags"]) for row in rows),
         request_endflag_endev_numeric_overlaps=sum(
             bool(row["request_endflag_endev_numeric_overlap"])
