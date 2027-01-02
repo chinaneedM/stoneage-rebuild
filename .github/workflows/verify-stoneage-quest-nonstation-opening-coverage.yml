@@ -10,6 +10,8 @@ on:
       - 'tests/test_stoneage_quest_nonstation_request_accept_semantics_crosswalk.py'
       - 'tools/stoneage_quest_nonstation_request_accept_collision_matrix.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_collision_matrix.py'
+      - 'tools/stoneage_quest_nonstation_request_candidate_family_pins.py'
+      - 'tests/test_stoneage_quest_nonstation_request_candidate_family_pins.py'
       - 'tools/stoneage_quest_nonstation_reply_gap_priority.py'
       - 'tests/test_stoneage_quest_nonstation_reply_gap_priority.py'
       - 'tools/stoneage_quest_nonstation_existing_family_source_joins.py'
@@ -60,6 +62,8 @@ on:
       - 'tests/test_stoneage_quest_nonstation_request_accept_semantics_crosswalk.py'
       - 'tools/stoneage_quest_nonstation_request_accept_collision_matrix.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_collision_matrix.py'
+      - 'tools/stoneage_quest_nonstation_request_candidate_family_pins.py'
+      - 'tests/test_stoneage_quest_nonstation_request_candidate_family_pins.py'
       - 'tools/stoneage_quest_nonstation_reply_gap_priority.py'
       - 'tests/test_stoneage_quest_nonstation_reply_gap_priority.py'
       - 'tools/stoneage_quest_nonstation_existing_family_source_joins.py'
@@ -124,6 +128,10 @@ jobs:
         run: python -m tools.stoneage_quest_nonstation_request_accept_collision_matrix
       - name: Verify numbered REQUEST/ACCEPT collision candidate matrix
         run: python -m unittest tests.test_stoneage_quest_nonstation_request_accept_collision_matrix -v
+      - name: Print REQUEST candidates pinned to original source-family reports
+        run: python -m tools.stoneage_quest_nonstation_request_candidate_family_pins
+      - name: Verify REQUEST candidate source-family file pins
+        run: python -m unittest tests.test_stoneage_quest_nonstation_request_candidate_family_pins -v
       - name: Verify four pending openings against existing source-family receipts
         run: python -m unittest tests.test_stoneage_quest_nonstation_existing_family_source_joins -v
       - name: Verify QUEST11 source branches for four pending openings
