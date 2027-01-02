@@ -121,6 +121,27 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
             self.assertFalse(row["service_return_observed"])
             self.assertFalse(row["task_completion_proven"])
 
+    def test_flag_group_summary_matches_branch_level_evidence(self):
+        known = [row for row in self.rows if row["flag_group_comparisons"] is not None]
+        all_pairs = [pair for row in known for pair in row["flag_group_comparisons"]]
+        self.assertEqual(self.doc["summary"]["flag_group_pair_comparisons"], len(all_pairs))
+        self.assertEqual(
+            self.doc["summary"]["flag_group_pairs_request_endflag_vs_accept_endev"],
+            sum(bool(pair["request_endflag_vs_accept_endev_numbers"]) for pair in all_pairs),
+        )
+        self.assertEqual(
+            self.doc["summary"]["flag_group_pairs_request_endflag_vs_accept_nowev"],
+            sum(bool(pair["request_endflag_vs_accept_nowev_numbers"]) for pair in all_pairs),
+        )
+        self.assertEqual(
+            self.doc["summary"]["flag_group_pairs_accept_endflag_vs_request_endev"],
+            sum(bool(pair["accept_endflag_vs_request_endev_numbers"]) for pair in all_pairs),
+        )
+        self.assertEqual(
+            self.doc["summary"]["flag_group_pairs_accept_endflag_vs_request_nowev"],
+            sum(bool(pair["accept_endflag_vs_request_nowev_numbers"]) for pair in all_pairs),
+        )
+
     def test_flag_fields_remain_distinct_and_unknowns_are_not_counted_as_nonmatches(self):
         self.assertEqual(
             self.doc["summary"]["request_flag_read_fields_unavailable"],
