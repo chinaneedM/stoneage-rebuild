@@ -21,6 +21,13 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
         for row in self.rows:
             self.assertRegex(row["accept_script"], r"^[a-z0-9_./-]+$")
             self.assertRegex(row["request_script"], r"^[a-z0-9_./-]+$")
+            self.assertRegex(row["accept_section_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(row["accept_condition_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(row["request_section_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(row["request_condition_sha256"], r"^[0-9a-f]{64}$")
+            self.assertIn(row["accept_condition_source_status"], (
+                "extracted_and_hash_bound", "literal_not_in_prior_condition_ledger",
+            ))
             self.assertIsInstance(row["same_script"], bool)
             self.assertIn(row["condition_comparison_status"], (
                 "both_literal_extracted", "accept_literal_not_extracted",
