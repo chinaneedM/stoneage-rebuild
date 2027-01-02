@@ -73,7 +73,12 @@ def report():
                       and condition_sha == block["condition_expression_decoded_cp950_UTF8_sha256"],
                       "source section identity mismatch")
         audit.require(operands and block["source_operations"].get(command) == len(operands),
-                      "service command absent or operand count differs")
+                      "service command absent or operand count differs: "
+                      + stop["script"] + "#" + str(stop["ordinal"])
+                      + " service=" + stop["service"] + " command=" + command
+                      + " operands=" + str(len(operands))
+                      + " catalogue=" + str(block["source_operations"].get(command))
+                      + " source=" + q)
         audit.require(all(type(v) is str and v != "" for v in operands),
                       "empty or non-text operand")
         rows.append(dict(
