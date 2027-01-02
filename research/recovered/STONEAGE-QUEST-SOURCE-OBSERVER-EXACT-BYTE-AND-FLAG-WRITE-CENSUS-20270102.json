@@ -502,5 +502,254 @@
     "historical_player_reply_proven": false,
     "player_save_read_or_write": false,
     "gameplay_enabled": false
+  },
+  "flag_write_semantic_classes": {
+    "summary": {
+      "total_blocks": 76,
+      "total_numeric_operands": 79,
+      "eventno_minus_one_blocks": 14,
+      "eventno_minus_one_operands": 15,
+      "positive_event_blocks": 62,
+      "positive_event_operands": 64,
+      "same_number_operands": 58,
+      "cross_number_operands": 21,
+      "positive_cross_only_blocks": 4,
+      "positive_mixed_blocks": 2
+    },
+    "event_number_minus_one": [
+      {
+        "script": "giiru/event/event30_6",
+        "ordinal": 1,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          29
+        ],
+        "section_sha256": "0d6034a9a9304a190e1b319e0dee3c5e0197a4b1ab70c6f836c56e8983f6c92d",
+        "condition_sha256": "95e58e600342254737a12059ee4de2528b308857fe63b8daa74ceaf14c84bccb"
+      },
+      {
+        "script": "jaruga/event/20501ev3",
+        "ordinal": 3,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          18
+        ],
+        "section_sha256": "936e7e5a18a72ed0eb0e0afda3db4bccaa3d5ebed84999e2ba6317f0f54f473e",
+        "condition_sha256": "cb7544fe757352efdbc37e03ccdeff251dfea1a94504e166f0132e420e4de903"
+      },
+      {
+        "script": "king/event69_1",
+        "ordinal": 2,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          54
+        ],
+        "section_sha256": "b5db4f8053894e97994d45c603ca05b550d6e7dc43d654b4c738c27012c15ad8",
+        "condition_sha256": "377d361f90a9ff324da4bae6f8372d2cd3a38a080a7ff8bb37bc2d52829df864"
+      },
+      {
+        "script": "king/event69_1",
+        "ordinal": 3,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          54
+        ],
+        "section_sha256": "ba35c4f5c3e8c4b98166a74afe806bc491dfd9b4fee0eaa387576a6ac0361ce8",
+        "condition_sha256": "b64d8742e669c0e211af98a694733889721000b72c6c7afc73e23b7865dd07d6"
+      },
+      {
+        "script": "king/event69_1",
+        "ordinal": 6,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          30
+        ],
+        "section_sha256": "13df636cdab9760fddbd6bf32a5dff8013f552418750893626d66f178bea8b82",
+        "condition_sha256": "14c3e11709c6a36e966fcfaa463c78f55703d80bf89d94b5eba1ff4fde94af2c"
+      },
+      {
+        "script": "king/event69_11",
+        "ordinal": 1,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          122,
+          123
+        ],
+        "section_sha256": "5963937926ffea367d9858158fe97468193af5bceaf40148f4e34e74ba7ddd56",
+        "condition_sha256": "bb3a9e5193224d81012814e769190c415a61cbe23b3fdec58680ec04f0e15fa2"
+      },
+      {
+        "script": "king/event69_14",
+        "ordinal": 3,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          71
+        ],
+        "section_sha256": "5b52c9a2f81fd8b33573ec6dd05b75fe8d93a798c871076960038e45e53850e8",
+        "condition_sha256": "2e929770c89d8f813043023352d837cf150312c7ccf2db3942d2be9e07714f6a"
+      },
+      {
+        "script": "king/event69_24",
+        "ordinal": 1,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          72
+        ],
+        "section_sha256": "b2a413ea75e0e25063a57b9bc40f58a3f289e9ed57050c341819f8c88f8a437e",
+        "condition_sha256": "bc3c2c587801f5e60a77a08edbaf4bb5645e5598b6919da5442a40b7240c72eb"
+      },
+      {
+        "script": "king/event69_4",
+        "ordinal": 1,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          69
+        ],
+        "section_sha256": "a8bc8ac38dd4d5e1957c84f793112475781b96a82df12255c78268da7115f813",
+        "condition_sha256": "d213f4660392f4ba61044942afc009020f4e714b40be86883b159dbe9f750ad1"
+      },
+      {
+        "script": "king/event69_7",
+        "ordinal": 12,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          70
+        ],
+        "section_sha256": "910b6639f3179e2784bd6783e24c964987fa19260274d9bdda9be5351da1e9f4",
+        "condition_sha256": "85ea03b6e674f73dfa4e126f37aeb6943bfc3bd6fb5c697d1850672953385385"
+      },
+      {
+        "script": "my/zhuansheng/zhuans1.arg",
+        "ordinal": 0,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          39
+        ],
+        "section_sha256": "adf8802d94aac29ee74e27a5f28055572a0956609849a595762a663fad0d3494",
+        "condition_sha256": "65213c4670b842f8405ee2527d9c5f4237e91e735462b4335fb98e4f85350110"
+      },
+      {
+        "script": "my/zhuansheng/zhuans2.arg",
+        "ordinal": 0,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          40
+        ],
+        "section_sha256": "8b1b26ffe5e767a418848fd0647b551f2067d6ac9e7ed4ba7c59820fbb9f1405",
+        "condition_sha256": "65213c4670b842f8405ee2527d9c5f4237e91e735462b4335fb98e4f85350110"
+      },
+      {
+        "script": "my/zhuansheng/zhuans3.arg",
+        "ordinal": 0,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          42
+        ],
+        "section_sha256": "0a1e824acd1355018a0648270ea0910a7a9b6b0a8cb0fbf98510e0289dc55abc",
+        "condition_sha256": "65213c4670b842f8405ee2527d9c5f4237e91e735462b4335fb98e4f85350110"
+      },
+      {
+        "script": "my/zhuansheng/zhuans4.arg",
+        "ordinal": 0,
+        "event_number": -1,
+        "role": "ACCEPT",
+        "flags": [
+          46
+        ],
+        "section_sha256": "1411e6661d9be06ab1324ae3e57c81dea863f2d9b6243622531d1bc9123df933",
+        "condition_sha256": "65213c4670b842f8405ee2527d9c5f4237e91e735462b4335fb98e4f85350110"
+      }
+    ],
+    "positive_cross_only": [
+      {
+        "script": "extra/event/marju01",
+        "ordinal": 0,
+        "event_number": 38,
+        "role": "REQUEST",
+        "flags": [
+          37
+        ],
+        "section_sha256": "9ded9de06f028014f57fc90da198a1a7c4ea2ca58f07df3dbd205d0b24d4980c",
+        "condition_sha256": "e689320937aaf797a0a6101f64f7bc9666340e1b78aa9e467cf40df97b364880"
+      },
+      {
+        "script": "poru/mary04",
+        "ordinal": 4,
+        "event_number": 55,
+        "role": "ACCEPT",
+        "flags": [
+          66
+        ],
+        "section_sha256": "10e74b56d804067b7ea3f4b916cc10a2998c0a44fc2e9c516694c9daaca79284",
+        "condition_sha256": "29f4d71c282be376194dd13d4bb7ab5ce1390f1bb515c0de5082bce983534621"
+      },
+      {
+        "script": "poru/mary05",
+        "ordinal": 4,
+        "event_number": 57,
+        "role": "ACCEPT",
+        "flags": [
+          68
+        ],
+        "section_sha256": "df0c061348c961d02d2d3b3f48c6ead943a3bb72ccac4fa2faaeaeda5a4a973b",
+        "condition_sha256": "edbbab66a8f4d1b7a78adf60cdc1ba921c23bfc92736b8ab6583ff2aeb91ac12"
+      },
+      {
+        "script": "poru/mary06",
+        "ordinal": 4,
+        "event_number": 56,
+        "role": "ACCEPT",
+        "flags": [
+          67
+        ],
+        "section_sha256": "bfabdc37722465f69965a7fc41605541a2ffea7e9f102d05d4581157e640dd93",
+        "condition_sha256": "56f605565c9a9e44ee937525f719c84f99b996f4523b120230c4e9cf24e34790"
+      }
+    ],
+    "positive_mixed": [
+      {
+        "script": "sainasu/event/event10",
+        "ordinal": 0,
+        "event_number": 10,
+        "role": "ACCEPT",
+        "flags": [
+          10,
+          12
+        ],
+        "section_sha256": "0717d66d01a3262012fa7428b9d929c44859a34782aeca325a138954766f94e8",
+        "condition_sha256": "ab0cbd9d069140f7a6ea821118830d8a2c61680c6e53e6ae86c33dba526627e4"
+      },
+      {
+        "script": "sainasu/event/event11",
+        "ordinal": 0,
+        "event_number": 11,
+        "role": "ACCEPT",
+        "flags": [
+          11,
+          12
+        ],
+        "section_sha256": "5b982d62a21715f7bc9b902d90e495e3f0fc9098083c38fed9c89d4ad8e816f8",
+        "condition_sha256": "6b08f94c16ee3e9683458df383d390f99beb3998eb48a8a78ff569ac0bd5c29a"
+      }
+    ],
+    "fixed_descendant_comparison": {
+      "positive_event_no_rule": "If EventNo != -1, fixed descendant EndSetFlg calls the NOWEVENT toggle helper for EventNo, then sets ENDEVENT for every listed flag operand.",
+      "minus_one_rule": "If EventNo == -1, fixed descendant skips the NOWEVENT toggle and sets ENDEVENT for every listed flag operand.",
+      "mixed25_deployment_semantics_proven": false,
+      "warning": "Do not interpret the helper name or callback label as a verified mixed25 state transition. The saved mixed25 probe intercepted helper calls in some prior routes without executing helper bodies."
+    }
   }
 }
