@@ -97,6 +97,11 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
             self.assertTrue(group["same_script_match_is_not_identity_proof"])
             self.assertIsNone(row["request_pair"]["request"])
 
+    def test_summary_reports_same_script_candidate_distribution(self):
+        self.assertEqual(self.doc["summary"]["same_script_request_candidate_count_distribution"],
+                         {"0": 7, "1": 4, "2": 4, "3": 12})
+        self.assertTrue(self.doc["summary"]["same_script_matches_are_structural_only"])
+
     def test_all_accept_condition_groups_and_operations_bind_to_original_source(self):
         for row in self.rows.values():
             groups = row["accept_condition_groups"]
