@@ -49,6 +49,11 @@ class NonstationOpeningCoverageTests(unittest.TestCase):
         prefix = list(openings._ordinary(targets))[:20]
         print("QUEST_ACCEPT_TARGET_PREFIX " +
               json.dumps([list(row) for row in prefix], separators=(",", ":")))
+        pending = self.by_index[12]
+        print("QUEST_INDEX12_SOURCE_IDENTITY " + json.dumps({
+            "accept_target": list(prefix[12]),
+            "opening_ledger": {k: pending[k] for k in ("index", "script", "ordinal", "number", "group", "section")},
+        }, sort_keys=True, separators=(",", ":")))
 
     def test_emit_compact_pending_source_targets_for_next_branch_audit(self):
         pending = [row for row in self.entries if row["status"] == "opening_only"]
