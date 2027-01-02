@@ -1,0 +1,28 @@
+name: Verify StoneAge GMSV PE section re-verification receipt
+
+on:
+  push:
+    paths:
+      - "research/recovered/STONEAGE-QUEST-GMSV-PE-SECTIONS-REVERIFICATION-20270102.json"
+      - "tests/test_stoneage_quest_gmsv_pe_sections_reverification.py"
+      - ".github/workflows/verify-stoneage-quest-gmsv-pe-sections.yml"
+  pull_request:
+    paths:
+      - "research/recovered/STONEAGE-QUEST-GMSV-PE-SECTIONS-REVERIFICATION-20270102.json"
+      - "tests/test_stoneage_quest_gmsv_pe_sections_reverification.py"
+      - ".github/workflows/verify-stoneage-quest-gmsv-pe-sections.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate pinned extraction and section boundaries
+        run: python -m unittest -v tests.test_stoneage_quest_gmsv_pe_sections_reverification
