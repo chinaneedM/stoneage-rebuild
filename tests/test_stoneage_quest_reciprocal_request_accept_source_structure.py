@@ -20,6 +20,8 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         self.assertIn("SP=2", row["a_request_sp"])
         self.assertIn("SP=0", row["b_request_sp"])
         self.assertIn("SP=3", row["b_request_sp"])
+        self.assertEqual(row["a_accept_endsetflg"], ["2"])
+        self.assertEqual(row["b_accept_endsetflg"], ["2"])
         self.assertFalse(row["runtime_exchange_observed"])
 
     def test_quest13_has_two_item_matched_request_accept_stages(self):
@@ -29,6 +31,11 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         self.assertEqual((row["event8_request_grant"], row["event8_accept_debit"]), (2426, 2426))
         self.assertEqual(row["event8_accept_grant"], [{"item_id": 1206, "explicit_quantity": None}])
         self.assertIn("ENDEV=7", row["event8_request_condition"])
+        self.assertEqual(row["event7_accept_endsetflg"], [7])
+        self.assertEqual(row["event8_request_endev_read"], "ENDEV=7")
+        self.assertEqual(row["event8_accept_endsetflg"], [8])
+        self.assertTrue(row["same_numeric_event7_write_event8_read"])
+        self.assertFalse(row["endsetflg_endev_runtime_semantic_equivalence_verified"])
         self.assertFalse(row["runtime_sequence_observed"])
 
     def test_all_events_retain_exact_file_and_section_sha(self):
