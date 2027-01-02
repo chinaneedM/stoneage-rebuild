@@ -79,17 +79,17 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_opening_coverage -v
       - name: Print the 57-entry coverage ledger
         run: python -m tools.stoneage_quest_nonstation_opening_coverage
-      - name: Verify six pending openings against existing source-family receipts
+      - name: Verify four pending openings against existing source-family receipts
         run: python -m unittest tests.test_stoneage_quest_nonstation_existing_family_source_joins -v
       - name: Verify QUEST11 source branches for four pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest11_source_branch_join -v
-      - name: Verify QUEST12 source branch for one pending opening
+      - name: Verify QUEST12 source branches for two pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest12_source_branch_join -v
       - name: Verify QUEST16 source branches for two pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest16_source_branch_join -v
       - name: Verify QUEST13 source branch for one pending opening
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest13_source_branch_join -v
-      - name: Verify QUEST15 source branches for three pending openings
+      - name: Verify QUEST15 source branches for four pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest15_source_branch_join -v
       - name: Verify QUEST22 source branches for three pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest22_source_branch_join -v
@@ -97,5 +97,5 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest21_source_branch_join -v
       - name: Verify QUEST26 source branch for one pending opening
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest26_source_branch_join -v
-      - name: Verify QUEST31 source branches for three pending openings
+      - name: Verify QUEST31 source branches for five pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest31_source_branch_join -v
