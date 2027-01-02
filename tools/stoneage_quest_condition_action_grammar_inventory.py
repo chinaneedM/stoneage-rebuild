@@ -12,6 +12,8 @@ from tools import stoneage_quest_service_operand_crosswalk as service_crosswalk
 from tools.stoneage_quest_exchange_audit import (
     CARRIER, REPORTS, detail_index, frozen_catalogue, require,
 )
+from tools.stoneage_quest32_module_audit import CATALOG_BLOB
+
 
 CONDITION_ATOM = re.compile(
     r"(ITEM|LV|ENDEV|NOWEV|SP|PET)(!=|<=|>=|=|>|<)([0-9]+)(?:-([0-9]+))?(?:\*([0-9]+))?"
@@ -182,7 +184,7 @@ def report():
             "quest event type census changed")
     return dict(
         schema="stoneage.quest.condition-action-grammar-inventory.r1",
-        source=dict(carrier_sha256=CARRIER, catalogue_blob=CATALOGUE_BLOB,
+        source=dict(carrier_sha256=CARRIER, catalogue_blob=CATALOG_BLOB,
                     scripts=len(scripts), sections=len(blocks), event_types=event_types,
                     detail_sections=len(details), condition_sections=len(conditions),
                     detail_coverage=detail_coverage, additional_commands=extra,
