@@ -58,7 +58,7 @@ def _action_operands(q, event, name):
         # ordered list; keep that source representation as one JSON operand.
         if field == "extra_controls" and q == "09" and name in ("GetRandItem", "EndSetFlg"):
             values = [value for row in matched for value in row.get("values_in_source_order", [])]
-            found.append(__import__("json").dumps(values, separators=(",", ":")))
+            found.append(",".join(str(value) for value in values))
             continue
         for row in matched:
             if "values_in_source_order" in row:
