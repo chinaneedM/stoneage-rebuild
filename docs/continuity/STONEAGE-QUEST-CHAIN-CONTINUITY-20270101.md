@@ -230,3 +230,15 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 
 
 补充原始标志字段：QUEST26两侧ACCEPT都明确写入 `EndSetFlg 2`；对应CLEAN条件读取字面 `ENDEV=2`，但不据此宣称两者在运行时等价。QUEST13 event7 ACCEPT写 `EndSetFlg 7`，event8 REQUEST条件读取 `ENDEV=7`，event8 ACCEPT写 `EndSetFlg 8`。现已把这三个原始写入及同号引用加入结构报告和测试；`EndSetFlg` 与 `ENDEV` 的底层运行语义仍未认证。
+
+
+## 2027-01-02｜QUEST26保存点位位索引与同载体原生回放交叉验收（专项CI待验收）
+
+在固定后期 ExChangeMan 条件核与双站受控输入之外，新增同一保存 GMSV 载体的隔离原函数回放，提升证据等级但不改变部署身份边界：
+
+- 精确载体 `gmsv.exe` SHA256 `d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00`（1,897,867B）；原保存归档 SHA256 `d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5`。
+- 在 Unicorn 隔离环境中对原生 `NPC_ExChangeManEventCheck` 逐一回放 field30=0..15，核对 QUEST26 两组 REQUEST 的选择分支；矩阵与SP位索引模型一致。
+- 对原生 `_NPC_SavePointCheck` 以四个隔离新角色草稿分别检查位索引0..3，field30=1/2/4/8各只命中对应位；执行止于数组插入边界，不启动服务端、不连接客户端、不保存玩家档。
+- 与原 QUEST26 CREATE、NPC、脚本和双站受控输入回执交叉核对。由此可说**该精确保存GMSV载体中的两个原生函数**支持位索引解释；不能说该GMSV已被认证为官方早期部署或实际服务实例。
+
+工具/测试新增固定文件 blob 绑定，交叉表见 `STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md`。当前HEAD新增后必须由最新专项CI验收，未验收前不把新交叉表列为通过。历史固定后期源码对照仍保留为独立证据层，不覆盖原生回放结论。
