@@ -16,10 +16,22 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         self.assertTrue(row["a_accept_deletes_same_item"])
         self.assertEqual(row["a_accept_getitem"], ["2414"])
         self.assertEqual(row["b_accept_getitem"], ["2415"])
-        self.assertIn("SP=1", row["a_request_sp"])
-        self.assertIn("SP=2", row["a_request_sp"])
-        self.assertIn("SP=0", row["b_request_sp"])
-        self.assertIn("SP=3", row["b_request_sp"])
+        self.assertEqual(row["a_request_sp"], "LV>0&SP=1,LV>0&SP=2")
+        self.assertEqual(row["b_request_sp"], "LV>0&SP=0,LV>0&SP=3")
+        self.assertEqual(
+            self.doc["quest26"]["side_a_clean"]["condition"],
+            "ENDEV=2&ITEM!=2414&SP=0,ENDEV=2&ITEM!=2414&SP=3",
+        )
+        self.assertEqual(
+            self.doc["quest26"]["side_b_clean"]["condition"],
+            "ENDEV=2&ITEM!=2415&SP=1,ENDEV=2&ITEM!=2415&SP=2",
+        )
+        self.assertEqual(
+            self.doc["quest26"]["side_a_accept"]["condition"], "NOWEV=2&ITEM=2415"
+        )
+        self.assertEqual(
+            self.doc["quest26"]["side_b_accept"]["condition"], "NOWEV=2&ITEM=2414"
+        )
         self.assertEqual(row["a_accept_endsetflg"], ["2"])
         self.assertEqual(row["b_accept_endsetflg"], ["2"])
         self.assertFalse(row["runtime_exchange_observed"])
